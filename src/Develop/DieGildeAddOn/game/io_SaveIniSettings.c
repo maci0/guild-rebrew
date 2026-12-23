@@ -1,20 +1,26 @@
-extern unsigned char main_ResolutionIndex;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdlib.h>
 
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
-/* The INI path and value slots of GOLDDETL sit 0xda0 lower than the GOLDTL offsets. */
-#if defined(REBREW_GOLDDETL)
-#define INI_ARR_ADJ (-0xda0)
-#define INI_FLD_ADJ 0
-#elif defined(REBREW_GOLD)
-#define INI_ARR_ADJ (-0x1a88)
-#define INI_FLD_ADJ (-0xce8)
-#else
-#define INI_ARR_ADJ 0
-#define INI_FLD_ADJ 0
-#endif
-#define INI_ARR(off) ((char*) ((int) &main_ResolutionIndex + (off) + INI_ARR_ADJ))
+extern unsigned char d3_GfxDetails;
+extern unsigned char d3_OptTextureScale;
+extern unsigned char d3_OptLodHandling;
+extern unsigned char d3_OptShadowDetail;
+extern unsigned char d3_OptFloorMipmapping;
+extern unsigned char d3_OptCameraLimits;
+extern char d3_TerrainDetailSetting;
+extern unsigned char d3_OptCharacterDetail;
+extern int d3_FogDensitySetting;
+extern unsigned char io_OptGfxPreset;
+extern unsigned char msx_AudioVolumeSettings[4]; /* master, effects, music, speech */
+extern unsigned char msx_AudioExtraSettings[4];
+extern char io_OptCityName[64];
+extern int d2_HistorySpeedMode;
+extern int d2_HistoryMenuSelection;
+extern int d2_HistorySelectedMission;
+extern int cm_StartingBonusChoices[7]; /* one per opponent */
 
 /* ADDRESS: GOLDTL 0x005e12d0 */
 /* ADDRESS: GOLDDETL 0x005c2830 */
@@ -23,112 +29,107 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, cons
 void io_SaveIniSettings(void)
 {
 	char decimal_value_text[32];
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1319), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "texture_scale", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1318) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "details", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131a), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "lod_handling", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131b), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "shadow_detail", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131c) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "floor_mipmapping", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1314) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gfx_set", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131d), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "camera_limits", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131e), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "floor_lod", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x131f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "character_detail", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1320) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "fog_plane", decimal_value_text, INI_ARR(0x6cf74));
+	_itoa(d3_OptTextureScale, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "texture_scale", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &d3_GfxDetails & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "details", decimal_value_text, io_GameIniPath);
+	_itoa(d3_OptLodHandling, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "lod_handling", decimal_value_text, io_GameIniPath);
+	_itoa(d3_OptShadowDetail, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "shadow_detail", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &d3_OptFloorMipmapping & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "floor_mipmapping", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &io_OptGfxPreset & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gfx_set", decimal_value_text, io_GameIniPath);
+	_itoa(d3_OptCameraLimits, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "camera_limits", decimal_value_text, io_GameIniPath);
+	_itoa((unsigned char) d3_TerrainDetailSetting, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "floor_lod", decimal_value_text, io_GameIniPath);
+	_itoa(d3_OptCharacterDetail, decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "character_detail", decimal_value_text, io_GameIniPath);
+	_itoa((d3_FogDensitySetting & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "fog_plane", decimal_value_text, io_GameIniPath);
 	_itoa((*(unsigned int*) &main_ResolutionIndex & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "cur_res", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1324) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_r", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1328) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_g", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x132c) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_b", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1330) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "brightness_a", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1334) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_r", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1338) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_g", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x133c) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_b", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1340) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "contrast_a", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1344) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_r", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1348) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_g", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x134c) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_b", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((int) (*(float*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1350) * 1e+02f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Gfx", "gamma_a", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1354) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "master_vol", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1355), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "sfx_vol", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1356), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "msx_vol", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1357), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "speech_vol", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1358) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Sound", "msx_freq", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x135c), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "speed", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1364), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "mouse_speed", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1368), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "scroll_speed", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1360) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "camera_speed", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x136c) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "invert_mouse", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x136d), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "nachtwaechter", decimal_value_text, INI_ARR(0x6cf74));
-	WritePrivateProfileStringA(
-		"Game",
-		"stadt",
-		(char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x1370),
-		INI_ARR(0x6cf74)
-	);
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13b0), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "historie", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13b4), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "mission", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13b8), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "net_mission", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x136e), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "show_cursor_txt", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x136f), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "show_geb_info", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13bc) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "panel_mode", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13bd), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "help_events", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13be), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "difficulty", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(unsigned char*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13bf), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "hints", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa((*(unsigned int*) ((int) &main_ResolutionIndex + INI_FLD_ADJ + 0x13c0) & 0xff), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "panel_help", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc54), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_a", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc58), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_b", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc5c), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_c", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc60), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_d", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc64), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_e", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc68), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_f", decimal_value_text, INI_ARR(0x6cf74));
-	_itoa(*(int*) INI_ARR(0x6cc6c), decimal_value_text, 10);
-	WritePrivateProfileStringA("Game", "opponent_g", decimal_value_text, INI_ARR(0x6cf74));
+	WritePrivateProfileStringA("Gfx", "cur_res", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxOffsetChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_r", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxOffsetChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_g", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxOffsetChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_b", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxOffsetMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "brightness_a", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxScaleChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_r", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxScaleChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_g", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxScaleChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_b", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxScaleMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "contrast_a", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxGammaChannels[0] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_r", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxGammaChannels[1] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_g", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxGammaChannels[2] * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_b", decimal_value_text, io_GameIniPath);
+	_itoa((int) (io_OptGfxGammaMaster * 1e+02f), decimal_value_text, 10);
+	WritePrivateProfileStringA("Gfx", "gamma_a", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &msx_AudioVolumeSettings[0] & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "master_vol", decimal_value_text, io_GameIniPath);
+	_itoa(msx_AudioVolumeSettings[1], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "sfx_vol", decimal_value_text, io_GameIniPath);
+	_itoa(msx_AudioVolumeSettings[2], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "msx_vol", decimal_value_text, io_GameIniPath);
+	_itoa(msx_AudioVolumeSettings[3], decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "speech_vol", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &msx_AudioExtraSettings[0] & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Sound", "msx_freq", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptGameSpeed, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "speed", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptMouseSpeed, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "mouse_speed", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptScrollSpeed, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "scroll_speed", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &io_OptCameraSpeed & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "camera_speed", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &io_OptInvertMouse & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "invert_mouse", decimal_value_text, io_GameIniPath);
+	_itoa((unsigned char) io_OptNightWatchman[0], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "nachtwaechter", decimal_value_text, io_GameIniPath);
+	WritePrivateProfileStringA("Game", "stadt", io_OptCityName, io_GameIniPath);
+	_itoa(d2_HistorySpeedMode, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "historie", decimal_value_text, io_GameIniPath);
+	_itoa(d2_HistoryMenuSelection, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "mission", decimal_value_text, io_GameIniPath);
+	_itoa(d2_HistorySelectedMission, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "net_mission", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptShowCursorTxt, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "show_cursor_txt", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptShowGebInfo, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "show_geb_info", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &io_OptPanelMode & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "panel_mode", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptHelpEvents, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "help_events", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptDifficultyLevel, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "difficulty", decimal_value_text, io_GameIniPath);
+	_itoa(io_OptHints, decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "hints", decimal_value_text, io_GameIniPath);
+	_itoa((*(unsigned int*) &io_OptPanelHelp & 0xff), decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "panel_help", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[0], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_a", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[1], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_b", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[2], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_c", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[3], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_d", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[4], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_e", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[5], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_f", decimal_value_text, io_GameIniPath);
+	_itoa(cm_StartingBonusChoices[6], decimal_value_text, 10);
+	WritePrivateProfileStringA("Game", "opponent_g", decimal_value_text, io_GameIniPath);
 }

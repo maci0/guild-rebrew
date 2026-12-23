@@ -15,6 +15,7 @@ typedef struct {
 extern int gm_CurrentHumanFamilyCount;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern const float gm_CharacterSkillRanges[17][28];
 /* clang-format on */
 extern int g_773d68;
 extern char gm_RelationDeltaMatrix[0x300][0x300];
@@ -107,7 +108,7 @@ unsigned short gm_AllocClientSpieler(
 )
 {
 #if defined(REBREW_GOLDDETL)
-#define GM_ALLOC_VA_665408 0x6182f0
+#define GM_ALLOC_VA_665408 ((int) gm_CharacterSkillRanges)
 #define GM_ALLOC_VA_69939D ((int) gm_CharacterStatRecords + 0x5)
 #define GM_ALLOC_VA_6999D8 ((int) "----->PlayerID= %i PlayerName= %s")
 #define GM_ALLOC_VA_6999FC ((int) "----->SpID= %i playermode= %i")
@@ -122,7 +123,7 @@ unsigned short gm_AllocClientSpieler(
 #define lpGebaeudePROT (lpGebaeudePROT)
 #define gm_AllEntitiesControllable (gm_AllEntitiesControllable)
 #else
-#define GM_ALLOC_VA_665408 0x665408
+#define GM_ALLOC_VA_665408 ((int) gm_CharacterSkillRanges)
 #define GM_ALLOC_VA_69939D ((char*) gm_CharacterStatRecords + 5)
 #define GM_ALLOC_VA_6999D8 ((int) "----->PlayerID= %i PlayerName= %s")
 #define GM_ALLOC_VA_6999FC ((int) "----->SpID= %i playermode= %i")

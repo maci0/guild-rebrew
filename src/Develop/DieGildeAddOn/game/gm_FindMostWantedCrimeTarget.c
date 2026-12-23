@@ -129,9 +129,9 @@ unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 unsigned char* gm_LookupEntityRecordById(int id);
 #if defined(REBREW_GOLDDETL)
-#define EVIDENCE_END 0x94b8a4
+#define EVIDENCE_END ((int) &cm_CrimeEvidenceLinks + 0x4004)
 #else
-#define EVIDENCE_END 0x9a3804
+#define EVIDENCE_END ((int) &cm_CrimeEvidenceLinks + 0x4004)
 #endif
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDETL 0x004e2380 */

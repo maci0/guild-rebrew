@@ -78,10 +78,10 @@ void he_RunDuellCutscene(Order_54fd60* o)
 				((CM_CUTSCENE_PACKET_04*) msg)->actor_entity_id = a->id;
 				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
 					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
+				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
 				((CM_CUTSCENE_PACKET_04*) msg)->game_time_hour = gm_GameTimeHour;
 				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
-				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
 				msg[0x30] = 2;
 				msg[0x26] = 0xa2;
 				msg[8] = 4;

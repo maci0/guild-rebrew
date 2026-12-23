@@ -67,7 +67,7 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 				len = sqrt(t[0] * t[0] + t[2] * t[2]);
 				if (len < 0.1f) {
 					t[1] = dir[1];
-					x = t[1] * m[4] + dir[0] * m[0] + 0.0f * m[8];
+					x = dir[0] * m[0] + (t[1] * m[4]) + (0.0f * m[8]);
 					t[0] = dir[0];
 					z = t[1] * m[6] + t[0] * m[2] + 0.0f * m[10];
 				}

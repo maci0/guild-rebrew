@@ -8,6 +8,8 @@ typedef void (*dispose_fn_4398d0)(char* obj);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern int d3_SceneResourceCount;
+extern void* d3_SceneResourceTable;
 extern char d3_Universes[];
 
 void d3_SelectSceneContext(int a, int b);
@@ -57,13 +59,13 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		obj->f_218.s32 = obj->f_21c;
 	}
 	if (*(char**) 0xfb9900 == ((char*) obj)) {
-		p = *(char**) 0xfb9908;
+		p = *(char**) &d3_SceneResourceTable;
 		if (p != 0) {
 			m_FreeTracked(p);
-			*(void**) 0xfb9908 = 0;
+			d3_SceneResourceTable = 0;
 		}
 		*(void**) 0xfb9900 = 0;
-		*(void**) 0xfb9904 = 0;
+		*(void**) &d3_SceneResourceCount = 0;
 	}
 	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);

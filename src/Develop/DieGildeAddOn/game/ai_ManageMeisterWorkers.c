@@ -7,7 +7,6 @@
  * reads are named; the rest stays padding. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern unsigned char g_entity_base[];
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -40,19 +39,9 @@ void cm_SendCopyEntityData(char*);
 /* Offers a building slot to the local player: counts the records and work
  * slots already bound to the entity's owner, and either reports the pending
  * offer or asks for a new builder. */
-#if defined(REBREW_GOLD)
-#define ADDR_7F4E0C 0x770cec
-#define ADDR_85A20C 0x7d60ec
+#define ADDR_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define ADDR_85A20C ((int) gm_EntitySlotTable + 0x6556c)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x475fb0: addresses read from its body (D18) */
-#define ADDR_7F4E0C 0x79ceac
-#define ADDR_85A20C 0x8022ac
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#else
-#define ADDR_7F4E0C 0x7f4e0c
-#define ADDR_85A20C 0x85a20c
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDETL 0x00475fb0 */
 /* ADDRESS: GOLDDE 0x00487b40 */

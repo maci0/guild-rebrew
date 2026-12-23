@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_LastTextMinX;
+extern int d2_LastTextMinY;
 extern unsigned char io_OptShowCursorTxt;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
@@ -15,14 +17,14 @@ void d2_DrawHoverTooltip(void)
 	if (d2_HoverTextBuffer[0] && *(char*) &io_OptShowCursorTxt) {
 		d2_SelectFont(0x54);
 		d2_DrawWordWrappedText(
-			*(short*) 0xf8a674 - 0x36,
-			*(short*) 0xf8a676 + 0x34,
+			*(short*) &d2_MouseX - 0x36,
+			*(short*) ((char*) &d2_MouseX + 0x2) + 0x34,
 			0xa0,
 			0x60,
 			d2_ScreenSurface,
 			d2_HoverTextBuffer,
 			0xa8
 		);
-		d2_AddDirtyRect(*(int*) 0x6ed970, *(int*) 0x6ed974, d2_LastTextWidth, d2_LastTextHeight);
+		d2_AddDirtyRect(d2_LastTextMinX, d2_LastTextMinY, d2_LastTextWidth, d2_LastTextHeight);
 	}
 }

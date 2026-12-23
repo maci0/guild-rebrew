@@ -1,4 +1,5 @@
 #include <string.h>
+extern int d3d_UsedTexFormat[20];
 extern unsigned char g_633450;
 
 void* d3_AllocTextureSlot(int c, int* out);
@@ -85,8 +86,8 @@ int d3_CreateSceneTexture(
 #endif
 		}
 		strncpy((char*) p, name, 0x3f);
-		p[0x1e] = texSize;
 		p[0x1d] = texSize;
+		p[0x1e] = texSize;
 		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
 		p[0x1b] = colorKey;
 		flags = (TEXTURE_FLAGS*) &p[0x1a];
@@ -99,9 +100,9 @@ int d3_CreateSceneTexture(
 		flags->locked = flagBit0;
 		flags->frame_delay = frameDelay;
 		flags->pad01 = 0;
-		flags->alternate_format = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
+		flags->alternate_format = (mipFlag != 0 && *(int*) ((int) &d3d_UsedTexFormat + 0x4) == 0) ? 0 : 1;
 		flags->mipmapped = noMipmaps == 0;
-		bpp = flags->alternate_format ? *(int*) 0xfe79e8 : *(int*) 0xfe79c0;
+		bpp = flags->alternate_format ? *(int*) ((int) &d3d_UsedTexFormat + 0x28) : *(int*) ((int) &d3d_UsedTexFormat);
 		bpp &= 0xff;
 		p[0x10] = 1;
 		((char*) p)[0x7c] = (char) bpp;

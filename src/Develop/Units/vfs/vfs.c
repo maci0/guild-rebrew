@@ -108,6 +108,8 @@ unsigned int g_gzip_magic_8b = 0x8b;
 /* clang-format off */
 #include <io.h>
 #include <direct.h>
+extern int vfs_GzipMagic1f;
+extern int vfs_GzipMagic8b;
 #if defined(REBREW_GOLD)
 extern int vfs_GzipMagic1f;
 extern int vfs_GzipMagic8b;
@@ -353,8 +355,10 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
  * already present is overwritten when the new offset is larger or -1 or its
  * archive index is lower, and cleared when it repeats the offset with no
  * source; a pending-list collision also formats a message that is unused. */
-#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x0042e740 */
 /* ADDRESS: GOLDDETL 0x00428200 */
+/* ADDRESS: GOLDDE 0x0042ef10 */
+/* ADDRESS: GOLD 0x0042ef10 */
 void vfs_AddFile(
 	char* name,
 	VFS_DIR* dir,
@@ -370,21 +374,17 @@ void vfs_AddFile(
 	VFS_ITEM* it;
 	VFS_ITEM* prev;
 	VFS_DIR* found;
-	char* names;
 	int lo;
 	int hi;
 	int mid;
+	char* names;
 	int len;
-	int off;
-	char* dst;
-	char* src;
-	int cnt;
+	int bytes;
 	char msg[0x400];
 	char dir_path[0x400];
 
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 308, "vfs_AddFile(): enter", 1);
-	prev = 0;
 	if (dir->loaded != 0) {
 		f = vfs_FindFile(name, dir, &found, 0);
 		if (f == 0) {
@@ -410,104 +410,111 @@ void vfs_AddFile(
 				for (lo = 0; lo < dir->count; lo++) {
 					len += strlen(dir->files[lo].name) + 1;
 				}
-				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
-				dst = (char*) mem;
+				mem = m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
 				names = (char*) (mem + dir->count + 1);
 				for (lo = 0; lo < dir->count; lo++) {
 					strcpy(names, dir->files[lo].name);
 					dir->files[lo].name = names;
 					names += strlen(dir->files[lo].name) + 1;
 				}
-				off = mid * sizeof(VFS_FILE);
-				src = (char*) dir->files;
-#ifdef NOASM
+				bytes = mid * sizeof(VFS_FILE);
 				{
-					char* copy_dst_ = (char*) (dst);
-					const char* copy_src_ = (const char*) (src);
-					int copy_len_ = (int) (off);
-
-					while (copy_len_-- > 0) {
-						*copy_dst_++ = *copy_src_++;
-					}
-				}
-#else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-				 * 4-byte destination boundary, then dwords, then the tail.
-				 * Inputs: edi destination, esi source, ebx byte count.
-				 * Clobbers ebx, ecx, esi and edi; the compiler saves the ebx,
-				 * esi and edi it sees used. Asm because the original likely
-				 * used an inline asm copy macro, and no MSVC 6 memcpy spelling
-				 * emits this sequence (docs/handwritten-asm.md). */
-				/* clang-format off */
-				__asm {
-					mov edi, dst         ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, off         ; ebx = byte count
-					lea ecx, [edi+edi*2] ; ecx = 3 * destination
-					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-					sub ebx, ecx         ; bytes left after the head
-					jle short L1         ; too short for the aligned path: do it all bytewise
-					rep movsb            ; copy one byte at a time
-					mov ecx, ebx         ; ecx = bytes after the head
-					and ebx, 3           ; ebx = tail bytes
-					shr ecx, 2           ; ecx = whole dwords
-					rep movsd            ; copy four bytes at a time
-				L1:
-					add ecx, ebx         ; ecx = remaining bytes
-					rep movsb            ; copy one byte at a time
-				}
-				/* clang-format on */
-#endif
-				dst = (char*) (mem + mid + 1);
-				cnt = dir->count * sizeof(VFS_FILE) - off;
-				src = (char*) dir->files + off;
+					char* src;
+					int i;
+					i = bytes;
+					src = (char*) (dir->files);
 #ifdef NOASM
-				{
-					char* copy_dst_ = (char*) (dst);
-					const char* copy_src_ = (const char*) (src);
-					int copy_len_ = (int) (cnt);
+					{
+						char* copy_dst_ = (char*) mem;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) i;
 
-					while (copy_len_-- > 0) {
-						*copy_dst_++ = *copy_src_++;
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
 					}
-				}
 #else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-				 * 4-byte destination boundary, then dwords, then the tail.
-				 * Inputs: edi destination, esi source, ebx byte count.
-				 * Clobbers ebx, ecx, esi and edi; the compiler saves the ebx,
-				 * esi and edi it sees used. Asm because the original likely
-				 * used an inline asm copy macro, and no MSVC 6 memcpy spelling
-				 * emits this sequence (docs/handwritten-asm.md). */
-				/* clang-format off */
-				__asm {
-					mov edi, dst         ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, cnt         ; ebx = byte count
-					lea ecx, [edi+edi*2] ; ecx = 3 * destination
-					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-					sub ebx, ecx         ; bytes left after the head
-					jle short L2         ; too short for the aligned path: do it all bytewise
-					rep movsb            ; copy one byte at a time
-					mov ecx, ebx         ; ecx = bytes after the head
-					and ebx, 3           ; ebx = tail bytes
-					shr ecx, 2           ; ecx = whole dwords
-					rep movsd            ; copy four bytes at a time
-				L2:
-					add ecx, ebx         ; ecx = remaining bytes
-					rep movsb            ; copy one byte at a time
-				}
-				/* clang-format on */
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, mem         ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, i         ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L1         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L1:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
 #endif
+				}
+				{
+					char* dst2;
+					char* src;
+					int cnt;
+					cnt = dir->count * sizeof(VFS_FILE) - bytes;
+					src = (char*) (dir->files + mid);
+					dst2 = (char*) (mem + mid + 1);
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) dst2;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) cnt;
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, dst2        ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, cnt         ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L2         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L2:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				m_FreeTracked(dir->files);
 				dir->files = mem;
-				f = (VFS_FILE*) ((char*) mem + off);
+				f = mem + mid;
 			}
 			else {
+				len = strlen(name) + 1;
 				dir->count = 0;
-				dir->files = (VFS_FILE*) m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
-				names = (char*) (dir->files + 1);
-				f = dir->files;
+				mem = m_alloc(len + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
+				dir->files = mem;
+				names = (char*) (mem + 1);
+				f = mem;
 			}
 			strcpy(names, name);
 			f->name = names;
@@ -520,10 +527,10 @@ void vfs_AddFile(
 			return;
 		}
 		if (offset > f->offset || offset == (unsigned int) -1 || archive < f->archive) {
-			f->stamp = stamp;
-			f->source = source;
-			f->archive = archive;
 			f->offset = offset;
+			f->archive = archive;
+			f->source = source;
+			f->stamp = stamp;
 			f->packed = packed;
 		}
 		else if (offset == f->offset && source == 0) {
@@ -534,8 +541,15 @@ void vfs_AddFile(
 		}
 		return;
 	}
-	for (it = dir->items; it != 0; it = it->next) {
-		if (vfs_CompareNames(name, it->name) == 0) {
+	prev = 0;
+	it = dir->items;
+	while (it != 0) {
+		if (vfs_CompareNames(name, it->name) != 0) {
+			prev = it;
+			it = it->next;
+			continue;
+		}
+		{
 			char old_path[0x400] = "";
 			char new_path[0x400] = "";
 
@@ -556,9 +570,9 @@ void vfs_AddFile(
 			REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 432, msg, 1);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {
 				it->offset = offset;
-				it->source = source;
 				it->stamp = stamp;
 				it->packed = packed;
+				it->source = source;
 				it->archive = archive;
 			}
 			else if (offset == it->offset && source == 0) {
@@ -569,7 +583,6 @@ void vfs_AddFile(
 			}
 			return;
 		}
-		prev = it;
 	}
 	if (dir->items == 0) {
 		it = (VFS_ITEM*) m_PoolAlloc(vfs_ServerItemPool, sizeof(VFS_ITEM), 0x80);
@@ -587,7 +600,6 @@ void vfs_AddFile(
 	it->offset = offset;
 	it->next = 0;
 }
-#endif
 
 #if defined(REBREW_SERVER)
 /* Adds a file path below parent: creates the directories of its path, then the file. */
@@ -2972,16 +2984,8 @@ typedef struct {
 	unsigned char b7 : 1;
 } vfs_mode_bits_tl;
 
-#if defined(REBREW_GOLDDETL)
-#define VFS_CLIENT_GZIP_MAGIC_1F 0x624ac4
-#define VFS_CLIENT_GZIP_MAGIC_8B 0x624ac8
-#elif defined(REBREW_GOLD)
 #define VFS_CLIENT_GZIP_MAGIC_1F ((int) &vfs_GzipMagic1f)
 #define VFS_CLIENT_GZIP_MAGIC_8B ((int) &vfs_GzipMagic8b)
-#else
-#define VFS_CLIENT_GZIP_MAGIC_1F 0x679e60
-#define VFS_CLIENT_GZIP_MAGIC_8B 0x679e64
-#endif
 
 /* ADDRESS: GOLDTL 0x00430cb0 */
 /* ADDRESS: GOLDDETL 0x0042a4c0 */
@@ -3185,11 +3189,7 @@ int vfs_init(char* name, char flag)
 #ifndef REBREW_SERVER
 #include "Develop/Units/Error/error_message.h"
 
-#ifdef REBREW_GOLD
 #define VA_42F420 ((int) vfs_BuildDirPath)
-#else
-#define VA_42F420 ((int) vfs_BuildDirPath)
-#endif
 
 #endif
 /* ADDRESS: GOLDDETL 0x0042a800 */

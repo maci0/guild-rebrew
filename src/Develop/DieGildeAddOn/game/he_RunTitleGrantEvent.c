@@ -235,7 +235,11 @@ void he_RunTitleGrantEvent(char* obj)
 		if (he_ActivePromptActorId != *(int*) (h + 8) && d2_UiActionModalActive == 0) {
 			return;
 		}
+#ifdef REBREW_GOLD
+		if (d2_DialogButtonAction == 0) {
+#else
 		if (d2_DialogButtonAction == 2) {
+#endif
 			d2_CloseActionPopup(obj);
 			he_FreeAction(obj);
 			return;

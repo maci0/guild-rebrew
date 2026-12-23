@@ -45,8 +45,6 @@ typedef struct Stock {
 	char* store;            /* 0xb4 */
 } Stock;
 
-extern Panel d2_ProductionPanels[16];
-
 #if defined(REBREW_GOLDDETL)
 #define STOCK_ADDR(tl, de) (de)
 #else

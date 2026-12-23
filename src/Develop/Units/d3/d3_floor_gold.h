@@ -116,4 +116,8 @@ extern unsigned char d3_FloorNoise[256][256];
 /* The four triangles of each tile variant. */
 extern D3_FLOOR_FACE_UV d3_FloorTileUvs[64][4];
 
+/* The two triangles of a water tile. */
+extern D3_FLOOR_FACE_UV d3_FloorWaterLowerUv;
+extern D3_FLOOR_FACE_UV d3_FloorWaterUpperUv;
+
 #endif /* D3_FLOOR_GOLD_H */

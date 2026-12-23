@@ -56,14 +56,14 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 		emitter->spawn_requested = 0;
 		for (; particle_index < emitter->particle_count; particle_index++, particle++) {
 			if (!(particle->flags & 1)) {
-				particle->position_x = (float) ((float) rand() * 3.051851e-5f * 4.0) - 2.0f;
-				particle->position_y = (float) ((float) rand() * 3.051851e-5f * 3.0) - 1.5f;
-				particle->position_z = (float) ((float) rand() * 3.051851e-5f * 4.0) - 2.0f;
-				particle->velocity_x = (float) ((float) rand() * 3.051851e-5f * 10.0) - 5.0f;
-				particle->velocity_y = 4.0f * ((float) rand() * 3.051851e-5f) + 0.5f;
-				particle->velocity_z = (float) ((float) rand() * 3.051851e-5f * dbl_9_6) - 4.8f;
+				particle->position_x = (((float) ((((float) rand()) * 3.051851e-5f) * 4.0)) - 2.0f);
+				particle->position_y = (((float) ((((float) rand()) * 3.051851e-5f) * 3.0)) - 1.5f);
+				particle->position_z = (((float) ((((float) rand()) * 3.051851e-5f) * 4.0)) - 2.0f);
+				particle->velocity_x = (((float) ((((float) rand()) * 3.051851e-5f) * 10.0)) - 5.0f);
+				particle->velocity_y = (((4.0f * ((float) rand())) * 3.051851e-5f) + 0.5f);
+				particle->velocity_z = ((float) ((((float) rand()) * 3.051851e-5f) * dbl_9_6)) - 4.8f;
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
-				particle->point_size = (float) rand() * 3.051851e-5f + flt_1_0;
+				particle->point_size = ((((float) rand()) * 3.051851e-5f) + flt_1_0);
 				particle->flags |= 1;
 				particle->last_update_tick = current_tick;
 			}

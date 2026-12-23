@@ -73,7 +73,7 @@ void d2_ShowLagerInventoryDebug(void)
 				} while (slots_remaining);
 				town += 0x2f4;
 				town_slot_start += 0x2a90;
-			} while ((int) town < 0x868c30);
+			} while ((int) town < ((int) &gm_TownTable + 0xbd0));
 			d2_UpdateWindowDrag(window);
 		} while (main_RunFrameLoop((void*) d2_ShowLagerInventoryDebug, 0x657c7) != 0);
 	}

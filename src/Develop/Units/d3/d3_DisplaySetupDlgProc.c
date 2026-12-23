@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <windows.h>
 #include "Develop/Units/d3/display_adapter_info.h"
+extern char d3_FormatNameTable[12][12];
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 /* clang-format on */
 extern char d3_DisplaySetupAdapterCombo[];
@@ -32,9 +33,9 @@ int d3_GetFormatBpp(int format)
 		return 0;
 	}
 #if defined(REBREW_GOLDDETL)
-	return ((int*) 0x615aa8)[format];
+	return ((int*) ((int) &d3_FormatNameTable + 0x40))[format];
 #else
-	return ((int*) 0x662ba8)[format];
+	return ((int*) ((int) &d3_FormatNameTable + 0x40))[format];
 #endif
 }
 

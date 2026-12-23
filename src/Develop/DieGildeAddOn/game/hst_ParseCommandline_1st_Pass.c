@@ -25,6 +25,7 @@ extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+extern void* hst_CommandCallbacks[62];
 /* clang-format on */
 
 int hst_HistoryTextBase = 0xffffffff;
@@ -358,15 +359,13 @@ __inline static void fill0(char* dst, int size)
 int hst_ParseCommandline_2nd_Pass(int textRef)
 {
 #if defined(REBREW_GOLDDETL)
-#define hst_CommandTagFourcc (*(int*) 0x62ad9d)
-#define hst_HistoryTextBase (*(int*) 0x62a2f0)
-#define HST_COMMAND_CALLBACKS 0x62ade8
+#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
 #elif defined(REBREW_GOLDDE)
-#define HST_COMMAND_CALLBACKS 0x601b50
+#define HST_COMMAND_CALLBACKS ((int) &hst_CommandCallbacks)
 #elif defined(REBREW_GOLD)
-#define HST_COMMAND_CALLBACKS 0x601b30
+#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
 #else
-#define HST_COMMAND_CALLBACKS 0x680798
+#define HST_COMMAND_CALLBACKS ((int) hst_CommandCallbacks)
 #endif
 	char label[0x17d0];
 	char buf[0x100];

@@ -3,8 +3,9 @@
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 
 #include <math.h>
-#include <string.h>
 
+#define MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
 #define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 
@@ -66,10 +67,9 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	D3SM_BBOX box;
 	float pts[8][4];
 	float camera_position[4];
-	float camera_rotation[4];
+	float camera_rotation[3];
 	float mn[4];
 	float org[4];
-	float plane[4];
 	float uvs[6];
 	unsigned char depths[3];
 	float* f;
@@ -77,7 +77,6 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	unsigned char* p;
 	D3SM_FACE* face;
 	D3SM_VERTEX* vert;
-	int n;
 	int i;
 	int j;
 	int k;
@@ -123,7 +122,48 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	box.mx[2] = -1e10f;
 	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x40, d3_ExpandObjectBounds, &box);
 	if (m[9]) {
-		memset((void*) m[9], 0, m[8] * m[8] * 0x1c);
+		{
+			int fill_size = m[8] * m[8] * 0x1c;
+			char* fill_to = (char*) m[9];
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail1  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		cell = (int*) m[9];
 		for (i = 0; i < m[8] * m[8]; i++, cell += 7) {
 			*cell = 1;
@@ -133,16 +173,15 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		f = (float*) t;
 		maxb = 0;
 		minb = 0xff;
-		p = t + 0x13c;
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
+				p = t + 0x13c + (i * 8 + j) * 100;
 				if (maxb <= p[1]) {
 					maxb = p[1];
 				}
 				if (minb >= p[0]) {
 					minb = p[0];
 				}
-				p += 100;
 			}
 		}
 		range = maxb - minb;
@@ -179,24 +218,12 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		org[1] = -1e10f;
 		maxz = -1e10f;
 		for (i = 0; i < 8; i++) {
-			if (!(pts[i][0] > mn[0])) {
-				mn[0] = pts[i][0];
-			}
-			if (!(pts[i][1] > mn[1])) {
-				mn[1] = pts[i][1];
-			}
-			if (!(pts[i][2] > mn[2])) {
-				mn[2] = pts[i][2];
-			}
-			if (!(pts[i][0] < org[0])) {
-				org[0] = pts[i][0];
-			}
-			if (!(pts[i][1] < org[1])) {
-				org[1] = pts[i][1];
-			}
-			if (!(pts[i][2] < maxz)) {
-				maxz = pts[i][2];
-			}
+			mn[0] = MIN(mn[0], pts[i][0]);
+			mn[1] = MIN(mn[1], pts[i][1]);
+			mn[2] = MIN(mn[2], pts[i][2]);
+			org[0] = MAX(org[0], pts[i][0]);
+			org[1] = MAX(org[1], pts[i][1]);
+			maxz = MAX(maxz, pts[i][2]);
 		}
 		if (!(box.mn[1] < mn[1])) {
 			box.mn[1] = mn[1];
@@ -204,18 +231,18 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		if (!(box.mx[1] > org[1])) {
 			box.mx[1] = org[1];
 		}
-		box.mn[2] = mn[2];
 		box.mn[0] = mn[0];
 		box.mx[0] = org[0];
+		box.mn[2] = mn[2];
 		box.mx[2] = maxz;
 	}
-	n = m[8];
-	m[2] = *(int*) &box.mx[2];
-	*(float*) (m + 1) = box.mn[1] + 1.0f;
+	base_x = box.mn[1] + 1.0f;
 	*(float*) m = box.mn[0];
-	*(float*) (m + 4) = (box.mx[0] - box.mn[0]) / ((float) n - 1.75f);
+	*(float*) (m + 1) = base_x;
+	*(float*) (m + 2) = box.mx[2];
+	*(float*) (m + 4) = (box.mx[0] - box.mn[0]) / ((float) m[8] - 1.75f);
 	*(float*) (m + 5) = (box.mx[1] - box.mn[1]) * 0.0039525693f;
-	*(float*) (m + 6) = (box.mn[2] - box.mx[2]) / ((float) n - 1.75f);
+	*(float*) (m + 6) = (box.mn[2] - box.mx[2]) / ((float) m[8] - 1.75f);
 	steps = (int) (50.0f / *(float*) (m + 4) + 0.5f) / 4;
 	if (steps < 1) {
 		steps = 1;
@@ -227,7 +254,48 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		d3_ResampleTerrainSupermap(t, m);
 	}
 	else {
-		memset((void*) m[10], 0, n * n);
+		{
+			int fill_size = m[8] * m[8];
+			char* fill_to = (char*) m[10];
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_to);
+				int fill_len_ = (int) (fill_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, fill_to     ; edi = destination
+				mov ebx, fill_size   ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail2  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	g_fc2dcc = 0;
 	g_fc2dc8 = g_fc2de0;
@@ -254,12 +322,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 					mini = k;
 				}
 			}
-			d3_CalculateTriangleNormal(
-				(float*) face->verts[0],
-				(float*) face->verts[1],
-				(float*) face->verts[2],
-				plane
-			);
+			d3_CalculateTriangleNormal((float*) face->verts[0], (float*) face->verts[1], (float*) face->verts[2], org);
 			if (fabs(
 					face->verts[d3_TriangleVertexNeighbors[mini].next]->y +
 					face->verts[d3_TriangleVertexNeighbors[mini].previous]->y - dmin * 2.0f
@@ -270,12 +333,12 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 				)) {
 				mini = maxi;
 			}
-			uvs[mini * 2] -= plane[0] * 0.875f;
-			uvs[mini * 2 + 1] -= plane[2] * 0.875f;
-			uvs[((mini + 1) % 3) * 2] += plane[0] * 0.875f;
-			uvs[((mini + 1) % 3) * 2 + 1] += plane[2] * 0.875f;
-			uvs[((mini + 2) % 3) * 2] += plane[0] * 0.875f;
-			uvs[((mini + 2) % 3) * 2 + 1] += plane[2] * 0.875f;
+			uvs[mini * 2] -= org[0] * 0.875f;
+			uvs[mini * 2 + 1] -= org[2] * 0.875f;
+			uvs[((mini + 1) % 3) * 2] += org[0] * 0.875f;
+			uvs[((mini + 1) % 3) * 2 + 1] += org[2] * 0.875f;
+			uvs[((mini + 2) % 3) * 2] += org[0] * 0.875f;
+			uvs[((mini + 2) % 3) * 2 + 1] += org[2] * 0.875f;
 			for (k = 0; k < 3; k++) {
 				uvs[k * 2] = D3_MAX(D3_MIN(uvs[k * 2], (float) (m[8] - 1)), 0.0f);
 				uvs[k * 2 + 1] = D3_MAX(D3_MIN(uvs[k * 2 + 1], (float) (m[8] - 1)), 0.0f);

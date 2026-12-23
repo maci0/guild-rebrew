@@ -141,19 +141,19 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 						}
 					}
 					proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*other];
-					if (gm_IsRawItem(slot->type.u16) != 0) {
-						item = gm_QueryEntities((int) list, 1, 4, *proto);
-						while (item != 0) {
-							if (*item > *other) {
-								d3_SetSubtreeVisible(record, 0);
-							}
-							item = gm_NextEntityQueryMatch();
-						}
-					}
 				}
 				else {
 					d3_SetSubtreeVisible(record, 0);
 					((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.u32 = 0;
+				}
+				if (other != 0 && gm_IsRawItem(slot->type.u16) != 0) {
+					item = gm_QueryEntities((int) list, 1, 4, *proto);
+					while (item != 0) {
+						if (*item > *other) {
+							d3_SetSubtreeVisible(record, 0);
+						}
+						item = gm_NextEntityQueryMatch();
+					}
 				}
 			}
 			else {

@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+extern unsigned int d3_PaletteCapacity;
 #if defined(REBREW_GOLD)
 /* SIZE 0x80 */
 typedef struct D3_TEXTURE_REFERENCE_RECORD {
@@ -69,7 +70,7 @@ void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 	unsigned int compactCount;
 	unsigned int* t;
 
-	if (*(unsigned int*) 0xfb9078 == 0) {
+	if (d3_PaletteCapacity == 0) {
 		return;
 	}
 	t = tex;

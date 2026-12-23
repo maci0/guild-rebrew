@@ -8,6 +8,6 @@ int tb_OpenFunction(int, int);
 void main_InitFrameRateTimer(void)
 {
 	tb_OpenFunction((int) main_SampleFrameCounter, 0x47);
-	memset((void*) 0x75e920, 0, 0x300);
+	memset((void*) sv_EntityGreyTintFlags, 0, 0x300);
 	memset((void*) 0x935c00, 0, 0x100);
 }

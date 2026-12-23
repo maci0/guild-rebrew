@@ -30,7 +30,7 @@ extern int d2_GetControlValue(int);
 #elif defined(REBREW_GOLD)
 #define BARREL_BASE_POS_VA ((int) d2_CannonBarrelBasePos)
 #else
-#define BARREL_BASE_POS_VA 0x665f28
+#define BARREL_BASE_POS_VA ((int) d2_CannonBarrelBasePos)
 #endif
 static const float flt_quarter_pi = 0.7853982f;
 static const float camera_min_pitch = -0.61086524f;
@@ -141,7 +141,8 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 			f = (float) (__int64) (o->f_6c.u32 - o->f_78.u32) * 0.25f;
 		}
 		else {
-			u = 1.0f - (float) (__int64) (o->f_6c.u32 - o->f_78.u32 - 4) * 0.0125f;
+			i = o->f_6c.u32 - o->f_78.u32 - 4;
+			u = 1.0f - (float) (__int64) i * 0.0125f;
 			f = u * u;
 		}
 		v[0] = o->f_24;

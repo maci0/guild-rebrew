@@ -129,15 +129,7 @@ void d3_UpdateCameraAtScreenEdges(void)
 			idx = d3_CameraVerticalStep;
 		}
 		d3_CameraHorizontalIndex = 0;
-		if (idx == 0) {
-			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
-			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
-			cur[2] = *(int*) (d3_ActiveCamera + 0x64);
-			next[0] = *(int*) (d3_ActiveCamera + 0x90);
-			next[1] = *(int*) (d3_ActiveCamera + 0x94);
-			next[2] = *(int*) (d3_ActiveCamera + 0x98);
-		}
-		else if (idx == -1) {
+		if (idx == -1) {
 			if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xb4), ref, 0.2f)) {
 				return;
 			}
@@ -147,6 +139,14 @@ void d3_UpdateCameraAtScreenEdges(void)
 			next[0] = *(int*) (d3_ActiveCamera + 0xc0);
 			next[1] = *(int*) (d3_ActiveCamera + 0xc4);
 			next[2] = *(int*) (d3_ActiveCamera + 0xc8);
+		}
+		else if (idx == 0) {
+			cur[0] = *(int*) (d3_ActiveCamera + 0x5c);
+			cur[1] = *(int*) (d3_ActiveCamera + 0x60);
+			cur[2] = *(int*) (d3_ActiveCamera + 0x64);
+			next[0] = *(int*) (d3_ActiveCamera + 0x90);
+			next[1] = *(int*) (d3_ActiveCamera + 0x94);
+			next[2] = *(int*) (d3_ActiveCamera + 0x98);
 		}
 		else if (idx == 1) {
 			if (CompareVector3WithinTolerance((float*) (d3_ActiveCamera + 0xcc), ref, 0.2f)) {

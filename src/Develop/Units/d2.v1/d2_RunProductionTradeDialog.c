@@ -5,7 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern char d2_ProductionPanels[];
 extern int he_ActivePromptActorId;
 extern int sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -78,7 +77,6 @@ typedef struct {
 #define ADDR_10162F0 ((int) d2_Windows + D2_WINDOW_MARGINS + 8)
 #define ADDR_10162F4 ((int) d2_Windows + D2_WINDOW_MARGINS + 12)
 #endif
-#define PANELS ((Panel*) d2_ProductionPanels)
 /* ADDRESS: GOLDTL 0x0059ba40 */
 /* ADDRESS: GOLD 0x00592c70 */
 /* ADDRESS: GOLDDE 0x00592b90 */
@@ -162,7 +160,7 @@ int d2_RunProductionTradeDialog(char* building)
 			} while (!has_selected_worker);
 			if (panel_count > 0) {
 				for (k = 0; k < panel_count; k++) {
-					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + k * 0x58 + 0x34)) {
+					if (d2_CurrentElementId == d2_ProductionPanels[k].element_ids[2]) {
 						if (!has_selected_worker) {
 							p = (int*) PROD_WORKER_IDS;
 							do {
@@ -172,7 +170,7 @@ int d2_RunProductionTradeDialog(char* building)
 								row = *(char**) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].assigned_action;
 								if (row && (*row == 3) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
 									(*(unsigned short*) (row + 0xac) ==
-									 *(unsigned int*) (d2_ProductionPanels + k * 0x58))) {
+									 (unsigned int) d2_ProductionPanels[k].product_id)) {
 									*(char*) &((ENTITY_RECORD_VIEW*) PROD_ENTITY_BASE)[*p].selected = 1;
 								}
 								p += 10;
@@ -183,7 +181,7 @@ int d2_RunProductionTradeDialog(char* building)
 							found = he_StartHandlungSearch(2, 0, 3, 3, *(unsigned int*) (building + 1));
 							while (found) {
 								if (*(unsigned short*) (found + 0xac) ==
-									*(unsigned int*) (d2_ProductionPanels + k * 0x58)) {
+									(unsigned int) d2_ProductionPanels[k].product_id) {
 									goto located;
 								}
 								found = he_fn_Handlung();
@@ -202,7 +200,7 @@ int d2_RunProductionTradeDialog(char* building)
 							req.game_time_hour = gm_GameTimeHour;
 							req.game_time_slice_dword = gm_GameTimeSliceDword;
 							req.game_time_tail_word = gm_GameTimeTailWord;
-							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
+							req.id = (unsigned short) d2_ProductionPanels[k].product_id;
 							req.building_entity_id_copy = req.building_entity_id;
 							req.craft_slot_entity_id = ((OBJECT_INSTANCE*) r)->entity_id.u32;
 							req.store_slot_entity_id = ((OBJECT_INSTANCE*) q)->entity_id.u32;
@@ -262,12 +260,12 @@ int d2_RunProductionTradeDialog(char* building)
 		}
 		m = gm_QueryEntities(*(unsigned int*) (t + 0x14), 1, 4, 0x17);
 		if (m) {
-			acc = (int*) (d2_ProductionPanels + panel_count * 0x58);
+			acc = &d2_ProductionPanels[panel_count].product_id;
 			do {
 				if (*(int*) (m + 0xe) > 1) {
 					found = 1;
 					i = 0;
-					p = (int*) d2_ProductionPanels;
+					p = &d2_ProductionPanels[0].product_id;
 					while (1) {
 						if (i >= panel_count) {
 							break;
@@ -283,7 +281,7 @@ int d2_RunProductionTradeDialog(char* building)
 						}
 					}
 					if (found) {
-						if ((int) acc < (int) (d2_ProductionPanels + 0x580)) {
+						if ((int) acc < (int) &d2_ProductionPanels[16]) {
 							panel_count++;
 							*acc = *(unsigned short*) m;
 							acc += 0x16;
@@ -295,21 +293,25 @@ int d2_RunProductionTradeDialog(char* building)
 		}
 		if (panel_count > 0) {
 			for (i = 0; i < panel_count; i++) {
-				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, PANELS[i].product_id);
+				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, d2_ProductionPanels[i].product_id);
 				if (m) {
-					PANELS[i].x50 = *(int*) (m + 0xe);
+					d2_ProductionPanels[i].x50 = *(int*) (m + 0xe);
 				}
 				else {
-					PANELS[i].x50 = 0;
+					d2_ProductionPanels[i].x50 = 0;
 				}
-				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, PANELS[i].product_id);
+				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, d2_ProductionPanels[i].product_id);
 				if (m) {
-					PANELS[i].x54 = gm_GetMsgField(r, m);
+					d2_ProductionPanels[i].x54 = gm_GetMsgField(r, m);
 				}
 				else {
-					PANELS[i].x54 = 0;
+					d2_ProductionPanels[i].x54 = 0;
 				}
-				memset(PANELS[i].ingredient_item_ids, 0, sizeof(PANELS[i].ingredient_item_ids));
+				memset(
+					d2_ProductionPanels[i].ingredient_item_ids,
+					0,
+					sizeof(d2_ProductionPanels[i].ingredient_item_ids)
+				);
 			}
 		}
 		itoa(panel_count, buf, 10);

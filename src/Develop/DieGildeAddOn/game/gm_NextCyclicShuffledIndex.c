@@ -1,32 +1,16 @@
-/* gm_NextCyclicShuffledIndex -- out = [0x9afe00 + ([0x772f60] % [0x68bfc8])*4] % a; [0x772f60]++; return out. */
-
-extern char cut_ShufflePoolLimit[];
-extern char cut_ShufflePoolPos[];
-#if defined(REBREW_GOLD)
-#define SHUFFLE_CNT_ADDR ((int) cut_ShufflePoolPos)
-#define SHUFFLE_MOD_ADDR ((int) cut_ShufflePoolLimit)
-#define SHUFFLE_TBL_ADDR 0x92bcc0
-#elif defined(REBREW_GOLDDETL)
-#define SHUFFLE_CNT_ADDR ((int) cut_ShufflePoolPos)
-#define SHUFFLE_MOD_ADDR ((int) cut_ShufflePoolLimit)
-#define SHUFFLE_TBL_ADDR 0x957e80
-#else
-#define SHUFFLE_CNT_ADDR ((int) cut_ShufflePoolPos)
-#define SHUFFLE_MOD_ADDR ((int) cut_ShufflePoolLimit)
-#define SHUFFLE_TBL_ADDR 0x9afe00
-#endif
+/* Returns the entry at the pool position modulo a and advances the position. */
+extern int gm_ShuffledIndices[128];
+extern int cut_ShufflePoolLimit;
+extern int cut_ShufflePoolPos;
 
 /* ADDRESS: GOLDTL 0x004dff20 */
 /* ADDRESS: GOLDDETL 0x004cc940 */
 /* ADDRESS: GOLDDE 0x004de610 */
 int gm_NextCyclicShuffledIndex(int a)
 {
-	int c;
-	int r;
 	int out;
-	c = *(int*) SHUFFLE_CNT_ADDR;
-	r = c % *(int*) SHUFFLE_MOD_ADDR;
-	out = *(int*) (SHUFFLE_TBL_ADDR + r * 4) % a;
-	*(int*) SHUFFLE_CNT_ADDR = c + 1;
+
+	out = gm_ShuffledIndices[cut_ShufflePoolPos % cut_ShufflePoolLimit] % a;
+	cut_ShufflePoolPos++;
 	return out;
 }

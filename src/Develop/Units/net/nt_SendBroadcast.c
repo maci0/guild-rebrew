@@ -4,7 +4,7 @@
 #if defined(REBREW_SERVERDE)
 struct sockaddr_in nt_BroadcastAddr;
 #else
-extern int(__stdcall* imp_sendto)(int, int, int, int, int, int);
+__declspec(dllimport) int __stdcall sendto(int, int, int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00401cb0 */
@@ -25,7 +25,7 @@ void nt_SendBroadcast(int packetBuffer, int packetLength)
 			sizeof(nt_BroadcastAddr)
 		);
 #else
-		imp_sendto(socketHandle, packetBuffer, packetLength, 0, (int) &nt_BroadcastAddr, 0x10);
+		sendto(socketHandle, packetBuffer, packetLength, 0, (int) &nt_BroadcastAddr, 0x10);
 #endif
 	}
 }

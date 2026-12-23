@@ -5,7 +5,12 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
+#if defined(REBREW_GOLD)
+extern pos14_7f4c00 gm_CurrentYear;
+#define gm_GameTime gm_CurrentYear
+#else
 extern pos14_7f4c00 gm_GameTime;
+#endif
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -39,6 +44,8 @@ unsigned short gm_RandomMod(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0054ca10 */
+/* ADDRESS: GOLD 0x00544a90 */
+/* ADDRESS: GOLDDE 0x00544840 */
 /* ADDRESS: GOLDDETL 0x00532eb0 */
 void he_RunCourtship(char* action_record)
 {

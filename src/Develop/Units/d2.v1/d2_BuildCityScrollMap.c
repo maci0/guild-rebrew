@@ -106,11 +106,11 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_SET_SCROLL_Y(w) (*(int*) ((w) + 0x258))
 #define CITY_GRID tp_ch_PathGrid
 #if defined(REBREW_GOLDDETL)
-#define CITY_BASE_X 0x8103ec
-#define CITY_BASE_Y 0x8103f0
+#define CITY_BASE_X ((int) gm_TownTable + 0x2ec)
+#define CITY_BASE_Y ((int) gm_TownTable + 0x2f0)
 #else
-#define CITY_BASE_X 0x86834c
-#define CITY_BASE_Y 0x868350
+#define CITY_BASE_X ((int) &gm_TownTable + 0x2ec)
+#define CITY_BASE_Y ((int) &gm_TownTable + 0x2f0)
 #endif
 #define CITY_SCALE flt_5_33
 #define CITY_TOWNS gm_TownTable

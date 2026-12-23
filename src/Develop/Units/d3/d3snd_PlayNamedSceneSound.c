@@ -12,48 +12,33 @@ int d3snd_PlaySource(int, int, int, int);
 void d3snd_PlayNamedSceneSound(char* scene_object)
 {
 	char sample_name[0x100];
-	char* name_cursor;
-	char* sample_name_cursor;
-	int prepared_voice;
-	char* loop_marker;
-	int loop_count;
+	void* voice;
+	int loop;
 	int repeat_interval;
-	int playback_range;
-	int sound_source_handle;
+	int range;
+	int source;
 
 	if (strncmp(scene_object, "sfx_", 4) != 0) {
 		return;
 	}
-
-	name_cursor = scene_object + 4;
-	sample_name_cursor = sample_name;
-	do {
-		*sample_name_cursor = *name_cursor;
-		sample_name_cursor++;
-	} while (*name_cursor++ != 0);
-
-	loop_marker = strstr(sample_name, "_l");
-	/* name_cursor is dead here; MSVC reuses its register for the repeat marker */
-	name_cursor = strstr(sample_name, "_r");
-	loop_count = (loop_marker == 0);
-	if (name_cursor != 0) {
-		repeat_interval = 0x7d0;
-		loop_count = 0;
+	strcpy(sample_name, scene_object + 4);
+	loop = strstr(sample_name, "_l") == 0;
+	if (strstr(sample_name, "_r") != 0) {
+		repeat_interval = 2000;
+		loop = 0;
 	}
 	else {
 		repeat_interval = 0;
 	}
-
 	if (d3snd_SoundEnabled != 0) {
-		prepared_voice = (int) sb_PrepareVoice(0, sample_name);
-		if (prepared_voice != 0) {
-			playback_range = (int) (*(float*) (scene_object + 0x68)) + 0x32;
-			sound_source_handle = d3snd_AttachSoundSource((void*) prepared_voice, scene_object, 0x7f, playback_range);
-			if (sound_source_handle != 0) {
-				d3snd_PlaySource(sound_source_handle, 0, loop_count, repeat_interval);
+		voice = sb_PrepareVoice(0, sample_name);
+		if (voice != 0) {
+			range = (int) *(float*) (scene_object + 0x68);
+			source = d3snd_AttachSoundSource(voice, scene_object, 0x7f, range + 50);
+			if (source != 0) {
+				d3snd_PlaySource(source, 0, loop, repeat_interval);
 			}
 		}
 	}
-
 	((D3_OBJECT*) scene_object)->pick_mask = 0;
 }

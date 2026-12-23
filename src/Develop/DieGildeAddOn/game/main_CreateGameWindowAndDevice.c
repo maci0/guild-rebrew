@@ -31,7 +31,12 @@ extern char d2_FormsPath[256];
 extern HWND main_GameWindow;
 
 #if defined(REBREW_GOLD)
-extern unsigned int io_IniResolutionDimensions[6]; /* width and height of the three display modes */
+typedef struct screen_size {
+	int width;
+	int height;
+} ScreenSize;
+
+extern ScreenSize main_ScreenSizes[3];
 char dd_EnumerateDisplayModes(int, int, HWND, int);
 
 typedef struct {
@@ -110,8 +115,8 @@ int main_CreateGameWindowAndDevice(int mode)
 			else if (dd_HasMode1152x864) {
 				main_ResolutionIndex = 2;
 			}
-			main_ScreenWidth = io_IniResolutionDimensions[main_ResolutionIndex * 2];
-			main_ScreenHeight = io_IniResolutionDimensions[main_ResolutionIndex * 2 + 1];
+			main_ScreenWidth = main_ScreenSizes[main_ResolutionIndex].width;
+			main_ScreenHeight = main_ScreenSizes[main_ResolutionIndex].height;
 		}
 		d3_ViewportLeft_2 = 0;
 		d3_ViewportTop_2 = 0;

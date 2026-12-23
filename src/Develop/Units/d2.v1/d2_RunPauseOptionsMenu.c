@@ -1,3 +1,4 @@
+extern unsigned short ls_SavePreviewPixels[];
 extern unsigned char msx_AudioVolumeSettings[];
 extern void main_RunGameLoop(int skipBuildingInit);
 #if defined(REBREW_GOLD)
@@ -202,13 +203,8 @@ void cm_StepCommandQueue(void);
 void main_ExitToFrameHandler(int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c5800: addresses read from its body (D18) */
-#define ADDR_7EA3C0 0x7924e0
+#define ADDR_7EA3C0 ((int) ls_SavePreviewPixels)
 #define ADDR_7766A1 ((int) msx_AudioVolumeSettings + 0x1)
-#else
-#define ADDR_7EA3C0 0x7ea3c0
-#define ADDR_7766A1 ((int) msx_AudioVolumeSettings + 0x1)
-#endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDETL 0x005c5800 */
 void d2_RunPauseOptionsMenu(void)

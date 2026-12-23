@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern const char d3_FloorMipmapPrefixes[3][11];
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
 char* d3_ResolveTexturePath(char* name);
 
@@ -35,7 +36,7 @@ int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 		strncpy(slot_name, name, 64);
 		for (i = 0; i < 3; ++i) {
 			strcpy(path, name);
-			strcat(path, (char*) (0x5ebaa8 + i * 11));
+			strcat(path, (char*) (((int) d3_FloorMipmapPrefixes) + i * 11));
 			resolved = d3_ResolveTexturePath(path);
 			if (resolved != 0) {
 				*(char**) (floor + 0x30 + idx * 4 + i * 32) = m_alloc(0x4000, "d3_fl:fltx_SourceData");

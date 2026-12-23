@@ -706,7 +706,7 @@ void d3_AddRefTexture(void* texture, char all);
 	(face)->vertices[0] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xa, ya, (face)->material);             \
 	(face)->vertices[1] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xb, yb, (face)->material);             \
 	(face)->vertices[2] = (D3_FLOOR_VERTEX*) d3_FindMappedVertex((char*) chunk, xc, yc, (face)->material);             \
-	(face)->uv = (D3_FLOOR_FACE_UV*) (coords)
+	(face)->uv = (coords)
 
 /* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
 /* ADDRESS: GOLD 0x00440360 */
@@ -1061,9 +1061,9 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 								index =
 									(y & floor->gridWrapMask) * floor->heightGridSide.s32 + (x & floor->gridWrapMask);
 								if (regions[index] < 0xff) {
-									WATER_FACE(face, x, y, x + 1, y + 1, x, y + 1, 0xfbb8a0);
+									WATER_FACE(face, x, y, x + 1, y + 1, x, y + 1, &d3_FloorWaterLowerUv);
 									face++;
-									WATER_FACE(face, x, y, x + 1, y, x + 1, y + 1, 0xfbb8c0);
+									WATER_FACE(face, x, y, x + 1, y, x + 1, y + 1, &d3_FloorWaterUpperUv);
 									face++;
 								}
 							}

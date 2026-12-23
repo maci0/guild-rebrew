@@ -60,6 +60,7 @@ void ai_PlanResourceRestock(AI_MASTER_ENTITY*, void*);
 void ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char ai_TrackedGoodPlanEntries[];
 /* clang-format on */
 void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
 void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
@@ -70,17 +71,11 @@ int sprintf(char*, char*, ...);
 #define slot_at(id) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
 
 #if defined(REBREW_GOLD)
-#define WORKSHOP_GOODS_SNAPSHOT 0xf895e0
-#define WORKSHOP_RESOURCE_SNAPSHOT 0xf898a0
-#define WORKSHOP_DISPATCH_SNAPSHOT 0xf89740
+#define WORKSHOP_RESOURCE_SNAPSHOT ((int) ai_TrackedGoodPlanEntries)
 #elif defined(REBREW_GOLDDETL)
-#define WORKSHOP_GOODS_SNAPSHOT 0xfb57a0
-#define WORKSHOP_RESOURCE_SNAPSHOT 0xfb5a60
-#define WORKSHOP_DISPATCH_SNAPSHOT 0xfb5900
+#define WORKSHOP_RESOURCE_SNAPSHOT ((int) ai_TrackedGoodPlanEntries)
 #else
-#define WORKSHOP_GOODS_SNAPSHOT 0x100dc60
-#define WORKSHOP_RESOURCE_SNAPSHOT 0x100df20
-#define WORKSHOP_DISPATCH_SNAPSHOT 0x100ddc0
+#define WORKSHOP_RESOURCE_SNAPSHOT ((int) &ai_MeisterDebugState + 0x300)
 #endif
 
 /* Runs the start preconditions and returns ai_CanProduceGood's answer. */
@@ -374,7 +369,7 @@ after_start:
 	if (ai_MeisterDebugState.owner == e->root) {
 		for (i = 0; ai_TrackedGoodPlanCount < 4 && i < ai_ProductionGoodsCount; i++) {
 			prod = &ai_ProductionGoodsPlans[i];
-			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + ai_TrackedGoodPlanCount * 0x58, prod, 0x58);
+			((PRODUCTION_GOODS_RECORD*) ai_TrackedMeisterGoodsPlans)[ai_TrackedGoodPlanCount] = *prod;
 			for (k = 0; k < 4; k++) {
 				id = *(int*) ((char*) prod + 4 + k * 4);
 				if (id >= 0) {
@@ -458,7 +453,8 @@ after_start:
 			plan.entry = (int) prod;
 			ai_DispatchMeisterAction(&plan);
 			if (ai_MeisterDebugState.owner == e->root && ai_MeisterDebugProdCount < 4) {
-				memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, (void*) plan.entry, 0x58);
+				((PRODUCTION_GOODS_RECORD*) ai_MeisterDebugProdRecords)[ai_MeisterDebugProdCount] =
+					*(PRODUCTION_GOODS_RECORD*) plan.entry;
 				ai_MeisterDebugProdCount++;
 			}
 		}
@@ -467,7 +463,8 @@ after_start:
 			plan.entry = (int) prod;
 			ai_DispatchMeisterAction(&plan);
 			if (e->root == ai_MeisterDebugState.owner && ai_MeisterDebugProdCount < 4) {
-				memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, (void*) plan.entry, 0x58);
+				((PRODUCTION_GOODS_RECORD*) ai_MeisterDebugProdRecords)[ai_MeisterDebugProdCount] =
+					*(PRODUCTION_GOODS_RECORD*) plan.entry;
 				ai_MeisterDebugProdCount++;
 			}
 		}

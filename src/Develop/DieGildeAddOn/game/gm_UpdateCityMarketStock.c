@@ -1,9 +1,9 @@
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_MarketEntity;
 extern char gm_MarketStockTable[];
-extern char* g_entity_type_table;
+extern char* lpGebaeudePROT;
 extern char* cm_PacketDeltaBase;
-extern char* g_item_def_table;
+extern char* lpObjektePROT;
 
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
@@ -23,6 +23,8 @@ extern void cm_BeginPacketFieldDelta(char* src, int id);
 extern int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
 extern void cm_RequestChangeAttribute(void);
 extern void cm_SendUpdateSlot80(char* data, char slot_kind);
+/* ADDRESS: GOLDTL 0x005017a0 */
+/* ADDRESS: GOLDDETL 0x004ecde0 */
 /* ADDRESS: GOLD 0x004fec10 */
 /* ADDRESS: GOLDDE 0x004fec10 */
 void gm_UpdateMarketStockSlots(int arg)
@@ -66,13 +68,13 @@ void gm_UpdateMarketStockSlots(int arg)
 
 		x = (char*) gm_StartFilteredEntitySearch(1, 6);
 		while (x != 0) {
-			if (*(char*) (g_entity_type_table + *(unsigned char*) x * 0x24d) != 10) {
+			if (*(char*) (lpGebaeudePROT + *(unsigned char*) x * 0x24d) != 10) {
 				y = (char*) gm_QueryEntities(*(int*) (x + 0x5d), 1, 0, 0xff);
 				for (i = 0; y != 0 && i < 0x55; i++) {
 					if (*(unsigned short*) (t + i * 0x80) != 0 &&
 						gm_QueryEntities(*(int*) (y + 0x14), 1, 0, *(unsigned short*) (t + i * 0x80)) != 0) {
 						*(int*) (t + i * 0x80 + 4) = 1;
-						s = g_item_def_table + *(unsigned short*) (t + i * 0x80) * 0x41;
+						s = lpObjektePROT + *(unsigned short*) (t + i * 0x80) * 0x41;
 						for (n = 0; n < 0x55; n++) {
 							for (k = 0; k < 4; k++) {
 								if (*(unsigned short*) (t + n * 0x80) == *(unsigned short*) (s + 0x2e + k * 2)) {

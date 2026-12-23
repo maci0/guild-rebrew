@@ -1,3 +1,4 @@
+extern int shp_RenderStateReady;
 extern unsigned short shp_HalfPixelMask16;
 extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
@@ -8,7 +9,6 @@ extern int shp_SuppressDraw;
 
 extern int g_f8a64c;
 extern int g_f8a630;
-extern int g_6f0450;
 extern unsigned char g_14650e4;
 extern unsigned char g_1463581;
 extern unsigned char g_1464fc4;
@@ -41,7 +41,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	blueShift = g_1464fbc;
 	greenShift = g_1463578;
 	redShift = g_1463579;
-	g_6f0450 = 1;
+	shp_RenderStateReady = 1;
 	mask = (((1U << (7 - g_1464fc4)) - 1) << blueShift) | (((1U << (7 - g_1463581)) - 1) << greenShift) |
 		   (((1U << (7 - g_14650e4)) - 1) << redShift);
 	g_f8a11c = mask;
@@ -50,12 +50,12 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	sprintf(message, g_5fed80, (int) wideMask, redShift, greenShift, blueShift);
 #elif defined(REBREW_GOLDDETL)
 	shp_ShapeBlendMode = blendMode;
-	*(int*) 0x71b914 = 1;
+	shp_RenderStateReady = 1;
 	shp_SuppressDraw = suppressDraw;
 	shp_HalfPixelMask16 = 0xbdef;
 #else
 	shp_ShapeBlendMode = blendMode;
-	*(int*) 0x7725f4 = 1;
+	shp_RenderStateReady = 1;
 	shp_SuppressDraw = suppressDraw;
 	shp_HalfPixelMask16 = 0xbdef;
 #endif

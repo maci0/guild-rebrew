@@ -89,16 +89,16 @@ int main_RunFrameLoop(int (*)(void), int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define PLAYER_RADIO_SELECTED 0xfa5aa8
-#define PLAYER_RADIO_IDS 0xfa5aac
+#define PLAYER_RADIO_SELECTED ((int) d2_RadioGroups + 0x8)
+#define PLAYER_RADIO_IDS ((int) d2_RadioGroups + 0xc)
 #elif defined(REBREW_GOLDDETL)
 #define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
-#define PLAYER_RADIO_SELECTED 0xfd2028
-#define PLAYER_RADIO_IDS 0xfd202c
+#define PLAYER_RADIO_SELECTED ((int) d2_RadioGroups + 0x8)
+#define PLAYER_RADIO_IDS ((int) d2_RadioGroups + 0xc)
 #else
 #define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
 #define PLAYER_RADIO_SELECTED ((int) d2_RadioGroupItems)
-#define PLAYER_RADIO_IDS 0x102cbcc
+#define PLAYER_RADIO_IDS ((int) &d2_RadioGroups + 0xc)
 #endif
 /* ADDRESS: GOLD 0x00536430 */
 /* ADDRESS: GOLDTL 0x0053d490 */

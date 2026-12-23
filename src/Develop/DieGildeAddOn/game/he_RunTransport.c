@@ -11,7 +11,7 @@ extern unsigned short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #define TRANSPORT_GAME_TIME (gm_GameTime)
 #if defined(REBREW_GOLDDETL)
-#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
+#define TRANSPORT_ENTITY_SLOTS (((Slot21c*) ((int) &gm_EntitySlotTable)))
 #define TRANSPORT_VOICE_HANDLE ((d3snd_CartSampleBank))
 #define TRANSPORT_VISITED_BUILDING ((d2_VisitedBuilding))
 #define TRANSPORT_INTERIOR_BUILDING ((d2_InteriorBuilding))

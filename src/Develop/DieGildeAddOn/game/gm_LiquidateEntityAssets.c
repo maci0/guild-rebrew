@@ -20,10 +20,7 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	int x28;
-	int x2c;
-	int x30;
-	short x34;
+	pos14_7f4c00 time;
 	unsigned char x36;
 	char pad37[0x21];
 	int x58;
@@ -39,7 +36,11 @@ extern char* cm_PacketDeltaBase;
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
 /* clang-format on */
+#if defined(REBREW_GOLD)
+#define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
+#else
 extern pos14_7f4c00 gm_GameTime;
+#endif
 
 int gm_StartFilteredEntitySearch(int, int, int);
 int gm_FindNextFilteredEntity(void);
@@ -62,13 +63,11 @@ int cm_SendCopyEntityData(Packet*);
 void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
-#if defined(REBREW_GOLDDETL)
 #define ENTITY_SCAN_END ((int) g_entity_base + 0x4)
-#else
-#define ENTITY_SCAN_END ((int) g_entity_base + 0x4)
-#endif
 
 /* ADDRESS: GOLDTL 0x00509fc0 */
+/* ADDRESS: GOLD 0x00506e70 */
+/* ADDRESS: GOLDDE 0x00506e70 */
 /* ADDRESS: GOLDDETL 0x004f5040 */
 void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
 {
@@ -162,11 +161,8 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 						pkt.type = 0x31;
 						pkt.x8 = *(int*) (gm_CityEntity + 4);
 						pkt.xc = *(int*) (cur + 1);
-						pkt.x28 = *(int*) &gm_GameTime;
-						pkt.x2c = *(int*) &gm_GameTimeHour;
-						pkt.x30 = gm_GameTimeSliceDword;
 						pkt.x36 = 1;
-						pkt.x34 = gm_GameTimeTailWord;
+						pkt.time = gm_GameTime;
 						pkt.x58 = *(int*) q;
 						cm_SendCopyEntityData(&pkt);
 					}

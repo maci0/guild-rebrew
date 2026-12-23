@@ -27,18 +27,18 @@ void cm_SendCopyEntityData(char*);
 /* ADDRESS: GOLDDE 0x004889f0 */
 void ai_DispatchMeisterAction(int* actionCtx)
 {
-	char m[0xf8];
+	int base;
 	char* e;
 	char* rec;
 	char* free_rec;
 	int n;
-	int base;
+	char m[0xf8];
 	int k;
 	int v;
 	int w;
 	unsigned short id;
 
-	if (0x28 == actionCtx[0]) {
+	if (actionCtx[0] == 0x28) {
 		base = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x71);
 		if (actionCtx[5] > 1 && actionCtx[7] == 0) {
 			n = actionCtx[8] + actionCtx[6] % actionCtx[5];

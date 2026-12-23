@@ -16,7 +16,7 @@ typedef struct {
 	Pal pal[6];
 } Slot;
 
-/* SIZE 0x3dc */
+/* SIZE 0x3dc, Gold 0x3e0 */
 typedef struct {
 	unsigned char b0;
 	char p1[0x7f];
@@ -26,6 +26,9 @@ typedef struct {
 	unsigned char b3d4;
 	unsigned char b3d5;
 	char p3d6[6];
+#if defined(REBREW_GOLD)
+	int x3dc;
+#endif
 } Level;
 
 /* SIZE 0x3cc */
@@ -34,8 +37,17 @@ typedef struct {
 	int x3c8;
 } Cfg;
 
-extern VECTOR3 d3_SceneLightingVec;
+#if defined(REBREW_GOLD)
+#define d3_SceneLightingVec g_633b1c
+#define g_67a37c g_5fb5c0
+#define g_67a380 g_5fb5c4
+#define d3_ReleaseRenderDeviceContext d3_DestroyFloor
+extern float g_5fcc74;
+extern VECTOR3 d3_SceneAmbientColor;
+#else
 VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
+#endif
+extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;
@@ -54,6 +66,8 @@ void d3_ReleaseRenderDeviceContext(int);
 void d3_FreeSkyDome(int);
 void m_FreeTracked(int);
 
+/* ADDRESS: GOLDDE 0x004473f0 */
+/* ADDRESS: GOLD 0x004473f0 */
 /* ADDRESS: GOLDTL 0x00442e30 */
 /* ADDRESS: GOLDDETL 0x0043b280 */
 void d3_ClearSceneState(void)
@@ -85,6 +99,9 @@ void d3_ClearSceneState(void)
 	d3_SceneLightingVec.x = 0.0f;
 	d3_SceneLightingVec.y = 0.0f;
 	d3_SceneLightingVec.z = 0.0f;
+#if defined(REBREW_GOLD)
+	g_5fcc74 = 200.0f;
+#endif
 	d3_SceneAmbientColor.x = 200.0f;
 	d3_SceneAmbientColor.y = 200.0f;
 	d3_SceneAmbientColor.z = 200.0f;

@@ -1,6 +1,8 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/object_kinds.h"
+extern int d3_SceneResourceCount;
+extern void* d3_SceneResourceTable;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -19,12 +21,12 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 	}
 	scene = o->f_208;
 	if (*(char**) 0xfb9900 == ((char*) o)) {
-		if (*(void**) 0xfb9908 != 0) {
-			m_FreeTracked(*(void**) 0xfb9908);
-			*(void**) 0xfb9908 = 0;
+		if (d3_SceneResourceTable != 0) {
+			m_FreeTracked(d3_SceneResourceTable);
+			d3_SceneResourceTable = 0;
 		}
 		*(char**) 0xfb9900 = 0;
-		*(int*) 0xfb9904 = 0;
+		d3_SceneResourceCount = 0;
 	}
 	if (o->f_218.s32 == 1 && o->f_21c != 1) {
 		o->f_218.s32 = o->f_21c;

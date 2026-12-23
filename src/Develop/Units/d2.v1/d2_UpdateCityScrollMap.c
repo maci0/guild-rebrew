@@ -2,6 +2,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_HoverLatchedFlag;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+extern GOLD_GUI_WINDOW d2_Windows[];
 #include "Develop/client_types.h"
 extern D2_FORM_RECORD d2_Forms[];
 extern char d3_Universes[];
@@ -24,8 +26,8 @@ void d2_PositionControl(int, int, int);
 void ShowPersonTooltip(char*);
 void d2_PositionControl(short, short, int);
 int d2_CreateElement(short x, short y, int type);
-#define ADDR_86834C 0x7e422c
-#define ADDR_868350 0x7e4230
+#define ADDR_86834C ((int) gm_TownTable + 0x2ec)
+#define ADDR_868350 ((int) gm_TownTable + 0x2f0)
 #define ADDR_1015F40 ((int) d2_Windows)
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
@@ -50,16 +52,16 @@ int d2_CreateElement(short x, short y, int type);
 #define MAP_CLIP_BOTTOM (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_bottom)
 #define MAP_FORM (*(char**) &((D2_CONTROL_GOLD*) d2_Controls)[*slot].value_040)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x595bf0: addresses read from its body (D18) */
-#define ADDR_86834C 0x8103ec
-#define ADDR_868350 0x8103f0
-#define ADDR_1015F40 0xfbb3a0
+#define ADDR_86834C ((int) gm_TownTable + 0x2ec)
+#define ADDR_868350 ((int) gm_TownTable + 0x2f0)
+#define ADDR_1015F40 ((int) d2_Windows)
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
 #define ADDR_1038140 ((int) d2_Forms)
 #else
-#define ADDR_86834C 0x86834c
-#define ADDR_868350 0x868350
-#define ADDR_1015F40 0x1015f40
+#define ADDR_86834C ((int) &gm_TownTable + 0x2ec)
+#define ADDR_868350 ((int) &gm_TownTable + 0x2f0)
+#define ADDR_1015F40 ((int) d2_Windows)
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
 #define ADDR_1038140 ((int) d2_Forms)

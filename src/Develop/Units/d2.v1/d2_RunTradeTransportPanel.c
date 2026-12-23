@@ -151,6 +151,11 @@ extern int d2_RoutingCategoryLabels[];
 extern unsigned char cm_LastCartEscortCount;
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
+extern char d2_WareOutputLanes[];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
+extern char* d2_InventoryPanelEntity;
+extern int d2_SelectedEntityUiFlags;
 extern D2_FORM_RECORD d2_Forms[];
 extern char* txt_TextEntries[];
 static const float flt_0_008 = 0.008f;
@@ -159,18 +164,18 @@ extern int d2_PendingTradeCartCostDelta;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_ScrollbarDownButtonId;
 extern char* d2_SelectedBuilding;
-#define ADDR_772500 0x6ed918
-#define ADDR_779130 0x6f52f0
+#define ADDR_772500 ((int) &d2_FileObjTable)
+#define ADDR_779130 ((int) d2_StockUiSlots + 0x390)
 #define ADDR_665EE8 ((int) &flt_0_008)
 #define ADDR_68AED0 "RollenKurz_s_01"
 #define TRADE_ITEM_FORMAT "%s~ %li %s"
 #define ADDR_6ABB00 ((int) &d2_InfoPanelChildWindowId)
 #define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
 #define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
-#define ADDR_775318 0x6f2f60
-#define ADDR_778DB0 0x6f4f70
-#define ADDR_7796F0 0x6f58b0
-#define ADDR_7798B0 0x6f5a70
+#define ADDR_775318 ((int) &d2_InventoryPanelEntity)
+#define ADDR_778DB0 ((int) d2_StockUiSlots + 0x10)
+#define ADDR_7796F0 ((int) d2_TradeCartUiSlots + 0x10)
+#define ADDR_7798B0 ((int) &d2_TradeCartUiSlots + 0x1d0)
 #define ADDR_1038148 ((int) d2_Forms + 0x8)
 #define TRADE_NEW_CART_TEXT ((int) txt_TextEntries + 0x344)
 #define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
@@ -179,10 +184,10 @@ extern char* d2_SelectedBuilding;
 #define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
 #define TRADE_ITEM_NAMES ((int) txt_TextEntries + 0x26a0)
 #define TRADE_ITEM_SUFFIX ((int) txt_TextEntries + 0xffa0)
-#define TRADE_ROUTE_FLAG_CLEAR_TEXT 0x144ad68
-#define TRADE_ROUTE_FLAG_SET_TEXT 0x144ad6c
-#define TRADE_SELECTED_UI_FLAGS 0x6f231c
-#define TRADE_ROUTE_DEFAULT_NAME 0x144ad24
+#define TRADE_ROUTE_FLAG_CLEAR_TEXT ((int) txt_TextEntries + 0x10ba8)
+#define TRADE_ROUTE_FLAG_SET_TEXT ((int) txt_TextEntries + 0x10bac)
+#define TRADE_SELECTED_UI_FLAGS ((int) &d2_SelectedEntityUiFlags)
+#define TRADE_ROUTE_DEFAULT_NAME ((int) txt_TextEntries + 0x10b64)
 #define TRADE_BANNER_TEXT ((int) txt_TextEntries + 0x3c0)
 #define TRADE_FORM_NAME ((int) "Handel\\Handel_Transport")
 #define TRADE_STALL_FORM_NAME ((int) "panel\\infopanel_marktstand")

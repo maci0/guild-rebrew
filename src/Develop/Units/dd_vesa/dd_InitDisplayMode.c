@@ -434,12 +434,12 @@ char dd_InitDisplayMode(
 				blue_bits++;
 			}
 		}
-		dd_RedBits = red_bits;
+		g_1464fc4 = 8 - blue_bits;
 		dd_GreenBits = green_bits;
 		dd_BlueBits = blue_bits;
+		dd_RedBits = red_bits;
 		g_14650e4 = 8 - red_bits;
 		g_1463581 = 8 - green_bits;
-		g_1464fc4 = 8 - blue_bits;
 	}
 	g_1463588 = 0;
 	g_14661a0 = 0;

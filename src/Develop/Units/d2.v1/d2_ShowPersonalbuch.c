@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
 
 #include <string.h>
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
@@ -59,10 +61,7 @@ typedef struct {
 	int f0c;
 	int f10;
 	char pad14[0x28 - 0x14];
-	int f28;
-	int f2c;
-	int f30;
-	short w34;
+	pos14_7f4c00 time;
 	char b36;
 	short w38;
 	char b3a;
@@ -145,10 +144,16 @@ int main_RunFrameLoop(int, int);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 int gm_CollectBuildingObjectSlots(int, void*);
 int gm_ConvertUnitsToAmount(int, char);
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/client_types.h"
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
+#include "Develop/Units/d2.v1/d2_control_view_gold.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+extern GOLD_GUI_WINDOW* d2_CurrentWindow;
+extern int gm_AllEntitiesControllable;
+#else
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentWindow;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 int gm_CheckEntityStock(int, int, char);
 int he_StartHandlungSearch(int, int, int, int, int);
@@ -160,22 +165,11 @@ void d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598b00: addresses read from its body (D18) */
 #define ADDR_773D75 ((int) &gm_ActiveTownIndex)
 #define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
 #define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_67D370 ((int) &d2_CurrentElementId)
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#define ADDR_7F4CA4 0x79cd44
-#else
-#define ADDR_773D75 ((int) &gm_ActiveTownIndex)
-#define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
-#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
-#define ADDR_67D370 0x67d370
-#define ADDR_7F4C00 ((int) &gm_GameTime)
-#define ADDR_7F4CA4 0x7f4ca4
-#endif
-#if defined(REBREW_GOLDDETL)
+#define ADDR_7F4CA4 ((int) gm_EntitySlotTable + 4)
 #define PERSONAL_ADDR_868050 ((int) &lpGebaeudePROT)
 #define PERSONAL_ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
 #define PERSONAL_ADDR_14ABBD8 ((int) txt_TextEntries + 0x68b8)
@@ -184,30 +178,14 @@ void d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
 #define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
 #define PERSONAL_ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
-#define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
 #define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
 #define PERSONAL_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
-#define PERSONAL_ADDR_6AC2B0 "pay_meister"
-#define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)
-#else
-#define PERSONAL_ADDR_868050 ((int) &lpGebaeudePROT)
-#define PERSONAL_ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
-#define PERSONAL_ADDR_14ABBD8 ((int) txt_TextEntries + 0x68b8)
-#define PERSONAL_ADDR_14ABBDC ((int) txt_TextEntries + 0x68bc)
-#define PERSONAL_ADDR_14ABBE0 ((int) txt_TextEntries + 0x68c0)
-#define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
-#define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
-#define PERSONAL_ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
-#define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
-#define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
-#define PERSONAL_ADDR_7F4CA0 0x7f4ca0
-#define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
-#define PERSONAL_ADDR_6AC2B0 "pay_meister"
-#define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)
-#endif
+
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDETL 0x00598b00 */
+/* ADDRESS: GOLD 0x005aacd0 */
+/* ADDRESS: GOLDDE 0x005aab80 */
 void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 {
 	FRAME f;
@@ -302,6 +280,12 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 	f.handle_58 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
 	if (typ_datensatz[0] != 5 && typ_datensatz[0] != 9) {
 		d2_SetForm(*(int*) (book + 0x228), 3);
+#if defined(REBREW_GOLD)
+		d2_CreateGauge(d2_CurrentWindow->width / 2 - 0x18, 0x20, &f.sel);
+		element = d2_ShowTxt(f.sel.type - 0x38, f.sel.a04 - 0x20, *(char**) PERSONAL_ADDR_14ABBD4, d2_CurrentWindowId);
+		((D2_CONTROL_VIEW_GOLD*) G((int) &d2_Controls))[element].f_5c = 1;
+		((D2_CONTROL_VIEW_GOLD*) G((int) &d2_Controls))[element].width = 0xa0;
+#else
 		d2_CreateGauge(*(int*) (d2_CurrentWindow + 0xc) / 2 - 0x18, 0x20, &f.sel);
 		element = d2_ShowTxt(
 			(short) f.sel.type - 0x38,
@@ -311,6 +295,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		);
 		G(G((int) &d2_Controls) + element * 756 + 0x6c) = 1;
 		G(G((int) &d2_Controls) + element * 756 + 0x18) = 0xa0;
+#endif
 	}
 	for (i = 0; i < 4; i++) {
 		d2_SetForm(G(book + 0x228 + i * 4), 1);
@@ -332,9 +317,14 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		f.element_44 = -1;
 	}
 	d2_SetForm(G(book + 0x230), 3);
-	p = (char*) (d2_CurrentWindowId * 0x3cc + PERSONAL_ADDR_1015F40);
+#if defined(REBREW_GOLD)
+	f.halbe_breite = d2_Windows[d2_CurrentWindowId].width / 2;
+	f.mass_oder_besitzer = d2_Windows[d2_CurrentWindowId].height / 2;
+#else
+	p = (char*) &d2_Windows[d2_CurrentWindowId];
 	f.halbe_breite = G(p + 0xc) / 2;
 	f.mass_oder_besitzer = G(p + 0x10) / 2;
+#endif
 	p = (char*) &f.rows[0].a0c;
 	for (i = 0xc; i != 0; i--) {
 		G(p - 4) = 0;
@@ -518,7 +508,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				} while (--f.init_flag != 0);
 			}
 			if (f.sel.a08 != 0) {
-				cm_SendLogAction(PERSONAL_ADDR_6AC2B0);
+				cm_SendLogAction((int) "pay_meister");
 				cm_RequestMoveCredits(
 					G(f.sel.a08 + 4),
 					-1,
@@ -527,7 +517,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				);
 				zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 				cm_RequestCopyEntityData(G(ADDR_7F4CA4 + zeilen_treffer), G(f.sel.a08 + 4), pos_x, 0);
-				cm_SendTraceEnd(PERSONAL_ADDR_6AC2B0);
+				cm_SendTraceEnd((int) "pay_meister");
 			}
 			zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 			cm_RequestMoveCredits(
@@ -562,10 +552,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			f.msg.f5c[0] = 1;
 			f.msg.f0c = *(int*) (entity + 1);
 			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
-			f.msg.f28 = G(ADDR_7F4C00);
-			f.msg.f2c = G((int) &gm_GameTimeHour);
-			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-			f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
+			f.msg.time = gm_GameTime;
 			if (gm_CheckEntityType(entity) != 0) {
 				f.msg.f5c[1] = -1;
 			}
@@ -609,10 +596,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		f.msg.b36 = 1;
 		f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 		f.msg.f0c = *(int*) (entity + 1);
-		f.msg.f28 = G(ADDR_7F4C00);
-		f.msg.f2c = G((int) &gm_GameTimeHour);
-		f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-		f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
+		f.msg.time = gm_GameTime;
 		f.msg.f58 = G(f.sel.a08 + 4);
 		cm_SendCopyEntityData(&f.msg);
 		p = f.book + 0x228;
@@ -770,10 +754,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				f.msg.b36 = 1;
 				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f0c = *(int*) (entity + 1);
-				f.msg.f28 = G(ADDR_7F4C00);
-				f.msg.f2c = G((int) &gm_GameTimeHour);
-				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-				f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
+				f.msg.time = gm_GameTime;
 				f.msg.f5c[f.auswahl_i] = 1;
 				if (gm_CheckEntityType(entity) != 0) {
 					f.msg.f8c = -1;
@@ -811,10 +792,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			f.msg.b36 = 1;
 			f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 			f.msg.f0c = *(int*) (entity + 1);
-			f.msg.f28 = G(ADDR_7F4C00);
-			f.msg.f2c = G((int) &gm_GameTimeHour);
-			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-			f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
+			f.msg.time = gm_GameTime;
 			f.msg.f58 = G(f.rows[f.auswahl_i].a08 + 4);
 			cm_SendCopyEntityData(&f.msg);
 			f.auswahl_i = -1;
@@ -874,10 +852,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				f.msg.b36 = 2;
 				f.msg.f08 = G(ADDR_7F4CA4 + *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c);
 				f.msg.f0c = *(int*) (entity + 1);
-				f.msg.f28 = G(ADDR_7F4C00);
-				f.msg.f2c = G((int) &gm_GameTimeHour);
-				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-				f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
+				f.msg.time = gm_GameTime;
 				f.msg.f58 = G(mitarbeiter + 4);
 				cm_SendCopyEntityData(&f.msg);
 				p = f.book + 0x228;

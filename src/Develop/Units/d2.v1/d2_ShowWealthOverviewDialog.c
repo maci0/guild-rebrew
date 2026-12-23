@@ -9,10 +9,12 @@ extern Win_1015f40 d2_Windows[0x60];
 #else
 #define WEALTH_VA(tl, de) (tl)
 #endif
-/* Offset of the four window insets. */
+/* Size of a window record and offset of its four insets. */
 #ifdef REBREW_GOLD
+#define WINDOW_SIZE 0x3c4
 #define WINDOW_INSETS 0x398
 #else
+#define WINDOW_SIZE 0x3cc
 #define WINDOW_INSETS 0x3a8
 #endif
 int gm_CalcPersonWealth(unsigned short);
@@ -63,10 +65,10 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 	d2_SetForm(dialogWindow, 0);
 
 	g = d2_CurrentWindowId;
-	*(int*) (((int) d2_Windows + WINDOW_INSETS) + g * 0x3cc) = 0xc;
-	*(int*) (((int) d2_Windows + WINDOW_INSETS + 4) + g * 0x3cc) = 0x14;
-	*(int*) (((int) d2_Windows + WINDOW_INSETS + 8) + g * 0x3cc) = 0xc;
-	*(int*) (((int) d2_Windows + WINDOW_INSETS + 12) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS) + g * WINDOW_SIZE) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 4) + g * WINDOW_SIZE) = 0x14;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 8) + g * WINDOW_SIZE) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 12) + g * WINDOW_SIZE) = 0xc;
 
 	d2_SetForm(dialogWindow, 1);
 	io_AppendText((char*) (0x18ed));

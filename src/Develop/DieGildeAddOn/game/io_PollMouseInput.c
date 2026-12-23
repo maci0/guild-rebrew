@@ -24,11 +24,6 @@ typedef struct MouseDevice410F20 {
 	MouseVtbl410F20* vtbl;
 } MouseDevice410F20;
 
-typedef int(__stdcall* GetCursorPosFn410F20)(Pt410F20*);
-typedef int(__stdcall* ScreenToClientFn410F20)(void*, Pt410F20*);
-typedef int(__stdcall* ClientToScreenFn410F20)(void*, Pt410F20*);
-typedef int(__stdcall* SetCursorPosFn410F20)(int, int);
-
 extern MouseDevice410F20* g_1467360;
 extern int g_146735c;
 extern short g_1467380;
@@ -61,10 +56,10 @@ extern int g_6310b0;
 extern int g_6310b4;
 extern int g_6310b8;
 
-extern int(__stdcall* g_5eb1bc)(Pt410F20*);
-extern int(__stdcall* g_5eb1b0)(void*, Pt410F20*);
-extern int(__stdcall* g_5eb1c8)(void*, Pt410F20*);
-extern int(__stdcall* g_5eb1cc)(int, int);
+__declspec(dllimport) int __stdcall GetCursorPos(Pt410F20*);
+__declspec(dllimport) int __stdcall ScreenToClient(void*, Pt410F20*);
+__declspec(dllimport) int __stdcall ClientToScreen(void*, Pt410F20*);
+__declspec(dllimport) int __stdcall SetCursorPos(int, int);
 
 void io_SwapMouseButtons(void);
 void io_UpdateMouseClickState(void);
@@ -189,15 +184,15 @@ void io_PollMouseInput(void)
 	if (g_6310b8 & 4) {
 		Pt410F20 pt;
 
-		g_5eb1bc(&pt);
-		g_5eb1b0((void*) g_146735c, &pt);
+		GetCursorPos(&pt);
+		ScreenToClient((void*) g_146735c, &pt);
 		if (g_5f3240 == 0) {
 			g_14673e0 = (short) (g_14673e0 + pt.x - *(int*) &g_1467380);
 			g_14673e2 = (short) (g_14673e2 + (short) pt.y - g_1467382);
 			pt.x = (short) *(int*) &g_1467380;
 			pt.y = g_1467382;
-			g_5eb1c8((void*) g_146735c, &pt);
-			g_5eb1cc(pt.x, pt.y);
+			ClientToScreen((void*) g_146735c, &pt);
+			SetCursorPos(pt.x, pt.y);
 			io_UpdateMouseClickState();
 			return;
 		}

@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_gold_cache_views.h"
+extern char d3_Universes[];
 void d3_ReleaseTexture(void*);
 void d3_InvalidateFloorChunks(void*);
 
@@ -77,7 +78,7 @@ void d3_ResetFloorTileCache(void)
 		d3_InvalidateFloorChunks((void*) d3_CurrentFloor);
 	}
 	for (offset = 0; offset < 0xf800; offset += 0x3e0) {
-		resource = *(char**) (0xfd7c4c + offset);
+		resource = *(char**) (((int) d3_Universes + 0xac) + offset);
 		if (resource != 0 && resource != (char*) d3_CurrentFloor) {
 			d3_InvalidateFloorChunks(resource);
 		}

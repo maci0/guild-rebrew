@@ -153,7 +153,11 @@ extern int d2_RoutingCategoryLabels[];
 extern int d2_SelectedEntityUiFlags;
 extern unsigned char cm_LastCartEscortCount;
 #include "Develop/client_types.h"
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[8];
+extern int d2_InventoryPanelWindowId;
 extern D2_FORM_RECORD d2_Forms[];
+extern char d2_WareOutputLanes[];
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_InventoryPanelEntity;
 static const float flt_0_008 = 0.008f;
@@ -167,54 +171,54 @@ extern char* txt_TradeInventoryBannerText;
 extern char* d2_TradeRouteDefaultName;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59d110: addresses read from its body (D18) */
 #define ADDR_772500 ((int) &d2_FileObjTable)
-#define ADDR_779130 0x7214b0
+#define ADDR_779130 ((int) d2_StockUiSlots + 0x390)
 #define ADDR_665EE8 ((int) &flt_0_008)
 #define ADDR_68AED0 "RollenKurz_s_01"
 #define TRADE_ITEM_FORMAT "%s~ %li %s"
-#define ADDR_6ABB00 0x6556d0
-#define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
-#define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
-#define ADDR_775318 0x71e438
-#define ADDR_778DB0 0x721130
-#define ADDR_7796F0 0x721a70
-#define ADDR_7798B0 0x721c30
-#define ADDR_1015F44 ((int) d2_Windows + 0x4)
-#define ADDR_1038148 ((int) d2_Forms + 0x8)
-#define TRADE_NEW_CART_TEXT ((int) txt_TextEntries + 0x344)
-#define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
-#define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
-#define TRADE_SELL_TEXT 0x144a5d0
-#define TRADE_STALL_BUTTON_TEXTS ((int) txt_TextEntries + 0x3c8)
-#define ADDR_14A5704 0x144a664
-#define TRADE_ITEM_NAMES 0x144c920
-#define TRADE_ITEM_SUFFIX 0x145a220
-#define TRADE_ROUTE_FLAG_CLEAR_TEXT 0x145ae28
-#define TRADE_ROUTE_FLAG_SET_TEXT 0x145ae2c
-#else
-#define ADDR_772500 ((int) &d2_FileObjTable)
-#define ADDR_779130 0x779130
-#define ADDR_665EE8 ((int) &flt_0_008)
-#define ADDR_68AED0 "RollenKurz_s_01"
-#define TRADE_ITEM_FORMAT 0x6aa1a8
-#define ADDR_6ABB00 0x6abb00
+#define ADDR_6ABB00 ((int) &d2_InventoryPanelWindowId)
 #define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
 #define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
 #define ADDR_775318 ((int) &d2_InventoryPanelEntity)
-#define ADDR_778DB0 0x778db0
-#define ADDR_7796F0 0x7796f0
-#define ADDR_7798B0 0x7798b0
+#define ADDR_778DB0 ((int) d2_StockUiSlots + 0x10)
+#define ADDR_7796F0 ((int) d2_TradeCartUiSlots + 0x10)
+#define ADDR_7798B0 ((int) &d2_TradeCartUiSlots + 0x1d0)
 #define ADDR_1015F44 ((int) d2_Windows + 0x4)
-#define ADDR_1038148 0x1038148
+#define ADDR_1038148 ((int) d2_Forms + 0x8)
 #define TRADE_NEW_CART_TEXT ((int) txt_TextEntries + 0x344)
 #define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
 #define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
 #define TRADE_SELL_TEXT ((int) txt_TextEntries + 0x350)
 #define TRADE_STALL_BUTTON_TEXTS ((int) txt_TextEntries + 0x3c8)
 #define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
-#define TRADE_ITEM_NAMES 0x14a79c0
-#define TRADE_ITEM_SUFFIX 0x14b52c0
-#define TRADE_ROUTE_FLAG_CLEAR_TEXT 0x14b5ec8
-#define TRADE_ROUTE_FLAG_SET_TEXT 0x14b5ecc
+#define TRADE_ITEM_NAMES ((int) txt_TextEntries + 0x26a0)
+#define TRADE_ITEM_SUFFIX ((int) txt_TextEntries + 0xffa0)
+#define TRADE_ROUTE_FLAG_CLEAR_TEXT ((int) txt_TextEntries + 0x10ba8)
+#define TRADE_ROUTE_FLAG_SET_TEXT ((int) txt_TextEntries + 0x10bac)
+#else
+#define ADDR_772500 ((int) &d2_FileObjTable)
+#define ADDR_779130 ((int) d2_StockUiSlots + 0x390)
+#define ADDR_665EE8 ((int) &flt_0_008)
+#define ADDR_68AED0 "RollenKurz_s_01"
+#define TRADE_ITEM_FORMAT ((int) "%s~ %li %s")
+#define ADDR_6ABB00 ((int) &d2_InventoryPanelWindowId)
+#define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
+#define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
+#define ADDR_775318 ((int) &d2_InventoryPanelEntity)
+#define ADDR_778DB0 ((int) d2_StockUiSlots + 0x10)
+#define ADDR_7796F0 ((int) d2_TradeCartUiSlots + 0x10)
+#define ADDR_7798B0 ((int) &d2_TradeCartUiSlots + 0x1d0)
+#define ADDR_1015F44 ((int) d2_Windows + 0x4)
+#define ADDR_1038148 ((int) d2_Forms + 0x8)
+#define TRADE_NEW_CART_TEXT ((int) txt_TextEntries + 0x344)
+#define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
+#define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
+#define TRADE_SELL_TEXT ((int) txt_TextEntries + 0x350)
+#define TRADE_STALL_BUTTON_TEXTS ((int) txt_TextEntries + 0x3c8)
+#define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
+#define TRADE_ITEM_NAMES ((int) txt_TextEntries + 0x26a0)
+#define TRADE_ITEM_SUFFIX ((int) txt_TextEntries + 0xffa0)
+#define TRADE_ROUTE_FLAG_CLEAR_TEXT ((int) txt_TextEntries + 0x10ba8)
+#define TRADE_ROUTE_FLAG_SET_TEXT ((int) txt_TextEntries + 0x10bac)
 #endif
 /* ADDRESS: GOLDTL 0x005ba910 */
 /* ADDRESS: GOLDDETL 0x0059d110 */

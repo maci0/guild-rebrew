@@ -16,7 +16,7 @@ extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int f
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51d530: addresses read from its body (D18) */
 #define D2_BOOK_FORM_TABLE_BASE ((int) d2_Forms + 0x1a4)
 #else
-#define D2_BOOK_FORM_TABLE_BASE 0x10382e4
+#define D2_BOOK_FORM_TABLE_BASE ((int) &d2_Forms + 0x1a4)
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
 /* ADDRESS: GOLDDETL 0x0051d530 */

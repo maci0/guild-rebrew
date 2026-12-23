@@ -2,6 +2,8 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char gm_MarketRows[4][10896];
+extern char gm_TownTable[];
 char* m_alloc(int, const char*);
 void gm_InitItemBuildingMap(void);
 void gm_KillAllSpieler(void);
@@ -35,7 +37,9 @@ int gm_InitializeGameTables(char* prefix)
 	int n;
 	unsigned short id;
 	unsigned int index;
-	for (src = (char*) 0x7e3ff8, d = (char*) 0x7d6a64; (int) src < 0x7e4ebc; src += 0x2f4, d += 0x2a90) {
+	for (src = (char*) ((char*) gm_TownTable + 0xb8), d = (char*) ((char*) gm_MarketRows + 0x4);
+		 (int) src < ((int) &gm_TownTable + 0xf7c);
+		 src += 0x2f4, d += 0x2a90) {
 		char *base = d + 8, *copy_dst = d + 0xc;
 		*(int*) (base - 0xc) = *(int*) (src - 0x50);
 		*(int*) (base - 8) = 1000;

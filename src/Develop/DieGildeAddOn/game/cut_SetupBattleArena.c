@@ -45,6 +45,10 @@ void d3sm_Rebuild(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d2_CombatUnitCards[192];
+extern char d3_ActionTimers[];
+extern char d3_Universes[];
+extern int cut_ArenaResetBuffer[1024];
 #if defined(REBREW_GOLD)
 extern char d3_ActiveBombs[];
 extern int cut_BombSampleBank;
@@ -73,34 +77,34 @@ extern float cut_CombatDamageScale;
 void cut_ClearBuildingPickMask(void);
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfd7c58
-#define CUT_ACTION_TIMER_TICKS_START 0x9304c4
-#define CUT_ACTION_TIMER_TICKS_END 0x930604
-#define CUT_ARENA_RESET_BUFFER_BASE 0x934980
-#define CUT_SMALL_ENTITY_TABLE_BASE 0x930600
-#define CUT_SMALL_ENTITY_TABLE_END 0x934980
-#define CUT_COMBAT_CARD_WINDOW_START 0x930408
-#define CUT_COMBAT_CARD_WINDOW_END 0x9304c8
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
+#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
+#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
+#define CUT_ARENA_RESET_BUFFER_BASE ((int) gm_SmallEntityTable + 0x4380)
+#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
+#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
+#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
+#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfe8278
-#define CUT_ACTION_TIMER_TICKS_START 0x95c684
-#define CUT_ACTION_TIMER_TICKS_END 0x95c7c4
-#define CUT_ARENA_RESET_BUFFER_BASE 0x960b40
-#define CUT_SMALL_ENTITY_TABLE_BASE 0x95c7c0
-#define CUT_SMALL_ENTITY_TABLE_END 0x960b40
-#define CUT_COMBAT_CARD_WINDOW_START 0x95c5c8
-#define CUT_COMBAT_CARD_WINDOW_END 0x95c688
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
+#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
+#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
+#define CUT_ARENA_RESET_BUFFER_BASE ((int) gm_SmallEntityTable + 0x4380)
+#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
+#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
+#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
+#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
 #else
 #define SCENE_CTX_STRIDE 0x3dc
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0x1043378
-#define CUT_ACTION_TIMER_TICKS_START 0x9b4904
-#define CUT_ACTION_TIMER_TICKS_END 0x9b4a44
-#define CUT_ARENA_RESET_BUFFER_BASE 0x9b8e40
-#define CUT_SMALL_ENTITY_TABLE_BASE 0x9b4a40
-#define CUT_SMALL_ENTITY_TABLE_END 0x9b8dc0
-#define CUT_COMBAT_CARD_WINDOW_START 0x9b4848
-#define CUT_COMBAT_CARD_WINDOW_END 0x9b4908
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
+#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
+#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
+#define CUT_ARENA_RESET_BUFFER_BASE ((int) cut_ArenaResetBuffer)
+#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
+#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
+#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
+#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDETL 0x004bf2e0 */

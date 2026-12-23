@@ -15,6 +15,8 @@ extern int d2_ActiveCannonUiState[8];
 extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+extern unsigned char io_KeyDownTable[256];
+extern char d2_KanoneState[192];
 extern const float d2_CannonBarrelBasePos[3];
 extern D2_FORM_RECORD d2_Forms[];
 extern char d3_ZeroRotationVec4[];
@@ -86,20 +88,20 @@ int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz);
 #define KANONE_STR_94 "KANONE_DREIFACH_ROHR_Aa"
 #define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
 #if defined(REBREW_GOLD)
-#define KANONE_FLAG_BYTE 0x14681ef
-#define KANONE_CB_ARG 0x6fa020
+#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
+#define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2ac
 #define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
-#define KANONE_FLAG_BYTE 0x147462f
-#define KANONE_CB_ARG 0x7261e0
+#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
+#define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2bc
 #define KANONE_VEC_9C 0x618e00
 #else
-#define KANONE_FLAG_BYTE 0x14cf72f
-#define KANONE_CB_ARG 0x77de60
+#define KANONE_FLAG_BYTE ((int) &io_KeyDownTable + 0x2f)
+#define KANONE_CB_ARG ((int) d2_KanoneState)
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_VEC_9C 0x665f28
+#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDETL 0x0056c8d0 */

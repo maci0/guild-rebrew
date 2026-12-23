@@ -9,6 +9,7 @@ extern char d2_SlotInputArg2[];
 
 void d2_SetElementFont(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_InputFields[];
 int main_RunFrameLoop(void*, int);
 char* d2_GetControlValue(int);
 void d2_DestroyElement(int);
@@ -16,8 +17,8 @@ void d2_DestroyElement(int);
 /* Gold native bitmap-index/argument/state operands at 0x005d4610. */
 #if defined(REBREW_GOLD)
 #define SLOT_INPUT_BILD_INDEX(h) (d2_Controls[h].bild_offset)
-#define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
-#define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
+#define SLOT_INPUT_ARG1 ((char*) ((char*) d2_InputFields + 0x10))
+#define SLOT_INPUT_ARG2 ((char*) ((int) &d2_InputFields + 0x15c))
 void d2_SetElementFont(int, int);
 #else
 #define SLOT_INPUT_BILD_INDEX(h) (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_088))

@@ -18,7 +18,6 @@ typedef Slot_778da0 Slot;
 
 extern Pair g_778d48[4];
 extern Pair d2_WareOutputLanes[2];
-extern Panel d2_ProductionPanels[16];
 extern int d2_ProduktionCategoryFilter;
 extern Slot d2_WareProdSlots[16];
 extern Slot_778da0 d2_StockUiSlots[16];

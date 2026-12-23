@@ -1,13 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_ActiveMethodStack[];
-#ifdef REBREW_GOLD
 #define VA_100AF80 ((int) ai_ActiveMethodStack)
-#else
-#define VA_100AF80 ((int) ai_ActiveMethodStack)
-#endif
 
 #if defined(REBREW_GOLDDETL)
-#define ACTIVE_METHOD_STACK 0xfb2ac0
+#define ACTIVE_METHOD_STACK ((int) ai_ActiveMethodStack)
 #else
 #define ACTIVE_METHOD_STACK VA_100AF80
 #endif

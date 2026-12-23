@@ -45,48 +45,52 @@ void d2_ClearRadioGroup(int);
 void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_GeldInfoSlots[];
+typedef struct {
+	int unknown_00;
+	int control;
+	int unknown_08[2];
+	int amount;
+	int entity;
+} MEISTER_LIST_ROW;
+extern MEISTER_LIST_ROW d2_MeisterListeRows[128];
+extern int d2_GebaeudeListControlIds[128];
 extern char* txt_TextEntries[];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5aaaa0: addresses read from its body (D18) */
 #define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
-#define ADDR_776AA0 0x71f840
+#define ADDR_776AA0 ((int) &d2_GeldInfoSlots)
 #define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
-#define ADDR_778900 0x720ea0
-#define ADDR_777D14 0x7202b4
-#define ADDR_778914 0x720eb4
+#define ADDR_778900 ((int) d2_GebaeudeListControlIds)
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5bcdc0: addresses read from its body */
 #define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
-#define ADDR_776AA0 0x6f3680
+#define ADDR_776AA0 ((int) &d2_GeldInfoSlots)
 #define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
-#define ADDR_778900 0x6f4ce0
-#define ADDR_777D14 0x6f40f4
-#define ADDR_778914 0x6f4cf4
+#define ADDR_778900 ((int) d2_GebaeudeListControlIds)
 #else
 #define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
-#define ADDR_776AA0 0x776aa0
+#define ADDR_776AA0 ((int) &d2_GeldInfoSlots)
 #define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
-#define ADDR_778900 0x778900
-#define ADDR_777D14 0x777d14
-#define ADDR_778914 0x778914
+#define ADDR_778900 ((int) d2_GebaeudeListControlIds)
 #endif
 /* ADDRESS: GOLDTL 0x005c8c40 */
 /* ADDRESS: GOLDDETL 0x005aaaa0 */
 /* ADDRESS: GOLDDE 0x005bcc70 */
 void d2_OpenPlayerStats(void)
 {
-	int out[3];
-	int vars[3];
-	int firstWindow;
-	int v3;
-	int meister_list_form;
-	int i;
-	int n;
-	int h;
-	int cur;
-	int obj;
-	int t1;
-	int t2;
-	int delta;
 	int state;
+	int t1;
+	int out[3];
+	int delta;
+	int n;
+	int i;
+	int v3;
+	int cur;
+	int h;
+	int t2;
+	int meister_list_form;
+	int vars[3];
+	int obj;
+	int firstWindow;
 
 	if (d2_TutorialAllowsFlag(0x800) == 0) {
 		return;
@@ -179,27 +183,29 @@ void d2_OpenPlayerStats(void)
 					d2_ScrollWindow(0, -0x3e, t2);
 				}
 			}
-			t1 = ADDR_777D14;
-			while (t1 < ADDR_778914) {
-				h = *(int*) (t1 - 0x10);
+			for (i = 0; i < 128; i++) {
+				h = d2_MeisterListeRows[i].control;
 				if (h != -1) {
 					cur = d2_GetControlValue(h);
-					if (*(int*) (t1 - 4) != cur) {
-						n = gm_ConvertUnitsToAmount(d2_GetControlValue(*(int*) (t1 - 0x10)), gm_ActiveTownIndex);
-						obj = *(int*) t1;
+					if (d2_MeisterListeRows[i].amount != cur) {
+						n = gm_ConvertUnitsToAmount(
+							d2_GetControlValue(d2_MeisterListeRows[i].control),
+							gm_ActiveTownIndex
+						);
+						obj = d2_MeisterListeRows[i].entity;
 						cm_BeginPacketFieldDelta(obj, *(int*) (obj + 1));
-						delta = *(unsigned short*) t1 - *(unsigned short*) &cm_PacketDeltaBase + 0x39;
+						delta = *(unsigned short*) &d2_MeisterListeRows[i].entity -
+								*(unsigned short*) &cm_PacketDeltaBase + 0x39;
 						cm_AppendPacketFieldDelta(4, 1, delta, &n);
 						cm_RequestChangeAttribute();
-						t2 = gm_FindBuildingOwner(*(int*) t1);
-						n = n - *(int*) (*(int*) t1 + 0x39);
+						t2 = gm_FindBuildingOwner(d2_MeisterListeRows[i].entity);
+						n = n - *(int*) (d2_MeisterListeRows[i].entity + 0x39);
 						cm_BeginPacketFieldDelta(t2, ((ENTITY_SLOT*) t2)->entity_id.s32);
 						cm_AppendPacketFieldValue(4, 1, (t2 - *(int*) &cm_PacketDeltaBase) + 0x1b8, &n);
 						cm_RequestChangeAttribute();
-						*(int*) (t1 - 4) = d2_GetControlValue(*(int*) (t1 - 0x10));
+						d2_MeisterListeRows[i].amount = d2_GetControlValue(d2_MeisterListeRows[i].control);
 					}
 				}
-				t1 += 0x18;
 			}
 		}
 	} while (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0);

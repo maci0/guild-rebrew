@@ -95,6 +95,8 @@ void ai_MeisterTrade(char*, char*);
 void ai_RequestProductionGoods(char*);
 void cm_SendCopyEntityData(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char d3_Universes[];
+extern int ai_MeisterDebugProdCount;
 extern char ai_MeisterDebugProdRecords[];
 extern int* rd_SupermapSceneSource;
 int cm_SendChainRecordLookup(
@@ -113,19 +115,19 @@ int gm_RandomMod(int);
 typedef struct Master47de Master47de;
 
 #if defined(REBREW_GOLD)
-#define RESOURCE_SCENE_GRID 0xfd7c4c
+#define RESOURCE_SCENE_GRID ((int) d3_Universes + 0xac)
 #define RESOURCE_SCENE_STRIDE 0x3e0
-#define RESOURCE_COPY_COUNT 0xf895bc
+#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugProdCount)
 #define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
 #elif defined(REBREW_GOLDDETL)
-#define RESOURCE_SCENE_GRID 0xfe826c
+#define RESOURCE_SCENE_GRID ((int) d3_Universes + 0xac)
 #define RESOURCE_SCENE_STRIDE 0x3dc
-#define RESOURCE_COPY_COUNT 0xfb577c
+#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugProdCount)
 #define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
 #else
 #define RESOURCE_SCENE_GRID ((int) &rd_SupermapSceneSource)
 #define RESOURCE_SCENE_STRIDE 0x3dc
-#define RESOURCE_COPY_COUNT 0x100dc3c
+#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugState + 0x1c)
 #define RESOURCE_COPY_BUFFER ((int) &ai_MeisterDebugState + 0x1a0)
 #endif
 
@@ -562,10 +564,10 @@ ltail:
 						st.kind = 0x28;
 						ai_DispatchMeisterAction((int*) &st);
 						if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
-							*(int*) RESOURCE_COPY_COUNT < 4) {
-							*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+							ai_MeisterDebugProdCount < 4) {
+							*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + ai_MeisterDebugProdCount * 0x58) =
 								*(PRODUCTION_GOODS_RECORD*) st.rec;
-							*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+							ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
 						}
 						goto next_rec;
 					}
@@ -574,11 +576,10 @@ ltail:
 					st.kind = 4;
 				}
 				ai_DispatchMeisterAction((int*) &st);
-				if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner &&
-					*(int*) RESOURCE_COPY_COUNT < 4) {
-					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
+				if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner && ai_MeisterDebugProdCount < 4) {
+					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + ai_MeisterDebugProdCount * 0x58) =
 						*(PRODUCTION_GOODS_RECORD*) st.rec;
-					*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
+					ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
 				}
 			}
 		next_rec:

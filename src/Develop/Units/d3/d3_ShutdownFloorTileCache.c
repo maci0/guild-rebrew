@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern void* d3_BlitWeightedFloorRowsProc;
 extern void d3_BlitWeightedFloorRows16NoMMX(
 	char* output,
 	unsigned char* weights,
@@ -49,5 +50,5 @@ void d3_ShutdownFloorTileCache(void)
 	GOLD_FLOOR_CACHE_CAPACITY = 0;
 	m_FreeTracked(table);
 	*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = 0;
-	*(int*) 0x5fb970 = ((int) d3_BlitWeightedFloorRows16NoMMX);
+	*(int*) &d3_BlitWeightedFloorRowsProc = ((int) d3_BlitWeightedFloorRows16NoMMX);
 }

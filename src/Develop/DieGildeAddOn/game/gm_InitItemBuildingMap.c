@@ -2,6 +2,8 @@
 #include <string.h>
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
+extern int gm_ObjectMinimalProducerValues[732];
+extern int gm_ObjectProducerBuildings[25];
 /* clang-format on */
 
 extern int g_875380;
@@ -36,9 +38,9 @@ void gm_InitItemBuildingMap(void)
 
 	run = 0;
 	count = 0;
-	memset((void*) 0x875360, 0, 0x64);
+	memset((void*) gm_ObjectProducerBuildings, 0, 0x64);
 	for (n = 0; n < 0x2dc; n++) {
-		((int*) 0x919f80)[n] = 0x58;
+		((int*) gm_ObjectMinimalProducerValues)[n] = 0x58;
 	}
 	g_875380 = 0x2f;
 	g_87537c = 0x32;
@@ -73,29 +75,30 @@ void gm_InitItemBuildingMap(void)
 			for (r = bld + 0x23; k < (int) bld[0x22]; k++, r += 2) {
 				if (*(unsigned short*) r != 0xffff) {
 					id = *(unsigned short*) r & 0x7fff;
-					tgt = ((int*) 0x875360)[(unsigned char) g_item_def_table[id * 0x41 + 0x21]];
+					tgt = ((int*) gm_ObjectProducerBuildings)[(unsigned char) g_item_def_table[id * 0x41 + 0x21]];
 					kind = ((unsigned char*) g_entity_type_table)[tgt * 0x24d];
 					cnt = 0;
 					if (tgt < 0x58) {
-						while (tgt + cnt < 0x58 && ((unsigned char*) g_entity_type_table)[(tgt + cnt) * 0x24d] == kind) {
+						while (tgt + cnt < 0x58 &&
+							   ((unsigned char*) g_entity_type_table)[(tgt + cnt) * 0x24d] == kind) {
 							cnt++;
 						}
 					}
 					tgt += cnt * run / count;
-					if (tgt < ((int*) 0x919f80)[id]) {
-						((int*) 0x919f80)[id] = tgt;
+					if (tgt < ((int*) gm_ObjectMinimalProducerValues)[id]) {
+						((int*) gm_ObjectMinimalProducerValues)[id] = tgt;
 					}
 				}
 			}
 		}
 	}
-	r = (unsigned char*) 0x919f80;
+	r = (unsigned char*) gm_ObjectMinimalProducerValues;
 	t = (unsigned char*) g_item_def_table + 0x21;
 	do {
 		if (*(int*) r == 0x58) {
-			*(int*) r = ((int*) 0x875360)[*t];
+			*(int*) r = ((int*) gm_ObjectProducerBuildings)[*t];
 		}
 		r += 4;
 		t += 0x41;
-	} while ((int) r < 0x919f80 + 0x2dc * 4);
+	} while ((int) r < ((int) gm_ObjectMinimalProducerValues) + 0x2dc * 4);
 }

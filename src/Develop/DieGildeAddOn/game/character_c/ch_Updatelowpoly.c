@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/d3/d3_building_anim_slot.h"
+extern int ch_LowPolyMode;
 extern char* d3_ActiveCamera;
 extern int ch_RenderSceneId;
 extern int ch_RenderSectorId;
@@ -47,7 +48,7 @@ void ch_Updatelowpoly(char* character)
 	if (!low) {
 		return;
 	}
-	if (I32(0x631064)) {
+	if (I32(((int) &ch_LowPolyMode))) {
 		I32(low + 0x200) = I32(*(char**) (character + 0x34) + 0x200);
 		I32(*(char**) (character + 0x22c) + 0x48) = I32(*(char**) (character + 0x34) + 0x48);
 		flags = *(unsigned short*) (character + 0x8c);
@@ -63,7 +64,7 @@ void ch_Updatelowpoly(char* character)
 			return;
 		}
 		if (I32(character + 0x88) == (int) d3_Universes) {
-			if (I32(0x631064) != 1 || !I32(((int) &d3_ActiveCamera))) {
+			if (I32(((int) &ch_LowPolyMode)) != 1 || !I32(((int) &d3_ActiveCamera))) {
 				goto lowpoly_model;
 			}
 			high = *(char**) (character + 0x34);

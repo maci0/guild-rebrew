@@ -1,13 +1,10 @@
 /* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+extern int d3d_PresentWindow;
 /* clang-format on */
 typedef void(__stdcall* D3_PRESENT_FN)(void*, int, int, int, int);
 
-#if defined(REBREW_GOLDDETL)
-#define PRESENT_SURFACE 0x1473630
-#else
-#define PRESENT_SURFACE 0x14ce730
-#endif
+#define PRESENT_SURFACE ((int) &d3d_PresentWindow)
 
 /* ADDRESS: GOLDDETL 0x00419950 */
 void d3_PresentFrame(void)

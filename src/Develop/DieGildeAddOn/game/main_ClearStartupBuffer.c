@@ -1,10 +1,7 @@
 #include <string.h>
+extern char d2_InteractionScratchTable[16384];
 
-#if defined(REBREW_GOLDDETL)
-#define CLEARED_BLOCK 0x722120
-#else
-#define CLEARED_BLOCK 0x779da0
-#endif
+#define CLEARED_BLOCK ((int) d2_InteractionScratchTable)
 
 /* ADDRESS: GOLDDETL 0x00576300 */
 void main_ClearStartupBuffer(void)

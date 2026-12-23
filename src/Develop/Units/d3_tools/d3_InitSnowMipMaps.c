@@ -4,6 +4,11 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
+extern int d3d_UsedTexFormat[20];
+extern unsigned int d3t_SnowMipMaps16[9][31];
+extern unsigned int d3t_SnowMipMaps32[9][31];
+extern unsigned int d3t_SnowMipMaps8[9][31];
+extern unsigned int d3t_SnowMipMaps[9][31];
 /* clang-format on */
 
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
@@ -159,88 +164,90 @@ allocate_source:
 		return;
 	}
 source_ready:
-	((unsigned int*) 0x14665a0)[0] = 124;
-	((unsigned int*) 0x14665a0)[3] = 256;
-	((unsigned int*) 0x14665a0)[2] = 256;
-	((unsigned int*) 0x14665a0)[18] = 32;
-	((unsigned int*) 0x14665a0)[19] = 32;
-	((unsigned int*) 0x14665a0)[20] = 0;
-	((unsigned int*) 0x14665a0)[21] = 8;
-	((unsigned int*) 0x14665a0)[22] = 0;
-	((unsigned int*) 0x14665a0)[23] = 0;
-	((unsigned int*) 0x14665a0)[24] = 0;
-	((unsigned int*) 0x14665a0)[25] = 0;
-	((unsigned int*) 0x14665a0)[4] = 256;
-	((unsigned int*) 0x14665a0)[9] = (unsigned int) m_alloc(65536, "d3t:SnowMipMap8");
-	if (((unsigned int*) 0x14665a0)[9] == 0) {
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[0] = 124;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[3] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[2] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[18] = 32;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[19] = 32;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[20] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[21] = 8;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[22] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[23] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[24] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[25] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[4] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[9] = (unsigned int) m_alloc(65536, "d3t:SnowMipMap8");
+	if (((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0))[9] == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x14665a0, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x14661c0; (int) mip < 0x14665a0; n++, mip += 31) {
+	d3_ConvertSurfaceFormat((unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0), palette, descriptor, palette);
+	for (n = 0, mip = (unsigned int*) d3t_SnowMipMaps8; (int) mip < ((int) d3t_SnowMipMaps8 + 0x3e0); n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
 		mip[2] = size;
 		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x14665e8, 32);
+		memcpy(mip + 18, (void*) ((char*) d3t_SnowMipMaps8 + 0x428), 32);
 		mip[4] = size;
 		mip[9] = (unsigned int) m_alloc(size * size, "d3t:SnowMipMap8");
 		if (mip[9] == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x14665a0);
+		d3_ScaleSurface(mip, (unsigned int*) ((char*) d3t_SnowMipMaps8 + 0x3e0));
 	}
-	((unsigned int*) 0x1466e80)[0] = 124;
-	((unsigned int*) 0x1466e80)[3] = 256;
-	((unsigned int*) 0x1466e80)[2] = 256;
-	memcpy((unsigned int*) 0x1466e80 + 18, (void*) 0xfe79ec, 32);
-	((unsigned int*) 0x1466e80)[4] = 512;
-	((unsigned int*) 0x1466e80)[9] = (unsigned int) m_alloc(131072, "d3t:SnowMipMap16");
-	if (((unsigned int*) 0x1466e80)[9] == 0) {
+	((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[0] = 124;
+	((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[3] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[2] = 256;
+	memcpy((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0) + 18, (void*) ((int) &d3d_UsedTexFormat + 0x2c), 32);
+	((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[4] = 512;
+	((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[9] = (unsigned int) m_alloc(131072, "d3t:SnowMipMap16");
+	if (((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0))[9] == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x1466e80, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x1466aa0; (int) mip < 0x1466e80; n++, mip += 31) {
+	d3_ConvertSurfaceFormat((unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0), palette, descriptor, palette);
+	for (n = 0, mip = (unsigned int*) d3t_SnowMipMaps16; (int) mip < ((int) d3t_SnowMipMaps16 + 0x3e0);
+		 n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
 		mip[2] = size;
 		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x1466ec8, 32);
+		memcpy(mip + 18, (void*) ((char*) d3t_SnowMipMaps16 + 0x428), 32);
 		mip[4] = size * 2;
 		mip[9] = (unsigned int) m_alloc(size * size * 2, "d3t:SnowMipMap16");
 		if (mip[9] == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x1466e80);
+		d3_ScaleSurface(mip, (unsigned int*) ((char*) d3t_SnowMipMaps16 + 0x3e0));
 	}
-	((unsigned int*) 0x14672e0)[2] = 256;
-	((unsigned int*) 0x14672e0)[3] = 256;
-	((unsigned int*) 0x14672e0)[0] = 124;
-	((unsigned int*) 0x14672e0)[18] = 32;
-	((unsigned int*) 0x14672e0)[19] = 64;
-	((unsigned int*) 0x14672e0)[20] = 0;
-	((unsigned int*) 0x14672e0)[21] = 32;
-	((unsigned int*) 0x14672e0)[22] = 0xff0000;
-	((unsigned int*) 0x14672e0)[23] = 0xff00;
-	((unsigned int*) 0x14672e0)[24] = 0xff;
-	((unsigned int*) 0x14672e0)[25] = 0;
-	((unsigned int*) 0x14672e0)[4] = 1024;
-	((unsigned int*) 0x14672e0)[9] = (unsigned int) m_alloc(262144, "d3t:SnowMipMap32");
-	if (((unsigned int*) 0x14672e0)[9] == 0) {
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[2] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[3] = 256;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[0] = 124;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[18] = 32;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[19] = 64;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[20] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[21] = 32;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[22] = 0xff0000;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[23] = 0xff00;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[24] = 0xff;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[25] = 0;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[4] = 1024;
+	((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[9] = (unsigned int) m_alloc(262144, "d3t:SnowMipMap32");
+	if (((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0))[9] == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x14672e0, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x1466f00; (int) mip < 0x14672e0; n++, mip += 31) {
+	d3_ConvertSurfaceFormat((unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0), palette, descriptor, palette);
+	for (n = 0, mip = (unsigned int*) d3t_SnowMipMaps32; (int) mip < ((int) d3t_SnowMipMaps32 + 0x3e0);
+		 n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
 		mip[2] = size;
 		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x1467328, 32);
+		memcpy(mip + 18, (void*) ((char*) d3t_SnowMipMaps32 + 0x428), 32);
 		mip[4] = size * 4;
 		mip[9] = (unsigned int) m_alloc(size * size * 4, "d3t:SnowMipMap32");
 		if (mip[9] == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x14672e0);
+		d3_ScaleSurface(mip, (unsigned int*) ((char*) d3t_SnowMipMaps32 + 0x3e0));
 	}
 	if (texture != 0) {
 		surface = texture->com60;
@@ -262,7 +269,7 @@ source_ready:
 	if (temporary == 0) {
 		return;
 	}
-	for (n = 0, mip = (unsigned int*) 0x1466640; (int) mip < 0x1466a9c; n++, mip += 31) {
+	for (n = 0, mip = (unsigned int*) d3t_SnowMipMaps; (int) mip < ((int) &d3t_SnowMipMaps + 0x45c); n++, mip += 31) {
 		size = 1 << n;
 		area = size * size;
 		for (i = 0; i < area; i++) {

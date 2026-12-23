@@ -5,6 +5,7 @@ typedef SOUND_VOICE VOICE_ENTRY;
 
 extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char sb_UnusedVoice[64];
 
 /* ADDRESS: GOLD 0x004262f0 */
 /* ADDRESS: GOLDTL 0x00422760 */
@@ -34,13 +35,7 @@ VOICE_ENTRY* sb_FindVoiceBySample(int sample_slot_address, int* voice_index_inou
 	return result;
 }
 
-#if defined(REBREW_GOLD)
-#define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
-#elif defined(REBREW_GOLDDETL)
-#define SB_UNUSED_FALLBACK ((char*) 0x01470b20)
-#else
-#define SB_UNUSED_FALLBACK ((char*) 0x014cbc20)
-#endif
+#define SB_UNUSED_FALLBACK ((char*) sb_UnusedVoice)
 
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDETL 0x0041f640 */

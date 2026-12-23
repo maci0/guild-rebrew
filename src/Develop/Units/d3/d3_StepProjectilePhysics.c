@@ -44,8 +44,9 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	while (n < remain) {
 		gx = ((obj->velocityX > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->velocityX * obj->velocityX * obj->f_50 *
 			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;
-		gy = (((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityY * obj->velocityY) *
-			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;
+		gy = ((((obj->velocityY > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityY * obj->velocityY) *
+			  d3_ProjectileTimeScale) *
+			 flt_1_2 * 0.5f;
 
 		gz = ((obj->velocityZ > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityZ * obj->velocityZ *
 			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;

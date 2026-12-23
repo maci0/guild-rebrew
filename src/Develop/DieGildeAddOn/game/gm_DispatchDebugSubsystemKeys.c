@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int main_D2TickEnabled;
+extern int main_ScriptTickEnabled;
 /* clang-format on */
 void d2_ShowStatusBanner(char*);
 void d2_RunTradeRouteEditor(char*);
@@ -56,7 +58,7 @@ void gm_DispatchDebugSubsystemKeys(void)
 		}
 		break;
 	case 32:
-		if (*(int*) 0x6a343c = (*(int*) 0x6a343c == 0)) {
+		if (main_D2TickEnabled = (main_D2TickEnabled == 0)) {
 			d2_ShowStatusBanner("main_update_d2 on");
 		}
 		else {
@@ -84,7 +86,7 @@ void gm_DispatchDebugSubsystemKeys(void)
 		}
 		break;
 	case 18:
-		if (*(int*) 0x6a2c10 = (*(int*) 0x6a2c10 == 0)) {
+		if (main_ScriptTickEnabled = (main_ScriptTickEnabled == 0)) {
 			d2_ShowStatusBanner("update_script on");
 		}
 		else {

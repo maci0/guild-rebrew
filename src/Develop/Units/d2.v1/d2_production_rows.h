@@ -15,34 +15,17 @@ typedef struct Panel {
 	int x54;                      /* 0x54 */
 } Panel;
 
+extern Panel d2_ProductionPanels[16];
+extern char d2_PlayerBarWorkerSlots[];
+
 /* 32 worker rows, 0x28 bytes each. Selection is at +0x10. */
-#if defined(REBREW_GOLD)
-#define PROD_WORKER_IDS 0x75f290
-#define PROD_WORKER_END 0x75f790
-#define PROD_WORKER_SELECTED 0x75f2a0
-#define PROD_WORKER_SELECTED_END 0x75f7a0
-#define PROD_ROWS 0x6f5320
-#define PROD_ROW_CONTROL 0x6f5354
-#define PROD_ROW_LAST 0x6f589f
-#define PROD_ROW_STOCK 0x6f5370
-#elif defined(REBREW_GOLDDETL)
-#define PROD_WORKER_IDS 0x78b450
-#define PROD_WORKER_END 0x78b950
-#define PROD_WORKER_SELECTED 0x78b460
-#define PROD_WORKER_SELECTED_END 0x78b960
-#define PROD_ROWS 0x7214e0
-#define PROD_ROW_CONTROL 0x721514
-#define PROD_ROW_LAST 0x721a5f
-#define PROD_ROW_STOCK 0x721530
-#else
-#define PROD_WORKER_IDS 0x7e30d0
-#define PROD_WORKER_END 0x7e35d0
-#define PROD_WORKER_SELECTED 0x7e30e0
-#define PROD_WORKER_SELECTED_END 0x7e35e0
-#define PROD_ROWS 0x779160
-#define PROD_ROW_CONTROL 0x779194
-#define PROD_ROW_LAST 0x7796df
-#define PROD_ROW_STOCK 0x7791b0
-#endif
+#define PROD_WORKER_IDS ((int) d2_PlayerBarWorkerSlots + 0x10)
+#define PROD_WORKER_END ((int) d2_PlayerBarWorkerSlots + 0x510)
+#define PROD_WORKER_SELECTED ((int) d2_PlayerBarWorkerSlots + 0x20)
+#define PROD_WORKER_SELECTED_END ((int) d2_PlayerBarWorkerSlots + 0x520)
+#define PROD_ROWS ((int) d2_ProductionPanels)
+#define PROD_ROW_CONTROL ((int) d2_ProductionPanels + 0x34)
+#define PROD_ROW_LAST ((int) d2_ProductionPanels + 0x57f)
+#define PROD_ROW_STOCK ((int) d2_ProductionPanels + 0x50)
 
 #endif

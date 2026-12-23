@@ -18,6 +18,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+extern unsigned short gm_GameTimeHour;
 /* clang-format on */
 extern void main_RunGameLoop(int skipBuildingInit);
 
@@ -54,14 +55,7 @@ void cut_RunPleiteCutscene(void* arg)
 	unsigned char flags;
 
 	obj = (void*) gm_LookupEntityRecordById(*(void**) ((char*) arg + 0x34));
-#if defined(REBREW_GOLD)
-	mask = *(unsigned int*) 0x770ae4;
-#elif defined(REBREW_GOLDDETL)
-	mask = *(unsigned int*) 0x79cca4;
-#else
-	mask = *(unsigned int*) 0x7f4c04;
-#endif
-	i = 0;
+	mask = *(unsigned int*) &gm_GameTimeHour;
 	table[0] = 8;
 	table[1] = 0xa;
 	table[2] = 0xc;
@@ -71,13 +65,11 @@ void cut_RunPleiteCutscene(void* arg)
 	state = 6;
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
-	mask &= 0xffff;
-	while (i < 6) {
-		if ((int) mask < table[i]) {
+	for (i = 0; i < 6; i++) {
+		if ((int) (mask & 0xffff) < table[i]) {
 			state = i;
 			break;
 		}
-		i++;
 	}
 	handle = sb_LoadLocalizedSampleBank("pleite.sbf", 1);
 	msx_StartMusicIfAllowed("cd2\\DerSeuchenzug.mp3");

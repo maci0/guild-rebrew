@@ -109,8 +109,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	float shade;
 
 	floor = o;
-	if (floor == 0 || cell == 0 || cell->waterSurfaceEnabled == 0 || cell->waterCellEnabled == 0 ||
-		cell->indexBuffer == 0 || cell->vertexBuffer == 0) {
+	if (floor == 0 || cell == 0 || cell->visible == 0 || cell->waterCellEnabled == 0 || cell->indexBuffer == 0 ||
+		cell->vertexBuffer == 0) {
 		return;
 	}
 	cell_normal[0] = *(float*) FLOOR_CELL_AXIS_Z_X_VA;

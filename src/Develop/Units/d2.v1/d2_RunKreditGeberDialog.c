@@ -36,7 +36,7 @@ int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_MARGIN(offset) (*(int*) (((int) d2_Windows + 0x398) + v + (offset)))
 #define KREDIT_BUTTON (*(int*) ((char*) txt_TextEntries + 0x6374))
 #define KREDIT_ENTITIES ((char*) gm_EntitySlotTable)
-#define KREDIT_REGIONS ((char*) 0x7e3f94)
+#define KREDIT_REGIONS ((char*) ((char*) gm_TownTable + 0x54))
 #define KREDIT_ACCEPT 0
 #else
 #define KREDIT_FRAME d2_DrawPanelFrame

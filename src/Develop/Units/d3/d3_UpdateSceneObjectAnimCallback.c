@@ -277,7 +277,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					goto geom;
 				}
 				cur = prev + 1;
-				if (cur >= hi_v) {
+				if (hi_v <= cur) {
 					goto fwdcheck;
 				}
 				*(int*) (objekt_slot + 8) -= *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4);
@@ -290,7 +290,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					fs->sb = 1;
 				}
 				else if (flags & 1) {
-					*(unsigned char*) (objekt_slot + 0x6d) = (flags | 2);
+					*(unsigned char*) (objekt_slot + 0x6d) = ((flags & ~2) ^ 2);
 					*(int*) (objekt_slot) = *(int*) (objekt_slot + 4);
 					*(int*) (objekt_slot + 8) =
 						*(int*) ((char*) ((BldFrm*) frames2 + prev) + 4) - ((sbit >> 1) & 1) - 1;
@@ -401,9 +401,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						else {
 							if (!(flags & 0x40)) {
 								*(unsigned char*) (objekt_slot + 0x74) |= 0x40;
-								*(int*) (objekt_slot + 0x20) = *(int*) (nd + 0x4c);
 								*(int*) (objekt_slot + 0x24) = *(int*) (nd + 0x50);
 								*(int*) (objekt_slot + 0x28) = *(int*) (nd + 0x54);
+								*(int*) (objekt_slot + 0x20) = *(int*) (nd + 0x4c);
 							}
 							frames2 = ((D3_ANIM*) owner)->frame_data;
 							prev = *(int*) (objekt_slot + 4);

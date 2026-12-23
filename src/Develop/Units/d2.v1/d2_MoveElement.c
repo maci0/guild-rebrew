@@ -1,6 +1,9 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/client_types.h"
+extern char d2_InputFields[];
+extern Anim_100e7a0 d2_AnimationSlots[0x30];
 extern char d2_ResourceFilePath[];
 /* clang-format on */
 #ifndef REBREW_GOLD
@@ -51,8 +54,8 @@ void d2_PositionControl(short x, short y, int id)
 	}
 	switch (kind) {
 	case 4:
-		*(short*) (0xf8a52d + rec->bild_offset * 17) = x;
-		*(short*) (0xf8a52f + rec->bild_offset * 17) = rec->y;
+		*(short*) (((int) d2_AnimationSlots + 0xd) + rec->bild_offset * 17) = x;
+		*(short*) (((int) d2_AnimationSlots + 0xf) + rec->bild_offset * 17) = rec->y;
 		return;
 	case 0x40:
 		win = &d2_Windows[rec->bild_offset];
@@ -73,7 +76,7 @@ void d2_PositionControl(short x, short y, int id)
 		return;
 	case 0x41:
 		*(int*) (((int) d2_ResourceFilePath + 0x104) + rec->bild_offset * 0x160) = x;
-		*(int*) (0xfa6028 + rec->bild_offset * 0x160) = rec->y;
+		*(int*) (((int) d2_InputFields + 0x8) + rec->bild_offset * 0x160) = rec->y;
 		break;
 	}
 }

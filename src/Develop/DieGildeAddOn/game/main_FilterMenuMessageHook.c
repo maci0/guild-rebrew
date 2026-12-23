@@ -1,5 +1,6 @@
-typedef int(__stdcall* MAIN_GET_ASYNC_KEY_STATE_FN)(int);
-typedef int(__stdcall* MAIN_CALL_NEXT_HOOK_FN)(int, int, int, int);
+__declspec(dllimport) int __stdcall CallNextHookEx(int, int, int, int);
+__declspec(dllimport) short __stdcall GetAsyncKeyState(int);
+extern int main_MessageHook;
 
 /* ADDRESS: GOLDTL 0x00537fe0 */
 int __stdcall main_FilterMenuMessageHook(int arg0, int arg1, void* arg2)
@@ -8,7 +9,7 @@ int __stdcall main_FilterMenuMessageHook(int arg0, int arg1, void* arg2)
 	int s;
 
 	if (arg0 == 0) {
-		x = (*(MAIN_GET_ASYNC_KEY_STATE_FN*) 0x662288)(0x11);
+		x = GetAsyncKeyState(0x11);
 		s = (short) x >> 15;
 		if (*(int*) arg2 == 0x1b && s) {
 			return 1;
@@ -20,5 +21,5 @@ int __stdcall main_FilterMenuMessageHook(int arg0, int arg1, void* arg2)
 			return 1;
 		}
 	}
-	return (*(MAIN_CALL_NEXT_HOOK_FN*) 0x66228c)(*(int*) 0x7747dc, arg0, arg1, (int) arg2);
+	return CallNextHookEx(main_MessageHook, arg0, arg1, (int) arg2);
 }

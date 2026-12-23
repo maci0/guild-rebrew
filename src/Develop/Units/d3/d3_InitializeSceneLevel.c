@@ -2,6 +2,7 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char d3_SceneRenderListHeadSentinel[788];
 extern unsigned char g_633450;
 /* clang-format on */
 void d3_SetNodePosition(char*, float*);
@@ -39,7 +40,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	camera[0x210] = flags | 3;
 	level->f_80 = level->f_84 = level->f_88 = camera;
 	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
-	level->f_a8 = (void*) 0xfb95e0;
+	level->f_a8 = (void*) d3_SceneRenderListHeadSentinel;
 	glow = *(char*) &g_633450;
 	level->f_3d8 = 0;
 	level->f_3dc = glow;

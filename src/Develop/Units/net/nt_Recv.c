@@ -3,8 +3,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
 
-extern int(__stdcall* imp_recv)(unsigned int s, char* buf, int len, int flags);
-extern int(__stdcall* imp_WSAGetLastError)(void);
+__declspec(dllimport) int __stdcall recv(unsigned int s, char* buf, int len, int flags);
+__declspec(dllimport) int __stdcall WSAGetLastError(void);
 
 int sprintf(char* buf, char* fmt, ...);
 void nt_RecordPacketStats(char* buf, int len, int flag);
@@ -33,7 +33,7 @@ int nt_Recv(void)
 	if (nt_RecvBuffer == 0) {
 		return 0;
 	}
-	receiveBytes = imp_recv;
+	receiveBytes = recv;
 	if (nt_RecvOffset < 3) {
 		receivedCount = receiveBytes(nt_ClientSocket, nt_RecvBuffer + nt_RecvOffset, 3 - nt_RecvOffset, 0);
 		if (receivedCount == 0) {
@@ -60,7 +60,7 @@ int nt_Recv(void)
 	}
 	if (receivedCount == -1) {
 	got_error:
-		err = imp_WSAGetLastError();
+		err = WSAGetLastError();
 		if (err == 0x2733) {
 			return 0;
 		}

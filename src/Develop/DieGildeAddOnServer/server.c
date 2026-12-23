@@ -158,6 +158,8 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 /* Office types/externs are target-independent; the office-query bodies
  * below compile for every target. Keep this include outside the guard. */
 #include "../DieGildeAddOn/game/aemter.h"
+extern char amt_OfficeFavorAdjustmentsByStat[];
+extern char amt_OfficeFavorAdjustmentsByTitle[];
 
 #if !defined(REBREW_SERVER)
 extern char* txt_TextEntries_view_at_4660;
@@ -2352,21 +2354,12 @@ void srv_InitBuildingTypeTable(void)
 #pragma optimize("", on)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4d4020: addresses read from its body (D18) */
-#define OFFICE_STAT_END 0x618078
-#define OFFICE_STAT_BASE 0x617e20
-#define OFFICE_STAT_VALUE 0x617e24
-#define OFFICE_RANK_BASE 0x618080
-#define OFFICE_RANK_VALUE 0x618084
-#define OFFICE_RANK_END 0x618148
-#else
-#define OFFICE_STAT_END 0x665190
-#define OFFICE_STAT_BASE 0x664f38
-#define OFFICE_STAT_VALUE 0x664f3c
-#define OFFICE_RANK_BASE 0x665198
-#define OFFICE_RANK_VALUE 0x66519c
-#define OFFICE_RANK_END 0x665260
-#endif
+#define OFFICE_STAT_END ((int) &amt_OfficeFavorAdjustmentsByStat + 0x258)
+#define OFFICE_STAT_BASE ((int) amt_OfficeFavorAdjustmentsByStat)
+#define OFFICE_STAT_VALUE ((int) amt_OfficeFavorAdjustmentsByStat + 0x4)
+#define OFFICE_RANK_BASE ((int) amt_OfficeFavorAdjustmentsByTitle)
+#define OFFICE_RANK_VALUE ((int) amt_OfficeFavorAdjustmentsByTitle + 0x4)
+#define OFFICE_RANK_END ((int) &amt_OfficeFavorAdjustmentsByTitle + 0xc8)
 /* ADDRESS: GOLDTL 0x004e7990 */
 /* ADDRESS: GOLDDETL 0x004d4020 */
 float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)

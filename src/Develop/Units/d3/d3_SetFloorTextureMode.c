@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char d3_Universes[];
 extern unsigned char g_63373c;
 /* clang-format on */
 void d3_ResetFloorTileCache(void);
@@ -21,7 +22,7 @@ void d3_SetFloorTextureMode(unsigned char c)
 	if (p != 0) {
 		d3_RefreshFloorTexturesIfPresent(p);
 	}
-	for (s = 0xfd7c4c; s < 0xfe744c; s += 0x3e0) {
+	for (s = ((int) d3_Universes + 0xac); s < ((int) &d3_Universes + 0xf8ac); s += 0x3e0) {
 		p = *(int*) s;
 		if (p != 0 && p != d3_CurrentFloor) {
 			d3_RefreshFloorTexturesIfPresent(p);

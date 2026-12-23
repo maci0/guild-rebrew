@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
+extern int dd_SurfacePitchPixels;
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00478bc0 */
@@ -50,7 +51,7 @@ void d2_CopySurface16ToRgb24(
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
 			gfx_UnpackPixelRgb(
-				surface[y * *(int*) 0x14661a0 + x],
+				surface[y * *(int*) &dd_SurfacePitchPixels + x],
 				&pixels[y * width * 3 + x * 3],
 				&pixels[y * width * 3 + x * 3 + 1],
 				&pixels[y * width * 3 + x * 3 + 2]

@@ -48,7 +48,7 @@ void d2_DestroyForm(int);
 #define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
 #define GUILD_SHOWN(i) GUILD_CONTROL(i).value_028
 #define GUILD_ACTIVE(i) GUILD_CONTROL(i).value_02c
-#define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) 0xfa5aa4)[i].sel)
+#define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) ((char*) d2_RadioGroups + 0x4))[i].sel)
 #else
 #define GUILD_FORM "locations\\diebesgilde\\diebesgilde_informationen"
 #define GUILD_CLEAR str_dollar_C

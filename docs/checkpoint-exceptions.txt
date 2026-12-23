@@ -231,3 +231,7 @@ GOLD 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING t
 GOLDDE 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
 GOLDDETL 0x004f42a0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
 GOLDTL 0x00509120 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
+GOLD 0x0054cb30 Matching and behaviour edit 2026-12-24: he_RunPacht NEAR_MATCHING to SIZE_MISMATCH; the C sets the count in the packet as native does, graded similarity 90.95 to 96.88.
+GOLDDE 0x0054c8e0 Matching and behaviour edit 2026-12-24: he_RunPacht NEAR_MATCHING to SIZE_MISMATCH; the C sets the count in the packet as native does, graded similarity 90.95 to 96.88.
+GOLDDETL 0x0053af40 Matching and behaviour edit 2026-12-24: he_RunPacht NEAR_MATCHING to SIZE_MISMATCH; the C sets the count in the packet as native does, graded similarity 90.95 to 96.88.
+GOLDTL 0x00554b90 Matching and behaviour edit 2026-12-24: he_RunPacht NEAR_MATCHING to SIZE_MISMATCH; the C sets the count in the packet as native does, graded similarity 90.95 to 96.88.

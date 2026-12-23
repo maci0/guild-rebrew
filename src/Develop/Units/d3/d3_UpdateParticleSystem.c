@@ -108,8 +108,8 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 		}
 
 		*(float*) (E + 0x38) = (float) (rand() * 3.0518509e-05f * 10.0) - 5.0f;
-		*(float*) (E + 0x3c) = (float) (rand() * 3.0518509e-05f * 10.0) - 5.0f;
-		*(float*) (E + 0x40) = (float) (rand() * 3.0518509e-05f * 10.0) - 5.0f;
+		*(float*) (E + 0x3c) = (float) ((rand() * 3.0518509e-05f) * 10.0) - 5.0f;
+		*(float*) (E + 0x40) = (float) ((rand() * 3.0518509e-05f) * 10.0) - 5.0f;
 		*(float*) (E + 0x38) += *(float*) (P_local + 0);
 		{
 			float velY = *(float*) (P_local + 4);

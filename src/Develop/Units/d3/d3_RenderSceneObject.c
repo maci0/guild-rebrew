@@ -5,10 +5,11 @@
 #include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_floor_chunk.h"
+extern int d3s_ShadowsDrawn;
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 /* clang-format on */
 
-#define SHADOWS_DRAWN (*(unsigned int*) 0x633dc0)
+#define SHADOWS_DRAWN (*(unsigned int*) &d3s_ShadowsDrawn)
 #define MATERIAL_STATES ((char*) d3_FrustumPlaneSets)
 
 char* d3_SelectObjectLod(char* object);

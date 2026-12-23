@@ -96,7 +96,7 @@ int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_DialogCloseRequested;
-extern unsigned int(__stdcall* imp_timeGetTime)(void);
+__declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 extern int main_LoopFlags;
 void* d2_StartScreenFade(
 	int verbleibend,
@@ -255,7 +255,7 @@ void gm_BeginPlayerTurn(void)
 	gm_FindRichestEntity(&uhr_pos.out, &i);
 	i = 0;
 	timer_msg.stamp = uhr_pos.clock.a;
-	timer_msg.now = (*(unsigned int(__stdcall**)(void)) & imp_timeGetTime)();
+	timer_msg.now = timeGetTime();
 	befehl_wartend = cm_RequestSysMessage(0, &timer_msg);
 	if (cm_GetCommandStatus(befehl_wartend) == 0) {
 		do {

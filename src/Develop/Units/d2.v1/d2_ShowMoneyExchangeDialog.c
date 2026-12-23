@@ -50,9 +50,9 @@ void d3_EndCameraAndUiMode(void);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58a6e0: addresses read from its body (D18) */
-#define ADDR_8680B4 0x810154
+#define ADDR_8680B4 ((int) gm_TownTable + 0x54)
 #else
-#define ADDR_8680B4 0x8680b4
+#define ADDR_8680B4 ((int) &gm_TownTable + 0x54)
 #endif
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
@@ -65,7 +65,7 @@ char* itoa(int, char*, int);
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ""
 #define EXCH_LOG "kredit"
-#define EXCH_REGIONS 0x7e3f94
+#define EXCH_REGIONS ((int) gm_TownTable + 0x54)
 #define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
 #define EXCH_PLAYER_LIST (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].linked_list_head)
 #define EXCH_HOVER (*(char*) d2_HoverTextBuffer)

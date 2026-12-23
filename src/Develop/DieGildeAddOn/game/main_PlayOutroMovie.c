@@ -14,7 +14,7 @@ void io_AcquireMouse(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
 
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern void(__stdcall* imp_SetFocus)(int);
+__declspec(dllimport) void __stdcall SetFocus(int);
 typedef void* HWND;
 extern HWND main_GameWindow;
 extern float msx_MasterFadeTarget;
@@ -67,7 +67,7 @@ void main_PlayOutroMovie(void)
 	PlayVideo(main_IntroMovieHandle);
 	d2_ReleaseOverlaySprite(fade_overlay);
 	main_PumpWindowMessages();
-	imp_SetFocus((int) main_GameWindow);
+	SetFocus((int) main_GameWindow);
 	io_AcquireKeyboard(1);
 	io_AcquireMouse(1);
 	*(int*) &io_InputSuspended = 1;

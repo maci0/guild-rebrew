@@ -3,6 +3,7 @@
    eax), while the unit-scale fields are real floats assigned 1.0f so
    VC6 emits the immediate dword stores instead of caching the bit
    pattern in a register. */
+extern char d3_SceneRenderListHeadSentinel[788];
 extern char d3_SceneRenderListTailSentinel[];
 extern int g_fb98f4;
 extern int g_fb9594;
@@ -27,7 +28,7 @@ void d3_ResetRenderGeometryScratch(void)
 	g_fb98f4 = ((int) d3_SceneRenderListTailSentinel);
 	g_fb9594 = 0;
 	g_fb98f8 = 0;
-	g_fb9598 = 0xfb95e0;
+	g_fb9598 = ((int) d3_SceneRenderListHeadSentinel);
 	g_fb95a0 = 0;
 	g_fb95a4 = 0;
 	g_fb95a8 = 1.0f;

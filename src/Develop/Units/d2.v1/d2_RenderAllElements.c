@@ -1,5 +1,13 @@
 #include "Develop/Units/d2.v1/d2_control_view_gold.h"
+#if defined(REBREW_GOLD)
+/* Gold's function has no parameter. The prototype in d2_gui.h stays: other files' register choice depends on it. */
+#define d2_RenderAllElements d2_RenderAllElementsTl
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#undef d2_RenderAllElements
+void d2_RenderAllElements(void);
+#endif
 #include "Develop/Units/d2.v1/shp_shape_header.h"
 
 #include <stdio.h>
@@ -64,13 +72,11 @@ void d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 
 extern void d2_NoOp();
-/* ADDRESS: GOLD 0x0046d3c0 */
-/* ADDRESS: GOLDTL 0x0046a110 */
-/* ADDRESS: GOLDDETL 0x0045d900 */
-/* ADDRESS: GOLDDE 0x0046d3d0 */
-void d2_RenderAllElements(int clearAll)
-{
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x0046d3c0 */
+/* ADDRESS: GOLDDE 0x0046d3d0 */
+void d2_RenderAllElements(void)
+{
 	char buf[40];
 	char* ent;
 	char* child;
@@ -96,7 +102,6 @@ void d2_RenderAllElements(int clearAll)
 	char* bank;
 	char* entry;
 
-	(void) clearAll;
 	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
@@ -521,7 +526,12 @@ done_loop:
 	*(int*) &d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_FontHeight = 0x18;
 	(d2_RenderedFrameCounter)++;
+}
 #else
+/* ADDRESS: GOLDTL 0x0046a110 */
+/* ADDRESS: GOLDDETL 0x0045d900 */
+void d2_RenderAllElements(int clearAll)
+{
 	struct {
 		D2_RENDER_CLIP_RECT screen;
 		float uv[2];
@@ -992,5 +1002,5 @@ draw_target_tooltip:
 	d2_CurrentFontBank = (char*) d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_FontHeight = 0x18;
 	d2_RenderedFrameCounter++;
-#endif
 }
+#endif

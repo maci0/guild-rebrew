@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_surface.h"
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x005a8440 */
@@ -9,7 +10,7 @@ void d2_DestroyControlPanel(int obj)
 	int* p;
 	int n;
 
-	*(int*) 0x6ed930 = *(int*) (obj + 0x27a8);
+	*(int*) &d2_WhiteSurface = *(int*) (obj + 0x27a8);
 	d2_DestroyForm(*(int*) obj);
 	p = (int*) (obj + 0x18dc);
 	for (n = 0x300; n != 0; n--) {

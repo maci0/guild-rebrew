@@ -22,7 +22,7 @@ int ch_IsNextPathSegmentClear(char* walk_object)
 	}
 	segment_index = *(int*) (walk_action + 0xf8);
 	segment_limit = segment_index + 2 < waypoint_count - 2 ? segment_index + 2 : waypoint_count - 2;
-	if (segment_index < 1) {
+	if (segment_index <= 0) {
 		segment_index = 1;
 	}
 	if (segment_index >= segment_limit) {

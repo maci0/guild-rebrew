@@ -8,11 +8,11 @@
 #define BRIBERY_VA(tl, de) (tl)
 #endif
 #if defined(REBREW_GOLD)
-#define BRIBERY_ENTITY_BEGIN 0x770b84
-#define BRIBERY_ENTITY_END 0x7d5f84
+#define BRIBERY_ENTITY_BEGIN ((int) gm_EntitySlotTable + 0x4)
+#define BRIBERY_ENTITY_END ((int) &gm_EntitySlotTable + 0x65404)
 #else
-#define BRIBERY_ENTITY_BEGIN BRIBERY_VA(0x7f4ca4, 0x79cd44)
-#define BRIBERY_ENTITY_END BRIBERY_VA(0x85a0a4, 0x802144)
+#define BRIBERY_ENTITY_BEGIN BRIBERY_VA(((int) gm_EntitySlotTable + 0x4), ((int) gm_EntitySlotTable + 0x4))
+#define BRIBERY_ENTITY_END BRIBERY_VA(((int) &gm_EntitySlotTable + 0x65404), ((int) &gm_EntitySlotTable + 0x65404))
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

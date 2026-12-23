@@ -1,47 +1,38 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <math.h>
 
-extern unsigned int d3_ProjectFloorCellBounds(int, int, int, int);
-extern unsigned char d3_TestBoxAgainstFrustum(void*, char*, char*);
-
-typedef int(__stdcall* D3_MESH_QUERY_FN)(void*);
+extern float* d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, D3_FLOOR_CELL* cell, int gridX, int gridY);
+extern unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
 
 /* ADDRESS: GOLDTL 0x00441050 */
-/* Recomputes the two cached shadow boxes of an entity from the eight
- * surrounding placements and sums the visibility/occupancy callbacks of the
- * 8x8 cell grid. Returns the number of lit cells. */
+/* Moves the floor's origin and axes into view space, tests each of the 8 by 8 cells against the view frustum and adds
+ * the cell meshes to the frame statistics. Returns the number of visible cells. */
 /* ADDRESS: GOLDDETL 0x00439a10 */
 int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 {
 	float* m;
-	float dx;
-	float dy;
-	float dz;
-
-	float* f;
-	float* p;
-	char* w;
-	void** objects;
+	float offset[3];
+	float* corners;
+	D3_FLOOR_CELL* cell;
 	int count;
-
 	float center[4];
 	unsigned int i;
 	unsigned int j;
 	int k;
-	unsigned char res;
+	unsigned char clip;
 
-	m = (float*) d3_ActiveCamera;
-	dx = floor->floorOriginX.f32 - m[0x13];
-	dy = floor->floorOriginY.f32 - m[0x14];
-	dz = floor->floorOriginZ.f32 - m[0x15];
 	count = 0;
-	d3_FloorCellOriginX = dy * m[0x67] + dz * m[0x6b] + dx * m[0x63];
-	d3_FloorCellOriginY = dx * m[0x64] + dy * m[0x68] + dz * m[0x6c];
-	d3_FloorCellOriginZ = dy * m[0x69] + dz * m[0x6d] + dx * m[0x65];
+	m = (float*) d3_ActiveCamera;
+	offset[0] = floor->floorOriginX.f32 - m[0x13];
+	offset[1] = floor->floorOriginY.f32 - m[0x14];
+	offset[2] = floor->floorOriginZ.f32 - m[0x15];
+	d3_FloorCellOriginX = offset[0] * m[0x63] + offset[1] * m[0x67] + offset[2] * m[0x6b];
+	d3_FloorCellOriginY = offset[0] * m[0x64] + offset[1] * m[0x68] + offset[2] * m[0x6c];
+	d3_FloorCellOriginZ = offset[0] * m[0x65] + offset[1] * m[0x69] + offset[2] * m[0x6d];
 	d3_FloorCellAxisXX = floor->cellXAxisY * m[0x67] + floor->cellXAxisZ * m[0x6b] + m[0x63] * floor->cellXAxisX.f32;
 	d3_FloorCellAxisXY = m[0x64] * floor->cellXAxisX.f32 + m[0x68] * floor->cellXAxisY + m[0x6c] * floor->cellXAxisZ;
 	d3_FloorCellAxisXZ = floor->cellXAxisY * m[0x69] + floor->cellXAxisZ * m[0x6d] + m[0x65] * floor->cellXAxisX.f32;
@@ -51,65 +42,56 @@ int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	d3_FloorCellAxisZ[0] = floor->cellZAxisY.f32 * m[0x67] + floor->cellZAxisZ * m[0x6b] + m[0x63] * floor->cellZAxisX;
 	d3_FloorCellAxisZ[1] = m[0x64] * floor->cellZAxisX + m[0x68] * floor->cellZAxisY.f32 + m[0x6c] * floor->cellZAxisZ;
 	d3_FloorCellAxisZ[2] = floor->cellZAxisY.f32 * m[0x69] + floor->cellZAxisZ * m[0x6d] + m[0x65] * floor->cellZAxisX;
-	for (i = 0, w = ((char*) floor) + 0x280; i < 8; i++) {
+	for (i = 0; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
-			p = (float*) d3_ProjectFloorCellBounds((int) floor, (int) (w - 0x1e0), j, i);
-			res = d3_TestBoxAgainstFrustum(p, w, w + 4);
-			*(unsigned char*) (w + 0x11) = res;
-			if ((res & 0x40) != 0) {
-				w[0xe] = 0;
+			cell = &floor->cells[i][j];
+			corners = d3_ProjectFloorCellBounds(floor, cell, j, i);
+			clip = d3_TestBoxAgainstFrustum(corners, &cell->nearestDepth, &cell->farthestDepth);
+			cell->clipFlags = clip;
+			if (clip & 0x40) {
+				cell->visible = 0;
 			}
 			else {
-				w[0xe] = 1;
-				f = p + 0x16;
-				center[0] = p[0];
-				center[1] = p[1];
-				center[2] = p[2];
-				k = 7;
-				do {
-					center[0] = center[0] + f[-2];
-					center[1] = center[1] + f[-1];
-					center[2] = center[2] + *f;
-					f = f + 0x14;
-					k -= 1;
-				} while (k != 0);
-				center[0] = center[0] * 0.125f;
-				count += 1;
-				center[1] = center[1] * 0.125f;
-				center[2] = center[2] * 0.125f;
-				*(float*) (w - 0x20) = center[0];
-				*(float*) (w - 0x1c) = center[1];
-				*(float*) (w - 0x18) = center[2];
+				cell->visible = 1;
+				center[0] = corners[0];
+				center[1] = corners[1];
+				center[2] = corners[2];
+				for (k = 1; k < 8; k++) {
+					center[0] += corners[k * 20 + 0];
+					center[1] += corners[k * 20 + 1];
+					center[2] += corners[k * 20 + 2];
+				}
+				count++;
+				center[0] *= 0.125f;
+				center[1] *= 0.125f;
+				center[2] *= 0.125f;
+				cell->viewCenter[0] = center[0];
+				cell->viewCenter[1] = center[1];
+				cell->viewCenter[2] = center[2];
 				center[3] = sqrt(center[2] * center[2] + center[1] * center[1] + center[0] * center[0]);
-				*(float*) (w - 4) = center[3];
+				cell->viewDistance = center[3];
 			}
-			objects = (void**) (w - 0x1cc);
-			k = 8;
-			do {
-				if (objects[1] != 0) {
-					if (*(unsigned char*) (w + 0xe) > 0) {
+			for (k = 0; k < 8; k++) {
+				if (cell->meshes[k].blendMesh != 0) {
+					if (cell->visible > 0) {
 						d3_RenderedVertexCount +=
-							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x14))(objects[1]);
-						d3_RenderedFaceCount +=
-							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x10))(objects[1]);
+							cell->meshes[k].blendMesh->vtbl->GetNumVertices(cell->meshes[k].blendMesh);
+						d3_RenderedFaceCount += cell->meshes[k].blendMesh->vtbl->GetNumFaces(cell->meshes[k].blendMesh);
 					}
-					d3_FrameFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x10))(objects[1]);
-					d3_FrameVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[1] + 0x14))(objects[1]);
+					d3_FrameFaceCount += cell->meshes[k].blendMesh->vtbl->GetNumFaces(cell->meshes[k].blendMesh);
+					d3_FrameVertexCount += cell->meshes[k].blendMesh->vtbl->GetNumVertices(cell->meshes[k].blendMesh);
 				}
-				if (objects[0] != 0) {
-					if (*(unsigned char*) (w + 0xe) > 0) {
+				if (cell->meshes[k].uniqueMesh != 0) {
+					if (cell->visible > 0) {
 						d3_RenderedVertexCount +=
-							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x14))(objects[0]);
+							cell->meshes[k].uniqueMesh->vtbl->GetNumVertices(cell->meshes[k].uniqueMesh);
 						d3_RenderedFaceCount +=
-							(*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x10))(objects[0]);
+							cell->meshes[k].uniqueMesh->vtbl->GetNumFaces(cell->meshes[k].uniqueMesh);
 					}
-					d3_FrameFaceCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x10))(objects[0]);
-					d3_FrameVertexCount += (*(D3_MESH_QUERY_FN*) ((char*) *(void**) objects[0] + 0x14))(objects[0]);
+					d3_FrameFaceCount += cell->meshes[k].uniqueMesh->vtbl->GetNumFaces(cell->meshes[k].uniqueMesh);
+					d3_FrameVertexCount += cell->meshes[k].uniqueMesh->vtbl->GetNumVertices(cell->meshes[k].uniqueMesh);
 				}
-				objects = (void**) ((char*) objects + 0x34);
-				k -= 1;
-			} while (k != 0);
-			w += 0x1f4;
+			}
 		}
 	}
 	return count;

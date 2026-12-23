@@ -1,3 +1,5 @@
+extern int main_MenuMusicTrack;
+extern int main_MenuSaveToolMode;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -186,7 +188,7 @@ void main_Menue(void)
 	menu_button_ids[8] = d2_AddStatusTextButton(4, (int) txt_TextEntries[7262], menu_window_id);
 	menu_button_ids[11] = d2_AddStatusTextButton(7, (int) txt_TextEntries[7269], menu_window_id);
 	menu_button_ids[6] = d2_AddStatusTextButton(8, (int) txt_TextEntries[7270], menu_window_id);
-	if (*(int*) 0x6f245c == 0) {
+	if (main_MenuSaveToolMode == 0) {
 		menu_button_ids[9] = d2_AddStatusTextButton(5, (int) txt_TextEntries[7263], menu_window_id);
 		menu_button_ids[1] = d2_AddStatusTextButton(6, (int) txt_TextEntries[7264], menu_window_id);
 		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
@@ -222,13 +224,13 @@ void main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			*(int*) 0x6f2418 = (int) msx_StartTrack("cd1\\Rittersleut.mp3", 1);
+			main_MenuMusicTrack = (int) msx_StartTrack("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			*(int*) 0x6f2418 = (int) msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
+			main_MenuMusicTrack = (int) msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			*(int*) 0x6f2418 = (int) msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
+			main_MenuMusicTrack = (int) msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
@@ -356,7 +358,7 @@ void main_Menue(void)
 				d2_SetSlotVisibility(menu_window_id, 1);
 				if (msx_MusicEnabled != 0) {
 					msx_SetFadeDuration(1000);
-					msx_StartTrackInternal(*(Chan_14cc460**) 0x6f2418, 1);
+					msx_StartTrackInternal(*(Chan_14cc460**) &main_MenuMusicTrack, 1);
 				}
 			}
 		}
@@ -373,11 +375,11 @@ void main_Menue(void)
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
 	msx_SetFadeDuration(1000);
-	dialog_id_or_music_track = *(int*) 0x6f2418;
+	dialog_id_or_music_track = main_MenuMusicTrack;
 	if (dialog_id_or_music_track != 0) {
 		msx_StopTrack((Chan_14cc460*) dialog_id_or_music_track, 1);
 		d2_SuppressOverlay = 1;
-		while (*(char*) (*(int*) 0x6f2418 + 0x104)) {
+		while (*(char*) (main_MenuMusicTrack + 0x104)) {
 			main_RunFrameLoop(0, main_LoopFlags);
 		}
 		Sleep(1000);
@@ -446,11 +448,7 @@ void msx_StopTrack(int, int);
    local at [ebp-*] (FPO off). */
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x521c00: addresses read from its body */
-#define MENU_SAVE_TOOL_MODE 0x71d934
-#else
-#define MENU_SAVE_TOOL_MODE 0x774814
-#endif
+#define MENU_SAVE_TOOL_MODE ((int) &main_MenuSaveToolMode)
 enum {
 	MENU_BUTTON_CHECK_TEXT,
 	MENU_BUTTON_SOUND_OPTIONS,

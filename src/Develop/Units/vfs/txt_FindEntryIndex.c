@@ -1,4 +1,4 @@
-extern char txt_TextSourceDir[];
+extern char txt_TextRecords[][0x50];
 #if defined(REBREW_GOLD)
 /* clang-format off */
 #include <string.h>
@@ -12,18 +12,17 @@ int txt_FindEntryIndex(char* name)
 	int i;
 
 	i = 0;
-	e = (char*) ((char*) txt_TextSourceDir + 0x100);
+	e = (char*) txt_TextRecords;
 	do {
 		if (_strcmpi(name, e) == 0) {
 			return i;
 		}
 		e += 0x50;
 		i++;
-	} while ((int) e < 0x114fe40);
+	} while ((int) e < ((int) txt_TextRecords + 0x168000));
 	return -1;
 }
 #else
-extern char txt_TextRecords[][0x50];
 
 /* ADDRESS: GOLDTL 0x0042dc90 */
 /* ADDRESS: GOLDDETL 0x00427a60 */

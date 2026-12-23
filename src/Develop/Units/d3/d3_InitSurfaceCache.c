@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
+extern int d3d_UsedTexFormat[20];
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
 
@@ -183,7 +184,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	if (texture_bytes[0x68] & 4) {
 		d3d_CreateSquareTexture(
 			*(unsigned int*) (texture_bytes + 0x74),
-			(unsigned int*) 0xfe79ec,
+			(unsigned int*) ((int) &d3d_UsedTexFormat + 0x2c),
 			(void**) (texture_bytes + 0x60),
 			(void**) (texture_bytes + 0x64),
 			0,
@@ -194,7 +195,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	else {
 		d3d_CreateSquareTexture(
 			*(unsigned int*) (texture_bytes + 0x74),
-			(unsigned int*) 0xfe79c8,
+			(unsigned int*) ((int) &d3d_UsedTexFormat + 0x8),
 			(void**) (texture_bytes + 0x60),
 			(void**) (texture_bytes + 0x64),
 			paletteCount,

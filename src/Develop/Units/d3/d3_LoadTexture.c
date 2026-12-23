@@ -130,9 +130,47 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		}
 		{
 			D3_TEXTURE_REUSE_RECORD* existing_texture = new_texture;
+			int clear_size;
 			D3_TEXTURE_REUSE_RECORD* new_texture;
 			new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_AllocTextureSlot(*(unsigned int*) &style, 0);
-			memset(new_texture, 0, sizeof(*new_texture));
+			clear_size = 0x80;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (new_texture);
+				int fill_len_ = (int) (clear_size);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low byte
+			 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+			 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+			 * it sees used. Asm because the original likely used an inline asm
+			 * fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, new_texture ; edi = destination
+				mov ebx, clear_size  ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short FillTail1  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			FillTail1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			strncpy(new_texture->name, name, 0x3f);
 			new_texture->width = existing_texture->width;
 			new_texture->source_width = existing_texture->source_width;
@@ -180,21 +218,50 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		width = 0;
 	}
 	new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_AllocTextureSlot(*(unsigned int*) &style, 0);
-	{
-		char* dst;
-		src = name;
-		dst = upper_name;
-		while ((*dst++ = *src++) != 0) {
-		}
-		src = name;
-		dst = original_name;
-		while ((*dst++ = *src++) != 0) {
-		}
-	}
+	strcpy(upper_name, name);
+	strcpy(original_name, name);
 
 	strupr(upper_name);
 	if (avail != 0 && new_texture != 0 && width == (unsigned int) height) {
-		memset(new_texture, 0, sizeof(*new_texture));
+		int clear_size;
+		clear_size = 0x80;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (new_texture);
+			int fill_len_ = (int) (clear_size);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, new_texture ; edi = destination
+			mov ebx, clear_size  ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short FillTail2  ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		FillTail2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 		strncpy(new_texture->name, name, 0x3f);
 		new_texture->tracked = 0;
 		new_texture->width = width;

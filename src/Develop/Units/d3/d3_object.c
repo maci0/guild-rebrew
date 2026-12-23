@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_sorted_triangles.h"
 #include "d3_camera.h"
 #include "d3_float_to_int.h"
+extern char d3_ClipVertices[];
 extern unsigned int d3_ClipInputCount;
 extern unsigned int d3_ClipOutputCount;
 
@@ -78,7 +79,7 @@ int d3_ClipVertexList(unsigned int* a0)
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
 		return 0;
 	}
-	tmp = (D3_CLIP_VERTEX*) 0xfc5360;
+	tmp = (D3_CLIP_VERTEX*) d3_ClipVertices;
 	pi = 0;
 	if (*a0 != 0) {
 		pl = (float*) &a0[3];
@@ -87,10 +88,10 @@ int d3_ClipVertexList(unsigned int* a0)
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
 			v = cur[0];
 			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
+			cur[*(int*) &d3_ClipInputCount] = v;
+			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + ((int) d3_ClipVertexLists));
 			inside = dc >= pl[2];
 			k = 0;
-			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + ((int) d3_ClipVertexLists));
-			cur[*(int*) &d3_ClipInputCount] = v;
 			if (k < d3_ClipInputCount) {
 				do {
 					v = cur[0];
@@ -128,8 +129,8 @@ int d3_ClipVertexList(unsigned int* a0)
 						d3_FloatToInt(&channel, alpha_delta * t + v->b4f);
 						tmp->b4f = (unsigned char) channel;
 						*out++ = tmp;
-						tmp++;
 						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
+						tmp++;
 					}
 					dc = dn;
 					inside = next_inside;

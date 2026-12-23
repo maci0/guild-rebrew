@@ -8,6 +8,9 @@ void d3snd_FreeSoundSources(void);
 void d3sndw_Shutdown(void);
 void txt_ReleaseTextBanks(void);
 void ahm_FreeAlchemyPrototypes(void);
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+#define cm_InitCommandQueuePool cm_InitCommandQueue
+#endif
 void cm_InitCommandQueuePool(void);
 
 /* The inventory entry also holds two more functions:

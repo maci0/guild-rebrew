@@ -32,8 +32,8 @@ extern short g_14ce8c0;
 extern short g_14ce8c2;
 extern short g_14cf900;
 extern short g_14cf902;
-extern BOOL(__stdcall* g_662304)(void*, POINT*);
-extern BOOL(__stdcall* g_662300)(int, int);
+__declspec(dllimport) BOOL __stdcall ClientToScreen(void*, POINT*);
+__declspec(dllimport) BOOL __stdcall SetCursorPos(int, int);
 extern void io_FormatInputError(int, int, char*);
 /* ADDRESS: GOLDTL 0x004123a0 */
 void io_PollDirectInputMouse(void)
@@ -82,6 +82,6 @@ void io_PollDirectInputMouse(void)
 	g_14ce922 = dy;
 	pt.x = dx;
 	pt.y = dy;
-	g_662304(g_14ce89c, &pt);
-	g_662300(pt.x, pt.y);
+	ClientToScreen(g_14ce89c, &pt);
+	SetCursorPos(pt.x, pt.y);
 }

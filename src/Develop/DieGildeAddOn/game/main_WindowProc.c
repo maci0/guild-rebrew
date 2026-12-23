@@ -7,7 +7,15 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Msx/msx.h"
+#if defined(REBREW_GOLD)
+/* Gold's function has no parameter. The prototype in d2_gui.h stays: other files' register choice depends on it. */
+#define d2_RenderAllElements d2_RenderAllElementsTl
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#undef d2_RenderAllElements
+void d2_RenderAllElements(void);
+#endif
 /* clang-format on */
 
 extern int main_WindowMinimized;
@@ -25,6 +33,37 @@ void d2_ClearSurface(int);
 #define WM_GETMINMAXINFO_VALUE 0x14
 #define D3DERR_DEVICELOST_VALUE 0x88760869
 
+#if defined(REBREW_GOLD)
+extern int d2_GoldUiDrawingSurface;
+extern unsigned char g_633450;
+
+typedef struct WINDOW_SURFACE {
+	int f_00;
+	int width;
+	int height;
+} WINDOW_SURFACE;
+
+char dd_RestoreAllSurfacesIfActive(void);
+char main_ReturnTrue8000(void);
+void d2_FlushDirtyRects(void);
+void dd_PresentDrawingBuffer(void);
+int d2_LockSurface(int surface);
+int d2_UnlockSurface(int surface);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+
+#define SHOW_UI_SURFACE()                                                                                              \
+	d2_BlitSurfaceToSurface(                                                                                           \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		((WINDOW_SURFACE*) d2_ScreenSurface)->width,                                                                   \
+		((WINDOW_SURFACE*) d2_ScreenSurface)->height,                                                                  \
+		d2_GoldUiDrawingSurface,                                                                                       \
+		0,                                                                                                             \
+		0,                                                                                                             \
+		d2_ScreenSurface                                                                                               \
+	)
+#endif
+
 #if defined(REBREW_GOLDDETL)
 #define d2_ReleaseQuadVertexBufferThunk d2_DestroyQuadVertexBuffer
 #endif
@@ -35,7 +74,9 @@ void d2_ClearSurface(int);
 /* ADDRESS: GOLDDE 0x00531780 */
 LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
+#if !defined(REBREW_GOLD)
 	int hr;
+#endif
 	int active;
 
 	switch (uMsg) {
@@ -48,9 +89,15 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		return 0;
 	case WM_GETMINMAXINFO_VALUE:
 		ValidateRect(hWnd, 0);
+#if defined(REBREW_GOLD)
+		if (d2_ScreenSurface && d2_GoldUiDrawingSurface) {
+			SHOW_UI_SURFACE();
+		}
+#else
 		if (d2_ScreenSurface) {
 			d2_ClearSurface(d2_ScreenSurface);
 		}
+#endif
 		return 1;
 	case WM_ACTIVATEAPP:
 		/* The two guard exits share one `return 0` epilogue in the target
@@ -64,6 +111,20 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			if (!main_WindowActivated) {
 				goto cleared;
 			}
+#if defined(REBREW_GOLD)
+			while (!dd_RestoreAllSurfacesIfActive()) {
+			}
+			while (g_633450 && !main_ReturnTrue8000()) {
+			}
+			d2_FlushDirtyRects();
+			if (d2_LockSurface(d2_ScreenSurface)) {
+				SHOW_UI_SURFACE();
+				d2_RenderAllElements();
+				d2_UnlockSurface(d2_ScreenSurface);
+				dd_PresentDrawingBuffer();
+				SHOW_UI_SURFACE();
+			}
+#else
 			hr = d3_TestCooperativeLevel();
 			if (hr == E_FAIL) {
 				goto resume;
@@ -91,6 +152,7 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			d3_AcquireBackBuffer();
 			d3_CreateRenderVertexBuffers();
 		resume:
+#endif
 			tb_TimerPaused = 0;
 			msx_ReacquireAllWaveDrivers((int) hWnd, WM_PRIVATE_7E7);
 			io_AcquireKeyboard(1);

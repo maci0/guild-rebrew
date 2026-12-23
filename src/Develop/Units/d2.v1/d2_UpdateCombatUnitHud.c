@@ -28,7 +28,7 @@ void d2_SetLabelText(int index, char* text);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 unsigned short* gm_FindEntityActiveItem(char* entity);
 
-#define HUD_CARD_END 0x9304c0
+#define HUD_CARD_END ((int) &d2_CombatUnitCards + 0xc0)
 #define HUD_COUNTER cut_CombatSelectedUnitCount
 #define HUD_WINDOW_STRIDE 0x3c4
 #define HUD_CONTROL_SELECTION(id) (d2_Controls[id].f28)

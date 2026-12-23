@@ -45,31 +45,22 @@ extern int d2_HistoryMessageBoxForm;
 
 #if defined(REBREW_GOLD)
 void hst_SetHistoryScrollModeFlag(unsigned char);
-#define main_GetLanguage ((int (*)(void)) main_GetLanguage)
-#define d2_RunChooseMissionDialog ((int (*)(void)) d2_RunChooseMissionDialogGold)
-#define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
-#define d2_RunChooseCharacterIntroDialog ((int (*)(int)) d2_RunChooseCharacterIntroDialog)
+#define d2_RunChooseMissionDialog d2_RunChooseMissionDialogGold
 #define d2_RunParentProfessionSelection ((int (*)(int)) d2_RunParentProfessionSelection)
 #define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
 #define HISTORY_SCROLL_MODE_VALUE (hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
-#define HISTORY_ENTER_SCRIPT "Startmenu/B_Persoenliches.esc"
-#define HISTORY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
 #define HISTORY_ACCEPT_ACTION 0
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x524ec0: paired native operands (D18) */
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
-#define HISTORY_ENTER_SCRIPT ((int) "Startmenu/B_Persoenliches.esc")
-#define HISTORY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
 #define HISTORY_ACCEPT_ACTION 2
 #else
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
-#define HISTORY_ENTER_SCRIPT ((int) "Startmenu/B_Persoenliches.esc")
-#define HISTORY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
 #define HISTORY_ACCEPT_ACTION 2
 #endif
 extern int d2_HistorySpeedMode;
@@ -174,17 +165,17 @@ int d2_RunChooseHistoryDialog(void)
 			}
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
-			if (v2 || v13 != 0xff) {
+			if (v13 != 0xff || v2) {
 				MENU_MISSION = v13;
 				if (!v2) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_ENTER_SCRIPT));
+					cut_WaitForScript(cut_PlayEventScript("Startmenu/B_Persoenliches.esc"));
 				}
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
 				v2 = 0;
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
-					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_LEAVE_SCRIPT));
+					cut_WaitForScript(cut_PlayEventScript("Startmenu/A_Stadtwahl.esc"));
 					retry = 1;
 				}
 				else {

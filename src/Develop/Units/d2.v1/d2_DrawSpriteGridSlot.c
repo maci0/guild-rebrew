@@ -14,7 +14,7 @@ extern char* g_6ed9cc;
 extern unsigned char g_6ed9d0;
 extern int g_5fe73c;
 extern int g_5fe718;
-extern DISPLAY_COUNTER g_f8ab80[];
+extern DISPLAY_COUNTER d2_DisplayCounters[];
 extern int g_5fe750;
 extern char* g_6ed918;
 extern int g_f8f084;
@@ -75,7 +75,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	old_font = g_5fe718;
 	d2_SelectFont(g_5fe73c + 1);
 	index = 0;
-	cur = (char*) g_f8ab80;
+	cur = (char*) d2_DisplayCounters;
 	for (;;) {
 		entry = (int*) cur;
 		if (*entry != -1) {
@@ -109,7 +109,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 			index++;
 		}
 		cur += 12;
-		if ((int) cur >= 0xf8abc8) {
+		if ((int) cur >= ((int) &d2_DisplayCounters + 0x48)) {
 			break;
 		}
 	}

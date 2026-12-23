@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/cannon_shot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern const float gm_CannonShotParameters[5][3];
@@ -58,18 +59,18 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	int p2;
 	int p1;
 
-	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CachedCannonBuildingId != *(int*) (cannon + 1)) {
+	if (gm_CachedCannonActorId != *(int*) (actor + 4) || gm_CannonShot.building_id != *(int*) (cannon + 1)) {
 		return 0;
 	}
 	gm_CalcArtillerySpread(cannon, &ss[0], &ss[1]);
 	factor = gm_GetCannonPowerScale(cannon);
-	p2 = gm_CannonShotDamage;
-	p1 = gm_CannonShotCost;
-	entry = &((FxRow_4a6550*) gm_CannonShotParameters)[gm_CannonFxIndex];
+	p2 = gm_CannonShot.damage;
+	p1 = gm_CannonShot.cost;
+	entry = &((FxRow_4a6550*) gm_CannonShotParameters)[gm_CannonShot.fx_index];
 	bits = entry->f08;
 	speed =
-		(factor * entry->powered_speed - entry->base_speed) * ((float) gm_CannonShotPower * 0.01f) + entry->base_speed;
-	if (gm_CannonAmmoKind == 1) {
+		(factor * entry->powered_speed - entry->base_speed) * ((float) gm_CannonShot.power * 0.01f) + entry->base_speed;
+	if (gm_CannonShot.ammo_kind == 1) {
 		pos.x = gm_CannonShotVelocity[0] * 50.0f;
 		pos.y = gm_CannonShotVelocity[1] * 50.0f;
 		pos.z = gm_CannonShotVelocity[2] * 50.0f;
@@ -84,13 +85,13 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 			(float*) buf1,
 			0,
 			0,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 1),
+			gm_CalcArtilleryVolleyCost(gm_CannonShot.fx_index, gm_CannonShot.power, 1),
 			p2,
 			p1
 		);
 		return 1;
 	}
-	if (gm_CannonAmmoKind == 2) {
+	if (gm_CannonShot.ammo_kind == 2) {
 		pos.x = gm_CannonShotVelocity[0] * 40.0f + gm_CannonOriginX;
 		pos.y = gm_CannonShotVelocity[1] * 40.0f + gm_CannonOriginY;
 		pos.z = gm_CannonShotVelocity[2] * 40.0f + gm_CannonOriginZ;
@@ -119,13 +120,13 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 			(float*) buf2,
 			(float*) buf1,
 			0,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 2),
+			gm_CalcArtilleryVolleyCost(gm_CannonShot.fx_index, gm_CannonShot.power, 2),
 			p2,
 			p1
 		);
 		return 1;
 	}
-	if (gm_CannonAmmoKind == 3) {
+	if (gm_CannonShot.ammo_kind == 3) {
 		Vec4_4a6550 delta;
 		tx = gm_CannonShotVelocity[0] * 40.0f;
 		ty = gm_CannonShotVelocity[1] * 40.0f;
@@ -178,7 +179,7 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 			(float*) buf3,
 			(float*) buf1,
 			(float*) buf2,
-			gm_CalcArtilleryVolleyCost(gm_CannonFxIndex, gm_CannonShotPower, 3),
+			gm_CalcArtilleryVolleyCost(gm_CannonShot.fx_index, gm_CannonShot.power, 3),
 			p2,
 			p1
 		);

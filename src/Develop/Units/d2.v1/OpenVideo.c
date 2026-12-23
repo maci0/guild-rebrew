@@ -6,6 +6,18 @@ extern int main_NextVideoId;
 /* clang-format off */
 #include <stdio.h>
 #include <string.h>
+extern char CLSID_FilterGraph[];
+extern char IID_IBasicAudio[];
+extern char IID_IBasicVideo[];
+extern char IID_IGraphBuilder[];
+extern char IID_IMediaControl[];
+extern char IID_IMediaEventEx[];
+extern char IID_IVideoWindow[];
+extern char CLSID_OverlayMixer[];
+extern char IID_IDDrawExclModeVideo[];
+extern char IID_IDirectDraw7[];
+extern char IID_IDirectDrawSurface[];
+extern char IID_IDirectDraw[];
 /* clang-format on */
 
 typedef struct Com Com;
@@ -91,10 +103,10 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				strcpy(v->name, name);
 				v->hwnd = hwnd;
 				v->flags = flags;
-				if (DirectDrawCreateEx(0, (void**) &VCOM(0x13c), (void*) 0x66dad0, 0) < 0) {
+				if (DirectDrawCreateEx(0, (void**) &VCOM(0x13c), (void*) IID_IDirectDraw7, 0) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x13c, 0x66db00, 0x138) < 0) {
+				if (VCOM_QUERY(0x13c, ((int) IID_IDirectDraw), 0x138) < 0) {
 					VIDEO_FAIL();
 				}
 				if (flags & 0x10) {
@@ -133,10 +145,16 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x144, 0x66dac0, 0x140) < 0) {
+				if (VCOM_QUERY(0x144, ((int) IID_IDirectDrawSurface), 0x140) < 0) {
 					VIDEO_FAIL();
 				}
-				if (CoCreateInstance((void*) 0x670470, 0, 1, (void*) 0x66ed70, (void**) &VCOM(0x134)) < 0) {
+				if (CoCreateInstance(
+						(void*) CLSID_OverlayMixer,
+						0,
+						1,
+						(void*) IID_IDDrawExclModeVideo,
+						(void**) &VCOM(0x134)
+					) < 0) {
 					VIDEO_FAIL();
 				}
 				if ((*(long(__stdcall**)(Com*, void*))(VCOM(0x134)->vt + 0xc / 4))(VCOM(0x134), VCOM(0x138)) < 0) {
@@ -152,26 +170,32 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 					}
 					VIDEO_FAIL();
 				}
-				if (CoCreateInstance((void*) 0x6707a0, 0, 1, (void*) 0x66f230, (void**) &VCOM(0x11c)) < 0) {
+				if (CoCreateInstance(
+						(void*) ((int) &CLSID_FilterGraph),
+						0,
+						1,
+						(void*) ((int) &IID_IGraphBuilder),
+						(void**) &VCOM(0x11c)
+					) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, 0x66f900, 0x128) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IBasicVideo), 0x128) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, 0x66f920, 0x12c) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IBasicAudio), 0x12c) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, 0x66f960, 0x120) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IMediaControl), 0x120) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, 0x66f940, 0x124) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IMediaEventEx), 0x124) < 0) {
 					VIDEO_FAIL();
 				}
 				MultiByteToWideChar(0, 2, name, strlen(name) + 1, wname, 0x104);
 				if ((*(long(__stdcall**)(Com*, void*, void*))(VCOM(0x11c)->vt + 0x34 / 4))(VCOM(0x11c), wname, 0) < 0) {
 					VIDEO_FAIL();
 				}
-				if (VCOM_QUERY(0x11c, 0x66f910, 0x130) < 0) {
+				if (VCOM_QUERY(0x11c, ((int) &IID_IVideoWindow), 0x130) < 0) {
 					VIDEO_FAIL();
 				}
 				if ((*(long(__stdcall**)(Com*, void*))(VCOM(0x130)->vt + 0x74 / 4))(VCOM(0x130), v->hwnd) < 0) {

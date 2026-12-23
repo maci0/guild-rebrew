@@ -1,6 +1,6 @@
 void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
-extern unsigned char g_63345c;
+extern unsigned char d3_HardwareAvailable;
 extern unsigned int g_633dc4;
 extern void* g_633448;
 extern int g_633444;
@@ -132,7 +132,7 @@ void d3_Shutdown(void)
 	d3_ReleaseAllRenderTextures();
 	d3_ResetGeometryScratchState();
 	g_fba940 = 0;
-	if (g_63345c != 0) {
+	if (d3_HardwareAvailable != 0) {
 		d3d_ReleaseRenderDevice();
 	}
 	dd_ReleaseDisplayResources();

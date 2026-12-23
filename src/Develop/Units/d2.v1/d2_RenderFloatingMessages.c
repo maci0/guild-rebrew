@@ -7,6 +7,7 @@ unsigned char d3_GetObjectScreenRect(char*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+extern char d2_HoverTooltipEntries[];
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 /* clang-format on */
@@ -23,7 +24,7 @@ extern char* txt_TextEntries[18432];
 /* ADDRESS: GOLDDE 0x0052cef0 */
 void d2_RenderFloatingMessages(void)
 {
-	MessageSlot* slots = (MessageSlot*) 0x761fc0;
+	MessageSlot* slots = (MessageSlot*) ((int) &d2_HoverTooltipEntries);
 	int i;
 	char* entity;
 	int rect[4];

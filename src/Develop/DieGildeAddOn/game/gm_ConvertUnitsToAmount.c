@@ -1,10 +1,11 @@
+extern char gm_TownTable[];
 extern char gm_CharacterStatRecords[];
 #if defined(REBREW_GOLDDETL)
-#define GM_UNIT_DESC_BASE 0x810154
+#define GM_UNIT_DESC_BASE ((int) gm_TownTable + 0x54)
 #elif defined(REBREW_GOLD)
-#define GM_UNIT_DESC_BASE 0x7e3f94
+#define GM_UNIT_DESC_BASE ((int) gm_TownTable + 0x54)
 #else
-#define GM_UNIT_DESC_BASE 0x8680b4
+#define GM_UNIT_DESC_BASE ((int) &gm_TownTable + 0x54)
 #endif
 
 /* ADDRESS: GOLDTL 0x0050b750 */

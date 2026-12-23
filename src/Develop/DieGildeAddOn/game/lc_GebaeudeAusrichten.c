@@ -116,7 +116,6 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float fObjektPos[3];
 	int iFlag48;
 	int iFlag44;
-	int iKennung2;
 	float fVec[3];
 	char* pKontext;
 	float fAusrichtung[3];
@@ -377,19 +376,23 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 				}
 				if (d3_UpdateCameraController() == 0) {
+					int iGitterX;
 					int iGitterZ;
 
 					if (d3sm_RaycastScreenPoint(
 							(int) pKontext,
 							io_ActiveCursorX,
 							io_ActiveCursorY,
-							&iKennung2,
+							&iGitterX,
 							&iGitterZ
 						) != 0 &&
-						d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos) != 0) {
+						d3_GridPointToWorld(pKontext, iGitterX, iGitterZ, fPos) != 0) {
 						d3_SetNodePosition(pAktuell, fPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					}
+#if defined(REBREW_GOLD)
+					d3_UpdateObjectLighting((D3_OBJECT*) pAktuell);
+#endif
 					fVec[0] = *(float*) (pAktuell + 0x84);
 					fVec[1] = *(float*) (pAktuell + 0x88);
 					fVec[2] = *(float*) (pAktuell + 0x8c);

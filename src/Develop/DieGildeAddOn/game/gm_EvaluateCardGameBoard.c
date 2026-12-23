@@ -42,9 +42,9 @@ void gm_EvaluateCardGameBoard(void)
 	i = 1;
 	off = 0x34;
 	do {
+		duplicateRows = 0;
 		maxRowCount = 0;
 		best = 0;
-		duplicateRows = 0;
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {

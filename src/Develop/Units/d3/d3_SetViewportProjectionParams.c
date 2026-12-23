@@ -6,7 +6,7 @@ extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
 extern int d3_ViewportScreenWidth;
 extern int d3_ViewportScreenHeight;
-extern char g_63345c;
+extern char d3_HardwareAvailable;
 extern float d3_ViewportHalfWidth;
 extern float d3_ViewportCenterX;
 extern int g_fe73a4;
@@ -39,7 +39,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 		return;
 	}
 
-	if (g_63345c) {
+	if (d3_HardwareAvailable) {
 		d3d_SetViewportProjection(w, h, x, y, znear, zfar);
 	}
 

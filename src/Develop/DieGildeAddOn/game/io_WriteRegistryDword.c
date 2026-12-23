@@ -1,6 +1,6 @@
-extern int(__stdcall* imp_RegSetValueExA)(int, int, int, int, int*, int);
+__declspec(dllimport) int __stdcall RegSetValueExA(int, int, int, int, int*, int);
 
 int io_WriteRegistryDword(int key, int value_name, int data)
 {
-	return imp_RegSetValueExA(key, value_name, 0, 4, &data, 4);
+	return RegSetValueExA(key, value_name, 0, 4, &data, 4);
 }

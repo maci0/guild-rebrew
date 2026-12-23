@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
-typedef int(__stdcall* MSX_DIGITAL_HANDLE_RELEASE_FN)(int);
-extern MSX_DIGITAL_HANDLE_RELEASE_FN imp_AIL_digital_handle_release;
+__declspec(dllimport) int __stdcall AIL_digital_handle_release(int);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -14,7 +13,7 @@ int msx_ReleaseDigitalHandle(int* audio)
 
 	if (msx_Initialized != 0) {
 		if (msx_FindWaveDriverIndex((int) audio) >= 0) {
-			if (imp_AIL_digital_handle_release(*audio) == 0) {
+			if (AIL_digital_handle_release(*audio) == 0) {
 				r = -1;
 			}
 		}

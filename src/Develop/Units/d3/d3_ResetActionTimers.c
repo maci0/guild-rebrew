@@ -1,14 +1,15 @@
+extern char d3_ActionTimers[];
 #ifdef REBREW_GOLD
-#define VA_9B4904 0x9304c4
-#define VA_9B4A44 0x930604
+#define VA_9B4904 ((int) &d3_ActionTimers + 0x4)
+#define VA_9B4A44 ((int) &d3_ActionTimers + 0x144)
 #else
-#define VA_9B4904 0x9b4904
-#define VA_9B4A44 0x9b4a44
+#define VA_9B4904 ((int) &d3_ActionTimers + 0x4)
+#define VA_9B4A44 ((int) &d3_ActionTimers + 0x144)
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define ACTION_TIMERS 0x95c684
-#define ACTION_TIMERS_END 0x95c7c4
+#define ACTION_TIMERS ((int) &d3_ActionTimers + 0x4)
+#define ACTION_TIMERS_END ((int) &d3_ActionTimers + 0x144)
 #else
 #define ACTION_TIMERS VA_9B4904
 #define ACTION_TIMERS_END VA_9B4A44

@@ -1,14 +1,15 @@
+extern char d3_Universes[];
 #if defined(REBREW_GOLD)
-#define SCENE_CTX_START 0xfd7f75
-#define SCENE_CTX_END 0xfe7775
+#define SCENE_CTX_START ((int) &d3_Universes + 0x3d5)
+#define SCENE_CTX_END ((int) &d3_Universes + 0xfbd5)
 #define SCENE_CTX_STRIDE 0x3e0
 #elif defined(REBREW_GOLDDETL)
-#define SCENE_CTX_START 0xfe8595
-#define SCENE_CTX_END 0xff7c95
+#define SCENE_CTX_START ((int) &d3_Universes + 0x3d5)
+#define SCENE_CTX_END ((int) &d3_Universes + 0xfad5)
 #define SCENE_CTX_STRIDE 0x3dc
 #else
-#define SCENE_CTX_START 0x1043695
-#define SCENE_CTX_END 0x1052d95
+#define SCENE_CTX_START ((int) &d3_Universes + 0x3d5)
+#define SCENE_CTX_END ((int) &d3_Universes + 0xfad5)
 #define SCENE_CTX_STRIDE 0x3dc
 #endif
 

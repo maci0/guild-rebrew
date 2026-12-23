@@ -7,14 +7,14 @@
 /* clang-format on */
 extern char* gm_CityEntity;
 #if defined(REBREW_GOLD)
-#define g_action_class_lo (*(unsigned int*) 0x5eed80)
-#define g_action_class_hi (*(unsigned int*) 0x5eed84)
+#define g_action_class_lo (gm_ActionClassMaskLo)
+#define g_action_class_hi (gm_ActionClassMaskHi)
 #elif defined(REBREW_GOLDDETL)
 #define g_action_class_lo gm_ActionClassMaskLo
 #define g_action_class_hi gm_ActionClassMaskHi
 #else
-#define g_action_class_lo (*(unsigned int*) 0x666030)
-#define g_action_class_hi (*(unsigned int*) 0x666034)
+#define g_action_class_lo (gm_ActionClassMaskLo)
+#define g_action_class_hi (gm_ActionClassMaskHi)
 #endif
 
 /* ADDRESS: GOLDTL 0x005cfd00 */

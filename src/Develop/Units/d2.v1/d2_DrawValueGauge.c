@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/shp_shape_header.h"
+extern int d2_CurrentFont;
+extern int d2_MouseX;
 #if defined(REBREW_GOLD)
 extern char * d2_Controls;
 extern int d2_CurrentElementId;
@@ -662,9 +664,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #if defined(REBREW_GOLDDETL)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
-#define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
-#define d2_MouseX (*(int*) 0xfb66e0)
 #define str_67d43c "%i%%"
 #define str_67d444 ((char*) "%i")
 #endif

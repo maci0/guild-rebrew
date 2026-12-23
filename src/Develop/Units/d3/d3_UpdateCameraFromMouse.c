@@ -148,7 +148,7 @@ int d3_UpdateCameraFromMouse(void)
 				cam->position.y -
 				(d3_CamOrbitStartHeightFrac * (d3_CameraMaxHeight - d3_CameraMinHeight) + d3_CameraMinPitch);
 			d2_MouseBottomBoundary =
-				d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
+				d3_CamOrbitAnchorY - (int) ((1.0f - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
 			n = (int) (-(d3_CamOrbitStartPitchFrac * flt_neg_2000_div_3));
 			d2_MouseTopBoundary = d3_CamOrbitAnchorY - n;
 			d3_CamOrbitStartYaw = cam->rotation.y;
@@ -217,7 +217,7 @@ main:
 	rotation.x = cam->rotation.x;
 	rotation.y = cam->rotation.y;
 	rotation.z = cam->rotation.z;
-	rotation.x = (d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch;
+	rotation.x = ((d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch);
 	rotation.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - n) * 0.0035f;
 	if (CompareVector3WithinTolerance((float*) &cam->position, (float*) &pos, 0.1f) == 0 ||
 		CompareVector3WithinTolerance(
@@ -339,14 +339,17 @@ predict:
 		}
 		d3_SetNodePosition((void*) d3_ActiveCamera, &v);
 		ent = gm_GetEntityTableEntry((ENTITY_RECORD_VIEW*) &gm_EntitySlotTable + gm_LocalPlayerSlot);
-		if (ent != 0) {
-			*(int*) (ent + 0x8c) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.x;
-			*(int*) (ent + 0x90) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.y;
-			*(int*) (ent + 0x94) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.z;
-			*(int*) (ent + 0x9c) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.x;
-			*(int*) (ent + 0xa0) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.y;
-			*(int*) (ent + 0xa4) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.z;
-		}
+	}
+	else {
+		ent = 0;
+	}
+	if (ent != 0) {
+		*(int*) (ent + 0x8c) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.x;
+		*(int*) (ent + 0x90) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.y;
+		*(int*) (ent + 0x94) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->position.z;
+		*(int*) (ent + 0x9c) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.x;
+		*(int*) (ent + 0xa0) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.y;
+		*(int*) (ent + 0xa4) = *(int*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation.z;
 	}
 	d3_CamLastTrackedPosX = v.x;
 	d3_CamLastTrackedPosY = v.y;

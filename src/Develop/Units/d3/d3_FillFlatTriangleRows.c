@@ -1,12 +1,19 @@
 #include <string.h>
+extern int d3_RasterRightX;
+extern int d3_RasterRowWidth;
+extern int d3_ShadowRasterColor;
+extern int dd_SurfacePitch;
+extern int dd_SurfacePitchPixels;
+extern unsigned char d3_ShadowRows8Bit;
+extern unsigned short* d3_RasterOutput16;
 extern int d3_RasterLeftXStep;
 extern int d3_RasterRightXStep;
 extern int d3_RasterRowOffset;
 extern int d3_RasterLeftX;
 
 #define LEFT_X (d3_RasterLeftX)
-#define RIGHT_X (*(int*) 0xfc533c)
-#define WIDTH (*(int*) 0xfe73a0)
+#define RIGHT_X (d3_RasterRightX)
+#define WIDTH (d3_RasterRowWidth)
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
 #define ADD32(a, b) ((int) ((unsigned int) (a) + (unsigned int) (b)))
 
@@ -22,7 +29,7 @@ void d3_FillFlatTriangleRows(int rows)
 	unsigned char* output8;
 	int color;
 
-	if (*(unsigned char*) 0xfb9268) {
+	if (d3_ShadowRows8Bit) {
 		count = rows;
 		if (count > 0) {
 			do {
@@ -30,8 +37,8 @@ void d3_FillFlatTriangleRows(int rows)
 				width = ADD32(CEIL16(RIGHT_X), -left);
 				WIDTH = width;
 				if (width > 0) {
-					output8 = *(unsigned char**) 0xfc2940 + left;
-					color = *(int*) 0xfe75ac;
+					output8 = *(unsigned char**) &d3_RasterRowOffset + left;
+					color = d3_ShadowRasterColor;
 					i = WIDTH;
 					while (i > 0) {
 						*output8++ = color;
@@ -39,33 +46,33 @@ void d3_FillFlatTriangleRows(int rows)
 					}
 				}
 				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
-				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-				*(unsigned char**) &d3_RasterRowOffset += *(int*) 0x1463588;
+				RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
+				*(unsigned char**) &d3_RasterRowOffset += dd_SurfacePitch;
 			} while (--count);
 		}
 	}
 	else {
 		count = rows;
 		if (count > 0) {
-			output = *(unsigned short**) 0xfe73b0;
+			output = d3_RasterOutput16;
 			do {
 				left = CEIL16(d3_RasterLeftX);
 				width = ADD32(CEIL16(RIGHT_X), -left);
 				WIDTH = width;
 				if (width > 0) {
 					output += left;
-					color = *(int*) 0xfe75ac;
+					color = d3_ShadowRasterColor;
 					i = WIDTH;
 					while (i > 0) {
 						*output++ = color;
 						--i;
 					}
-					output = *(unsigned short**) 0xfe73b0;
+					output = d3_RasterOutput16;
 				}
-				output = (*(int*) 0x14661a0) + output;
+				output = (dd_SurfacePitchPixels) + output;
 				RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
 				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
-				*(unsigned short**) 0xfe73b0 = output;
+				d3_RasterOutput16 = output;
 			} while (--count);
 		}
 	}

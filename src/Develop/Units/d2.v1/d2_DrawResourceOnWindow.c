@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_ResourceOffset;
 typedef struct {
 	char pad00[0x38];
 	int f38;
@@ -17,5 +18,5 @@ void d2_DrawResourceOnWindow(int x, int y, int resourceId)
 
 	t = (D2_WINDOW_SURFACE_SLOT*) ((char*) d2_Windows + 0x3cc * d2_CurrentWindowId);
 	resource = d2_GetResourceData(resourceId);
-	d2_DrawSpriteFromSet(x, y, t->f38, resource, *(int*) 0x772568);
+	d2_DrawSpriteFromSet(x, y, t->f38, resource, d2_ResourceOffset);
 }

@@ -64,7 +64,7 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			return;
 		}
 		if (end > d2_ClipBottom) {
-			drawHeight = *(int*) 0x5fed60 - y;
+			drawHeight = d2_ClipBottom - y;
 			clipped = 1;
 		}
 	}

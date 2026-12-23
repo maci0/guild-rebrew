@@ -95,10 +95,12 @@ extern short nt_ServerPort;
 extern char main_GfxPath[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
-extern int g_6a3444;           /* 0x006a3444 */
-extern ScreenSize g_6acf68[3]; /* 0x006acf68 */
-extern int g_7747ec;           /* 0x007747ec */
-extern char g_7e25e0[260];     /* 0x007e25e0 */
+extern int g_6a3444; /* 0x006a3444 */
+
+/* The display modes that main_ResolutionIndex selects. */
+ScreenSize main_ScreenSizes[3] = {{800, 600}, {1024, 768}, {1152, 864}};
+extern int g_7747ec;       /* 0x007747ec */
+extern char g_7e25e0[260]; /* 0x007e25e0 */
 
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDETL 0x0052b320 */
@@ -169,8 +171,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	main_SetLanguageByName(main_IniLanguage);
 	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, io_GameIniPath);
 	main_ResolutionIndex = GetPrivateProfileIntA("Gfx", "cur_res", 0, io_GameIniPath);
-	main_ScreenWidth = g_6acf68[main_ResolutionIndex].width;
-	main_ScreenHeight = g_6acf68[main_ResolutionIndex].height;
+	main_ScreenWidth = main_ScreenSizes[main_ResolutionIndex].width;
+	main_ScreenHeight = main_ScreenSizes[main_ResolutionIndex].height;
 	if (strstr(command, "MO_MONEY") != 0) {
 		main_PostInitMenuFlag = 1;
 	}

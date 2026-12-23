@@ -150,9 +150,9 @@ void d3_RasterizeHeightTriangle(
 	d3_RasterizeHeightRows(count, size, flags, 0, ymin);
 #else
 	d3_RasterHeightParam = r;
-	d3_RasterHeightGrid = grid;
 	ymin = (ymin + 0xffff) >> 16;
 	d3_RasterRowOffset = ymin * size + base;
+	d3_RasterHeightGrid = grid;
 	flip = d3_RasterVertexY[lower1] < d3_RasterVertexY[lower2];
 	count = (((flip ? d3_RasterVertexY[lower1] : d3_RasterVertexY[lower2]) + 0xffff) >> 16) - ymin;
 	d3_RasterizeTriangleSpans(count, size, flags, 1, ymin);

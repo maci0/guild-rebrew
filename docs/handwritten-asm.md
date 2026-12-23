@@ -115,7 +115,7 @@ assembler parser, used by clang-tidy, has no `$`).
 
 ## Block-fill and block-copy prelude
 
-- 387 blocks in 153 files (`and ecx, 3 ` in `src/`) across all client targets
+- 399 blocks in 154 files (`and ecx, 3 ` in `src/`) across all client targets
   and the servers; the
   per-function rows are in `rebrew-functions.toml` with the shared blocker
   text pointing at section 6b of the archived codegen-walls notes.

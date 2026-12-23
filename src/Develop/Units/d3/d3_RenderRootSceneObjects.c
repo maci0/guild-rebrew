@@ -4,6 +4,21 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+/* The device methods this function calls. */
+typedef struct D3_DEVICE_VIEW D3_DEVICE_VIEW;
+typedef struct D3_DEVICE_VTABLE {
+	void* methods00[37];
+	long(__stdcall* SetTransform)(D3_DEVICE_VIEW*, unsigned int, void*);
+	void* methods98[23];
+	long(__stdcall* SetTexture)(D3_DEVICE_VIEW*, unsigned int, void*);
+} D3_DEVICE_VTABLE;
+
+struct D3_DEVICE_VIEW {
+	D3_DEVICE_VTABLE* vtbl;
+};
+
+extern void* d3_Direct3DDevice8;
+#define D3_DEVICE ((D3_DEVICE_VIEW*) d3_Direct3DDevice8)
 extern int d3_RenderedRootObjectCount;
 extern void* d3_PlanarReflectionTarget;
 extern int d3_RenderedVertexCount, d3_RenderedFaceCount;
@@ -46,13 +61,6 @@ typedef struct {
 void* d3_GetObjectMesh(char* o, float* r);
 void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x431830: addresses read from its body (D18) */
-#define ADDR_1043028 ((int) &d3_PlanarReflectionTarget)
-#define D3_DEVICE8_VA 0x65f100
-#else
-#define ADDR_1043028 ((int) &d3_PlanarReflectionTarget)
-#define D3_DEVICE8_VA 0x6b5de0
-#endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDETL 0x00431830 */
 unsigned char d3_RenderRootSceneObjects(int scene_object)
@@ -69,7 +77,6 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	unsigned char flag;
 	extern int d3_RenderedRootObjectCount;
 
-	slotIndex = 0;
 	render_object = *(Obj4385e0**) (scene_object + 0x1cc);
 	if (render_object->mesh == 0 || render_object->mesh->f264 == 0 || *(int*) (scene_object + 0x1ec) == 0) {
 		goto tail;
@@ -78,7 +85,7 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	alpha_chain_anchor = 0;
 	flag = 0;
 	if (render_object->mesh->f2a1 & 4) {
-		*(int*) ADDR_1043028 = scene_object;
+		*(int*) &d3_PlanarReflectionTarget = scene_object;
 	}
 	m = render_object->mesh;
 	light_radius = light_radius + m->f1dc;
@@ -86,7 +93,7 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 	if (((D3_OBJECT*) scene_object)->scene_kind == 1) {
 		light_scale = -light_scale;
 	}
-	for (; slotIndex < m->count; slotIndex++, m = render_object->mesh) {
+	for (slotIndex = 0; slotIndex < m->count; slotIndex++, m = render_object->mesh) {
 		rec = (int*) render_object->f31c[m->count + slotIndex];
 		if (drawable_mesh != m->f268 &&
 			(*(unsigned char*) ((char*) rec + 0x58) < 0xff || (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
@@ -114,18 +121,10 @@ unsigned char d3_RenderRootSceneObjects(int scene_object)
 		else {
 			if (!flag) {
 				d3_SelectActiveObjectLights(light_radius, light_scale, render_object->f280, 0, 0);
-				(*(void(__stdcall**)(void*, int, void*))(*(int*) (*(int*) D3_DEVICE8_VA) + 0x94))(
-					(void*) *(int*) D3_DEVICE8_VA,
-					0x100,
-					(void*) (*(int*) (scene_object + 0x1ec) + 0x48)
-				);
+				D3_DEVICE->vtbl->SetTransform(D3_DEVICE, 0x100, (void*) (*(int*) (scene_object + 0x1ec) + 0x48));
 				flag = 1;
 			}
-			(*(void(__stdcall**)(int, int, int))(*(int*) (*(int*) D3_DEVICE8_VA) + 0xf4))(
-				*(int*) D3_DEVICE8_VA,
-				0,
-				rec[0x14]
-			);
+			D3_DEVICE->vtbl->SetTexture(D3_DEVICE, 0, (void*) rec[0x14]);
 			d3_SetRenderMaterialState(
 				*(unsigned char*) ((char*) rec + 0x58),
 				(*(unsigned char*) ((char*) rec + 0x54) & 1) * 2 | (*(unsigned char*) ((char*) rec + 0x5a) & 1),

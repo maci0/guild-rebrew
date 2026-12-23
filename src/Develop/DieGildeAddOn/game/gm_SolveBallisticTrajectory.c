@@ -11,22 +11,25 @@ extern float d3_UnitAxisVectors[3];
 /* ADDRESS: GOLD 0x005dd250 */
 /* ADDRESS: GOLDDETL 0x005caff0 */
 /* ADDRESS: GOLDDE 0x005dd100 */
-int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i)
+int gm_SolveBallisticTrajectory(
+	void* from,
+	void* to,
+	float* bounds,
+	float* angle,
+	float* bearing,
+	float* speed,
+	void* forward,
+	float* direction,
+	float* normal
+)
 {
-	int result;
-	float *origin, *target, *bounds, *angle, *bearing, *speed, *velocity, *direction, *normal;
+	float *origin, *target, *velocity;
 	float vector[4], horizontal[4], distance, height, gravity, dt, da;
 	float current_speed, current_angle, sn, cs, apex, time, delta;
 	int sign, count;
-	origin = a;
-	target = b;
-	bounds = c;
-	angle = d;
-	direction = h;
-	speed = f;
-	velocity = g;
-	bearing = e;
-	normal = i;
+	origin = from;
+	target = to;
+	velocity = forward;
 	gravity = flt_9_81;
 	dt = (bounds[1] - bounds[0]) * 0.5f;
 	da = (bounds[3] - bounds[2]) * 0.5f;
@@ -73,10 +76,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 				da *= 0.5f;
 			}
 			else {
-				{
-					result = -1;
-					goto done;
-				}
+				return -1;
 			}
 		}
 		else if (delta < flt_neg_2_5) {
@@ -89,10 +89,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 				dt *= 0.5f;
 			}
 			else {
-				{
-					result = -1;
-					goto done;
-				}
+				return -1;
 			}
 		}
 		else {
@@ -107,16 +104,8 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 			normal[0] = direction[2] * velocity[1] - velocity[2] * direction[1];
 			normal[1] = velocity[2] * direction[0] - direction[2] * velocity[0];
 			normal[2] = velocity[0] * direction[1] - velocity[1] * direction[0];
-			{
-				result = 0;
-				goto done;
-			}
+			return 0;
 		}
 	}
-	{
-		result = -1;
-		goto done;
-	}
-done:
-	return result;
+	return -1;
 }

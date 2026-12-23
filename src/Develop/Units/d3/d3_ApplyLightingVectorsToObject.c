@@ -2,20 +2,15 @@
 /* Each existing block holds two 0x70-byte lighting presets. */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-#define LIGHT_DAY_ALT 0x623c58
-#define LIGHT_NIGHT_ALT 0x623da8
+#define LIGHT_DAY_ALT ((int) d3_DayLightVectors + 0x70)
+#define LIGHT_NIGHT_ALT ((int) d3_NightLightVectors + 0x70)
 #define OBJECT_LIGHT_FLAGS 0x211
 #define OBJECT_LIGHT_ALT 0x10
 #else
 #define OBJECT_LIGHT_FLAGS 0x215
 #define OBJECT_LIGHT_ALT 4
-#if defined(REBREW_GOLDDETL)
-#define LIGHT_DAY_ALT 0x64cee0
-#define LIGHT_NIGHT_ALT 0x64d030
-#else
-#define LIGHT_DAY_ALT 0x6a29a8
-#define LIGHT_NIGHT_ALT 0x6a2af8
-#endif
+#define LIGHT_DAY_ALT ((int) d3_DayLightVectors + 0x70)
+#define LIGHT_NIGHT_ALT ((int) d3_NightLightVectors + 0x70)
 #endif
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDETL 0x00513530 */
@@ -33,13 +28,13 @@ char d3_ApplyLightingVectorsToObject(char* e)
 			base = (char*) LIGHT_DAY_ALT;
 		}
 		else {
-			base = (char*) _dpad_6a2938;
+			base = (char*) d3_DayLightVectors;
 		}
 	}
 	else {
 		base = (char*) LIGHT_NIGHT_ALT;
 		if ((e[OBJECT_LIGHT_FLAGS] & OBJECT_LIGHT_ALT) == 0) {
-			base = (char*) _dpad_6a2a88;
+			base = (char*) d3_NightLightVectors;
 		}
 	}
 

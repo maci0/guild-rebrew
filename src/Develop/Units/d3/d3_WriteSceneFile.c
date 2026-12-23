@@ -3,6 +3,8 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_MegaCamera;
 #include "Develop/client_types.h"
+extern float d3_SceneFogDistance;
+extern int d3_SceneBackgroundColor;
 extern VECTOR3 g_633b1c;
 extern void* vfs_RootDir;
 int vfs_Tfopen(char*, const char*, int);
@@ -33,11 +35,11 @@ void d3_WriteSceneFile(char* path, int supplied)
 	}
 	vfs_WriteInt(stream, 0x3a6c00bb);
 	vfs_WriteCString(stream, d3_MegaCamera);
-	vfs_WriteInt(stream, *(unsigned int*) 0x5fcc74);
+	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneFogDistance);
 	vfs_WriteVec3(stream, (int*) &d3_SceneAmbientColor);
 	vfs_WriteVec3(stream, (int*) &g_633b1c);
 	vfs_WriteInt(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
-	vfs_WriteInt(stream, *(unsigned int*) 0x6334a0);
+	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneBackgroundColor);
 	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneFogStart);
 	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneFogEnd);
 	for (k = 0; k < 7; k++) {

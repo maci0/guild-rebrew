@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+extern int d2_CameraPanModeX;
+extern int d2_CameraPanModeY;
 /* clang-format on */
 extern char flt_525_0[];
 /* Draws the four direction arrows of the camera pad: each mode is 1 or 2
@@ -58,7 +60,7 @@ void d2_DrawCameraPanArrows(void)
 	c = 0;
 	d = 0;
 	rec = d2_GetResourceData(0x52c);
-	mode = *(int*) 0x6f22cc;
+	mode = d2_CameraPanModeX;
 	if (mode == -1) {
 		a = 1;
 		if (!SAME(0xfc)) {
@@ -79,7 +81,7 @@ void d2_DrawCameraPanArrows(void)
 			a = 1;
 		}
 	}
-	mode = *(int*) 0x6f22d0;
+	mode = d2_CameraPanModeY;
 	if (mode == -1) {
 		c = 1;
 		if (!SAME(0xb4)) {

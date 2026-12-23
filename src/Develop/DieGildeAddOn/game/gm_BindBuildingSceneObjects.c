@@ -10,14 +10,14 @@ char* strcpy(char* a0, const char* a1);
 int sprintf(char* a0, const char* a1, ...);
 
 #if defined(REBREW_GOLD)
-#define ADDR_868354 0x7e4234
-#define ADDR_868C30 0x7e4b10
+#define ADDR_868354 ((int) gm_TownTable + 0x2f4)
+#define ADDR_868C30 ((int) &gm_TownTable + 0xbd0)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fb6c0: addresses read from its body (D18) */
-#define ADDR_868354 0x8103f4
-#define ADDR_868C30 0x810cd0
+#define ADDR_868354 ((int) gm_TownTable + 0x2f4)
+#define ADDR_868C30 ((int) &gm_TownTable + 0xbd0)
 #else
-#define ADDR_868354 0x868354
-#define ADDR_868C30 0x868c30
+#define ADDR_868354 ((int) &gm_TownTable + 0x2f4)
+#define ADDR_868C30 ((int) &gm_TownTable + 0xbd0)
 #endif
 /* ADDRESS: GOLD 0x0050d550 */
 /* ADDRESS: GOLDTL 0x005109f0 */

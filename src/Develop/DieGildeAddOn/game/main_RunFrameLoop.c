@@ -148,7 +148,7 @@ extern void d2_UpdateHoverTooltip();
 extern void d2_UpdateSceneTooltip();
 extern void d2_RefreshTownView(unsigned char, int);
 #if defined(REBREW_GOLD)
-extern void d2_RenderAllElements();
+extern void d2_RenderAllElements(void);
 #else
 extern void d2_RenderAllElements(int);
 #endif

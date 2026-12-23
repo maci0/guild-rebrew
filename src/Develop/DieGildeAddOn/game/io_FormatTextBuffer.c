@@ -53,6 +53,7 @@
 
 extern int hst_CommandlineErrorFlag;
 #include "Develop/Units/vfs/txt_text_entries.h"
+extern char gm_TownTable[];
 extern int txt_EntryVariantKinds[];
 extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
@@ -84,11 +85,11 @@ int sprintf(char*, const char*, ...);
 #define io_DirectivePrefixE ((char**) ((char*) txt_TextEntries + 0xf8))
 #define g_14a5450 ((char**) ((char*) txt_TextEntries + 0x130))
 #define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
-#define IO_FORMAT_ENTITY_BASE 0x810154
+#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
 #elif defined(REBREW_GOLD)
-#define IO_FORMAT_ENTITY_BASE 0x7e3f94
+#define IO_FORMAT_ENTITY_BASE ((int) gm_TownTable + 0x54)
 #else
-#define IO_FORMAT_ENTITY_BASE 0x8680b4
+#define IO_FORMAT_ENTITY_BASE ((int) &gm_TownTable + 0x54)
 #endif
 
 /* ADDRESS: GOLDDETL 0x00505970 */

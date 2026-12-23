@@ -15,13 +15,13 @@ void d3_SetupRightEdgeStep(int topIdx, int botIdx)
 	dy = d3_RasterVertexY[botIdx] - d3_RasterVertexY[topIdx];
 	if (dy < 0x10000) {
 		d3_RasterRightXStep = MUL_SHR(d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx], 0x40000000 / dy, 14);
+		dy = ((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx];
 	}
 	else {
 		d3_RasterRightXStep = (int) ((__int64) (d3_RasterVertexX[botIdx] - d3_RasterVertexX[topIdx]) * 0x10000 / dy);
+		dy = ((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx];
 	}
-	d3_RasterRightX =
-		d3_RasterVertexX[topIdx] +
-		MUL_SHR(((d3_RasterVertexY[topIdx] + 0xffff) & ~0xffff) - d3_RasterVertexY[topIdx], d3_RasterRightXStep, 16);
+	d3_RasterRightX = d3_RasterVertexX[topIdx] + MUL_SHR(dy, d3_RasterRightXStep, 16);
 }
 #else
 /* ADDRESS: GOLDDETL 0x0044b450 */
