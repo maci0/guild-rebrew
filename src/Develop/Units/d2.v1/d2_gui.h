@@ -291,11 +291,11 @@ int d2_AddWindowChild(int id, int win);
 void d2_AddWindowFrame(int layer, int id);
 /* A control coordinate: the Gold clients pass words, the T&L clients ints. */
 #ifdef REBREW_GOLD
-typedef short D2_COORD;
+#define D2_GUI_COORD short
 #else
-typedef int D2_COORD;
+#define D2_GUI_COORD int
 #endif
-int d2_AddWindowImage(D2_COORD x, D2_COORD y, int image, int window_id, int context);
+int d2_AddWindowImage(D2_GUI_COORD x, D2_GUI_COORD y, int image, int window_id, int context);
 int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
@@ -371,7 +371,7 @@ int d2_CreateRentAGraveDialog(int* s, int a2);
 void d2_CreateRightAlignedText(int text, int b, int c, int d, int e);
 int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out);
 int d2_CreateScrollPerga(void);
-int d2_CreateShowTxtElement(D2_COORD xpos, D2_COORD ypos, char* name);
+int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name);
 int d2_CreateTextButton(int x, int y, int resourceId, int text);
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 int d2_CreateWindowTextButton(int a, int b, int c);

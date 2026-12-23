@@ -3,6 +3,9 @@
 
 #include <string.h>
 
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
 typedef struct {
 	float mn[4];
 	float mx[4];
@@ -24,7 +27,6 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	int* cell;
 	unsigned char* bytes;
 	unsigned char* p;
-	int n;
 	int fn;
 	int i;
 	int j;
@@ -34,9 +36,6 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	float mn[4];
 	float org[4];
 	float base_x;
-	float side_x;
-	float side_y;
-	float side_z;
 	int range;
 	float maxz;
 
@@ -125,18 +124,15 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		pts[0][1] = org[1];
 		pts[0][2] = org[2];
 		n0 = *(int*) t;
-		side_x = n0 * f[0x18];
-		pts[1][0] = side_x + base_x;
-		side_y = n0 * f[0x19];
-		pts[1][1] = side_y + org[1];
-		side_z = n0 * f[0x1a];
-		pts[1][2] = side_z + org[2];
+		pts[1][0] = n0 * f[0x18] + base_x;
+		pts[1][1] = n0 * f[0x19] + org[1];
+		pts[1][2] = n0 * f[0x1a] + org[2];
 		pts[2][0] = n0 * f[0x1c] + base_x;
 		pts[2][1] = n0 * f[0x1d] + org[1];
 		pts[2][2] = n0 * f[0x1e] + org[2];
-		pts[3][0] = side_x + pts[2][0];
-		pts[3][1] = side_y + pts[2][1];
-		pts[3][2] = side_z + pts[2][2];
+		pts[3][0] = n0 * f[0x18] + pts[2][0];
+		pts[3][1] = n0 * f[0x19] + pts[2][1];
+		pts[3][2] = n0 * f[0x1a] + pts[2][2];
 		org[0] = range * f[0x20];
 		org[1] = range * f[0x21];
 		for (i = 0; i < 4; i++) {
@@ -151,24 +147,12 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		org[1] = -1e10f;
 		maxz = -1e10f;
 		for (i = 0; i < 8; i++) {
-			if (!(pts[i][0] > mn[0])) {
-				mn[0] = pts[i][0];
-			}
-			if (!(pts[i][1] > mn[1])) {
-				mn[1] = pts[i][1];
-			}
-			if (!(pts[i][2] > mn[2])) {
-				mn[2] = pts[i][2];
-			}
-			if (!(pts[i][0] < org[0])) {
-				org[0] = pts[i][0];
-			}
-			if (!(pts[i][1] < org[1])) {
-				org[1] = pts[i][1];
-			}
-			if (!(pts[i][2] < maxz)) {
-				maxz = pts[i][2];
-			}
+			mn[0] = MIN(mn[0], pts[i][0]);
+			mn[1] = MIN(mn[1], pts[i][1]);
+			mn[2] = MIN(mn[2], pts[i][2]);
+			org[0] = MAX(org[0], pts[i][0]);
+			org[1] = MAX(org[1], pts[i][1]);
+			maxz = MAX(maxz, pts[i][2]);
 		}
 		if (!(box.mn[1] < mn[1])) {
 			box.mn[1] = mn[1];
@@ -176,23 +160,23 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		if (!(box.mx[1] > org[1])) {
 			box.mx[1] = org[1];
 		}
-		box.mn[2] = mn[2];
 		box.mn[0] = mn[0];
 		box.mx[0] = org[0];
+		box.mn[2] = mn[2];
 		box.mx[2] = maxz;
 	}
-	n = m[8];
-	m[2] = *(int*) &box.mx[2];
-	*(float*) (m + 1) = box.mn[1] + 1.0f;
+	base_x = box.mn[1] + 1.0f;
 	*(float*) m = box.mn[0];
-	*(float*) (m + 4) = (box.mx[0] - box.mn[0]) / ((float) n - 1.75f);
+	*(float*) (m + 1) = base_x;
+	*(float*) (m + 2) = box.mx[2];
+	*(float*) (m + 4) = (box.mx[0] - box.mn[0]) / ((float) m[8] - 1.75f);
 	*(float*) (m + 5) = (box.mx[1] - box.mn[1]) * 0.0039525693f;
-	*(float*) (m + 6) = (box.mn[2] - box.mx[2]) / ((float) n - 1.75f);
+	*(float*) (m + 6) = (box.mn[2] - box.mx[2]) / ((float) m[8] - 1.75f);
 	if (t) {
 		d3sm_BuildFromTerrain((int*) t, m);
 	}
 	else {
-		fn = n * n;
+		fn = m[8] * m[8];
 		bytes = (unsigned char*) m[10];
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM

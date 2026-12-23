@@ -55,7 +55,11 @@ int d2_SetForm(int, int);
 int d2_GetFormWindow(int, int);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int io_AppendText(char*, ...);
+#if defined(REBREW_GOLD)
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 int gm_GetBuildingTypeCategory(int);
 unsigned int gm_CanBuildBuildingType(int, int);
 int gm_CalcBuildingCost(unsigned char*, int);
@@ -147,6 +151,7 @@ int d2_SetElementFont(int, int);
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDETL 0x0057eb00 */
 /* ADDRESS: GOLDDE 0x005909a0 */
+/* ADDRESS: GOLD 0x00590a80 */
 void d2_ShowBuildingMenu(void)
 {
 	int gm_CheckEntityStock(void*, int, unsigned char);

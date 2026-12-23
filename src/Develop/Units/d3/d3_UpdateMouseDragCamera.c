@@ -12,19 +12,41 @@ extern double dbl_neg_1_0;
 extern char io_TabKeyDown;
 extern float flt_0_0025;
 
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} DragVector4;
+
+extern DragVector4 g_773e04;
+
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_SetNodePosition(char*, float*);
+
+__inline static void v3add(DragVector4* o, DragVector4* a, DragVector4* c)
+{
+	o->x = a->x + c->x;
+	o->y = a->y + c->y;
+	o->z = a->z + c->z;
+}
+
+__inline static float v3len(DragVector4* a)
+{
+	return (float) sqrt(a->z * a->z + a->y * a->y + a->x * a->x);
+}
 
 /* ADDRESS: GOLDTL 0x0052b230 */
 int d3_UpdateMouseDragCamera(void)
 {
 	float m[16];
-	float b[4];
-	float y;
-	float v[4];
-	double sc;
 	float d[4];
+	float b[4];
+	DragVector4 v;
+	double sc;
+	float y;
+	float len;
 	short my;
 	short mx;
 	char* p;
@@ -52,9 +74,10 @@ int d3_UpdateMouseDragCamera(void)
 				*(float*) 0x7e26f0 = fmod(*(float*) 0x7e26f0, 6.2831854820251465);
 			}
 			else {
-				sc = (double) *(float*) (p + 0x84);
-				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) ((int) mx - d3_CameraDragLastX) * flt_0_0025;
-				*(float*) 0x7e26f0 = (float) sc;
+				d[0] = (float) (double) *(float*) (p + 0x84);
+				i = (int) mx - d3_CameraDragLastX;
+				*(float*) 0x7e26f0 = d[0];
+				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) i * flt_0_0025;
 				sc = (double) *(float*) (p + 0x8c);
 				*(float*) 0x7e26f8 = (float) sc;
 				*(float*) 0x7e26f4 = fmod(*(float*) 0x7e26f4, 6.2831854820251465);
@@ -85,23 +108,22 @@ int d3_UpdateMouseDragCamera(void)
 	if (p != 0 && io_MiddleButtonHeld != 0 && io_LeftButtonHeld == 0) {
 		p += 0x18c;
 		D3DXMatrixTranspose(m, (float*) p);
-		d[0] = (float) ((int) *(short*) io_PolledCursorState - d3_CameraDragLastX);
-		d[1] = d[0] * 0.0f;
-		d[2] = d[0] * 0.0f;
-		v[0] = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
-		v[1] = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
-		v[2] = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
+		sc = (double) ((int) *(short*) io_PolledCursorState - d3_CameraDragLastX);
+		d[0] = (float) sc;
+		d[1] = (float) sc * 0.0f;
+		d[2] = (float) sc * 0.0f;
+		v.x = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
+		v.y = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
+		v.z = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
 		if (io_TabKeyDown != 0) {
 			sc = ((double) (d3_CameraDragLastY - (int) io_PolledCursorY) * dbl_2_5);
 			b[0] = ((double) sc * 0.0);
 			b[1] = (float) sc;
 			b[2] = ((double) sc * 0.0);
-			v[0] = v[0] + b[0];
-			v[1] = v[1] + b[1];
-			v[2] = v[2] + b[2];
-			v[0] = v[0] + *(float*) (d3_ActiveCamera + 0x4c);
-			v[1] = v[1] + *(float*) (d3_ActiveCamera + 0x50);
-			v[2] = v[2] + *(float*) (d3_ActiveCamera + 0x54);
+			v3add(&v, (DragVector4*) b, &v);
+			v.x = v.x + *(float*) (d3_ActiveCamera + 0x4c);
+			v.y = v.y + *(float*) (d3_ActiveCamera + 0x50);
+			v.z = v.z + *(float*) (d3_ActiveCamera + 0x54);
 		}
 		else {
 			y = ((double) ((int) io_PolledCursorY - d3_CameraDragLastY) * dbl_2_5);
@@ -111,21 +133,21 @@ int d3_UpdateMouseDragCamera(void)
 			b[0] = m[0] * d[0] + m[4] * d[1] + m[8] * d[2];
 			b[1] = m[1] * d[0] + m[5] * d[1] + m[9] * d[2];
 			b[2] = m[2] * d[0] + m[6] * d[1] + m[10] * d[2];
-			sc = sqrt(((b[2] * b[2] + b[1] * b[1]) + b[0] * b[0]));
-			v[0] = b[0] + v[0];
-			v[2] = b[2] + v[2];
-			sc /= sqrt((v[2] * v[2] + v[0] * v[0]));
-			v[0] *= (float) sc;
-			v[1] = 0.0f * (float) sc;
-			v[2] *= (float) sc;
-			v[0] = v[0] + *(float*) (d3_ActiveCamera + 0x4c);
-			v[1] = v[1] + *(float*) (d3_ActiveCamera + 0x50);
-			v[2] = v[2] + *(float*) (d3_ActiveCamera + 0x54);
-			*(int*) &v[1] = *(int*) (d3_ActiveCamera + 0x50);
+			y = v3len((DragVector4*) b);
+			v3add(&v, (DragVector4*) b, &v);
+			v.y = 0.0f;
+			len = (float) sqrt((v.z * v.z + v.x * v.x));
+			v.x *= y / len;
+			v.y *= y / len;
+			v.z *= y / len;
+			v.x = v.x + *(float*) (d3_ActiveCamera + 0x4c);
+			v.y = v.y + *(float*) (d3_ActiveCamera + 0x50);
+			v.z = v.z + *(float*) (d3_ActiveCamera + 0x54);
+			v.y = *(float*) (d3_ActiveCamera + 0x50);
 		}
-		r = CompareVector3WithinTolerance((float*) 0x773e04, v, 0.1f);
+		r = CompareVector3WithinTolerance((float*) &g_773e04, (float*) &v, 0.1f);
 		if (r == 0) {
-			d3_SetNodePosition(d3_ActiveCamera, v);
+			d3_SetNodePosition(d3_ActiveCamera, (float*) &v);
 			if (main_FrameLoopDepth == main_BaseFrameLoopDepth &&
 				(*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {
 				p = d3_ActiveCamera;
@@ -137,16 +159,9 @@ int d3_UpdateMouseDragCamera(void)
 				*(int*) &d3_SavedCameraPosZ = *(int*) (p + 0x54);
 			}
 		}
-		i = *(int*) &v[1];
-		r = *(int*) &v[2];
-		*(int*) 0x773e08 = i;
+		g_773e04 = v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
-		*(int*) 0x773e04 = *(int*) v;
-		d3_CameraDragLastX = *(short*) io_PolledCursorState;
-		*(int*) 0x773e0c = r;
 		d3_CameraDragLastY = io_PolledCursorY;
-		*(int*) 0x773e10 = *(int*) &v[3];
-		*(int*) 0x773e0c = r;
 		r = 1;
 	}
 	return r;

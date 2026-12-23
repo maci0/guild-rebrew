@@ -66,48 +66,43 @@ void d2_PopulateHireCandidateRows(
 	int picker_mode
 )
 {
-	char display_text[256];
-	char candidate_role_text[256];
 	char scroll_down_control[4];
 	char scroll_up_control[4];
 	char scroll_count_label[4];
 	int* selected_group;
+	int rowIndex;
+	unsigned int saved_scroll;
+	int rowCount;
+	int candidate_control_value;
 	int* candidate_row_record_slot;
 	unsigned int* state;
 	unsigned int* candidate_row_cursor;
 	unsigned int action_button_id;
-	unsigned int saved_scroll;
-	int candidate_control_value;
 	int window_control_or_row_index;
 	int text_y;
 	int row_x_or_label_id;
-	int rowCount;
-	int n;
-	int rowIndex;
 	int i;
 	int count;
 	ENTITY_SLOT* linked_entity;
 
 	state = dialog_state;
 	saved_scroll = 0;
-	i = 0;
 	selected_group = (int*) dialog_state[dialog_state[0x4d] * 4 + 0xe];
-	count = *(int*) ((char*) gm_PowerOfTwoMasks + *selected_group * 4);
-	for (n = 0; n < count; n++) {
-		if (*(int*) (selected_group[4] + n * 0x44) != -1) {
-			dialog_state[i * 3 + 0x50] = selected_group[4] + n * 0x44;
-			dialog_state[i * 3 + 0x51] = *(unsigned int*) (selected_group[4] + n * 0x44);
-			dialog_state[i * 3 + 0x4f] = 0xffffffff;
-			i++;
+	count = ((int*) gm_PowerOfTwoMasks)[*selected_group];
+	text_y = 0;
+	for (rowIndex = 0; rowIndex < count; rowIndex++) {
+		if (*(int*) (selected_group[4] + rowIndex * 0x44) != -1) {
+			dialog_state[text_y * 3 + 0x50] = selected_group[4] + rowIndex * 0x44;
+			dialog_state[text_y * 3 + 0x51] = *(unsigned int*) (selected_group[4] + rowIndex * 0x44);
+			dialog_state[text_y * 3 + 0x4f] = 0xffffffff;
+			text_y++;
 		}
 	}
-	rowCount = i;
-	if (rowCount < 8) {
-		for (n = rowCount; n < 8; n++) {
-			dialog_state[n * 3 + 0x50] = 0;
-			dialog_state[n * 3 + 0x51] = 0xffffffff;
-			dialog_state[n * 3 + 0x4f] = 0xffffffff;
-		}
+	rowCount = text_y;
+	for (i = text_y; i < 8; i++) {
+		dialog_state[i * 3 + 0x50] = 0;
+		dialog_state[i * 3 + 0x51] = 0xffffffff;
+		dialog_state[i * 3 + 0x4f] = 0xffffffff;
 	}
 	dialog_state[0x4e] = 0xffffffff;
 	if (previous_group_index == (int) dialog_state[0x4d]) {
@@ -132,20 +127,22 @@ void d2_PopulateHireCandidateRows(
 	d2_SetForm(*state, 3);
 	rowIndex = 0;
 	if (rowCount > 0) {
+		char display_text[256];
+		char candidate_role_text[256];
+
 		candidate_control_value = picker_mode == 0;
 		candidate_row_record_slot = (int*) &state[0x50];
 		do {
 			window_control_or_row_index = state[3];
-			row_x_or_label_id =
-				(HIRE_WIDTH(window_control_or_row_index) - (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;
+			text_y = (HIRE_WIDTH(window_control_or_row_index) - (int) *(short*) ((int) d2_FileObjTable + 0x2399c)) / 2;
 			candidate_row_record_slot[-1] = d2_AddElementToWindow(
-				row_x_or_label_id,
+				text_y,
 				HIRE_HEIGHT(window_control_or_row_index) * rowIndex + 2,
 				0x6c7,
 				window_control_or_row_index
 			);
 			window_control_or_row_index = d2_AddElementToWindow(
-				row_x_or_label_id + 2,
+				text_y + 2,
 				HIRE_HEIGHT(state[3]) * rowIndex + 4,
 				*(unsigned int*) (*candidate_row_record_slot + 0x3c),
 				state[3]
@@ -185,11 +182,15 @@ void d2_PopulateHireCandidateRows(
 	d2_SetForm(*state, 7);
 	io_AppendText(str_dollar_C);
 	if (selected_group[1] == -1) {
+		char display_text[256];
+
 		display_text[0] = 0;
 		io_FormatTextBuffer(display_text, 0x4100, *(int*) (*selected_group * 4 + (char*) he_GraveSlotTextIds));
 		io_AppendText("$Z%s", (int) display_text);
 	}
 	else {
+		char display_text[256];
+
 		linked_entity = gm_LookupEntityRecordById(selected_group[1]);
 		display_text[0] = 0;
 		if (linked_entity) {

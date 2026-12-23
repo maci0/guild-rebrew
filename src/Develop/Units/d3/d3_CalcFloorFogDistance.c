@@ -39,20 +39,23 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	t[0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
 	t[1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
 	t[2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
-	c0 = camRot[4] * 0.0f;
-	plane[0][0] = (camRot[0] * 0.0f - camRot[8] * *(float*) &flt_1) + c0;
-	c1 = camRot[5] * 0.0f;
-	plane[0][1] = (camRot[1] * 0.0f - camRot[9] * *(float*) &flt_1) + c1;
-	c2 = camRot[6] * 0.0f;
-	plane[0][2] = (camRot[2] * 0.0f - camRot[10] * *(float*) 0x5eb780) + c2;
+
+	u[0] = 0.0f;
+	u[1] = 0.0f;
+	u[2] = -1.0f;
+	plane[0][0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
+	plane[0][1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
+	plane[0][2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
 	plane[0][3] = plane[0][2] * t[2] + plane[0][1] * t[1] + plane[0][0] * t[0];
-	plane_basis_x = camRot[8] * 0.0f + c0;
-	plane_basis_y = camRot[9] * 0.0f + c1;
-	plane[1][0] = plane_basis_x + camRot[0];
-	plane[1][1] = plane_basis_y + camRot[1];
-	plane_basis_z = camRot[10] * 0.0f + c2;
-	plane[1][2] = plane_basis_z + camRot[2];
+
+	u[0] = 1.0f;
+	u[1] = 0.0f;
+	u[2] = 0.0f;
+	plane[1][0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
+	plane[1][1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
+	plane[1][2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
 	plane[1][3] = plane[1][2] * t[2] + plane[1][1] * t[1] + plane[1][0] * t[0];
+
 	k = (*(int*) floor - 4);
 	u[0] = k * floor[40] + floor[36];
 	u[1] = k * floor[41] + floor[37];
@@ -66,20 +69,30 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	t[0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
 	t[1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
 	t[2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
-	plane[2][0] = plane_basis_x - camRot[0] * *(float*) &flt_1;
-	plane[2][1] = plane_basis_y - camRot[1] * *(float*) &flt_1;
-	plane[2][2] = plane_basis_z - camRot[2] * *(float*) 0x5eb780;
+
+	u[0] = -1.0f;
+	u[1] = 0.0f;
+	u[2] = 0.0f;
+	plane[2][0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
+	plane[2][1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
+	plane[2][2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
 	plane[2][3] = plane[2][2] * t[2] + plane[2][1] * t[1] + plane[2][0] * t[0];
-	plane[3][0] = camRot[0] * 0.0f + c0 + camRot[8];
-	plane[3][1] = camRot[1] * 0.0f + c1 + camRot[9];
-	plane[3][2] = camRot[2] * 0.0f + c2 + camRot[10];
+
+	u[0] = 0.0f;
+	u[1] = 0.0f;
+	u[2] = 1.0f;
+	plane[3][0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
+	plane[3][1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
+	plane[3][2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
 	plane[3][3] = plane[3][2] * t[2] + plane[3][1] * t[1] + plane[3][0] * t[0];
+
 	mn = MIN(plane[0][3], MIN(plane[1][3], MIN(plane[2][3], plane[3][3])));
 	best = 1e10;
 	tp = (float*) d3_FrustumCornerRays;
 	for (j = 0; j < 5; j++) {
 		for (i = 0; i < 4; i++) {
-			d = plane[i][0] * tp[0] + plane[i][2] * tp[2] + tp[1] * plane[i][1];
+			d = plane[i][0];
+			d = d * tp[0] + plane[i][2] * tp[2] + tp[1] * plane[i][1];
 			if (d < -1e-7f || d > 1e-7f) {
 				cross_t = plane[i][3] / d;
 				if (cross_t > 0.0f) {

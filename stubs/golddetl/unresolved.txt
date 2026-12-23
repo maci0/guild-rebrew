@@ -52,7 +52,7 @@ cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _str_sgebaeude
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_GroupsPath
 cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _str_gb_prefix
 d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _g_item_def_table
-d2_AppendPendingPlayerNames.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
+cut_RunOfficeSessions.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
 d2_ShowWirtshausDiceStep.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_RunKreditGeberDialog.c.obj : error LNK2001: unresolved external symbol _gm_TownRegionTable
 ls_LoadGameMatrices.c.obj : error LNK2001: unresolved external symbol _gm_RelationDeltaMatrix
@@ -87,8 +87,10 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _gm_NextObjectId
 command.c.obj : error LNK2001: unresolved external symbol _g_entity_slot_table
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_relationship_matrix_secondary
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_relationship_matrix_primary
+command.c.obj : error LNK2001: unresolved external symbol _g_5edc10
 command.c.obj : error LNK2001: unresolved external symbol _main_FrameCountdownTicks
 command.c.obj : error LNK2001: unresolved external symbol _ls_NetSavePeerChecksums
+command.c.obj : error LNK2001: unresolved external symbol _g_774988
 command.c.obj : error LNK2001: unresolved external symbol _ch_PathGridSceneCache
 command.c.obj : error LNK2001: unresolved external symbol _gm_RandomSeed
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
@@ -206,7 +208,7 @@ aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
-d2_GetHudThemeResourceId.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
+d2_RunOfficeListDialog.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
 aemter.c.obj : error LNK2001: unresolved external symbol _str_amt_calc_zuenfte_could_not_find_a_free_place
 d2_ShowHauntingDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
@@ -744,6 +746,7 @@ cut_ResolveSimpleCombat.c.obj : error LNK2001: unresolved external symbol _cut_P
 cut_ResolveSimpleCombat.c.obj : error LNK2001: unresolved external symbol _cut_CombatResolved
 d3_UpdateCannonProjectiles.c.obj : error LNK2001: unresolved external symbol _flt_0_1
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _flt_0_9
+cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _cut_TrialVerdicts
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _str_VERSTEIGERUNG_INTRO_s
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _str_VERSTEIGERUNG_INTRO_s_00
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _str_dummy_RP_02i
@@ -759,7 +762,6 @@ cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVoteR
 cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVoteRecord1Field84
 d2_ShowMissionSpecDialog.c.obj : error LNK2001: unresolved external symbol _str_N
 cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _flt_0_002
-cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVerdicts
 cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _g_14a97d4
 d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _io_LastKeyScancode
 cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _cut_TacticalCombatPaused
@@ -1634,9 +1636,12 @@ io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _io_L
 io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _g_6b7fb8
 io_WriteRegistryString.c.obj : error LNK2001: unresolved external symbol _imp_RegSetValueExA
 lc_CollectVegetationObjects.c.obj : error LNK2001: unresolved external symbol _str_vg
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2e0
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2d0
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_HudCompassButtonId
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_HudCityMapButtonId
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2e4
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _str_sonstiges_sp_WIMPEL_baf
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _str_s_sp_BAU_WIMPEL_ogr
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d2_CityScrollMapObjects
@@ -1662,7 +1667,7 @@ main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3e_EventHand
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _ahm_ReloadProtoFlag
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _ahm_ReloadProtoParam
-d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_FormPageWindows
+d2_RefreshWorkshopInventoryGrids.c.obj : error LNK2001: unresolved external symbol _d2_FormPageWindows
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _main_SoundEnabledInitFlag
 main_PlayIntroMovies.c.obj : error LNK2001: unresolved external symbol _main_IntroMovieHandle
 main_PlayOutroMovie.c.obj : error LNK2001: unresolved external symbol _imp_SetFocus
@@ -1678,7 +1683,6 @@ main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _str_GILDE_S
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _str_AUTOSAVE
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _str_QUICKSAVE
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _cm_SaveRequestSlot
-main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _g_774988
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _main_HudOverlayTriggered
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _g_14a5524
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _main_FrameCounter
@@ -1706,7 +1710,7 @@ d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_HudThem
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d2_HoverTextEnabled
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipFormId
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d3_CameraPanActive
-d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _sv_HoveredObjekt
+main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _sv_HoveredObjekt
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d3_ActiveRain
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _ch_UpdateCharactersEnabled
 d3_UpdateSceneObjectLodAndBounds.c.obj : error LNK2001: unresolved external symbol _d3_CurrentTick
@@ -1906,7 +1910,7 @@ ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_S
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionDifficulty
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionFlags
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_SavedPlayerFirstName
-ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _nt_PublishedSessionSlot
+d2_StartLocalSessionSetup.c.obj : error LNK2001: unresolved external symbol _nt_PublishedSessionSlot
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _str_127_0_0_1
 ls_LoadProdSettings.c.obj : error LNK2001: unresolved external symbol _s_6ab408
 ls_LoadRoutePoints.c.obj : error LNK2001: unresolved external symbol _str_rt_load
@@ -2888,12 +2892,6 @@ d2_RunSocialActionsHud.c.obj : error LNK2001: unresolved external symbol _g_14ab
 d2_RunSocialActionsHud.c.obj : error LNK2001: unresolved external symbol _str_contact_KAMPF
 d2_RunSocialActionsHud.c.obj : error LNK2001: unresolved external symbol _str_contact_FESTGEBEN
 d2_RunSocialActionsHud.c.obj : error LNK2001: unresolved external symbol _g_14ab0b8
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e04
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e08
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e0c
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e10
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e14
-d2_RunSpionageDialog.c.obj : error LNK2001: unresolved external symbol _g_14b5e18
 d2_RunSpyCabinetDialog.c.obj : error LNK2001: unresolved external symbol _str_KOMMENTARE
 d2_RunSpyCabinetDialog.c.obj : error LNK2001: unresolved external symbol _str_Locations_Domizil_kabinett_spy
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _d2_CityStatsSeriesMask
@@ -3066,6 +3064,7 @@ d2_ShowPrivilegMessage.c.obj : error LNK2001: unresolved external symbol _str_pr
 d2_ShowPrivilegMessage.c.obj : error LNK2001: unresolved external symbol _str_privillegien_prv_small
 d2_ShowProductionSelection.c.obj : error LNK2001: unresolved external symbol _g_14abcc0
 d2_ShowRenovationDialog.c.obj : error LNK2001: unresolved external symbol _g_14ab248
+d2_ShowRoutingChooseGoodDialog.c.obj : error LNK2001: unresolved external symbol _g_90d520
 d2_ShowSchneidereiPlauschDialog.c.obj : error LNK2001: unresolved external symbol _s_6ad3a8
 d2_ShowSchneidereiPlauschDialog.c.obj : error LNK2001: unresolved external symbol _s_6ad3bc
 d2_ShowSchneidereiPlauschDialog.c.obj : error LNK2001: unresolved external symbol _s_681140
@@ -3144,6 +3143,14 @@ d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioG
 d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupLastMouseX
 d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroupCursorInit
 d2_UpdateSceneLoadProgress.c.obj : error LNK2001: unresolved external symbol _d2_SceneLoadProgressLastPct
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipVisible
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_1038144
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_7746ac
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_100f1ec
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipWindowId
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_100f1e8
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_TooltipHoveredObject
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipEntityId
 d2_UpdateSelectedControl.c.obj : error LNK2001: unresolved external symbol _d2_ActiveDragState
 d2_UpdateSelectedControlDrag.c.obj : error LNK2001: unresolved external symbol _d2_SliderDragStartMouseY
 d2_UpdateSelectedControlDrag.c.obj : error LNK2001: unresolved external symbol _d2_SliderDragStartMouseX
@@ -3170,8 +3177,6 @@ d2_UpdateVoteTallyIcons.c.obj : error LNK2001: unresolved external symbol _d2_Vo
 d2_UpdateVoteTallyIcons.c.obj : error LNK2001: unresolved external symbol _d2_VoteRow0Count
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_14cf902
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_14cf900
-d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_100f1e8
-d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_100f1ec
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_778d20
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _d2_WindowDragStartWindowY
 d2_UpdateWindowDrag.c.obj : error LNK2001: unresolved external symbol _g_778d24
@@ -3415,9 +3420,7 @@ d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052a40
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052ba4
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_67b04c
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_67ac98
-d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _flt_255_0
 d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_2
-d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _flt_neg_1e10
 d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream
 d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea
 d3_LoadBinaryAnimStream.c.obj : error LNK2001: unresolved external symbol _str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2
@@ -3554,6 +3557,7 @@ d3_SpawnObject.c.obj : error LNK2001: unresolved external symbol _s_67a384
 d3_SpawnObject.c.obj : error LNK2001: unresolved external symbol _s_67a3a0
 d3_StepBallisticProjectile.c.obj : error LNK2001: unresolved external symbol _d3_ProjectileTimeScale
 d3_StepProjectileHeun.c.obj : error LNK2001: unresolved external symbol _flt_inv_148
+d3_SubmitShadowPatch.c.obj : error LNK2001: unresolved external symbol _flt_255_0
 d3_ToggleSceneObjFlag.c.obj : error LNK2001: unresolved external symbol _dbl_neg_0_3
 d3_ToggleSceneObjFlag.c.obj : error LNK2001: unresolved external symbol _dbl_0_6
 d3_TraceTerrainSegment.c.obj : error LNK2001: unresolved external symbol _d3_TerrainTraceClearance
@@ -3607,7 +3611,6 @@ d3_UpdateDaylightPhase.c.obj : error LNK2001: unresolved external symbol _g_6a29
 d3_UpdateDaylightPhase.c.obj : error LNK2001: unresolved external symbol _g_6a290c
 d3_UpdateDaylightPhase.c.obj : error LNK2001: unresolved external symbol _g_6a2902
 d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _d3_FloorLightFalloffTable
-d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _dbl_neg_1023_0
 d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _flt_neg_4_0
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _d3_LastStormHour
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _str_DonnerMittel_s

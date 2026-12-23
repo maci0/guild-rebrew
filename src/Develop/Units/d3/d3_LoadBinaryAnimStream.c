@@ -47,304 +47,295 @@ void CloseVfsStream(void*);
 #define ANIM_PACKED_VERTICES_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->wpoints)")
 #endif
 
+typedef struct {
+	float x;
+	float y;
+	float z;
+} ANIM_VEC3;
+
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} ANIM_VEC4;
+
+typedef struct {
+	char x;
+	char y;
+	char z;
+} ANIM_PACKED_POINT;
+
+typedef struct {
+	ANIM_VEC3 position; /* +0x00 */
+	ANIM_VEC3 rotation; /* +0x0c */
+} ANIM_ATTACHMENT;
+
+/* SIZE 0xc0 */
+typedef struct {
+	int time;                       /* +0x00 */
+	int duration;                   /* +0x04 */
+	ANIM_VEC3 origin;               /* +0x08 */
+	ANIM_VEC3 scale;                /* +0x14 */
+	ANIM_VEC3 position;             /* +0x20 */
+	ANIM_VEC3 rotation;             /* +0x2c */
+	char pad_38[0x1c];              /* +0x38 */
+	ANIM_ATTACHMENT attachments[4]; /* +0x54 */
+	ANIM_PACKED_POINT* wpoints;     /* +0xb4 */
+	int field_b8;                   /* +0xb8 */
+	ANIM_VEC3* points;              /* +0xbc */
+} ANIM_STREAM_FRAME;
+
+#define ANIM_FRAMES(anim) (*(ANIM_STREAM_FRAME**) &(anim)->frame_data)
+#define ANIM_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define ANIM_MAX(a, b) ((b) > (a) ? (b) : (a))
+
 /* Chunked binary animation-stream loader.  The returned record is 0x16c
  * bytes; its frame records are 0xc0 bytes each. */
+
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDETL 0x00443ed0 */
 /* ADDRESS: GOLDDE 0x0044f8c0 */
 char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 {
-	char* result;
-	int header_or_frame_value;
+	int i;
 	int vertex_count;
 	int frameCount;
 	int attachment_count;
 	int vertex_count_override;
-	int vertex_count_or_output_offset;
+	int vertex_base;
 	int mesh_chunk_count;
 	int uv_face_count;
 	int first_frame_override;
 	int last_frame_override;
 	int frame_time;
-	int mesh_or_vertex_index;
+	int mesh;
 	int uv_face_count_override;
-	int saved_stream_handle;
-	int frame_or_vertex_byte_offset;
 	char stream_header_bytes[4];
-	float primary_vector_scratch[8];
-	float secondary_vector_scratch[8];
+	ANIM_VEC4 vec;
+	ANIM_VEC4 low;
+	ANIM_VEC4 vec2;
+	ANIM_VEC4 high;
 	char has_vertex_chunks;
 	char has_uv_face_chunks;
-	int token_or_frame_value;
-	int frame_or_vertex_address;
-	int attachment_or_vertex_index;
-	char* stream;
-	char* animation;
+	int token;
+	int j;
+	void* stream;
+	D3_ANIM* animation;
 
-	last_frame_override = -1;
 	first_frame_override = -1;
+	last_frame_override = -1;
 	vertex_count_override = -1;
 	animation = 0;
+	uv_face_count_override = -1;
 	frameCount = 0;
 	mesh_chunk_count = 1;
 	attachment_count = 0;
 	has_uv_face_chunks = 0;
 	has_vertex_chunks = 1;
-	uv_face_count_override = -1;
 	stream = vfs_Tfopen(path, ANIM_STR_RB, vfs_RootDir);
-	saved_stream_handle = (int) stream;
 	if (stream != 0) {
 		vfs_ReadData(stream_header_bytes, 4, 1, stream);
-		if (vfs_ReadStreamToken(stream) == 0x30) {
-			vfs_ReadDwordTL(stream, &header_or_frame_value);
+		token = vfs_ReadStreamToken(stream);
+		if (token == 0x30) {
+			vfs_ReadDwordTL(stream, &i);
 			if (vfs_ReadStreamToken(stream) == 1) {
-				vfs_ReadDwordTL(stream, &header_or_frame_value);
-				if ((unsigned int) header_or_frame_value > 0xabcd0001) {
+				vfs_ReadDwordTL(stream, &i);
+				if ((unsigned int) i > 0xabcd0001) {
 					CloseVfsStream(stream);
-					{
-						result = 0;
-						goto done;
-					}
+					return 0;
 				}
 			}
-			token_or_frame_value = vfs_ReadStreamToken(stream);
-			if (token_or_frame_value == 0x23) {
+			token = vfs_ReadStreamToken(stream);
+			if (token == 0x23) {
 				vfs_ReadDwordTL(stream, &frameCount);
 				if (frameCount > 0) {
 					animation = m_alloc(0x16c, ANIM_RECORD_ALLOC_TAG);
-					strncpy(animation, name, 0x3f);
-					header_or_frame_value = frameCount;
-					((D3_ANIM*) animation)->frame_count = header_or_frame_value;
-					((D3_ANIM*) animation)->loop = loop;
-					((D3_ANIM*) animation)->first_frame = 0;
-					((D3_ANIM*) animation)->normals_calculated = 0;
-					((D3_ANIM*) animation)->last_frame = header_or_frame_value - 1;
-					header_or_frame_value = (header_or_frame_value + header_or_frame_value * 2) << 6;
-					((D3_ANIM*) animation)->frame_data = m_alloc(header_or_frame_value, ANIM_FRAME_TABLE_ALLOC_TAG);
+					strncpy((char*) animation, name, 0x3f);
+					animation->frame_count = frameCount;
+					animation->first_frame = 0;
+					animation->last_frame = animation->frame_count - 1;
+					animation->normals_calculated = 0;
+					animation->loop = loop;
+					animation->frame_data =
+						m_alloc(animation->frame_count * sizeof(ANIM_STREAM_FRAME), ANIM_FRAME_TABLE_ALLOC_TAG);
 				}
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x33) {
+			if (token == 0x33) {
 				vfs_ReadByte(stream, &has_vertex_chunks);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x24) {
+			if (token == 0x24) {
 				vfs_ReadByte(stream, &has_uv_face_chunks);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x37) {
+			if (token == 0x37) {
 				vfs_ReadDwordTL(stream, &attachment_count);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->attachment_count = attachment_count;
+					animation->attachment_count = attachment_count;
 				}
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x36) {
+			if (token == 0x36) {
 				vfs_ReadDwordTL(stream, &mesh_chunk_count);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x34) {
+			if (token == 0x34) {
 				vfs_ReadDwordTL(stream, &vertex_count_override);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x35) {
+			if (token == 0x35) {
 				vfs_ReadDwordTL(stream, &uv_face_count_override);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x29) {
+			if (token == 0x29) {
 				vfs_ReadDwordTL(stream, &first_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->first_frame = first_frame_override;
+					animation->first_frame = first_frame_override;
 				}
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value == 0x2a) {
+			if (token == 0x2a) {
 				vfs_ReadDwordTL(stream, &last_frame_override);
 				if (animation != 0) {
-					((D3_ANIM*) animation)->last_frame = last_frame_override;
+					animation->last_frame = last_frame_override;
 				}
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (animation != 0 && ((D3_ANIM*) animation)->first_frame > ((D3_ANIM*) animation)->last_frame) {
-				header_or_frame_value = ((D3_ANIM*) animation)->last_frame;
-				((D3_ANIM*) animation)->last_frame = ((D3_ANIM*) animation)->first_frame;
-				((D3_ANIM*) animation)->first_frame = header_or_frame_value;
+			if (animation != 0 && animation->first_frame > animation->last_frame) {
+				i = animation->last_frame;
+				animation->last_frame = animation->first_frame;
+				animation->first_frame = i;
 			}
-			for (header_or_frame_value = 0; header_or_frame_value < frameCount; header_or_frame_value++) {
+			for (i = 0; i < frameCount; i++) {
 				frame_time = -1;
-				vertex_count_or_output_offset = 0;
-				for (mesh_or_vertex_index = 0; mesh_or_vertex_index < mesh_chunk_count; mesh_or_vertex_index++) {
-					if (token_or_frame_value == 0x18) {
+				vertex_base = 0;
+				for (mesh = 0; mesh < mesh_chunk_count; mesh++) {
+					if (token == 0x18) {
 						vfs_ReadDwordTL(stream, &frame_time);
 						if (animation != 0) {
-							*(int*) (header_or_frame_value * 0xc0 + (int) ((D3_ANIM*) animation)->frame_data) =
-								frame_time;
+							ANIM_FRAMES(animation)[i].time = frame_time;
 						}
-						token_or_frame_value = vfs_ReadStreamToken(stream);
+						token = vfs_ReadStreamToken(stream);
 					}
 					vertex_count = 0;
-					if (has_vertex_chunks != 0 && token_or_frame_value == 0x19) {
+					if (has_vertex_chunks != 0 && token == 0x19) {
 						vfs_ReadDwordTL(stream, &vertex_count);
 						if (animation != 0) {
-							if (((D3_ANIM*) animation)->vertex_count == 0) {
+							if (animation->vertex_count == 0) {
 								if (vertex_count_override >= 0) {
-									((D3_ANIM*) animation)->vertex_count = vertex_count_override;
+									animation->vertex_count = vertex_count_override;
 								}
 								else {
-									((D3_ANIM*) animation)->vertex_count = vertex_count;
+									animation->vertex_count = vertex_count;
 								}
 							}
-							else if (
-								vertex_count_override == -1 && ((D3_ANIM*) animation)->vertex_count != vertex_count
-							) {
+							else if (vertex_count_override == -1 && animation->vertex_count != vertex_count) {
 								ReportMessage(ANIM_VERTEX_COUNT_ERROR);
 							}
 						}
-						token_or_frame_value = vfs_ReadStreamToken(stream);
+						token = vfs_ReadStreamToken(stream);
 					}
-					if (token_or_frame_value == 0x21) {
-						if (animation != 0 && vertex_count_or_output_offset == 0) {
+					if (token == 0x21) {
+						if (animation != 0 && vertex_base == 0) {
 							if (vertex_count_override > 0) {
-								frame_or_vertex_address =
-									(int) m_alloc(vertex_count_override * 0xc, ANIM_VERTEX_DELTAS_ALLOC_TAG);
-								*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-										 (int) ((D3_ANIM*) animation)->frame_data) = frame_or_vertex_address;
+								j = (int) (ANIM_FRAMES(animation)[i].points = m_alloc(
+											   vertex_count_override * sizeof(ANIM_VEC3),
+											   ANIM_VERTEX_DELTAS_ALLOC_TAG
+										   ));
 							}
 							else {
-								frame_or_vertex_address =
-									(int) m_alloc((vertex_count + vertex_count * 2) << 2, ANIM_VERTEX_DELTAS_ALLOC_TAG);
-								*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-										 (int) ((D3_ANIM*) animation)->frame_data) = frame_or_vertex_address;
+								ANIM_FRAMES(animation)
+								[i].points = m_alloc(
+									(vertex_base + vertex_count) * sizeof(ANIM_VEC3),
+									ANIM_VERTEX_DELTAS_ALLOC_TAG
+								);
 							}
 						}
-						token_or_frame_value = 0;
-						if (vertex_count > 0) {
-							frame_or_vertex_byte_offset = vertex_count_or_output_offset * 0xc;
-							do {
-								vfs_ReadVec3(stream, primary_vector_scratch);
-								if (animation != 0) {
-									if (header_or_frame_value == 0) {
-										*(float*) (frame_or_vertex_byte_offset +
-												   *(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc)) =
-											primary_vector_scratch[0];
-										*(float*) (*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-															(int) ((D3_ANIM*) animation)->frame_data) +
-												   4 + frame_or_vertex_byte_offset) = primary_vector_scratch[1];
-										*(float*) (*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-															(int) ((D3_ANIM*) animation)->frame_data) +
-												   8 + frame_or_vertex_byte_offset) = primary_vector_scratch[2];
-									}
-									else {
-										*(float*) (frame_or_vertex_byte_offset +
-												   *(int*) (header_or_frame_value * 0xc0 + 0xbc +
-															(int) ((D3_ANIM*) animation)->frame_data)) =
-											primary_vector_scratch[0] -
-											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) +
-													   frame_or_vertex_byte_offset);
-										*(float*) (*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-															(int) ((D3_ANIM*) animation)->frame_data) +
-												   4 + frame_or_vertex_byte_offset) =
-											primary_vector_scratch[1] -
-											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + 4 +
-													   frame_or_vertex_byte_offset);
-										*(float*) (*(int*) (header_or_frame_value * 0xc0 + 0xbc +
-															(int) ((D3_ANIM*) animation)->frame_data) +
-												   8 + frame_or_vertex_byte_offset) =
-											primary_vector_scratch[2] -
-											*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + 8 +
-													   frame_or_vertex_byte_offset);
-									}
+						for (j = 0; j < vertex_count; j++) {
+							vfs_ReadVec3(stream, &vec);
+							if (animation != 0) {
+								if (i == 0) {
+									ANIM_FRAMES(animation)[i].points[vertex_base + j].x = vec.x;
+									ANIM_FRAMES(animation)[i].points[vertex_base + j].y = vec.y;
+									ANIM_FRAMES(animation)[i].points[vertex_base + j].z = vec.z;
 								}
-								token_or_frame_value++;
-								frame_or_vertex_byte_offset += 0xc;
-							} while (token_or_frame_value < vertex_count);
+								else {
+									ANIM_FRAMES(animation)
+									[i].points[vertex_base + j].x =
+										vec.x - ANIM_FRAMES(animation)[0].points[vertex_base + j].x;
+									ANIM_FRAMES(animation)
+									[i].points[vertex_base + j].y =
+										vec.y - ANIM_FRAMES(animation)[0].points[vertex_base + j].y;
+									ANIM_FRAMES(animation)
+									[i].points[vertex_base + j].z =
+										vec.z - ANIM_FRAMES(animation)[0].points[vertex_base + j].z;
+								}
+							}
 						}
-						vertex_count_or_output_offset += vertex_count;
-						token_or_frame_value = vfs_ReadStreamToken(stream);
-						if (token_or_frame_value != 0x28) {
+						vertex_base += vertex_count;
+						token = vfs_ReadStreamToken(stream);
+						if (token != 0x28) {
 							ReportMessage(ANIM_VERTEX_END_TOKEN_ERROR);
 						}
 						else {
-							token_or_frame_value = vfs_ReadStreamToken(stream);
+							token = vfs_ReadStreamToken(stream);
 						}
 					}
-					if (has_uv_face_chunks != 0 && token_or_frame_value == 0x1a) {
+					if (has_uv_face_chunks != 0 && token == 0x1a) {
 						vfs_ReadDwordTL(stream, &uv_face_count);
-						token_or_frame_value = vfs_ReadStreamToken(stream);
-						if (token_or_frame_value == 0x22) {
-							token_or_frame_value = 0;
-							if (uv_face_count > 0) {
-								do {
-									vfs_ReadVec3(stream, primary_vector_scratch);
-									vfs_ReadVec3(stream, secondary_vector_scratch);
-									token_or_frame_value++;
-								} while (token_or_frame_value < uv_face_count);
+						token = vfs_ReadStreamToken(stream);
+						if (token == 0x22) {
+							for (j = 0; j < uv_face_count; j++) {
+								vfs_ReadVec3(stream, &vec);
+								vfs_ReadVec3(stream, &vec2);
 							}
-							token_or_frame_value = vfs_ReadStreamToken(stream);
+							token = vfs_ReadStreamToken(stream);
 						}
-						if (token_or_frame_value != 0x28) {
+						if (token != 0x28) {
 							ReportMessage(ANIM_UV_END_TOKEN_ERROR);
 						}
 						else {
-							token_or_frame_value = vfs_ReadStreamToken(stream);
+							token = vfs_ReadStreamToken(stream);
 						}
 					}
 				}
-				if (token_or_frame_value == 0x31) {
-					vfs_ReadVec3(stream, primary_vector_scratch);
-					vfs_ReadVec3(stream, secondary_vector_scratch);
+				if (token == 0x31) {
+					vfs_ReadVec3(stream, &vec);
+					vfs_ReadVec3(stream, &vec2);
 					if (animation != 0) {
-						*(float*) (header_or_frame_value * 0xc0 + 0x20 + (int) ((D3_ANIM*) animation)->frame_data) =
-							primary_vector_scratch[0];
-						*(float*) (header_or_frame_value * 0xc0 + 0x24 + (int) ((D3_ANIM*) animation)->frame_data) =
-							primary_vector_scratch[1];
-						*(float*) (header_or_frame_value * 0xc0 + 0x28 + (int) ((D3_ANIM*) animation)->frame_data) =
-							primary_vector_scratch[2];
-						*(float*) (header_or_frame_value * 0xc0 + 0x2c + (int) ((D3_ANIM*) animation)->frame_data) =
-							secondary_vector_scratch[0];
-						*(float*) (header_or_frame_value * 0xc0 + 0x30 + (int) ((D3_ANIM*) animation)->frame_data) =
-							secondary_vector_scratch[1];
-						*(float*) (header_or_frame_value * 0xc0 + 0x34 + (int) ((D3_ANIM*) animation)->frame_data) =
-							secondary_vector_scratch[2];
+						ANIM_FRAMES(animation)[i].position.x = vec.x;
+						ANIM_FRAMES(animation)[i].position.y = vec.y;
+						ANIM_FRAMES(animation)[i].position.z = vec.z;
+						ANIM_FRAMES(animation)[i].rotation.x = vec2.x;
+						ANIM_FRAMES(animation)[i].rotation.y = vec2.y;
+						ANIM_FRAMES(animation)[i].rotation.z = vec2.z;
 					}
-					token_or_frame_value = vfs_ReadStreamToken(stream);
+					token = vfs_ReadStreamToken(stream);
 				}
-				attachment_or_vertex_index = 0;
-				if (attachment_count > 0) {
-					vertex_count_or_output_offset = (int) (animation + 0x40);
-					do {
-						if (token_or_frame_value == 0x38) {
-							vfs_ReadCString(stream, (char*) vertex_count_or_output_offset);
-							token_or_frame_value = vfs_ReadStreamToken(stream);
-						}
-						if (token_or_frame_value == 0x39) {
-							vfs_ReadVec3(
-								stream,
-								(void*) ((int) ((D3_ANIM*) animation)->frame_data + 0x54 +
-										 (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18)
-							);
-							token_or_frame_value = vfs_ReadStreamToken(stream);
-						}
-						if (token_or_frame_value == 0x3a) {
-							vfs_ReadVec3(
-								stream,
-								(void*) ((int) ((D3_ANIM*) animation)->frame_data +
-										 (attachment_or_vertex_index + 4 + header_or_frame_value * 8) * 0x18)
-							);
-							token_or_frame_value = vfs_ReadStreamToken(stream);
-						}
-						attachment_or_vertex_index++;
-						vertex_count_or_output_offset += 0x40;
-					} while (attachment_or_vertex_index < attachment_count);
+				for (j = 0; j < attachment_count; j++) {
+					if (token == 0x38) {
+						vfs_ReadCString(stream, (char*) animation + 0x40 + j * 0x40);
+						token = vfs_ReadStreamToken(stream);
+					}
+					if (token == 0x39) {
+						vfs_ReadVec3(stream, &ANIM_FRAMES(animation)[i].attachments[j].position);
+						token = vfs_ReadStreamToken(stream);
+					}
+					if (token == 0x3a) {
+						vfs_ReadVec3(stream, &ANIM_FRAMES(animation)[i].attachments[j].rotation);
+						token = vfs_ReadStreamToken(stream);
+					}
 				}
 			}
-			if (token_or_frame_value == 0x32) {
-				vfs_ReadVec3(stream, primary_vector_scratch);
-				vfs_ReadVec3(stream, secondary_vector_scratch);
-				token_or_frame_value = vfs_ReadStreamToken(stream);
+			if (token == 0x32) {
+				vfs_ReadVec3(stream, &vec);
+				vfs_ReadVec3(stream, &vec2);
+				token = vfs_ReadStreamToken(stream);
 			}
-			if (token_or_frame_value != 0x2f) {
+			if (token != 0x2f) {
 				ReportMessage(ANIM_CHUNK_END_TOKEN_ERROR);
 			}
 			if (animation != 0) {
@@ -354,229 +345,95 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				if (uv_face_count_override >= 0) {
 					uv_face_count = uv_face_count_override;
 				}
-				if (((D3_ANIM*) animation)->first_frame < 0) {
-					((D3_ANIM*) animation)->first_frame = 0;
+				if (animation->first_frame < 0) {
+					animation->first_frame = 0;
 				}
-				token_or_frame_value = ((D3_ANIM*) animation)->frame_count;
-				if (((D3_ANIM*) animation)->first_frame >= token_or_frame_value) {
-					((D3_ANIM*) animation)->first_frame = token_or_frame_value - 1;
+				if (animation->first_frame >= animation->frame_count) {
+					animation->first_frame = animation->frame_count - 1;
 				}
-				if (((D3_ANIM*) animation)->last_frame < 0) {
-					((D3_ANIM*) animation)->last_frame = 0;
+				if (animation->last_frame < 0) {
+					animation->last_frame = 0;
 				}
-				if (((D3_ANIM*) animation)->last_frame >= token_or_frame_value) {
-					((D3_ANIM*) animation)->last_frame = token_or_frame_value - 1;
+				if (animation->last_frame >= animation->frame_count) {
+					animation->last_frame = animation->frame_count - 1;
 				}
-				for (header_or_frame_value = 0; header_or_frame_value < frameCount - 1; header_or_frame_value++) {
-					token_or_frame_value = (int) ((D3_ANIM*) animation)->frame_data;
-					frame_or_vertex_address = header_or_frame_value * 0xc0 + token_or_frame_value;
-					*(int*) (frame_or_vertex_address + 4) =
-						*(int*) ((header_or_frame_value * 3 + 3) * 0x40 + token_or_frame_value) -
-						*(int*) frame_or_vertex_address;
+				for (i = 0; i < frameCount - 1; i++) {
+					ANIM_FRAMES(animation)
+					[i].duration = ANIM_FRAMES(animation)[i + 1].time - ANIM_FRAMES(animation)[i].time;
 				}
-				token_or_frame_value = frameCount * 0xc0 + (int) ((D3_ANIM*) animation)->frame_data;
-				*(int*) (token_or_frame_value - 0xbc) = *(int*) (token_or_frame_value - 0x17c);
-				for (header_or_frame_value = 1; header_or_frame_value < frameCount; header_or_frame_value++) {
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					{
-						float base_x = *(float*) (frame_or_vertex_address + 0x20);
-						*(float*) (header_or_frame_value * 0xc0 + 0x20 + frame_or_vertex_address) =
-							*(float*) (header_or_frame_value * 0xc0 + 0x20 + frame_or_vertex_address) - base_x;
-					}
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					*(float*) (header_or_frame_value * 0xc0 + 0x24 + frame_or_vertex_address) =
-						*(float*) (header_or_frame_value * 0xc0 + 0x24 + frame_or_vertex_address) -
-						*(float*) (frame_or_vertex_address + 0x24);
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					*(float*) (header_or_frame_value * 0xc0 + 0x28 + frame_or_vertex_address) =
-						*(float*) (header_or_frame_value * 0xc0 + 0x28 + frame_or_vertex_address) -
-						*(float*) (frame_or_vertex_address + 0x28);
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					*(float*) (header_or_frame_value * 0xc0 + 0x2c + frame_or_vertex_address) =
-						*(float*) (header_or_frame_value * 0xc0 + 0x2c + frame_or_vertex_address) -
-						*(float*) (frame_or_vertex_address + 0x2c);
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					*(float*) (header_or_frame_value * 0xc0 + 0x30 + frame_or_vertex_address) =
-						*(float*) (header_or_frame_value * 0xc0 + 0x30 + frame_or_vertex_address) -
-						*(float*) (frame_or_vertex_address + 0x30);
-					frame_or_vertex_address = (int) ((D3_ANIM*) animation)->frame_data;
-					*(float*) (header_or_frame_value * 0xc0 + 0x34 + frame_or_vertex_address) =
-						*(float*) (header_or_frame_value * 0xc0 + 0x34 + frame_or_vertex_address) -
-						*(float*) (frame_or_vertex_address + 0x34);
+				ANIM_FRAMES(animation)[frameCount - 1].duration = ANIM_FRAMES(animation)[frameCount - 2].duration;
+				for (i = 1; i < frameCount; i++) {
+					ANIM_FRAMES(animation)[i].position.x -= ANIM_FRAMES(animation)[0].position.x;
+					ANIM_FRAMES(animation)[i].position.y -= ANIM_FRAMES(animation)[0].position.y;
+					ANIM_FRAMES(animation)[i].position.z -= ANIM_FRAMES(animation)[0].position.z;
+					ANIM_FRAMES(animation)[i].rotation.x -= ANIM_FRAMES(animation)[0].rotation.x;
+					ANIM_FRAMES(animation)[i].rotation.y -= ANIM_FRAMES(animation)[0].rotation.y;
+					ANIM_FRAMES(animation)[i].rotation.z -= ANIM_FRAMES(animation)[0].rotation.z;
 				}
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x20) = 0;
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x24) = 0;
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x28) = 0;
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x2c) = 0;
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x30) = 0;
-				*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0x34) = 0;
-				for (header_or_frame_value = 0; header_or_frame_value < ((D3_ANIM*) animation)->vertex_count;
-					 header_or_frame_value++) {
-					*(int*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + header_or_frame_value * 0xc) =
-						0;
-					*(int*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + 4 +
-							 header_or_frame_value * 0xc) = 0;
-					*(int*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xbc) + 8 +
-							 header_or_frame_value * 0xc) = 0;
+				ANIM_FRAMES(animation)[0].position.x = 0;
+				ANIM_FRAMES(animation)[0].position.y = 0;
+				ANIM_FRAMES(animation)[0].position.z = 0;
+				ANIM_FRAMES(animation)[0].rotation.x = 0;
+				ANIM_FRAMES(animation)[0].rotation.y = 0;
+				ANIM_FRAMES(animation)[0].rotation.z = 0;
+				for (i = 0; i < animation->vertex_count; i++) {
+					ANIM_FRAMES(animation)[0].points[i].x = 0;
+					ANIM_FRAMES(animation)[0].points[i].y = 0;
+					ANIM_FRAMES(animation)[0].points[i].z = 0;
 				}
-				for (header_or_frame_value = 0; header_or_frame_value < frameCount; header_or_frame_value++) {
-					if (((D3_ANIM*) animation)->loop != 0) {
-						frame_or_vertex_byte_offset = 0;
-						for (attachment_or_vertex_index = 0;
-							 attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;
-							 attachment_or_vertex_index++) {
-							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-												header_or_frame_value * 0xc0 + 0xbc) +
-									   frame_or_vertex_byte_offset) =
-								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-													header_or_frame_value * 0xc0 + 0xbc) +
-										   frame_or_vertex_byte_offset) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x20 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
-							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-												header_or_frame_value * 0xc0 + 0xbc) +
-									   4 + frame_or_vertex_byte_offset) =
-								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-													header_or_frame_value * 0xc0 + 0xbc) +
-										   4 + frame_or_vertex_byte_offset) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x24 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
-							*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-												header_or_frame_value * 0xc0 + 0xbc) +
-									   8 + frame_or_vertex_byte_offset) =
-								*(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-													header_or_frame_value * 0xc0 + 0xbc) +
-										   8 + frame_or_vertex_byte_offset) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x28 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
-							frame_or_vertex_byte_offset += 0xc;
+				for (i = 0; i < frameCount; i++) {
+					if (animation->loop != 0) {
+						for (j = 0; j < animation->vertex_count; j++) {
+							ANIM_FRAMES(animation)[i].points[j].x -= ANIM_FRAMES(animation)[i].position.x;
+							ANIM_FRAMES(animation)[i].points[j].y -= ANIM_FRAMES(animation)[i].position.y;
+							ANIM_FRAMES(animation)[i].points[j].z -= ANIM_FRAMES(animation)[i].position.z;
 						}
-						for (attachment_or_vertex_index = 0; attachment_or_vertex_index < attachment_count;
-							 attachment_or_vertex_index++) {
-							*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x54 +
-									   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) =
-								*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x54 +
-										   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x20 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
-							*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x58 +
-									   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) =
-								*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x58 +
-										   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x24 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
-							*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x5c +
-									   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) =
-								*(float*) ((int) ((D3_ANIM*) animation)->frame_data + 0x5c +
-										   (attachment_or_vertex_index + header_or_frame_value * 8) * 0x18) -
-								*(float*) (header_or_frame_value * 0xc0 + 0x28 +
-										   (int) ((D3_ANIM*) animation)->frame_data);
+						for (j = 0; j < attachment_count; j++) {
+							ANIM_FRAMES(animation)[i].attachments[j].position.x -= ANIM_FRAMES(animation)[i].position.x;
+							ANIM_FRAMES(animation)[i].attachments[j].position.y -= ANIM_FRAMES(animation)[i].position.y;
+							ANIM_FRAMES(animation)[i].attachments[j].position.z -= ANIM_FRAMES(animation)[i].position.z;
 						}
 					}
-					primary_vector_scratch[4] = 1e+10f;
-					primary_vector_scratch[5] = 1e+10f;
-					primary_vector_scratch[6] = 1e+10f;
-					secondary_vector_scratch[4] = -1e+10f;
-					secondary_vector_scratch[5] = -1e+10f;
-					secondary_vector_scratch[6] = flt_neg_1e10;
-					if (vertex_count > 0) {
-						frame_or_vertex_address =
-							*(int*) (header_or_frame_value * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->frame_data);
-						if (vertex_count > 0) {
-							attachment_or_vertex_index = vertex_count;
-							do {
-								if (*(float*) frame_or_vertex_address > primary_vector_scratch[4]) {
-									primary_vector_scratch[4] = *(float*) frame_or_vertex_address;
-								}
-								if (*(float*) (frame_or_vertex_address + 4) > primary_vector_scratch[5]) {
-									primary_vector_scratch[5] = *(float*) (frame_or_vertex_address + 4);
-								}
-								if (*(float*) (frame_or_vertex_address + 8) > primary_vector_scratch[6]) {
-									primary_vector_scratch[6] = *(float*) (frame_or_vertex_address + 8);
-								}
-								if (*(float*) frame_or_vertex_address < secondary_vector_scratch[4]) {
-									secondary_vector_scratch[4] = *(float*) frame_or_vertex_address;
-								}
-								if (*(float*) (frame_or_vertex_address + 4) < secondary_vector_scratch[5]) {
-									secondary_vector_scratch[5] = *(float*) (frame_or_vertex_address + 4);
-								}
-								if (!(*(float*) (frame_or_vertex_address + 8) >= secondary_vector_scratch[6])) {
-									secondary_vector_scratch[6] = *(float*) (frame_or_vertex_address + 8);
-								}
-								frame_or_vertex_address += 0xc;
-								attachment_or_vertex_index--;
-							} while (attachment_or_vertex_index != 0);
-						}
+					low.x = 1e+10f;
+					low.y = 1e+10f;
+					low.z = 1e+10f;
+					high.x = -1e+10f;
+					high.y = -1e+10f;
+					high.z = -1e+10f;
+					for (j = 0; j < vertex_count; j++) {
+						low.x = ANIM_MIN(ANIM_FRAMES(animation)[i].points[j].x, low.x);
+						low.y = ANIM_MIN(ANIM_FRAMES(animation)[i].points[j].y, low.y);
+						low.z = ANIM_MIN(ANIM_FRAMES(animation)[i].points[j].z, low.z);
+						high.x = ANIM_MAX(ANIM_FRAMES(animation)[i].points[j].x, high.x);
+						high.y = ANIM_MAX(ANIM_FRAMES(animation)[i].points[j].y, high.y);
+						high.z = ANIM_MAX(ANIM_FRAMES(animation)[i].points[j].z, high.z);
 					}
-					*(float*) (header_or_frame_value * 0xc0 + 8 + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[4];
-					*(float*) (header_or_frame_value * 0xc0 + 0xc + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[5];
-					*(float*) (header_or_frame_value * 0xc0 + 0x10 + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[6];
-					primary_vector_scratch[0] = secondary_vector_scratch[4] - primary_vector_scratch[4];
-					primary_vector_scratch[1] = secondary_vector_scratch[5] - primary_vector_scratch[5];
-					primary_vector_scratch[2] = secondary_vector_scratch[6] - primary_vector_scratch[6];
-					*(float*) (header_or_frame_value * 0xc0 + 0x14 + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[0] * 0.00392156886f;
-					*(float*) (header_or_frame_value * 0xc0 + 0x18 + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[1] * 0.00392156886f;
-					*(float*) (header_or_frame_value * 0xc0 + 0x1c + (int) ((D3_ANIM*) animation)->frame_data) =
-						primary_vector_scratch[2] * 0.00392156886f;
-					frame_or_vertex_address =
-						header_or_frame_value * 0xc0 + 4 + (int) ((D3_ANIM*) animation)->frame_data;
-					*(int*) frame_or_vertex_address = *(int*) frame_or_vertex_address * 3;
-					frame_or_vertex_address = (int) m_alloc(vertex_count * 3, ANIM_PACKED_VERTICES_ALLOC_TAG);
-					mesh_or_vertex_index = 0;
-					*(int*) (header_or_frame_value * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->frame_data) =
-						frame_or_vertex_address;
-					if (vertex_count > 0) {
-						stream = 0;
-						vertex_count_or_output_offset = 0;
-						do {
-							frame_or_vertex_byte_offset = header_or_frame_value * 0xc0;
-							secondary_vector_scratch[0] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-																			  0xbc + frame_or_vertex_byte_offset) +
-																	 (int) stream) -
-														  primary_vector_scratch[4];
-							secondary_vector_scratch[1] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-																			  0xbc + frame_or_vertex_byte_offset) +
-																	 4 + (int) stream) -
-														  primary_vector_scratch[5];
-							secondary_vector_scratch[2] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->frame_data +
-																			  0xbc + frame_or_vertex_byte_offset) +
-																	 8 + (int) stream) -
-														  primary_vector_scratch[6];
-							*(char*) (vertex_count_or_output_offset +
-									  *(int*) ((int) ((D3_ANIM*) animation)->frame_data + 0xb4 +
-											   frame_or_vertex_byte_offset)) =
-								(int) ((secondary_vector_scratch[0] * flt_255_0) / primary_vector_scratch[0]);
-							*(char*) (*(int*) (header_or_frame_value * 0xc0 + 0xb4 +
-											   (int) ((D3_ANIM*) animation)->frame_data) +
-									  1 + vertex_count_or_output_offset) =
-								(int) ((secondary_vector_scratch[1] * flt_255_0) / primary_vector_scratch[1]);
-							vertex_count_or_output_offset += 3;
-							stream = (char*) ((int) stream + 0xc);
-							*(char*) (*(int*) (header_or_frame_value * 0xc0 + 0xb4 +
-											   (int) ((D3_ANIM*) animation)->frame_data) +
-									  -1 + vertex_count_or_output_offset) =
-								(int) ((secondary_vector_scratch[2] * flt_255_0) / primary_vector_scratch[2]);
-							mesh_or_vertex_index++;
-						} while (mesh_or_vertex_index < vertex_count);
-						stream = (char*) saved_stream_handle;
+					ANIM_FRAMES(animation)[i].origin.x = low.x;
+					ANIM_FRAMES(animation)[i].origin.y = low.y;
+					ANIM_FRAMES(animation)[i].origin.z = low.z;
+					vec.x = high.x - low.x;
+					vec.y = high.y - low.y;
+					vec.z = high.z - low.z;
+					ANIM_FRAMES(animation)[i].scale.x = vec.x * 0.00392156886f;
+					ANIM_FRAMES(animation)[i].scale.y = vec.y * 0.00392156886f;
+					ANIM_FRAMES(animation)[i].scale.z = vec.z * 0.00392156886f;
+					ANIM_FRAMES(animation)[i].duration *= 3;
+					ANIM_FRAMES(animation)
+					[i].wpoints = m_alloc(vertex_count * sizeof(ANIM_PACKED_POINT), ANIM_PACKED_VERTICES_ALLOC_TAG);
+					for (j = 0; j < vertex_count; j++) {
+						vec2.x = ANIM_FRAMES(animation)[i].points[j].x - low.x;
+						vec2.y = ANIM_FRAMES(animation)[i].points[j].y - low.y;
+						vec2.z = ANIM_FRAMES(animation)[i].points[j].z - low.z;
+						ANIM_FRAMES(animation)[i].wpoints[j].x = (char) ((double) (vec2.x * 255.0f) / vec.x);
+						ANIM_FRAMES(animation)[i].wpoints[j].y = (char) ((double) (vec2.y * 255.0f) / vec.y);
+						ANIM_FRAMES(animation)[i].wpoints[j].z = (char) ((double) (vec2.z * 255.0f) / vec.z);
 					}
-					m_FreeTracked((void*) *(int*) (header_or_frame_value * 0xc0 + 0xbc +
-												   (int) ((D3_ANIM*) animation)->frame_data));
-					*(int*) (header_or_frame_value * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->frame_data) = 0;
+					m_FreeTracked(ANIM_FRAMES(animation)[i].points);
+					ANIM_FRAMES(animation)[i].points = 0;
 				}
 			}
 		}
 		CloseVfsStream(stream);
 	}
-	{
-		result = animation;
-		goto done;
-	}
-done:
-	return result;
+	return (char*) animation;
 }

@@ -12,39 +12,41 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
 	volatile int _t_29;
-	unsigned int count;
-	int step;
-	unsigned int i;
 	unsigned char* clamp;
+	unsigned char* clamp_mid;
 	short* cache;
 	int entries;
-	int size;
 	short* a;
 	short* b;
 	char* error;
+	char* error_mid;
 	int row;
 	int reverse;
-	unsigned char* map = 0;
+	int step;
 	short* down;
 	short* up;
 	int x;
 	int r;
 	int g;
-	unsigned int key;
+	int bl;
+	int key;
+	int two;
 	int index;
 	int dr;
 	int dg;
 	int db;
-	unsigned char* clamp_mid;
 
-	i = 0;
 	if (!dither) {
+		unsigned char* map;
+		unsigned int i;
+		unsigned int count;
+
 		count = (unsigned int) width * height;
 		map = malloc(32768);
 		if (!map) {
 			return 0;
 		}
-		for (; i < 32768; i++) {
+		for (i = 0; i < 32768; i++) {
 			if (d3_OctreeLevels[5][i].count) {
 				map[i] = d3_FindNearestPaletteColor(
 					(unsigned char) ((i >> 7) & 128) | (unsigned char) ((unsigned char) (i & 4) * 2) |
@@ -66,24 +68,23 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		return 1;
 	}
 	reverse = 0;
-	size = (width * 3 + 6) * 2;
+	entries = (width + 2) * 3;
 	clamp = malloc(768);
 	clamp_mid = clamp + 256;
 	cache = malloc(65536);
-	a = malloc(size);
-	b = malloc(size);
+	a = malloc(entries * sizeof(short));
+	b = malloc(entries * sizeof(short));
 	error = malloc(512);
+	error_mid = error + 256;
 	if (clamp && cache && a && b && error) {
-		if (width * 3 + 6 > 0) {
-			for (x = 0; x < width * 3 + 6; x++) {
-				a[x] = 0;
-			}
+		for (x = 0; x < entries; x++) {
+			a[x] = 0;
 		}
 		memset(cache, 255, 65536);
 		for (x = 0; x < 256; x++) {
 			clamp[x] = 0;
-			clamp_mid[x] = x;
-			clamp_mid[x + 256] = 255;
+			clamp[x + 256] = x;
+			clamp[x + 512] = 255;
 		}
 		for (x = 0; x < 256; x++) {
 			error[x] = -20;
@@ -97,14 +98,13 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				step = -1;
 				input += width * 3 - 3;
 				output += width - 1;
-				down = a + width * 3;
 				up = b + 3;
+				down = a + width * 3;
 			}
 			else {
 				step = 1;
-				_t_29 = b + width * 3;
-				down = _t_29;
 				up = a + 3;
+				down = b + width * 3;
 			}
 			down[2] = 0;
 			down[1] = 0;
@@ -112,45 +112,42 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 			for (x = width; x > 0; x--) {
 				r = clamp_mid[input[0] + ((up[0] + 8) >> 4)];
 				g = clamp_mid[input[1] + ((up[1] + 8) >> 4)];
-				size = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
-				key = (((r & 248) << 5) | (g & 248)) << 2 | (size >> 3);
+				bl = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
+				key = (((r & 248) << 5) | (g & 248)) << 2 | (bl >> 3);
 				if (cache[key] < 0) {
-					cache[key] = d3_FindNearestPaletteColor(r, g, size);
+					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
 				}
-				down -= 3;
-				up += 3;
-				*output = *(unsigned char*) &cache[key];
+				*output = (unsigned char) cache[key];
 				index = cache[key];
-				r -= d3_OctreePalette[0][index];
-				dr = (error + 256)[r];
-				g -= d3_OctreePalette[1][index];
-				size -= d3_OctreePalette[2][index];
-				dg = (error + 256)[g];
-				down[0] = dr;
-				entries = dr + dr;
-				db = (error + 256)[size];
-				dr += entries;
-				down[6] += (short) dr;
-				dr += entries;
-				down[3] += (short) dr;
-				entries += dr;
-				up[0] += (short) entries;
-				entries = dg + dg;
-				down[1] = dg;
-				dg += entries;
-				down[7] += (short) dg;
-				dg += entries;
-				down[4] += (short) dg;
-				entries += dg;
-				up[1] += (short) entries;
-				entries = db + db;
-				down[2] = db;
-				db += entries;
-				down[8] += (short) db;
-				db += entries;
-				down[5] += (short) db;
-				entries += db;
-				up[2] += (short) entries;
+				dr = error_mid[r - d3_OctreePalette[0][index]];
+				dg = error_mid[g - d3_OctreePalette[1][index]];
+				db = error_mid[bl - d3_OctreePalette[2][index]];
+				two = dr * 2;
+				down[-3] = dr;
+				dr += two;
+				down[3] += dr;
+				dr += two;
+				down[0] += dr;
+				dr += two;
+				up[3] += dr;
+				two = dg * 2;
+				down[-2] = dg;
+				dg += two;
+				down[4] += dg;
+				dg += two;
+				down[1] += dg;
+				dg += two;
+				up[4] += dg;
+				two = db * 2;
+				down[-1] = db;
+				db += two;
+				down[5] += db;
+				db += two;
+				down[2] += db;
+				db += two;
+				up[5] += db;
+				up += 3;
+				down -= 3;
 				input += step * 3;
 				output += step;
 			}

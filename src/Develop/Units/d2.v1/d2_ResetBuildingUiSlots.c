@@ -9,11 +9,8 @@ typedef struct {
 } Pair;
 /* SIZE 0x14 */
 
-#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
-#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
-#endif
 extern char gm_EntitySlotTable[];
 extern int d2_RunMetalProduktionDialog(char* building);
 typedef Slot_778da0 Slot;
@@ -30,6 +27,10 @@ extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern char g_7f4e1c[];
 extern char g_7f4e28[];
 extern int g_10162e0[][243];
+extern int gm_CollectedTradeItemIds[];
+extern char g_770cfc[];
+extern char g_770d08[];
+extern int g_f8f4b0[][241];
 /* ADDRESS: GOLDDETL 0x00579e00 */
 /* ADDRESS: GOLDDE 0x0058bbd0 */
 void d2_ResetBuildingUiSlots(void)
@@ -205,7 +206,6 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x8b55c0
 #define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#define WINDOW_MARGIN(window, side) (g_10162e0[(window)][(side) + 2])
 #elif defined(REBREW_GOLD)
 #define PROD_ROW_INGREDIENT_IDS 0x6f5324
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x6f5334
@@ -216,7 +216,6 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x889400
 #define ADDR_10162E8 ((int) d2_Windows + 0x398)
-#define WINDOW_MARGIN(window, side) (d2_Windows[(window)].margin[(side)])
 #else
 #define PROD_ROW_INGREDIENT_IDS ((int) d2_ProductionPanels + 0x4)
 #define PROD_ROW_INGREDIENT_AMOUNTS ((int) d2_ProductionPanels + 0x14)
@@ -227,7 +226,6 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x90d520
 #define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#define WINDOW_MARGIN(window, side) (g_10162e0[(window)][(side) + 2])
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLD 0x00593230 */
@@ -243,13 +241,18 @@ int d2_RunMetalProduktionDialog(char* building)
 	int form_id;
 	int t;
 	int found;
+#if !defined(REBREW_GOLD)
 	int i;
+#endif
 	int k;
 	int j;
 	int m;
 	int* existing_panel;
 	int* action_product_row;
 	int has_selected_worker;
+#if defined(REBREW_GOLD)
+	int i;
+#endif
 	int panel_count;
 	int q;
 	int sel;
@@ -269,10 +272,17 @@ int d2_RunMetalProduktionDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
-	WINDOW_MARGIN(d2_CurrentWindowId, 0) = 0xe;
-	WINDOW_MARGIN(d2_CurrentWindowId, 1) = 0xe;
-	WINDOW_MARGIN(d2_CurrentWindowId, 2) = 0xe;
-	WINDOW_MARGIN(d2_CurrentWindowId, 3) = 0xe;
+#if defined(REBREW_GOLD)
+	g_f8f4b0[d2_CurrentWindowId][2] = 0xe;
+	g_f8f4b0[d2_CurrentWindowId][3] = 0xe;
+	g_f8f4b0[d2_CurrentWindowId][4] = 0xe;
+	g_f8f4b0[d2_CurrentWindowId][5] = 0xe;
+#else
+	g_10162e0[d2_CurrentWindowId][2] = 0xe;
+	g_10162e0[d2_CurrentWindowId][3] = 0xe;
+	g_10162e0[d2_CurrentWindowId][4] = 0xe;
+	g_10162e0[d2_CurrentWindowId][5] = 0xe;
+#endif
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,
@@ -318,10 +328,18 @@ int d2_RunMetalProduktionDialog(char* building)
 							if (*p == 0xffff) {
 								break;
 							}
+#if defined(REBREW_GOLD)
+							row = *(char**) (g_770cfc + *p * 0x21c);
+#else
 							row = *(char**) (g_7f4e1c + *p * 0x21c);
+#endif
 							if (row && (*row == 4) && (*(int*) (row + 0x10) == *(int*) (building + 1)) &&
 								(*(unsigned short*) (row + 0xac) == d2_ProductionPanels[k].product_id)) {
+#if defined(REBREW_GOLD)
+								g_770d08[*p * 0x21c] = 1;
+#else
 								g_7f4e28[*p * 0x21c] = 1;
+#endif
 							}
 							p += 10;
 						} while ((int) p < PROD_WORKER_END);
@@ -346,14 +364,21 @@ int d2_RunMetalProduktionDialog(char* building)
 							req.f8 = *(unsigned int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + PROD_ENTITY_ID_BASE);
 						}
 						m = *(unsigned int*) (building + 1);
+#if defined(REBREW_GOLD)
+						req.f12 = m;
+						req.f16 = 0;
+						req.f20 = 0;
+#endif
 						req.game_time = gm_GameTime;
 						req.game_time_hour = gm_GameTimeHour;
 						req.game_time_slice_dword = gm_GameTimeSliceDword;
 						req.game_time_tail_word = gm_GameTimeTailWord;
 						req.id = d2_ProductionPanels[k].product_id;
+#if !defined(REBREW_GOLD)
 						req.f12 = m;
 						req.f16 = 0;
 						req.f20 = 0;
+#endif
 						req.flag36 = 1;
 						req.neg5c = -1;
 						req.f68 = m;
@@ -430,24 +455,11 @@ int d2_RunMetalProduktionDialog(char* building)
 			}
 		}
 		gm_CollectTradeItemsByKind(building);
-		i = 0;
-		if (panel_count < 0x10) {
-			p = (int*) METAL_PRODUCT_IDS;
-			acc = (int*) (PROD_ROWS + panel_count * 0x58);
-			do {
-				if (i >= (int) gm_CollectedTradeItemCount) {
-					break;
-				}
-				row = (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*p]));
-				if (*row == 0x17) {
-					goto nextcand;
-				}
+		for (i = 0; panel_count < 0x10 && i < (int) gm_CollectedTradeItemCount; i++) {
+			row = (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[gm_CollectedTradeItemIds[i]]));
+			if (*row != 0x17) {
 				found = 1;
-				j = 0;
-				while (1) {
-					if (j >= 4) {
-						break;
-					}
+				for (j = 0; found && j < 4; j++) {
 					if (((OBJECT_PROTOTYPE*) row)->ingredient_ids[j]) {
 						m = gm_QueryEntities(
 							*(unsigned int*) (t + 0x14),
@@ -459,42 +471,19 @@ int d2_RunMetalProduktionDialog(char* building)
 							found = 0;
 						}
 					}
-					j++;
-					if (!found) {
-						goto nextcand;
-					}
 				}
 				if (found) {
-					sel = panel_count;
 					found = 1;
-					m = 0;
-					existing_panel = (int*) PROD_ROWS;
-					while (1) {
-						if (m >= sel) {
-							break;
-						}
-						if (*existing_panel == *p) {
+					for (m = 0; found && m < panel_count; m++) {
+						if (d2_ProductionPanels[m].product_id == gm_CollectedTradeItemIds[i]) {
 							found = 0;
 						}
-						m++;
-						existing_panel += 0x16;
-						if (!found) {
-							break;
-						}
 					}
-					if (!found) {
-						goto nextcand;
-					}
-					if ((int) acc < (PROD_ROW_LAST + 1)) {
-						*acc = *p;
-						panel_count++;
-						acc += 0x16;
+					if (found && panel_count < 0x10) {
+						d2_ProductionPanels[panel_count++].product_id = gm_CollectedTradeItemIds[i];
 					}
 				}
-			nextcand:
-				i++;
-				p++;
-			} while ((int) acc < (PROD_ROW_LAST + 1));
+			}
 		}
 		for (k = 0; k < panel_count; k++) {
 			d2_ProductionPanels[k].x50 = 0x7fffffff;

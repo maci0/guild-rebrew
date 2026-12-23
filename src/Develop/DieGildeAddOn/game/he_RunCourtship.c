@@ -48,8 +48,6 @@ void he_RunCourtship(char* action_record)
 	ENTITY_SLOT* zielperson;
 	int eignung;
 	int rest_schritte;
-	char nachricht[0x114];
-	char zeile_buf[0xec];
 	char text_buf[0x200];
 	char arbeits_buf[0x200];
 
@@ -71,7 +69,8 @@ void he_RunCourtship(char* action_record)
 	}
 	((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
 	switch (((HE_ACTION_RECORD*) action_record)->action_state) {
-	case 0:
+	case 0: {
+		char zeile_buf[0x200];
 		eignung =
 			gm_CanCourtEntity(((HE_ACTION_RECORD*) action_record)->f_ac.s32, ((HE_ACTION_RECORD*) action_record)->f_b0);
 		if (eignung == -0x405) {
@@ -80,7 +79,7 @@ void he_RunCourtship(char* action_record)
 			((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
 			io_FormatTextBuffer(text_buf, 0x42f6, zielperson->entity_index.u16);
 			he_PostEntityMessage(werber->entity_id.s32, werber->entity_id.s32, text_buf, 1, 0x5f4, 0);
-			return;
+			break;
 		}
 		else if (eignung == -0x406) {
 			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
@@ -115,7 +114,8 @@ void he_RunCourtship(char* action_record)
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cef, ziel_ehepartner->entity_index.u16);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf0, zielperson->entity_index.u16);
 			}
-			goto Lpostneg;
+			he_PostEntityMessage(werber->entity_id.s32, werber->entity_id.s32, zeile_buf, 1, 0x5f4, 0);
+			goto Lneg;
 		}
 		if (eignung == 0) {
 			if (werber->entity_state.u8 == 6) {
@@ -182,6 +182,7 @@ void he_RunCourtship(char* action_record)
 		((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
 		cm_SendSetHE(0, action_record);
 		return;
+	}
 	case 1:
 		cm_SendLogAction(str_werbung);
 		cm_BeginPacketFieldDelta(zielperson, zielperson->entity_id.s32);
@@ -198,19 +199,12 @@ void he_RunCourtship(char* action_record)
 		gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 1, 0);
 		((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(5, action_record);
 		return;
-	case 2:
-	case 3:
-		return;
-	case 4:
-		gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
-		return;
 	case 5:
 		if (((werber->spouse_entity_id == zielperson->entity_id.s32) &
-			 (zielperson->spouse_entity_id == werber->entity_id.s32)) == 0) {
+			 (zielperson->spouse_entity_id == werber->entity_id.s32) & 1) == 0) {
+			char zeile_buf[0x200];
 			ENTITY_SLOT* eltern_a;
 			ENTITY_SLOT* ziel_ehepartner;
-			ENTITY_SLOT* zwischen_person;
 			if (werber->entity_state.u8 != 6) {
 				goto Lneg;
 			}
@@ -221,19 +215,25 @@ void he_RunCourtship(char* action_record)
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cee);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf2, zielperson->entity_index.u16);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cef, ziel_ehepartner->entity_index.u16);
-				zwischen_person = eltern_a;
+				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf0, eltern_a->entity_index.u16);
 			}
 			else {
 				io_FormatTextBuffer(zeile_buf, 0x1ceb, zielperson->entity_index.u16, werber->entity_index.u16);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cee);
-				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf1);
+				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf1, zielperson->entity_index.u16);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cef, ziel_ehepartner->entity_index.u16);
-				zwischen_person = zielperson;
+				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf0, zielperson->entity_index.u16);
 			}
-			io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf0, zwischen_person->entity_index.u16);
-			goto Lpostneg;
+			he_PostEntityMessage(werber->entity_id.s32, werber->entity_id.s32, zeile_buf, 1, 0x5f4, 0);
+		Lneg:
+			*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
+		Lsend:
+			gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
+			((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
+			break;
 		}
 		{
+			char nachricht[0x114];
 			void* treffer;
 			unsigned char* rec;
 			ENTITY_SLOT* eltern_b2;
@@ -307,15 +307,12 @@ void he_RunCourtship(char* action_record)
 			}
 			((CM_CUTSCENE_PACKET_06*) nachricht)->f_34 = werber->entity_id.s32;
 			((CM_CUTSCENE_PACKET_06*) nachricht)->f_38 = zielperson->entity_id.s32;
-			msg_record->f_18 = gm_GameTime.a;
 			nachricht[8] = 6;
 			nachricht[0x26] = 0xb2;
 			msg_record->f_14 = -1;
 			nachricht[0x30] = 2;
-			msg_record->f_24 = gm_GameTime.d;
-			msg_record->f_1c.s32 = gm_GameTime.b;
 			msg_record->f_c = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-			msg_record->f_20 = gm_GameTime.c;
+			*(pos14_7f4c00*) (nachricht + 0x18) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (nachricht + 0x18), 2, 0, 0);
 			((CM_CUTSCENE_PACKET_06*) nachricht)->f_1e = 0;
 			if (msg_record->f_1c.u16 > 0x16) {
@@ -325,16 +322,19 @@ void he_RunCourtship(char* action_record)
 			else if (msg_record->f_1c.u16 < 7) {
 				msg_record->f_1c.u16 = 0xb;
 			}
-			((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
-			*(pos14_7f4c00*) (action_record + 0x52) = *(pos14_7f4c00*) (nachricht + 0x18);
 			action_record[0xbb] = 1;
+			*(pos14_7f4c00*) (action_record + 0x52) = *(pos14_7f4c00*) (nachricht + 0x18);
+			((HE_ACTION_RECORD*) action_record)->pending_command_id = -1;
 			cm_SendSetHE(4, action_record);
 			cm_EnqueueStagedPacket(nachricht);
 			return;
 		}
-	default:
-		return;
+	case 4:
+		gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
+		((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
+		break;
 	}
+	return;
 Learly:
 	*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
@@ -359,13 +359,5 @@ tail:
 	}
 tail_done:
 	he_FreeAction(action_record);
-	return;
-Lpostneg:
-	he_PostEntityMessage(werber->entity_id.s32, werber->entity_id.s32, zeile_buf, 1, 0x5f4, 0);
-Lneg:
-	*(pos14_7f4c00*) (action_record + 0x52) = gm_GameTime;
-Lsend:
-	gm_AddTime((pos14_7f4c00*) (action_record + 0x52), 0, 2, 0);
-	((HE_ACTION_RECORD*) action_record)->pending_command_id = cm_SendSetHE(-1, action_record);
 }
 #pragma optimize("", on)

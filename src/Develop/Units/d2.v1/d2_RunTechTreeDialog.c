@@ -89,6 +89,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 	int amount;
 	int req;
 	char* p;
+	char* proto;
 	int s;
 
 	if (a0 == d2_VisitedBuilding) {
@@ -129,13 +130,13 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 				}
 			}
 			if (i < d2_DependencyNodeCount) {
-				sel = d2_DialogButtonAction - 0xdf;
 				memset(msg, 0, sizeof msg);
+				sel = d2_DialogButtonAction - 0xdf;
 				if (!d2_DispatchTutorialEvent(0x2b, (int) a0, 0, sel)) {
 					continue;
 				}
 				{
-					p = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sel];
+					proto = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sel];
 					if (q) {
 						item = (int) gm_QueryEntities(q->children, 1, 0, sel);
 					}
@@ -143,33 +144,34 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 						item = (int) gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, sel);
 					}
 					if (!item) {
-						((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 						if (*(unsigned char*) ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[sel]) == 6) {
+							((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x0c;
 							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
-							*(int*) (msg + 0x58) = *(int*) (a0 + 1);
-							*(int*) (msg + 0x60) = sel;
-							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 								*(int*) ((char*) &(
 											 (ENTITY_RECORD*) gm_EntitySlotTable
 										 )[(unsigned int) *(unsigned short*) (a0 + 0x25)] +
 										 4);
+							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							*(int*) (msg + 0x5c) = ((HE_MESSAGE_HEADER*) msg)->f_8.s32;
+							*(int*) (msg + 0x58) = *(int*) (a0 + 1);
+							*(int*) (msg + 0x60) = sel;
 						}
 						else {
-							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
+							((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 2;
 							((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 								*(int*) ((char*) &(
 											 (ENTITY_RECORD*) gm_EntitySlotTable
 										 )[(unsigned int) *(unsigned short*) (a0 + 0x25)] +
 										 4);
+							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							*(int*) (msg + 0x5c) = q->entity_id.s32;
 							*(short*) (msg + 0x58) = sel;
 						}
-						req = *(unsigned char*) (p + 0x40);
+						req = *(unsigned char*) (proto + 0x40);
 						if (req == 0) {
 							ok = 0;
 							f = (gm_DifficultyLevel * 0.25 + 0.5);
@@ -250,13 +252,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 					else {
 						if (q) {
 							if (((q->type.u16 == 0) == 0xfd) || d2_InteriorBuilding) {
-								p = p + 1;
-								{
-									char* d = name;
-									do {
-										*d++ = *p++;
-									} while (*(d - 1) != 0);
-								}
+								strcpy(name, proto + 1);
 								_strupr(name);
 								sprintf(text, s_68b7ac, name);
 								d2_EnterBuildingObjekt(a0, q->entity_id.s32, text);
@@ -269,7 +265,10 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 		goto tail;
 	wait:
 		if (s != -1) {
-			while (cm_GetCommandStatus(s) == 0) {
+			while (1) {
+				if (cm_GetCommandStatus(s) != 0) {
+					break;
+				}
 				main_RunFrameLoop(0, 0x657c7);
 			}
 		}

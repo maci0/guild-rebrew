@@ -1,3 +1,4 @@
+#if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int d2_HoverLatchedFlag, d2_SceneTooltipFormId, io_MiddleButtonHeld, CursorOsBypass, d2_MouseX, d2_MouseY,
 	d2_CurrentElementId, d2_SuppressOverlay;
@@ -50,9 +51,6 @@ extern short g_f8a676;
 #define TOOLTIP_MOUSE_X d2_MouseX
 #define TOOLTIP_MOUSE_Y d2_MouseY
 #endif
-/* ADDRESS: GOLDTL 0x00590670 */
-/* ADDRESS: GOLDDETL 0x00576320 */
-/* ADDRESS: GOLDDE 0x00587e00 */
 void d2_UpdateSceneTooltip(void)
 {
 	int latched_hover_id;
@@ -209,3 +207,164 @@ void d2_UpdateSceneTooltip(void)
 	d2_SuppressOverlay = 0;
 	*(int*) ADDR_774A28 = 0;
 }
+#else
+extern int d2_HoverLatchedFlag;
+extern int d2_SceneTooltipFormId;
+extern int d2_SceneTooltipWindowId;
+extern int d2_SceneTooltipEntityId;
+extern int d2_TooltipHoveredObject;
+extern int io_MiddleButtonHeld;
+extern int CursorOsBypass;
+extern int g_100f1e8;
+extern int g_100f1ec;
+extern int d2_HoveredSceneObject;
+extern unsigned short* g_7746ac;
+extern int d2_CurrentElementId;
+extern char* d2_Controls;
+extern unsigned char* lpObjektePROT;
+extern unsigned char* lpGebaeudeINST;
+extern unsigned char* lpGebaeudePROT;
+extern unsigned char* lpObjekteINST;
+extern int d2_SuppressOverlay;
+extern int d2_SceneTooltipVisible;
+extern int g_1038144;
+
+void d2_DestroyForm(int);
+void io_SetMouseCursorPos(int, int);
+int d2_OpenObjektUpgradeTooltip(int);
+int d2_ShowObjectTooltip(int);
+int d2_CreateGebaeudeTooltip(int);
+int d2_ShowContactTooltip(int);
+int d2_ShowPersonTooltip(unsigned short*);
+void d2_BringFormToFront(int);
+/* ADDRESS: GOLDTL 0x00590670 */
+/* ADDRESS: GOLDDETL 0x00576320 */
+/* ADDRESS: GOLDDE 0x00587e00 */
+void d2_UpdateSceneTooltip(void)
+{
+	int v6;
+	int v7;
+	unsigned short* p;
+	unsigned short* q;
+	int v4;
+	unsigned char* def;
+
+	v6 = 0;
+	p = 0;
+	v7 = 0;
+	v4 = 0;
+	if ((d2_HoverLatchedFlag == -1 && d2_SceneTooltipEntityId != -1) ||
+		(d2_TooltipHoveredObject != 0 && io_MiddleButtonHeld == 0 && d2_SceneTooltipFormId != -1)) {
+		d2_DestroyForm(d2_SceneTooltipFormId);
+		d2_SceneTooltipFormId = -1;
+		d2_SceneTooltipWindowId = -1;
+		d2_SceneTooltipEntityId = -1;
+		d2_TooltipHoveredObject = 0;
+		v7 = 0;
+		CursorOsBypass = 1;
+		io_SetMouseCursorPos(g_100f1e8, g_100f1ec);
+	}
+	if (d2_HoveredSceneObject != 0 && d2_TooltipHoveredObject != d2_HoveredSceneObject && io_MiddleButtonHeld != 0) {
+		v4 = 0;
+		if (g_7746ac == 0 || (v4 = *g_7746ac) == 0) {
+			v7 = d2_HoveredSceneObject;
+		}
+		d2_TooltipHoveredObject = d2_HoveredSceneObject;
+		d2_SceneTooltipEntityId = -1;
+	}
+	if (d2_HoverLatchedFlag != -1 && d2_HoverLatchedFlag != d2_SceneTooltipEntityId) {
+		q = *(unsigned short**) ((char*) d2_Controls + d2_CurrentElementId * 0x2f4 + 0x2f0);
+		if (q != 0) {
+			if ((unsigned int) q >= 0x7f4ca0 && (unsigned int) q < 0x85a0a0) {
+				p = q;
+				if (*q == 0xffff) {
+					p = 0;
+				}
+			}
+			else if (
+				(unsigned int) q >= (unsigned int) lpGebaeudeINST &&
+				(unsigned int) q < (unsigned int) lpGebaeudeINST + 0xa900
+			) {
+				v6 = *(unsigned char*) q;
+				if (v6 >= 0x58) {
+					v6 = 0;
+				}
+			}
+			else if (
+				(unsigned int) q >= (unsigned int) lpGebaeudePROT &&
+				(unsigned int) q < (unsigned int) lpGebaeudePROT + 0xca78
+			) {
+				v6 = ((int) q - (int) lpGebaeudePROT) / 0x24d;
+			}
+			else if (
+				(unsigned int) q >= (unsigned int) lpObjekteINST &&
+				(unsigned int) q < (unsigned int) lpObjekteINST + 0x14f218
+			) {
+				v4 = *q;
+				if (v4 >= 0x2dc) {
+					v4 = 0;
+				}
+			}
+			else if (
+				(unsigned int) q >= (unsigned int) lpObjektePROT &&
+				(unsigned int) q < (unsigned int) lpObjektePROT + 0xb9dc
+			) {
+				v4 = ((int) q - (int) lpObjektePROT) / 0x41;
+			}
+		}
+		else if (d2_HoverLatchedFlag >= 0xdf && d2_HoverLatchedFlag < 0x427) {
+			v4 = d2_HoverLatchedFlag - 0xdf;
+		}
+		else if (d2_HoverLatchedFlag >= 0x427 && d2_HoverLatchedFlag < 0x47f) {
+			v6 = d2_HoverLatchedFlag - 0x427;
+		}
+		d2_TooltipHoveredObject = 0;
+	}
+	if (v4 != 0 || v6 != 0 || v7 != 0 || p != 0) {
+		if (d2_SceneTooltipFormId != -1) {
+			d2_DestroyForm(d2_SceneTooltipFormId);
+			d2_SceneTooltipFormId = -1;
+			d2_SceneTooltipWindowId = -1;
+		}
+		if (v4 != 0) {
+			def = lpObjektePROT + v4 * 0x41;
+			if (*def == 0x20 || *def == 0x17 || *def == 0x25 || *def == 0x27) {
+				d2_SceneTooltipFormId = d2_ShowObjectTooltip(v4);
+			}
+			else {
+				d2_SceneTooltipFormId = d2_OpenObjektUpgradeTooltip(v4);
+			}
+		}
+		else if (v6 != 0) {
+			d2_SceneTooltipFormId = d2_CreateGebaeudeTooltip(v6);
+		}
+		else if (v7 != 0) {
+			d2_SceneTooltipFormId = d2_ShowContactTooltip(v7);
+		}
+		else if (p != 0) {
+			d2_SceneTooltipFormId = d2_ShowPersonTooltip(p);
+		}
+		if (d2_SceneTooltipFormId != -1) {
+			d2_SceneTooltipEntityId = d2_HoverLatchedFlag;
+			d2_SceneTooltipWindowId = *(int*) ((char*) &g_1038144 + d2_SceneTooltipFormId * 700);
+			if (io_MiddleButtonHeld != 0) {
+				CursorOsBypass = 0;
+			}
+		}
+		else {
+			d2_SceneTooltipEntityId = -1;
+			d2_TooltipHoveredObject = 0;
+		}
+	}
+	if (d2_SceneTooltipFormId != -1) {
+		d2_SuppressOverlay = 1;
+		d2_SceneTooltipVisible = 1;
+		d2_BringFormToFront(d2_SceneTooltipFormId);
+		return;
+	}
+	if (d2_SceneTooltipVisible != 0) {
+		d2_SuppressOverlay = 0;
+		d2_SceneTooltipVisible = 0;
+	}
+}
+#endif

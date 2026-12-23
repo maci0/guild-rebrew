@@ -133,10 +133,15 @@ extern char d3_TwoPi[];
 #endif
 #define RAND_TO_UNIT_FLOAT (*(float*) RANDOM_UNIT_SCALE_VA)
 #define TWO_PI_FLOAT (*(float*) TWO_PI_FLOAT_VA)
-#define RANDOM_UNIT_SCALE (*(float*) RANDOM_UNIT_SCALE_VA)
-#define RANDOM_PHASE_SYMBOL() ((float) rand() * RANDOM_UNIT_SCALE * *(float*) d3_TwoPi)
-#define RANDOM_PHASE() ((float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT)
-#define RANDOM_SCALED(limit) ((float) rand() * RAND_TO_UNIT_FLOAT * (limit))
+/* Unparenthesised: MSVC 6 orders the float products differently otherwise. */
+/* clang-format off */
+/* NOLINTBEGIN(bugprone-macro-parentheses) */
+#define RANDOM_UNIT_SCALE *(float*) RANDOM_UNIT_SCALE_VA
+#define RANDOM_PHASE_SYMBOL() (float) rand() * RANDOM_UNIT_SCALE * *(float*) d3_TwoPi
+#define RANDOM_PHASE() (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT
+#define RANDOM_SCALED(limit) (float) rand() * RAND_TO_UNIT_FLOAT * limit
+/* NOLINTEND(bugprone-macro-parentheses) */
+/* clang-format on */
 #endif
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

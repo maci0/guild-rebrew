@@ -53,7 +53,7 @@ int d2_MeasureTextWidth(char*, int);
 /* ADDRESS: GOLDTL 0x0046fcd0 */
 /* ADDRESS: GOLDDETL 0x00463230 */
 /* ADDRESS: GOLDDE 0x00473860 */
-int d2_CreateShowTxtElement(D2_COORD xpos, D2_COORD ypos, char* name)
+int d2_CreateShowTxtElement(D2_GUI_COORD xpos, D2_GUI_COORD ypos, char* name)
 {
 	int idx;
 	char c;

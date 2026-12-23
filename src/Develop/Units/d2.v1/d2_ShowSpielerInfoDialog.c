@@ -44,6 +44,11 @@ char* he_StartHandlungSearch(int, ...);
 char* he_fn_Handlung(void);
 int d2_ShowGiftDialog(void*, void*);
 int __ftol(void);
+#if defined(REBREW_GOLD)
+/* Repeated from d2_gui.h: the Gold match depends on both coming first. */
+void d2_DrawSkillBar(int, int, char*, int, int);
+int d2_ShowTxt(short, short, char*, int);
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
 extern char str_minus[2];
@@ -60,6 +65,7 @@ extern char str_minus[2];
 #define PLAYER_INFO_PARTNER_LABEL d2_PlayerInfoPartnerLabel
 #endif
 
+/* ADDRESS: GOLD 0x005c5460 */
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDETL 0x005b2ff0 */
 /* ADDRESS: GOLDDE 0x005c5310 */
@@ -78,6 +84,9 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	int h;
 	int ok;
 	int t;
+#if defined(REBREW_GOLD)
+	int y;
+#endif
 	int inx;
 	int i;
 	int idx;
@@ -211,9 +220,31 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	if (ok == 0) {
 		io_AppendText("$3>$L-$A$0>");
 	}
+#if defined(REBREW_GOLD)
+	inx = 0;
+#endif
 	d2_SetForm(h, 3);
 	stamp = PLAYER_INFO_WINDOW_WIDTH;
 	io_FormatTextBuffer(buf12, 0x1f61);
+#if defined(REBREW_GOLD)
+	idx = d2_ShowTxt(inx, 1, buf12, d2_CurrentWindowId);
+	PLAYER_INFO_FLAG(idx) = 1;
+	PLAYER_INFO_WIDTH(idx) = stamp;
+	y = 2;
+	for (i = 0; i < 5; i++) {
+		inx++;
+		y += 0x18;
+		io_FormatTextBuffer(buf12, i + 0x16b7);
+		d2_ShowTxt(10, inx * 0x18 + 1, buf12, d2_CurrentWindowId);
+		d2_DrawSkillBar(0xaf, y, (char*) person, i, 0x4e5);
+	}
+	inx++;
+	io_FormatTextBuffer(buf12, 0x1f63);
+	idx = d2_ShowTxt(0, inx * 0x18 + 10, buf12, d2_CurrentWindowId);
+	PLAYER_INFO_FLAG(idx) = 1;
+	PLAYER_INFO_WIDTH(idx) = stamp;
+	inx++;
+#else
 	idx = d2_ShowTxt(0, 1, buf12, d2_CurrentWindowId);
 	PLAYER_INFO_FLAG(idx) = 1;
 	PLAYER_INFO_WIDTH(idx) = stamp;
@@ -231,6 +262,7 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	inx = 7;
 	PLAYER_INFO_FLAG(idx) = 1;
 	PLAYER_INFO_WIDTH(idx) = stamp;
+#endif
 	if (*(int*) ((char*) person + 0x2c) != 0) {
 		if (*(int*) ((char*) person + 0x2c) & 0xf) {
 			io_FormatTextBuffer(buf12, 0x161e);
@@ -390,7 +422,7 @@ run_dialog_event_loop:
 				}
 			}
 			else if (d2_CurrentElementId == r4) {
-				if (d2_RunStudiumOfferDialog(gm_EntitySlotTable + 540 * gm_LocalPlayerSlot, person) != 0) {
+				if (d2_RunStudiumOfferDialog((int) gm_EntitySlotTable + 540 * gm_LocalPlayerSlot, person) != 0) {
 					d2_SetElementEnabled(r4, 0);
 				}
 			}

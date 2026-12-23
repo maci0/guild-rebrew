@@ -1932,6 +1932,8 @@ void nt_Disconnect(void);
 #undef nt_SendBuffer
 #endif
 
+extern char g_774988[];
+extern int g_5edc10[];
 /* ADDRESS: GOLDDETL 0x004b2740 */
 /* ADDRESS: SERVERDE 0x1000bcc0 */
 /* ADDRESS: GOLDDE 0x004c43c0 */
@@ -3600,6 +3602,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
  * load and store (the weight check relies on msvc6 evaluating the
  * gm_GetStorageSlotCapacity operand first, as the reference does). */
 
+/* ADDRESS: GOLD 0x004c70b0 */
 /* ADDRESS: GOLDTL 0x004c7c50 */
 /* ADDRESS: GOLDDETL 0x004b5430 */
 /* ADDRESS: GOLDDE 0x004c70b0 */
@@ -3999,6 +4002,8 @@ write_sale_result:
 	extern void d2_ShowStatusBanner(char*);
 	extern int sb_PlayVoice();
 
+	int target_id;
+	short* lager;
 	short* source_dynamic_entity;
 	short* source_owner_entity;
 	short* resolved_dynamic;
@@ -4251,32 +4256,43 @@ write_sale_result:
 			}
 		}
 	}
-	if (*(int*) (cmd + 0x10) != -1) {
+	target_id = *(int*) (cmd + 0x10);
+	if (target_id != -1) {
 		if (dest_game_object != (ushort*) 0) {
 			*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + *(int*) (cmd + 0x1f);
 		}
 		else {
-			obj_category = *(g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41);
+			int item_id = *(ushort*) (cmd + 0x18);
+			char* new_object;
+			obj_category = *(g_item_def_table + item_id * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (dest_existing_entity == (char*) 0) {
-					goto alloc_failed;
+				if (dest_existing_entity != (char*) 0) {
+					dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, item_id);
+					if (dest_game_object == (ushort*) 0) {
+						return 1;
+					}
 				}
-				dest_game_object = (ushort*) gm_AllocRaum(dest_existing_entity, (uint) * (ushort*) (cmd + 0x18));
-				if (dest_game_object == (ushort*) 0) {
+				else {
 					return 1;
 				}
 			}
 			else {
-				dest_game_object = (ushort*)
-					gm_AllocObjekt(*(int*) (cmd + 0x10), (uint) * (ushort*) (cmd + 0x18), *(int*) (cmd + 0x1f));
-				if (dest_game_object == (ushort*) 0) {
-				alloc_failed:
+				amount = *(int*) (cmd + 0x1f);
+				new_object = gm_AllocObjekt(target_id, item_id, amount);
+				dest_game_object = (ushort*) new_object;
+				if (new_object == (char*) 0) {
 					return 1;
 				}
-				if (dest_dynamic_entity != (short*) 0) {
-					capacity_check = g_item_def_table + (uint) * (ushort*) (cmd + 0x18) * 0x41;
-					*(int*) (dest_game_object + 7) = *(int*) (dest_game_object + 7) + 1;
-					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
+				lager = dest_dynamic_entity;
+				if (lager != (short*) 0) {
+					/* SIZE 0x41 */
+					typedef struct sell_item_def {
+						char kind;
+						char rest[0x40];
+					} sell_item_def;
+					sell_item_def* item_def = &((sell_item_def*) g_item_def_table)[*(ushort*) (cmd + 0x18)];
+					(*(int*) (dest_game_object + 7))++;
+					if ((item_def->kind == '\x17' || item_def->kind == '%') &&
 						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
 						dest_owner_entity != (short*) 0 &&
 						((char) dest_owner_entity[1] == '\x06' || (char) dest_owner_entity[1] == '\a')) {
@@ -4285,7 +4301,7 @@ write_sale_result:
 				}
 			}
 		}
-		*(int*) cm_LastObjectId = *(int*) (dest_game_object + 1);
+		memcpy(cm_LastObjectId, dest_game_object + 1, 4);
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
 				*(int*) (dest_owner_entity + 2),
@@ -5682,179 +5698,176 @@ int cm_ExSysMessage(char* pkt, char* out)
 #define SYSMSG_ADDRESS(tl, de, gold) tl
 #endif
 	int status;
-	char buf[0x99];
-	unsigned int cmd;
 	unsigned int cmd_masked;
-	int v;
-	int saved;
-	unsigned short* r;
-	unsigned char* e;
 
 	status = 1;
-	memcpy(buf, pkt, sizeof buf);
-	cmd = *(unsigned int*) (buf + 0x10);
-	cmd_masked = cmd & 0xff;
-	switch (cmd_masked) {
-	case 0: {
-		Stamp t;
+	{
+		struct system_message {
+			char header[0xf];
+			LinkedNode body; /* packed: entity_id is the message value at +0x11 */
+			char rest[0x47];
+		} packet;
+		int v;
+		int saved;
+		unsigned short* r;
+		unsigned char* e;
 
-		memset(&t, 0, sizeof t);
-		t.day = *(int*) (buf + 0x11);
-		srv_SeedRandom((unsigned int) *(int*) (buf + 0x15));
-		gm_UpdateWeatherAndSky(&t, 1);
-		break;
-	}
-	case 2:
-		*(int*) SYSMSG_ADDRESS(((int) &ai_SysMessageRoundFlag), ((int) &ai_SysMessageRoundFlag), 0xf31144) = 1;
-		if (*(int*) (buf + 0x11) != 0) {
-			nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
+		packet = *(struct system_message*) pkt;
+		cmd_masked = *((unsigned char*) &packet + 0x10);
+		switch (cmd_masked) {
+		case 0: {
+			Stamp t;
+
+			memset(&t, 0, sizeof t);
+			t.day = *(int*) ((char*) &packet + 0x11);
+			srv_SeedRandom((unsigned int) *(int*) ((char*) &packet + 0x15));
+			gm_UpdateWeatherAndSky(&t, 1);
+			break;
 		}
-		else {
-			nt_NetSyncFlags = (nt_NetSyncFlags & 0xfffffff7) | 0x10;
-		}
-		break;
-	case 3:
-		v = tb_IsCallbackPaused((void*) gm_AdvanceGameClock);
-		if (v == 0) {
-			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
-		}
-		((GAME_TIMESTAMP*) &gm_GameTime)->unit_0 = *(int*) (buf + 0x11);
-		((GAME_TIMESTAMP*) &gm_GameTime)->second = *(int*) (buf + 0x1b);
-		((GAME_TIMESTAMP*) &gm_GameTime)->minute = *(int*) (buf + 0x17);
-		((GAME_TIMESTAMP*) &gm_GameTime)->hour = *(unsigned short*) (buf + 0x15);
-		gm_SyncGameTime = gm_GameTime;
-		if (v == 0) {
-			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
-		}
-		break;
-	case 4:
-		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (buf + 0x11));
-		if (e != 0) {
-			r = gm_QueryEntities(*(int*) ((char*) e + 0x5d), 1, 1, *(int*) (buf + 0x15));
-			if (r != 0) {
-				d3_UpdateBuildingView(e, *r);
+		case 2:
+			ai_SysMessageRoundFlag = 1;
+			if (*(int*) ((char*) &packet + 0x11) != 0) {
+				nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
 			}
 			else {
-				d3_UpdateBuildingView(e, 0xfd);
+				nt_NetSyncFlags = (nt_NetSyncFlags & 0xfffffff7) | 0x10;
 			}
-		}
-		break;
-	case 5:
-		srv_SeedRandom((unsigned int) *(int*) (buf + 0x11));
-		hst_DueHistoryScrollActive = 0;
-		break;
-	case 7:
-		*(int*) &nt_LocalShardIndex = *(int*) (buf + 0x11);
-		break;
-	case 6:
-		gm_PlayerCount = (unsigned char) (cmd >> 8);
-		break;
-	case 8:
-		if (gm_ActiveMissionEntityId != -1) {
-			goto bad;
-		}
-		v = *(int*) (buf + 0x11);
-		if (gm_LookupEntityRecordById(v) == 0) {
-			goto bad;
-		}
-		gm_ActiveMissionEntityId = v;
-		break;
-	case 9:
-		gm_SelectedMissionIndex = (signed char) (cmd >> 8);
-		*(unsigned int*) &gm_RandomSeed = *(unsigned int*) (buf + 0x15);
-		break;
-	case 10:
-		if (gm_ActiveMissionEntityId == *(int*) (buf + 0x11)) {
-		}
-		else {
-			goto bad;
-		}
-		v = *(int*) (buf + 0x21);
-		gm_ActiveMissionEntityId = -1;
-		if (v == 1) {
-			main_ExitGameLoopFlag = 1;
-		}
-		if (gm_SelectedMissionIndex == 5) {
-			gm_SetFirstMissionJob(
-				*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, ((int) gm_EntitySlotTable + 0x4)) +
-						 (unsigned int) *(unsigned short*)
-								 SYSMSG_ADDRESS(((int) &gm_LocalPlayerSlot), ADDR_71DA90, ((int) &gm_LocalPlayerSlot)) *
-							 0x21c),
-				*(int*) (buf + 0x31)
-			);
-		}
-		break;
-	case 12:
-		saved = *(int*) &d3_CurrentContextIndex;
-		d3_SelectSceneContext(0, 1);
-		d3sm_Rebuild(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
-		d3_SelectSceneContext(saved, 1);
-		*(char**) &ch_PathGridSceneCache = 0;
-		break;
-	case 13:
-		d3_UpdateBuildingWimpelTextures(*(int*) (buf + 0x11));
-		break;
-	case 15:
-		*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0, 0x6f25c8) = *(int*) (buf + 0x11);
-		{
+			break;
+		case 3:
+			v = tb_IsCallbackPaused((void*) gm_AdvanceGameClock);
+			if (v == 0) {
+				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
+			}
+			((GAME_TIMESTAMP*) &gm_GameTime)->unit_0 = *(int*) ((char*) &packet + 0x11);
+			((GAME_TIMESTAMP*) &gm_GameTime)->second = *(int*) ((char*) &packet + 0x1b);
+			((GAME_TIMESTAMP*) &gm_GameTime)->minute = *(int*) ((char*) &packet + 0x17);
+			((GAME_TIMESTAMP*) &gm_GameTime)->hour = *(unsigned short*) ((char*) &packet + 0x15);
+			gm_SyncGameTime = gm_GameTime;
+			if (v == 0) {
+				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
+			}
+			break;
+		case 4:
+			e = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(int*) ((char*) &packet + 0x11));
+			if (e != 0) {
+				r = gm_QueryEntities(*(int*) ((char*) e + 0x5d), 1, 1, *(int*) ((char*) &packet + 0x15));
+				if (r != 0) {
+					d3_UpdateBuildingView(e, *r);
+				}
+				else {
+					d3_UpdateBuildingView(e, 0xfd);
+				}
+			}
+			break;
+		case 5:
+			srv_SeedRandom((unsigned int) *(int*) ((char*) &packet + 0x11));
+			hst_DueHistoryScrollActive = 0;
+			break;
+		case 7:
+			*(int*) &nt_LocalShardIndex = *(int*) ((char*) &packet + 0x11);
+			break;
+		case 6:
+			gm_PlayerCount = *((unsigned char*) &packet + 0x11);
+			break;
+		case 8:
+			if (gm_ActiveMissionEntityId == -1) {
+				if (gm_LookupEntityRecordById(packet.body.entity_id)) {
+					gm_ActiveMissionEntityId = packet.body.entity_id;
+					break;
+				}
+			}
+			status = 2;
+			break;
+		case 9:
+			gm_SelectedMissionIndex = *((signed char*) &packet + 0x11);
+			*(unsigned int*) &gm_RandomSeed = *(unsigned int*) ((char*) &packet + 0x15);
+			break;
+		case 10:
+			if (gm_ActiveMissionEntityId == *(int*) ((char*) &packet + 0x11)) {
+				v = *(int*) ((char*) &packet + 0x21);
+				gm_ActiveMissionEntityId = -1;
+				if (v == 1) {
+					main_ExitGameLoopFlag = 1;
+				}
+				if (gm_SelectedMissionIndex == 5) {
+					gm_SetFirstMissionJob(
+						*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, ((int) gm_EntitySlotTable + 0x4)) +
+								 (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(
+									 ((int) &gm_LocalPlayerSlot),
+									 ADDR_71DA90,
+									 ((int) &gm_LocalPlayerSlot)
+								 ) * 0x21c),
+						*(int*) ((char*) &packet + 0x31)
+					);
+				}
+			}
+			else {
+				status = 2;
+			}
+			break;
+		case 12:
+			saved = *(int*) &d3_CurrentContextIndex;
+			d3_SelectSceneContext(0, 1);
+			d3sm_Rebuild(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
+			d3_SelectSceneContext(saved, 1);
+			*(char**) &ch_PathGridSceneCache = 0;
+			break;
+		case 13:
+			d3_UpdateBuildingWimpelTextures(*(int*) ((char*) &packet + 0x11));
+			break;
+		case 15:
+			*(int*) SYSMSG_ADDRESS(0x774980, 0x71daa0, 0x6f25c8) = *(int*) ((char*) &packet + 0x11);
+			{
+				int n;
+				char c;
+
+				n = 0;
+				do {
+					c = ((char*) &packet)[0x15 + n];
+					g_774988[n] = c;
+					n++;
+				} while (c != 0);
+			}
+			break;
+		case 16: {
 			int n;
-			char c;
+			int* arr;
 
-			n = 0;
-			do {
-				c = buf[0x15 + n];
-				((char*) SYSMSG_ADDRESS(0x774988, 0x71daa8, 0x6f25d0))[n] = c;
-				n++;
-			} while (c != 0);
-		}
-		break;
-	case 16: {
-		int n;
-		int* arr;
-
-		arr = (int*) ls_NetSavePeerChecksums;
-		for (n = 0; n < 8; n++) {
-			if (arr[n * 2] == -1) {
-				arr[n * 2] = *(int*) (buf + 0x11);
-				arr[n * 2 + 1] = *(int*) (buf + 0x15);
-				break;
+			arr = (int*) ls_NetSavePeerChecksums;
+			for (n = 0; n < 8; n++) {
+				if (arr[n * 2] == -1) {
+					arr[n * 2] = *(int*) ((char*) &packet + 0x11);
+					arr[n * 2 + 1] = *(int*) ((char*) &packet + 0x15);
+					break;
+				}
 			}
+		} break;
+		case 17:
+			if (gm_LocalPlayerSlot != 0xffff && (*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 0x20c) !=
+													 *(int*) ((char*) &packet + 0x11) ||
+												 *(int*) ((char*) &packet + 0x11) == -1)) {
+				main_FrameCountdownTicks++;
+			}
+			break;
+		case 18:
+			cm_GameSpeedIndex = *(int*) (pkt + 0x11) < 4 ? *(int*) (pkt + 0x11) : 4;
+			cm_SimulationTickIntervalMs = g_5edc10[cm_GameSpeedIndex];
+			d2_ShowStatusBanner(txt_TextEntries[0x1c82 + cm_GameSpeedIndex]);
+			gm_ApplyGameSettings();
+			break;
+		case 19:
+			*(int*) &cm_SessionQuitEntityId = *(int*) ((char*) &packet + 0x11);
+			break;
+		case 20:
+			amt_SetSpecialOfficeIndex(*(int*) ((char*) &packet + 0x11));
+			break;
 		}
-	} break;
-	case 17: {
-		int slot;
-
-		slot = *(unsigned short*) SYSMSG_ADDRESS(((int) &gm_LocalPlayerSlot), ADDR_71DA90, ((int) &gm_LocalPlayerSlot));
-		if (slot != 0xffff &&
-			(*(int*) (((int) gm_EntitySlotTable + 0x20c) + (unsigned int) slot * 0x21c) != *(int*) (buf + 0x11) ||
-			 -1 == *(int*) (buf + 0x11))) {
-			main_FrameCountdownTicks++;
-		}
-	} break;
-	case 18:
-		v = *(int*) (pkt + 0x11);
-		if (v >= 4) {
-			v = 4;
-		}
-		saved = *(int*) (SYSMSG_ADDRESS(0x664ea8, 0x617d98, 0x5edc10) + v * 4);
-		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c, 0x60bd64) = v;
-		v = *(int*) (((int) txt_TextEntries + 0x7208) + v * 4);
-		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018, 0x60bd60) = saved;
-		d2_ShowStatusBanner((char*) v);
-		gm_ApplyGameSettings();
-		break;
-	case 19:
-		*(int*) &cm_SessionQuitEntityId = *(int*) (buf + 0x11);
-		break;
-	case 20:
-		amt_SetSpecialOfficeIndex(*(int*) (buf + 0x11));
-		break;
 	}
-	goto done;
-bad:
-	status = 2;
-done:
-	sprintf(buf, "cm_ExSysMessage() type: %i", cmd_masked);
+	{
+		char text[0x80];
+
+		sprintf(text, "cm_ExSysMessage() type: %i", cmd_masked);
+	}
 	if (out != 0) {
 		out[1] = 0;
 		out[0] = (char) status;
@@ -6987,7 +7000,6 @@ void ReportMessage(const char* msg);
 void d3_CreateEntityFlagPennant(void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int g_5f8b10;
 extern int g_60bd6c;
 extern char g_75dca0[];
 extern int g_68a9d4;
@@ -7041,7 +7053,7 @@ int cm_ExCreateGeb(char* request, char* out)
 	CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
 	kind = *geb;
 #if defined(REBREW_GOLD)
-	*(int*) name = g_5f8b10;
+	*(int*) name = str_gb_prefix;
 #else
 	/* Prefix literal at native 0x6798d4. */
 	strcpy(name, "gb_");
