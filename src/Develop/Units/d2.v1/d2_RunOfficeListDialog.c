@@ -65,9 +65,10 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	float f;
 
 	res = 0;
-	sel = 0;
+	p = 0;
 	dlg = d2_LoadForm(0, 0, "special\\amt2");
 	d2_CenterDialogWindows(dlg);
+	sel = 0;
 	again = 1;
 	for (;;) {
 		if (again) {
@@ -215,16 +216,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 			d2_DialogCloseRequested = 1;
 			goto loopend;
 		}
-		if (!(io_MiddleButtonHeld)) {
-			if (sel == 0) {
-				goto select;
-			}
-			sel = 0;
-			p = 0;
-			again = 1;
-			goto loopend;
-		}
-		else {
+		if (io_MiddleButtonHeld) {
 			if (sel == 0) {
 				res = 0;
 				p = 0;
@@ -251,7 +243,12 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				goto loopend;
 			}
 		}
-	select:
+		else if (sel) {
+			p = 0;
+			sel = 0;
+			again = 1;
+			goto loopend;
+		}
 		if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
 			res = 0;
 			if (0 < count) {

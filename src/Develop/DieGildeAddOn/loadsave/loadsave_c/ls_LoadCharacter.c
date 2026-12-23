@@ -138,7 +138,7 @@ int ls_LoadCharacter(void* stream)
 				p = *(char**) (rec + 0x12c);
 				*(p + 0x1f4) = 0;
 				strcpy(rec + 0x170, (char*) (gm_SelectEntityHeadSet(*(unsigned short*) p) + 4));
-				p = strchr(rec + 0x170, '_');
+				p = strrchr(rec + 0x170, '_');
 				if (p != 0) {
 					strcpy(rec + 0x130, p + 1);
 					*p = 0;
@@ -157,7 +157,7 @@ int ls_LoadCharacter(void* stream)
 					ch_SetBodyAttachment(rec, 2, rec + 0x1a8);
 				}
 				if (rec[0x1e8] != 0) {
-					p = strchr(rec + 0x1e8, '_');
+					p = strrchr(rec + 0x1e8, '_');
 					if (p != 0) {
 						*p = 0;
 					}
@@ -207,9 +207,9 @@ int ls_LoadCharacter(void* stream)
 						d3_BindEntitySceneObject(found, u, 1);
 					}
 				}
-			}
-			if ((*(unsigned char*) (rec + 0x8c) & 0x20) != 0) {
-				ch_SetVisible(rec, 0);
+				if ((*(unsigned char*) (rec + 0x8c) & 0x20) != 0) {
+					ch_SetVisible(rec, 0);
+				}
 			}
 		}
 		list++;

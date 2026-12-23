@@ -43,6 +43,24 @@ extern char* d2_GroundplanMaskSurface;
 extern int io_LeftButtonPressed;
 extern short io_ActiveCursorX;
 extern int d2_GroundplanElements[15];
+/* Mask colour of each groundplan position. */
+unsigned char d2_GroundplanMarkerColors[15][3] = {
+	{0xff, 0xfe, 0x05},
+	{0x05, 0x25, 0xff},
+	{0xff, 0x2f, 0x11},
+	{0x05, 0xff, 0x18},
+	{0xfc, 0x36, 0xe3},
+	{0xff, 0x99, 0x05},
+	{0x05, 0xff, 0xf6},
+	{0x7a, 0x05, 0x05},
+	{0xb6, 0x57, 0xff},
+	{0x3c, 0x05, 0x50},
+	{0x19, 0x48, 0x05},
+	{0x0b, 0xc4, 0x5e},
+	{0xc5, 0x05, 0x67},
+	{0xef, 0x9c, 0x99},
+	{0x05, 0x08, 0x72},
+};
 extern char str_empty[];
 
 extern char* d2_ObjektNameTable[];
@@ -65,16 +83,8 @@ int sprintf(char*, const char*, ...);
 char* strupr(char*);
 
 #if defined(REBREW_GOLD)
-#define ADDR_6A24EC 0x62379c
-#define ADDR_6A2519 0x6237c9
 int d2_DrawSpriteFromSet(int a, int b, int c, char* shape, unsigned char frame);
 int d2_BlitSurface(int x, int y, int w, int h, char* src, int sx, int sy, int dst, int flags);
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x510c00: addresses read from its body (D18) */
-#define ADDR_6A24EC 0x64ca24
-#define ADDR_6A2519 0x64ca51
-#else
-#define ADDR_6A24EC 0x6a24ec
-#define ADDR_6A2519 0x6a2519
 #endif
 /* ADDRESS: GOLDTL 0x005279f0 */
 /* ADDRESS: GOLDDETL 0x00510c00 */
@@ -190,14 +200,14 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 				d2_LockSurface(d2_GroundplanMaskSurface);
 				d2_ReadSurfacePixel(x, y, d2_GroundplanMaskSurface, (unsigned char*) key);
 				v6 = 0;
-				q = (char*) ADDR_6A24EC;
+				q = (char*) d2_GroundplanMarkerColors;
 				do {
 					if (!d2_CompareRgb(key, q)) {
 						break;
 					}
 					q += 3;
 					v6++;
-				} while ((int) q < ADDR_6A2519);
+				} while ((int) q < (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors));
 				d2_UnlockSurface(d2_GroundplanMaskSurface);
 				if (v6 < 0xf) {
 					if (d2_VisitedBuilding) {

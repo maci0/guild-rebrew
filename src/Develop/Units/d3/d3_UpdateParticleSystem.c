@@ -121,13 +121,13 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) (E + 8) =
-			(rand() * 3.0518509e-05f) * ((2.0 * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
+			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) E *= ratio;
 		*(float*) (E + 4) *= ratio;
+		*(float*) (E + 8) *= ratio;
 		*(int*) (E + 0x4c) = *(int*) (P_local + D3_PARTICLE_COLOR_OFFSET);
 		*(float*) (E + 0x10) = 255.0f;
-		*(float*) (E + 8) *= ratio;
 		*(int*) (E + 0x48) = *(int*) (P_local + 0xe4);
 		*(int*) (E + 0x30) = pos;
 		E[0x51] |= 1u;

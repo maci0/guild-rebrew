@@ -15,6 +15,7 @@ void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
 void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
 void d3_FreeObjectAnimation(char*);
+void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame);
 
 #define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*)) d3_EvaluateAnimationPosition)
 
@@ -24,6 +25,9 @@ void d3_FreeObjectAnimation(char*);
 #define SP(p) (*(char**) (p))
 #define QI(p, n) (*(int*) ((char*) (p) + (n)))
 #define WR(e) ((sfr) + (e) * 0x58)
+/* Key frame e of the walk state, and the one whose index is stored at offset n. */
+#define KEY(e) (SP(st + 0x40) + (e) * 0x58)
+#define KEY_AT(n) KEY(SI(st + (n)))
 #define BF(e) ((frames) + (e) * 0xc0)
 
 extern void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
@@ -160,7 +164,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							if ((unsigned char) SB(slot + 0x6c) > 0) {
 								SB(slot + 0x6c) = (SB(slot + 0x6c) - 1);
 								if (SB(slot + 0x6c) == 1) {
-									SB(slot + 0x6d) |= 0x10;
+									SB(slot + 0x6d) = flags | 0x10;
 								}
 							}
 							goto geom;
@@ -200,7 +204,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						SI(slot + 8) = QI(BF(cur), 4) - 1;
 					}
 					else if (flags & 1) {
-						SB(slot + 0x6d) = (flags | 2);
+						flags |= 2;
+						SB(slot + 0x6d) = flags;
 						off = QI(BF(cur), 4) - ((f74 >> 1) & 1) - 1;
 						SI(slot) = SI(slot + 4);
 						SI(slot + 8) = off;
@@ -280,6 +285,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				}
 				if (SI(slot + 0x14) != -1 && SI(slot + 0x18) != -1 && SI(slot + 0x1c) != -1 && SI(slot + 0x30) != 0 &&
 					SI(slot) >= SI(slot + 0x14)) {
+					nd = SP(slot + 0x30);
 					cur = SI(slot);
 					f74 = SB(slot + 0x74);
 					if (cur >= SI(slot + 0x18)) {
@@ -295,9 +301,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						if (!(f74 & 0x40)) {
 							f74 |= 0x40;
 							SB(slot + 0x74) = f74;
-							SI(slot + 0x20) = QI(SP(slot + 0x30), 0x4c);
-							SI(slot + 0x24) = QI(SP(slot + 0x30), 0x50);
-							SI(slot + 0x28) = QI(SP(slot + 0x30), 0x54);
+							SI(slot + 0x20) = QI(nd, 0x4c);
+							SI(slot + 0x24) = QI(nd, 0x50);
+							SI(slot + 0x28) = QI(nd, 0x54);
 						}
 						frames = ((D3_ANIM*) owner)->frame_data;
 						prev = SI(slot + 4);
@@ -308,11 +314,11 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							t,
 							vector
 						);
+						frames = ((D3_ANIM*) owner)->frame_data;
 						tangent[0] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x54) - vector[0];
 						tangent[1] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x58) - vector[1];
 						tangent[2] = SF(BF(SI(slot + 0x14)) + SI(slot + 0x1c) * 0x18 + 0x5c) - vector[2];
 						d3_TransformDirection(o, tangent, vector);
-						nd = SP(slot + 0x30);
 						tangent[0] =
 							SF(nd + 0x1ac) * vector[2] + SF(nd + 0x19c) * vector[1] + SF(nd + 0x18c) * vector[0];
 						tangent[1] =
@@ -335,7 +341,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							d3_ApplyAnimDelta(o, slot, SI(slot + 0xc), saved, (SI(slot + 0x70) << 30) >> 30);
 						}
 						detached = 1;
-						d3_RemoveObjectAnimation(ext + boff + 0xf4, owner);
+						d3_RemoveObjectAnimation(SP(o + 0x1ec) + boff + 0xf4, owner);
 					}
 					else {
 						SB(slot + 0x6d) |= 0x20;
@@ -390,58 +396,51 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 
 	if (SB(st + 0x2d) & 4) {
 		if (flags) {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
-			negative[0] = -SF(WR(cur) + 0x20);
-			negative[1] = -SF(WR(cur) + 0x24);
-			negative[2] = -SF(WR(cur) + 0x28);
-			tangent[0] = -SF(WR(cur) + 0x30);
-			tangent[1] = -SF(WR(cur) + 0x34);
-			tangent[2] = -SF(WR(cur) + 0x38);
-			vector[0] = d3_EvalHermiteSpline(
-				SF(sfr + prev * 0x58 + 4),
-				SF(sfr + cur * 0x58 + 4),
-				tangent[0],
-				negative[0],
+			negative[0] = -SF(KEY_AT(8) + 0x20);
+			negative[1] = -SF(KEY_AT(8) + 0x24);
+			negative[2] = -SF(KEY_AT(8) + 0x28);
+			tangent[0] = -SF(KEY_AT(8) + 0x30);
+			tangent[1] = -SF(KEY_AT(8) + 0x34);
+			tangent[2] = -SF(KEY_AT(8) + 0x38);
+			vector[0] =
+				d3_EvalHermiteSpline(SF(KEY_AT(4) + 4), SF(KEY_AT(8) + 4), tangent[0], negative[0], fractionCurrent);
+			vector[1] =
+				d3_EvalHermiteSpline(SF(KEY_AT(4) + 8), SF(KEY_AT(8) + 8), tangent[1], negative[1], fractionCurrent);
+			vector[2] = d3_EvalHermiteSpline(
+				SF(KEY_AT(4) + 0xc),
+				SF(KEY_AT(8) + 0xc),
+				tangent[2],
+				negative[2],
 				fractionCurrent
 			);
-			vector[1] = d3_EvalHermiteSpline(
-				SF(sfr + prev * 0x58 + 8),
-				SF(sfr + cur * 0x58 + 8),
-				tangent[1],
-				negative[1],
-				fractionCurrent
-			);
-			vector[2] =
-				d3_EvalHermiteSpline(SF(WR(prev) + 0xc), SF(WR(cur) + 0xc), tangent[2], negative[2], fractionCurrent);
 			vector[0] += SF(st + 0x14);
 			vector[1] += SF(st + 0x18);
 			vector[2] += SF(st + 0x1c);
 			d3_SetNodePosition(o, vector);
 			if (SI(o + 0x218) < 5) {
-				negative[0] = -SF(WR(cur) + 0x40);
-				negative[1] = -SF(WR(cur) + 0x44);
-				negative[2] = -SF(WR(cur) + 0x48);
-				tangent[0] = -SF(WR(cur) + 0x4c);
-				tangent[1] = -SF(WR(cur) + 0x50);
-				tangent[2] = -SF(WR(cur) + 0x54);
+				negative[0] = -SF(KEY_AT(8) + 0x40);
+				negative[1] = -SF(KEY_AT(8) + 0x44);
+				negative[2] = -SF(KEY_AT(8) + 0x48);
+				tangent[0] = -SF(KEY_AT(8) + 0x4c);
+				tangent[1] = -SF(KEY_AT(8) + 0x50);
+				tangent[2] = -SF(KEY_AT(8) + 0x54);
 				vector[0] = d3_EvalHermiteSpline(
-					SF(WR(prev) + 0x14),
-					SF(WR(cur) + 0x14),
+					SF(KEY_AT(4) + 0x14),
+					SF(KEY_AT(8) + 0x14),
 					tangent[0],
 					negative[0],
 					fractionCurrent
 				);
 				vector[1] = d3_EvalHermiteSpline(
-					SF(WR(prev) + 0x18),
-					SF(WR(cur) + 0x18),
+					SF(KEY_AT(4) + 0x18),
+					SF(KEY_AT(8) + 0x18),
 					tangent[1],
 					negative[1],
 					fractionCurrent
 				);
 				vector[2] = d3_EvalHermiteSpline(
-					SF(WR(prev) + 0x1c),
-					SF(WR(cur) + 0x1c),
+					SF(KEY_AT(4) + 0x1c),
+					SF(KEY_AT(8) + 0x1c),
 					tangent[2],
 					negative[2],
 					fractionCurrent
@@ -453,28 +452,26 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			}
 		}
 		else {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
 			vector[0] = d3_EvalHermiteSpline(
-				SF(sfr + cur * 0x58 + 4),
-				SF(sfr + prev * 0x58 + 4),
-				SF(WR(prev) + 0x30),
-				SF(WR(prev) + 0x20),
-				fractionNext
+				SF(KEY_AT(4) + 4),
+				SF(KEY_AT(8) + 4),
+				SF(KEY_AT(4) + 0x20),
+				SF(KEY_AT(4) + 0x30),
+				fractionCurrent
 			);
 			vector[1] = d3_EvalHermiteSpline(
-				SF(sfr + cur * 0x58 + 8),
-				SF(sfr + prev * 0x58 + 8),
-				SF(WR(prev) + 0x34),
-				SF(WR(prev) + 0x24),
-				fractionNext
+				SF(KEY_AT(4) + 8),
+				SF(KEY_AT(8) + 8),
+				SF(KEY_AT(4) + 0x24),
+				SF(KEY_AT(4) + 0x34),
+				fractionCurrent
 			);
 			vector[2] = d3_EvalHermiteSpline(
-				SF(WR(cur) + 0xc),
-				SF(WR(prev) + 0xc),
-				SF(WR(prev) + 0x38),
-				SF(WR(prev) + 0x28),
-				fractionNext
+				SF(KEY_AT(4) + 0xc),
+				SF(KEY_AT(8) + 0xc),
+				SF(KEY_AT(4) + 0x28),
+				SF(KEY_AT(4) + 0x38),
+				fractionCurrent
 			);
 			vector[0] += SF(st + 0x14);
 			vector[1] += SF(st + 0x18);
@@ -482,25 +479,25 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			d3_SetNodePosition(o, vector);
 			if (SI(o + 0x218) < 5) {
 				vector[0] = d3_EvalHermiteSpline(
-					SF(WR(cur) + 0x14),
-					SF(WR(prev) + 0x14),
-					SF(WR(prev) + 0x4c),
-					SF(WR(prev) + 0x40),
-					fractionNext
+					SF(KEY_AT(4) + 0x14),
+					SF(KEY_AT(8) + 0x14),
+					SF(KEY_AT(4) + 0x40),
+					SF(KEY_AT(4) + 0x4c),
+					fractionCurrent
 				);
 				vector[1] = d3_EvalHermiteSpline(
-					SF(WR(cur) + 0x18),
-					SF(WR(prev) + 0x18),
-					SF(WR(prev) + 0x50),
-					SF(WR(prev) + 0x44),
-					fractionNext
+					SF(KEY_AT(4) + 0x18),
+					SF(KEY_AT(8) + 0x18),
+					SF(KEY_AT(4) + 0x44),
+					SF(KEY_AT(4) + 0x50),
+					fractionCurrent
 				);
 				vector[2] = d3_EvalHermiteSpline(
-					SF(WR(cur) + 0x1c),
-					SF(WR(prev) + 0x1c),
-					SF(WR(prev) + 0x54),
-					SF(WR(prev) + 0x48),
-					fractionNext
+					SF(KEY_AT(4) + 0x1c),
+					SF(KEY_AT(8) + 0x1c),
+					SF(KEY_AT(4) + 0x48),
+					SF(KEY_AT(4) + 0x54),
+					fractionCurrent
 				);
 				vector[0] += SF(st + 0x20);
 				vector[1] += SF(st + 0x24);
@@ -510,11 +507,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		}
 	}
 	else {
-		prev = SI(st + 4);
-		cur = SI(st + 8);
-		vector[0] = SF(sfr + prev * 0x58 + 4) * fractionNext + SF(sfr + cur * 0x58 + 4) * fractionCurrent;
-		vector[1] = SF(sfr + prev * 0x58 + 8) * fractionNext + SF(sfr + cur * 0x58 + 8) * fractionCurrent;
-		vector[2] = SF(WR(prev) + 0xc) * fractionNext + SF(WR(cur) + 0xc) * fractionCurrent;
+		vector[0] = SF(KEY_AT(4) + 4) * fractionNext + SF(KEY_AT(8) + 4) * fractionCurrent;
+		vector[1] = SF(KEY_AT(4) + 8) * fractionNext + SF(KEY_AT(8) + 8) * fractionCurrent;
+		vector[2] = SF(KEY_AT(4) + 0xc) * fractionNext + SF(KEY_AT(8) + 0xc) * fractionCurrent;
 		if (CompareVector3WithinTolerance(vector, d3_ZeroVec4, 0.0f) == 0) {
 			vector[0] += SF(st + 0x14);
 			vector[1] += SF(st + 0x18);
@@ -522,9 +517,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			d3_SetNodePosition(o, vector);
 		}
 		if (SI(o + 0x218) < 5) {
-			vector[0] = SF(WR(prev) + 0x14) * fractionNext + SF(WR(cur) + 0x14) * fractionCurrent + SF(st + 0x20);
-			vector[1] = SF(WR(prev) + 0x18) * fractionNext + SF(WR(cur) + 0x18) * fractionCurrent + SF(st + 0x24);
-			vector[2] = SF(WR(prev) + 0x1c) * fractionNext + SF(WR(cur) + 0x1c) * fractionCurrent + SF(st + 0x28);
+			vector[0] = SF(KEY_AT(4) + 0x14) * fractionNext + SF(KEY_AT(8) + 0x14) * fractionCurrent + SF(st + 0x20);
+			vector[1] = SF(KEY_AT(4) + 0x18) * fractionNext + SF(KEY_AT(8) + 0x18) * fractionCurrent + SF(st + 0x24);
+			vector[2] = SF(KEY_AT(4) + 0x1c) * fractionNext + SF(KEY_AT(8) + 0x1c) * fractionCurrent + SF(st + 0x28);
 			d3_SetObjectRotation(o, vector);
 		}
 	}
@@ -536,7 +531,6 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		cur = SI(st);
 		if (SI(st + 4) < cur - 1) {
 			SB(st + 0x34) |= 0x20;
-			sfr = SP(st + 0x40) + cur * 0x58;
 			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x38) = 0;
 			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x34) = 0;
 			SI(SP(st + 0x40) + SI(st) * 0x58 - 0x30) = 0;
@@ -571,7 +565,6 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	}
 	SF(st + 0x3c) = f - (float) (int) f;
 
-	sfr = SP(st + 0x40);
 	flags = SB(st + 0x2d);
 adv2:
 	if (flags & 2) {
@@ -597,7 +590,7 @@ adv2:
 		}
 		prev = cnt - 1;
 		SI(st + 4) = prev;
-		SI(st + 0xc) = SI(st + 0xc) + QI(WR(prev), 0);
+		SI(st + 0xc) = SI(st + 0xc) + QI(KEY(prev), 0);
 		SB(st + 0x34) &= ~0x10;
 		goto dec2c;
 	back2:
@@ -609,7 +602,7 @@ adv2:
 			goto cl2;
 		}
 		SB(st + 0x34) &= ~0x10;
-		SI(st + 0xc) = SI(st + 0xc) + QI(sfr + SI(st + 8) * 0x58, 0);
+		SI(st + 0xc) = SI(st + 0xc) + QI(KEY_AT(8), 0);
 		SI(st + 4) = prev;
 		goto cl2;
 	dec2c:
@@ -627,7 +620,7 @@ adv2:
 	/* forward step */
 	cur = SI(st + 4);
 	off = SI(st + 0xc);
-	if (off < QI(WR(cur), 0)) {
+	if (off < QI(KEY(cur), 0)) {
 		goto chk2;
 	}
 	prev = cur + 1;
@@ -640,7 +633,7 @@ adv2:
 reverse2:
 	SB(st + 0x2d) = (flags | 2);
 	SI(st + 4) = SI(st + 8);
-	SI(st + 0xc) = QI(WR(cur), 0) - ((SB(st + 0x34) >> 1) & 1) - 1;
+	SI(st + 0xc) = QI(KEY(cur), 0) - ((SB(st + 0x34) >> 1) & 1) - 1;
 	goto cl2b;
 fwd2:
 	if (cur < hi) {
@@ -654,10 +647,10 @@ fwd2:
 		}
 	prune:
 		if ((SB(st + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(sfr + (SI(st) - 1) * 0x58, sfr, sfr + 0x58);
+			d3_ComputeSplineTangents(KEY(SI(st) - 1), KEY(0), KEY(1));
 			SB(st + 0x34) &= ~0x10;
 		}
-		SI(st + 0xc) = SI(st + 0xc) - QI(sfr + SI(st + 4) * 0x58, 0);
+		SI(st + 0xc) = SI(st + 0xc) - QI(KEY_AT(4), 0);
 		SI(st + 4) = SI(st + 4) + 1;
 		goto cl2b;
 	}
@@ -667,16 +660,15 @@ reset:
 		if (flags & 1) {
 			goto reverse2;
 		}
-		SI(st) = SI(st) - 1;
 		completed = 1;
-		SI(st + 4) = SI(st);
-		SI(st + 0xc) = QI(sfr + SI(st + 4) * 0x58, 0) - 1;
+		SI(st + 4) = SI(st) - 1;
+		SI(st + 0xc) = QI(KEY_AT(4), 0) - 1;
 		goto cl2b;
 	}
 	if (flags & 1) {
 		goto reverse2;
 	}
-	SI(st + 0xc) = off - QI(WR(cur), 0);
+	SI(st + 0xc) = off - QI(KEY(cur), 0);
 	SI(st + 4) = 0;
 	if ((unsigned char) SB(st + 0x2c) > 0) {
 		SB(st + 0x2c) = (SB(st + 0x2c) - 1);
@@ -691,14 +683,13 @@ cl2b:
 
 place2:
 	if (completed) {
-		frames = sfr + SI(st + 8) * 0x58;
-		vector[0] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 4) + SF(st + 0x14);
-		vector[1] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 8) + SF(st + 0x18);
-		vector[2] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 0xc) + SF(st + 0x1c);
+		vector[0] = SF(KEY_AT(8) + 4) + SF(st + 0x14);
+		vector[1] = SF(KEY_AT(8) + 8) + SF(st + 0x18);
+		vector[2] = SF(KEY_AT(8) + 0xc) + SF(st + 0x1c);
 		d3_SetNodePosition(o, vector);
-		vector[0] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 0x14) + SF(st + 0x20);
-		vector[1] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 0x18) + SF(st + 0x24);
-		vector[2] = SF(SP(st + 0x40) + SI(st + 8) * 0x58 + 0x1c) + SF(st + 0x28);
+		vector[0] = SF(KEY_AT(8) + 0x14) + SF(st + 0x20);
+		vector[1] = SF(KEY_AT(8) + 0x18) + SF(st + 0x24);
+		vector[2] = SF(KEY_AT(8) + 0x1c) + SF(st + 0x28);
 		d3_SetObjectRotation(o, vector);
 		if (SB(st + 0x2d) & 8) {
 			SB(st + 0x34) &= ~2;
@@ -714,13 +705,13 @@ chk2:
 		flags = SB(st + 0x2d);
 		goto adv2;
 	}
-	if (QI(sfr + SI(st + 4) * 0x58, 0) <= SI(st + 0xc)) {
+	if (QI(KEY_AT(4), 0) <= SI(st + 0xc)) {
 		if (!(SB(st + 0x2d) & 2)) {
 			flags = SB(st + 0x2d);
 			goto adv2;
 		}
 	}
-	if (SI(st + 0xc) >= QI(sfr + SI(st + 8) * 0x58, 0)) {
+	if (SI(st + 0xc) >= QI(KEY_AT(8), 0)) {
 		goto finish;
 	}
 	if (SB(st + 0x2d) & 2) {
@@ -737,7 +728,7 @@ finish:
 				specialFrame = SP(SP(selected + 0x68) + 0x15c) + SI(selected) * 0xc0;
 			}
 		}
-		((void (*)(char*, char*)) 0x4535a0)(o, specialFrame);
+		d3_UpdateAnimatedObjectLighting(o, specialFrame);
 	}
 	return 1;
 }

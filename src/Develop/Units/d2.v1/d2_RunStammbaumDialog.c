@@ -33,7 +33,8 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_ClearWindowChildren(int, int);
-int d2_AddElementToWindow(int, int, int, int);
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_DrawLine(int, int, int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowCenteredText(char*, int, int, int, int);
@@ -413,7 +414,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						if (*(unsigned short*) zeiger != 0xffff && kind_i != 3) {
 							d2_DrawLine(
 								*(unsigned short*) (zeiger + 8),
-								*(unsigned short*) (zeiger + 0xa) + bild_hoehe + 5,
+								*(unsigned short*) (zeiger + 0xa),
 								*(unsigned short*) (zeiger + 8),
 								pos_y[1],
 								0x10,
@@ -507,9 +508,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						zeiger = (char*) &gen_mitte[2].x;
 						for (kind_i = 0; kind_i < 2; kind_i++) {
 							d2_DrawLine(
-								*(short*) zeiger,
-								*(short*) (zeiger + 2) + bild_hoehe + 5,
-								*(short*) zeiger,
+								*(unsigned short*) zeiger,
+								*(unsigned short*) (zeiger + 2) + bild_hoehe + 5,
+								*(unsigned short*) zeiger,
 								(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
 									bild_hoehe,
 								0x10,
@@ -536,9 +537,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 							continue;
 						}
 						d2_DrawLine(
-							*(short*) zeiger,
-							*(short*) (zeiger + 2) + bild_hoehe + 5,
-							*(short*) zeiger,
+							*(unsigned short*) zeiger,
+							*(unsigned short*) (zeiger + 2),
+							*(unsigned short*) zeiger,
 							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
 								bild_hoehe,
 							0x10,
@@ -557,7 +558,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 							mitte_zahl,
 							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
 								bild_hoehe,
-							mitte_zahl + 1,
+							eintrag_i + 1,
 							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
 								bild_hoehe,
 							0x10,
@@ -600,13 +601,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
-						d2_ShowCenteredText(
-							text_buf + 0x100,
-							mitte_zahl,
-							zeitstempel + halbe_fenster_breite + 3,
-							0x50,
-							0x56
-						);
+						d2_ShowCenteredText(text_buf + 0x100, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
 						if (*(short*) zeiger == wurzel->entity_index.s16) {
 							d2_AddElementToWindow(
 								mitte_zahl - kinder_zahl_cap - 0xa,
@@ -634,7 +629,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
-						d2_ShowCenteredText(text_buf, mitte_zahl, zeitstempel + halbe_fenster_breite + 3, 0x50, 0x56);
+						d2_ShowCenteredText(text_buf, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
 						if (*(short*) zeiger == wurzel->entity_index.s16) {
 							d2_AddElementToWindow(
 								mitte_zahl - kinder_zahl_cap - 0xa,
@@ -666,13 +661,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
-						d2_ShowCenteredText(
-							text_buf + 0x200,
-							mitte_zahl,
-							zeitstempel + halbe_fenster_breite + 3,
-							0x50,
-							0x56
-						);
+						d2_ShowCenteredText(text_buf + 0x200, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
 						if (*(short*) zeiger == wurzel->entity_index.s16) {
 							d2_AddElementToWindow(
 								mitte_zahl - kinder_zahl_cap - 0xa,

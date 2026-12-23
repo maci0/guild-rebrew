@@ -197,7 +197,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (hi >= *(float*) 0xfc5338) {
+			if (!(*(float*) 0xfc5338 > hi)) {
 				*(float*) 0xfc5338 = hi;
 			}
 		}

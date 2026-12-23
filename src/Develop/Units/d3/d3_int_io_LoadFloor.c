@@ -69,24 +69,28 @@ typedef struct FLOOR_OBJ {
 int ReportMessage(char*);
 char* vfs_ReadCString(char*, char*);
 int vfs_ReadByte(char*, char*);
+#ifdef REBREW_GOLD
+int vfs_ReadDword(char*, void*);
+#define vfs_ReadDwordTL vfs_ReadDword
+#else
 int vfs_ReadDwordTL(char*, int*);
 int vfs_ReadDword(char*, float*);
+#endif
 int ReadVfsFourDwords(char*, void*);
 int vfs_ReadVec3(char*, void*);
-int bio_rd_array_quick(char*, int, int*);
 int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flags, unsigned int control);
+#ifdef REBREW_GOLD
+void d3_LoadTextureSurface(int texture, int selector);
+char* d3_LoadFloorPatchFromSpec(char*);
+#define d3_LoadTextureSurfaceTl(texture) d3_LoadTextureSurface(texture, 0)
+#define d3_LoadFloorPatch d3_LoadFloorPatchFromSpec
+#else
 int d3_LoadTextureSurfaceTl(int texture);
 char* d3_LoadFloorPatch(char*);
+#endif
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044b920 */
 /* ADDRESS: GOLDDE 0x0044b920 */
-int d3_int_io_LoadFloor(void)
-{
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
-}
-#else
 /* ADDRESS: GOLDTL 0x00447e30 */
 /* ADDRESS: GOLDDETL 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
@@ -98,7 +102,11 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		float w;
 	} FLOOR_VECTOR4;
 	typedef struct FLOOR_PATCH_OBJ {
+#ifdef REBREW_GOLD
+		char pad[0x90];
+#else
 		char pad[0x50];
+#endif
 		FLOOR_VECTOR4 position;
 	} FLOOR_PATCH_OBJ;
 	int result;
@@ -161,9 +169,9 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		vfs_ReadCString(stream, desc.name);
 		if (desc.name[0] != 0 && version >= 0x3a6c00ad) {
 			vfs_ReadDwordTL(stream, &desc.listA);
-			bio_rd_array_quick(stream, desc.listA, &desc.listB);
+			bio_rd_array_quick(stream, desc.listA, (void**) &desc.listB);
 			if (version >= 0x3a6c00bb) {
-				bio_rd_array_quick(stream, desc.listA * 4, &desc.listC);
+				bio_rd_array_quick(stream, desc.listA * 4, (void**) &desc.listC);
 			}
 		}
 		if (version >= 0x3a6c00aa) {
@@ -174,7 +182,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 				vfs_ReadDwordTL(stream, &desc.count);
 				if (desc.count > 0) {
 					if (version >= 0x3a6c00ad) {
-						bio_rd_array_quick(stream, desc.listA, &desc.listD);
+						bio_rd_array_quick(stream, desc.listA, (void**) &desc.listD);
 					}
 					desc.recs = m_alloc(desc.count * 0x158, "d3_int_io:FloorWaterRegions");
 					saved = 0;
@@ -242,7 +250,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		}
 		vfs_ReadCString(stream, desc.texture);
 		if (version >= 0x3a6c00ad && desc.texture[0] != 0) {
-			bio_rd_array_quick(stream, desc.listA, &desc.listE);
+			bio_rd_array_quick(stream, desc.listA, (void**) &desc.listE);
 		}
 		if (version <= 0x3a6c000f) {
 			for (i = 0; i < 5; i++) {
@@ -307,4 +315,3 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 done:
 	return result;
 }
-#endif

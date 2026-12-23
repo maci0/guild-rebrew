@@ -8,8 +8,18 @@
 extern char* txt_TextEntries[];
 /* clang-format on */
 extern int d2_RadioGroupItems[1];
-extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define ALCHEMY_CONTROL(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)])
+#define ALCHEMY_SELECTABLE value_04c
+#define ALCHEMY_CENTERED value_05c
+#define ALCHEMY_WINDOW_WIDTH(window) (d2_Windows[(window)].width)
+#else
+extern int d2_WindowMetricsView[];
+#define ALCHEMY_CONTROL(id) (((D2_CONTROL_TL*) d2_Controls)[(id)])
+#define ALCHEMY_SELECTABLE value_05c
+#define ALCHEMY_CENTERED value_06c
+#define ALCHEMY_WINDOW_WIDTH(window) (d2_WindowMetricsView[(window) * 0xf3])
 #endif
 
 int gm_FindOrAllocHeadSet(int, int);
@@ -84,7 +94,6 @@ void d2_RunAlchemyDialog(char* a0)
 	int idx;
 	int keep;
 	int last;
-	int midx;
 	void* r;
 	void* w;
 	unsigned int exp;
@@ -95,7 +104,6 @@ void d2_RunAlchemyDialog(char* a0)
 	rec[0] = 0;
 	rec[1] = 0;
 	rec[2] = 0;
-	pt[1] = 0;
 	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
@@ -132,7 +140,7 @@ void d2_RunAlchemyDialog(char* a0)
 		*(int*) ((char*) item + off) = d2_AddElementToWindow(5, y - 0x19, 0x6c7, keep);
 		fields = (int*) ((char*) pt[0] + 0x34);
 		*(int*) ((char*) item + off) = d2_AddElementToWindow(7, y - 0x17, fields[i % 2] + 0x639, keep);
-		*(int*) ((unsigned int) d2_Controls + *(int*) ((char*) item + off) * 0x2f4 + 0x5c) = 1;
+		ALCHEMY_CONTROL(*(int*) ((char*) item + off)).ALCHEMY_SELECTABLE = 1;
 		d2_AddToRadioGroup(idx, *(int*) ((char*) item + off));
 		rp = rec[i];
 		io_FormatTextBuffer(
@@ -142,39 +150,38 @@ void d2_RunAlchemyDialog(char* a0)
 			*(unsigned int*) (ADDR_14B596C + rp->screen_x * 4)
 		);
 		id = ALCHEMY_SHOW_TXT(0, y - 0x30, buf, keep);
-		midx = keep * 0xF3;
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx];
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x6c) = 1;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep);
+		ALCHEMY_CONTROL(id).ALCHEMY_CENTERED = 1;
 		d2_SetElementFont(id, 0x54);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58E8);
 		id = ALCHEMY_SHOW_TXT(0x50, y - 0x1a, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->player_prototype.essence_0, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
 		id = ALCHEMY_SHOW_TXT(0x50, y - 0xd, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->player_prototype.essence_1, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
 		id = ALCHEMY_SHOW_TXT(0x50, y + 0xd, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->player_prototype.essence_3, 0x4df);
 		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
 		id = ALCHEMY_SHOW_TXT(0xfa, y - 0x1b, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0xfa;
 		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
 		id = ALCHEMY_SHOW_TXT(0xfa, y - 0xe, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0xfa;
 		io_FormatTextBuffer(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
 		id = ALCHEMY_SHOW_TXT(0xfa, y - 1, buf, keep);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		ALCHEMY_CONTROL(id).width = ALCHEMY_WINDOW_WIDTH(keep) - 0xfa;
 		y += 0x64;
 		i++;
 		off += 4;

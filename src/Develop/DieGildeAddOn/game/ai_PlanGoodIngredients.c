@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ai_supply_candidate.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -11,8 +12,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 /* ADDRESS: GOLDDE 0x00487410 */
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 {
-	int* ingredient_request_index_ptr;
-	int off;
+	int ingredient;
 	int t;
 	int supplier_index;
 	int n;
@@ -25,36 +25,32 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 	float fl;
 	float affordable_quantity;
 
-	for (off = 0x26, ingredient_request_index_ptr = goodsPlan + 1; off < 0x2e;
-		 ingredient_request_index_ptr++, off += 2) {
-		if (*ingredient_request_index_ptr >= 0) {
-			resource_request = &ai_ResourceRequests[*ingredient_request_index_ptr];
+	for (ingredient = 0; ingredient < 4; ingredient++) {
+		if (goodsPlan[1 + ingredient] >= 0) {
+			resource_request = &ai_ResourceRequests[goodsPlan[1 + ingredient]];
 			resource_request->state_30 =
 				resource_request->state_30 < goodsPlan[18] ? resource_request->state_30 : goodsPlan[18];
 			resource_request->flags |= 2;
-			if (!(resource_request->goods_id == 0x1c7 || resource_request->goods_id == 0x1c4 ||
-				  resource_request->goods_id == 0x1c5 || resource_request->goods_id == 0x1c6 ||
-				  resource_request->goods_id == 0x2af || resource_request->goods_id == 0x2b0 ||
-				  resource_request->goods_id == 0x1c1 || resource_request->goods_id == 0x1c2 ||
-				  resource_request->goods_id == 0x1c3 || resource_request->goods_id == 0x225 ||
-				  resource_request->goods_id == 0x226 || resource_request->goods_id == 0x227 ||
-				  resource_request->goods_id == 0x293 || resource_request->goods_id == 0x294 ||
-				  resource_request->goods_id == 0x295)) {
-				goto L_else;
-			}
-			parent_plan_index = resource_request->parent_index;
-			t = ai_ProductionGoodsPlans[parent_plan_index].amount;
-			n = ai_ProductionGoodsPlans[parent_plan_index].stock;
-			scale = ai_ProductionGoodsPlans[parent_plan_index].capacity;
-			if ((t + n) * 4 < scale) {
-				t = resource_request->stock + resource_request->allocated;
-				if (t < ((unsigned short*) g_item_def_table)[goodsPlan[0] + (off + goodsPlan[0] * 0x40)] * 4) {
-					resource_request->flags |= 0x10;
+			if (resource_request->goods_id == 0x1c7 || resource_request->goods_id == 0x1c4 ||
+				resource_request->goods_id == 0x1c5 || resource_request->goods_id == 0x1c6 ||
+				resource_request->goods_id == 0x2af || resource_request->goods_id == 0x2b0 ||
+				resource_request->goods_id == 0x1c1 || resource_request->goods_id == 0x1c2 ||
+				resource_request->goods_id == 0x1c3 || resource_request->goods_id == 0x225 ||
+				resource_request->goods_id == 0x226 || resource_request->goods_id == 0x227 ||
+				resource_request->goods_id == 0x293 || resource_request->goods_id == 0x294 ||
+				resource_request->goods_id == 0x295) {
+				parent_plan_index = resource_request->parent_index;
+				t = ai_ProductionGoodsPlans[parent_plan_index].amount;
+				n = ai_ProductionGoodsPlans[parent_plan_index].stock;
+				scale = ai_ProductionGoodsPlans[parent_plan_index].capacity;
+				if ((t + n) * 4 < scale) {
+					t = resource_request->stock + resource_request->allocated;
+					if (t < ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
+						resource_request->flags |= 0x10;
+					}
 				}
 			}
-			continue;
-		L_else:
-			if (resource_request->parent_index != -1) {
+			else if (resource_request->parent_index != -1) {
 				parent_plan_index = resource_request->parent_index;
 				ai_ProductionGoodsPlans[parent_plan_index].plan_index =
 					ai_ProductionGoodsPlans[parent_plan_index].plan_index < goodsPlan[18]
@@ -76,7 +72,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 			else {
 				t = resource_request->stock;
 				if (t + resource_request->allocated <
-					((unsigned short*) g_item_def_table)[goodsPlan[0] + (off + goodsPlan[0] * 0x40)] * 4) {
+					((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient] * 4) {
 					gm_CollectItemSuppliers(resource_request->goods_id);
 					supplier_index = 0;
 					supplier_candidate = ai_SupplyCandidates;
@@ -94,7 +90,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 							goto next_rec;
 						}
 						limit = supplier_candidate->limit;
-						w = ((unsigned short*) g_item_def_table)[goodsPlan[0] + (off + goodsPlan[0] * 0x40)];
+						w = ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient];
 						if (limit < w) {
 							goto next_rec;
 						}
@@ -111,7 +107,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 									scale = 1;
 								}
 								n = resource_request->capacity;
-								w = ((unsigned short*) g_item_def_table)[goodsPlan[0] + (off + goodsPlan[0] * 0x40)];
+								w = ((OBJECT_PROTOTYPE*) g_item_def_table)[goodsPlan[0]].ingredient_amounts[ingredient];
 								t = w * scale - resource_request->allocated - resource_request->stock;
 								n = (n >> 1) - resource_request->allocated;
 								if (t <= n) {

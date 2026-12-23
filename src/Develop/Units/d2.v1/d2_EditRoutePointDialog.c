@@ -76,7 +76,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	int nodeB[3][3];
 	int ids[8];
 	int currentId;
-	int enabled;
 	int* selected_ware_id;
 	int* node;
 	char* rec;
@@ -166,11 +165,12 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == selA)) {
 				d2_DialogCloseRequested = 1;
 			}
-			enabled = 1;
 			if (d2_ActiveRouteListHead != 0 && selB != -1 && rt_CountRoutePoints((char*) d2_ActiveRouteListHead) <= 1) {
-				enabled = 0;
+				d2_SetElementEnabled(selB, 0);
 			}
-			d2_SetElementEnabled(selB, enabled);
+			else {
+				d2_SetElementEnabled(selB, 1);
+			}
 			for (i = 0; i < 3; i++) {
 				n = nodeA[i][1];
 				if (n == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {

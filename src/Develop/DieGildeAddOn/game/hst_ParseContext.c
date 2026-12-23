@@ -12,15 +12,9 @@ extern char str_hst_ParseContext_failed_Wrong_group_reference[];
 extern char str_hst_ParseContext_failed_Unknown_Replacement[];
 
 /* Attested name: hst_ParseContext (its log strings) */
-#if defined(REBREW_GOLDDETL)
-#define HST_SELECTOR_NAMES 0x62ad88
-#define HST_SELECTOR_END 0x62ad97
-#define HST_HANDLERS 0x62ada8
-#else
-#define HST_SELECTOR_NAMES 0x680738
-#define HST_SELECTOR_END 0x680747
-#define HST_HANDLERS 0x680758
-#endif
+/* Four five-byte selector tags follow the context names, then the handlers. */
+#define HST_SELECTOR_NAMES hst_ContextNames[15]
+#define HST_HANDLERS (hst_ContextNames[15] + 0x20)
 
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLD 0x004b21c0 */
@@ -47,7 +41,7 @@ int hst_ParseContext(char* line, int* arg, int* out)
 	if (arg == 0) {
 		goto fail;
 	}
-	for (i = 0, t = (char*) HST_SELECTOR_NAMES; (int) t < HST_SELECTOR_END; t += 5, i++) {
+	for (i = 0, t = HST_SELECTOR_NAMES; (int) t < (int) (HST_SELECTOR_NAMES + 15); t += 5, i++) {
 		if (*(int*) text == *(int*) t) {
 			sel = i;
 		}

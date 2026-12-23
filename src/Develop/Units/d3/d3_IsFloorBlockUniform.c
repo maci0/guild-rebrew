@@ -78,10 +78,6 @@ void d3_BuildFloorGeometry(int* floor)
 			((unsigned char*) floor[9])[row + x] = ((abs(h[y1 + x1] - h[row + x]) <= abs(h[y1 + x] - h[row + x1])) * 2 |
 													d3_IsFloorBlockUniform(floor, x, y, 1)) *
 												   0x40;
-			row += w;
-			y1 -= w;
-			row -= w;
-			y1 += w;
 		}
 	}
 	for (w = 1; w < 3; w++) {
@@ -108,12 +104,12 @@ void d3_BuildFloorGeometry(int* floor)
 #else
 	rec = (unsigned char*) floor + 0x28c;
 #endif
-	for (s = 0; s < 8; s++) {
+	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
 			x1 = floor[1] * x;
 			mx = 0;
 			mn = 0xff;
-			y1 = floor[1] * s;
+			y1 = floor[1] * y;
 			for (s = 0; s <= floor[1]; s++) {
 				row = ((y1 + s) & mask) * floor[0];
 				for (i = 0; i <= floor[1]; i++) {

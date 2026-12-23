@@ -86,11 +86,10 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	src_ptr = base_ptr + size;
 	index = count - 1;
 	do {
-		offset = *src_ptr;
+		offset = src_ptr[index * 8];
 		offset = --((unsigned int*) 0xfc29c0)[offset];
 		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
 		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
-		src_ptr += 0;
 	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
@@ -162,11 +161,10 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	src_ptr = base_ptr + size;
 	index = count - 1;
 	do {
-		offset = *src_ptr;
+		offset = src_ptr[index * 8];
 		offset = --((unsigned int*) 0xfc29c0)[offset];
 		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
 		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
-		src_ptr += 0;
 	} while ((int) --index >= 0);
 
 	if (short_keys) {
@@ -221,8 +219,8 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	}
 
 	counter = count;
-	src_ptr = *(unsigned char**) 0xfe73c0 + size;
 	*(unsigned int*) &short_keys = 2;
+	src_ptr = *(unsigned char**) 0xfe73c0 + *(unsigned int*) &short_keys;
 	index = 0;
 	do {
 		offset = *src_ptr;
@@ -242,11 +240,10 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	src_ptr = base_ptr + *(unsigned int*) &short_keys;
 	destination = *(unsigned char**) 0xfc50c8;
 	do {
-		offset = *src_ptr;
+		offset = src_ptr[index * 8];
 		offset = --((unsigned int*) 0xfc29c0)[offset];
 		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
 		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
-		src_ptr += 0;
 	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
@@ -298,7 +295,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 
 	*(unsigned int*) &short_keys = 3;
 	counter = count;
-	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	src_ptr = *(unsigned char**) 0xfe73c0 + *(unsigned int*) &short_keys;
 	index = 0;
 	do {
 		offset = *src_ptr;
@@ -318,10 +315,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	src_ptr = base_ptr + *(volatile unsigned int*) &short_keys;
 	index = count - 1;
 	do {
-		offset = *src_ptr;
+		offset = src_ptr[index * 8];
 		offset = --((unsigned int*) 0xfc29c0)[offset];
 		*(unsigned int*) (destination + offset * 8) = *(unsigned int*) (base_ptr + index * 8);
 		*(unsigned int*) (destination + offset * 8 + 4) = *(unsigned int*) (base_ptr + index * 8 + 4);
-		src_ptr += 0;
 	} while ((int) --index >= 0);
 }

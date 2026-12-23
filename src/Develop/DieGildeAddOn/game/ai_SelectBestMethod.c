@@ -124,11 +124,6 @@ typedef struct {
 	float value;
 } AI_BEATUP_MSG;
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x488080: addresses read from its body (D18) */
-#define ADDR_F00500 0x126e900
-#else
-#define ADDR_F00500 0xf00500
-#endif
 /* ADDRESS: GOLDTL 0x00499640 */
 /* ADDRESS: GOLDDETL 0x00488080 */
 int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
@@ -215,7 +210,7 @@ main_lbl:
 	if (*(char*) out1 != 0) {
 		goto fail;
 	}
-	mask = ADDR_F00500;
+	mask = 0xf00500;
 	v = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
 	if (ai_SelectRankedCandidates(e, 1, &mask, 0, v, (unsigned short*) &idx) == 0) {
 		goto fail;

@@ -129,7 +129,7 @@ extern float flt_1_25;
 double gm_RandomFloat01(void);
 int ai_GetMaxActiveTradeActions(void);
 int he_CountActiveTradeActions(void);
-int cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int cm_RequestClearLagerslot(int, int);
 int cm_SendCopyEntityData(void*);
 int gm_AddTime(void*, int, int, int);

@@ -244,12 +244,10 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 extern unsigned short gm_GameTimeHour;
 #endif
 extern pos14_7f4c00 gm_GameTime;
-extern char* g_entity_type_table;
+extern unsigned char* lpGebaeudePROT;
 extern char d3_Universes[];
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern char s_6a2e68[];
-extern char s_6a2e70[];
 
 extern void he_FreeAction(char*);
 extern int cm_SendSetHE(char, char*);
@@ -295,6 +293,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 {
 	ENTITY_RECORD_VIEW* slot;
 	unsigned char* old;
+	unsigned char* prev;
 	ACTION_CONTEXT_REC* rec;
 	int contextIdx;
 	int cls;
@@ -315,7 +314,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		activeRec = slot->ptr_16c;
 	}
 	if (sceneObj != 0) {
-		rec = (ACTION_CONTEXT_REC*) ((unsigned char*) g_entity_type_table + (unsigned int) activeRec->type.u8 * 0x24d);
+		rec = (ACTION_CONTEXT_REC*) (lpGebaeudePROT + (unsigned int) activeRec->type.u8 * 0x24d);
 		if (*(short*) sceneObj != 0xfd) {
 			contextIdx = init_EnsureObjektSceneContext(sceneObj);
 		}
@@ -327,7 +326,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick) ||
 			 rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d) &&
 			contextIdx >= 0 && slot->ptr_184 != 0 &&
-			*(int*) (d3_Universes + contextIdx * 0x3dc) != ((ACTION_CONTEXT_REC*) slot->ptr_184)->field88) {
+			(int) (d3_Universes + contextIdx * 0x3dc) != ((ACTION_CONTEXT_REC*) slot->ptr_184)->field88) {
 			rec = (ACTION_CONTEXT_REC*)
 				ch_CreateAction(slot->ptr_184, 0x33, contextIdx, activeRec->entity_id.s32, *(int*) (sceneObj + 2));
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
@@ -335,11 +334,12 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
 			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 			if (obj != -1) {
+				prev = old;
 				old = evt_FindScriptById(obj);
 				if (old != 0) {
 					evt_RequestScriptExit(old);
 				}
-				old = slot->assigned_action;
+				old = prev;
 			}
 		}
 	}
@@ -393,7 +393,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 	else if (slot->ptr_184 != 0 && ((ACTION_CONTEXT_REC*) slot->ptr_184)->object != -1) {
 		obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
 		old = evt_FindScriptById(obj);
-		if (old != 0 && (strstr((char*) old, s_6a2e70) != 0 || strstr((char*) old, s_6a2e68) != 0)) {
+		if (old != 0 && (strstr((char*) old, "pause") != 0 || strstr((char*) old, "Pause") != 0)) {
 			evt_RequestScriptExit(old);
 		}
 	}

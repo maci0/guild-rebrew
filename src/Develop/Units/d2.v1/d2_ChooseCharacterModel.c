@@ -213,9 +213,6 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				MODEL_SELECTION_NAME[i] = c;
 				i++;
 			} while (c != 0);
-#if defined(REBREW_GOLD)
-			MODEL_SELECTION_NAME[i] = 0;
-#endif
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			character = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(character, dummy_spieler);

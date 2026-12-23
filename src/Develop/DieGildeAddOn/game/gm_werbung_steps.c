@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
 char* gm_LookupEntityRecordById(int);
-float gm_GetEntityAge(int);
+float gm_GetEntityAge(unsigned short);
 int gm_CalcPersonWealth(unsigned short);
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int gm_CheckPrivilege(int, char*, int);
@@ -17,14 +17,14 @@ int gm_CheckPrivilege(int, char*, int);
 /* ADDRESS: GOLDTL 0x00508e80 */
 /* ADDRESS: GOLDDETL 0x004f4000 */
 /* ADDRESS: GOLDDE 0x00505e30 */
-float gm_GetEntityAge(int a)
+float gm_GetEntityAge(unsigned short a)
 {
 #ifdef REBREW_GOLD
-	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
+	return *(unsigned short*) (gm_EntityAgeField + a * 540);
 #elif defined(REBREW_GOLDDETL)
-	return *(unsigned short*) (((int) gm_EntitySlotTable + 0xa) + (a & 0xffff) * 540);
+	return *(unsigned short*) (((int) gm_EntitySlotTable + 0xa) + a * 540);
 #else
-	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
+	return *(unsigned short*) (gm_EntityAgeField + a * 540);
 #endif
 }
 
@@ -82,7 +82,7 @@ int gm_CalcWerbungSteps(int sourceId, int targetId)
 	f8 = (1.0f - MIN(30.0f, MAX(gm_GetEntityAge(*(unsigned short*) q), 15.0f)) * (1.0f / 15.0f)) * 4.0f + 1.0f + f10 +
 		 f8;
 	for (i = 0; i < 5; i++) {
-		n = q[0x80 + i];
+		n = (unsigned char) q[0x80 + i];
 		f8 = f8 + (float) n * (1.0f / 252.0f);
 	}
 	v = f8;

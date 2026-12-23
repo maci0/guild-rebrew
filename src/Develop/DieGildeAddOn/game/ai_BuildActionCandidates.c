@@ -370,7 +370,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		ai_CandidateRingPtr->cur = &ai_ActionCandidates[gm_RandomMod(kandidaten_zahl) & 0xffff];
 		ai_CandidateRingPtr->step = ai_SmallPrimeSteps[gm_RandomMod(teiler) & 0xffff];
 		if (ai_CandidateRingPtr->step > 1) {
-			if (gm_EntityCandidateCount % ai_CandidateRingPtr->step == 0) {
+			if ((int) gm_EntityCandidateCount % ai_CandidateRingPtr->step == 0) {
 				ai_CandidateRingPtr->step += ((unsigned short) gm_RandomMod(2) != 0) ? 1 : -1;
 				return;
 			}

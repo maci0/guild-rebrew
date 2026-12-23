@@ -2,8 +2,8 @@
 #include "Develop/client_types.h"
 
 extern D2_FORM_RECORD d2_Forms[];
-extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
+extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
@@ -29,11 +29,255 @@ void d2_DrawAnimationSlot(int idx, int surf);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+
+/* Form record fields */
+#define FORM_WINDOW(form, i) (((int*) ((form) + 4))[i])
+#define FORM_WINDOW_COUNT(form) (*(int*) ((form) + 0x184))
+#define FORM_ORIGIN_X(form) (*(int*) ((form) + 0x188))
+#define FORM_ORIGIN_Y(form) (*(int*) ((form) + 0x18c))
+#define FORM_SURFACE(form) (*(int*) ((form) + 0x1a4))
+#define FORM_UPPER_TEXTURE(form) ((form) + 0x1ac)
+#define FORM_LOWER_TEXTURE(form) ((form) + 0x1ec)
+
+extern unsigned char g_5fe71c;
+extern int d2_CurrentFont;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
+
+void d2_RestoreOwnerDirtyRects(char* form);
+int d2_LockSurface(int surface);
+int d2_UnlockSurface(int surface);
+void d2_QueueDirtyRect(int x, int y, int w, int h, char* form);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, char* bank, unsigned char index);
+char* d3_FindTextureByName(char* name);
+int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
+
 /* ADDRESS: GOLD 0x00474e70 */
 /* ADDRESS: GOLDDE 0x00474e80 */
 void d2_RenderFormToTextures(int slot)
 {
-	/* Stub: native provider identity restored; body not recovered. */
+	char* form;
+	GOLD_GUI_WINDOW* win;
+	D2_CONTROL_GOLD* obj;
+	char* upper;
+	char* lower;
+	char* text;
+	int surf;
+	int row;
+	int col;
+	int x;
+	int y;
+	int w;
+	int h;
+	int flags;
+	int width;
+	int font;
+
+	form = (char*) &((GuiObj*) d2_Forms)[slot];
+	if (*(int*) (form + 0x190) == 0) {
+		return;
+	}
+	if (*(int*) (form + 0x198) == 0) {
+		return;
+	}
+	d2_RestoreOwnerDirtyRects(form);
+	surf = FORM_SURFACE(form);
+	d2_LockSurface(surf);
+	for (row = 0; row < FORM_WINDOW_COUNT(form); row++) {
+		win = &((GOLD_GUI_WINDOW*) d2_Windows)[FORM_WINDOW(form, row)];
+		d2_DrawWindow(FORM_WINDOW(form, row), (char*) surf);
+		if (((D2_CONTROL_GOLD*) d2_Controls)[win->id].parent == 0) {
+			d2_QueueDirtyRect(
+				win->x - FORM_ORIGIN_X(form),
+				win->y - FORM_ORIGIN_Y(form),
+				win->width,
+				win->height,
+				form
+			);
+		}
+		for (col = 0; col < win->count; col++) {
+			obj = &((D2_CONTROL_GOLD*) d2_Controls)[win->list[col]];
+			x = obj->x - FORM_ORIGIN_X(form);
+			y = obj->y - FORM_ORIGIN_Y(form);
+			if (obj->used != 0) {
+				d2_SetClipRect(obj->clip_left, obj->clip_top, obj->clip_right, obj->clip_bottom);
+				switch (obj->kind) {
+				case 1:
+					d2_DrawSpriteFromSet(x, y, surf, (char*) obj->data, 0);
+					if (obj->value_02c != 0) {
+						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, 0);
+					}
+					if (obj->parent == 0) {
+						d2_QueueDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight, form);
+					}
+					break;
+				case 0x11:
+					if (obj->mode > 0 && g_5fe71c != 1) {
+						obj->mode--;
+					}
+					break;
+				case 4:
+					d2_DrawAnimSlotFrame(obj->value_078, surf);
+					if (obj->parent == 0) {
+						d2_QueueDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight, form);
+					}
+					break;
+				case 5:
+				case 8:
+					if (obj->flags_1c0 & 2) {
+						if (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId] == obj || obj->value_028 != 0) {
+							if (obj->flags_1c0 & 1) {
+								obj->value_02c = 1;
+							}
+						}
+						else if (obj->flags_1c0 & 1) {
+							obj->value_02c = 0;
+						}
+					}
+					if (*(int*) obj->unk_044 != 0) {
+						shp_ShowShapeFromBankMode2(
+							x + 8,
+							y + 8,
+							surf,
+							(char*) obj->data,
+							(unsigned char) obj->value_078
+						);
+					}
+					d2_DrawSpriteFromSet(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
+					if (obj->value_02c != 0) {
+						d2_DrawShapeFrameHighlighted(x, y, surf, (char*) obj->data, (unsigned char) obj->value_078);
+					}
+					if (obj->parent == 0) {
+						if (*(int*) obj->unk_044 != 0) {
+							d2_QueueDirtyRect(x, y, d2_LastDrawnShapeWidth + 8, d2_LastDrawnShapeHeight + 8, form);
+						}
+						else {
+							d2_QueueDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight, form);
+						}
+					}
+					text = (char*) obj->payload;
+					if (*text == 0) {
+						break;
+					}
+					if (obj->font != 0) {
+						d2_SelectFont(obj->font);
+					}
+					flags = 0;
+					if (obj->value_02c != 0) {
+						flags = 2;
+					}
+					else if (*(int*) obj->unk_050 != 0) {
+						flags = 1;
+					}
+					if (obj->value_05c != 0) {
+						flags |= 8;
+					}
+					if (*(int*) obj->unk_060 != 0) {
+						flags |= 0x10;
+					}
+					d2_QueryElementResourceSize(obj->value_000, &w, &h);
+					if (obj->value_1cc == -1) {
+						x = obj->x + w + 6;
+						width = obj->width + w * 3;
+					}
+					else {
+						x = obj->value_1cc;
+						width = obj->width;
+					}
+					if (obj->value_1d0 == -1) {
+						y = obj->y - 1;
+					}
+					else {
+						y = obj->value_1d0;
+					}
+					d2_DrawWordWrappedText(x, y, width, obj->height, (char*) surf, text, flags);
+					break;
+				case 0x41:
+					d2_DrawField(obj->value_078, surf);
+					break;
+				case 0x43:
+					if (obj->mode > 0) {
+						d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+						font = d2_CurrentFont;
+						d2_SelectFont(obj->font);
+						flags = 0;
+						if (obj->value_02c != 0) {
+							flags = 2;
+						}
+						else if (*(int*) obj->unk_050 != 0) {
+							flags = 1;
+						}
+						if (obj->value_05c != 0) {
+							flags |= 8;
+						}
+						d2_DrawWordWrappedText(
+							obj->x,
+							obj->y,
+							obj->width,
+							obj->height,
+							(char*) surf,
+							(char*) obj->value_078,
+							flags
+						);
+						d2_SelectFont(font);
+					}
+					break;
+				case 0x45:
+					d2_SetClipRect(obj->clip_left, obj->clip_top, obj->clip_right, obj->clip_bottom);
+					if (obj->parent != 0) {
+						d2_SetSurfaceClipRectGold(
+							obj->clip_left,
+							obj->clip_top,
+							((GOLD_GUI_WINDOW*) obj->parent)->width,
+							((GOLD_GUI_WINDOW*) obj->parent)->height,
+							(char*) surf
+						);
+					}
+					d2_DrawValueGauge(obj->value_000, surf);
+					if (obj->parent == 0) {
+						d2_QueueDirtyRect(obj->x, obj->y - 4, obj->width, obj->height + 8, form);
+					}
+					d2_SetSurfaceClipRectGold(0, 0, ((int*) surf)[1], ((int*) surf)[2], (char*) surf);
+					break;
+				}
+			}
+			d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+		}
+	}
+	d2_UnlockSurface(surf);
+	if (*FORM_UPPER_TEXTURE(form) != 0 || *FORM_LOWER_TEXTURE(form) != 0) {
+		if (*FORM_UPPER_TEXTURE(form) != 0) {
+			upper = d3_FindTextureByName(FORM_UPPER_TEXTURE(form));
+			if (upper != 0) {
+				d2_BlitSurfaceClipped(
+					0,
+					0,
+					*(int*) (upper + 0x74),
+					*(int*) (upper + 0x74),
+					(char*) FORM_SURFACE(form),
+					0,
+					0,
+					*(int**) (upper + 0x60)
+				);
+			}
+		}
+		if (*FORM_LOWER_TEXTURE(form) != 0) {
+			lower = d3_FindTextureByName(FORM_LOWER_TEXTURE(form));
+			if (lower != 0) {
+				d2_BlitSurfaceClipped(
+					0,
+					*(int*) (upper + 0x74),
+					*(int*) (lower + 0x74),
+					((int*) FORM_SURFACE(form))[2] - *(int*) (upper + 0x74),
+					(char*) FORM_SURFACE(form),
+					0,
+					0,
+					*(int**) (lower + 0x60)
+				);
+			}
+		}
+	}
 }
 #else
 /* ADDRESS: GOLDTL 0x00471490 */

@@ -64,11 +64,11 @@ int d3_LoadSceneAndTerrain(void* stream)
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor) != 0) {
-		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = *"_HS_66";
+		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = d3_FloorDetailStep;
 		d3_SetFloorTextureResolution(0x80);
 	}
 	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x1c0, d3_ApplyMatchingSceneBindings);
-	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) 0x51d560);
+	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearSceneObjectActiveFlag);
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }

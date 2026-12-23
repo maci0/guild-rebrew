@@ -15,7 +15,17 @@ typedef struct {
 extern char* d2_InteriorBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char gm_EntityBlockedField[];
-extern char g_1043690[];
+
+/* Scene context record; the T&L build has no unk_3dc. */
+typedef struct {
+	char unk_000[0x3d5];
+	char needs_load; /* 0x3d5 */
+	char unk_3d6[6];
+#if defined(REBREW_GOLD)
+	char unk_3dc[4];
+#endif
+} SCENE_CONTEXT_VIEW;
+extern char d3_Universes[];
 
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 int gm_CheckEntityType(void* p);
@@ -66,6 +76,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 	else if (d2_InteriorBuilding != zero) {
 		hit = d2_InteriorBuilding;
 	}
+	one = 1;
 	d2_EnteredBuildingEntity = buildingRecord;
 	d2_EnteredBuildingObjekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), one, one, objektId);
 	if (*buildingRecord == 0x47) {
@@ -94,7 +105,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 				d2_InsideBuildingActive = zero;
 				d2_SceneOverlayModalCount = zero;
 				n = init_EnsureObjektSceneContext(d2_EnteredBuildingObjekt);
-				if (g_1043690[n * 988 + 5] != zero) {
+				if (((SCENE_CONTEXT_VIEW*) d3_Universes)[n].needs_load != zero) {
 					init_LoadObjektScene(*(unsigned short*) d2_EnteredBuildingObjekt);
 				}
 				sv_SelectedBuilding = old;

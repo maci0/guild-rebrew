@@ -29,6 +29,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(char**) (((char*) level) + 0x8c) = 0;
 	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
 	*(char**) (((char*) level) + 0x9c) = 0;
+	*(char**) (((char*) level) + 0x98) = 0;
 	*(char**) (((char*) level) + 0xa0) = 0;
 	d3_SetObjectRotation(camera, (float*) (((char*) level) + 0x98));
 	flags = camera[0x210];

@@ -39,8 +39,9 @@ extern unsigned char hst_HistoryTextActive;
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
 
-extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
+extern int d2_HistoryMessageBoxForm;
+#define MENU_MISSION (*(int*) (d2_MenuPlayerSetup + 0x4c))
 
 #if defined(REBREW_GOLD)
 void hst_SetHistoryScrollModeFlag(unsigned char);
@@ -49,16 +50,14 @@ void hst_SetHistoryScrollModeFlag(unsigned char);
 #define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
 #define d2_RunChooseCharacterIntroDialog ((int (*)(int)) d2_RunChooseCharacterIntroDialog)
 #define d2_RunParentProfessionSelection ((int (*)(int)) d2_RunParentProfessionSelection)
-#define g_7e242c (*(int*) ((char*) d2_MenuPlayerSetup + 0x4c))
 #define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
 #define HISTORY_SCROLL_MODE_VALUE (hst_HistoryTextActive)
-#define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
+#define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
 #define HISTORY_ENTER_SCRIPT "Startmenu/B_Persoenliches.esc"
 #define HISTORY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
 #define HISTORY_ACCEPT_ACTION 0
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x524ec0: paired native operands (D18) */
-extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
@@ -68,7 +67,6 @@ extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
 #define HISTORY_ACCEPT_ACTION 2
 #else
-extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
@@ -183,7 +181,7 @@ int d2_RunChooseHistoryDialog(void)
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
 			if (v2 || v13 != 0xff) {
-				g_7e242c = v13;
+				MENU_MISSION = v13;
 				if (!v2) {
 					main_LoopFlags = 0x12d6;
 					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_ENTER_SCRIPT));

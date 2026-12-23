@@ -48,6 +48,25 @@ typedef struct {
 } Row;
 /* SIZE 0x5c */
 
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+typedef struct {
+	char pad0[0x14];
+	short w;
+	short h;
+	char pad18[0x3c - 0x18];
+	int f4c;
+	char pad40[0x4c - 0x40];
+	int f5c;
+	char pad50[0x5c - 0x50];
+	int f6c;
+	char pad60[0x2ec - 0x60];
+} Ctl;
+/* SIZE 0x2ec */
+#define WINDOW_WIDTH(window) (((GOLD_GUI_WINDOW*) (window))->width)
+#define WINDOW_HEIGHT(window) (((GOLD_GUI_WINDOW*) (window))->height)
+#define CURRENT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
+#else
 typedef struct {
 	char pad0[0x18];
 	int w;
@@ -61,6 +80,11 @@ typedef struct {
 	char pad70[0x2f4 - 0x70];
 } Ctl;
 /* SIZE 0x2f4 */
+extern char d2_Windows[];
+#define WINDOW_WIDTH(window) ((window)[3])
+#define WINDOW_HEIGHT(window) ((window)[4])
+#define CURRENT_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
+#endif
 
 #define GUI(i) (((Ctl*) d2_Controls)[i])
 
@@ -104,7 +128,6 @@ extern char str_empty[];
 extern char* d2_CurrentWindow;
 extern int gm_GameTime;
 extern unsigned char gm_EntityOccupationCode[];
-extern char d2_WindowMetricsView[];
 extern char* txt_FireWorkerConfirmMsg;
 #define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
 #if defined(REBREW_GOLDDETL)
@@ -214,9 +237,9 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 	d2_SetForm(*(int*) (fenster + 0x230), 3);
 
 	anzahl = *(int*) ((int) &d2_CurrentWindowId);
-	iterator = (int*) (((int) d2_WindowMetricsView) + anzahl * D2_WINDOW_SIZE);
-	steuerwert_3 = *iterator / 2;
-	steuerwert_2 = *(int*) ((char*) iterator + 0x10) / 2;
+	iterator = (int*) ((char*) d2_Windows + anzahl * D2_WINDOW_SIZE);
+	steuerwert_3 = WINDOW_WIDTH(iterator) / 2;
+	steuerwert_2 = WINDOW_HEIGHT(iterator) / 2;
 
 	for (i = 0; i < 12; i++) {
 		zeilen[i].entity_record = 0;
@@ -289,7 +312,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 
 	steuerwert_2 = i;
 	d2_SetForm(*(int*) (fenster + 0x228), 3);
-	d2_CreateGauge(*(int*) (*(int*) ((int) &d2_CurrentWindow) + 0xc) / 2 - 0x18, 0x20, &zeile_vorlage);
+	d2_CreateGauge(CURRENT_WINDOW_WIDTH / 2 - 0x18, 0x20, &zeile_vorlage);
 	anzahl = d2_ShowTxt(
 		zeile_vorlage.row_x,
 		zeile_vorlage.row_y - 0x20,

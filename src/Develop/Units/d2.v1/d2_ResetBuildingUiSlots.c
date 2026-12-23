@@ -9,8 +9,11 @@ typedef struct {
 } Pair;
 /* SIZE 0x14 */
 
+#include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern char gm_EntitySlotTable[];
 extern int d2_RunMetalProduktionDialog(char* building);
 typedef Slot_778da0 Slot;
@@ -202,6 +205,7 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x8b55c0
 #define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define WINDOW_MARGIN(window, side) (g_10162e0[(window)][(side) + 2])
 #elif defined(REBREW_GOLD)
 #define PROD_ROW_INGREDIENT_IDS 0x6f5324
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x6f5334
@@ -212,6 +216,7 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x889400
 #define ADDR_10162E8 ((int) d2_Windows + 0x398)
+#define WINDOW_MARGIN(window, side) (d2_Windows[(window)].margin[(side)])
 #else
 #define PROD_ROW_INGREDIENT_IDS ((int) d2_ProductionPanels + 0x4)
 #define PROD_ROW_INGREDIENT_AMOUNTS ((int) d2_ProductionPanels + 0x14)
@@ -222,6 +227,7 @@ typedef struct {
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x90d520
 #define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define WINDOW_MARGIN(window, side) (g_10162e0[(window)][(side) + 2])
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLD 0x00593230 */
@@ -263,10 +269,10 @@ int d2_RunMetalProduktionDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
-	g_10162e0[d2_CurrentWindowId][2] = 0xe;
-	g_10162e0[d2_CurrentWindowId][3] = 0xe;
-	g_10162e0[d2_CurrentWindowId][4] = 0xe;
-	g_10162e0[d2_CurrentWindowId][5] = 0xe;
+	WINDOW_MARGIN(d2_CurrentWindowId, 0) = 0xe;
+	WINDOW_MARGIN(d2_CurrentWindowId, 1) = 0xe;
+	WINDOW_MARGIN(d2_CurrentWindowId, 2) = 0xe;
+	WINDOW_MARGIN(d2_CurrentWindowId, 3) = 0xe;
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,

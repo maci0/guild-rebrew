@@ -82,10 +82,12 @@ int evt_LoadGfxScript(const char* name);
 int evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
 int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, int pan, int vol, int a);
 
+extern float flt_7874_0;
+
 /* ADDRESS: GOLDTL 0x00588aa0 */
 /* ADDRESS: GOLDDETL 0x0056e760 */
 /* ADDRESS: GOLDDE 0x00580160 */
-int d2_FireKanone(Emitter* emitter, char* building)
+void d2_FireKanone(Emitter* emitter, char* building)
 {
 #if defined(REBREW_GOLD)
 	CANNON_ROW_588AA0* row;
@@ -137,7 +139,7 @@ int d2_FireKanone(Emitter* emitter, char* building)
 			&o1,
 			&o2
 		)) {
-		return 0;
+		return;
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
@@ -164,7 +166,7 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		pos0.x += emitter->pos.x;
 		pos0.y += emitter->pos.y;
 		pos0.z += emitter->pos.z;
-		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
+		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		h = gm_SendCannonVolleys(
 			building,
@@ -197,8 +199,8 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		pos0.y += py;
 		pos0.z = dir2.z * (-5.0f);
 		pos0.z += pz;
-		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, 7874.0f);
-		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
+		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		h = gm_SendCannonVolleys(
@@ -244,9 +246,9 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		pos0.z = dir2.z * (-5.0f);
 		pos0.z = (dir3.z * (-3.0f)) + pos0.z;
 		pos0.z += pz;
-		d3_SpawnPhysicsParticle(&p2, &pos2, &emitter->dir1, speed, b, 7874.0f);
-		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);
-		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, 7874.0f);
+		d3_SpawnPhysicsParticle(&p2, &pos2, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p1, &pos1, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p2, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
@@ -268,18 +270,15 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		dy = -3;
 	}
 	else {
-		return 0;
+		return;
 	}
 	if (h != -1) {
-		do {
-			if (cm_GetCommandStatus(h)) {
-				break;
-			}
+		while (!cm_GetCommandStatus(h)) {
 			main_RunFrameLoop(0, 0x20007);
-		} while (!cm_GetCommandStatus(h));
+		}
 	}
 	if (sel == 0) {
-		return 0;
+		return;
 	}
 	if (sel == 3) {
 		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
@@ -288,16 +287,18 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		evt_CallScriptFunction(h, 4, 5, dy, 40, emitter->frame2);
 		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame2);
 		evt_CallScriptFunction(h3, 4, 0, ex, ez, emitter->frame2);
-		return sb_PlayPrioritizedVoice(0, "Explosion", 1, 1, 0x3f, 0x7f, 0);
+		sb_PlayPrioritizedVoice(0, "Explosion", 1, 1, 0x3f, 0x7f, 0);
+		return;
 	}
 	if (sel == 2) {
 		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		slot1 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		evt_CallScriptFunction(h, 4, 5, dy, ey, emitter->frame1);
 		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame1);
-		return sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
+		sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
+		return;
 	}
 	h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 	evt_CallScriptFunction(h, 4, dx, dy, ey, emitter->frame0);
-	return sb_PlayPrioritizedVoice(0, "Explosion", 3, 1, 0x3f, 0x7f, 0);
+	sb_PlayPrioritizedVoice(0, "Explosion", 3, 1, 0x3f, 0x7f, 0);
 }

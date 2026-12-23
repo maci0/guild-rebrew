@@ -61,7 +61,7 @@ void d3_UpdateCannonAimMatrices(char*);
 void d3_UpdateCannonAimCamera(char*);
 void d2_SwitchKanoneMode(int, int, int, int, int);
 int d2_CheckKanoneFireInput(char*);
-int d2_FireKanone(void*, char*);
+void d2_FireKanone(void*, char*);
 void d2_DestroyForm(int);
 char d3_DestroyObject(int);
 void d2_ShowStatusBanner(char*);

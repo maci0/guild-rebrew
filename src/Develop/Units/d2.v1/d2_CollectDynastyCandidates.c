@@ -45,9 +45,9 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 Node* he_fn_Handlung(void);
 Node* he_StartHandlungSearch(int, int, int);
 
-extern unsigned char g_slot_table[];
+extern char gm_EntitySlotTable[];
 
-#define DYNASTY_TABLE g_slot_table
+#define DYNASTY_TABLE gm_EntitySlotTable
 #define DYNASTY_TABLE_END (DYNASTY_TABLE + 0x300 * sizeof(Ent))
 
 /* ADDRESS: GOLDTL 0x005cb440 */

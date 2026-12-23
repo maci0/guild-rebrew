@@ -2,193 +2,462 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-void d3_FreeMeshObject(void*);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
 
 #if defined(REBREW_GOLD)
+#include <math.h>
+
+typedef struct {
+	float x, y, z;    /* 0x00 */
+	char pad0c[4];    /* 0x0c */
+	float sx, sy;     /* 0x10 */
+	char pad18[4];    /* 0x18 */
+	float inv_z;      /* 0x1c */
+	char pad20[0x20]; /* 0x20 */
+	union {
+		unsigned int value;
+		unsigned char c[4];
+	} color;                /* 0x40 */
+	char pad44[8];          /* 0x44 */
+	unsigned char left : 1; /* 0x4c */
+	unsigned char right : 1;
+	unsigned char top : 1;
+	unsigned char bottom : 1;
+	unsigned char b4 : 1;
+	unsigned char b5 : 1;
+	unsigned char b6 : 1;
+	unsigned char visible : 1;
+	char pad4d[2];     /* 0x4d */
+	unsigned char fog; /* 0x4f */
+} EFFECT_VERTEX;
+
+typedef struct {
+	EFFECT_VERTEX* verts[3]; /* 0x00 */
+	int* material;           /* 0x0c */
+	int* uvs;                /* 0x10 */
+	char* texture;           /* 0x14 */
+	char pad18[0x0c];        /* 0x18 */
+	unsigned char b0 : 7;    /* 0x24 */
+	unsigned char visible : 1;
+	char pad25[3]; /* 0x25 */
+} EFFECT_FACE;
+
+typedef struct {
+	char pad00[0x38];
+	float x, y, z;          /* 0x38 */
+	char pad44[4];          /* 0x44 */
+	float size;             /* 0x48 */
+	unsigned char color[4]; /* 0x4c */
+	unsigned char variant;  /* 0x50 */
+	unsigned char flags;    /* 0x51 */
+	char pad52[2];          /* 0x52 */
+} EFFECT_PARTICLE;
+
+typedef struct {
+	int key;
+	EFFECT_FACE* face;
+} EFFECT_SORT_ENTRY;
+
+typedef struct {
+	char pad00[0x28];
+	EFFECT_PARTICLE* particles; /* 0x28 */
+	char pad2c[0xa4];
+	int count;            /* 0xd0 */
+	char* texture;        /* 0xd4 */
+	int texture_index;    /* 0xd8 */
+	EFFECT_VERTEX* verts; /* 0xdc */
+	EFFECT_FACE* faces;   /* 0xe0 */
+	char pade4[4];
+	char matrix[0x210];  /* 0xe8 */
+	unsigned char flags; /* 0x2f8 */
+	char pad2f9[0x17];
+	char (*update)(void* effect, unsigned int ticks); /* 0x310 */
+} EFFECT_OBJECT;
+
+extern float d3_ViewportCenterY;
+extern float d3_ViewportZNear;
+extern char* d3_TextureBank;
+extern int g_fb95a0;
+extern int g_fb95c0;
+extern float g_fc5338;
+/* Squared distance of the vertex being fogged. */
+extern volatile float g_fc294c;
+extern unsigned char g_633450;
+/* Vertices, faces and sort entries of the frame, and the face limit. */
+extern int g_fc2dc4;
+extern int g_fc7b60;
+extern int g_fc2dcc;
+extern int g_fe73f8;
+extern EFFECT_SORT_ENTRY* g_fc2dc8;
+
+void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
+char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
+
 /* ADDRESS: GOLD 0x00455a80 */
 /* ADDRESS: GOLDDE 0x00455a90 */
-int d3_UpdateAndRenderEffect(void)
+void d3_UpdateAndRenderEffect(void* arg)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+	EFFECT_OBJECT* obj = arg;
+	EFFECT_PARTICLE* p;
+	EFFECT_VERTEX* v;
+	EFFECT_VERTEX* v1;
+	EFFECT_VERTEX* v2;
+	EFFECT_VERTEX* v3;
+	EFFECT_FACE* face;
+	char* texture;
+	unsigned char color[4];
+	unsigned char fog_level;
+	unsigned char visible;
+	double fog;
+	float matrix[16];
+	float x;
+	float y;
+	float z;
+	float inv_z;
+	float half;
+	float center_x;
+	float center_y;
+	float half_width;
+	float half_height;
+	int i;
+	int count;
+
+	if (obj->update == 0 || obj->update(obj, (unsigned int) gm_GameTicks) == 0) {
+		d3_FreeMeshObject((char*) obj);
+		return;
+	}
+	g_fc7b60 += obj->count * 2;
+	g_fc2dc4 += obj->count * 4;
+	d3_BuildViewMatrix(obj->matrix, (obj->flags & 0x80) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
+	for (i = 0; i < obj->count; i++) {
+		p = &obj->particles[i];
+		face = &obj->faces[i * 2];
+		visible = 0;
+		if ((p->flags & 1) && p->color[3] > 0) {
+			half = p->size * 0.5f;
+			v = &obj->verts[i * 4];
+			x = matrix[0] * p->x + matrix[8] * p->z + matrix[4] * p->y + matrix[12];
+			y = matrix[1] * p->x + matrix[9] * p->z + matrix[5] * p->y + matrix[13];
+			z = matrix[2] * p->x + matrix[10] * p->z + matrix[6] * p->y + matrix[14];
+			inv_z = 1.0f / z;
+			g_fc294c = z * z + y * y + x * x;
+			if (g_fc294c > d3_FogStartSquared) {
+				fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
+				if (255.0 < fog) {
+					fog = 255.0;
+				}
+				fog = 255.0 - fog;
+			}
+			else {
+				fog = 255.0;
+			}
+			fog_level = (int) fog;
+			if (!(d3_FrameMinDepth < z)) {
+				d3_FrameMinDepth = z;
+			}
+			if (!(g_fc5338 > z)) {
+				g_fc5338 = z;
+			}
+			visible = 1;
+			center_x = x * (d3_ProjectionDist * inv_z) + d3_ViewportCenterX;
+			center_y = y * (d3_ProjectionScaleY * inv_z) + d3_ViewportCenterY;
+			half_width = d3_ProjectionDist * inv_z * half;
+			half_height = -(d3_ProjectionScaleY * inv_z * half);
+			if ((float) d3_ViewportRect[2] <= center_x - half_width ||
+				(float) d3_ViewportRect[0] > half_width + center_x ||
+				(float) d3_ViewportRect[3] <= center_y - half_height ||
+				(float) d3_ViewportRect[1] > half_height + center_y || z >= d3_ViewportZFar || z < d3_ViewportZNear) {
+				visible = 0;
+			}
+		}
+		face[1].visible = visible;
+		face[0].visible = visible;
+		if (visible) {
+			v1 = v + 1;
+			v2 = v + 2;
+			v3 = v + 3;
+			if (p->variant > 0) {
+				texture = (char*) d3_FindTextureVariant(obj->texture_index, p->variant);
+			}
+			else {
+				texture = obj->texture;
+			}
+			face[0].verts[0] = v;
+			face[0].verts[1] = v1;
+			face[0].verts[2] = v2;
+			face[0].uvs = &g_fb95a0;
+			face[0].texture = texture;
+			face[1].verts[0] = v;
+			face[1].verts[1] = v3;
+			face[1].verts[2] = v1;
+			face[1].uvs = &g_fb95c0;
+			face[1].texture = texture;
+			if (texture != 0 && (texture[0x6e] & 1)) {
+				color[2] = (p->color[2] * p->color[3]) >> 8;
+				color[1] = (p->color[1] * p->color[3]) >> 8;
+				color[0] = (p->color[0] * p->color[3]) >> 8;
+			}
+			else {
+				*(unsigned int*) color = *(unsigned int*) p->color;
+			}
+			v->color.value = v1->color.value = v2->color.value = v3->color.value = *(unsigned int*) color;
+			v->fog = v1->fog = v2->fog = v3->fog = fog_level;
+			v->b4 = v1->b4 = v2->b4 = v3->b4 = 0;
+			v->b5 = v1->b5 = v2->b5 = v3->b5 = 0;
+			v->visible = v1->visible = v2->visible = v3->visible = 1;
+
+			v->sx = center_x - half_width;
+			v->sy = center_y - half_height;
+			v->inv_z = inv_z;
+			v->z = z;
+			v->x = x - half;
+			v->y = y + half;
+			v->left = v2->left = (float) d3_ViewportRect[0] > v->sx;
+			v->right = v2->right = (float) d3_ViewportRect[2] <= v->sx;
+			v->top = v3->top = (float) d3_ViewportRect[1] > v->sy;
+			v->bottom = v3->bottom = (float) d3_ViewportRect[3] <= v->sy;
+
+			v1->sx = half_width + center_x;
+			v1->sy = half_height + center_y;
+			v1->inv_z = inv_z;
+			v1->z = z;
+			v1->x = x + half;
+			v1->y = y - half;
+			v1->left = v3->left = v1->sx < (float) d3_ViewportRect[0];
+			v1->right = v3->right = (float) d3_ViewportRect[2] <= v1->sx;
+			v1->top = v2->top = (float) d3_ViewportRect[1] > v1->sy;
+			v1->bottom = v2->bottom = (float) d3_ViewportRect[3] <= v1->sy;
+
+			v2->sx = v->sx;
+			v2->sy = v1->sy;
+			v2->inv_z = inv_z;
+			v2->z = z;
+			v2->x = v->x;
+			v2->y = v1->y;
+
+			v3->sx = v1->sx;
+			v3->sy = v->sy;
+			v3->inv_z = inv_z;
+			v3->z = z;
+			v3->x = v1->x;
+			v3->y = v->y;
+		}
+	}
+	count = g_fe73f8 - g_fc2dcc;
+	if (obj->count * 2 < count) {
+		count = obj->count * 2;
+	}
+	if (g_633450) {
+		face = obj->faces;
+		for (i = 0; i < count; i++, face++) {
+			if (face->visible) {
+				g_fc2dc8->face = face;
+				if (face->texture != 0) {
+					g_fc2dc8->key = ((face->texture - d3_TextureBank) >> 7) + 0x8000;
+					*(int*) (face->texture + 0x54) = d3_CurrentTick;
+				}
+				else {
+					g_fc2dc8->key = 0;
+				}
+				face->material = &d3_DefaultEffectMaterial;
+				g_fc2dc8++;
+				g_fc2dcc++;
+			}
+		}
+		return;
+	}
+	v = obj->verts;
+	for (i = 0; i < obj->count * 4; i++, v++) {
+		if (v->visible) {
+			v->color.c[2] = (int) ((v->color.c[0] * 0.11f + v->color.c[2] * 0.3f + v->color.c[1] * 0.59f) * 0.25f);
+		}
+	}
+	face = obj->faces;
+	for (i = 0; i < count; i++, face++) {
+		if (face->visible) {
+			g_fc2dc8->face = face;
+			face->material = &d3_DefaultEffectMaterial;
+			g_fc2dc8->key = (int) (d3_InvViewportZFar * 16777216.0f * face->verts[0]->z * 3.0);
+			g_fc2dc8++;
+			g_fc2dcc++;
+		}
+	}
 }
 
 #else
+typedef struct {
+	char pad00[0x38];
+	float x, y, z;          /* 0x38 */
+	char pad44[4];          /* 0x44 */
+	float size;             /* 0x48 */
+	unsigned char color[4]; /* 0x4c */
+	unsigned char variant;  /* 0x50 */
+	unsigned char flags;    /* 0x51 */
+	char pad52[2];          /* 0x52 */
+} EFFECT_PARTICLE;
+
+typedef struct {
+	char pad00[0x28];
+	EFFECT_PARTICLE* particles; /* 0x28 */
+	char** textures;            /* 0x2c */
+	EFFECT_PARTICLE** visible;  /* 0x30 */
+	char pad34[0xa4];
+	int count;         /* 0xd8 */
+	char* texture;     /* 0xdc */
+	int texture_index; /* 0xe0 */
+	char pade4[4];
+	char matrix[0x214];  /* 0xe8 */
+	unsigned char flags; /* 0x2fc */
+	char pad2fd[0x13];
+	char (*update)(void* effect, unsigned int ticks); /* 0x310 */
+} EFFECT_OBJECT;
+
 /* ADDRESS: GOLDTL 0x00452740 */
 /* ADDRESS: GOLDDETL 0x00447ff0 */
 void d3_UpdateAndRenderEffect(void* arg)
 {
-	unsigned char* obj;
-	int n;
-	int i;
-	int cnt;
-	int p;
-	int v;
-	int item;
-	int first;
-	int k;
+	EFFECT_OBJECT* obj = arg;
+	EFFECT_PARTICLE* particle;
+	char* texture;
+	float* vertex;
+	float size;
 	float matrix[16];
-
-	int emitted;
-	int rem;
+	int a;
+	int cnt;
 	int cur;
+	int emitted;
+	int i = 0;
+	int k;
 
-	obj = arg;
-	n = 0;
-	if (*(void**) (obj + 0x310) == 0 ||
-		((char (*)(void*, unsigned int)) * (void**) (obj + 0x310))(obj, (unsigned int) gm_GameTicks) == 0) {
-		d3_FreeMeshObject(obj);
+	if (obj->update == 0 || obj->update(obj, (unsigned int) gm_GameTicks) == 0) {
+		d3_FreeMeshObject((char*) obj);
 		return;
 	}
-	d3_FrameFaceCount += *(int*) (obj + 0xd8) * 2;
-	d3_FrameVertexCount += *(int*) (obj + 0xd8) * 4;
+	d3_FrameFaceCount += obj->count * 2;
+	d3_FrameVertexCount += obj->count * 4;
 	cnt = 0;
-	i = 0;
-	if (*(int*) (obj + 0xd8) > 0) {
-		p = *(int*) (obj + 0x28);
-		for (; n < *(int*) (obj + 0xd8); n++, p += 0x54) {
-			if ((*(unsigned char*) (p + 0x51) & 1) != 0 && *(unsigned char*) (p + 0x4f) > 0) {
-				if (*(unsigned char*) (p + 0x50) > 0) {
-					v = (int) d3_FindTextureVariant(*(int*) (obj + 0xe0), *(char*) (p + 0x50));
-				}
-				else {
-					v = *(int*) (obj + 0xdc);
-				}
-				cnt++;
-				*(int*) (*(int*) (obj + 0x2c) - 4 + cnt * 4) = v;
-				*(int*) (*(int*) (obj + 0x30) - 4 + cnt * 4) = p;
+	for (; i < obj->count; i++) {
+		particle = &obj->particles[i];
+		if ((particle->flags & 1) && particle->color[3] > 0) {
+			if (particle->variant > 0) {
+				texture = (char*) d3_FindTextureVariant(obj->texture_index, particle->variant);
 			}
+			else {
+				texture = obj->texture;
+			}
+			cnt++;
+			obj->textures[cnt - 1] = texture;
+			obj->visible[cnt - 1] = particle;
 		}
 	}
-	d3_ComposeObserverMatrix(
-		(char*) obj + 0xe8,
-		(char*) ((obj[0x2fc] & 0x20) == 0 ? (unsigned int) d3_ActiveCamera : 0),
-		0,
+	d3_ComposeObserverMatrix(obj->matrix, (obj->flags & 0x20) ? 0 : (char*) d3_ActiveCamera, 0, matrix);
+	(*(int(__stdcall**)(void*, int, float*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x94))(
+		d3_Direct3DDevice8,
+		0x100,
 		matrix
 	);
-	first = (int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl;
-	(*(int(__stdcall**)(int, int, float*))(first + 0x94))((int) d3_Direct3DDevice8, 0x100, matrix);
-	if (0 < cnt) {
-		for (k = 0, p = *(int*) (obj + 0x2c); k < cnt; k++, p += 4) {
-			item = *(int*) p;
-			if (item != 0) {
-				int color;
-				int vidx;
-				int vobj;
-
-				vidx = (int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl;
-				(*(int(__stdcall**)(int, int, int))(vidx + 0xf4))((int) d3_Direct3DDevice8, 0, *(int*) (item + 0x50));
-				color = (*(unsigned char*) (item + 0x5a) >> 1) & 1;
-				d3_SetRenderMaterialState(
-					*(unsigned char*) (item + 0x58),
-					*(unsigned char*) (item + 0x5a) & 1,
-					*(int*) (item + 0x6c),
-					color,
-					1
-				);
-				rem = cnt - k;
-				cur = d3_RenderVertexBufferCursor;
-				if (rem > d3_RenderVertexBufferCapacity - cur) {
-					cur = 0;
-					d3_RenderVertexBufferCursor = 0;
-				}
-
-				emitted = 0;
-				if (((unsigned char) d3_RenderVertexFvf & 0x20) != 0) {
-					int vert;
-					v = (-(cur != 0) & 0xfffff000) + 0x2000;
-					(*(int(__stdcall**)(int, int, int, int*, int))(*(int*) tp_d3_RenderVertexBuffer + 0x2c))(
-						(int) tp_d3_RenderVertexBuffer,
-						d3_RenderVertexStride* cur,
-						rem* d3_RenderVertexStride,
-						&vert,
-						v
-					);
-					for (i = k; i < cnt; i++) {
-						if (*(int*) (*(int*) (obj + 0x2c) + i * 4) == *(int*) p) {
-							vobj = *(int*) (*(int*) (obj + 0x30) + i * 4);
-							*(int*) vert = *(int*) (vobj + 0x38);
-							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
-							*(int*) (vert + 8) = *(int*) (vobj + 0x40);
-							*(int*) (vert + 0xc) = *(int*) (vobj + 0x48);
-							if ((*(unsigned char*) (item + 0x5a) & 1) == 0) {
-								*(int*) (vert + 0x10) = *(int*) (vobj + 0x4c);
-							}
-							else {
-								int a;
-
-								a = *(unsigned char*) (vobj + 0x4f);
-								*(int*) (vert + 0x10) =
-									((((a << 8) | ((*(unsigned char*) (vobj + 0x4e) * a) >> 8 & 0xff)) << 8 |
-									  ((*(unsigned char*) (vobj + 0x4d) * a) >> 8 & 0xff))
-									 << 8) |
-									((*(unsigned char*) (vobj + 0x4c) * a) >> 8 & 0xff);
-							}
-							vert += 0x14;
-							emitted++;
-							if (i > k) {
-								*(int*) (*(int*) (obj + 0x2c) + i * 4) = 0;
-							}
-						}
-					}
-				}
-				else {
-					int vert;
-					float sum;
-					sum = 0.0f;
-					v = (-(cur != 0) & 0xfffff000) + 0x2000;
-					(*(int(__stdcall**)(int, int, int, int*, int))(*(int*) tp_d3_RenderVertexBuffer + 0x2c))(
-						(int) tp_d3_RenderVertexBuffer,
-						d3_RenderVertexStride* cur,
-						rem* d3_RenderVertexStride,
-						&vert,
-						v
-					);
-					for (i = k; i < cnt; i++) {
-						if (*(int*) (*(int*) (obj + 0x2c) + i * 4) == *(int*) p) {
-							vobj = *(int*) (*(int*) (obj + 0x30) + i * 4);
-							*(int*) vert = *(int*) (vobj + 0x38);
-							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
-							*(int*) (vert + 8) = *(int*) (vobj + 0x40);
-							sum += *(float*) (vobj + 0x48);
-							if ((*(unsigned char*) (item + 0x5a) & 1) != 0) {
-								int a;
-
-								a = *(unsigned char*) (vobj + 0x4f);
-								*(int*) (vert + 0xc) =
-									((((a << 8) | ((*(unsigned char*) (vobj + 0x4e) * a) >> 8 & 0xff)) << 8 |
-									  ((*(unsigned char*) (vobj + 0x4d) * a) >> 8 & 0xff))
-									 << 8) |
-									((*(unsigned char*) (vobj + 0x4c) * a) >> 8 & 0xff);
-							}
-							else {
-								*(int*) (vert + 0xc) = *(int*) (vobj + 0x4c);
-							}
-							emitted++;
-							vert += 0x10;
-							if (i > k) {
-								*(int*) (*(int*) (obj + 0x2c) + i * 4) = 0;
-							}
-						}
-					}
-					sum /= emitted;
-					(*(int(__stdcall**)(int, int, int))((int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0xc8))(
-						(int) d3_Direct3DDevice8,
-						0x9a,
-						*(int*) &sum
-					);
-				}
-				(*(int(__stdcall**)(int))(*(int*) tp_d3_RenderVertexBuffer + 0x30))((int) tp_d3_RenderVertexBuffer);
-				(*(int(__stdcall**)(int, int, int, int))((int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x118))(
-					(int) d3_Direct3DDevice8,
-					1,
-					d3_RenderVertexBufferCursor,
-					emitted
-				);
-				d3_RenderVertexBufferCursor += cnt;
-				*(int*) p = 0;
+	for (k = 0; k < cnt; k++) {
+		texture = obj->textures[k];
+		if (texture != 0) {
+			(*(int(__stdcall**)(void*, int, void*))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0xf4))(
+				d3_Direct3DDevice8,
+				0,
+				*(void**) (texture + 0x50)
+			);
+			d3_SetRenderMaterialState(
+				*(unsigned char*) (texture + 0x58),
+				*(unsigned char*) (texture + 0x5a) & 1,
+				*(int*) (texture + 0x6c),
+				(*(unsigned char*) (texture + 0x5a) >> 1) & 1,
+				1
+			);
+			if (cnt - k > d3_RenderVertexBufferCapacity - d3_RenderVertexBufferCursor) {
+				d3_RenderVertexBufferCursor = 0;
 			}
+			cur = d3_RenderVertexBufferCursor;
+			emitted = 0;
+			if ((unsigned char) d3_RenderVertexFvf & 0x20) {
+				(*(int(__stdcall**)(void*, int, int, float**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
+					tp_d3_RenderVertexBuffer,
+					d3_RenderVertexStride* cur,
+					(cnt - k) * d3_RenderVertexStride,
+					&vertex,
+					cur ? 0x1000 : 0x2000
+				);
+				for (i = k; i < cnt; i++) {
+					if (obj->textures[i] == obj->textures[k]) {
+						particle = obj->visible[i];
+						vertex[0] = particle->x;
+						vertex[1] = particle->y;
+						vertex[2] = particle->z;
+						vertex[3] = particle->size;
+						if (texture[0x5a] & 1) {
+							a = particle->color[3];
+							((int*) vertex)[4] = ((((a << 8) | ((particle->color[2] * a) >> 8 & 0xff)) << 8 |
+												   ((particle->color[1] * a) >> 8 & 0xff))
+												  << 8) |
+												 ((particle->color[0] * a) >> 8 & 0xff);
+						}
+						else {
+							((unsigned int*) vertex)[4] = *(unsigned int*) particle->color;
+						}
+						vertex += 5;
+						emitted++;
+						if (i > k) {
+							obj->textures[i] = 0;
+						}
+					}
+				}
+			}
+			else {
+				size = 0.0f;
+				(*(int(__stdcall**)(void*, int, int, float**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
+					tp_d3_RenderVertexBuffer,
+					d3_RenderVertexStride* cur,
+					(cnt - k) * d3_RenderVertexStride,
+					&vertex,
+					cur ? 0x1000 : 0x2000
+				);
+				for (i = k; i < cnt; i++) {
+					if (obj->textures[i] == obj->textures[k]) {
+						particle = obj->visible[i];
+						vertex[0] = particle->x;
+						vertex[1] = particle->y;
+						vertex[2] = particle->z;
+						size += particle->size;
+						if (texture[0x5a] & 1) {
+							a = particle->color[3];
+							((int*) vertex)[3] = ((((a << 8) | ((particle->color[2] * a) >> 8 & 0xff)) << 8 |
+												   ((particle->color[1] * a) >> 8 & 0xff))
+												  << 8) |
+												 ((particle->color[0] * a) >> 8 & 0xff);
+						}
+						else {
+							((unsigned int*) vertex)[3] = *(unsigned int*) particle->color;
+						}
+						vertex += 4;
+						emitted++;
+						if (i > k) {
+							obj->textures[i] = 0;
+						}
+					}
+				}
+				size /= emitted;
+				(*(int(__stdcall**)(void*, int, int))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0xc8))(
+					d3_Direct3DDevice8,
+					0x9a,
+					*(int*) &size
+				);
+			}
+			(*(int(__stdcall**)(void*))(*(char**) tp_d3_RenderVertexBuffer + 0x30))(tp_d3_RenderVertexBuffer);
+			(*(int(__stdcall**)(void*, int, int, int))((char*) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x118))(
+				d3_Direct3DDevice8,
+				1,
+				d3_RenderVertexBufferCursor,
+				emitted
+			);
+			d3_RenderVertexBufferCursor += cnt;
+			obj->textures[k] = 0;
 		}
 	}
 	d3_RenderedVertexCount += cnt;

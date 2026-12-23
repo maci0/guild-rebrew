@@ -1,28 +1,9 @@
-#if defined(REBREW_GOLDDETL)
-#define RICHEST_CACHE 0x71d07c
-#define RICHEST_CACHE_YEAR 0x6409bc
-#define RICHEST_CACHE_VALUE 0x6409c0
-#define RICHEST_SCAN_START 0x79cd42
-#define RICHEST_SCAN_END 0x802142
-#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
-#elif defined(REBREW_GOLD)
-#define RICHEST_CACHE 0x6f1bac
-#define RICHEST_CACHE_YEAR 0x61770c
-#define RICHEST_CACHE_VALUE 0x617710
-#define RICHEST_SCAN_START 0x770b82
-#define RICHEST_SCAN_END 0x7d5f82
-#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
-#else
-#define RICHEST_CACHE 0x773d5c
-#define RICHEST_CACHE_YEAR 0x69643c
-#define RICHEST_CACHE_VALUE 0x696440
-#define RICHEST_SCAN_START 0x7f4ca2
-#define RICHEST_SCAN_END 0x85a0a2
-#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
-#endif
 #include "Develop/client_types.h"
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
+static int gm_RichestEntityYear = -1;
+static int gm_RichestEntityWealth = -1000000;
+static int* gm_RichestEntity;
 int gm_CalcPersonWealth(int idx);
 
 /* ADDRESS: GOLDTL 0x004fd400 */
@@ -40,15 +21,14 @@ int gm_FindRichestEntity(short* out, int* value)
 	int ret;
 
 	now = gm_GameTime.a;
-	rec = *(int**) RICHEST_CACHE;
+	rec = gm_RichestEntity;
 	best = -100000;
 	limit = 0xffff;
-	if (rec == 0 || *(int*) RICHEST_CACHE_YEAR < now || *(unsigned short*) rec == 0xffff ||
-		((unsigned char*) rec)[8] == 0) {
-		*(int*) RICHEST_CACHE_YEAR = now;
+	if (rec == 0 || gm_RichestEntityYear < now || *(unsigned short*) rec == 0xffff || ((unsigned char*) rec)[8] == 0) {
+		gm_RichestEntityYear = now;
 		i = 0;
-		p = (unsigned char*) RICHEST_SCAN_START;
-		while ((int) p < RICHEST_SCAN_END) {
+		p = (unsigned char*) gm_EntitySlotTable + 2;
+		while ((int) p < (int) gm_EntitySlotTable + 0x65402) {
 			if (*(unsigned short*) (p - 2) != 0xffff && *p < 0xa && p[6] > 0) {
 				v = gm_CalcPersonWealth(i);
 				if (v > best) {
@@ -60,14 +40,14 @@ int gm_FindRichestEntity(short* out, int* value)
 			i++;
 		}
 		if (limit != 0xffff) {
-			rec = (int*) (RICHEST_ENTITY_BASE + limit * 0x21c);
-			*(int*) RICHEST_CACHE_VALUE = best;
-			*(int**) RICHEST_CACHE = rec;
+			rec = (int*) (gm_EntitySlotTable + limit * 0x21c);
+			gm_RichestEntityWealth = best;
+			gm_RichestEntity = rec;
 		}
 		else {
 			rec = 0;
-			*(int**) RICHEST_CACHE = rec;
-			*(int*) RICHEST_CACHE_VALUE = 0xc80;
+			gm_RichestEntity = rec;
+			gm_RichestEntityWealth = 0xc80;
 		}
 	}
 	if (rec != 0) {
@@ -78,6 +58,6 @@ int gm_FindRichestEntity(short* out, int* value)
 		ret = 0;
 		*out = -1;
 	}
-	*value = *(int*) RICHEST_CACHE_VALUE;
+	*value = gm_RichestEntityWealth;
 	return ret;
 }

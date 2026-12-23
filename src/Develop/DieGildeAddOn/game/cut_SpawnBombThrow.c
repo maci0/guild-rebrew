@@ -79,7 +79,11 @@ found:
 	p[2] = pos[2];
 	o = d3_CreateSceneModelObject(0, p, d, "ob_BOMBE");
 	cut_BombThrowSlots[i].obj = o;
+#ifdef REBREW_GOLD
+	o[0x211] |= 4;
+#else
 	o[0x215] |= 1;
+#endif
 	d3_GridPointToWorld(map, x, y, w);
 	w[0] -= pos[0];
 	w[1] -= pos[1];

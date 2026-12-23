@@ -49,7 +49,7 @@ void d3_RebuildSkyDomeMesh(int self)
 	v[2] = axis[0] * src[2] + axis[1] * src[6] + axis[2] * src[10];
 	*(float*) (p + 0xab0) = (float) fmod(d3_SignedPlanarAngle(axis, v), 6.2831854820251465);
 	*(unsigned int*) (p + 0xaa8) = 0x30;
-	d3_TransposeMatrix4x4(src, m);
+	d3_TransposeMatrix4x4((float*) (d3_ActiveCamera + 0x18c), m);
 	c990 = d3_FrustumCornerRays + 12;
 	c980 = d3_FrustumCornerRays + 8;
 	c970 = d3_FrustumCornerRays + 4;

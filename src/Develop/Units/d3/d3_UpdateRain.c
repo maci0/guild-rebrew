@@ -82,14 +82,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	d3_BuildEulerRotationMatrix(&in.x, out);
 	b.x = (out[0] + out[4]) * 0.0f + out[8] * 2.5f;
 	self->x = *(float*) (d3_ActiveCamera + 0x84);
-	{
-		float camY;
-		{
-			float camYVal = *(float*) (d3_ActiveCamera + 0x88);
-			camY = camYVal;
-		}
-		self->y = camY;
-	}
+	self->y = *(float*) (d3_ActiveCamera + 0x88);
 	self->z = *(float*) (d3_ActiveCamera + 0x8c);
 	b.y = (out[1] + out[5]) * 0.0f + out[9] * 2.5f;
 	cam = d3_ActiveCamera;
@@ -105,10 +98,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	transform[1] *= 0.0025f;
 	transform[2] *= 0.0025f;
 	self->py = *(float*) (d3_ActiveCamera + 0x50);
-	{
-		float cam_z = *(float*) (d3_ActiveCamera + 0x54);
-		self->pz = cam_z;
-	}
+	self->pz = *(float*) (d3_ActiveCamera + 0x54);
 	wind_x = self->wind_x;
 	d0 = self->wind_z;
 	m = (float*) (d3_ActiveCamera + 0x18c);

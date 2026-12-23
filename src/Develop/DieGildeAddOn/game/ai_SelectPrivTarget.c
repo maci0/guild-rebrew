@@ -18,16 +18,7 @@ extern int ai_PreparePrivErpressung(int unused, int obj, void* rec, char* reques
 extern int ai_PreparePrivFurchtEinfloessen(int unused, int obj, void* rec, char* request, int result_out);
 extern int ai_PreparePrivWerbung(int unused, int obj, void* rec, char* request, int result_out);
 
-#if defined(REBREW_GOLDDETL)
-#define PRIV_TARGET_IDS_BEGIN 0x62a0f4
-#define PRIV_TARGET_IDS_END 0x62a100
-#elif defined(REBREW_GOLD)
-#define PRIV_TARGET_IDS_BEGIN 0x600e3c
-#define PRIV_TARGET_IDS_END 0x600e48
-#else
-#define PRIV_TARGET_IDS_BEGIN 0x67faa4
-#define PRIV_TARGET_IDS_END 0x67fab0
-#endif
+static int ai_PrivTargetIds[3] = {0, 3, 7};
 
 /* ADDRESS: GOLDTL 0x004aa240 */
 /* ADDRESS: GOLDDETL 0x00498580 */
@@ -37,7 +28,7 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	SAVE_REC rec;
 	int ids2[3];
 	int ids1[3];
-	int* src;
+	int i;
 	int n1;
 	int n2;
 	int id;
@@ -62,18 +53,18 @@ unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* req
 	if (*request == 0) {
 		rec.type = 1;
 		n1 = 0;
-		for (src = (int*) PRIV_TARGET_IDS_BEGIN; (int) src < (int) PRIV_TARGET_IDS_END; src++) {
-			if (gm_CheckPrivilege(*src, entity, &rec) & 2) {
-				ids1[n1] = *src;
+		for (i = 0; i < 3; i++) {
+			if (gm_CheckPrivilege(ai_PrivTargetIds[i], entity, &rec) & 2) {
+				ids1[n1] = ai_PrivTargetIds[i];
 				n1++;
 			}
 		}
 		if (rec.ptr != 0) {
 			rec.type = 2;
 			n2 = 0;
-			for (src = (int*) PRIV_TARGET_IDS_BEGIN; (int) src < (int) PRIV_TARGET_IDS_END; src++) {
-				if (gm_CheckPrivilege(*src, entity, &rec) & 2) {
-					ids2[n2] = *src;
+			for (i = 0; i < 3; i++) {
+				if (gm_CheckPrivilege(ai_PrivTargetIds[i], entity, &rec) & 2) {
+					ids2[n2] = ai_PrivTargetIds[i];
 					n2++;
 				}
 			}

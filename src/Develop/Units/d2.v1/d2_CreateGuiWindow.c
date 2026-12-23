@@ -90,7 +90,7 @@ int d2_CreateWindow(short x, short y, short width, short height, unsigned int fl
 		2 [descriptor] = *(short*) (window + 0xa);
 		I32(window + 0x28) = d2_CreateSurface(descriptor, 0xb);
 		d2_ClearSurface(I32(window + 0x28));
-		if (!(I32(window + 0x28) == 0)) {
+		if (I32(window + 0x28) == 0) {
 			return 0;
 		}
 	}

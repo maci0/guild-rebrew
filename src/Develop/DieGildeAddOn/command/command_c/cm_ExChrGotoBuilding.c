@@ -1,17 +1,19 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <stdio.h>
 #include <string.h>
-/* 12-byte block copied to record at +0xf0. */
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/ch_character_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
+#pragma pack(push, 1)
+/* SIZE 0xb, block copied to a record at +0xf0 */
 typedef struct {
 	int a;
 	int b;
 	short c;
 	char d;
 } TLBLK11;
+#pragma pack(pop)
 
 /* 18-byte block copied to record at +0xf0. */
 typedef struct {
@@ -161,7 +163,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				d3_SelectSceneContext(0, 1);
 				u = d3_FindSceneObject(C->scene_object.s32, 0x100, 0, (char*) &str_dummy_TUER);
 				if (u == 0) {
-					u = d3_FindSceneObjectByPtrOrName(C->scene_object.p, 0x100, 0, (char*) &str_dummy_TUER);
+					u = d3_FindSceneObjectByPtrOrName(B->scene_object.p, 0x100, 0, (char*) &str_dummy_TUER);
 				}
 				if (u != 0) {
 					d3_TransformPoint(u, u + 0x4c, pos);

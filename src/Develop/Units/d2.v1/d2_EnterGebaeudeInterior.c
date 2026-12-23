@@ -37,6 +37,7 @@ void d2_RunRaeuberInteriorHud(int building);
 #if defined(REBREW_GOLD)
 #define SCENE_CONTEXT_STRIDE 0x3e0
 #define FLOOR_FLAGS_OFFSET 0x1c70
+void d3_SetFloorTextureResolution(unsigned int resolution);
 #else
 #define SCENE_CONTEXT_STRIDE 0x3dc
 #define FLOOR_FLAGS_OFFSET 0x8036
@@ -142,6 +143,9 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
 			}
+#if defined(REBREW_GOLD)
+			d3_SetFloorTextureResolution(0x40);
+#endif
 		}
 		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) sector_unit);
 		d3_SetupInteriorScene(*(int*) &d2_InteriorBuilding, sector_unit);

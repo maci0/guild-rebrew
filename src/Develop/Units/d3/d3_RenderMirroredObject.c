@@ -1,166 +1,146 @@
+/* clang-format off */
+#include <string.h>
+#include "Develop/Units/d3/client_scene_resources.h"
+/* clang-format on */
+
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* block);
+unsigned char d3_IsMirroredObjectVisible(char* object, unsigned int resource);
+
+extern unsigned int d3_CurrentTick;
+extern float flt_1em7;
+extern char* g_633448;
+extern int* g_fc2dc8;
+extern int g_fc2dcc;
+extern float g_fc5338;
+extern int g_fe73f8;
+
+/* SIZE 0x28 */
+typedef struct {
+	char* vertices[3];
+	int material;
+	int* indices;
+	SCENE_RESOURCE* resource;
+	char pad18[0x0e];
+	unsigned char flags;
+	char pad27;
+} D3_MIRROR_FACE;
+
+/* Inferred: draws one object in the mirror plane described by context. */
 /* ADDRESS: GOLD 0x004550d0 */
 /* ADDRESS: GOLDDE 0x004550e0 */
-int d3_RenderMirroredObject(void)
+char d3_RenderMirroredObject(char* object, char* context)
 {
-	void* local14;
-	char local10;
-	unsigned int local8;
-	unsigned char* local4;
-	unsigned char* local0;
-	unsigned long cbMemCpy;
-	unsigned int v3;
-	unsigned int v4;
-	float fval;
-	unsigned char fstat;
-	void* p1;
-	void* p2;
-	void* p3;
-	unsigned int i;
+	char* mesh;
+	char* bounds;
+	char* source;
+	char* target;
+	D3_MIRROR_FACE* face;
+	SCENE_RESOURCE* mirror_resource;
+	SCENE_RESOURCE* resource;
+	char *a, *b, *c;
+	unsigned char refresh;
+	int count;
+	int size;
+	int i;
+	int k;
 
-	local4 = ((unsigned char**) local0)[0x1cc / 4];
-	local14 = local4;
-	if (local4 == 0) {
+	mesh = *(char**) (object + 0x1cc);
+	if (mesh == 0 || object == g_633448) {
 		return 1;
 	}
-	if (local0 == ((void**) 0x633448)[0]) {
+	object[0x211] ^= ((d3_IsMirroredObjectVisible(object, (unsigned int) context) << 6) ^ object[0x211]) & 0x40;
+	if (!(object[0x211] & 0x40)) {
 		return 1;
 	}
-	local10 = (char) ((char(__cdecl*)(void*, unsigned int)) 0x454f60)(local0, *((unsigned int*) local8 + 3));
-	*((unsigned char*) local0 + 0x211) =
-		(unsigned char) ((((local10 << 6) ^ *((unsigned char*) local0 + 0x211)) & 0x40) ^
-						 *((unsigned char*) local0 + 0x211));
-	if (((local10 << 6) & 0x40) == 0) {
-		return 1;
-	}
-	fstat = 0;
-	if ((*(unsigned char*) ((unsigned char*) local8 + 0x28) & 2) != 0) {
-		fstat = 1;
-	}
-	else if ((*(unsigned char*) ((unsigned char*) local0 + 0x210) & 8) != 0) {
-		fstat = 1;
-	}
-	p1 = *((void**) local0 + 0x1ec / 4);
-	if (*((void**) p1 + 0x968 / 4) != local4) {
-		fstat = 1;
-		if (*((void**) p1 + 0x968 / 4) != 0) {
-			((void(__cdecl*)(void*)) 0x452120)(*((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4));
-			*((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4) = 0;
-			((void(__cdecl*)(void*)) 0x452120)(*((void**) *((void**) local0 + 0x1ec / 4) + 0x964 / 4));
-			*((void**) *((void**) local0 + 0x1ec / 4) + 0x964 / 4) = 0;
+	refresh = (context[0x28] & 2) || (object[0x210] & 8);
+	if (*(char**) (*(char**) (object + 0x1ec) + 0x968) != mesh) {
+		if (*(char**) (*(char**) (object + 0x1ec) + 0x968) != 0) {
+			m_FreeTracked(*(void**) (*(char**) (object + 0x1ec) + 0x960));
+			*(void**) (*(char**) (object + 0x1ec) + 0x960) = 0;
+			m_FreeTracked(*(void**) (*(char**) (object + 0x1ec) + 0x964));
+			*(void**) (*(char**) (object + 0x1ec) + 0x964) = 0;
 		}
-		*((void**) *((void**) local0 + 0x1ec / 4) + 0x968 / 4) = local4;
-		*((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4) =
-			(void*) ((void*(__cdecl*) (unsigned int,
-									   void*) ) 0x4521f0)(*((unsigned int*) local4 + 2) * 80, (void*) 0x5fcd6c);
-		*((void**) *((void**) local0 + 0x1ec / 4) + 0x964 / 4) =
-			(void*) ((void*(__cdecl*) (unsigned int,
-									   void*) ) 0x4521f0)(*((unsigned int*) local4 + 3) * 40, (void*) 0x5fcd54);
-		cbMemCpy = *((unsigned int*) local4 + 3) * 40;
-		p2 = *(void**) local4;
-		p3 = *((void**) p1 + 0x964 / 4);
-		((void(__cdecl*)(void*, void*, unsigned long)) 0x454e60)(p3, p2, cbMemCpy);
-		i = 0;
-		p3 = *((void**) p1 + 0x964 / 4);
-		v3 = *((unsigned int*) local4 + 3);
-		if ((int) v3 > 0) {
-			do {
-				v4 = *((unsigned int*) p3 + 4);
-				*((unsigned int*) p3 + 0) = *((unsigned int*) ((unsigned char*) v4 + 0x18)) * 80 +
-											(unsigned int) *((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4);
-				*((unsigned int*) p3 + 1) = *((unsigned int*) ((unsigned char*) v4 + 0x1c)) * 80 +
-											(unsigned int) *((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4);
-				*((unsigned int*) p3 + 2) = *((unsigned int*) ((unsigned char*) v4 + 0x20)) * 80 +
-											(unsigned int) *((void**) *((void**) local0 + 0x1ec / 4) + 0x960 / 4);
-				i++;
-				p3 = (unsigned char*) p3 + 0x28;
-			} while ((int) i < (int) v3);
+		*(char**) (*(char**) (object + 0x1ec) + 0x968) = mesh;
+		target = m_alloc(*(int*) (mesh + 8) * 0x50, "d3_mir:MirroredPoints");
+		*(char**) (*(char**) (object + 0x1ec) + 0x960) = target;
+		target = m_alloc(*(int*) (mesh + 0xc) * 0x28, "d3_mir:MirroredPolys");
+		*(char**) (*(char**) (object + 0x1ec) + 0x964) = target;
+		size = *(int*) (mesh + 0xc) * 0x28;
+		memcpy(*(void**) (*(char**) (object + 0x1ec) + 0x964), *(void**) (mesh + 4), size);
+		face = *(D3_MIRROR_FACE**) (*(char**) (object + 0x1ec) + 0x964);
+		for (i = 0; i < *(int*) (mesh + 0xc); i++, face++) {
+			for (k = 0; k < 3; k++) {
+				face->vertices[k] = *(char**) (*(char**) (object + 0x1ec) + 0x960) + face->indices[6 + k] * 0x50;
+			}
 		}
+		refresh = 1;
 	}
-	if (((*((unsigned char*) local0 + 0x210) & 0x10) == 0) && (((*((unsigned char*) p1 + 0x96d) & 0x40) == 0))) {
-		if (fstat == 0) {
-			goto L_done;
-		}
-		i = *((unsigned int*) local4 + 2);
-		if ((int) i > 0) {
-			p2 = (unsigned char*) *((void**) p1 + 0x960 / 4) + 8;
-			p3 = (unsigned char*) *(void**) local4 + 0x40;
-			do {
-				*(float*) ((unsigned char*) p2 + 0x38) = *(float*) p3;
-				if (*(float*) p2 < *(float*) 0x4f5338) {
-					*(float*) 0x4f5338 = *(float*) p2;
-				}
-				p3 = (unsigned char*) p3 + 0x50;
-				p2 = (unsigned char*) p2 + 0x50;
-				i--;
-			} while ((int) i != 0);
-		}
-	}
-	else {
-		((void(__cdecl*)(void*, void*, void*))((char*) *((void**) local4 + 4) + 0x1f0))(
-			local0,
-			local4,
-			(unsigned char*) p1 + 0x48
+	if ((object[0x210] & 0x10) || ((*(char**) (object + 0x1ec))[0x96d] & 0x40)) {
+		(*(void (**)(char*, char*, char*))(*(char**) (mesh + 0x10) + 0x1f0))(
+			object,
+			mesh,
+			*(char**) (object + 0x1ec) + 0x48
 		);
-		*((unsigned char*) local0 + 0x210) &= 0xef;
-		cbMemCpy = *((unsigned int*) local4 + 2) * 80;
-		p2 = *(void**) local4;
-		p3 = *((void**) p1 + 0x960 / 4);
-		((void(__cdecl*)(void*, void*, unsigned long)) 0x454e60)(p3, p2, cbMemCpy);
-		((void(__cdecl*)(void*, unsigned int, unsigned int, unsigned int))((char*) local8 + 0x14))(
-			local8,
-			(unsigned int) *((void**) p1 + 0x960 / 4),
-			*((unsigned int*) local4 + 2),
+		object[0x210] &= 0xef;
+		refresh = 1;
+	}
+	if (refresh) {
+		size = *(int*) (mesh + 8) * 0x50;
+		memcpy(*(void**) (*(char**) (object + 0x1ec) + 0x960), *(void**) mesh, size);
+		(*(void (**)(char*, int, int))(context + 0x14))(
+			*(char**) (*(char**) (object + 0x1ec) + 0x960),
+			*(int*) (mesh + 8),
 			0
 		);
-		goto L_cont;
 	}
-L_done:
-L_cont:
-	v3 = *((unsigned int*) 0xfe73f8) - *((unsigned int*) 0xfc2dcc);
-	if ((int) v3 >= (int) *((unsigned int*) local4 + 3)) {
-		v3 = *((unsigned int*) local4 + 3);
-	}
-	if ((int) v3 > 0) {
-		p2 = *((void**) p1 + 0x964 / 4);
-		v4 = *((unsigned int*) local8 + 3);
-		do {
-			p3 = *((void**) p2 + 0x14 / 4);
-			if (p3 != (void*) v4) {
-				if (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x1c) > *(float*) 0x4f53cc ||
-					*(float*) ((unsigned char*) *((void**) p2 + 1) + 0x1c) > *(float*) 0x4f53cc ||
-					*(float*) 0x4f53cc < *(float*) ((unsigned char*) *((void**) p2 + 2) + 0x1c)) {
-					if (((*((unsigned char*) p2 + 0x26) & 4) != 0)) {
-						fval = 0;
-					}
-					else {
-						fval = (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x10) -
-								*(float*) ((unsigned char*) *((void**) p2 + 1) + 0x10)) *
-								   (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x14) -
-									*(float*) ((unsigned char*) *((void**) p2 + 2) + 0x14)) -
-							   (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x14) -
-								*(float*) ((unsigned char*) *((void**) p2 + 1) + 0x14)) *
-								   (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x10) -
-									*(float*) ((unsigned char*) *((void**) p2 + 2) + 0x10));
-					}
-					if (fval == 0) {
-						*(void**) ((unsigned char*) *(void**) 0xfc2dc8 + 4) = p2;
-						if (p3 != 0) {
-							*(*(unsigned int**) 0xfc2dc8) =
-								(unsigned int) (((int) p3 - (int) *(unsigned char**) 0x5fcd60) >> 7) + 1;
-							*((unsigned int*) p3 + 0x54 / 4) = *(unsigned int*) 0x5fcd68;
-						}
-						else {
-							*(*(unsigned int**) 0xfc2dc8) = 0;
-						}
-						*((void**) p2 + 3) = *(void**) ((unsigned char*) local8 + 8);
-						*(void***) 0xfc2dc8 = (void***) ((unsigned char*) *(void***) 0xfc2dc8 + 8);
-						(*(unsigned int*) 0xfc2dcc)++;
-					}
-				}
+	else {
+		bounds = *(char**) (object + 0x1ec);
+		target = *(char**) (bounds + 0x960);
+		source = *(char**) mesh;
+		for (i = *(int*) (mesh + 8); i > 0; i--) {
+			*(int*) (target + 0x40) = *(int*) (source + 0x40);
+			if (!(*(float*) (target + 8) < g_fc5338)) {
+				g_fc5338 = *(float*) (target + 8);
 			}
-			p2 = (unsigned char*) p2 + 0x28;
-			v3--;
-		} while ((int) v3 != 0);
+			source += 0x50;
+			target += 0x50;
+		}
+	}
+	count = g_fe73f8 - g_fc2dcc;
+	if (*(int*) (mesh + 0xc) < count) {
+		count = *(int*) (mesh + 0xc);
+	}
+	mirror_resource = *(SCENE_RESOURCE**) (context + 0xc);
+	face = *(D3_MIRROR_FACE**) (*(char**) (object + 0x1ec) + 0x964);
+	for (; count > 0; count--, face++) {
+		a = face->vertices[0];
+		b = face->vertices[1];
+		c = face->vertices[2];
+		resource = face->resource;
+		if (resource == mirror_resource) {
+			continue;
+		}
+		if (!(*(float*) (a + 0x1c) < flt_1em7) && !(*(float*) (b + 0x1c) < flt_1em7) &&
+			!(*(float*) (c + 0x1c) < flt_1em7)) {
+			continue;
+		}
+		if (!(face->flags & 4) &&
+			!((*(float*) (a + 0x14) - *(float*) (b + 0x14)) * (*(float*) (a + 0x10) - *(float*) (c + 0x10)) >
+			  (*(float*) (a + 0x10) - *(float*) (b + 0x10)) * (*(float*) (a + 0x14) - *(float*) (c + 0x14)))) {
+			continue;
+		}
+		g_fc2dc8[1] = (int) face;
+		if (resource) {
+			*g_fc2dc8 = resource - d3_TextureBank + 1;
+			*(unsigned int*) &resource->pad54[0] = d3_CurrentTick;
+		}
+		else {
+			*g_fc2dc8 = 0;
+		}
+		face->material = *(int*) (context + 8);
+		g_fc2dc8 += 2;
+		g_fc2dcc++;
 	}
 	return 1;
 }

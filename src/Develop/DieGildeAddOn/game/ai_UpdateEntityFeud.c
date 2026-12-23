@@ -56,9 +56,8 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 					continue;
 				}
 			}
-			d = amt_GetEffectiveRoleLevel(entity->entity_index.u16, 0);
-			d = abs(amt_GetEffectiveRoleLevel(i, 0) - d);
-			best = best;
+			d = amt_GetEffectiveRoleLevel(i, 0);
+			d = abs(d - amt_GetEffectiveRoleLevel(entity->entity_index.u16, 0));
 			f = (10.0f - (float) d * 0.5f) * 0.1f;
 			if ((float) (signed char) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f < bestscore) {
 				if (gm_CalcEntityFavor(i, (int) entity->entity_index.u16, 1) < 34.0f) {
@@ -166,7 +165,6 @@ reset:
 	cm_AppendPacketFieldDelta(4, 1, 0x210, &best);
 	b = 0;
 	cm_AppendPacketFieldDelta(1, 1, 0x214, &b);
-	cm_RequestChangeAttribute();
 	b = 1;
 	cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
 	cm_RequestChangeAttribute();

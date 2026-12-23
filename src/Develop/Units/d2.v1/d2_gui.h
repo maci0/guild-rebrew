@@ -529,7 +529,7 @@ void d2_RenderCandidateStatCards(int* ctx);
 void d2_RenderDialogIconsAndText(int a);
 void d2_RenderDiceRollIcons(int a, unsigned char* p);
 void d2_RenderFormToTextures(int slot);
-void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit);
+void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int newflags, int xstart, int xlimit);
 void d2_RenderMarkupText(int a0, int a1);
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player);
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode);

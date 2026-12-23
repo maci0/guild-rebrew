@@ -22,25 +22,33 @@ int d2_ShowPersonTooltip(int*);
 #define D2_FORM_STRIDE 700
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x576320: addresses read from its body (D18) */
-#define ADDR_774A24 0x71db44
-#elif defined(REBREW_GOLD)
-#define ADDR_774A24 0x6f266c
-#else
-#define ADDR_774A24 0x774a24
-#endif
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #if defined(REBREW_GOLD)
+#define ADDR_774A24 0x6f266c
 #define ADDR_774A28 0x6f2670
 #define ADDR_6A99EC 0x62a8d0
 #define ADDR_6A99F0 0x62a8d4
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A09F 0x7d5f7f
+extern short g_f8a674;
+extern short g_f8a676;
+#define TOOLTIP_MOUSE_X g_f8a674
+#define TOOLTIP_MOUSE_Y g_f8a676
 #else
+#if defined(REBREW_GOLDDETL)
+#define ADDR_774A24 0x71db44
+#define ADDR_774A28 0x71db48
+#define ADDR_6A99EC 0x653b90
+#define ADDR_6A99F0 0x653b94
+#define ADDR_85A09F 0x80213f
+#else
+#define ADDR_774A24 0x774a24
 #define ADDR_774A28 0x774a28
 #define ADDR_6A99EC 0x6a99ec
 #define ADDR_6A99F0 0x6a99f0
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A09F 0x85a09f
+#endif
+#define TOOLTIP_MOUSE_X d2_MouseX
+#define TOOLTIP_MOUSE_Y d2_MouseY
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDETL 0x00576320 */
@@ -74,7 +82,7 @@ void d2_UpdateSceneTooltip(void)
 		*(int*) ADDR_774A24 = 0;
 		contact_name = 0;
 		CursorOsBypass = 1;
-		io_SetMouseCursorPos(d2_MouseX, d2_MouseY);
+		io_SetMouseCursorPos(TOOLTIP_MOUSE_X, TOOLTIP_MOUSE_Y);
 		latched_hover_id = d2_HoverLatchedFlag;
 		tooltipWindow = d2_SceneTooltipFormId;
 	}

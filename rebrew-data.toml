@@ -161539,3 +161539,43 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 updated_by = "data"
 updated_at = "2026-12-23T02:01:16+00:00"
+
+["GOLD.0x006f1bb0"]
+file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+name = "gm_HeadSetRotationIdx"
+kind = "DATA"
+type = "int"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T07:39:46+00:00"
+
+["GOLDDE.0x006f1bb0"]
+file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+name = "gm_HeadSetRotationIdx"
+kind = "DATA"
+type = "int"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T07:39:56+00:00"
+
+["GOLD.0x0091ac40"]
+file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+name = "gm_PortraitHeadSets"
+kind = "DATA"
+type = "HEAD_SET[8]"
+size = 544
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T07:39:46+00:00"
+
+["GOLDDE.0x0091ac40"]
+file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+name = "gm_PortraitHeadSets"
+kind = "DATA"
+type = "HEAD_SET[8]"
+size = 544
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T07:39:56+00:00"

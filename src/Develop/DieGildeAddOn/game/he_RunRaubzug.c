@@ -340,33 +340,33 @@ void he_RunRaubzug(char* actionRecord)
 				1,
 				*(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house] + 4),
 				*(int*) (zeile + 4),
-				*(int*) (skript_hnd + 1)
+				rec1->entity_id.s32
 			);
 		}
 		else {
 			treffer_zahl = 0;
 		}
-		if (he_HasNoActiveAction0x62((char*) zeile) == 0 || treffer_zahl == 0) {
+		if (he_HasNoActiveAction0x62((char*) rec1) == 0 || treffer_zahl == 0) {
 			goto search_action_target;
 		}
 		nachricht_buf[0] = str_empty[0];
 		memset(nachricht_buf + 1, 0, 0x3ff);
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
-		skript_hnd = (int) gm_QueryEntities(rec1->object_list_head.s32, 2, 6, 0, 0x2a);
+		anfrage = (int) gm_QueryEntities(rec1->object_list_head.s32, 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, anforderung);
 		wert = (*anforderung * 0.35);
 		io_FormatTextBuffer(namen_buf, (int) str_Z_T_A, wert);
 		strcat(nachricht_buf, namen_buf);
 		cm_RequestMoveCredits(*(int*) (entity_id + 4), *(int*) (zeile + 4), gm_ActiveTownIndex, wert);
-		cm_BeginPacketFieldDelta((int) rec1, rec1->entity_id.s32);
+		cm_BeginPacketFieldDelta(skript_hnd, *(int*) (skript_hnd + 1));
 		cm_AppendPacketFieldValue(4, 1, 0x69, &wert);
 		cm_RequestChangeAttribute();
-		if (skript_hnd != 0) {
+		if (anfrage != 0) {
 			if (i != 0) {
-				anfrage = (int) gm_QueryEntities(*(int*) (skript_hnd + 0x14), 1, 5);
-				while (anfrage != 0) {
+				skript_hnd = (int) gm_QueryEntities(*(int*) (anfrage + 0x14), 1, 5);
+				while (skript_hnd != 0) {
 					if (gm_RandomMod(100) > 0x32) {
-						treffer_zahl = gm_GetMsgField(skript_hnd, (int*) anfrage);
+						treffer_zahl = gm_GetMsgField(anfrage, (int*) skript_hnd);
 						treffer_zahl = ((double) treffer_zahl * ((double) anzahl * 0.1));
 						if (treffer_zahl < 1) {
 							treffer_zahl = 1;
@@ -375,22 +375,23 @@ void he_RunRaubzug(char* actionRecord)
 							namen_buf,
 							s_68be9c,
 							treffer_zahl,
-							*(int*) (*(unsigned short*) anfrage * 8 + (int) d2_ObjektNameTable)
+							*(int*) (*(unsigned short*) skript_hnd * 8 + (int) d2_ObjektNameTable)
 						);
 						strcat(nachricht_buf, namen_buf);
 						cm_SendSellObjekt(
 							*(int*) (i + 2),
-							*(int*) (skript_hnd + 2),
-							*(unsigned short*) anfrage,
+							*(int*) (anfrage + 2),
+							*(unsigned short*) skript_hnd,
 							treffer_zahl,
 							gm_ActiveTownIndex,
 							0
 						);
 						wert =
-							((double) gm_GetSeasonPrice(*(unsigned short*) anfrage, gm_ActiveTownIndex) * treffer_zahl +
+							((double) gm_GetSeasonPrice(*(unsigned short*) skript_hnd, gm_ActiveTownIndex) *
+								 treffer_zahl +
 							 wert);
 					}
-					anfrage = (int) gm_NextEntityQueryMatch();
+					skript_hnd = (int) gm_NextEntityQueryMatch();
 				}
 			}
 			else {
@@ -403,11 +404,11 @@ void he_RunRaubzug(char* actionRecord)
 		}
 		if (*(char*) (entity_id + 2) == 6 || *(char*) (entity_id + 2) == 7) {
 			io_FormatTextBuffer(text_buf, 0x1a85, *(unsigned short*) zeile, rec1);
-			strcat(nachricht_buf, text_buf);
+			strcat(text_buf, nachricht_buf);
 			he_MessageBoxQuickjump(
 				*(int*) (entity_id + 4),
 				*(int*) (entity_id + 4),
-				nachricht_buf,
+				text_buf,
 				1,
 				0x5f0,
 				rec1->entity_id.s32,

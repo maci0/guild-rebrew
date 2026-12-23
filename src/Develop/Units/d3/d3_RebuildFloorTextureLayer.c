@@ -155,7 +155,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 	else {
 		vfs_BuildDirPath(d3_ObjectBasePathDir, vfs_RootDir, path);
-		strcat(path, "floor\\");
+		strcat(path, "boden/");
 		{
 			int j = 0;
 			do {
@@ -475,23 +475,13 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 }
 
 /* Inferred Gold layout: eight projected floor-chunk box corners. */
-#define GOLD_FLOOR_CORNER(address, xs, ys)                                                                             \
-	qx = *(float*) 0xfc0d50 * (xs) + *(float*) 0xfbbd30;                                                               \
-	qy = *(float*) 0xfc0d54 * (xs) + *(float*) 0xfbbd34;                                                               \
-	qz = *(float*) 0xfc0d58 * (xs) + *(float*) 0xfbbd38;                                                               \
-	tx = *(float*) 0xfbb8e0 * (ys) + qx;                                                                               \
-	ty = *(float*) 0xfbb8e4 * (ys) + qy;                                                                               \
-	tz = *(float*) 0xfbb8e8 * (ys) + qz;                                                                               \
-	*(float*) (address) = *(float*) 0xfbbd00 * z + tx;                                                                 \
-	*(float*) ((address) + 4) = *(float*) 0xfbbd04 * z + ty;                                                           \
-	*(float*) ((address) + 8) = *(float*) 0xfbbd08 * z + tz
 /* ADDRESS: GOLD 0x00442ac0 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
 	int n, x0, x1, y0, y1, index, zi;
 	float fx0, fx1, fy0, fy1, z;
-	float q[3], t[3], zv[3];
+	float left[3], q[3], t[3], zv[3];
 	n = *(int*) (floor + 4);
 	x0 = n * gridX;
 	fx0 = (float) x0;
@@ -503,12 +493,12 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	fy1 = (float) y1;
 	zi = *(unsigned char*) (chunk + 0x5c);
 	z = (float) zi;
-	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
-	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
+	left[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
+	left[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
+	left[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
+	t[0] = *(float*) 0xfbb8e0 * fy0 + left[0];
+	t[1] = *(float*) 0xfbb8e4 * fy0 + left[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + left[2];
 	zv[1] = *(float*) 0xfbbd04 * z;
 	zv[0] = *(float*) 0xfbbd00 * z;
 	*(float*) 0x6334b8 = zv[0] + t[0];
@@ -530,9 +520,9 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x633558 = zv[0] + t[0];
 	*(float*) 0x63355c = zv[1] + t[1];
 	*(float*) 0x633560 = zv[2] + t[2];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + left[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + left[1];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + left[2];
 	*(float*) 0x6335a8 = zv[0] + t[0];
 	*(float*) 0x6335ac = zv[1] + t[1];
 	*(float*) 0x6335b0 = zv[2] + t[2];
@@ -566,15 +556,14 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x633698 = zv[0] + t[0];
 	*(float*) 0x63369c = zv[1] + t[1];
 	*(float*) 0x6336a0 = zv[2] + t[2];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
+	t[0] = *(float*) 0xfbb8e0 * fy1 + left[0];
+	t[1] = *(float*) 0xfbb8e4 * fy1 + left[1];
 	*(float*) 0x6336e8 = zv[0] + t[0];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + left[2];
 	*(float*) 0x6336ec = zv[1] + t[1];
 	*(float*) 0x6336f0 = zv[2] + t[2];
 	return (float*) 0x6334b8;
 }
-#undef GOLD_FLOOR_CORNER
 
 #include <float.h>
 #include <math.h>

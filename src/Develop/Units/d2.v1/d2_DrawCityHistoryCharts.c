@@ -36,7 +36,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 #if defined(REBREW_GOLD)
 #define CHART_WIDTH (*(short*) ((char*) d2_Controls + id * 0x2ec + 0x14))
 #define CHART_VALUE (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x60))
-#define CHART_WINDOW_WIDTH (*(short*) ((char*) &d2_WindowMetricsView + win * 0x3c4))
+#define CHART_WINDOW_WIDTH (*(short*) (((int) d2_Windows + 8) + win * 0x3c4))
 #define CHART_WINDOW_HEIGHT (*(short*) (((int) d2_Windows + 0xa) + win * 0x3c4))
 #define CHART_PERCENT "%i%"
 /* Gold d2_gui.h declares short coordinates; these calls pass ints. */

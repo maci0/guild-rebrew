@@ -59,14 +59,14 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			h = h * 0x508;
 			for (i = 0; i < *(unsigned int*) (*(char**) &d3_DisplayAdapterTable + h + 0x500); i++) {
 				v = d3_GetFormatBpp(
-					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc),
-					(int) d3_GetFormatName(*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc))
+					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 0xc),
+					(int) d3_GetFormatName(*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 0xc))
 				);
 				sprintf(
 					text,
 					str_i_x_i_x_i_s,
-					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10),
-					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 4),
+					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10),
+					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 4),
 					v
 				);
 				v = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x143, 0, (LPARAM) text);
@@ -97,7 +97,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
 		for (i = 0; i < d3_DisplayAdapterCount; i++) {
-			row = (*(char**) 0x6b5dd0 + i * 0x508);
+			row = (*(char**) &d3_DisplayAdapterTable + i * 0x508);
 			v = *(unsigned short*) (row + 0x400);
 			sprintf(
 				text,
@@ -128,12 +128,12 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatGuid((Guid*) r, buf)) != 0) {
-				io_WriteRegistryString(h, 0x6777fc, (char*) r);
+				io_WriteRegistryString(h, (int) "d8_Guid", (char*) r);
 			}
 			if ((r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x150, r, 0)) != 0 &&
 				(r = (int) d3_FormatDisplayMode((int*) r, buf)) != 0) {
-				io_WriteRegistryString(h, 0x6777f4, (char*) r);
+				io_WriteRegistryString(h, (int) "d8_Mode", (char*) r);
 			}
 			io_CloseRegistryKey(h);
 		}

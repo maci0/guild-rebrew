@@ -1,267 +1,205 @@
-extern char vfs_ConfigLineBuffer[];
+/* clang-format off */
+#include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_object.h"
+/* clang-format on */
+
+#define SHADOWS_DRAWN (*(unsigned int*) 0x633dc0)
+#define MATERIAL_STATES ((char*) 0xfc3020)
+
+char* d3_SelectObjectLod(char* object);
+unsigned char d3_CalcObjectFrustumMask(char* object, char* mesh, char* camera);
+char d3_UpdateObjectLighting(char* object);
+void d3_UpdateObjectShadowMaps(char* object);
+void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
+void d3_ProjectObjectVertices(char* object);
+void d3_PrepareObjectMaterialClipPlane(char* object, char* context);
+
+extern char* d3_ActiveCamera;
+extern float d3_FrameMinDepth;
+extern float d3_InvViewportZFar;
+extern int d3_MaxLightingUpdateVerts;
+extern int d3_MaxGeometryUpdateVerts;
+extern int d3_FrameUpdatedObjectCount;
+extern char* g_633448;
+extern unsigned char g_633450;
+extern int g_633494;
+extern int g_633498;
+extern int g_633b08;
+extern char g_fb9900[];
+extern int g_fc2dc4;
+extern int* g_fc2dc8;
+extern int g_fc2dcc;
+extern float g_fc5338;
+extern int g_fc7b60;
+extern int g_fe73f8;
+extern int g_fe75b0;
+extern unsigned char g_fe7671;
+
 /* ADDRESS: GOLD 0x0043a160 */
 /* ADDRESS: GOLDDE 0x0043a160 */
-int d3_RenderSceneObject(void)
+char d3_RenderSceneObject(char* object, void* context)
 {
-	int* stack;
-	int arg;
-	char* esi;
-	char* edi;
-	char* ebp;
-	unsigned char bl;
-	unsigned char al;
-	unsigned char cl;
-	unsigned char dl;
-	int eax;
-	int edx;
+	char* mesh;
+	char* bounds;
+	char* face;
+	char* resource;
+	unsigned char lod_changed;
+	unsigned char mask;
+	unsigned char flags;
 	int count;
-	int i;
-	char* cur;
-	char* base;
-	float f1;
-	float f2;
-	float f3;
-	int flags;
-	unsigned char* b210;
-	arg = ((int*) &stack)[6];
-	esi = (char*) arg;
-	esi = (char*) (*(int*) 0x633494 + 1);
-	*(int*) 0x633494 = (int) esi;
-	esi = (char*) (*(int*) 0x633494);
-	edi = (char*) ((int(__cdecl*)(int)) 0x439f00)((int) esi);
-	if (!edi) {
+	int sort_base;
+	int visible;
+	float depth;
+	float key;
+
+	g_633494++;
+	mesh = d3_SelectObjectLod(object);
+	if (mesh == 0) {
 		return 1;
 	}
-	ebp = *(char**) (esi + 0x1ec);
-	*(int*) 0xfc7b60 = *(int*) 0xfc7b60 + *(int*) (edi + 0xc);
-	*(int*) 0xfc2dc4 = *(int*) 0xfc2dc4 + *(int*) (edi + 8);
-	b210 = (unsigned char*) esi + 0x210;
-	bl = *b210 & 0xef;
-	*(volatile unsigned char*) b210 = bl;
-	cl = bl;
-	cl &= 0xf3;
-	bl >>= 2;
-	al = bl;
-	bl &= 1;
-	al &= 1;
-	al <<= 3;
-	al ^= cl;
-	*b210 = al;
-	if (*(int*) 0x631000 == *(int*) (ebp + 0xb0)) {
-		al = *(unsigned char*) (ebp + 0x96d);
-		al |= 0x40;
-		goto store96d;
+	bounds = *(char**) (object + 0x1ec);
+	g_fc7b60 += *(int*) (mesh + 0xc);
+	g_fc2dc4 += *(int*) (mesh + 8);
+	flags = (unsigned char) object[0x210] & 0xef;
+	object[0x210] = flags;
+	lod_changed = (flags >> 2) & 1;
+	flags = (lod_changed << 3) ^ (flags & 0xf3);
+	object[0x210] = flags;
+	if (*(unsigned int*) (bounds + 0xb0) == d3_CurrentTick) {
+		bounds[0x96d] |= 0x40;
 	}
-	if (bl || (al & 0x40)) {
-		((void(__cdecl*)(char*, char*, int)) 0x439fe0)(esi, edi, *(int*) ((char*) vfs_ConfigLineBuffer + 0xb4));
-	store96d:
-		*(unsigned char*) (ebp + 0x96d) = al;
+	else if (lod_changed || (flags & 0x40)) {
+		bounds[0x96d] = d3_CalcObjectFrustumMask(object, mesh, d3_ActiveCamera);
 	}
-	al = *(unsigned char*) (ebp + 0x96d);
-	if (!(al & 0x40)) {
-		*(int*) 0xfe75b0 = *(int*) 0xfe75b0 + *(int*) (edi + 8);
-		*(int*) 0x633498 = *(int*) 0x633498 + 1;
-		al = *b210;
-		flags = 1;
-		if (al & 0x40) {
-			al &= 0xfb;
-			*(char**) (esi + 0x1cc) = edi;
-			al ^= 4;
-			bl = 1;
-			*b210 = al;
-			if (*(int*) (esi + 0x218) == 4 && esi != *(char**) 0x633448) {
-				eax = *(int*) (*(char**) (esi + 0x1ec) + 0x95c);
-				if (*(int*) 0x631008 > eax || *(unsigned char*) 0x63100c) {
-					((void(__cdecl*)(char*)) 0x43b270)(esi);
-				}
+	mask = bounds[0x96d];
+	if (!(mask & 0x40)) {
+		g_fe75b0 += *(int*) (mesh + 8);
+		g_633498++;
+		visible = 1;
+		flags = object[0x210];
+		if (flags & 0x40) {
+			*(char**) (object + 0x1cc) = mesh;
+			lod_changed = 1;
+			object[0x210] = (flags & 0xfb) ^ 4;
+			if (*(int*) (object + 0x218) == 4 && object != g_633448 &&
+				(*(unsigned int*) (*(char**) (object + 0x1ec) + 0x95c) < (unsigned int) LightingUpdateCount ||
+				 d3_LightingUpdatePending)) {
+				d3_UpdateObjectLighting(object);
 			}
-			*b210 &= 0xbf;
-			goto after_depth;
+			object[0x210] &= 0xbf;
 		}
-		if (al & 4) {
-			goto after_depth;
-		}
-		if (*(float*) (ebp + 0x88) > *(float*) 0x631010) {
-			*(float*) 0x631010 = *(float*) (ebp + 0x88);
-		}
-		if (*(float*) (ebp + 0x8c) < *(float*) 0xfc5338) {
-			*(float*) 0xfc5338 = *(float*) (ebp + 0x8c);
-		}
-	after_depth:
-		cl = *(unsigned char*) (esi + 0x211);
-		al = *(unsigned char*) 0xfe7671;
-		dl = *(unsigned char*) 0x633450;
-		cl >>= 2;
-		cl &= al;
-		cl &= dl;
-		if (cl & 1) {
-			*(int*) 0x633dc0 = 0;
-			((int(__cdecl*)(char*)) 0x43c810)(esi);
-			if (*(int*) 0x633dc0 > 0) {
-				goto do_render;
+		else if (!(flags & 4)) {
+			if (!(*(float*) (bounds + 0x88) > d3_FrameMinDepth)) {
+				d3_FrameMinDepth = *(float*) (bounds + 0x88);
+			}
+			if (!(*(float*) (bounds + 0x8c) < g_fc5338)) {
+				g_fc5338 = *(float*) (bounds + 0x8c);
 			}
 		}
-		if (!bl && !*(unsigned char*) (edi + 0x194)) {
-			goto after_render;
-		}
-	do_render:
-		eax = *(int*) (edi + 0x10);
-		if (eax) {
-			((void(__stdcall*)(char*, char*, int))(*(int*) (eax + 0x1f0)))(esi, edi, (int) (ebp + 0x48));
-		}
-		else {
-			((void(__cdecl*)(char*, char*, int)) 0x43d2f0)(esi, edi, (int) (ebp + 0x48));
-		}
-		((void(__cdecl*)(void*, void*, void*, void*)) 0x439f60)(
-			(void*) (ebp + 0x48),
-			(void*) *(char**) edi,
-			(void*) *(char**) (edi + 4),
-			(void*) *(int*) (edi + 0xc)
-		);
-		((void(__cdecl*)(char*)) 0x439e60)(esi);
-	after_render:
-		if (esi != *(char**) 0x633448 && *(int*) (esi + 0x218) == 4) {
-			eax = *(int*) (ebp + 0x95c);
-			if ((unsigned int) eax < (unsigned int) *(int*) 0x631014) {
-				eax = *(int*) 0x631018;
-				if ((unsigned int) eax < (unsigned int) *(int*) 0x63101c) {
-					*(int*) 0x631018 = eax + *(int*) (edi + 8);
-					((void(__cdecl*)(char*)) 0x43b270)(esi);
-				}
+		if (((unsigned char) object[0x211] >> 2) & g_fe7671 & g_633450 & 1) {
+			SHADOWS_DRAWN = 0;
+			d3_UpdateObjectShadowMaps(object);
+			if (SHADOWS_DRAWN > 0) {
+				goto project;
 			}
 		}
-		((void(__cdecl*)(char*, int)) 0x43b840)(esi, 0xfb9900);
-		if (esi == *(char**) 0x633448) {
-			goto set4000;
-		}
-		if (*(unsigned char*) (edi + 0x190) < 0xff) {
-			goto set4000;
-		}
-		if ((*(unsigned char*) (edi + 0x192) & 1) == 0) {
-			edx = flags;
-			goto flags_done;
-		}
-	set4000:
-		edx = 0x4000;
-	flags_done:
-		count = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
-		eax = *(int*) (edi + 0xc);
-		if (eax < count) {
-			count = eax;
-		}
-		base = edi + 4;
-		if (*(unsigned char*) 0x633450) {
-			goto plain_loop;
-		}
-		if (count <= 0) {
-			return 1;
-		}
-		cur = *(char**) base;
-		bl = 0x80;
-		for (i = count; i; i--) {
-			if ((*(unsigned char*) (cur + 0x24) & bl) == 0) {
-				goto next_sorted;
-			}
-			*(char**) (*(int*) 0xfc2dc8 + 4) = cur;
-			f1 = *(float*) (*(int*) cur + 8);
-			if (f1 < *(float*) (*(int*) (cur + 4) + 8)) {
-				f1 = *(float*) (*(int*) (cur + 4) + 8);
-			}
-			if (f1 < *(float*) (*(int*) (cur + 8) + 8)) {
-				f1 = *(float*) (*(int*) (cur + 8) + 8);
-			}
-			f2 = *(float*) 0x631020;
-			f2 *= 16777216.0f;
-			f2 *= f1;
-			f2 *= 3.0f;
-			*(float*) &f3 = f2;
-			edx = *(int*) 0xfc2dc8;
-			*(int*) edx = (int) (*(float*) &f3);
-			if (*(int*) (cur + 0x14)) {
-				*(int*) (*(int*) (cur + 0x14) + 0x54) = *(int*) 0x631000;
-			}
-			eax = *(unsigned char*) (cur + 0x24) & 0x3f;
-			edx = eax + eax * 2;
-			eax = eax + edx * 4;
-			eax = eax * 8 + 0xfc3020;
-			*(int*) (cur + 0xc) = eax;
-			edx = *(int*) 0xfc2dc8;
-			eax = *(int*) 0xfc2dcc;
-			*(int*) 0xfc2dc8 = edx + 8;
-			*(int*) 0xfc2dcc = eax + 1;
-		next_sorted:
-			cur += 0x28;
-		}
-		return 1;
-	plain_loop:
-		if (count <= 0) {
-			return 1;
-		}
-		edi = *(char**) base;
-		bl = 0x80;
-		for (i = count; i; i--) {
-			if ((*(unsigned char*) (edi + 0x24) & bl) == 0) {
-				goto next_plain;
-			}
-			eax = *(int*) (edi + 0x14);
-			esi = (char*) *(int*) 0xfc2dc8;
-			*(char**) (esi + 4) = edi;
-			if (eax) {
-				*(int*) *(int*) 0xfc2dc8 = ((eax - *(int*) 0x631024) >> 7) + edx;
-				*(int*) (eax + 0x54) = *(int*) 0x631000;
+		if (lod_changed || mesh[0x194]) {
+		project:
+			if (*(char**) (mesh + 0x10)) {
+				(*(void (**)(char*, char*, char*))(*(char**) (mesh + 0x10) + 0x1f0))(object, mesh, bounds + 0x48);
 			}
 			else {
-				*(int*) *(int*) 0xfc2dc8 = 0;
+				d3_BlendObjectMorphVertices(object, mesh, (float*) (bounds + 0x48));
 			}
-			eax = *(unsigned char*) (edi + 0x24) & 0x3f;
-			esi = (char*) (eax + eax * 2);
-			eax = eax + (int) esi * 4;
-			eax = eax * 8 + 0xfc3020;
-			*(int*) (edi + 0xc) = eax;
-			esi = (char*) *(int*) 0xfc2dc8;
-			eax = *(int*) 0xfc2dcc;
-			*(int*) 0xfc2dc8 = (int) esi + 8;
-			*(int*) 0xfc2dcc = eax + 1;
-		next_plain:
-			edi += 0x28;
+			d3_ClassifyMeshClipFlags(
+				mask,
+				*(char**) mesh,
+				*(int*) (mesh + 8),
+				*(char**) (mesh + 4),
+				*(int*) (mesh + 0xc)
+			);
+			d3_ProjectObjectVertices(object);
 		}
-		return 1;
-	}
-culled:
-	dl = *(unsigned char*) (esi + 0x213);
-	al = *(unsigned char*) (esi + 0x211);
-	cl = *(unsigned char*) 0x633450;
-	dl >>= 1;
-	dl |= bl;
-	al >>= 2;
-	dl &= al;
-	al = *(unsigned char*) 0xfe7671;
-	dl &= al;
-	dl &= cl;
-	if (dl & 1) {
-		*(int*) 0x633dc0 = 0;
-		if (bl) {
-			((void(__cdecl*)(char*)) 0x228f0)(esi);
+		if (object != g_633448 && *(int*) (object + 0x218) == 4 &&
+			*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
+			(unsigned int) d3_FrameUpdatedObjectCount < (unsigned int) d3_MaxLightingUpdateVerts) {
+			d3_FrameUpdatedObjectCount += *(int*) (mesh + 8);
+			d3_UpdateObjectLighting(object);
+		}
+		d3_PrepareObjectMaterialClipPlane(object, g_fb9900);
+		if (object == g_633448 || (unsigned char) mesh[0x190] < 0xff || (mesh[0x192] & 1)) {
+			sort_base = 0x4000;
 		}
 		else {
-			((void(__cdecl*)(char*)) 0x228b0)(esi);
+			sort_base = visible;
+		}
+		count = g_fe73f8 - g_fc2dcc;
+		if (*(int*) (mesh + 0xc) < count) {
+			count = *(int*) (mesh + 0xc);
+		}
+		face = *(char**) (mesh + 4);
+		if (g_633450) {
+			for (; count > 0; count--, face += 0x28) {
+				if (!(face[0x24] & 0x80)) {
+					continue;
+				}
+				resource = *(char**) (face + 0x14);
+				g_fc2dc8[1] = (int) face;
+				if (resource) {
+					*g_fc2dc8 = ((SCENE_RESOURCE*) resource - d3_TextureBank) + sort_base;
+					*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
+				}
+				else {
+					*g_fc2dc8 = 0;
+				}
+				*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+				g_fc2dc8 += 2;
+				g_fc2dcc++;
+			}
+		}
+		else {
+			for (; count > 0; count--, face += 0x28) {
+				if (!(face[0x24] & 0x80)) {
+					continue;
+				}
+				g_fc2dc8[1] = (int) face;
+				depth = *(float*) (*(char**) face + 8);
+				if (depth < *(float*) (*(char**) (face + 4) + 8)) {
+					depth = *(float*) (*(char**) (face + 4) + 8);
+				}
+				if (depth < *(float*) (*(char**) (face + 8) + 8)) {
+					depth = *(float*) (*(char**) (face + 8) + 8);
+				}
+				key = d3_InvViewportZFar * 16777216.0f * depth * 3.0f;
+				*g_fc2dc8 = (int) key;
+				resource = *(char**) (face + 0x14);
+				if (resource) {
+					*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
+				}
+				*(char**) (face + 0xc) = MATERIAL_STATES + (face[0x24] & 0x3f) * 0x68;
+				g_fc2dc8 += 2;
+				g_fc2dcc++;
+			}
+		}
+		return 1;
+	}
+	if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) & g_fe7671 &
+		g_633450 & 1) {
+		SHADOWS_DRAWN = 0;
+		if (lod_changed) {
+			d3_ProjectNodeShadows(object);
+		}
+		else {
+			d3_UpdateObjectShadowMaps(object);
 		}
 	}
-	if (esi == *(char**) 0x633448) {
-		return 1;
+	if (object != g_633448 && *(int*) (object + 0x218) == 4 &&
+		*(unsigned int*) (bounds + 0x95c) < (unsigned int) LightingUpdateCount &&
+		(unsigned int) g_633b08 < (unsigned int) d3_MaxGeometryUpdateVerts) {
+		g_633b08 += *(int*) (mesh + 8);
+		object[0x210] |= 4;
+		d3_UpdateObjectLighting(object);
 	}
-	if (*(int*) (esi + 0x218) != 4) {
-		return 1;
-	}
-	if ((unsigned int) *(int*) (ebp + 0x95c) >= (unsigned int) *(int*) ((char*) vfs_ConfigLineBuffer + 0xb8)) {
-		return 1;
-	}
-	eax = *(int*) 0x633b08;
-	if ((unsigned int) eax >= (unsigned int) *(int*) 0x63101c) {
-		return 1;
-	}
-	*(int*) 0x633b08 = eax + *(int*) (edi + 8);
-	*(unsigned char*) (esi + 0x210) = *(unsigned char*) (esi + 0x210) | 4;
-	((void(__cdecl*)(char*)) 0x43b270)(esi);
 	return 1;
 }

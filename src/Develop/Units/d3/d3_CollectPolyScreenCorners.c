@@ -132,8 +132,8 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
 					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
-				/* NOLINTNEXTLINE(misc-redundant-expression) */
-				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 < d3_ScreenHeight - y - x + d3_ScreenWidth - 2) {
+				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 <
+					d3_ScreenHeight - out_local->br_y - out_local->br_x + d3_ScreenWidth - 2) {
 					out_local->br_x = x;
 					out_local->br_y = y;
 					out_local->bottomRightUv[0] = poly->uv[k].u;

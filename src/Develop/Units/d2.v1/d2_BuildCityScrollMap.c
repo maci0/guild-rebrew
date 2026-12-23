@@ -72,13 +72,11 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_OBJECT(i) (*(int*) CITY_CONTROL(i).unknown_2e8)
 #define CITY_X (((GOLD_GUI_WINDOW*) g_cur_building)->x)
 #define CITY_Y (((GOLD_GUI_WINDOW*) g_cur_building)->y)
-#define CITY_WIN_WIDTH (((GOLD_GUI_WINDOW*) g_cur_building)->width)
-#define CITY_WIN_HEIGHT (((GOLD_GUI_WINDOW*) g_cur_building)->height)
-#define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->scroll_state[0x0c])
-#define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
+#define CITY_WIN_WIDTH(w) (((GOLD_GUI_WINDOW*) (w))->width)
+#define CITY_WIN_HEIGHT(w) (((GOLD_GUI_WINDOW*) (w))->height)
+#define CITY_SCROLL_X(w) (*(int*) &((GOLD_GUI_WINDOW*) (w))->scroll_state[0x0c])
+#define CITY_SCROLL_Y(w) (((GOLD_GUI_WINDOW*) (w))->scroll)
 #define CITY_CONTEXT d3_CurrentContextIndex
-#define CITY_AMBUSH "sp_AUFLAUERLEGEN_NORDEN"
-#define CITY_AMBUSH_END "HE_NULL"
 #define CITY_OBJECTS (*(char**) 0x6f26b0)
 #define CITY_VISITED (d2_VisitedBuilding)
 #define CITY_INTERIOR (*(char**) &d2_InteriorBuilding)
@@ -117,13 +115,11 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_OBJECT(i) (*(int*) &CITY_CONTROL(i).associated_object)
 #define CITY_X (*(int*) (g_cur_building + 4))
 #define CITY_Y (*(int*) (g_cur_building + 8))
-#define CITY_WIN_WIDTH (*(int*) (g_cur_building + 0xc))
-#define CITY_WIN_HEIGHT (*(int*) (g_cur_building + 0x10))
-#define CITY_SCROLL_X (*(int*) (g_cur_building + 0x268))
-#define CITY_SCROLL_Y (*(int*) (g_cur_building + 0x258))
+#define CITY_WIN_WIDTH(w) (*(int*) ((w) + 0xc))
+#define CITY_WIN_HEIGHT(w) (*(int*) ((w) + 0x10))
+#define CITY_SCROLL_X(w) (*(int*) ((w) + 0x268))
+#define CITY_SCROLL_Y(w) (*(int*) ((w) + 0x258))
 #define CITY_CONTEXT d3_CurrentContextIndex
-#define CITY_AMBUSH g_AmbushLocationNames[0]
-#define CITY_AMBUSH_END ((char*) (g_AmbushLocationNames + 8))
 #define CITY_OBJECTS d2_CityScrollMapObjects
 #define CITY_VISITED d2_VisitedBuilding
 #define CITY_INTERIOR d2_InteriorBuilding
@@ -219,7 +215,7 @@ void d2_BuildCityScrollMap(char* town)
 	p = (char*) gm_StartFilteredEntitySearch(2, 5, 9, 4, (unsigned short) gm_LocalPlayerSlot);
 	ent = gm_StartFilteredEntitySearch(1, 6);
 	count = 0;
-	candidate = (ScrollSlot*) (town + 0xe0);
+	candidate = (ScrollSlot*) (town + 0xdc);
 	if (ent != 0) {
 		do {
 			if (count >= 0x100) {
@@ -297,8 +293,8 @@ void d2_BuildCityScrollMap(char* town)
 				}
 				kind = *(unsigned short*) ((*(char**) slot) + 0x27);
 				if (kind != 0xffff) {
+					kind_type = *(unsigned char*) ((char*) gm_SlotTableKindView + kind * 0x21c);
 					ent = (unsigned char*) ((char*) gm_EntitySlotTable + kind * 0x21c);
-					kind_type = *(unsigned char*) ((char*) gm_SlotTableKindView + kind * 4);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
 						d2_AddElementToWindow(bld_x - 8, bld_y - 8, *(int*) (ent + 0x54), g_cur_dir);
 					}
@@ -309,25 +305,22 @@ void d2_BuildCityScrollMap(char* town)
 		} while (i < g_town_count(town));
 	}
 
-	if (g_town_count(town) - 1 > 0) {
-		for (i = 1; i < g_town_count(town); i++) {
-			slot = (ScrollSlot*) (town + 0xdc) + i;
-			candidate = slot;
-			for (j = i; j < g_town_count(town); j++) {
-				if (slot->y < (candidate + 1)->y) {
-					tmp = *slot;
-					*slot = *(candidate + 1);
-					*(candidate + 1) = tmp;
-				}
-				candidate++;
+	for (i = 0; i < g_town_count(town) - 1; i++) {
+		slot = (ScrollSlot*) (town + 0xdc) + i;
+		candidate = slot + 1;
+		for (j = i + 1; j < g_town_count(town); j++) {
+			if (candidate->y < slot->y) {
+				tmp = *slot;
+				*slot = *candidate;
+				*candidate = tmp;
 			}
+			candidate++;
 		}
 	}
 
 	g_cur_dir = g_town_dir(town);
 	win = CITY_WINDOW(g_cur_dir);
 	i = 0;
-	tab = (int*) (town + 0x26dc);
 	g_cur_building = win;
 	if (g_town_count(town) > 0) {
 		slot = (ScrollSlot*) (town + 0xdc);
@@ -382,8 +375,8 @@ void d2_BuildCityScrollMap(char* town)
 			if (*(int*) ((char*) slot - 4) != -1) {
 				kind = *(unsigned short*) ((*(char**) slot) + 0x27);
 				if (kind != 0xffff) {
+					kind_type = *(unsigned char*) ((char*) gm_SlotTableKindView + kind * 0x21c);
 					ent = (unsigned char*) ((char*) gm_EntitySlotTable + kind * 0x21c);
-					kind_type = *(unsigned char*) ((char*) gm_SlotTableKindView + kind * 4);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
 						d2_AddElementToWindow(
 							*(int*) ((char*) slot + 4) - 8,
@@ -404,14 +397,12 @@ void d2_BuildCityScrollMap(char* town)
 		d3_SelectSceneContext(0, 1);
 		g_cur_dir = g_town_dir(town);
 		g_cur_building = CITY_WINDOW(g_town_dir(town));
-		for (i = 0x10; i != 0; i--) {
-			*tab++ = -1;
-		}
 		tab = (int*) (town + 0x26dc);
-		p = CITY_AMBUSH;
-		next = (unsigned char*) CITY_AMBUSH_END;
-		do {
-			obj = CITY_FIND(0, 0x100, 0, p);
+		for (i = 0; i < 0x10; i++) {
+			tab[i] = -1;
+		}
+		for (i = 0; i < 8; i++) {
+			obj = CITY_FIND(0, 0x100, 0, g_AmbushLocationNames[i]);
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
 				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
@@ -428,8 +419,7 @@ void d2_BuildCityScrollMap(char* town)
 				*tab = handle;
 				tab++;
 			}
-			p += 0x20;
-		} while (p < (char*) next);
+		}
 		d3_SelectSceneContext(mode, 1);
 	}
 
@@ -485,10 +475,9 @@ void d2_BuildCityScrollMap(char* town)
 	tmp.y = bld_y;
 	d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
 	g_cur_dir = g_town_dir(town);
-	g_cur_building = CITY_WINDOW(g_town_dir(town));
-	bld_x = (int) tmp.fx - *(int*) (win + 0xc) / 2;
+	bld_x = (int) tmp.fx - CITY_WIN_WIDTH(CITY_WINDOW(g_cur_dir)) / 2;
+	bld_y = (int) tmp.fy - CITY_WIN_HEIGHT(CITY_WINDOW(g_cur_dir)) / 2;
 	bld_x = bld_x < 0 ? 0 : bld_x;
-	bld_y = (int) tmp.fy - *(int*) (win + 0x10) / 2;
 	if (CITY_MAP_WIDTH - 0x200 < bld_x) {
 		bld_x = CITY_MAP_WIDTH - 0x200;
 	}
@@ -496,7 +485,7 @@ void d2_BuildCityScrollMap(char* town)
 	if (CITY_MAP_HEIGHT - 0x168 < bld_y) {
 		bld_y = CITY_MAP_HEIGHT - 0x168;
 	}
-	*(int*) (win + 0x268) = bld_x;
-	*(int*) (win + 0x258) = bld_y;
-	d2_UpdateWindowScroll(*(int*) g_cur_building);
+	CITY_SCROLL_X(win) = bld_x;
+	CITY_SCROLL_Y(win) = bld_y;
+	d2_UpdateWindowScroll(*(int*) win);
 }

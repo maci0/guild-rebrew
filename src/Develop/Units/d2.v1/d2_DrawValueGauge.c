@@ -11,6 +11,9 @@ extern short d2_ScreenHeight;
 extern int d2_SliderCaptureX;
 extern int d2_SliderCaptureY;
 extern short d2_ViewportWidth;
+extern short g_f8a674;
+extern short g_f8a676;
+extern int g_5fe718;
 #endif
 
 /* clang-format on */
@@ -48,6 +51,7 @@ extern char str_fmt_i[3];
 char* d2_GetResourceBankEntry(int bank, int idx);
 int d2_DrawSpriteFromSet(int x, int y, void* surf, int bank, int idx);
 int d2_DrawShapeFrameHighlighted(int x, int y, void* surf, int bank, int idx);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, void* dst);
 void d2_SetClipRect(int x0, int y0, int x1, int y1);
 void d2_SelectFont(int font);
 void d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
@@ -78,13 +82,12 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	double rem, ratio;
 	unsigned char hoverA, hoverB;
 	int mx, my;
-	int x, y, w, h, fnt, val, px, py, tileW, n, k, tw, textFlag;
+	int x, y, w, h, fnt, val, px, py, tileW, n, k, textFlag;
 	unsigned char cr, cg, cb;
 	unsigned int packed;
 	char* fmt;
 	char buf[512];
 	char numBuf[32];
-	typedef void (*BlitSubFn)(int, int, int, int, int, int, int, void*);
 
 	surface = (void*) surfaceArg;
 	hoverA = 0;
@@ -118,7 +121,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			rem = (double) fLen - (double) fillPx;
 			if (rem > 0.0 && (flags & 8) == 0) {
 				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
-				((BlitSubFn) 0x479470)(
+				d2_BlitSurfaceToSurface(
 					w,
 					0,
 					w,
@@ -131,7 +134,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			}
 			if ((flags & 0x10) && markPx > 0.0f) {
 				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
-				((BlitSubFn) 0x479470)(
+				d2_BlitSurfaceToSurface(
 					w * 2,
 					(((double) fLen - (double) markPx) + 1.0 + 0.5),
 					w,
@@ -153,16 +156,16 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				x = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8];
 				h = ((double) fillPx + 1.5);
 				if (flags & 8) {
-					((BlitSubFn) 0x479470)(w, 0, w, h, elem[0x26], x, y, surface);
+					d2_BlitSurfaceToSurface(w, 0, w, h, elem[0x26], x, y, surface);
 				}
 				else {
-					((BlitSubFn) 0x479470)(0, ((double) (float) rem + 1.0 + 0.5), w, h, elem[0x26], x, y, surface);
+					d2_BlitSurfaceToSurface(0, ((double) (float) rem + 1.0 + 0.5), w, h, elem[0x26], x, y, surface);
 				}
 			}
 			if (0 == (flags & 0x20)) {
 				if (d2_CurrentElementId == elem[0]) {
 					if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
-						my = *(short*) 0xf8a676;
+						my = g_f8a676;
 					}
 					else {
 						my = d2_SliderCaptureY;
@@ -180,20 +183,60 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				}
 				((unsigned char*) elem)[0x2e0] = hoverA;
 				((unsigned char*) elem)[0x2e1] = hoverB;
-				x = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+				d2_DrawSpriteFromSet(
+					((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
 					 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
-						2 +
-					(int) ((short*) elem)[8];
-				d2_DrawSpriteFromSet(x, ((short*) elem)[9], surface, bank, 0);
-				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16;
-				if (!d2_DrawSpriteFromSet(x, y, surface, bank, 5)) {
-					d2_DrawSpriteFromSet(x, y, surface, bank, 0);
+							2 +
+						((short*) elem)[8],
+					((short*) elem)[9],
+					surface,
+					bank,
+					0
+				);
+				if (!d2_DrawSpriteFromSet(
+						((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+						 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
+								2 +
+							((short*) elem)[8],
+						((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16,
+						surface,
+						bank,
+						5
+					)) {
+					d2_DrawSpriteFromSet(
+						((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+						 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
+								2 +
+							((short*) elem)[8],
+						((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16,
+						surface,
+						bank,
+						0
+					);
 				}
 				if (hoverA) {
-					d2_DrawSpriteFromSet(x, ((short*) elem)[9], surface, bank, 6);
+					d2_DrawSpriteFromSet(
+						((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+						 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
+								2 +
+							((short*) elem)[8],
+						((short*) elem)[9],
+						surface,
+						bank,
+						6
+					);
 				}
 				if (hoverB) {
-					d2_DrawSpriteFromSet(x, y, surface, bank, 7);
+					d2_DrawSpriteFromSet(
+						((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+						 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
+								2 +
+							((short*) elem)[8],
+						((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16,
+						surface,
+						bank,
+						7
+					);
 				}
 			}
 			if ((flags & 0x48) == 0) {
@@ -213,10 +256,19 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 					itoa(curVal, numBuf, 10);
 					d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 					d2_SelectFont(d2_DefaultFontId + 1);
-					px = ((short*) elem)[8] - 0x18;
-					py = ((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx);
-					d2_DrawDefaultFontText(px, py, surface, numBuf, 0);
-					d2_AddDirtyRect(px, py, d2_LastTextWidth, d2_LastTextHeight);
+					d2_DrawDefaultFontText(
+						((short*) elem)[8] - 0x18,
+						((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx),
+						surface,
+						numBuf,
+						0
+					);
+					d2_AddDirtyRect(
+						((short*) elem)[8] - 0x18,
+						((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx),
+						d2_LastTextWidth,
+						d2_LastTextHeight
+					);
 				}
 				elem[0x19] = 0;
 				return;
@@ -228,7 +280,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	rem = (double) fLen - (double) fillPx;
 	if (rem > 0.0 && (flags & 8) == 0) {
 		h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
-		((BlitSubFn) 0x479470)(
+		d2_BlitSurfaceToSurface(
 			fillPx,
 			h,
 			((double) (float) rem + 1.0),
@@ -242,7 +294,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	if (!(flags & 0x400)) {
 		if ((flags & 0x10) && markPx > 0.0f) {
 			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
-			((BlitSubFn) 0x479470)(
+			d2_BlitSurfaceToSurface(
 				0,
 				h * 2,
 				markPx,
@@ -255,7 +307,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		if (!(fillPx <= 0.0f)) {
 			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
-			((BlitSubFn) 0x479470)(
+			d2_BlitSurfaceToSurface(
 				0,
 				(flags & 8) ? h : 0,
 				fillPx,
@@ -338,7 +390,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	if (0 == (flags & 0x20)) {
 		if (d2_CurrentElementId == elem[0]) {
 			if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
-				mx = *(short*) 0xf8a674;
+				mx = g_f8a674;
 			}
 			else {
 				mx = d2_SliderCaptureX;
@@ -356,20 +408,50 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		((unsigned char*) elem)[0x2e0] = hoverA;
 		((unsigned char*) elem)[0x2e1] = hoverB;
-		y = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 +
-			((short*) elem)[9];
-		d2_DrawSpriteFromSet(((short*) elem)[8], y, surface, bank, 0);
+		d2_DrawSpriteFromSet(
+			((short*) elem)[8],
+			((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 +
+				((short*) elem)[9],
+			surface,
+			bank,
+			0
+		);
 		if (hoverA) {
-			d2_DrawShapeFrameHighlighted(((short*) elem)[8], y, surface, bank, 6);
+			d2_DrawShapeFrameHighlighted(
+				((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) /
+						2 +
+					((short*) elem)[9],
+				surface,
+				bank,
+				6
+			);
 		}
-		x = ((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16;
-		if (!d2_DrawSpriteFromSet(x, y, surface, bank, 5)) {
-			d2_DrawSpriteFromSet(x, y, surface, bank, 0);
+		if (!d2_DrawSpriteFromSet(
+				((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) /
+						2 +
+					((short*) elem)[9],
+				surface,
+				bank,
+				5
+			)) {
+			d2_DrawSpriteFromSet(
+				((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) /
+						2 +
+					((short*) elem)[9],
+				surface,
+				bank,
+				0
+			);
 		}
 		if (hoverB) {
 			d2_DrawShapeFrameHighlighted(
 				((short*) elem)[10] - ((SHP_SHAPE_HEADER*) marke_form)->f_6.u16 + ((short*) elem)[8],
-				y,
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) /
+						2 +
+					((short*) elem)[9],
 				surface,
 				bank,
 				7
@@ -385,13 +467,12 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			bank,
 			3
 		);
-		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1);
-		d2_SelectFont(fnt);
-		px =
-			(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
-			 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
+			d2_SelectFont(((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1));
+			px =
+				(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
 			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2);
 			d2_DrawWordWrappedText(
 				px,
@@ -404,6 +485,10 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			);
 		}
 		else {
+			d2_SelectFont(((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1));
+			px =
+				(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
 			py = ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
@@ -444,15 +529,29 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (elem[0x19] != 0) {
 			itoa(elem[0xb9] * curVal, numBuf, 10);
 			d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-			py = ((short*) elem)[9] - 0x10;
-			px = ((double) ((short*) elem)[8] + (double) fillPx);
-			d2_DrawDefaultFontText(px, py, surface, numBuf, 0);
-			d2_AddDirtyRect(px, py, d2_LastTextWidth, d2_LastTextHeight);
+			d2_DrawDefaultFontText(
+				((double) ((short*) elem)[8] + (double) fillPx),
+				((short*) elem)[9] - 0x10,
+				surface,
+				numBuf,
+				0
+			);
+			d2_AddDirtyRect(
+				((double) ((short*) elem)[8] + (double) fillPx),
+				((short*) elem)[9] - 0x10,
+				d2_LastTextWidth,
+				d2_LastTextHeight
+			);
 		}
 		sprintf(numBuf, str_fmt_i, minVal);
 		n = (d2_FontHeight - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 - 1;
-		tw = d2_MeasureTextWidth(numBuf, *(int*) 0x5fe718);
-		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
+		d2_DrawDefaultFontText(
+			((short*) elem)[8] - d2_MeasureTextWidth(numBuf, g_5fe718) - 4,
+			((short*) elem)[9] - n,
+			surface,
+			numBuf,
+			0
+		);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, d2_LastTextWidth, d2_LastTextHeight);
 		sprintf(numBuf, str_fmt_i, maxVal);
 		d2_DrawDefaultFontText(
@@ -668,16 +767,16 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 						d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 4);
 					}
+
+					/* Bar frame of the fill run. */
+					d2_SetClipRect(
+						(*(D2_CONTROL_TL*) e).x,
+						b[0xc],
+						(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+						b[0xe]
+					);
 				}
 			}
-
-			/* 0x467ca7: bar frame of the fill run */
-			d2_SetClipRect(
-				(*(D2_CONTROL_TL*) e).x,
-				b[0xc],
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-				b[0xe]
-			);
 
 			if (f.v18 > 0.0f) {
 				/* 0x467cce: filled part, no tick offset */
@@ -1010,8 +1109,13 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			sprintf(f.v3c, str_67d444, f.v38);
 			n = (d2_FontHeight - GLYPH_H(ende_form_tl)) / 2 - 1;
-			x = d2_MeasureTextWidth(f.v3c, d2_CurrentFont);
-			d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x - x - 4, (*(D2_CONTROL_TL*) e).y - n, (int) b, f.v3c, 0);
+			d2_DrawDefaultFontText(
+				(*(D2_CONTROL_TL*) e).x - d2_MeasureTextWidth(f.v3c, d2_CurrentFont) - 4,
+				(*(D2_CONTROL_TL*) e).y - n,
+				(int) b,
+				f.v3c,
+				0
+			);
 			sprintf(f.v3c, str_67d444, f.v10);
 			d2_DrawDefaultFontText(
 				(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width + 4,

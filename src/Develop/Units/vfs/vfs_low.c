@@ -24,7 +24,7 @@ typedef struct {
 extern unsigned int vfs_Crc32Table[];
 extern char vfs_ConfigLineBuffer[];
 
-char* strchr(const char*, int);
+char* strrchr(const char*, int);
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 
 char* vfs_fgets(char* buf, int size, void* f);
@@ -75,16 +75,16 @@ char* StripPathAndExt(char* path)
 	char* p;
 	char* q;
 
-	q = strchr(path, '\\');
+	q = strrchr(path, '\\');
 	p = q + 1;
 	if (q == 0) {
 		p = path;
 	}
-	q = strchr(p, '/');
+	q = strrchr(p, '/');
 	if (q != 0) {
 		p = q + 1;
 	}
-	q = strchr(path, '.');
+	q = strrchr(path, '.');
 	if (q != 0) {
 		*q = 0;
 	}
@@ -410,8 +410,8 @@ have_pixels:
 	if (needpal == 0 || bpp24 != 0) {
 		goto read_pixels;
 	}
-	pal2 = (noflip != 0 || palbuf == 0) ? (char*) m_alloc(0x300, "!bmp:tLoadBMP4bPal") : palbuf;
-	tmp = m_alloc(0x400, "!bmp:tLoadBMPPal");
+	pal2 = (noflip != 0 || palbuf == 0) ? (char*) m_alloc(0x300, "!bmp:tLoadBMPPal") : palbuf;
+	tmp = m_alloc(0x400, "!bmp:tLoadBMP4bPal");
 	vfs_fseek(f, 0x36, 0);
 	vfs_ReadData(tmp, 4, bih.biClrUsed, f);
 	for (i = 0; i < (int) bih.biClrUsed; i++) {

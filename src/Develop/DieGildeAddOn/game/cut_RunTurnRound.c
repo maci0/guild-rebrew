@@ -70,11 +70,6 @@ int cut_FindPrevActiveSlot(unsigned char*, int);
 void cut_SetRandSeed(int);
 int sprintf(char*, const char*, ...);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4d1a20: addresses read from its body (D18) */
-#define ADDR_9B084C 0x9586cc
-#else
-#define ADDR_9B084C 0x9b084c
-#endif
 /* ADDRESS: GOLDTL 0x004e51d0 */
 /* ADDRESS: GOLDDETL 0x004d1a20 */
 /* ADDRESS: GOLDDE 0x004e3830 */
@@ -140,7 +135,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 	}
 	else if (gm_ClientModeFlags & 4) {
 		cut_ActivePlayerEntity = (int) (gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
-		kind = *(unsigned char*) ((unsigned int) cutscene[8] * 0x14 + ADDR_9B084C);
+		kind = cut_CmdEntryTable[cutscene[8]].f8;
 		if (kind == 1) {
 			if (*(int*) (cutscene + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
 				ids = (int*) (cutscene + 0x34);
@@ -155,7 +150,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 							(cut_CmdEntryTable)[cutscene[8]].f4(&c1, id);
 						}
 						c1.f8 = 1;
-						c1.fc = 0;
+						c1.f4 = 0;
 						cm_StageRawPacketPayload(0x35c, &c1);
 						h = cm_RequestSendCutInfo(*(int*) (ent + 4), *(int*) cutscene);
 						while (cm_GetCommandStatus(h) == 0) {
@@ -176,7 +171,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 					cut_ClockExpired = 0;
 					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
-					c1.fc = 0;
+					c1.f4 = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
 					h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
 					while (cm_GetCommandStatus(h) == 0) {
@@ -217,7 +212,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 					cut_ClockExpired = 0;
 					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
-					c1.fc = 0;
+					c1.f4 = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
 					h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
 					while (cm_GetCommandStatus(h) == 0) {
@@ -242,7 +237,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 								(cut_CmdEntryTable)[cutscene[8]].f4(&c2, id);
 							}
 							c2.f8 = 1;
-							c2.fc = 0;
+							c2.f4 = 0;
 							cm_StageRawPacketPayload(0x35c, &c2);
 							h = cm_RequestSendCutInfo(*(int*) (cut_ActivePlayerEntity + 4), *(int*) cutscene);
 							while (cm_GetCommandStatus(h) == 0) {

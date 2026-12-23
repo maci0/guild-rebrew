@@ -1,36 +1,18 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
-#ifdef REBREW_GOLD
-typedef struct D2_CONTROL_TL {
-	char pad00[0x08];
-	int value_008;
-	char pad0c[0x0c];
-	int width;
-	char pad1c[0x1c];
-	int value_038;
-	int value_03c;
-	char pad40[0x18];
-	int value_058;
-	char pad5c[0x10];
-	int value_06c;
-	char pad70[0x2f0 - 0x70];
-	void* associated_object;
-} D2_CONTROL_TL;
-#endif
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;
 
-int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
+int d2_CreateChildWindow(D2_COORD x, D2_COORD y, D2_COORD cx, D2_COORD cy, int a5, int win);
 void d2_CloseWindow(int id);
-int d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
 void d2_SetLabelText(int id, char* text);
-#ifndef REBREW_GOLD
-#endif
 void d2_SetElementEnabled(int id, int flag);
 void d2_SetForm(int screen, int flag);
 void d2_AddDisplayCounter(int key, int amt);
@@ -192,18 +174,17 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					d2_ShowTxt(0, row_y_or_gear_result + 4, str_empty, d2_CurrentWindowId);
 				*(int*) (slot_index_or_gear_value + (WORKER_SLOTS_BASE + 0x14)) = label_control_or_second_gear_icon;
 				*(unsigned int*) ((
-					(char*) &((D2_CONTROL_TL*) d2_Controls)[label_control_or_second_gear_icon].value_06c
+					(char*) &((D2_GUI_CONTROL*) d2_Controls)[label_control_or_second_gear_icon].value_06c
 				)) = 1;
+				((D2_GUI_CONTROL*)
+					 d2_Controls)[*(volatile int*) (slot_index_or_gear_value + (WORKER_SLOTS_BASE + 0x14))]
+					.width = 0x5f;
 				*(unsigned int*) (&(
-									   (D2_CONTROL_TL*) d2_Controls
-				)[*(volatile int*) (slot_index_or_gear_value + (WORKER_SLOTS_BASE + 0x14))]
-									   .width) = 0x5f;
-				*(unsigned int*) (&(
-									   (D2_CONTROL_TL*) d2_Controls
+									   (D2_GUI_CONTROL*) d2_Controls
 				)[*(volatile int*) (slot_index_or_gear_value + WORKER_SLOTS_BASE)]
 									   .value_058) = 1;
 				*(char**) (&(
-								(D2_CONTROL_TL*) d2_Controls
+								(D2_GUI_CONTROL*) d2_Controls
 				)[*(volatile int*) (slot_index_or_gear_value + WORKER_SLOTS_BASE)]
 								.associated_object) = worker_state_cursor - 0x184;
 				if (*(int*) (slot_index_or_gear_value + (WORKER_SLOTS_BASE + 0x18)) != -1) {
@@ -260,7 +241,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 					goto disable_worker_control;
 				}
 				if (d2_CurrentElementId == worker_slot_cursor[-4]) {
-					if (((D2_CONTROL_TL*) d2_Controls)[worker_slot_cursor[-4]].value_038) {
+					if (((D2_GUI_CONTROL*) d2_Controls)[worker_slot_cursor[-4]].value_038) {
 						*(char*) (entity_slot_or_byte_offset * 0x21c + (WORKER_ENTITY_BASE + 0x188)) = 1;
 						d3snd_PlayObjectClickSound((char*) (entity_slot_or_byte_offset * 0x21c + WORKER_ENTITY_BASE));
 					}
@@ -275,7 +256,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			entity_slot_or_byte_offset = *worker_slot_cursor * 0x21c;
 			if (*(int*) (*(int*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x184)) + 0x2c) !=
 					*(int*) (prototype_or_building_record + 1) ||
-				(*(unsigned char*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x1ca)) & 8) ||
+				(*(int*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x1c8)) & 0x800) ||
 				*(char*) (entity_slot_or_byte_offset + (WORKER_ENTITY_BASE + 0x180)) == 0x14) {
 			disable_worker_control:
 				d2_SetElementEnabled(worker_slot_cursor[-4], 0);
@@ -291,7 +272,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			if (worker_slot_cursor[4] != 0xffff) {
 				if (*(char*) (worker_slot_cursor[4] * 0x21c + (WORKER_ENTITY_BASE + 0x188))) {
 					d2_AddDisplayCounter(
-						*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[worker_slot_cursor[0]].value_008),
+						*(unsigned int*) (&((D2_GUI_CONTROL*) d2_Controls)[worker_slot_cursor[0]].value_008),
 						1
 					);
 					d2_SetElementValue(worker_slot_cursor[0], 1);
@@ -320,7 +301,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						control_value_or_health_percent
 					);
 					d2_SetLabelText(worker_slot_cursor[5], worker_health_text);
-					*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[worker_slot_cursor[5]].width) = 0x5f;
+					((D2_GUI_CONTROL*) d2_Controls)[worker_slot_cursor[5]].width = 0x5f;
 				}
 				row_y_or_gear_result =
 					d2_GetEntityGearIcons((char*) (worker_slot_cursor[4] * 0x21c + WORKER_ENTITY_BASE), gear_icons);
@@ -352,7 +333,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						}
 						else {
 							if (slot_index_or_gear_value ==
-								*(&((D2_CONTROL_TL*) d2_Controls)[row_y_or_gear_result].value_008)) {
+								*(&((D2_GUI_CONTROL*) d2_Controls)[row_y_or_gear_result].value_008)) {
 								goto update_gear_control;
 							}
 							d2_DestroyElement(row_y_or_gear_result);
@@ -401,7 +382,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 						}
 						else {
 							if (label_control_or_second_gear_icon ==
-								*(&((D2_CONTROL_TL*) d2_Controls)[slot_index_or_gear_value].value_008)) {
+								*(&((D2_GUI_CONTROL*) d2_Controls)[slot_index_or_gear_value].value_008)) {
 								goto advance_worker_row;
 							}
 							d2_DestroyElement(slot_index_or_gear_value);
@@ -432,9 +413,9 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 			if (*selection_slot_cursor != 0xffff) {
 				worker_selected = (*(char*) (*selection_slot_cursor * 0x21c + (WORKER_ENTITY_BASE + 0x188)) != '\0');
 				selection_slot_cursor[4] = worker_selected;
-				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[selection_slot_cursor[-4]].value_038)) =
+				*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_Controls)[selection_slot_cursor[-4]].value_038)) =
 					worker_selected;
-				*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[selection_slot_cursor[-4]].value_03c)) =
+				*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_Controls)[selection_slot_cursor[-4]].value_03c)) =
 					worker_selected;
 			}
 			selection_slot_cursor = &selection_slot_cursor[10];

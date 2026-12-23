@@ -33,6 +33,7 @@ extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern int d2_GroundplanElements[15];
 extern char d2_ResourceBaseDir[256];
+extern unsigned char d2_GroundplanMarkerColors[15][3];
 #if !defined(REBREW_GOLD)
 extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
@@ -47,18 +48,12 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
 #define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
 #if defined(REBREW_GOLD)
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x62379c
-#define GROUNDPLAN_MARKER_COLORS_END 0x6237c9
 #define GROUNDPLAN_MASK_SURFACE 0x6f22c4
 #define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
 #elif defined(REBREW_GOLDDETL)
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x64ca24
-#define GROUNDPLAN_MARKER_COLORS_END 0x64ca51
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #else
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x6a24ec
-#define GROUNDPLAN_MARKER_COLORS_END 0x6a2519
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #endif
@@ -249,8 +244,9 @@ have_surface:
 					pixel_rgb
 				);
 				pixel_or_color_index = 0;
-				category_or_path_or_palette_cursor = (char*) GROUNDPLAN_MARKER_COLORS_BEGIN;
-				while ((int) category_or_path_or_palette_cursor < (int) GROUNDPLAN_MARKER_COLORS_END) {
+				category_or_path_or_palette_cursor = (char*) d2_GroundplanMarkerColors;
+				while ((int) category_or_path_or_palette_cursor <
+					   (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors)) {
 					if (!d2_CompareRgb(pixel_rgb, category_or_path_or_palette_cursor)) {
 						if (pixel_or_color_index >= 0xf) {
 							goto next_pixel;
@@ -334,8 +330,6 @@ have_surface:
 	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
 	d2_UnlockSurface(mask_surface);
 #endif
-#undef GROUNDPLAN_MARKER_COLORS_BEGIN
-#undef GROUNDPLAN_MARKER_COLORS_END
 #undef GROUNDPLAN_MASK_SURFACE
 #undef GROUNDPLAN_DISPLAY_SURFACE
 #undef GROUNDPLAN_VISITED_BUILDING
@@ -357,7 +351,6 @@ void d2_ReleaseSurface(int);
 void d2_LockSurface(int);
 void d2_UnlockSurface(int);
 int d2_LoadBmp24Surface(char*);
-char* d2_LoadGroundplanTexture(char*);
 int gm_GetBuildingTypeCategory(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
@@ -379,6 +372,7 @@ extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern int d2_GroundplanElements[15];
 extern char d2_ResourceBaseDir[256];
+extern unsigned char d2_GroundplanMarkerColors[15][3];
 #if !defined(REBREW_GOLD)
 extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
@@ -393,18 +387,12 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
 #define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
 #if defined(REBREW_GOLD)
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x62379c
-#define GROUNDPLAN_MARKER_COLORS_END 0x6237c9
 #define GROUNDPLAN_MASK_SURFACE 0x6f22c4
 #define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
 #elif defined(REBREW_GOLDDETL)
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x64ca24
-#define GROUNDPLAN_MARKER_COLORS_END 0x64ca51
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #else
-#define GROUNDPLAN_MARKER_COLORS_BEGIN 0x6a24ec
-#define GROUNDPLAN_MARKER_COLORS_END 0x6a2519
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #endif
@@ -595,8 +583,9 @@ have_surface:
 					pixel_rgb
 				);
 				pixel_or_color_index = 0;
-				category_or_path_or_palette_cursor = (char*) GROUNDPLAN_MARKER_COLORS_BEGIN;
-				while ((int) category_or_path_or_palette_cursor < (int) GROUNDPLAN_MARKER_COLORS_END) {
+				category_or_path_or_palette_cursor = (char*) d2_GroundplanMarkerColors;
+				while ((int) category_or_path_or_palette_cursor <
+					   (int) d2_GroundplanMarkerColors + (int) sizeof(d2_GroundplanMarkerColors)) {
 					if (!d2_CompareRgb(pixel_rgb, category_or_path_or_palette_cursor)) {
 						if (pixel_or_color_index >= 0xf) {
 							goto next_pixel;
@@ -678,8 +667,6 @@ have_surface:
 #else
 	d2_UnlockSurface(mask_surface);
 #endif
-#undef GROUNDPLAN_MARKER_COLORS_BEGIN
-#undef GROUNDPLAN_MARKER_COLORS_END
 #undef GROUNDPLAN_MASK_SURFACE
 #undef GROUNDPLAN_DISPLAY_SURFACE
 #undef GROUNDPLAN_VISITED_BUILDING

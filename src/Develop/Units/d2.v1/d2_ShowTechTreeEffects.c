@@ -22,16 +22,22 @@ void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5a5c60: paired native operands (D18) */
 #define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define CURRENT_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
+#define EFFECT_LABEL_IMAGE 0
+#define EFFECT_LABEL_Y (top + step * count)
 #else
-#define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
+#define CURRENT_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
+#define EFFECT_LABEL_IMAGE 2
+#define EFFECT_LABEL_Y height
 #endif
 /* ADDRESS: GOLDTL 0x005c3820 */
 /* ADDRESS: GOLD 0x005b7f20 */
 /* ADDRESS: GOLDDE 0x005b7dd0 */
 /* ADDRESS: GOLDDETL 0x005a5c60 */
-void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
+void d2_ShowTechTreeEffects(unsigned char* building)
 {
 	int table[37] = {1, 2, 0xb, 0xc, 9, 5, 6, 3, 4, 0xa, 0xd, 0xe, 0xf, 0x10, 0x11, 7, 8, 0};
 	int elems[37];
@@ -45,6 +51,9 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	int id;
 	int step;
 	int height;
+#if defined(REBREW_GOLD)
+	int top;
+#endif
 	int entry;
 	int type;
 	int i;
@@ -68,20 +77,20 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	d2_SetForm(window, 2);
 	entry = table[0];
 	count = 0;
-	if (entry != 0) {
-		for (i = 0; entry != 0; i++) {
-			if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
-				count++;
-			}
-			entry = table[i + 1];
+	for (type = entry, i = 0; type != 0; type = table[++i]) {
+		if (gm_SumBuildingComponentValues(building[0], type) != 0) {
+			count++;
 		}
 	}
 	step = (10.0f / count * 24.0f);
-	height = (*(int*) (d2_CurrentWindow + 0x10) - step * count) / 2 + 0xe;
-	entry = table[0];
+	height = (CURRENT_WINDOW_HEIGHT - step * count) / 2 + 0xe;
+#if defined(REBREW_GOLD)
+	top = height;
+	count = 0;
+#endif
 	for (i = 0; entry != 0; i++) {
 		if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
-			label = d2_AddElementToWindow(0, height, 2, d2_CurrentWindowId);
+			label = d2_AddElementToWindow(0, EFFECT_LABEL_Y, EFFECT_LABEL_IMAGE, d2_CurrentWindowId);
 			wins[i] = label;
 			((D2_GUI_CONTROL*) (d2_Controls))[label].flags_1d0 = 3;
 			((D2_GUI_CONTROL*) (d2_Controls))[label].font = 0x55;
@@ -101,6 +110,9 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 			elems[i] = gauge;
 			d2_SetElementValue(gauge, 0, type, 0, 0);
 			height += step;
+#if defined(REBREW_GOLD)
+			count++;
+#endif
 			entry = table[i + 1];
 		}
 		else {
@@ -112,7 +124,7 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		found = (int) gm_SearchTable67(id);
-		if ((a1[0x5b] & 4) != 0 || found == 0) {
+		if ((building[0x5b] & 4) != 0 || found == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == elem)) {

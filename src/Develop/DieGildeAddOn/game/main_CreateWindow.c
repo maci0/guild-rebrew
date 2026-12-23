@@ -13,10 +13,8 @@ LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(REBREW_GOLD)
 #define g_7e25a0 ((char*) 0x75e760)
-#define CREATE_WINDOW_PROC ((WNDPROC) 0x5317b0)
 #define WINDOW_FULLSCREEN_MODE 3
 #else
-#define CREATE_WINDOW_PROC main_WindowProc
 #define WINDOW_FULLSCREEN_MODE 0
 #endif
 /* ADDRESS: GOLDDETL 0x00520890 */
@@ -37,7 +35,7 @@ int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 
 	memset(&wc, 0, sizeof(wc));
 	wc.style = 0;
-	wc.lpfnWndProc = CREATE_WINDOW_PROC;
+	wc.lpfnWndProc = main_WindowProc;
 	wc.cbClsExtra = 0;
 	wc.cbWndExtra = 0;
 	wc.hInstance = inst;

@@ -110,6 +110,9 @@ void d3_FreeObjectAnimation(char*);
 #define WR(e) ((char*) ((WalkRec*) (sfr) + (e)))
 #define BF(e) ((char*) ((BldFrm*) (frames) + (e)))
 
+/* Key frame of the walk state whose index is stored at offset n. */
+#define KEY_AT(n) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + (n)) * 0x58)
+
 /* ADDRESS: GOLDTL 0x00432480 */
 /* ADDRESS: GOLDDETL 0x0042ba40 */
 char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
@@ -251,7 +254,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						if ((unsigned char) *(unsigned char*) (objekt_slot + 0x6c) > 0) {
 							*(unsigned char*) (objekt_slot + 0x6c) = (*(unsigned char*) (objekt_slot + 0x6c) - 1);
 							if (*(unsigned char*) (objekt_slot + 0x6c) == 1) {
-								*(unsigned char*) (objekt_slot + 0x6d) |= 0x10;
+								*(unsigned char*) (objekt_slot + 0x6d) = flags | 0x10;
 							}
 						}
 						goto geom;
@@ -369,7 +372,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				}
 
 			post:
-				if (*(unsigned char*) (owner + 0x169) == 0) {
+				if (*(unsigned char*) (owner + 0x169) != 0) {
 					d3_AccumulateAnimDelta(
 						o,
 						objekt_slot,
@@ -410,6 +413,9 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								(float) *(int*) (objekt_slot + 8) / (float) *(int*) (frames2 + cur * 0xc0 + 4),
 								fs->vec
 							);
+							saved2 = *(int*) (objekt_slot + 0x14);
+							i2 = *(int*) (objekt_slot + 0x1c);
+							frames2 = ((D3_ANIM*) owner)->frame_data;
 							fs->tan[0] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x54) - fs->vec[0];
 							fs->tan[1] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x58) - fs->vec[1];
 							fs->tan[2] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x5c) - fs->vec[2];
@@ -423,7 +429,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							fs->vec[0] = f + *(float*) (objekt_slot + 0x20);
 							fs->vec[1] += *(float*) (objekt_slot + 0x24);
 							fs->vec[2] += *(float*) (objekt_slot + 0x28);
-							d3_SetNodePosition(o, fs->vec);
+							d3_SetNodePosition(nd, fs->vec);
 						}
 					}
 				}
@@ -436,7 +442,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 								o,
 								objekt_slot,
 								*(int*) (objekt_slot + 0xc),
-								*(int*) ((char*) fs + 0x34),
+								fs->i38,
 								(*(int*) (objekt_slot + 0x70) << 30) >> 30
 							);
 						}
@@ -487,33 +493,31 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 
 	if (*(unsigned char*) (anim_zustand + 0x2d) & 4) {
 		if (sbit) {
-			cur = *(int*) (anim_zustand + 8);
-			prev = *(int*) (anim_zustand + 4);
-			fs->neg[0] = -*(float*) (sfr2 + cur * 0x58 + 0x20);
-			fs->neg[1] = -*(float*) (sfr2 + cur * 0x58 + 0x24);
-			fs->neg[2] = -*(float*) (sfr2 + cur * 0x58 + 0x28);
-			fs->tan[0] = -*(float*) (sfr2 + cur * 0x58 + 0x30);
-			fs->tan[1] = -*(float*) (sfr2 + cur * 0x58 + 0x34);
-			fs->tan[2] = -*(float*) (sfr2 + cur * 0x58 + 0x38);
+			fs->neg[0] = -*(float*) (KEY_AT(8) + 0x20);
+			fs->neg[1] = -*(float*) (KEY_AT(8) + 0x24);
+			fs->neg[2] = -*(float*) (KEY_AT(8) + 0x28);
+			fs->tan[0] = -*(float*) (KEY_AT(8) + 0x30);
+			fs->tan[1] = -*(float*) (KEY_AT(8) + 0x34);
+			fs->tan[2] = -*(float*) (KEY_AT(8) + 0x38);
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 4),
-				*(float*) (sfr2 + cur * 0x58 + 4),
+				*(float*) (KEY_AT(4) + 4),
+				*(float*) (KEY_AT(8) + 4),
 				fs->tan[0],
 				fs->neg[0],
 				fs->f14
 			);
 			fs->vec[0] = f;
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 8),
-				*(float*) (sfr2 + cur * 0x58 + 8),
+				*(float*) (KEY_AT(4) + 8),
+				*(float*) (KEY_AT(8) + 8),
 				fs->tan[1],
 				fs->neg[1],
 				fs->f14
 			);
 			fs->vec[1] = f;
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 0xc),
-				*(float*) (sfr2 + cur * 0x58 + 0xc),
+				*(float*) (KEY_AT(4) + 0xc),
+				*(float*) (KEY_AT(8) + 0xc),
 				fs->tan[2],
 				fs->neg[2],
 				fs->f14
@@ -524,31 +528,31 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			fs->vec[2] += *(float*) (anim_zustand + 0x1c);
 			d3_SetNodePosition(o, fs->vec);
 			if (*(int*) (o + 0x218) < 5) {
-				fs->neg[0] = -*(float*) (sfr2 + cur * 0x58 + 0x40);
-				fs->neg[1] = -*(float*) (sfr2 + cur * 0x58 + 0x44);
-				fs->neg[2] = -*(float*) (sfr2 + cur * 0x58 + 0x48);
-				fs->tan[0] = -*(float*) (sfr2 + cur * 0x58 + 0x4c);
-				fs->tan[1] = -*(float*) (sfr2 + cur * 0x58 + 0x50);
-				fs->tan[2] = -*(float*) (sfr2 + cur * 0x58 + 0x54);
+				fs->neg[0] = -*(float*) (KEY_AT(8) + 0x40);
+				fs->neg[1] = -*(float*) (KEY_AT(8) + 0x44);
+				fs->neg[2] = -*(float*) (KEY_AT(8) + 0x48);
+				fs->tan[0] = -*(float*) (KEY_AT(8) + 0x4c);
+				fs->tan[1] = -*(float*) (KEY_AT(8) + 0x50);
+				fs->tan[2] = -*(float*) (KEY_AT(8) + 0x54);
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x14),
-					*(float*) (sfr2 + cur * 0x58 + 0x14),
+					*(float*) (KEY_AT(4) + 0x14),
+					*(float*) (KEY_AT(8) + 0x14),
 					fs->tan[0],
 					fs->neg[0],
 					fs->f14
 				);
 				fs->vec[0] = f;
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x18),
-					*(float*) (sfr2 + cur * 0x58 + 0x18),
+					*(float*) (KEY_AT(4) + 0x18),
+					*(float*) (KEY_AT(8) + 0x18),
 					fs->tan[1],
 					fs->neg[1],
 					fs->f14
 				);
 				fs->vec[1] = f;
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x1c),
-					*(float*) (sfr2 + cur * 0x58 + 0x1c),
+					*(float*) (KEY_AT(4) + 0x1c),
+					*(float*) (KEY_AT(8) + 0x1c),
 					fs->tan[2],
 					fs->neg[2],
 					fs->f14
@@ -561,29 +565,27 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			}
 		}
 		else {
-			prev = *(int*) (anim_zustand + 4);
-			cur = *(int*) (anim_zustand + 8);
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 4),
-				*(float*) (sfr2 + cur * 0x58 + 4),
-				*(float*) (sfr2 + prev * 0x58 + 0x20),
-				*(float*) (sfr2 + prev * 0x58 + 0x30),
+				*(float*) (KEY_AT(4) + 4),
+				*(float*) (KEY_AT(8) + 4),
+				*(float*) (KEY_AT(4) + 0x20),
+				*(float*) (KEY_AT(4) + 0x30),
 				fs->f14
 			);
 			fs->vec[0] = f;
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 8),
-				*(float*) (sfr2 + cur * 0x58 + 8),
-				*(float*) (sfr2 + prev * 0x58 + 0x24),
-				*(float*) (sfr2 + prev * 0x58 + 0x34),
+				*(float*) (KEY_AT(4) + 8),
+				*(float*) (KEY_AT(8) + 8),
+				*(float*) (KEY_AT(4) + 0x24),
+				*(float*) (KEY_AT(4) + 0x34),
 				fs->f14
 			);
 			fs->vec[1] = f;
 			f = d3_EvalHermiteSpline(
-				*(float*) (sfr2 + prev * 0x58 + 0xc),
-				*(float*) (sfr2 + cur * 0x58 + 0xc),
-				*(float*) (sfr2 + prev * 0x58 + 0x28),
-				*(float*) (sfr2 + prev * 0x58 + 0x38),
+				*(float*) (KEY_AT(4) + 0xc),
+				*(float*) (KEY_AT(8) + 0xc),
+				*(float*) (KEY_AT(4) + 0x28),
+				*(float*) (KEY_AT(4) + 0x38),
 				fs->f14
 			);
 			fs->vec[2] = f;
@@ -593,26 +595,26 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			d3_SetNodePosition(o, fs->vec);
 			if (*(int*) (o + 0x218) < 5) {
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x14),
-					*(float*) (sfr2 + cur * 0x58 + 0x14),
-					*(float*) (sfr2 + prev * 0x58 + 0x40),
-					*(float*) (sfr2 + prev * 0x58 + 0x4c),
+					*(float*) (KEY_AT(4) + 0x14),
+					*(float*) (KEY_AT(8) + 0x14),
+					*(float*) (KEY_AT(4) + 0x40),
+					*(float*) (KEY_AT(4) + 0x4c),
 					fs->f14
 				);
 				fs->vec[0] = f;
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x18),
-					*(float*) (sfr2 + cur * 0x58 + 0x18),
-					*(float*) (sfr2 + prev * 0x58 + 0x44),
-					*(float*) (sfr2 + prev * 0x58 + 0x50),
+					*(float*) (KEY_AT(4) + 0x18),
+					*(float*) (KEY_AT(8) + 0x18),
+					*(float*) (KEY_AT(4) + 0x44),
+					*(float*) (KEY_AT(4) + 0x50),
 					fs->f14
 				);
 				fs->vec[1] = f;
 				f = d3_EvalHermiteSpline(
-					*(float*) (sfr2 + prev * 0x58 + 0x1c),
-					*(float*) (sfr2 + cur * 0x58 + 0x1c),
-					*(float*) (sfr2 + prev * 0x58 + 0x48),
-					*(float*) (sfr2 + prev * 0x58 + 0x54),
+					*(float*) (KEY_AT(4) + 0x1c),
+					*(float*) (KEY_AT(8) + 0x1c),
+					*(float*) (KEY_AT(4) + 0x48),
+					*(float*) (KEY_AT(4) + 0x54),
 					fs->f14
 				);
 				fs->vec[2] = f;
@@ -624,14 +626,12 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		}
 	}
 	else {
-		prev = *(int*) (anim_zustand + 4);
-		cur = *(int*) (anim_zustand + 8);
-		fs->vec[0] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 4) * 0x58 + 4) * fs->f18;
-		fs->vec[1] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 4) * 0x58 + 8) * fs->f18;
-		fs->vec[2] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 4) * 0x58 + 0xc) * fs->f18;
-		fs->vec[0] += *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 4) * fs->f14;
-		fs->vec[1] += *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 8) * fs->f14;
-		fs->vec[2] += *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 0xc) * fs->f14;
+		fs->vec[0] = *(float*) (KEY_AT(4) + 4) * fs->f18;
+		fs->vec[1] = *(float*) (KEY_AT(4) + 8) * fs->f18;
+		fs->vec[2] = *(float*) (KEY_AT(4) + 0xc) * fs->f18;
+		fs->vec[0] += *(float*) (KEY_AT(8) + 4) * fs->f14;
+		fs->vec[1] += *(float*) (KEY_AT(8) + 8) * fs->f14;
+		fs->vec[2] += *(float*) (KEY_AT(8) + 0xc) * fs->f14;
 		if (CompareVector3WithinTolerance(fs->vec, (float*) d3_ZeroVec4, 0.0f) == 0) {
 			fs->vec[0] += *(float*) (anim_zustand + 0x14);
 			fs->vec[1] += *(float*) (anim_zustand + 0x18);
@@ -639,12 +639,12 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			d3_SetNodePosition(o, fs->vec);
 		}
 		if (*(int*) (o + 0x218) < 5) {
-			fs->vec[0] = *(float*) (*(char**) (anim_zustand + 0x40) + prev * 0x58 + 0x14) * fs->f18;
-			fs->vec[1] = *(float*) (*(char**) (anim_zustand + 0x40) + prev * 0x58 + 0x18) * fs->f18;
-			fs->vec[2] = *(float*) (*(char**) (anim_zustand + 0x40) + prev * 0x58 + 0x1c) * fs->f18;
-			fs->vec[0] += *(float*) (*(char**) (anim_zustand + 0x40) + cur * 0x58 + 0x14) * fs->f14;
-			fs->vec[1] += *(float*) (*(char**) (anim_zustand + 0x40) + cur * 0x58 + 0x18) * fs->f14;
-			fs->vec[2] += *(float*) (*(char**) (anim_zustand + 0x40) + cur * 0x58 + 0x1c) * fs->f14;
+			fs->vec[0] = *(float*) (KEY_AT(4) + 0x14) * fs->f18;
+			fs->vec[1] = *(float*) (KEY_AT(4) + 0x18) * fs->f18;
+			fs->vec[2] = *(float*) (KEY_AT(4) + 0x1c) * fs->f18;
+			fs->vec[0] += *(float*) (KEY_AT(8) + 0x14) * fs->f14;
+			fs->vec[1] += *(float*) (KEY_AT(8) + 0x18) * fs->f14;
+			fs->vec[2] += *(float*) (KEY_AT(8) + 0x1c) * fs->f14;
 			fs->vec[0] += *(float*) (anim_zustand + 0x20);
 			fs->vec[1] += *(float*) (anim_zustand + 0x24);
 			fs->vec[2] += *(float*) (anim_zustand + 0x28);
@@ -701,13 +701,15 @@ adv2:
 		if (flags & 1) {
 			*(int*) (anim_zustand + 0xc) = -*(int*) (anim_zustand + 0xc);
 			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-			*(unsigned char*) (anim_zustand + 0x2d) = (flags & ~2);
+			flags &= ~2;
+			*(unsigned char*) (anim_zustand + 0x2d) = flags;
 			*(int*) (anim_zustand + 4) = 0;
 			goto dec2c;
 		}
 		prev = cnt2 - 1;
 		*(int*) (anim_zustand + 4) = prev;
-		*(int*) (anim_zustand + 0xc) = *(int*) (anim_zustand + 0xc) + *(int*) (sfr2 + prev * 0x58);
+		*(int*) (anim_zustand + 0xc) =
+			*(int*) (anim_zustand + 0xc) + *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58);
 		*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
 		goto dec2c;
 	back2:
@@ -719,8 +721,8 @@ adv2:
 			goto cl2;
 		}
 		*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-		*(int*) (anim_zustand + 0xc) =
-			*(int*) (anim_zustand + 0xc) + *(int*) (sfr2 + *(int*) (anim_zustand + 8) * 0x58);
+		*(int*) (anim_zustand + 0xc) = *(int*) (anim_zustand + 0xc) +
+									   *(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58);
 		*(int*) (anim_zustand + 4) = prev;
 		goto cl2;
 	dec2c:
@@ -739,7 +741,7 @@ adv2:
 
 	cur = *(int*) (anim_zustand + 4);
 	prev = *(int*) (anim_zustand + 0xc);
-	if (prev < *(int*) (sfr2 + cur * 0x58)) {
+	if (prev < *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58)) {
 		goto chk2;
 	}
 	if (cur + 1 < cnt2 - 1) {
@@ -750,8 +752,8 @@ adv2:
 	}
 	*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
 	*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-	*(int*) (anim_zustand + 0xc) =
-		*(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
+	*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
+								   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
 	goto cl2b;
 fwd2:
 	if (cur < cnt2 - 1) {
@@ -765,11 +767,16 @@ fwd2:
 		}
 	prune:
 		if ((*(unsigned char*) (anim_zustand + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(sfr2 + (*(int*) (anim_zustand) -1) * 0x58, sfr2, sfr2 + 0x58);
+			d3_ComputeSplineTangents(
+				*(char**) (anim_zustand + 0x40) + (*(int*) (anim_zustand) -1) * 0x58,
+				*(char**) (anim_zustand + 0x40),
+				*(char**) (anim_zustand + 0x40) + 0x58
+			);
 			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
 		}
 		prev = *(int*) (anim_zustand + 4);
-		*(int*) (anim_zustand + 0xc) = *(int*) (anim_zustand + 0xc) - *(int*) (sfr2 + prev * 0x58);
+		*(int*) (anim_zustand + 0xc) =
+			*(int*) (anim_zustand + 0xc) - *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58);
 		*(int*) (anim_zustand + 4) = prev + 1;
 		goto cl2b;
 	}
@@ -779,24 +786,24 @@ reset:
 		if (flags & 1) {
 			*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
 			*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-			*(int*) (anim_zustand + 0xc) =
-				*(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
+			*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
+										   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
 			goto cl2b;
 		}
-		*(int*) (anim_zustand) = *(int*) (anim_zustand) -1;
 		fs->sb = 1;
-		*(int*) (anim_zustand + 4) = *(int*) (anim_zustand);
-		*(int*) (anim_zustand + 0xc) = *(int*) (sfr2 + *(int*) (anim_zustand + 4) * 0x58) - 1;
+		*(int*) (anim_zustand + 4) = *(int*) (anim_zustand) -1;
+		*(int*) (anim_zustand + 0xc) =
+			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 4) * 0x58) - 1;
 		goto cl2b;
 	}
 	if (flags & 1) {
 		*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
 		*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-		*(int*) (anim_zustand + 0xc) =
-			*(int*) (sfr2 + cur * 0x58) - ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
+		*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
+									   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
 		goto cl2b;
 	}
-	*(int*) (anim_zustand + 0xc) = prev - *(int*) (sfr2 + cur * 0x58);
+	*(int*) (anim_zustand + 0xc) = prev - *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58);
 	*(int*) (anim_zustand + 4) = 0;
 	if ((unsigned char) *(unsigned char*) (anim_zustand + 0x2c) > 0) {
 		*(unsigned char*) (anim_zustand + 0x2c) = (*(unsigned char*) (anim_zustand + 0x2c) - 1);
@@ -842,14 +849,14 @@ chk2:
 		goto adv2;
 	}
 	prev = *(int*) (anim_zustand + 4);
-	if (*(int*) (anim_zustand + 0xc) >= *(int*) (sfr2 + prev * 0x58)) {
+	if (*(int*) (anim_zustand + 0xc) >= *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58)) {
 		if (!(*(unsigned char*) (anim_zustand + 0x2d) & 2)) {
 			flags = *(unsigned char*) (anim_zustand + 0x2d);
 			goto adv2;
 		}
 	}
 	prev = *(int*) (anim_zustand + 8);
-	if (*(int*) (anim_zustand + 0xc) < *(int*) (sfr2 + prev * 0x58)) {
+	if (*(int*) (anim_zustand + 0xc) < *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58)) {
 		return 1;
 	}
 	if (*(unsigned char*) (anim_zustand + 0x2d) & 2) {

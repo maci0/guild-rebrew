@@ -35,7 +35,7 @@ int gm_CalculateGebaeudeValue(int, int);
 int gm_SumTreasury(unsigned short*);
 int gm_QueryEntities(int, int, ...);
 int gm_ConvertUnitsToAmount(int, unsigned char);
-int io_FormatTextBuffer(char*, int, ...);
+int io_FormatTextBuffer();
 void cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldDelta(unsigned char, unsigned char, int, char*);
 void cm_AppendCommandSyncField(int, int, int, char*);
@@ -226,11 +226,11 @@ void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int rese
 		io_FormatTextBuffer(outputText, 0x1c4f, *entity, amt);
 	}
 	if (prev != 0) {
-		io_FormatTextBuffer(buf, 0x61ac78, prev);
+		io_FormatTextBuffer(buf, "%1G$A", prev);
 		strcat(outputText, buf);
 	}
 	if (stop != 0) {
-		io_FormatTextBuffer(buf, 0x61ac78, stop);
+		io_FormatTextBuffer(buf, "%1G$A", stop);
 		strcat(outputText, buf);
 	}
 	if (count != 0) {
@@ -241,7 +241,7 @@ void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int rese
 			if (i >= 6) {
 				break;
 			}
-			io_FormatTextBuffer(buf, 0x61ac78, list[i]);
+			io_FormatTextBuffer(buf, "%1G$A", list[i]);
 			strcat(outputText, buf);
 			i++;
 		}

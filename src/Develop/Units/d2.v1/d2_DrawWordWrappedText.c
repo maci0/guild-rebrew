@@ -136,17 +136,14 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 		}
 		if (visible) {
 #ifdef REBREW_GOLD
-			float size;
-
 			d2_UnlockSurface(surface);
-			size = (float) *(unsigned int*) (d2_BlackTexture + 0x74);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				bg_width + bg_x / 2,
 				bg_y + bg_height / 2,
 				0,
-				bg_x / size,
-				bg_height / size,
+				bg_x / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
+				bg_height / (float) *(unsigned int*) (d2_BlackTexture + 0x74),
 				0.7f
 			);
 			d2_LockSurface(surface);
@@ -294,7 +291,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 									}
 #endif
 								}
-								draw_x += glyph->f_15 + d2_DefaultFontSpacing;
+								draw_x += WRAP_GLYPH_ADVANCE(glyph) + d2_DefaultFontSpacing;
 							}
 						}
 						if (draw_x > origin_x + width + d2_DefaultFontSpacing) {

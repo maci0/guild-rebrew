@@ -19,6 +19,7 @@ typedef struct Owner {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SliderCaptureX;
 extern int d2_SliderCaptureY;
+int d2_DraggedSliderId = -1;
 
 typedef D2_CONTROL_GOLD SliderControl;
 int d2_GetResourceBankEntry(int bank, unsigned int index);
@@ -113,11 +114,11 @@ void d2_HandleSliderInput(void)
 	int held;
 
 	held = SLIDER_DRAG;
-	if (held && *(int*) 0x5febcc != -1) {
-		SLIDER_SELECTED = *(int*) 0x5febcc;
+	if (held && d2_DraggedSliderId != -1) {
+		SLIDER_SELECTED = d2_DraggedSliderId;
 	}
 	else {
-		*(int*) 0x5febcc = -1;
+		d2_DraggedSliderId = -1;
 	}
 #endif
 	if (SLIDER_SELECTED == -1) {
@@ -153,7 +154,7 @@ void d2_HandleSliderInput(void)
 		limit = SLIDER_VALUE(s, 0x90, value_0a0);
 		range = max - min;
 #if defined(REBREW_GOLD)
-		*(int*) 0x5febcc = SLIDER_SELECTED;
+		d2_DraggedSliderId = SLIDER_SELECTED;
 #endif
 		if (SLIDER_DRAG_ALLOWED) {
 #if defined(REBREW_GOLD)

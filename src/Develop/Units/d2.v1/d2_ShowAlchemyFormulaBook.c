@@ -70,6 +70,9 @@ typedef struct D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
+#define WINDOW_WIDTH(windows, index) (((D2_WIN*) (windows))[(index)].width)
+#else
+#define WINDOW_WIDTH(windows, index) (((Screen*) (windows))[(index)].xc)
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
@@ -157,7 +160,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		d2_AddToRadioGroup(list, dlg);
 		io_FormatTextBuffer(buf, str_fmt_s, src[0] * 2 + 0x9a8);
 		dlg = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
-		((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
+		((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
 		d2_SetElementFont(dlg, 0x54);
 		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
 		count++;
@@ -169,7 +172,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		io_AppendText(str_dollar_C);
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge(
-				(((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2,
+				(WINDOW_WIDTH(d2_CurrentWindow, 0) - 0x12c) / 2,
 				0x12,
 				0x12c,
 				0,
@@ -188,7 +191,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				io_FormatTextBuffer(buf, (char*) 0x404d, owner + 0x4172);
 			}
 			x = d2_ShowTxt(0, 0, buf, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) d2_Controls)[x].width = ((Screen*) d2_CurrentWindow)->xc;
+			((D2_CONTROL_TL*) d2_Controls)[x].width = WINDOW_WIDTH(d2_CurrentWindow, 0);
 			((D2_CONTROL_TL*) d2_Controls)[x].value_06c = 1;
 			d2_SetElementFont(x, 0x54);
 			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * flt_100_0));
@@ -218,7 +221,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				d2_AddToRadioGroup(list, dlg);
 				io_FormatTextBuffer(buf2, str_fmt_s, src[0] * 2 + 0x9a8);
 				dlg = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
-				((D2_CONTROL_TL*) d2_Controls)[dlg].width = ((Screen*) d2_Windows)[wnd].xc / 2 - 10;
+				((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
 				d2_SetElementFont(dlg, 0x54);
 				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
 				count++;

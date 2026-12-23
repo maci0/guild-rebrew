@@ -3,17 +3,16 @@
 /* ADDRESS: GOLDDE 0x0043ed70 */
 void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows)
 {
-	unsigned int columns, offset, pixel, red, green, blue, result;
+	unsigned int columns, row, offset, pixel, red, green, blue, result;
 	unsigned int pa, pb, pc, pd, w0, w1, w2, w3;
 	unsigned char *source, *w, *a, *b, *c, *d;
+	unsigned short* out;
 	if (sources[0] == sources[1] && sources[2] == sources[0] && sources[3] == sources[0]) {
 		source = sources[0];
-		offset = 0;
 		do {
 			a = source;
-			pixel = 0;
+			out = (unsigned short*) output;
 			columns = *(unsigned int*) 0xfbb870;
-			offset += pixel;
 			do {
 				result = *(unsigned int*) a;
 				blue = result;
@@ -26,18 +25,19 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 				result += ((unsigned int*) 0xfbb060)[green];
 				pixel >>= 8;
 				a += *(int*) 0xfc0d40;
-				result += ((unsigned int*) 0xfbb460)[pixel & 255];
-				*(unsigned short*) output = (unsigned short) result;
-				output += 2;
+				result += ((unsigned int*) 0xfbb460)[pixel];
+				*out++ = (unsigned short) result;
 			} while (--columns);
 			source += *(int*) 0xfbbd10;
 			output += *(int*) 0xfbb874;
 		} while (--rows);
 		return;
 	}
-	offset = 0;
+	row = 0;
 	do {
+		offset = row;
 		w = weights;
+		out = (unsigned short*) output;
 		columns = *(unsigned int*) 0xfbb870;
 		do {
 			a = sources[0] + offset;
@@ -64,19 +64,18 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 			green += ((pc >> 8) & 255) * w2;
 			green += ((pd >> 8) & 255) * w3;
 			green >>= 8;
-			red = ((pa >> 16) & 255) * w0;
-			red += ((pb >> 16) & 255) * w1;
-			red += ((pc >> 16) & 255) * w2;
-			red += ((pd >> 16) & 255) * w3;
+			red = ((int) pa >> 16) * w0;
+			red += ((int) pb >> 16) * w1;
+			red += ((int) pc >> 16) * w2;
+			red += ((int) pd >> 16) * w3;
 			red >>= 8;
 			result = ((unsigned int*) 0xfbac60)[blue];
 			result += ((unsigned int*) 0xfbb060)[green];
 			result += ((unsigned int*) 0xfbb460)[red];
-			*(unsigned short*) output = (unsigned short) result;
-			output += 2;
+			*out++ = (unsigned short) result;
 		} while (--columns);
 		weights += *(int*) 0xfc2560;
-		offset += *(int*) 0xfbbd10;
+		row += *(int*) 0xfbbd10;
 		output += *(int*) 0xfbb874;
 	} while (--rows);
 }

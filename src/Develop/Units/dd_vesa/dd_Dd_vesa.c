@@ -142,7 +142,7 @@ char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption);
 void* d3_LockSurface(void* surface, unsigned int flags);
 char dd_LockDrawingBufferWithWait(void);
 char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color);
-int d3_ClearSoftwareViewport(void);
+void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue);
 void dd_DrawLine16(int x, int y, int endX, int endY, int color);
 void dd_GetPixelMaskShifts(
 	unsigned int red,
@@ -499,16 +499,14 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	int usable;
 	int v;
 	int size;
-	unsigned char old;
 	int one;
 	int two;
 
-	old = device[0x30d];
-	saved = (old >> 2) & 1;
+	saved = (device[0x30d] >> 2) & 1;
 	size = 0x2c;
 	clear[0] = device + 0x30c;
 	memset(clear[0], 0, size);
-	device[0x30d] = (old & ~4) | (saved << 2);
+	device[0x30d] = (device[0x30d] & ~4) | (saved << 2);
 	one = 1;
 
 	if ((*(unsigned int*) (caps + 4) & 0x300) != 0 && (*(unsigned int*) (caps + 4) & 0x40) != 0 &&
@@ -1326,163 +1324,68 @@ char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
 
 /* ADDRESS: GOLD 0x0041e100 */
 /* ADDRESS: GOLDDE 0x0041e100 */
-int d3_ClearSoftwareViewport(void)
+void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, unsigned int blue)
 {
-	unsigned char flag;
-	int mode;
-	unsigned char* dest;
-	int x;
-	unsigned char* q;
-	unsigned int bytes;
-	unsigned int rem;
-	unsigned int count;
-	int* rect;
-	unsigned char* p;
-	int y;
-	int right;
-	int bottom;
+	RECT* rect;
+	char* line;
 	int width;
-	int stride;
-	int pitch;
-	int row;
-	int surface;
+	int y;
 
-	flag = *(unsigned char*) 0x631222;
-	if (flag) {
-		return 0;
+	rect = (RECT*) clip;
+	if (*(unsigned char*) 0x631222) {
+		return;
 	}
-
-	mode = *(int*) 0x14635ac;
-	if (mode > 4) {
-		goto done;
-	}
-
-	switch (mode) {
-	case 0:
-	case 1:
-		dest = *(unsigned char**) 0x1463584;
-		if (!dest) {
-			return 0;
-		}
-		p = dest;
-		bytes = *(unsigned int*) 0x146358c;
-		rem = bytes & 3;
-		bytes -= rem;
-		if (bytes > 0) {
-			count = bytes >> 2;
-			do {
-				*p++ = 0;
-				*p++ = 0;
-				*p++ = 0;
-				*p++ = 0;
-			} while (--count);
-		}
-		count = rem;
-		if (count > 0) {
-			do {
-				*p++ = 0;
-			} while (--count);
-		}
-		goto done;
-
+	switch (g_14635ac) {
 	case 2:
-		rect = *(int**) 0x1463584;
-		if (!rect) {
-			return 0;
-		}
-		stride = *(int*) 0x1463568;
-		y = rect[1];
-		pitch = *(int*) 0x1464fac;
-		bottom = rect[3];
-		x = rect[0];
-		right = rect[2];
-		width = right - x;
-		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
-		if (y >= bottom) {
-			goto done;
-		}
-		row = y;
-		do {
-			q = p;
-			count = (unsigned int) width;
-			if (count > 0) {
-				do {
-					*q++ = 0;
-				} while (--count);
-			}
-			p = q + pitch - width * stride;
-			row++;
-		} while (row < bottom);
-		goto done;
-
-	case 3:
-		rect = *(int**) 0x1463584;
-		if (!rect) {
-			return 0;
-		}
-		x = rect[0];
-		y = rect[1];
-		right = rect[2];
-		bottom = rect[3];
-		stride = *(int*) 0x1463568;
-		pitch = *(int*) 0x1464fac;
-		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
-		width = right - x;
-		if (bottom <= y) {
-			goto done;
-		}
-		row = y;
-		do {
-			q = p;
-			count = (unsigned int) width;
-			if (count > 0) {
-				do {
-					*q++ = 0;
-				} while (--count);
-			}
-			p = q + pitch - width * stride;
-			row++;
-		} while (row < bottom);
-		goto done;
-
 	case 4:
-		surface = *(int*) 0x631208;
-		if (!surface) {
-			return 0;
+		if (g_1463584 == 0) {
+			return;
 		}
-		rect = *(int**) 0x1463584;
-		if (!rect) {
-			return 0;
+		if (rect == 0) {
+			memset(g_1463584, 0, *(int*) 0x146358c);
 		}
-		x = rect[0];
-		y = rect[1];
-		right = rect[2];
-		bottom = rect[3];
-		stride = *(int*) 0x1463568;
-		pitch = *(int*) 0x1464fac;
-		width = right - x;
-		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
-		if (y >= bottom) {
-			goto done;
-		}
-		row = y;
-		do {
-			q = p;
-			count = (unsigned int) width;
-			if (count > 0) {
-				do {
-					*q++ = 0;
-				} while (--count);
+		else {
+			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
+			width = (rect->right - rect->left) * g_1463568;
+			for (y = rect->top; y < rect->bottom; y++) {
+				memset(line, 0, width);
+				line += g_1464fac;
 			}
-			p = q - pitch + width * stride;
-			row++;
-		} while (row < bottom);
-		goto done;
+		}
+		break;
+	case 0:
+		if (g_1463584 == 0) {
+			return;
+		}
+		if (rect == 0) {
+			memset(g_1463584, 0, *(int*) 0x146358c);
+		}
+		else if (g_14635a0 == 0) {
+			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
+			width = (rect->right - rect->left) * g_1463568;
+			for (y = rect->top; y < rect->bottom; y++) {
+				memset(line, 0, width);
+				line += g_1464fac;
+			}
+		}
+		else {
+			line = (char*) g_14635a0 + rect->left * g_1463568 - rect->top * g_1464fac;
+			width = (rect->right - rect->left) * g_1463568;
+			for (y = rect->top; y < rect->bottom; y++) {
+				memset(line, 0, width);
+				line -= g_1464fac;
+			}
+		}
+		break;
+	case 1:
+	case 3:
+		if (g_631208 == 0) {
+			return;
+		}
+		dd_FillSurfaceRect((void*) g_631208, rect, d2_PackColorForPixelFormat(red, green, blue));
+		break;
 	}
-
-done:
 	*(unsigned char*) 0x631222 = 1;
-	return 0;
 }
 
 /* Inferred name: presents software, windowed DirectDraw or flipping buffers. */

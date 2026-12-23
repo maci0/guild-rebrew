@@ -56,19 +56,20 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	WEAPON_SPEC* p;
 	int weapon_id_hit_chance_or_slot;
 	int target_or_actor_building;
-	int w;
+	int actor;
+	int item;
 	int hit;
 	int i;
 	char actor_order_kind;
 	int found;
 
-	w = actorArg;
+	actor = actorArg;
 	target_or_actor_building = targetEnt;
 	scene_supermap = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
-	actor_order_kind = *(char*) (actorArg + 0x1c4);
+	actor_order_kind = *(char*) (actor + 0x1c4);
 	ev.target = *(unsigned int*) (target_or_actor_building + 4);
-	ev.ent = *(unsigned int*) (w + 4);
+	ev.ent = *(unsigned int*) (actor + 4);
 	ev.kind = 2;
 	if (actor_order_kind == 1) { /* NOLINT(bugprone-branch-clone): preserve the native order-kind tests. */
 		ev.busy = 1;
@@ -79,9 +80,9 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	else if (actor_order_kind == 3) {
 		ev.busy = 1;
 	}
-	p = gm_GetEquippedCombatGear(actorArg);
+	p = gm_GetEquippedCombatGear(actor);
 	if (p->f_58 == 1 || p->f_58 == 2) {
-		if ((w = gm_FindEntityActiveItem(actorArg)) != 0 && *(int*) (w + 0x20) <= 0) {
+		if ((item = gm_FindEntityActiveItem(actor)) != 0 && *(int*) (item + 0x20) <= 0) {
 			goto fail;
 		}
 	}
@@ -93,10 +94,10 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 		goto melee;
 	}
 	target_or_actor_building = *(int*) (targetEnt + 0x184);
-	if (!(p->f_c < gm_CalcEntityFlatDistance(actorArg, *(unsigned int*) (target_or_actor_building + 0x34)))) {
+	if (!(p->f_c < gm_CalcEntityFlatDistance(actor, *(unsigned int*) (target_or_actor_building + 0x34)))) {
 		goto melee;
 	}
-	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
+	if (*(int*) (*(int*) (actor + 0x184) + 0x128) != 0) {
 		goto fail;
 	}
 	if (ev.busy) {
@@ -112,16 +113,16 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 		goto fail;
 	}
 	if (gm_FindNearestWalkableTile(actorArg, targetEnt, (int*) &actorArg, (int*) &targetEnt) != 0) {
-		return cm_RequestChTalkAction(*(int*) (*(int*) (actorArg + 0x184) + 0x34), actorArg, targetEnt, 0);
+		return cm_RequestChTalkAction(*(int*) (*(int*) (actor + 0x184) + 0x34), actorArg, targetEnt, 0);
 	}
 	goto fail;
 melee:
-	if (*(int*) (*(int*) (actorArg + 0x184) + 0x128) != 0) {
+	if (*(int*) (*(int*) (actor + 0x184) + 0x128) != 0) {
 		goto fail;
 	}
 	roll = gm_RandomMod(0xff);
-	target_or_actor_building = *(int*) (w + 0x16c);
-	weapon_id_hit_chance_or_slot = (*((unsigned char*) p + 4) * (*(unsigned char*) (w + 0x83) * 0.01));
+	target_or_actor_building = *(int*) (actor + 0x16c);
+	weapon_id_hit_chance_or_slot = (*((unsigned char*) p + 4) * (*(unsigned char*) (actor + 0x83) * 0.01));
 	if (roll > 0xff - weapon_id_hit_chance_or_slot) {
 		hit = 1;
 		ev.amount =
@@ -154,16 +155,16 @@ melee:
 			cm_GetCommandStatus(*(int*) (weapon_id_hit_chance_or_slot + 8))) {
 			*(unsigned int*) (weapon_id_hit_chance_or_slot + 8) = 0xffffffff;
 			if (*(int*) (weapon_id_hit_chance_or_slot + 4) == 0) {
-				w = gm_FindEntityActiveItem(targetEnt);
-				if (w != 0 && *(int*) (w + 0x20) > 0) {
+				item = gm_FindEntityActiveItem(targetEnt);
+				if (item != 0 && *(int*) (item + 0x20) > 0) {
 					*(unsigned int*) (weapon_id_hit_chance_or_slot + 8) =
-						cut_AssignTargetOrder(found, targetEnt, actorArg, 0, 0);
+						cut_AssignTargetOrder(found, targetEnt, actor, 0, 0);
 				}
 			}
 		}
 	}
-	cm_RequestChangeBits(*(unsigned int*) (actorArg + 4), 0x1c8, 4, 0x20000000, 0);
-	return cm_SendCutCommand55(actorArg, 2, &ev);
+	cm_RequestChangeBits(*(unsigned int*) (actor + 4), 0x1c8, 4, 0x20000000, 0);
+	return cm_SendCutCommand55(actor, 2, &ev);
 fail:
 	return 0xffffffff;
 }

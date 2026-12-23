@@ -94,6 +94,7 @@ char* d2_BuildShapeBank(char* list)
 	int n;
 	int split;
 	int sheets;
+	int packed;
 	int cols;
 	int rows;
 	int cells;
@@ -111,7 +112,6 @@ char* d2_BuildShapeBank(char* list)
 	int firstShape;
 	SHAPE_PACK_RECT srcRect, dstRect;
 	D2_SHAPE_ENTRY* sn;
-	int* p;
 
 	flag = 0;
 	bank = m_alloc(0x20, "plyshpbank");
@@ -156,7 +156,10 @@ char* d2_BuildShapeBank(char* list)
 			flag = 1;
 		}
 	}
-	if ((int) ((D2_SHAPE_BANK*) bank)->width <= d2_MaxTextureSize && ((D2_SHAPE_BANK*) bank)->width <= 0x200 && !flag) {
+	if ((int) ((D2_SHAPE_BANK*) bank)->width > d2_MaxTextureSize || ((D2_SHAPE_BANK*) bank)->width > 0x200) {
+		flag = 1;
+	}
+	if (flag) {
 		for (i = 0; i < (int) ((D2_SHAPE_LIST*) list)->count; i++) {
 			shape = d2_GetShapeListEntry(list, i);
 			sz = d2_NextPowerOfTwo(
@@ -166,11 +169,11 @@ char* d2_BuildShapeBank(char* list)
 			if (sz >= d2_MaxTextureSize) {
 				sz = d2_MaxTextureSize;
 			}
-			if (sz <= 0x3f) {
+			if (sz < 0x40) {
 				sz = 0x40;
 			}
-			cols = ((float) ((D2_SHAPE_DIMS*) shape)->f_6 / (float) sz + 0.5f);
-			rows = ((float) ((D2_SHAPE_DIMS*) shape)->f_a / (float) sz + 0.5f);
+			cols = ((float) ((D2_SHAPE_DIMS*) shape)->f_6 / (float) sz + 0.99f);
+			rows = ((float) ((D2_SHAPE_DIMS*) shape)->f_a / (float) sz + 0.99f);
 			cells = rows * cols;
 			sourceCols = cols;
 			for (k = 0; k < cells; k++) {
@@ -184,8 +187,8 @@ char* d2_BuildShapeBank(char* list)
 					n = 0x200;
 				}
 				if (sz < n) {
-					if (d2_ComputeShapeSheetSizes(cells, sz, sz, &sheets, sizes, 1)) {
-						cells = sheets;
+					if (d2_ComputeShapeSheetSizes(cells, sz, sz, &packed, sizes, 1)) {
+						cells = sheets = packed;
 					}
 				}
 			}
@@ -330,9 +333,8 @@ char* d2_BuildShapeBank(char* list)
 				cols = sz / (int) ((D2_SHAPE_BANK*) bank)->width;
 				rows = sz / (int) ((D2_SHAPE_BANK*) bank)->height;
 				cells = rows * cols;
-				j = 0;
-				if (cells >= 1) {
-					for (; j < cells && x < (int) ((D2_SHAPE_LIST*) list)->count; x++, j++) {
+				if (cells > 0) {
+					for (j = 0; j < cells && x < (int) ((D2_SHAPE_LIST*) list)->count; x++, j++) {
 						y = (int) ((D2_SHAPE_BANK*) bank)->width * (j % cols);
 						n = (int) ((D2_SHAPE_BANK*) bank)->height * (j / cols);
 						shape = d2_GetShapeListEntry(list, x);
@@ -377,9 +379,8 @@ char* d2_BuildShapeBank(char* list)
 					k = firstShape;
 					while (k < x) {
 						sn = d2_GetBankEntry(bank, k);
-						p = sn->f_28.s32;
-						*p = (int) base;
-						*(int*) ((char*) *p + 0x48) = *(int*) ((char*) *p + 0x48) + 1;
+						*(int*) sn->f_28.s32 = (int) base;
+						*(int*) (*(int*) sn->f_28.s32 + 0x48) += 1;
 						k++;
 					}
 					d2_ReleaseSurface(surf);

@@ -1,47 +1,50 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
 
 extern int d2_DirtyMaxY;
 extern int d2_DirtyMinX;
-extern int d2_DirtyMinY;
-extern int tb_TimerTicks;
 
-extern void d2_AddDirtyRect();
-extern void d2_ReleaseOverlaySprite();
-extern void d2_UnlockSurface();
-extern void d2_LockSurface();
+typedef struct OVERLAY_SPRITE {
+	int flags;        /* 0x00: 1 fades in, 2 fades out, 4 done, 8 released when done */
+	int unk_04[0x10]; /* 0x04 */
+	int x;            /* 0x44 */
+	int y;            /* 0x48 */
+	int width;        /* 0x4c */
+	int height;       /* 0x50 */
+	int duration;     /* 0x54 */
+	int start_tick;   /* 0x58 */
+	int last_tick;    /* 0x5c */
+	char* texture;    /* 0x60 */
+} OVERLAY_SPRITE;
+
+int d2_LockSurface(char* surface);
+void d2_UnlockSurface(char* surface);
+char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
-int d2_DrawAnimatedSprite(void)
+void d2_DrawAnimatedSprite(OVERLAY_SPRITE* sprite, char* surface)
 {
-	int* sprite;
-	int* anim;
-	int flags;
-	float ftmp;
-	int x, y;
-	int cx;
-	int has_frame;
+	float elapsed;
 	float alpha;
-	__int64 tmp;
-	int frame;
-	int ticks;
+	float size;
+	int x;
+	int y;
+	int unlocked;
+	int bottom;
 
-	ticks = *(volatile int*) &tb_TimerTicks;
-	sprite = (int*) tb_TimerTicks;
-	anim = sprite;
-	has_frame = 0;
-	tmp = (unsigned int) (ticks - *(int*) ((char*) sprite + 0x58));
-	ftmp = (float) tmp;
-	if ((unsigned int) (*(volatile int*) &tb_TimerTicks - *(int*) ((char*) sprite + 0x5c)) > 3) {
-		frame = *(int*) ((char*) sprite + 0x5c) - *(int*) ((char*) sprite + 0x58) + 3;
-		ftmp = (float) frame;
+	unlocked = 0;
+	elapsed = (float) (unsigned int) (tb_TimerTicks - sprite->start_tick);
+	if ((unsigned int) (tb_TimerTicks - sprite->last_tick) > 3) {
+		elapsed = (float) (sprite->last_tick - sprite->start_tick + 3);
 	}
-	flags = *sprite;
-	if (flags & 1) {
-		alpha = ftmp / *(int*) ((char*) sprite + 0x54);
+	if (sprite->flags & 1) {
+		alpha = elapsed / sprite->duration;
 	}
-	else if (flags & 2) {
-		alpha = 1.0f - ftmp / *(int*) ((char*) sprite + 0x54);
+	else if (sprite->flags & 2) {
+		alpha = 1.0f - elapsed / sprite->duration;
 	}
 	if (!(alpha > 0.0f)) {
 		alpha = 0.0f;
@@ -49,73 +52,41 @@ int d2_DrawAnimatedSprite(void)
 	else if (!(alpha < 1.0f)) {
 		alpha = 1.0f;
 	}
-	x = *(int*) ((char*) sprite + 0x4c) / 2 + *(int*) ((char*) sprite + 0x44);
-	y = *(int*) ((char*) sprite + 0x50) / 2 + *(int*) ((char*) sprite + 0x48);
-	if (*(int*) ((char*) anim + 0x34)) {
-		((void (*)(int*)) d2_UnlockSurface)(anim);
-		has_frame = 1;
+	x = sprite->width / 2 + sprite->x;
+	y = sprite->height / 2 + sprite->y;
+	if (*(int*) (surface + 0x34)) {
+		d2_UnlockSurface(surface);
+		unlocked = 1;
 	}
-	tmp = *(unsigned int*) ((char*) *(int*) ((char*) sprite + 0x60) + 0x74);
-	((void (*)(int*, int, int, int, float, float, float)) 0x448270)(
-		*(int*) ((char*) sprite + 0x60),
-		x,
-		y,
-		0,
-		(float) *(int*) ((char*) sprite + 0x4c) / (float) tmp,
-		(float) *(int*) ((char*) sprite + 0x50) / (float) tmp,
-		alpha
-	);
-	if (has_frame) {
-		((void (*)(int*)) d2_LockSurface)(anim);
+	size = (float) *(unsigned int*) (sprite->texture + 0x74);
+	d3_DrawRotatedTextureQuad(sprite->texture, x, y, 0, sprite->width / size, sprite->height / size, alpha);
+	if (unlocked) {
+		d2_LockSurface(surface);
 	}
-	flags = *sprite;
-	if ((flags & 4) && (flags & 8)) {
-		frame = *(int*) ((char*) sprite + 0x4c);
-		frame += *(int*) ((char*) sprite + 0x44);
-		if (frame > d2_DirtyMinX) {
-			((void (*)(int, int, int, int))
-				 d2_AddDirtyRect)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
-			cx = d2_DirtyMinX;
+	if ((sprite->flags & 4) && (sprite->flags & 8)) {
+		if (sprite->x + sprite->width > d2_DirtyMinX) {
+			d2_AddDirtyRect(d2_DirtyMinX, 0, d2_ViewportWidth - d2_DirtyMinX, d2_ScreenHeight);
 		}
-		else {
-			cx = d2_DirtyMinX;
+		if (sprite->y < d2_DirtyMaxY) {
+			d2_AddDirtyRect(d2_DirtyMinX, sprite->y, d2_ViewportWidth - d2_DirtyMinX, d2_DirtyMaxY - sprite->y);
 		}
-		if (*(int*) ((char*) sprite + 0x48) < d2_DirtyMaxY) {
-			((void (*)(int, int, int, int)) d2_AddDirtyRect)(
-				cx,
-				*(int*) ((char*) sprite + 0x48),
-				(short) d2_ViewportWidth - cx,
-				d2_DirtyMaxY - *(int*) ((char*) sprite + 0x48)
-			);
-			cx = d2_DirtyMinX;
+		bottom = sprite->y + sprite->height;
+		if (bottom > d2_DirtyMinY) {
+			d2_AddDirtyRect(d2_DirtyMinX, d2_DirtyMinY, d2_ViewportWidth - d2_DirtyMinX, bottom - d2_DirtyMinY);
 		}
-		frame = *(int*) ((char*) sprite + 0x50);
-		frame += *(int*) ((char*) sprite + 0x48);
-		if (frame > d2_DirtyMinY) {
-			((void (*)(int, int, int, int))
-				 d2_AddDirtyRect)(cx, d2_DirtyMinY, (short) d2_ViewportWidth - cx, frame - d2_DirtyMinY);
-		}
-		((void (*)(int*)) d2_ReleaseOverlaySprite)(sprite);
+		d2_ReleaseOverlaySprite(sprite);
 	}
 	else {
-		if ((flags & 1) && alpha == 1.0) {
-			*sprite = flags | 4;
+		if (((sprite->flags & 1) && alpha == 1.0) || ((sprite->flags & 2) && alpha == 0.0)) {
+			sprite->flags |= 4;
 		}
-		else if ((flags & 2) && alpha == 0.0) {
-			*sprite = flags | 4;
+		if (sprite->x + sprite->width > d2_DirtyMinX) {
+			d2_AddDirtyRect(d2_DirtyMinX, 0, d2_ViewportWidth - d2_DirtyMinX, d2_ScreenHeight);
 		}
-		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > d2_DirtyMinX) {
-			((void (*)(int, int, int, int))
-				 d2_AddDirtyRect)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
+		bottom = sprite->y + sprite->height;
+		if (bottom > d2_DirtyMinY) {
+			d2_AddDirtyRect(0, d2_DirtyMinY, d2_ViewportWidth, bottom - d2_DirtyMinY);
 		}
-		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > d2_DirtyMinY) {
-			((void (*)(int, int, int, int)) d2_AddDirtyRect)(
-				0,
-				*(int*) 0xfb906c,
-				(short) d2_ViewportWidth,
-				*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) - *(int*) 0xfb906c
-			);
-		}
-		*(int*) ((char*) sprite + 0x5c) = tb_TimerTicks;
-	};
+		sprite->last_tick = tb_TimerTicks;
+	}
 }

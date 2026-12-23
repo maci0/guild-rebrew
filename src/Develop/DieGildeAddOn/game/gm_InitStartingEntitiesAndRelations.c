@@ -109,6 +109,7 @@ void d3_ComputeObjectYawToTarget(float*, int);
 #else
 #define ENTITY_SLOTS_END_ID 0x85a0a2
 #endif
+
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDETL 0x004fda80 */
 /* ADDRESS: GOLDDE 0x0050f910 */
@@ -496,8 +497,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 							cm_RequestAssignWorker(
 								(int) player_building,
 								1,
-								building_prototype->role_230,
-								building_prototype->worker_kind[0]
+								((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office].role_230,
+								((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office].worker_kind[0]
 							);
 							cm_SendSellObjekt(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
 							init_Betrieb((unsigned char*) player_building);
@@ -563,37 +564,38 @@ void gm_InitStartingEntitiesAndRelations(void)
 		he_EnsureCityBuilding0x2bActions();
 		outer = 0;
 		entity_zeiger = gm_EntitySlotTable + 2;
-		for (; (int) entity_zeiger < ENTITY_SLOTS_END_ID - sizeof(ENTITY_RECORD);
-			 entity_zeiger += sizeof(ENTITY_RECORD), outer++) {
+		do {
 			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||
 				*entity_zeiger == 4 || *entity_zeiger == 2) {
 				gesamt = 0;
 				if (outer + 1 < 0x300) {
-					for (favor_zeiger = entity_zeiger + sizeof(ENTITY_RECORD); (int) favor_zeiger < ENTITY_SLOTS_END_ID;
-						 favor_zeiger += sizeof(ENTITY_RECORD)) {
-						if (!(*favor_zeiger == 6 || *favor_zeiger == 7 || *favor_zeiger == 5 || *favor_zeiger == 3 ||
-							  *favor_zeiger == 4 || *favor_zeiger == 2)) {
-							continue;
+					favor_zeiger = entity_zeiger + sizeof(ENTITY_RECORD);
+					do {
+						if (*favor_zeiger == 6 || *favor_zeiger == 7 || *favor_zeiger == 5 || *favor_zeiger == 3 ||
+							*favor_zeiger == 4 || *favor_zeiger == 2) {
+							cm_RequestCopyEntityData(
+								*(int*) (entity_zeiger + 2),
+								*(int*) (favor_zeiger + 2),
+								(gm_RandomMod(0x40) & 0xffff) - 0x20,
+								0
+							);
+							res = cm_RequestCopyEntityData(
+								*(int*) (favor_zeiger + 2),
+								*(int*) (entity_zeiger + 2),
+								(gm_RandomMod(0x40) & 0xffff) - 0x20,
+								0
+							);
+							gesamt += 2;
+							while (res != -1 && gesamt % 10 == 0 && cm_GetCommandStatus(res) == 0) {
+								cm_StepCommandQueue();
+							}
 						}
-						cm_RequestCopyEntityData(
-							*(int*) (entity_zeiger + 2),
-							*(int*) (favor_zeiger + 2),
-							(gm_RandomMod(0x40) & 0xffff) - 0x20,
-							0
-						);
-						res = cm_RequestCopyEntityData(
-							*(int*) (favor_zeiger + 2),
-							*(int*) (entity_zeiger + 2),
-							(gm_RandomMod(0x40) & 0xffff) - 0x20,
-							0
-						);
-						gesamt += 2;
-						while (res != -1 && gesamt % 10 == 0 && cm_GetCommandStatus(res) == 0) {
-							cm_StepCommandQueue();
-						}
-					}
+						favor_zeiger += sizeof(ENTITY_RECORD);
+					} while ((int) favor_zeiger < ENTITY_SLOTS_END_ID);
 				}
 			}
-		}
+			outer++;
+			entity_zeiger += sizeof(ENTITY_RECORD);
+		} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID - (int) sizeof(ENTITY_RECORD));
 	}
 }

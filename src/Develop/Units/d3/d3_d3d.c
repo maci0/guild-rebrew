@@ -861,15 +861,15 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			return 0;
 		}
 	}
-	vertex = ((float*) d3d_PrecacheBuffer);
-	for (depthBits_local = 0; vertex < ((float*) tb_TimeCaps); ++depthBits_local) {
+	vertex = (float*) d3d_PrecacheBuffer;
+	for (depthBits_local = 0; vertex < (float*) tb_TimeCaps; ++depthBits_local) {
+		vertex[0] = (float) depthBits_local;
 		vertex[1] = (float) depthBits_local;
-		vertex[2] = (float) depthBits_local;
-		vertex[3] = 0.0f;
-		vertex[4] = 1.0f;
-		((unsigned int*) vertex)[5] = 0xffffffff;
+		vertex[2] = 0.0f;
+		vertex[3] = 1.0f;
+		((unsigned int*) vertex)[4] = 0xffffffff;
+		vertex[6] = (float) depthBits_local;
 		vertex[7] = (float) depthBits_local;
-		vertex[8] = (float) depthBits_local;
 		vertex += 8;
 	}
 	d3d_VertexBuffer = m_alloc(0x10000, "d3d:VertexBuffer");
@@ -1432,7 +1432,7 @@ void d3d_LoadTextureResources(
 	unsigned int mipmap_level;
 	unsigned char rgba[1024];
 	unsigned char rgb[768];
-	int mainDesc[31];
+	unsigned int mainDesc[31];
 	int sourceDesc[31];
 	int resizeDesc[31];
 	int nextDesc[31];
@@ -1513,10 +1513,12 @@ void d3d_LoadTextureResources(
 	}
 	{
 		int n5;
+		char* dst_mainDesc;
 		n5 = (int) (sizeof(mainDesc));
+		dst_mainDesc = (char*) mainDesc;
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (mainDesc);
+			char* fill_dst_ = (char*) (dst_mainDesc);
 			int fill_len_ = (int) (n5);
 
 			while (fill_len_-- > 0) {
@@ -1531,7 +1533,7 @@ void d3d_LoadTextureResources(
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, mainDesc    ; edi = destination
+			mov edi, dst_mainDesc; edi = destination
 			mov ebx, n5          ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -1579,10 +1581,12 @@ void d3d_LoadTextureResources(
 	if (*(unsigned char*) &pixel_format_or_resize_desc[1] & 0x20) {
 		{
 			int n4;
+			char* dst_sourceDesc;
 			n4 = (int) (sizeof(sourceDesc));
+			dst_sourceDesc = (char*) sourceDesc;
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) (sourceDesc);
+				char* fill_dst_ = (char*) (dst_sourceDesc);
 				int fill_len_ = (int) (n4);
 
 				while (fill_len_-- > 0) {
@@ -1597,7 +1601,7 @@ void d3d_LoadTextureResources(
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, sourceDesc  ; edi = destination
+				mov edi, dst_sourceDesc; edi = destination
 				mov ebx, n4          ; ebx = byte count
 				xor eax, eax         ; fill value 0
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -2615,11 +2619,11 @@ void d3d_CreateSquareTexture(
 #endif
 	}
 	desc[0] = 124;
-	if (*(unsigned int*) 0xfe7990 > size) {
-		desc[2] = desc[3] = *(unsigned int*) 0xfe7990;
-	}
-	else if (*(unsigned int*) 0xfe7998 < size) {
+	if (size > *(unsigned int*) 0xfe7998) {
 		desc[2] = desc[3] = *(unsigned int*) 0xfe7998;
+	}
+	else if (size < *(unsigned int*) 0xfe7990) {
+		desc[2] = desc[3] = *(unsigned int*) 0xfe7990;
 	}
 	else {
 		desc[2] = size;

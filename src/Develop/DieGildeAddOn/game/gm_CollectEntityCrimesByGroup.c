@@ -2,17 +2,8 @@
 #include "Develop/client_types.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e1fa0: addresses read from its body (D18) */
-#define ADDR_9A3800 ((int) cm_CrimeRecords)
-#define CRIME_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define CRIME_PAIR_BEGIN 0x9478a4
-#define CRIME_PAIR_END 0x94b8a4
-#else
-#define ADDR_9A3800 ((int) cm_CrimeRecords)
-#define CRIME_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define CRIME_PAIR_BEGIN 0x99f804
-#define CRIME_PAIR_END 0x9a3804
-#endif
+extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
+
 /* ADDRESS: GOLDTL 0x004f61c0 */
 /* ADDRESS: GOLDDETL 0x004e1fa0 */
 /* ADDRESS: GOLD 0x004f3dd0 */
@@ -48,10 +39,10 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	pp = (int*) CRIME_ENTITY_BASE + (entityIndex & 0xffff) * 0x87;
+	pp = (int*) gm_EntitySlotTable + (entityIndex & 0xffff) * 0x87;
 	slot_id = pp[1];
 	n = 0;
-	for (p = (unsigned char*) CRIME_PAIR_BEGIN; (int) p < CRIME_PAIR_END; p += 8) {
+	for (p = (unsigned char*) cm_CrimeEvidenceLinks + 4; (int) p < (int) cm_CrimeEvidenceLinks + 0x4004; p += 8) {
 		if (*(int*) (p - 4) != slot_id) {
 			continue;
 		}
@@ -59,10 +50,10 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 		if (pos == -1) {
 			continue;
 		}
-		if (*(unsigned int*) (ADDR_9A3800 + pos * 0x2d + 0x25) <= 0) {
+		if (*(unsigned int*) ((char*) cm_CrimeRecords + pos * 0x2d + 0x25) <= 0) {
 			continue;
 		}
-		rec = &((unsigned char*) ADDR_9A3800)[pos * 0x2d];
+		rec = &((unsigned char*) cm_CrimeRecords)[pos * 0x2d];
 		found[n] = (int) rec;
 		n++;
 	}

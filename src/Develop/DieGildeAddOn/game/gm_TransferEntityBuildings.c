@@ -29,6 +29,7 @@ extern char* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 extern int gm_SlotTableKindView[768];
+extern unsigned char g_entity_base[];
 
 /* ADDRESS: GOLDTL 0x005099e0 */
 /* ADDRESS: GOLD 0x00506890 */
@@ -61,7 +62,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	}
 	ent = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) fromEntity);
 	flag = 0;
-	while (ent != flag) {
+	while (ent != 0) {
 		type = gm_GetBuildingTypeCategory(ent->type.u8);
 		if (type == 2) {
 			cm_SendSetGebBesitzer(ent->entity_id.s32, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
@@ -96,7 +97,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 					}
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < 0x85a0a4);
+			} while ((int) it < (int) g_entity_base + 4);
 		}
 		list[cnt] = ent;
 		cnt++;
@@ -127,7 +128,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 					he_PostEntityMessage(*(int*) it, -1, (int) buf, 0, 0x5fe, "_NACHRICHTEN_HS_70");
 				}
 				it = ((char*) it + 0x21c);
-			} while ((int) it < 0x85a0a4);
+			} while ((int) it < (int) g_entity_base + 4);
 			return;
 		}
 		for (i = 0; i < 0x300; i++) {

@@ -2,10 +2,12 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask
+#define SCENE_USER_VALUE f_200
 #else
 #include "Develop/Units/d3/d3_object_view_tl.h"
 typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask.s32
+#define SCENE_USER_VALUE f_204.s32
 #endif
 
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -123,7 +125,6 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 
 	int h;
 	int taunt_sample_bank;
-	int cargo_container_id;
 	int pain_sample_bank;
 	int cargo_container;
 	int slots[3];
@@ -397,10 +398,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					*p = -1;
 				}
 				else {
-					cargo_container_id = *(int*) (ent + 0x14);
-					cargo_container = gm_QueryEntities(cargo_container_id, 1, 0, 0x1dd);
+					cargo_container = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
 					n = 0;
-					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5, cargo_container_id);
+					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
 					while (n < 3 && m != 0) {
 						slots[n] = m;
 						n++;
@@ -418,7 +418,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					}
 					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, cart_spawn_position);
-					*(int*) (e + 0x204) = ent;
+					((SCENE_OBJECT_VIEW*) e)->SCENE_USER_VALUE = ent;
 					cp = ids;
 					for (k = 0; k < 3; k++, cp++) {
 						sprintf(buf, "WARE_0%i", *cp + 1);
@@ -428,7 +428,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 								d3_SetObjectVisible(h, 0);
 							}
 							else {
-								*(int*) (h + 0x204) = slots[k];
+								((SCENE_OBJECT_VIEW*) h)->SCENE_USER_VALUE = slots[k];
 								d3_SetObjectVisible(h, 1);
 								((SCENE_OBJECT_VIEW*) h)->SCENE_PICK_MASK = 1;
 							}

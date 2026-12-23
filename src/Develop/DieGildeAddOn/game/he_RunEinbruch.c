@@ -28,7 +28,7 @@ void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, c
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void ch_StartMovement(int, int, int, int, int, char*);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void cm_SendSellObjekt(int, int, int, int, int);
+void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 char* cm_GetCommandResult(int);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
@@ -60,16 +60,13 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDETL)
-#define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE gm_GameTimeSliceDword
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
-#define EINBRUCH_AMOUNT_FORMAT (0x60d224)
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #define flt_0_01 0.01f
 #else
-#define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #endif
@@ -97,6 +94,7 @@ void he_RunEinbruch(char* aktions_rec)
 	int menge;
 	char* zeiger_b;
 	int treffer_zahl;
+	int versteck;
 	BUILDING_RECORD* durchsuchtes_gebaeude;
 	char* zeiger_q;
 	char* zeiger_c;
@@ -114,6 +112,7 @@ void he_RunEinbruch(char* aktions_rec)
 	menge = 0;
 	treffer_zahl = 0;
 	loot_container = 0;
+	versteck = 0;
 	switch (((HE_ACTION_RECORD*) aktions_rec)->action_state) {
 	case 0:
 		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
@@ -346,7 +345,7 @@ void he_RunEinbruch(char* aktions_rec)
 		}
 		if (zeiger_b != 0) {
 			zeiger_q = (char*) gm_SetupEntityQuery(zeiger_b);
-			treffer_zahl = gm_QueryEntities(*(int*) (zeiger_b + 0x5d), 2, 6, 0, 0x116);
+			versteck = gm_QueryEntities(*(int*) (zeiger_b + 0x5d), 2, 6, 0, 0x116);
 			{
 				int* charakter_id_cursor;
 
@@ -419,24 +418,22 @@ void he_RunEinbruch(char* aktions_rec)
 			beute_summe_buf[0] = str_empty;
 			memset(beute_summe_buf + 1, 0, 0x3ff);
 			durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
-			if (durchsuchtes_gebaeude == 0) {
-				goto loot;
-			}
-			menge = gm_QueryEntities(durchsuchtes_gebaeude->object_list_head.s32, 2, 6, 0, 0x2a);
+			zeiger_q = (char*) gm_QueryEntities(durchsuchtes_gebaeude->object_list_head.s32, 2, 6, 0, 0x2a);
 			gm_EvalEntityInventoryValue((char*) durchsuchtes_gebaeude, &zustand_c0);
-			treffer_zahl = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) zustand_c0);
-			menge =
-				(((float) gm_GetBuildingTechEffect(
-					  (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0),
-					  1,
-					  1
-				  ) * 0.0025f +
-				  1.0f) *
-				 (float) treffer_zahl);
-			menge = menge < 0 ? 0 : menge;
-			io_FormatTextBuffer(beute_summe_buf, EINBRUCH_AMOUNT_FORMAT, menge);
+			erfolg_flag = zustand_c0;
+			menge = gm_RandomMod(0x32) & 0xffff;
+			erfolg_flag = ((float) menge * 0.001f + 1.0) * (float) erfolg_flag;
+			menge = gm_GetBuildingTechEffect(zeiger_b, 1, 1);
+			erfolg_flag = ((float) menge * 0.0025f + 1.0f) * (float) erfolg_flag;
+			erfolg_flag = erfolg_flag < 0 ? 0 : erfolg_flag;
+			io_FormatTextBuffer(beute_zeile_buf, (int) "$Z%T$A", erfolg_flag);
 			strcat(beute_summe_buf, beute_zeile_buf);
-			cm_RequestTransferCurrencyNoKill(*(int*) (zeiger_c + 4), *(int*) (zeiger_x + 4), gm_ActiveTownIndex, menge);
+			cm_RequestTransferCurrencyNoKill(
+				*(int*) (zeiger_c + 4),
+				*(int*) (zeiger_x + 4),
+				gm_ActiveTownIndex,
+				erfolg_flag
+			);
 			cm_BeginPacketFieldDelta(zeiger_b, *(int*) (zeiger_b + 1));
 			cm_AppendPacketFieldValue(4, 1, 0x69, &erfolg_flag);
 			cm_RequestChangeAttribute();
@@ -447,7 +444,7 @@ void he_RunEinbruch(char* aktions_rec)
 				goto after;
 			}
 			if (zeiger_c[2] == 6 || zeiger_c[2] == 7) {
-				io_FormatTextBuffer(nachricht_buf, 0x19e7, 0x19c1, *(unsigned short*) zeiger_x, durchsuchtes_gebaeude);
+				io_FormatTextBuffer(nachricht_buf, 0x19e7, *(unsigned short*) zeiger_x, durchsuchtes_gebaeude, 0x19c1);
 				he_MessageBoxQuickjump(
 					*(int*) (zeiger_c + 4),
 					*(int*) (zeiger_c + 4),
@@ -476,10 +473,9 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			goto after;
 		}
-	loot:
-		if (loot_container != 0) {
-			if (menge != 0) {
-				einbrecher = (ENTITY_SLOT*) gm_QueryEntities(loot_container->children, 1, 5);
+		if (zeiger_q != 0) {
+			if (versteck != 0) {
+				einbrecher = (ENTITY_SLOT*) gm_QueryEntities(((OBJECT_INSTANCE*) zeiger_q)->children, 1, 5);
 				if (einbrecher != 0) {
 					do {
 						unsigned short r;
@@ -494,8 +490,7 @@ void he_RunEinbruch(char* aktions_rec)
 							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c1 &&
 							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c2 &&
 							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c3) {
-							menge = (int) ((float) treffer_zahl * 0.1 *
-										   (float) gm_GetMsgField((char*) durchsuchtes_gebaeude, (char*) einbrecher));
+							menge = (float) gm_GetMsgField(zeiger_q, (char*) einbrecher) * ((float) treffer_zahl * 0.1);
 							if (menge < 1) {
 								menge = 1;
 							}
@@ -507,11 +502,12 @@ void he_RunEinbruch(char* aktions_rec)
 							);
 							strcat(beute_summe_buf, beute_zeile_buf);
 							cm_SendSellObjekt(
-								*(int*) (zeiger_b + 2),
+								*(int*) (versteck + 2),
 								*(int*) (zeiger_q + 2),
 								((OBJECT_INSTANCE*) einbrecher)->type.u16,
-								((OBJECT_INSTANCE*) einbrecher)->entity_id.s32,
-								(unsigned char) gm_ActiveTownIndex
+								menge,
+								gm_ActiveTownIndex,
+								0
 							);
 							erfolg_flag =
 								(gm_GetSeasonPrice(
@@ -528,7 +524,7 @@ void he_RunEinbruch(char* aktions_rec)
 				strcpy(beute_summe_buf, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
 			}
 		}
-		zeiger_q = (char*) gm_GetEntityTableEntry(zeiger_q);
+		zeiger_q = (char*) gm_GetEntityTableEntry(zeiger_c);
 		if (zeiger_q != 0) {
 			*(int*) (zeiger_q + 0x14) += erfolg_flag;
 		}

@@ -15,19 +15,13 @@ typedef struct D2_WIN {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
 #define ADDR_7F4CA0 0x770b80
-#define ADDR_699058 0x61a328
-#define ADDR_699059 0x61a329
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x576830: paired native operands (D18) */
 #define ADDR_7F4CA0 0x79cd40
-#define ADDR_699058 0x6435d8
-#define ADDR_699059 0x6435d9
 #else
 #define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_699058 0x699058
-#define ADDR_699059 0x699059
 #endif
 #endif
 /*
@@ -35,11 +29,12 @@ typedef struct D2_WIN {
  * quality bar and the "contains" product rows, then place the window.
  */
 
-extern char* g_item_def_table;           /* 0x0099ec10 */
-extern unsigned char gm_ActiveTownIndex; /* 0x00773d75 */
-extern int d2_VisitedBuilding;           /* 0x007746c4 */
-extern int d2_InteriorBuilding;          /* 0x007746c8 */
-extern int d2_SelectedBuilding;          /* 0x007e2aa0 */
+extern char* g_item_def_table;                   /* 0x0099ec10 */
+extern unsigned char gm_BuildingDefaultsTable[]; /* 0x00699058 */
+extern unsigned char gm_ActiveTownIndex;         /* 0x00773d75 */
+extern int d2_VisitedBuilding;                   /* 0x007746c4 */
+extern int d2_InteriorBuilding;                  /* 0x007746c8 */
+extern int d2_SelectedBuilding;                  /* 0x007e2aa0 */
 
 extern char s_6811b0[]; /* "$C" */
 extern char s_6a9a28[]; /* "%s$N" */
@@ -48,7 +43,8 @@ extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
 extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
 
 int* gm_LookupWeaponSpec(int);
-void d2_PositionControl(int, int, int);
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+void d2_PositionControl(D2_COORD, D2_COORD, int);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -163,14 +159,14 @@ int d2_ShowObjectTooltip(int itemId)
 	d2_SetForm(0, 3);
 	io_AppendText((char*) (0x26));
 	slot = 0;
-	p = (char*) ADDR_699059;
 	for (i = 0; i < 0x309; i += 0x15) {
+		p = (char*) gm_BuildingDefaultsTable + i + 1;
 		val = slot * 0x16 + 0x28;
 		for (n = 10; n != 0; n--) {
 			if (*(unsigned short*) p == itemId && itemId != 0x1cd) {
-				v2 = (unsigned char) *(char*) (ADDR_699058 + i);
+				v2 = gm_BuildingDefaultsTable[i];
 				d2_AddWindowImage(6, val, v2 + 0x427, d2_CurrentWindowId, -2);
-				v = (unsigned char) *(char*) (ADDR_699058 + i);
+				v = gm_BuildingDefaultsTable[i];
 				io_AppendText((char*) ((int) s_6a9a28), v * 0xe + 0x48e);
 				slot++;
 				val += 0x16;

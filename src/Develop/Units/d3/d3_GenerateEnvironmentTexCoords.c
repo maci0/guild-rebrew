@@ -66,12 +66,10 @@ void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 	vertex = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 		if (vertex[0x4d] != 0) {
-			if (0) {
-			}
 			normal = *(float**) (vertex + 0x48);
-			viewNormal[0] = matrix[0] * normal[1] + matrix[8] * normal[5] + matrix[4] * normal[4];
-			viewNormal[1] = matrix[1] * normal[3] + matrix[9] * normal[5] + matrix[5] * normal[4];
-			viewNormal[2] = matrix[2] * normal[3] + matrix[10] * normal[5] + matrix[6] * normal[4];
+			viewNormal[0] = (matrix[0] * normal[3] + matrix[8] * normal[5]) + matrix[4] * normal[4];
+			viewNormal[1] = (matrix[1] * normal[3] + matrix[9] * normal[5]) + matrix[5] * normal[4];
+			viewNormal[2] = (matrix[2] * normal[3] + matrix[10] * normal[5]) + matrix[6] * normal[4];
 			factor = (viewNormal[0] * *(float*) vertex + viewNormal[1] * *(float*) (vertex + 4) +
 					  viewNormal[2] * *(float*) (vertex + 8)) *
 					 -2.0f;

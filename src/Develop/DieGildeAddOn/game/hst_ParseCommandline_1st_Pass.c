@@ -354,6 +354,8 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #define hst_CommandTagFourcc (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define HST_COMMAND_CALLBACKS 0x62ade8
+#elif defined(REBREW_GOLDDE)
+#define HST_COMMAND_CALLBACKS 0x601b50
 #elif defined(REBREW_GOLD)
 #define HST_COMMAND_CALLBACKS 0x601b30
 #else

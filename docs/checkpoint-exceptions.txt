@@ -180,3 +180,21 @@ GOLD 0x00570970 Matching edit 2026-12-23: he_StartDeathPact NEAR_MATCHING to SIZ
 GOLDDE 0x005706e0 Matching edit 2026-12-23: he_StartDeathPact NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 81.9 to 86.9.
 GOLDDETL 0x0055ece0 Matching edit 2026-12-23: he_StartDeathPact NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 81.9 to 86.9.
 GOLDDE 0x0043f080 Matching edit 2026-12-23: d3_BuildFloorBlendWeights NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 67.2 to 67.9.
+GOLD 0x00413f30 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLD 0x004b3b70 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLD 0x004be940 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDE 0x00413f30 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDE 0x004b3b70 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDE 0x004be940 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x00413b10 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x00418b00 Behaviour fix 2026-12-23: d3_DisplaySetupDlgProc NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x004a1fd0 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x004acd30 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x005b42a0 Behaviour fix 2026-12-23: gm_CalcWerbungSteps NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x00415710 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x0041adc0 Behaviour fix 2026-12-23: d3_DisplaySetupDlgProc NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x004b3ce0 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x004bf1b0 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x005d2a40 Behaviour fix 2026-12-23: gm_CalcWerbungSteps NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLD 0x00474e70 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
+GOLDDE 0x00474e80 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.

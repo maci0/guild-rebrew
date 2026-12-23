@@ -8,38 +8,27 @@
 int* gm_FindNextMissionSpec(int key, int* previous)
 {
 	int i;
-	int* p;
-	char* end;
+	GM_MISSION_SPEC* spec;
+	GM_MISSION_SPEC* end;
 
 	if (previous == 0) {
-		i = 0;
-		p = (int*) &gm_MissionSpecs[0].key;
-		while (1) {
-			if (*p == key) {
-				return (int*) &gm_MissionSpecs[i * 8 - i];
-			}
-			p = (int*) ((char*) p + 0x1c);
-			i++;
-			if ((int) p >= 0x681114) {
-				break;
+		for (i = 0; i < 48; i++) {
+			if (gm_MissionSpecs[i].key == key) {
+				return (int*) &gm_MissionSpecs[i];
 			}
 		}
 		return 0;
 	}
-	end = (char*) ((char*) gm_MissionSpecs + 0x524);
-	if ((char*) previous >= end) {
+	end = &gm_MissionSpecs[47];
+	spec = (GM_MISSION_SPEC*) previous;
+	if (spec >= end) {
 		return 0;
 	}
-	p = (int*) ((char*) previous + 0x1c);
-	if ((char*) p > end) {
-		return 0;
-	}
-	do {
-		if (*(int*) ((char*) p + 4) == key) {
-			return p;
+	for (spec++; spec <= end; spec++) {
+		if (spec->key == key) {
+			return (int*) spec;
 		}
-		p = (int*) ((char*) p + 0x1c);
-	} while ((char*) p <= end);
+	}
 	return 0;
 }
 unsigned char _dpad_67fca0[24] = {

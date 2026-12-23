@@ -273,7 +273,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					rc.right = rc.left + vw;
 					rc.bottom = rc.top + vh;
 				}
-				window = *(Com**) (v + 0x130);
+				pwindow = (Com**) (v + 0x130);
+				window = *pwindow;
 				if ((*(long(__stdcall**)(Com*, int, int, int, int))(window->vt + 0x9c / 4))(
 						window,
 						rc.left,
@@ -289,8 +290,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 					event = *pevent;
 					(*(long(__stdcall**)(Com*, void*, int, int))(event->vt + 0x34 / 4))(event, hwnd, 0x9021, result);
 				}
-				(*(long(__stdcall**)(Com*, int))(window->vt + 0x94 / 4))(window, -1);
-				(*(long(__stdcall**)(Com*, int))(window->vt + 0x44 / 4))(window, 0);
+				(*(long(__stdcall**)(Com*, int))((*pwindow)->vt + 0x94 / 4))(*pwindow, -1);
+				(*(long(__stdcall**)(Com*, int))((*pwindow)->vt + 0x44 / 4))(*pwindow, 0);
 				return result;
 			}
 		}

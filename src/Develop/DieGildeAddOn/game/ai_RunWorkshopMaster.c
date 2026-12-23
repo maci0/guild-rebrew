@@ -19,14 +19,8 @@ typedef struct {
 /* SIZE 0x58, production entry */
 /* clang-format off */
 #include "production_goods.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
 /* clang-format on */
-
-/* SIZE 0x40, resource entry */
-typedef struct {
-	int id; /* +0x00 */
-	char pad04[0x34];
-	int flags; /* +0x38 */
-} Res483f20;
 
 /* Start request handed to ai_DispatchMeisterAction. */
 typedef struct {
@@ -39,8 +33,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-extern char g_100b0c4[]; /* resource entry table, stride 0x40 */
-extern char g_100b0e8[];
 extern LightState ai_MeisterDebugState; /* owner production building */
 /* clang-format off */
 extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
@@ -78,34 +70,16 @@ int wsprintfA(char*, char*, ...);
 #define slot_at(id) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
 
 #if defined(REBREW_GOLD)
-#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
-#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten, da Humanplayer es so will.")
-#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
-#define WORKSHOP_FMT_RANDOM_PRIMARY 0x5ff000
-#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0xf895e0
 #define WORKSHOP_RESOURCE_SNAPSHOT 0xf898a0
-#define WORKSHOP_RESOURCE_BASE 0xf86a40
 #define WORKSHOP_DISPATCH_SNAPSHOT 0xf89740
 #elif defined(REBREW_GOLDDETL)
-#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
-#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten, da Humanplayer es so will.")
-#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
-#define WORKSHOP_FMT_RANDOM_PRIMARY ((int) "Produktion von %s starten")
-#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0xfb57a0
 #define WORKSHOP_RESOURCE_SNAPSHOT 0xfb5a60
-#define WORKSHOP_RESOURCE_BASE 0xfb2c00
 #define WORKSHOP_DISPATCH_SNAPSHOT 0xfb5900
 #else
-#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
-#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
-#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten, da Humanplayer es so will.")
-#define WORKSHOP_FMT_RANDOM_PRIMARY ((int) "Produktion von %s starten")
-#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0x100dc60
 #define WORKSHOP_RESOURCE_SNAPSHOT 0x100df20
-#define WORKSHOP_RESOURCE_BASE 0x100b0c0
 #define WORKSHOP_DISPATCH_SNAPSHOT 0x100ddc0
 #endif
 
@@ -163,7 +137,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 	AI_MASTER_ENTITY* e;
 	PRODUCTION_GOODS_RECORD* prod;
 	PRODUCTION_GOODS_RECORD* scan;
-	Res483f20* res;
+	GOODS_PLAN_ENTRY* res;
 	AI_MEISTER_PLAN plan;
 	char* slot;
 	char* p;
@@ -234,7 +208,7 @@ void ai_RunWorkshopMaster(Master47de* master)
 			break;
 		}
 	}
-	*(unsigned short*) ((char*) &e->flags + 1) &= 0xfe;
+	e->flags &= ~0x100;
 	if (found) {
 		goto after_start;
 	}
@@ -261,12 +235,16 @@ next_phase:
 								if (ai_CanProduceGood(e, prod, 0) != 0) {
 									ai_PlanGoodIngredients(e, prod);
 									e->item = prod->goods_id;
-									wsprintfA(msg, (char*) WORKSHOP_FMT_PRIMARY, type_entry(prod->goods_id) + 1);
+									wsprintfA(
+										msg,
+										"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
+										type_entry(prod->goods_id) + 1
+									);
 									goto after_start;
 								}
 							}
 							else {
-								start_production(e, prod, (char*) WORKSHOP_FMT_FALLBACK, msg);
+								start_production(e, prod, "Produktion von %s starten, da Humanplayer es so will.", msg);
 								goto after_start;
 							}
 						}
@@ -276,7 +254,7 @@ next_phase:
 			}
 			scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58);
 			i++;
-		} while ((int) scan < (int) WORKSHOP_GOODS_END);
+		} while ((int) scan < (int) ai_TradeCartList);
 	}
 
 	for (i = 0; i < 0x20; i++) {
@@ -318,7 +296,7 @@ next_phase:
 			continue;
 		}
 		if (ai_CanProduceGood(e, prod, 1) != 0) {
-			start_production(e, &ai_ProductionGoodsPlans[order[6 + found]], (char*) WORKSHOP_FMT_RANDOM_PRIMARY, msg);
+			start_production(e, &ai_ProductionGoodsPlans[order[6 + found]], "Produktion von %s starten", msg);
 			goto after_start;
 		}
 	}
@@ -356,7 +334,7 @@ next_phase:
 			e->item = ai_ProductionGoodsPlans[order[6 + i]].goods_id;
 			wsprintfA(
 				msg,
-				(char*) WORKSHOP_FMT_RANDOM_FALLBACK,
+				"Produktion von %s starten obwohl Rohstoffe fehlen",
 				type_entry(ai_ProductionGoodsPlans[order[6 + i]].goods_id) + 1
 			);
 			goto after_start;
@@ -373,7 +351,7 @@ after_start:
 		if ((prod->flags & 8) != 0) {
 			for (k = 0; k < 4; k++) {
 				id = *(int*) ((char*) prod + 4 + k * 4);
-				if (*(int*) (g_100b0e8 + id * 0x40) <
+				if (ai_ResourceRequests[id].stock <
 					(int) ((OBJECT_PROTOTYPE*) type_entry(prod->goods_id))->ingredient_amounts[k]) {
 					prod->flags &= ~8;
 				}
@@ -387,9 +365,9 @@ after_start:
 		}
 	}
 	for (i = 0; i < ai_ResourceRequestCount; i++) {
-		res = (Res483f20*) ((char*) g_100b0c4 + i * 0x40);
-		if ((res->flags & 0x400) != 0 && (res->flags & 0x10) != 0 && res->id >= 0) {
-			ai_ProductionGoodsPlans[res->id].flags |= 0x10;
+		res = &ai_ResourceRequests[i];
+		if ((res->flags & 0x400) != 0 && (res->flags & 0x10) != 0 && res->parent_index >= 0) {
+			ai_ProductionGoodsPlans[res->parent_index].flags |= 0x10;
 		}
 	}
 
@@ -403,7 +381,7 @@ after_start:
 					memcpy(
 						(char*) WORKSHOP_RESOURCE_SNAPSHOT +
 							(ai_TrackedGoodPlanCounts[ai_TrackedGoodPlanCount] + ai_TrackedGoodPlanCount * 4) * 0x40,
-						(char*) WORKSHOP_RESOURCE_BASE + id * 0x40,
+						&ai_ResourceRequests[id],
 						0x40
 					);
 					ai_TrackedGoodPlanCounts[ai_TrackedGoodPlanCount]++;

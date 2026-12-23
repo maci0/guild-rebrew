@@ -6,6 +6,19 @@ void* m_alloc(int, int);
 extern void d3_AcquireCachedSurface();
 extern int d3_AllocateTexturePalette();
 extern int d3_TextureCount;
+/* SIZE 0x04 */
+typedef struct {
+	unsigned char locked : 1;
+	unsigned char pad01 : 1;
+	unsigned char alternate_format : 1;
+	unsigned char mipmapped : 1;
+	unsigned char pad04 : 4;
+	unsigned char pad10;
+	unsigned char frame_delay : 5;
+	unsigned char pad25 : 3;
+	unsigned char pad30;
+} TEXTURE_FLAGS;
+
 /* ADDRESS: GOLDDE 0x00461230 */
 int d3_CreateSceneTexture(
 	char* name,
@@ -21,12 +34,7 @@ int d3_CreateSceneTexture(
 {
 	int* p;
 	volatile char* outIdx;
-	unsigned char b;
-	unsigned char c;
-	unsigned char d;
-	unsigned char f;
-	int g;
-	unsigned char e;
+	TEXTURE_FLAGS* flags;
 	int bpp;
 	char buf[256];
 
@@ -80,37 +88,27 @@ int d3_CreateSceneTexture(
 		p[0x1d] = texSize;
 		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
 		p[0x1b] = colorKey;
-		d = ((unsigned char*) p)[0x6a];
-		c = ((unsigned char*) p)[0x68] & 0xfc;
+		flags = (TEXTURE_FLAGS*) &p[0x1a];
 		p[0x11] = 0;
-		d = (d ^ frameDelay) & 0x1f;
 		p[0x18] = 0;
-		d ^= ((unsigned char*) p)[0x6a];
-		b = c ^ (flagBit0 & 1);
 		p[0x19] = 0;
 		p[0x17] = 0;
 		p[0x16] = 0;
 		p[0x15] = 0;
-		((unsigned char*) p)[0x6a] = d;
-		((unsigned char*) p)[0x68] = b;
-		g = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
-		f = (unsigned char) ((g << 2) ^ c);
-		f &= 4;
-		f ^= c;
-		e = (unsigned char) (((noMipmaps == 0) << 3) ^ f);
-		e &= 8;
-		e ^= f;
-		((unsigned char*) p)[0x68] = e;
-		bpp = (e & 4) ? *(int*) 0xfe79e8 : *(int*) 0xfe79c0;
+		flags->pad01 = 0;
+		flags->locked = flagBit0;
+		flags->frame_delay = frameDelay;
+		flags->alternate_format = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
+		flags->mipmapped = noMipmaps == 0;
+		bpp = flags->alternate_format ? *(int*) 0xfe79e8 : *(int*) 0xfe79c0;
 		bpp &= 0xff;
 		p[0x10] = 1;
 		((char*) p)[0x7c] = (char) bpp;
 		((char*) p)[0x7d] = (char) bpp;
 		p[0x1c] = 0;
 		p[0x14] = -1;
-		b = *(unsigned char*) 0x633450;
 		(d3_TextureCount)++;
-		if (b != 0) {
+		if (*(unsigned char*) 0x633450 != 0) {
 			((void (*)(int*, unsigned int, unsigned int)) d3_AcquireCachedSurface)(p, fmtMode, palPtr);
 			return (int) p;
 		}

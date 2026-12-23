@@ -21,9 +21,6 @@ extern char* d2_CurrentWindow;
 extern char str_empty[];
 extern char str_locations_geldleihe_Wechsel[];
 extern char str_kredit[];
-extern int d2_ExchSameCurrencyText;
-extern int d2_ExchSuccessText;
-extern int d2_ExchTooltipText;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* txt_TextEntries[];
@@ -60,15 +57,15 @@ char* itoa(int, char*, int);
 #define ADDR_8680B4 0x8680b4
 #endif
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
+#define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
+#define EXCH_SAME_CURRENCY (*(char**) ((char*) txt_TextEntries + 0x63f0))
+#define EXCH_SUCCESS (*(char**) ((char*) txt_TextEntries + 0x63f8))
 #if defined(REBREW_GOLD)
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ResetSelectedControl
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ""
-#define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
-#define EXCH_SAME_CURRENCY (*(char**) ((char*) txt_TextEntries + 0x63f0))
-#define EXCH_SUCCESS (*(char**) ((char*) txt_TextEntries + 0x63f8))
 #define EXCH_LOG "kredit"
 #define EXCH_REGIONS 0x7e3f94
 #define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
@@ -90,9 +87,6 @@ char* itoa(int, char*, int);
 #define EXCH_CLEAR d2_ClearSelectedControl
 #define EXCH_FORM str_locations_geldleihe_Wechsel
 #define EXCH_EMPTY str_empty
-#define EXCH_TOOLTIP d2_ExchTooltipText
-#define EXCH_SAME_CURRENCY d2_ExchSameCurrencyText
-#define EXCH_SUCCESS d2_ExchSuccessText
 #define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
@@ -349,7 +343,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 							exchange_building->entity_id.s32,
 							-1,
 							counterpart_currency,
-							(converted_amount + fee),
+							(exchange_amount + fee),
 							gm_ActiveTownIndex,
 							0
 						);

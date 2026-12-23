@@ -82,6 +82,7 @@ void d2_PopulateHireCandidateRows(
 	int text_y;
 	int row_x_or_label_id;
 	int rowCount;
+	int n;
 	int rowIndex;
 	int i;
 	int count;
@@ -89,29 +90,23 @@ void d2_PopulateHireCandidateRows(
 
 	state = dialog_state;
 	saved_scroll = 0;
-	rowCount = 0;
+	i = 0;
 	selected_group = (int*) dialog_state[dialog_state[0x4d] * 4 + 0xe];
 	count = *(int*) ((char*) gm_PowerOfTwoMasks + *selected_group * 4);
-	if (count > 0) {
-		i = 0;
-		candidate_row_cursor = &dialog_state[0x51];
-		do {
-			if (*(int*) (selected_group[4] + i) != -1) {
-				candidate_row_cursor[-2] = selected_group[4] + i;
-				rowCount++;
-				candidate_row_cursor += 3;
-				candidate_row_cursor[-2] = *(unsigned int*) (selected_group[4] + i);
-				candidate_row_cursor[-3] = 0xffffffff;
-			}
-			i += 0x44;
-			count--;
-		} while (count != 0);
-	}
-	if (rowCount < 8) {
-		for (i = rowCount; i < 8; i++) {
-			dialog_state[i * 3 + 0x50] = 0;
-			dialog_state[i * 3 + 0x51] = 0xffffffff;
+	for (n = 0; n < count; n++) {
+		if (*(int*) (selected_group[4] + n * 0x44) != -1) {
+			dialog_state[i * 3 + 0x50] = selected_group[4] + n * 0x44;
+			dialog_state[i * 3 + 0x51] = *(unsigned int*) (selected_group[4] + n * 0x44);
 			dialog_state[i * 3 + 0x4f] = 0xffffffff;
+			i++;
+		}
+	}
+	rowCount = i;
+	if (rowCount < 8) {
+		for (n = rowCount; n < 8; n++) {
+			dialog_state[n * 3 + 0x50] = 0;
+			dialog_state[n * 3 + 0x51] = 0xffffffff;
+			dialog_state[n * 3 + 0x4f] = 0xffffffff;
 		}
 	}
 	dialog_state[0x4e] = 0xffffffff;

@@ -33,7 +33,12 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 void d2_SelectFont(int font);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 D2_GLYPH* d2_GetBankEntry(char* font, int c);
+#if defined(REBREW_GOLD)
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char c);
+void shp_ShowShapeFromBankMode2(int x, int y, int surf, char* bank, unsigned char c);
+#else
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+#endif
 void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 #if defined(REBREW_GOLD)
 typedef struct {
@@ -54,7 +59,10 @@ typedef struct {
 	short h;
 	char pad18[0x14];
 	int hover;
-	char pad30[0x20];
+	int tooltip_id;
+	char pad34[0x10];
+	int shadow;
+	char pad48[8];
 	int dimmed;
 	char pad54[0x68];
 	char tooltip;
@@ -71,7 +79,6 @@ typedef struct {
 int d2_MeasureTextWidth(char* s, int font);
 void d2_SelectFont(int font);
 D2_FIELD_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
-void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
@@ -100,7 +107,6 @@ extern double dbl_1_0_alt;
 extern double dbl_1e_6;
 #endif
 
-extern void shp_ShowShapeFromBankMode2();
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
@@ -123,9 +129,9 @@ void d2_DrawField(int idx, int surf)
 	int width;
 	char buf[32];
 	char buf2[32];
-	char buf3[40];
+	char buf3[64];
 
-	f = &((UI_FIELD*) 0xfa6020)[idx];
+	f = &d2_UiFields[idx];
 	d2_SelectFont(f->font);
 	flags = f->flags;
 	if (flags & 1) {
@@ -139,8 +145,8 @@ void d2_DrawField(int idx, int surf)
 			f->w = 0x30;
 		}
 		v = *(int*) ((char*) f + 0x15c);
-		if (v >= 1) {
-			if (f->w <= (v) -1) {
+		if (v > 0) {
+			if (f->w < v) {
 				v = f->w;
 			}
 			f->w = v;
@@ -182,8 +188,8 @@ void d2_DrawField(int idx, int surf)
 		else {
 			sprintf(buf, "%i", f->f12c);
 		}
-		e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 		if (f->def == -1) {
+			e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 			font = d2_GetResourceData(d2_ButtonPulldownResourceId);
 			g0 = d2_GetResourceBankEntry(font, 0);
 			g1 = d2_GetResourceBankEntry(font, 1);
@@ -191,10 +197,10 @@ void d2_DrawField(int idx, int surf)
 			f->w = g0->w + f->digits * 14 + g2->w;
 			e->w = f->w;
 			e->x = f->x;
-			v = e->w - g0->w - g1->w;
-			d2_DrawSpriteFromSet(f->x, e->y, surf, font, 0);
-			d2_DrawSpriteFromSet(f->x + e->w - g1->w, e->y, surf, font, 1);
-			w0 = e->x + g0->w;
+			v = e->w - g0->w - g2->w;
+			d2_DrawSpriteFromSet(e->x, e->y, surf, font, 0);
+			d2_DrawSpriteFromSet(e->w - g1->w + e->x, e->y, surf, font, 1);
+			w0 = g0->w + e->x;
 			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
 			i = 0;
 			if (0.0 < (double) (v / g2->w) + 0.5) {
@@ -204,28 +210,30 @@ void d2_DrawField(int idx, int surf)
 				} while ((double) i < (double) (v / g2->w) + 0.5);
 			}
 			d2_SelectFont(d2_DefaultFontId);
-			d2_DrawWordWrappedText(f->x, e->y + 1, v, e->h, surf, buf, 0x10);
+			d2_DrawWordWrappedText(e->x, e->y + 1, v, e->h, surf, buf, 0x10);
 		}
 		else {
 			font = d2_GetResourceData(f->def);
-			e->img_h = *(unsigned short*) (font + 8);
-			e->img_w = *(unsigned short*) (font + 6);
-			if (e->dimmed != 0 && e->progress == flt_0_0) {
-				((void (*)(int, int, int, char*, int))
-					 shp_ShowShapeFromBankMode2)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
+			((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].img_w = *(unsigned short*) (font + 0x2c);
+			((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].img_h = *(unsigned short*) (font + 0x2e);
+			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].shadow != 0) {
+				shp_ShowShapeFromBankMode2(f->x + 8, f->y + 8, d2_ScreenSurface, font, d2_ResourceOffset);
 			}
-			else {
-				d2_DrawSpriteFromSet(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
+			d2_DrawSpriteFromSet(f->x, f->y, surf, font, d2_ResourceOffset);
+			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].dimmed != 0 &&
+				((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress == flt_0_0) {
+				shp_ShowShapeFromBankMode2(f->x, f->y, surf, font, d2_ResourceOffset);
 			}
-			if (e->progress != flt_0_0) {
+			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress != flt_0_0) {
+				e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
+				v = d2_ClipBottom;
 				y = ((dbl_1_0_alt - e->progress) * e->h + f->y);
-				if (y > d2_ClipBottom) {
-					y = d2_ClipBottom;
+				if (v < y) {
+					y = v;
 				}
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
-				((void (*)(int, int, int, char*, int))
-					 shp_ShowShapeFromBankMode2)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
-				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
+				shp_ShowShapeFromBankMode2(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, v);
 				if (d2_CurrentElementId != e->id) {
 					width =
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
@@ -237,7 +245,7 @@ void d2_DrawField(int idx, int surf)
 					d2_DrawWordWrappedText(
 						f->x,
 						e->y + e->h - 0xf,
-						*(unsigned short*) (font + 6),
+						*(unsigned short*) (font + 0x2c),
 						f->h,
 						surf,
 						buf3,
@@ -246,8 +254,8 @@ void d2_DrawField(int idx, int surf)
 				}
 			}
 		}
-		if (f->def != -1 && !(flags & 0x100) && f->f12c != 0 && !(flags & 0x20)) {
-			if (e->hover != 0) {
+		if (f->def != -1 && !(f->flags & 0x100) && f->f12c != 0 && !(f->flags & 0x20)) {
+			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].hover != 0) {
 				d2_DrawDefaultFontText(f->x, f->y + *(short*) (d2_FileObjTable + f->def * 0x54 + 0x52), surf, buf, 2);
 			}
 			else {
@@ -261,8 +269,9 @@ void d2_DrawField(int idx, int surf)
 	if (d2_HitControlId != -1 && ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].tooltip != 0 &&
 		&((D2_FIELD_ENT_GOLD*) d2_Controls)[d2_HitControlId] == &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] &&
 		tp_d2_SelectedControl == 0) {
-		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
-		d2_TooltipTargetElemId = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] + 0x18);
+		e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
+		d2_TooltipTargetElement = (int) e;
+		d2_TooltipTargetElemId = e->tooltip_id;
 	}
 #else
 	UI_FIELD* f;

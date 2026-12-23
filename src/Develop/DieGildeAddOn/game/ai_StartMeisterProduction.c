@@ -170,9 +170,7 @@ void ai_StartMeisterProduction(Master47de* master)
 			goto done;
 		}
 	}
-	if (*(unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)]
-							   .entity_state -
-						   2) == 6) {
+	if (((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (bld->x16c + 0x27)].entity_state == 6) {
 		n = hp_PickWeightedProdItem(bld->x16c);
 		if (n != 0) {
 			for (rec = ai_ProductionGoodsPlans, i = 0; (int) rec < (int) (char*) ai_TradeCartList;

@@ -121,7 +121,7 @@ char* gm_FindBuildingOwner(char*);
 int d2_GetWindowListItem(int, int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_CreateGauge(void*, int, int);
+void d2_CreateGauge(int x, int y, void* gauge);
 void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
 void d2_DestroyElement(int);
 
@@ -159,11 +159,11 @@ extern char str_Buch_Personalbuch_1_Diebesgilde[32];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
 extern char str_Buch_Personalbuch_4[20];
-int gm_CheckEntityStock(int, int);
+int gm_CheckEntityStock(int, int, char);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
-int _ftol(void);
+float gm_GetHireWage(unsigned char* p, int k, int a, int b);
 int d3_CloseBookPagerDialog(int);
 void d3_EndCameraAndUiMode(void);
 
@@ -192,7 +192,7 @@ void d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14ABBE0 ((int) txt_TextEntries + 0x68c0)
 #define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
 #define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
-#define PERSONAL_ADDR_14ABBD4 0x1450b34
+#define PERSONAL_ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
 #define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
 #define PERSONAL_ADDR_7F4CA0 0x79cd40
@@ -207,18 +207,13 @@ void d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14ABBE0 ((int) txt_TextEntries + 0x68c0)
 #define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
 #define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
-#define PERSONAL_ADDR_14ABBD4 0x14abbd4
+#define PERSONAL_ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
 #define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
 #define PERSONAL_ADDR_7F4CA0 0x7f4ca0
 #define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
 #define PERSONAL_ADDR_6AC2B0 "pay_meister"
 #define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)
-#endif
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x598b00: paired native operands (D18) */
-#define ADDR_77255C ((int) &d2_CurrentWindow)
-#else
-#define ADDR_77255C ((int) &d2_CurrentWindow)
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDETL 0x00598b00 */
@@ -239,6 +234,8 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 	int pos_y;
 	int anzahl;
 	int zeilen_treffer;
+	int betrag;
+	SEL* zeile;
 
 	/* Native reads *entity after the sel stos clear, not before. */
 	f.sel.type = 0;
@@ -311,13 +308,13 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 	d2_SetForm(*(int*) (book + 0x228), 3);
 	io_AppendText(str_8A);
 	io_AppendText(str_8A);
-	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
+	f.handle_58 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
 	if (typ_datensatz[0] != 5 && typ_datensatz[0] != 9) {
 		d2_SetForm(*(int*) (book + 0x228), 3);
-		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (ADDR_77255C + 0xc) / 2 - 0x18);
+		d2_CreateGauge(*(int*) (d2_CurrentWindow + 0xc) / 2 - 0x18, 0x20, &f.sel);
 		element = d2_ShowTxt(
-			*(short*) &f.sel.a10 - 0x38,
-			(short) (f.sel.a0c - 0x20),
+			(short) f.sel.type - 0x38,
+			(short) (f.sel.a04 - 0x20),
 			(char*) *(int*) PERSONAL_ADDR_14ABBD4,
 			d2_CurrentWindowId
 		);
@@ -333,7 +330,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		else {
 			d2_SetForm(G(book + 0x228 + i * 4), 4);
 		}
-		io_AppendText(str_s_i, 0x1a37, i);
+		io_AppendText(str_s_i, 0x1a37, i + 1);
 	}
 	if (typ_datensatz[0] == 4 || typ_datensatz[0] == 0x13 || typ_datensatz[0] == 0x10) {
 		element = d2_GetWindowListItem(G(book + 0x228), 3, 3);
@@ -371,13 +368,12 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				break;
 			}
 		}
-		mitarbeiter = *(char**) p;
-		d2_SetForm((int) mitarbeiter, 3);
-		f.rows[f.zeile_i].a58 = (int) mitarbeiter;
+		d2_SetForm(G(p), 3);
+		f.rows[f.zeile_i].a58 = G(p);
 		d2_CreateGauge(
-			(void*) ((zeilen_mod % 2) * f.element_44 + 0x28),
+			(zeilen_mod % 2) * f.halbe_breite + 0x28,
 			pos_y * f.mass_oder_besitzer + 0x11,
-			(int) &f.rows[f.zeile_i]
+			&f.rows[f.zeile_i]
 		);
 		if (f.zeile_i == 0 && f.radio_gruppe == -1) {
 			element = d2_CreateRadioGroup();
@@ -385,9 +381,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			if (f.sel.a0c != -1) {
 				d2_AddToRadioGroup(element, f.sel.a0c);
 			}
-			else {
-				d2_AddToRadioGroup(element, f.rows[0].a0c);
-			}
+			d2_AddToRadioGroup(element, f.rows[0].a0c);
 		}
 		else {
 			d2_AddToRadioGroup(f.radio_gruppe, f.rows[f.zeile_i].a0c);
@@ -477,18 +471,17 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			f.auswahl_i = f.zeile_i;
 			zwischen = (unsigned char) f.sel.a20;
 			if (f.sel.a08 == 0 && zwischen != 2) {
-				mitarbeiter = (char*) gm_GetHireWage(
-					(char*) ((*(unsigned short*) (entity + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
+				mitarbeiter = (char*) (int) gm_GetHireWage(
+					(unsigned char*) ((*(unsigned short*) (entity + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
 					*entity,
 					0,
-					(char*) -1
+					-1
 				);
-				mitarbeiter = (char*) _ftol();
 				d2_SetForm(f.sel.a58, 2);
 				f.handle_48 = d2_GetWindowListItem(
 					f.sel.a58,
 					2,
-					io_AppendText((char*) (0x1a22), (int) mitarbeiter, f.row[0x223] + 0x130)
+					io_AppendText((char*) (0x1a22), (int) mitarbeiter, (unsigned char) f.row[0x223] + 0x130)
 				);
 			}
 			else if (zwischen == 1) {
@@ -502,15 +495,15 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			goto L6fa2;
 		}
 		if (G(ADDR_67D370) == f.handle_58 && f.init_flag != 0 && *(signed char*) PERSONAL_ADDR_7747B0 >= 0) {
-			mitarbeiter = (char*) d2_PromptSoeldnerAmountDialog();
-			if (mitarbeiter == 0) {
+			betrag = (int) d2_PromptSoeldnerAmountDialog();
+			if (betrag == 0) {
 				goto L6cb7;
 			}
-			pos_y = (int) mitarbeiter / f.init_flag;
-			pos_x = (int) ((unsigned int) pos_y % 3);
+			pos_y = betrag / f.init_flag;
+			pos_x = pos_y / 3;
 			zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
-			zwischen = gm_ConvertUnitsToAmount((int) mitarbeiter, *(char*) ADDR_773D75);
-			if (gm_CheckEntityStock((zeilen_treffer + PERSONAL_ADDR_7F4CA0), zwischen) == 0) {
+			zwischen = gm_ConvertUnitsToAmount(betrag, *(char*) ADDR_773D75);
+			if (gm_CheckEntityStock((zeilen_treffer + PERSONAL_ADDR_7F4CA0), zwischen, *(char*) ADDR_773D75) == 0) {
 				goto L6cb7;
 			}
 			if (f.spalten_i > 0) {
@@ -547,10 +540,10 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			}
 			zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 			cm_RequestMoveCredits(
-				G(ADDR_7F4CA4 + zeilen_treffer),
 				-1,
+				G(ADDR_7F4CA4 + zeilen_treffer),
 				*(char*) ADDR_773D75,
-				gm_ConvertUnitsToAmount((int) mitarbeiter, *(char*) ADDR_773D75)
+				gm_ConvertUnitsToAmount(betrag, *(char*) ADDR_773D75)
 			);
 		}
 	L6cb7:
@@ -586,11 +579,15 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				f.msg.f5c[1] = -1;
 			}
 			else {
-				f.msg.f5c[1] = G(G((int) &sv_SelectedBuilding) + 8);
+				f.msg.f5c[1] = G(G((int) &sv_SelectedBuilding) + 2);
 			}
 			*(char*) &f.msg.f58 = 0;
 			cm_SendCopyEntityData(&f.msg);
-			io_FormatTextBuffer(f.txt800, 0x1939, f.row[0x223] + 0x130);
+			io_FormatTextBuffer(
+				f.txt800,
+				0x1939,
+				(unsigned char) ((char*) (*(unsigned int*) PERSONAL_ADDR_868050))[*entity * 0x24d + 0x223] + 0x130
+			);
 			d2_ShowModalMessageBox(f.txt800, 0);
 		L6e44:
 			p = f.book + 0x228;
@@ -650,7 +647,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				p += 0x5c;
 			} while (--i);
 		}
-		f.radio_gruppe = gm_CollectBuildingObjectSlots((int) entity, &f.f6a4);
+		f.init_flag = gm_CollectBuildingObjectSlots((int) entity, &f.f6a4);
 		f.mass_oder_besitzer = 2;
 		p = (char*) &f.arr6a8[0];
 		do {
@@ -680,18 +677,13 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 					f.rows[anzahl].a24 = *(unsigned char*) (pos_x * 0x21c + PERSONAL_ADDR_7F4CA0 + 0x165);
 				}
 			}
-			p = (char*) &f.arr6a8[0];
 		} while (--f.mass_oder_besitzer != 0);
 		if (f.spalten_i > 0) {
-			mitarbeiter = (char*) &f.rows[0].a08;
-			i = f.spalten_i;
-			do {
-				if (G(mitarbeiter) != G(mitarbeiter + ((char*) f.rows2 - (char*) f.rows)) ||
-					G(mitarbeiter + 0x1c) != G(mitarbeiter + ((char*) f.rows2 - (char*) f.rows) + 0x1c)) {
-					d2_ClearGauge((int*) (mitarbeiter - 8));
+			for (i = 0; i < f.spalten_i; i++) {
+				if (f.rows[i].a08 != f.rows2[i].a08 || f.rows[i].a24 != f.rows2[i].a24) {
+					d2_ClearGauge((int*) &f.rows[i]);
 				}
-				mitarbeiter += 0x5c;
-			} while (--i);
+			}
 		}
 		element = he_StartHandlungSearch(2, 0, 6, 3, G(entity + 1));
 		mitarbeiter = (char*) &f.rows[0].a08;
@@ -702,12 +694,12 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				}
 			}
 			else {
-				d2_PopulateBookActionGauge((int) entity, 6, (int) (mitarbeiter - 8), i);
+				d2_PopulateBookActionGauge((int) entity, (int) (mitarbeiter - 8), 6, i);
 			}
 			mitarbeiter += 0x5c;
 		}
 		f.zeile_i = i;
-		d2_PopulateBookActionGauge((int) entity, 7, (int) &f.sel, 0);
+		d2_PopulateBookActionGauge((int) entity, (int) &f.sel, 7, 0);
 		if (f.handle_1c != -1 && f.auswahl_i != -1 && f.rows[f.auswahl_i].a08 == 0) {
 			f.auswahl_i = -1;
 			f.handle_28 = -1;
@@ -725,9 +717,9 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		if (d2_DialogButtonAction == -1) {
 			goto L77c4;
 		}
-		p = (char*) &f.rows[0].a0c;
-		for (zeilen_mod = 0; zeilen_mod < 0xc; zeilen_mod++, p += 0x5c) {
-			if (G(ADDR_67D370) != G((int) p)) {
+		zeile = (SEL*) &f.rows[0];
+		for (zeilen_mod = 0; zeilen_mod < 0xc; zeilen_mod++, zeile++) {
+			if (G(ADDR_67D370) != zeile->a0c) {
 				continue;
 			}
 			p = f.book + 0x228;
@@ -742,34 +734,34 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 			f.handle_20 = -1;
 			f.handle_34 = -1;
 			f.auswahl_i = zeilen_mod;
-			if (f.rows[zeilen_mod].a08 == 0) {
-				gm_GetHireWage(
-					(char*) ((*(unsigned short*) (entity + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
+			mitarbeiter = (char*) zeile->a08;
+			if (mitarbeiter == 0) {
+				mitarbeiter = (char*) (int) gm_GetHireWage(
+					(unsigned char*) ((*(unsigned short*) (entity + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
 					*entity,
 					-1,
 					1
 				);
-				mitarbeiter = (char*) _ftol();
-				d2_SetForm(f.rows[zeilen_mod].a58, 2);
+				d2_SetForm(zeile->a58, 2);
 				f.handle_28 = d2_GetWindowListItem(
-					f.rows[zeilen_mod].a58,
+					zeile->a58,
 					2,
 					io_AppendText((char*) (0x1a22), (int) mitarbeiter, (unsigned char) f.row[0x230] + 0x20d)
 				);
 			}
-			else if (f.rows[zeilen_mod].a20 == 1) {
-				d2_SetForm(f.rows[zeilen_mod].a58, 2);
+			else if (zeile->a20 == 1) {
+				d2_SetForm(zeile->a58, 2);
 				io_AppendText(str_dollar_C);
 				f.handle_1c = d2_GetWindowListItem(
-					f.rows[zeilen_mod].a58,
+					zeile->a58,
 					2,
-					io_AppendText((char*) (0x1a21), *(unsigned short*) f.rows[zeilen_mod].a08)
+					io_AppendText((char*) (0x1a21), *(unsigned short*) mitarbeiter)
 				);
-				if (*(unsigned char*) (f.rows[zeilen_mod].a08 + 0x165) == f.row[0x230]) {
+				if (*(unsigned char*) (mitarbeiter + 0x165) == (unsigned char) f.row[0x230]) {
 					f.handle_20 = d2_GetWindowListItem(
-						f.rows[zeilen_mod].a58,
+						zeile->a58,
 						2,
-						io_AppendText((char*) (0x1a25), *(unsigned short*) f.rows[zeilen_mod].a08)
+						io_AppendText((char*) (0x1a25), *(unsigned short*) mitarbeiter)
 					);
 				}
 			}
@@ -796,7 +788,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 					f.msg.f8c = -1;
 				}
 				else {
-					f.msg.f8c = G(G((int) &sv_SelectedBuilding) + 8);
+					f.msg.f8c = G(G((int) &sv_SelectedBuilding) + 2);
 				}
 				*((char*) &f.msg.f58 + 1) = 1;
 				*(char*) &f.msg.f58 = f.row[0x230];
@@ -838,7 +830,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		}
 		else if (vergleich == f.handle_20 && f.auswahl_i != -1) {
 			mitarbeiter = (char*) f.rows[f.auswahl_i].a08;
-			if (G(mitarbeiter + 0x184) != 0 && G(mitarbeiter + 0x184) + 0x2c != G(entity + 1)) {
+			if (G(mitarbeiter + 0x184) != 0 && G(G(mitarbeiter + 0x184) + 0x2c) != G(entity + 1)) {
 				io_FormatTextBuffer(f.txt124c, 0x42c4, *(unsigned short*) mitarbeiter);
 				d2_ShowModalMessageBox(f.txt124c, 4);
 			}
@@ -916,8 +908,8 @@ L77de:
 		d2_ClearRadioGroup(f.radio_gruppe);
 	}
 	cm_BeginPacketFieldDelta((int) entity, G(entity + 1));
-	if (f.handle_4c != -1) {
-		f.regler_wert = d2_GetControlValue(f.handle_4c);
+	if (f.element_44 != -1) {
+		f.regler_wert = d2_GetControlValue(f.element_44);
 		cm_AppendPacketFieldDelta(4, 1, 0x41, &f.regler_wert);
 	}
 	if (f.regler_element != -1) {

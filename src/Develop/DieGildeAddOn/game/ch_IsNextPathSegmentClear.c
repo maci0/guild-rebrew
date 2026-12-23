@@ -14,7 +14,7 @@ int ch_IsNextPathSegmentClear(char* walk_object)
 	int is_clear;
 
 	walk_action = *(char**) (walk_object + 0x128);
-	supermap = d3sm_GetObjectSuperMap(walk_action);
+	supermap = d3sm_GetObjectSuperMap(walk_object);
 	waypoint_count = *(int*) (walk_action + 0xf0);
 	is_clear = 1;
 	if (waypoint_count < 2) {
