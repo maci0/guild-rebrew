@@ -1,12 +1,14 @@
 /* clang-format off */
+#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 #include <string.h>
-extern unsigned char g_entity_base[];
+/* clang-format off */
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 
-typedef struct {
-	char b[14];
-} Name14;
 /* SIZE 0xe */
 
 typedef struct {
@@ -16,7 +18,10 @@ typedef struct {
 	int x8;
 	int xc;
 	char pad10[0x18];
-	Name14 name;
+	int x28;
+	int x2c;
+	int x30;
+	short x34;
 	unsigned char x36;
 	char pad37[0x21];
 	int x58;
@@ -26,18 +31,26 @@ typedef struct {
 } Packet;
 /* SIZE 0xf8 */
 
-extern char* g_entity_type_table;
+extern char* gm_CityEntity;
+extern char* cm_PacketDeltaBase;
+extern char s_6999a8[];
+/* clang-format off */
+#include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
+/* clang-format on */
+extern pos14_7f4c00 gm_GameTime;
 
-unsigned char* gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* gm_FindNextFilteredEntity(void);
-unsigned char* gm_NextEntityQueryMatch(void);
+int gm_StartFilteredEntitySearch(int, int, int);
+int gm_FindNextFilteredEntity(void);
+int gm_NextEntityQueryMatch(void);
 int gm_CalculateGebaeudeValue(int, int);
 int gm_SumTreasury(unsigned short*);
-int gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int gm_AmountToUnits(int, unsigned char);
 int gm_ConvertUnitsToAmount(int, unsigned char);
-int io_FormatTextBuffer();
+int io_FormatTextBuffer(char*, int, ...);
 void cm_BeginPacketFieldDelta(char*, int);
-void cm_AppendPacketFieldDelta(unsigned char, unsigned char, int, char*);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
 void cm_AppendCommandSyncField(int, int, int, char*);
 void cm_RequestMoveCredits(int, int, char, int);
 void cm_RequestChangeAttribute(void);
@@ -48,128 +61,139 @@ int cm_SendCopyEntityData(Packet*);
 void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
-extern char* cm_PacketDeltaBase;
-extern char* gm_CityEntity;
+#if defined(REBREW_GOLDDETL)
+#define ENTITY_SCAN_END ((int) g_entity_base + 0x4)
+#else
+#define ENTITY_SCAN_END ((int) g_entity_base + 0x4)
+#endif
+extern unsigned short gm_GameTimeHour;
+
 /* ADDRESS: GOLD 0x00506e70 */
 /* ADDRESS: GOLDDE 0x00506e70 */
-void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int resetStats)
+void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
 {
 	char buf[0x800];
-	Packet pkt;
-	unsigned char* list[128];
-	unsigned char* stop;
-	unsigned char* p;
-	unsigned char* prev;
-	unsigned char* cur;
-	int count;
-	int idx;
+	int list[128];
+	int stop;
+	int p;
+	int prev;
+	int n;
 	int best;
-	int mask;
+	int score;
 	int bit;
+	int mask;
+	BUILDING_PROTOTYPE* proto;
 	int i;
+	int r;
+	float h;
 	char* sp;
 	char* q;
-	unsigned char tb;
 
 	prev = 0;
-	stop = *(unsigned char**) (entity + 0xb8);
-	cur = 0;
-	count = 0;
+	stop = (int) subjectRecord->current_building.up;
+	n = 0;
 	best = 0;
-	sp = (gm_CityEntity);
-	p = gm_StartFilteredEntitySearch(1, 3, *(unsigned short*) entity);
-	while (p != 0) {
-		cur = 0;
-		idx = *p;
-		tb = *(unsigned char*) ((char*) g_entity_type_table + idx + idx * 0x24c);
-		mask = 0;
-		bit = 0;
-		if (tb > 0x1f) {
-			bit = 1 << (tb - 0x20);
-		}
-		else {
-			mask = 1 << tb;
-		}
-		if (((*(unsigned int*) (((int) &gm_ResidenceBuildingMaskLo))) & mask) == 0 &&
-			((*(unsigned int*) (((int) &gm_ResidenceBuildingMaskHi))) & bit) == 0) {
-			goto ElseBlock;
-		}
-		idx = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
-		if (idx <= best) {
-			goto Append;
-		}
-		if (prev != 0) {
-			list[count++] = prev;
-			cur = prev;
-		}
-		prev = p;
-		best = idx;
-		goto Proc;
-	ElseBlock:
-		if (p == stop) {
-			goto Next;
-		}
-		if (mask != 4) {
-			goto Next;
-		}
-	Append:
-		list[count++] = p;
-		cur = p;
-	Proc:
-		if (cur != 0) {
-			cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
-			pkt.type = 0x1b;
-			pkt.x8 = *(int*) (gm_CityEntity + 4);
-			pkt.xc = -1;
-			pkt.x36 = 2;
-			pkt.x58 = *(int*) (cur + 1);
-			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
-			cm_SendCopyEntityData(&pkt);
-			q = (char*) (((int) gm_EntitySlotTable + 0x4));
-			do {
-				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
-					memset(&pkt, 0, sizeof(pkt));
-					pkt.type = 0x31;
-					pkt.x8 = *(int*) (gm_CityEntity + 4);
-					pkt.xc = *(int*) (cur + 1);
-					*(int*) pkt.name.b = *(int*) (((int) &gm_CurrentYear));
-					*(int*) (pkt.name.b + 4) = *(int*) (((int) &gm_CurrentYear + 0x4));
-					*(int*) (pkt.name.b + 8) = *(int*) (((int) &gm_CurrentYear + 0x8));
-					*(short*) (pkt.name.b + 12) = *(short*) (((int) &gm_CurrentYear + 0xc));
-					pkt.x36 = 1;
-					pkt.x58 = *(int*) q;
-					cm_SendCopyEntityData(&pkt);
+	sp = gm_CityEntity;
+	p = gm_StartFilteredEntitySearch(1, 3, subjectRecord->entity_index.u16);
+	if (p != 0) {
+		do {
+			int cur = 0;
+
+			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) p];
+			bit = 0;
+			mask = 0;
+
+			if (proto->category > 0x1f) {
+				mask = 1 << (proto->category - 0x20);
+			}
+			else {
+				bit = 1 << proto->category;
+			}
+			if ((gm_ResidenceBuildingMaskLo & bit) != 0) {
+				goto L_score;
+			}
+			if ((gm_ResidenceBuildingMaskHi & mask) != 0) {
+				goto L_score;
+			}
+			goto L_else;
+		L_score:
+			score = gm_CalculateGebaeudeValue(p, *(char*) (p + 0x5c));
+			if (score > best) {
+				if (prev != 0) {
+					list[n] = prev;
+					n++;
+					cur = prev;
 				}
-				q += 0x21c;
-			} while ((int) q < ((int) g_entity_base + 0x4));
-		}
-	Next:
-		p = gm_FindNextFilteredEntity();
-		cur = 0;
+				prev = p;
+				best = score;
+			}
+			else {
+				list[n] = p;
+				n++;
+				cur = p;
+			}
+			goto L_send;
+		L_else:
+			if (p == stop) {
+				goto L_next;
+			}
+			if (bit != 4) {
+				goto L_next;
+			}
+			list[n] = p;
+			n++;
+			cur = p;
+		L_send:
+			if (cur != 0) {
+				Packet pkt;
+
+				cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
+				pkt.type = 0x1b;
+				pkt.x8 = *(int*) (gm_CityEntity + 4);
+				pkt.xc = -1;
+				pkt.x36 = 2;
+				pkt.x58 = *(int*) (cur + 1);
+				pkt.x5c = gm_CalculateGebaeudeValue(cur, *(char*) (cur + 0x5c));
+				cm_SendCopyEntityData(&pkt);
+				q = gm_EntityIdField;
+				do {
+					if (*(int*) (q + 0x168) == cur && *(int*) q != subjectRecord->entity_id.s32) {
+						memset(&pkt, 0, sizeof(pkt));
+						pkt.type = 0x31;
+						pkt.x8 = *(int*) (gm_CityEntity + 4);
+						pkt.xc = *(int*) (cur + 1);
+						pkt.x28 = *(int*) &gm_GameTime;
+						pkt.x2c = *(int*) &gm_GameTimeHour;
+						pkt.x30 = gm_GameTimeSliceDword;
+						pkt.x36 = 1;
+						pkt.x34 = gm_GameTimeTailWord;
+						pkt.x58 = *(int*) q;
+						cm_SendCopyEntityData(&pkt);
+					}
+					q += 0x21c;
+				} while ((int) q < ENTITY_SCAN_END);
+			}
+		L_next:
+			p = gm_FindNextFilteredEntity();
+		} while (p != 0);
 	}
-	cm_RequestMoveCredits(
-		*(int*) (sp + 4),
-		-1,
-		(*(unsigned char*) (((int) &gm_ActiveTownIndex))),
-		gm_SumTreasury(entity)
-	);
-	{
-		int group_id = *(int*) (entity + 0xbc);
-		p = (unsigned char*) gm_QueryEntities(group_id, 1, 5);
-	}
+	r = gm_SumTreasury((unsigned short*) subjectRecord);
+	cm_RequestMoveCredits(*(int*) (sp + 4), -1, gm_ActiveTownIndex, r);
+	p = (int) gm_QueryEntities(subjectRecord->linked_list_head, 1, 5);
 	while (p != 0) {
-		cm_SendRemoveLinkedObject(*(int*) (entity + 2), -1, *(int*) (p + 2));
+		cm_SendRemoveLinkedObject(subjectRecord->entity_id.s32, -1, *(int*) (p + 2));
 		p = gm_NextEntityQueryMatch();
 	}
 	cm_RequestMoveCredits(
-		*(int*) (entity + 2),
+		subjectRecord->entity_id.s32,
 		-1,
-		(*(unsigned char*) (((int) &gm_ActiveTownIndex))),
-		gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (((int) &gm_ActiveTownIndex))))
+		gm_ActiveTownIndex,
+		gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex)
 	);
-	if (resetStats != 0) {
+	if (resetAttributes != 0) {
 		unsigned char ui_pos, ui_b0a, ui_b0b, ui_b34;
 		int ui_f08, ui_f0c, ui_f14, ui_f30, ui_z1, ui_z2, ui_z3, ui_z4, ui_z5, ui_z6;
+
 		ui_pos = 100;
 		ui_f08 = 0x10;
 		ui_f14 = 3;
@@ -178,76 +202,86 @@ void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int rese
 		ui_z2 = 0;
 		ui_z3 = 0;
 		ui_z4 = 0;
-		ui_z5 = 0;
-		ui_z6 = 0;
 		ui_b0b = 0;
 		ui_b0a = 0;
 		ui_f0c = -1;
-		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 8, (char*) &ui_pos);
-		cm_AppendPacketFieldDelta(2, 1, ((int) entity - (int) cm_PacketDeltaBase) + 10, (char*) &ui_f08);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x194, (char*) &ui_f14);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x198, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x19c, (char*) &ui_z1);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a0, (char*) &ui_z2);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a4, (char*) &ui_z3);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a8, (char*) &ui_z4);
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1b0, (char*) &ui_b0b);
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1b1, (char*) &ui_b0a);
-		cm_RequestChangeBits(*(int*) (entity + 2), 0x1c8, 4, 0x800000, 0);
+		ui_z5 = 0;
+		ui_z6 = 0;
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (8 - (int) cm_PacketDeltaBase)), (char*) &ui_pos);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (10 - (int) cm_PacketDeltaBase)), (char*) &ui_f08);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x194 - (int) cm_PacketDeltaBase)), (char*) &ui_f14);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x198 - (int) cm_PacketDeltaBase)), (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x19c - (int) cm_PacketDeltaBase)), (char*) &ui_z1);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a0 - (int) cm_PacketDeltaBase)), (char*) &ui_z2);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a4 - (int) cm_PacketDeltaBase)), (char*) &ui_z3);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x1a8 - (int) cm_PacketDeltaBase)), (char*) &ui_z4);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b0 - (int) cm_PacketDeltaBase)), (char*) &ui_b0b);
+		cm_AppendPacketFieldDelta(1, 1, ((int) subjectRecord + (0x1b1 - (int) cm_PacketDeltaBase)), (char*) &ui_b0a);
+		cm_RequestChangeBits(subjectRecord->entity_id.s32, 0x1c8, 4, 0x800000, 0);
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
 		for (i = 0; i < 8; i++) {
-			cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + i * 4 + 0x5c, (char*) &ui_f0c);
+			cm_AppendPacketFieldDelta(
+				4,
+				1,
+				((i * 4 + 0x5c - (int) cm_PacketDeltaBase) + (int) subjectRecord),
+				(char*) &ui_f0c
+			);
 		}
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x24, (char*) &ui_z5);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x24 - (int) cm_PacketDeltaBase)), (char*) &ui_z5);
 		ui_f0c = 0;
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x2c, (char*) &ui_f0c);
-		cm_AppendPacketFieldDelta(2, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x28, (char*) &ui_z6);
+		cm_AppendPacketFieldDelta(4, 1, ((int) subjectRecord + (0x2c - (int) cm_PacketDeltaBase)), (char*) &ui_f0c);
+		cm_AppendPacketFieldDelta(2, 1, ((int) subjectRecord + (0x28 - (int) cm_PacketDeltaBase)), (char*) &ui_z6);
 		cm_RequestChangeAttribute();
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x7c, -*(float*) (entity + 0x3e));
-		cm_RequestChangeFloat(
-			*(int*) (entity + 2),
-			0x14,
-			gm_RandomQuadratic() * 7.0f + 30.0f - *(float*) (entity + 10)
-		);
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x1c, 1000.0f - *(float*) (entity + 0xe));
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x18, 1000.0f - *(float*) (entity + 0xc));
-		cm_RequestChangeFloat(*(int*) (entity + 2), 0x20, 12.0f - *(float*) (entity + 0x10));
-		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x7c, -subjectRecord->f_7c.f32);
+		h = gm_RandomQuadratic();
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x14, h * 7.0f + 30.0f - subjectRecord->pos_y);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x1c, 1000.0f - subjectRecord->scale.f32);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x18, 1000.0f - subjectRecord->pos_z.f32);
+		cm_RequestChangeFloat(subjectRecord->entity_id.s32, 0x20, 12.0f - subjectRecord->rotation.f32);
+		cm_BeginPacketFieldDelta((char*) subjectRecord, subjectRecord->entity_id.s32);
 		for (i = 0; i < 5; i++) {
 			ui_b34 = 0;
-			cm_AppendCommandSyncField(1, 1, (i - (int) cm_PacketDeltaBase) + 0x80 + (int) entity, (char*) &ui_b34);
+			cm_AppendCommandSyncField(
+				1,
+				1,
+				(i - (int) cm_PacketDeltaBase) + 0x80 + (int) subjectRecord,
+				(char*) &ui_b34
+			);
 		}
-		cm_SendSetAttribute();
+		r = cm_SendSetAttribute();
 	}
-	{
-		int amt = gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (((int) &gm_ActiveTownIndex))));
-		io_FormatTextBuffer(outputText, 0x1c4f, *entity, amt);
-	}
+	io_FormatTextBuffer(
+		reportText,
+		0x1c4f,
+		subjectRecord->entity_index.u16,
+		gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex)
+	);
 	if (prev != 0) {
-		io_FormatTextBuffer(buf, "%1G$A", prev);
-		strcat(outputText, buf);
+		io_FormatTextBuffer(buf, (int) s_6999a8, prev);
+		strcat(reportText, buf);
 	}
 	if (stop != 0) {
-		io_FormatTextBuffer(buf, "%1G$A", stop);
-		strcat(outputText, buf);
+		io_FormatTextBuffer(buf, (int) s_6999a8, stop);
+		strcat(reportText, buf);
 	}
-	if (count != 0) {
-		io_FormatTextBuffer(buf, 0x1c50);
-		strcat(outputText, buf);
-		i = 0;
-		while (i < count) {
-			if (i >= 6) {
-				break;
-			}
-			io_FormatTextBuffer(buf, "%1G$A", list[i]);
-			strcat(outputText, buf);
-			i++;
+	if (n == 0) {
+		return;
+	}
+	io_FormatTextBuffer(buf, 0x1c50);
+	strcat(reportText, buf);
+	for (i = 0; i < n; i++) {
+		if (i < 6) {
+			io_FormatTextBuffer(buf, (int) s_6999a8, list[i]);
+			strcat(reportText, buf);
 		}
-		if (i < count) {
-			io_FormatTextBuffer(buf, 0xb6, count - i);
-			strcat(outputText, buf);
+		else {
+			if (i < n) {
+				io_FormatTextBuffer(buf, 0xb6, n - i);
+				strcat(reportText, buf);
+			}
+			return;
 		}
 	}
 }

@@ -17,225 +17,115 @@ typedef struct TaskNode {
 } TaskNode;
 
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int d2_AdvanceTutCh3BookCue(void);
-extern int d2_CheckTutCh3Cat0aBuildGate(int* m);
-extern int d2_CheckTutCh3Cat12BuyGate(int* m);
-extern int d2_CheckTutCh3Msg26Node1d0Gate(int* msg);
-extern int d2_GetTutCh3SubStep(void);
-extern int d2_GetTutSubStepIndex(void);
-extern void cm_SendPlayerReturnToBuilding(int unused);
-extern void d2_FocusTutorialBuilding0x12(void);
-extern void d2_IsTutorialStepAllowed(void);
-extern int d2_CheckTutCh3Action155Gate(int* m);
 void d2_FreeTutorialNodes(int*);
 
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLD)
+/* The step callbacks whose addresses the TUTORIAL_CALLBACK_* values below are. */
+void d2_FocusTutorialBuilding0x12(int a);
+void cm_SendPlayerReturnToBuilding(int unused);
+int d2_CheckTutCh3Action155Gate(int* m);
+int d2_AdvanceTutCh3BookCue(void);
+int d2_CheckTutCh3Cat0aBuildGate(int* m);
+int d2_GetTutSubStepIndex(void);
+int d2_CheckTutCh3Cat12BuyGate(int* m);
+int d2_GetTutCh3SubStep(void);
+int d2_IsTutorialStepAllowed(int* step);
+int d2_CheckTutCh3Msg26Node1d0Gate(int* msg);
+
+/* String literals: as plain numbers they change the register choice of the float constants. */
 #define TUTORIAL_ALLOC_CHAPTER_2INTRO "FTInitChapter2Intro"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_1 "FTInitChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_INTRO ((int) "CHAPTER_3_INTRO")
+#define TUTORIAL_KEY_CHAPTER_3_INTRO "CHAPTER_3_INTRO"
 #define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_1 "FTInitScriptChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_A_MAIN ((int) "CHAPTER_3_A_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_A_REMIND ((int) "CHAPTER_3_A_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_A_DONE ((int) "CHAPTER_3_A_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_A_MAIN "CHAPTER_3_A_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_A_REMIND "CHAPTER_3_A_REMIND"
+#define TUTORIAL_KEY_CHAPTER_3_A_DONE "CHAPTER_3_A_DONE"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_2 "FTInitChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT ((int) "CHAPTER_3_A_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT ((int) "CHAPTER_3_A_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP ((int) "CHAPTER_3_A_STEP_TOP")
+#define TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT "CHAPTER_3_A_STEP_RIGHT"
+#define TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT "CHAPTER_3_A_STEP_LEFT"
+#define TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP "CHAPTER_3_A_STEP_TOP"
 #define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_2 "FTInitScriptChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_MAIN ((int) "CHAPTER_3_B_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_B_REMIND ((int) "CHAPTER_3_B_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX ((int) "Chapter_3_B_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_B_DONE ((int) "CHAPTER_3_B_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_B_MAIN "CHAPTER_3_B_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_B_REMIND "CHAPTER_3_B_REMIND"
+#define TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX "Chapter_3_B_Step_Aux"
+#define TUTORIAL_KEY_CHAPTER_3_B_DONE "CHAPTER_3_B_DONE"
 #define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_2 "FTInitAnimChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT ((int) "CHAPTER_3_B_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT ((int) "CHAPTER_3_B_STEP_LEFT")
+#define TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT "CHAPTER_3_B_STEP_RIGHT"
+#define TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT "CHAPTER_3_B_STEP_LEFT"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_4 "FTInitChapter3Step4"
 #define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_4 "FTInitScriptChapter3Step4"
-#define TUTORIAL_KEY_CHAPTER_3_D_MAIN ((int) "CHAPTER_3_D_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_D_REMIND ((int) "CHAPTER_3_D_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_D_AUX ((int) "Chapter_3_D_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_D_DONE ((int) "CHAPTER_3_D_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_D_MAIN "CHAPTER_3_D_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_D_REMIND "CHAPTER_3_D_REMIND"
+#define TUTORIAL_KEY_CHAPTER_3_D_AUX "Chapter_3_D_Aux"
+#define TUTORIAL_KEY_CHAPTER_3_D_DONE "CHAPTER_3_D_DONE"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_6 "FTInitChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT ((int) "CHAPTER_3_D_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT ((int) "CHAPTER_3_D_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT ((int) "CHAPTER_3_D_STEP_NEXT_LEFT")
+#define TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT "CHAPTER_3_D_STEP_RIGHT"
+#define TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT "CHAPTER_3_D_STEP_LEFT"
+#define TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT "CHAPTER_3_D_STEP_NEXT_LEFT"
 #define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_6 "FTInitScriptChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_MAIN ((int) "CHAPTER_3_E_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_E_REMIND ((int) "CHAPTER_3_E_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX ((int) "Chapter_3_E_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_E_DONE ((int) "CHAPTER_3_E_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_E_MAIN "CHAPTER_3_E_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_E_REMIND "CHAPTER_3_E_REMIND"
+#define TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX "Chapter_3_E_Step_Aux"
+#define TUTORIAL_KEY_CHAPTER_3_E_DONE "CHAPTER_3_E_DONE"
 #define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_6 "FTInitAnimChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT ((int) "CHAPTER_3_E_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT ((int) "CHAPTER_3_E_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP ((int) "CHAPTER_3_E_STEP_TOP")
+#define TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT "CHAPTER_3_E_STEP_RIGHT"
+#define TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT "CHAPTER_3_E_STEP_LEFT"
+#define TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP "CHAPTER_3_E_STEP_TOP"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_7 "FTInitChapter3Step7"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_8 "FTInitChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_F_MAIN ((int) "CHAPTER_3_F_MAIN")
+#define TUTORIAL_KEY_CHAPTER_3_F_MAIN "CHAPTER_3_F_MAIN"
 #define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8 "FTInitAnimChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_G_MAIN ((int) "CHAPTER_3_G_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_G_REMIND ((int) "CHAPTER_3_G_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX ((int) "Chapter_3_G_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_G_DONE ((int) "CHAPTER_3_G_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_G_MAIN "CHAPTER_3_G_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_G_REMIND "CHAPTER_3_G_REMIND"
+#define TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX "Chapter_3_G_Step_Aux"
+#define TUTORIAL_KEY_CHAPTER_3_G_DONE "CHAPTER_3_G_DONE"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_9 "FTInitChapter3Step9"
 #define TUTORIAL_ALLOC_CHAPTER_3STEP_10 "FTInitChapter3Step10"
-#define TUTORIAL_KEY_CHAPTER_3_H_MAIN ((int) "CHAPTER_3_H_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_MAIN ((int) "CHAPTER_3_I_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX ((int) "Chapter_3_I_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_I_DONE ((int) "CHAPTER_3_I_DONE")
+#define TUTORIAL_KEY_CHAPTER_3_H_MAIN "CHAPTER_3_H_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_I_MAIN "CHAPTER_3_I_MAIN"
+#define TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX "Chapter_3_I_Step_Aux"
+#define TUTORIAL_KEY_CHAPTER_3_I_DONE "CHAPTER_3_I_DONE"
 #define TUTORIAL_ALLOC_CHAPTER_3OUTRO "FTInitChapter3Outro"
 #define TUTORIAL_CHAPTER_3_SAMPLE_BANK "TUTORIAL_CHAPTER_3.sbf"
-#define TUTORIAL_KEY_CHAPTER_3_OUTRO ((int) "CHAPTER_3_OUTRO")
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x567b90: addresses read from its body (D18) */
-#define TUTORIAL_ALLOC_CHAPTER_2INTRO "FTInitChapter2Intro"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_1 "FTInitChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_INTRO ((int) "CHAPTER_3_INTRO")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_1 "FTInitScriptChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_A_MAIN ((int) "CHAPTER_3_A_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_A_REMIND ((int) "CHAPTER_3_A_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_A_DONE ((int) "CHAPTER_3_A_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_2 "FTInitChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT ((int) "CHAPTER_3_A_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT ((int) "CHAPTER_3_A_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP ((int) "CHAPTER_3_A_STEP_TOP")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_2 "FTInitScriptChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_MAIN ((int) "CHAPTER_3_B_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_B_REMIND ((int) "CHAPTER_3_B_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX ((int) "Chapter_3_B_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_B_DONE ((int) "CHAPTER_3_B_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_2 "FTInitAnimChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT ((int) "CHAPTER_3_B_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT ((int) "CHAPTER_3_B_STEP_LEFT")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_4 "FTInitChapter3Step4"
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_4 "FTInitScriptChapter3Step4"
-#define TUTORIAL_KEY_CHAPTER_3_D_MAIN ((int) "CHAPTER_3_D_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_D_REMIND ((int) "CHAPTER_3_D_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_D_AUX ((int) "Chapter_3_D_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_D_DONE ((int) "CHAPTER_3_D_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_6 "FTInitChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT ((int) "CHAPTER_3_D_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT ((int) "CHAPTER_3_D_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT ((int) "CHAPTER_3_D_STEP_NEXT_LEFT")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_6 "FTInitScriptChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_MAIN ((int) "CHAPTER_3_E_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_E_REMIND ((int) "CHAPTER_3_E_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX ((int) "Chapter_3_E_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_E_DONE ((int) "CHAPTER_3_E_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_6 "FTInitAnimChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT ((int) "CHAPTER_3_E_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT ((int) "CHAPTER_3_E_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP ((int) "CHAPTER_3_E_STEP_TOP")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_7 "FTInitChapter3Step7"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_8 "FTInitChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_F_MAIN ((int) "CHAPTER_3_F_MAIN")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8 "FTInitAnimChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_G_MAIN ((int) "CHAPTER_3_G_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_G_REMIND ((int) "CHAPTER_3_G_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX ((int) "Chapter_3_G_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_G_DONE ((int) "CHAPTER_3_G_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_9 "FTInitChapter3Step9"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_10 "FTInitChapter3Step10"
-#define TUTORIAL_KEY_CHAPTER_3_H_MAIN ((int) "CHAPTER_3_H_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_MAIN ((int) "CHAPTER_3_I_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX ((int) "Chapter_3_I_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_I_DONE ((int) "CHAPTER_3_I_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3OUTRO "FTInitChapter3Outro"
-#define TUTORIAL_CHAPTER_3_SAMPLE_BANK "TUTORIAL_CHAPTER_3.sbf"
-#define TUTORIAL_KEY_CHAPTER_3_OUTRO ((int) "CHAPTER_3_OUTRO")
-#else
-#define TUTORIAL_ALLOC_CHAPTER_2INTRO "FTInitChapter2Intro"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_1 "FTInitChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_INTRO ((int) "CHAPTER_3_INTRO")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_1 "FTInitScriptChapter3Step1"
-#define TUTORIAL_KEY_CHAPTER_3_A_MAIN ((int) "CHAPTER_3_A_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_A_REMIND ((int) "CHAPTER_3_A_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_A_DONE ((int) "CHAPTER_3_A_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_2 "FTInitChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_RIGHT ((int) "CHAPTER_3_A_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_LEFT ((int) "CHAPTER_3_A_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_A_STEP_TOP ((int) "CHAPTER_3_A_STEP_TOP")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_2 "FTInitScriptChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_MAIN ((int) "CHAPTER_3_B_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_B_REMIND ((int) "CHAPTER_3_B_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_AUX ((int) "Chapter_3_B_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_B_DONE ((int) "CHAPTER_3_B_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_2 "FTInitAnimChapter3Step2"
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_RIGHT ((int) "CHAPTER_3_B_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_B_STEP_LEFT ((int) "CHAPTER_3_B_STEP_LEFT")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_4 "FTInitChapter3Step4"
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_4 "FTInitScriptChapter3Step4"
-#define TUTORIAL_KEY_CHAPTER_3_D_MAIN ((int) "CHAPTER_3_D_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_D_REMIND ((int) "CHAPTER_3_D_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_D_AUX ((int) "Chapter_3_D_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_D_DONE ((int) "CHAPTER_3_D_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_6 "FTInitChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_RIGHT ((int) "CHAPTER_3_D_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_LEFT ((int) "CHAPTER_3_D_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_D_STEP_NEXT_LEFT ((int) "CHAPTER_3_D_STEP_NEXT_LEFT")
-#define TUTORIAL_ALLOC_SCRIPT_CHAPTER_3STEP_6 "FTInitScriptChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_MAIN ((int) "CHAPTER_3_E_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_E_REMIND ((int) "CHAPTER_3_E_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_AUX ((int) "Chapter_3_E_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_E_DONE ((int) "CHAPTER_3_E_DONE")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_6 "FTInitAnimChapter3Step6"
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_RIGHT ((int) "CHAPTER_3_E_STEP_RIGHT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_LEFT ((int) "CHAPTER_3_E_STEP_LEFT")
-#define TUTORIAL_KEY_CHAPTER_3_E_STEP_TOP ((int) "CHAPTER_3_E_STEP_TOP")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_7 "FTInitChapter3Step7"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_8 "FTInitChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_F_MAIN ((int) "CHAPTER_3_F_MAIN")
-#define TUTORIAL_ALLOC_ANIM_CHAPTER_3STEP_8 "FTInitAnimChapter3Step8"
-#define TUTORIAL_KEY_CHAPTER_3_G_MAIN ((int) "CHAPTER_3_G_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_G_REMIND ((int) "CHAPTER_3_G_REMIND")
-#define TUTORIAL_KEY_CHAPTER_3_G_STEP_AUX ((int) "Chapter_3_G_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_G_DONE ((int) "CHAPTER_3_G_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_9 "FTInitChapter3Step9"
-#define TUTORIAL_ALLOC_CHAPTER_3STEP_10 "FTInitChapter3Step10"
-#define TUTORIAL_KEY_CHAPTER_3_H_MAIN ((int) "CHAPTER_3_H_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_MAIN ((int) "CHAPTER_3_I_MAIN")
-#define TUTORIAL_KEY_CHAPTER_3_I_STEP_AUX ((int) "Chapter_3_I_Step_Aux")
-#define TUTORIAL_KEY_CHAPTER_3_I_DONE ((int) "CHAPTER_3_I_DONE")
-#define TUTORIAL_ALLOC_CHAPTER_3OUTRO "FTInitChapter3Outro"
-#define TUTORIAL_CHAPTER_3_SAMPLE_BANK "TUTORIAL_CHAPTER_3.sbf"
-#define TUTORIAL_KEY_CHAPTER_3_OUTRO ((int) "CHAPTER_3_OUTRO")
-#endif
+#define TUTORIAL_KEY_CHAPTER_3_OUTRO "CHAPTER_3_OUTRO"
+
 #if defined(REBREW_GOLD)
 #define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA 0x577790
-#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA ((int) d2_CheckTutMsg1aNotCat12Node74)
+#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA 0x576770
 #define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA 0x5773d0
-#define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA ((int) d2_CheckTutCh3Action155Gate)
-#define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA ((int) d2_AdvanceTutCh3BookCue)
-#define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA ((int) d2_CheckTutCh3Cat0aBuildGate)
-#define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA ((int) d2_GetTutSubStepIndex)
-#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA ((int) d2_CheckTutCh3Cat12BuyGate)
-#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA ((int) d2_GetTutCh3SubStep)
-#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA ((int) d2_IsTutorialStepAllowed)
-#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA ((int) d2_CheckTutCh3Msg26Node1d0Gate)
+#define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA 0x5773a0
+#define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA 0x577750
+#define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA 0x577470
+#define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA 0x5775e0
+#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA 0x5775f0
+#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA 0x5776b0
+#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA 0x576750
+#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA 0x577710
 #elif defined(REBREW_GOLDDETL)
-#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA ((int) d2_FocusTutorialBuilding0x12)
-#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA ((int) d2_CheckTutMsg1aNotCat12Node74)
+#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA 0x565b00
+#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA 0x564ae0
 #define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA 0x565740
 #define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA 0x565710
 #define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA 0x565ac0
 #define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA 0x5657e0
 #define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA 0x565950
-#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA ((int) d2_CheckTutCh3Cat12BuyGate)
-#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA ((int) d2_GetTutCh3SubStep)
-#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA ((int) d2_IsTutorialStepAllowed)
-#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA ((int) d2_CheckTutCh3Msg26Node1d0Gate)
+#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA 0x565960
+#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA 0x565a20
+#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA 0x564ac0
+#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA 0x565a80
 #else
-#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA ((int) d2_FocusTutorialBuilding0x12)
-#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA ((int) d2_CheckTutMsg1aNotCat12Node74)
-#define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA ((int) cm_SendPlayerReturnToBuilding)
-#define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA ((int) d2_CheckTutCh3Action155Gate)
-#define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA ((int) d2_AdvanceTutCh3BookCue)
-#define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA ((int) d2_CheckTutCh3Cat0aBuildGate)
-#define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA ((int) d2_GetTutSubStepIndex)
-#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA ((int) d2_CheckTutCh3Cat12BuyGate)
-#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA ((int) d2_GetTutCh3SubStep)
-#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA ((int) d2_IsTutorialStepAllowed)
-#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA ((int) d2_CheckTutCh3Msg26Node1d0Gate)
+#define TUTORIAL_CALLBACK_FOCUS_BUILDING_0X12_VA 0x57fd60
+#define TUTORIAL_CALLBACK_CHECK_MSG_1A_NOT_CAT_12_NODE_74_VA 0x57ed10
+#define TUTORIAL_CALLBACK_RETURN_PLAYER_TO_BUILDING_VA 0x57f9a0
+#define TUTORIAL_CALLBACK_CHECK_ACTION_155_GATE_VA 0x57f970
+#define TUTORIAL_CALLBACK_ADVANCE_BOOK_CUE_VA 0x57fd20
+#define TUTORIAL_CALLBACK_CHECK_CAT_0A_BUILD_GATE_VA 0x57fa40
+#define TUTORIAL_CALLBACK_GET_TUTORIAL_SUBSTEP_INDEX_VA 0x57fbb0
+#define TUTORIAL_CALLBACK_CHECK_CAT_12_BUY_GATE_VA 0x57fbc0
+#define TUTORIAL_CALLBACK_GET_CHAPTER_3_SUBSTEP_VA 0x57fc80
+#define TUTORIAL_CALLBACK_IS_TUTORIAL_STEP_ALLOWED_VA 0x57ecf0
+#define TUTORIAL_CALLBACK_CHECK_MSG_26_NODE_1D0_GATE_VA 0x57fce0
 #endif
 
 /* ADDRESS: GOLD 0x00579830 */
@@ -502,7 +392,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		goto fail;
 	}
 
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x0] = 0x442dc000;
 		((int*) p[0x19])[0x1] = 0x43960000;
 		((int*) p[0x19])[0x2] = 0x441c8000;
@@ -512,7 +402,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x6] = 0x43bc0000;
 		((int*) p[0x19])[0x7] = 0x43908000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x0] = 0x44660000;
 		((int*) p[0x19])[0x1] = 0x43960000;
 		((int*) p[0x19])[0x2] = 0x44538000;
@@ -533,8 +423,8 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x7] = 0x43dc0000;
 	}
 
-	((int*) p[0x19])[0x9] = 0x430e0000;
 	((int*) p[0x19])[0x8] = 0x420c0000;
+	((int*) p[0x19])[0x9] = 0x430e0000;
 	((int*) p[0x19])[0xa] = 0x428e0000;
 	p[0x1c] = 0x0;
 	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_4);
@@ -727,7 +617,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		goto fail;
 	}
 
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x0] = 0x43080000;
 		((int*) p[0x19])[0x1] = 0x43d70000;
 		((int*) p[0x19])[0x2] = 0x43a80000;
@@ -737,7 +627,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x6] = 0x43e88000;
 		((int*) p[0x19])[0x7] = 0x43430000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x0] = 0x437a0000;
 		((int*) p[0x19])[0x1] = 0x4400c000;
 		((int*) p[0x19])[0x2] = 0x43e90000;
@@ -758,10 +648,10 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x7] = 0x43af0000;
 	}
 
-	((int*) p[0x19])[0xa] = 0x428e0000;
-	((int*) p[0x19])[0x9] = 0x430e0000;
-	((int*) p[0x19])[0x8] = 0x420c0000;
-	if (d2_ViewportWidth == 0x320) {
+	*(int*) (p[0x19] + 0x20) = 0x420c0000;
+	*(int*) (p[0x19] + 0x24) = 0x430e0000;
+	*(int*) (p[0x19] + 0x28) = 0x428e0000;
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0xb] = 0x43e88000;
 		((int*) p[0x19])[0xc] = 0x43430000;
 		((int*) p[0x19])[0xd] = 0x438f0000;
@@ -771,7 +661,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x11] = 0x42e60000;
 		((int*) p[0x19])[0x12] = 0x43ff0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0xb] = 0x440fc000;
 		((int*) p[0x19])[0xc] = 0x43898000;
 		((int*) p[0x19])[0xd] = 0x43da0000;
@@ -792,9 +682,9 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x12] = 0x44228000;
 	}
 
-	((int*) p[0x19])[0x15] = 0x428e0000;
-	((int*) p[0x19])[0x14] = 0x430e0000;
-	((int*) p[0x19])[0x13] = 0x420c0000;
+	*(int*) (p[0x19] + 0x4c) = 0x420c0000;
+	*(int*) (p[0x19] + 0x50) = 0x430e0000;
+	*(int*) (p[0x19] + 0x54) = 0x428e0000;
 	p[0x1c] = 0x0;
 	p[0x1c] = (int) m_alloc(0x74, (const char*) TUTORIAL_ALLOC_CHAPTER_3STEP_7);
 	if (p[0x1c] == 0) {
@@ -947,7 +837,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		goto fail;
 	}
 
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x0] = 0x43e88000;
 		((int*) p[0x19])[0x1] = 0x43430000;
 		((int*) p[0x19])[0x2] = 0x44060000;
@@ -957,7 +847,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x6] = 0x430c0000;
 		((int*) p[0x19])[0x7] = 0x432a0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x0] = 0x440fc000;
 		((int*) p[0x19])[0x1] = 0x43898000;
 		((int*) p[0x19])[0x2] = 0x43f30000;
@@ -981,7 +871,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x8] = 0x420c0000;
 	((int*) p[0x19])[0x9] = 0x430e0000;
 	((int*) p[0x19])[0xa] = 0x428e0000;
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0xb] = 0x42960000;
 		((int*) p[0x19])[0xc] = 0x432a0000;
 		((int*) p[0x19])[0xd] = 0x434e0000;
@@ -991,7 +881,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x11] = 0x43e88000;
 		((int*) p[0x19])[0x12] = 0x43430000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0xb] = 0x43340000;
 		((int*) p[0x19])[0xc] = 0x437f0000;
 		((int*) p[0x19])[0xd] = 0x43620000;
@@ -1015,7 +905,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x13] = 0x420c0000;
 	((int*) p[0x19])[0x14] = 0x430e0000;
 	((int*) p[0x19])[0x15] = 0x428e0000;
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x16] = 0x43e88000;
 		((int*) p[0x19])[0x17] = 0x43430000;
 		((int*) p[0x19])[0x18] = 0x438f0000;
@@ -1025,7 +915,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x1c] = 0x42e60000;
 		((int*) p[0x19])[0x1d] = 0x43ff0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x16] = 0x440fc000;
 		((int*) p[0x19])[0x17] = 0x43898000;
 		((int*) p[0x19])[0x18] = 0x43da0000;
@@ -1049,7 +939,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x1e] = 0x420c0000;
 	((int*) p[0x19])[0x1f] = 0x430e0000;
 	((int*) p[0x19])[0x20] = 0x428e0000;
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x21] = 0x442f0000;
 		((int*) p[0x19])[0x22] = 0x439b0000;
 		((int*) p[0x19])[0x23] = 0x442f0000;
@@ -1059,7 +949,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x27] = 0x442f0000;
 		((int*) p[0x19])[0x28] = 0x439b0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x21] = 0x44670000;
 		((int*) p[0x19])[0x22] = 0x439b0000;
 		((int*) p[0x19])[0x23] = 0x44670000;
@@ -1083,7 +973,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 	((int*) p[0x19])[0x29] = 0x0;
 	((int*) p[0x19])[0x2a] = 0x40e00000;
 	((int*) p[0x19])[0x2b] = 0x41a80000;
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x2c] = 0x442f0000;
 		((int*) p[0x19])[0x2d] = 0x438c0000;
 		((int*) p[0x19])[0x2e] = 0x442f0000;
@@ -1093,7 +983,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x32] = 0x442f0000;
 		((int*) p[0x19])[0x33] = 0x438c0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x2c] = 0x44670000;
 		((int*) p[0x19])[0x2d] = 0x438c0000;
 		((int*) p[0x19])[0x2e] = 0x44670000;
@@ -1268,7 +1158,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		goto fail;
 	}
 
-	if (d2_ViewportWidth == 0x320) {
+	if (d2_ViewportWidth ==0x320) {
 		((int*) p[0x19])[0x0] = 0x43e88000;
 		((int*) p[0x19])[0x1] = 0x43430000;
 		((int*) p[0x19])[0x2] = 0x43e40000;
@@ -1278,7 +1168,7 @@ TaskNode* d2_CreateTutorialChapter3(void)
 		((int*) p[0x19])[0x6] = 0x43260000;
 		((int*) p[0x19])[0x7] = 0x432a0000;
 	}
-	else if (d2_ViewportWidth == 0x400) {
+	else if (d2_ViewportWidth ==0x400) {
 		((int*) p[0x19])[0x0] = 0x440fc000;
 		((int*) p[0x19])[0x1] = 0x43898000;
 		((int*) p[0x19])[0x2] = 0x440d8000;

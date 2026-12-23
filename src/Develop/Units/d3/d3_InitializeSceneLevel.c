@@ -2,83 +2,140 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char g_633450;
 /* clang-format on */
+extern char str_MegaCam[8];
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 
 extern char d3_SceneRootSentinel[];
 extern char d3_SceneRenderListTailSentinel[];
+/* SIZE 0xc */
+typedef struct {
+	float x;
+	float y;
+	float z;
+} LevelVec;
+
+/* SIZE 0xc */
+typedef struct {
+	int color;
+	float f4;
+	float f8;
+} LevelPal;
+
+/* SIZE 0x60 */
+typedef struct {
+	LevelVec a;
+	LevelVec b;
+	LevelPal pal[6];
+} LevelSlot;
+
+/* SIZE 0x214 */
+typedef struct {
+	char p0[0x1f0];
+	void* next;
+	void* prev;
+	char p1f8[0x10];
+	void* level;
+	char p20c[4];
+	unsigned char flags;
+	char p211[3];
+} LevelCamera;
+
+/* SIZE 0x3e0 */
+typedef struct {
+	char p0[0x80];
+	LevelCamera* e80;
+	LevelCamera* e84;
+	LevelCamera* e88;
+	LevelVec pos;
+	LevelVec rot;
+	void* xa4;
+	void* xa8;
+	int xac;
+	int xb0;
+	int xb4;
+	int xb8;
+	LevelVec amb;
+	LevelVec dir;
+	LevelPal tmpl;
+	LevelPal pal[6];
+	LevelSlot slots[7];
+	char p3c8[4];
+	int x3cc;
+	int x3d0;
+	char p3d4[4];
+	int x3d8;
+	char x3dc;
+} Level;
+
 /* Inferred Gold level initialization; object and effect lists start at
  * sentinels. */
 /* ADDRESS: GOLD 0x004475f0 */
 /* ADDRESS: GOLDDE 0x004475f0 */
-char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
+char d3_InitializeSceneLevel(void* levelArg)
 {
-	char *slot, *camera, *dst;
-	volatile char* src;
-	volatile int n;
+	D3_UNIVERSE_VIEW_GOLD* level = (D3_UNIVERSE_VIEW_GOLD*) levelArg;
+	Level* lv = (Level*) level;
+	LevelCamera* e;
 	int i;
-	char flags, glow;
-	if (!level || level->f_80 || level->f_a4) {
+	char* dst;
+	char* src2;
+	int n;
+
+	if (lv == 0 || lv->e80 != 0 || lv->xa4 != 0) {
 		return 0;
 	}
-	camera = d3_SpawnObject(3, "MegaCam");
-	*(char**) (((char*) level) + 0x8c) = 0;
-	*(char**) (((char*) level) + 0x90) = 0;
-	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
-	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
-	*(char**) (((char*) level) + 0x9c) = 0;
-	*(char**) (((char*) level) + 0x98) = 0;
-	*(char**) (((char*) level) + 0xa0) = 0;
-	d3_SetObjectRotation(camera, (float*) (((char*) level) + 0x98));
-	flags = camera[0x210];
-	*(char**) (camera + 0x208) = (char*) level;
-	*(void**) (camera + 0x1f0) = ((void*) d3_SceneRootSentinel);
-	*(void**) (camera + 0x1f4) = (void*) &d3_SceneObjectHeadSentinel;
-	camera[0x210] = flags | 3;
-	level->f_80 = level->f_84 = level->f_88 = camera;
-	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
-	level->f_a8 = (void*) 0xfb95e0;
-	glow = *(char*) &g_633450;
-	level->f_3d8 = 0;
-	level->f_3dc = glow;
-	*(int*) (((char*) level) + 0xbc) = 0x43480000;
-	*(int*) (((char*) level) + 0xc0) = 0x43480000;
-	*(int*) (((char*) level) + 0xc4) = 0x43480000;
-	level->f_ac = 0;
-	level->f_b8 = 0;
-	level->f_b4 = 0;
-	level->f_b0 = 0;
-	level->f_c8 = 0;
-	level->f_cc = 0;
-	level->f_d0 = 0;
-	level->f_d4 = 0;
-	level->f_dc = 0;
-	level->f_d8 = 0;
-	slot = ((char*) level) + 0xe4;
-	for (i = 0; i < 6; ++i) {
-		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xd4);
-		*(int*) slot = *(int*) (((char*) level) + 0xd8);
-		*(int*) (slot + 4) = *(int*) (((char*) level) + 0xdc);
-		slot += 12;
+	e = (LevelCamera*) d3_SpawnObject(3, str_MegaCam);
+	lv->pos.x = 0.0f;
+	lv->pos.y = 0.0f;
+	lv->pos.z = -256.0f;
+	d3_SetNodePosition((char*) e, (float*) &lv->pos);
+	lv->rot.y = 0.0f;
+	lv->rot.x = 0.0f;
+	lv->rot.z = 0.0f;
+	d3_SetObjectRotation((char*) e, (float*) &lv->rot);
+	e->level = lv;
+	e->next = d3_SceneRootSentinel;
+	e->prev = (void*) 0xfc5100;
+	e->flags |= 3;
+	lv->e88 = e;
+	lv->e84 = e;
+	lv->e80 = e;
+	lv->xa4 = d3_SceneRenderListTailSentinel;
+	lv->xa8 = (void*) 0xfb95e0;
+	lv->x3dc = *(char*) 0x633450;
+	lv->x3d8 = 0;
+	lv->amb.x = 200.0f;
+	lv->amb.y = 200.0f;
+	lv->amb.z = 200.0f;
+	lv->xac = 0;
+	lv->xb8 = 0;
+	lv->xb4 = 0;
+	lv->xb0 = 0;
+	lv->dir.x = 0.0f;
+	lv->dir.y = 0.0f;
+	lv->dir.z = 0.0f;
+	lv->tmpl.color = 0;
+	lv->tmpl.f8 = 0.0f;
+	lv->tmpl.f4 = 0.0f;
+	for (i = 0; i < 6; i++) {
+		lv->pal[i].color = lv->tmpl.color;
+		lv->pal[i].f4 = lv->tmpl.f4;
+		lv->pal[i].f8 = lv->tmpl.f8;
 	}
 	n = 0x48;
-	slot = ((char*) level) + 0x12c;
-	src = ((char*) level) + 0xe0;
-	for (i = 0; i < 7; ++i) {
-		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xbc);
-		*(int*) slot = *(int*) (((char*) level) + 0xc0);
-		*(int*) (slot + 4) = *(int*) (((char*) level) + 0xc4);
-		*(int*) (slot + 8) = *(int*) (((char*) level) + 0xc8);
-		*(int*) (slot + 0xc) = *(int*) (((char*) level) + 0xcc);
-		*(int*) (slot + 0x10) = *(int*) (((char*) level) + 0xd0);
-		dst = slot + 0x14;
-		{
-			char* src2;
-			src2 = (char*) src;
+	src2 = (char*) lv->pal;
+	for (i = 0; i < 7; i++) {
+		lv->slots[i].a.x = lv->amb.x;
+		lv->slots[i].a.y = lv->amb.y;
+		lv->slots[i].a.z = lv->amb.z;
+		lv->slots[i].b.x = lv->dir.x;
+		lv->slots[i].b.y = lv->dir.y;
+		lv->slots[i].b.z = lv->dir.z;
+		dst = (char*) lv->slots[i].pal;
 #ifdef NOASM
-			{
+		{
 				char* copy_dst_ = (char*) dst;
 				const char* copy_src_ = (const char*) src2;
 				int copy_len_ = (int) n;
@@ -113,10 +170,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 			}
 			/* clang-format on */
 #endif
-		}
-		slot += 0x60;
 	}
-	level->f_3cc = 4;
-	level->f_3d0 = 15;
+	lv->x3cc = 4;
+	lv->x3d0 = 0xf;
 	return 1;
 }

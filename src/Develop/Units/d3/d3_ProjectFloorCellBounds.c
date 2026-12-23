@@ -25,9 +25,9 @@ typedef struct {
 
 /* Project one corner of the cell box. */
 #define PROJECT_CORNER(out, xs, ys)                                                                                    \
-	q.x = d3_FloorCellAxisXX * (xs) + d3_FloorCellOriginX;                                                             \
-	q.y = d3_FloorCellAxisXY * (xs) + d3_FloorCellOriginY;                                                             \
-	q.z = d3_FloorCellAxisXZ * (xs) + d3_FloorCellOriginZ;                                                             \
+	q.x = d3_FloorCellAxisXX * (xs); q.x += d3_FloorCellOriginX;                                                             \
+	q.y = d3_FloorCellAxisXY * (xs); q.y += d3_FloorCellOriginY;                                                             \
+	q.z = d3_FloorCellAxisXZ * (xs); q.z += d3_FloorCellOriginZ;                                                             \
 	t.x = d3_FloorCellAxisYX * (ys) + q.x;                                                                             \
 	t.y = d3_FloorCellAxisYY * (ys) + q.y;                                                                             \
 	t.z = d3_FloorCellAxisYZ * (ys) + q.z;                                                                             \

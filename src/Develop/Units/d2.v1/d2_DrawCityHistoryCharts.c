@@ -1,3 +1,4 @@
+extern char str_fmt_i[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Win_1015f40 d2_Windows[0x60];
@@ -8,8 +9,10 @@ extern int d2_WindowVerticalMetricsView;
 #ifndef REBREW_GOLD
 #endif
 extern short gm_GameTimeTailWord;
-static const float flt_0_25 = 0.25f;
-extern float g_662924;
+extern float flt_0_25;
+extern float flt_8_0;
+extern float flt_30_0;
+extern char str_fmt_i[3];
 
 typedef struct {
 	int f[10];
@@ -28,6 +31,7 @@ typedef struct {
 int d2_MeasureTextWidth(char*, int);
 void gm_PackGameTime(int*, char*);
 int d2_DrawHistoryGraph(Arg, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
 
 #if defined(REBREW_GOLD)
 #define CHART_WIDTH (*(short*) ((char*) d2_Controls + id * 0x2ec + 0x14))
@@ -35,8 +39,8 @@ int d2_DrawHistoryGraph(Arg, int, int);
 #define CHART_WINDOW_WIDTH (*(short*) (((int) d2_Windows + 8) + win * 0x3c4))
 #define CHART_WINDOW_HEIGHT (*(short*) (((int) d2_Windows + 0xa) + win * 0x3c4))
 #define CHART_PERCENT "%i%"
-/* Gold d2_gui.h declares short coordinates; these calls pass ints. */
-#define CHART_SHOW_TXT ((int (*)(int, int, char*, int)) d2_ShowTxt)
+/* Gold passes 16-bit coordinates. */
+#define CHART_SHOW_TXT d2_ShowTxt
 #else
 #define CHART_WIDTH (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].width)))
 #define CHART_VALUE (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_070)))
@@ -46,6 +50,7 @@ int d2_DrawHistoryGraph(Arg, int, int);
 #define CHART_SHOW_TXT d2_ShowTxt
 #endif
 
+/* ADDRESS: GOLD 0x005c7ac0 */
 /* ADDRESS: GOLDTL 0x005d3d90 */
 /* ADDRESS: GOLDDETL 0x005b55f0 */
 /* ADDRESS: GOLDDE 0x005c7970 */
@@ -92,13 +97,13 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	PLOT_RADIUS_BYTE = 0;
 	d2_DrawLine(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
 	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
-	y = (float) h - 30.0f;
+	y = (float) h - flt_30_0;
 	for (i = 0; i < 4; i++) {
-		n = ((float) i * flt_0_25 * y + g_662924);
+		n = ((float) i * flt_0_25 * y + flt_8_0);
 		d2_DrawLine(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
 	}
 	for (i = 0, n = 0x64; n > 0; i++, n -= 0x19) {
-		io_FormatTextBuffer(loc.buf, (int) CHART_PERCENT, n);
+		io_FormatTextBuffer(loc.buf, CHART_PERCENT, n);
 		id = CHART_SHOW_TXT(3, ((float) i * flt_0_25 * y + 5.0f), loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = 0x23;
 		CHART_VALUE = 1;
@@ -109,13 +114,13 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		x2 = w - 0x37;
 		d2_DrawLine(x2, 8, x1, 8, 0x10, 0x10, 0x10);
 		d2_DrawLine(x2, (h - 0x1e) / 2 + 8, x1, (h - 0x1e) / 2 + 8, 0x10, 0x10, 0x10);
-		io_FormatTextBuffer(loc.buf, (int) "%i", m);
+		io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, m);
 		d = d2_MeasureTextWidth(loc.buf, 0x55) + 2;
-		id = CHART_SHOW_TXT(x1, 5, loc.buf, d2_CurrentWindowId);
+		id = CHART_SHOW_TXT(w - 0x3c, 5, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 		CHART_VALUE = 1;
-		io_FormatTextBuffer(loc.buf, (int) "%i", m / 2);
-		id = CHART_SHOW_TXT(x1, (h - 0x1e) / 2 + 5, loc.buf, d2_CurrentWindowId);
+		io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, m / 2);
+		id = CHART_SHOW_TXT(w - 0x3c, (h - 0x1e) / 2 + 5, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 		CHART_VALUE = 1;
 	}
@@ -125,20 +130,20 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	*(short*) ((char*) loc.src + 0xc) = gm_GameTimeTailWord;
 	gm_PackGameTime(loc.src, loc.out);
 	if (loc.out[1] == 1) {
-		io_FormatTextBuffer(loc.buf, (int) "%i", *(short*) (loc.out + 2));
+		io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, *(short*) (loc.out + 2));
 		d = d2_MeasureTextWidth(loc.buf, 0x55);
 		id = CHART_SHOW_TXT(step * 16 + 0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 	}
 	loc.src[0]--;
 	gm_PackGameTime(loc.src, loc.out);
-	for (i = 0xf; i != 0; i--) {
+	for (i = 0xf; i > 0; i--) {
 		n = step * i + 0x2d;
 		d2_DrawLine(n, h - 0x13, n, h - 0x10, 0x10, 0x10, 0x10);
 		if (loc.out[1] == 1) {
-			io_FormatTextBuffer(loc.buf, (int) "%i", *(short*) (loc.out + 2));
+			io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, *(short*) (loc.out + 2));
 			d = d2_MeasureTextWidth(loc.buf, 0x55);
-			id = CHART_SHOW_TXT(n, h - 0xd, loc.buf, d2_CurrentWindowId);
+			id = CHART_SHOW_TXT(step * i + 0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 			CHART_WIDTH = d;
 			d2_DrawLine(n, h - 0x13, n, h - 0xd, 0x10, 0x10, 0x10);
 		}
@@ -146,7 +151,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		gm_PackGameTime(loc.src, loc.out);
 	}
 	if (loc.out[1] == 1) {
-		io_FormatTextBuffer(loc.buf, (int) "%i", *(short*) (loc.out + 2));
+		io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, *(short*) (loc.out + 2));
 		d = d2_MeasureTextWidth(loc.buf, 0x55);
 		id = CHART_SHOW_TXT(0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;

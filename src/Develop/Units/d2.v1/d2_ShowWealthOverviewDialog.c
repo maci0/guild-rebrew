@@ -4,6 +4,10 @@
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
+extern int g_f8f4b8;
+extern int g_f8f4bc;
+extern int g_f8f4c0;
+extern int g_f8f4c4;
 #if defined(REBREW_GOLDDETL)
 #define WEALTH_VA(tl, de) (de)
 #else
@@ -28,7 +32,6 @@ int d2_ClearWindowChildren(int, int);
 int d2_PopulateOwnerBuildingList(int, int, int);
 int d2_PopulateKreditCards(int, int, int, int, int);
 int main_RunFrameLoop(int, int);
-
 /* ADDRESS: GOLDTL 0x005a6e90 */
 /* ADDRESS: GOLDDETL 0x0058bba0 */
 /* ADDRESS: GOLD 0x0059dd50 */
@@ -62,11 +65,19 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 	dialogWindow = d2_LoadForm(0, 0, ((int) "locations\\geldleihe\\geldleihe_info"));
 	d2_SetForm(dialogWindow, 0);
 
+#ifdef REBREW_GOLD
+	g = d2_CurrentWindowId * 0x3c4;
+	*(int*) ((char*) &g_f8f4b8 + g) = 0xc;
+	*(int*) ((char*) &g_f8f4bc + g) = 0x14;
+	*(int*) ((char*) &g_f8f4c0 + g) = 0xc;
+	*(int*) ((char*) &g_f8f4c4 + g) = 0xc;
+#else
 	g = d2_CurrentWindowId;
 	*(int*) (((int) d2_Windows + WINDOW_INSETS) + g * 0x3cc) = 0xc;
 	*(int*) (((int) d2_Windows + WINDOW_INSETS + 4) + g * 0x3cc) = 0x14;
 	*(int*) (((int) d2_Windows + WINDOW_INSETS + 8) + g * 0x3cc) = 0xc;
 	*(int*) (((int) d2_Windows + WINDOW_INSETS + 12) + g * 0x3cc) = 0xc;
+#endif
 
 	d2_SetForm(dialogWindow, 1);
 	io_AppendText((char*) (0x18ed));
@@ -80,6 +91,18 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 	q2 = d2_GetWindowListItem(dialogWindow, 5, io_AppendText((char*) (0x18f1)));
 	d2_SetForm(dialogWindow, 0);
 
+#ifdef REBREW_GOLD
+	d2_CreateWindowScrollbar(
+		0x206,
+		0x167,
+		(unsigned int) d2_CurrentWindowId,
+		d2_GetFormWindow(dialogWindow, 2),
+		0x100,
+		&s20,
+		&s24,
+		&s1c
+	);
+#else
 	d2_CreateWindowScrollbar(
 		0x206,
 		0x167,
@@ -90,6 +113,7 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 		&s24,
 		&s1c
 	);
+#endif
 	d2_CenterDialogWindows(dialogWindow);
 
 	d2_DialogButtonAction = -1;

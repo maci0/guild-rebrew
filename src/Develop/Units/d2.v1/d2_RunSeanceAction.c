@@ -52,13 +52,13 @@ void d2_ShowModalMessageBox(int, int);
 int gm_SameEntityId(void);
 #define SEANCE_SLOT_PREDICATE ((int) gm_SameEntityId)
 
+/* ADDRESS: GOLD 0x005868d0 */
 /* ADDRESS: GOLDTL 0x0058ee70 */
 /* ADDRESS: GOLDDETL 0x00574b30 */
 /* ADDRESS: GOLDDE 0x00586610 */
 void d2_RunSeanceAction(char* e)
 {
 	Result_58ee70 result;
-	Dialog_58ee70 dlg;
 	unsigned char text[0x100];
 	GV_SLOT_ENTRY* rec;
 	int r;
@@ -72,8 +72,9 @@ void d2_RunSeanceAction(char* e)
 		0xff
 	);
 	if (rec != 0) {
-		dlg.rec_id = rec->f_0;
+		Dialog_58ee70 dlg;
 		dlg.rec = (char*) rec;
+		dlg.rec_id = rec->f_0;
 		v = gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
 		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[rec->f_0]);

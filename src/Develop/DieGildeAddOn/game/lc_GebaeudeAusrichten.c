@@ -16,6 +16,12 @@
 #define NODE_FLAG_BIT 0x80
 #endif
 /* clang-format on */
+extern char str_sgebaeude_s_ogr[19];
+extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
+extern char str_s_sp_BAU_WIMPEL_ogr[21];
+extern char str_sonstiges_sp_WIMPEL_baf[24];
+extern char str_space_lit[2];
+extern char str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G[64];
 #pragma intrinsic(sqrt)
 
 /* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
@@ -47,6 +53,7 @@ typedef struct {
 
 extern unsigned char* lpGebaeudePROT;
 extern int d3_ActiveScene;
+extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern int d3_ActiveCamera;
 extern char* d2_CityScrollMapObjects;
@@ -86,18 +93,18 @@ void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void ReportMessage(char*);
 void io_ClearInputButtonFlags(char);
-#if defined(REBREW_GOLD)
-void io_ClearInputAxes(char);
-#define io_ClearInputButtonFlags io_ClearInputAxes
-#endif
 void UpdateSceneLighting(unsigned char);
 int gm_CalcBuildingCost(int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char d3_GridPointToWorld(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int main_RunFrameLoop(int, int);
+#if defined(REBREW_GOLD)
+char d3_UpdateObjectLighting(char*);
+#endif
 
-#define ADDR_67F0C0 ((int) "%sgebaeude/*%s_%c.ogr")
+extern char str_sgebaeude_s_c_ogr[];
+#define ADDR_67F0C0 ((int) str_sgebaeude_s_c_ogr)
 /* ADDRESS: GOLD 0x0058ffe0 */
 /* ADDRESS: GOLDDE 0x0058ff00 */
 /* ADDRESS: GOLDTL 0x005988b0 */
@@ -116,7 +123,9 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float fObjektPos[3];
 	int iFlag48;
 	int iFlag44;
+#if !defined(REBREW_GOLD)
 	int iKennung2;
+#endif
 	float fVec[3];
 	char* pKontext;
 	float fAusrichtung[3];
@@ -144,10 +153,25 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	BUILDING_RECORD* pSuch;
 	int i;
 	int iFrei;
+#if defined(REBREW_GOLD)
+	char cTreffer;
+#endif
 	unsigned char cTyp;
 	unsigned char cFlag;
 
 	pAktuell = 0;
+#if defined(REBREW_GOLD)
+	pKontext = *(char**) (d3_ActiveScene + 0xb0);
+	iErgebnis = 0;
+	iRot = 0;
+	iAnzahl = 0;
+	iFlag48 = 1;
+	pCandidate = 0;
+	pPrev = 0;
+	fAbstand = 1.0e9f;
+	cTyp = ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].category;
+	iFlag44 = 1;
+#else
 	iFlag48 = 1;
 	pKontext = *(char**) (d3_ActiveScene + 0xb0);
 	iFlag44 = 1;
@@ -158,6 +182,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pPrev = 0;
 	cTyp = ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].category;
 	fAbstand = 1.0e9f;
+#endif
 	if (cTyp == 2) {
 		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
@@ -175,7 +200,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	memset(pListe, 0, sizeof(pListe));
 	memset(pObjekte, 0, sizeof(pObjekte));
-	strcpy(cName, "gb_");
+	*(int*) cName = str_gb_prefix;
 	strcat(cName, ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].name);
 	_strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
@@ -183,7 +208,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			sprintf(cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, cName, (char) (fPruef + 65.0f - 1.0f));
 		}
 		else {
-			sprintf(cPfad, "%sgebaeude/*%s.ogr", d3_GroupsPath, cName);
+			sprintf(cPfad, str_sgebaeude_s_ogr, d3_GroupsPath, cName);
 		}
 		if (vfs_ResolvePath(cPfad, vfs_RootDir, vfs_RootDir, cTmp) != 0) {
 			strcpy(cGruppen[iAnzahl++], cPfad);
@@ -195,7 +220,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 	}
 	if (iAnzahl == 0) {
-		sprintf(cName, "lc_GebaeudeAusrichten(): Could not find any 3D-Object-Group fitting this building...", cPfad);
+		sprintf(cName, str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje, cPfad);
 		ReportMessage(cName);
 		return 0;
 	}
@@ -219,7 +244,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				Key4_5988b0 key;
 
 				d3_TransformPoint(pNaechster, (float*) (pNaechster + 0x4c), fPos);
-				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
+				sprintf(cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
 				d3_InflateObjectTree(pObjekte[i]);
 				d3_SetNodePosition(pObjekte[i], fPos);
@@ -239,7 +264,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					pCandidate = pObjekte[i];
 					pPrev = pCandidate;
 				}
-				d3_ApplyObjectAnimation(pObjekte[i], "sonstiges\\sp_WIMPEL.baf", 1);
+				d3_ApplyObjectAnimation(pObjekte[i], str_sonstiges_sp_WIMPEL_baf, 1);
 			}
 			i++;
 		} while (i < iTreffer);
@@ -273,7 +298,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_ComputeObjectYawToTarget(fObjektPos, pNaechster);
 						d3_SetObjectRotation(pAktuell, fObjektPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
-						d2_ShowStatusBanner(" ");
+						d2_ShowStatusBanner(str_space_lit);
 						if (iRot != 1) {
 							d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 							iRot = 1;
@@ -332,7 +357,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_SetObjectRotation(pAktuell, fAusrichtung);
 					}
 					iFrei = 1;
-					d2_ShowStatusBanner(" ");
+					d2_ShowStatusBanner(str_space_lit);
 					if (iRot != 1) {
 						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 						iRot = 1;
@@ -377,8 +402,23 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 				}
 				if (d3_UpdateCameraController() == 0) {
+#if defined(REBREW_GOLD)
+					int iKennung2;
+#endif
 					int iGitterZ;
 
+#if defined(REBREW_GOLD)
+					cTreffer =
+						d3sm_RaycastScreenPoint((int) pKontext, io_ActiveCursorX, io_ActiveCursorY, &iKennung2, &iGitterZ);
+					if (cTreffer != 0) {
+						cTreffer = d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos);
+					}
+					if (cTreffer != 0) {
+						d3_SetNodePosition(pAktuell, fPos);
+						d3_AlignObjectToTerrain(pAktuell, 1, 0);
+					}
+					d3_UpdateObjectLighting(pAktuell);
+#else
 					if (d3sm_RaycastScreenPoint(
 							(int) pKontext,
 							io_ActiveCursorX,
@@ -390,6 +430,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_SetNodePosition(pAktuell, fPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					}
+#endif
 					fVec[0] = *(float*) (pAktuell + 0x84);
 					fVec[1] = *(float*) (pAktuell + 0x88);
 					fVec[2] = *(float*) (pAktuell + 0x8c);
@@ -415,7 +456,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 
 		laden_fehlgeschlagen:
-			sprintf(cName, "lc_GebaeudeAusrichten(): Could not load 3D-Object-Group '%s'...", cPfad);
+			sprintf(cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, cPfad);
 			ReportMessage(cName);
 			i = 0;
 			do {

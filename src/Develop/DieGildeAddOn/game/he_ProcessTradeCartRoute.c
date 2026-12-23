@@ -8,6 +8,7 @@
 #include <string.h>
 extern int gm_GameTime;
 extern char* cm_PacketDeltaBase;
+extern float flt_0_008;
 extern void* he_TradeCartSearchList;
 
 extern char* gm_ResolveParentEntity(void* record);
@@ -54,7 +55,6 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00567f50 */
 void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 {
-	TIME_JOB job;
 	ROUTING_NODE* route_point;
 	char* target_building;
 	char* entity;
@@ -74,25 +74,21 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 	threshold = (gm_RandomMod(0x20) & 0xffff) + 0x28;
 	age = (unsigned char) rec->f_12.c;
 	if (age < threshold) {
+		TIME_JOB job;
 		unsigned int eid;
-		int saved_time;
-		saved_time = gm_GameTime;
 		memset(&job, 0, sizeof(job));
 		eid = ((ENTITY_SLOT*) entity)->entity_id.u32;
 		job.f08 = eid;
 		job.f0c = eid;
-		job.timestamp.a = saved_time;
-		job.timestamp.b = *(int*) &gm_GameTimeHour;
 		job.f04 = 0x10;
 		job.e36 = 1;
-		job.timestamp.c = gm_GameTimeSliceDword;
-		job.timestamp.d = gm_GameTimeTailWord;
+		job.timestamp = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime(&job.timestamp, 0, 0, 10);
 		job.f58 = rec->entity_id.u32;
 		job.f64 = 5;
 		job.f84 = 0;
 		job.f5c = 100 - (unsigned char) rec->f_12.c;
-		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * 0.008f;
+		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * flt_0_008;
 		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
 		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);
@@ -101,6 +97,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 	route_point = (ROUTING_NODE*) gm_GetChainNodeAtIndex(rec->route_points.u32, rec->transport_route_index.u32);
 	target_building = route_point != 0 ? gm_SearchTable67(route_point->target_table_id) : 0;
 	if (target_building != 0) {
+		TIME_JOB job;
 		if (rec->transport_route_index.s32 == 0) {
 			previous = rec->transport_step_progress;
 			steps[0] = 0x0c;
@@ -131,22 +128,15 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		}
 		found = gm_EntityAccumulate(rec);
 		if (found != 0) {
-			unsigned int eid;
-			unsigned int destination;
 			memset(&job, 0, sizeof(job));
-			eid = ((ENTITY_SLOT*) entity)->entity_id.u32;
-			job.timestamp.a = gm_GameTime;
-			job.timestamp.c = gm_GameTimeSliceDword;
-			job.f08 = eid;
-			job.timestamp.b = *(int*) &gm_GameTimeHour;
-			job.f58 = rec->entity_id.u32;
 			job.f04 = 0x0f;
+			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
 			job.f0c = -1;
 			job.e36 = 2;
-			job.timestamp.d = gm_GameTimeTailWord;
-			destination = *(unsigned int*) (target_building + 1);
+			job.timestamp = *(pos14_7f4c00*) &gm_GameTime;
+			job.f58 = rec->entity_id.u32;
 			job.f5c = *(unsigned int*) (found + 1);
-			job.f60 = destination;
+			job.f60 = *(unsigned int*) (target_building + 1);
 			job.f9e = 1;
 			cm_SendCopyEntityData((int) &job);
 		}

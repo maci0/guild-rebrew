@@ -6,13 +6,13 @@
    rotated component pick one matrix column out of it. */
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d3/d3_object.h"
-extern const float d2_CannonBarrelBasePos[3];
 struct D3_CANNON_CAMERA_NODE {
 	char pad0[0x18c];
 	float worldMatrix[16];
 };
 
 extern float d3_UnitAxisVectors[3];
+extern float flt_half_pi;
 
 extern void d3_SetObjectRotation(void*, float*);
 extern void d3_SetNodePosition(void*, float*);
@@ -25,148 +25,171 @@ extern void __stdcall D3DXMatrixTranspose(float*, float*);
 #endif
 extern int d2_GetControlValue(int);
 
-#if defined(REBREW_GOLDDETL)
-#define BARREL_BASE_POS_VA 0x618e00
-#elif defined(REBREW_GOLD)
-#define BARREL_BASE_POS_VA ((int) d2_CannonBarrelBasePos)
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56d710: paired native operands (D18) */
 #else
-#define BARREL_BASE_POS_VA 0x665f28
+#define ADDR_665F28 0x665f28
 #endif
-static const float flt_quarter_pi = 0.7853982f;
-static const float camera_min_pitch = -0.61086524f;
-static const float cannon_max_pitch = 0.7853982f;
-static const float camera_max_pitch = 0.0f;
-static const float camera_distance = 1450.0f;
+extern float flt_neg_twelfth_pi;
+extern float flt_quarter_pi;
+extern float g_665f1c;
+extern float g_665f20;
+extern float g_665f24;
+extern const float g_665f28[3];
+
+__inline static void vec_scale(float* d, const float* a, float s)
+{
+	d[0] = s * a[0];
+	d[1] = s * a[1];
+	d[2] = s * a[2];
+}
+
+__inline static void vec_add(float* d, const float* b)
+{
+	d[0] += b[0];
+	d[1] += b[1];
+	d[2] += b[2];
+}
+
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
 /* ADDRESS: GOLDDE 0x0057f0e0 */
 void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 {
+	float delta[4];
+	float pos[4];
 	float f;
 	float d1;
-	float z;
 	float iv_scale;
 	float u;
-	float v[8];
-	float m[16];
-	float a[3];
-	void** p;
 	int i;
+	const float* base = g_665f28;
 
-	a[1] = o->f_14.f32;
-	a[2] = 0.0f;
-	a[0] = 0.0f;
-	d3_SetObjectRotation(o->f_98, a);
+	{
+		float rot[4];
+		void** p;
 
-	v[4] = o->f_10.f32;
-	v[5] = 0.0f;
-	v[6] = 0.0f;
-	p = (void**) (((char*) o) + 0x8c);
-	i = 3;
-	do {
-		d3_SetObjectRotation(*p, v + 4);
-		p++;
-		i--;
-	} while (i);
-	v[6] = 0.0f;
-	v[4] = 0.0f;
-	v[5] = 0.0f;
-	*(int*) &v[7] = i;
+		rot[1] = o->f_14.f32;
+		rot[2] = 0.0f;
+		rot[0] = 0.0f;
+		d3_SetObjectRotation(o->f_98, rot);
 
-	p = (void**) d3_GetDefaultParticleColor();
-	TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
-	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - 1.5707964f;
-	*(int*) &v[2] = i;
-	*(int*) &v[4] = i;
-	v[3] = f - o->f_14.f32;
-	d3_SetObjectRotation(o->f_9c, v + 2);
+		rot[0] = o->f_10.f32;
+		rot[2] = 0.0f;
+		rot[1] = 0.0f;
+		p = (void**) &o->f_8c;
+		i = 3;
+		do {
+			d3_SetObjectRotation(*p, rot);
+			p++;
+			i--;
+		} while (i);
+	}
 
-	if (o->f_7c == i) {
+	{
+		float rot[4] = {0.0f, 0.0f, 0.0f};
+		float m[16];
+		void* c;
+
+		c = d3_GetDefaultParticleColor();
+		TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
+		rot[1] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi - o->f_14.f32;
+		rot[0] = rot[2] = 0.0f;
+		d3_SetObjectRotation(o->f_9c, rot);
+	}
+
+	if (o->f_7c == 0) {
 		d3_UpdateCannonAimMatrices((char*) o);
 	}
 
-	v[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0] +
+	{
+	float v[4];
+
+	pos[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[4] * d3_UnitAxisVectors[1] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[8] * d3_UnitAxisVectors[2];
-	v[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0] +
+	pos[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[5] * d3_UnitAxisVectors[1] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[9] * d3_UnitAxisVectors[2];
-	v[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0] +
+	pos[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * d3_UnitAxisVectors[1] +
 		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * d3_UnitAxisVectors[2];
-	d3_NormalizeVector(v);
+	d3_NormalizeVector(pos);
 
-	f = v[0] * 30.0f;
-	d1 = v[1] * 30.0f;
-	z = v[2] * 30.0f;
-	v[0] = o->f_10.f32;
-	v[1] = o->f_14.f32;
-	v[2] = o->f_18.f32;
-	v[4] = o->f_0 - f;
-	v[5] = o->f_4 - d1;
-	v[6] = o->f_8 - z;
-	v[5] = v[5] + 20.0f;
+	v[0] = pos[0] * 30.0f;
+	v[1] = pos[1] * 30.0f;
+	v[2] = pos[2] * 30.0f;
+	pos[0] = o->f_10.f32;
+	pos[1] = o->f_14.f32;
+	pos[2] = o->f_18.f32;
+	v[0] = o->f_0 - v[0];
+	v[1] = o->f_4 - v[1];
+	v[2] = o->f_8 - v[2];
+	v[1] = v[1] + 20.0f;
 
-	f = (v[0] - camera_min_pitch) / (cannon_max_pitch - camera_min_pitch);
-	d1 = (v[0] - -0.2617994f) / (flt_quarter_pi - -0.2617994f);
+	d1 = (pos[0] - g_665f1c) / (g_665f20 - g_665f1c);
+	f = (pos[0] - flt_neg_twelfth_pi) / (flt_quarter_pi - flt_neg_twelfth_pi);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
-	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
-	z = o->f_2c;
+	u = (0.5f - 0.25f * iv_scale) * f;
+	v[1] = (u * o->f_20 + d1) * 30.0f + v[1];
 	u = 1.0f - o->f_20;
 	u = (float) sqrt(u) * 0.3f + u * 0.7f;
 	u = u + iv_scale * o->f_20 * 0.5f;
-	v[0] = (camera_max_pitch - camera_min_pitch) * u * d1 + camera_min_pitch;
-	u = iv_scale * d1 * 0.5f + 1.0f;
-	u = (u * camera_distance * d1 + 50.0f) * o->f_20;
+	pos[0] = u * (g_665f24 - g_665f1c) * f + g_665f1c;
 
-	v[5] = u * o->f_28 + v[5];
-	v[4] = v[4] + u * o->f_24;
-	v[6] = v[6] + u * z;
-	d3_SetNodePosition(d3_ActiveCamera, v + 4);
-	d3_SetObjectRotation(d3_ActiveCamera, v);
-
-	if (o->f_7c == i) {
-		d3_UpdateCannonAimMatrices((char*) o);
-		if (o->f_7c == i) {
-			goto tail;
-		}
+	delta[0] = o->f_24;
+	delta[1] = o->f_28;
+	delta[2] = o->f_2c;
+	vec_scale(delta, delta, (f * ((iv_scale * f * 0.5f + 1.0f) * 1450.0f) + 50.0f) * o->f_20);
+	v[0] = delta[0] + v[0];
+	v[1] = delta[1] + v[1];
+	v[2] = delta[2] + v[2];
+	d3_SetNodePosition(d3_ActiveCamera, v);
+	d3_SetObjectRotation(d3_ActiveCamera, pos);
 	}
+
+	if (o->f_7c == 0) {
+		d3_UpdateCannonAimMatrices((char*) o);
+	}
+	if (o->f_7c != 0) {
 	if (o->f_78.u32 + 0x54 <= o->f_6c.u32) {
-		o->f_7c = i;
-		o->f_78.s32 = i;
-		d3_SetNodePosition(o->f_9c, (float*) BARREL_BASE_POS_VA);
+		o->f_78.s32 = o->f_7c = 0;
+		d3_SetNodePosition(o->f_9c, (float*) base);
 	}
 	else {
+		float w[4];
+
 		if (o->f_78.u32 + 4 > o->f_6c.u32) {
-			f = (float) (__int64) (o->f_6c.u32 - o->f_78.u32) * 0.25f;
+			f = (float) (o->f_6c.u32 - o->f_78.u32) * 0.25f;
 		}
 		else {
-			u = 1.0f - (float) (__int64) (o->f_6c.u32 - o->f_78.u32 - 4) * 0.0125f;
+			u = 1.0f - (float) (o->f_6c.u32 - o->f_78.u32 - 4) * 0.0125f;
 			f = u * u;
 		}
-		v[0] = o->f_24;
-		v[2] = o->f_2c;
-		v[1] = 0.0f;
-		d3_NormalizeVector(v);
+		pos[0] = o->f_24;
+		pos[2] = o->f_2c;
+		pos[1] = 0.0f;
+		d3_NormalizeVector(pos);
 		u = 1.0f;
 		if (o->f_10.f32 > 0.0f) {
-			u = 1.0f - o->f_10.f32 / cannon_max_pitch;
+			u = 1.0f - o->f_10.f32 / g_665f20;
 		}
-		u = u * f * 50.0f;
-		v[0] = u * v[0];
-		v[1] = u * v[1];
-		v[2] = u * v[2];
-		v[0] = o->f_0 - v[0];
-		v[1] = o->f_4 - v[1];
-		v[2] = o->f_8 - v[2];
-		d3_SetNodePosition(o->f_98, v);
-		v[4] = d3_UnitAxisVectors[0] * u + *(float*) BARREL_BASE_POS_VA;
-		v[5] = d3_UnitAxisVectors[1] * u + *(float*) (BARREL_BASE_POS_VA + 4);
-		v[6] = d3_UnitAxisVectors[2] * u + *(float*) (BARREL_BASE_POS_VA + 8);
-		d3_SetNodePosition(o->f_9c, v + 4);
+		pos[0] = (float) (u * f * 50.0f) * pos[0];
+		pos[1] = (float) (u * f * 50.0f) * pos[1];
+		pos[2] = (float) (u * f * 50.0f) * pos[2];
+		pos[0] = o->f_0 - pos[0];
+		pos[1] = o->f_4 - pos[1];
+		pos[2] = o->f_8 - pos[2];
+		d3_SetNodePosition(o->f_98, pos);
+		w[0] = d3_UnitAxisVectors[0];
+		w[1] = d3_UnitAxisVectors[1];
+		w[2] = d3_UnitAxisVectors[2];
+		w[0] = (float) (u * f * 50.0f) * w[0];
+		w[1] = (float) (u * f * 50.0f) * w[1];
+		w[2] = (float) (u * f * 50.0f) * w[2];
+		vec_add(w, base);
+		d3_SetNodePosition(o->f_9c, w);
 		return;
 	}
-tail:
-	p = o->f_98;
-	d3_SetNodePosition(p, (float*) o);
+	}
+	d3_SetNodePosition(o->f_98, (float*) o);
 }

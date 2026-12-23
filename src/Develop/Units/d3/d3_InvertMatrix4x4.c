@@ -3,81 +3,46 @@
 #include <math.h>
 /* clang-format on */
 
+typedef struct
+{
+	float m[4][4];
+} INV_MATRIX;
+
+#define A(i, j) (((INV_MATRIX*) a)->m[i][j])
+#define O(i, j) (((INV_MATRIX*) out)->m[i][j])
+#define det2x2(a, b, c, d) ((a) * (d) - (b) * (c))
+#define det3x3(a1, a2, a3, b1, b2, b3, c1, c2, c3)                                                                     \
+	(a1 * det2x2(b2, b3, c2, c3) - b1 * det2x2(a2, a3, c2, c3) + c1 * det2x2(a2, a3, b2, b3))
+/* determinant of rows r, s, t and columns i, j, k */
+#define MINOR(r, s, t, i, j, k) det3x3(A(r, i), A(r, j), A(r, k), A(s, i), A(s, j), A(s, k), A(t, i), A(t, j), A(t, k))
+
 /* ADDRESS: GOLD 0x00454060 */
 /* ADDRESS: GOLDDE 0x00454070 */
 void d3_InvertMatrix4x4(float* a, float* out)
 {
-	unsigned char row3_z = 14;
-	double p, q, r, s, t;
-	float u;
-	float first, determinant, scale;
+	float determinant, scale;
 
-	q = a[6] * a[15] - a[row3_z] * a[7];
-	p = a[10] * a[15] - a[14] * a[11];
-	r = a[6] * a[11] - a[7] * a[10];
-	first = a[5] * p - a[9] * q + a[13] * r;
-	s = a[15] * a[2] - a[14] * a[3];
-	t = a[11] * a[2] - a[3] * a[10];
-	u = a[7] * a[2] - a[3] * a[6];
-	determinant = first * a[0] - (a[1] * p - a[9] * s + a[13] * t) * a[4] + (a[1] * q - a[5] * s + a[13] * u) * a[8] -
-				  (a[1] * r - a[5] * t + a[9] * u) * a[12];
+	determinant = A(0, 0) * MINOR(1, 2, 3, 1, 2, 3) - A(1, 0) * MINOR(0, 2, 3, 1, 2, 3) +
+				  A(2, 0) * MINOR(0, 1, 3, 1, 2, 3) - A(3, 0) * MINOR(0, 1, 2, 1, 2, 3);
 	if (fabs(determinant) < 1.0e-7f) {
 		d3_TransposeMatrix4x4((int*) a, (int*) out);
 		return;
 	}
 	scale = 1.0f / determinant;
-	out[0] = first * scale;
-	out[1] =
-		-(((a[10] * a[15] - a[14] * a[11]) * a[1] - (a[15] * a[2] - a[14] * a[3]) * a[9] +
-		   (a[11] * a[2] - a[3] * a[10]) * a[13]) *
-		  scale);
-	out[2] = ((a[6] * a[15] - a[14] * a[7]) * a[1] - (a[15] * a[2] - a[14] * a[3]) * a[5] +
-			  (a[7] * a[2] - a[3] * a[6]) * a[13]) *
-			 scale;
-	out[3] =
-		-(((a[6] * a[11] - a[7] * a[10]) * a[1] - (a[11] * a[2] - a[3] * a[10]) * a[5] +
-		   (a[7] * a[2] - a[3] * a[6]) * a[9]) *
-		  scale);
-	out[4] =
-		-(((a[15] * a[10] - a[14] * a[11]) * a[4] - (a[6] * a[15] - a[14] * a[7]) * a[8] +
-		   (a[6] * a[11] - a[7] * a[10]) * a[12]) *
-		  scale);
-	out[5] = ((a[15] * a[10] - a[14] * a[11]) * a[0] - (a[15] * a[2] - a[14] * a[3]) * a[8] +
-			  (a[11] * a[2] - a[3] * a[10]) * a[12]) *
-			 scale;
-	out[6] =
-		-(((a[6] * a[15] - a[14] * a[7]) * a[0] - (a[15] * a[2] - a[14] * a[3]) * a[4] +
-		   (a[7] * a[2] - a[3] * a[6]) * a[12]) *
-		  scale);
-	out[7] = ((a[6] * a[11] - a[7] * a[10]) * a[0] - (a[11] * a[2] - a[3] * a[10]) * a[4] +
-			  (a[7] * a[2] - a[3] * a[6]) * a[8]) *
-			 scale;
-	out[8] = ((a[9] * a[15] - a[13] * a[11]) * a[4] - (a[15] * a[5] - a[7] * a[13]) * a[8] +
-			  (a[11] * a[5] - a[9] * a[7]) * a[12]) *
-			 scale;
-	out[9] =
-		-(((a[9] * a[15] - a[13] * a[11]) * a[0] - (a[1] * a[15] - a[3] * a[13]) * a[8] +
-		   (a[1] * a[11] - a[9] * a[3]) * a[12]) *
-		  scale);
-	out[10] = ((a[15] * a[5] - a[7] * a[13]) * a[0] - (a[1] * a[15] - a[3] * a[13]) * a[4] +
-			   (a[7] * a[1] - a[3] * a[5]) * a[12]) *
-			  scale;
-	out[11] =
-		-(((a[11] * a[5] - a[9] * a[7]) * a[0] - (a[1] * a[11] - a[9] * a[3]) * a[4] +
-		   (a[7] * a[1] - a[3] * a[5]) * a[8]) *
-		  scale);
-	out[12] =
-		-(((a[14] * a[9] - a[13] * a[10]) * a[4] - (a[14] * a[5] - a[13] * a[6]) * a[8] +
-		   (a[10] * a[5] - a[9] * a[6]) * a[12]) *
-		  scale);
-	out[13] = ((a[14] * a[9] - a[13] * a[10]) * a[0] - (a[14] * a[1] - a[13] * a[2]) * a[8] +
-			   (a[1] * a[10] - a[9] * a[2]) * a[12]) *
-			  scale;
-	out[14] =
-		-(((a[14] * a[5] - a[13] * a[6]) * a[0] - (a[14] * a[1] - a[13] * a[2]) * a[4] +
-		   (a[1] * a[6] - a[5] * a[2]) * a[12]) *
-		  scale);
-	out[15] = ((a[10] * a[5] - a[9] * a[6]) * a[0] - (a[1] * a[10] - a[9] * a[2]) * a[4] +
-			   (a[1] * a[6] - a[5] * a[2]) * a[8]) *
-			  scale;
+	O(0, 0) = MINOR(1, 2, 3, 1, 2, 3) * scale;
+	O(0, 1) = -(MINOR(0, 2, 3, 1, 2, 3) * scale);
+	O(0, 2) = MINOR(0, 1, 3, 1, 2, 3) * scale;
+	O(0, 3) = -(MINOR(0, 1, 2, 1, 2, 3) * scale);
+	O(1, 0) = -(MINOR(1, 2, 3, 0, 2, 3) * scale);
+	O(1, 1) = MINOR(0, 2, 3, 0, 2, 3) * scale;
+	O(1, 2) = -(MINOR(0, 1, 3, 0, 2, 3) * scale);
+	O(1, 3) = MINOR(0, 1, 2, 0, 2, 3) * scale;
+	O(2, 0) = MINOR(1, 2, 3, 0, 1, 3) * scale;
+	O(2, 1) = -(MINOR(0, 2, 3, 0, 1, 3) * scale);
+	O(2, 2) = MINOR(0, 1, 3, 0, 1, 3) * scale;
+	O(2, 3) = -(MINOR(0, 1, 2, 0, 1, 3) * scale);
+	O(3, 0) = -(MINOR(1, 2, 3, 0, 1, 2) * scale);
+	O(3, 1) = MINOR(0, 2, 3, 0, 1, 2) * scale;
+	O(3, 2) = -(MINOR(0, 1, 3, 0, 1, 2) * scale);
+	O(3, 3) = MINOR(0, 1, 2, 0, 1, 2) * scale;
 }

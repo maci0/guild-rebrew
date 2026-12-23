@@ -73,7 +73,8 @@ void d3_UpdateSunRays(char* object)
 		a = v > 3.1415927f ? 3.1415927f - (v - 3.1415927f) : v;
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
 		a = fmod(*(float*) (camera + 0x84), 6.2831854820251465);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, 6.2831854820251465));
+		result = fmod(a, 6.2831854820251465);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, result);
 	}
 	if (SonnenstrahlenAktiv == 1) {
 		a = (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
@@ -105,8 +106,11 @@ void d3_UpdateSunRays(char* object)
 	}
 }
 #else
+extern float flt_1;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-static const float flt_0_002 = 0.002f;
+extern float flt_128_0;
+extern float flt_0_002;
+extern double dbl_two_pi;
 D3_OBJECT_VIEW_TL* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_DestroySunRayObject(char*);
 
@@ -138,7 +142,7 @@ void d3_UpdateSunRays(char* obj)
 		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (obj + 0x88);
-			if (fabs(a) >= 0.01f) {
+			if (fabs(a) >= 0.01) {
 				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[0] = 0.0f;
 				pos[1] = a;
@@ -151,24 +155,24 @@ void d3_UpdateSunRays(char* obj)
 		char* camera;
 		float v;
 		camera = d3_ActiveCamera;
-		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), 6.2831855f);
+		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), dbl_two_pi);
 		if (a < flt_0_0) {
 			a += 6.2831855f;
 		}
-		v = fmod(a, 6.2831855f);
-		a = v > 3.1415927f ? 3.1415927f - (v - 3.1415927f) : v;
+		v = fmod(a, dbl_two_pi);
+		a = v > flt_pi ? flt_pi - (v - flt_pi) : v;
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
-		a = fmod(*(float*) (camera + 0x84), 6.2831855f);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, 6.2831855f));
+		a = fmod(*(float*) (camera + 0x84), dbl_two_pi);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, dbl_two_pi));
 	}
 	if (SonnenstrahlenAktiv == 1) {
 		a = (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
-		if (a >= 1.0) {
+		if (a >= dbl_1_0) {
 			SonnenstrahlenAktiv = 0;
 		}
 	}
 	else if (SonnenstrahlenAktiv == -1) {
-		a = 1.0f - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
+		a = flt_1 - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
 		if (a <= 0.0) {
 			SonnenstrahlenAktiv = 0;
 			d3_DestroySunRayObject(obj);
@@ -177,14 +181,14 @@ void d3_UpdateSunRays(char* obj)
 		}
 	}
 	else {
-		a = 1.0f;
+		a = flt_1;
 	}
 	{
 		SUNRAY_COLOR color;
 
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (((a * result) * x) * 128.0f);
+		color.a = (((a * result) * x) * flt_128_0);
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 	}
 }

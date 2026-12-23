@@ -19,6 +19,8 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #endif
 extern char str_empty[];
+extern char str_locations_geldleihe_Wechsel[];
+extern char str_kredit[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* txt_TextEntries[];
@@ -83,9 +85,9 @@ char* itoa(int, char*, int);
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ClearSelectedControl
-#define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
+#define EXCH_FORM str_locations_geldleihe_Wechsel
 #define EXCH_EMPTY str_empty
-#define EXCH_LOG "kredit"
+#define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
 #define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
@@ -103,8 +105,9 @@ char* itoa(int, char*, int);
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDETL 0x0058a6e0 */
 /* ADDRESS: GOLDDE 0x0059c700 */
-void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
+void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 {
+	BUILDING_RECORD* exchange_building = (BUILDING_RECORD*) exchange_buildingArg;
 	int offset_or_control_id;
 	int exchange_units, counterpart_currency, source_currency, selected_units, trace_command_id, exchange_image_id,
 		dialogId;
@@ -116,7 +119,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 	EXCHANGE_INVENTORY_ROW bank_rows[16];
 	EXCHANGE_INVENTORY_ROW player_rows[16];
 	char buf[256];
-	float value, fee, factor;
+	float value, fee;
 
 	offset_or_control_id = 0;
 	source_inventory = offset_or_control_id;
@@ -133,8 +136,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 	player_scroll_down = d2_GetWindowListItem(dialogId, 0, 3);
 	bank_scroll_up = d2_GetWindowListItem(dialogId, 0, 1);
 	bank_scroll_down = d2_GetWindowListItem(dialogId, 0, 0);
-	offset_or_control_id = d2_GetWindowListItem(dialogId, 0, 4);
-	exchange_image_control = offset_or_control_id;
+	exchange_image_control = d2_GetWindowListItem(dialogId, 0, 4);
 	d2_SetForm(dialogId, 0);
 	EXCH_FRAME(d2_CurrentWindowId, 0x73b, 0x73f);
 	d2_SetForm(dialogId, 0);
@@ -173,7 +175,6 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 	);
 	d2_SetMouseTooltip(EXCH_TOOLTIP);
 	d2_SetOverlayAnimation(0, 0);
-	active_row_index = -1;
 	do {
 		if (io_RightButtonReleased) {
 			if (CountDisplayCounters()) {
@@ -193,50 +194,50 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 			}
 		}
 		ResetDisplayCounters();
-		if (source_inventory != 2) {
-			active_row_index =
-				d2_PopulateInventoryGrid(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1);
-			if (active_row_index != -1) {
-				if (!EXCH_HOVER || !source_inventory) {
-					io_FormatTextBuffer(
-						buf,
-						0x18fa,
-						bank_rows[active_row_index].selected_units,
-						bank_rows[active_row_index].currency_id * 2 + 0x9a8
-					);
-					d2_SetMouseTooltip(buf);
-				}
-				source_inventory = 1;
-				exchange_image_id = 0x4f8;
-				source_row_index = active_row_index;
-				goto label_image_done;
+		if (source_inventory != 2
+			&& (active_row_index = d2_PopulateInventoryGrid(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1))
+				   != -1) {
+			if (!EXCH_HOVER || !source_inventory) {
+				io_FormatTextBuffer(
+					buf,
+					0x18fa,
+					bank_rows[active_row_index].selected_units,
+					bank_rows[active_row_index].currency_id * 2 + 0x9a8
+				);
+				d2_SetMouseTooltip(buf);
 			}
-		}
-		active_row_index = d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, player_rows, dialogId, 4, 1);
-		if (active_row_index == -1) {
+			source_inventory = 1;
 			source_row_index = active_row_index;
+		}
+		else if ((active_row_index = d2_PopulateInventoryGrid(EXCH_PLAYER_LIST, player_rows, dialogId, 4, 1)) != -1) {
+			if (!EXCH_HOVER || !source_inventory) {
+				io_FormatTextBuffer(
+					buf,
+					0x18f8,
+					player_rows[active_row_index].selected_units,
+					player_rows[active_row_index].currency_id * 2 + 0x9a8
+				);
+				d2_SetMouseTooltip(buf);
+			}
+			source_inventory = 2;
+			source_row_index = active_row_index;
+		}
+		else {
 			source_inventory = 0;
 			d2_SetMouseTooltip(EXCH_TOOLTIP);
+			source_row_index = -1;
+		}
+		if (source_inventory == 0) {
 			d2_SetElementImage(exchange_image_control, 0x4f7);
-			goto label_counts;
 		}
-		if (!EXCH_HOVER || !source_inventory) {
-			io_FormatTextBuffer(
-				buf,
-				0x18f8,
-				player_rows[active_row_index].selected_units,
-				player_rows[active_row_index].currency_id * 2 + 0x9a8
-			);
-			d2_SetMouseTooltip(buf);
+		else if (source_inventory == 1) {
+			d2_SetElementImage(exchange_image_control, 0x4f8);
 		}
-		exchange_image_id = 0x4f9;
-		source_row_index = active_row_index;
-		source_inventory = 2;
-	label_image_done:
-		d2_SetElementImage(exchange_image_control, exchange_image_id);
-	label_counts:
+		else {
+			d2_SetElementImage(exchange_image_control, 0x4f9);
+		}
 		bank_row_count_or_reset_offset = d2_CountActiveListRows(bank_rows);
-		row_count_or_counterpart_index = d2_CountActiveListRows(player_rows);
+		active_row_index = d2_CountActiveListRows(player_rows);
 		if (bank_row_count_or_reset_offset <= 4) {
 			EXCH_VISIBLE(bank_scroll_up, 0);
 			EXCH_VISIBLE(bank_scroll_down, 0);
@@ -249,7 +250,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 			itoa(bank_row_count_or_reset_offset, buf, 10);
 			d2_SetLabelText(bank_row_count_label, buf);
 		}
-		if (row_count_or_counterpart_index <= 4) {
+		if (active_row_index <= 4) {
 			EXCH_VISIBLE(player_scroll_up, 0);
 			EXCH_VISIBLE(player_scroll_down, 0);
 			EXCH_VISIBLE(player_row_count_label, 0);
@@ -258,7 +259,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 			EXCH_VISIBLE(player_scroll_up, 1);
 			EXCH_VISIBLE(player_scroll_down, 1);
 			EXCH_VISIBLE(player_row_count_label, 1);
-			itoa(row_count_or_counterpart_index, buf, 10);
+			itoa(active_row_index, buf, 10);
 			d2_SetLabelText(player_row_count_label, buf);
 		}
 		if (d2_DialogButtonAction == 3 || d2_DialogButtonAction == 4) {
@@ -282,17 +283,19 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 		if (source_inventory == 1) {
 			row_count_or_counterpart_index = d2_FindSelectedListRow(player_rows);
 			if (row_count_or_counterpart_index != -1) {
-				counterpart_currency = player_rows[row_count_or_counterpart_index].currency_id;
-				source_currency = bank_rows[source_row_index].currency_id;
-				if (counterpart_currency == source_currency) {
+				int counterpart_currency, source_currency, selected_units, converted_amount, exchange_amount;
+				float value, fee;
+				if (player_rows[row_count_or_counterpart_index].currency_id == bank_rows[source_row_index].currency_id) {
 					d2_SetMouseTooltip(EXCH_SAME_CURRENCY);
 				}
 				else {
+					counterpart_currency = player_rows[row_count_or_counterpart_index].currency_id;
+					source_currency = bank_rows[source_row_index].currency_id;
 					selected_units = bank_rows[source_row_index].selected_units;
-					factor = (exchange_building->f_6d * 0.01);
+					fee = (exchange_building->f_6d * 0.01);
 					value = gm_TradeUnitsToAmount(selected_units, source_currency);
 					if (gm_LocalPlayerSlot != exchange_building->slot_index.u16) {
-						fee = value * factor;
+						fee = value * fee;
 						converted_amount = gm_TradeUnitsToAmount(1, source_currency);
 						if (!((float) converted_amount < fee)) {
 							fee = gm_TradeUnitsToAmount(1, source_currency);
@@ -379,16 +382,16 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 		else if (source_inventory == 2) {
 			row_count_or_counterpart_index = d2_FindSelectedListRow(bank_rows);
 			if (row_count_or_counterpart_index != -1) {
-				counterpart_currency = bank_rows[row_count_or_counterpart_index].currency_id;
-				source_currency = player_rows[source_row_index].currency_id;
-				if (source_currency == counterpart_currency) {
+				if (player_rows[source_row_index].currency_id == bank_rows[row_count_or_counterpart_index].currency_id) {
 					d2_ShowStatusBanner(EXCH_SAME_CURRENCY);
 				}
 				else {
+					counterpart_currency = bank_rows[row_count_or_counterpart_index].currency_id;
+					source_currency = player_rows[source_row_index].currency_id;
 					selected_units = player_rows[source_row_index].selected_units;
-					exchange_units = bank_rows[row_count_or_counterpart_index].available_units < selected_units
+					exchange_units = bank_rows[row_count_or_counterpart_index].available_units < player_rows[source_row_index].selected_units
 										 ? bank_rows[row_count_or_counterpart_index].available_units
-										 : selected_units;
+										 : player_rows[source_row_index].selected_units;
 					value = gm_TradeUnitsToAmount(exchange_units, counterpart_currency);
 					if (gm_LocalPlayerSlot != exchange_building->slot_index.u16) {
 						fee = ((exchange_building->f_6d * 0.01) * value);
@@ -402,7 +405,15 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 					}
 					converted_amount =
 						gm_TradeUnitsToAmount(player_rows[source_row_index].available_units, source_currency);
-					if (!((float) converted_amount < value)) {
+					if ((float) converted_amount < value) {
+						io_FormatTextBuffer(
+							buf,
+							0x18fd,
+							player_rows[row_count_or_counterpart_index].currency_id * 2 + 0x9a8
+						);
+						d2_ShowStatusBanner(buf);
+					}
+					else {
 						gm_TradeUnitsToAmount(exchange_units, source_currency);
 						cm_SendLogAction(EXCH_LOG);
 						exchange_amount = value;
@@ -459,10 +470,6 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 								);
 							}
 						}
-					}
-					else {
-						io_FormatTextBuffer(buf, 0x18fd, counterpart_currency * 2 + 0x9a8);
-						d2_ShowStatusBanner(buf);
 					}
 				}
 			}

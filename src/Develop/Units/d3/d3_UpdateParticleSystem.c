@@ -24,15 +24,15 @@
 /* ADDRESS: GOLDDE 0x004156a0 */
 char d3_UpdateParticleSystem(unsigned char* P, int pos)
 {
-	int killed;
-	float normal[4]; /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
 	unsigned char* P_local = P;
-	int spawned;
-	int i;
+	float normal[4]; /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
 	unsigned char* E;
+	int spawned;
+	int killed;
+	int i;
 	unsigned int d;
 	float ratio;
-	float f, vx, vy, vz, nlen;
+	float f, vx, vy, vz, nlen, len;
 
 	spawned = 0;
 	killed = 0;
@@ -50,13 +50,17 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 			d = (unsigned int) pos - *(unsigned int*) (E + 0x30);
 			f = (float) d * 0.33333334f;
 			*(int*) (E + 0x30) = pos;
-			*(float*) (E + 0x38) = vx = f * *(float*) E + *(float*) (E + 0x38);
-			*(float*) (E + 0x3c) = vy = f * *(float*) (E + 4) + *(float*) (E + 0x3c);
-			*(float*) (E + 0x40) = vz = f * *(float*) (E + 8) + *(float*) (E + 0x40);
-			nlen = sqrt(
+			vx = f * *(float*) E + *(float*) (E + 0x38);
+			*(float*) (E + 0x38) = f * *(float*) E + *(float*) (E + 0x38);
+			vy = f * *(float*) (E + 4) + *(float*) (E + 0x3c);
+			*(float*) (E + 0x3c) = f * *(float*) (E + 4) + *(float*) (E + 0x3c);
+			vz = f * *(float*) (E + 8) + *(float*) (E + 0x40);
+			*(float*) (E + 0x40) = f * *(float*) (E + 8) + *(float*) (E + 0x40);
+			len = sqrt(
 				*(float*) E * *(float*) E + *(float*) (E + 4) * *(float*) (E + 4) +
 				*(float*) (E + 8) * *(float*) (E + 8)
 			);
+			nlen = len;
 			if (!((float) sqrt(vz * vz + vy * vy + vx * vx) <= *(float*) (P_local + 0xc)) ||
 				!(nlen > *(float*) (P_local + 0x14))) {
 				*(float*) (E + 4) = *(float*) (E + 4) - f * *(float*) (P_local + 0x1c);
@@ -70,9 +74,18 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 					E[0x51] &= ~1u;
 				}
 				else {
-					*(float*) (E + 0x38) = normal[0] * (*(float*) (P_local + 0xc));
-					*(float*) (E + 0x3c) = normal[1] * (*(float*) (P_local + 0xc));
-					*(float*) (E + 0x40) = normal[2] * (*(float*) (P_local + 0xc));
+					{
+						float radius = *(float*) (P_local + 0xc);
+						*(float*) (E + 0x38) = radius * normal[0];
+					}
+					{
+						float radius = *(float*) (P_local + 0xc);
+						*(float*) (E + 0x3c) = radius * normal[1];
+					}
+					{
+						float radius = *(float*) (P_local + 0xc);
+						*(float*) (E + 0x40) = radius * normal[2];
+					}
 					f = (normal[2] * *(float*) (E + 8) + (normal[1] * *(float*) (E + 4) + normal[0] * *(float*) E)) *
 						-2.0f;
 					vx = normal[0] * f + *(float*) E;
@@ -80,7 +93,7 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 					vy = normal[1] * f + *(float*) (E + 4);
 					*(float*) (E + 4) = vy;
 					vz = normal[2] * f + *(float*) (E + 8);
-					*(float*) (E + 8) = vz;
+					*(float*) (E + 8) = normal[2] * f + *(float*) (E + 8);
 					if (nlen > *(float*) (P_local + 0x14)) {
 						{
 							float damping = *(float*) (P_local + 0x18);
@@ -90,7 +103,10 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 							float damping = *(float*) (P_local + 0x18);
 							*(float*) (E + 4) = damping * vy;
 						}
-						*(float*) (E + 8) = *(float*) (P_local + 0x18) * vz;
+						{
+							float damping = *(float*) (P_local + 0x18);
+							*(float*) (E + 8) = damping * vz;
+						}
 					}
 				}
 			}
@@ -121,14 +137,14 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) (E + 8) =
-			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
+			(rand() * 3.0518509e-05f) * ((2.0f **(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) E *= ratio;
-		*(float*) (E + 4) *= ratio;
-		*(float*) (E + 8) *= ratio;
+		{ float r = ratio; *(float*) (E + 4) = r * *(float*) (E + 4); }
+		{ float r = ratio; *(float*) (E + 8) = r * *(float*) (E + 8); }
 		*(int*) (E + 0x4c) = *(int*) (P_local + D3_PARTICLE_COLOR_OFFSET);
 		*(float*) (E + 0x10) = 255.0f;
-		*(int*) (E + 0x48) = *(int*) (P_local + 0xe4);
+		*(float*) (E + 0x48) = *(float*) (P_local + 0xe4);
 		*(int*) (E + 0x30) = pos;
 		E[0x51] |= 1u;
 		spawned++;

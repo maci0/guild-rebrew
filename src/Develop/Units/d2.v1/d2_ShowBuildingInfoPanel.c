@@ -39,6 +39,10 @@ extern int d2_InfoPanelTopButtonId;
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
+extern char str_panel_infopanel_gebaeude[];
+extern char str_Z_s_A_s_A_s[];
+extern char str_Z_s_A_s[];
+extern char str_Transport[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 extern ENTITY_REC_VIEW gm_EntitySlotTable[];
@@ -89,24 +93,24 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 	int pct;
 	register int kind;
 	unsigned char* t;
-	char r;
+	int r;
 
 	pct = gm_GetEntityMood(building);
 	if (d2_InfoPanelFormId == -1) {
-		d2_InfoPanelFormId = d2_LoadForm(INFOPANEL_SCREEN_W - 0x68, 0x106, "panel\\infopanel_gebaeude");
+		d2_InfoPanelFormId = d2_LoadForm(INFOPANEL_SCREEN_W - 0x68, 0x106, str_panel_infopanel_gebaeude);
 		d2_SetForm(d2_InfoPanelFormId, 1);
 		if (*building != 0x47) {
 			io_FormatEntityNameMarkup(*(unsigned short*) (building + 0x27), 2, 1, name);
 			if (building[5] != 0) {
 				_t7 = *building * 14 + 0x48e;
-				io_AppendText("$Z%s$A%s$A>%s<", name, _t7, building + 5);
+				io_AppendText(str_Z_s_A_s_A_s, name, _t7, building + 5);
 			}
 			else {
-				io_AppendText("$Z%s$A%s", name, *building * 14 + 0x48e);
+				io_AppendText(str_Z_s_A_s, name, *building * 14 + 0x48e);
 			}
 		}
 		else {
-			io_AppendText("$Z%s$A%s", 0x870, &gm_TownTable[*(int*) (building + 0x65)]);
+			io_AppendText(str_Z_s_A_s, 0x870, &gm_TownTable[*(int*) (building + 0x65)]);
 		}
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildingIconId = d2_AddElementToWindow(
@@ -135,8 +139,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		else {
 			kind = gm_GetBuildingTypeCategory(*building);
 			t = (unsigned char*) &*(((BUILDING_PROTOTYPE*) lpGebaeudePROT) + (*building));
-			r = ((unsigned char (*)(int, unsigned char*, int, int))
-					 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
+			r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot ||
 				*(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
@@ -150,7 +153,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 				if (d2_InteriorBuilding == 0) {
 					if (0) {
 					}
-					d2_InfoPanelInventoryBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) "Transport");
+					d2_InfoPanelInventoryBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) str_Transport);
 				}
 			}
 			else {

@@ -14,10 +14,19 @@ typedef struct D3_FLICKER_VERTEX {
 	} color;
 } D3_FLICKER_VERTEX;
 
+typedef union D3_LIT_COLOR {
+	unsigned int value;
+	struct {
+		unsigned char blue;
+		unsigned char green;
+		unsigned char red;
+	} channel;
+} D3_LIT_COLOR;
+
 /* SIZE 0x08 */
 typedef struct D3_LIT_VERTEX_ENTRY {
 	D3_FLICKER_VERTEX* vertex;
-	unsigned int color;
+	D3_LIT_COLOR color;
 } D3_LIT_VERTEX_ENTRY;
 
 typedef struct D3_LIGHT_NODE {
@@ -68,7 +77,8 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 {
 	D3_LIGHT_NODE* node;
 	D3_FLICKER_VERTEX* vertex;
-	unsigned int color;
+	D3_LIT_VERTEX_ENTRY* entry;
+	D3_LIT_COLOR color;
 	unsigned int elapsed;
 	unsigned int period;
 	int shade;
@@ -84,6 +94,7 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 	char* object;
 	int tick;
 	int i;
+	int* out;
 
 	tick = gm_GameTicks;
 	period = light->data->flicker_period;
@@ -114,13 +125,14 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 			continue;
 		}
 		if (g_633450) {
-			for (k = 0; k < node->count; k++) {
-				vertex = node->entries[k].vertex;
+			entry = node->entries;
+			for (k = node->count; k > 0; k--, entry++) {
+				vertex = entry->vertex;
 				if ((vertex->color.value & 0xffffff) != 0xffffff) {
-					color = node->entries[k].color;
-					red = (int) ((color >> 16) & 0xff) * strength + vertex->color.channel.red;
-					green = (int) ((color >> 8) & 0xff) * strength + vertex->color.channel.green;
-					blue = (int) (color & 0xff) * strength + vertex->color.channel.blue;
+					color = entry->color;
+					red = color.channel.red * strength + vertex->color.channel.red;
+					green = color.channel.green * strength + vertex->color.channel.green;
+					blue = color.channel.blue * strength + vertex->color.channel.blue;
 					peak = MAX(MAX(red, green), blue);
 					if (peak <= 255.0f) {
 						d3_FloatToInt(&shade, red);
@@ -132,7 +144,8 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 					}
 					else {
 						peak = 255.0f / peak;
-						d3_FloatToInt(&shade, red * peak);
+						red *= peak;
+						d3_FloatToInt(&shade, red);
 						vertex->color.channel.red = (unsigned char) shade;
 						d3_FloatToInt(&shade, green * peak);
 						vertex->color.channel.green = (unsigned char) shade;
@@ -144,11 +157,13 @@ void d3_ApplyLightFlicker(D3_FLICKER_LIGHT* light)
 		}
 		else {
 			strength *= 0.25;
-			for (k = 0; k < node->count; k++) {
-				vertex = node->entries[k].vertex;
+			entry = node->entries;
+			for (k = node->count; k > 0; k--, entry++) {
+				vertex = entry->vertex;
 				if (vertex->color.channel.red != 0x3f) {
-					color = node->entries[k].color;
-					d3_FloatToInt(&shade, (int) ((color >> 16) & 0xff) * strength);
+					color = entry->color;
+					out = &shade;
+					d3_FloatToInt(out, color.channel.red * strength);
 					vertex->color.channel.red = (unsigned char) ((unsigned int) shade < 0x3f ? shade : 0x3f);
 				}
 			}

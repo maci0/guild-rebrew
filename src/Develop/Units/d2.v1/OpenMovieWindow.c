@@ -4,6 +4,7 @@
 #include <string.h>
 #include <windows.h>
 /* clang-format on */
+extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
 
@@ -82,52 +83,56 @@ extern const GUID CLSID_FilterGraph;
 #define ADDR_66F940 ((int) &IID_IMediaEventEx)
 #define ADDR_66F960 ((int) &IID_IMediaControl)
 #define ADDR_6707A0 ((int) &CLSID_FilterGraph)
+
+/* SIZE 0x148 */
+typedef struct {
+	char f_0[8];
+	int id;
+	int flags;
+	char name[0x104];
+	void* hwnd;
+	int f_118;
+	Com* com[11]; /* interface pointers, 0x11c..0x144 */
+} MovieClient;
+
+#define VCOM(off) (v->com[((off) - 0x11c) / 4])
+#define VCOM_QUERY(off, iid, out)                                                                                      \
+	((*(long(__stdcall**)(Com*, void*, void**)) VCOM(off)->vt)(VCOM(off), (void*) (iid), (void**) &VCOM(out)))
+#define VIDEO_FAIL()                                                                                                   \
+	ReleaseVideoInterfaces((char*) v);                                                                                 \
+	FreeVideoListNode((char*) v);                                                                                      \
+	return 0
 /* ADDRESS: GOLDTL 0x0041e680 */
 /* ADDRESS: GOLD 0x00422dc0 */
 /* ADDRESS: GOLDDE 0x00422dc0 */
 /* ADDRESS: GOLDDETL 0x0041c0b0 */
 int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int h, int flags)
 {
-	int result;
-	WNDCLASSEXA wc;
 	FILE* fp;
-	char* v;
-	Com* filter;
-	Com* graph;
-	Com* window;
-	Com* event;
+	MovieClient* v;
 	MOVIE_RECT rc;
-	MOVIE_RECT client;
-	int scaled;
-	long res;
 	int vw;
 	int vh;
-	Com** pgraph;
-	Com** pbasic;
-	Com** pwindow;
-	Com** pevent;
-	unsigned short wname[0x104];
+	MOVIE_RECT client;
+	int scaled;
+	int result;
+	WNDCLASSEXA wc;
 	char msg[0x100];
+	unsigned short wname[0x105];
 
 	result = 0;
-	fp = fopen(name, "rb");
-	if (fp != (FILE*) 0) {
+	fp = fopen(name, (char*) str_rb);
+	if (fp != 0) {
 		fclose(fp);
-		if (hwnd == (void*) 0) {
+		if (hwnd == 0) {
 			if (main_MovieWindowClassAtom == 0) {
 				memset((char*) &wc + 4, 0, 0x2c);
 				wc.cbSize = 0x30;
-
 				wc.hbrBackground = 0;
-
 				wc.hCursor = LoadCursorA((void*) 0, (const char*) 0x7f00);
-
 				wc.lpfnWndProc = VideoWindowProc;
-
 				wc.lpszClassName = "MOVIEWNDCLASS";
-
 				wc.hInstance = (HINSTANCE) inst;
-
 				main_MovieWindowClassAtom = RegisterClassExA(&wc);
 			}
 			if (flags & 0x80) {
@@ -166,65 +171,48 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 			flags |= 0x100;
 		}
 		if (IsWindow(hwnd)) {
-			v = AllocVideoListNode();
-			if (v != (char*) 0) {
-				strcpy(v + 0x10, name);
-				pgraph = (Com**) (v + 0x11c);
-				*(void**) (v + 0x114) = hwnd;
-				*(int*) (v + 0xc) = flags;
-				res = CoCreateInstance((void*) ADDR_6707A0, 0, 1, (void*) ADDR_66F230, (void**) pgraph);
-				if (res < 0) {
-					goto fail;
+			v = (MovieClient*) AllocVideoListNode();
+			if (v != 0) {
+				strcpy(v->name, name);
+				v->hwnd = hwnd;
+				v->flags = flags;
+				if (CoCreateInstance((void*) ADDR_6707A0, 0, 1, (void*) ADDR_66F230, (void**) &VCOM(0x11c)) < 0) {
+					VIDEO_FAIL();
 				}
-				pbasic = (Com**) (v + 0x128);
-				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**))
-						  filter->vt)(filter, (void*) ADDR_66F900, (void**) pbasic) < 0) {
-					goto fail;
+				if (VCOM_QUERY(0x11c, ADDR_66F900, 0x128) < 0) {
+					VIDEO_FAIL();
 				}
-				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**))
-						  filter->vt)(filter, (void*) ADDR_66F920, (void**) (v + 0x12c)) < 0) {
-					goto fail;
+				if (VCOM_QUERY(0x11c, ADDR_66F920, 0x12c) < 0) {
+					VIDEO_FAIL();
 				}
-				filter = *pgraph;
-				if ((*(long(__stdcall**)(Com*, void*, void**))
-						  filter->vt)(filter, (void*) ADDR_66F960, (void**) (v + 0x120)) < 0) {
-					goto fail;
+				if (VCOM_QUERY(0x11c, ADDR_66F960, 0x120) < 0) {
+					VIDEO_FAIL();
 				}
-				filter = *pgraph;
-				pevent = (Com**) (v + 0x124);
-				if ((*(long(__stdcall**)(Com*, void*, void**))
-						  filter->vt)(filter, (void*) ADDR_66F940, (void**) pevent) < 0) {
-					goto fail;
+				if (VCOM_QUERY(0x11c, ADDR_66F940, 0x124) < 0) {
+					VIDEO_FAIL();
 				}
-				MultiByteToWideChar(0, 2, name, (int) strlen(name) + 1, wname, 0x104);
-				filter = *(Com**) (v + 0x11c);
-				if ((*(long(__stdcall**)(Com*, void*, void*))(filter->vt + 0x34 / 4))(filter, wname, 0) < 0) {
-					goto fail;
+				MultiByteToWideChar(0, 2, name, strlen(name) + 1, wname, 0x104);
+				if ((*(long(__stdcall**)(Com*, void*, void*))(VCOM(0x11c)->vt + 0x34 / 4))(VCOM(0x11c), wname, 0) < 0) {
+					VIDEO_FAIL();
 				}
-				graph = *pgraph;
-				pwindow = (Com**) (v + 0x130);
-				if ((*(long(__stdcall**)(Com*, void*, void**))
-						  graph->vt)(graph, (void*) ADDR_66F910, (void**) pwindow) < 0) {
-					goto fail;
+				if (VCOM_QUERY(0x11c, ADDR_66F910, 0x130) < 0) {
+					VIDEO_FAIL();
 				}
-				window = *pwindow;
-				if ((*(long(__stdcall**)(Com*, void*))(window->vt + 0x74 / 4))(window, *(void**) (v + 0x114)) < 0) {
-					goto fail;
+				if ((*(long(__stdcall**)(Com*, void*))(VCOM(0x130)->vt + 0x74 / 4))(VCOM(0x130), v->hwnd) < 0) {
+					VIDEO_FAIL();
 				}
-				if ((*(long(__stdcall**)(Com*, int))(window->vt + 0x24 / 4))(window, 0x40000000) < 0) {
-					goto fail;
+				if ((*(long(__stdcall**)(Com*, int))(VCOM(0x130)->vt + 0x24 / 4))(VCOM(0x130), 0x40000000) < 0) {
+					VIDEO_FAIL();
 				}
 				if (flags & 2) {
-					GetClientRect(hwnd, (void*) &rc);
+					GetClientRect(hwnd, &rc);
 					if (flags & 4) {
-						filter = *pbasic;
-						if ((*(long(__stdcall**)(Com*, int*, int*))(filter->vt + 0x88 / 4))(filter, &vw, &vh) < 0) {
-							goto fail;
+						if ((*(long(__stdcall**)(Com*, int*, int*))(VCOM(0x128)->vt + 0x88 / 4))(VCOM(0x128), &vw, &vh) <
+							0) {
+							VIDEO_FAIL();
 						}
-						scaled = ((double) ((rc.right - rc.left) * vh) / (double) vw);
-						rc.top = (rc.bottom - rc.top >> 1) - (scaled >> 1);
+						scaled = (double) ((rc.right - rc.left) * vh) / (double) vw;
+						rc.top = ((rc.bottom - rc.top) >> 1) - (scaled >> 1);
 						rc.bottom = scaled + rc.top;
 					}
 				}
@@ -235,70 +223,67 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						rc.right = x + w;
 						rc.bottom = y + h;
 						if (flags & 1) {
-							GetClientRect(hwnd, (void*) &client);
-							rc.left = (client.right - client.left >> 1) - (rc.right - rc.left >> 1);
-							rc.top = (client.bottom - client.top >> 1) - (rc.bottom - rc.top >> 1);
+							GetClientRect(hwnd, &client);
+							rc.left = ((client.right - client.left) >> 1) - ((rc.right - rc.left) >> 1);
+							rc.top = ((client.bottom - client.top) >> 1) - ((rc.bottom - rc.top) >> 1);
 						}
 					}
 					else {
-						filter = *pbasic;
-						if ((*(long(__stdcall**)(Com*, int*, int*))(filter->vt + 0x88 / 4))(filter, &vw, &vh) < 0) {
-							goto fail;
+						if ((*(long(__stdcall**)(Com*, int*, int*))(VCOM(0x128)->vt + 0x88 / 4))(VCOM(0x128), &vw, &vh) <
+							0) {
+							VIDEO_FAIL();
 						}
-						scaled = ((double) (w * vh) / (double) vw);
+						h = (double) (w * vh) / (double) vw;
 						if (flags & 1) {
-							GetClientRect(hwnd, (void*) &client);
-							rc.left = (client.right - client.left >> 1) - (w >> 1);
-							rc.top = (client.bottom - client.top >> 1) - (scaled >> 1);
-							rc.bottom = scaled + rc.top;
-							rc.right = w + rc.left;
+							GetClientRect(hwnd, &client);
+							rc.left = ((client.right - client.left) >> 1) - (w >> 1);
+							rc.top = ((client.bottom - client.top) >> 1) - (h >> 1);
+							rc.right = rc.left + w;
+							rc.bottom = rc.top + h;
 						}
 						else {
 							rc.left = x;
 							rc.top = y;
 							rc.right = x + w;
-							rc.bottom = y + scaled;
+							rc.bottom = y + h;
 						}
 					}
 				}
 				else {
-					GetClientRect(hwnd, (void*) &rc);
-					filter = *pbasic;
-					if ((*(long(__stdcall**)(Com*, int*, int*))(filter->vt + 0x88 / 4))(filter, &vw, &vh) < 0) {
-						goto fail;
+					GetClientRect(hwnd, &rc);
+					if ((*(long(__stdcall**)(Com*, int*, int*))(VCOM(0x128)->vt + 0x88 / 4))(VCOM(0x128), &vw, &vh) < 0) {
+						VIDEO_FAIL();
 					}
-					rc.left = (rc.right - rc.left >> 1) - (vw >> 1);
-					rc.top = (rc.bottom - rc.top >> 1) - (vh >> 1);
+					rc.left = ((rc.right - rc.left) >> 1) - (vw >> 1);
+					rc.top = ((rc.bottom - rc.top) >> 1) - (vh >> 1);
 					rc.right = rc.left + vw;
 					rc.bottom = rc.top + vh;
 				}
-				pwindow = (Com**) (v + 0x130);
-				window = *pwindow;
-				if ((*(long(__stdcall**)(Com*, int, int, int, int))(window->vt + 0x9c / 4))(
-						window,
+				if ((*(long(__stdcall**)(Com*, int, int, int, int))(VCOM(0x130)->vt + 0x9c / 4))(
+						VCOM(0x130),
 						rc.left,
 						rc.top,
 						rc.right - rc.left,
 						rc.bottom - rc.top
 					) < 0) {
-				fail:
-					ReleaseVideoInterfaces(v);
-					FreeVideoListNode(v);
-					return 0;
+					VIDEO_FAIL();
 				}
-				*(int*) (v + 8) = main_NextVideoId;
+				v->id = main_NextVideoId;
 				result = main_NextVideoId++;
 				if (flags & 8) {
-					event = *pevent;
-					(*(long(__stdcall**)(Com*, void*, int, int))(event->vt + 0x34 / 4))(event, hwnd, 0x9021, result);
+					(*(long(__stdcall**)(Com*, void*, int, int))(VCOM(0x124)->vt + 0x34 / 4))(
+						VCOM(0x124),
+						hwnd,
+						0x9021,
+						result
+					);
 				}
-				(*(long(__stdcall**)(Com*, int))((*pwindow)->vt + 0x94 / 4))(*pwindow, -1);
-				(*(long(__stdcall**)(Com*, int))((*pwindow)->vt + 0x44 / 4))(*pwindow, 0);
-				return result;
+				(*(long(__stdcall**)(Com*, int))(VCOM(0x130)->vt + 0x94 / 4))(VCOM(0x130), -1);
+				(*(long(__stdcall**)(Com*, int))(VCOM(0x130)->vt + 0x44 / 4))(VCOM(0x130), 0);
 			}
 		}
 		else {
-			sprintf(msg, "hwnd ung\xfcltig !\nfilename: %s\nHWND:%d", name, hwnd);
+			sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
 		}
 	}
 	return result;

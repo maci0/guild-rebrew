@@ -19,11 +19,22 @@ typedef struct {
 	char pad10[0x3cc - 0x10];
 } Screen;
 
+/* Workshop recipe slots: twelve header bytes, then six object/progress pairs. */
+typedef struct {
+	int object_id;
+	float progress;
+} AlchemyRecordEntry;
+typedef struct {
+	int header[3];
+	AlchemyRecordEntry entries[6];
+} AlchemyRecords;
+
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b546c;
 extern int g_14b5470;
 extern int g_14b59e0;
+extern float flt_252_0;
 
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/client_types.h"
@@ -77,10 +88,13 @@ typedef struct D2_WIN {
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register. */
 #if defined(REBREW_GOLD)
+/* Gold: the plain global from client_dialog_state.h. */
 #elif defined(REBREW_GOLDDETL)
+#define d2_DialogCloseRequested (*(int*) 0x0071d770)
 #else
+#define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
-
+/* ADDRESS: GOLD 0x0057c950 */
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDETL 0x0056acf0 */
 /* ADDRESS: GOLDDE 0x0057c690 */
@@ -88,86 +102,85 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 {
 	char* e;
 	char* data;
-	int* src;
-	int* records;
-	int wnd;
-	int* ids;
-	int items[6];
+	AlchemyRecords* records;
+	/* 0: form, 1: window, 2 and 3: buttons, 4: radio group, 5..10: recipes */
+	int ids[11];
 	int two[2];
-	int btn0;
 	int owner;
-	char buf[0x100];
-	char buf2[0x100];
-	int btn1;
-	float frac;
-	int win;
-	int list;
-	int sel;
-	int prev;
+	char buf[2][0x100];
+	AlchemyRecordEntry* src;
 	int stamp;
+	int prev;
+	int sel;
+	float frac;
 	int count;
 	int i;
-	int x;
-	int y;
 	int dlg;
+	int txt;
+	int id;
+	int* p;
 
 	e = (char*) alchemyObjectArg;
 	data = ahm_GetWorkshopOwner((unsigned char*) alchemyObjectArg);
-	records = *(int**) (e + 0x65);
+	records = *(AlchemyRecords**) (e + 0x65);
 	prev = he_GetActionProgress(e, &owner, &frac, 0);
 	stamp = gm_GameTicks;
 	d2_DialogButtonAction = -1;
-	win = d2_LoadForm(0, 0, "Locations\\Domizil\\Alchemistry2");
+	ids[0] =d2_LoadForm(0, 0, "Locations\\Domizil\\Alchemistry2");
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(win);
-	d2_SetForm(win, 0);
+	d2_CenterDialogWindows(ids[0]);
+	d2_SetForm(ids[0],0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
-	d2_SetForm(win, 2);
-	wnd = d2_CurrentWindowId;
-	d2_SetForm(win, 1);
+	d2_SetForm(ids[0],2);
+	ids[1] = d2_CurrentWindowId;
+	d2_SetForm(ids[0],1);
 	io_AppendText((char*) (0x404f));
 	if (data == 0) {
-		d2_SetForm(win, 2);
+		d2_SetForm(ids[0],2);
 		io_AppendText((char*) (0x4051), 0x182);
 		do {
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
-		d2_DestroyForm(win);
+		d2_DestroyForm(ids[0]);
 		return;
 	}
-	d2_SetForm(win, 3);
+	d2_SetForm(ids[0],3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, two, 2, g_14b546c, g_14b5470);
-	btn0 = two[0];
-	btn1 = two[1];
-	d2_SetForm(win, 2);
+	ids[2] = two[0];
+	ids[3] = two[1];
+	d2_SetForm(ids[0],2);
 	io_AppendText(str_dollar_C);
-	list = d2_CreateRadioGroup(0);
+	ids[4] =d2_CreateRadioGroup(0);
 	count = 0;
-	src = records + 3;
-	ids = items;
-	for (i = 6; i != 0; i--, src += 2) {
-		if (src[0] == 0) {
-			continue;
+	src = records->entries;
+	p = &ids[5];
+	for (i = 0; i < 6; i++, src++) {
+		if (src->object_id != 0) {
+			int x;
+			int y;
+
+			x = (count & 1) * 0xf0 + 10;
+			y =(count / 2) * 0x50 + 10;
+			id = d2_AddElementToWindow(x, y, src->object_id + 0xdf, ids[1]);
+			*p = id;
+			((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
+			((D2_CONTROL_TL*) d2_Controls)[id].associated_object =
+				&((OBJECT_PROTOTYPE*) lpObjektePROT)[src->object_id];
+			d2_AddToRadioGroup(ids[4], id);
+			io_FormatTextBuffer(buf[0],str_fmt_s, src->object_id * 2 + 0x9a8);
+			id = d2_ShowTxt(x + 0x3c, y + 5, buf[0],ids[1]);
+			((D2_CONTROL_TL*) d2_Controls)[id].width = WINDOW_WIDTH(d2_Windows, ids[1]) / 2 - 10;
+			d2_SetElementFont(id, 0x54);
+			d2_DrawSegmentedBar(x + 0x3c, y + 0x19, src->progress * 252.0f, 0x4df);
+			count++;
+			p++;
 		}
-		x = (count & 1) * 0xf0 + 10;
-		y = (count / 2) * 0x50 + 10;
-		*ids = dlg = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
-		((D2_CONTROL_TL*) d2_Controls)[dlg].value_05c = 1;
-		((D2_CONTROL_TL*) d2_Controls)[dlg].associated_object = &((OBJECT_PROTOTYPE*) lpObjektePROT)[src[0]];
-		d2_AddToRadioGroup(list, dlg);
-		io_FormatTextBuffer(buf, str_fmt_s, src[0] * 2 + 0x9a8);
-		dlg = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
-		((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
-		d2_SetElementFont(dlg, 0x54);
-		count++;
-		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, 252.0f * (*(float*) (src + 1)), 0x4df);
-		ids++;
 	}
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
-		d2_SetForm(win, 4);
+		d2_SetForm(ids[0],4);
 		io_AppendText(str_dollar_C);
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge(
@@ -181,78 +194,85 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				d2_CurrentWindowId
 			);
 			if (sel == 1) {
-				io_FormatTextBuffer(buf, (char*) 0x404b);
+				io_FormatTextBuffer(buf[0],(char*) 0x404b);
 			}
 			else if (sel == 2) {
-				io_FormatTextBuffer(buf, (char*) 0x404c, owner * 2 + 0x9a8);
+				io_FormatTextBuffer(buf[0],(char*) 0x404c, owner * 2 + 0x9a8);
 			}
 			else if (sel == 3) {
-				io_FormatTextBuffer(buf, (char*) 0x404d, owner + 0x4172);
+				io_FormatTextBuffer(buf[0],(char*) 0x404d, owner + 0x4172);
 			}
-			x = d2_ShowTxt(0, 0, buf, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) d2_Controls)[x].width = WINDOW_WIDTH(d2_CurrentWindow, 0);
-			((D2_CONTROL_TL*) d2_Controls)[x].value_06c = 1;
-			d2_SetElementFont(x, 0x54);
-			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * flt_100_0));
+			txt = d2_ShowTxt(0, 0, buf[0],d2_CurrentWindowId);
+			((D2_CONTROL_TL*) d2_Controls)[txt].width = WINDOW_WIDTH(d2_CurrentWindow, 0);
+			((D2_CONTROL_TL*) d2_Controls)[txt].value_06c = 1;
+			d2_SetElementFont(txt, 0x54);
+			d2_SetElementValue(dlg, 0, 0x64, (int) (frac * 100.0f));
 		}
-		d2_SetElementEnabled(btn1, d2_RadioGroupItems[list].n != -1 && count != 0 && sel == 0);
-		d2_SetElementEnabled(btn0, sel == 0);
+		p = &d2_RadioGroupItems[ids[4]].n;
+		d2_SetElementEnabled(ids[3], d2_RadioGroupItems[ids[4]].n != -1 && count != 0 && sel == 0);
+		d2_SetElementEnabled(ids[2], sel == 0);
 		if (sel != prev || gm_GameTicks > (unsigned int) (stamp + 0x32)) {
-			owner = d2_RadioGroupItems[list].n;
-			prev = sel;
+			two[0] = *p;
 			stamp = gm_GameTicks;
-			d2_ClearRadioGroup(list);
-			d2_SetForm(win, 2);
+			prev = sel;
+			d2_ClearRadioGroup(ids[4]);
+			d2_SetForm(ids[0],2);
 			io_AppendText(str_dollar_C);
-			list = d2_CreateRadioGroup(0);
-			src = records + 3;
+			ids[4] =d2_CreateRadioGroup(0);
 			count = 0;
-			ids = items;
-			for (i = 6; i != 0; i--, src += 2) {
-				if (src[0] == 0) {
-					continue;
+			src = records->entries;
+			p = &ids[5];
+			for (i = 0; i < 6; i++, src++) {
+				if (src->object_id != 0) {
+					int x;
+					int y;
+					int id;
+
+					x = (count & 1) * 0xf0 + 10;
+					y =(count / 2) * 0x50 + 10;
+					id = d2_AddElementToWindow(x, y, src->object_id + 0xdf, ids[1]);
+					*p = id;
+					((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
+					((D2_CONTROL_TL*) d2_Controls)[id].associated_object =
+						&((OBJECT_PROTOTYPE*) lpObjektePROT)[src->object_id];
+					d2_AddToRadioGroup(ids[4], id);
+					io_FormatTextBuffer(buf[1], str_fmt_s, src->object_id * 2 + 0x9a8);
+					id = d2_ShowTxt(x + 0x3c, y + 5, buf[1], ids[1]);
+					((D2_CONTROL_TL*) d2_Controls)[id].width = WINDOW_WIDTH(d2_Windows, ids[1]) / 2 - 10;
+					d2_SetElementFont(id, 0x54);
+					d2_DrawSegmentedBar(x + 0x3c, y + 0x19, src->progress * 252.0f, 0x4df);
+					count++;
+					p++;
 				}
-				x = (count & 1) * 0xf0 + 10;
-				y = (count / 2) * 0x50 + 10;
-				*ids = dlg = d2_AddElementToWindow(x, y, src[0] + 0xdf, wnd);
-				((D2_CONTROL_TL*) d2_Controls)[dlg].value_05c = 1;
-				((D2_CONTROL_TL*) d2_Controls)[dlg].associated_object = &((OBJECT_PROTOTYPE*) lpObjektePROT)[src[0]];
-				d2_AddToRadioGroup(list, dlg);
-				io_FormatTextBuffer(buf2, str_fmt_s, src[0] * 2 + 0x9a8);
-				dlg = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
-				((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
-				d2_SetElementFont(dlg, 0x54);
-				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (252.0f * (*(float*) (src + 1))), 0x4df);
-				count++;
-				ids++;
 			}
-			d2_RadioGroupItems[list].n = owner;
-			d2_UpdateRadioGroup(list);
+			d2_RadioGroupItems[ids[4]].n = two[0];
+			p = &d2_RadioGroupItems[ids[4]].n;
+			d2_UpdateRadioGroup(ids[4]);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction != -1) {
-			if (d2_CurrentElementId == btn1) {
+			if (d2_CurrentElementId == ids[3]) {
 				for (i = 0; i < 6; i++) {
-					if (d2_RadioGroupItems[list].n != i) {
+					if (*p != i) {
 						continue;
 					}
 					if (ahm_PickRandomUnknownRecipe((int) data) != 0) {
-						he_SendEvent096(e, records, i);
+						he_SendEvent096(e, (int*) records, i);
 					}
 					else {
 						d2_ShowModalMessageBox(g_14b59e0, 0);
 					}
 				}
 			}
-			else if (d2_CurrentElementId == btn0) {
-				d2_SendAlchemyResearch(e, records);
+			else if (d2_CurrentElementId == ids[2]) {
+				d2_SendAlchemyResearch(e, (int*) records);
 			}
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowAlchemyFormulaBook, 0x677c7) != 0);
-	d2_ClearRadioGroup(list);
-	d2_DestroyForm(win);
+	d2_ClearRadioGroup(ids[4]);
+	d2_DestroyForm(ids[0]);
 	d3_EndCameraAndUiMode();
 }
 #undef d2_DialogCloseRequested

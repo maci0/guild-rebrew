@@ -41,6 +41,15 @@ char* ch_CreateAction(char*, int, ...);
 char* strupr(char*);
 void ReportMessage(char*);
 
+extern char str_sitzend_aufstehen[];
+extern char str_dummy_EINGANG[];
+extern char str_dummy_gate_ob_AUSSEN_RAUM[];
+extern char str_dummy_gate_ob_fmt_s[];
+extern char str_dummy_TRANSPORTER_ENTRY[];
+extern char str_cm_ExChrGotoBuilding_Could_not_find_universe[];
+extern char str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL[];
+extern char str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE[];
+extern char str_cm_ExChrGotoBuilding_start_D3Object_is_NULL[];
 extern TLBLK11 str_dummy_TUER;
 extern TLBLK18 str_dummy_TRANSPORTER;
 #if defined(REBREW_GOLD)
@@ -54,11 +63,6 @@ extern char tp_ch_PathGrid[];
 #define PATHGRID_STRIDE 248
 #else
 #define PATHGRID_STRIDE 247
-#endif
-
-#if defined(REBREW_GOLD)
-char* d3_FindSceneObjectI(char*, int, int, char*);
-#define d3_FindSceneObjectByPtrOrName d3_FindSceneObjectI
 #endif
 
 /* ADDRESS: GOLDTL 0x004ca970 */
@@ -86,7 +90,10 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 
 	C = 0;
 	u = 0;
-	sprintf(buf2, "sp_%i", *(int*) (e + 0x10));
+	/* The original's code shows that the compiler removed a loop somewhere in this function; what it did is unknown. */
+	for (k = 0; k < 1; k++) {
+	}
+	sprintf(buf2, str_sp_fmt_i, *(int*) (e + 0x10));
 	o = ch_FindCharacterByName(buf2);
 	if (o == 0) {
 		return 1;
@@ -116,14 +123,17 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->object_list_head.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
 			if (q != 0 && q->type.u16 != 0xfd) {
 				name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
-				sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
+				sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 				q = (OBJECT_INSTANCE*) gm_QueryEntities(C->object_list_head.s32, 1, 0, 0xfd);
 				k = init_AllocateGebaeudeSceneSlot((char*) C);
 				if (k >= 0 && q != 0) {
-					ch_QueueStandUpAnimation(o, "sitzend/aufstehen");
-					r = ch_UseGate(o, buf, "dummy_gate_ob_AUSSEN_RAUM", k, C->entity_id.s32, q->entity_id.s32);
+					ch_QueueStandUpAnimation(o, str_sitzend_aufstehen);
+					r = ch_UseGate(o, buf, str_dummy_gate_ob_AUSSEN_RAUM, k, C->entity_id.s32, q->entity_id.s32);
 					if (r != 0) {
-						strcpy(r + 0x70, e + 0x3d);
+						name = e + 0x3d;
+						m = r + 0x70;
+						while ((*m++ = *name++) != 0) {
+						}
 					}
 				}
 			}
@@ -135,7 +145,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto end;
 			}
 			d3_SelectSceneContext(k, 1);
-			u = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY");
+			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_TRANSPORTER_ENTRY);
 			if (u != 0) {
 				m = *(char**) (tp_ch_PathGrid + k * PATHGRID_STRIDE * 4);
 				d3_TransformPoint(u, u + 0x4c, pos);
@@ -169,8 +179,8 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				}
 				*(float*) (r + 0x180) = pos[0];
 				*(float*) (r + 0x184) = pos[1];
-				r[0x17c] = 1;
 				*(float*) (r + 0x188) = pos[2];
+				r[0x17c] = 1;
 			}
 		}
 	}
@@ -181,15 +191,18 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				goto end;
 			}
 			d3_SelectSceneContext(k, 1);
-			ch_QueueStandUpAnimation(o, "sitzend/aufstehen");
-			u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+			ch_QueueStandUpAnimation(o, str_sitzend_aufstehen);
+			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG);
 			if (u != 0) {
 				m = *(char**) (tp_ch_PathGrid + k * PATHGRID_STRIDE * 4);
 				d3_TransformPoint(u, u + 0x4c, pos);
 				if (d3sm_3D2SuperMap(m, pos, &col, &row, &height) != 0) {
 					r = ch_CreateAction(o, 0x2d, col, row, k);
 					if (r != 0) {
-						strcpy(r + 0x70, e + 0x3d);
+						name = e + 0x3d;
+						m = r + 0x70;
+						while ((*m++ = *name++) != 0) {
+						}
 					}
 				}
 			}
@@ -197,32 +210,32 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 			ch_CreateAction(o, 0x38, 0);
 			r = ch_CreateAction(o, 0x33, 0, -1, -1);
 			ch_CreateAction(o, 0x38, 1);
-			if (r == 0) {
-				goto after;
+			if (r != 0) {
+				name = e + 0x3d;
+				m = r + 0x70;
+				while ((*m++ = *name++) != 0) {
+				}
+				strcpy(r + 0xf0, "dummy_TUER");
+				if (C != 0) {
+					u = d3_FindSceneObject(C->scene_object.s32, 0x100, 0, (char*) &str_dummy_TUER);
+					if (u != 0) {
+						d3_TransformPoint(u, u + 0x4c, pos);
+					}
+					else if (C->scene_object.s32 != 0) {
+						d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, pos);
+					}
+					else {
+						ReportMessage(str_cm_ExChrGotoBuilding_start_D3Object_is_NULL);
+					}
+					r[0x17c] = 1;
+					*(float*) (r + 0x180) = pos[0];
+					*(float*) (r + 0x184) = pos[1];
+					*(float*) (r + 0x188) = pos[2];
+				}
 			}
-			strcpy(r + 0x70, e + 0x3d);
-			*(TLBLK11*) (r + 0xf0) = str_dummy_TUER;
-			if (C == 0) {
-				goto after;
-			}
-			u = d3_FindSceneObject(C->scene_object.s32, 0x100, 0, (char*) &str_dummy_TUER);
-			if (u != 0) {
-				d3_TransformPoint(u, u + 0x4c, pos);
-			}
-			else if (C->scene_object.s32 != 0) {
-				d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, pos);
-			}
-			else {
-				ReportMessage("cm_ExChrGotoBuilding(): start->D3Object is NULL!");
-			}
-			r[0x17c] = 1;
-			*(float*) (r + 0x180) = pos[0];
-			*(float*) (r + 0x184) = pos[1];
-			*(float*) (r + 0x188) = pos[2];
 		}
 	}
 
-after:
 	if (gm_CheckEntityType((char*) B) == 0) {
 		d3_SelectSceneContext(0, 1);
 		if (e[0x1d]) {
@@ -264,10 +277,10 @@ after:
 		}
 		if (k >= 0) {
 			if (*(int*) (e + 0x18) == -1) {
-				ReportMessage("cm_ExChrGotoBuilding(): invalid room-id (cm_ID_NONE)");
+				ReportMessage(str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE);
 			}
 			else if (gm_QueryEntities(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18)) == 0) {
-				ReportMessage("cm_ExChrGotoBuilding(): invalid room-id (raum==NULL)");
+				ReportMessage(str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL);
 			}
 			ch_CreateAction(o, 0x38, 0);
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, *(int*) (e + 0x18));
@@ -277,7 +290,7 @@ after:
 			ch_CreateAction(o, 0x38, 1);
 		}
 		else {
-			ReportMessage("cm_ExChrGotoBuilding(): Could not find universe...");
+			ReportMessage(str_cm_ExChrGotoBuilding_Could_not_find_universe);
 		}
 		r = ch_CreateAction(o, 0x39, k);
 		if (r != 0) {
@@ -319,7 +332,7 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, -1);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, &str_dummy_TRANSPORTER, 18);
+				strcpy(r + 0xf0, "dummy_TRANSPORTER");
 			}
 			ch_CreateAction(o, 0x38, 1);
 		}
@@ -335,7 +348,7 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, q->entity_id.s32);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, "dummy_TRANSPORTER_ENTRY", 0x18);
+				strcpy(r + 0xf0, "dummy_TRANSPORTER_ENTRY");
 			}
 			ch_CreateAction(o, 0x38, 1);
 			d3_SelectSceneContext(k, 1);
@@ -343,7 +356,7 @@ after:
 				u = d3_FindSceneObject(0, 0x100, 0, (char*) &str_dummy_TRANSPORTER);
 			}
 			else {
-				u = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG");
+				u = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG);
 			}
 			if (u == 0) {
 				goto saved_exit;
@@ -360,9 +373,9 @@ after:
 		else {
 			k = init_EnsureObjektSceneContext((char*) q);
 			name = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[q->type.u16];
-			sprintf(buf, "dummy_gate_ob_%s", strupr(name + 1));
+			sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 			if (C != 0) {
-				r = ch_UseGate(o, "dummy_EINGANG", buf, k, C->entity_id.s32, q->entity_id.s32);
+				r = ch_UseGate(o, str_dummy_EINGANG, buf, k, C->entity_id.s32, q->entity_id.s32);
 				if (r != 0) {
 					strcpy(r + 0x70, e + 0x3d);
 				}

@@ -65,8 +65,6 @@ void he_RunEventMessagebox(char* e)
 	char* win;
 	char* rec;
 	char* str;
-	int state;
-	unsigned char mask10;
 
 	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) e)->house) {
 		return;
@@ -169,11 +167,10 @@ void he_RunEventMessagebox(char* e)
 		((HE_ACTION_RECORD*) e)->action_state = ((HE_ACTION_RECORD*) e)->action_state + 1;
 		return;
 	case 1:
-		state = -1;
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 			rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 			if (rec == 0) {
-				((HE_ACTION_RECORD*) e)->action_state = state;
+				((HE_ACTION_RECORD*) e)->action_state = -1;
 				goto tail;
 			}
 			if (gm_CompareGameTime(&gm_GameTime, rec + 0x18) <= 0) {
@@ -198,11 +195,18 @@ void he_RunEventMessagebox(char* e)
 					*(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntityIdField)
 				);
 			}
-			((HE_ACTION_RECORD*) e)->action_state = state;
+			((HE_ACTION_RECORD*) e)->action_state = -1;
 			goto tail;
 		}
 		else if (gm_CompareGameTime(&gm_GameTime, e + 0x52) > 0) {
-			goto exit_clear;
+			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
+				if (!(gm_ClientModeFlags & 4)) {
+					*(int*) &tb_TimerPaused = 0;
+				}
+			}
+			d2_CloseActionPopup(e);
+			he_FreeAction(e);
+			return;
 		}
 	tail:
 		if (*(int*) (e + 0x74) == 0) {
@@ -225,7 +229,7 @@ void he_RunEventMessagebox(char* e)
 			}
 			goto test_dl;
 		}
-		if (d2_DialogButtonAction != 2) {
+		if (d2_DialogButtonAction != 0) {
 			if (d2_DialogButtonAction == 1) {
 				goto body1;
 			}
@@ -235,7 +239,6 @@ void he_RunEventMessagebox(char* e)
 			}
 		body1:
 			{
-				mask10 = 0x10;
 				if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 					rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 					if (rec != 0) {
@@ -259,7 +262,7 @@ void he_RunEventMessagebox(char* e)
 						}
 					}
 				}
-				if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
+				if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
 					sb_StopVoice(*(void**) (e + 0xec), 0);
 					((HE_ACTION_RECORD*) e)->f_ec = 0;
 				}
@@ -280,7 +283,6 @@ void he_RunEventMessagebox(char* e)
 			return;
 		}
 		else {
-			mask10 = 0x10;
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
 				rec = cut_FindCutsceneById(((HE_ACTION_RECORD*) e)->f_b8);
 				if (!((((HE_ACTION_RECORD*) e)->f_f0.u8 & 2) && ((HE_ACTION_RECORD*) e)->f_b0 != -1 &&
@@ -295,13 +297,13 @@ void he_RunEventMessagebox(char* e)
 				}
 				d2_EnterBuildingObjekt(rec, ((HE_ACTION_RECORD*) e)->f_b4.s32, e + 0xbc);
 			}
-			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
+			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
 				sb_StopVoice(*(void**) (e + 0xec), 0);
-				((HE_ACTION_RECORD*) e)->f_ec = mask10;
+				((HE_ACTION_RECORD*) e)->f_ec = 0;
 			}
 			if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x40) {
 				if (!(*&gm_ClientModeFlags & 4)) {
-					*(int*) &tb_TimerPaused = mask10;
+					*(int*) &tb_TimerPaused = 0;
 				}
 			}
 			if (io_LeftButtonPressed != 0) {

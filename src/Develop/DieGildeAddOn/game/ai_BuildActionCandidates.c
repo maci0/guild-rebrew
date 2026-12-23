@@ -36,16 +36,15 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 	int amts_gruppe;
 	int j;
 	int i;
-	int klasse;
 	int zaehler;
 	int erfolg_flag;
-	int gruppe;
-	int kandidaten[8];
+	int kandidaten[10];
 	Rec18 out[6];
 	Rec18 r;
 	int teiler;
 	int* pv;
 	char* q;
+	unsigned int klasse;
 
 	subjekt = (ENTITY_SLOT*) subjectArg;
 	kandidaten_zahl = 0;
@@ -99,52 +98,51 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		}
 	}
 	else {
-		gruppe = 0;
-		erfolg_flag = 0;
 		kandidaten[0] = 0;
 		kandidaten[1] = 0;
 		kandidaten[2] = 0;
 		kandidaten[3] = 0;
 		kandidaten[4] = 0;
+		kandidaten[5] = 0;
+		kandidaten[6] = 0;
 		klasse = amt_GetRoleLevel(subjekt->f_166.u8);
 		amt_GetRoleTemplate(subjekt->f_166.u8, &r);
 		amts_gruppe = r.entity_id_feld;
 		if (amts_gruppe > 0 && amts_gruppe < 4) {
-			gruppe = 3;
 			if (amts_gruppe == 1) {
-				erfolg_flag = 2;
+				kandidaten[0] = 2;
+				kandidaten[1] = 3;
+			}
+			else if (amts_gruppe == 2) {
+				kandidaten[0] = 1;
+				kandidaten[1] = 3;
 			}
 			else {
-				erfolg_flag = 1;
-				if (amts_gruppe != 2) {
-					gruppe = 2;
-				}
+				kandidaten[0] = 1;
+				kandidaten[1] = 2;
 			}
 			if (klasse == 3) {
-				kandidaten[0] = 4;
-				kandidaten[1] = 5;
+				kandidaten[2] = 4;
+				kandidaten[3] = 5;
 			}
 		}
 		else if (amts_gruppe > 3 && amts_gruppe < 6) {
-			erfolg_flag = (amts_gruppe == 4) + 4;
+			kandidaten[0] = (amts_gruppe == 4) + 4;
 			if (klasse == 6) {
-				kandidaten[0] = 6;
+				kandidaten[2] = klasse;
 			}
 			else if (klasse == 4) {
-				kandidaten[2] = 1;
-				kandidaten[3] = 2;
-				kandidaten[4] = 3;
+				kandidaten[4] = 1;
+				kandidaten[5] = 2;
+				kandidaten[6] = 3;
 			}
 		}
 		else if (klasse == 7) {
-			kandidaten[2] = 4;
-			kandidaten[3] = 5;
+			kandidaten[4] = 4;
+			kandidaten[5] = 5;
 		}
 		zaehler = amt_CollectOfficeSlotsByGroup(amts_gruppe, 6, out);
-		for (i = 0; i < zaehler; i++) {
-			if (kandidaten_zahl >= 32) {
-				break;
-			}
+		for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 			entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
 			if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
 				continue;
@@ -155,13 +153,10 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
 			kandidaten_zahl++;
 		}
-		zaehler = amt_CollectOfficeSlotsByGroup(erfolg_flag, 6, out);
-		for (i = 0; i < zaehler; i++) {
-			if (kandidaten_zahl >= 32) {
-				break;
-			}
+		zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[0], 6, out);
+		for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 			entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
-			if (!entity_zeiger || ((char*) subjekt) == entity_zeiger) {
+			if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
 				continue;
 			}
 			ai_ActionCandidates[kandidaten_zahl].flags = 1;
@@ -170,11 +165,8 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
 			kandidaten_zahl++;
 		}
-		zaehler = amt_CollectOfficeSlotsByGroup(gruppe, 6, out);
-		for (i = 0; i < zaehler; i++) {
-			if (kandidaten_zahl >= 32) {
-				break;
-			}
+		zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[1], 6, out);
+		for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 			entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
 			if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
 				continue;
@@ -186,11 +178,8 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			kandidaten_zahl++;
 		}
 		if (klasse == 3 || klasse == 6) {
-			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[0], 6, out);
-			for (i = 0; i < zaehler; i++) {
-				if (kandidaten_zahl >= 32) {
-					break;
-				}
+			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[2], 6, out);
+			for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
 					continue;
 				}
@@ -204,11 +193,8 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
 				kandidaten_zahl++;
 			}
-			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[1], 6, out);
-			for (i = 0; i < zaehler; i++) {
-				if (kandidaten_zahl >= 32) {
-					break;
-				}
+			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[3], 6, out);
+			for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
 					continue;
 				}
@@ -224,47 +210,38 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			}
 		}
 		if (klasse == 4 || klasse == 7) {
-			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[2], 6, out);
-			for (i = 0; i < zaehler; i++) {
-				if (kandidaten_zahl >= 32) {
-					break;
-				}
-				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
-					continue;
-				}
-				entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
-				if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
-					continue;
-				}
-				ai_ActionCandidates[kandidaten_zahl].flags = 0x80;
-				ai_ActionCandidates[kandidaten_zahl].score =
-					gm_CalcEntityFavor(*(unsigned short*) entity_zeiger, subjekt->entity_index.u16, 1);
-				ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
-				kandidaten_zahl++;
-			}
-			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[3], 6, out);
-			for (i = 0; i < zaehler; i++) {
-				if (kandidaten_zahl >= 32) {
-					break;
-				}
-				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
-					continue;
-				}
-				entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
-				if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
-					continue;
-				}
-				ai_ActionCandidates[kandidaten_zahl].flags = 0x80;
-				ai_ActionCandidates[kandidaten_zahl].score =
-					gm_CalcEntityFavor(*(unsigned short*) entity_zeiger, subjekt->entity_index.u16, 1);
-				ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
-				kandidaten_zahl++;
-			}
 			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[4], 6, out);
-			for (i = 0; i < zaehler; i++) {
-				if (kandidaten_zahl >= 32) {
-					break;
+			for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
+				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
+					continue;
 				}
+				entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
+				if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
+					continue;
+				}
+				ai_ActionCandidates[kandidaten_zahl].flags = 0x80;
+				ai_ActionCandidates[kandidaten_zahl].score =
+					gm_CalcEntityFavor(*(unsigned short*) entity_zeiger, subjekt->entity_index.u16, 1);
+				ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
+				kandidaten_zahl++;
+			}
+			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[5], 6, out);
+			for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
+				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
+					continue;
+				}
+				entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
+				if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
+					continue;
+				}
+				ai_ActionCandidates[kandidaten_zahl].flags = 0x80;
+				ai_ActionCandidates[kandidaten_zahl].score =
+					gm_CalcEntityFavor(*(unsigned short*) entity_zeiger, subjekt->entity_index.u16, 1);
+				ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger;
+				kandidaten_zahl++;
+			}
+			zaehler = amt_CollectOfficeSlotsByGroup(kandidaten[6], 6, out);
+			for (i = 0; i < zaehler && kandidaten_zahl < 32; i++) {
 				if (abs(amt_GetRoleLevel(out[i].role_id) - klasse) > 1) {
 					continue;
 				}
@@ -281,14 +258,16 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		}
 	}
 	if (subjekt->f_168) {
-		zaehler = amt_CollectOfficeCandidates(subjekt->f_168, 6, (char**) &kandidaten[2]);
-		for (i = 0; i < zaehler; i++) {
-			if ((char*) kandidaten[2 + i] == ((char*) subjekt)) {
+		int anzahl;
+
+		anzahl = amt_CollectOfficeCandidates(subjekt->f_168, 6, (char**) &kandidaten[4]);
+		for (i = 0; i < anzahl; i++) {
+			if ((char*) kandidaten[4 + i] == ((char*) subjekt)) {
 				continue;
 			}
 
 			for (j = 0; j < kandidaten_zahl; j++) {
-				if ((char*) kandidaten[2 + i] == ai_ActionCandidates[j].entity) {
+				if ((char*) kandidaten[4 + i] == ai_ActionCandidates[j].entity) {
 					ai_ActionCandidates[j].flags |= 2;
 
 					break;
@@ -303,35 +282,38 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			ai_ActionCandidates[kandidaten_zahl].flags = 2;
 			ai_ActionCandidates[kandidaten_zahl].score =
 				gm_CalcEntityFavor(*(unsigned short*) entity_zeiger, subjekt->entity_index.u16, 1);
-			ai_ActionCandidates[kandidaten_zahl].entity = (char*) kandidaten[2 + i];
+			ai_ActionCandidates[kandidaten_zahl].entity = (char*) kandidaten[4 + i];
 			kandidaten_zahl++;
 		}
 	}
 	if (subjekt->f_168 || subjekt->entity_state.u8 == 5) {
-		for (entity_zeiger = gm_EntitySlotTable + 2; (int) entity_zeiger < (int) (gm_EntitySlotTable + 0x65402);
-			 entity_zeiger += 0x21c) {
-			if (((char*) subjekt) == entity_zeiger - 2) {
+		for (i = 0; i < 0x300; i++) {
+			int flags;
+
+			flags = 0;
+			q = (char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[i];
+			if (subjekt == &((ENTITY_SLOT*) gm_EntitySlotTable)[i]) {
 				continue;
 			}
-			if (*(unsigned short*) (entity_zeiger - 2) == 0xffff) {
+			if (((ENTITY_SLOT*) q)->entity_index.u16 == 0xffff) {
 				continue;
 			}
-			erfolg_flag = 0;
-			if ((*(unsigned char*) entity_zeiger == 6 || *(unsigned char*) entity_zeiger == 7 ||
-				 *(unsigned char*) entity_zeiger == 5) &&
+			if ((((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 6 ||
+				 ((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 7 ||
+				 ((ENTITY_SLOT*) gm_EntitySlotTable)[i].entity_state.u8 == 5) &&
 				subjekt->entity_state.u8 == 5) {
-				erfolg_flag = 1;
+				flags = 1;
 			}
-			if (subjekt->f_168 == *(unsigned char*) (entity_zeiger + 0x166)) {
-				erfolg_flag |= 4;
+			if (((ENTITY_SLOT*) gm_EntitySlotTable)[i].f_168 == subjekt->f_168) {
+				flags |= 4;
 			}
-			if (!erfolg_flag) {
+			if (!flags) {
 				continue;
 			}
 
 			for (j = 0; j < kandidaten_zahl; j++) {
-				if (entity_zeiger - 2 == ai_ActionCandidates[j].entity) {
-					ai_ActionCandidates[j].flags |= erfolg_flag;
+				if (q == ai_ActionCandidates[j].entity) {
+					ai_ActionCandidates[j].flags |= flags;
 
 					break;
 				}
@@ -342,10 +324,10 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			if (kandidaten_zahl >= 32) {
 				continue;
 			}
-			ai_ActionCandidates[kandidaten_zahl].flags = erfolg_flag;
+			ai_ActionCandidates[kandidaten_zahl].flags = flags;
 			ai_ActionCandidates[kandidaten_zahl].score =
-				gm_CalcEntityFavor(*(unsigned short*) (entity_zeiger - 2), subjekt->entity_index.u16, 1);
-			ai_ActionCandidates[kandidaten_zahl].entity = entity_zeiger - 2;
+				gm_CalcEntityFavor(*(unsigned short*) q, subjekt->entity_index.u16, 1);
+			ai_ActionCandidates[kandidaten_zahl].entity = q;
 			kandidaten_zahl++;
 		}
 	}
@@ -359,7 +341,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 	gm_EntityCandidateCount = kandidaten_zahl;
 	if (kandidaten_zahl > 3) {
 		teiler = 0xb;
-		pv = g_664440;
+		pv = &ai_SmallPrimeSteps[10];
 		while (teiler) {
 			if (*pv < kandidaten_zahl) {
 				break;
@@ -370,7 +352,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		ai_CandidateRingPtr->cur = &ai_ActionCandidates[gm_RandomMod(kandidaten_zahl) & 0xffff];
 		ai_CandidateRingPtr->step = ai_SmallPrimeSteps[gm_RandomMod(teiler) & 0xffff];
 		if (ai_CandidateRingPtr->step > 1) {
-			if ((int) gm_EntityCandidateCount % ai_CandidateRingPtr->step == 0) {
+			if ((int) gm_EntityCandidateCount %ai_CandidateRingPtr->step == 0) {
 				ai_CandidateRingPtr->step += ((unsigned short) gm_RandomMod(2) != 0) ? 1 : -1;
 				return;
 			}

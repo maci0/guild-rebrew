@@ -15,16 +15,15 @@ int cm_EnqueueStagedPacket(void*);
 int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
-/* ADDRESS: GOLDTL 0x005513d0 */
-/* ADDRESS: GOLDDETL 0x00537780 */
 /* ADDRESS: GOLD 0x00549370 */
 /* ADDRESS: GOLDDE 0x00549120 */
+/* ADDRESS: GOLDTL 0x005513d0 */
+/* ADDRESS: GOLDDETL 0x00537780 */
 void he_RunChildBirth(char* action)
 {
 	register int _dummy_reg_77 = 0;
 	int _dummy_reg_1 = 8;
 	unsigned char _mk_22 = 0xac;
-	volatile char msg[0x114];
 	register int state;
 	ENTITY_SLOT* rec;
 	int* ids;
@@ -56,19 +55,18 @@ void he_RunChildBirth(char* action)
 		}
 		if (*(float*) (action + 0xac) >= 3.0) {
 			if (entry->entity_state.c == 6) {
+				volatile char msg[0x114];
+
 				rec_id = rec->entity_id.s32;
 				memset(msg, 0, sizeof(msg));
 				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
-				((CM_CUTSCENE_PACKET_07*) msg)->f_18 = gm_GameTime.a;
-				((CM_CUTSCENE_PACKET_07*) msg)->game_time_hour = gm_GameTime.b;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_38 = rec_id;
-				msg[8] = 7;
-				msg[0x26] = 0x20;
+				((CM_CUTSCENE_PACKET_07*) msg)->pad_0[8] = 7;
+				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[0] = 0x20;
 				((CM_CUTSCENE_PACKET_07*) msg)->f_14 = -1;
-				msg[0x30] = 2;
-				((CM_CUTSCENE_PACKET_07*) msg)->game_time_slice_dword = gm_GameTime.c;
-				((CM_CUTSCENE_PACKET_07*) msg)->game_time_tail_word.s16 = gm_GameTime.d;
+				((CM_CUTSCENE_PACKET_07*) msg)->pad_26[10] = 2;
+				*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
 				gm_AddTime((char*) msg + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}
