@@ -150,7 +150,7 @@ stateDiagram-v2
 | `d3_BeginScenePass` | C source | RELOC | GOLDTL `0x00437160` | [`d3_BeginScenePass.c`](../../../../src/Develop/Units/d3/d3_BeginScenePass.c) |
 | `d3_BeginSelectionBox` | C source | RELOC | GOLDTL `0x00534520` | [`d3_BeginSelectionBox.c`](../../../../src/Develop/Units/d3/d3_BeginSelectionBox.c) |
 | `dd_LockDrawingBuffer` | C source | RELOC | GOLD `0x0041dec0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
-| `d3_ClearSoftwareViewport` | native disassembly | STUB | GOLD `0x0041e100` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `d3_ClearSoftwareViewport` | native disassembly | SIZE_MISMATCH | GOLD `0x0041e100` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_PrepareObjectMaterialClipPlane` | C source | RELOC | GOLD `0x004554a0` | [`d3_PrepareObjectMaterialClipPlane.c`](../../../../src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c) |
 | `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |

@@ -135,7 +135,7 @@ stateDiagram-v2
 | `gm_RunDuelChallengeAction` | C source | RELOC | GOLDTL `0x005d6030` | [`gm_RunDuelChallengeAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c) |
 | `gm_RunIntimidationAction` | C source | RELOC | GOLDTL `0x005d63e0` | [`gm_RunIntimidationAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c) |
 | `gm_UpdateEntityAgingAndTraining` | C source | RELOC | GOLDTL `0x00541ff0` | [`gm_UpdateEntityAgingAndTraining.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c) |
-| `gm_FindRichestEntity` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fd400` | [`gm_FindRichestEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c) |
+| `gm_FindRichestEntity` | native disassembly | RELOC | GOLDTL `0x004fd400` | [`gm_FindRichestEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c) |
 | `gm_UseSpecialObject` | C source | RELOC | GOLDTL `0x005dbf10` | [`gm_UseSpecialObject.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c) |
 | `gm_AdvanceTitle` | C source | RELOC | GOLDTL `0x004f6d60` | [`gm_AdvanceTitle.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c) |
 

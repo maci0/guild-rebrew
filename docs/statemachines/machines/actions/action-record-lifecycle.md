@@ -145,7 +145,7 @@ stateDiagram-v2
 | `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`cm_SendSetHE.c`](../../../../src/Develop/DieGildeAddOn/command/cm_SendSetHE.c) |
 | `cm_ExSetHE` | C source | RELOC | GOLDTL `0x004c9340` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExAdvanceGameTick` | C source | RELOC |  | [`cm_ExAdvanceGameTick.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c) |
-| `he_AssignActionSlot` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00529160` | [`he_AssignActionSlot.c`](../../../../src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c) |
+| `he_AssignActionSlot` | native disassembly | NEAR_MATCHING | GOLDTL `0x00529160` | [`he_AssignActionSlot.c`](../../../../src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c) |
 
 ## Sub-machines
 

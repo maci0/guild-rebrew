@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:104. |
+| `prepare` | PrepareFloorWater(floor) | The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:100. |
 
 ## Variables
 

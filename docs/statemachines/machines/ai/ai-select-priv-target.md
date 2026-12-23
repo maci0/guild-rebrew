@@ -68,27 +68,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:53` |
-| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:53` |
-| 2 | Request type | automatic | `req_type == 0` | Build candidate lists | Nothing is preset, so the routine builds the lists of usable ids. |  |  | `ai_SelectPrivTarget.c:63` |
-| 3 | Request type | automatic | `req_type == 0x10` | Check preset id | The caller named an id, so only that one is checked. |  |  | `ai_SelectPrivTarget.c:114` |
-| 4 | Request type | automatic |  | Returned | The request record has an unknown type. The routine gives up. | returns `0` |  | `ai_SelectPrivTarget.c:129` |
-| 5 | Build candidate lists | automatic | `n1 == 0 && (!has_witness \|\| n2 == 0)` | Returned | The actor may not use any id from the table right now. | returns `0` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:89` |
-| 6 | Build candidate lists | automatic | `n1 != 0 && (!has_witness \|\| n2 == 0 \|\| rnd2 == 0)` | Draw from mode 1 list | An id usable by the actor alone exists. With both lists filled a coin flip chose this one. | `mode = 1` | `gm_RandomMod` | `ai_SelectPrivTarget.c:82` |
-| 7 | Build candidate lists | automatic |  | Draw from mode 2 list | Only ids of the blackmailed person are usable, or the coin flip chose them. | `mode = 2` |  | `ai_SelectPrivTarget.c:91` |
-| 8 | Draw from mode 1 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:98` |
-| 9 | Draw from mode 1 list | automatic |  | switch (id) | The character will use a privilege it holds itself, and only a target is still missing. request = {0x10, id, 3}. | `sel = 3` |  | `ai_SelectPrivTarget.c:110` |
-| 10 | Draw from mode 2 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:106` |
-| 11 | Draw from mode 2 list | automatic |  | switch (id) | The character will use a privilege of the person it is blackmailing, and only a target is still missing. request = {0x10, id, 4}. | `sel = 4` |  | `ai_SelectPrivTarget.c:110` |
-| 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:118` |
-| 13 | Check preset id | automatic | `preset_mode2_ok` | switch (id) | The named id is usable only through the blackmailed person. | `mode = 2`<br>`sel = 4` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:125` |
-| 14 | Check preset id | automatic |  | Returned | The named id is not usable in either mode. | returns `0` |  | `ai_SelectPrivTarget.c:123` |
-| 15 | switch (id) | automatic | `id == 0x0` | Returned | Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivBeleidigung` | `ai_SelectPrivTarget.c:133` |
-| 16 | switch (id) | automatic | `id == 0x3` | Returned | Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePriv0x03` | `ai_SelectPrivTarget.c:136` |
-| 17 | switch (id) | automatic | `id == 0x4` | Returned | Privilege id 4, Erpressung (blackmail): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivErpressung` | `ai_SelectPrivTarget.c:139` |
-| 18 | switch (id) | automatic | `id == 0x7` | Returned | Privilege id 7, Furcht einfloessen (intimidate): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivFurchtEinfloessen` | `ai_SelectPrivTarget.c:142` |
-| 19 | switch (id) | automatic | `id == 0x8` | Returned | Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivWerbung` | `ai_SelectPrivTarget.c:145` |
-| 20 | switch (id) | automatic |  | Returned | No case for this id: returns 0. | `ret = 0` |  | `ai_SelectPrivTarget.c:148` |
+| 0 | Idle | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:44` |
+| 1 | Returned | call |  | Request type | First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim. | `ret = 0`<br>`sel = 0`<br>`mode = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_LookupEntityRecordById` | `ai_SelectPrivTarget.c:44` |
+| 2 | Request type | automatic | `req_type == 0` | Build candidate lists | Nothing is preset, so the routine builds the lists of usable ids. |  |  | `ai_SelectPrivTarget.c:54` |
+| 3 | Request type | automatic | `req_type == 0x10` | Check preset id | The caller named an id, so only that one is checked. |  |  | `ai_SelectPrivTarget.c:105` |
+| 4 | Request type | automatic |  | Returned | The request record has an unknown type. The routine gives up. | returns `0` |  | `ai_SelectPrivTarget.c:120` |
+| 5 | Build candidate lists | automatic | `n1 == 0 && (!has_witness \|\| n2 == 0)` | Returned | The actor may not use any id from the table right now. | returns `0` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:80` |
+| 6 | Build candidate lists | automatic | `n1 != 0 && (!has_witness \|\| n2 == 0 \|\| rnd2 == 0)` | Draw from mode 1 list | An id usable by the actor alone exists. With both lists filled a coin flip chose this one. | `mode = 1` | `gm_RandomMod` | `ai_SelectPrivTarget.c:73` |
+| 7 | Build candidate lists | automatic |  | Draw from mode 2 list | Only ids of the blackmailed person are usable, or the coin flip chose them. | `mode = 2` |  | `ai_SelectPrivTarget.c:82` |
+| 8 | Draw from mode 1 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:89` |
+| 9 | Draw from mode 1 list | automatic |  | switch (id) | The character will use a privilege it holds itself, and only a target is still missing. request = {0x10, id, 3}. | `sel = 3` |  | `ai_SelectPrivTarget.c:101` |
+| 10 | Draw from mode 2 list | automatic | `!recheck_ok` | Returned | The drawn id no longer passes the privilege check, so nothing is chosen. | returns `0` | `gm_RandomMod` `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:97` |
+| 11 | Draw from mode 2 list | automatic |  | switch (id) | The character will use a privilege of the person it is blackmailing, and only a target is still missing. request = {0x10, id, 4}. | `sel = 4` |  | `ai_SelectPrivTarget.c:101` |
+| 12 | Check preset id | automatic | `preset_mode1_ok` | switch (id) | The named id is usable by the actor alone. | `mode = 1`<br>`sel = 3` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:109` |
+| 13 | Check preset id | automatic | `preset_mode2_ok` | switch (id) | The named id is usable only through the blackmailed person. | `mode = 2`<br>`sel = 4` | `gm_CheckPrivilege` | `ai_SelectPrivTarget.c:116` |
+| 14 | Check preset id | automatic |  | Returned | The named id is not usable in either mode. | returns `0` |  | `ai_SelectPrivTarget.c:114` |
+| 15 | switch (id) | automatic | `id == 0x0` | Returned | Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivBeleidigung` | `ai_SelectPrivTarget.c:124` |
+| 16 | switch (id) | automatic | `id == 0x3` | Returned | Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePriv0x03` | `ai_SelectPrivTarget.c:127` |
+| 17 | switch (id) | automatic | `id == 0x4` | Returned | Privilege id 4, Erpressung (blackmail): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivErpressung` | `ai_SelectPrivTarget.c:130` |
+| 18 | switch (id) | automatic | `id == 0x7` | Returned | Privilege id 7, Furcht einfloessen (intimidate): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivFurchtEinfloessen` | `ai_SelectPrivTarget.c:133` |
+| 19 | switch (id) | automatic | `id == 0x8` | Returned | Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request. | `ret = handler_ret` | `ai_PreparePrivWerbung` | `ai_SelectPrivTarget.c:136` |
+| 20 | switch (id) | automatic |  | Returned | No case for this id: returns 0. | `ret = 0` |  | `ai_SelectPrivTarget.c:139` |
 
 ## Events
 

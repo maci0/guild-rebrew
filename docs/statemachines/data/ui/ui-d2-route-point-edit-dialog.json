@@ -136,7 +136,7 @@
         "d2_SetElementValue",
         "d2_GetControlValue"
       ],
-      "src": "d2_EditRoutePointDialog.c:169",
+      "src": "d2_EditRoutePointDialog.c:167",
       "doc": "Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1."
     },
     {
@@ -147,7 +147,7 @@
       "actions": [
         "write_back = 1"
       ],
-      "src": "d2_EditRoutePointDialog.c:166",
+      "src": "d2_EditRoutePointDialog.c:165",
       "doc": "Close button or right click."
     },
     {
@@ -248,7 +248,7 @@
     }
   ],
   "notes": [
-    "The dialog returns at once without a form when the stop's target table or owner record is not found (d2_EditRoutePointDialog.c:100).",
+    "The dialog returns at once without a form when the stop's target table or owner record is not found (d2_EditRoutePointDialog.c:99).",
     "The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.",
     "Native check of GOLDTL 0x4bf1b0 (NEAR_MATCHING): the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c)."
   ]

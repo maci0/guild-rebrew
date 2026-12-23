@@ -53,8 +53,8 @@ stateDiagram-v2
 | 4 | Header hidden | pass | `wanted < 2` | Header hidden | The header stays hidden; its image is still updated when the count changed. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid.c:250` |
 | 5 | Header shown | pass | `wanted < 2` | Header hidden | The lane shrank below two slots and the header is hidden. | `shown = wanted` | `d2_SetElementImage` | `d2_DrawProduktionSlotGrid.c:250` |
 | 6 | Header shown | pass | `wanted >= 2` | Header shown | The header is repositioned; it is re-imaged only when the count differs from the shown one. | `shown = wanted` |  | `d2_DrawProduktionSlotGrid.c:245` |
-| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates a new element in the new form. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots.c:38` |
-| 8 | Header shown | reset |  | No header element | Same as from hidden; the old element is not destroyed here. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots.c:38` |
+| 7 | Header hidden | reset |  | No header element | A panel opens: the lane forgets its header id so the next pass creates a new element in the new form. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots.c:41` |
+| 8 | Header shown | reset |  | No header element | Same as from hidden; the old element is not destroyed here. | `header_id = -1`<br>`shown = -1` |  | `d2_ResetBuildingUiSlots.c:41` |
 
 ## Events
 

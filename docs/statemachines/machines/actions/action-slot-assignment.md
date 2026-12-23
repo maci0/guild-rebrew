@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_AssignActionSlot` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00529160` | [`he_AssignActionSlot.c`](../../../../src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c) |
+| `he_AssignActionSlot` | native disassembly | NEAR_MATCHING | GOLDTL `0x00529160` | [`he_AssignActionSlot.c`](../../../../src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c) |
 | `cm_ExChangePlayerHe` | C source | RELOC | GOLDTL `0x004cc4c0` | [`cm_ExChangePlayerHe.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExChangePlayerHe.c) |
 
 ## Notes

@@ -64,7 +64,7 @@
     {
       "id": "prepare",
       "label": "PrepareFloorWater(floor)",
-      "doc": "The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:104."
+      "doc": "The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:100."
     }
   ],
   "initial": "idle",

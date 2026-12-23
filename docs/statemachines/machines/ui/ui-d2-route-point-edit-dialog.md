@@ -53,8 +53,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_EditRoutePointDialog.c:169` |
-| 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_EditRoutePointDialog.c:166` |
+| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_EditRoutePointDialog.c:167` |
+| 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_EditRoutePointDialog.c:165` |
 | 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog.c:239` |
 | 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetGroupVisibility` | `d2_EditRoutePointDialog.c:248` |
 | 4 | Choosing upper slot ware | automatic | `!ware_changed` | Editing | The same ware was picked; the slot is left as it was. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog.c:247` |
@@ -86,11 +86,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EditRoutePointDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x004bf1b0` | [`d2_EditRoutePointDialog.c`](../../../../src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c) |
+| `d2_EditRoutePointDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004bf1b0` | [`d2_EditRoutePointDialog.c`](../../../../src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c) |
 | `d2_ResetElementTriple` | C source | EXACT | GOLDTL `0x004bf1a0` | [`d2_ResetElementTriple.c`](../../../../src/Develop/Units/d2.v1/d2_ResetElementTriple.c) |
 
 ## Notes
 
-- The dialog returns at once without a form when the stop's target table or owner record is not found (d2_EditRoutePointDialog.c:100).
+- The dialog returns at once without a form when the stop's target table or owner record is not found (d2_EditRoutePointDialog.c:99).
 - The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.
 - Native check of GOLDTL 0x4bf1b0 (NEAR_MATCHING): the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c).

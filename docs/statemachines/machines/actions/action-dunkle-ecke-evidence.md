@@ -67,4 +67,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:162-170.
+- Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:156-170.

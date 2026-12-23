@@ -77,7 +77,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The start value 2 comes from main_CreateGameWindowAndDevice.c:150 (seen by grep only; that file is not part of this slice part).
+- The start value 2 comes from main_CreateGameWindowAndDevice.c:327 (seen by grep only; that file is not part of this slice part).
 - A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.
 - Bit 0x80 of the mode is tested by d3_FormatModelVariantName.c:19; no writer of that bit was found in the files read here.
 - d3_ReadRegistryConfig has only a GOLDTL address.

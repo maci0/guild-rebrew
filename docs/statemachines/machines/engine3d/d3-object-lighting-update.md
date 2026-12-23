@@ -79,7 +79,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateObjectLighting` | native disassembly | STUB | GOLD `0x00453270` | [`d3_UpdateObjectLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLighting.c) |
+| `d3_UpdateObjectLighting` | native disassembly | SIZE_MISMATCH | GOLD `0x00453270` | [`d3_UpdateObjectLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLighting.c) |
 | `d3_UpdateObjectLodAndLighting` | C source | RELOC | GOLD `0x00452ee0` | [`d3_UpdateObjectLodAndLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c) |
 | `d3_UpdateChildObjectLightCallback` | C source | RELOC | GOLD `0x00452d80` | [`d3_UpdateChildObjectLightCallback.c`](../../../../src/Develop/Units/d3/d3_UpdateChildObjectLightCallback.c) |
 | `d3_UpdateObjectHierarchyLighting` | C source | RELOC | GOLD `0x00453570` | [`d3_UpdateObjectHierarchyLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectHierarchyLighting.c) |

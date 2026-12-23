@@ -40,9 +40,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | create |  | At start | A new buffer is created with capacity times stride bytes (usage 0x248) and the cursor is reset; d3_InitRenderVertexBuffer.c:41 does the same. | `cursor = 0` |  | `d3_AllocRenderVertexBuffer.c:26` |
-| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (line 193). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:100` |
-| 2 | Appending | group | `rem > capacity - cursor` | Appending | The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd). | `cursor = 0`<br>`lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:92` |
-| 3 | Appending | group |  | Appending | The group is appended at the cursor with a no-overwrite lock and drawn from there. | `lockFlags = 0x1000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:100` |
+| 1 | At start | group |  | Appending | The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (line 193). | `lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:397` |
+| 2 | Appending | group | `rem > capacity - cursor` | Appending | The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd). | `cursor = 0`<br>`lockFlags = 0x2000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:389` |
+| 3 | Appending | group |  | Appending | The group is appended at the cursor with a no-overwrite lock and drawn from there. | `lockFlags = 0x1000`<br>`cursor += cnt` |  | `d3_UpdateAndRenderEffect.c:397` |
 
 ## Events
 

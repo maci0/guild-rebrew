@@ -84,7 +84,7 @@ stateDiagram-v2
 | `d3_RenderSceneCameras` | C source | RELOC | GOLDTL `0x004441c0` | [`d3_RenderSceneCameras.c`](../../../../src/Develop/Units/d3/d3_RenderSceneCameras.c) |
 | `d3_RenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_RenderSky.c`](../../../../src/Develop/Units/d3/d3_RenderSky.c) |
 | `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_UpdateAndRenderSky.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderSky.c) |
-| `d3_UpdateObjectLighting` | native disassembly | STUB | GOLD `0x00453270` | [`d3_UpdateObjectLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLighting.c) |
+| `d3_UpdateObjectLighting` | native disassembly | SIZE_MISMATCH | GOLD `0x00453270` | [`d3_UpdateObjectLighting.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectLighting.c) |
 
 ## Notes
 
