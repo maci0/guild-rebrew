@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 
 #include <string.h>
 extern char gm_EntitySlotTable[];
@@ -136,7 +137,7 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 			d2_SetForm(h, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			io_AppendText((char*) (0x18a3));
-			x = *(int*) (d2_CurrentWindow + 0xc) / 2;
+			x = ((D2_GUI_WINDOW*) d2_CurrentWindow)->width / 2;
 			y = (x - *(short*) (d2_FileObjTable + 0x1ebd8)) - 0x28;
 			for (j = 0, line = 0x46; line < 0x181; j++, line += 0x69) {
 				sel[j].x10 = y;

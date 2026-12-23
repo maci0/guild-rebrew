@@ -4,10 +4,6 @@
 /* Inferred callback name; native calls pass three full-width integers. */
 typedef void (*SCENE_PROGRESS)(int stage, int done, int total);
 
-#ifdef REBREW_GOLD
-void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
-char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
-#else
 /* Inferred context names; native callback reads match these five slots. */
 typedef struct SCENE_PROGRESS_CONTEXT {
 	SCENE_PROGRESS fn;
@@ -17,6 +13,10 @@ typedef struct SCENE_PROGRESS_CONTEXT {
 	char skip;
 } SCENE_PROGRESS_CONTEXT;
 
+#ifdef REBREW_GOLD
+void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
+char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
+#else
 void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS progress);
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,

@@ -12,16 +12,17 @@ extern char* d3_ActiveCamera;
 extern int io_LeftButtonClicked;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "game_player.h"
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
-int d2_LoadForm(int a, int b, char* name);
+int d2_LoadForm(D2_COORD a, D2_COORD b, char* name);
 void d2_SetFormVisibility(int a, int b);
 void d2_SetForm(int a, int b);
-int d2_AddElementToWindow(int a, int b, int c, int d);
+int d2_AddElementToWindow(D2_COORD a, D2_COORD b, int c, int d);
 void d2_AddToRadioGroup(int a, int b);
 int d2_CreateRadioGroup(int a, ...);
 int d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
@@ -59,18 +60,23 @@ void ReportMessage(char* a);
 void d2_ClearRadioGroup(int a);
 void d2_DestroyForm(int a);
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* Pickable bit of the preview, cleared while its attachments are coloured. */
 #ifdef REBREW_GOLD
-typedef struct D2_CONTROL_TL {
-	char pad00[0x28];
-	int value_038;
-	int value_03c;
-	char pad30[0x2ec - 0x30];
-} D2_CONTROL_TL;
+#define PREVIEW_FLAGS (*(unsigned char*) (preview_object + 0x212))
+#define PREVIEW_FLAG 2
+#define FLOOR_TEXTURE_NAMES 0x1a64
+void d3_UpdateObjectLighting(int object);
+#else
+#define PREVIEW_FLAGS ((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8
+#define PREVIEW_FLAG 0x80
+#define FLOOR_TEXTURE_NAMES 0x7e24
 #endif
 extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
 extern char d3_GroupsPath[256];
 /* ADDRESS: GOLDTL 0x005c5310 */
+/* ADDRESS: GOLD 0x005b9880 */
+/* ADDRESS: GOLDDE 0x005b9730 */
 /* ADDRESS: GOLDDETL 0x005a7590 */
 void ob_HandleBepflanzung(char* building)
 {
@@ -129,7 +135,7 @@ void ob_HandleBepflanzung(char* building)
 	}
 	texture_index_or_floor_pick = 0;
 	do {
-		if (strstr(d3_CurrentFloor + 0x7e24 + (int) texture_index_or_floor_pick * 0x40, "PFLANZBAR")) {
+		if (strstr(d3_CurrentFloor + FLOOR_TEXTURE_NAMES + (int) texture_index_or_floor_pick * 0x40, "PFLANZBAR")) {
 			plantable_texture_index = texture_index_or_floor_pick;
 		}
 		texture_index_or_floor_pick += 1;
@@ -161,8 +167,8 @@ void ob_HandleBepflanzung(char* building)
 			plant_control_ids[v17] = control_id;
 			if (plant_radio_group_id == -1) {
 				plant_radio_group_id = d2_CreateRadioGroup(1, control_id);
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id].value_038) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id].value_03c) = 1;
+				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id].value_038) = 1;
+				*(unsigned int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id].value_03c) = 1;
 			}
 			else {
 				d2_AddToRadioGroup(plant_radio_group_id, control_id);
@@ -202,6 +208,9 @@ void ob_HandleBepflanzung(char* building)
 			else {
 				can_plant_here = 0;
 			}
+#ifdef REBREW_GOLD
+			d3_UpdateObjectLighting(preview_object);
+#endif
 		}
 		if (can_plant_here) {
 			d3_SetSubtreeColor(preview_object, 0, 0, 0);
@@ -245,6 +254,9 @@ void ob_HandleBepflanzung(char* building)
 					place[2] = world[2];
 					d3_SetNodePosition(v17, place);
 					d3_AnimateObjectTransform(v17, world, v17 + 0x84, 0x32, 0x20);
+#ifdef REBREW_GOLD
+					d3_UpdateObjectLighting(v17);
+#endif
 				}
 			}
 		}
@@ -299,11 +311,9 @@ void ob_HandleBepflanzung(char* building)
 				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
-				((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 =
-					((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 & 0x7f;
+				PREVIEW_FLAGS = PREVIEW_FLAGS & (0xff & ~PREVIEW_FLAG);
 				d3_VisitObjectAttachments(preview_object, (int) color);
-				((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 =
-					((D3_OBJECT_VIEW_TL*) preview_object)->zusatz_flag.u8 | 0x80;
+				PREVIEW_FLAGS = PREVIEW_FLAGS | PREVIEW_FLAG;
 			}
 			previous_plant_index = selected_plant_index;
 		}

@@ -16,10 +16,6 @@ typedef struct {
 } Ent;
 /* SIZE 0x2f4 */
 
-typedef struct {
-	char pad0[0xc];
-	int w;
-} Screen;
 /* SIZE 0x10 */
 
 typedef struct {
@@ -38,6 +34,8 @@ unsigned short* gm_NextEntityQueryMatch(void);
 void d2_SetForm(int, int);
 int d2_AddWindowField(int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 void d2_SetElementFont(int, int);
 void d2_SetElementEnabled(int, int);
 int d2_GetControlValue(int);
@@ -46,6 +44,8 @@ void io_FormatTextBuffer(void*, int, ...);
 void d2_SetLabelText(int, char*);
 void d2_AddDisplayCounter(int key, int amt);
 
+/* ADDRESS: GOLD 0x0059c270 */
+/* ADDRESS: GOLDDE 0x0059c120 */
 /* ADDRESS: GOLDDETL 0x0058a150 */
 int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char sel)
 {
@@ -77,25 +77,25 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char
 					r->key = key;
 					d2_SetForm(a3, a4);
 					r->icon = d2_AddWindowField(
-						(((Screen*) d2_CurrentWindow)->w - 0x30) >> 1,
+						(((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0x30) >> 1,
 						j * 76,
 						r->key + 0xdf,
 						0x82,
 						d2_CurrentWindowId
 					);
-					(*&((D2_CONTROL_TL*) d2_Controls)[r->icon].value_054) = 1;
+					(*&((D2_GUI_CONTROL*) d2_Controls)[r->icon].value_054) = 1;
 					r->label = d2_ShowTxt(
-						(((Screen*) d2_CurrentWindow)->w - 0xbe) >> 1,
+						(((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0xbe) >> 1,
 						j * 76 + 0x2e,
 						str_empty,
 						d2_CurrentWindowId
 					);
 					d2_SetElementFont(r->icon, 0x54);
 					d2_SetElementFont(r->label, 0x54);
-					(*&((D2_CONTROL_TL*) d2_Controls)[r->label].value_06c) = 1;
-					(*&((D2_CONTROL_TL*) d2_Controls)[r->label].width) = 0xbe;
+					(*&((D2_GUI_CONTROL*) d2_Controls)[r->label].value_06c) = 1;
+					(*&((D2_GUI_CONTROL*) d2_Controls)[r->label].width) = 0xbe;
 					if (sel) {
-						(*&((D2_CONTROL_TL*) d2_Controls)[r->icon].disabled) = 1;
+						(*&((D2_GUI_CONTROL*) d2_Controls)[r->icon].disabled) = 1;
 					}
 					break;
 				}
@@ -124,7 +124,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char
 			d2_SetElementValue(r->icon, 0, amount, ent);
 			io_FormatTextBuffer(buf, (int) str_I_s, amount, d2_ObjektNameTable[r->key * 2]);
 			d2_SetLabelText(r->label, buf);
-			(*&((D2_CONTROL_TL*) d2_Controls)[r->label].width) = 0xbe;
+			(*&((D2_GUI_CONTROL*) d2_Controls)[r->label].width) = 0xbe;
 			r->count = amount;
 		}
 		else {

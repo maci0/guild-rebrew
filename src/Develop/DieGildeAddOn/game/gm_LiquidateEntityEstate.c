@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
+extern unsigned char g_entity_base[];
 /* clang-format on */
 
 typedef struct {
@@ -124,23 +125,23 @@ void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int rese
 			pkt.x58 = *(int*) (cur + 1);
 			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
 			cm_SendCopyEntityData(&pkt);
-			q = (char*) (0x770b84);
+			q = (char*) (((int) gm_EntitySlotTable + 0x4));
 			do {
 				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x31;
 					pkt.x8 = *(int*) (gm_CityEntity + 4);
-					*(int*) pkt.name.b = *(int*) (((int) &gm_CurrentYear));
 					pkt.xc = *(int*) (cur + 1);
-					*(int*) (pkt.name.b + 8) = *(int*) (0x770ae8);
-					*(short*) (pkt.name.b + 12) = *(short*) (0x770aec);
-					*(int*) (pkt.name.b + 4) = *(int*) (0x770ae4);
+					*(int*) pkt.name.b = *(int*) (((int) &gm_CurrentYear));
+					*(int*) (pkt.name.b + 8) = *(int*) (((int) &gm_CurrentYear + 0x8));
+					*(short*) (pkt.name.b + 12) = *(short*) (((int) &gm_CurrentYear + 0xc));
+					*(int*) (pkt.name.b + 4) = *(int*) (((int) &gm_CurrentYear + 0x4));
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) q;
 					cm_SendCopyEntityData(&pkt);
 				}
 				q += 0x21c;
-			} while ((int) q < 0x7d5f84);
+			} while ((int) q < ((int) g_entity_base + 0x4));
 		}
 	Next:
 		p = gm_FindNextFilteredEntity();

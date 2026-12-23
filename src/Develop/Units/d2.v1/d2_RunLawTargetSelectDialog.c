@@ -54,16 +54,10 @@ typedef struct D2_LAW_SLOT_ITEM {
 	int pad18[2];   /* 0x18 */
 } D2_LAW_SLOT_ITEM; /* SIZE 0x20 */
 
-/* Screen geometry source (offsets 4/8 are the placement origin). */
-typedef struct D2_LAW_SCREEN_INFO {
-	int pad0;
-	int x; /* 0x04 */
-	int y; /* 0x08 */
-} D2_LAW_SCREEN_INFO;
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
 void* d2_LoadForm(short, short, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -72,7 +66,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_AddWindowScrollButtons(int, int, int, int, int);
 void d2_ClearWindowChildren(int, int);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 int d2_CreateRadioGroup(int, ...);
 void d2_AddToRadioGroup(int, int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
@@ -82,12 +76,15 @@ void d2_SetElementFont(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void d2_SetElementValue(int, ...);
 void d2_SetElementEnabled(int, int);
-void d2_PositionControl(int, int, int);
+void d2_PositionControl(D2_COORD, D2_COORD, int);
 void d2_ClearRadioGroup(int);
 void d2_DestroyForm(int);
 void io_FormatTextBuffer(char*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 /* ADDRESS: GOLDTL 0x005cff20 */
+/* ADDRESS: GOLD 0x005c3d00 */
+/* ADDRESS: GOLDDE 0x005c3bb0 */
 /* ADDRESS: GOLDDETL 0x005b1930 */
 int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, void (*cb)(int, int))
 {
@@ -216,22 +213,22 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 						{
 							register int _reg_51;
 							progress = gm_CalcEntityFavor(gm_LocalPlayerSlot, slots[i].id, 1);
-							slots[i].label =
-								(d2_AddElementToWindow) (0x98,
-														 y + 1,
-														 *(int*) ((char*) gm_EntitySlotTable + slots[i].id * 0x21c + 0x18c),
-														 d2_CurrentWindowId);
+							slots[i].label = (d2_AddElementToWindow) (0x98,
+																	  y + 1,
+																	  *(int*) ((char*) gm_EntitySlotTable +
+																			   slots[i].id * 0x21c + 0x18c),
+																	  d2_CurrentWindowId);
 						}
 						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) str_1N3, slots[i].id);
-						name = d2_ShowTxt(0x96 -(0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
+						name = d2_ShowTxt(0x96 - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
 						slots[i].name = name;
-						((D2_CONTROL_TL*) (d2_Controls))[name].value_06c = 1;
-						(((D2_CONTROL_TL*) (d2_Controls))[name]).width = 0xa0;
+						((D2_GUI_CONTROL*) (d2_Controls))[name].value_06c = 1;
+						(((D2_GUI_CONTROL*) (d2_Controls))[name]).width = 0xa0;
 						d2_SetElementFont(name, 0x56);
-						((D2_CONTROL_TL*) (d2_Controls))[btn].value_05c = flag;
+						((D2_GUI_CONTROL*) (d2_Controls))[btn].value_05c = flag;
 						{
 							register int _reg_2;
-							((D2_CONTROL_TL*) (d2_Controls))[btn].value_060 = (!flag);
+							((D2_GUI_CONTROL*) (d2_Controls))[btn].value_060 = (!flag);
 							slider = d2_AddWindowValueGauge(
 								0x8c,
 								dy + y + 4,
@@ -249,9 +246,9 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 						{
 							register int _reg_65;
 							d2_PositionControl(
-								((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->x -
-									((((D2_CONTROL_TL*) (d2_Controls))[slider]).width - width) / 2 + 0x96,
-								((D2_LAW_SCREEN_INFO*) d2_CurrentWindow)->y + y + 4 + dy,
+								((D2_GUI_WINDOW*) d2_CurrentWindow)->x -
+									((((D2_GUI_CONTROL*) (d2_Controls))[slider]).width - width) / 2 + 0x96,
+								((D2_GUI_WINDOW*) d2_CurrentWindow)->y + y + 4 + dy,
 								slider
 							);
 							v = 0x5a;

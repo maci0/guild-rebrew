@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
@@ -57,8 +58,20 @@ int rt_CountRoutePoints(char* head)
 	return count;
 }
 
-#if !defined(REBREW_GOLD)
+#ifdef REBREW_GOLD
+/* Copy of the city map preview, restored when the editor closes. */
+#define ROUTE_MAP_BACKUP (*(int**) 0x6f074c)
+extern int* d2_CityMapPreviewSurface;
+int* d2_CloneSurface(int* surface);
+void d2_ReleaseSurface(int* surface);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int* src, int dst_x, int dst_y, int* dst);
+void d2_UpdateActiveSlotImages(void);
+void d2_DestroyControlPanel(void* dialog);
+#endif
+
 /* ADDRESS: GOLDTL 0x004bfe00 */
+/* ADDRESS: GOLD 0x004bf5b0 */
+/* ADDRESS: GOLDDE 0x004bf5b0 */
 /* ADDRESS: GOLDDETL 0x004ad980 */
 void d2_RunTradeRouteEditor(char* obj)
 {
@@ -90,6 +103,9 @@ void d2_RunTradeRouteEditor(char* obj)
 	strcpy(town + 0x5c, p);
 	d2_InitLandkarteDialog(town);
 	d2_BuildCityScrollMap(town);
+#ifdef REBREW_GOLD
+	ROUTE_MAP_BACKUP = d2_CloneSurface(d2_CityMapPreviewSurface);
+#endif
 	d2_RouteRadioSlotCount = 0;
 	for (i = 0; i < 8; i++) {
 		d2_RadioSlots[i].id = -1;
@@ -177,7 +193,11 @@ void d2_RunTradeRouteEditor(char* obj)
 			d2_SetElementEnabled(form0, 1);
 		}
 		d2_UpdateRouteMapControlStates((void*) d2_ActiveRouteListHead, town);
+#ifdef REBREW_GOLD
+		d2_UpdateActiveSlotImages();
+#else
 		d2_UpdateAllRoutePointImages();
+#endif
 		d2_PollRadioSlots();
 	}
 	head = (int) d2_ActiveRouteListHead;
@@ -191,11 +211,28 @@ void d2_RunTradeRouteEditor(char* obj)
 		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 	}
+#ifdef REBREW_GOLD
+	d2_DestroyControlPanel(town);
+	if (ROUTE_MAP_BACKUP != 0) {
+		d2_BlitSurfaceToSurface(
+			0,
+			0,
+			d2_CityMapPreviewSurface[1],
+			d2_CityMapPreviewSurface[2],
+			ROUTE_MAP_BACKUP,
+			0,
+			0,
+			d2_CityMapPreviewSurface
+		);
+		d2_ReleaseSurface(ROUTE_MAP_BACKUP);
+		ROUTE_MAP_BACKUP = 0;
+	}
+#else
 	d2_DestroyMapDialog(town);
+#endif
 	if (d2_RouteRadioGroupId != -1) {
 		d2_ClearRadioGroup(d2_RouteRadioGroupId);
 		d2_RouteRadioGroupId = -1;
 	}
 	rt_FreeRoutePoints((void*) d2_ActiveRouteListHead);
 }
-#endif

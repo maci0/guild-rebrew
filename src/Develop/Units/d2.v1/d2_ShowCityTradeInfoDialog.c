@@ -1,8 +1,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
+#ifdef REBREW_GOLD
+extern char d2_Forms[];
+#define TRADE_FORM_WINDOW d2_Forms[0xc]
+#define TRADE_WINDOW_ALPHA 0x394
+#define TRADE_WINDOW_MARGINS 0x398
+#else
 extern char g_103814c[];
+#define TRADE_FORM_WINDOW g_103814c
+#define TRADE_WINDOW_ALPHA 0x3a4
+#define TRADE_WINDOW_MARGINS 0x3a8
+#endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char d2_Windows[];
 #include "Develop/DieGildeAddOn/game/season_slots.h"
@@ -12,7 +23,7 @@ extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_AnimateCameraToNode(int, int);
 int main_RunFrameLoop(void*, int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
 void d2_SetForm(int, int);
@@ -24,6 +35,8 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x005a31b0 */
+/* ADDRESS: GOLD 0x00599fd0 */
+/* ADDRESS: GOLDDE 0x00599ef0 */
 /* ADDRESS: GOLDDETL 0x00588030 */
 void d2_ShowCityTradeInfoDialog(char* building)
 {
@@ -65,11 +78,11 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				idx = d2_LoadForm(0, 0, "Handel\\Handel_Stadtinfo");
 				d2_CenterDialogWindows(idx);
 				d2_SetForm(idx, 0);
-				win = d2_CurrentWindowId * 0x3cc;
-				*(int*) (win + ((int) &d2_Windows + 0x3a8)) = 0x18;
-				*(int*) (win + ((int) &d2_Windows + 0x3ac)) = 0x18;
-				*(int*) (win + ((int) &d2_Windows + 0x3b0)) = 0x1c;
-				*(int*) (win + ((int) &d2_Windows + 0x3b4)) = 0xb;
+				win = d2_CurrentWindowId * D2_WINDOW_SIZE;
+				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS)) = 0x18;
+				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 4)) = 0x18;
+				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 8)) = 0x1c;
+				*(int*) (win + ((int) &d2_Windows + TRADE_WINDOW_MARGINS + 12)) = 0xb;
 				d2_SetForm(idx, 1);
 				io_AppendText((char*) 0x1a11);
 				d2_SetForm(idx, 5);
@@ -78,14 +91,14 @@ void d2_ShowCityTradeInfoDialog(char* building)
 					*(int*) (building + 0x65) * 0x2f4 + gm_TownTable,
 					gm_SeasonTable[*(int*) (building + 0x65)].unk_00
 				);
-				windowData = d2_Windows + *(int*) (idx * 700 + (int) &g_103814c) * 0x3cc;
+				windowData = d2_Windows + *(int*) (idx * D2_FORM_SIZE + (int) &TRADE_FORM_WINDOW) * D2_WINDOW_SIZE;
 				sprintf(
 					name,
 					"Wappen128_ns_Stadt_%s",
 					(char*) (*(int*) (building + 0x65) * 0x2f4 + (int) gm_TownTable)
 				);
-				d2_SetBackgroundTexture(name, ((D2_WIN_VIEW_TL*) windowData)->window_index);
-				((D2_WIN_VIEW_TL*) windowData)->alpha.s32 = 0;
+				d2_SetBackgroundTexture(name, *(int*) windowData);
+				*(int*) (windowData + TRADE_WINDOW_ALPHA) = 0;
 				flag = gm_GameTicks;
 				slot = gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1db, 6);
 				if (slot == 0) {
@@ -137,7 +150,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 			if (!(dt < dbl_0_35)) {
 				dt = dbl_0_35;
 			}
-			((D2_WIN_VIEW_TL*) windowData)->alpha.f32 = dt;
+			*(float*) (windowData + TRADE_WINDOW_ALPHA) = dt;
 		} while (main_RunFrameLoop((void*) d2_ShowCityTradeInfoDialog, 0x677c7));
 		if (idx != -1) {
 			d2_DestroyForm(idx);

@@ -40,6 +40,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int n, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
 #define D2_WIN_FONT(w) (*(short*) (0xf8f39c + (w) * 0x3c4))
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
@@ -51,7 +52,7 @@ int io_AppendText(char*, ...);
 #define D2_DESTROY_ELEM d2_DestroyElement
 #else
 #if defined(REBREW_GOLDDETL)
-#define D2_WIN_FONT(w) (*(int*) (0xfbb62c + (w) * 0x3cc))
+#define D2_WIN_FONT(w) (*(int*) (((int) d2_Windows + 0x28c) + (w) * 0x3cc))
 #else
 extern int g_10161cc[];
 #define D2_WIN_FONT(w) (g_10161cc[(w) * 243])

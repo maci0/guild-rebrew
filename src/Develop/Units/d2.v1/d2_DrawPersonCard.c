@@ -1,4 +1,5 @@
-extern int d2_AddElementToWindow(int x, int y, int id, int ctx);
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+extern int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int ctx);
 extern int io_FormatTextBuffer(char* dst, const char* fmt, ...);
 extern int d2_ShowCenteredText(char* text, int x, int y, int color, int flags);
 extern int d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx);
@@ -6,6 +7,8 @@ extern float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "d2_gui.h"
 /* ADDRESS: GOLDTL 0x005ca740 */
+/* ADDRESS: GOLD 0x005be500 */
+/* ADDRESS: GOLDDE 0x005be3b0 */
 /* ADDRESS: GOLDDETL 0x005ac1d0 */
 int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 {
@@ -94,9 +97,9 @@ int d2_DrawPersonCard(int x, int y, int a2, int textFlags, int* cardRow, int a5)
 			d2_SetElementEnabled(cardRow[2], 0);
 		}
 		if (cardRow[0xc]) {
-			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].value_05c)) = 1;
-			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].flags_1d0)) = 3;
-			*(int*) ((int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[cardRow[1]].associated_object)) = cardRow[0];
+			*(int*) ((int) ((char*) &((D2_GUI_CONTROL*) d2_Controls)[cardRow[1]].value_05c)) = 1;
+			*(int*) ((int) ((char*) &((D2_GUI_CONTROL*) d2_Controls)[cardRow[1]].flags_1d0)) = 3;
+			*(int*) ((int) ((char*) &((D2_GUI_CONTROL*) d2_Controls)[cardRow[1]].associated_object)) = cardRow[0];
 		}
 		kind = *(unsigned char*) (cardRow[0] + 2);
 		if (kind != 5 && kind != 6 && kind != 7) {

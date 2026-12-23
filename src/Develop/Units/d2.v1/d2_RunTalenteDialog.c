@@ -7,6 +7,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 
@@ -43,20 +45,27 @@ struct s_1015f4c {
 };
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define TALENTE_WINDOW_WIDTH d2_Windows[d2_CurrentWindowId].width
+#else
 extern s_1015f4c d2_WindowMetricsView[];
+#define TALENTE_WINDOW_WIDTH ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x
+#endif
 
 char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int gm_CheckPrivilege(int index, char* a2, int a3);
-int d2_LoadForm(int a, int b, char* name);
+int d2_LoadForm(D2_COORD a, D2_COORD b, char* name);
 void d2_CenterDialogWindows(int h);
 void d2_DestroyForm(int h);
 void d2_SetForm(int h, int a);
 void d2_SetOverlayAnimation(int a, int b);
 int io_AppendText(char*, ...);
-int d2_AddElementToWindow(int x, int y, int id, int layer);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int layer);
 void d2_InitWindowBounds(int i);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
@@ -65,6 +74,8 @@ int gm_GetElapsedMinutes(void*, void*);
 void cm_SendCopyEntityData(MsgBebe* msg);
 
 /* ADDRESS: GOLDTL 0x005bebe0 */
+/* ADDRESS: GOLD 0x005b3280 */
+/* ADDRESS: GOLDDE 0x005b3130 */
 /* ADDRESS: GOLDDETL 0x005a1020 */
 void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 {
@@ -131,7 +142,7 @@ void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	io_AppendText((char*) (0x16af), broadcastSlot + 0x16b7);
 	io_AppendText((char*) (broadcastSlot + 0x16c3));
 	d2_SetForm(h, 2);
-	x = ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x;
+	x = TALENTE_WINDOW_WIDTH;
 	f = (float) *(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 +
 								   broadcastSlot) *
 		flt_inv_42;
@@ -207,13 +218,13 @@ void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 			t = *(Tbebe*) (slot + 0x44);
 			gm_AddTime(&t, 5, 0, 0);
 			dur = gm_GetElapsedMinutes(slot + 0x44, slot + 0x52);
-			*(float*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[found].value_1f4)) =
+			*(float*) (((char*) &((D2_GUI_CONTROL*) d2_Controls)[found].value_1f4)) =
 				(float) gm_GetElapsedMinutes(slot + 0x44, &gm_GameTime) / dur;
 		}
 		if (io_RightButtonReleased != 0 && tp_d2_SelectedControl == 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == D2_ACTION_CONFIRM) {
 			if (flag) {
 				cm_RequestModifyHealth(
 					*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 4),

@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -11,7 +12,7 @@ int d2_CreateRadioGroup(int);
 char* gm_QueryEntities(int, int, int, ...);
 int d2_ClearWindowChildren(int, int);
 int d2_GetFormWindow(int, int);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_DestroyForm(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int main_RunFrameLoop(void* handler_fn, int flags);
@@ -20,6 +21,8 @@ void* memset(void*, int, unsigned int);
 extern int d2_RadioGroupItems[1];
 extern int d2_RoutingCategoryLabels[];
 /* ADDRESS: GOLDTL 0x004bec20 */
+/* ADDRESS: GOLD 0x004be3b0 */
+/* ADDRESS: GOLDDE 0x004be3b0 */
 /* ADDRESS: GOLDDETL 0x004ac7a0 */
 unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, unsigned int current_good_type)
 {
@@ -64,7 +67,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 		control_id_or_category_object = d2_CreateWindowTextButton(0, n, d2_RoutingCategoryLabels[i]);
 		handles[i] = control_id_or_category_object;
 		category_entity = (unsigned int) gm_QueryEntities(route_building->object_list_head.s32, 2, 6, 0, ids[i]);
-		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].associated_object) = category_entity;
+		*(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].associated_object) = category_entity;
 		d2_AddToRadioGroup(k, control_id_or_category_object);
 		n += 0x1e;
 		i++;
@@ -82,7 +85,7 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 			memset(list, 0xff, sizeof(list));
 			i = 0;
 			control_id_or_category_object =
-				*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handles[d2_RadioGroupItems[k * 0x23]]].associated_object);
+				*(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[handles[d2_RadioGroupItems[k * 0x23]]].associated_object);
 			if (control_id_or_category_object) {
 				p = gm_QueryEntities(*(unsigned int*) (control_id_or_category_object + 0x14), 1, 0, 0xff);
 			}
@@ -100,9 +103,9 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 							d2_CurrentWindowId
 						);
 						list[i] = control_id_or_category_object;
-						((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
-						((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
-						((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].overlay_sprite_resource_id =
+						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
+						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
+						((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].overlay_sprite_resource_id =
 							0x525;
 						items[i] = p2->type.u16;
 						p2 = gm_NextEntityQueryMatch();
@@ -115,8 +118,8 @@ unsigned int d2_ChooseRoutingGood(BUILDING_RECORD* route_building, int unused, u
 				d2_AddElementToWindow((i % 4) * 0x40 + 7, (i / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 			list[i] = control_id_or_category_object;
 			refresh_selection_list = 0;
-			((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
-			((D2_CONTROL_TL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].value_05c = 1;
+			((D2_GUI_CONTROL*) (d2_Controls))[control_id_or_category_object].flags_1d0 = 3;
 			previous_radio_selection = d2_RadioGroupItems[k * 0x23];
 		}
 		if (d2_DialogButtonAction != -1) {

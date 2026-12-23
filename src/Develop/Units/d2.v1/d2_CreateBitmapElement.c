@@ -60,6 +60,7 @@ int d2_LockSurface(Surf*);
 void d2_UnlockSurface(Surf*);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 /* clang-format on */
 __inline static void fill0(char* dst, int size)
 {
@@ -121,27 +122,27 @@ int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	int i;
 
 	idx = d2_AllocateElement();
-	((D2_CONTROL_TL*) d2_Controls)[idx].kind = d2_CONTROL_BITMAP_ELEMENT;
-	((D2_CONTROL_TL*) d2_Controls)[idx].x = x;
-	((D2_CONTROL_TL*) d2_Controls)[idx].y = y;
-	((D2_CONTROL_TL*) d2_Controls)[idx].height = h;
-	((D2_CONTROL_TL*) d2_Controls)[idx].width = w;
-	((D2_CONTROL_TL*) d2_Controls)[idx].value_008 = -1;
-	((D2_CONTROL_TL*) d2_Controls)[idx].clip_top = 0;
-	((D2_CONTROL_TL*) d2_Controls)[idx].clip_bottom = d2_ScreenHeight;
-	((D2_CONTROL_TL*) d2_Controls)[idx].clip_left = 0;
-	((D2_CONTROL_TL*) d2_Controls)[idx].clip_right = d2_ViewportWidth;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].kind = d2_CONTROL_BITMAP_ELEMENT;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].x = x;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].y = y;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].height = h;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].width = w;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].value_008 = -1;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].clip_top = 0;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].clip_bottom = d2_ScreenHeight;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].clip_left = 0;
+	((D2_GUI_CONTROL*) d2_Controls)[idx].clip_right = d2_ViewportWidth;
 	fill0((char*) &desc, 0x5c);
 	desc.h = h;
 	desc.w = w;
 	desc.x28 = 0x17;
-	*(Surf**) &((D2_CONTROL_TL*) d2_Controls)[idx].payload.fields.value_08c = d2_CreateSurface(&desc, 0);
-	s = *(Surf**) &((D2_CONTROL_TL*) d2_Controls)[idx].payload.fields.value_08c;
+	*(Surf**) &((D2_GUI_CONTROL*) d2_Controls)[idx].payload.fields.value_08c = d2_CreateSurface(&desc, 0);
+	s = *(Surf**) &((D2_GUI_CONTROL*) d2_Controls)[idx].payload.fields.value_08c;
 	if (d2_LockSurface(s)) {
 		for (i = 0; i < h; i++) {
 			memcpy(s->bits + s->pitch * i, src + i * w * 2, w * 2);
 		}
-		d2_UnlockSurface(*(Surf**) &((D2_CONTROL_TL*) d2_Controls)[idx].payload.fields.value_08c);
+		d2_UnlockSurface(*(Surf**) &((D2_GUI_CONTROL*) d2_Controls)[idx].payload.fields.value_08c);
 	}
 	return idx;
 }

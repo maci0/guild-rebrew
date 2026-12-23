@@ -37,7 +37,7 @@ extern char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(void));
 extern void d3_InvalidateSceneRenderCache(Byte);
 extern void d3_UpdateSceneDetailLevel(int, int);
 extern void d3_SelectSceneContext(int, int);
-extern void d3_ReloadSceneResources(int, int, int);
+#include "Develop/Units/d3/client_scene_loader.h"
 extern void d3_SetTextureQuality(Byte, int, Byte, Byte, int);
 extern void ch_SetLowPolyMode(Byte);
 extern void d3_SetCameraHeightFraction(float);

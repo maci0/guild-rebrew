@@ -1,14 +1,16 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac994[];
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);
 void d2_SetOverlayAnimation(int, int);
 void d2_SetFormVisibility(int, int);
@@ -20,6 +22,8 @@ int d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
 extern char g_14a9de8[];
 
 /* ADDRESS: GOLDTL 0x005cd440 */
+/* ADDRESS: GOLD 0x005c1280 */
+/* ADDRESS: GOLDDE 0x005c1130 */
 /* ADDRESS: GOLDDETL 0x005aeed0 */
 int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback)
 {
@@ -45,7 +49,8 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	d2_SetForm(dlg, 2);
 	if (titleTextId) {
 		io_AppendText((char*) (titleTextId));
-	} else {
+	}
+	else {
 		io_AppendText((char*) (0xa1));
 	}
 	d2_SetForm(dlg, 3);
@@ -64,17 +69,18 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	do {
 		if (i != 1 || *(int*) (query + 0x18) == 0) {
 			e = btn[i];
-			((D2_CONTROL_TL*)d2_Controls)[e].value_05c = 1;
-			((D2_CONTROL_TL*)d2_Controls)[e].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) d2_Controls)[e].value_05c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[e].flags_1d0 = 3;
 		}
 		e = btn[i];
-		((D2_CONTROL_TL*)d2_Controls)[e].font = 0x55;
-		d2_ShowCenteredText(*(int*) (g_14a9de8 + order[i] * 4),
-			     ((D2_CONTROL_TL*)d2_Controls)[e].x
-				 - *(int*) (d2_CurrentWindow + 4) + 0x20,
-			     ((D2_CONTROL_TL*)d2_Controls)[e].y
-				 - *(int*) (d2_CurrentWindow + 8) - 0x19,
-			     200, 0x55);
+		((D2_GUI_CONTROL*) d2_Controls)[e].font = 0x55;
+		d2_ShowCenteredText(
+			*(int*) (g_14a9de8 + order[i] * 4),
+			((D2_GUI_CONTROL*) d2_Controls)[e].x - ((D2_GUI_WINDOW*) d2_CurrentWindow)->x + 0x20,
+			((D2_GUI_CONTROL*) d2_Controls)[e].y - ((D2_GUI_WINDOW*) d2_CurrentWindow)->y - 0x19,
+			200,
+			0x55
+		);
 		i++;
 	} while (i < 9);
 	result = 0;
@@ -82,16 +88,18 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	d2_DialogButtonAction = -1;
 	do {
 		if (!amt_HasOccupiedOfficeType7()) {
-			((D2_CONTROL_TL*)d2_Controls)[btn[8]].value_05c = 0;
-			((D2_CONTROL_TL*)d2_Controls)[btn[8]].flags_1d0 = 0;
-		} else {
-			((D2_CONTROL_TL*)d2_Controls)[btn[8]].value_05c = 1;
-			((D2_CONTROL_TL*)d2_Controls)[btn[8]].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) d2_Controls)[btn[8]].value_05c = 0;
+			((D2_GUI_CONTROL*) d2_Controls)[btn[8]].flags_1d0 = 0;
+		}
+		else {
+			((D2_GUI_CONTROL*) d2_Controls)[btn[8]].value_05c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[btn[8]].flags_1d0 = 3;
 		}
 		result = 0;
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 9; i++) {
 				if (btn[i] == d2_CurrentElementId) {
 					if (i > -1 && i < 9) {
@@ -107,9 +115,9 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 				d2_SetFormVisibility(dlg, 0);
 				result = d2_ShowTabbedSelectionDialog(query, (char*) titleTextId, -1, callback);
 				d2_SetFormVisibility(dlg, 1);
-check:
+			check:
 				if (result && callback == 0 && (*(unsigned char*) (query + 0x14) & 4) == 0) {
-				d2_DialogCloseRequested = 1;
+					d2_DialogCloseRequested = 1;
 				}
 			}
 		}

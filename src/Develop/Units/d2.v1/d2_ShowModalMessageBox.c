@@ -6,14 +6,6 @@ typedef struct Ctl {
 } Ctl;
 /* SIZE 0x2f4 */
 
-typedef struct Screen {
-	char pad0[0xc];
-	int xc;
-	int x10;
-	char pad14[0x14];
-	int* ids;
-	int count;
-} Screen;
 /* SIZE 0x30 */
 
 extern char d2_ModalMsgBoxActiveLock;
@@ -22,8 +14,9 @@ extern char* d2_CurrentWindow;
 #include "Develop/client_types.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CenterDialogWindows(int);
@@ -34,7 +27,9 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 void d2_DestroyForm(int);
 
 /* Modal message box: flags pick the layout (2, 0x10, 0x20, 0x100), 8 the
@@ -42,6 +37,8 @@ void d2_DestroyForm(int);
  * 0x40 calls d2_BringFormToFront each frame.
  * Returns the chosen entry + 1, or 0. */
 /* ADDRESS: GOLDTL 0x00526120 */
+/* ADDRESS: GOLD 0x00521180 */
+/* ADDRESS: GOLDDE 0x00521150 */
 /* ADDRESS: GOLDDETL 0x0050f3e0 */
 int d2_ShowModalMessageBox(char* text, int flags)
 {
@@ -87,9 +84,9 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	d2_CenterDialogWindows(dlg);
 	d2_ModalMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
-	for (i = 0; i < ((Screen*) d2_CurrentWindow)->count; i++) {
-		id = ((Screen*) d2_CurrentWindow)->ids[i];
-		if (((D2_CONTROL_TL*) d2_Controls)[id].kind != d2_CONTROL_WINDOW) {
+	for (i = 0; i < ((D2_GUI_WINDOW*) d2_CurrentWindow)->control_count; i++) {
+		id = ((D2_GUI_WINDOW*) d2_CurrentWindow)->control_ids[i];
+		if (((D2_GUI_CONTROL*) d2_Controls)[id].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(list, id);
 		}
 	}
@@ -99,8 +96,8 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	if (bar) {
 		timer = d2_AddWindowValueGauge(
 			0x1c,
-			((Screen*) d2_CurrentWindow)->x10 - 0x18,
-			((Screen*) d2_CurrentWindow)->xc - 0x40,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->height - 0x18,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0x40,
 			0,
 			0x1f4,
 			0x83,
@@ -113,7 +110,7 @@ int d2_ShowModalMessageBox(char* text, int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(dlg);
 		}
-		if (d2_DialogButtonAction == 2 && d2_HoveredWindow == screen) {
+		if (d2_DialogButtonAction == D2_ACTION_CONFIRM && d2_HoveredWindow == screen) {
 			result = ((int*) d2_RadioGroupItems)[list * 35] + 1;
 			d2_DialogCloseRequested = 1;
 		}

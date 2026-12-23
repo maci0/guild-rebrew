@@ -23,14 +23,22 @@ extern char* g_14a5adc[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 /* clang-format on */
 
+/* Gold keeps the base of the title text id in the variable of the column width. */
+#ifdef REBREW_GOLD
+#define TITLE_BASE colW
+#else
+#define TITLE_BASE base
+#endif
+
 void d2_DispatchTutorialInput(int, char*, int, int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_SetElementFont(int, int);
 void d2_SetControlText(int, int);
 void d2_SetElementEnabled(int, int);
@@ -44,11 +52,24 @@ int gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define PROFESSION_ICON_NAME 0xbc
+#define PROFESSION_WINDOW_WIDTH (*(short*) (d2_CurrentWindowId * 0x3c4 + (int) d2_Windows + 8))
+#define PROFESSION_WINDOW_HEIGHT (*(short*) (d2_CurrentWindowId * 0x3c4 + (int) d2_Windows + 10))
+#else
+#define PROFESSION_ICON_NAME 0xcc
+#define PROFESSION_WINDOW_WIDTH (*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + (int) d2_WindowMetricsView))
+#define PROFESSION_WINDOW_HEIGHT (*(int*) (d2_CurrentWindowId * D2_WINDOW_SIZE + (int) d2_WindowVerticalMetricsView))
+#endif
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 extern unsigned int d2_RunProfessionSelectDialog(unsigned short* actor);
 /* clang-format on */
 /* Build the stat-level button row for the character sheet: lay out the
    fourteen stat gauges, label them from the opposite-stat table, then run
    the modal input loop that adjusts one stat at a time. */
+/* ADDRESS: GOLD 0x005cd550 */
+/* ADDRESS: GOLDDE 0x005cd400 */
 /* ADDRESS: GOLDDETL 0x005bb050 */
 /* ADDRESS: GOLDTL 0x005d97f0 */
 unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
@@ -78,8 +99,8 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 		dialog = d2_LoadForm(0, 0, (char*) PROFESSION_FORM);
 		d2_CenterDialogWindows(dialog);
 		d2_SetForm(dialog, 0);
-		colW = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x40) / 5;
-		rowH = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowVerticalMetricsView) - 0x84) / 3;
+		colW = (PROFESSION_WINDOW_WIDTH - 0x40) / 5;
+		rowH = (PROFESSION_WINDOW_HEIGHT - 0x84) / 3;
 		padOrProf = (colW - *(short*) ((int) d2_FileObjTable + 0x1d978)) / 2;
 		io_AppendText((char*) (0x1d36));
 		textBase = *((char*) ent + 9) ? 0x18f : 0x130;
@@ -94,12 +115,12 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 				idx + 0x5a2,
 				d2_CurrentWindowId
 			);
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_05c = 1;
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_05c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].flags_1d0 = 3;
 			d2_SetElementFont(ctrlId, 0x56);
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_06c = 1;
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1dc = 0xffffffce;
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1e0 = 0x44;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_06c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_1dc = 0xffffffce;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_1e0 = 0x44;
 			if (profId) {
 				sprintf(
 					buf,
@@ -112,15 +133,15 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 				buf[0] = 0;
 			}
 			d2_SetControlText(ctrlId, (int) buf);
-			((D2_CONTROL_TL*) d2_Controls)[ctrlId].width = 0xa4;
+			((D2_GUI_CONTROL*) d2_Controls)[ctrlId].width = 0xa4;
 			if (profId == *(unsigned char*) ((char*) actor + 0x164)) {
 				d2_SetElementEnabled(ctrlId, 0);
 			}
 			else if (!profId) {
-				((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1cc = 0x56;
-				((D2_CONTROL_TL*) d2_Controls)[ctrlId].value_1d4 = 0xa4;
+				((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_1cc = 0x56;
+				((D2_GUI_CONTROL*) d2_Controls)[ctrlId].value_1d4 = 0xa4;
 				srcIcon = (char*) *iconPtr;
-				dstIcon = ((char*) &((D2_CONTROL_TL*) d2_Controls)[ctrlId] + 0xcc);
+				dstIcon = ((char*) &((D2_GUI_CONTROL*) d2_Controls)[ctrlId] + PROFESSION_ICON_NAME);
 				do {
 					ch = *srcIcon;
 					srcIcon = &srcIcon[1];
@@ -139,18 +160,21 @@ unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 			}
 			if (io_LeftButtonPressed && d2_CurrentElementId != -1) {
 				if (he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26)) {
+#ifndef REBREW_GOLD
 					int base;
+#endif
 					if (*(PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 9)) {
-						base = 0x18f;
+						TITLE_BASE = 0x18f;
 					}
 					else {
-						base = 0x130;
+						TITLE_BASE = 0x130;
 					}
 					io_FormatTextBuffer(
 						buf,
 						0x15bd,
 						gm_LocalPlayerSlot,
-						*(unsigned char*) (PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 0x164) + base - 1
+						*(unsigned char*) (PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 0x164) + TITLE_BASE -
+							1
 					);
 					d2_ShowModalMessageBox((int) buf, 4);
 				}

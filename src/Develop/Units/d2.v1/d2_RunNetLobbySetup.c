@@ -39,6 +39,7 @@ extern int main_RunFrameLoop(void*, int);
 extern int d2_InitNetLobbyScrollbar(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern unsigned char d2_NetLobbyPlayerProfile[87];
 extern char d2_MenuPlayerSetup[];
 extern char lb_SavedPlayerFirstName[];
 extern char lb_SavedPlayerLastName[];
@@ -49,9 +50,9 @@ extern int lb_NetSessionMapOrSpeed;
 extern char str_empty[];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5783a0: addresses read from its body (D18) */
-#define ADDR_779C60 0x721fe0
+#define ADDR_779C60 ((int) d2_NetLobbyPlayerProfile)
 #define ADDR_6A3FF4 ((int) "Network")
-#define ADDR_6A1E4C 0x721ff0
+#define ADDR_6A1E4C ((int) d2_NetLobbyPlayerProfile + 0x10)
 #define ADDR_779C6B ((int) d2_MenuPlayerSetup + 0x2)
 #define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0xfd25c8
@@ -78,10 +79,10 @@ extern char str_empty[];
 #define ADDR_6A1E54 "Name"
 #define ADDR_6A81D8 0x6a81d8
 #else
-#define ADDR_779C60 0x779c60
+#define ADDR_779C60 ((int) d2_NetLobbyPlayerProfile)
 #define ADDR_6A3FF4 "Glauben"
 #define ADDR_6A1E4C "Network"
-#define ADDR_779C6B 0x779c6b
+#define ADDR_779C6B ((int) d2_NetLobbyPlayerProfile + 0xb)
 #define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0x102d168
 #define ADDR_14CBCA0 ((int) &nt_ClientSocket)
@@ -104,12 +105,12 @@ extern int lb_NetSessionStartYear;
 /* ADDRESS: GOLDDE 0x00589f10 */
 int d2_RunNetLobbySetup(void)
 {
+	int flag;
 	char v11[0x100];
 	char profileText[0x100];
 	char inputText[0x48];
 	int ret = 0;
 	int n;
-	int flag;
 	void* h;
 	int d;
 
@@ -135,7 +136,7 @@ int d2_RunNetLobbySetup(void)
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, ADDR_779C60 ; edi = destination
+		mov edi, offset d2_NetLobbyPlayerProfile ; edi = destination
 		mov ebx, n           ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -153,8 +154,8 @@ int d2_RunNetLobbySetup(void)
 	}
 	/* clang-format on */
 #endif
-	d2_NetLobbySelectedPlayerId = -1;
 	lb_LobbyPlayerList = (unsigned*) 0;
+	d2_NetLobbySelectedPlayerId = -1;
 	tp_d3_SceneState = d3_GetSceneState();
 	if (tp_d3_SceneState == 0) {
 		h = d2_LoadForm(0, 0, (char*) ADDR_68D714);
@@ -176,7 +177,7 @@ int d2_RunNetLobbySetup(void)
 		(char*) ADDR_6A1E4C,
 		(char*) ADDR_6A1E54,
 		"Vorname",
-		(char*) 0x779c72,
+		(char*) ((char*) d2_NetLobbyPlayerProfile + 0x12),
 		0x20,
 		(char*) ADDR_7E22C0
 	);
@@ -184,33 +185,35 @@ int d2_RunNetLobbySetup(void)
 		(char*) ADDR_6A1E4C,
 		"Familienname",
 		"Nachname",
-		(char*) 0x779c82,
+		(char*) ((char*) d2_NetLobbyPlayerProfile + 0x22),
 		0x20,
 		(char*) ADDR_7E22C0
 	);
-	*(int*) 0x779c6c = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Wappen", 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) 0x779c70 = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Geschlecht", 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) 0x779c71 =
+	*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) =
+		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Wappen", 0, (char*) ADDR_7E22C0);
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) =
+		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Geschlecht", 0, (char*) ADDR_7E22C0);
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) =
 		GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, 0, (char*) ADDR_7E22C0);
 	*(unsigned char*) ADDR_779C6B = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Beruf", 0, (char*) ADDR_7E22C0);
 	d = gm_MapEntityStatRange(*(unsigned char*) ADDR_779C6B);
 	*(unsigned char*) ADDR_779C6B = gm_GetRangeStatId(d, 1);
 
 	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x2) = 0x10;
-	*(unsigned char*) 0x779c6a = 0x10;
-	*(unsigned char*) 0x779c97 = 0x46;
-	*(unsigned char*) 0x779c99 = 0x46;
-	*(int*) 0x779c92 = -1;
-	*(unsigned char*) 0x779c96 = 0x5a;
-	*(unsigned char*) 0x779c98 = 0x78;
-	*(unsigned char*) 0x779c9a = 0x5a;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0xa) = 0x10;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x37) = 0x46;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x39) = 0x46;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x36) = 0x5a;
+	*(int*) ((char*) d2_NetLobbyPlayerProfile + 0x32) = -1;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x38) = 0x78;
+	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x3a) = 0x5a;
 	if (*(int*) 0x9baadc == 0x7f) {
 		*(unsigned char*) ADDR_779C6B = *(unsigned char*) &lb_NetSessionFlags;
-		*(unsigned char*) 0x779c70 = *(unsigned char*) &lb_NetSessionDifficulty;
-		*(int*) 0x779c6c = lb_NetSessionStartYear - 0x59a;
-		*(unsigned char*) 0x779c71 = *(unsigned char*) &lb_NetSessionMapOrSpeed;
-		strcpy((char*) 0x779c72, (char*) lb_SavedPlayerFirstName);
-		strcpy((char*) 0x779c82, (char*) lb_SavedPlayerLastName);
+		*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) = *(unsigned char*) &lb_NetSessionDifficulty;
+		*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) = lb_NetSessionStartYear - 0x59a;
+		*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) = *(unsigned char*) &lb_NetSessionMapOrSpeed;
+		strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x12), (char*) lb_SavedPlayerFirstName);
+		strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x22), (char*) lb_SavedPlayerLastName);
 	}
 
 	d = cm_SendSyncStamp0x5f((void*) ADDR_779C60);
@@ -338,11 +341,14 @@ int d2_RunNetLobbySetup(void)
 						*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				}
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
-					strcpy((char*) 0x779c72, (char*) ADDR_7E23EA);
-					strcpy((char*) 0x779c82, (char*) ADDR_7E240A);
-					*(unsigned char*) 0x779c70 = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8);
-					*(int*) 0x779c6c = *(int*) ((char*) d2_MenuPlayerSetup + 0x4) - 0x59a;
-					*(unsigned char*) 0x779c71 = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9);
+					strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x12), (char*) ADDR_7E23EA);
+					strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x22), (char*) ADDR_7E240A);
+					*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) =
+						*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8);
+					*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) =
+						*(int*) ((char*) d2_MenuPlayerSetup + 0x4) - 0x59a;
+					*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) =
+						*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9);
 					d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();

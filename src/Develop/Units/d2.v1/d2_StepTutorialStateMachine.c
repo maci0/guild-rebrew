@@ -7,6 +7,7 @@ extern int* d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 extern char str_empty[];
 
@@ -21,6 +22,8 @@ int d2_DispatchTutorialInput(int, int, int, int);
 void d2_ShowTutorialStep(void);
 
 /* ADDRESS: GOLDTL 0x0057e0a0 */
+/* ADDRESS: GOLD 0x00575b20 */
+/* ADDRESS: GOLDDE 0x00575860 */
 /* ADDRESS: GOLDDETL 0x00563e90 */
 int d2_StepTutorialStateMachine(void)
 {

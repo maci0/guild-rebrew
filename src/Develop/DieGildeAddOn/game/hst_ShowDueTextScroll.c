@@ -1,15 +1,27 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 /* clang-format on */
 
-/* SIZE 0x3cc */
+/* SIZE D2_WINDOW_SIZE */
 
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 /* clang-format on */
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define SCROLL_TOP(w) (*(int*) ((char*) (w) + 0x248))
+#define SCROLL_KIND(w) (*((char*) (w) + 0x260))
+#define SCROLL_STEP(w) (*(int*) ((char*) (w) + 0x264))
+#else
 extern Win_1015f40 d2_Windows[0x60];
+#define SCROLL_TOP(w) (*(int*) &((D2_WIN*) (w))->pad3c[0x21c])
+#define SCROLL_KIND(w) (((D2_WIN*) (w))->pad3c[0x234])
+#define SCROLL_STEP(w) (*(int*) &((D2_WIN*) (w))->pad3c[0x238])
+#endif
 extern char* d2_CurrentWindow;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -22,6 +34,8 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x004b3490 */
+/* ADDRESS: GOLD 0x004b3350 */
+/* ADDRESS: GOLDDE 0x004b3350 */
 /* ADDRESS: GOLDDETL 0x004a17b0 */
 void hst_ShowDueTextScroll(void)
 {
@@ -130,7 +144,7 @@ void hst_ShowDueTextScroll(void)
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x10b0));
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-	*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
+	SCROLL_STEP(&d2_Windows[w]) = 0x18;
 	d2_SetForm(h, 1);
 	io_AppendText((char*) ((int) "$C%s"), text);
 	d2_SetForm(h, 3);
@@ -138,7 +152,7 @@ void hst_ShowDueTextScroll(void)
 	d2_DialogButtonAction = -1;
 	do {
 		d2_UpdateScrollPerga();
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == D2_ACTION_CONFIRM) {
 			{
 				char* p;
 				int len;
@@ -238,11 +252,11 @@ void hst_ShowDueTextScroll(void)
 				d2_SetForm(h, 2);
 				io_AppendText((char*) (0x10b0));
 				d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-				*(int*) &((D2_WIN*) d2_Windows)[w].pad3c[0x238] = 0x18;
+				SCROLL_STEP(&d2_Windows[w]) = 0x18;
 				d2_SetForm(h, 1);
 				io_AppendText((char*) ((int) "$C%s"), text);
-				*(int*) &((D2_WIN*) d2_CurrentWindow)->pad3c[0x21c] = 0;
-				((D2_WIN*) d2_CurrentWindow)->pad3c[0x234] = 2;
+				SCROLL_TOP(d2_CurrentWindow) = 0;
+				SCROLL_KIND(d2_CurrentWindow) = 2;
 				d2_SetForm(h, 3);
 				io_AppendText((char*) ((int) "$C$Z$[%s$]"), name);
 			}

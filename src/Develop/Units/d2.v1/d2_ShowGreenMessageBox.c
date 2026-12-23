@@ -1,12 +1,4 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
-typedef struct {
-	char pad0[0xc];
-	int w;
-	int h;
-	char pad14[0x14];
-	int* ids;
-	int count;
-} Screen;
 /* SIZE 0x30 */
 
 typedef struct {
@@ -25,8 +17,9 @@ extern char* d2_CurrentWindow;
 extern List8c_102cbc8 d2_RadioGroupItems[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
@@ -38,9 +31,13 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);
 void d2_BringFormToFront(int);
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLD 0x00521440 */
+/* ADDRESS: GOLDDE 0x00521410 */
 /* ADDRESS: GOLDDETL 0x0050f690 */
 int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 {
@@ -76,9 +73,9 @@ int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 	d2_CenterDialogWindows(h);
 	d2_GreenMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
-	for (i = 0; i < ((Screen*) d2_CurrentWindow)->count; i++) {
-		k = ((Screen*) d2_CurrentWindow)->ids[i];
-		if (((D2_CONTROL_TL*) d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
+	for (i = 0; i < ((D2_GUI_WINDOW*) d2_CurrentWindow)->control_count; i++) {
+		k = ((D2_GUI_WINDOW*) d2_CurrentWindow)->control_ids[i];
+		if (((D2_GUI_CONTROL*) d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(list, k);
 		}
 	}
@@ -88,8 +85,8 @@ int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 	if (f80) {
 		id = d2_AddWindowValueGauge(
 			0x1c,
-			((Screen*) d2_CurrentWindow)->h - 0x18,
-			((Screen*) d2_CurrentWindow)->w - 0x40,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->height - 0x18,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0x40,
 			0,
 			500,
 			0x83,
@@ -102,7 +99,7 @@ int d2_ShowGreenMessageBox(char* title, char* text, unsigned int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
 		}
-		if (d2_DialogButtonAction != 2) {
+		if (d2_DialogButtonAction != D2_ACTION_CONFIRM) {
 			if (d2_DialogButtonAction == 1 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
 				result = 0;

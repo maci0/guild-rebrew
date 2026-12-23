@@ -8,14 +8,16 @@ extern int d2_ActionPopupCount;
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 /* clang-format on */
 
 void d2_SetForm(int, int);
 void d2_DestroyForm(int h);
-void d2_PositionControl(int x, int y, int slot);
+void d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 
 /* ADDRESS: GOLD 0x0053da60 */
 /* ADDRESS: GOLDTL 0x00545780 */
+/* ADDRESS: GOLDDE 0x0053d800 */
 /* ADDRESS: GOLDDETL 0x0052be30 */
 void d2_CloseActionPopup(char* obj)
 {
@@ -91,8 +93,8 @@ void d2_CloseActionPopup(char* obj)
 			}
 			if (d2_ActionPopupSlots[i].h != -1) {
 				d2_PositionControl(
-					((D2_CONTROL_TL*) d2_Controls)[d2_ActionPopupSlots[i].h].x - 0x20,
-					((D2_CONTROL_TL*) d2_Controls)[d2_ActionPopupSlots[i].h].y,
+					((D2_GUI_CONTROL*) d2_Controls)[d2_ActionPopupSlots[i].h].x - 0x20,
+					((D2_GUI_CONTROL*) d2_Controls)[d2_ActionPopupSlots[i].h].y,
 					d2_ActionPopupSlots[i].h
 				);
 			}

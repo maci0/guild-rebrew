@@ -213,6 +213,7 @@ char cut_SwordSampleBank[1] = {0};
 int cut_TacticalCombatPaused = 0;
 int cut_TurnDurationTicks = 0;
 int d2_ActionFailedMessage = 0;
+int d2_ActionPopupCount = 0;
 int d2_ActionPopupFormId = 0;
 int d2_ActionPopupSelectedIndex = 0;
 int d2_ActionPopupSlots[16] = {0};
@@ -240,12 +241,14 @@ int d2_CardGameFormId = 0;
 int d2_CardGameRowWindows[1] = {0};
 int d2_CardGameState[1] = {0};
 int d2_CenterX = 0;
+unsigned char d2_ChatFilterChannelFlags[8] = {0};
 int d2_ChatLogReadCursor = 0;
 int d2_CityMapHeight = 0;
 int d2_CityMapPreviewSurface = 0;
 int d2_CityMapScrollX = 0;
 int d2_CityMapScrollY = 0;
 int d2_CityMapWidth = 0;
+char* d2_CityScrollMapObjects = 0;
 int d2_ClipBottom = 0;
 int d2_ClipLeft = 0;
 int d2_ClipRight = 0;
@@ -333,6 +336,7 @@ char d2_GoldWindowElementIdView[1] = {0};
 int d2_GrabpflegeTitleId = 0;
 const int d2_GraveSlotIconIds[4] = {0};
 const int d2_GraveSlotObjektIds[4] = {0};
+char d2_GreenMsgBoxActiveLock = 0;
 int d2_GroundplanCachedContextIdx = 0;
 char* d2_GroundplanCachedSelectedBldg = 0;
 char* d2_GroundplanCachedVisitedBldg = 0;
@@ -405,6 +409,7 @@ int d2_MeisterbriefTextId = 0;
 char d2_MenuPlayerSetup[1] = {0};
 char d2_MessageBoxActiveLock = 0;
 int d2_MiscResourceId = 0;
+char d2_ModalMsgBoxActiveLock = 0;
 int d2_MouseBottomBoundary = 0;
 int d2_MouseCursorResourceId = 0;
 int d2_MouseRightBoundary = 0;
@@ -413,6 +418,7 @@ int d2_MouseX = 0;
 int d2_MouseY = 0;
 int d2_NetLobbyEditCharBtnId = 0;
 char d2_NetLobbyLeaveBtnId[1] = {0};
+unsigned char d2_NetLobbyPlayerProfile[87] = {0};
 char d2_NetLobbyReadyButtonId[1] = {0};
 int d2_NetLobbySelectedPlayerId = 0;
 int d2_NetLobbySelectedPlayerIdx = 0;
@@ -466,6 +472,7 @@ int d2_RenderSurfaceWidth = 0;
 int d2_RenderedFrameCounter = 0;
 char d2_ResourceBaseDir[1] = {0};
 int d2_ResourceCacheBytes = 0;
+unsigned int d2_ResourceCacheLimit = 0;
 int d2_ResourceCount = 0;
 void* d2_ResourceFile = 0;
 char d2_ResourceFilePath[1] = {0};
@@ -527,6 +534,7 @@ int d2_TextCursorOffsetY = 0;
 int d2_TooltipTargetElemId = 0;
 int d2_TooltipTargetElement = 0;
 int d2_TradeCartUiSlots[8] = {0};
+char* d2_TradeRouteDefaultName = 0;
 int d2_TrainingRowCount = 0;
 int d2_TrainingRows[32] = {0};
 int d2_TransporterPanelWinId = 0;
@@ -724,7 +732,7 @@ float d3_SavedCameraPos[3] = {0};
 float d3_SavedCameraPosY = 0;
 float d3_SavedCameraPosZ = 0;
 int d3_SceneAmbientColor = 0;
-int d3_SceneAmbientColorB = 0;
+float d3_SceneAmbientColorB = 0;
 int d3_SceneAmbientColorG = 0;
 int d3_SceneCellTree = 0;
 int d3_SceneContextSlots[64] = {0};
@@ -733,6 +741,7 @@ char d3_SceneEntries[1] = {0};
 float d3_SceneFogEnd = 0;
 float d3_SceneFogStart = 0;
 int d3_SceneLightingColors[1] = {0};
+char d3_SceneObjectHeadSentinel = 0;
 char d3_SceneObjectSentinel[1] = {0};
 char* d3_SceneRenderListHead = 0;
 char d3_SceneRenderListTailSentinel[1] = {0};
@@ -859,6 +868,7 @@ char* d3sndw_SlotStates = 0;
 char* d3sndw_SlotWaterIds = 0;
 const char dbl_0_0[1] = {0};
 const double dbl_0_001 = 0;
+double dbl_0_00392156862745098 = 0;
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
 const double dbl_0_0254 = 0;
@@ -877,6 +887,7 @@ const double dbl_0_8 = 0;
 const int dbl_0_9 = 0;
 double dbl_10 = 0;
 const double dbl_100_0 = 0;
+double dbl_128_0 = 0;
 const double dbl_15_0 = 0;
 double dbl_1_0 = 0;
 const char dbl_1_0_alt[1] = {0};
@@ -1138,6 +1149,7 @@ int g_100e764 = 0;
 int g_100f1a0 = 0;
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
+int g_10162e0[1] = {0};
 int g_102cbc4[8] = {0};
 int g_1038150[1] = {0};
 float g_10404c4[15] = {0};
@@ -1278,6 +1290,7 @@ int g_14a5554 = 0;
 char* g_14a5558 = 0;
 char* g_14a555c = 0;
 char* g_14a5590 = 0;
+char* g_14a5adc[15] = {0};
 char* g_14a5dbc[1] = {0};
 char* g_14a62d8[1] = {0};
 int g_14a7860 = 0;
@@ -1311,6 +1324,7 @@ char* g_14a9a5c = 0;
 char* g_14a9aa8 = 0;
 char* g_14a9ab4 = 0;
 char* g_14a9ac0 = 0;
+char g_14a9de8[1] = {0};
 int g_14aa190 = 0;
 int g_14aa2ec = 0;
 int g_14aa2f0 = 0;
@@ -1353,6 +1367,10 @@ int g_14ab9d0 = 0;
 char g_14ab9e0[1] = {0};
 char* g_14ab9f4 = 0;
 int g_14aba0c = 0;
+int g_14aba94 = 0;
+int g_14aba98 = 0;
+int g_14aba9c = 0;
+int g_14abaa0 = 0;
 int g_14abaa4 = 0;
 int g_14abaac = 0;
 int g_14abab4 = 0;
@@ -1393,6 +1411,7 @@ int g_14ac5e8 = 0;
 int g_14ac5ec = 0;
 char* g_14ac604 = 0;
 int g_14ac608 = 0;
+int g_14ac628 = 0;
 char* g_14ac630 = 0;
 char* g_14ac648 = 0;
 int g_14ac6a0 = 0;
@@ -1939,6 +1958,7 @@ char g_7f4e09[1] = {0};
 int g_7f4e0c[1] = {0};
 char g_7f4e18[1] = {0};
 void* g_7f4e1c[1] = {0};
+char g_7f4e28[1] = {0};
 unsigned char g_85a0a0[1] = {0};
 unsigned char g_85a0a2[1] = {0};
 char g_85a224[1] = {0};
@@ -2468,6 +2488,7 @@ int imp_AIL_set_digital_master_volume = 0;
 int imp_AIL_set_preference = 0;
 int imp_AIL_stream_status = 0;
 int* imp_RegSetValueExA = 0;
+void* imp_SetFocus = 0;
 void* imp_Sleep = 0;
 int* imp_SystemParametersInfoA = 0;
 void* imp_WSACleanup = 0;
@@ -2694,7 +2715,7 @@ int msx_ActiveAmbientTrackIdx = 0;
 int msx_AmbientDriver = 0;
 int msx_AmbientVolume = 0;
 unsigned char msx_AudioExtraSettings[4] = {0};
-int msx_AudioVolumeSettings = 0;
+unsigned char msx_AudioVolumeSettings[1] = {0};
 int msx_Initialized = 0;
 int msx_LastLocationCheckTick = 0;
 int msx_LastMusicSeason = 0;
@@ -2799,6 +2820,7 @@ char str_0_ii[7] = {0};
 char str_0_ii_2[6] = {0};
 char str_127_0_0_1[1] = {0};
 char str_1N1_i[9] = {0};
+char str_1N3[5] = {0};
 char str_1N5[5] = {0};
 char str_1N7[5] = {0};
 char str_20[1] = {0};
@@ -2806,6 +2828,8 @@ char str_25[1] = {0};
 char str_2i_2i_3i_ms[1] = {0};
 char str_42[1] = {0};
 char str_50[1] = {0};
+char str_6A[1] = {0};
+char str_7A[1] = {0};
 char str_A[2] = {0};
 char str_AI_Kredit[1] = {0};
 char str_AI_Slots[1] = {0};
@@ -2837,6 +2861,10 @@ char str_Berufe_Messagebox_Meisterpruefung[1] = {0};
 char str_Brand_Beginn[13] = {0};
 char str_Brand_Ende[11] = {0};
 char str_Buch[5] = {0};
+char str_Buch_Personalbuch_2[20] = {0};
+char str_Buch_Personalbuch_3[20] = {0};
+char str_Buch_Personalbuch_4[20] = {0};
+char str_Buch_Soeldnerbuch_1[20] = {0};
 char str_Building_name_too_long_s[27] = {0};
 char str_CHAPTER_1_A_DONE[1] = {0};
 char str_CHAPTER_1_A_MAIN[1] = {0};
@@ -3019,9 +3047,11 @@ char str_GetRndObjectHandle[19] = {0};
 char str_GetRndSubObjectHandle[22] = {0};
 char str_GetSubObjectHandle[19] = {0};
 char str_Getier[1] = {0};
+char str_HANDEL_HANDEL_SUCHEN[21] = {0};
 char str_HILFE_s_0[1] = {0};
 char str_Handel_Handel_Lageroptionen[28] = {0};
 char str_Home_Sweet_Home[1] = {0};
+char str_I_s[1] = {0};
 char str_Illegal_array_size[1] = {0};
 char str_Inconsistent_Avatar_count_fmt[1] = {0};
 char str_Init[1] = {0};
@@ -3333,6 +3363,8 @@ char str_cutscenes_kampf_Kampf_outro_flug_esc[1] = {0};
 char str_cutscenes_sitzungen[1] = {0};
 char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49] = {0};
 char str_d2_Plot_Window_is_not_a_paintbox[34] = {0};
+char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[1] = {0};
+char str_d2_d2_LoadObj[1] = {0};
 char str_d2_fadeinfo[1] = {0};
 char str_d2_shp_GrabBit8_ShapeHeader[29] = {0};
 char str_d2_shp_NewShape[16] = {0};
@@ -3366,6 +3398,7 @@ char str_dummy_EINGANG_ZELLE[20] = {0};
 char str_dummy_HANDWERKSKUNST_FRAU[26] = {0};
 char str_dummy_HANDWERKSKUNST_MANN[26] = {0};
 char str_dummy_KAMPF_MANN[17] = {0};
+char str_dummy_Kartentisch_RECHTS_UNTEN[1] = {0};
 char str_dummy_NACHT_UND_NEBEL_FRAU[27] = {0};
 char str_dummy_NACHT_UND_NEBEL_MANN[27] = {0};
 char str_dummy_RHETORIK_FRAU[20] = {0};
@@ -3553,6 +3586,7 @@ char str_panel_infopanel_transporter[1] = {0};
 char str_panel_meister_liste_2[1] = {0};
 char str_panel_useobj[1] = {0};
 char str_patrizier_MANN2[16] = {0};
+char str_pay_worker[1] = {0};
 char str_pct_T[1] = {0};
 char str_pct_ia_brackets_s[1] = {0};
 char str_player_left_terminated[1] = {0};
@@ -3707,6 +3741,7 @@ void* tp_msx_CurrentTrack = 0;
 void* tp_msx_MusicTrack = 0;
 int txt_EntryCount = 0;
 int txt_EntryVariantKinds[1] = {0};
+char* txt_FireWorkerConfirmMsg = 0;
 char txt_FullLabelNames[1] = {0};
 char* txt_HoverEnterBuildingHint = 0;
 int txt_LabelEntryIndices[1] = {0};
@@ -3774,6 +3809,10 @@ char s_67fb68[1] = "";
 char s_681140[1] = "";
 char s_6811b0[1] = "";
 char s_68149c[1] = "";
+char s_6815c0[1] = "";
+char s_6815c8[1] = "";
+char s_681608[1] = "";
+char s_68162c[1] = "";
 char s_681658[1] = "";
 char s_681664[1] = "";
 char s_681730[1] = "";
@@ -3915,12 +3954,14 @@ char s_6ab3cc[1] = "";
 char s_6ab408[1] = "";
 char s_6ac77c[1] = "";
 char s_6ac79c[1] = "";
+char s_6ac7b0[1] = "";
 char s_6ac7dc[1] = "";
 char s_6ac7ec[1] = "";
 char s_6ac7fc[1] = "";
 char s_6ac848[1] = "";
 char s_6ac850[1] = "";
 char s_6ac948[1] = "";
+char s_6ac994[1] = "";
 char s_6aca6c[1] = "";
 char s_6acc08[1] = "";
 char s_6acc18[1] = "";
@@ -3943,6 +3984,7 @@ char s_6ad3f0[1] = "";
 char s_6ad414[1] = "";
 char s_6ad434[1] = "";
 char s_6b5c60[1] = "";
+char s_7e1ae0[1] = "";
 char s_LogFile_has_been_deleted[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
 char s_WSAECONNABORTED[1] = "";
@@ -3985,7 +4027,7 @@ int cm_LastEntityId = 0;
 
 int cm_LastObjectId = 0;
 
-void __cdecl d2_CenterForm(int a, int b)
+void __cdecl d2_ClearSelectedControl(void)
 {
 }
 
@@ -3999,10 +4041,6 @@ unsigned char evt_DefaultEmitterConfig[0xa4] = {0};
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
-
-void __cdecl init_SetPflanzenMap(void* slot, int mode)
-{
-}
 
 void __cdecl io_ClearInputButtonFlags(unsigned char mask)
 {
@@ -4139,10 +4177,6 @@ void __cdecl cut_RunProzess(char* event)
 {
 }
 
-void __cdecl cut_StartSceneCutscene(char* a)
-{
-}
-
 void __cdecl d2_AddCouncilSeatMarker(int a1, void* ctx)
 {
 }
@@ -4157,26 +4191,7 @@ int __cdecl d2_ChooseProfession(int a1)
 	return 0;
 }
 
-unsigned int __cdecl d2_ChooseRoutingGood(char* a, int b, unsigned int c)
-{
-	return 0;
-}
-
 int __cdecl d2_ClearBackdropResource(void)
-{
-	return 0;
-}
-
-void __cdecl d2_CloseActionPopup(void* a)
-{
-}
-
-int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e)
-{
-	return 0;
-}
-
-int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 {
 	return 0;
 }
@@ -4185,11 +4200,15 @@ void __cdecl d2_DestroyCardGameForm(void)
 {
 }
 
+void __cdecl d2_DestroyMapDialog(int* a)
+{
+}
+
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 {
 }
 
-int __cdecl d2_DrawPersonCard(int a, int b, int c, int d, void* e, int f)
+int __cdecl d2_DrawPricedItemSlot(int x, int y, int layer, int itemId, int a5)
 {
 	return 0;
 }
@@ -4202,9 +4221,8 @@ void __cdecl d2_LayoutCardGameRow(int a, int b, int* c)
 {
 }
 
-int __cdecl d2_LayoutProduktionSlotGrid(int a, int b, int c, int d)
+void __cdecl d2_LayoutEntityList(void* rows)
 {
-	return 0;
 }
 
 void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
@@ -4212,15 +4230,6 @@ void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
 }
 
 void __cdecl d2_NoopTargetPickerCallback(void)
-{
-}
-
-char* __cdecl d2_OpenTargetPicker(char* a, int b, int c, void* d)
-{
-	return (void*) 0;
-}
-
-void __cdecl d2_PopulateInventoryGrid(int a, char* b, int c, int d, int e)
 {
 }
 
@@ -4237,7 +4246,7 @@ void __cdecl d2_RefreshTownView(unsigned char a, int b)
 {
 }
 
-void __cdecl d2_RefreshWorkshopInventoryGrids(int a, int b, int c, int d)
+void __cdecl d2_RenderProduktionStockRows(int a, int b, int c, int d, int e)
 {
 }
 
@@ -4245,32 +4254,9 @@ void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
 }
 
-char* __cdecl d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e)
-{
-	return (void*) 0;
-}
-
-void __cdecl d2_RunEquipmentDialog(char* a)
-{
-}
-
-int __cdecl d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4)
-{
-	return 0;
-}
-
-int __cdecl d2_RunMetalProduktionDialog(char* building)
-{
-	return 0;
-}
-
 int __cdecl d2_RunPaymentTargetDialog(char* entity)
 {
 	return 0;
-}
-
-void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
-{
 }
 
 int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
@@ -4278,16 +4264,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	return 0;
 }
 
-void __cdecl d2_RunProductionTradeDialog(int a)
-{
-}
-
 int __cdecl d2_RunProduktionDialog(void)
-{
-	return 0;
-}
-
-unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
 {
 	return 0;
 }
@@ -4314,40 +4291,7 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 	return 0;
 }
 
-void __cdecl d2_RunTalenteDialog(char* a, int b, int c)
-{
-}
-
-void __cdecl d2_RunTradeRouteEditor(char* a)
-{
-}
-
-void __cdecl d2_Show(int resource_id, int arg)
-{
-}
-
 void __cdecl d2_ShowBeweiseDetails(unsigned short* a, unsigned short* b)
-{
-}
-
-void __cdecl d2_ShowCityTradeInfoDialog(char* building)
-{
-}
-
-void __cdecl d2_ShowGreenMessageBox(char* a, char* b, int c)
-{
-}
-
-void __cdecl d2_ShowHandelSearch(char* a, int b)
-{
-}
-
-int __cdecl d2_ShowModalMessageBox(char* a, int b)
-{
-	return 0;
-}
-
-void __cdecl d2_ShowTechTreeEffects(int a)
 {
 }
 
@@ -4355,16 +4299,15 @@ void __cdecl d2_ShowWealthOverviewDialog(void)
 {
 }
 
-int __cdecl d2_StepTutorialStateMachine(void)
-{
-	return 0;
-}
-
 void __cdecl d2_UpdateProduktionPanels(int a, int b, int c, char* d)
 {
 }
 
 void __cdecl d2_UpdateVoteTallyIcons(int a1, int reset, int row)
+{
+}
+
+void __cdecl d2_UpdateWorkerOverlaySlots(int book_window, int current_building)
 {
 }
 
@@ -4427,8 +4370,9 @@ void __cdecl d3_LoadTextureSurfaceTl(void* resource)
 {
 }
 
-void __cdecl d3_ReloadSceneResources(int a, int b, int c)
+int __cdecl d3_PickFloorPoint(char* a, int b, int c, float d, float* out)
 {
+	return 0;
 }
 
 char __cdecl d3_RemoveObjectFromCellTree(char* a, char* b)
@@ -4778,10 +4722,6 @@ void __cdecl he_StartWorkerStealAction(void)
 {
 }
 
-void __cdecl hst_ShowDueTextScroll(void)
-{
-}
-
 int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 {
 	return 0;
@@ -4800,18 +4740,9 @@ void __cdecl main_NoopCrashCallback(void)
 {
 }
 
-int __cdecl main_PlayOutroMovie(void)
-{
-	return 0;
-}
-
 int __cdecl msx_GetTimerHighestDelay(void)
 {
 	return 0;
-}
-
-void __cdecl ob_HandleBepflanzung(char* gebaeude)
-{
 }
 
 void __cdecl vfs_ReadDwordTL(void* p, void* field)

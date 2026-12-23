@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 #include "Develop/client_types.h"
 
@@ -30,9 +33,9 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_form_window.h"
 float eval_ObjektPreis2Credits(int, int);
-int d2_AddElementToWindow(int, int, char*, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, char*, int);
 int io_FormatTextBuffer(char*, int, ...);
-int d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(D2_COORD, D2_COORD, char*, int);
 void d2_SetOverlayAnimation(int, int);
 void d2_ResetSelectionAndInput(void);
 char* gm_SearchTable67(int);
@@ -46,28 +49,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 int gm_GetElapsedMinutes(char*, char*);
 void d2_SetLabelText(int, int);
-#include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
-#ifdef REBREW_GOLD
-typedef struct D2_CONTROL_TL {
-	char pad00[0x4c];
-	int value_05c;
-	char pad50[0x74 - 0x50];
-	short font;
-	char pad76[0x1c0 - 0x76];
-	int flags_1d0;
-	char pad1c4[0x1d4 - 0x1c4];
-	int overlay_sprite_resource_id;
-	int overlay_sprite_offset_x;
-	int overlay_sprite_offset_y;
-	char pad1e0[0x1e4 - 0x1e0];
-	union {
-		float real;
-		int bits;
-	} value_1f4;
-	char pad1e8[0x2ec - 0x1e8];
-} D2_CONTROL_TL;
-#endif
 
 #if defined(REBREW_GOLDDETL)
 #define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
@@ -158,8 +140,8 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	if (room_count > 4) {
 		extern char* d2_CurrentWindow;
 		D2_WINDOW_SCROLLBAR(
-			((int*) d2_CurrentWindow)[3] - 0x20,
-			((int*) d2_CurrentWindow)[4] - 0x4c,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0x20,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->height - 0x4c,
 			d2_CurrentWindowId,
 			D2_GET_FORM_WINDOW(form_id, 2),
 			0x3c,
@@ -167,7 +149,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			&up_button_id,
 			&count_label_id
 		);
-		((D2_CONTROL_TL*) (d2_Controls))[count_label_id].font = 0x56;
+		((D2_GUI_CONTROL*) (d2_Controls))[count_label_id].font = 0x56;
 	}
 	d2_SetForm(form_id, 2);
 	for (room_index = 0; room_index < room_count; room_index++) {
@@ -181,11 +163,11 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			d2_CurrentWindowId
 		);
 		room_slots[room_index * 3 + 1] = room_button_id;
-		((D2_CONTROL_TL*) d2_Controls)[room_button_id].value_05c = 1;
-		((D2_CONTROL_TL*) d2_Controls)[room_button_id].flags_1d0 = 3;
-		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_resource_id = 0x520;
-		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_x = -2;
-		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_y = -2;
+		((D2_GUI_CONTROL*) d2_Controls)[room_button_id].value_05c = 1;
+		((D2_GUI_CONTROL*) d2_Controls)[room_button_id].flags_1d0 = 3;
+		((D2_GUI_CONTROL*) d2_Controls)[room_button_id].overlay_sprite_resource_id = 0x520;
+		((D2_GUI_CONTROL*) d2_Controls)[room_button_id].overlay_sprite_offset_x = -2;
+		((D2_GUI_CONTROL*) d2_Controls)[room_button_id].overlay_sprite_offset_y = -2;
 		io_FormatTextBuffer(msg, 0x17d3, *(int*) (room_slots[room_index * 3] * 8 + UPGRADE_TYPE_NAMES), room_price);
 		room_slots[room_index * 3 + 2] = d2_ShowTxt(0x60, room_index * 0x3c + 10, msg, d2_CurrentWindowId);
 	}
@@ -252,17 +234,17 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		r = (char*) he_StartHandlungSearch(2, 0, 0x1f, 3, ((BUILDING_RECORD*) productionBuilding)->entity_id.s32);
 		while (r != 0) {
 			for (room_index = 0; room_index < room_count; room_index++) {
-				((D2_CONTROL_TL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_1f4.bits = 0;
+				((D2_GUI_CONTROL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_1f4.bits = 0;
 				if ((unsigned short) *(short*) (r + 0xb0) == room_slots[room_index * 3]) {
 					float duration;
 					int elapsed_minutes;
 					room_button_id = room_slots[room_index * 3 + 1];
-					((D2_CONTROL_TL*) (d2_Controls))[room_button_id].value_05c = 0;
+					((D2_GUI_CONTROL*) (d2_Controls))[room_button_id].value_05c = 0;
 					d2_SetLabelText(room_slots[room_index * 3 + 2], *(int*) ROOM_IN_PROGRESS_LABEL);
 					duration_minutes = gm_GetElapsedMinutes(r + 0x44, r + 0x52);
 					duration = (float) duration_minutes;
 					elapsed_minutes = gm_GetElapsedMinutes(r + 0x44, (char*) &gm_GameTime);
-					((D2_CONTROL_TL*) (d2_Controls))[room_button_id].value_1f4.real =
+					((D2_GUI_CONTROL*) (d2_Controls))[room_button_id].value_1f4.real =
 						(float) elapsed_minutes / duration;
 					break;
 				}
@@ -273,7 +255,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		installed_room_count = 0;
 		for (room_index = 0; room_index < room_count; room_index++) {
 			if (gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 0, room_slots[room_index * 3]) != 0) {
-				((D2_CONTROL_TL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_05c = 0;
+				((D2_GUI_CONTROL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_05c = 0;
 				d2_SetLabelText(room_slots[room_index * 3 + 2], *(int*) ROOM_INSTALLED_LABEL);
 				installed_room_count++;
 			}

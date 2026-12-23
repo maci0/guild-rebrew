@@ -9,13 +9,14 @@ int gm_IsNpcEntityState(char* a)
 	return a[2] == 2 || a[2] == 5 || a[2] == 4 || a[2] == 3;
 }
 
-#ifndef REBREW_GOLD
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/net/net.h"
 
 /* Both TL clients keep the entity pointer in ECX across the adjacent helper. */
 /* ADDRESS: GOLDTL 0x0047d240 */
+/* ADDRESS: GOLD 0x0047dd80 */
 /* ADDRESS: GOLDDETL 0x0046c200 */
 /* ADDRESS: GOLDDE 0x0047dd90 */
 int ai_IsEntityTurnActive(char* entity)
@@ -41,4 +42,3 @@ int ai_IsEntityTurnActive(char* entity)
 	}
 	return 1;
 }
-#endif

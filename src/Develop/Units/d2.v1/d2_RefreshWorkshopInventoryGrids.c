@@ -1,10 +1,18 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
+#ifdef REBREW_GOLD
+extern char d2_Forms[];
+#define GRID_PAGE_WINDOWS ((int*) (d2_Forms + 4))
+#else
+#define GRID_PAGE_WINDOWS d2_FormPageWindows
+#endif
 extern char d2_Windows[];
 extern int d2_FormPageWindows[1];
 
 int d2_SetForm(int win, int layer);
-int d2_AddElementToWindow(int x, int y, int id, int win);
-int d2_PositionControl(int x, int y, int slot);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
+int d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 int d2_GetControlValue(int element);
 void d2_UpdateProduktionSlotTile(
 	int dialog,
@@ -16,6 +24,7 @@ void d2_UpdateProduktionSlotTile(
 );
 
 #include "Develop/client_types.h"
+extern char gm_EntitySlotTable[];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 typedef struct {
 	int x0;
@@ -52,10 +61,12 @@ extern Pair d2_WareOutputLanes[2];
 #else
 #define ADDR_7796EC ((int) d2_TradeCartUiSlots + 0xc)
 #define ADDR_7796F0 ((int) d2_TradeCartUiSlots + 0x10)
-#define ADDR_7798AC 0x7798ac
-#define ADDR_7798B0 0x7798b0
+#define ADDR_7798AC ((int) gm_EntitySlotTable + 0x8d2c)
+#define ADDR_7798B0 ((int) gm_EntitySlotTable + 0x8d30)
 #endif
 /* ADDRESS: GOLDTL 0x005963f0 */
+/* ADDRESS: GOLD 0x0058dde0 */
+/* ADDRESS: GOLDDE 0x0058dd00 */
 /* ADDRESS: GOLDDETL 0x0057beb0 */
 void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsigned int building_address)
 {
@@ -64,13 +75,13 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 	int i;
 	int n;
 	int k;
-	int* p;
+	D2_GUI_WINDOW* p;
 	int* v;
 	char* tbl;
 
-	idx = d2_FormPageWindows[form + dialog * 0xaf];
-	p = (int*) d2_Windows + idx * 0xf3;
-	window_width = p[3];
+	idx = GRID_PAGE_WINDOWS[form + dialog * (D2_FORM_SIZE / 4)];
+	p = (D2_GUI_WINDOW*) ((int*) d2_Windows + idx * (D2_WINDOW_SIZE / 4));
+	window_width = p->width;
 
 	d2_SetForm(dialog, form);
 
@@ -126,11 +137,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 
 	for (v = (int*) ADDR_778D50; (int) v < ADDR_778DA0; v += 5) {
 		if (v[-2] >= 2) {
-			((D2_CONTROL_TL*) (d2_Controls))[*v].value_048 = 0;
-			d2_PositionControl(v[-4] + p[1], v[-3] + p[2], *v);
+			((D2_GUI_CONTROL*) (d2_Controls))[*v].value_048 = 0;
+			d2_PositionControl(v[-4] + p->x, v[-3] + p->y, *v);
 		}
 		else {
-			((D2_CONTROL_TL*) (d2_Controls))[*v].value_048 = 1;
+			((D2_GUI_CONTROL*) (d2_Controls))[*v].value_048 = 1;
 		}
 	}
 
@@ -161,11 +172,11 @@ void d2_RefreshWorkshopInventoryGrids(int dialog, int form, int make_icon, unsig
 		}
 		v[-2] = v[-1];
 		if (v[-1] >= 2) {
-			((D2_CONTROL_TL*) (d2_Controls))[v[0]].value_048 = 0;
-			d2_PositionControl(v[-4] + p[1], v[-3] + p[2], v[0]);
+			((D2_GUI_CONTROL*) (d2_Controls))[v[0]].value_048 = 0;
+			d2_PositionControl(v[-4] + p->x, v[-3] + p->y, v[0]);
 		}
 		else {
-			((D2_CONTROL_TL*) (d2_Controls))[v[0]].value_048 = 1;
+			((D2_GUI_CONTROL*) (d2_Controls))[v[0]].value_048 = 1;
 		}
 		v += 5;
 	} while ((int) v < ADDR_779158);

@@ -565,8 +565,8 @@ char d3_BuildShadowGridMesh(
 					uvOut[2] = curU + uv[1];
 					uvOut[3] = curV + uv[3];
 					uvOut[4] = curU;
-					(*(int*) 0xfb925c)++;
 					uvOut[5] = curV + uv[3];
+					(*(int*) 0xfb925c)++;
 					outMesh[3]++;
 					curU += uv[1];
 					cVert0 += 0x50;

@@ -2,7 +2,10 @@
 extern char d2_UiCenterScale[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+extern GuiObj d2_Forms[];
 
 typedef GOLD_GUI_WINDOW CenterWindow;
 extern char d2_ScreenHalfWidth[];
@@ -32,6 +35,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 void d2_CenterWindow(int win, unsigned char flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 extern int d2_CurrentFormIndex;
 extern Win_1015f40 d2_Windows[0x60];
 typedef struct Slot {
@@ -59,7 +63,7 @@ typedef struct Slot {
 int d2_GetControlValue(int id);
 
 typedef int CenterWindow;
-#define CENTER_WINDOW(idx) ((CenterWindow*) ((int) &d2_Windows + (idx) * 0x3cc))
+#define CENTER_WINDOW(idx) ((CenterWindow*) ((int) &d2_Windows + (idx) * D2_WINDOW_SIZE))
 #define CENTER_X(w) ((w)[1])
 #define CENTER_Y(w) ((w)[2])
 #define CENTER_W(w) ((w)[3])
@@ -108,18 +112,20 @@ void d2_CenterWindow(int idx, unsigned char flags)
 	CENTER_MOVE((int) value, (int) bound, CENTER_ID(p));
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00471d80 */
+/* ADDRESS: GOLD 0x00475840 */
+/* ADDRESS: GOLDDE 0x00475850 */
 /* ADDRESS: GOLDDETL 0x00465280 */
 void d2_CenterForm(int k, int flags)
 {
 	d2_CenterWindow(d2_Forms[k].wins[0], flags);
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00471ee0 */
 void d2_SetControlValue(int i, int v)
 {
-	*(&((D2_CONTROL_TL*) d2_Controls)[(*(int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 0x194) + i)]
+	*(&((D2_GUI_CONTROL*) d2_Controls)[(*(int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 0x194) + i)]
 		   .value_038) = v;
 }
 
@@ -128,11 +134,12 @@ char* d2_GetFormControl(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*) d2_Windows) + ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*) d2_Windows) +
+				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
 	if (j > m->count) {
 		return 0;
 	}
-	return (char*) &((D2_CONTROL_TL*) d2_Controls)[(m->children)[j]];
+	return (char*) &((D2_GUI_CONTROL*) d2_Controls)[(m->children)[j]];
 }
 
 /* ADDRESS: GOLDTL 0x00471ff0 */
@@ -140,7 +147,8 @@ int d2_GetFormControlValue(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*) d2_Windows) + ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*) d2_Windows) +
+				   ((int*) (((char*) d2_Forms) + d2_CurrentFormIndex * D2_FORM_SIZE + 4))[k] * D2_WINDOW_SIZE);
 	if (j > m->count) {
 		return 0;
 	}

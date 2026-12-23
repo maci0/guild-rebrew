@@ -1,3 +1,4 @@
+d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 init_SetPflanzenMap.c.obj : error LNK2001: unresolved external symbol _s_6815c0
 init_SetPflanzenMap.c.obj : error LNK2001: unresolved external symbol _s_6815c8
 init_SetPflanzenMap.c.obj : error LNK2001: unresolved external symbol _s_681608
@@ -8,7 +9,7 @@ d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_count
 plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextPlantSlotId
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+ls_SaveNetworkGame.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 ls_SaveGame.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_ClientSocket
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
@@ -89,7 +90,6 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _g_relationship_matri
 command.c.obj : error LNK2001: unresolved external symbol _main_FrameCountdownTicks
 command.c.obj : error LNK2001: unresolved external symbol _ls_NetSavePeerChecksums
 command.c.obj : error LNK2001: unresolved external symbol _ch_PathGridSceneCache
-d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 command.c.obj : error LNK2001: unresolved external symbol _gm_RandomSeed
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
 gm_CanEvaluateMaster.c.obj : error LNK2001: unresolved external symbol _nt_LocalShardIndex
@@ -169,7 +169,7 @@ StopCharacter.c.obj : error LNK2001: unresolved external symbol _evt_StopCharact
 d3_ResetLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_ScreensaverWasActive
 d3_HandleCameraLevelKey.c.obj : error LNK2001: unresolved external symbol _main_FrameLoopDepth
-d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
+d3_EndCameraAndUiMode.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_QuitRequested
 d2_ShowGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _main_QuitAppFlag
 WinMain.c.obj : error LNK2001: unresolved external symbol _str_patrizier_MANN2
@@ -251,7 +251,7 @@ ai_BuyStallGoods.c.obj : error LNK2001: unresolved external symbol _str_renovier
 gm_ObjApplyAction0x5b.c.obj : error LNK2001: unresolved external symbol _flt_0_75
 ai_BuyStallGoods.c.obj : error LNK2001: unresolved external symbol _flt_128_0
 d2_RunUnterschlagungDialog.c.obj : error LNK2001: unresolved external symbol _flt_0_005
-d2_RunLawTargetSelectDialog.c.obj : error LNK2001: unresolved external symbol _g_entity_base
+d2_RunKerkerplanDialog.c.obj : error LNK2001: unresolved external symbol _g_entity_base
 spiel.c.obj : error LNK2001: unresolved external symbol _g_entity_ptr
 ai_CalcMeisterDiebe.c.obj : error LNK2001: unresolved external symbol _gm_EntityNameField
 d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _lpGebaeudeINST
@@ -980,7 +980,7 @@ gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _g_6a4300
 gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _g_6a42fc
 gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _str_Beamed_home
 he_SumEventCostsForSubject.c.obj : error LNK2001: unresolved external symbol _he_ApEvents
-d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_Windows
+d2_paintbox_drawing.c.obj : error LNK2001: unresolved external symbol _d2_Windows
 d2_UpdateHudVisibility.c.obj : error LNK2001: unresolved external symbol _d2_InfoPanelFormId
 gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _io_OptHints
 gm_BeginPlayerTurn.c.obj : error LNK2001: unresolved external symbol _imp_timeGetTime
@@ -2769,6 +2769,7 @@ d2_ShowMissionSpecDialog.c.obj : error LNK2001: unresolved external symbol _str_
 txt_loadTextFile.c.obj : error LNK2001: unresolved external symbol _txt_TextRecords
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _tp_d3_SceneState
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d3_GetSceneState
+d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbyPlayerProfile
 d2_RunOfficeDiscordDialog.c.obj : error LNK2001: unresolved external symbol _s_6aaf90
 d2_RunParentProfessionSelection.c.obj : error LNK2001: unresolved external symbol _str_Sky_Mittel_02
 d2_RunParentProfessionSelection.c.obj : error LNK2001: unresolved external symbol _str_Menu_CHOOSECITY_HEADER

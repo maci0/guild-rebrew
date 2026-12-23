@@ -9,21 +9,8 @@ typedef struct {
 } Pair;
 /* SIZE 0x14 */
 
-typedef struct {
-	int product_id;
-	int ingredient_item_ids[4];
-	int ingredient_quantities[4];
-	int window_x;
-	int window_y;
-	int element_ids[4];
-	int ingredient_image_ids[4];
-	int detail_window_id;
-	int x50;
-	int x54;
-} Panel;
-/* SIZE 0x58 */
-
 #include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 extern char gm_EntitySlotTable[];
 extern int d2_RunMetalProduktionDialog(char* building);
 typedef Slot_778da0 Slot;
@@ -129,7 +116,6 @@ unsigned char _dpad_779c73[15];
 unsigned char _dpad_779c83[53];
 #endif
 
-#ifndef REBREW_GOLD
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -146,10 +132,11 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 extern unsigned short gm_CollectedTradeItemCount;
 
 int d2_CheckOwnerBlocked(int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_InitPlayerBar(char*, int);
 void d2_SetForm(int, int);
@@ -200,6 +187,8 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5812a0: addresses read from its body (D18) */
 #define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
+#elif defined(REBREW_GOLD)
+#define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
 #else
 #define FRAME_TOKEN 0x59c000
 #endif
@@ -209,22 +198,34 @@ typedef struct {
 #define PROD_ROW_FILTER_INDEX 0x72150c
 #define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_ACTION_BASE 0x79cebc
+#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x8b55c0
-#define ADDR_10162E8 0xfbb748
-#else
-#define PROD_ROW_INGREDIENT_IDS 0x779164
-#define PROD_ROW_INGREDIENT_AMOUNTS 0x779174
-#define PROD_ROW_FILTER_INDEX 0x77918c
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#elif defined(REBREW_GOLD)
+#define PROD_ROW_INGREDIENT_IDS 0x6f5324
+#define PROD_ROW_INGREDIENT_AMOUNTS 0x6f5334
+#define PROD_ROW_FILTER_INDEX 0x6f534c
 #define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_ACTION_BASE 0x7f4e1c
+#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
+#define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
+#define METAL_PRODUCT_IDS 0x889400
+#define ADDR_10162E8 ((int) d2_Windows + 0x398)
+#else
+#define PROD_ROW_INGREDIENT_IDS ((int) d2_ProductionPanels + 0x4)
+#define PROD_ROW_INGREDIENT_AMOUNTS ((int) d2_ProductionPanels + 0x14)
+#define PROD_ROW_FILTER_INDEX ((int) d2_ProductionPanels + 0x2c)
+#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
+#define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
+#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x90d520
-#define ADDR_10162E8 0x10162e8
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
+/* ADDRESS: GOLD 0x00593230 */
+/* ADDRESS: GOLDDE 0x00593150 */
 /* ADDRESS: GOLDDETL 0x005812a0 */
 int d2_RunMetalProduktionDialog(char* building)
 {
@@ -277,7 +278,7 @@ int d2_RunMetalProduktionDialog(char* building)
 		&up_button_id,
 		&count_label_id
 	);
-	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[count_label_id].font) = 0x54;
+	((D2_GUI_CONTROL*) (d2_Controls))[count_label_id].font = 0x54;
 	do {
 		d2_SetForm(form_id, 2);
 		t = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0xff);
@@ -529,11 +530,10 @@ int d2_RunMetalProduktionDialog(char* building)
 		itoa(panel_count, count_text, 10);
 		d2_SetLabelText(count_label_id, count_text);
 		d2_RenderProduktionStockRows(form_id, 2, panel_count, q, 2);
-		d2_SyncWareProduktionSlotGrid(building, q);
+		d2_SyncWareProduktionSlotGrid(building, (char*) q);
 		d2_RefreshWorkshopInventoryGrids(form_id, 1, 0, building);
 	} while (main_RunFrameLoop(FRAME_TOKEN, 0x677c7));
 	d2_DestroyForm(form_id);
 	d2_RestoreHudAfterDialog();
 	return 0;
 }
-#endif

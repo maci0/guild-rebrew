@@ -375,13 +375,13 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 		return 0;
 	}
 	selected = 0;
-	for (i = 0; i < *(int*) 0x1464fa8; ++i) {
+	for (i = 0; i < dd_DeviceCount; ++i) {
 		if ((*(unsigned char*) (0x14638ed + i * 0x338) & 4) == 0) {
 			selected = i;
 			break;
 		}
 	}
-	if (*(int*) 0x1464fa8 > 1) {
+	if (dd_DeviceCount > 1) {
 		needPrompt = 1;
 		prompted = 0;
 		for (;;) {
@@ -1561,7 +1561,7 @@ void d3d_LoadTextureResources(
 	}
 	else {
 		mainDesc[3] = (*(unsigned int*) 0xfe7990);
-		if ((*(unsigned int*) 0xfe7990) <= surface_format_or_extent) {
+		if (surface_format_or_extent >= (*(unsigned int*) 0xfe7990)) {
 			mainDesc[3] = (int) surface_format_or_extent;
 		}
 	}
@@ -1616,8 +1616,8 @@ void d3d_LoadTextureResources(
 			/* clang-format on */
 #endif
 		}
-		sourceDesc[0] = 0x7c;
 		sourceDesc[1] = 0x1007;
+		sourceDesc[0] = 0x7c;
 		sourceDesc[2] = (int) source_height_or_temporary_surface;
 		sourceDesc[26] = 0x840;
 		sourceDesc[3] = (int) source_width_or_mip_count;

@@ -2,6 +2,13 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
+#ifdef REBREW_GOLD
+#define SEARCH_ROW_Y (i * 0x50 + 0x19)
+#else
+#define SEARCH_ROW_Y dlg
+#endif
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
@@ -16,14 +23,14 @@ int gm_QueryEntities(int a, int b, ...);
 int d2_CheckOwnerBlocked(void* obj);
 HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 HE_ACTION_RECORD* he_fn_Handlung(void);
-int d2_LoadForm(int a, int b, char* name);
+int d2_LoadForm(D2_COORD a, D2_COORD b, char* name);
 void d2_CenterDialogWindows(int dlg);
 void d2_SetForm(int dlg, int flag);
 void d2_DrawPanelFrame(int ctx, int a, int b);
 int io_AppendText(char*, ...);
 void d2_InitPlayerBar(void* obj, int flag);
 void d2_ResetBuildingUiSlots(void);
-int d2_AddElementToWindow(int a, int b, int c, int d);
+int d2_AddElementToWindow(D2_COORD a, D2_COORD b, int c, int d);
 void d2_SetControlText(int handle, char* name);
 void d2_SetElementEnabled(int handle, int flag);
 void d2_SyncWareProduktionSlotGrid(void* obj, int packet);
@@ -37,6 +44,7 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 void d2_ShowModalMessageBox(char* buf, int flag);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
 extern Win_1015f40 d2_Windows[0x60];
 extern char* txt_TextEntries[];
 extern char str_HANDEL_HANDEL_SUCHEN[21];
@@ -68,21 +76,27 @@ typedef struct {
 } HANDEL_SEARCH_REQ;
 
 #if defined(REBREW_GOLDDETL)
-#define ADDR_1015F4C ((int) d2_Windows + 0xc)
 #define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_85A0A4 0x802144
+#define ADDR_85A0A4 ((int) g_entity_base + 0x4)
+#define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
+#elif defined(REBREW_GOLD)
+#define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_85A0A4 ((int) g_entity_base + 0x4)
 #define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
 #define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #else
-#define ADDR_1015F4C ((int) d2_Windows + 0xc)
 #define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_85A0A4 0x85a0a4
+#define ADDR_85A0A4 ((int) g_entity_base + 0x4)
 #define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
 #define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #endif
 /* ADDRESS: GOLDTL 0x0059e740 */
+/* ADDRESS: GOLD 0x00595560 */
+/* ADDRESS: GOLDDE 0x00595480 */
 /* ADDRESS: GOLDDETL 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 {
@@ -170,25 +184,31 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, i);
 	i = 0;
-	y = *(int*) (0x3cc * d2_CurrentWindowId + ADDR_1015F4C) / 2 - 0xa8;
+	y = ((D2_GUI_WINDOW*) (D2_WINDOW_SIZE * d2_CurrentWindowId + (int) d2_Windows))->width / 2 - 0xa8;
 	if (count > 0) {
+#ifndef REBREW_GOLD
 		dlg = 0x19;
+#endif
 		do {
-			h = d2_AddElementToWindow(y + 0x28, dlg, ids[i] + 0xdf, d2_CurrentWindowId);
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x5c) = 1;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1d0) = 3;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1dc) = 100;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1e0) = 0x10;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x84) = 0x54;
+			h = d2_AddElementToWindow(y + 0x28, SEARCH_ROW_Y, ids[i] + 0xdf, d2_CurrentWindowId);
+			((D2_GUI_CONTROL*) d2_Controls)[h].value_05c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[h].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) d2_Controls)[h].value_1dc = 100;
+			((D2_GUI_CONTROL*) d2_Controls)[h].value_1e0 = 0x10;
+			((D2_GUI_CONTROL*) d2_Controls)[h].font = 0x54;
 			d2_SetControlText(h, (char*) *(int*) (ids[i] * 8 + ADDR_14A79C0));
 			handles[i] = h;
 			if (0) {
 			}
 			d2_SetElementEnabled(h, 1);
 			(i)++;
+#ifndef REBREW_GOLD
 			dlg += 0x50;
+#endif
 		} while (i < count);
+#ifndef REBREW_GOLD
 		dlg = savedDlg;
+#endif
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(targetBuilding, ids[6]);

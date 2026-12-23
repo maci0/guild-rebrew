@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
 #include <stdio.h>
 
 int main_InitComMovieState(void);
@@ -17,10 +19,18 @@ typedef void* HWND;
 extern HWND main_GameWindow;
 extern float msx_MasterFadeTarget;
 
+#ifdef REBREW_GOLD
+extern unsigned char msx_AudioVolumeSettings[];
+#define EFFECT_VOLUME msx_AudioVolumeSettings[2]
+#else
 /* Both TL editions place msx_AudioVolumeSettings[2] at this displacement. */
 #define EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET 0x1d62
+#define EFFECT_VOLUME *(unsigned char*) ((int) &main_GameWindow + EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET)
+#endif
 
 /* ADDRESS: GOLDTL 0x005448e0 */
+/* ADDRESS: GOLD 0x0053cda0 */
+/* ADDRESS: GOLDDE 0x0053cb40 */
 /* ADDRESS: GOLDDETL 0x0052b170 */
 void main_PlayOutroMovie(void)
 {
@@ -62,7 +72,7 @@ void main_PlayOutroMovie(void)
 	io_AcquireMouse(1);
 	*(int*) &io_InputSuspended = 1;
 	io_PollKeyboardInput();
-	effect_volume_setting = *(unsigned char*) ((int) &main_GameWindow + EFFECT_VOLUME_FROM_GAME_WINDOW_OFFSET);
+	effect_volume_setting = EFFECT_VOLUME;
 	*(int*) &io_InputSuspended = 0;
 	io_LastKeyScancode = 0;
 	msx_FadeMasterVolumeIfTrackActive(effect_volume_setting * (1.0f / 127.0f), 0x3e8);

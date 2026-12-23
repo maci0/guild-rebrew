@@ -106,10 +106,11 @@ extern int d2_HudTopBarXOffsets[];
 #define REFRESH_ADDR_662AD0 0x6159d8
 #define REFRESH_ADDR_665DC8 0x618cb0
 #else
-#define REFRESH_ADDR_662AD0 0x662ad0
+#define REFRESH_ADDR_662AD0 ((int) &dbl_4_0)
 #define REFRESH_ADDR_665DC8 0x665dc8
 #endif
 #include "Develop/client_types.h"
+extern double dbl_4_0;
 extern Win_1015f40 d2_Windows[0x60];
 extern char* txt_TextEntries[];
 

@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_production_rows.h"
 #if defined(REBREW_GOLDDETL)
-#define PROD_MESSAGE_FULL 0x144a57c
-#define PROD_MESSAGE_TYPE 0x144a578
-#define PROD_MESSAGE_MATERIALS 0x144a580
-#define PROD_WINDOW_OFFSET 0xfbb5f8
-#define PROD_WINDOW_SCROLL 0xfbb600
-#define PROD_WINDOW_LIMIT 0xfbb614
+#define PROD_MESSAGE_FULL ((int) txt_TextEntries + 0x2fc)
+#define PROD_MESSAGE_TYPE ((int) txt_TextEntries + 0x2f8)
+#define PROD_MESSAGE_MATERIALS ((int) txt_TextEntries + 0x300)
+#define PROD_WINDOW_OFFSET ((int) d2_Windows + 0x258)
+#define PROD_WINDOW_SCROLL ((int) d2_Windows + 0x260)
+#define PROD_WINDOW_LIMIT ((int) d2_Windows + 0x274)
 #else
-#define PROD_MESSAGE_FULL 0x14a561c
-#define PROD_MESSAGE_TYPE 0x14a5618
-#define PROD_MESSAGE_MATERIALS 0x14a5620
-#define PROD_WINDOW_OFFSET 0x1016198
-#define PROD_WINDOW_SCROLL 0x10161a0
-#define PROD_WINDOW_LIMIT 0x10161b4
+#define PROD_MESSAGE_FULL ((int) txt_TextEntries + 0x2fc)
+#define PROD_MESSAGE_TYPE ((int) txt_TextEntries + 0x2f8)
+#define PROD_MESSAGE_MATERIALS ((int) txt_TextEntries + 0x300)
+#define PROD_WINDOW_OFFSET ((int) d2_Windows + 0x258)
+#define PROD_WINDOW_SCROLL ((int) d2_Windows + 0x260)
+#define PROD_WINDOW_LIMIT ((int) d2_Windows + 0x274)
 #endif
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -86,6 +86,7 @@ int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int cm_GetCommandResult(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char d2_Windows[];
 void d2_ShowModalMessageBox(int, int);
 int d2_CanCloseWindowDuringTutorial(void);
 int gm_NextEntityQueryMatch(void);

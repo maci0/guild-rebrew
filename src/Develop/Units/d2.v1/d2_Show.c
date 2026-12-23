@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
@@ -15,7 +16,13 @@ typedef struct {
 /* SIZE 0x54 */
 
 extern int d2_ResourceCacheBytes;
+#ifdef REBREW_GOLD
+extern unsigned int d2_ResourceCacheLimit;
+extern int shp_ShapeBlendMode;
+void* d2_ConvertShapeBankTo16(void* bank, int mode, int keepOriginal);
+#else
 extern int d2_ResourceCacheLimit;
+#endif
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
 extern int d2_ExcludedShapeCount;
@@ -27,6 +34,8 @@ extern char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[];
 /* vfs_EvictOldestCacheEntry and d2_BuildShapeBank: declared in m_alloc.h. */
 
 /* ADDRESS: GOLDTL 0x004659c0 */
+/* ADDRESS: GOLD 0x004688f0 */
+/* ADDRESS: GOLDDE 0x00468900 */
 /* ADDRESS: GOLDDETL 0x004595f0 */
 int d2_Show(int idx, char* path)
 {
@@ -69,6 +78,12 @@ int d2_Show(int idx, char* path)
 			d2_ResourceFile
 		);
 		if (((D2_FILE_DEF*) d2_FileObjTable)[idx].fmt < 0x10) {
+#ifdef REBREW_GOLD
+			old = ((D2_FILE_DEF*) d2_FileObjTable)[idx].data;
+			if (shp_ShapeBlendMode != (unsigned char) old[0x34] && old[0x34] != 0) {
+				((D2_FILE_DEF*) d2_FileObjTable)[idx].data = d2_ConvertShapeBankTo16(old, shp_ShapeBlendMode, 0);
+			}
+#else
 			save = d2_UseDxt5Textures;
 			for (i = 0; i < d2_ExcludedShapeCount; i++) {
 				if (strcmpi(d2_ExcludedShapeNames + i * 0x30, ((D2_FILE_DEF*) d2_FileObjTable)[idx].name) == 0) {
@@ -80,6 +95,7 @@ int d2_Show(int idx, char* path)
 			((D2_FILE_DEF*) d2_FileObjTable)[idx].data = d2_BuildShapeBank(old);
 			m_FreeTracked((void*) old);
 			d2_UseDxt5Textures = save;
+#endif
 		}
 		d2_ResourceCacheBytes += ((D2_FILE_DEF*) d2_FileObjTable)[idx].size;
 	}

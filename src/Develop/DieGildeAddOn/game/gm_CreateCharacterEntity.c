@@ -12,6 +12,7 @@ extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/preset_character.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/rebrew_types.h"
+extern void ch_AssignHeadIcon(char*);
 extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
@@ -45,10 +46,11 @@ extern int gm_DynastySequenceCounter;
 #define CHARACTER_ACTIVE_COUNT gm_ActiveCharacterCount
 #define CHARACTER_HUMAN_FAMILY_COUNT gm_CurrentHumanFamilyCount
 #define CHARACTER_FAMILY_SEQUENCE gm_DynastySequenceCounter
-#define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*)) 0x4fb890)
+#define CHARACTER_ASSIGN_HEAD_ICON ((void (*)(char*)) ch_AssignHeadIcon)
 #define CHARACTER_ID_FORMAT "----->SpID= %i playermode= %i"
 #define CHARACTER_DEBUG_FORMAT "----->PlayerID= %i PlayerName= %s"
 
+extern void ch_AssignHeadIcon(char*);
 /* Inferred name; native Gold character entity allocation and inheritance. */
 /* ADDRESS: GOLD 0x00507690 */
 /* ADDRESS: GOLDDE 0x00507690 */
@@ -78,16 +80,16 @@ unsigned short gm_AllocClientSpieler(
 	float weight;
 
 	idx = 0;
-	p = (char*) 0x770b80;
-	for (; (int) p < (int) 0x7d5f80; p += 0x21c, idx++) {
+	p = (char*) gm_EntitySlotTable;
+	for (; (int) p < (int) ((int) g_entity_base); p += 0x21c, idx++) {
 		if (W(p, 0) == 0xffff) {
 			break;
 		}
 	}
 	if (idx == 0x300) {
-		p = (char*) 0x770b82;
+		p = (char*) ((char*) gm_EntitySlotTable + 0x2);
 		idx = 0;
-		for (; (int) p < (int) 0x7d5f82; p += 0x21c, idx++) {
+		for (; (int) p < (int) ((int) g_entity_base + 0x2); p += 0x21c, idx++) {
 			if (B(p, 0) == 0xf) {
 				break;
 			}
@@ -343,14 +345,14 @@ unsigned short gm_AllocClientSpieler(
 				for (id = 0x59a; id < 0x5a2; id++) {
 					char* q;
 
-					q = (char*) 0x770bd4;
-					while ((int) q < (int) 0x7d5fd4) {
+					q = (char*) ((char*) gm_EntitySlotTable + 0x54);
+					while ((int) q < (int) ((int) g_entity_base + 0x54)) {
 						if (D(q, 0) == id) {
 							break;
 						}
 						q += 0x21c;
 					}
-					if (q >= (char*) 0x7d5fd4) {
+					if (q >= (char*) ((char*) g_entity_base + 0x54)) {
 						D(slot, 0x54) = id;
 						break;
 					}
@@ -519,7 +521,7 @@ unsigned short gm_AllocClientSpieler(
 		}
 		F(slot, 0x1c) = decay;
 	}
-	CHARACTER_ASSIGN_HEAD_ICON(slot);
+	ch_AssignHeadIcon(slot);
 	D(slot, 0x1b4) = 0;
 	D(slot, 0x1b8) = 0;
 	D(slot, 0x1bc) = 0;

@@ -37,7 +37,7 @@ int d2_DispatchTutorialInput();
 int d2_CanCloseWindowDuringTutorial();
 int d2_ResetBuildingUiSlots();
 int d2_SyncWareProduktionSlotGrid();
-int d2_RefreshWorkshopInventoryGrids();
+void d2_RefreshWorkshopInventoryGrids();
 int d2_SyncProduktionSlotGrid();
 int d2_RunRoomSlotDialog();
 
@@ -111,7 +111,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		return;
 	}
 	kind = (unsigned char) *buildingRecord;
-	prototype_or_next_word = (unsigned int*) ((*(int*) LAGER_ADDR(0x868050, 0x8100f0)) + kind);
+	prototype_or_next_word =
+		(unsigned int*) ((*(int*) LAGER_ADDR(((int) gm_EntityRelationMatrix + 0x82cf0), 0x8100f0)) + kind);
 	kind = kind + kind * 2;
 	kind = kind << 4;
 	kind = kind + (unsigned char) *buildingRecord;
@@ -150,12 +151,12 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		0,
 		&generated_slot_button,
 		2,
-		(*(int*) LAGER_ADDR(0x14a570c, 0x144a66c)),
-		(*(int*) LAGER_ADDR(0x14a5710, 0x144a670))
+		(*(int*) LAGER_ADDR(((int) ch_GridBackupLayerA + 0x3ad0c), 0x144a66c)),
+		(*(int*) LAGER_ADDR(((int) ch_GridBackupLayerA + 0x3ad10), 0x144a670))
 	);
 	slot_button = generated_slot_button;
 	capacity_button = generated_capacity_button;
-	if (!((*(signed char*) LAGER_ADDR(0x7747b0, 0x71d8d0)) >= 0)) {
+	if (!((*(signed char*) LAGER_ADDR(((int) gm_EntitySlotTable + 0x3c30), 0x71d8d0)) >= 0)) {
 		d2_SetElementEnabled(generated_capacity_button, 0);
 	}
 	d2_ResetBuildingUiSlots();
@@ -354,7 +355,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			}
 			else { /* branch-flip */
 				if (((capacity_button == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) &&
-					 ((*(signed char*) LAGER_ADDR(0x7747b0, 0x71d8d0)) >= 0)) &&
+					 ((*(signed char*) LAGER_ADDR(((int) gm_EntitySlotTable + 0x3c30), 0x71d8d0)) >= 0)) &&
 					gm_CheckEntityStock(
 						(unsigned int) gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable),
 						0x3200,
@@ -457,7 +458,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 1;
 				*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 1;
 				if (pending_capacity_upgrade) {
-					credit_command_or_control_value = (*(int*) LAGER_ADDR(0x14a5714, 0x144a674));
+					credit_command_or_control_value =
+						(*(int*) LAGER_ADDR(((int) ch_GridBackupLayerA + 0x3ad14), 0x144a674));
 					d2_SetControlText(capacity_button, credit_command_or_control_value);
 				}
 				else {
@@ -470,7 +472,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			*(unsigned int*) (credit_command_or_control_value + 0x60 + (*(int*) ((int) &d2_Controls))) = 0;
 			*(unsigned int*) (credit_command_or_control_value + 0x4c + (*(int*) ((int) &d2_Controls))) = 0;
 		refresh_capacity_button_text:
-			credit_command_or_control_value = (*(int*) LAGER_ADDR(0x14a5710, 0x144a670));
+			credit_command_or_control_value = (*(int*) LAGER_ADDR(((int) ch_GridBackupLayerA + 0x3ad10), 0x144a670));
 			d2_SetControlText(capacity_button, credit_command_or_control_value);
 		}
 		if (((3 <= storage_record->quantity) &&
@@ -492,8 +494,9 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 			d2_SyncWareProduktionSlotGrid(buildingRecord, (short*) storage_record);
 			d2_RefreshWorkshopInventoryGrids(dialogId, 1, 0, buildingRecord);
 		}
-		if (((*(int*) LAGER_ADDR(0x14ce8e0, 0x14737e0))) && (d2_CanCloseWindowDuringTutorial() == 1)) {
-			(*(int*) LAGER_ADDR(0x774654, 0x71d770)) = 1;
+		if (((*(int*) LAGER_ADDR(((int) ch_GridBackupLayerB + 0x23ec0), 0x14737e0))) &&
+			(d2_CanCloseWindowDuringTutorial() == 1)) {
+			(*(int*) LAGER_ADDR(((int) gm_EntitySlotTable + 0x3ad4), 0x71d770)) = 1;
 		}
 		if (!main_RunFrameLoop(LAGER_ADDR(0x5be140, 0x5a05a0), 0x657c7)) {
 			d3_EndCameraAndUiMode();

@@ -12,13 +12,14 @@ extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/vfs.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern int d2_RadioGroupItems[1];
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
 #if defined(REBREW_GOLDDETL)
-#define d2_DialogCloseRequested (*(int*) 0x0071d770)
 #elif !defined(REBREW_GOLD)
-#define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
 
 extern char io_GameIniPath[];
@@ -88,7 +89,7 @@ extern char str_Familienname[13];
 #define s_6a3ffc "Geschlecht"
 #define s_6a3ff4 "Glauben"
 #define s_6a3fe0 "Menu\\CHOOSEPLAYER"
-#define PLAYER_WINDOW_EXTENT (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
+#define PLAYER_WINDOW_EXTENT (*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 0x3c4))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_048)
 #define PLAYER_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_028)
@@ -113,12 +114,12 @@ extern char str_Familienname[13];
 #define PLAYER_RADIO_SELECTED 0xfa5aa8
 #define PLAYER_RADIO_IDS 0xfa5aac
 #elif defined(REBREW_GOLDDETL)
-#define PLAYER_WINDOW_HEIGHT 0xfbb3ac
+#define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
 #define PLAYER_RADIO_SELECTED 0xfd2028
 #define PLAYER_RADIO_IDS 0xfd202c
 #else
-#define PLAYER_WINDOW_HEIGHT 0x1015f4c
-#define PLAYER_RADIO_SELECTED 0x102cbc8
+#define PLAYER_WINDOW_HEIGHT ((int) d2_Windows + 0xc)
+#define PLAYER_RADIO_SELECTED ((int) d2_RadioGroupItems)
 #define PLAYER_RADIO_IDS 0x102cbcc
 #endif
 /* ADDRESS: GOLD 0x00536430 */

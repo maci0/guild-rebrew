@@ -1,7 +1,22 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+#include "Develop/Units/d3/d3_floor_gold.h"
+#define CUT_FLOOR D3_FLOOR_GOLD
+#define FLOOR_FLAGS renderFlags.u8
+#define CUT_BACK_SURFACE (*(int*) 0x6ed92c)
+void d3_SetFloorTextureResolution(unsigned int resolution);
+void d3_SetFloorRenderMode(int floor, unsigned char mode, unsigned char flag);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+int main_RunFrameLoop(void* owner, int flags);
+#else
 #include "Develop/Units/d3/d3_floor_tl.h"
+#define CUT_FLOOR D3_FLOOR_TL
+#define FLOOR_FLAGS renderFlags
+#endif
 extern char d3_TerrainDetailSetting;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -29,6 +44,8 @@ void d2_StartScreenFade(
 );
 
 /* ADDRESS: GOLDTL 0x004e4730 */
+/* ADDRESS: GOLD 0x004e2e60 */
+/* ADDRESS: GOLDDE 0x004e2e60 */
 /* ADDRESS: GOLDDETL 0x004d10d0 */
 void cut_StartSceneCutscene(char* sceneName)
 {
@@ -52,16 +69,31 @@ void cut_StartSceneCutscene(char* sceneName)
 	if (((char*) d3_CurrentFloor) != 0) {
 		if (d3_TerrainDetailSetting == 0) {
 			n = 2;
-			((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags = (((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags & 0xeb) | 8;
+			((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS = (((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS & 0xeb) | 8;
+#ifdef REBREW_GOLD
+			d3_SetFloorTextureResolution(0x40);
+#endif
 		}
 		else {
 			n = 1;
-			((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags = (((D3_FLOOR_TL*) d3_CurrentFloor)->renderFlags & 0xe7) | 4;
+			((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS = (((CUT_FLOOR*) d3_CurrentFloor)->FLOOR_FLAGS & 0xe7) | 4;
+#ifdef REBREW_GOLD
+			d3_SetFloorTextureResolution(0x40);
+#endif
 		}
+#ifdef REBREW_GOLD
+		d3_SetFloorRenderMode((int) d3_CurrentFloor, n >> 1, 1);
+#else
 		d3_SetFloorDetailLevel(((char*) d3_CurrentFloor), n >> 1, 1);
+#endif
 	}
 	if ((((char*) cut_ActiveCutscene)[0x26] & 0x20) != 0) {
 		d2_ClearSurface(d2_ScreenSurface);
+#ifdef REBREW_GOLD
+		d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_ScreenSurface, 0, 0, CUT_BACK_SURFACE);
+		main_RunFrameLoop(0, 0x86);
+		d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, CUT_BACK_SURFACE, 0, 0, d2_ScreenSurface);
+#endif
 	}
 	if (gm_GetSeason(&(*(int*) &gm_GameTime)) == 3) {
 		d3_ApplySceneLightingPreset();

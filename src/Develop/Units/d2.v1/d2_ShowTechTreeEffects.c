@@ -1,16 +1,17 @@
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
 void* gm_SearchTable67(int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int gm_GetBuildingTechEffect(unsigned char*, int, int);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d2_SetControlText(int, char*);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 void io_FormatTextBuffer(char*, char*, ...);
@@ -19,6 +20,7 @@ int main_RunFrameLoop(void*, int);
 void d2_SetGroupVisibility(int, int);
 void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5a5c60: paired native operands (D18) */
 #define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
@@ -26,6 +28,8 @@ void d2_SetElementValue(int, ...);
 #define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
 #endif
 /* ADDRESS: GOLDTL 0x005c3820 */
+/* ADDRESS: GOLD 0x005b7f20 */
+/* ADDRESS: GOLDDE 0x005b7dd0 */
 /* ADDRESS: GOLDDETL 0x005a5c60 */
 void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 {
@@ -79,11 +83,11 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 		if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
 			label = d2_AddElementToWindow(0, height, 2, d2_CurrentWindowId);
 			wins[i] = label;
-			((D2_CONTROL_TL*) (d2_Controls))[label].flags_1d0 = 3;
-			((D2_CONTROL_TL*) (d2_Controls))[label].font = 0x55;
+			((D2_GUI_CONTROL*) (d2_Controls))[label].flags_1d0 = 3;
+			((D2_GUI_CONTROL*) (d2_Controls))[label].font = 0x55;
 			io_FormatTextBuffer(buf, "%s:", *(unsigned int*) (entry * 8 + ADDR_14A9180));
 			d2_SetControlText(label, buf);
-			((D2_CONTROL_TL*) (d2_Controls))[label].value_05c = 1;
+			((D2_GUI_CONTROL*) (d2_Controls))[label].value_05c = 1;
 			if (entry == 3) {
 				type = 6;
 			}

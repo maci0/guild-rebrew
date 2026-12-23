@@ -178,16 +178,16 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					unsigned char*
 				) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				hv = ((unsigned char*) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + x * scale];
-				t00 = *(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c);
 				mid = (hv + (h00 + h11) + h10) >> 2;
+				t00 = *(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c);
 				((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale + half] =
 					((mid + (h00 + h10) * 2) / 5);
 				((unsigned char*) dstMap_local[10])[(y * scale + half) * dstW + x * scale] =
 					((mid + (h00 + hv) * 2) / 5);
 				((unsigned char*) dstMap_local[10])[(y * scale + half) * dstW + x * scale + half] = mid;
 				*(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale + half) * 0x1c) = t00;
-				*(int*) ((char*) dstMap_local[9] + ((y * scale + half) * dstW + x * scale + half) * 0x1c) = t00;
 				*(int*) ((char*) dstMap_local[9] + ((y * scale + half) * dstW + x * scale) * 0x1c) = t00;
+				*(int*) ((char*) dstMap_local[9] + ((y * scale + half) * dstW + x * scale + half) * 0x1c) = t00;
 			}
 		}
 		scale = half;

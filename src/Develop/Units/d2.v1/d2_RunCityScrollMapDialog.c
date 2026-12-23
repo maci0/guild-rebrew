@@ -47,10 +47,14 @@ void d2_SetSlotVisibility(int, int);
 int d2_DispatchLawTargetDialog(char*, int, int, int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005bdc30 */
+/* ADDRESS: GOLD 0x005b22d0 */
+/* ADDRESS: GOLDDE 0x005b2180 */
 /* ADDRESS: GOLDDETL 0x005a0090 */
-int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int, int))
+int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int, int), int unused)
 {
 	MsgCtx ctx;
 	int i;
@@ -79,13 +83,13 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 			if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 				for (i = 0; i < 0x10; i++) {
 					if (ctx.ids10[i] != -1 && d2_CurrentElementId == ctx.ids10[i]) {
-						v = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[ctx.ids10[i]].associated_object);
+						v = *(int*) (&((D2_GUI_CONTROL*) (d2_Controls))[ctx.ids10[i]].associated_object);
 						if (v != 0 && cb != 0) {
 							d2_SetFormVisibility(ctx.dlg, 0);
-							d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 0);
+							d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 0);
 							cb(v, v);
 							d2_SetFormVisibility(ctx.dlg, 1);
-							d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 1);
+							d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 1);
 						}
 						else {
 							d2_DialogCloseRequested = 1;
@@ -115,9 +119,9 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 						continue;
 					}
 					d2_SetFormVisibility(ctx.dlg, 0);
-					d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 0);
+					d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 0);
 					v = d2_DispatchLawTargetDialog((char*) ctx.queue[i].value, (int) state, (int) name, (int) cb);
-					d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 1);
+					d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 1);
 					d2_SetFormVisibility(ctx.dlg, 1);
 				}
 				if (v == 0) {
@@ -131,10 +135,10 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 					continue;
 				}
 				d2_SetFormVisibility(ctx.dlg, 0);
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 0);
+				d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 0);
 				cb(v, ctx.queue[i].value);
 				d2_SetFormVisibility(ctx.dlg, 1);
-				d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + ctx.win * 0x3cc), 1);
+				d2_SetSlotVisibility(*(int*) (D2_WINDOW_FRAME_IDS + ctx.win * D2_WINDOW_SIZE), 1);
 				break;
 			}
 		}

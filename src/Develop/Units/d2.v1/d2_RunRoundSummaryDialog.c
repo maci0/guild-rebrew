@@ -132,8 +132,8 @@ void d2_RunRoundSummaryDialog(void)
 
 	b200 = 0;
 	runningTotal = 0;
-	f1e8 = 0;
 	e1ec = 0;
+	f1e8 = 0;
 	g1f4 = 0;
 	*(int*) (char*) &d2_InsideBuildingActive = 0;
 	if (cut_PendingCutscenesReady != 0) {

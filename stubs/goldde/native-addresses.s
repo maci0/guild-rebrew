@@ -29,8 +29,6 @@
 .set _d2_HoverWheelWindow, 0x5fe730
 .globl _d2_HoveredControlId
 .set _d2_HoveredControlId, 0xf8aacc
-.globl _ai_IsEntityTurnActive
-.set _ai_IsEntityTurnActive, 0x47dd90
 .globl _cut_BattleArenaScale
 .set _cut_BattleArenaScale, 0x935d00
 .globl _cut_BombThrowSlots
@@ -65,8 +63,6 @@
 .set _d2_MouseSoundBank, 0x6ed990
 .globl _d2_QuickChatFormId
 .set _d2_QuickChatFormId, 0x623ec8
-.globl _d2_RunChatConsole
-.set _d2_RunChatConsole, 0x52fe10
 .globl _d3snd_AmbientVoiceSlotA
 .set _d3snd_AmbientVoiceSlotA, 0x63117c
 .globl _d3snd_AmbientVoiceSlotB

@@ -11362,7 +11362,7 @@
   },
   {
     "va": 4675648,
-    "size": 32,
+    "size": 29,
     "name": "d2_CenterForm",
     "extent_history": [
       {
@@ -11371,6 +11371,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.260534+00:00"
+      },
+      {
+        "old_size": 32,
+        "new_size": 29,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
       }
     ]
   },
@@ -17683,7 +17690,7 @@
   },
   {
     "va": 4966720,
-    "size": 592,
+    "size": 581,
     "name": "init_SetPflanzenMap",
     "extent_history": [
       {
@@ -17692,6 +17699,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.267376+00:00"
+      },
+      {
+        "old_size": 592,
+        "new_size": 581,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
       }
     ]
   },
@@ -28858,8 +28872,38 @@
   },
   {
     "va": 5491728,
-    "size": 823,
-    "name": "fcn.0053cc10"
+    "size": 390,
+    "name": "fcn.0053cc10",
+    "extent_history": [
+      {
+        "old_size": 823,
+        "new_size": 390,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5492128,
+    "size": 423,
+    "name": "fcn.0053cda0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 420,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
+      },
+      {
+        "old_size": 420,
+        "new_size": 423,
+        "reason": "body read from its entry to its final ret; the bytes after it are alignment padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T23:27:03.603569+00:00"
+      }
+    ]
   },
   {
     "va": 5492560,
@@ -32790,8 +32834,17 @@
   },
   {
     "va": 5724960,
-    "size": 1984,
-    "name": "d2_StepTutorialStateMachine"
+    "size": 1976,
+    "name": "d2_StepTutorialStateMachine",
+    "extent_history": [
+      {
+        "old_size": 1984,
+        "new_size": 1976,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
+      }
+    ]
   },
   {
     "va": 5726944,
@@ -34867,7 +34920,7 @@
   },
   {
     "va": 5870496,
-    "size": 1007,
+    "size": 1008,
     "name": "fcn.005993a0",
     "extent_history": [
       {
@@ -34876,6 +34929,13 @@
         "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      },
+      {
+        "old_size": 1007,
+        "new_size": 1008,
+        "reason": "body read from its entry to its final ret; the bytes after it are alignment padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T23:27:03.603569+00:00"
       }
     ]
   },
@@ -35530,7 +35590,7 @@
   },
   {
     "va": 5917920,
-    "size": 422,
+    "size": 421,
     "name": "fcn.005a4ce0",
     "extent_history": [
       {
@@ -35539,6 +35599,13 @@
         "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      },
+      {
+        "old_size": 422,
+        "new_size": 421,
+        "reason": "body read from its entry to its final ret; the bytes after it are alignment padding",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T23:27:03.603569+00:00"
       }
     ]
   },
@@ -36162,7 +36229,7 @@
   },
   {
     "va": 5948000,
-    "size": 3824,
+    "size": 3819,
     "name": "d2_RunSoeldnerbuchDialog",
     "extent_history": [
       {
@@ -36171,6 +36238,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.393799+00:00"
+      },
+      {
+        "old_size": 3824,
+        "new_size": 3819,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
       }
     ]
   },
@@ -36296,8 +36370,17 @@
   },
   {
     "va": 5972688,
-    "size": 944,
-    "name": "d2_RunCityScrollMapDialog"
+    "size": 936,
+    "name": "d2_RunCityScrollMapDialog",
+    "extent_history": [
+      {
+        "old_size": 944,
+        "new_size": 936,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
+      }
+    ]
   },
   {
     "va": 5973632,
@@ -37148,7 +37231,7 @@
   },
   {
     "va": 6034048,
-    "size": 976,
+    "size": 975,
     "name": "d2_OpenTargetPicker",
     "extent_history": [
       {
@@ -37157,6 +37240,13 @@
         "reason": "Gold inventory 0x5c1280 (2384 bytes) held two functions: the first (frame 0x50) has its main ret at 0x5c160f and a reachable switch tail ending jmp 0x5c15c3 at 0x5c164a, one NOP at 0x5c164f; the second starts sub esp,0x2ec at 0x5c1650 and ends with ret at 0x5c1bc1, NOPs to 0x5c1bd0 (rebrew binary asm show).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T01:10:14.199949+00:00"
+      },
+      {
+        "old_size": 976,
+        "new_size": 975,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:59:43.761820+00:00"
       }
     ]
   },

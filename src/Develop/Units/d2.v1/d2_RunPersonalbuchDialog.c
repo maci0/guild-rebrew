@@ -1,8 +1,10 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -88,7 +90,7 @@ int gm_GetEntityRelation(int, int);
 void d2_SetLabelText(int, const char*);
 extern double dbl_128_0;
 extern double dbl_0_00392156862745098;
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 void d3_CloseBookPagerDialog(char*);
 void io_FormatTextBuffer(char*, char*, ...);
 int gm_CheckEntityType(int);
@@ -113,6 +115,8 @@ extern char* txt_FireWorkerConfirmMsg;
 #define ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
+/* ADDRESS: GOLD 0x005ad2a0 */
+/* ADDRESS: GOLDDE 0x005ad150 */
 /* ADDRESS: GOLDDETL 0x0059b0b0 */
 void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 {
@@ -210,7 +214,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 	d2_SetForm(*(int*) (fenster + 0x230), 3);
 
 	anzahl = *(int*) ((int) &d2_CurrentWindowId);
-	iterator = (int*) (((int) d2_WindowMetricsView) + anzahl * 0x3cc);
+	iterator = (int*) (((int) d2_WindowMetricsView) + anzahl * D2_WINDOW_SIZE);
 	steuerwert_3 = *iterator / 2;
 	steuerwert_2 = *(int*) ((char*) iterator + 0x10) / 2;
 

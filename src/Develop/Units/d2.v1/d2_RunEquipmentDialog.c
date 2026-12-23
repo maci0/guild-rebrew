@@ -7,6 +7,10 @@
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_gui.h"
+extern GuiObj d2_Forms[];
+#endif
 
 extern char* g_item_def_table;                       /* 0x0099ec10 */
 extern int g_14aba94;                                /* 0x014aba94 */
@@ -17,14 +21,15 @@ extern int io_LeftButtonClicked;                     /* 0x014ce8cc */
 extern int io_RightButtonReleased;                   /* 0x014ce8e0 */
 extern unsigned char gm_ActiveTownIndex;             /* 0x00773d75 */
 #include "Develop/Units/d2.v1/client_dialog_state.h" /* 0x00774654 */
-extern int d2_TrainingRowCount;                      /* 0x00775334 */
-extern int main_LoopFlags;                           /* 0x007e46ac */
-extern char s_6ac7b0[];                              /* 0x006ac7b0 */
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+extern int d2_TrainingRowCount; /* 0x00775334 */
+extern int main_LoopFlags;      /* 0x007e46ac */
+extern char s_6ac7b0[];         /* 0x006ac7b0 */
 
 int d2_CheckOwnerBlocked(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int d2_ShowModalMessageBox(int, int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -50,6 +55,8 @@ int main_RunFrameLoop(int, int);
 char* _itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
+/* ADDRESS: GOLD 0x005bb4a0 */
+/* ADDRESS: GOLDDE 0x005bb350 */
 /* ADDRESS: GOLDDETL 0x005a9190 */
 void d2_RunEquipmentDialog(int building_record)
 {
@@ -102,7 +109,7 @@ void d2_RunEquipmentDialog(int building_record)
 		scroll_up_control,
 		&scroll_count_label
 	);
-	((D2_CONTROL_TL*) (d2_Controls))[scroll_count_label].font = 0x54;
+	((D2_GUI_CONTROL*) (d2_Controls))[scroll_count_label].font = 0x54;
 	item_definition = g_item_def_table + (unsigned int) equipment_container->type.u16 * 0x41;
 refresh_equipment_grid:
 	record_index_or_result = building_record;

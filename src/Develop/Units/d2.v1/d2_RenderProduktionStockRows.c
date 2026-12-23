@@ -16,6 +16,7 @@ void d2_SetControlText(int, int);
 void d2_SetElementFont(int, int);
 int io_AppendText(char*, ...);
 int gm_GetSeason(int*);
+#include "Develop/Units/d2.v1/d2_production_rows.h"
 #include "Develop/client_types.h"
 
 #include <stdlib.h>
@@ -34,19 +35,6 @@ typedef struct Stock {
 	char* store;            /* 0xb4 */
 } Stock;
 
-/* One production row of the dialog. SIZE 0x58 */
-typedef struct Panel {
-	int product_id;               /* 0x00 */
-	int ingredient_item_ids[4];   /* 0x04 */
-	int ingredient_quantities[4]; /* 0x14 */
-	int window_x;                 /* 0x24 */
-	int window_y;                 /* 0x28 */
-	int element_ids[4];           /* 0x2c: selected column, window, icon, action overlay */
-	int ingredient_image_ids[4];  /* 0x3c */
-	int detail_window_id;         /* 0x4c */
-	int x50;                      /* 0x50 */
-	int x54;                      /* 0x54 */
-} Panel;
 extern Panel d2_ProductionPanels[16];
 
 #if defined(REBREW_GOLDDETL)

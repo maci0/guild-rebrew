@@ -5,6 +5,7 @@
 #include "Develop/client_types.h"
 
 #include <math.h>
+extern unsigned char g_entity_base[];
 extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
@@ -35,32 +36,32 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x54d5d0: addresses read from its body (D18) */
-#define ADDR_85A20C 0x8022ac
+#define ADDR_85A20C ((int) g_entity_base + 0x16c)
 #elif defined(REBREW_GOLD)
-#define ADDR_85A20C 0x7d60ec
+#define ADDR_85A20C ((int) g_entity_base + 0x16c)
 #else
-#define ADDR_85A20C 0x85a20c
+#define ADDR_85A20C ((int) g_entity_base + 0x16c)
 #endif
 #if defined(REBREW_GOLDDETL)
-#define DAILY_7F4E0C 0x79ceac
-#define DAILY_7F4E04 0x79cea4
-#define DAILY_7F4E24 0x79cec4
-#define DAILY_85A204 0x8022a4
-#define DAILY_85A224 0x8022c4
+#define DAILY_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define DAILY_7F4E04 ((int) gm_EntitySlotTable + 0x164)
+#define DAILY_7F4E24 ((int) gm_EntitySlotTable + 0x184)
+#define DAILY_85A204 ((int) g_entity_base + 0x164)
+#define DAILY_85A224 ((int) g_entity_base + 0x184)
 #define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #elif defined(REBREW_GOLD)
-#define DAILY_7F4E0C 0x770cec
-#define DAILY_7F4E04 0x770ce4
-#define DAILY_7F4E24 0x770d04
-#define DAILY_85A204 0x7d60e4
-#define DAILY_85A224 0x7d6104
+#define DAILY_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define DAILY_7F4E04 ((int) gm_EntitySlotTable + 0x164)
+#define DAILY_7F4E24 ((int) gm_EntitySlotTable + 0x184)
+#define DAILY_85A204 ((int) g_entity_base + 0x164)
+#define DAILY_85A224 ((int) g_entity_base + 0x184)
 #define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #else
-#define DAILY_7F4E0C 0x7f4e0c
-#define DAILY_7F4E04 0x7f4e04
-#define DAILY_7F4E24 0x7f4e24
-#define DAILY_85A204 0x85a204
-#define DAILY_85A224 0x85a224
+#define DAILY_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
+#define DAILY_7F4E04 ((int) gm_EntitySlotTable + 0x164)
+#define DAILY_7F4E24 ((int) gm_EntitySlotTable + 0x184)
+#define DAILY_85A204 ((int) g_entity_base + 0x164)
+#define DAILY_85A224 ((int) g_entity_base + 0x184)
 #define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #endif
 
@@ -134,8 +135,8 @@ void he_RunDailyRoutine(char* action)
 							if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour] - 1.0f) {
 								cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
 								ch_StartMovement(*(int*) (p - 0x150), out1, out2, 0, 0, "Go to work");
-								home_building_or_move_count += 1;
 								*(unsigned int*) (p + 0x74) |= 0x1000;
+								home_building_or_move_count += 1;
 							}
 						}
 					}

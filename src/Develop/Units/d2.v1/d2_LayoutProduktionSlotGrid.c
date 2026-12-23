@@ -1,5 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifdef REBREW_GOLD
+extern char d2_Forms[];
+#define LAYOUT_PAGE_WINDOWS (d2_Forms + 4)
+#else
 extern char d2_FormPageWindows[];
+#define LAYOUT_PAGE_WINDOWS (&d2_FormPageWindows)
+#endif
 typedef struct {
 	int x0;
 	int x4;
@@ -11,9 +17,17 @@ extern Pair d2_WareInputLanes[4];
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define LAYOUT_WINDOWS ((int) d2_Windows)
+#else
+#define LAYOUT_WINDOWS ((int) &d2_Controls + 0xa0)
+#endif
 int d2_SetForm(int k, int i);
-int d2_AddElementToWindow(int x, int y, int id, int win);
-int d2_PositionControl(int x, int y, int slot);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
+int d2_PositionControl(D2_COORD x, D2_COORD y, int slot);
 void d2_UpdateProduktionSlotTile(
 	int dialog,
 	int form,
@@ -25,10 +39,12 @@ void d2_UpdateProduktionSlotTile(
 int d2_GetControlValue(int element);
 
 /* ADDRESS: GOLDTL 0x00596b10 */
+/* ADDRESS: GOLD 0x0058e520 */
+/* ADDRESS: GOLDDE 0x0058e440 */
 /* ADDRESS: GOLDDETL 0x0057c5d0 */
 void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned int building_address)
 {
-	int* r;
+	D2_GUI_WINDOW* r;
 	int width;
 	int* p;
 	int n;
@@ -36,8 +52,10 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	int col;
 	int value;
 
-	r = (int*) (*(int*) ((form + dialog * 0xaf) * 4 + (int) &d2_FormPageWindows) * 0x3cc + ((int) &d2_Controls + 0xa0));
-	width = r[3];
+	r = (D2_GUI_WINDOW*) (*(int*) ((form + dialog * (D2_FORM_SIZE / 4)) * 4 + (int) LAYOUT_PAGE_WINDOWS) *
+							  D2_WINDOW_SIZE +
+						  LAYOUT_WINDOWS);
+	width = r->width;
 	d2_SetForm(dialog, form);
 
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
@@ -74,11 +92,11 @@ void d2_LayoutProduktionSlotGrid(int dialog, int form, int make_icon, unsigned i
 	p = (int*) ((int) &d2_WareInputLanes + 0x10);
 	do {
 		if (p[-2] >= 2) {
-			*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[p[0]].value_048)) = 0;
-			d2_PositionControl(r[1] + p[-4], r[2] + p[-3], *p);
+			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_Controls)[p[0]].value_048)) = 0;
+			d2_PositionControl(r->x + p[-4], r->y + p[-3], *p);
 		}
 		else {
-			*(unsigned int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[p[0]].value_048)) = 1;
+			*(unsigned int*) (((char*) &((D2_GUI_CONTROL*) d2_Controls)[p[0]].value_048)) = 1;
 		}
 		p += 5;
 	} while ((int) p < ((int) &d2_WareInputLanes + 0x60));

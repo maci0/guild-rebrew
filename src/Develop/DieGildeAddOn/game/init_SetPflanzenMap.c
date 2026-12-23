@@ -1,9 +1,10 @@
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 #include "Develop/Units/Error/error_message.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/d3_object.h"
 
 #include <stdio.h>
 #include <string.h>
+extern int d3_CurrentFloor;
 extern char s_681608[];
 extern char s_68162c[];
 extern char s_6815c0[];
@@ -12,15 +13,24 @@ extern char s_7e1ae0[];
 
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 extern void d3_SetNodePosition(void*, float*);
+#ifdef REBREW_GOLD
+#define FLOOR_GRID 0x90 /* grid origin and axis vectors in the floor record */
+#else
+#define FLOOR_GRID 0x50
+#endif
 
 /* Loads the 3D object named by the plant info record, appends the caller's
  * object name and places it with the two axes of the placement cell. */
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4aada0: addresses read from its body (D18) */
-#define ADDR_6B8300 0x661620
+#define ADDR_6B8300 ((int) &d3_CurrentFloor)
+#elif defined(REBREW_GOLD)
+#define ADDR_6B8300 ((int) &d3_CurrentFloor)
 #else
-#define ADDR_6B8300 0x6b8300
+#define ADDR_6B8300 ((int) &d3_CurrentFloor)
 #endif
 /* ADDRESS: GOLDTL 0x004bcf20 */
+/* ADDRESS: GOLD 0x004bc940 */
+/* ADDRESS: GOLDDE 0x004bc940 */
 /* ADDRESS: GOLDDETL 0x004aada0 */
 void init_SetPflanzenMap(char* slot, int mode)
 {
@@ -57,30 +67,33 @@ void init_SetPflanzenMap(char* slot, int mode)
 	*(char**) (slot + 0x14) = obj;
 	sprintf(text_buffer, s_6815c0, *(int*) slot);
 	strcat(obj, text_buffer);
-	((D3_OBJECT_VIEW_TL*) obj)->pick_mask.s32 = 1;
+	((D3_OBJECT*) obj)->pick_mask = 1;
 	mat = (char*) *(int*) ADDR_6B8300;
 	if (mat == NULL) {
 		return;
 	}
-	pos[0] = *(float*) (mat + 0x50);
-	pos[1] = *(float*) (mat + 0x54);
-	pos[2] = *(float*) (mat + 0x58);
+	pos[0] = *(float*) (mat + FLOOR_GRID);
+	pos[1] = *(float*) (mat + FLOOR_GRID + 0x4);
+	pos[2] = *(float*) (mat + FLOOR_GRID + 0x8);
 	axis_value = (unsigned char) slot[8];
-	pos[0] += axis_value * *(float*) (mat + 0x60);
-	pos[1] += axis_value * *(float*) (mat + 0x64);
-	pos[2] += axis_value * *(float*) (mat + 0x68);
+	pos[0] += axis_value * *(float*) (mat + FLOOR_GRID + 0x10);
+	pos[1] += axis_value * *(float*) (mat + FLOOR_GRID + 0x14);
+	pos[2] += axis_value * *(float*) (mat + FLOOR_GRID + 0x18);
 	axis_value = (unsigned char) slot[9];
-	pos[0] += axis_value * *(float*) (mat + 0x70);
-	pos[1] += axis_value * *(float*) (mat + 0x74);
-	pos[2] += axis_value * *(float*) (mat + 0x78);
+	pos[0] += axis_value * *(float*) (mat + FLOOR_GRID + 0x20);
+	pos[1] += axis_value * *(float*) (mat + FLOOR_GRID + 0x24);
+	pos[2] += axis_value * *(float*) (mat + FLOOR_GRID + 0x28);
 	axis_value =
 		*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
-	pos[0] += axis_value * *(float*) (mat + 0x80);
+	pos[0] += axis_value * *(float*) (mat + FLOOR_GRID + 0x30);
 	axis_value =
 		*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
-	pos[1] += axis_value * *(float*) (mat + 0x84);
+	pos[1] += axis_value * *(float*) (mat + FLOOR_GRID + 0x34);
 	axis_value =
 		*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);
-	pos[2] += axis_value * *(float*) (mat + 0x88);
+	pos[2] += axis_value * *(float*) (mat + FLOOR_GRID + 0x38);
 	d3_SetNodePosition(obj, pos);
+#ifdef REBREW_GOLD
+	d3_UpdateObjectHierarchyLighting(obj);
+#endif
 }
