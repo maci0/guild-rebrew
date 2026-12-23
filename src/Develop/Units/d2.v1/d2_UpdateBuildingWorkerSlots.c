@@ -24,7 +24,7 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* gear_icons);
 #if defined(REBREW_GOLD)
 #define WORKER_SLOTS_BASE 0x75f280
 #define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define WORKER_ENTITY_END 0x7d60e5
+#define WORKER_ENTITY_END ((int) g_entity_base + 0x165)
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
 #define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
@@ -46,15 +46,12 @@ extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #define WORKER_ENTITY_END (WORKER_ENTITY_BASE + 0x65565)
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
-#if defined(REBREW_GOLDDETL)
 #define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
-#else
-#define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
-#endif
 #endif
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
 int* gm_GetEquippedCombatGear(char*);
 #include "Develop/client_types.h"
+extern unsigned char g_entity_base[];
 extern s_7e2ac0 he_ActionJobNames[48];
 
 /* ADDRESS: GOLD 0x00524940 */

@@ -8,8 +8,8 @@ __declspec(dllimport) long __stdcall CoInitialize(void*);
 int main_InitComMovieState(void)
 {
 	CoInitialize(0);
-	*(int*) 0x14613fc = 0x29a;
-	*(short*) 0x14613f8 = 0;
+	main_NextVideoId = 0x29a;
+	main_MovieWindowClassAtom = 0;
 	return 1;
 }
 #else

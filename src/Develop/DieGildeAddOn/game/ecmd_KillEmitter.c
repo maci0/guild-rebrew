@@ -14,6 +14,6 @@ int ecmd_KillEmitter(int* p)
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;
-	evt_LogScriptError(g, *(int*) (g + 0x118), 0x5f29a8);
+	evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "KillEmitter: invalid handle..."));
 	return 0;
 }

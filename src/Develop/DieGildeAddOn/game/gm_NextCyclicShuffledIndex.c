@@ -3,12 +3,8 @@
 extern char cut_ShufflePoolLimit[];
 extern char cut_ShufflePoolPos[];
 #if defined(REBREW_GOLD)
-#define SHUFFLE_CNT_ADDR 0x6f0db0
-#if defined(REBREW_GOLDDE)
+#define SHUFFLE_CNT_ADDR ((int) cut_ShufflePoolPos)
 #define SHUFFLE_MOD_ADDR ((int) cut_ShufflePoolLimit)
-#else
-#define SHUFFLE_MOD_ADDR 0x60d350
-#endif
 #define SHUFFLE_TBL_ADDR 0x92bcc0
 #elif defined(REBREW_GOLDDETL)
 #define SHUFFLE_CNT_ADDR ((int) cut_ShufflePoolPos)

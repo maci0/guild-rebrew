@@ -11,6 +11,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+extern unsigned char dd_BlueBits;
+extern unsigned char dd_GreenBits;
+extern unsigned char dd_RedBits;
 extern int __stdcall dd_EnumDevicesCallback(
 	void* guid,
 	char* description,
@@ -180,8 +183,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		 abs((bits - selection_local[10])) < abs((selection_local[14] - selection_local[10]))) ||
 		(bits == selection_local[14] && sum > selection_local[15] + selection_local[16] + selection_local[17] &&
 		 *(unsigned char*) 0xfe7a0c == 0)) {
-		if (redBits == *(unsigned char*) 0x1463570 && greenBits == *(unsigned char*) 0x1463580 &&
-			blueBits == *(unsigned char*) 0x1464fbd) {
+		if (redBits == dd_RedBits && greenBits == dd_GreenBits && blueBits == dd_BlueBits) {
 			*(unsigned char*) 0xfe7a0c = 1;
 		}
 		{
@@ -663,7 +665,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	flag = *(unsigned char*) 0xfe798c;
 	*(unsigned char*) 0x63342d = 0;
 	*(int*) 0x5f942c = 4;
-	*(unsigned char*) 0x63342c = 0;
+	d3_TextureMipSkip = 0;
 	*(unsigned char*) 0x63342e = 0;
 	*(unsigned char*) 0x63342f = 0;
 	*(unsigned char*) 0x633430 = 0;
@@ -943,16 +945,31 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 
 	opt8 = options;
 	if (*(unsigned char*) 0x633433) {
-		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x203, 0x5fa1b8);
+		OPTION_STATE(
+			7,
+			*(unsigned int*) 0xfe79a0,
+			0x203,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, d3d_UsedCard.info.zmode)")
+		);
 		if (*(int*) 0xfe7674 != *(int*) (opt8 + 4)) {
-			OPTION_STATE(8, *(int*) (opt8 + 4), 0x205, 0x5fa160);
+			OPTION_STATE(
+				8,
+				*(int*) (opt8 + 4),
+				0x205,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FILLMODE, c->fillmode)")
+			);
 		}
 		if (*(int*) 0xfe7678 != *(int*) (opt8 + 8)) {
 			level = *(int*) 0xfe79b4;
 			if (*(int*) (opt8 + 8) < level) {
 				level = *(int*) (opt8 + 8);
 			}
-			OPTION_STAGE(0x12, level, 0x20c, 0x5fa108);
+			OPTION_STAGE(
+				0x12,
+				level,
+				0x20c,
+				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MIPFILTER, mipfilter)")
+			);
 		}
 		copySize = 1;
 		one = copySize;
@@ -960,73 +977,216 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 		cl = (unsigned char) ((*(unsigned char*) 0xfe7670 >> 3) & one);
 		if (cl != al) {
 			if ((*(unsigned char*) 0xfe798c & 4) && al) {
-				OPTION_STATE(4, one, 0x212, 0x5fa0b0);
+				OPTION_STATE(
+					4,
+					one,
+					0x212,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_TEXTUREPERSPECTIVE, TRUE)")
+				);
 			}
 			else {
-				OPTION_STATE(4, 0, 0x214, 0x5fa050);
+				OPTION_STATE(
+					4,
+					0,
+					0x214,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_TEXTUREPERSPECTIVE, FALSE)")
+				);
 			}
 		}
 		al = (unsigned char) ((*opt8 >> 1) & one);
 		cl = (unsigned char) ((*(unsigned char*) 0xfe7670 >> 1) & one);
 		if (cl != al && (*(unsigned char*) 0xfe798c & 0x10)) {
 			if (al) {
-				OPTION_STAGE(0x10, 2, 0x21b, 0x5f9ff0);
-				OPTION_STAGE(0x11, 2, 0x21c, 0x5f9f90);
+				OPTION_STAGE(
+					0x10,
+					2,
+					0x21b,
+					((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MAGFILTER, D3DTFG_LINEAR)")
+				);
+				OPTION_STAGE(
+					0x11,
+					2,
+					0x21c,
+					((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MINFILTER, D3DTFG_LINEAR)")
+				);
 			}
 			else {
-				OPTION_STAGE(0x10, one, 0x220, 0x5f9f38);
-				OPTION_STAGE(0x11, one, 0x221, 0x5f9ee0);
+				OPTION_STAGE(
+					0x10,
+					one,
+					0x220,
+					((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MAGFILTER, D3DTFG_POINT)")
+				);
+				OPTION_STAGE(
+					0x11,
+					one,
+					0x221,
+					((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MINFILTER, D3DTFG_POINT)")
+				);
 			}
 		}
 		al = (unsigned char) (*opt8 & one);
 		cl = (unsigned char) (*(unsigned char*) 0xfe7670 & one);
 		if (cl != al && (*(unsigned char*) 0xfe798c & 0x40)) {
 			if (al) {
-				OPTION_STATE(2, 2, 0x228, 0x5f9e78);
+				OPTION_STATE(
+					2,
+					2,
+					0x228,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ANTIALIAS, "
+						   "D3DANTIALIAS_SORTINDEPENDENT)")
+				);
 			}
 			else {
-				OPTION_STATE(2, 0, 0x22a, 0x5f9e18);
+				OPTION_STATE(
+					2,
+					0,
+					0x22a,
+					((
+						int
+					) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ANTIALIAS, D3DANTIALIAS_NONE)")
+				);
 			}
 		}
 		if (((*(unsigned char*) 0xfe7670 ^ *opt8) & 4) && (*(unsigned char*) 0xfe798c & 0x80)) {
-			OPTION_STATE(0x1a, ((unsigned int) *opt8 >> 2) & one, 0x22e, 0x5f9dc0);
+			OPTION_STATE(
+				0x1a,
+				((unsigned int) *opt8 >> 2) & one,
+				0x22e,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DITHERENABLE, c->dither)")
+			);
 		}
 		if (((*(unsigned char*) 0xfe7670 ^ *opt8) & 0x10) && (*(unsigned char*) 0xfe798d & one)) {
-			OPTION_STATE(0x1f, ((unsigned int) *opt8 >> 4) & one, 0x231, 0x5f9d68);
+			OPTION_STATE(
+				0x1f,
+				((unsigned int) *opt8 >> 4) & one,
+				0x231,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_SUBPIXEL, c->subpixel)")
+			);
 		}
 	}
 	else {
 		copySize = 1;
-		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x238, 0x5fa1b8);
-		OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
+		OPTION_STATE(
+			7,
+			*(unsigned int*) 0xfe79a0,
+			0x238,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, d3d_UsedCard.info.zmode)")
+		);
+		OPTION_STATE(
+			0x17,
+			4,
+			0x239,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZFUNC, D3DCMP_LESSEQUAL)")
+		);
 		one = copySize;
-		OPTION_STATE(0x16, one, 0x23a, 0x5f9cb8);
-		OPTION_STAGE(one, 4, 0x23b, 0x5f9c58);
-		OPTION_STATE(8, *(int*) (opt8 + 4), 0x23c, 0x5fa160);
-		OPTION_STAGE(one, 4, 0x23e, 0x5f9c58);
-		OPTION_STAGE(2, 2, 0x23f, 0x5f9bf8);
-		OPTION_STAGE(3, 0, 0x240, 0x5f9b98);
-		OPTION_STAGE(4, 4, 0x242, 0x5f9b38);
-		OPTION_STAGE(5, 2, 0x243, 0x5f9ad8);
-		OPTION_STAGE(6, 0, 0x244, 0x5f9a78);
+		OPTION_STATE(
+			0x16,
+			one,
+			0x23a,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_CULLMODE, D3DCULL_NONE)")
+		);
+		OPTION_STAGE(
+			one,
+			4,
+			0x23b,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_COLOROP, D3DTOP_MODULATE)")
+		);
+		OPTION_STATE(
+			8,
+			*(int*) (opt8 + 4),
+			0x23c,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FILLMODE, c->fillmode)")
+		);
+		OPTION_STAGE(
+			one,
+			4,
+			0x23e,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_COLOROP, D3DTOP_MODULATE)")
+		);
+		OPTION_STAGE(
+			2,
+			2,
+			0x23f,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_COLORARG1, D3DTA_TEXTURE)")
+		);
+		OPTION_STAGE(
+			3,
+			0,
+			0x240,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE)")
+		);
+		OPTION_STAGE(
+			4,
+			4,
+			0x242,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_ALPHAOP, D3DTOP_MODULATE)")
+		);
+		OPTION_STAGE(
+			5,
+			2,
+			0x243,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE)")
+		);
+		OPTION_STAGE(
+			6,
+			0,
+			0x244,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE)")
+		);
 		if ((*(unsigned char*) 0xfe798c & 4) && (*opt8 & 8)) {
-			OPTION_STATE(4, one, 0x249, 0x5fa0b0);
+			OPTION_STATE(
+				4,
+				one,
+				0x249,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_TEXTUREPERSPECTIVE, TRUE)")
+			);
 		}
 		else {
-			OPTION_STATE(4, 0, 0x24b, 0x5fa050);
+			OPTION_STATE(
+				4,
+				0,
+				0x24b,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_TEXTUREPERSPECTIVE, FALSE)")
+			);
 		}
 		level = *(int*) 0xfe79b4;
 		if (*(int*) (opt8 + 8) < level) {
 			level = *(int*) (opt8 + 8);
 		}
-		OPTION_STAGE(0x12, level, 0x250, 0x5fa108);
+		OPTION_STAGE(
+			0x12,
+			level,
+			0x250,
+			((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MIPFILTER, mipfilter)")
+		);
 		if ((*(unsigned char*) 0xfe798c & 0x10) && (*opt8 & 2)) {
-			OPTION_STAGE(0x11, 2, 0x254, 0x5f9f90);
-			OPTION_STAGE(0x10, 2, 0x255, 0x5f9ff0);
+			OPTION_STAGE(
+				0x11,
+				2,
+				0x254,
+				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MINFILTER, D3DTFG_LINEAR)")
+			);
+			OPTION_STAGE(
+				0x10,
+				2,
+				0x255,
+				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MAGFILTER, D3DTFG_LINEAR)")
+			);
 		}
 		else {
-			OPTION_STAGE(0x11, one, 0x259, 0x5f9ee0);
-			OPTION_STAGE(0x10, one, 0x25a, 0x5f9f38);
+			OPTION_STAGE(
+				0x11,
+				one,
+				0x259,
+				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MINFILTER, D3DTFG_POINT)")
+			);
+			OPTION_STAGE(
+				0x10,
+				one,
+				0x25a,
+				((int) "d3d_Device->lpVtbl->SetTextureStageState(d3d_Device, 0, D3DTSS_MAGFILTER, D3DTFG_POINT)")
+			);
 		}
 		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[24])(d3d_Device, 4, 0);
 		if (d3d_LastResult != 0) {
@@ -1036,18 +1196,44 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 				"d3d_Device->lpVtbl->SetLightState(d3d_Device, D3DLIGHTSTATE_FOGMODE, D3DFOG_NONE)"
 			);
 		}
-		OPTION_STATE(0x23, 0, 0x25e, 0x5f99c0);
+		OPTION_STATE(
+			0x23,
+			0,
+			0x25e,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGTABLEMODE, D3DFOG_NONE)")
+		);
 		if ((*opt8 & one) && (*(unsigned char*) 0xfe798c & 0x40)) {
-			OPTION_STATE(2, 2, 0x261, 0x5f9e78);
+			OPTION_STATE(
+				2,
+				2,
+				0x261,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ANTIALIAS, "
+					   "D3DANTIALIAS_SORTINDEPENDENT)")
+			);
 		}
 		else {
-			OPTION_STATE(2, 0, 0x263, 0x5f9e18);
+			OPTION_STATE(
+				2,
+				0,
+				0x263,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ANTIALIAS, D3DANTIALIAS_NONE)")
+			);
 		}
 		if ((*opt8 & 4) && (*(unsigned char*) 0xfe798c & 0x80)) {
-			OPTION_STATE(0x1a, one, 0x266, 0x5f9968);
+			OPTION_STATE(
+				0x1a,
+				one,
+				0x266,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DITHERENABLE, TRUE)")
+			);
 		}
 		if ((*opt8 & 0x10) && (*(unsigned char*) 0xfe798d & one)) {
-			OPTION_STATE(0x1f, ((*opt8 & 0x10) >> 4) & one, 0x269, 0x5f9d68);
+			OPTION_STATE(
+				0x1f,
+				((*opt8 & 0x10) >> 4) & one,
+				0x269,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_SUBPIXEL, c->subpixel)")
+			);
 		}
 		*(unsigned char*) 0x633433 = (unsigned char) one;
 	}
@@ -1556,8 +1742,7 @@ void d3d_LoadTextureResources(
 	mainDesc[26] = 0x1000;
 	memcpy(mainDesc + 18, pixel_format_or_resize_desc, 32);
 	mainDesc[1] = 0x1007;
-	surface_format_or_extent =
-		(int*) ((unsigned int) source_width_or_mip_count >> ((*(unsigned char*) 0x63342c) & 0x1f));
+	surface_format_or_extent = (int*) ((unsigned int) source_width_or_mip_count >> ((d3_TextureMipSkip) & 0x1f));
 	if (surface_format_or_extent > (*(unsigned int*) 0xfe7998)) {
 		mainDesc[3] = (*(unsigned int*) 0xfe7998);
 	}
@@ -1568,7 +1753,7 @@ void d3d_LoadTextureResources(
 		}
 	}
 	surface_format_or_extent =
-		(int*) ((unsigned int) source_height_or_temporary_surface >> ((*(unsigned char*) 0x63342c) & 0x1f));
+		(int*) ((unsigned int) source_height_or_temporary_surface >> ((d3_TextureMipSkip) & 0x1f));
 	if (surface_format_or_extent <= (*(unsigned int*) 0xfe799c)) {
 		mainDesc[2] = (*(unsigned int*) 0xfe7994);
 		if (surface_format_or_extent >= (*(unsigned int*) 0xfe7994)) {
@@ -2822,56 +3007,152 @@ void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 	key = test;
 	if (blend || additive) {
 		if (*(unsigned char*) 0x63342e == 0) {
-			SET_BLEND_STATE(0x2f, 0x10, 0x505, 0x5fb360);
+			SET_BLEND_STATE(
+				0x2f,
+				0x10,
+				0x505,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZBIAS, 16)")
+			);
 			if (*(unsigned char*) 0x5f9448) {
-				SET_BLEND_STATE(0xe, 0, 0x507, 0x5fb308);
+				SET_BLEND_STATE(
+					0xe,
+					0,
+					0x507,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZWRITEENABLE, FALSE)")
+				);
 			}
-			SET_BLEND_STATE(0x1b, 1, 0x508, 0x5fb2b0);
+			SET_BLEND_STATE(
+				0x1b,
+				1,
+				0x508,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHABLENDENABLE, TRUE)")
+			);
 			if (*(unsigned char*) 0xfe798d & 8) {
-				SET_BLEND_STATE(0x21, 1, 0x50a, 0x5fb258);
+				SET_BLEND_STATE(
+					0x21,
+					1,
+					0x50a,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_STIPPLEDALPHA, TRUE)")
+				);
 			}
 			*(unsigned char*) 0x63342e = 1;
 		}
 		if (additive) {
 			if (*(unsigned char*) 0x63342f == 0) {
-				SET_BLEND_STATE(0x14, *(unsigned int*) 0xfe79ac, 0x50f, 0x5fb1e8);
-				SET_BLEND_STATE(0x13, *(unsigned int*) 0xfe79b0, 0x510, 0x5fb178);
+				SET_BLEND_STATE(
+					0x14,
+					*(unsigned int*) 0xfe79ac,
+					0x50f,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DESTBLEND, "
+						   "d3d_UsedCard.info.glow_destblend)")
+				);
+				SET_BLEND_STATE(
+					0x13,
+					*(unsigned int*) 0xfe79b0,
+					0x510,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_SRCBLEND, "
+						   "d3d_UsedCard.info.glow_srcblend)")
+				);
 				if (*(unsigned char*) 0x633432) {
-					SET_BLEND_STATE(0x1c, 0, 0x512, 0x5fb128);
+					SET_BLEND_STATE(
+						0x1c,
+						0,
+						0x512,
+						((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGENABLE, FALSE)")
+					);
 				}
 				*(unsigned char*) 0x63342f = 1;
 			}
 		}
 		else {
-			SET_BLEND_STATE(0x14, *(unsigned int*) 0xfe79a4, 0x517, 0x5fb0b8);
-			SET_BLEND_STATE(0x13, *(unsigned int*) 0xfe79a8, 0x518, 0x5fb048);
+			SET_BLEND_STATE(
+				0x14,
+				*(unsigned int*) 0xfe79a4,
+				0x517,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DESTBLEND, "
+					   "d3d_UsedCard.info.trans_destblend)")
+			);
+			SET_BLEND_STATE(
+				0x13,
+				*(unsigned int*) 0xfe79a8,
+				0x518,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_SRCBLEND, "
+					   "d3d_UsedCard.info.trans_srcblend)")
+			);
 			if (*(unsigned char*) 0x633432) {
-				SET_BLEND_STATE(0x1c, 1, 0x51a, 0x5faff8);
+				SET_BLEND_STATE(
+					0x1c,
+					1,
+					0x51a,
+					((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGENABLE, TRUE)")
+				);
 			}
 			*(unsigned char*) 0x63342f = 0;
 		}
 	}
 	else if (*(unsigned char*) 0x63342e != 0) {
-		SET_BLEND_STATE(0x2f, 0, 0x520, 0x5fb568);
+		SET_BLEND_STATE(
+			0x2f,
+			0,
+			0x520,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZBIAS, 0)")
+		);
 		if (*(unsigned char*) 0x5f9448) {
-			SET_BLEND_STATE(0xe, 1, 0x522, 0x5fb510);
+			SET_BLEND_STATE(
+				0xe,
+				1,
+				0x522,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZWRITEENABLE, TRUE)")
+			);
 		}
-		SET_BLEND_STATE(0x1b, 0, 0x523, 0x5fb4b8);
+		SET_BLEND_STATE(
+			0x1b,
+			0,
+			0x523,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHABLENDENABLE, FALSE)")
+		);
 		if (*(unsigned char*) 0xfe798d & 8) {
-			SET_BLEND_STATE(0x21, 0, 0x525, 0x5fb460);
+			SET_BLEND_STATE(
+				0x21,
+				0,
+				0x525,
+				((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_STIPPLEDALPHA, FALSE)")
+			);
 		}
-		SET_BLEND_STATE(0x14, 1, 0x526, 0x5fb408);
-		SET_BLEND_STATE(0x13, 2, 0x527, 0x5fb3b0);
+		SET_BLEND_STATE(
+			0x14,
+			1,
+			0x526,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_DESTBLEND, D3DBLEND_ZERO)")
+		);
+		SET_BLEND_STATE(
+			0x13,
+			2,
+			0x527,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_SRCBLEND, D3DBLEND_ONE)")
+		);
 		*(unsigned char*) 0x63342e = 0;
 		*(unsigned char*) 0x63342f = 0;
 	}
 	if (key != *(unsigned char*) 0x633430) {
-		SET_BLEND_STATE(0x29, key, 0x52c, 0x5fafa0);
+		SET_BLEND_STATE(
+			0x29,
+			key,
+			0x52c,
+			((int) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_COLORKEYENABLE, colorkey)")
+		);
 		*(unsigned char*) 0x633430 = key;
 	}
 	enabled = key != 0 && *(unsigned char*) 0x63342e == 0;
 	if (enabled != *(unsigned char*) 0x633431) {
-		SET_BLEND_STATE(0xf, key != 0 && *(unsigned char*) 0x63342e == 0, 0x531, 0x5faf38);
+		SET_BLEND_STATE(
+			0xf,
+			key != 0 && *(unsigned char*) 0x63342e == 0,
+			0x531,
+			((
+				int
+			) "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHATESTENABLE, colorkey && !d3d_balpha)")
+		);
 		if (key != 0) {
 			unsigned char blending;
 

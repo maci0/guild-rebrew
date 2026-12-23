@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
-#define SLOT_TABLE_END 0x7d60f0
+#define SLOT_TABLE_END ((int) g_entity_base + 0x170)
 #else
 extern char g_85a210[];
 #define SLOT_TABLE_END ((int) &g_85a210)
@@ -15,6 +15,7 @@ extern unsigned char* lpGebaeudePROT;
 char* gm_FindPublicTreasury(int a);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+extern unsigned char g_entity_base[];
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 void cm_StepCommandQueue(void);
 int gm_AccumulateTyped2(char* rec);

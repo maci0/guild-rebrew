@@ -149,13 +149,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #define ADDR_100B0C0 ((int) ai_ResourceRequests)
 #define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
 #endif
-#if defined(REBREW_GOLD)
-#define TOWN_STOCK_TABLE_BASE 0xf88a40
-#elif defined(REBREW_GOLDDETL)
-#define TOWN_STOCK_TABLE_BASE 0xfb4c00
-#else
-#define TOWN_STOCK_TABLE_BASE 0x100d0c0
-#endif
+#define TOWN_STOCK_TABLE_BASE ((int) ai_ProductionGoodsPlans)
 #if defined(REBREW_GOLDDETL)
 #define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
 #define TRADE_ENTITIES ((int) gm_EntitySlotTable)
@@ -165,9 +159,9 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #elif defined(REBREW_GOLD)
 #define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
 #define TRADE_ENTITIES ((int) gm_EntitySlotTable)
-#define TRADE_PRODUCER_END 0xf88a7c
+#define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
 #define TRADE_QUANTITY 0xf86a54
-#define TRADE_COUNT 0xf86a24
+#define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
 #else
 #define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
 #define TRADE_ENTITIES ((int) gm_EntitySlotTable)

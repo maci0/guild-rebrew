@@ -32,15 +32,12 @@ extern int io_RepeatKeyTick;
 #if defined(REBREW_GOLD)
 #define IO_KEY_DOWN_ADDRESS 0x14681c0
 #define IO_KEY_UP_ADDRESS 0x1468420
-#define IO_REPEAT_KEY_ADDRESS 0x6310e0
 #elif defined(REBREW_GOLDDETL)
 #define IO_KEY_DOWN_ADDRESS 0x1474600
 #define IO_KEY_UP_ADDRESS 0x1474860
-#define IO_REPEAT_KEY_ADDRESS 0x65efd0
 #else
 #define IO_KEY_DOWN_ADDRESS 0x14cf700
 #define IO_KEY_UP_ADDRESS 0x14cf960
-#define IO_REPEAT_KEY_ADDRESS 0x6b5cb0
 #endif
 
 /* Drain the keyboard device. The loop is a do/while on the HRESULT so

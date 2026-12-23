@@ -7,7 +7,7 @@ extern int d3_RasterLeftZ;
 #define D3_RASTER_LEFT_X d3_RasterLeftX
 #define RIGHT_X (*(int*) 0xfc533c)
 #define D3_RASTER_LEFT_Z d3_RasterLeftZ
-#define HEIGHT_STEP (*(int*) 0xfe73b8)
+#define HEIGHT_STEP (d3_RasterSpanZStep)
 #define ROW_WIDTH (*(int*) 0xfe73a0)
 #define GRID (*(char**) 0xfb9270)
 #define HEIGHTS (*(unsigned char**) 0xfc2940)
@@ -132,8 +132,8 @@ L_1f4:;
 L_1f9:
 	d3_FillVertexRecordValues(value, ROW_WIDTH, (int*) (GRID + left * 0x1c));
 L_21c:
-	RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-	D3_RASTER_LEFT_X = ADD32(D3_RASTER_LEFT_X, *(int*) 0xfc2de4);
+	RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
+	D3_RASTER_LEFT_X = ADD32(D3_RASTER_LEFT_X, d3_RasterLeftXStep);
 	D3_RASTER_LEFT_Z = ADD32(D3_RASTER_LEFT_Z, *(int*) 0xfc2dd0);
 	HEIGHTS += stride;
 	GRID += *(&gridStep);

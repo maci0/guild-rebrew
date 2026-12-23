@@ -5,6 +5,8 @@ extern char d3_SceneRootSentinel[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
+extern VECTOR3 g_633b1c;
+extern unsigned int d3_FloorBlueTable[256];
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern char d3_CurrentLightingPreset[];
 extern char d3_SceneObjectHeadSentinel;
@@ -16,7 +18,7 @@ extern int d3_TopViewCamera;
 void d3_DisposeObject(void*);
 void d3_DestroyFloor(void*);
 void d3_FreeSkyDome(void*);
-void d3_InitSceneCameras(void);
+void d3_CreateSceneCameras(void);
 
 extern float d3_SceneAmbientColorB;
 /* ADDRESS: GOLD 0x004473f0 */
@@ -49,25 +51,26 @@ void d3_ClearSceneState(void)
 	d3_SceneRootSentinelTail = (char*) &d3_SceneObjectHeadSentinel;
 	*(float*) 0x5fcc74 = 200.0f;
 	*(void**) ((char*) &d3_SceneObjectHeadSentinel + 0x1f0) = d3_SceneRootSentinel;
-	*(int*) 0x633b1c = 0;
-	*(int*) 0x633b24 = 0;
+	*(int*) &g_633b1c = 0;
+	*(int*) ((char*) &g_633b1c + 0x8) = 0;
 	*(float*) &d3_SceneAmbientColor = 200.0f;
 	d3_SceneAmbientColorB = 200.0f;
 	*(float*) ((char*) &d3_SceneAmbientColor + 0x4) = 200.0f;
-	*(int*) 0x633b20 = 0;
+	*(int*) ((char*) &g_633b1c + 0x4) = 0;
 	for (p = (unsigned int*) ((char*) d3_ActiveFogPalette + 0x8); (int) p < 0xfba9b0; p += 3) {
 		p[-2] = 0;
 		p[0] = 0;
 		p[-1] = 0;
 	}
 	copyCount = 0x48;
-	for (p = (unsigned int*) ((char*) d3_CurrentLightingPreset + 0x4); (int) p < 0xfbac64; p += 0x18) {
+	for (p = (unsigned int*) ((char*) d3_CurrentLightingPreset + 0x4); (int) p < ((int) d3_FloorBlueTable + 0x4);
+		 p += 0x18) {
 		p[-1] = *(unsigned int*) &d3_SceneAmbientColor;
 		p[0] = *(unsigned int*) ((char*) &d3_SceneAmbientColor + 0x4);
 		p[1] = (*(unsigned int*) &d3_SceneAmbientColorB);
-		p[2] = *(unsigned int*) 0x633b1c;
-		p[3] = *(unsigned int*) 0x633b20;
-		p[4] = *(unsigned int*) 0x633b24;
+		p[2] = *(unsigned int*) &g_633b1c;
+		p[3] = *(unsigned int*) ((char*) &g_633b1c + 0x4);
+		p[4] = *(unsigned int*) ((char*) &g_633b1c + 0x8);
 		copyDst = (char*) (p + 5);
 #ifdef NOASM
 		{
@@ -112,7 +115,7 @@ void d3_ClearSceneState(void)
 	*(int*) 0x6338c0 = 0;
 	d3_FrontViewCamera = 0;
 	d3_TopViewCamera = 0;
-	d3_InitSceneCameras();
+	d3_CreateSceneCameras();
 	offset = d3_CurrentContextIndex * 0x3e0;
 	*(int*) (offset + 0xfd7c24) = 0;
 	d3_UniverseStateFlags = 0;

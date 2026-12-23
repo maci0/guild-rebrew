@@ -39,6 +39,12 @@ void d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(void);
+#define d2_ClearBackdropResource d2_NoOp
+#endif
+
 /* ADDRESS: GOLDDE 0x005328f0 */
 int d2_StartLocalSessionSetup(void)
 {

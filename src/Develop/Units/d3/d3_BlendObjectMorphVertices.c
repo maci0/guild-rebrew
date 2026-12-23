@@ -171,9 +171,9 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				if (!(d3_FrameMinDepth < tdepth)) {
 					d3_FrameMinDepth = tdepth;
 				}
-				if (!(*(float*) (vertex + 8) < *(float*) 0xfc5338)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					*(float*) 0xfc5338 = depthCopy;
+					d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}
@@ -234,9 +234,9 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				if (!(d3_FrameMinDepth < depth)) {
 					d3_FrameMinDepth = depth;
 				}
-				if (!(*(float*) (vertex + 8) < *(float*) 0xfc5338)) {
+				if (!(*(float*) (vertex + 8) < d3_FrameMaxDepth)) {
 					depthCopy = *(float*) (vertex + 8);
-					*(float*) 0xfc5338 = depthCopy;
+					d3_FrameMaxDepth = depthCopy;
 				}
 			}
 		}

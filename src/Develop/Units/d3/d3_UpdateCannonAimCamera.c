@@ -6,6 +6,7 @@
    rotated component pick one matrix column out of it. */
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d3/d3_object.h"
+extern const float d2_CannonBarrelBasePos[3];
 struct D3_CANNON_CAMERA_NODE {
 	char pad0[0x18c];
 	float worldMatrix[16];
@@ -25,25 +26,17 @@ extern void __stdcall D3DXMatrixTranspose(float*, float*);
 extern int d2_GetControlValue(int);
 
 #if defined(REBREW_GOLDDETL)
-#define CAMERA_MIN_PITCH_VA 0x618df4
-#define CANNON_MAX_PITCH_VA 0x618df8
-#define CAMERA_MAX_PITCH_VA 0x618dfc
 #define BARREL_BASE_POS_VA 0x618e00
-#define CAMERA_DISTANCE_VA 0x618e2c
 #elif defined(REBREW_GOLD)
-#define CAMERA_MIN_PITCH_VA 0x5eec74
-#define CANNON_MAX_PITCH_VA 0x5eec78
-#define CAMERA_MAX_PITCH_VA 0x5eec7c
-#define BARREL_BASE_POS_VA 0x5eec80
-#define CAMERA_DISTANCE_VA 0x5eecac
+#define BARREL_BASE_POS_VA ((int) d2_CannonBarrelBasePos)
 #else
-#define CAMERA_MIN_PITCH_VA 0x665f1c
-#define CANNON_MAX_PITCH_VA 0x665f20
-#define CAMERA_MAX_PITCH_VA 0x665f24
 #define BARREL_BASE_POS_VA 0x665f28
-#define CAMERA_DISTANCE_VA 0x665f54
 #endif
 static const float flt_quarter_pi = 0.7853982f;
+static const float camera_min_pitch = -0.61086524f;
+static const float cannon_max_pitch = 0.7853982f;
+static const float camera_max_pitch = 0.0f;
+static const float camera_distance = 1450.0f;
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
 /* ADDRESS: GOLDDE 0x0057f0e0 */
@@ -114,7 +107,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[6] = o->f_8 - z;
 	v[5] = v[5] + 20.0f;
 
-	f = (v[0] - *(float*) CAMERA_MIN_PITCH_VA) / (*(float*) CANNON_MAX_PITCH_VA - *(float*) CAMERA_MIN_PITCH_VA);
+	f = (v[0] - camera_min_pitch) / (cannon_max_pitch - camera_min_pitch);
 	d1 = (v[0] - -0.2617994f) / (flt_quarter_pi - -0.2617994f);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
 	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
@@ -122,9 +115,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	u = 1.0f - o->f_20;
 	u = (float) sqrt(u) * 0.3f + u * 0.7f;
 	u = u + iv_scale * o->f_20 * 0.5f;
-	v[0] = (*(float*) CAMERA_MAX_PITCH_VA - *(float*) CAMERA_MIN_PITCH_VA) * u * d1 + *(float*) CAMERA_MIN_PITCH_VA;
+	v[0] = (camera_max_pitch - camera_min_pitch) * u * d1 + camera_min_pitch;
 	u = iv_scale * d1 * 0.5f + 1.0f;
-	u = (u * *(float*) CAMERA_DISTANCE_VA * d1 + 50.0f) * o->f_20;
+	u = (u * camera_distance * d1 + 50.0f) * o->f_20;
 
 	v[5] = u * o->f_28 + v[5];
 	v[4] = v[4] + u * o->f_24;
@@ -157,7 +150,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_NormalizeVector(v);
 		u = 1.0f;
 		if (o->f_10.f32 > 0.0f) {
-			u = 1.0f - o->f_10.f32 / *(float*) CANNON_MAX_PITCH_VA;
+			u = 1.0f - o->f_10.f32 / cannon_max_pitch;
 		}
 		u = u * f * 50.0f;
 		v[0] = u * v[0];

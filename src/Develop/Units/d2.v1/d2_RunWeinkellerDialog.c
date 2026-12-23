@@ -32,6 +32,11 @@ void d2_DestroyForm(int);
 #define DIALOG_BUTTON_OK 2
 #endif
 
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+int gm_SumQueryEntryValues(int containerId);
+#define gm_SumContainerCredits gm_SumQueryEntryValues
+#endif
+
 /* ADDRESS: GOLDTL 0x005a3e10 */
 /* ADDRESS: GOLDDETL 0x00588b20 */
 /* ADDRESS: GOLD 0x0059ac30 */

@@ -55,6 +55,11 @@ void d3_ClearAllSceneContexts(void);
 void gm_FreeAmbientAnimalSlots(void);
 void d2_SetOverlayAnimation(int a, int b);
 
+#if defined(REBREW_GOLDDETL)
+void gm_ClearMissionTable(void);
+#define gm_ClearMissionJobs gm_ClearMissionTable
+#endif
+
 /* ADDRESS: GOLDTL 0x0053fa80 */
 /* ADDRESS: GOLDDETL 0x00526590 */
 /* ADDRESS: GOLDDE 0x00537f40 */

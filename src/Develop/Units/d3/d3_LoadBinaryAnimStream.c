@@ -84,6 +84,11 @@ typedef struct {
 /* Chunked binary animation-stream loader.  The returned record is 0x16c
  * bytes; its frame records are 0xc0 bytes each. */
 
+#if defined(REBREW_GOLD)
+int vfs_ReadDword(void*, void*);
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDTL 0x0044e1e0 */
 /* ADDRESS: GOLD 0x0044f8b0 */
 /* ADDRESS: GOLDDETL 0x00443ed0 */

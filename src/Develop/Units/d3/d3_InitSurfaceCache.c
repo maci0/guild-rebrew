@@ -10,7 +10,6 @@ extern void* g_633f08;
 #define SURFACE_CACHE_CAPACITY g_fb9080
 #define SURFACE_CACHE_USED g_fb907c
 #define SURFACE_CACHE_SLOTS g_633f08
-#define SURFACE_FORMATS_COMPATIBLE (*(unsigned char*) 0xfe7a0d)
 
 extern unsigned char g_fe7a0d;
 void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb);
@@ -26,7 +25,7 @@ void d3_InitSurfaceCache(unsigned int capacity)
 	g_fb91b4 = zero;
 	SURFACE_CACHE_USED = zero;
 	if (capacity > zero) {
-		SURFACE_CACHE_SLOTS = m_alloc(capacity * 20, 0x5fd0b4);
+		SURFACE_CACHE_SLOTS = m_alloc(capacity * 20, ((int) "d3_ts:SurfaceCache"));
 	}
 	else {
 		SURFACE_CACHE_SLOTS = (void*) zero;

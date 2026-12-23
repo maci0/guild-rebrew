@@ -15,17 +15,9 @@ extern short gm_GameTimeTailWord;
 
 static const float flt_0_44 = 0.44f;
 extern int gm_PowerOfTwoMasks[];
-#if defined(REBREW_GOLD)
-extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-extern int gm_GetEntitySlotIndex(char* a, void* e);
-#define flt_inv_255 (*(float*) 0x5eba6c)
-#define gv_GravePlotProgressDecayByType ((float*) 0x5ee044)
-#else
-extern float flt_inv_255;
 extern float gv_GravePlotProgressDecayByType[];
 extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 extern int gm_GetEntitySlotIndex(char* a, void* e);
-#endif
 
 extern unsigned short gm_RandomMod(int a);
 extern float gm_RandomFloat01(void);
@@ -98,7 +90,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 					if (((int*) entry[4])[i * 0x11] != -1) {
 						a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 						value =
-							((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) *
+							((0.003921569f * *(unsigned char*) ((char*) entry + 0xc)) *
 							 gv_GravePlotProgressDecayByType[entry[0]] * a);
 						if (value > 0 &&
 							((gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry) ^ gm_GameTime) & 1) == 0) {
@@ -121,7 +113,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 			a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 			result = entry[0];
 			value =
-				((flt_inv_255 * *(unsigned char*) ((char*) entry + 0xc)) * gv_GravePlotProgressDecayByType[entry[0]] *
+				((0.003921569f * *(unsigned char*) ((char*) entry + 0xc)) * gv_GravePlotProgressDecayByType[entry[0]] *
 				 a);
 			if (value > 0) {
 				list = (char*) *(int*) (entity + 0x65);
@@ -139,7 +131,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 				continue;
 			}
 			if (slot != home && gm_GameTime % 4 == slot->entity_id.u32 % 4 &&
-				*(unsigned char*) ((char*) entry + 0xc) * flt_inv_255 < 0.66f) {
+				*(unsigned char*) ((char*) entry + 0xc) * 0.003921569f < 0.66f) {
 				handle = cm_RequestCopyEntityData(home->entity_id.u32, slot->entity_id.u32, -5 - gm_RandomMod(0x10), 1);
 				n++;
 				hits++;

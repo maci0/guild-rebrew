@@ -112,6 +112,7 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	SCENE_RESOURCE* texture;
 	unsigned char color[4];
 	int i;
+	int j;
 	int k;
 
 	m = (Mesh*) d3_FindCachedModel((char*) id);
@@ -158,9 +159,9 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 					color[1] = 0xff;
 					color[2] = 0xff;
 				}
-				for (k = 0; k < 3; k++) {
-					face->vertices[k]->diffuse = *(int*) color;
-					face->vertices[k]->specular = *(int*) color;
+				for (j = 0; j < 3; j++) {
+					face->vertices[j]->diffuse = *(int*) color;
+					face->vertices[j]->specular = *(int*) color;
 				}
 			}
 			face->translucent = texture->flags;

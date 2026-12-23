@@ -1,12 +1,13 @@
+extern char gm_BardEventEntries[];
 #if defined(REBREW_GOLD)
-#define BARD_EVENTS_VA 0x5ed1e8
+#define BARD_EVENTS_VA ((int) gm_BardEventEntries)
 #elif defined(REBREW_GOLDDETL)
 /* German twin GOLDDETL 0x49a640 adds the relocated table address 0x617370 where the English twin adds 0x664480
    (D18). As a plain number divisible by 0x30 the compiler would fold it into the multiplication, so it is a symbol. */
 extern char gm_BardEventEntries[];
 #define BARD_EVENTS_VA ((int) gm_BardEventEntries)
 #else
-#define BARD_EVENTS_VA 0x664480
+#define BARD_EVENTS_VA ((int) gm_BardEventEntries)
 #endif
 
 /* Return the selected bard-event record, or zero for an invalid index. */

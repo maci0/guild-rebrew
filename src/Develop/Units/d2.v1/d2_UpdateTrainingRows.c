@@ -1,3 +1,4 @@
+extern char* ch_ContextCharacters[32];
 extern float d3_DaylightCloudFactor;
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -209,15 +210,9 @@ unsigned char _dpad_779150[16];
 #endif
 #else
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#if defined(REBREW_GOLDDETL)
-#define TRAINING_ENTITY_LIST 0x78c560
-#define TRAINING_ENTITY_LIST_END 0x78c5e0
+#define TRAINING_ENTITY_LIST ((int) ch_ContextCharacters)
+#define TRAINING_ENTITY_LIST_END ((int) ch_ContextCharacters + 0x80)
 #define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
-#else
-#define TRAINING_ENTITY_LIST 0x7e4260
-#define TRAINING_ENTITY_LIST_END 0x7e42e0
-#define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
-#endif
 
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

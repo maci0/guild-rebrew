@@ -78,6 +78,14 @@ typedef struct ResetProto {
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
+
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+int d2_NoOp();
+#define CheckGameDisc gm_AlwaysAllowSpecialObjectUse
+#define gm_RunRoundPostActionsNoop d2_NoOp
+#endif
+
 /* ADDRESS: GOLDTL 0x00543080 */
 /* ADDRESS: GOLDDETL 0x00529910 */
 /* ADDRESS: GOLDDE 0x0053b2e0 */

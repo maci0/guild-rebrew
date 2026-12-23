@@ -46,7 +46,6 @@ extern int d3snd_AmbientVoiceSlotA;
 extern int d3snd_AmbientVoiceSlotB;
 extern volatile unsigned int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
-extern float flt_1_0;
 static const float flt_0_0005 = 0.0005f;
 extern float flt_63_0;
 extern float d3_TwoPi;
@@ -77,7 +76,6 @@ void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
 static const float flt_1 = 1.0f;
-#define flt_1_0 flt_1
 #define flt_677688 (*(float*) 0x5f38a8)
 #define flt_677684 ((float*) 0x5f38a4)
 #define int_67769c ((int*) 0x5f38bc)
@@ -104,6 +102,8 @@ int sb_PrepareVoice(int, char*);
 #define D3_AMBIENT_SLOT_A 0x6b5d20
 #define D3_AMBIENT_SLOT_B 0x6b5d74
 #endif
+
+static const float d3snd_PanCenter = 1.0f;
 
 /* ADDRESS: GOLDTL 0x00419640 */
 /* ADDRESS: GOLDDETL 0x00417380 */
@@ -373,7 +373,7 @@ void d3snd_UpdateAmbientSources(void)
 						(((float) (unsigned int) int_67769c[id] -
 						  (float) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
 						 (2000 - hint) * flt_0_0005);
-					entries[count].pan = ((sum / volume + flt_1_0) * flt_63_0);
+					entries[count].pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
 					count++;
 				}
 				else {
@@ -387,7 +387,7 @@ void d3snd_UpdateAmbientSources(void)
 							  (float) ((unsigned int) int_67769c[id] * steps * steps) /
 								  (flt_677684[id] * flt_677684[id])) *
 							 (2000 - hint) * flt_0_0005);
-						pan = ((sum / volume + flt_1_0) * flt_63_0);
+						pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
 						sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, shot_volume, 0, 0);
 						d3snd_AmbientLastUpdateTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
 					}

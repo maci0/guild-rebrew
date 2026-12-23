@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern int d2_WinIconsResourceId;
 extern char txt_TextRecords[][0x50];
 extern char* txt_TextEntries[];
 extern int crt_CtypeTablePtr;
@@ -41,7 +42,7 @@ int _isctype(int c, int type);
 #define MARKUP_COORD(p, gold, tl) (*(short*) ((p) + (gold)))
 #define MARKUP_RECORD_WIDTH *(short*)
 #define MARKUP_DECORATION(y, x, surface)                                                                               \
-	d2_DrawSpriteFromSet((y), (x), (surface), d2_GetResourceData(*(int*) 0x5fe734), 5)
+	d2_DrawSpriteFromSet((y), (x), (surface), d2_GetResourceData(d2_WinIconsResourceId), 5)
 #define MARKUP_X d2_SharedTempX
 #define MARKUP_Y d2_SharedTempY
 #define MARKUP_HEIGHT d2_FontHeight
@@ -64,17 +65,9 @@ int _isctype(int c, int type);
 #define MARKUP_STYLE 0xf8ace4
 #define MARKUP_WIDTH 0xf8ace8
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#define MARKUP_CLOSE ((int) "$]")
-#define MARKUP_CLOSE_END 0x5fe8e2
-#define MARKUP_OPEN 0x5fe8e4
-#define MARKUP_OPEN_END 0x5fe8e6
-#define MARKUP_TAB 0x5fe8e8
-#define MARKUP_TAB_END 0x5fe8ea
 #define MARKUP_TAB_TEXT ((int) "M")
-#define MARKUP_M 0x5fe8f0
-#define MARKUP_M_END 0x5fe8f2
 #define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
-#define MARKUP_IMAGE_TABLE 0x631090
+#define MARKUP_IMAGE_TABLE ((int) "")
 #define MARKUP_FIELD_WIDTH 0xfa6030
 #define MARKUP_FIELD_TEXT_BUFFER 0xfa604c
 #define MARKUP_FIELD_CONTROL 0xfa6154
@@ -179,27 +172,19 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_SKIP_DRAW d2_SuppressTextOutput
 #define MARKUP_COLOR d2_MarkupTextColor
 #define MARKUP_TEXT 0x10119e0
-#define MARKUP_TEXT_END 0x10119e2
+#define MARKUP_TEXT_END ((int) txt_TextRecords + 0x19ae2)
 #define MARKUP_RGB ((int) txt_TextRecords + 0x19be0)
-#define MARKUP_BLUE 0x1011ae2
+#define MARKUP_BLUE ((int) txt_TextRecords + 0x19be2)
 #define MARKUP_STYLE 0x1011ae4
 #define MARKUP_WIDTH 0x1011ae8
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#define MARKUP_CLOSE ((int) "$]")
-#define MARKUP_CLOSE_END 0x67d522
-#define MARKUP_OPEN 0x67d524
-#define MARKUP_OPEN_END ADDR_67D526
-#define MARKUP_TAB 0x67d528
-#define MARKUP_TAB_END 0x67d52a
 #define MARKUP_TAB_TEXT ADDR_67D52C
-#define MARKUP_M 0x67d530
-#define MARKUP_M_END 0x67d532
 #define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
-#define MARKUP_IMAGE_TABLE 0x6b5c60
+#define MARKUP_IMAGE_TABLE ((int) "")
 #define MARKUP_FIELD_WIDTH 0x102d150
 #define MARKUP_FIELD_TEXT_BUFFER ((int) txt_TextRecords + 0x3526c)
 #define MARKUP_FIELD_CONTROL 0x102d274
-#define MARKUP_FIELD_FONT 0x102d278
+#define MARKUP_FIELD_FONT ((int) txt_TextRecords + 0x35378)
 #define MARKUP_FIELD_ID 0x102d288
 #define MARKUP_FIELD_LABEL 0x102d28c
 #define MARKUP_FIELD_INDEX 0x102d290
@@ -242,10 +227,8 @@ int d2_GetResourceData(int table, int index);
 #pragma optimize("y", off)
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45fc20: addresses read from its body (D18) */
 #define ADDR_67D52C ((int) "M")
-#define ADDR_67D526 0x627d2e
 #else
 #define ADDR_67D52C ((int) "M")
-#define ADDR_67D526 0x67d526
 #endif
 #endif
 #if defined(REBREW_GOLDDETL)
@@ -265,20 +248,6 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_WIDTH 0xfb6f68
 #undef MARKUP_UNKNOWN_COMMAND
 #define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#undef MARKUP_CLOSE
-#define MARKUP_CLOSE ((int) "$]")
-#undef MARKUP_CLOSE_END
-#define MARKUP_CLOSE_END 0x627d2a
-#undef MARKUP_OPEN
-#define MARKUP_OPEN ((int) "$[")
-#undef MARKUP_TAB
-#define MARKUP_TAB ((int) "$T")
-#undef MARKUP_TAB_END
-#define MARKUP_TAB_END 0x627d32
-#undef MARKUP_M
-#define MARKUP_M ((int) "$M")
-#undef MARKUP_M_END
-#define MARKUP_M_END 0x627d3a
 #undef MARKUP_MISSING_BRACKET
 #define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #undef MARKUP_IMAGE_TABLE
@@ -572,7 +541,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 								p[2] = 0;
 							}
 							else {
-								strncpy(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
+								memmove(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
 							}
 						}
 						if (p[1] == 'n') {
@@ -727,7 +696,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 							p[2] = 0;
 						}
 						else {
-							strncpy(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
+							memmove(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
 						}
 					}
 				}
@@ -740,7 +709,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				nImg += 1;
 				continue;
 			case 'C':
-				strncpy(t, p + 1, (int) strlen(p + 1) + 1);
+				memmove(t, p + 1, (int) strlen(p + 1) + 1);
 #if defined(REBREW_GOLD)
 				MARKUP_Y = content_top - *(int*) (slot + MARKUP_SCROLL_OFFSET);
 #else
@@ -831,10 +800,10 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				nImg += 1;
 				continue;
 			case 'M':
-				strncpy(t + i - 1, p + 1, (int) strlen(t) + 1 - i);
+				memmove(t + i - 1, p + 1, (int) strlen(t) + 1 - i);
 				zwischen = MARKUP_RUNS;
-				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) MARKUP_M;
-				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = *(char*) MARKUP_M_END;
+				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) "$M";
+				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = "$M"[2];
 				MARKUP_RUNS = zwischen + 1;
 				MARKUP_RECORD_WIDTH(zwischen * 0x10c + MARKUP_WIDTH) = 0;
 				continue;
@@ -894,8 +863,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 					MARKUP_Y += MARKUP_HEIGHT;
 				}
 				zwischen = MARKUP_RUNS;
-				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) MARKUP_TAB;
-				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = *(char*) MARKUP_TAB_END;
+				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) "$T";
+				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = "$T"[2];
 				MARKUP_RECORD_WIDTH(zwischen * 0x10c + MARKUP_WIDTH) = span;
 				MARKUP_RUNS = zwischen + 1;
 				i += 1;
@@ -923,8 +892,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 			case '[':
 				zwischen = MARKUP_RUNS;
 				span = zwischen * 0x10c;
-				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) MARKUP_OPEN;
-				tailCh = *(char*) MARKUP_OPEN_END;
+				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) "$[";
+				tailCh = "$["[2];
 			colon_run:
 				*(char*) (span + MARKUP_TEXT_END) = tailCh;
 #if defined(REBREW_GOLD)
@@ -942,8 +911,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 			case ']':
 				zwischen = MARKUP_RUNS;
 				span = zwischen * 0x10c;
-				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) MARKUP_CLOSE;
-				tailCh = *(char*) MARKUP_CLOSE_END;
+				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) "$]";
+				tailCh = "$]"[2];
 				goto colon_run;
 			case 'Z':
 				color = 0x100;

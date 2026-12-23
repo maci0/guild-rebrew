@@ -70,6 +70,11 @@ void cut_UnloadSampleBank(int a);
 #define AUCTION_ADDR(tl, gold, de) (tl)
 #endif
 
+#if defined(REBREW_GOLD)
+void* cut_CreateCharacterIfActive(char* name, float* b);
+#define cut_CreateCharacterAtPosition cut_CreateCharacterIfActive
+#endif
+
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDETL 0x004cfdb0 */
 /* ADDRESS: GOLDDE 0x004e1a80 */

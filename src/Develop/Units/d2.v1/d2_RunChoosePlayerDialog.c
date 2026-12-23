@@ -33,16 +33,6 @@ extern unsigned char g_7e23e2;
 extern char d2_MenuPlayerSetup[];
 extern signed char gm_SelectedMissionIndex;
 
-extern char s_6a1e4c[]; /* "Network" */
-extern char s_6a1e54[]; /* "Name" */
-extern char s_6a1e3c[]; /* "Familienname" */
-extern char s_6a401c[]; /* "Vorname" */
-extern char s_6a4010[]; /* "Nachname" */
-extern char s_6a4008[]; /* "Wappen" */
-extern char s_6a3ffc[]; /* "Geschlecht" */
-extern char s_6a3ff4[]; /* "Glauben" */
-extern char s_6a3fe0[]; /* "Menu\\CHOOSEPLAYER" */
-
 int d2_CreateRadioGroup(int, ...);
 void d2_UpdateRadioGroup(int);
 #if defined(REBREW_GOLD)
@@ -77,15 +67,6 @@ int main_RunFrameLoop(int (*)(void), int);
 #define d2_PlayerFaith (d2_MenuPlayerSetup[0x09])
 #define g_7e23e1 (*(unsigned char*) (d2_MenuPlayerSetup + 1))
 #define g_7e23e2 (*(unsigned char*) (d2_MenuPlayerSetup + 2))
-#define s_6a1e4c "Network"
-#define s_6a1e54 "Name"
-#define s_6a1e3c "Familienname"
-#define s_6a401c "Vorname"
-#define s_6a4010 "Nachname"
-#define s_6a4008 "Wappen"
-#define s_6a3ffc "Geschlecht"
-#define s_6a3ff4 "Glauben"
-#define s_6a3fe0 "Menu\\CHOOSEPLAYER"
 #define PLAYER_WINDOW_EXTENT (*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 0x3c4))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_048)
@@ -150,12 +131,12 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	redraw = 1;
 	result = 0;
 	wizard_step = 0;
-	GetPrivateProfileStringA(s_6a1e4c, s_6a1e54, s_6a401c, d2_PlayerFirstName, 0x20, io_GameIniPath);
-	GetPrivateProfileStringA(s_6a1e4c, s_6a1e3c, s_6a4010, d2_PlayerFamilyName, 0x20, io_GameIniPath);
-	d2_PlayerCoatOfArms = GetPrivateProfileIntA(s_6a1e4c, s_6a4008, 0, io_GameIniPath) + 0x59a;
-	d2_PlayerGender = GetPrivateProfileIntA(s_6a1e4c, s_6a3ffc, 0, io_GameIniPath);
-	d2_PlayerFaith = GetPrivateProfileIntA(s_6a1e4c, s_6a3ff4, 0, io_GameIniPath);
-	dlg = d2_LoadForm(0, 0, s_6a3fe0);
+	GetPrivateProfileStringA("Network", "Name", "Vorname", d2_PlayerFirstName, 0x20, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Familienname", "Nachname", d2_PlayerFamilyName, 0x20, io_GameIniPath);
+	d2_PlayerCoatOfArms = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
+	d2_PlayerGender = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
+	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
+	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	d2_CenterDialogWindows(dlg);
 	txt_GetCitySelectInfo(d2_SelectedPlayerName, buf);
 	d2_SetForm(dlg, 1);
@@ -320,14 +301,14 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			d2_ClearRadioGroup(faith_group);
 			d2_ClearRadioGroup(list);
 			d2_DestroyForm(dlg);
-			WritePrivateProfileStringA(s_6a1e4c, s_6a1e54, d2_PlayerFirstName, io_GameIniPath);
-			WritePrivateProfileStringA(s_6a1e4c, s_6a1e3c, d2_PlayerFamilyName, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Name", d2_PlayerFirstName, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Familienname", d2_PlayerFamilyName, io_GameIniPath);
 			itoa(d2_PlayerCoatOfArms - 0x59a, itoa_buf, 10);
-			WritePrivateProfileStringA(s_6a1e4c, s_6a4008, itoa_buf, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Wappen", itoa_buf, io_GameIniPath);
 			itoa(*(int*) &d2_PlayerGender & 0xff, itoa_buf, 10);
-			WritePrivateProfileStringA(s_6a1e4c, s_6a3ffc, itoa_buf, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Geschlecht", itoa_buf, io_GameIniPath);
 			itoa(d2_PlayerFaith & 0xff, itoa_buf, 10);
-			WritePrivateProfileStringA(s_6a1e4c, s_6a3ff4, itoa_buf, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Glauben", itoa_buf, io_GameIniPath);
 			return result;
 		}
 	}

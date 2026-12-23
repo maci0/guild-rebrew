@@ -15,6 +15,7 @@ extern int d2_ActiveCannonUiState[8];
 extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+extern const float d2_CannonBarrelBasePos[3];
 extern D2_FORM_RECORD d2_Forms[];
 extern char d3_ZeroRotationVec4[];
 extern float d3_ProjectionDist;
@@ -88,7 +89,7 @@ int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz);
 #define KANONE_FLAG_BYTE 0x14681ef
 #define KANONE_CB_ARG 0x6fa020
 #define KANONE_TBL_STRIDE 0x2ac
-#define KANONE_VEC_9C 0x5eec80
+#define KANONE_VEC_9C ((int) d2_CannonBarrelBasePos)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
 #define KANONE_FLAG_BYTE 0x147462f
 #define KANONE_CB_ARG 0x7261e0

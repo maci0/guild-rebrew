@@ -4,6 +4,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+extern char evt_Keywords[];
 extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
 #define LEX_426680 (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)
@@ -213,7 +214,7 @@ int evt_EvaluateExpression(int a);
 
 #if defined(REBREW_GOLD)
 int evt_EvaluateExpression(int a);
-#define evt_KeywordIf ((char*) 0x1460280)
+#define evt_KeywordIf ((char*) ((char*) evt_Keywords + 0x20))
 #endif
 
 /* Parses an if head: evaluates the condition and pushes a block level. */

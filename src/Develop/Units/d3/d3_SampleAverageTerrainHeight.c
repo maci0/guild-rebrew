@@ -7,14 +7,11 @@ char d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
 #if defined(REBREW_GOLD)
 char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(m, p, c, r, h) d3sm_3D2SuperMap((float*) (m), p, c, r, h)
-#define D3_AVERAGE_HEIGHT_FACTOR 0x5eb918
 #define D3_EMPTY_HEIGHT (&flt_0_0)
 #elif defined(REBREW_GOLDDETL)
 /* German twin GOLDDETL 0x4122c0 reads 0x615958 and 0x6157c8 where the English twin reads 0x662a38 and 0x6628a8 (D18) */
-#define D3_AVERAGE_HEIGHT_FACTOR 0x615958
 #define D3_EMPTY_HEIGHT ((int) &flt_0_0)
 #else
-#define D3_AVERAGE_HEIGHT_FACTOR 0x662a38
 #define D3_EMPTY_HEIGHT ((int) &flt_0_0)
 #endif
 
@@ -55,7 +52,7 @@ float d3_SampleAverageTerrainHeight(float* pos)
 						}
 					}
 				}
-				acc = acc * *(float*) D3_AVERAGE_HEIGHT_FACTOR;
+				acc = acc * 0.015625f;
 			}
 			return acc;
 		}

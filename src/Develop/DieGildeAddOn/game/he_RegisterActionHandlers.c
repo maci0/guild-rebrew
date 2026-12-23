@@ -97,6 +97,31 @@ unsigned int he_RegisterHandler(int, unsigned int, unsigned int);
 unsigned int he_RegisterActionMeta(unsigned int, char*, unsigned int, unsigned int, unsigned int);
 void gm_GenerateShuffledIndices(unsigned int, unsigned int);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void he_SetActionDeadlineToCurrentTime();
+#define he_StartHireWorkerJob he_InitAction0x07Kugel
+#define he_StartBuildingExpansion he_StartLagerErweitern
+#define he_InitMeisterpruefungNotice he_SetActionDeadlineToCurrentTime
+#define he_InitEntlassen he_InitGebSpionage
+#define he_StartWorkerStealAction he_ResetActionEndTime
+#define he_StartLoesegeld he_StartCaptiveReleaseOffer
+#define he_InitAngriff he_InitGebSpionage
+#define he_InitRaubzug he_InitGebSpionage
+#elif defined(REBREW_GOLDDETL)
+void he_StartFriedhofStealAction();
+void he_StartSkillDuelEvent();
+#define he_StartHireWorkerJob he_InitAction0x07Kugel
+#define he_StartBuildingExpansion he_StartLagerErweitern
+#define he_ResetActionEndTime he_StartFriedhofStealAction
+#define he_InitMeisterpruefungNotice he_StartSkillDuelEvent
+#define he_InitEntlassen he_InitAngriff
+#define he_StartWorkerStealAction he_StartFriedhofStealAction
+#define he_StartCaptiveReleaseOffer he_StartLoesegeld
+#define he_InitGebSpionage he_InitAngriff
+#define he_InitRaubzug he_InitAngriff
+#endif
+
 /* ADDRESS: GOLDTL 0x00570960 */
 /* ADDRESS: GOLDDETL 0x00556920 */
 /* ADDRESS: GOLDDE 0x00568310 */

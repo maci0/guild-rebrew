@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* d3_FlaggedObjects[];
+extern int d3_FlaggedObjectCount;
 /* clang-format on */
 int d3_UpdateNodeShadowMap(int, int, int);
 
@@ -13,10 +15,10 @@ void d3_UpdateObjectShadowMaps(int obj)
 		return;
 	}
 	i = 0;
-	if (*(unsigned int*) 0xfb9264 > 0) {
+	if (*(unsigned int*) &d3_FlaggedObjectCount > 0) {
 		do {
-			d3_UpdateNodeShadowMap(obj, *(int*) (0xfb91e0 + i * 4), d3_CurrentFloor);
+			d3_UpdateNodeShadowMap(obj, *(int*) (((int) d3_FlaggedObjects) + i * 4), d3_CurrentFloor);
 			i++;
-		} while (i < *(unsigned int*) 0xfb9264);
+		} while (i < *(unsigned int*) &d3_FlaggedObjectCount);
 	}
 }

@@ -88,8 +88,8 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 	cr[2] = vb[1] * va[0] - vb[0] * va[1];
 	cross = d3_BasisUpX * cr[0] + d3_BasisUpY * cr[1] + d3_BasisUpZ * cr[2];
 	if (cross > 0.0f) {
-		return (-asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]));
+		return (-acos(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]));
 	}
-	return (asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - 6.2831855f);
+	return (acos(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - 6.2831855f);
 }
 #endif

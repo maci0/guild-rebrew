@@ -272,8 +272,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 		face = (int*) ((int**) obj)[0x73][1];
 		for (; remaining_faces > 0; --remaining_faces, face += 10) {
 			vertex_a = face[0];
-			vertex_c = 2 [face];
 			vertex_b = face[1];
+			vertex_c = face[2];
 			d3_CalculateTriangleNormal((void*) vertex_a, (void*) vertex_b, (void*) vertex_c, invScale);
 			if (fabs(invScale[1]) < 0.05f && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
 				((D3_FACE_FLAGS*) face)[0x24].upright = 1;
@@ -281,9 +281,9 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			}
 			else {
 				if ((((unsigned char*) face)[0x26] & 4) != 0 ||
-					*(float*) (vertex_c + 0x10) * *(float*) (vertex_b + 0x14) -
+					(*(float*) (vertex_c + 0x10) * *(float*) (vertex_b + 0x14)) -
 							*(float*) (vertex_c + 0x14) * *(float*) (vertex_b + 0x10) +
-							*(float*) (vertex_b + 0x10) * *(float*) (vertex_a + 0x14) -
+							(*(float*) (vertex_b + 0x10) * *(float*) (vertex_a + 0x14)) -
 							*(float*) (vertex_b + 0x14) * *(float*) (vertex_a + 0x10) +
 							*(float*) (vertex_c + 0x14) * *(float*) (vertex_a + 0x10) -
 							*(float*) (vertex_c + 0x10) * *(float*) (vertex_a + 0x14) <

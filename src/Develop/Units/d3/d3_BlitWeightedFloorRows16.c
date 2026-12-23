@@ -1,4 +1,12 @@
 /* Inferred C recovery of the native MMX floor-row blitter. */
+extern float d3_FloorLight[4];
+extern int d3_FloorOutputPitch;
+extern int d3_FloorSourcePitch;
+extern int d3_FloorTexelBytes;
+extern int d3_FloorWeightPitch;
+extern unsigned int d3_FloorBlueTable[256];
+extern unsigned int d3_FloorGreenTable[256];
+extern unsigned int d3_FloorRedTable[256];
 /* ADDRESS: GOLD 0x0043ed70 */
 /* ADDRESS: GOLDDE 0x0043ed70 */
 void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned char** sources, unsigned int rows)
@@ -12,24 +20,24 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		do {
 			a = source;
 			out = (unsigned short*) output;
-			columns = *(unsigned int*) 0xfbb870;
+			columns = *(unsigned int*) ((char*) d3_FloorLight + 0x10);
 			do {
 				result = *(unsigned int*) a;
 				blue = result;
 				blue &= 255;
-				result = ((unsigned int*) 0xfbac60)[blue];
+				result = ((unsigned int*) d3_FloorBlueTable)[blue];
 				pixel = *(unsigned int*) a;
 				pixel >>= 8;
 				green = pixel;
 				green &= 255;
-				result += ((unsigned int*) 0xfbb060)[green];
+				result += ((unsigned int*) d3_FloorGreenTable)[green];
 				pixel >>= 8;
-				a += *(int*) 0xfc0d40;
-				result += ((unsigned int*) 0xfbb460)[pixel];
+				a += d3_FloorTexelBytes;
+				result += ((unsigned int*) d3_FloorRedTable)[pixel];
 				*out++ = (unsigned short) result;
 			} while (--columns);
-			source += *(int*) 0xfbbd10;
-			output += *(int*) 0xfbb874;
+			source += d3_FloorSourcePitch;
+			output += d3_FloorOutputPitch;
 		} while (--rows);
 		return;
 	}
@@ -38,7 +46,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		offset = row;
 		w = weights;
 		out = (unsigned short*) output;
-		columns = *(unsigned int*) 0xfbb870;
+		columns = *(unsigned int*) ((char*) d3_FloorLight + 0x10);
 		do {
 			a = sources[0] + offset;
 			b = sources[1] + offset;
@@ -52,8 +60,8 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 			pc = *(unsigned int*) c;
 			w3 = w[3];
 			pd = *(unsigned int*) d;
-			offset += *(int*) 0xfc0d40;
-			w += *(int*) 0xfc0d40;
+			offset += d3_FloorTexelBytes;
+			w += d3_FloorTexelBytes;
 			blue = (pa & 255) * w0;
 			blue += (pb & 255) * w1;
 			blue += (pc & 255) * w2;
@@ -69,13 +77,13 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 			red += ((int) pc >> 16) * w2;
 			red += ((int) pd >> 16) * w3;
 			red >>= 8;
-			result = ((unsigned int*) 0xfbac60)[blue];
-			result += ((unsigned int*) 0xfbb060)[green];
-			result += ((unsigned int*) 0xfbb460)[red];
+			result = ((unsigned int*) d3_FloorBlueTable)[blue];
+			result += ((unsigned int*) d3_FloorGreenTable)[green];
+			result += ((unsigned int*) d3_FloorRedTable)[red];
 			*out++ = (unsigned short) result;
 		} while (--columns);
-		weights += *(int*) 0xfc2560;
-		row += *(int*) 0xfbbd10;
-		output += *(int*) 0xfbb874;
+		weights += d3_FloorWeightPitch;
+		row += d3_FloorSourcePitch;
+		output += d3_FloorOutputPitch;
 	} while (--rows);
 }

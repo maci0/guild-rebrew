@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
 typedef struct D2_WIN {
 	char pad00[4];
@@ -14,21 +15,9 @@ typedef struct D2_WIN {
 } D2_WIN;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
-#define ADDR_7F4CA0 0x770b80
-#define ADDR_699058 0x61a328
-#define ADDR_699059 0x61a329
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x576830: paired native operands (D18) */
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_699058 0x6435d8
-#define ADDR_699059 0x6435d9
-#else
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_699058 0x699058
-#define ADDR_699059 0x699059
-#endif
 #endif
 /*
  * Rebuild the trade-goods tooltip list for object a0: item name, weight,

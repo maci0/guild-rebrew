@@ -73,6 +73,11 @@ typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 #define COMBAT_END_CLOSE_ACTION 2
 #endif
 
+#if defined(REBREW_GOLD)
+void io_ClearInputAxes(int);
+#define io_ClearInputButtonFlags io_ClearInputAxes
+#endif
+
 /* ADDRESS: GOLD 0x004d4d70 */
 /* ADDRESS: GOLDTL 0x004d6170 */
 /* ADDRESS: GOLDDETL 0x004c30c0 */

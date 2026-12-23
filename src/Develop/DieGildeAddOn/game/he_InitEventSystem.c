@@ -12,6 +12,13 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 int he_RegisterHandler(int, void*, void*);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(void);
+#define he_RunDummyEvent d2_NoOp
+#define he_AllocDummyEvent d2_NoOp
+#endif
+
 /* ADDRESS: GOLDDETL 0x0052bae0 */
 /* ADDRESS: GOLDDE 0x0053d4b0 */
 int he_InitEventSystem(void)

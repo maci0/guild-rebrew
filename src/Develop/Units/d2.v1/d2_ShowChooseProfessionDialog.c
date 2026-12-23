@@ -13,7 +13,6 @@ struct gadget {
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_14a5ad8[];
-extern char str_Menu_CHOOSEPROFESSION[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -36,7 +35,6 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define g_14a5ad8 ((char**) ((char*) txt_TextEntries + 0x7b8))
-#define str_Menu_CHOOSEPROFESSION "Menu\\CHOOSEPROFESSION"
 #define g_7e23e3 (*(char*) ((char*) d2_MenuPlayerSetup + 0x3))
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
@@ -164,7 +162,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 	types[8] = 0xd;
 	types[9] = 0xe;
 	types[10] = 0xf;
-	h = d2_LoadForm(0, 0, str_Menu_CHOOSEPROFESSION);
+	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x1afa));

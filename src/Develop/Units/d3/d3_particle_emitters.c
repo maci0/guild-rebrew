@@ -117,29 +117,11 @@ extern const float d3_TwoPi;
 static const float flt_inv_32767 = 3.051851e-5f;
 
 #define PARTICLE_STRIDE 0x54
-#if defined(REBREW_GOLD)
 #define RAND_TO_UNIT_FLOAT 0.000030518509447574615f
 #define TWO_PI_FLOAT 6.2831855f
+#define RANDOM_UNIT() ((float) rand() * RAND_TO_UNIT_FLOAT)
 #define RANDOM_PHASE() (TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT))
 #define RANDOM_SCALED(limit) ((limit) * ((float) rand() * RAND_TO_UNIT_FLOAT))
-#else
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x448510 / 0x448d20: addresses read from its body */
-#define RANDOM_UNIT_SCALE_VA 0x615938
-#define TWO_PI_FLOAT_VA 0x6157e8
-#else
-#define RANDOM_UNIT_SCALE_VA 0x662a18
-#define TWO_PI_FLOAT_VA 0x6628c8
-#endif
-#define RAND_TO_UNIT_FLOAT (*(float*) RANDOM_UNIT_SCALE_VA)
-#define TWO_PI_FLOAT (*(float*) TWO_PI_FLOAT_VA)
-/* Unparenthesised: MSVC 6 orders the float products differently otherwise. */
-/* clang-format off */
-/* NOLINTBEGIN(bugprone-macro-parentheses) */
-#define RANDOM_PHASE() (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT
-#define RANDOM_SCALED(limit) (float) rand() * RAND_TO_UNIT_FLOAT * limit
-/* NOLINTEND(bugprone-macro-parentheses) */
-/* clang-format on */
-#endif
 
 __inline static float d3_RandomUnit(void)
 {
@@ -422,8 +404,8 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_PARTICLE_EMITTER*) emitter)->colorBaseAndRandomMask.u8[0];
 			((D3_EMITTER_PARTICLE*) particle)->alpha.u8 = 0;
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
-			scratch_vector[0] = (float) rand() * RAND_TO_UNIT_FLOAT - 0.5f;
-			scratch_vector[1] = ((float) rand() * RAND_TO_UNIT_FLOAT) - 0.5f;
+			scratch_vector[0] = RANDOM_UNIT() - 0.5f;
+			scratch_vector[1] = RANDOM_UNIT() - 0.5f;
 			scratch_vector[2] = 0.0f;
 			d3_NormalizeVector(scratch_vector);
 			if (!(((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x60)) {
@@ -473,7 +455,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				scratch_vector[1] -= ((D3_EMITTER_PARTICLE*) particle)->positionY;
 				scratch_vector[2] -= ((D3_EMITTER_PARTICLE*) particle)->positionZ;
 				d3_NormalizeVector(scratch_vector);
-				spawn_scale = (float) rand() * RAND_TO_UNIT_FLOAT;
+				spawn_scale = RANDOM_UNIT();
 				((D3_EMITTER_PARTICLE*) particle)->birthTick.s32 =
 					((double) tick - (float) ((D3_PARTICLE_EMITTER*) emitter)->lifetimeEndAge * spawn_scale);
 				spawn_scale = spawn_scale * ((D3_PARTICLE_EMITTER*) emitter)->f_70;
@@ -484,9 +466,9 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 				((D3_EMITTER_PARTICLE*) particle)->velocityY = scratch_vector[1] * drift_speed;
 				((D3_EMITTER_PARTICLE*) particle)->velocityZ = scratch_vector[2] * drift_speed;
 			}
-			scratch_vector[0] = (float) rand() * RAND_TO_UNIT_FLOAT;
-			scratch_vector[1] = (float) rand() * RAND_TO_UNIT_FLOAT;
-			scratch_vector[2] = (float) rand() * RAND_TO_UNIT_FLOAT;
+			scratch_vector[0] = RANDOM_UNIT();
+			scratch_vector[1] = RANDOM_UNIT();
+			scratch_vector[2] = RANDOM_UNIT();
 			scratch_vector[0] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeX;
 			scratch_vector[1] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeY;
 			scratch_vector[2] *= ((D3_PARTICLE_EMITTER*) emitter)->initialVelocityRangeZ;

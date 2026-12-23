@@ -164,19 +164,19 @@ void d3_EndCameraAndUiMode(void);
 #define ADDR_773D75 ((int) &gm_ActiveTownIndex)
 #define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
 #define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
-#define ADDR_67D370 0x627b78
-#define ADDR_7F4C00 0x79cca0
+#define ADDR_67D370 ((int) &d2_CurrentElementId)
+#define ADDR_7F4C00 ((int) &gm_GameTime)
 #define ADDR_7F4CA4 0x79cd44
 #else
 #define ADDR_773D75 ((int) &gm_ActiveTownIndex)
 #define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
 #define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_67D370 0x67d370
-#define ADDR_7F4C00 0x7f4c00
+#define ADDR_7F4C00 ((int) &gm_GameTime)
 #define ADDR_7F4CA4 0x7f4ca4
 #endif
 #if defined(REBREW_GOLDDETL)
-#define PERSONAL_ADDR_868050 0x8100f0
+#define PERSONAL_ADDR_868050 ((int) &lpGebaeudePROT)
 #define PERSONAL_ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
 #define PERSONAL_ADDR_14ABBD8 ((int) txt_TextEntries + 0x68b8)
 #define PERSONAL_ADDR_14ABBDC ((int) txt_TextEntries + 0x68bc)
@@ -186,7 +186,7 @@ void d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
 #define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
-#define PERSONAL_ADDR_7F4CA0 0x79cd40
+#define PERSONAL_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
 #define PERSONAL_ADDR_6AC2B0 "pay_meister"
 #define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)

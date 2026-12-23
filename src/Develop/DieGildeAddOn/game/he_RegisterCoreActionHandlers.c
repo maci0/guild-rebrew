@@ -39,6 +39,18 @@ void he_RunAction0x4dNoop(char*);
 #define HE_NOOP_RUN_HANDLER he_RunAction0x4dNoop
 #endif
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define he_RunFreieArbeit ((handler) d2_NoOp)
+#define he_FreeActionThunk he_RunFreeAction
+#define he_StartVorkommenGefundenMsg ((handler) d2_NoOp)
+#define he_RunGebaeudeBauen ((handler) d2_NoOp)
+#define he_StartGebaeudeBauen ((handler) d2_NoOp)
+#define he_FreeActionHandlerThunk he_RunFreeAction
+#elif defined(REBREW_GOLDDETL)
+#define he_FreeActionThunk he_FreeActionHandlerThunk
+#endif
+
 /* ADDRESS: GOLDDETL 0x0055b660 */
 /* ADDRESS: GOLDDE 0x0056d050 */
 int he_RegisterCoreActionHandlers(void)

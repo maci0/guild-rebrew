@@ -1,9 +1,5 @@
 extern char gm_CharacterStatRecords[];
-#ifdef REBREW_GOLD
-#define VA_6995BC 0x61a88c
-#else
-#define VA_6995BC 0x6995bc
-#endif
+#define VA_6995BC ((int) gm_CharacterStatRecords + 0x224)
 
 #if defined(REBREW_GOLD)
 #define TRADE_UNITS_TABLE ((int) gm_CharacterStatRecords + 0x224)

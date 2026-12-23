@@ -83,13 +83,6 @@ extern char cut_ParticipantSlots[];
 extern int d2_SharedTempX;
 extern int d2_SharedTempY;
 extern int gm_TaskProgressCounter;
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4c59f0: addresses read from its body (D18) */
-#define ADDR_664F20 0x617e08
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
-#define ADDR_664F20 0x5edc78
-#else
-#define ADDR_664F20 0x664f20
-#endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDETL 0x004c59f0 */
 /* ADDRESS: GOLDDE 0x004d76a0 */
@@ -214,7 +207,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						if (gm_CalcEntityFlatDistance(ziel_objekt, anzahl) > waffe->f_c) {
 							angriff_bereit_oder_wurf = 0;
 						}
-						if (!aufgabe->c0c && gm_CalcEntityFlatDistance(ziel_objekt, anzahl) < waffe->f_c * 0.1) {
+						if (!aufgabe->c0c && gm_CalcEntityFlatDistance(ziel_objekt, anzahl) < (waffe->f_c * 0.1)) {
 							angriff_bereit_oder_wurf = 0;
 						}
 					}
@@ -286,13 +279,13 @@ void gm_UpdateTaskProgress(char* kontext)
 							angriff_bereit_oder_wurf = gm_RandomMod(0xff) & 0xffff;
 							if (anzahl == *(int*) ((int) &cut_CombatAttackerEntity)) {
 								treffer_chance_oder_zeile =
-									((double) *((unsigned char*) waffe + 4) * 0.01 *
+									(((double) *((unsigned char*) waffe + 4) * 0.01) *
 									 (double) *((unsigned char*) ziel_objekt + 0x83) *
 									 *(float*) ((int) &cut_CombatDamageScale));
 							}
 							else {
 								treffer_chance_oder_zeile =
-									((double) *((unsigned char*) waffe + 4) * 0.01 *
+									(((double) *((unsigned char*) waffe + 4) * 0.01) *
 									 (double) *((unsigned char*) ziel_objekt + 0x83));
 							}
 							if (angriff_bereit_oder_wurf > 0xff - treffer_chance_oder_zeile) {
@@ -308,10 +301,10 @@ void gm_UpdateTaskProgress(char* kontext)
 							flags_u = cut_RandMod(*((unsigned char*) waffe + 6) - *((unsigned char*) waffe + 5));
 							flags_u += *((unsigned char*) waffe + 5);
 							if (!(!ziel)) {
-								aufgabe->f24 = ((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01);
+								aufgabe->f24 = (((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32) * 0.01);
 							}
 							else {
-								aufgabe->f24 = ((double) flags_u * *(double*) ADDR_664F20);
+								aufgabe->f24 = ((double) flags_u * 9.0);
 							}
 						}
 					after_prob:
@@ -323,8 +316,9 @@ void gm_UpdateTaskProgress(char* kontext)
 						if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && waffe->f_58 == 0 && ziel) {
 							kampf_kontext_oder_hoehe = *(int*) ((int) &cut_ActiveBattleContext);
 							anzahl = *((unsigned char*) kampf_kontext_oder_hoehe + 0x30);
+							flags_u = 0;
 							entity_zeiger = 0;
-							for (flags_u = 0; (int) flags_u < anzahl; flags_u++) {
+							for (; (int) flags_u < anzahl; flags_u++) {
 								if (*(int*) (kampf_kontext_oder_hoehe + 0x34 + flags_u * 4) != -1 &&
 									kontext != (char*) (((int) cut_ParticipantSlots) + flags_u * 0x35c)) {
 									entity_zeiger = (char*) (((int) cut_ParticipantSlots) + flags_u * 0x35c);
@@ -410,7 +404,7 @@ void gm_UpdateTaskProgress(char* kontext)
 							ziel_objekt,
 							aufgabe->f14,
 							aufgabe->f18,
-							(waffe->f_c / *(float*) (szenen_basis + 0x10) * 0.9),
+							((waffe->f_c / *(float*) (szenen_basis + 0x10)) * 0.9),
 							&begehbare_spalte,
 							&begehbare_zeile
 						)) {

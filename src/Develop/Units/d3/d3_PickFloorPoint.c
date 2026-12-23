@@ -19,9 +19,9 @@ extern float d3_ProjectionMatrix[16];
 extern float d3_FrameMaxDepth;
 
 double sqrt(double);
-float* __stdcall D3DXMatrixTranslationDispatch(float*, float, float, float);
-float* __stdcall D3DXMatrixMultiplyDispatch(float*, float*, float*);
-float* __stdcall D3DXVec3ProjectDispatch(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
+float* __stdcall D3DXMatrixTranslation(float*, float, float, float);
+float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
+float* __stdcall D3DXVec3Project(float*, float*, D3_PICK_VIEWPORT*, float*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
 /* ADDRESS: GOLDDETL 0x0043a430 */
@@ -47,13 +47,13 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 	if (floor == 0) {
 		return -1;
 	}
-	D3DXMatrixTranslationDispatch(
+	D3DXMatrixTranslation(
 		world,
 		floor->floorOriginX.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
 		floor->floorOriginY.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x50),
 		floor->floorOriginZ.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x54)
 	);
-	D3DXMatrixMultiplyDispatch(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
+	D3DXMatrixMultiply(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
 	r2 = radius * radius;
 	view[14] = 0.0f;
 	view[13] = 0.0f;
@@ -92,14 +92,7 @@ int d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* o
 					for (col = 0; col < floor->floorCellSpan; height++, col++) {
 						float v[3] = {cur[0], (float) *height * floor->cellZAxisY.f32 + cur[1], cur[2]};
 
-						D3DXVec3ProjectDispatch(
-							p,
-							v,
-							(D3_PICK_VIEWPORT*) d3_D3DViewport,
-							d3_ProjectionMatrix,
-							view,
-							world
-						);
+						D3DXVec3Project(p, v, (D3_PICK_VIEWPORT*) d3_D3DViewport, d3_ProjectionMatrix, view, world);
 						if (p[0] >= (float) ((D3_PICK_VIEWPORT*) d3_D3DViewport)->x &&
 							p[0] <= (float) (((D3_PICK_VIEWPORT*) d3_D3DViewport)->x +
 											 ((D3_PICK_VIEWPORT*) d3_D3DViewport)->width) &&

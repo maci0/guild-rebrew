@@ -11,17 +11,12 @@ typedef struct Rec {
 #pragma pack(pop)
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern char gm_RelationDeltaMatrix[0x300][0x300];
 /* clang-format on */
 extern char* lpObjektePROT;
 extern char* g_entity_type_table;
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f6880: addresses read from its body (D18) */
-#define ADDR_99E0A0 0x946140
-#elif defined(REBREW_GOLD)
-#define ADDR_99E0A0 0x919f80
-#else
-#define ADDR_99E0A0 0x99e0a0
-#endif
+#define ADDR_99E0A0 ((int) gm_RelationDeltaMatrix + 0x90000)
 /* ADDRESS: GOLDTL 0x0050b840 */
 /* ADDRESS: GOLDDETL 0x004f6880 */
 /* ADDRESS: GOLDDE 0x005086b0 */

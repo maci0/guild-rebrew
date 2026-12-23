@@ -46,6 +46,12 @@ void cut_RegisterEventCallbacks(
 	*(unsigned char*) (he_EventCallbacks + 0xc + o) = a6;
 }
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(void);
+#define cut_NoopTobyCutsceneStep d2_NoOp
+#endif
+
 /* ADDRESS: GOLD 0x004e5770 */
 /* ADDRESS: GOLDTL 0x004e71a0 */
 /* ADDRESS: GOLDDETL 0x004d3940 */

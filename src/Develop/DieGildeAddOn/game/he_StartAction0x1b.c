@@ -26,6 +26,11 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
 void cm_RequestMoveCredits(int, int, unsigned char, int);
 void he_FreeAction(char*);
 
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
+int gm_SumQueryEntryValues(int containerId);
+#define gm_SumContainerCredits gm_SumQueryEntryValues
+#endif
+
 /* ADDRESS: GOLDDETL 0x005495b0 */
 /* ADDRESS: GOLDDE 0x0055af70 */
 void he_StartGebVerkaufen(char* u)

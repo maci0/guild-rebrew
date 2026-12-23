@@ -2,6 +2,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
+extern char d3_ModelListSentinel[];
+extern char* d3_ModelListHead;
 
 extern unsigned int d3_ModelDetailMode;
 
@@ -15,7 +17,7 @@ char* d3_FindCachedModel(char* name)
 {
 	char* e;
 
-	for (e = *(char**) 0xfc2ffc; e != (char*) 0xfc4a40; e = *(char**) (e + 0x1fc)) {
+	for (e = d3_ModelListHead; e != (char*) d3_ModelListSentinel; e = *(char**) (e + 0x1fc)) {
 		if (_strnicmp(name, e, 0x3f) == 0) {
 			return e;
 		}

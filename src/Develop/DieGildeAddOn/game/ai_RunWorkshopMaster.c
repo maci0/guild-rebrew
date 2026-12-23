@@ -64,7 +64,7 @@ void ai_CancelBlockedActions(AI_MASTER_ENTITY*, int);
 void ai_MeisterCollectTrans(AI_MASTER_ENTITY*);
 void ai_MeisterTrade(AI_MASTER_ENTITY*, void*);
 void ai_DispatchMeisterAction(AI_MEISTER_PLAN*);
-int wsprintfA(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 #define type_entry(id) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)]))
 #define slot_at(id) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
@@ -123,7 +123,7 @@ __inline static void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECO
 	ai_PlanGoodIngredients(e, p);
 	e->item = p->goods_id;
 	if (fmt != 0) {
-		wsprintfA(msg, fmt, type_entry(p->goods_id) + 1);
+		sprintf(msg, fmt, type_entry(p->goods_id) + 1);
 	}
 }
 
@@ -235,7 +235,7 @@ next_phase:
 								if (ai_CanProduceGood(e, prod, 0) != 0) {
 									ai_PlanGoodIngredients(e, prod);
 									e->item = prod->goods_id;
-									wsprintfA(
+									sprintf(
 										msg,
 										"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
 										type_entry(prod->goods_id) + 1
@@ -332,7 +332,7 @@ next_phase:
 		if (ai_CanProduceGood(e, prod, 0) != 0) {
 			ai_PlanGoodIngredients(e, &ai_ProductionGoodsPlans[order[6 + i]]);
 			e->item = ai_ProductionGoodsPlans[order[6 + i]].goods_id;
-			wsprintfA(
+			sprintf(
 				msg,
 				"Produktion von %s starten obwohl Rohstoffe fehlen",
 				type_entry(ai_ProductionGoodsPlans[order[6 + i]].goods_id) + 1

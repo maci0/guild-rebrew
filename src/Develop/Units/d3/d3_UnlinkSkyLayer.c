@@ -51,7 +51,7 @@ void* d3_CreateSkyLayer(
 
 	node = 0;
 	if (owner != 0 && texName != 0) {
-		node = m_alloc(0x2c, 0x5fcf7c);
+		node = m_alloc(0x2c, ((int) "d3_sky:CreateLayer"));
 		if (node != 0) {
 			node[0] = u0;
 			node[1] = u4;

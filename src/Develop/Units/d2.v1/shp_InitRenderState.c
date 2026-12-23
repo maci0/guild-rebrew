@@ -52,7 +52,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x71b914 = 1;
 	shp_SuppressDraw = suppressDraw;
-	*(unsigned short*) 0xfb66a0 = 0xbdef;
+	shp_HalfPixelMask16 = 0xbdef;
 #else
 	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x7725f4 = 1;

@@ -134,17 +134,7 @@ void d2_PositionControl(int, int, int);
 #endif
 extern int gm_GameTime;
 extern int d2_HudTopBarXOffsets[];
-#if defined(REBREW_GOLDDETL)
-#define REFRESH_ADDR_662AD0 0x6159d8
-#define REFRESH_ADDR_665DC8 0x618cb0
-#elif defined(REBREW_GOLD)
-#define REFRESH_ADDR_662AD0 ((int) &dbl_4_0)
-#define REFRESH_ADDR_665DC8 ((int) &flt_0_1591549)
 static const float flt_0_1591549 = 0.15915494f;
-#else
-#define REFRESH_ADDR_662AD0 ((int) &dbl_4_0)
-#define REFRESH_ADDR_665DC8 0x665dc8
-#endif
 #include "Develop/client_types.h"
 static const double dbl_4_0 = 4.0;
 #ifndef REBREW_GOLD
@@ -161,6 +151,11 @@ extern char* txt_TextEntries[];
 /* Packed clock record at gm_GameTime: hour (short) at +4, minute at +6. */
 #define CLOCK_HOUR (*(int*) ((char*) &gm_GameTime + 4) & 0xffff)
 #define CLOCK_MINUTE (*(int*) ((char*) &gm_GameTime + 6))
+#if defined(REBREW_GOLDDETL)
+int gm_SumQueryEntryValues(int containerId);
+#define gm_SumContainerCredits gm_SumQueryEntryValues
+#endif
+
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLD 0x00522f50 */
 /* ADDRESS: GOLDDE 0x00522f10 */
@@ -352,7 +347,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #endif
 
 		tmp = CLOCK_HOUR * 0x3c + CLOCK_MINUTE;
-		val = (int) (tmp * *(double*) REFRESH_ADDR_662AD0 * 0.016666666666666666) % 0x30;
+		val = (int) (tmp * dbl_4_0 * 0.016666666666666666) % 0x30;
 		res = d2_GetResourceData(0x582);
 		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, res, val);
 #ifdef REBREW_GOLD
@@ -374,9 +369,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 				d2_SetSlotVisibility(d2_HudCityMapButtonId, 0);
 				d2_SetSlotVisibility(d2_HudCompassButtonId, 1);
 				HUD_CONTROL(d2_HudCompassButtonId).HUD_FRAME =
-					(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * *(float*) REFRESH_ADDR_665DC8 * 48.0 +
-						   48.5) %
-					0x30;
+					(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * flt_0_1591549 * 48.0 + 48.5) % 0x30;
 				goto hidden;
 			}
 		}

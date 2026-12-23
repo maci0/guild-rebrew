@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
+extern unsigned char g_633450;
+extern unsigned char g_63373c;
 void d3_UpdateFloorChunkLods(char*);
 char* d3_AcquireFloorTileTexture(int, int, unsigned int, unsigned int, unsigned int, void*);
 void d3_EnsureTextureSurface(char*);
@@ -33,7 +35,7 @@ int d3_BuildFloorTileTextures(char* object)
 	void* buffer;
 
 	created = 0;
-	if (*(unsigned char*) 0x633450 == 0 || *(int*) &d3_ActiveCamera == 0) {
+	if (g_633450 == 0 || *(int*) &d3_ActiveCamera == 0) {
 		return 0;
 	}
 	size = *(unsigned int*) (object + 4);
@@ -86,7 +88,7 @@ int d3_BuildFloorTileTextures(char* object)
 										if (buffer != 0) {
 											d3_BlitFloorTileCells(buffer, description + 0x10);
 											d3_UnlockSurface(*(void**) (resource + 0x60));
-											if (*(unsigned char*) 0x63373c != 0) {
+											if (g_63373c != 0) {
 												d3_BuildTextureMipMaps(*(void**) (resource + 0x60), 0);
 											}
 											description[0x40] = 1;

@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
+extern float d3_MorphLightRadius;
+extern unsigned char g_633450;
 /* clang-format on */
 extern double dbl_0_0;
 void d3_TransformPointToRef(char*, char*, float*, float*);
@@ -29,7 +31,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	}
 	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 
-	range_squared = *(float*) 0x633b18;
+	range_squared = d3_MorphLightRadius;
 	*(float*) (object + 0x1e4) = (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *
 								 (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4));
 	count = 0;
@@ -134,7 +136,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			color[1] *= factor;
 			color[2] *= factor;
 		}
-		if (*(unsigned char*) 0x633450) {
+		if (g_633450) {
 			entry[6] = (int) color[0];
 			entry[5] = (int) color[1];
 			entry[4] = (int) color[2];

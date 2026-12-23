@@ -28,9 +28,6 @@ void d3_HideSubtreeEntries(int slots);
 void d2_RunSteinbruchInteriorHud(int building);
 void d2_RunRaeuberInteriorHud(int building);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#define STEP_NAME_START ((int) ch_StepSampleName)
-#define STEP_NAME_SUFFIX ((int) (ch_StepSampleName + 4))
-#define STEP_NAME_TERMINATOR ((int) (ch_StepSampleName + 8))
 #define FLOOR_MODE_ADDRESS ((int) &d3_TerrainDetailSetting)
 #define INTERIOR_RESET_ADDRESS ((int) &d3_LastSceneScriptTick)
 #define ACTIVE_SKY_ADDRESS ((int) &d3_ActiveSky)
@@ -45,21 +42,12 @@ void d3_SetFloorTextureResolution(unsigned int resolution);
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x58cdd0: paired native operands (D18) */
 #define CONTEXT_SKY_BASE 0xfe8278
-#define NORMAL_STEP_NAME_START 0x654f18
-#define NORMAL_STEP_NAME_SUFFIX 0x654f1c
-#define NORMAL_STEP_NAME_TERMINATOR 0x654f20
 #define CONTEXT_SLOT_FLAG_BASE 0xfe8595
 #elif defined(REBREW_GOLD)
 #define CONTEXT_SKY_BASE 0xfd7c58
-#define NORMAL_STEP_NAME_START 0x62bc60
-#define NORMAL_STEP_NAME_SUFFIX 0x62bc64
-#define NORMAL_STEP_NAME_TERMINATOR 0x62bc68
 #define CONTEXT_SLOT_FLAG_BASE 0xfd7f75
 #else
 #define CONTEXT_SKY_BASE 0x1043378
-#define NORMAL_STEP_NAME_START 0x6aada0
-#define NORMAL_STEP_NAME_SUFFIX 0x6aada4
-#define NORMAL_STEP_NAME_TERMINATOR 0x6aada8
 #define CONTEXT_SLOT_FLAG_BASE 0x1043695
 #endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
@@ -107,11 +95,9 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	saved.position_y = *(int*) &d3_SavedCameraPosY;
 	saved.position_z = *(int*) &d3_SavedCameraPosZ;
 	saved.rotation_x = *(int*) &d3_CameraTargetRotation;
-	*(int*) STEP_NAME_START = *(int*) NORMAL_STEP_NAME_START;
 	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
-	*(int*) STEP_NAME_SUFFIX = *(int*) NORMAL_STEP_NAME_SUFFIX;
 	saved.rotation_y = *(int*) &d3_CameraTargetRotY;
-	*(unsigned char*) STEP_NAME_TERMINATOR = *(unsigned char*) NORMAL_STEP_NAME_TERMINATOR;
+	strcpy(ch_StepSampleName, "normal_s");
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
 	*(int*) (context_offset + CONTEXT_SKY_BASE) = *(int*) CONTEXT_SKY_BASE;

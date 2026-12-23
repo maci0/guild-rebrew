@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
+extern void* dd_WindowClipper;
 extern int d3_ScreenHeight;
 extern int d3_ScreenWidth;
 
@@ -345,10 +346,10 @@ void dd_ReleaseDisplayResources(void)
 		}
 		return;
 	case 1:
-		object = *(void**) 0x631214;
+		object = dd_WindowClipper;
 		if (object != 0) {
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
-			*(void**) 0x631214 = 0;
+			dd_WindowClipper = 0;
 		}
 		object = *(void**) 0x631210;
 		if (object != 0) {
@@ -1092,13 +1093,13 @@ int __stdcall dd_EnumVideoModesCallback(int surface_desc, int requested_bpp)
 	if ((*(unsigned char*) (surface_desc + 0x4c) & 0x40) != 0) {
 		if (*(int*) (surface_desc + 0x54) == requested_bpp) {
 			if (*(int*) (surface_desc + 0xc) == 0x320 && *(int*) (surface_desc + 8) == 0x258) {
-				*(unsigned char*) 0x631225 = 1;
+				dd_HasMode800x600 = 1;
 			}
 			if (*(int*) (surface_desc + 0xc) == 0x400 && *(int*) (surface_desc + 8) == 0x300) {
-				*(unsigned char*) 0x631226 = 1;
+				dd_HasMode1024x768 = 1;
 			}
 			if (*(int*) (surface_desc + 0xc) == 0x480 && *(int*) (surface_desc + 8) == 0x360) {
-				*(unsigned char*) 0x631227 = 1;
+				dd_HasMode1152x864 = 1;
 			}
 		}
 	}

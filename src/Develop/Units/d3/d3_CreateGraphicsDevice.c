@@ -7,18 +7,15 @@
 
 #include <stdlib.h>
 #include <string.h>
+extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 typedef int (*INDEXFN)(int count, int ptr);
 typedef int(__stdcall* VTBLFN)(void* self, int a, int b, int c, int d, void* rec, int* out);
 
 extern char d3_ShowDisplaySetupDialog(int a, int b);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4186b0: addresses read from its body (D18) */
-#define DIRECT3D_INTERFACE_VA 0x65f0fc
-#else
-#define DIRECT3D_INTERFACE_VA 0x6b5ddc
-#endif
+#define DIRECT3D_INTERFACE_VA ((int) &d3_Direct3D8)
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4186b0: paired native operands (D18) */
-#define DISPLAY_ADAPTER_TABLE_VA 0x65f0f0
+#define DISPLAY_ADAPTER_TABLE_VA ((int) &d3_DisplayAdapterTable)
 #define DEVICE_TYPE_VA 0x147362c
 #define PRESENT_WINDOW_HANDLE_VA 0x1473630
 #define SELECTED_DEVICE_CAPS_VA 0x1473640
@@ -37,7 +34,7 @@ extern char d3_ShowDisplaySetupDialog(int a, int b);
 #define PRESENT_INTERVAL_VA 0x1473750
 #define SELECTED_DISPLAY_MODE_VA 0x1473760
 #else
-#define DISPLAY_ADAPTER_TABLE_VA 0x6b5dd0
+#define DISPLAY_ADAPTER_TABLE_VA ((int) &d3_DisplayAdapterTable)
 #define DEVICE_TYPE_VA 0x14ce72c
 #define PRESENT_WINDOW_HANDLE_VA 0x14ce730
 #define SELECTED_DEVICE_CAPS_VA 0x14ce740

@@ -67,9 +67,6 @@ typedef struct GOLDTL_TileMap {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#if defined(REBREW_GOLD)
-#define flt_1_0 1.0f
-#endif
 
 /* ADDRESS: GOLDTL 0x00413870 */
 /* ADDRESS: GOLDDETL 0x00411e20 */
@@ -103,9 +100,9 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	float dy;
 
 	map = (GOLDTL_TileMap*) obj;
-	sx = flt_1_0 / map->cell_x;
+	sx = 1.0f / map->cell_x;
 	l.ax = (((float*) c)[0] - map->base_x) * sx;
-	sy = flt_1_0 / map->cell_z;
+	sy = 1.0f / map->cell_z;
 	ay = (((float*) c)[2] - map->base_z) * sy;
 	l.bx = (((float*) d)[0] - map->base_x) * sx;
 	l.by = (((float*) d)[2] - map->base_z) * sy;

@@ -14,18 +14,13 @@ char* he_fn_Handlung(void);
 char* gm_FindBuildingPrimarySlot(unsigned char*);
 char* gm_QueryEntities(int, int, int, ...);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char gm_EntitySlotTable[];
 void cm_SendCopyEntityData(char*);
 
 /* Message layout (0xf8 bytes).  The type byte at +4 selects the payload:
    +8/+0xc entity ids, +0x10 selection counter, +0x28..+0x36 stamp, +0x38
    entity id list, +0x58 count/length, +0x5a..+0x6c per-type fields. */
-#if defined(REBREW_GOLD)
-#define WORKER_SCAN_BEGIN 0x770ce5
-#elif defined(REBREW_GOLDDETL)
-#define WORKER_SCAN_BEGIN 0x79cea5
-#else
-#define WORKER_SCAN_BEGIN 0x7f4e05
-#endif
+#define WORKER_SCAN_BEGIN ((int) gm_EntitySlotTable + 0x165)
 
 /* ADDRESS: GOLDTL 0x00487f90 */
 /* ADDRESS: GOLDDETL 0x00476e60 */

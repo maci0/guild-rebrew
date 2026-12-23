@@ -10,15 +10,11 @@ extern int d3_RemoveObjectAnim();
 extern int d3_GetContextIndex();
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+extern struct path_421350 ch_WalkPathState;
 extern float ch_WalkPathWorldOffset[3];
 
-#ifdef REBREW_GOLD
 #define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
-#define VA_14D0C20 0x14696e0
-#else
-#define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
-#define VA_14D0C20 0x14d0c20
-#endif
+#define VA_14D0C20 ((int) &ch_WalkPathState)
 
 extern int ch_FindCharacterByName();
 extern char d3sm_3D2SuperMap();

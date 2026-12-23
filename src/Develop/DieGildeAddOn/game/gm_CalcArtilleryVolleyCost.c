@@ -1,7 +1,7 @@
 extern float flt_0_0;
 #if defined(REBREW_GOLD)
 /* The linked float literal does not yet occupy the native address. */
-#define ART_MUL (*(float*) 0x5eb9fc)
+#define ART_MUL (0.002f)
 #else
 #define ART_MUL 0.002f
 #endif

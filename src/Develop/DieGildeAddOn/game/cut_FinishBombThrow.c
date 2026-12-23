@@ -22,9 +22,9 @@ void cut_FinishBombThrow(char* a0)
 #if defined(REBREW_GOLD)
 #define CUT_BOMB_SAMPLE_NAME "ZuendschnurBrennt_l_01"
 #elif defined(REBREW_GOLDDETL)
-#define CUT_BOMB_SAMPLE_NAME 0x63649c
+#define CUT_BOMB_SAMPLE_NAME ((int) "ZuendschnurBrennt_l_01")
 #else
-#define CUT_BOMB_SAMPLE_NAME 0x68be64
+#define CUT_BOMB_SAMPLE_NAME ((int) "ZuendschnurBrennt_l_01")
 #endif
 	char* obj;
 	WEAPON_SPEC* rec;

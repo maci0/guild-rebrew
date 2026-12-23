@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
+#include "Develop/client_types.h"
 /* clang-format on */
 
 typedef struct {
@@ -57,6 +58,6 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 		}
 		d2_DestroyElement(s->gui_id);
 		m_FreeTracked(s);
-		*(int*) 0xf8abc8 = 0;
+		*(int*) ((char*) d2_DisplayCounters + 0x48) = 0;
 	}
 }

@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern unsigned char g_633450;
 extern int dd_ComResult;
 /* clang-format on */
 void d3_EvictOrCacheSurface(void*);
@@ -9,7 +10,7 @@ void d3_EvictOrCacheSurface(void*);
 void d3_ReleaseSceneResourceData(char* s)
 {
 	int* p;
-	if (*(unsigned char*) 0x633450 && *s == 0x2a && *(int*) (s + 0x60) && *(int*) (s + 0x64)) {
+	if (g_633450 && *s == 0x2a && *(int*) (s + 0x60) && *(int*) (s + 0x64)) {
 		d3_EvictOrCacheSurface(s);
 		*(int*) (s + 0x64) = 0;
 		*(int*) (s + 0x60) = 0;

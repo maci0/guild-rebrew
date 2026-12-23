@@ -3,6 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/Units/d3/d3_building_anim_slot.h"
+extern char* d3_ActiveCamera;
+extern int ch_RenderSceneId;
+extern int ch_RenderSectorId;
 /* clang-format on */
 extern char d3_Universes[];
 
@@ -60,13 +63,13 @@ void ch_Updatelowpoly(char* character)
 			return;
 		}
 		if (I32(character + 0x88) == (int) d3_Universes) {
-			if (I32(0x631064) != 1 || !I32(0xfc2dec)) {
+			if (I32(0x631064) != 1 || !I32(((int) &d3_ActiveCamera))) {
 				goto lowpoly_model;
 			}
 			high = *(char**) (character + 0x34);
-			dx = F32(I32(0xfc2dec) + 0x4c) - F32(high + 0x4c);
-			dy = F32(I32(0xfc2dec) + 0x50) - F32(high + 0x50);
-			dz = F32(I32(0xfc2dec) + 0x54) - F32(high + 0x54);
+			dx = F32(I32(((int) &d3_ActiveCamera)) + 0x4c) - F32(high + 0x4c);
+			dy = F32(I32(((int) &d3_ActiveCamera)) + 0x50) - F32(high + 0x50);
+			dz = F32(I32(((int) &d3_ActiveCamera)) + 0x54) - F32(high + 0x54);
 			dz = sqrt(dz * dz + dy * dy + dx * dx);
 			if (dz < 1500.0f) {
 				goto highpoly_model;
@@ -75,7 +78,8 @@ void ch_Updatelowpoly(char* character)
 			if (I32(*(char**) (character + 0x34) + 0x218) != 1) {
 				d3_SetObjectVisible(*(char**) (character + 0x34), 0);
 			}
-			if ((I32(character + 0x2c) == I32(0x5f1294) && I32(character + 0x30) == I32(0x5f1298)) ||
+			if ((I32(character + 0x2c) == I32(((int) &ch_RenderSceneId)) &&
+				 I32(character + 0x30) == I32(((int) &ch_RenderSectorId))) ||
 				!I32(character + 0x30)) {
 				if (I32(*(char**) (character + 0x22c) + 0x218) == 1 && !(character[0x8c] & 0x20)) {
 					d3_SetObjectVisible(*(char**) (character + 0x22c), 1);
@@ -154,7 +158,8 @@ void ch_Updatelowpoly(char* character)
 			}
 			return;
 		}
-		if ((I32(character + 0x2c) == I32(0x5f1294) && I32(character + 0x30) == I32(0x5f1298)) ||
+		if ((I32(character + 0x2c) == I32(((int) &ch_RenderSceneId)) &&
+			 I32(character + 0x30) == I32(((int) &ch_RenderSectorId))) ||
 			!I32(character + 0x30)) {
 			if (I32(*(char**) (character + 0x34) + 0x218) == 1 && !(flags & 0x20)) {
 				d3_SetObjectVisible(*(char**) (character + 0x34), 1);

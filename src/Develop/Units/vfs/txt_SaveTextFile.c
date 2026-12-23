@@ -21,7 +21,13 @@ int txt_SaveTextFile(int a)
 	int n, v;
 	int *first, *last;
 
-	sprintf(buf, 0x679de4, (unsigned long) txt_TextSourceDir, (unsigned long) main_IniLanguage, txt_TextBanks[a]);
+	sprintf(
+		buf,
+		((int) "%s\\german\\textbin_%s\\%s.res"),
+		(unsigned long) txt_TextSourceDir,
+		(unsigned long) main_IniLanguage,
+		txt_TextBanks[a]
+	);
 	f = fopen(buf, (unsigned long) "wb");
 	if (f == 0) {
 		MessageBoxA(0, "Could not write ResourceFile!", "txt_SaveTextFile", 0x30);

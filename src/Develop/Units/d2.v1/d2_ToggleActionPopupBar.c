@@ -33,7 +33,6 @@ void d2_SetFormVisibility(int, int);
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
 void d2_PositionControl(short, short, int);
-#define d2_ActionPopupCount (*(int*) 0x625718)
 #define POPUP_BAR_WINDOW_HANDLE (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].id)
 #else
 #define POPUP_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270

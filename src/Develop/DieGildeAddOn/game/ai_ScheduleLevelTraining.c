@@ -4,6 +4,7 @@
  * +0x04/+0x08/+0x0c/+0x36/+0x58/+0x5c/+0x60. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+extern unsigned char g_entity_base[];
 typedef struct AI_LEVEL_TRAINING_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char message_type; /* 0x04 */
@@ -202,5 +203,5 @@ void ai_ScheduleLevelTraining(void)
 		}
 		entity_cursor += 0x21c;
 		flag_cursor++;
-	} while ((int) entity_cursor < 0x85a0a2);
+	} while ((int) entity_cursor < ((int) g_entity_base + 0x2));
 }

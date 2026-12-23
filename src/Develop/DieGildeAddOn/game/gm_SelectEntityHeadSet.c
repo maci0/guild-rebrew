@@ -14,20 +14,10 @@ int gm_HeadSetRotationIdx;
 /* ADDRESS: GOLDDETL 0x00946e00 */
 HEAD_SET gm_PortraitHeadSets[8];
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e9560: addresses read from its body (D18) */
-#define ADDR_7F4E94 0x79cf34
-#else
-#define ADDR_7F4E94 0x7f4e94
-#endif
-#if defined(REBREW_GOLDDETL)
-#define HEAD_GENDER 0x79cd49
-#define HEAD_PORTRAIT 0x79cecc
-#define HEAD_SPECIAL 0x79cea5
-#else
-#define HEAD_GENDER 0x7f4ca9
-#define HEAD_PORTRAIT 0x7f4e2c
-#define HEAD_SPECIAL 0x7f4e05
-#endif
+#define ADDR_7F4E94 ((int) gm_EntitySlotTable + 0x1f4)
+#define HEAD_GENDER ((int) gm_EntitySlotTable + 0x9)
+#define HEAD_PORTRAIT ((int) gm_EntitySlotTable + 0x18c)
+#define HEAD_SPECIAL ((int) gm_EntitySlotTable + 0x165)
 
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDETL 0x004e9560 */

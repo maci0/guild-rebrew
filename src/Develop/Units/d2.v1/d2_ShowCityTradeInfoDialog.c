@@ -32,6 +32,11 @@ char* gm_FindSlotById(int, int);
 unsigned short* gm_NextEntityQueryMatch(void);
 int sprintf(char*, const char*, ...);
 
+#if defined(REBREW_GOLD)
+int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int a5);
+#define d2_DrawPricedItemSlot d2_AddTradeGoodPriceTile
+#endif
+
 /* ADDRESS: GOLDTL 0x005a31b0 */
 /* ADDRESS: GOLD 0x00599fd0 */
 /* ADDRESS: GOLDDE 0x00599ef0 */

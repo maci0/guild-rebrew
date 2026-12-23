@@ -92,6 +92,11 @@ int gm_SumQueryEntryValues(int containerId);
 #endif
 #endif
 #define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
+#if defined(REBREW_GOLDDETL)
+int gm_SumQueryEntryValues(int containerId);
+#define gm_SumContainerCredits gm_SumQueryEntryValues
+#endif
+
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDETL 0x0058b590 */

@@ -73,6 +73,11 @@ void d3_GenerateVertexExpandedMesh(StockObjectData* m);
 StockPlane* __stdcall D3DXPlaneFromPoints(StockPlane* out, StockVec3* a, StockVec3* b, StockVec3* c);
 StockPlane* __stdcall D3DXPlaneNormalize(StockPlane* out, StockPlane* in);
 
+#if defined(REBREW_GOLDDETL)
+void d3_CalculateMeshNormals(StockObjectData* m);
+#define d3_RecalculateMeshNormals d3_CalculateMeshNormals
+#endif
+
 /* ADDRESS: GOLDTL 0x0044a770 */
 /* ADDRESS: GOLDDETL 0x00440d50 */
 void d3_FinalizeStockObjectMesh(StockObjectData* mesh, char recalculateNormals)

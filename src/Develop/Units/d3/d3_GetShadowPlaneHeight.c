@@ -3,6 +3,9 @@
 /* m is a double compared as !(m < b[i].y): that is the spelling that loads the
  * float first and copies m for fld/fld st(1)/fcompp with the test ah,5 mask. */
 
+extern char d3_ShadowSizeThresholds[];
+extern char* d3_FlaggedObjects[];
+extern unsigned char g_633450;
 typedef struct D3_SHADOW_VEC4 {
 	float x;
 	float y;
@@ -275,7 +278,7 @@ void d3_RenderObjectShadowMap(
 	decal[0x1b] = -1;
 	decal[3] = 0;
 	decal[4] = 0;
-	if (*(unsigned char*) 0xfb91f0 != 0) {
+	if (*(unsigned char*) ((char*) d3_FlaggedObjects + 0x10) != 0) {
 		if (lodMap != 0 && *(char*) &decal[0x1f] == 0) {
 			decal[0x17] = (int) ((minX - ((float*) lodMap)[0x24]) / ((float*) lodMap)[0x28]);
 			decal[0x18] = (int) ((maxX - ((float*) lodMap)[0x24]) / ((float*) lodMap)[0x28] + 1.0);
@@ -360,8 +363,8 @@ void d3_RenderObjectShadowMap(
 		v[4] = (v[0] - minX) * scaleX;
 		v[5] = (v[2] - minZ) * scaleZ;
 	}
-	if (*(int*) (tex + 0x60) == 0 && *(unsigned char*) 0x633450 != 0) {
-		d3_AcquireCachedSurface(tex, 2, (char*) 0x5ebbe0);
+	if (*(int*) (tex + 0x60) == 0 && g_633450 != 0) {
+		d3_AcquireCachedSurface(tex, 2, (char*) ((char*) d3_ShadowSizeThresholds + 0x8));
 	}
 	if (*(int*) (tex + 0x60) != 0) {
 		dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);

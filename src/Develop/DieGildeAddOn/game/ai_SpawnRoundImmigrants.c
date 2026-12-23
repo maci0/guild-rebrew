@@ -14,6 +14,7 @@
 
 /* clang-format off */
 #include <string.h>
+extern char gm_EntitySlotTable[];
 /* clang-format on */
 static const float flt_4_0 = 4.0f;
 
@@ -88,11 +89,7 @@ void gm_ReplenishPersonFunds(void);
 		}                                                                                                              \
 	}
 
-#if defined(REBREW_GOLDDETL)
-#define IMM_SLOT_F0C 0x79cd4c
-#else
-#define IMM_SLOT_F0C 0x7f4cac
-#endif
+#define IMM_SLOT_F0C ((int) gm_EntitySlotTable + 0xc)
 
 /* Reads both globals inside the loop: the compiler hoists them per use. */
 #define FIND_BUILDING(T)                                                                                               \

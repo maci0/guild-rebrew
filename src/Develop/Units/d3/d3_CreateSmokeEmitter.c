@@ -22,6 +22,9 @@ void d3_UpdateSmokeParticles(void);
 #define D3_SMOKE_PARTICLE_COUNT_INDEX 0x36
 #endif
 
+/* 0 to 1. */
+#define RAND_UNIT_FLOAT() ((float) rand() * 3.0518509447574615e-05f)
+
 /* ADDRESS: GOLDTL 0x00418000 */
 /* ADDRESS: GOLDDETL 0x00415e00 */
 /* ADDRESS: GOLD 0x00416340 */
@@ -83,9 +86,9 @@ int* d3_CreateSmokeEmitter(
 				*(float*) (particle + 0x14) = direction[1];
 				*(float*) (particle + 0x18) = direction[2];
 				*(float*) (particle + 0x14) = initial_vertical_direction;
-				direction_jitter[0] = (float) rand() * 3.0518509447574615e-05f;
-				direction_jitter[1] = (float) rand() * 3.0518509447574615e-05f;
-				direction_jitter[2] = (float) rand() * 3.0518509447574615e-05f;
+				direction_jitter[0] = RAND_UNIT_FLOAT();
+				direction_jitter[1] = RAND_UNIT_FLOAT();
+				direction_jitter[2] = RAND_UNIT_FLOAT();
 				direction_jitter[0] *= direction_jitter_width;
 				direction_jitter[1] *= direction_jitter_width;
 				direction_jitter[2] *= direction_jitter_width;

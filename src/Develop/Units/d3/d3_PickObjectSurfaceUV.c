@@ -23,6 +23,11 @@ typedef struct {
 	unsigned char found;
 } pick_ctx;
 
+#if defined(REBREW_GOLD)
+int d3_CollectPolyScreenCorners(int, int*);
+#define d3_CollectObjectScreenCorners d3_CollectPolyScreenCorners
+#endif
+
 /* ADDRESS: GOLDTL 0x00444860 */
 /* ADDRESS: GOLDDETL 0x0043c5f0 */
 /* ADDRESS: GOLD 0x00448e60 */

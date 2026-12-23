@@ -72,6 +72,13 @@ void d2_LayoutCardGameRow(int, int, int*);
 int d2_SetForm(int, int);
 int d2_GetControlValue(int);
 
+#if defined(REBREW_GOLD)
+void d2_CloseExpelWorkersWindow(void);
+int gm_ReplacePlayerCardSlot(int a1);
+#define d2_DestroyCardGameForm d2_CloseExpelWorkersWindow
+#define gm_ReplaceActivePlayerCardSlot gm_ReplacePlayerCardSlot
+#endif
+
 /* ADDRESS: GOLDTL 0x005e6e00 */
 /* ADDRESS: GOLD 0x005da180 */
 /* ADDRESS: GOLDDE 0x005da030 */

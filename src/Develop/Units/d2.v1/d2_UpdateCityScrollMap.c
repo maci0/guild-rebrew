@@ -29,10 +29,7 @@ int d2_CreateElement(short x, short y, int type);
 #define ADDR_1015F40 ((int) d2_Windows)
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_14D0020 ((int) ch_CharacterSlots)
 #define ADDR_1038140 ((int) d2_Forms)
-#define ADDR_14D0C20 0x14696e0
 #define MAP_WINDOW_STRIDE 0x3c4
 #define MAP_FORM_STRIDE 684
 #define MAP_RELATED_OFFSET 0x200
@@ -58,20 +55,14 @@ int d2_CreateElement(short x, short y, int type);
 #define ADDR_1015F40 0xfbb3a0
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_14D0020 ((int) ch_CharacterSlots)
 #define ADDR_1038140 ((int) d2_Forms)
-#define ADDR_14D0C20 0x1475b20
 #else
 #define ADDR_86834C 0x86834c
 #define ADDR_868350 0x868350
 #define ADDR_1015F40 0x1015f40
 #define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
-#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
-#define ADDR_14D0020 ((int) ch_CharacterSlots)
 #define ADDR_1038140 ((int) d2_Forms)
-#define ADDR_14D0C20 0x14d0c20
 #endif
 #if !defined(REBREW_GOLD)
 #define MAP_WINDOW_STRIDE 0x3cc

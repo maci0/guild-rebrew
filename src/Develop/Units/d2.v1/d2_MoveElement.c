@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+extern char d2_ResourceFilePath[];
 /* clang-format on */
 #ifndef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
@@ -71,7 +72,7 @@ void d2_PositionControl(short x, short y, int id)
 		}
 		return;
 	case 0x41:
-		*(int*) (0xfa6024 + rec->bild_offset * 0x160) = x;
+		*(int*) (((int) d2_ResourceFilePath + 0x104) + rec->bild_offset * 0x160) = x;
 		*(int*) (0xfa6028 + rec->bild_offset * 0x160) = rec->y;
 		break;
 	}

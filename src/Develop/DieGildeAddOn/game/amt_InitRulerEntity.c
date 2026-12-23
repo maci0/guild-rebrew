@@ -53,6 +53,14 @@ char* gm_LookupHistoricalEntry(int, int*);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
+#if defined(REBREW_GOLD)
+#define gm_PickRandomType26HeadPortrait gm_PickRandomHeadPortrait
+#endif
+
+#if defined(REBREW_GOLDDETL)
+#define gm_PickRandomHeadPortrait gm_PickRandomType26HeadPortrait
+#endif
+
 /* ADDRESS: GOLDDETL 0x0049c010 */
 /* ADDRESS: GOLD 0x004adbb0 */
 /* ADDRESS: GOLDDE 0x004adbb0 */

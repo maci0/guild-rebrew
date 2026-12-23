@@ -1,5 +1,8 @@
 /* Count slots [p]==1 with [p-0xf]==a. */
 
+#include "Develop/client_types.h"
+extern Rec18_68da68 amt_OfficeSlots[42];
+extern Rec2d_9a3800 cm_CrimeRecords[512];
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004f39b0 */
 /* ADDRESS: GOLDDE 0x004f39b0 */
@@ -9,7 +12,7 @@ int gm_CountStraftatenForEntity(int a)
 	int n;
 
 	n = 0;
-	for (p = 0x91f725; p < 0x925125; p += 0x2d) {
+	for (p = ((int) cm_CrimeRecords + 0x25); p < ((int) amt_OfficeSlots + 0x5); p += 0x2d) {
 		if (*(int*) (p - 0xf) == a && *(int*) p == 1) {
 			n++;
 		}
@@ -24,11 +27,7 @@ int gm_CountStraftatenForEntity(int a)
 	int p;
 	int n;
 	n = 0;
-#if defined(REBREW_GOLDDETL)
-	for (p = 0x94b8e5; p < 0x9512e5; p += 0x2d) {
-#else
-	for (p = 0x9a3825; p < 0x9a9225; p += 0x2d) {
-#endif
+	for (p = ((int) cm_CrimeRecords + 0x25); p < ((int) amt_OfficeSlots + 0x5); p += 0x2d) {
 		if (*(int*) (p - 0xf) == a && *(int*) p == 1) {
 			n++;
 		}

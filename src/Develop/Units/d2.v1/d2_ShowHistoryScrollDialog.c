@@ -1,3 +1,5 @@
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 #if !defined(REBREW_GOLD)
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -371,7 +373,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 		d2_SetForm(h, 2);
 		io_AppendText((char*) 0x10b0);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
-		q = (int*) (0xf8f384 + w * 0x3c4);
+		q = (int*) (((int) d2_Windows + 0x264) + w * 0x3c4);
 		*q = 0x18;
 		d2_SetForm(h, 1);
 		io_AppendText("$C%s", text);

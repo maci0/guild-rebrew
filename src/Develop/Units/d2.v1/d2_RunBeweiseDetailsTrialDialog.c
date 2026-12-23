@@ -6,7 +6,6 @@ extern char* txt_TextEntries[];
 #include <string.h>
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
-extern char str_privillegien_Beweise_Details[];
 
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
@@ -34,7 +33,6 @@ void d2_DestroyForm(int index);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) ((char*) txt_TextEntries + 0x4ff4))
-#define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 /* ADDRESS: GOLD 0x005cdce0 */
 /* ADDRESS: GOLDDE 0x005cdb90 */
@@ -71,7 +69,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 		flag = 0;
 	}
 	d2_SortCrimeRecordsByKind(n, rows);
-	dlg = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
+	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Details");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;
@@ -125,10 +123,9 @@ typedef struct {
 	int pad[4];
 } D2_TRIAL_CRIME_KIND;
 
-#include "Develop/client_types.h"
-extern char str_privillegien_Beweise_Details[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/crime_description.h"
@@ -153,7 +150,6 @@ int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
-#define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */
@@ -191,7 +187,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 		flag = 0;
 	}
 	d2_SortCrimeRecordsByKind(n, rows);
-	dlg = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
+	dlg = d2_LoadForm(0, 0, "privillegien\\Beweise_Details");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;

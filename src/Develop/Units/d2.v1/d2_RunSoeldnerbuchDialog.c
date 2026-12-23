@@ -148,17 +148,7 @@ extern char* g_14abbb0;
 extern char* txt_FireWorkerConfirmMsg;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native  \
                                 operands (D18) */
-#define ADDR_1015F4C ((int) d2_Windows + 0xc)
-#define ADDR_1015F50 0xfbb3b0 /* window-table delta 0x5aba0, as 0x1015f4c */
-#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
-#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
-#define ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
 #else
-#define ADDR_1015F4C ((int) d2_Windows + 0xc)
-#define ADDR_1015F50 0x1015f50
-#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
-#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
-#define ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
 /* ADDRESS: GOLD 0x005ac260 */

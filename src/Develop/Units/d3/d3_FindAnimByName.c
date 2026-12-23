@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_anim.h"
+extern char* d3_AnimListHead;
 #if defined(REBREW_GOLD)
 extern char d3_AnimListSentinel[356];
 #include <stdlib.h>
@@ -10,7 +11,7 @@ char* d3_FindAnimByName(const char* name)
 {
 	char* node;
 
-	node = *(char**) 0xfc26e0;
+	node = d3_AnimListHead;
 	while (node != (char*) d3_AnimListSentinel) {
 		if (stricmp(name, node) == 0) {
 			return node;

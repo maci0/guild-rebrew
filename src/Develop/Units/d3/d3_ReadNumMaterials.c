@@ -1,6 +1,11 @@
 extern void vfs_ReadDwordTL(void* p, void* field);
 extern void* m_alloc(int size, void* pool);
 
+#if defined(REBREW_GOLD)
+void vfs_ReadDword(void* p, void* field);
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDTL 0x0044dcf0 */
 /* ADDRESS: GOLDDETL 0x00443a30 */
 /* ADDRESS: GOLDDE 0x0044f420 */

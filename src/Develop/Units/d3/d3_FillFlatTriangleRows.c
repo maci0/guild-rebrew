@@ -1,4 +1,7 @@
 #include <string.h>
+extern int d3_RasterLeftXStep;
+extern int d3_RasterRightXStep;
+extern int d3_RasterRowOffset;
 extern int d3_RasterLeftX;
 
 #define LEFT_X (d3_RasterLeftX)
@@ -35,9 +38,9 @@ void d3_FillFlatTriangleRows(int rows)
 						--i;
 					}
 				}
-				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
+				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
 				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-				*(unsigned char**) 0xfc2940 += *(int*) 0x1463588;
+				*(unsigned char**) &d3_RasterRowOffset += *(int*) 0x1463588;
 			} while (--count);
 		}
 	}
@@ -60,8 +63,8 @@ void d3_FillFlatTriangleRows(int rows)
 					output = *(unsigned short**) 0xfe73b0;
 				}
 				output = (*(int*) 0x14661a0) + output;
-				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
+				RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
+				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
 				*(unsigned short**) 0xfe73b0 = output;
 			} while (--count);
 		}

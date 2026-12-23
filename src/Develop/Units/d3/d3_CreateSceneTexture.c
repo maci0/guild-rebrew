@@ -1,4 +1,5 @@
 #include <string.h>
+extern unsigned char g_633450;
 
 void* d3_AllocTextureSlot(int c, int* out);
 void* m_alloc(int, int);
@@ -108,12 +109,12 @@ int d3_CreateSceneTexture(
 		p[0x1c] = 0;
 		p[0x14] = -1;
 		(d3_TextureCount)++;
-		if (*(unsigned char*) 0x633450 != 0) {
+		if (g_633450 != 0) {
 			((void (*)(int*, unsigned int, unsigned int)) d3_AcquireCachedSurface)(p, fmtMode, palPtr);
 			return (int) p;
 		}
 		p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) d3_AllocateTexturePalette)(palPtr, fmtMode, buf);
-		p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], 0x5fd168);
+		p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], ((int) "d3_ts:LoadTextureSoft(data)"));
 		return (int) p;
 	}
 	return 0;

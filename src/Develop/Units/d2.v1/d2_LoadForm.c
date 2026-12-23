@@ -5,6 +5,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
+extern char* d3_FlaggedObjects[];
 extern GOLD_GUI_WINDOW d2_Windows[];
 extern char d2_FormPageWindows[];
 extern char d2_Forms[];
@@ -33,7 +34,6 @@ void d2_SetBackgroundTexture(char* name, int win);
 int d2_FindResourceByName(const char* name);
 int d2_AddElementToWindow(short, short, int, int);
 int txt_FindEntryIndex(const char*);
-int d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
 #if defined(REBREW_GOLD)
 int d2_AddWindowValueGauge(
 	int x,
@@ -97,12 +97,12 @@ int d2_LoadForm(short x, short y, char* name)
 	unsigned char aux0;
 
 	strcpy(path, name);
-	if (!I32(0x6ed984)) {
+	if (!I32(((int) &d2_LoadFormDirectFlag))) {
 		strcpy(path, (char*) d2_FormsPath);
 		strcat(path, name);
 		strcat(path, ".form");
 	}
-	file = vfs_Tfopen(path, "rb", vfs_RootDir);
+	file = vfs_Tfopen(path, "rb", (void*) vfs_RootDir);
 	if (!file) {
 		sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
 		return -1;
@@ -122,10 +122,10 @@ int d2_LoadForm(short x, short y, char* name)
 	}
 	CloseVfsStream(file);
 	slot = 1;
-	if (I32(0xfb1450)) {
-		p = 0xfb1450;
+	if (I32(((int) d2_Forms + 0x430))) {
+		p = ((int) d2_Forms + 0x430);
 		do {
-			if (p >= 0xfb91e4) {
+			if (p >= ((int) d3_FlaggedObjects + 0x4)) {
 				return -1;
 			}
 			q = (int*) (p + 0x2ac);
@@ -137,7 +137,7 @@ int d2_LoadForm(short x, short y, char* name)
 		}
 	}
 	dialogOff = slot * 0x2ac;
-	I32(dialogOff + 0xfb11b4) = I32(((int) &d2_MaxAllocatedElementId)) - 1;
+	I32(dialogOff + ((int) d2_Forms + 0x194)) = I32(((int) &d2_MaxAllocatedElementId)) - 1;
 	if (count > 0) {
 		legacy_form_record = (char*) 0x633f18;
 		form_v2_parent_slot = (char*) 0x68dd68;
@@ -225,13 +225,13 @@ int d2_LoadForm(short x, short y, char* name)
 					resource = d2_FindResourceByName(record + 0xf90);
 					I32(window + 0x278) = resource;
 					if (resource == -1) {
-						I32(window + 0x278) = I32(0x5fe744);
+						I32(window + 0x278) = I32(((int) &d2_WinBorderResourceId));
 					}
 				}
 			}
 			d2_Controls[I32(window + 0x26c)].f40 = dialogOff + (int) d2_Forms;
 			windowID = *winSlot;
-			I32(dialogOff + 0xfb11a4)++;
+			I32(dialogOff + ((int) d2_Forms + 0x184))++;
 			j = 0;
 			if (S16(record + 0xcc) > 0) {
 				coords = record + 0xc;
@@ -264,8 +264,14 @@ int d2_LoadForm(short x, short y, char* name)
 					else if (q[-0x330] == 'A') {
 						aux = (unsigned char*) q;
 						aux0 = aux[0];
-						element =
-							d2_AttachWindowInputIcon(S16(coords), S16(coords + 0x60), aux[1], aux[2], aux0, windowID);
+						element = d2_AddWindowInputIcon(
+							S16(coords),
+							S16(coords + 0x60),
+							aux[1],
+							aux[2],
+							(unsigned char) aux0,
+							windowID
+						);
 						d2_Controls[element].f40 = dialogOff + (int) d2_Forms;
 					}
 					else if (q[-0x330] == 'E') {
@@ -320,14 +326,14 @@ int d2_LoadForm(short x, short y, char* name)
 			legacy_form_record += 0xed4;
 		} while (i < count);
 	}
-	I32(dialogOff + 0xfb11bc) = 1;
-	I32(dialogOff + 0xfb11b0) = 1;
-	I32(dialogOff + 0xfb11c0) = 1;
+	I32(dialogOff + ((int) d2_Forms + 0x19c)) = 1;
+	I32(dialogOff + ((int) d2_Forms + 0x190)) = 1;
+	I32(dialogOff + ((int) d2_Forms + 0x1a0)) = 1;
 	I32(dialogOff + d2_Forms) = slot;
 	I32(((int) &d2_CurrentFormIndex)) = slot;
-	I32(0x6ed984) = 0;
+	I32(((int) &d2_LoadFormDirectFlag)) = 0;
 	strcpy((char*) (dialogOff + ((int) d2_Forms + 0x22c)), name);
-	window = (char*) &d2_Windows[I32(dialogOff + 0xfb1024)];
+	window = (char*) &d2_Windows[I32(dialogOff + ((int) d2_Forms + 0x4))];
 	if (x != 0 && y != 0) {
 		d2_PositionControl(x, y, I32(window + 0x26c));
 	}
@@ -407,7 +413,7 @@ int d2_LoadForm(int posX, int posY, char* formName)
 		strcat(formPath, formName);
 		strcat(formPath, ".form");
 	}
-	form_stream_handle = (int) vfs_Tfopen(formPath, (char*) FORM_ADDR(((int) "rb"), "rb"), (void*) vfs_RootDir);
+	form_stream_handle = (int) vfs_Tfopen(formPath, (char*) "rb", (void*) vfs_RootDir);
 	if (!form_stream_handle) {
 		sprintf(error_message_buffer, s_67d774, formName);
 		return -1;

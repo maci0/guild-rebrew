@@ -12,13 +12,7 @@ extern char ch_SceneDebugSwitch; /* scene debug switch */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern double dbl_1_0_alt;
-extern float flt_1_7;
-extern float flt_1_9;
 extern float g_6629b4;
-
-extern char str_s_s_4[];          /* "%s_%s" */
-extern char str_bewegung_gehen[]; /* "bewegung/gehen" */
 
 int d3sm_GetObjectSuperMap(char*);
 /* clang-format off */
@@ -41,12 +35,7 @@ void ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200
-#define dbl_1_0_alt 1.0
-#define flt_1_7 (*(float*) 0x5eb89c)
-#define flt_1_9 (*(float*) 0x5eb898)
-#define g_6629b4 (*(float*) 0x5eb894)
-#define str_s_s_4 "%s_%s"
-#define str_bewegung_gehen "bewegung/gehen"
+#define g_6629b4 (2.2f)
 #else
 #define CH_WALK_MODEL_FIELD 0x204
 #endif
@@ -70,7 +59,7 @@ void ch_WalkOnPath(char* obj)
 		return;
 	}
 	if (obj[0x190] != 0) {
-		sprintf(buf, str_s_s_4, str_bewegung_gehen, inst + 0x130);
+		sprintf(buf, "%s_%s", "bewegung/gehen", inst + 0x130);
 		vfs_ToSlashes(buf);
 		anim = *(char**) (inst + 0x70);
 		if (anim != 0) {
@@ -168,7 +157,7 @@ void ch_WalkOnPath(char* obj)
 		}
 		cell = ch_AdjustHeightToGround(obj);
 		ch_PlayFootstepSound(obj, cell);
-		if (*(float*) (inst + 0x1a4) < dbl_1_0_alt) {
+		if (*(float*) (inst + 0x1a4) < 1.0) {
 			speed = *(float*) (inst + 0x1a4);
 			*(float*) (inst + 0x1a4) = speed + 0.01f;
 		}
@@ -202,10 +191,10 @@ void ch_WalkOnPath(char* obj)
 		}
 		if (*(unsigned int*) (inst + 4) & 8) {
 			if (cell != 0xb && cell != 6) {
-				*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_1_7;
+				*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 1.7f;
 				return;
 			}
-			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_1_9;
+			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 1.9f;
 			return;
 		}
 		if (cell != 0xb && cell != 6) {
@@ -218,13 +207,8 @@ void ch_WalkOnPath(char* obj)
 #if defined(REBREW_GOLD)
 #undef ch_UpdateTime
 #undef d3_CurrentContextIndex
-#undef dbl_1_0_alt
-#undef flt_1_7
-#undef flt_1_9
 #undef g_6629b4
 #undef ch_GameWalkSpeedScale
-#undef str_s_s_4
-#undef str_bewegung_gehen
 #endif
 }
 char ch_SceneDebugSwitch = 0;

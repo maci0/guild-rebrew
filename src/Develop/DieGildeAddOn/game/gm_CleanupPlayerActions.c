@@ -4,6 +4,12 @@ void he_CancelEntityActions0x23(unsigned short*);
 void gm_PlayerActionCleanupNoop(unsigned short*);
 void amt_ClearEntityOffices(unsigned short*);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(unsigned short*);
+#define gm_PlayerActionCleanupNoop d2_NoOp
+#endif
+
 /* ADDRESS: GOLDDETL 0x004f1df0 */
 /* ADDRESS: GOLDDE 0x00503c20 */
 void gm_CleanupPlayerActions(unsigned short* e)

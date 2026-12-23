@@ -1,11 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_SERVERDE)
 #define gv_CalcDecayReduction gv_GetUpgradeBonus
-#define flt_50_0 50.0f
 #define flt_0_0 0.0f
 #else
 extern char* gm_CityEntity;
-extern float flt_50_0;
 #endif
 
 void cm_RequestChangeFloat(int id, int kind, float v);
@@ -24,7 +22,7 @@ int gm_DecayServantHealth(char* entity)
 	graveyard = *(char**) (entity + 0x16c);
 	if (graveyard != 0 && *(unsigned short*) (graveyard + 0x27) != 0xffff &&
 		*(unsigned short*) (graveyard + 0x27) != *((unsigned short*) gm_CityEntity)) {
-		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * flt_50_0;
+		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * 5.0e1f;
 		remaining = *(float*) (entity + 0x1c) - decay;
 		cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, -decay);
 		if (!(remaining <= flt_0_0)) {
@@ -39,6 +37,5 @@ int gm_DecayServantHealth(char* entity)
 
 #if defined(REBREW_SERVERDE)
 #undef gv_CalcDecayReduction
-#undef flt_50_0
 #undef flt_0_0
 #endif

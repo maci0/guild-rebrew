@@ -1,12 +1,6 @@
 #include <string.h>
 extern int d3_RasterHeightParam;
 
-#ifdef REBREW_GOLD
-#define VA_456590 ((int) d3_BindShadowMapTexture)
-#else
-#define VA_456590 ((int) d3_BindShadowMapTexture)
-#endif
-
 typedef struct Col {
 	unsigned char a;
 	unsigned char b;
@@ -35,6 +29,9 @@ void d3_ReleaseTexture(int);
 int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
+extern char d3_ShadowSizeThresholds[];
+extern char* d3_FlaggedObjects[];
+extern int d3_FlaggedObjectCount;
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern unsigned int d3s_ShadowCacheCapacity;
@@ -74,11 +71,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 	t->owner = owner;
 	if (t->id != id || t->flag != flag) {
 		if (t->h != 0) {
-#if defined(REBREW_GOLD)
 			d3_ReleaseTexture(t->h);
-#else
-			d3_ReleaseTexture(t->h);
-#endif
 		}
 		memset(&c, 0, sizeof(c));
 #if defined(REBREW_GOLD)
@@ -91,7 +84,8 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
+		t->h =
+			d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, ((int) d3_ShadowSizeThresholds + 0x8), flag);
 #else
 		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
@@ -179,10 +173,10 @@ void d3_InitShadowSystem(
 		*(unsigned int*) 0x633dc4 = cells;
 	}
 	d3_ShadowSupermapDepth = gridParam;
-	*(void**) 0xfb9218 = m_alloc((cells * 48), 0x5fce14);
+	*(void**) 0xfb9218 = m_alloc((cells * 48), ((int) "d3s:BuildingPolyBuffer(Shadow)"));
 	*(int*) 0xfb925c = 0;
-	*(void**) 0xfb9258 = m_alloc(((*(unsigned int*) 0x633dc4 >> 4) * 600), 0x5fcdf4);
-	*(unsigned char*) 0xfb91f0 = 1;
+	*(void**) 0xfb9258 = m_alloc(((*(unsigned int*) 0x633dc4 >> 4) * 600), ((int) "d3s:BuildingPointBuffer(Shadow)"));
+	*(unsigned char*) ((char*) d3_FlaggedObjects + 0x10) = 1;
 	d3_ShadowMapEnabled = 1;
 	*(int*) 0xfb9220 = 0;
 	*(float*) &d3_RasterHeightParam = 0.0f;
@@ -199,11 +193,11 @@ void d3_InitShadowSystem(
 	*(float*) 0xfb9254 = 0.0f;
 	d3_ShadowFormatFlag = flag;
 	d3s_CreateCache(cacheCount, cacheAge);
-	*(int*) 0xfb91e0 = 0;
-	*(int*) 0xfb9264 = 0;
-	*(int*) 0xfb91e4 = 0;
-	*(int*) 0xfb91e8 = 0;
-	*(int*) 0xfb91ec = 0;
+	*(int*) d3_FlaggedObjects = 0;
+	d3_FlaggedObjectCount = 0;
+	*(int*) ((char*) d3_FlaggedObjects + 0x4) = 0;
+	*(int*) ((char*) d3_FlaggedObjects + 0x8) = 0;
+	*(int*) ((char*) d3_FlaggedObjects + 0xc) = 0;
 }
 
 void m_FreeTracked(void*);

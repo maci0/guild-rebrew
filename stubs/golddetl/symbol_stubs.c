@@ -817,6 +817,7 @@ char d3_ModelListSentinel[1] = {0};
 char* d3_ModelListTail = 0;
 const char d3_NegPi[1] = {0};
 int d3_NextTextureId = 0;
+unsigned char d3_NoTextures = 0;
 int d3_ObjectBasePathDir = 0;
 char* d3_ObjectListHead = 0;
 void* d3_OctreeAuxBuffer = 0;
@@ -1048,19 +1049,12 @@ int d3snd_WorkerOrderSampleBank = 0;
 const char dbl_0_0[1] = {0};
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
-const double dbl_0_08 = 0;
-const double dbl_0_12 = 0;
 const double dbl_0_2 = 0;
 const double dbl_0_5 = 0;
 const double dbl_100_0 = 0;
-double dbl_1_0 = 0;
 const char dbl_1_0_alt[1] = {0};
-const double dbl_2_4 = 0;
-const double dbl_2_5 = 0;
-const double dbl_2_6 = 0;
 const char dbl_2_9081633[1] = {0};
 const double dbl_5_0 = 0;
-const double dbl_neg_0_04 = 0;
 int dd_LineVertexCount = 0;
 void* dd_LineVertexData = 0;
 int dword_100f1dc = 0;
@@ -1121,18 +1115,13 @@ char evt_StringArguments[1] = {0};
 char evt_StringResult[1] = {0};
 char* evt_WaitingScriptTask = 0;
 const float flt_0_0 = 0;
-const float flt_0_01 = 0;
 const float flt_0_02 = 0;
 const float flt_0_1 = 0;
 const float flt_0_25 = 0;
-const float flt_0_5 = 0;
 const float flt_100_0 = 0;
 const char flt_1_0[1] = {0};
 const float flt_1_25 = 0;
-const float flt_1_7 = 0;
-const float flt_1_9 = 0;
 const float flt_20_0 = 0;
-const float flt_50_0 = 0;
 const char flt_525_0[1] = {0};
 float flt_5_33 = 0;
 const float flt_63_0 = 0;
@@ -1141,7 +1130,6 @@ float flt_665ecc = 0;
 float flt_677684[1] = {0};
 float flt_677688 = 0;
 const float flt_7000_0 = 0;
-const float flt_inv_255 = 0;
 const float flt_inv_42 = 0;
 const float flt_neg_2_5 = 0;
 const float flt_neg_4_0 = 0;
@@ -2508,6 +2496,7 @@ char sb_VoicePoolBase[1] = {0};
 char* sb_Voices = 0;
 int sb_VoicesFadingOut = 0;
 int sb_WaveDriver = 0;
+unsigned short shp_HalfPixelMask16 = 0;
 int shp_KeyColor = 0;
 int shp_ShapeBlendMode = 0;
 int shp_SuppressDraw = 0;
@@ -2518,50 +2507,10 @@ char srv_EntityKindNames[1] = {0};
 int srv_MaxPlayers = 0;
 unsigned int srv_OverflowConnectionFlags = 0;
 char str_6776b8[1] = {0};
-char str_BGF[5] = {0};
-char str_Brand[1] = {0};
-char str_Brand_Betroffen[1] = {0};
-char str_Brand_Zerstoert[1] = {0};
-char str_Brand_l[1] = {0};
-char str_CreateDevice_GUID_SysKeyboard[1] = {0};
-char str_CreateDevice_SysMouse[1] = {0};
-char str_DirectInputCreate_BetadiVersion[1] = {0};
-char str_DirectInputCreate_Invalidparam[1] = {0};
-char str_DirectInputCreate_OldVersion[1] = {0};
-char str_DirectInputCreate_OutOfMemory[1] = {0};
-char str_Menu_CHOOSEPROFESSION[1] = {0};
-char str_Misc_Loading_game[1] = {0};
-char str_Misc_Loading_net[1] = {0};
-char str_NACHRICHTEN_FRIEDHOF_08[1] = {0};
-char str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE[1] = {0};
-char str_SetCooperativeLevel_SysMouse_InvalidParam[1] = {0};
-char str_SetCooperativeLevel_SysMouse_Unknown_error[1] = {0};
-char str_SetDataFormat_SysMouse_dfDIMouse[1] = {0};
-char str_SetDataFormat_c_dfDIKeyboard[1] = {0};
-char str_SetEventNotification_SysMouse[1] = {0};
-char str_Set_buffer_size_SysMouse[1] = {0};
-char str_Stichflamme_s[1] = {0};
-char str_arbeit_schoepfen[1] = {0};
-char str_bewegung_gehen[1] = {0};
 int str_bewegung_zu_boden_sinken = 0;
-char str_brand_he_i_i[1] = {0};
-char str_d3_io_LoadAGF_poi[19] = {0};
-char str_d3_io_LoadAGF_pol[19] = {0};
-char str_d3_io_LoadAGF_texref[22] = {0};
-char str_d3_io_LoadAGF_texset[22] = {0};
-char str_d3_io_LoadAGI_obj[19] = {0};
-char str_d3_io_Materials_bool[22] = {0};
-char str_d3_io_RemoveDoubleMaterials[28] = {0};
-char str_d3_io_RemoveUnusedMaterials[28] = {0};
-char str_d3_io_TempMat_ReOrder[23] = {0};
-char str_dummy_FAHNE[1] = {0};
 int str_dummy_TRANSPORTER = 0;
 char str_dummy_TUER[1] = {0};
 char str_empty[1] = {0};
-char str_privillegien_Beweise_Details[1] = {0};
-char str_rb[1] = {0};
-char str_s_s_4[1] = {0};
-char str_specialEvents_hausbrand_esc[1] = {0};
 char* sv_ActiveSceneCharacter = 0;
 int sv_ActiveSceneDialogId = 0;
 int sv_ClickedObjekt = 0;
@@ -2663,11 +2612,6 @@ char s_68b0d8[1] = "";
 char s_68b300[1] = "";
 char s_68be9c[1] = "";
 char s_68d580[1] = "";
-char s_68d704[1] = "";
-char s_68d714[1] = "";
-char s_68d730[1] = "";
-char s_68d74c[1] = "";
-char s_68d760[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
 char s_699784[1] = "";
@@ -2675,31 +2619,14 @@ char s_699820[1] = "";
 char s_69982c[1] = "";
 char s_69983c[1] = "";
 char s_699858[1] = "";
-char s_6a1e3c[1] = "";
-char s_6a1e4c[1] = "";
-char s_6a1e54[1] = "";
 char s_6a23e0[1] = "";
 char s_6a2430[1] = "";
 char s_6a2490[1] = "";
 char s_6a2498[1] = "";
 char s_6a24a8[1] = "";
-char s_6a3fe0[1] = "";
-char s_6a3ff4[1] = "";
-char s_6a3ffc[1] = "";
-char s_6a4008[1] = "";
-char s_6a4010[1] = "";
-char s_6a401c[1] = "";
 char s_6a6a40[1] = "";
 char s_6a6a60[1] = "";
 char s_6a6dc4[1] = "";
-char s_6ac494[1] = "";
-char s_6acc74[1] = "";
-char s_6acf90[1] = "";
-char s_6acf98[1] = "";
-char s_6acfb4[1] = "";
-char s_6acfcc[1] = "";
-char s_6acfdc[1] = "";
-char s_6ad004[1] = "";
 char s_6b5c60[1] = "";
 char s_7e1ae0[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
@@ -2721,6 +2648,11 @@ char s_WSAEWOULDBLOCK[1] = "";
 char s_WSANOTINITIALISED[1] = "";
 
 /* Special forwarding stubs */
+int am_RunBuergermeisterUpgrade(void)
+{
+	return 0;
+}
+
 void ch_EnsureCharacterMeshes(char* character)
 {
 	(void) character;
@@ -2732,27 +2664,7 @@ void d2_WindowScrollChangedNoop(int index)
 }
 
 /* Function stubs */
-float* __stdcall D3DXMatrixMultiplyDispatch(float* a, float* b, float* c)
-{
-	return (void*) 0;
-}
-
-float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float d)
-{
-	return (void*) 0;
-}
-
-float* __stdcall D3DXVec3ProjectDispatch(float* a, float* b, void* c, float* d, float* e, float* f)
-{
-	return (void*) 0;
-}
-
 int __cdecl PrintInt(void)
-{
-	return 0;
-}
-
-int __cdecl RunScriptString(void)
 {
 	return 0;
 }
@@ -2782,11 +2694,6 @@ int __cdecl ai_StartUseSeance(void)
 	return 0;
 }
 
-int __cdecl am_RunBuergermeisterUpgrade(void)
-{
-	return 0;
-}
-
 int __cdecl am_RunBuyObjektAP(void)
 {
 	return 0;
@@ -2810,11 +2717,6 @@ void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 
-int __cdecl cm_RunDummyUnversehrtheit(void)
-{
-	return 0;
-}
-
 void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
@@ -2832,11 +2734,6 @@ void __cdecl d2_NoopTargetPickerCallback(void)
 {
 }
 
-int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
-{
-	return 0;
-}
-
 void* __cdecl d3_GetSceneState(void)
 {
 	return (void*) 0;
@@ -2847,10 +2744,6 @@ int __cdecl d3_InflateObjectTree(int a)
 	return 0;
 }
 
-void __cdecl d3_RecalculateMeshNormals(void* m)
-{
-}
-
 void __cdecl d3_ShutdownFinalNoop(void)
 {
 }
@@ -2859,22 +2752,12 @@ void __cdecl d3_ShutdownNoop(void)
 {
 }
 
-char* __cdecl d3_SpawnCityMarkerObject(char* name)
-{
-	return (void*) 0;
-}
-
 void __cdecl d3_UniverseCleanupNoop(int a)
 {
 }
 
 void __cdecl d3_UniverseFloorInitNoop(int a)
 {
-}
-
-int __cdecl ecmd_Dummy(void)
-{
-	return 0;
 }
 
 int __cdecl ecmd_PrintFloat(void)
@@ -2887,15 +2770,6 @@ void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
 }
 
 int __cdecl evt_PrintStub(void)
-{
-	return 0;
-}
-
-void __cdecl gm_ClearMissionJobs(void)
-{
-}
-
-int __cdecl gm_PickRandomHeadPortrait(void)
 {
 	return 0;
 }
@@ -2913,16 +2787,7 @@ void __cdecl gm_SessionInitNoop(void)
 {
 }
 
-int __cdecl gm_SumContainerCredits(int containerId)
-{
-	return 0;
-}
-
 void __cdecl he_AllocDummyEvent(void)
-{
-}
-
-void __cdecl he_AllocSellObjekt(void* record)
 {
 }
 
@@ -2944,63 +2809,7 @@ int __cdecl he_EventShutdownPreCoreNoop(void)
 	return 0;
 }
 
-void __cdecl he_FinishCourtAction(void)
-{
-}
-
-void __cdecl he_FreeActionEvent154Thunk(void)
-{
-}
-
-void __cdecl he_FreeActionEvent41Thunk(void)
-{
-}
-
-void __cdecl he_FreeActionHandler123InitThunk(void)
-{
-}
-
-void __cdecl he_FreeActionHandler123StepThunk(void)
-{
-}
-
-void __cdecl he_FreeActionThunk(void)
-{
-}
-
-void __cdecl he_InitEntlassen(void)
-{
-}
-
-void __cdecl he_InitGebSpionage(void)
-{
-}
-
-void __cdecl he_InitMeisterpruefungNotice(void)
-{
-}
-
-void __cdecl he_InitRaubzug(void)
-{
-}
-
-void __cdecl he_InitSimKrankheiten(void)
-{
-}
-
-void __cdecl he_InitializeAction41Time(void)
-{
-}
-
-void __cdecl he_ResetActionEndTime(void)
-{
-}
-
 void __cdecl he_RunDummyEvent(void)
-{
-}
-
-void __cdecl he_RunFreeAction(char* u)
 {
 }
 
@@ -3012,55 +2821,11 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 {
 }
 
-void __cdecl he_StartBuildingExpansion(char* e)
-{
-}
-
-void __cdecl he_StartCaptiveReleaseOffer(void)
-{
-}
-
-void __cdecl he_StartCourtAction(void)
-{
-}
-
-void __cdecl he_StartFreeAction(void)
-{
-}
-
 void __cdecl he_StartGebaeudeBauen(char* a)
 {
 }
 
-void __cdecl he_StartHireWorkerJob(char* object)
-{
-}
-
-void __cdecl he_StartMeisterpruefungNotice(void)
-{
-}
-
-void __cdecl he_StartMeisterpruefungPrompt(char* object)
-{
-}
-
-void __cdecl he_StartPeriodicApDrain(char* a1)
-{
-}
-
-void __cdecl he_StartRaubritter(void)
-{
-}
-
-void __cdecl he_StartSideChange(char* e)
-{
-}
-
 void __cdecl he_StartVorkommenGefundenMsg(void)
-{
-}
-
-void __cdecl he_StartWorkerStealAction(void)
 {
 }
 

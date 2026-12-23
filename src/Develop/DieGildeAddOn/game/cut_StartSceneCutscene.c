@@ -7,7 +7,7 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #define CUT_FLOOR D3_FLOOR_GOLD
 #define FLOOR_FLAGS renderFlags.u8
-#define CUT_BACK_SURFACE (*(int*) 0x6ed92c)
+#define CUT_BACK_SURFACE (*(int*) &d2_GoldUiDrawingSurface)
 void d3_SetFloorTextureResolution(unsigned int resolution);
 void d3_SetFloorRenderMode(int floor, unsigned char mode, unsigned char flag);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
@@ -32,6 +32,7 @@ void d2_ClearSurface(int);
 int gm_GetSeason(int*);
 void d3_ApplySceneLightingPreset(void);
 #include "Develop/Units/d3/d3_d3d.h"
+extern char* d2_GoldUiDrawingSurface;
 void d2_ReleaseOverlaySprite(int);
 void d2_StartScreenFade(
 	int left,

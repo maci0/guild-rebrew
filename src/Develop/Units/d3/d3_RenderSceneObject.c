@@ -1,12 +1,15 @@
 /* clang-format off */
+#include <stdlib.h>
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_floor_chunk.h"
+extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
 /* clang-format on */
 
 #define SHADOWS_DRAWN (*(unsigned int*) 0x633dc0)
-#define MATERIAL_STATES ((char*) 0xfc3020)
+#define MATERIAL_STATES ((char*) d3_FrustumPlaneSets)
 
 char* d3_SelectObjectLod(char* object);
 unsigned char d3_CalcObjectFrustumMask(char* object, char* mesh, char* camera);
@@ -135,8 +138,8 @@ char d3_RenderSceneObject(char* object, void* context)
 		if (*(int*) (mesh + 0xc) < count) {
 			count = *(int*) (mesh + 0xc);
 		}
-		face = *(char**) (mesh + 4);
 		if (g_633450) {
+			face = *(char**) (mesh + 4);
 			for (; count > 0; count--, face += 0x28) {
 				if (!(face[0x24] & 0x80)) {
 					continue;
@@ -156,15 +159,13 @@ char d3_RenderSceneObject(char* object, void* context)
 			}
 		}
 		else {
+			face = *(char**) (mesh + 4);
 			for (; count > 0; count--, face += 0x28) {
 				if (!(face[0x24] & 0x80)) {
 					continue;
 				}
 				g_fc2dc8[1] = (int) face;
-				depth = *(float*) (*(char**) face + 8);
-				if (depth < *(float*) (*(char**) (face + 4) + 8)) {
-					depth = *(float*) (*(char**) (face + 4) + 8);
-				}
+				depth = __max(*(float*) (*(char**) (face + 4) + 8), *(float*) (*(char**) face + 8));
 				if (depth < *(float*) (*(char**) (face + 8) + 8)) {
 					depth = *(float*) (*(char**) (face + 8) + 8);
 				}

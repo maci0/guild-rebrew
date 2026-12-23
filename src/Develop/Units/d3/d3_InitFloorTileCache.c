@@ -3,6 +3,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
+extern void d3_BlitWeightedFloorRows16NoMMX(
+	char* output,
+	unsigned char* weights,
+	unsigned char** sources,
+	unsigned int size
+);
 
 /* SIZE 0x44 */
 typedef struct {
@@ -79,6 +85,6 @@ void d3_InitFloorTileCache(unsigned int count)
 	flag = *(unsigned char*) 0x631220;
 	*(void**) 0x5fb970 = (void*) d3_BlitWeightedFloorRows16;
 	if (flag == 0) {
-		*(void**) 0x5fb970 = (void*) 0x43eab0;
+		*(void**) 0x5fb970 = (void*) d3_BlitWeightedFloorRows16NoMMX;
 	}
 }

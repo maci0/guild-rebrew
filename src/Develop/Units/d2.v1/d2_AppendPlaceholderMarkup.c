@@ -29,6 +29,7 @@ extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
 
 int sprintf(char*, const char*, ...);
+int printf(const char*, ...);
 int io_SelectDelimitedString(char*, int, int);
 int atoi(char*);
 int io_CopyTrailingDigits(char*, int, char*);
@@ -39,7 +40,7 @@ int ReportMessage(char*);
 int gm_RandomMod(int);
 int gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(void*, int);
-int _ltoa(long, char*, int);
+char* _itoa(int, char*, int);
 int _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x0051c840 */
@@ -262,7 +263,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		case 'T':
 			if (buf[i - 1] == '%') {
-				sprintf(arbeits_buf, "%i%c", 0x3e8, 0x11);
+				printf(arbeits_buf, "%i%c", 0x3e8, 0x11);
 				memmove(buf + i - 1 + strlen(arbeits_buf), buf + i + 1, strlen(buf) - i + 1);
 				memcpy(buf + i - 1, arbeits_buf, strlen(arbeits_buf));
 			}
@@ -317,7 +318,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				break;
 			}
 			if (r != -1) {
-				_ltoa(r, zahl_buf, 10);
+				_itoa(r, zahl_buf, 10);
 				strcpy(num, "%0");
 				strcat(num, zahl_buf);
 				strcat(num, "i");
@@ -408,7 +409,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			}
 			cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
 			if (strlen(cursor) + strlen(buf) < 0x17cf) {
-				strncpy(cursor, buf, i);
+				strncat(cursor, buf, i);
 				cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
 				*(short*) (cursor + strlen(cursor)) = *(short*) " ";
 				*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161b8) = 2;

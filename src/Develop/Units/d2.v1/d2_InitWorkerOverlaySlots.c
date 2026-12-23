@@ -1,3 +1,4 @@
+extern int g_6f40bc[3];
 #if defined(REBREW_GOLD)
 typedef short D2_TEXT_COORD;
 
@@ -47,7 +48,7 @@ void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 		label_cursor[-3] = -1;
 		label_cursor[0] = -1;
 		label_cursor++;
-	} while ((int) label_cursor < 0x6f40c8);
+	} while ((int) label_cursor < ((int) g_6f40bc + 0xc));
 	d2_SetForm(*(int*) (window_context + 0x234), 1);
 	io_AppendText("$C");
 	io_AppendText((char*) 0x1a1f);

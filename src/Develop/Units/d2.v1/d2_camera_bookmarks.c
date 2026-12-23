@@ -92,26 +92,28 @@ void d2_DestroyForm(int);
 #define BOOKMARK_ENTITY_IDS ((int) ((char*) main_CameraBookmarks + 8))
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
+static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
-#define BOOKMARK_FORM_NAME 0x62aa38
-#define BOOKMARK_BUILDING_FORMAT 0x62aa2c
-#define BOOKMARK_ENTITY_FORMAT 0x62aa28
+#define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
+#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
+#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
 #define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
 #define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
 #define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x577b50, paired with GOLDTL operands (D18) */
+static char bookmark_form_name[] = "special\\geb_hotkeys";
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
-#define BOOKMARK_FORM_NAME 0x653cf8
-#define BOOKMARK_BUILDING_FORMAT 0x653cec
-#define BOOKMARK_ENTITY_FORMAT 0x653ce8
+#define BOOKMARK_FORM_NAME ((int) bookmark_form_name)
+#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
+#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
 #define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
 #define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
 #define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
-#define BOOKMARK_BUILDING_FORMAT 0x6a9b48
-#define BOOKMARK_ENTITY_FORMAT 0x6a9b44
+#define BOOKMARK_BUILDING_FORMAT ((int) "%2N8~ %1G")
+#define BOOKMARK_ENTITY_FORMAT ((int) "%1s")
 #define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
 #define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
 #define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)

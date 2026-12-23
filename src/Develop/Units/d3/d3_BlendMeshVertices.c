@@ -36,7 +36,7 @@
 #define F_STEP_K 0.007843138f
 #else
 #define F_STEP_BIAS (128.0f)
-#define F_STEP_K (*(float*) 0x662c78)
+#define F_STEP_K (0.007843138f)
 #endif
 
 #define LAYER_BASE 0x32c

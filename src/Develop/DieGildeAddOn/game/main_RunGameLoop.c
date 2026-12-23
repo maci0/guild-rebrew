@@ -84,6 +84,9 @@ void hst_SetHistoryScrollModeFlag(int);
 /* The German disc check calls the return-one body at 0x529e60. */
 int ai_PrivilegeAction33AlwaysAllowed(void);
 #define main_CheckDisc ai_PrivilegeAction33AlwaysAllowed
+#elif defined(REBREW_GOLD)
+int gm_AlwaysAllowSpecialObjectUse(void);
+#define main_CheckDisc gm_AlwaysAllowSpecialObjectUse
 #else
 int CheckGameDisc(void);
 #define main_CheckDisc CheckGameDisc

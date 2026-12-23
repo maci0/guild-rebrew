@@ -3,6 +3,8 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/client_lighting.h"
+extern char* d3_FlaggedObjects[];
+extern int d3_FlaggedObjectCount;
 /* clang-format on */
 extern char* d3_ShadowLightListHead;
 extern float d3_UnitAxisVectors[3];
@@ -77,9 +79,9 @@ void d3_ProjectNodeShadows(char* node)
 	if (!(*(unsigned char*) (node + 0x212) & 0x80)) {
 		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x210) & 0x80) ? 0 : d3_ActiveCamera, 0);
 	}
-	for (light_index = 0; light_index < *(unsigned int*) 0xfb9264; light_index++) {
+	for (light_index = 0; light_index < *(unsigned int*) &d3_FlaggedObjectCount; light_index++) {
 		ctx = *(char**) (node + 0x1cc);
-		s = ((char**) 0xfb91e0)[light_index];
+		s = ((char**) d3_FlaggedObjects)[light_index];
 		if (ctx == 0) {
 			break;
 		}

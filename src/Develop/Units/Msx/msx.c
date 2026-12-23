@@ -55,6 +55,11 @@ Chan_14cc460* msx_StartTrack(const char* name, int restart)
 	return track;
 }
 
+#if defined(REBREW_GOLD)
+int __stdcall AIL_get_timer_highest_delay(void);
+#define msx_GetTimerHighestDelay AIL_get_timer_highest_delay
+#endif
+
 /* ADDRESS: GOLDDETL 0x0041ce20 */
 /* ADDRESS: GOLD 0x00423b30 */
 /* ADDRESS: GOLDTL 0x0041fe10 */

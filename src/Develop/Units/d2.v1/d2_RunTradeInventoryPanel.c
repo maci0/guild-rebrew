@@ -184,7 +184,7 @@ extern char* d2_TradeRouteDefaultName;
 #define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
 #define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
 #define TRADE_SELL_TEXT 0x144a5d0
-#define TRADE_STALL_BUTTON_TEXTS 0x144a648
+#define TRADE_STALL_BUTTON_TEXTS ((int) txt_TextEntries + 0x3c8)
 #define ADDR_14A5704 0x144a664
 #define TRADE_ITEM_NAMES 0x144c920
 #define TRADE_ITEM_SUFFIX 0x145a220
@@ -209,7 +209,7 @@ extern char* d2_TradeRouteDefaultName;
 #define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
 #define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
 #define TRADE_SELL_TEXT ((int) txt_TextEntries + 0x350)
-#define TRADE_STALL_BUTTON_TEXTS 0x14a56e8
+#define TRADE_STALL_BUTTON_TEXTS ((int) txt_TextEntries + 0x3c8)
 #define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
 #define TRADE_ITEM_NAMES 0x14a79c0
 #define TRADE_ITEM_SUFFIX 0x14b52c0

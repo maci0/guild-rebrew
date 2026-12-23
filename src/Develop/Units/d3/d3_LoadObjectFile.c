@@ -11,6 +11,11 @@ void d3_AppendObjectSibling(char* object, char* sibling);
 void d3_AttachSceneNode(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
+#if defined(REBREW_GOLD)
+int vfs_ReadDword(void* stream, void* dst);
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDETL 0x00440060 */
 /* ADDRESS: GOLDDE 0x0044c3f0 */

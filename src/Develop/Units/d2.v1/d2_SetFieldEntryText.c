@@ -1,6 +1,7 @@
 /* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
+extern char d2_ResourceFilePath[];
 /* clang-format on */
 int d2_MeasureTextWidth(const char*, int);
 
@@ -17,7 +18,7 @@ void d2_SetFieldEntryText(int index, int text_index)
 	char* cursor;
 	int length;
 
-	record = (char*) 0xfa6020 + index * 0x160;
+	record = (char*) ((char*) d2_ResourceFilePath + 0x100) + index * 0x160;
 	window = (char*) d2_Controls[*(int*) (record + 0x134)].parent;
 	if (window == 0) {
 		return;

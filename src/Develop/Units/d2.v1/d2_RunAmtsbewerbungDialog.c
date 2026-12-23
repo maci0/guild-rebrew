@@ -68,6 +68,12 @@ void d2_SetElementEnabled(int, int);
 #define AMT_BUTTON3 d2_AmtButton3Text
 #define AMT_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
 #endif
+
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
+#endif
+
 /* ADDRESS: GOLD 0x005a0370 */
 /* ADDRESS: GOLDDETL 0x0058e1b0 */
 /* ADDRESS: GOLDDE 0x005a0220 */

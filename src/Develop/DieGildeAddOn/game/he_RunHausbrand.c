@@ -17,15 +17,6 @@ extern int d3_RainEffect;
 extern int gm_GameTime;
 extern char gm_EntityIdField[];
 extern char str_empty[];
-extern char str_dummy_FAHNE[];
-extern char str_Brand_Zerstoert[];
-extern char str_arbeit_schoepfen[];
-extern char str_Brand[];
-extern char str_brand_he_i_i[];
-extern char str_specialEvents_hausbrand_esc[];
-extern char str_Brand_Betroffen[];
-extern char str_Stichflamme_s[];
-extern char str_Brand_l[];
 
 int cm_GetCommandStatus(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
@@ -59,17 +50,6 @@ void cm_RequestChangePlayerHe(int, int, int);
 void cm_RequestPlayAnimation(int, char*, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
-#if defined(REBREW_GOLD)
-#define str_dummy_FAHNE "dummy_FAHNE"
-#define str_Brand_Zerstoert "Brand_Zerstoert"
-#define str_arbeit_schoepfen "arbeit/schoepfen"
-#define str_Brand "Brand"
-#define str_brand_he_i_i "brand_he_%i_%i"
-#define str_specialEvents_hausbrand_esc "specialEvents\\hausbrand.esc"
-#define str_Brand_Betroffen "Brand_Betroffen"
-#define str_Stichflamme_s "Stichflamme_s"
-#define str_Brand_l "Brand_l"
-#endif
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDETL 0x00552fc0 */
@@ -114,19 +94,19 @@ void he_RunHausbrand(char* action)
 				if (e->scene_object.s32 != 0) {
 					d3_SelectSceneContext(0, 1);
 					if (action[0xb4] == 1) {
-						r = sb_PrepareVoice(0, str_Brand_l);
+						r = sb_PrepareVoice(0, "Brand_l");
 						if (r != 0 &&
 							(r = (char*) d3snd_AttachSoundSource((int) r, e->scene_object.s32, 0x6b, 2200.0f)) != 0) {
 							d3snd_PlaySource((int) r, 0, 0, 0);
 						}
 					}
 					else if (action[0xb4] == 0) {
-						r = sb_PrepareVoice(0, str_Stichflamme_s);
+						r = sb_PrepareVoice(0, "Stichflamme_s");
 						if (r != 0) {
 							d3snd_PlayObjectSound((int) r, e->scene_object.s32, 0x6b, 2200.0f);
 						}
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
-							d3snd_QueueSound(-8, 0, str_Brand_Betroffen, 0, 100);
+							d3snd_QueueSound(-8, 0, "Brand_Betroffen", 0, 100);
 							if (action[0x104]) {
 								io_FormatTextBuffer(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
@@ -153,18 +133,18 @@ void he_RunHausbrand(char* action)
 						d3_TransformPoint(r, r + 0x4c, pos);
 					}
 					else {
-						r = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, str_dummy_FAHNE);
+						r = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_FAHNE");
 					}
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
 						pos[0] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
 						pos[2] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
 						pos[1] = pos[1] - 20.0;
-						m = evt_LoadGfxScript(str_specialEvents_hausbrand_esc);
+						m = evt_LoadGfxScript("specialEvents\\hausbrand.esc");
 						if (m != 0) {
 							sprintf(
 								m,
-								str_brand_he_i_i,
+								"brand_he_%i_%i",
 								((HE_ACTION_RECORD*) action)->serial,
 								((HE_ACTION_RECORD*) action)->f_b4.u8
 							);
@@ -205,8 +185,8 @@ void he_RunHausbrand(char* action)
 						*q = (int) m;
 						cm_RequestChangePlayerHe((int) m, 0, 0);
 						cm_SendCancelCharacterActions(*q);
-						ch_StartMovement(*q, *(int*) (n + 1), -1, 0, 1, str_Brand);
-						cm_RequestPlayAnimation(*q, str_arbeit_schoepfen, (gm_RandomMod(2) & 0xffff) + 1);
+						ch_StartMovement(*q, *(int*) (n + 1), -1, 0, 1, "Brand");
+						cm_RequestPlayAnimation(*q, "arbeit/schoepfen", (gm_RandomMod(2) & 0xffff) + 1);
 						i++;
 						q++;
 					}
@@ -244,15 +224,15 @@ void he_RunHausbrand(char* action)
 					(unsigned int) tb_TimerTicks > ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d) {
 					d = e->condition_percent.c - i;
 					if (d <= 0) {
-						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
+						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 2, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 					else if (d <= 0xa) {
-						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 1, 100);
+						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 1, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 					else if (d <= 0x19) {
-						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 0, 100);
+						d3snd_QueueSound(-8, 0, "Brand_Zerstoert", 0, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 				}
@@ -284,11 +264,11 @@ void he_RunHausbrand(char* action)
 									pos,
 									80.0f
 								) == 0) {
-								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1, str_Brand);
+								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1, "Brand");
 							}
 							else {
 								if (n != 0) {
-									ch_StartMovement(*p, *(int*) (n + 1), -1, 0, 1, str_Brand);
+									ch_StartMovement(*p, *(int*) (n + 1), -1, 0, 1, "Brand");
 								}
 							}
 						}
@@ -313,13 +293,13 @@ void he_RunHausbrand(char* action)
 			do {
 				if (*p != -1) {
 					cm_SendCancelCharacterActions(*p);
-					ch_StartMovement(*p, e->entity_id.s32, -1, 0, 0, str_Brand);
+					ch_StartMovement(*p, e->entity_id.s32, -1, 0, 0, "Brand");
 				}
 				p++;
 			} while (--i);
 		}
 		for (i = 0; i < 3; i++) {
-			sprintf(buf, str_brand_he_i_i, ((HE_ACTION_RECORD*) action)->serial, i);
+			sprintf(buf, "brand_he_%i_%i", ((HE_ACTION_RECORD*) action)->serial, i);
 			n = evt_FindScriptByName(buf);
 			if (n != 0) {
 				evt_RequestScriptExit((char*) n);

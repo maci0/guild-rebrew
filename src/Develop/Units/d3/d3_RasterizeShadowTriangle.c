@@ -1,7 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_triangle_neighbors.h"
 
 #define NEXT_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2])
-#define PREVIOUS_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2 + 1])
+#define PREVIOUS_VERTEX_INDEX(i) (((int*) d3_TriangleVertexNeighbors)[(i) * 2 + 1])
 void d3_SetupShadowLeftEdgeStep(int top, int bottom);
 #define CEIL_FIXED_Y(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
 
@@ -90,7 +91,7 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	start_scanline = CEIL_FIXED_Y(top_y_fixed);
 	*(unsigned char*) 0xfb9268 = uses_8bit_rows;
 	if (uses_8bit_rows) {
-		*(unsigned char**) 0xfc2940 = *(unsigned char**) 0x1463590 + start_scanline * *(int*) 0x1463588;
+		*(unsigned char**) &d3_RasterRowOffset = *(unsigned char**) 0x1463590 + start_scanline * *(int*) 0x1463588;
 		*(int*) 0xfe75ac = 1;
 	}
 	else {

@@ -1,6 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+extern int g_fc2dcc;
+extern int* g_fc2dc8;
+extern unsigned char dd_BlueBits;
+extern unsigned char dd_GreenBits;
+extern unsigned char dd_RedBits;
 double atan2(double, double);
 #pragma intrinsic(atan2)
 
@@ -181,18 +186,18 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(void**) 0xfc2de0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList1");
 	*(void**) 0xfe75c0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList2");
 	*(unsigned char*) 0xfc2913 |= 8;
-	*(unsigned char*) 0xfc5313 |= 8;
-	*(int*) 0xfc2dcc = 0;
-	*(void**) 0xfc2dc8 = *(void**) 0xfc2de0;
-	d3_InitSceneObject((char*) 0xfc5100);
+	*(unsigned char*) ((char*) &d3_SceneObjectHeadSentinel + 0x213) |= 8;
+	g_fc2dcc = 0;
+	*(void**) &g_fc2dc8 = *(void**) 0xfc2de0;
+	d3_InitSceneObject((char*) &d3_SceneObjectHeadSentinel);
 	d3_InitSceneObject((char*) d3_SceneRootSentinel);
-	*(int*) 0xfc52f0 = (int) d3_SceneRootSentinel;
-	*(int*) ((char*) d3_SceneRootSentinel + 0x1f4) = 0xfc5100;
+	*(int*) ((char*) &d3_SceneObjectHeadSentinel + 0x1f0) = (int) d3_SceneRootSentinel;
+	*(int*) ((char*) d3_SceneRootSentinel + 0x1f4) = ((int) &d3_SceneObjectHeadSentinel);
 	*(int*) &d3_ActiveCamera = 0;
-	*(int*) 0xfc2ffc = (int) d3_ModelListSentinel;
+	*(int*) &d3_ModelListHead = (int) d3_ModelListSentinel;
 	*(int*) 0xfc3000 = 0;
-	*(int*) 0xfc4c3c = 0;
-	*(int*) 0xfc4c40 = 0xfc2e00;
+	*(int*) ((char*) d3_ModelListSentinel + 0x1fc) = 0;
+	*(int*) ((char*) d3_ModelListSentinel + 0x200) = 0xfc2e00;
 	*(int*) ((char*) d3_AnimListSentinel + 0x160) = 0;
 	*(int*) 0xfc26e4 = 0;
 	*(int*) &d3_AnimListHead = (int) d3_AnimListSentinel;
@@ -203,17 +208,13 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	GOLD_CONFIG.f20 = 0;
 	d3_InitTextureStorage(GOLD_CONFIG.texA, 0, GOLD_CONFIG.texB, 0x40);
 	if (GOLD_HARDWARE) {
-		GOLD_HARDWARE = d3d_CreateRenderDevice(
-			8,
-			GOLD_CONFIG.f2c,
-			*(unsigned char*) 0x1464fbd + *(unsigned char*) 0x1463580 + *(unsigned char*) 0x1463570,
-			GOLD_CONFIG.f28
-		);
+		GOLD_HARDWARE =
+			d3d_CreateRenderDevice(8, GOLD_CONFIG.f2c, dd_BlueBits + dd_GreenBits + dd_RedBits, GOLD_CONFIG.f28);
 		if (GOLD_HARDWARE) {
-			d3d_ApplyRenderOptions((void*) 0x5fb5b4);
+			d3d_ApplyRenderOptions((void*) &d3_DefaultRenderStateFlags);
 			d3_SetZEnable(1);
 			*(int*) 0x6334a0 = 0;
-			*(unsigned char*) 0x63342c = GOLD_CONFIG.b3c;
+			d3_TextureMipSkip = GOLD_CONFIG.b3c;
 		}
 	}
 	d3_InitFloorTileRenderer(0x400, 0x40 >> GOLD_CONFIG.tileShift, GOLD_CONFIG.b38, GOLD_CONFIG.b30);

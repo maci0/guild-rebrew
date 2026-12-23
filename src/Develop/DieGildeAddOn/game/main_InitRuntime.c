@@ -13,6 +13,12 @@ void tb_StartTimer(int, int);
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(void);
+#define main_NoopCrashCallback d2_NoOp
+#endif
+
 /* ADDRESS: GOLD 0x00531c00 */
 /* ADDRESS: GOLDTL 0x00538710 */
 /* ADDRESS: GOLDDETL 0x0051ff10 */

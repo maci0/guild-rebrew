@@ -1,16 +1,10 @@
 /* For each 0xa4-strided deal record: decrement its countdown byte and clear the dword 4 bytes
  * before it when the countdown reaches zero. */
 
-#if defined(REBREW_GOLD)
-#define DEALS_FIRST 0x74e1e4
-#define DEALS_END 0x7585e4
-#elif defined(REBREW_GOLDDETL)
-#define DEALS_FIRST 0x77a3a4
-#define DEALS_END 0x7847a4
-#else
-#define DEALS_FIRST 0x7d2024
-#define DEALS_END 0x7dc424
-#endif
+#include "Develop/DieGildeAddOn/game/event_deal.h"
+extern int he_ActiveActionCount;
+#define DEALS_FIRST ((int) he_EventDeals + 0x4)
+#define DEALS_END ((int) &he_ActiveActionCount)
 
 /* ADDRESS: GOLD 0x0053f100 */
 /* ADDRESS: GOLDTL 0x00546ed0 */

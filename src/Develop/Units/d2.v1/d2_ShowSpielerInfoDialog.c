@@ -48,6 +48,7 @@ int __ftol(void);
 /* Repeated from d2_gui.h: the Gold match depends on both coming first. */
 void d2_DrawSkillBar(int, int, char*, int, int);
 int d2_ShowTxt(short, short, char*, int);
+#define d2_RunStudiumOfferDialog d2_RunStudiumDialog
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];

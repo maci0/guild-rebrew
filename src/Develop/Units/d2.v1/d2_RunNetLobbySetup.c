@@ -74,6 +74,20 @@ extern int lb_NetSessionStartYear;
 extern char lb_SavedPlayerFirstName[16];
 extern char lb_SavedPlayerLastName[16];
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_ShowPlayerSelectionForm(void);
+void d2_ShowScenePlayerList(void);
+void d2_ShowSceneSelectionInfo(void);
+int d2_ShowChooseProfessionDialog(int a1);
+int d2_NoOp(void);
+#define d2_InitNetLobbyButtons d2_ShowPlayerSelectionForm
+#define d2_DrawNetLobbyPlayerInfo d2_ShowSceneSelectionInfo
+#define d2_PopulateNetLobbyPlayerList d2_ShowScenePlayerList
+#define d2_ChooseProfession d2_ShowChooseProfessionDialog
+#define d2_ClearBackdropResource d2_NoOp
+#endif
+
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
 /* ADDRESS: GOLDDE 0x00589f10 */

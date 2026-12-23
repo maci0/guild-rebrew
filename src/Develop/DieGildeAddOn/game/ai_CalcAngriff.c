@@ -31,22 +31,8 @@ int gm_GetBuildingProtLevel(unsigned char*);
 int gm_CalcOwnerAndStockValue(char*, int);
 void cm_SendCopyEntityData(char*);
 
-#if defined(REBREW_GOLD)
 #define AI_ATTACK_GRID_BEGIN ((int) gm_CrimeGrid + 0x2)
 #define AI_ATTACK_GRID_END ((int) gm_CrimeGrid + 0xc2)
-#define AI_ATTACK_DEMAND_SCALE 0x5eb914
-#define AI_ATTACK_LEVEL_SCALE 0x5eb804
-#elif defined(REBREW_GOLDDETL)
-#define AI_ATTACK_GRID_BEGIN ((int) gm_CrimeGrid + 0x2)
-#define AI_ATTACK_GRID_END ((int) gm_CrimeGrid + 0xc2)
-#define AI_ATTACK_DEMAND_SCALE 0x615954
-#define AI_ATTACK_LEVEL_SCALE 0x615844
-#else
-#define AI_ATTACK_GRID_BEGIN ((int) gm_CrimeGrid + 0x2)
-#define AI_ATTACK_GRID_END ((int) gm_CrimeGrid + 0xc2)
-#define AI_ATTACK_DEMAND_SCALE 0x662a34
-#define AI_ATTACK_LEVEL_SCALE 0x662924
-#endif
 
 /* ADDRESS: GOLD 0x00481790 */
 /* ADDRESS: GOLDTL 0x00480c60 */
@@ -100,7 +86,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 		for (; (int) row < AI_ATTACK_GRID_END; row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
 				/* pc walks the supply words; demand is pc[-1] */
-				v = (float) pc[-1] * *(float*) AI_ATTACK_DEMAND_SCALE + pc[0];
+				v = (float) pc[-1] * 0.125f + pc[0];
 				/* native compares as !(fmax > v) (C3|C0 test), not the
 				   NaN-safe <= form */
 				if (!(fmax > v)) {
@@ -138,15 +124,14 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			}
 			if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
 				r = (b + a * 8) * 0x18;
-				w = 1.0f -
-					((float) *(unsigned short*) ((char*) &gm_CrimeGrid[0] + r) * *(float*) AI_ATTACK_DEMAND_SCALE +
-					 *(unsigned short*) (AI_ATTACK_GRID_BEGIN + r)) /
-						fmax;
+				w = 1.0f - ((float) *(unsigned short*) ((char*) &gm_CrimeGrid[0] + r) * 0.125f +
+							*(unsigned short*) (AI_ATTACK_GRID_BEGIN + r)) /
+							   fmax;
 			}
 			else {
 				w = 0.0f;
 			}
-			w = (*(float*) AI_ATTACK_LEVEL_SCALE - (float) gm_GetBuildingProtLevel((unsigned char*) p)) * w * 0.5;
+			w = (8.0f - (float) gm_GetBuildingProtLevel((unsigned char*) p)) * w * 0.5;
 			r = gm_RandomMod(0x64) & 0xffff;
 			w = (float) r * w * 0.01;
 			if (cand == 0) {

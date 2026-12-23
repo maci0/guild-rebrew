@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+extern char gm_EntitySlotTable[];
 float gm_RandomFloat01(void);
 void cm_RequestChangeFloat(int, int, float);
 void cm_BeginPacketFieldDelta(void*, int);
@@ -24,15 +25,11 @@ extern FAITH_SLOT g_slot_table[];
 #if defined(REBREW_GOLD)
 int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
-#define FAITH_SCAN_START 0x770b82
+#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
 #else
 int gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime
-#if defined(REBREW_GOLDDETL)
-#define FAITH_SCAN_START 0x79cd42
-#else
-#define FAITH_SCAN_START 0x7f4ca2
-#endif
+#define FAITH_SCAN_START ((int) gm_EntitySlotTable + 0x2)
 #endif
 
 extern int gm_GameTime;

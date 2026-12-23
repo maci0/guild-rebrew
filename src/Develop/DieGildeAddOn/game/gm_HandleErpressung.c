@@ -25,7 +25,6 @@ struct msg {
 };
 
 extern pos14_7f4c00 gm_GameTime;
-extern char s_6acc74[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -49,7 +48,6 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_ACCEPT 0
-#define s_6acc74 "privillegien\\erpressung2"
 #else
 #define ERPRESSUNG_ACCEPT 2
 #endif
@@ -75,7 +73,7 @@ int gm_HandleErpressung(unsigned char* e, ENTITY_SLOT* o)
 		return 0;
 	}
 	chance = gs_CollectEvidenceForTarget(o->entity_id.s32, buf, *(unsigned short*) e);
-	dlg = d2_LoadForm(0, 0, s_6acc74);
+	dlg = d2_LoadForm(0, 0, "privillegien\\erpressung2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

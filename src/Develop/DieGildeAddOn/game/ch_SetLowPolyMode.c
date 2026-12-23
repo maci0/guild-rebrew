@@ -11,6 +11,11 @@ void d3_RemoveObjectAnim(int h);
 
 void ch_LeaveLowPolyUnchanged(char* e);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define ch_LeaveLowPolyUnchanged ((void (*)(char*)) am_RunBuergermeisterUpgrade)
+#endif
+
 /* ADDRESS: GOLDDETL 0x00402860 */
 /* ADDRESS: GOLDDE 0x00402af0 */
 void ch_SetLowPolyMode(unsigned char mode)

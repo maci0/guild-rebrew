@@ -7,8 +7,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#pragma function(memcpy)
-
 extern char str_empty[];
 extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLDTL 0x00494ed0 */
@@ -61,7 +59,7 @@ int am_RegisterMethod(AM_METHOD* d, char* ini)
 					present = 1;
 				}
 			}
-			memcpy(d->saved_effects, d->effects, 32);
+			memmove(d->saved_effects, d->effects, 32);
 		}
 		else {
 			for (i = 0; i < 4; i++) {

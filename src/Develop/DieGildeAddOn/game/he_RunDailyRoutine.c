@@ -110,11 +110,11 @@ void he_RunDailyRoutine(char* action)
 						if (kind != 6 && kind != 7 && ch_CountCharacters(0, 0) < 0x20) {
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x30) + 0x2c));
 							if (other != 0 && other->scene_object.s32 != 0) {
-								char* src;
-
-								src = *(char**) (*(int*) (p + 0x18) + 0x61);
-
-								d3_TransformPoint(src, src + 0x4c, home_world_position);
+								d3_TransformPoint(
+									*(char**) (*(int*) (p + 0x18) + 0x61),
+									*(char**) (*(int*) (p + 0x18) + 0x61) + 0x4c,
+									home_world_position
+								);
 								d3_TransformPoint(
 									other->scene_object.p,
 									other->scene_object.p + 0x4c,

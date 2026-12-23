@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+extern unsigned char g_63373c;
 /* clang-format on */
 void d3_ResetFloorTileCache(void);
 
@@ -11,12 +12,12 @@ void d3_SetFloorTextureMode(unsigned char c)
 	int p;
 	int s;
 
-	if (c == *(unsigned char*) 0x63373c) {
+	if (c == g_63373c) {
 		return;
 	}
 	d3_ResetFloorTileCache();
 	p = d3_CurrentFloor;
-	*(unsigned char*) 0x63373c = c;
+	g_63373c = c;
 	if (p != 0) {
 		d3_RefreshFloorTexturesIfPresent(p);
 	}

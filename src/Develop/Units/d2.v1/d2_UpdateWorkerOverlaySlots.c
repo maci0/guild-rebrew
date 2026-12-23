@@ -98,15 +98,6 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_empty[];
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598930: addresses read from its body (D18) */
-#define ADDR_777CC4 0x720264
-#define ADDR_777CD0 0x720270
-#define ADDR_777CDC 0x72027c
-#else
-#define ADDR_777CC4 0x777cc4
-#define ADDR_777CD0 0x777cd0
-#define ADDR_777CDC 0x777cdc
-#endif
 /* ADDRESS: GOLDTL 0x005b6130 */
 /* ADDRESS: GOLDDETL 0x00598930 */
 void d2_UpdateWorkerOverlaySlots(int book_window, int current_building)

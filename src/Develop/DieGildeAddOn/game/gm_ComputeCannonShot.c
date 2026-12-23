@@ -19,15 +19,16 @@ int gm_RandomMod(int);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern const float gm_CannonShotParameters[5][3];
 
 typedef struct {
 	float values[5];
 } CannonMassEntry;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494c10: addresses read from its body (D18) */
-#define ADDR_665290 0x618178
-#define ADDR_66528C 0x618174
-#define ADDR_665288 0x618170
+#define ADDR_665290 ((int) gm_CannonShotParameters + 0x8)
+#define ADDR_66528C ((int) gm_CannonShotParameters + 0x4)
+#define ADDR_665288 ((int) gm_CannonShotParameters)
 #define ADDR_7728A0 0x71bbc0
 #else
 extern float g_665290[];

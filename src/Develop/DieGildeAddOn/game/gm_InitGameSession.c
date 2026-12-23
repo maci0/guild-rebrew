@@ -24,6 +24,12 @@ int d3_AcquireModel(char*, char*);
 int sb_LoadSampleBank(char*, int);
 void d3_ResetSceneContextIndices(void);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp(void);
+#define gm_SessionInitNoop d2_NoOp
+#endif
+
 /* ADDRESS: GOLDDETL 0x00526430 */
 /* ADDRESS: GOLDDE 0x00537de0 */
 void gm_InitGameSession(void)

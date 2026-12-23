@@ -13,7 +13,7 @@ int ecmd_SetBlocked(int* slot, unsigned char* tag)
 	obj = *slot;
 	if (obj == 0) {
 		g = *(int*) &evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) (g + 0x118), 0x5f2968);
+		evt_LogScriptError(g, *(int*) (g + 0x118), ((int) "SetBlocked: Illegal object..."));
 		return 0;
 	}
 	cur = *(unsigned char*) (obj + 0x212);

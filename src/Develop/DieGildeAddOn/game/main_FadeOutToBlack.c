@@ -45,6 +45,11 @@ void d2_ReleaseOverlaySprite(unsigned char*);
 #define FADE_BLACK_NAME "BLACK"
 #endif
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define d2_ClearBackdropResource d2_NoOp
+#endif
+
 /* ADDRESS: GOLDDETL 0x00526230 */
 /* ADDRESS: GOLDDE 0x00537be0 */
 void main_FadeOutToBlack(void)

@@ -56,6 +56,11 @@ extern char tp_ch_PathGrid[];
 #define PATHGRID_STRIDE 247
 #endif
 
+#if defined(REBREW_GOLD)
+char* d3_FindSceneObjectI(char*, int, int, char*);
+#define d3_FindSceneObjectByPtrOrName d3_FindSceneObjectI
+#endif
+
 /* ADDRESS: GOLDTL 0x004ca970 */
 /* ADDRESS: GOLDDETL 0x004b8150 */
 /* ADDRESS: GOLDDE 0x004c9dc0 */

@@ -36,8 +36,7 @@ void m_FreeTracked(void*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold script table, scratch debug lines and script ID counter. */
-#define evt_LoadedScriptLen (*(int*) 0x14602f0)
-#define evt_NormalizeDebugOffsets ((int*) 0x145e260)
+#define evt_NormalizeDebugOffsets ((int*) ((char*) evt_GfxScriptStack + 0x80))
 #define evt_NextScriptId (*(int*) 0x5f8434)
 #endif
 

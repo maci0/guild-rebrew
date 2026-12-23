@@ -6,8 +6,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#pragma function(memcpy)
-
 typedef struct VFS_DIR VFS_DIR;
 
 /* Native method record: type, 0x20-byte name, three callback pointers and
@@ -255,7 +253,7 @@ int am_InitMethods(void)
 			CloseVfsStream(in);
 			goto bad;
 		}
-		memcpy(&tmp.saved, &tmp.effects, 0x20);
+		memmove(&tmp.saved, &tmp.effects, 0x20);
 		if (tmp.type < 0x49) {
 			am_Methods[tmp.type].type = tmp.type;
 			strcpy(am_Methods[tmp.type].name, tmp.name);

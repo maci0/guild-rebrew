@@ -204,19 +204,19 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	if (d3_CurrentFloor == 0) {
-		clone = *(char**) 0x633df8;
+		clone = *(char**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20);
 		if (clone != 0) {
 			d3sm_Rebuild(clone, 0);
 		}
 		else {
-			(*(char**) 0x633df8) = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
+			(*(char**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20)) = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 		}
 	}
 	else {
-		clone = *(char**) 0x633df8;
+		clone = *(char**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20);
 		if (clone != 0) {
 			d3sm_Destroy(clone);
-			(*(char**) 0x633df8) = 0;
+			(*(char**) ((char*) d3_TerrainLayerSurfaceTypes + 0x20)) = 0;
 		}
 	}
 	universe = (char*) d3_ActiveScene;

@@ -1,8 +1,11 @@
 #include "d3_object.h"
 
 #include "../m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_sorted_triangles.h"
 #include "d3_camera.h"
 #include "d3_float_to_int.h"
+extern unsigned int d3_ClipInputCount;
+extern unsigned int d3_ClipOutputCount;
 
 #ifdef REBREW_GOLD
 #else
@@ -71,7 +74,7 @@ int d3_ClipVertexList(unsigned int* a0)
 	int channel;
 	float dc;
 
-	*(int*) 0x633454 = 0;
+	*(int*) &d3_ClipOutputCount = 0;
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
 		return 0;
 	}
@@ -80,15 +83,15 @@ int d3_ClipVertexList(unsigned int* a0)
 	if (*a0 != 0) {
 		pl = (float*) &a0[3];
 		do {
-			*(int*) 0x633454 = 0;
-			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + 0xfc4c60);
+			*(int*) &d3_ClipOutputCount = 0;
+			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
 			v = cur[0];
 			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
 			inside = dc >= pl[2];
 			k = 0;
-			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
-			cur[*(int*) 0x633458] = v;
-			if (k < *(unsigned int*) 0x633458) {
+			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + ((int) d3_ClipVertexLists));
+			cur[*(int*) &d3_ClipInputCount] = v;
+			if (k < d3_ClipInputCount) {
 				do {
 					v = cur[0];
 					n = cur[1];
@@ -96,7 +99,7 @@ int d3_ClipVertexList(unsigned int* a0)
 					next_inside = dn >= pl[2] ? 1 : 0;
 					if (inside) {
 						*out++ = v;
-						*(int*) 0x633454 = *(int*) 0x633454 + 1;
+						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
 					}
 					if (inside != next_inside) {
 						t = (pl[2] - dc) / (dn - dc);
@@ -126,20 +129,20 @@ int d3_ClipVertexList(unsigned int* a0)
 						tmp->b4f = (unsigned char) channel;
 						*out++ = tmp;
 						tmp++;
-						*(int*) 0x633454 = *(int*) 0x633454 + 1;
+						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
 					}
 					dc = dn;
 					inside = next_inside;
 					k++;
 					cur++;
-				} while (k < *(unsigned int*) 0x633458);
+				} while (k < d3_ClipInputCount);
 			}
-			*(int*) 0x633458 = *(int*) 0x633454;
+			*(int*) &d3_ClipInputCount = *(int*) &d3_ClipOutputCount;
 			pi++;
 			pl += 4;
 		} while (pi < *a0);
 	}
-	return ((pi & 1) * 0x200 + 0xfc4c60);
+	return ((pi & 1) * 0x200 + ((int) d3_ClipVertexLists));
 }
 #endif
 
@@ -218,17 +221,9 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 
 	if (object->zeichendaten != 0) {
 		for (i = 0; i < object->zeichendaten->teile_anzahl; i++) {
-#ifdef REBREW_GOLD
 			d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[i]);
-#else
-			d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[i]);
-#endif
 		}
-#ifdef REBREW_GOLD
 		d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[3]);
-#else
-		d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[3]);
-#endif
 		object->zeichendaten->teile_anzahl = 0;
 		m_FreeTracked(object->zeichendaten);
 		object->zeichendaten = 0;
@@ -291,11 +286,7 @@ void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 	if (object->zusatz_flag && object->zeichendaten != 0) {
 		for (i = 0; i < 4; i++) {
 			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
-#ifdef REBREW_GOLD
 				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
-#else
-				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
-#endif
 				object->zeichendaten->zusatz[i].objekt = 0;
 				object->zeichendaten->zusatz[i].unbekannt_a = 0;
 				object->zeichendaten->zusatz[i].unbekannt_b = 0;

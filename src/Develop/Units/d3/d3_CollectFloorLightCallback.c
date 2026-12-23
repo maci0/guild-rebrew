@@ -1,11 +1,8 @@
 #if defined(REBREW_GOLD)
-#define D3_FLOOR_LIGHT_SCALE_BASE 0x633740
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x211
 #define D3_FLOOR_LIGHT_FLAG_MASK 0x10
 #elif defined(REBREW_GOLDDETL)
-#define D3_FLOOR_LIGHT_SCALE_BASE 0x661628
 #else
-#define D3_FLOOR_LIGHT_SCALE_BASE 0x6b8308
 #endif
 #if !defined(REBREW_GOLD)
 #define D3_FLOOR_LIGHT_FLAG_OFFSET 0x215
@@ -13,7 +10,6 @@
 #endif
 
 #include <math.h>
-extern const double dbl_1_0_alt;
 
 typedef struct LightIter {
 	char* obj;
@@ -35,15 +31,12 @@ typedef struct Scene {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
-#define dbl_1_0_alt 1.0
-#define flt_0_5 (0.5f)
 extern float g_633740;
 #define D3_FLOOR_LIGHT_SCALE g_633740
 #elif defined(REBREW_GOLDDETL)
 extern float g_661628;
 #define D3_FLOOR_LIGHT_SCALE g_661628
 #else
-#define dbl_1_0_alt 1.0
 extern float g_6b8308;
 #define D3_FLOOR_LIGHT_SCALE g_6b8308
 #endif
@@ -108,9 +101,9 @@ char d3_CollectFloorLightCallback(char* node, LightIter* it)
 	scale = sqrt(t) / (D3_FLOOR_LIGHT_SCALE + sc->f60);
 	w = sc->width;
 	offset = w * centerY + centerX;
-	if (scale > dbl_1_0_alt) {
+	if (scale > 1.0) {
 		r = scale;
-		r2 = (scale * scale + flt_0_5);
+		r2 = (scale * scale + 0.5f);
 		y1 = (w - 1 < centerY + r) ? w - 1 : centerY + r;
 		y = (centerY - r < 0) ? 0 : centerY - r;
 		if (y <= y1) {

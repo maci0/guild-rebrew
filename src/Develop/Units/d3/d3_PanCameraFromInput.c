@@ -31,28 +31,6 @@ extern float flt_1_0;
 extern float g_773e24[3];
 extern float g_774748;
 extern float g_773df4;
-#if defined(REBREW_GOLD)
-#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
-#define PAN_773E24 0x6f1c74
-#define PAN_773E28 0x6f1c78
-#define PAN_773E2C 0x6f1c7c
-#define PAN_774748 0x6f238c
-#define PAN_773DF4 0x6f1c44
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x514440: 0x514aba, 0x514d40..0x514d69 */
-#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
-#define PAN_773E24 0x71d144
-#define PAN_773E28 0x71d148
-#define PAN_773E2C 0x71d14c
-#define PAN_774748 0x71d864
-#define PAN_773DF4 0x71d114
-#else
-#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
-#define PAN_773E24 0x773e24
-#define PAN_773E28 0x773e28
-#define PAN_773E2C 0x773e2c
-#define PAN_774748 0x774748
-#define PAN_773DF4 0x773df4
-#endif
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
 /* ADDRESS: GOLD 0x005263e0 */

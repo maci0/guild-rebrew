@@ -62,21 +62,14 @@ int gm_RandomMod(unsigned short);
 void ai_RequestProductionGoods(int);
 void ai_PlanResourceRestock(Bld*, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern unsigned char g_entity_base[];
 void ai_CancelBlockedActions(Bld*, int);
 void ai_DispatchMeisterAction(Req*);
 void ai_MeisterCollectTrans(Bld*);
 void ai_MeisterTrade(Bld*, int);
 
-#if defined(REBREW_GOLD)
-#define ENTITY_SCAN_BEGIN 0x770b82
-#define ENTITY_SCAN_END 0x7d5f82
-#elif defined(REBREW_GOLDDETL)
-#define ENTITY_SCAN_BEGIN 0x79cd42
-#define ENTITY_SCAN_END 0x802142
-#else
-#define ENTITY_SCAN_BEGIN 0x7f4ca2
-#define ENTITY_SCAN_END 0x85a0a2
-#endif
+#define ENTITY_SCAN_BEGIN ((int) gm_EntitySlotTable + 0x2)
+#define ENTITY_SCAN_END ((int) g_entity_base + 0x2)
 
 typedef struct Master47de Master47de;
 

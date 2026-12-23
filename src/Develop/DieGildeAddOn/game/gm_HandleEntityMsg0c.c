@@ -14,6 +14,12 @@ void io_FormatTextBuffer(void*, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void gm_HandleUnusedUpdate(void*);
+#define gm_EntityMessageNoop gm_HandleUnusedUpdate
+#endif
+
 /* ADDRESS: GOLDDETL 0x004a5430 */
 /* ADDRESS: GOLDDE 0x004b6fd0 */
 int gm_HandleEntityMsg0c(void* request)

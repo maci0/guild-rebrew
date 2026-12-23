@@ -2,9 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern double dbl_0_12;
-extern double dbl_0_08;
-extern double dbl_neg_0_04;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -36,9 +33,6 @@ typedef struct {
 #if defined(REBREW_GOLD)
 #define DIVORCE_ACCEPT 0
 #define DIVORCE_FORM "privillegien\\scheidung"
-#define dbl_0_12 0.12
-#define dbl_0_08 0.08
-#define dbl_neg_0_04 (-0.04)
 #else
 #define DIVORCE_ACCEPT 2
 #define DIVORCE_FORM "privillegien\\scheidung"
@@ -65,7 +59,7 @@ int d2_RunDivorceAction(char* p)
 		}
 		w = gm_CalcPersonWealth(((ENTITY_SLOT*) p)->entity_index.u16);
 		s.n = gm_AccumulateTyped2(p);
-		if ((float) s.n / w < dbl_0_12) {
+		if ((float) s.n / w < 0.12) {
 			return 0x22;
 		}
 		obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->spouse_entity_id);
@@ -77,7 +71,7 @@ int d2_RunDivorceAction(char* p)
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 		cm_RequestChangeAttribute();
-		m = (w * dbl_0_08);
+		m = (w * 0.08);
 		x = cm_RequestMoveCredits(obj->entity_id.s32, ((ENTITY_SLOT*) p)->entity_id.s32, gm_ActiveTownIndex, m);
 		while (cm_GetCommandStatus(x) == 0) {
 			cm_StepCommandQueue();
@@ -85,7 +79,7 @@ int d2_RunDivorceAction(char* p)
 		return 0x11;
 	}
 	w = gm_CalcPersonWealth(((ENTITY_SLOT*) p)->entity_index.u16);
-	s.n = (w * dbl_0_08);
+	s.n = (w * 0.08);
 	obj = gm_LookupEntityRecordById(((ENTITY_SLOT*) p)->spouse_entity_id);
 	dlg = d2_LoadForm(0, 0, DIVORCE_FORM);
 	d2_SetOverlayAnimation(0, 0);
@@ -96,7 +90,7 @@ int d2_RunDivorceAction(char* p)
 		(char*) (0x1d8f),
 		base + ((ENTITY_SLOT*) p)->is_active.u8,
 		8,
-		s.n - (int) (w * dbl_neg_0_04),
+		s.n - (int) (w * -0.04),
 		obj->entity_index.u16,
 		obj->entity_index.u16
 	);

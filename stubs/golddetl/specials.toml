@@ -4,3 +4,6 @@ impl = "void ch_EnsureCharacterMeshes(char* character) { (void) character; }"
 
 [specials.d2_WindowScrollChangedNoop]
 impl = "void d2_WindowScrollChangedNoop(int index) { (void) index; }"
+
+[specials.am_RunBuergermeisterUpgrade]
+impl = "int am_RunBuergermeisterUpgrade(void) { return 0; }"

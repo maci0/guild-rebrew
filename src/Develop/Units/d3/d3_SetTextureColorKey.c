@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/client_scene_resources.h"
+extern unsigned char g_633450;
 
 typedef struct D3_TEX_CK_FLAGS {
 	unsigned char bit0 : 1;
@@ -16,7 +17,7 @@ unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* resource, unsigned char sele
 	D3_TEX_CK_FLAGS* flags;
 
 	texture = resource;
-	if (texture == 0 || *(unsigned char*) 0x00633450 == 0) {
+	if (texture == 0 || g_633450 == 0) {
 		return 0;
 	}
 	if (texture->flags & 2) {

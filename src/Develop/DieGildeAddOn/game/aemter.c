@@ -980,8 +980,8 @@ after_old_clear:
 #define OFFICE_ASSIGN_OWNER_BASE ((int) amt_OfficeSlots + 0x4)
 #define OFFICE_ASSIGN_COUNCIL_BASE ((int) amt_OfficeSlots + 0x2d4)
 #define OFFICE_ASSIGN_KIND_BASE ((int) amt_OfficeSlots + 0x8)
-#define OFFICE_ASSIGN_KIND_END 0x9253f8
-#define OFFICE_ASSIGN_COUNCIL_END 0x92549c
+#define OFFICE_ASSIGN_KIND_END ((int) amt_OfficeSlots + 0x2d8)
+#define OFFICE_ASSIGN_COUNCIL_END ((int) amt_OfficeSlots + 0x37c)
 #define OFFICE_ASSIGN_ENTITY_FLAGS ((int) gm_EntitySlotTable + 0x1cc)
 #else
 #define OFFICE_ASSIGN_OWNER_BASE ((char*) amt_OfficeSlots + 4)
@@ -1494,7 +1494,7 @@ int amt_ClearEntityOffices(char* obj)
 #endif
 	w = gm_GameTimeHour;
 	ret = 0;
-	a = 0x9a9234;
+	a = ((int) amt_OfficeSlots + 0x14);
 	do {
 		v = *(int*) (obj + 4);
 		if (*(int*) (a - 0x10) == v) {
@@ -1514,7 +1514,7 @@ int amt_ClearEntityOffices(char* obj)
 		a += 0x18;
 	} while (a < 0x9a9624);
 	if (*(unsigned char*) (obj + 0x168) != 0) {
-		a = 0x9a922c;
+		a = ((int) amt_OfficeSlots + 0xc);
 		do {
 			if (*(unsigned char*) (a - 4) == *(unsigned char*) (obj + 0x168)) {
 				v = *(int*) a;
@@ -1535,14 +1535,14 @@ int amt_ClearEntityOffices(char* obj)
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 #if defined(REBREW_GOLDDETL)
-#define BASE_A 0x9512f4
+#define BASE_A ((int) amt_OfficeSlots + 0x14)
 #define END_A 0x9516e4
-#define BASE_B 0x9512ec
+#define BASE_B ((int) amt_OfficeSlots + 0xc)
 #define END_B 0x9516dc
 #else
-#define BASE_A 0x9a9234
+#define BASE_A ((int) amt_OfficeSlots + 0x14)
 #define END_A 0x9a9624
-#define BASE_B 0x9a922c
+#define BASE_B ((int) amt_OfficeSlots + 0xc)
 #define END_B 0x9a961c
 #endif
 /* ADDRESS: GOLDTL 0x004e89e0 */
@@ -1602,7 +1602,7 @@ void amt_ReleaseEntityOffices(GOLDUser* p, int who)
 	int v;
 	unsigned short lim = GOLD_limit;
 
-	a = 0x925134;
+	a = ((int) amt_OfficeSlots + 0x14);
 	do {
 		v = p->f04;
 		if (*(int*) (a - 0x10) == v && who) {
@@ -1621,7 +1621,7 @@ void amt_ReleaseEntityOffices(GOLDUser* p, int who)
 		a += 0x18;
 	} while (a < 0x925524);
 	if (p->b168) {
-		a = 0x92512c;
+		a = ((int) amt_OfficeSlots + 0xc);
 		do {
 			if (*(unsigned char*) (a - 4) == (unsigned char) p->b168 && *(int*) a > 0) {
 				*(int*) a = *(int*) a - 1;
@@ -2882,11 +2882,7 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 
 #if !defined(REBREW_SERVER)
 /* Gold call 4e7c2a targets the recovered application body at 4e6180. */
-#if defined(REBREW_GOLD)
 #define OFFICE_PURCHASE_APPLY amt_ApplyForOffice
-#else
-#define OFFICE_PURCHASE_APPLY amt_ApplyForOffice
-#endif
 /* ADDRESS: GOLD 0x004e7b60 */
 /* ADDRESS: GOLDTL 0x004e97f0 */
 /* ADDRESS: GOLDDETL 0x004d5d30 */

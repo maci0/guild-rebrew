@@ -36,22 +36,6 @@ extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 /* ADDRESS: GOLDDE 0x0049eec0 */
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
-#if defined(REBREW_GOLDDETL)
-#define AI_CREDIT_THRESHOLD_1 0x617268
-#define AI_CREDIT_THRESHOLD_2 0x617264
-#define AI_CREDIT_THRESHOLD_3 0x617260
-#define AI_CREDIT_RATE_SCALE 0x615cbc
-#elif defined(REBREW_GOLD)
-#define AI_CREDIT_THRESHOLD_1 0x5ed0e0
-#define AI_CREDIT_THRESHOLD_2 0x5ed0dc
-#define AI_CREDIT_THRESHOLD_3 0x5ed0d8
-#define AI_CREDIT_RATE_SCALE 0x5ebbfc
-#else
-#define AI_CREDIT_THRESHOLD_1 0x664378
-#define AI_CREDIT_THRESHOLD_2 0x664374
-#define AI_CREDIT_THRESHOLD_3 0x664370
-#define AI_CREDIT_RATE_SCALE 0x662dbc
-#endif
 	int step_and_thresholds[4];
 	int offer_terms[9];
 	GM_LAW_ENTRY law;
@@ -87,9 +71,9 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	if (code == 0x33) {
 		threshold_scale = (10 - MIN(MAX((gm_GameTimeHour & 0xffff) - 8, 0), 10)) * 0.1f;
 		threshold_scale = threshold_scale * threshold_scale;
-		step_and_thresholds[1] = (*(float*) AI_CREDIT_THRESHOLD_1 * threshold_scale);
-		step_and_thresholds[2] = (*(float*) AI_CREDIT_THRESHOLD_2 * threshold_scale);
-		step_and_thresholds[3] = (threshold_scale * *(float*) AI_CREDIT_THRESHOLD_3);
+		step_and_thresholds[1] = (6400.0f * threshold_scale);
+		step_and_thresholds[2] = (12800.0f * threshold_scale);
+		step_and_thresholds[3] = (threshold_scale * 25600.0f);
 		remaining_slots = 0x100;
 		building_index = gm_RandomMod(remaining_slots);
 		for (;;) {
@@ -128,8 +112,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		gm_GetLawEntry(0xe, &law);
 		for (offer_index = 0; offer_index < offer_count; offer_index++) {
 			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
-									 (offer_terms[offer_index * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) *
-									 offer_terms[offer_index * 3];
+									 (offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3];
 		}
 		best_score = flt_0_0;
 		best_offer = -1;
@@ -180,8 +163,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		if ((unsigned int) offer_terms[offer_index * 3] >
 			(unsigned int) ((AI_CREDIT_SHORTFALL_REQUEST*) out1)->credit_shortfall) {
 			score[offer_index + 1] = (float) (law.value - 2) / offer_terms[offer_index * 3 + 2] *
-									 (offer_terms[offer_index * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) *
-									 offer_terms[offer_index * 3];
+									 (offer_terms[offer_index * 3 + 1] * 0.14285715f) * offer_terms[offer_index * 3];
 		}
 		else {
 			score[offer_index + 1] = flt_neg_1_0;

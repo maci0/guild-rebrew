@@ -25,6 +25,10 @@ void d2_ClearSurface(int);
 #define WM_GETMINMAXINFO_VALUE 0x14
 #define D3DERR_DEVICELOST_VALUE 0x88760869
 
+#if defined(REBREW_GOLDDETL)
+#define d2_ReleaseQuadVertexBufferThunk d2_DestroyQuadVertexBuffer
+#endif
+
 /* ADDRESS: GOLDTL 0x00538250 */
 /* ADDRESS: GOLDDETL 0x0051fb20 */
 /* ADDRESS: GOLD 0x005317b0 */

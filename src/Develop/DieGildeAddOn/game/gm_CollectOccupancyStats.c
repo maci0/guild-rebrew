@@ -23,7 +23,6 @@ extern unsigned short gm_BuildingSlotLimits[];
 #define g_696180 (*(unsigned short*) ((char*) gm_BuildingSlotLimits + 0x8))
 #define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
 #define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
-#define flt_1_0 1.0f
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
@@ -101,7 +100,7 @@ void gm_CollectOccupancyStats(float* out)
 						if (gm_PosToStatsGrid(pos + 0x4c, &x, &y) != 0) {
 							idx = y + x * 8;
 							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
-							lit += flt_1_0;
+							lit += 1.0f;
 							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
 						}
 					}
@@ -121,7 +120,7 @@ void gm_CollectOccupancyStats(float* out)
 						if (gm_PosToStatsGrid(pos + 0x4c, &x2, &y2) != 0) {
 							idx = y2 + x2 * 8;
 							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
-							lit += flt_1_0;
+							lit += 1.0f;
 							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
 						}
 					}
@@ -174,14 +173,14 @@ void gm_CollectOccupancyStats(float* out)
 		share0 = (double) slot0_count / f;
 		out[1] = 1.0f - share0;
 	}
-	scale = flt_1_0 / (f + f);
+	scale = 1.0f / (f + f);
 	rec = (char*) ((char*) gm_CrimeGrid + 0x10);
 	do {
 		for (n = 8; n != 0; n--) {
 			if (!(*(float*) (rec - 4) < (double) cell)) {
 				cell = *(float*) (rec - 4);
 			}
-			f = *(float*) rec > flt_1_0 ? *(float*) rec : flt_1_0;
+			f = *(float*) rec > 1.0f ? *(float*) rec : 1.0f;
 			*(float*) rec = f;
 			*(float*) (rec + 4) = scale * *(float*) (rec + 4);
 			accum = (*(float*) (rec - 4) / f) * *(float*) (rec + 4) + accum;
@@ -191,10 +190,10 @@ void gm_CollectOccupancyStats(float* out)
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * 0.3 + lit * 0.7f)) * (double) accum);
 	{
-		float d = flt_1_0 - out[3];
-		float c = flt_1_0 - out[1];
+		float d = 1.0f - out[3];
+		float c = 1.0f - out[1];
 		float b = out[0];
-		float a = flt_1_0 - out[2];
+		float a = 1.0f - out[2];
 
 		out[9] = ((a + b + c + d) * 0.25f + a * b * c * d * 2.0f) * 0.33333334f;
 	}

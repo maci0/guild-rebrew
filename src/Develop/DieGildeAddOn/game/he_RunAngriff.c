@@ -33,18 +33,18 @@ extern int gm_CurrentYear;
 void he_RunAngriff(char* ent)
 {
 #if defined(REBREW_GOLD)
-#define ANGRIFF_VA_6A6AAC 0x627a5c
+#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
 #define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #define gm_GameTime ((*(pos14_7f4c00*) &gm_CurrentYear))
 #elif defined(REBREW_GOLDDETL)
-#define ANGRIFF_VA_6A6AAC 0x650d1c
+#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
 #define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)
 #else
-#define ANGRIFF_VA_6A6AAC 0x6a6aac
+#define ANGRIFF_VA_6A6AAC ((int) "Angriff")
 #define ANGRIFF_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C ((int) gm_EntitySlotTable + 0x16c)

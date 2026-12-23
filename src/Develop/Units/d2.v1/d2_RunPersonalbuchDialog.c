@@ -195,7 +195,6 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 	int drittel;
 	int lohn;
 	int beziehung;
-	float prozent;
 	int slot;
 	int belegt;
 	int frei;
@@ -542,8 +541,12 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				}
 				if (zeilen[i].relation_gauge != -1) {
 					beziehung = gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) zeilen[i].entity_record);
-					prozent = (beziehung + 128.0) * 100.0;
-					d2_SetElementValue(zeilen[i].relation_gauge, 0, 0x64, (int) (prozent / 255.0));
+					d2_SetElementValue(
+						zeilen[i].relation_gauge,
+						0,
+						0x64,
+						(int) (((beziehung + 128.0) * 100.0) / 255.0)
+					);
 				}
 			}
 			else if (zeiger != 0 && zeiger[0xac] == 0x13 && ((int*) (zeiger + 0xb0))[i] != 0) {

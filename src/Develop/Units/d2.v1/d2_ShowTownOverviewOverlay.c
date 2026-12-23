@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* d2_GoldUiDrawingSurface;
 extern int d2_HudThemeResourceId;
 extern int d2_HudTopBarWindowId;
 
@@ -28,8 +29,8 @@ void d2_RestoreHudPanels(void)
 		d2_RefreshTownView(1, 0);
 		d2_UnlockSurface(*(void**) &d2_ScreenSurface);
 	}
-	dst = *(D2_SURFACE_DIM**) 0x6ed92c;
-	d2_BlitSurfaceToSurface(0, 0, dst->width, dst->height, *(void**) &d2_ScreenSurface, 0, 0, dst);
+	dst = *(D2_SURFACE_DIM**) &d2_GoldUiDrawingSurface;
+	d2_BlitSurfaceToSurface(0, 0, dst->width, dst->height, *(int*) &d2_ScreenSurface, 0, 0, (int) dst);
 	sprite = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0, 1);
 	main_RunFrameLoop(0, 0x1c6);
 	d2_ReleaseOverlaySprite(sprite);
@@ -39,9 +40,9 @@ void d2_RestoreHudPanels(void)
 		0,
 		d2_ViewportWidth,
 		d2_ScreenHeight,
-		*(void**) 0x6ed92c,
+		*(int*) &d2_GoldUiDrawingSurface,
 		0,
 		0,
-		*(void**) &d2_ScreenSurface
+		*(int*) &d2_ScreenSurface
 	);
 }

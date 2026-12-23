@@ -9,7 +9,7 @@ void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 void cm_SendChangeDesire(void);
 void cm_AppendDesireDelta(int, float);
-void* memcpy(void* dst, const void* src, unsigned int n);
+void* memmove(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00495690 */
 /* ADDRESS: GOLDDETL 0x00484150 */
@@ -19,7 +19,6 @@ int ai_RunSelectedMethod(int entity_idx)
 	ENTITY_RECORD* entity;
 	void* run_method;
 	int i;
-	void* (*copy_effects)(void*, const void*, unsigned int);
 
 	entity = &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_idx];
 	if (entity->saved_method) {
@@ -62,12 +61,7 @@ int ai_RunSelectedMethod(int entity_idx)
 				}
 			}
 			cm_SendChangeDesire();
-			copy_effects = memcpy;
-			copy_effects(
-				am_Methods[entity->saved_method].saved_effects,
-				am_Methods[entity->saved_method].effects,
-				0x20
-			);
+			memmove(am_Methods[entity->saved_method].saved_effects, am_Methods[entity->saved_method].effects, 0x20);
 			return 1;
 		}
 	}

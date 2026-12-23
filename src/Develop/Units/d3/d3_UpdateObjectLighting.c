@@ -8,6 +8,7 @@
 extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/client_types.h"
+extern unsigned char g_633450;
 /* clang-format on */
 
 extern float d3_MorphLightRadius;
@@ -76,7 +77,7 @@ char d3_UpdateObjectLighting(char* o)
 		m_FreeTracked(q.list);
 		q.list = 0;
 	}
-	if (*(unsigned char*) 0x633450) {
+	if (g_633450) {
 		for (i = 0, p = *(char**) mesh; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);

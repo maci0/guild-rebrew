@@ -106,6 +106,13 @@ void msx_StopAmbientTrack(int);
 void msx_RestoreMusicIfAllowed(void);
 void d2_DispatchTutorialInput(int, int, int, int);
 
+#if defined(REBREW_GOLD)
+void d2_UpdateVoteTallyMarkers(int a1, int reset, int row);
+void d2_AddPageCounterElement(int a1, void* ctx);
+#define d2_UpdateVoteTallyIcons d2_UpdateVoteTallyMarkers
+#define d2_AddCouncilSeatMarker d2_AddPageCounterElement
+#endif
+
 /* ADDRESS: GOLDTL 0x004da690 */
 /* ADDRESS: GOLDDETL 0x004c7160 */
 /* ADDRESS: GOLDDE 0x004d8e20 */

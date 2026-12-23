@@ -4,6 +4,10 @@
 char* d3_AppendVfsAssetPath(char*, char*);
 int vfs_ReadDwordTL(void*, void*);
 
+#if defined(REBREW_GOLD)
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDETL 0x004417e0 */
 /* ADDRESS: GOLDDE 0x0044d1f0 */

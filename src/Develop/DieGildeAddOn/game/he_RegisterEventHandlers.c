@@ -85,6 +85,54 @@ void he_UpdateTutorialEvent(void);
 void he_InitTitleAward(char* o);
 void d2_ShowTitleAward(char* o);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void d2_NoOp();
+void he_SetActionDeadlineToCurrentTime(void);
+void he_ScheduleActionFromCurrentTime(void);
+void he_StepCourtshipAction(char* e);
+void he_ResetActionEndTime(char* object);
+void he_InitTimedActionState(void);
+#define he_EventDispatchHandler34Noop d2_NoOp
+#define he_EventCreateHandler34Noop d2_NoOp
+#define he_FreeActionEvent41Thunk he_RunFreeAction
+#define he_InitializeAction41Time he_SetActionDeadlineToCurrentTime
+#define he_FinishCourtAction he_RunFreeAction
+#define he_StartCourtAction he_RunFreeAction
+#define he_StartSkillDuelEvent he_SetActionDeadlineToCurrentTime
+#define he_StartFreeAction he_RunFreeAction
+#define he_InitInvitation he_ScheduleActionFromCurrentTime
+#define he_RunCourtship he_StepCourtshipAction
+#define he_StartRaubritter he_InitAction0x56
+#define he_StartMeisterpruefungPrompt he_ResetActionEndTime
+#define he_AllocBuildingDamageEvent he_AllocSellObjekt
+#define he_StartPeriodicApDrain he_StartPeriodicStipend
+#define he_StartSimUnfall he_InitTimedActionState
+#define he_InitSimKrankheiten he_InitTimedActionState
+#define he_FreeActionHandler123StepThunk he_RunFreeAction
+#define he_FreeActionHandler123InitThunk he_RunFreeAction
+#define he_StartMeisterpruefungNotice he_ScheduleActionFromCurrentTime
+#define he_StartSideChange he_StartCountdownAction
+#elif defined(REBREW_GOLDDETL)
+void he_FreeActionHandlerThunk(void);
+void he_StartFriedhofStealAction(char* object);
+#define he_FreeActionEvent41Thunk he_FreeActionHandlerThunk
+#define he_InitializeAction41Time he_StartSkillDuelEvent
+#define he_FinishCourtAction he_FreeActionHandlerThunk
+#define he_StartCourtAction he_FreeActionHandlerThunk
+#define he_RunFreeAction he_FreeActionHandlerThunk
+#define he_StartFreeAction he_FreeActionHandlerThunk
+#define he_StartRaubritter he_InitAction0x56
+#define he_StartMeisterpruefungPrompt he_StartFriedhofStealAction
+#define he_AllocSellObjekt he_AllocBuildingDamageEvent
+#define he_StartPeriodicApDrain he_StartPeriodicStipend
+#define he_InitSimKrankheiten he_StartSimUnfall
+#define he_FreeActionHandler123StepThunk he_FreeActionHandlerThunk
+#define he_FreeActionHandler123InitThunk he_FreeActionHandlerThunk
+#define he_StartMeisterpruefungNotice he_InitInvitation
+#define he_StartSideChange he_StartCountdownAction
+#endif
+
 /* ADDRESS: GOLDTL 0x0055b3e0 */
 /* ADDRESS: GOLDDETL 0x00541690 */
 /* ADDRESS: GOLDDE 0x00553060 */

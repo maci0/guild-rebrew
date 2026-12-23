@@ -1,3 +1,4 @@
+extern char txt_TextSourceDir[];
 #if defined(REBREW_GOLD)
 /* clang-format off */
 #include <string.h>
@@ -11,7 +12,7 @@ int txt_FindEntryIndex(char* name)
 	int i;
 
 	i = 0;
-	e = (char*) 0xfe7e40;
+	e = (char*) ((char*) txt_TextSourceDir + 0x100);
 	do {
 		if (_strcmpi(name, e) == 0) {
 			return i;

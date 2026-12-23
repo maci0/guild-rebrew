@@ -74,6 +74,12 @@ void d3_UpdateObjectLighting(int object);
 extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
 extern char d3_GroupsPath[256];
+
+#if defined(REBREW_GOLD)
+int d3_PickProjectedFloorPoint(char* a, int b, int c, float d, float* out);
+#define d3_PickFloorPoint d3_PickProjectedFloorPoint
+#endif
+
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLD 0x005b9880 */
 /* ADDRESS: GOLDDE 0x005b9730 */

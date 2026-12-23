@@ -70,6 +70,15 @@ int ai_RunChangeProfession(char* a, char* b, int c);
 int ai_RunZunftAufruhr(int a, char* e);
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+int ai_PrivilegeAction33AlwaysAllowed(void);
+#define cm_RunDummyUnversehrtheit ai_PrivilegeAction33AlwaysAllowed
+#elif defined(REBREW_GOLDDETL)
+int CheckGameDisc(void);
+#define cm_RunDummyUnversehrtheit CheckGameDisc
+#endif
+
 /* ADDRESS: GOLDTL 0x004a1130 */
 /* ADDRESS: GOLDDETL 0x0048fb60 */
 /* ADDRESS: GOLDDE 0x004a16f0 */

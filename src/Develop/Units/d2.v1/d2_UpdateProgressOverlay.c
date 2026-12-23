@@ -16,6 +16,7 @@ void d2_UpdateHudVisibility(int show);
 void d2_MarkDialogFormControls(int v);
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* d2_GoldUiDrawingSurface;
 extern float d3_ViewportWidthF;
 extern float d3_ViewportX;
 #ifdef REBREW_GOLD
@@ -58,7 +59,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		d2_ProgressOverlayStepCounter = 0;
 		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(x, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, 0);
-		back = *(D2_PROGRESS_SURF**) 0x6ed92c;
+		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
 		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
 		if (d2_ProgressOverlayGaugeId == -1) {
 			d2_ProgressOverlayStepCounter++;
@@ -66,7 +67,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		}
 	}
 	if (phase == 0 || d2_ProgressOverlayStepCounter % 10 == 0) {
-		back = *(D2_PROGRESS_SURF**) 0x6ed92c;
+		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
 		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, back, 0, 0, (void*) d2_ScreenSurface);
 	}
 	if (phase == 0) {
@@ -84,7 +85,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 				d2_LockSurface((char*) d2_ScreenSurface);
 				d2_RefreshTownView(1, 0);
 				d2_UnlockSurface((void*) d2_ScreenSurface);
-				back = *(D2_PROGRESS_SURF**) 0x6ed92c;
+				back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
 				d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
 			}
 			d2_SceneOverlayModalCount = 1;

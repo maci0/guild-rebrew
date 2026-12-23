@@ -67,6 +67,6 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	if (dir[1] < 0.0) {
 		angles[0] = -angles[0];
 	}
-	pos[1] = pos[1] + *(float*) 0x6652cc;
+	pos[1] = pos[1] + 700.0f;
 	d3_AnimateObjectTransform(d3_ActiveCamera, pos, angles, d3_CameraAnimDuration, 0x28);
 }

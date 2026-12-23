@@ -5980,7 +5980,7 @@ void d3_UpdateBuildingWimpelTextures(int idx);
 void d2_ShowStatusBanner(char* a);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b6d30: addresses read from its body (D18) */
-#define ADDR_79CCAA 0x79ccaa
+#define ADDR_79CCAA ((int) &gm_GameTime + 0xa)
 #define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
 #define ADDR_71DA90 ((int) &gm_LocalPlayerSlot)
 #define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
@@ -6934,11 +6934,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	}
 #endif
 
-#ifdef REBREW_SERVER
 	match = gm_QueryEntities(0, 2, 7, 4, 0x1d);
-#else
-	match = gm_QueryEntities(0, 2, 7, 4, 0x1d);
-#endif
 	while (match != (ushort*) 0x0) {
 		if (*(int*) (match + 0xe) == *(int*) ((int) building + 1)) {
 #ifdef REBREW_SERVER
@@ -6973,11 +6969,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	}
 	d3_SelectSceneContext(saved_mode, 1);
 #endif
-#ifdef REBREW_SERVER
 	gm_FreeGebaeude((uchar*) building);
-#else
-	gm_FreeGebaeude((uchar*) building);
-#endif
 
 	if (result != (char*) 0x0) {
 		*result = '\x02';

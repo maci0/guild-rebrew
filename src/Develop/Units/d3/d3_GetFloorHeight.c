@@ -1,3 +1,4 @@
+extern float d3_FrameMaxDepth;
 #define I32(p) (*(int*) (p))
 #define U32(p) (*(unsigned int*) (p))
 #define F32(p) (*(float*) (p))
@@ -240,7 +241,7 @@ int d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius
 						distanceSquared = dy * dy + dx * dx;
 						if (distanceSquared < radiusSquared) {
 							score =
-								(float) sqrt(distanceSquared) / radius * (*(float*) (vertex + 8) / *(float*) 0xfc5338);
+								(float) sqrt(distanceSquared) / radius * (*(float*) (vertex + 8) / d3_FrameMaxDepth);
 							if (score < best && (*(int*) (floor + 4) * b + (i / width) * lod) < *(int*) floor &&
 								(*(int*) (floor + 4) * a + (i % width) * lod) < *(int*) floor) {
 								best = score;

@@ -20,8 +20,6 @@ struct ctlinfo {
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern char str_Misc_Loading_net[];
-extern char str_Misc_Loading_game[];
 extern int d2_LoadingScreenFormId;
 #include "Develop/client_types.h"
 extern Page_1038144 d2_FormPageWindows[];
@@ -86,8 +84,6 @@ typedef struct {
 extern LoadingScreen g_fb1024[];
 extern char g_f8f12a[];
 extern char g_f8f38c[];
-#define str_Misc_Loading_net g_625288
-#define str_Misc_Loading_game g_625274
 #define d2_LoadingScreenFormId d2_GoldLoadingScreenFormId
 #define LOADING_WINDOW_INDEX (g_fb1024[d2_LoadingScreenFormId].image)
 #endif
@@ -117,10 +113,10 @@ void d2_ShowLoadingScreen(void)
 		d2_ScreenHeight
 	);
 	if (gm_ClientModeFlags & 4) {
-		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_net);
+		d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_net");
 	}
 	else {
-		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_game);
+		d2_LoadingScreenFormId = d2_LoadForm(0, 0, "Misc\\Loading_game");
 	}
 #if defined(REBREW_GOLD)
 	d2_PositionControl(

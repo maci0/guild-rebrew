@@ -10,7 +10,11 @@ int CharacterSitsDown(int* a)
 
 	e = *a;
 	if (e == 0) {
-		evt_LogScriptError(*(int*) &evt_CurrentScript, *(int*) (*(int*) &evt_CurrentScript + 0x118), 0x5f22dc);
+		evt_LogScriptError(
+			*(int*) &evt_CurrentScript,
+			*(int*) (*(int*) &evt_CurrentScript + 0x118),
+			((int) "CharacterSitsDown(): invalid character")
+		);
 		return 0;
 	}
 	v = *(unsigned char*) (e + 0x8c);

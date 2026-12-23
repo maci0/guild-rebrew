@@ -1,3 +1,4 @@
+extern char d3_AnimListSentinel[];
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int g_fe79c4;
@@ -58,7 +59,7 @@ void d3_DestroySnowEffect(int scene)
 		}
 		fp += 0x3e0;
 		i++;
-	} while ((int) fp < 0xfe744c);
+	} while ((int) fp < ((int) d3_AnimListSentinel + 0xc));
 	if (d3_CurrentFloor != 0) {
 		d3_ReloadFloorTextureMipmaps((void*) d3_CurrentFloor);
 	}

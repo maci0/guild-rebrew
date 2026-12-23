@@ -448,7 +448,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 			}
 		}
 		if (*(int*) (b + DRAW_WINDOW_LABEL_CONTROL) != -1) {
-			itoa(((float) *(int*) (sw + 0x254) / (float) *(int*) (sw + 0x274) + 0.5f), buf, 10);
+			itoa((((float) *(int*) (sw + 0x254)) / (float) *(int*) (sw + 0x274)) + 0.5f, buf, 10);
 			d2_SetLabelText(*(unsigned int*) (b + DRAW_WINDOW_LABEL_CONTROL), buf);
 		}
 	}

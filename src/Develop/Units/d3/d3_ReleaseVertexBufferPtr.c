@@ -1,11 +1,8 @@
+extern char d3_SceneRenderListTailSentinel[];
 typedef int(__stdcall* D3_VB_RELEASE_FN)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
-#if defined(REBREW_GOLDDETL)
-#define VERTEX_BUFFER 0xfe5d9c
-#else
-#define VERTEX_BUFFER 0x104095c
-#endif
+#define VERTEX_BUFFER ((int) d3_SceneRenderListTailSentinel + 0x31c)
 
 /* ADDRESS: GOLDDETL 0x00447bf0 */
 void d3_ReleaseVertexBufferPtr(void)

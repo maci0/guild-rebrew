@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
+extern unsigned char g_633450;
 extern volatile int gm_GameTicks;
 
 /* Private views of Gold fields evidenced by 45d56a..45d5ea and 45d51a..45d55e. */
@@ -45,12 +46,12 @@ unsigned char d3_RenderSky(D3_GOLD_SKY_DOME* dome)
 	int target_alpha;
 	int alpha;
 
-	if ((*(int*) 0x633418) != 0 && *(unsigned char*) 0x633450 != 0 && dome != 0) {
+	if ((*(int*) &d3d_Device) != 0 && g_633450 != 0 && dome != 0) {
 		if (dome->vertex_count == -1) {
 			d3_RebuildSkyDomeMesh((int) dome);
 		}
 		dome->elapsed_ticks = (float) ((*(unsigned int*) &gm_GameTicks) - dome->last_update_tick);
-		dome->last_update_tick = (*(unsigned int*) 0x6333cc);
+		dome->last_update_tick = (*(unsigned int*) &gm_GameTicks);
 		layer = dome->first_layer;
 		if (layer != 0) {
 			do {

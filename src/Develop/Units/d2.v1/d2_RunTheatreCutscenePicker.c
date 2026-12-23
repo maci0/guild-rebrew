@@ -151,8 +151,8 @@ void d2_RunTheatreCutscenePicker(void)
 				types[1] = 0xd;
 				types[2] = 0xc;
 				i = 0;
-				p = 0x7f4ca2;
-				while (i < 8 && p < 0x85a0a2) {
+				p = ((int) gm_EntitySlotTable + 0x2);
+				while (i < 8 && p < ((int) g_entity_base + 0x2)) {
 					if (*(char*) p == 6 || *(char*) p == 7 || *(char*) p == 5 || *(char*) p == 4) {
 						*(int*) (m + 0x34 + i * 4) = *(int*) (p + 2);
 						i++;
@@ -234,8 +234,8 @@ void d2_RunTheatreCutscenePicker(void)
 				((CM_CUTSCENE_PACKET_04*) m)->actor_entity_id =
 					((EntityStruct*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				k = 1;
-				p = 0x7f4ca0;
-				while (p < 0x85a0a0) {
+				p = ((int) gm_EntitySlotTable);
+				while (p < ((int) gm_EntitySlotTable + 0x65400)) {
 					if (k >= 2) {
 						break;
 					}

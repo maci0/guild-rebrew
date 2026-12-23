@@ -209,3 +209,21 @@ GOLD 0x005dc5f0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHI
 GOLDDE 0x005dc4a0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
 GOLD 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.
 GOLDDE 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.
+GOLD 0x0041d1c0 Behaviour fix 2026-12-24: dd_EnumVideoModesCallback EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x0047ce20 Behaviour fix 2026-12-24: d2_ClearAnimationSlot EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x004ac1e0 Behaviour fix 2026-12-24: gm_GetBardEventEntry EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x004de610 Behaviour fix 2026-12-24: gm_NextCyclicShuffledIndex EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x004f39b0 Behaviour fix 2026-12-24: gm_CountStraftatenForEntity EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x0053f100 Behaviour fix 2026-12-24: he_TickEventDeals EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDE 0x0041d1c0 Behaviour fix 2026-12-24: dd_EnumVideoModesCallback EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDE 0x0047ce30 Behaviour fix 2026-12-24: d2_ClearAnimationSlot EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDE 0x004ac1e0 Behaviour fix 2026-12-24: gm_GetBardEventEntry EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDE 0x004f39b0 Behaviour fix 2026-12-24: gm_CountStraftatenForEntity EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDE 0x0053eea0 Behaviour fix 2026-12-24: he_TickEventDeals EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDETL 0x0040e330 Behaviour fix 2026-12-24: SetNoTextures EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDETL 0x004e1b80 Behaviour fix 2026-12-24: gm_CountStraftatenForEntity EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDDETL 0x0052d4c0 Behaviour fix 2026-12-24: he_TickEventDeals EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDTL 0x004ac300 Behaviour fix 2026-12-24: gm_GetBardEventEntry EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDTL 0x004f5da0 Behaviour fix 2026-12-24: gm_CountStraftatenForEntity EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDTL 0x0050b7a0 Behaviour fix 2026-12-24: gm_AmountToTradeUnits EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLDTL 0x00546ed0 Behaviour fix 2026-12-24: he_TickEventDeals EXACT to RELOC; a fixed native address became the variable, all bytes still match.

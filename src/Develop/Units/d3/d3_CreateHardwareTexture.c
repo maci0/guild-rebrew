@@ -1,4 +1,5 @@
 #include <string.h>
+extern unsigned char g_633450;
 
 void* d3_AllocTextureSlot(int c, int* out);
 
@@ -22,7 +23,7 @@ int* d3_CreateHardwareTexture(
 
 	p = d3_AllocTextureSlot(colorKey, &outIdx);
 	outIdx = (int) p;
-	if (p != 0 && *(unsigned char*) 0x633450 != 0) {
+	if (p != 0 && g_633450 != 0) {
 		{
 			char* dst;
 			dst = (char*) outIdx;

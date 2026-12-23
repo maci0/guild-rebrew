@@ -23,7 +23,7 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	float rotation_delta_x, rotation_delta_y, rotation_delta_z;
 
 	if (!(angle >= 0.2)) {
-		if (angle < *(double*) 0x6628e8) {
+		if (angle < (-0.2)) {
 			*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
 		}
 	}

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern char gm_RelationDeltaMatrix[0x300][0x300];
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
@@ -54,7 +55,7 @@ float eval_ObjektPreis2Credits(int id, int percentage)
 	}
 	divisor = record->divisor + (record->divisor == 0);
 	quotient = (float) record->capacity / divisor;
-	building = ((int*) 0x919f80)[id];
+	building = ((int*) ((char*) gm_RelationDeltaMatrix + 0x90000))[id];
 	prototype = &((GOLD_PRICE_PROTO*) g_entity_type_table)[building];
 	if (building != 0) {
 		total = 0.0f;

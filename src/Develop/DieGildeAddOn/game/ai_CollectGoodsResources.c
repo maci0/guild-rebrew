@@ -21,14 +21,6 @@ typedef struct Stats {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#ifdef REBREW_GOLD
-#define VA_100E720 0xf8a0a0
-#define VA_100E760 0xf8a0e0
-#else
-#define VA_100E720 ((int) ai_ArmorGoodsIds)
-#define VA_100E760 ((int) ai_WeaponGoodsIds)
-#endif
-
 float gm_GetSeasonPrice(int id, unsigned char k);
 int gm_GetMsgObjektField(char* b, int id);
 int gm_eval_SlotVoll(char*, int, int);

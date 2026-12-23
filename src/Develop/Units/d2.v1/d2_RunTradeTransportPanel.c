@@ -163,7 +163,7 @@ extern char* d2_SelectedBuilding;
 #define ADDR_779130 0x6f52f0
 #define ADDR_665EE8 ((int) &flt_0_008)
 #define ADDR_68AED0 "RollenKurz_s_01"
-#define TRADE_ITEM_FORMAT 0x62b098
+#define TRADE_ITEM_FORMAT "%s~ %li %s"
 #define ADDR_6ABB00 ((int) &d2_InfoPanelChildWindowId)
 #define TRADE_MARKET_ENTITY ((int) &gm_MarketEntity)
 #define ADDR_774698 ((int) &d2_PendingTradeCartCostDelta)
@@ -176,7 +176,6 @@ extern char* d2_SelectedBuilding;
 #define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
 #define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
 #define TRADE_SELL_TEXT ((int) txt_TextEntries + 0x350)
-#define TRADE_STALL_BUTTON_TEXTS 0x143a588
 #define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
 #define TRADE_ITEM_NAMES ((int) txt_TextEntries + 0x26a0)
 #define TRADE_ITEM_SUFFIX ((int) txt_TextEntries + 0xffa0)
@@ -184,9 +183,9 @@ extern char* d2_SelectedBuilding;
 #define TRADE_ROUTE_FLAG_SET_TEXT 0x144ad6c
 #define TRADE_SELECTED_UI_FLAGS 0x6f231c
 #define TRADE_ROUTE_DEFAULT_NAME 0x144ad24
-#define TRADE_BANNER_TEXT 0x143a580
-#define TRADE_FORM_NAME 0x62b490
-#define TRADE_STALL_FORM_NAME 0x62cccc
+#define TRADE_BANNER_TEXT ((int) txt_TextEntries + 0x3c0)
+#define TRADE_FORM_NAME ((int) "Handel\\Handel_Transport")
+#define TRADE_STALL_FORM_NAME ((int) "panel\\infopanel_marktstand")
 /* ADDRESS: GOLD 0x005af320 */
 /* ADDRESS: GOLDDE 0x005af1d0 */
 int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)

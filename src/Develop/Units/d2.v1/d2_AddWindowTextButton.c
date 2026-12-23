@@ -1,4 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046bf00 */
@@ -10,8 +12,8 @@ int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, i
 
 	windowOffset = windowId * 964;
 	buttonId = d2_CreateTextButton(
-		offsetX + *(short*) (windowOffset + 0xf8f124),
-		offsetY + *(short*) (windowOffset + 0xf8f126),
+		offsetX + *(short*) (windowOffset + ((int) d2_Windows + 0x4)),
+		offsetY + *(short*) (windowOffset + ((int) d2_Windows + 0x6)),
 		resourceId,
 		text
 	);

@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
+extern unsigned char g_633450;
 /* clang-format on */
 
 typedef union ResourceStyle {
@@ -80,7 +81,7 @@ char d3_DrawRotatedTextureQuad(
 	D3_TEXTURE_QUAD_VERTEX* vertexPointer;
 
 	opacity = (int) (alpha * 255.0);
-	if (!texture || texture->level <= 0 || !d3d_Device || !*(unsigned char*) 0x633450 || d3_SceneRenderLock > 0) {
+	if (!texture || texture->level <= 0 || !d3d_Device || !g_633450 || d3_SceneRenderLock > 0) {
 		return 0;
 	}
 

@@ -24,6 +24,13 @@ void he_StartMeisterpruefung(void);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 /* clang-format on */
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+void he_ResetActionEndTime(char*);
+#define he_StartFriedhofStealAction he_ResetActionEndTime
+#define he_StartMeisterpruefung he_StartDeathPactPrompt
+#endif
+
 /* ADDRESS: GOLDDETL 0x0055df80 */
 /* ADDRESS: GOLDDE 0x0056f980 */
 int he_RegisterFriedhofHandlers(void)

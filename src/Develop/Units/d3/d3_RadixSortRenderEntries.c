@@ -1,4 +1,5 @@
 #include <string.h>
+extern float d3_FrustumPlanes[24];
 
 /* ADDRESS: GOLD 0x0043b300 */
 /* ADDRESS: GOLDDE 0x0043b300 */
@@ -18,7 +19,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	}
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfc2de0;
-	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfe75c0;
+	*(unsigned char**) ((char*) d3_FrustumPlanes + 0x60) = *(unsigned char**) 0xfe75c0;
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
@@ -81,7 +82,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		hist_ptr++;
 	} while (--counter != 0);
 
-	destination = *(unsigned char**) 0xfc50c8;
+	destination = *(unsigned char**) ((char*) d3_FrustumPlanes + 0x60);
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
 	index = count - 1;
@@ -93,7 +94,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
-	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfc2de0;
+	*(unsigned char**) ((char*) d3_FrustumPlanes + 0x60) = *(unsigned char**) 0xfc2de0;
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
@@ -156,7 +157,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		hist_ptr++;
 	} while (--counter != 0);
 
-	destination = *(unsigned char**) 0xfc50c8;
+	destination = *(unsigned char**) ((char*) d3_FrustumPlanes + 0x60);
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
 	index = count - 1;
@@ -172,7 +173,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	}
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfc2de0;
-	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfe75c0;
+	*(unsigned char**) ((char*) d3_FrustumPlanes + 0x60) = *(unsigned char**) 0xfe75c0;
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
@@ -238,7 +239,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	index = count - 1;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + *(unsigned int*) &short_keys;
-	destination = *(unsigned char**) 0xfc50c8;
+	destination = *(unsigned char**) ((char*) d3_FrustumPlanes + 0x60);
 	do {
 		offset = src_ptr[index * 8];
 		offset = --((unsigned int*) 0xfc29c0)[offset];
@@ -247,7 +248,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	} while ((int) --index >= 0);
 
 	*(unsigned char**) 0xfe73c0 = *(unsigned char**) 0xfe75c0;
-	*(unsigned char**) 0xfc50c8 = *(unsigned char**) 0xfc2de0;
+	*(unsigned char**) ((char*) d3_FrustumPlanes + 0x60) = *(unsigned char**) 0xfc2de0;
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
@@ -310,7 +311,7 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		hist_ptr++;
 	} while (--counter != 0);
 
-	destination = *(unsigned char**) 0xfc50c8;
+	destination = *(unsigned char**) ((char*) d3_FrustumPlanes + 0x60);
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + *(volatile unsigned int*) &short_keys;
 	index = count - 1;

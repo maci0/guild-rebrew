@@ -1,13 +1,7 @@
 typedef struct {
 	float f00, f04, f08;
 } CANNON_ROW_588AA0;
-#if defined(REBREW_GOLD)
-#define CANNON_PARAMETER_TABLE 0x5edfe0
-#elif defined(REBREW_GOLDDETL)
-#define CANNON_PARAMETER_TABLE 0x618170
-#else
-#define CANNON_PARAMETER_TABLE 0x665288
-#endif
+#define CANNON_PARAMETER_TABLE ((int) gm_CannonShotParameters)
 typedef struct {
 	float x;
 	float y;
@@ -63,6 +57,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+extern const float gm_CannonShotParameters[5][3];
 
 int d2_GetControlValue(int slot);
 int gm_CanFireCannonShot(char* a0, int a1, int a2, int a3, int* o1, int* o2);

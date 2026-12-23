@@ -3,13 +3,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char he_GraveSlotTextIds[];
-extern char str_NACHRICHTEN_FRIEDHOF_08[];
 
 void io_FormatTextBuffer(void*, int, int, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
-#define str_NACHRICHTEN_FRIEDHOF_08 "_NACHRICHTEN_FRIEDHOF_08"
 #define GRAVE_ACTION_NAME(i) (((int*) he_GraveSlotTextIds)[i])
 #else
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
@@ -62,7 +60,7 @@ void he_NotifyFriedhofEvent08(
 			io_MessageFormatBuf,
 			0,
 			0x5fc,
-			str_NACHRICHTEN_FRIEDHOF_08
+			"_NACHRICHTEN_FRIEDHOF_08"
 		);
 	}
 }

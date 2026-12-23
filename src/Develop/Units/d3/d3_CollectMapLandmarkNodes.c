@@ -5,6 +5,7 @@ extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char* node, float* in, float* out);
 
+static const double dbl_11pi_over_8 = 4.319690018892288;
 /* ADDRESS: GOLDTL 0x005bd970 */
 int d3_CollectMapLandmarkNodes(char* node, char* entries)
 {
@@ -36,7 +37,7 @@ int d3_CollectMapLandmarkNodes(char* node, char* entries)
 		if (angle >= 4.319690018892288 && angle < 5.1050882041454315) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
-		if (angle >= *(const double*) 0x6660a0 && angle < *(const double*) 0x666090) {
+		if (angle >= dbl_11pi_over_8 && angle < 5.890486389398575) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1c;
 		}
 		if (angle >= 5.890486389398575 && angle <= 6.2831854820251465) {

@@ -98,7 +98,7 @@ int gm_RandomMod(unsigned short range);
 #define SERMON_CLEAR str_dollar_C
 /* Preserve the existing volatile clock contract at Gold's native address. */
 #define SERMON_TICKS gm_GameTicks
-#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**) 0x6ed980)->width)
+#define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**) &d2_CurrentWindow)->width)
 #define SERMON_FILES d2_FileObjTable
 #define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)

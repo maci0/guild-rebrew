@@ -156,8 +156,6 @@ typedef struct {
 	int fc;
 } Win;
 
-extern char s_6acf98[];
-extern char s_6acf90[];
 extern char* g_14ac654;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -196,9 +194,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 extern char str_s_s_s_2[];
 extern char str_menu_fileselector[];
-#define s_6acf90 str_s_s_s_2
 #define g_14ac654 (*(char**) 0x14414f4)
-#define s_6acf98 str_menu_fileselector
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c10d0 */
@@ -221,7 +217,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 	field = -1;
 	ok = -1;
 	result = 0;
-	dlg = d2_LoadForm(0, 0, s_6acf98);
+	dlg = d2_LoadForm(0, 0, "menu\\fileselector");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
@@ -257,7 +253,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {
-						sprintf(out, s_6acf90, a4, recs[i].name, a5);
+						sprintf(out, "%s\\%s%s", a4, recs[i].name, a5);
 						d2_DialogCloseRequested = 1;
 						result = 1;
 					}
@@ -270,7 +266,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 		}
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok) {
 			if (!flag) {
-				sprintf(out, s_6acf90, a4, d2_GetControlValue(list), a5);
+				sprintf(out, "%s\\%s%s", a4, d2_GetControlValue(list), a5);
 			}
 			d2_DialogCloseRequested = 1;
 			result = 1;

@@ -17,11 +17,6 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char s_68d760[];
-extern char s_68d74c[];
-extern char s_68d730[];
-extern char s_68d714[];
-extern char s_68d704[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
@@ -48,11 +43,6 @@ void d2_DestroyForm(int);
 extern char str_misc_Messagebox_VERY_BIG[];
 extern char str_misc_Messagebox_BIG[];
 extern char str_misc_Messagebox_Autosize[];
-#define s_68d704 "misc\\Messagebox"
-#define s_68d714 "misc\\Messagebox_NONE_PERGA"
-#define s_68d730 str_misc_Messagebox_VERY_BIG
-#define s_68d74c str_misc_Messagebox_BIG
-#define s_68d760 str_misc_Messagebox_Autosize
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c1410 */
@@ -75,20 +65,20 @@ int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	}
 	wflags = main_LoopFlags & ~0x38;
 	if (flags & 2) {
-		h = d2_LoadForm(0, 0, s_68d760);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_Autosize");
 	}
 	else if (flags & 0x10) {
-		h = d2_LoadForm(0, 0, s_68d74c);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_BIG");
 	}
 	else if (flags & 0x20) {
-		h = d2_LoadForm(0, 0, s_68d730);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_VERY_BIG");
 	}
 	else if (flags & 0x100) {
-		h = d2_LoadForm(0, 0, s_68d714);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_SetForm(h, 1);
 	}
 	else {
-		h = d2_LoadForm(0, 0, s_68d704);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox");
 	}
 	if (flags & 8) {
 		wflags = 0x717c6;

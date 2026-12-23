@@ -220,7 +220,6 @@ extern int gm_GameTime;
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[3]
-#define dbl_1_0 1.0
 #endif
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (((D2_CONTROL_TL*) d2_Controls)[n].value_05c)
@@ -272,7 +271,7 @@ void d2_RunStadtStatistikDialog(void)
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
-	n = ((gfx.f[9] + dbl_1_0) * 2.5);
+	n = ((gfx.f[9] + 1.0) * 2.5);
 	if (n > 4) {
 		n = 4;
 	}

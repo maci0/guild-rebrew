@@ -82,15 +82,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 #endif
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
-#define ADDR_6629C8 ((int) &dbl_1_0_alt)
-#define ADDR_662A20 0x615940
-#define ADDR_662C38 ((int) &dbl_100_0)
-#define ADDR_664060 0x616f60
 #else
-#define ADDR_6629C8 ((int) &dbl_1_0_alt)
-#define ADDR_662A20 0x662a20
-#define ADDR_662C38 ((int) &dbl_100_0)
-#define ADDR_664060 0x664060
 #endif
 #if defined(REBREW_GOLD)
 #endif
@@ -166,10 +158,10 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, "%.1f kg", (double) v * 0.001);
+				sprintf(buf, "%.1f kg", ((double) v * 0.001));
 			}
 			else {
-				sprintf(buf, "%.1f t", (double) v * dbl_1e_6);
+				sprintf(buf, "%.1f t", ((double) v * dbl_1e_6));
 			}
 		}
 		else if (flags & 8) {
@@ -331,10 +323,10 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, "%.1f kg", (double) v * *(double*) ADDR_662A20);
+				sprintf(buf, "%.1f kg", (double) v * 0.001);
 			}
 			else {
-				sprintf(buf, "%.1f t", (double) v * *(double*) ADDR_664060);
+				sprintf(buf, "%.1f t", (double) v * 0.000001);
 			}
 		}
 		else if (flags & 8) {
@@ -402,9 +394,7 @@ void d2_DrawField(int idx, int surf)
 			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real != flt_0_0) {
 				e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
 				v = d2_ClipBottom;
-				y =
-					((*(double*) ADDR_6629C8 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height +
-					 f->y);
+				y = ((1.0 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height + f->y);
 				if (v < y) {
 					y = v;
 				}
@@ -413,10 +403,10 @@ void d2_DrawField(int idx, int surf)
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
 				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->value_000) {
 					width =
-						(((((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real > *(double*) ADDR_6629C8)
-							  ? *(double*) ADDR_6629C8
+						(((((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real > 1.0)
+							  ? 1.0
 							  : ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real) *
-						 *(double*) ADDR_662C38);
+						 100.0);
 					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFont + 1);
 					d2_DrawWordWrappedText(

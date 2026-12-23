@@ -182,7 +182,7 @@ int d2_RunChooseHistoryMenu(void)
 			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 100, 1);
 		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
-		cut_WaitForScript(cut_PlayEventScript(0x6a4060));
+		cut_WaitForScript(cut_PlayEventScript(((int) "Startmenu/C_Ende.esc")));
 		if (list_base_or_final_control_or_fade != 0) {
 			d2_ReleaseOverlaySprite(list_base_or_final_control_or_fade);
 			return accepted_selection;

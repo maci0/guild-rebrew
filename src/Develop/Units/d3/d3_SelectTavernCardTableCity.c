@@ -20,6 +20,10 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 
+#if defined(REBREW_GOLDDETL)
+#define d3_SpawnCityMarkerObject d3_SpawnCityMapMarker
+#endif
+
 /* ADDRESS: GOLDDETL 0x00588400 */
 /* ADDRESS: GOLDDE 0x0059a3c0 */
 void d3_SelectTavernCardTableCity(void)

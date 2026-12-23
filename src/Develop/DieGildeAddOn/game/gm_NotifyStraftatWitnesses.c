@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
+extern Rec2d_9a3800 cm_CrimeRecords[512];
+extern int d2_ActiveCannonUiState[8];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 /* clang-format on */
 extern char str_empty[];
@@ -18,7 +20,7 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 	char* e;
 
 	p = 0;
-	for (i = 0x9a3816; i < 0x9a9216; i += 0x2d) {
+	for (i = ((int) cm_CrimeRecords + 0x16); i < ((int) d2_ActiveCannonUiState + 0x16); i += 0x2d) {
 		if (*(int*) (i - 0x16) == straftatId) {
 			p = gm_LookupEntityRecordById(*(int*) i);
 			if (p != 0) {

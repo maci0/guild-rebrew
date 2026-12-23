@@ -5,31 +5,6 @@
 #include <string.h>
 extern char* d3_TextureBank;
 extern int vfs_RootDir;
-#ifdef REBREW_GOLD
-#define str_rb "rb"
-#define str_d3_io_LoadAGI_obj "d3_io:LoadAGI(obj)"
-#define str_d3_io_LoadAGF_poi "d3_io:LoadAGF(poi)"
-#define str_d3_io_RemoveDoubleMaterials "d3_io:RemoveDoubleMaterials"
-#define str_d3_io_RemoveUnusedMaterials "d3_io:RemoveUnusedMaterials"
-#define str_d3_io_LoadAGF_pol "d3_io:LoadAGF(pol)"
-#define str_d3_io_Materials_bool "d3_io:Materials(bool)"
-#define str_d3_io_TempMat_ReOrder "d3_io:TempMat[ReOrder]"
-#define str_d3_io_LoadAGF_texset "d3_io:LoadAGF(texset)"
-#define str_d3_io_LoadAGF_texref "d3_io:LoadAGF(texref)"
-#define str_BGF ".BGF"
-#else
-extern char str_rb[3];
-extern char str_d3_io_LoadAGI_obj[19];
-extern char str_d3_io_LoadAGF_poi[19];
-extern char str_d3_io_RemoveDoubleMaterials[28];
-extern char str_d3_io_RemoveUnusedMaterials[28];
-extern char str_d3_io_LoadAGF_pol[19];
-extern char str_d3_io_Materials_bool[22];
-extern char str_d3_io_TempMat_ReOrder[23];
-extern char str_d3_io_LoadAGF_texset[22];
-extern char str_d3_io_LoadAGF_texref[22];
-extern char str_BGF[5];
-#endif
 
 void* vfs_Tfopen(const char*, const char*, void*);
 void CloseVfsStream(void*);
@@ -142,21 +117,17 @@ void d3_RecalculateAndSmoothMesh(int, char);
 #define TEXTURE_RECORD_SIZE 0x80
 #elif defined(REBREW_GOLDDETL)
 #define AGF_STREAM ((int) &vfs_RootDir)
-#define AGF_ANGLE_B 0x615c08
-#define AGF_ANGLE_A 0x615bc8
 #define AGF_TEXTURES ((int) &d3_TextureBank)
 #else
 #define AGF_STREAM ((int) &vfs_RootDir)
-#define AGF_ANGLE_B 0x662d08
-#define AGF_ANGLE_A 0x662cc8
 #define AGF_TEXTURES ((int) &d3_TextureBank)
 #endif
 
 #ifndef REBREW_GOLD
-#define AGF_SIN_B sin(*(double*) AGF_ANGLE_B)
-#define AGF_COS_B cos(*(double*) AGF_ANGLE_B)
-#define AGF_SIN_A sin(*(double*) AGF_ANGLE_A)
-#define AGF_COS_A cos(*(double*) AGF_ANGLE_A)
+#define AGF_SIN_B sin(-1.5707963705062866)
+#define AGF_COS_B cos(-1.5707963705062866)
+#define AGF_SIN_A sin(3.1415927410125732)
+#define AGF_COS_A cos(3.1415927410125732)
 #define FINALIZE_MESH d3_FinalizeStockObjectMesh
 #define TEXTURE_RECORD_SIZE 0x70
 #endif
@@ -220,7 +191,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	res = 0;
 	strcpy(buf, name);
 	_strupr(buf);
-	if (!strstr(buf, str_BGF)) {
+	if (!strstr(buf, ".BGF")) {
 		goto done;
 	}
 #ifdef REBREW_GOLD
@@ -288,7 +259,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	}
 	/* clang-format on */
 #endif
-	stream = vfs_Tfopen(buf, str_rb, *(void**) AGF_STREAM);
+	stream = vfs_Tfopen(buf, "rb", *(void**) AGF_STREAM);
 	if (stream == 0) {
 		goto done;
 	}
@@ -297,7 +268,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	if (hdr.anzahl_pol <= 0 || hdr.anzahl_poi <= 0) {
 		goto cleanup;
 	}
-	obj = m_alloc(sizeof(BGF_OBJ), str_d3_io_LoadAGI_obj);
+	obj = m_alloc(sizeof(BGF_OBJ), "d3_io:LoadAGI(obj)");
 	res = (int) obj;
 	strncpy(obj->name, objectName, 0x3f);
 	obj->name[0x3f] = 0;
@@ -344,7 +315,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 
 	/* Build the transformed point array, three floats per point. */
 	obj->anzahl_punkte = hdr.anzahl_poi;
-	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, str_d3_io_LoadAGF_poi);
+	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, "d3_io:LoadAGF(poi)");
 	sb = AGF_SIN_B;
 	cb = AGF_COS_B;
 	sa = AGF_SIN_A;
@@ -365,7 +336,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 
 	/* Drop duplicate texture records, remapping polygon materials. */
 	if (hdr.anzahl_tex > 0) {
-		seen = m_alloc(hdr.anzahl_tex, str_d3_io_RemoveDoubleMaterials);
+		seen = m_alloc(hdr.anzahl_tex, "d3_io:RemoveDoubleMaterials");
 		if (hdr.anzahl_tex > 0) {
 			off = 0;
 			for (n = 0; n < hdr.anzahl_tex; n++) {
@@ -392,7 +363,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		m_FreeTracked(seen);
 
 		/* Drop texture records no polygon refers to. */
-		list = m_alloc(hdr.anzahl_tex, str_d3_io_RemoveUnusedMaterials);
+		list = m_alloc(hdr.anzahl_tex, "d3_io:RemoveUnusedMaterials");
 		n = hdr.anzahl_tex;
 		for (k = 0; k < hdr.anzahl_pol; k++) {
 			idx = hdr.pol[k].material;
@@ -423,7 +394,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	}
 
 	obj->anzahl_polys = hdr.anzahl_pol;
-	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, str_d3_io_LoadAGF_pol);
+	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, "d3_io:LoadAGF(pol)");
 	copy_src = hdr.pol;
 	copy_size = hdr.anzahl_pol * 0x38;
 	copy_dst = obj->polys;
@@ -466,8 +437,8 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 #endif
 
 	/* Compact the used texture records to the front of the header block. */
-	seen = m_alloc(hdr.anzahl_tex, str_d3_io_Materials_bool);
-	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, str_d3_io_TempMat_ReOrder);
+	seen = m_alloc(hdr.anzahl_tex, "d3_io:Materials(bool)");
+	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, "d3_io:TempMat[ReOrder]");
 	copy_src = hdr.tex;
 	copy_size = hdr.anzahl_tex * 0xe0;
 	copy_dst = snapshot;
@@ -596,7 +567,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		obj->anzahl_texnamen = hdr.anzahl_tex;
 		obj->tex_stride = 1;
 		i = 0;
-		obj->texnamen = m_alloc(hdr.anzahl_tex << 6, str_d3_io_LoadAGF_texset);
+		obj->texnamen = m_alloc(hdr.anzahl_tex << 6, "d3_io:LoadAGF(texset)");
 		dst = obj->texnamen;
 		for (; i < hdr.anzahl_tex; i++) {
 			p = (char*) hdr.tex + i * 0xe0;
@@ -614,7 +585,7 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	}
 
 	i = 0;
-	list = m_alloc(obj->anzahl_polys, str_d3_io_LoadAGF_texref);
+	list = m_alloc(obj->anzahl_polys, "d3_io:LoadAGF(texref)");
 	for (; i < obj->anzahl_texnamen; i++) {
 		texture_style = 0;
 		((unsigned char*) &texture_style)[0] = 0xff;

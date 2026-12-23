@@ -86,6 +86,10 @@ void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void ReportMessage(char*);
 void io_ClearInputButtonFlags(char);
+#if defined(REBREW_GOLD)
+void io_ClearInputAxes(char);
+#define io_ClearInputButtonFlags io_ClearInputAxes
+#endif
 void UpdateSceneLighting(unsigned char);
 int gm_CalcBuildingCost(int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);

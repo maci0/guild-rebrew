@@ -35,7 +35,7 @@ int d3_ResetGeometryScratchState(void)
 
 	d3_MaxGeometryUpdateVerts = zero;
 	d3_MaxLightingUpdateVerts = zero;
-	*(int*) 0x633b0c = zero;
+	d3_FrameUpdatedObjectCount = zero;
 	*(int*) 0x633b08 = zero;
 	LightingUpdateCount = zero;
 	return zero;

@@ -1,9 +1,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* d2_GoldUiDrawingSurface;
 typedef struct D2_SURF_VIEW D2_SURF_VIEW;
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 extern void dd_PresentDrawingBuffer(void);
 #define FRONT (*(D2_SURF_VIEW**) &d2_ScreenSurface)
-#define BACK (*(D2_SURF_VIEW**) 0x6ed92c)
+#define BACK (*(D2_SURF_VIEW**) &d2_GoldUiDrawingSurface)
 /* ADDRESS: GOLD 0x0046cfc0 */
 /* ADDRESS: GOLDDE 0x0046cfd0 */
 void d2_SetBackdropResource(int arg)

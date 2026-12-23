@@ -17,6 +17,19 @@ int ecmd_Sleep();
 /* clang-format on */
 int KillLocalScripts();
 
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define ecmd_Dummy ai_PrivilegeAction33AlwaysAllowed
+#define evt_PrintStub am_RunBuergermeisterUpgrade
+#define PrintInt am_RunBuergermeisterUpgrade
+#define ecmd_PrintFloat am_RunBuergermeisterUpgrade
+#define RunScriptString ecmd_RunScriptInt
+#elif defined(REBREW_GOLDDETL)
+int CheckGameDisc();
+#define ecmd_Dummy CheckGameDisc
+#define RunScriptString ecmd_RunScriptInt
+#endif
+
 /* Registers the core script commands. */
 /* ADDRESS: GOLDTL 0x0040c7c0 */
 /* ADDRESS: GOLDDETL 0x0040b5d0 */

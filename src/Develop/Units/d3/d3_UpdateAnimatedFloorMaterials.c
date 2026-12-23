@@ -5,9 +5,6 @@
 
 extern char* d3_TextureBank;
 extern int d3_TextureFramePeriodByRate[];
-extern double dbl_2_4;
-extern double dbl_2_5;
-extern double dbl_2_6;
 
 #if !defined(REBREW_GOLD)
 int d3_FindTextureVariant(int, int);
@@ -15,9 +12,6 @@ int d3_FindTextureVariant(int, int);
 
 #if defined(REBREW_GOLD)
 #define d3_TextureFramePeriodByRate ((unsigned int*) ((char*) d3_TextureScrollSpeeds + 0x38))
-#define dbl_2_4 2.4
-#define dbl_2_5 (2.5)
-#define dbl_2_6 (2.6)
 #define d3_FindTextureVariant(index, frame) ((int) d3_FindTextureVariant((index), (char) (frame)))
 #define FLOOR_TEXTURE_FRAME_COUNT 0x70
 #define FLOOR_TEXTURE_FRAME_RATE 0x72
@@ -93,14 +87,14 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int m
 					wave_position
 				);
 				wave_sample[1] =
-					cos((sin(3.1415927410125732 - dbl_2_4 * wave_position) * 6.2831854820251465 +
+					cos((sin(3.1415927410125732 - 2.4 * wave_position) * 6.2831854820251465 +
 						 ((D3_FLOOR_MATERIAL*) material)->wave_phase[1]) +
 						wave_position);
 				wave_sample[2] =
-					sin(wave_position - cos(dbl_2_5 * wave_position) * 6.2831854820251465 +
+					sin(wave_position - cos(2.5 * wave_position) * 6.2831854820251465 +
 						((D3_FLOOR_MATERIAL*) material)->wave_phase[2] + 2.2);
 				wave_sample[3] =
-					cos(wave_position - sin(dbl_2_6 * wave_position + 3.1415927410125732) * 6.2831854820251465 +
+					cos(wave_position - sin(2.6 * wave_position + 3.1415927410125732) * 6.2831854820251465 +
 						((D3_FLOOR_MATERIAL*) material)->wave_phase[3] + 4.0);
 				wave_output[0] = wave_sample[0] * ((D3_FLOOR_MATERIAL*) material)->wave_amplitude[0];
 				wave_output[1] = wave_sample[1] * ((D3_FLOOR_MATERIAL*) material)->wave_amplitude[1];

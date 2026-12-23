@@ -7,6 +7,11 @@ typedef struct D3_MESH_FACE_RECORD {
 
 int vfs_ReadDwordTL(void* stream, void* dst);
 
+#if defined(REBREW_GOLD)
+int vfs_ReadDword(void* stream, void* dst);
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDDETL 0x00443a80 */
 /* ADDRESS: GOLDDE 0x0044f470 */
 void d3_ReadFaceIndices(void* stream, char* ctx)

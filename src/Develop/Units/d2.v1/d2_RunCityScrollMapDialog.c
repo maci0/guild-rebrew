@@ -49,6 +49,12 @@ int d2_DispatchLawTargetDialog(char*, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
+
+#if defined(REBREW_GOLD)
+void d2_DestroyControlPanel(int*);
+#define d2_DestroyMapDialog d2_DestroyControlPanel
+#endif
+
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005bdc30 */
 /* ADDRESS: GOLD 0x005b22d0 */

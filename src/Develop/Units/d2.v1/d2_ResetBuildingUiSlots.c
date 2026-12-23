@@ -197,35 +197,14 @@ typedef struct {
 #define FRAME_TOKEN 0x59c000
 #endif
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5812a0: paired native operands (D18) */
-#define PROD_ROW_INGREDIENT_IDS 0x7214e4
-#define PROD_ROW_INGREDIENT_AMOUNTS 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
-#define PROD_ROW_FILTER_INDEX 0x72150c
-#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
-#define METAL_PRODUCT_IDS 0x8b55c0
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
 #elif defined(REBREW_GOLD)
-#define PROD_ROW_INGREDIENT_IDS 0x6f5324
-#define PROD_ROW_INGREDIENT_AMOUNTS 0x6f5334
-#define PROD_ROW_FILTER_INDEX 0x6f534c
-#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
-#define METAL_PRODUCT_IDS 0x889400
-#define ADDR_10162E8 ((int) d2_Windows + 0x398)
 #else
-#define PROD_ROW_INGREDIENT_IDS ((int) d2_ProductionPanels + 0x4)
-#define PROD_ROW_INGREDIENT_AMOUNTS ((int) d2_ProductionPanels + 0x14)
-#define PROD_ROW_FILTER_INDEX ((int) d2_ProductionPanels + 0x2c)
-#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
-#define PROD_ENTITY_ACTION_BASE ((int) gm_EntitySlotTable + 0x17c)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
-#define METAL_PRODUCT_IDS 0x90d520
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLD 0x00593230 */

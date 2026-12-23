@@ -60,6 +60,11 @@ void d3_AttachSceneNode(Ent*, Ent*);
 void d3_ApplyWorldTransformToObject(Ent*, Vec4*, Mat*);
 void d3_TransformWorldToParent(Ent*, Vec4*, Mat*, Slot*, char*);
 
+#if defined(REBREW_GOLD)
+void d3_BuildViewMatrix(Ent*, char*, int, Mat*);
+#define d3_ComposeObserverMatrix d3_BuildViewMatrix
+#endif
+
 /* ADDRESS: GOLDTL 0x004458e0 */
 /* ADDRESS: GOLD 0x00449960 */
 /* ADDRESS: GOLDDETL 0x0043d670 */

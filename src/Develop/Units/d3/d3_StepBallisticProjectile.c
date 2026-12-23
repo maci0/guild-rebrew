@@ -1,11 +1,4 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
-#if defined(REBREW_GOLD)
-#define PROJECTILE_TIME_STEP (0x5eee00)
-#elif defined(REBREW_GOLDDETL)
-#define PROJECTILE_TIME_STEP (0x618f7c)
-#else
-#define PROJECTILE_TIME_STEP (0x6660ec)
-#endif
 
 /* Record layout shared with d3_UpdateCannonProjectiles. */
 typedef struct Sefde0Entry {
@@ -32,6 +25,7 @@ char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3sm_3D2SuperMap((float*) (map), pos, x, y, height)
 #endif
 
+extern float flt_inv_74;
 /* ADDRESS: GOLDTL 0x005e9870 */
 /* ADDRESS: GOLDDETL 0x005ca390 */
 /* ADDRESS: GOLDDE 0x005dc4a0 */
@@ -58,8 +52,8 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 
 	obj = (char*) entry;
 	map = tp_ch_PathGrid;
-	step = flt_9_81 * *(float*) PROJECTILE_TIME_STEP;
-	inv = *(float*) PROJECTILE_TIME_STEP / ((D3_PROJECTILE_ENTRY*) obj)->f_54;
+	step = flt_9_81 * flt_inv_74;
+	inv = flt_inv_74 / ((D3_PROJECTILE_ENTRY*) obj)->f_54;
 	if (((D3_PROJECTILE_ENTRY*) obj)->f_5c != 1) {
 		return 0;
 	}
@@ -128,9 +122,9 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 		((D3_PROJECTILE_ENTRY*) obj)->velocityX = v[0] + ((D3_PROJECTILE_ENTRY*) obj)->velocityX;
 		((D3_PROJECTILE_ENTRY*) obj)->velocityY = v[1] + ((D3_PROJECTILE_ENTRY*) obj)->velocityY;
 		((D3_PROJECTILE_ENTRY*) obj)->velocityZ = v[2] + ((D3_PROJECTILE_ENTRY*) obj)->velocityZ;
-		sum[0] = ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		sum[1] = ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		sum[2] = ((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		sum[0] = ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * flt_inv_74;
+		sum[1] = ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * flt_inv_74;
+		sum[2] = ((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * flt_inv_74;
 		pf[1] += sum[1];
 		pf[0] += sum[0];
 		pf[2] += sum[2];
@@ -156,3 +150,5 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 	}
 	return 1;
 }
+
+float flt_inv_74 = 0.013513514f;

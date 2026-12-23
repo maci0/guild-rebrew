@@ -37,10 +37,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char s_6acfdc[];
-extern char s_6acfcc[];
-extern char s_6acfb4[];
-extern char s_6ad004[];
 extern char* g_14ac648;
 extern char ls_SaveSlotIndex;
 
@@ -83,10 +79,6 @@ extern Blob g_766320;
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
-#define s_6acfdc "menu\\loadgame_new"
-#define s_6acfcc "gamedata/saves"
-#define s_6acfb4 "Gamedata\\Saves\\%s.SAV"
-#define s_6ad004 "Gamedata/saves/GILDE_SAVEGAME_%i.SAV"
 #define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
 #else
 #define SAVE_MENU_COPY_PREVIEW(src) ((*(Blob*) ls_SavePreviewPixels) = *(src))
@@ -118,7 +110,7 @@ int d2_RunSaveGameDialog(Blob* src)
 	int h;
 
 	wait = main_LoopFlags;
-	form_id = d2_LoadForm(0, 0, s_6acfdc);
+	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
 	d2_SetForm(form_id, 0);
@@ -137,7 +129,7 @@ int d2_RunSaveGameDialog(Blob* src)
 		&up_button_id,
 		&count_label_id
 	);
-	d2_PopulateSaveSlotList(form_id, 1, slots, recs, s_6acfcc, 0);
+	d2_PopulateSaveSlotList(form_id, 1, slots, recs, "gamedata/saves", 0);
 	d2_SetElementEnabled(slots[0].h, 0);
 	d2_SetElementEnabled(slots[1].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
@@ -156,7 +148,7 @@ int d2_RunSaveGameDialog(Blob* src)
 					}
 				}
 				flag = 0;
-				sprintf(tmp, s_6acfb4, slots[i].rec.name);
+				sprintf(tmp, "Gamedata\\Saves\\%s.SAV", slots[i].rec.name);
 				if (vfs_LookupPath(tmp, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &st)) {
 					flag = 1;
 				}
@@ -170,7 +162,7 @@ int d2_RunSaveGameDialog(Blob* src)
 					break;
 				}
 				if (!flag || d2_ConfirmTextIdMessageBox((int) g_14ac64c, 0x101)) {
-					sprintf(buf, s_6ad004, i);
+					sprintf(buf, "Gamedata/saves/GILDE_SAVEGAME_%i.SAV", i);
 					SAVE_MENU_COPY_PREVIEW(src);
 					ls_SaveSlotIndex = i;
 					h = d2_OpenMessageBox(g_14ac648, 0);

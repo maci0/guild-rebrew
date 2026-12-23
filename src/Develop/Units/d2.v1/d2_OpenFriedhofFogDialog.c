@@ -34,18 +34,9 @@ extern int g_14b55f8;
 extern char* txt_TextEntries[];
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
-#if defined(REBREW_GOLD)
 #define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
 #define ADDR_6A9768 "Locations\\Friedhof\\Fog"
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5738a0: addresses read from its body (D18) */
-#define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
-#define ADDR_6A9768 "Locations\\Friedhof\\Fog"
-#else
-#define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
-#define ADDR_6A9768 "Locations\\Friedhof\\Fog"
-#endif
-#if defined(REBREW_GOLD)
-#define FOG_14B55F8 0x144a498
+#define FOG_14B55F8 ((int) txt_TextEntries + 0x102d8)
 #define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
 #define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
 #define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
@@ -55,29 +46,6 @@ extern char* txt_TextEntries[];
 #define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
 #define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
 #define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
-#elif defined(REBREW_GOLDDETL)
-#define FOG_14B55F8 0x145a558
-#define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
-#define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
-#define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
-#define FOG_14B5628 ((int) txt_TextEntries + 0x10308)
-#define FOG_14B562C ((int) txt_TextEntries + 0x1030c)
-#define FOG_14B5630 ((int) txt_TextEntries + 0x10310)
-#define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
-#define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
-#define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
-#else
-#define FOG_14B55F8 0x14b55f8
-#define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
-#define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
-#define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
-#define FOG_14B5628 ((int) txt_TextEntries + 0x10308)
-#define FOG_14B562C ((int) txt_TextEntries + 0x1030c)
-#define FOG_14B5630 ((int) txt_TextEntries + 0x10310)
-#define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
-#define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
-#define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
-#endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDETL 0x005738a0 */
 /* ADDRESS: GOLDDE 0x00585380 */

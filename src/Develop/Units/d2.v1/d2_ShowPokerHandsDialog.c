@@ -1,3 +1,5 @@
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
 typedef struct {
 	short width0;
@@ -213,9 +215,8 @@ void d2_SetElementFont(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDETL)
 #define POKER_BUTTON_TEXT ((int) txt_TextEntries + 0x10924)
-#define POKER_WINDOW_EXTENT 0xfbb5f4
+#define POKER_WINDOW_EXTENT ((int) d2_Windows + 0x254)
 #define POKER_TEXT_0 ((int) txt_TextEntries + 0x108fc)
 #define POKER_TEXT_1 ((int) txt_TextEntries + 0x10900)
 #define POKER_TEXT_2 ((int) txt_TextEntries + 0x10904)
@@ -224,18 +225,6 @@ void d2_DestroyForm(int);
 #define POKER_TEXT_5 ((int) txt_TextEntries + 0x10910)
 #define POKER_TEXT_6 ((int) txt_TextEntries + 0x10914)
 #define POKER_TEXT_7 ((int) txt_TextEntries + 0x10918)
-#else
-#define POKER_BUTTON_TEXT ((int) txt_TextEntries + 0x10924)
-#define POKER_WINDOW_EXTENT 0x1016194
-#define POKER_TEXT_0 ((int) txt_TextEntries + 0x108fc)
-#define POKER_TEXT_1 ((int) txt_TextEntries + 0x10900)
-#define POKER_TEXT_2 ((int) txt_TextEntries + 0x10904)
-#define POKER_TEXT_3 ((int) txt_TextEntries + 0x10908)
-#define POKER_TEXT_4 ((int) txt_TextEntries + 0x1090c)
-#define POKER_TEXT_5 ((int) txt_TextEntries + 0x10910)
-#define POKER_TEXT_6 ((int) txt_TextEntries + 0x10914)
-#define POKER_TEXT_7 ((int) txt_TextEntries + 0x10918)
-#endif
 
 /* ADDRESS: GOLDTL 0x005e7e30 */
 /* ADDRESS: GOLDDETL 0x005c90e0 */

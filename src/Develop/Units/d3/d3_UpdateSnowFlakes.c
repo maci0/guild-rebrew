@@ -10,7 +10,6 @@
 #define d3_ViewportRight (*(int*) ((char*) d3_ViewportRect + 0x8))
 #define d3_ViewportBottom (*(int*) ((char*) d3_ViewportRect + 0xc))
 static const float flt_1 = 1.0f;
-#define flt_1_0 flt_1
 #endif
 
 typedef struct {
@@ -33,6 +32,8 @@ typedef struct {
 /* Rotates the camera position into the view matrix, then rebuilds the screen
  * position and the two extrusion points of every record (stride 0x28) in the
  * emitter's track list. */
+static const float d3_SnowScale = 1.0f;
+
 /* ADDRESS: GOLDTL 0x00416540 */
 /* ADDRESS: GOLDDETL 0x00414940 */
 /* ADDRESS: GOLDDE 0x00414ea0 */
@@ -74,15 +75,15 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	dv[0] = self->px - *(float*) (d3_ActiveCamera + 0x4c);
 	dv[1] = self->py - *(float*) (d3_ActiveCamera + 0x50);
 	dv[2] = self->pz - *(float*) (d3_ActiveCamera + 0x54);
-	transform[0] = (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * dv[2] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * dv[1] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) * dv[0];
-	transform[1] = (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) * dv[2] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * dv[1] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) * dv[0];
+	transform[0] = *(float*) (d3_ActiveCamera + 0x18c + 8 * 4) * dv[2] +
+				   *(float*) (d3_ActiveCamera + 0x18c + 4 * 4) * dv[1] +
+				   *(float*) (d3_ActiveCamera + 0x18c + 0 * 4) * dv[0];
+	transform[1] = *(float*) (d3_ActiveCamera + 0x18c + 9 * 4) * dv[2] +
+				   *(float*) (d3_ActiveCamera + 0x18c + 5 * 4) * dv[1] +
+				   *(float*) (d3_ActiveCamera + 0x18c + 1 * 4) * dv[0];
 	transform[2] = (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) * dv[2] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * dv[1] +
-				   (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) * dv[0];
+				   *(float*) (d3_ActiveCamera + 0x18c + 6 * 4) * dv[1] +
+				   *(float*) (d3_ActiveCamera + 0x18c + 2 * 4) * dv[0];
 	self->px = *(float*) (d3_ActiveCamera + 0x4c);
 	self->py = *(float*) (d3_ActiveCamera + 0x50);
 	self->pz = *(float*) (d3_ActiveCamera + 0x54);
@@ -93,20 +94,20 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	sv = self->v;
 	iw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
 	ih = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
-	t[0] = (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * sv +
-		   (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * 0.0f;
-	t[1] = (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) * sv +
-		   (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * 0.0f;
-	t[2] = (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) * su + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) * sv +
-		   (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * 0.0f;
-	u[0] = ((*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4))) * 0.0f -
-		   (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * flt_1_0;
-	u[1] = ((*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4))) * 0.0f -
-		   (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * flt_1_0;
-	u[2] = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f -
-		   (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * flt_1_0;
-	hw = (float) iw;
-	hh = (float) ih;
+	t[0] = *(float*) (d3_ActiveCamera + 0x18c + 0 * 4) * su + *(float*) (d3_ActiveCamera + 0x18c + 8 * 4) * sv +
+		   *(float*) (d3_ActiveCamera + 0x18c + 4 * 4) * 0.0f;
+	t[1] = *(float*) (d3_ActiveCamera + 0x18c + 1 * 4) * su + *(float*) (d3_ActiveCamera + 0x18c + 9 * 4) * sv +
+		   *(float*) (d3_ActiveCamera + 0x18c + 5 * 4) * 0.0f;
+	t[2] = *(float*) (d3_ActiveCamera + 0x18c + 2 * 4) * su + *(float*) (d3_ActiveCamera + 0x18c + 10 * 4) * sv +
+		   *(float*) (d3_ActiveCamera + 0x18c + 6 * 4) * 0.0f;
+	u[0] = (*(float*) (d3_ActiveCamera + 0x18c + 0 * 4) + *(float*) (d3_ActiveCamera + 0x18c + 8 * 4)) * 0.0f -
+		   *(float*) (d3_ActiveCamera + 0x18c + 4 * 4) * d3_SnowScale;
+	u[1] = (*(float*) (d3_ActiveCamera + 0x18c + 1 * 4) + *(float*) (d3_ActiveCamera + 0x18c + 9 * 4)) * 0.0f -
+		   *(float*) (d3_ActiveCamera + 0x18c + 5 * 4) * d3_SnowScale;
+	u[2] = (*(float*) (d3_ActiveCamera + 0x18c + 2 * 4) + *(float*) (d3_ActiveCamera + 0x18c + 10 * 4)) * 0.0f -
+		   *(float*) (d3_ActiveCamera + 0x18c + 6 * 4) * d3_SnowScale;
+	hw = ((float) iw);
+	hh = ((float) ih);
 	half = (hw > hh) ? hw : hh;
 	cx = (float) d3_ViewportLeft + hw;
 	cy = (float) d3_ViewportTop + hh;
@@ -115,10 +116,10 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	while (i < self->count) {
 		x0 = (t[0] * r[4] + u[0] * r[5]) * dt_local + r[0] + transform[0] + b[0];
 		r[0] = x0;
-		if (x0 < (-1.0)) {
+		if (x0 < -1.0) {
 			do {
 				r[0] += 2.0;
-			} while (r[0] < (-1.0));
+			} while (r[0] < -1.0);
 		}
 		if (r[0] >= 1.0) {
 			do {
@@ -126,10 +127,10 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 			} while (r[0] >= 1.0);
 		}
 		r[1] = (t[1] * r[4] + u[1] * r[5]) * dt_local + r[1] + transform[1] + b[1];
-		if (r[1] < (-1.0)) {
+		if (r[1] < -1.0) {
 			do {
 				r[1] += 2.0;
-			} while (r[1] < (-1.0));
+			} while (r[1] < -1.0);
 		}
 		if (r[1] >= 1.0) {
 			do {
@@ -137,17 +138,17 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 			} while (r[1] >= 1.0);
 		}
 		r[2] = (t[2] * r[4] + u[2] * r[5]) * dt_local + (transform[2] + transform[2]) + r[2];
-		if (r[2] < (-1.0f)) {
+		if (r[2] < -1.0f) {
 			do {
 				r[2] += 2.0f;
-			} while (r[2] < (-1.0f));
+			} while (r[2] < -1.0f);
 		}
 		if (r[2] >= 1.0f) {
 			do {
 				r[2] -= 2.0f;
 			} while (r[2] >= 1.0f);
 		}
-		s = (half * 3.0f) / (r[2] + r[2] + 3.0f);
+		s = half * 3.0f / (r[2] + r[2] + 3.0f);
 		r[6] = s * r[0] + cx;
 		s7 = cy - s * r[1];
 		r[7] = s7;

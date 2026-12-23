@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned char g_633450;
 /* clang-format on */
 
 extern char g_63345c;
@@ -21,10 +22,10 @@ void d3_SetHardwareRendering(int enabled)
 	unsigned int old;
 	unsigned char active;
 
-	old = *(unsigned int*) 0x633450 & 255;
+	old = *(unsigned int*) &g_633450 & 255;
 	if (g_63345c != 0 && enabled != 0) {
 		active = d3_Initialized;
-		*(unsigned char*) 0x633450 = 1;
+		g_633450 = 1;
 		if (active != 0) {
 			d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x40, d3_CleanupObjectAuxSlots);
 		}
@@ -34,9 +35,9 @@ void d3_SetHardwareRendering(int enabled)
 		}
 	}
 	else {
-		*(unsigned char*) 0x633450 = 0;
+		g_633450 = 0;
 	}
-	if (old != (*(unsigned int*) 0x633450 & 255) && d3_Initialized != 0) {
+	if (old != (*(unsigned int*) &g_633450 & 255) && d3_Initialized != 0) {
 		d3_InvalidateSceneRenderCache(0);
 		d3_ReloadAllTextures(1, 0);
 		UpdateSceneLighting(1);

@@ -16,15 +16,9 @@ extern int ReportMessage(char* text);
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
  * into the slot. Native body ends at 0x42dabe (extent 0x240). */
-#if defined(REBREW_GOLDDETL)
 #define TEXT_FILE_SLOTS ((int) txt_TextBanks)
-#define TEXT_FILE_SLOTS_END 0x1445a80
+#define TEXT_FILE_SLOTS_END ((int) txt_TextBanks + 0x3a00)
 #define TEXT_POINTERS ((int) txt_TextEntries)
-#else
-#define TEXT_FILE_SLOTS ((int) txt_TextBanks)
-#define TEXT_FILE_SLOTS_END 0x14a0b20
-#define TEXT_POINTERS ((int) txt_TextEntries)
-#endif
 
 /* ADDRESS: GOLDTL 0x0042d880 */
 /* ADDRESS: GOLDDETL 0x00427820 */

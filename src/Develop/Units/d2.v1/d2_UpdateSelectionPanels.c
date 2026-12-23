@@ -51,6 +51,12 @@ extern int d2_PrevSelectedCount;
 #define g_774790 g_6f23d4
 #endif
 extern int g_774790;
+
+#if defined(REBREW_GOLD)
+/* The Gold linker folded equal functions. */
+#define d2_NoopTargetPickerCallback am_RunBuergermeisterUpgrade
+#endif
+
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDE 0x0052a050 */
 /* ADDRESS: GOLDDETL 0x00518130 */

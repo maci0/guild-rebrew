@@ -64,7 +64,6 @@ int gm_GetMsgField(char*, char*);
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
-#define flt_0_01 0.01f
 #else
 #define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
@@ -397,7 +396,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
 			menge = gm_GetBuildingTechEffect((char*) durchsuchtes_gebaeude, 7, 1);
-			*(float*) &menge = (float) menge * flt_0_01;
+			*(float*) &menge = (float) menge * 0.01f;
 			erfolg_flag = gm_RandomFloat01() < (zufalls_float - *(float*) &menge * 0.35);
 		}
 		else {

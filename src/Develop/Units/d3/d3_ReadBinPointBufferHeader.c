@@ -9,6 +9,11 @@ typedef struct {
 int vfs_ReadDwordTL(void* stream, void* dst);
 int m_alloc(int flags, const char* name);
 
+#if defined(REBREW_GOLD)
+int vfs_ReadDword(void* stream, void* dst);
+#define vfs_ReadDwordTL vfs_ReadDword
+#endif
+
 /* ADDRESS: GOLDTL 0x0044df60 */
 /* ADDRESS: GOLDDETL 0x00443c70 */
 /* ADDRESS: GOLDDE 0x0044f660 */

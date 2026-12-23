@@ -140,10 +140,26 @@ int d2_ShowPersonalbuch(unsigned char* buildingRec, int modelId, int a3)
 	f.row = rowp;
 
 	if (rowp[0] != 4 && rowp[0] != 0x13 && rowp[0] != 0x10) {
-		book = d2_OpenJournalBook(modelId, (int) "Buch", 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(
+			modelId,
+			(int) "Buch",
+			4,
+			((int) "Buch\\Personalbuch_1"),
+			((int) "Buch\\Personalbuch_2"),
+			((int) "Buch\\Personalbuch_3"),
+			((int) "Buch\\Personalbuch_4")
+		);
 	}
 	else {
-		book = d2_OpenJournalBook(modelId, (int) "Buch", 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(
+			modelId,
+			(int) "Buch",
+			4,
+			((int) "Buch\\Personalbuch_1_Diebesgilde"),
+			((int) "Buch\\Personalbuch_2"),
+			((int) "Buch\\Personalbuch_3"),
+			((int) "Buch\\Personalbuch_4")
+		);
 	}
 	f.book = (char*) book;
 	d2_UpdatePagedPanel((int) book);
@@ -188,8 +204,8 @@ int d2_ShowPersonalbuch(unsigned char* buildingRec, int modelId, int a3)
 		);
 	}
 	d2_SetForm(book->f_228, 3);
-	io_AppendText(0x62cbe0);
-	io_AppendText(0x62cbe0);
+	io_AppendText((int) "$8A");
+	io_AppendText((int) "$8A");
 	f.msg.f0c = d2_GetWindowListItem(book->f_228, 3, io_AppendText(0x1a20));
 
 	if (rowp[0] != 5 && rowp[0] != 9) {

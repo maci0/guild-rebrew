@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern unsigned char d3_FogEnabled;
+extern unsigned char g_633450;
+extern volatile float g_fc294c;
 extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
@@ -76,8 +79,8 @@ void d3_ProjectObjectVertices(char* object)
 
 	mesh = *(char**) (object + 0x1cc);
 	count = *(unsigned int*) (mesh + 8);
-	if (*(unsigned char*) 0x633450) {
-		if (*(unsigned char*) 0x6334a4) {
+	if (g_633450) {
+		if (d3_FogEnabled) {
 			vertex = *(char**) mesh;
 			for (i = count; i > 0; --i, vertex += 0x50) {
 				if ((vertex[0x4c] & 0x80) == 0) {
@@ -90,10 +93,10 @@ void d3_ProjectObjectVertices(char* object)
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 				fog = *(float*) (vertex + 8);
-				*(volatile float*) 0xfc294c =
+				g_fc294c =
 					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
-				if (*(volatile float*) 0xfc294c > d3_FogStartSquared) {
-					fog = (sqrt(*(volatile float*) 0xfc294c) - d3_FogStart) * *(float*) &d3_FogInvRange;
+				if (g_fc294c > d3_FogStartSquared) {
+					fog = (sqrt(g_fc294c) - d3_FogStart) * *(float*) &d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}

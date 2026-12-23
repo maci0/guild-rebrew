@@ -53,6 +53,11 @@ int d2_SetLabelText(int, char*);
 int main_RunFrameLoop(int, int);
 char* _itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#if defined(REBREW_GOLD)
+#define d2_ClearSelectedControl d2_ResetSelectedControl
+#endif
+
 /* ADDRESS: GOLDTL 0x005c72f0 */
 /* ADDRESS: GOLD 0x005bb4a0 */
 /* ADDRESS: GOLDDE 0x005bb350 */

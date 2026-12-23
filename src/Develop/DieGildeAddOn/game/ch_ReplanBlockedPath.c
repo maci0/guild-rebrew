@@ -8,7 +8,6 @@ extern char d3_Universes[];
 extern void* ch_PathGridMap;
 extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
-extern const float flt_1_0;
 int d3sm_GetObjectSuperMap();
 int ch_RestoreGridRegion();
 int ch_MarkGridDiamond();
@@ -30,7 +29,6 @@ char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 	d3sm_3D2SuperMap((float*) (map), (float*) (pos), (int*) (x), (int*) (y), (float*) (height))
 #define m_alloc(size, tag) ((unsigned int) m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*) (ptr))
-#define flt_1_0 1.0f
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
@@ -240,8 +238,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							distance_work *= 0.01f;
 							distance_work *= 0.5f;
 							*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
-							if (flt_1_0 < distance_work) {
-								distance_work = flt_1_0;
+							if (1.0f < distance_work) {
+								distance_work = 1.0f;
 							}
 							*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 							blocker_flags_or_supermap = 2;
@@ -280,8 +278,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 		distance_work *= 0.01f;
 		distance_work *= 0.5f;
 		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
-		if (flt_1_0 < distance_work) {
-			distance_work = flt_1_0;
+		if (1.0f < distance_work) {
+			distance_work = 1.0f;
 		}
 		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 		blocker_flags_or_supermap = 2;

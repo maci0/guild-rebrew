@@ -594,11 +594,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 									((unsigned char) baum_anzeige_flags & 0x10)
 								? 1
 								: 0;
-						io_FormatTextBuffer(
-							text_buf + 0x100,
-							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
-							*(unsigned short*) zeiger
-						);
+						io_FormatTextBuffer(text_buf + 0x100, ((int) "%1N7"), *(unsigned short*) zeiger);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
 						d2_ShowCenteredText(text_buf + 0x100, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
@@ -622,11 +618,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						else {
 							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) = 1;
 						}
-						io_FormatTextBuffer(
-							text_buf,
-							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
-							*(unsigned short*) zeiger
-						);
+						io_FormatTextBuffer(text_buf, ((int) "%1N7"), *(unsigned short*) zeiger);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
 						d2_ShowCenteredText(text_buf, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
@@ -654,11 +646,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 															0xa) > 0xa
 								? 1
 								: 0;
-						io_FormatTextBuffer(
-							text_buf + 0x200,
-							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
-							*(unsigned short*) zeiger
-						);
+						io_FormatTextBuffer(text_buf + 0x200, ((int) "%1N7"), *(unsigned short*) zeiger);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
 						zeitstempel = *(unsigned short*) (zeiger + 0xa);
 						d2_ShowCenteredText(text_buf + 0x200, mitte_zahl, zeitstempel + bild_hoehe + 3, 0x50, 0x56);
