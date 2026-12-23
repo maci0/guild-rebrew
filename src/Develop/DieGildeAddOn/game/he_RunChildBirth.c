@@ -17,6 +17,8 @@ void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005513d0 */
 /* ADDRESS: GOLDDETL 0x00537780 */
+/* ADDRESS: GOLD 0x00549370 */
+/* ADDRESS: GOLDDE 0x00549120 */
 void he_RunChildBirth(char* action)
 {
 	register int _dummy_reg_77 = 0;

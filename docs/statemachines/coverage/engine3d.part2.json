@@ -408,12 +408,6 @@
     "reason": "GOLD caller that fires the slot update for every active light."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectTrackPose.c",
-    "verdict": "part-of",
-    "machine": "d3-child-anim-pose",
-    "reason": "GOLD twin of the pose update with GOLD offsets; listed as a source, bytes not read."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
     "verdict": "machine",
     "machine": "d3-spark-particle-respawn"

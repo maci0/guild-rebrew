@@ -7,6 +7,9 @@
 extern float flt_0_002;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#ifdef REBREW_GOLD
+#include "Develop/DieGildeAddOn/game/gold_client_globals.h"
+#endif
 char* gm_LookupEntityRecordById(int id);
 int evt_StartGfxScript(int a1, int a2);
 void cut_WaitForScript(int a1);
@@ -87,6 +90,8 @@ extern char str_N[];
 extern char str_dollar_C[];
 
 /* ADDRESS: GOLDTL 0x004dcf50 */
+/* ADDRESS: GOLD 0x004db700 */
+/* ADDRESS: GOLDDE 0x004db700 */
 int cut_RunProzess(int event)
 {
 	CMsg msg;

@@ -2,8 +2,15 @@
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 extern char str_SetEmitterMaxTrigger_invalid_handle[40];
+#ifdef REBREW_GOLD
+#define EMITTER_MAX_TRIGGER 0xac
+#else
+#define EMITTER_MAX_TRIGGER 0xb4
+#endif
 
 /* ADDRESS: GOLDTL 0x00410760 */
+/* ADDRESS: GOLD 0x0040f850 */
+/* ADDRESS: GOLDDE 0x0040f850 */
 int SetEmitterMaxTrigger(char** a, int* c)
 {
 	char* e;
@@ -17,6 +24,6 @@ int SetEmitterMaxTrigger(char** a, int* c)
 		);
 		return 0;
 	}
-	*(float*) (e + 0xb4) = *c;
+	*(float*) (e + EMITTER_MAX_TRIGGER) = *c;
 	return 0;
 }

@@ -1,6 +1,14 @@
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* Each existing block holds two 0x70-byte lighting presets. */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#define LIGHT_DAY_ALT 0x623c58
+#define LIGHT_NIGHT_ALT 0x623da8
+#define OBJECT_LIGHT_FLAGS 0x211
+#define OBJECT_LIGHT_ALT 0x10
+#else
+#define OBJECT_LIGHT_FLAGS 0x215
+#define OBJECT_LIGHT_ALT 4
 #if defined(REBREW_GOLDDETL)
 #define LIGHT_DAY_ALT 0x64cee0
 #define LIGHT_NIGHT_ALT 0x64d030
@@ -8,8 +16,11 @@
 #define LIGHT_DAY_ALT 0x6a29a8
 #define LIGHT_NIGHT_ALT 0x6a2af8
 #endif
+#endif
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDETL 0x00513530 */
+/* ADDRESS: GOLD 0x005254d0 */
+/* ADDRESS: GOLDDE 0x00525490 */
 char d3_ApplyLightingVectorsToObject(char* e)
 {
 	char* base;
@@ -18,7 +29,7 @@ char d3_ApplyLightingVectorsToObject(char* e)
 	char** meshSlot;
 
 	if (gm_HourlyWeatherSlots.snow_mode == 0) {
-		if (e[0x215] & 4) {
+		if (e[OBJECT_LIGHT_FLAGS] & OBJECT_LIGHT_ALT) {
 			base = (char*) LIGHT_DAY_ALT;
 		}
 		else {
@@ -27,7 +38,7 @@ char d3_ApplyLightingVectorsToObject(char* e)
 	}
 	else {
 		base = (char*) LIGHT_NIGHT_ALT;
-		if ((e[0x215] & 4) == 0) {
+		if ((e[OBJECT_LIGHT_FLAGS] & OBJECT_LIGHT_ALT) == 0) {
 			base = (char*) _dpad_6a2a88;
 		}
 	}

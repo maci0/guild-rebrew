@@ -3,6 +3,23 @@
 #include <string.h>
 /* clang-format on */
 
+/* Field offsets that differ between the editions. */
+#ifdef REBREW_GOLD
+#define POSE_PLAN_NAMES 0x104
+#define POSE_PLAN_ACTIVE 0x288
+#define POSE_PLAN_SLOTS 0x110
+#define POSE_NAME_COUNT 0x208
+#define POSE_FIRST_CHILD 0x1fc
+#define POSE_NEXT_CHILD 0x1f0
+#else
+#define POSE_PLAN_NAMES 0x40c
+#define POSE_PLAN_ACTIVE 0x594
+#define POSE_PLAN_SLOTS 0x41c
+#define POSE_NAME_COUNT 0x2a0
+#define POSE_FIRST_CHILD 0x200
+#define POSE_NEXT_CHILD 0x1f4
+#endif
+
 typedef struct PathRec {
 	char name[0x40];
 	int flag;
@@ -27,7 +44,7 @@ typedef struct Edge {
 /* SIZE 0x7c */
 
 typedef struct PoseState {
-	char pad0[0x41c];
+	char pad0[POSE_PLAN_SLOTS];
 	Edge slots[3];
 } PoseState;
 
@@ -38,6 +55,9 @@ char* strcpy(char* a, const char* b);
 
 #pragma optimize("y", off)
 
+/* Inferred name: blends bound object animation tracks into child poses. */
+/* ADDRESS: GOLD 0x00431ae0 */
+/* ADDRESS: GOLDDE 0x00431ae0 */
 /* ADDRESS: GOLDTL 0x004316c0 */
 /* ADDRESS: GOLDDETL 0x0042add0 */
 void d3_UpdateObjectAnimPose(int obj)
@@ -68,11 +88,11 @@ void d3_UpdateObjectAnimPose(int obj)
 	if (plan == 0) {
 		return;
 	}
-	if (*(int*) ((char*) plan + 0x40c) == 0) {
+	if (*(int*) ((char*) plan + POSE_PLAN_NAMES) == 0) {
 		return;
 	}
 	count = 0;
-	if (*((char*) plan + 0x594) != 0) {
+	if (*((char*) plan + POSE_PLAN_ACTIVE) != 0) {
 		fd = (char*) rec;
 		fn = sizeof(rec);
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
@@ -134,9 +154,9 @@ void d3_UpdateObjectAnimPose(int obj)
 							if (count >= 4) {
 								continue;
 							}
-							names = (unsigned char*) *(int*) (*(int*) (obj + 0x1ec) + 0x40c);
+							names = (unsigned char*) *(int*) (*(int*) (obj + 0x1ec) + POSE_PLAN_NAMES);
 							strcpy(rec[count].name, (char*) cand);
-							for (k = 0; k < names[0x2a0]; k++) {
+							for (k = 0; k < names[POSE_NAME_COUNT]; k++) {
 								if (strcmp((char*) names + 0x74 + k * 0x58, (char*) cand) == 0) {
 									rec[count].pos[0] = *(float*) ((char*) names + k * 0x58 + 0xb4);
 									rec[count].pos[1] = *(float*) ((char*) names + k * 0x58 + 0xb8);
@@ -210,18 +230,18 @@ void d3_UpdateObjectAnimPose(int obj)
 		}
 	}
 	if (count == 0) {
-		pose = (unsigned char*) *(int*) (*(int*) (obj + 0x1ec) + 0x40c);
-		for (child = *(int*) (obj + 0x200); child != 0; child = *(int*) (child + 0x1f4)) {
+		pose = (unsigned char*) *(int*) (*(int*) (obj + 0x1ec) + POSE_PLAN_NAMES);
+		for (child = *(int*) (obj + POSE_FIRST_CHILD); child != 0; child = *(int*) (child + POSE_NEXT_CHILD)) {
 			cand = (unsigned char*) *(int*) (child + 0x1ec);
 			if (cand == 0 || cand[0xb4] == 0) {
 				continue;
 			}
-			for (k = 0; k < pose[0x2a0]; k++) {
+			for (k = 0; k < pose[POSE_NAME_COUNT]; k++) {
 				if (strcmp((char*) pose + 0x74 + k * 0x58, (char*) cand + 0xb4) == 0) {
 					break;
 				}
 			}
-			if (k < pose[0x2a0]) {
+			if (k < pose[POSE_NAME_COUNT]) {
 				d3_SetNodePosition(child, (float*) (pose + k * 0x58 + 0xb4));
 				d3_SetObjectRotation(child, (float*) (pose + k * 0x58 + 0xc0));
 			}
@@ -238,7 +258,7 @@ void d3_UpdateObjectAnimPose(int obj)
 				rec[i].mat[k][2] = w * rec[i].mat[k][2];
 			}
 			d3_MatrixToEulerAngles(rec[i].mat[0], q);
-			for (child = *(int*) (obj + 0x200); child != 0; child = *(int*) (child + 0x1f4)) {
+			for (child = *(int*) (obj + POSE_FIRST_CHILD); child != 0; child = *(int*) (child + POSE_NEXT_CHILD)) {
 				if (*(int*) (child + 0x1ec) != 0 &&
 					strcmp(rec[i].name, (char*) (*(int*) (child + 0x1ec) + 0xb4)) == 0) {
 					d3_SetNodePosition(child, rec[i].target);

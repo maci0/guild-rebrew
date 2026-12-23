@@ -8,6 +8,8 @@ void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005776a0 */
 /* ADDRESS: GOLDDETL 0x0055d5d0 */
+/* ADDRESS: GOLD 0x0056f260 */
+/* ADDRESS: GOLDDE 0x0056efc0 */
 int he_StartAction0x9a(unsigned char* e)
 {
 	int r;

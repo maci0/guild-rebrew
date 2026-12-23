@@ -5,6 +5,17 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+/* The start of a d2_Windows record. */
+typedef struct {
+	int value_00;
+	D2_COORD left;
+	D2_COORD top;
+	D2_COORD width;
+	D2_COORD height;
+} WINDOW_BOUNDS;
+extern char d2_Windows[];
+#define WINDOW_WIDTH(n) (((WINDOW_BOUNDS*) ((char*) d2_Windows + (n) * D2_WINDOW_SIZE))->width)
 extern char* txt_TextEntries[];
 /* clang-format on */
 extern int d2_RadioGroupItems[1];
@@ -61,12 +72,7 @@ extern char str_Locations_Domizil_Alchemistry1[];
 #define ADDR_14B5908 ((int) txt_TextEntries + 0x105e8)
 #define ADDR_14B596C ((int) txt_TextEntries + 0x1064c)
 #endif
-#if defined(REBREW_GOLD)
-/* Gold d2_gui.h declares short coordinates; these calls pass ints. */
-#define ALCHEMY_SHOW_TXT ((int (*)(int, int, char*, int)) d2_ShowTxt)
-#else
 #define ALCHEMY_SHOW_TXT d2_ShowTxt
-#endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDETL 0x0056a570 */
 /* ADDRESS: GOLDDE 0x0057bf00 */
@@ -93,7 +99,6 @@ void d2_RunAlchemyDialog(char* a0)
 	int off;
 	int y;
 	int id;
-	int midx;
 	int confirm;
 	int cancel;
 	void* r;
@@ -136,7 +141,7 @@ void d2_RunAlchemyDialog(char* a0)
 		*(int*) ((char*) dlg.item + off) = d2_AddElementToWindow(5, i * 0x64 + 0x18, 0x6c7, dlg.list_window);
 		*(int*) ((char*) dlg.item + off) =
 			d2_AddElementToWindow(7, i * 0x64 + 0x1a, heads->head[i % 2] + 0x639, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + *(int*) ((char*) dlg.item + off) * 0x2f4 + 0x5c) = 1;
+		((D2_GUI_CONTROL*) d2_Controls)[*(int*) ((char*) dlg.item + off)].value_05c = 1;
 		d2_AddToRadioGroup(dlg.group, *(int*) ((char*) dlg.item + off));
 		rp = *(ALCHEMY_DRAW_SLOT**) ((char*) rec + off);
 		io_FormatTextBuffer(
@@ -146,46 +151,45 @@ void d2_RunAlchemyDialog(char* a0)
 			*(unsigned int*) (ADDR_14B596C + rp->screen_x * 4)
 		);
 		id = ALCHEMY_SHOW_TXT(0, i * 0x64 + 1, buf, dlg.list_window);
-		midx = dlg.list_window * 0xF3;
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx];
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x6c) = 1;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window);
+		((D2_GUI_CONTROL*) d2_Controls)[id].value_06c = 1;
 		d2_SetElementFont(id, 0x54);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58E8);
 		y = i * 0x64 + 0x17;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_0, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58EC);
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_1, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F0);
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_2, 0x4df);
 		io_FormatTextBuffer(buf, ADDR_679060, *(unsigned int*) ADDR_14B58F4);
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0x50, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0x50;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0x50;
 		d2_SetElementFont(id, 0x54);
 		d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->player_prototype.essence_3, 0x4df);
 		io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->player_prototype.alchemist_kind);
 		y = i * 0x64 + 0x16;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0xfa;
 		io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(rp));
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0xfa;
 		io_FormatTextBuffer(buf, 0x4041, rp->player_prototype.recipe_object_id * 2 + 0x9a8);
 		y += 0xd;
 		id = ALCHEMY_SHOW_TXT(0xfa, y, buf, dlg.list_window);
-		*(int*) ((unsigned int) d2_Controls + id * 0x2f4 + 0x18) = d2_WindowMetricsView[midx] - 0xfa;
+		((D2_GUI_CONTROL*) d2_Controls)[id].width = WINDOW_WIDTH(dlg.list_window) - 0xfa;
 	}
 	d2_SetForm(dlg.form, 3);
 	{

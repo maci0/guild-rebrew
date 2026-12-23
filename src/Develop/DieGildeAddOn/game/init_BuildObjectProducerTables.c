@@ -1,6 +1,7 @@
 /* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char gm_RelationDeltaMatrix[0x300][0x300];
 /* clang-format on */
 
 extern int g_8f94a0;
@@ -14,8 +15,8 @@ extern int g_8f94ac;
 extern int g_8f94b0;
 extern int g_8f94a4;
 
-#define ADDR_8F9480 0x8f9480
-#define ADDR_99E0A0 0x99e0a0
+#define ADDR_8F9480 ((int) gm_EntityRelationMatrix + 0x90000)
+#define ADDR_99E0A0 ((int) gm_RelationDeltaMatrix + 0x90000)
 
 typedef struct BLD_PROTO_24D {
 	unsigned char kind;

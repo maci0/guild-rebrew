@@ -27,6 +27,8 @@ void d2_ClearSurface(int);
 
 /* ADDRESS: GOLDTL 0x00538250 */
 /* ADDRESS: GOLDDETL 0x0051fb20 */
+/* ADDRESS: GOLD 0x005317b0 */
+/* ADDRESS: GOLDDE 0x00531780 */
 LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	int hr;

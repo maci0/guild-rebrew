@@ -19,6 +19,8 @@ extern char gm_InWorldHud;
  * the announce hour from the table. */
 /* ADDRESS: GOLDTL 0x0056e8e0 */
 /* ADDRESS: GOLDDETL 0x005548e0 */
+/* ADDRESS: GOLD 0x00566570 */
+/* ADDRESS: GOLDDE 0x005662d0 */
 void he_StartNightWatchmanAnnouncements(char* a0)
 {
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;

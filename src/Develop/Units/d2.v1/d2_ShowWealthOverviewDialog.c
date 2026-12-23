@@ -25,6 +25,8 @@ int main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDTL 0x005a6e90 */
 /* ADDRESS: GOLDDETL 0x0058bba0 */
+/* ADDRESS: GOLD 0x0059dd50 */
+/* ADDRESS: GOLDDE 0x0059dc00 */
 int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 {
 	int activeTab, refreshNeeded;

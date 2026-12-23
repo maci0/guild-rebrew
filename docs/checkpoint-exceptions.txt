@@ -159,8 +159,6 @@ GOLDDE 0x004156a0 Matching edit 2026-12-22 (round 11): d3_UpdateParticleSystem N
 GOLDDE 0x00531c50 Matching edit 2026-12-22 (round 11): main_InitGraphicsAndUi SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDDE 0x004437f0 Matching edit 2026-12-22 (round 11): d3_UpdateFloorChunkLods NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not
 GOLDDETL 0x0042b480 d3_EvalAnimSlotPosition: RELOC 836/836 when compiled alone; a multi-file CL run under wibo emits 842 bytes (heap order, wibo#153)
-GOLD 0x00461220 Matching edit 2026-12-22 (round 13): d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
-GOLDDE 0x00461230 Matching edit 2026-12-22 (round 13): d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLD 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
 GOLDDE 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
 GOLD 0x00436160 Matching edit 2026-12-22 (round 14): d3d_CreateRenderDevice SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
@@ -200,3 +198,5 @@ GOLD 0x00474e70 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; it
 GOLDDE 0x00474e80 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
 GOLD 0x00461220 Matching edit 2026-12-23: d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rises from 76.5 to 84.9 and instruction differences fall from 104 to 43.
 GOLDDE 0x00461230 Matching edit 2026-12-23: d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rises from 76.5 to 84.9 and instruction differences fall from 104 to 43.
+GOLDTL 0x00443e10 Matching edit 2026-12-23: d3_GetObjectScreenRect NEAR_MATCHING to SIZE_MISMATCH; instruction differences fall from 27 to 3.
+GOLDDETL 0x0043c0f0 Matching edit 2026-12-23: d3_GetObjectScreenRect NEAR_MATCHING to SIZE_MISMATCH; instruction differences fall from 27 to 3.

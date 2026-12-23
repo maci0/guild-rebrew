@@ -49,7 +49,7 @@ typedef struct Msg578 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_PAKT_MIT_DEM_TOD[17];
 
-#define ADDR_7F4E6C 0x7f4e6c
+#define ADDR_7F4E6C ((int) gm_EntitySlotTable + 0x1cc)
 /* ADDRESS: GOLDTL 0x00578ed0 */
 /* ADDRESS: GOLDDETL 0x0055eda0 */
 /* ADDRESS: GOLDDE 0x005707a0 */

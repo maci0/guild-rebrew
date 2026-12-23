@@ -6,6 +6,15 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#if defined(REBREW_GOLD)
+#define CAM_VIS_OFF 0x211
+#define SELBOX_TINT_OFF 0x212
+#define NODE_FLAG_BIT 0x02
+#else
+#define CAM_VIS_OFF 0x214
+#define SELBOX_TINT_OFF 0x215
+#define NODE_FLAG_BIT 0x80
+#endif
 /* clang-format on */
 extern char str_sgebaeude_s_ogr[19];
 extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
@@ -218,7 +227,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
 				d3_InflateObjectTree(pObjekte[i]);
 				d3_SetNodePosition(pObjekte[i], fPos);
-				*(unsigned char*) (pObjekte[i] + 0x214) &= 0x7f;
+				*(unsigned char*) (pObjekte[i] + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
 				*(int*) &key = 0;
 				key.f.b1 = 0;
 				key.f.b0 = 1;
@@ -259,7 +268,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					if (pAktuell == 0) {
 						goto laden_fehlgeschlagen;
 					}
-					*(unsigned char*) (pAktuell + 0x214) &= 0x7f;
+					*(unsigned char*) (pAktuell + CAM_VIS_OFF) &= ~NODE_FLAG_BIT;
 					d3_SetNodePosition(pAktuell, fPos);
 					d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					pNaechster = d3_FindNearestSceneObject(fPos, (void**) pListe);
@@ -349,13 +358,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					if (fPruef < 90.0f) {
 						Key4_5988b0 key;
 
-						cFlag = *(unsigned char*) (pAktuell + 0x215) & 0x7f;
+						cFlag = *(unsigned char*) (pAktuell + SELBOX_TINT_OFF) & ~NODE_FLAG_BIT;
 						memset(&key, 0, sizeof(key));
 						*((unsigned char*) &key + 2) = 1;
 						*(unsigned char*) &key = 0xdd;
-						*(unsigned char*) (pAktuell + 0x215) = cFlag;
+						*(unsigned char*) (pAktuell + SELBOX_TINT_OFF) = cFlag;
 						d3_ChangeObjectTransparency(pAktuell, *(char**) (pAktuell + 0x1cc), key);
-						*(unsigned char*) (pAktuell + 0x215) |= 0x80;
+						*(unsigned char*) (pAktuell + SELBOX_TINT_OFF) |= NODE_FLAG_BIT;
 						if (iFrei != 0) {
 							if (iRot != 1) {
 								d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);

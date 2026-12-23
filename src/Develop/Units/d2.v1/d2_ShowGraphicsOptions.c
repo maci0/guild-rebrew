@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+extern unsigned char dd_HasMode1024x768;
+extern unsigned char dd_HasMode1152x864;
 extern char d3_GfxDetails[];
 extern char gm_InWorldHud;
 extern char io_LastKeyScancode;
@@ -28,7 +30,7 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_SELECTED_ACTION (((int) &d2_CurrentElementId))
 #define GFX_OPTIONS_RESET_STATE (((int) &main_QuitAppFlag))
 #define GFX_OPTIONS_RELOAD_STATE (((int) &main_ExitGameLoopFlag))
-#define GFX_OPTIONS_APPLY_STATE (0x6f25a4)
+#define GFX_OPTIONS_APPLY_STATE (((int) &main_PendingGfxApply))
 #define GFX_OPTIONS_COMMON_STEP0 (((int) txt_TextEntries + 0x71c0))
 #define GFX_OPTIONS_COMMON_STEP1 (((int) txt_TextEntries + 0x71c4))
 #define GFX_OPTIONS_COMMON_STEP2 (((int) txt_TextEntries + 0x71c8))
@@ -49,22 +51,22 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_BUTTON_COUNT 2
 #define GFX_OPTIONS_HAS_ADVANCED 0
 #define GFX_OPTIONS_HIDE_CONTROL3 0
-#define GFX_OPTIONS_RESOLUTION_LIMIT (*(unsigned char*) 0x631227 ? 2 : (*(unsigned char*) 0x631226 ? 1 : 0))
+#define GFX_OPTIONS_RESOLUTION_LIMIT (dd_HasMode1152x864 ? 2 : (dd_HasMode1024x768 ? 1 : 0))
 #elif defined(REBREW_GOLDDETL)
 #define GFX_OPTIONS_FRAME_FLAGS (((int) &main_LoopFlags))
 #define GFX_OPTIONS_WINDOW_ID (((int) &d2_CurrentWindowId))
 #define GFX_OPTIONS_SCENE_DETAIL_SETTING (((int) d3_GfxDetails))
-#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (0x71f785)
-#define GFX_OPTIONS_LOD_SETTING (0x71f786)
-#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (0x71f787)
+#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (((int) d3_GfxDetails + 0x1))
+#define GFX_OPTIONS_LOD_SETTING (((int) d3_GfxDetails + 0x2))
+#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (((int) d3_GfxDetails + 0x3))
 #define GFX_OPTIONS_FLOOR_MIPMAP_SETTING (((int) &d3_OptFloorMipmapping))
 #define GFX_OPTIONS_CAMERA_LIMITS_SETTING (((int) &d3_OptCameraLimits))
 #define GFX_OPTIONS_TERRAIN_DETAIL_SETTING (((int) &d3_TerrainDetailSetting))
 #define GFX_OPTIONS_FOG_SETTING (((int) &d3_FogDensitySetting))
 #define GFX_OPTIONS_RESOLUTION_LOCK (((int) &gm_InWorldHud))
-#define GFX_OPTIONS_ACCEPT_TEXT (0x1451508)
+#define GFX_OPTIONS_ACCEPT_TEXT (((int) txt_TextEntries + 0x7288))
 #define GFX_OPTIONS_CANCEL_TEXT (((int) txt_TextEntries + 0x728c))
-#define GFX_OPTIONS_ADVANCED_TEXT (0x656dd4)
+#define GFX_OPTIONS_ADVANCED_TEXT (((int) "Gamma"))
 #define GFX_OPTIONS_CLOSE_INPUT (((int) &io_RightButtonReleased))
 #define GFX_OPTIONS_CLOSE_KEY (((int) &io_LastKeyScancode))
 #define GFX_OPTIONS_CLOSE_STATE (((int) &d2_DialogCloseRequested))
@@ -72,8 +74,8 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESET_STATE (((int) &main_QuitAppFlag))
 #define GFX_OPTIONS_RELOAD_STATE (((int) &main_ExitGameLoopFlag))
 #define GFX_OPTIONS_APPLY_STATE (((int) &main_PendingGfxApply))
-#define GFX_OPTIONS_RESOLUTION_LABEL (0x145141c)
-#define GFX_OPTIONS_SCENE_DETAIL_LABEL (0x1451420)
+#define GFX_OPTIONS_RESOLUTION_LABEL (((int) txt_TextEntries + 0x719c))
+#define GFX_OPTIONS_SCENE_DETAIL_LABEL (((int) txt_TextEntries + 0x71a0))
 #define GFX_OPTIONS_TEXTURE_DETAIL_LABEL (((int) txt_TextEntries + 0x71a4))
 #define GFX_OPTIONS_TERRAIN_DETAIL_LABEL (((int) txt_TextEntries + 0x71a8))
 #define GFX_OPTIONS_FLOOR_MIPMAP_LABEL (((int) txt_TextEntries + 0x71ac))
@@ -82,28 +84,28 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_FOG_LABEL (((int) txt_TextEntries + 0x71b8))
 #define GFX_OPTIONS_CAMERA_LIMITS_LABEL (((int) txt_TextEntries + 0x71bc))
 #define GFX_OPTIONS_COMMON_STEP0 (((int) txt_TextEntries + 0x71c0))
-#define GFX_OPTIONS_RESOLUTION_STEP0 (0x145144c)
+#define GFX_OPTIONS_RESOLUTION_STEP0 (((int) txt_TextEntries + 0x71cc))
 #define GFX_OPTIONS_COMMON_STEP1 (((int) txt_TextEntries + 0x71c4))
-#define GFX_OPTIONS_RESOLUTION_STEP1 (0x1451450)
+#define GFX_OPTIONS_RESOLUTION_STEP1 (((int) txt_TextEntries + 0x71d0))
 #define GFX_OPTIONS_COMMON_STEP2 (((int) txt_TextEntries + 0x71c8))
-#define GFX_OPTIONS_RESOLUTION_STEP2 (0x1451454)
+#define GFX_OPTIONS_RESOLUTION_STEP2 (((int) txt_TextEntries + 0x71d4))
 #define GFX_OPTIONS_TOGGLE_STEP0 (((int) txt_TextEntries + 0x71ec))
 #define GFX_OPTIONS_TOGGLE_STEP1 (((int) txt_TextEntries + 0x71f0))
 #else
 #define GFX_OPTIONS_FRAME_FLAGS (((int) &main_LoopFlags))
 #define GFX_OPTIONS_WINDOW_ID (((int) &d2_CurrentWindowId))
 #define GFX_OPTIONS_SCENE_DETAIL_SETTING (((int) d3_GfxDetails))
-#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (0x776665)
-#define GFX_OPTIONS_LOD_SETTING (0x776666)
-#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (0x776667)
+#define GFX_OPTIONS_TEXTURE_DETAIL_SETTING (((int) d3_GfxDetails + 0x1))
+#define GFX_OPTIONS_LOD_SETTING (((int) d3_GfxDetails + 0x2))
+#define GFX_OPTIONS_SHADOW_QUALITY_SETTING (((int) d3_GfxDetails + 0x3))
 #define GFX_OPTIONS_FLOOR_MIPMAP_SETTING (((int) &d3_OptFloorMipmapping))
 #define GFX_OPTIONS_CAMERA_LIMITS_SETTING (((int) &d3_OptCameraLimits))
 #define GFX_OPTIONS_TERRAIN_DETAIL_SETTING (((int) &d3_TerrainDetailSetting))
 #define GFX_OPTIONS_FOG_SETTING (((int) &d3_FogDensitySetting))
 #define GFX_OPTIONS_RESOLUTION_LOCK (((int) &gm_InWorldHud))
-#define GFX_OPTIONS_ACCEPT_TEXT (0x14ac5a8)
+#define GFX_OPTIONS_ACCEPT_TEXT (((int) txt_TextEntries + 0x7288))
 #define GFX_OPTIONS_CANCEL_TEXT (((int) txt_TextEntries + 0x728c))
-#define GFX_OPTIONS_ADVANCED_TEXT (0x6ad2cc)
+#define GFX_OPTIONS_ADVANCED_TEXT (((int) "Gamma"))
 #define GFX_OPTIONS_CLOSE_INPUT (((int) &io_ActiveCursorX + 0x20))
 #define GFX_OPTIONS_CLOSE_KEY (((int) &io_LastKeyScancode))
 #define GFX_OPTIONS_CLOSE_STATE (((int) &d2_DialogCloseRequested))
@@ -111,8 +113,8 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESET_STATE (((int) &main_QuitAppFlag))
 #define GFX_OPTIONS_RELOAD_STATE (((int) &main_ExitGameLoopFlag))
 #define GFX_OPTIONS_APPLY_STATE (((int) &main_PendingGfxApply))
-#define GFX_OPTIONS_RESOLUTION_LABEL (0x14ac4bc)
-#define GFX_OPTIONS_SCENE_DETAIL_LABEL (0x14ac4c0)
+#define GFX_OPTIONS_RESOLUTION_LABEL (((int) txt_TextEntries + 0x719c))
+#define GFX_OPTIONS_SCENE_DETAIL_LABEL (((int) txt_TextEntries + 0x71a0))
 #define GFX_OPTIONS_TEXTURE_DETAIL_LABEL (((int) txt_TextEntries + 0x71a4))
 #define GFX_OPTIONS_TERRAIN_DETAIL_LABEL (((int) txt_TextEntries + 0x71a8))
 #define GFX_OPTIONS_FLOOR_MIPMAP_LABEL (((int) txt_TextEntries + 0x71ac))
@@ -121,13 +123,13 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_FOG_LABEL (((int) txt_TextEntries + 0x71b8))
 #define GFX_OPTIONS_CAMERA_LIMITS_LABEL (((int) txt_TextEntries + 0x71bc))
 #define GFX_OPTIONS_COMMON_STEP0 (((int) txt_TextEntries + 0x71c0))
-#define GFX_OPTIONS_RESOLUTION_STEP0 (0x14ac4ec)
+#define GFX_OPTIONS_RESOLUTION_STEP0 (((int) txt_TextEntries + 0x71cc))
 #define GFX_OPTIONS_COMMON_STEP1 (((int) txt_TextEntries + 0x71c4))
-#define GFX_OPTIONS_RESOLUTION_STEP1 (0x14ac4f0)
-#define GFX_OPTIONS_COMMON_STEP2 (0x14ac4e8)
-#define GFX_OPTIONS_RESOLUTION_STEP2 (0x14ac4f4)
-#define GFX_OPTIONS_TOGGLE_STEP0 (0x14ac50c)
-#define GFX_OPTIONS_TOGGLE_STEP1 (0x14ac510)
+#define GFX_OPTIONS_RESOLUTION_STEP1 (((int) txt_TextEntries + 0x71d0))
+#define GFX_OPTIONS_COMMON_STEP2 (((int) txt_TextEntries + 0x71c8))
+#define GFX_OPTIONS_RESOLUTION_STEP2 (((int) txt_TextEntries + 0x71d4))
+#define GFX_OPTIONS_TOGGLE_STEP0 (((int) txt_TextEntries + 0x71ec))
+#define GFX_OPTIONS_TOGGLE_STEP1 (((int) txt_TextEntries + 0x71f0))
 #endif
 
 #if !defined(REBREW_GOLD)
@@ -195,10 +197,10 @@ void d2_ShowGraphicsOptions(void)
 	fog_control = d2_GetWindowListItem(dialog_id, 1, 7);
 	camera_limits_control = d2_GetWindowListItem(dialog_id, 1, 8);
 #if defined(REBREW_GOLD)
-	if (*(unsigned char*) 0x631226) {
+	if (dd_HasMode1024x768) {
 		max_resolution_index = 1;
 	}
-	if (*(unsigned char*) 0x631227) {
+	if (dd_HasMode1152x864) {
 		max_resolution_index = 2;
 	}
 #else

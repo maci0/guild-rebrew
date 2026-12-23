@@ -21,6 +21,9 @@ extern char str_VERLEIHUNG_TITEL_FB_HS_04[];
 extern char str_MausclickLinks_s_01[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char d2_UiActionModalActive;
+#ifdef REBREW_GOLD
+extern char gm_InWorldHud;
+#endif
 extern int tp_d2_ActiveHudSlot;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int gm_CompareGameTime(char* first_time, char* second_time);
@@ -37,6 +40,8 @@ int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDETL 0x0053b2b0 */
+/* ADDRESS: GOLD 0x0054cea0 */
+/* ADDRESS: GOLDDE 0x0054cc50 */
 void he_RunTitleGrantEvent(char* obj)
 {
 	ENTITY_RECORD_VIEW* p;

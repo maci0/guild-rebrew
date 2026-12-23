@@ -2,6 +2,19 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#if defined(REBREW_GOLD)
+#define D3_ALIGN_FLAGS 0x210
+#define ALIGN_TO_CAMERA 0x80
+#define MESH_DEVICE_OBJECT 0x10
+#define VTBL_GET_BOUNDS 0x1f4
+#define CH_UPDATE_FLAG_OFF 0x96d
+#else
+#define D3_ALIGN_FLAGS 0x214
+#define ALIGN_TO_CAMERA 0x20
+#define MESH_DEVICE_OBJECT 0x318
+#define VTBL_GET_BOUNDS 0x1f0
+#define CH_UPDATE_FLAG_OFF 0x163d
+#endif
 /* clang-format on */
 
 typedef struct Vec3 {
@@ -10,17 +23,13 @@ typedef struct Vec3 {
 	float z;
 } Vec3;
 
-#if defined(REBREW_GOLD)
-void d3_TransformPointToRef(char* object, char* camera, float* position, float* out);
-#else
-void d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
-#endif
+void d3_TransformPointToRef(char* object, char* camera, Vec3* position, Vec3* out);
 void d3_UpdateObjectCameraTransform(char* object, char* parent, int force);
-
-#if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x004486e0 */
 /* ADDRESS: GOLDDE 0x004486e0 */
+/* ADDRESS: GOLDDETL 0x0043c0f0 */
+/* ADDRESS: GOLDTL 0x00443e10 */
 unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 {
 	float v[4];
@@ -46,7 +55,7 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		return 0;
 	}
 	if (*(int*) (e + 0x218) == 0) {
-		d3_TransformPointToRef(e, d3_ActiveCamera, (float*) (e + 0x4c), v);
+		d3_TransformPointToRef(e, d3_ActiveCamera, (Vec3*) (e + 0x4c), (Vec3*) v);
 		inv = 1.0f / v[2];
 		x = d3_ProjectionDist * v[0] * inv + d3_ViewportCenterX;
 		y = d3_ProjectionScaleY * v[1] * inv + d3_ViewportCenterY;
@@ -58,16 +67,16 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		return 1;
 	}
 	d = *(char**) (e + 0x1ec);
-	if (d == 0 || (d[0x96d] & 0x40) != 0) {
+	if (d == 0 || (d[CH_UPDATE_FLAG_OFF] & 0x40) != 0) {
 		return 0;
 	}
 	owner = *(char**) (e + 0x1cc);
-	if (owner == 0 || *(int*) (owner + 0x10) == 0) {
+	if (owner == 0 || *(int*) (owner + MESH_DEVICE_OBJECT) == 0) {
 		return 0;
 	}
 	camera = d3_ActiveCamera;
-	d3_UpdateObjectCameraTransform(e, (e[0x210] & 0x80) ? 0 : camera, 0);
-	pts = (float*) (*(int (**)(char*, char*, char*))(*(char**) (owner + 0x10) + 0x1f4))(
+	d3_UpdateObjectCameraTransform(e, (e[D3_ALIGN_FLAGS] & ALIGN_TO_CAMERA) ? 0 : camera, 0);
+	pts = (float*) (*(int (**)(char*, char*, char*))(*(char**) (owner + MESH_DEVICE_OBJECT) + VTBL_GET_BOUNDS))(
 		e,
 		owner,
 		*(char**) (e + 0x1ec) + 0x48
@@ -109,83 +118,3 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 	rect[3] = y1;
 	return 1;
 }
-
-#else
-
-/* Projects an object's bounds into screen space and fills a left/top/right/
- * bottom rectangle. */
-/* ADDRESS: GOLDTL 0x00443e10 */
-/* ADDRESS: GOLDDETL 0x0043c0f0 */
-char d3_GetObjectScreenRect(char* obj, int* rc)
-{
-	float p[4];
-	float t;
-	float sx;
-	float sy;
-	float d;
-	char* cam;
-	char* sub;
-	char* list;
-	float* rec;
-	unsigned char b;
-	int i;
-	int ix;
-	int iy;
-
-	if (rc == 0 || obj == 0) {
-		return 0;
-	}
-	if (*(int*) (obj + 0x218) == 0) {
-		d3_TransformPointToRef(obj, d3_ActiveCamera, (Vec3*) (obj + 0x4c), (Vec3*) p);
-		t = 1.0f / p[2];
-		sx = p[0] * d3_ProjectionDist * t + d3_ViewportCenterX;
-		sy = p[1] * d3_ProjectionScaleY * t + d3_ViewportCenterY;
-		d = *(float*) (obj + 0x68) * d3_ProjectionDist * 0.5f * t;
-		rc[0] = (sx - d);
-		rc[2] = (sx + d);
-		rc[1] = (sy - d);
-		rc[3] = (sy + d);
-		return 1;
-	}
-	if (*(int*) (obj + 0x1ec) == 0) {
-		return 0;
-	}
-	if (*(unsigned char*) (*(int*) (obj + 0x1ec) + 0x163d) & 0x40) {
-		return 0;
-	}
-	sub = *(char**) (obj + 0x1cc);
-	if (sub == 0) {
-		return 0;
-	}
-	if (*(int*) (sub + 0x318) == 0) {
-		return 0;
-	}
-	b = *(unsigned char*) (obj + 0x214) & 0x20;
-	cam = b != 0 ? (char*) 0 : d3_ActiveCamera;
-	d3_UpdateObjectCameraTransform(obj, cam, 0);
-	list = (char*) ((int (*)(char*, char*, char*))(*(int**) (sub +
-															 0x318))[0x7c])(obj, sub, *(char**) (obj + 0x1ec) + 0x48);
-	rc[1] = 0x10000;
-	rc[0] = 0x10000;
-	rc[3] = -0x10000;
-	rc[2] = -0x10000;
-	rec = (float*) (list + 4);
-	i = 8;
-	do {
-		t = 1.0f / rec[1];
-		ix = (d3_ProjectionDist * rec[-1] * t + d3_ViewportCenterX);
-		rc[0] = rc[0] < ix ? rc[0] : ix;
-		rc[2] = rc[2] > ix ? rc[2] : ix;
-		iy = (d3_ProjectionScaleY * rec[0] * t + d3_ViewportCenterY);
-		rc[1] = rc[1] < iy ? rc[1] : iy;
-		rc[3] = rc[3] > iy ? rc[3] : iy;
-		rec += 0x14;
-	} while (--i != 0);
-	rc[0] = rc[0] > d3_ViewportLeft ? rc[0] : d3_ViewportLeft;
-	rc[3] = d3_ViewportBottom - 1 > rc[3] ? rc[3] : d3_ViewportBottom - 1;
-	rc[1] = d3_ViewportTop < rc[1] ? rc[1] : d3_ViewportTop;
-	rc[2] = rc[2] < d3_ViewportRight - 1 ? rc[2] : d3_ViewportRight - 1;
-	return 1;
-}
-
-#endif

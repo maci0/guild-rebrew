@@ -14,9 +14,21 @@ void cut_CleanupCutscene(void);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 #ifdef REBREW_GOLD
-#define VA_4E4230 0x4e2910
+extern int d2_GoldUiDrawingSurface;
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
+int main_RunFrameLoop(void* owner, int flags);
+/* Shows the cleared screen: copies it to the back surface, runs one frame and copies it back. */
+#define PRESENT_CLEARED_SCREEN()                                                                                       \
+	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_ScreenSurface, 0, 0, d2_GoldUiDrawingSurface); \
+	main_RunFrameLoop(0, 0x86);                                                                                        \
+	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_GoldUiDrawingSurface, 0, 0, d2_ScreenSurface);
+#define SCENE_CONTEXT_STRIDE 0x3e0
+extern char d3_Universes[];
+#define SCENE_BUSY_FLAGS (d3_Universes + 0x3d5)
 #else
-#define VA_4E4230 ((int) cut_SwitchEntityScene)
+#define PRESENT_CLEARED_SCREEN()
+#define SCENE_CONTEXT_STRIDE 0x3dc
+#define SCENE_BUSY_FLAGS ch_SceneBusyTable
 #endif
 
 extern int cut_SkipMode;
@@ -84,6 +96,8 @@ void he_RunSalonEvent(char* event)
 
 /* ADDRESS: GOLDTL 0x004e4230 */
 /* ADDRESS: GOLDDETL 0x004d0c40 */
+/* ADDRESS: GOLD 0x004e2910 */
+/* ADDRESS: GOLDDE 0x004e2910 */
 void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 {
 	int flags;
@@ -95,6 +109,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		(d2_InteriorBuilding == entity && ((BUILDING_RECORD*) entity)->interior_object_id == sceneId)) {
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
+			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
 			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
@@ -107,7 +122,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||
-						ch_SceneBusyTable[init_SceneContextIndices[sceneId] * 0x3dc]) {
+						SCENE_BUSY_FLAGS[init_SceneContextIndices[sceneId] * SCENE_CONTEXT_STRIDE]) {
 						init_LoadObjektScene(sceneId);
 					}
 					d3_SelectSceneContext(init_SceneContextIndices[sceneId], 0);
@@ -118,9 +133,9 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 				if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category]) {
 					if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category] ==
 							-1 ||
-						ch_SceneBusyTable
+						SCENE_BUSY_FLAGS
 							[d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category] *
-							 0x3dc]) {
+							 SCENE_CONTEXT_STRIDE]) {
 						init_LoadGebaeudeScene(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*entity].category);
 					}
 					d3_SelectSceneContext(
@@ -139,6 +154,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		}
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
+			PRESENT_CLEARED_SCREEN()
 		}
 		if (cut_BlackFadeOverlay) {
 			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);

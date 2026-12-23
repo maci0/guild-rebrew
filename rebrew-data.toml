@@ -162808,3 +162808,99 @@ name = "str_s_A_D_i"
 size = 10
 updated_by = "data"
 updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLD.0x006ed92c"]
+type = "char*"
+name = "d2_GoldUiDrawingSurface"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T14:31:21+00:00"
+
+["GOLD.0x006f0d98"]
+type = "int"
+name = "he_SalonSceneFlags"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T14:31:28+00:00"
+
+["GOLDDE.0x006ed92c"]
+type = "char*"
+name = "d2_GoldUiDrawingSurface"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T14:31:33+00:00"
+
+["GOLDDE.0x006f0d98"]
+type = "int"
+name = "he_SalonSceneFlags"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T14:31:38+00:00"
+
+["GOLD.0x0062a8d0"]
+type = "int"
+name = "d2_SceneTooltipEntityId"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:04+00:00"
+
+["GOLD.0x0062a8d4"]
+type = "int"
+name = "d2_SceneTooltipWindowId"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:04+00:00"
+
+["GOLD.0x006f266c"]
+type = "int"
+name = "d2_TooltipHoveredObject"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:04+00:00"
+
+["GOLD.0x006f2670"]
+type = "int"
+name = "d2_SceneTooltipVisible"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:04+00:00"
+
+["GOLDDE.0x0062a8d0"]
+type = "int"
+name = "d2_SceneTooltipEntityId"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:12+00:00"
+
+["GOLDDE.0x0062a8d4"]
+type = "int"
+name = "d2_SceneTooltipWindowId"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:12+00:00"
+
+["GOLDDE.0x006f266c"]
+type = "int"
+name = "d2_TooltipHoveredObject"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:12+00:00"
+
+["GOLDDE.0x006f2670"]
+type = "int"
+name = "d2_SceneTooltipVisible"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-23T15:12:12+00:00"

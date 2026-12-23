@@ -40,7 +40,7 @@ extern int d3_ScreenHeight;
 extern int g_631208;
 extern int g_631210;
 extern int g_6ed928;
-extern char* g_6ed92c;
+extern char* d2_GoldUiDrawingSurface;
 extern int g_6ed930;
 extern char* d2_BlackTexture;
 extern int d2_WinIconsResourceId;
@@ -245,8 +245,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[1] = d3_ScreenWidth;
 	descriptor[2] = d3_ScreenHeight;
-	g_6ed92c = (char*) d2_CreateSurface(descriptor, 0xb);
-	if (g_6ed92c == 0) {
+	d2_GoldUiDrawingSurface = (char*) d2_CreateSurface(descriptor, 0xb);
+	if (d2_GoldUiDrawingSurface == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
@@ -273,7 +273,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		return 0;
 	}
 	d2_QuerySurfaceDesc((char*) d2_ScreenSurface, screen_info);
-	d2_QuerySurfaceDesc(g_6ed92c, temporary_info);
+	d2_QuerySurfaceDesc(d2_GoldUiDrawingSurface, temporary_info);
 	if (d2_LockSurface((char*) d2_ScreenSurface)) {
 		d2_ClearSurface((char*) d2_ScreenSurface);
 		d2_UnlockSurface((void*) d2_ScreenSurface);

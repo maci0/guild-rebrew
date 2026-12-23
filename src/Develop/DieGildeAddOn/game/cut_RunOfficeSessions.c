@@ -5,6 +5,7 @@ extern unsigned short gm_LocalPlayerSlot;
 /* Council session controller. */
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 
 #include <stdio.h>
 extern char gm_EntityIdField[];
@@ -65,7 +66,7 @@ typedef struct {
 #define SITZUNG_ENT ((SITZUNG_ENTITY*) gm_EntitySlotTable)
 #define EVENT_IDS ((int*) (event + 0x34))
 #define IST_MASTER (*(int*) (event + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c))
-#define ELEMENT_AKTIV(n) (*(int*) ((char*) d2_Controls + (n) * 0x2f4 + 0x3c))
+#define ELEMENT_AKTIV(n) (((D2_GUI_CONTROL*) d2_Controls)[n].value_03c)
 #define KARTEN_BREITE (*(short*) (d2_FileObjTable + 0x1ebd8))
 
 SITZUNG_ENTITY* gm_LookupEntityRecordById(int);

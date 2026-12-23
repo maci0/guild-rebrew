@@ -218,7 +218,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 						cnt++;
 					}
 					p += 0x21c;
-				} while ((int) p < 0x7d5f84);
+				} while ((int) p < (int) g_770b84 + 0x300 * 0x21c);
 				for (i = cnt; i < 6; i++) {
 					req.list[i] = -1;
 				}
@@ -286,8 +286,8 @@ typedef struct D2_HANDEL_SUCHEN_REQ {
 } D2_HANDEL_SUCHEN_REQ;
 
 int gm_QueryEntities(int, int, ...);
-int d2_CheckOwnerBlocked(int);
-int he_StartHandlungSearch(int, int, int, int, int);
+int d2_CheckOwnerBlocked(void* entity);
+int he_StartHandlungSearch(int, ...);
 int he_fn_Handlung(void);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -355,8 +355,8 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	int sel;
 	int cnt;
 	char* p;
-	unsigned int ids[7];
-	int y;
+	unsigned int ids[6];
+	int waren;
 	int total;
 	int handles[3];
 	D2_HANDEL_SUCHEN_REQ req;
@@ -365,11 +365,8 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	ids[0] = 0x1c1;
 	ids[1] = 0x1c2;
 	ids[2] = 0x1c3;
-	{
-		int owner = *(int*) (gebaeude + 0x5d);
-		ids[6] = gm_QueryEntities(owner, 2, 6, 0, 0x2a);
-	}
-	if (d2_CheckOwnerBlocked(gebaeude)) {
+	waren = gm_QueryEntities(*(int*) (gebaeude + 0x5d), 2, 6, 0, 0x2a);
+	if (d2_CheckOwnerBlocked((void*) gebaeude)) {
 		return;
 	}
 	for (i = 3; i < 6; i++) {
@@ -397,24 +394,24 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	d2_ResetBuildingUiSlots();
 	D2_CENTER_DLG(total);
 	d2_SetForm(total, 2);
-	y = -0x80 + D2_WIN_WIDTH(d2_CurrentWindowId) / 2;
-	for (x = 0x19, cnt = 0; x < 0x109; x += 0x50, cnt++) {
-		h = d2_AddElementToWindow(y, x, (int) ids[cnt] + 0xdf, d2_CurrentWindowId);
+	x = D2_WIN_WIDTH(d2_CurrentWindowId) / 2 - 0xa8;
+	for (i = 0; i < 3; i++) {
+		h = d2_AddElementToWindow(x + 0x28, i * 0x50 + 0x19, ids[i] + 0xdf, d2_CurrentWindowId);
 		D2_CTL_V05C(h) = 1;
 		D2_CTL_FLAGS1D0(h) = 3;
 		D2_CTL_V1DC(h) = 100;
 		D2_CTL_V1E0(h) = 0x10;
 		D2_CTL_FONT(h) = 0x54;
-		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[cnt] * 2]);
-		handles[cnt] = h;
+		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[i] * 2]);
+		handles[i] = h;
 		D2_SET_ENABLED(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
-	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
+	d2_SyncWareProduktionSlotGrid((char*) gebaeude, (char*) waren);
 	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
-		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
+		d2_SyncWareProduktionSlotGrid((char*) gebaeude, (char*) waren);
 		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
@@ -443,7 +440,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 			else {
 				io_FormatTextBuffer(text, (int) str_fmt_s, (int) ids[i] * 2 + 0x9a8);
 			}
-			d2_SetControlText(handles[i], text);
+			d2_SetControlText(handles[i], (int) text);
 		}
 		if (d2_DialogButtonAction != -1) {
 			for (sel = 0; sel < 3; sel++) {

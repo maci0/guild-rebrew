@@ -34,7 +34,7 @@ void d2_PositionControl(short x, short y, int id);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int d2_LoadForm(short x, short y, char* name);
 #else
-int d2_PositionControl(short x, short y, short win);
+void d2_PositionControl(int x, int y, int id);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 int d2_LoadForm(int a0, int a1, char* text);
 #endif
@@ -90,11 +90,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	int v;
 	int id;
 	int id2;
-#if defined(REBREW_GOLD)
-	GOLD_GUI_WINDOW* win;
-#else
-	int tmp;
-#endif
+	D2_WIN* win;
 
 	height = d2_ScreenHeight;
 	half = (height - (d2_ViewportWidth >> 4) * 9) >> 1;
@@ -117,23 +113,14 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 				   d2_CreateElement)(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
 #else
 	w->f_d4 = d2_CreateElement(0, 0, id);
-	tmp = d2_ScreenHeight - (int) ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe;
-	w->f_d8 = d2_CreateElement(0, tmp, id2);
+	w->f_d8 = d2_CreateElement(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
 #endif
 	w->f_a4 = d2_LoadForm(0, 0, (char*) CANNON_MAIN_FORM);
 	one = 1;
 	d2_CenterForm(w->f_a4, one);
 	d2_SetForm(w->f_a4, 0);
-#if defined(REBREW_GOLD)
-	win = &d2_Windows[d2_CurrentWindowId];
-	d2_PositionControl(win->x, v - 0x19, win->id);
-#else
-	d2_PositionControl(
-		((int*) d2_Windows)[d2_CurrentWindowId * 243 + 1],
-		v - 0x19,
-		((D2_WIN*) d2_Windows)[d2_CurrentWindowId].slot
-	);
-#endif
+	win = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
+	d2_PositionControl(win->left, v - 0x19, win->slot);
 	d2_SetForm(w->f_a4, 2);
 	w->f_b8 = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_b8].value_05c) = one;
@@ -169,16 +156,8 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	w->f_c0 = d2_LoadForm(0, 0, (char*) CANNON_WEATHER_FORM);
 	d2_CenterForm(w->f_c0, one);
 	d2_SetForm(w->f_c0, 0);
-#if defined(REBREW_GOLD)
-	win = &d2_Windows[d2_CurrentWindowId];
-	d2_PositionControl(win->x, half - 0x4b, win->id);
-#else
-	d2_PositionControl(
-		((int*) d2_Windows)[d2_CurrentWindowId * 243 + 1],
-		half + -0x4b,
-		((D2_WIN*) d2_Windows)[d2_CurrentWindowId].slot
-	);
-#endif
+	win = &((D2_WIN*) d2_Windows)[d2_CurrentWindowId];
+	d2_PositionControl(win->left, half - 0x4b, win->slot);
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);

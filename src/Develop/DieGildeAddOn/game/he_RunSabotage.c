@@ -100,6 +100,8 @@ typedef struct {
 #define ADDR_85A0A4 ((int) (gm_EntitySlotTable + 0x65404))
 /* ADDRESS: GOLDTL 0x00561380 */
 /* ADDRESS: GOLDDETL 0x00547550 */
+/* ADDRESS: GOLD 0x00559160 */
+/* ADDRESS: GOLDDE 0x00558f10 */
 void he_RunSabotage(void* action)
 {
 	unsigned char* action_record;

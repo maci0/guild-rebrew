@@ -6,6 +6,13 @@ extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 extern pos14_7f4c00 gm_GameTime;
 
+/* Button code of the refusal in this message box. */
+#ifdef REBREW_GOLD
+#define BUTTON_REFUSE 0
+#else
+#define BUTTON_REFUSE 2
+#endif
+
 void he_FreeAction(char* a);
 int d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e);
 void d2_CenterDialogWindows(int id);
@@ -16,6 +23,8 @@ int gm_CompareGameTime(void* first_time, void* second_time);
 
 /* ADDRESS: GOLDTL 0x0057b1f0 */
 /* ADDRESS: GOLDDETL 0x00561050 */
+/* ADDRESS: GOLD 0x00572ce0 */
+/* ADDRESS: GOLDDE 0x00572a50 */
 void he_RunMeisterpruefung(char* a)
 {
 	int state;
@@ -43,7 +52,7 @@ void he_RunMeisterpruefung(char* a)
 		if (*&d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (*&d2_DialogButtonAction == 2) {
+		if (*&d2_DialogButtonAction == BUTTON_REFUSE) {
 			he_ApplyAction0x92Favor(a);
 			d2_CloseActionPopup(a);
 			he_FreeAction(a);

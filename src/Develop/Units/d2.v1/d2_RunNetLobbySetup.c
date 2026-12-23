@@ -39,6 +39,7 @@ extern int main_RunFrameLoop(void*, int);
 extern int d2_InitNetLobbyScrollbar(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 extern unsigned char d2_NetLobbyPlayerProfile[87];
 extern char str_empty[];
 
@@ -236,10 +237,10 @@ int d2_RunNetLobbySetup(void)
 	d2_SetBildArgument(h, 0x40);
 	flag = 0;
 	d2_SetElementValue((int) h, str_empty);
-	*(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x18) = 0x26c;
-	*(int*) (g_102d168 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) |= 0x200;
-	*(int*) (g_102d150 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) = 0x26c;
-	*(int*) (g_102d29c + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) = 0x26c;
+	((D2_GUI_CONTROL*) d2_Controls)[(int) h].width = 0x26c;
+	*(int*) (g_102d168 + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) |= 0x200;
+	*(int*) (g_102d150 + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) = 0x26c;
+	*(int*) (g_102d29c + ((D2_GUI_CONTROL*) d2_Controls)[(int) h].value_088 * 0x160) = 0x26c;
 	d2_DialogButtonAction = -1;
 
 	do {
@@ -292,7 +293,7 @@ int d2_RunNetLobbySetup(void)
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
 				}
-				*(int*) ((char*) d2_Controls + d2_NetLobbyReadyButtonId * 0x2f4 + 0x38) =
+				((D2_GUI_CONTROL*) d2_Controls)[d2_NetLobbyReadyButtonId].value_038 =
 					*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				if (gm_AreAllMultiplayerReady()) {
 					d2_DialogCloseRequested = 1;
@@ -304,7 +305,7 @@ int d2_RunNetLobbySetup(void)
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
-					*(int*) ((char*) d2_Controls + d2_NetLobbyReadyButtonId * 0x2f4 + 0x38) =
+					((D2_GUI_CONTROL*) d2_Controls)[d2_NetLobbyReadyButtonId].value_038 =
 						*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				}
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
@@ -331,10 +332,10 @@ int d2_RunNetLobbySetup(void)
 				int sel;
 				for (i = 0; i < *lb_LobbyPlayerList; i++) {
 					if (i != d2_NetLobbySelectedPlayerIdx && d2_CurrentElementId == d2_LobbyPlayerSlotButtons[i]) {
-						*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) =
-							(*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) == 0);
+						((D2_GUI_CONTROL*) d2_Controls)[d2_LobbyPlayerSlotButtons[i]].value_038 =
+							(((D2_GUI_CONTROL*) d2_Controls)[d2_LobbyPlayerSlotButtons[i]].value_038 == 0);
 						sel = i;
-						if (*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) != 0) {
+						if (((D2_GUI_CONTROL*) d2_Controls)[d2_LobbyPlayerSlotButtons[i]].value_038 != 0) {
 							d2_NetLobbySelectedPlayerId = lb_LobbyPlayerList[i + 1];
 						}
 						else {
@@ -343,7 +344,7 @@ int d2_RunNetLobbySetup(void)
 						if (sel >= 0) {
 							for (i = 0; i < *lb_LobbyPlayerList; i++) {
 								if (sel != i) {
-									*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) = 0;
+									((D2_GUI_CONTROL*) d2_Controls)[d2_LobbyPlayerSlotButtons[i]].value_038 = 0;
 								}
 							}
 						}

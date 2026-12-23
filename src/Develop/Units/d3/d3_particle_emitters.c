@@ -113,14 +113,13 @@ typedef struct EMITTER_TEXTURE_INFO {
 
 #pragma data_seg(".text")
 #include <stdlib.h>
-extern char d3_TwoPi[];
+extern const float d3_TwoPi;
+extern const float flt_inv_32767;
 
 #define PARTICLE_STRIDE 0x54
 #if defined(REBREW_GOLD)
 #define RAND_TO_UNIT_FLOAT 0.000030518509447574615f
 #define TWO_PI_FLOAT 6.2831855f
-#define RANDOM_UNIT_SCALE RAND_TO_UNIT_FLOAT
-#define RANDOM_PHASE_SYMBOL() RANDOM_PHASE()
 #define RANDOM_PHASE() (TWO_PI_FLOAT * ((float) rand() * RAND_TO_UNIT_FLOAT))
 #define RANDOM_SCALED(limit) ((limit) * ((float) rand() * RAND_TO_UNIT_FLOAT))
 #else
@@ -136,13 +135,16 @@ extern char d3_TwoPi[];
 /* Unparenthesised: MSVC 6 orders the float products differently otherwise. */
 /* clang-format off */
 /* NOLINTBEGIN(bugprone-macro-parentheses) */
-#define RANDOM_UNIT_SCALE *(float*) RANDOM_UNIT_SCALE_VA
-#define RANDOM_PHASE_SYMBOL() (float) rand() * RANDOM_UNIT_SCALE * *(float*) d3_TwoPi
 #define RANDOM_PHASE() (float) rand() * RAND_TO_UNIT_FLOAT * TWO_PI_FLOAT
 #define RANDOM_SCALED(limit) (float) rand() * RAND_TO_UNIT_FLOAT * limit
 /* NOLINTEND(bugprone-macro-parentheses) */
 /* clang-format on */
 #endif
+
+__inline static float d3_RandomUnit(void)
+{
+	return (float) rand() * flt_inv_32767;
+}
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -202,20 +204,20 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				continue;
 			}
 			spawned_count++;
-			particle->positionPhaseX = RANDOM_PHASE_SYMBOL();
-			particle->positionPhaseY = RANDOM_PHASE_SYMBOL();
-			particle->positionPhaseZ = RANDOM_PHASE_SYMBOL();
-			particle->sizePhase = RANDOM_PHASE_SYMBOL();
-			particle->opacityPhase = RANDOM_PHASE_SYMBOL();
+			particle->positionPhaseX = d3_RandomUnit() * d3_TwoPi;
+			particle->positionPhaseY = d3_RandomUnit() * d3_TwoPi;
+			particle->positionPhaseZ = d3_RandomUnit() * d3_TwoPi;
+			particle->sizePhase = d3_RandomUnit() * d3_TwoPi;
+			particle->opacityPhase = d3_RandomUnit() * d3_TwoPi;
 			particle->animationFrame = (slot_index % frame_count);
 			particle->red = ((rand() & emitter->colorRandomMask) + emitter->baseRed);
 			particle->green = ((rand() & emitter->colorRandomMask) + emitter->baseGreen);
 			particle->blue = ((rand() & emitter->colorRandomMask) + emitter->baseBlue);
 			particle->alpha = 0;
 			particle->lastUpdateTick = tick;
-			scratch_vector[0] = (float) rand() * RANDOM_UNIT_SCALE - 0.5f;
-			scratch_vector[1] = (float) rand() * RANDOM_UNIT_SCALE - 0.5f;
-			scratch_vector[2] = (float) rand() * RANDOM_UNIT_SCALE - 0.5f;
+			scratch_vector[0] = d3_RandomUnit() - 0.5f;
+			scratch_vector[1] = d3_RandomUnit() - 0.5f;
+			scratch_vector[2] = d3_RandomUnit() - 0.5f;
 			d3_NormalizeVector(scratch_vector);
 			if (!(emitter->animationAndSpawnFlags & 0x60)) {
 				particle->birthTick = tick;
@@ -224,7 +226,7 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 				particle->positionZ = scratch_vector[2] * (emitter->startRadius * 1.0f);
 			}
 			else {
-				r = (float) rand() * RANDOM_UNIT_SCALE;
+				r = d3_RandomUnit();
 				particle->birthTick = (int) ((double) tick - emitter->lifetimeEndAge * r);
 				min_spawn_radius = GOLDTL_MIN(emitter->startRadius, emitter->endRadius);
 				max_spawn_radius = GOLDTL_MAX(emitter->startRadius, emitter->endRadius);
@@ -236,9 +238,9 @@ unsigned char d3_UpdateDirectedEmitter(PARTICLE_EMITTER* emitter, unsigned int t
 			particle->velocityX = scratch_vector[0] * radial_speed;
 			particle->velocityY = scratch_vector[1] * radial_speed;
 			particle->velocityZ = scratch_vector[2] * radial_speed;
-			scratch_vector[0] = (float) rand() * RANDOM_UNIT_SCALE;
-			scratch_vector[1] = (float) rand() * RANDOM_UNIT_SCALE;
-			scratch_vector[2] = (float) rand() * RANDOM_UNIT_SCALE;
+			scratch_vector[0] = d3_RandomUnit();
+			scratch_vector[1] = d3_RandomUnit();
+			scratch_vector[2] = d3_RandomUnit();
 			scratch_vector[0] *= emitter->initialVelocityRangeX;
 			scratch_vector[1] *= emitter->initialVelocityRangeY;
 			scratch_vector[2] *= emitter->initialVelocityRangeZ;
