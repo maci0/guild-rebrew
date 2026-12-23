@@ -12,22 +12,11 @@ extern unsigned char* d3_WeatherSkyLayer;
 extern unsigned char* d3_CloudSkyLayer;
 extern int d3_ActiveSky;
 
-struct gm_WeatherState_t {
-	int slots[0x18];
-	int b[0x18];
-	int pad[2];
-	float c[0x18];
-	float d[0x18];
-	int x;
-	int hour;
-	int rain;
-	int snow;
-};
-extern struct gm_WeatherState_t gm_WeatherState;
-#define W_HOUR gm_WeatherState.hour
-#define W_RAIN gm_WeatherState.rain
-#define W_SNOW gm_WeatherState.snow
-#define W_SLOTS gm_WeatherState.slots
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
+#define W_HOUR gm_HourlyWeatherSlots.applied_weather_hour
+#define W_RAIN gm_HourlyWeatherSlots.rain_effect
+#define W_SNOW gm_HourlyWeatherSlots.snow_effect
+#define W_SLOTS gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour
 
 unsigned short gm_RandomMod(int);
 void d3_SetSnowEffectOptions(int, ...);
@@ -81,8 +70,8 @@ void d3_UpdateWeatherAndSkyBlend(void)
 			d3_SetRainEffectOptions(W_RAIN, 1, 1, W_SLOTS[W_HOUR], 1000);
 		}
 	}
-	f1 = gm_WeatherState.c[W_HOUR];
-	f2 = gm_WeatherState.d[W_HOUR];
+	f1 = ((float*) gm_HourlyWeatherSlots.samples.wave_sine_samples)[W_HOUR];
+	f2 = ((float*) gm_HourlyWeatherSlots.samples.wave_cosine_samples)[W_HOUR];
 	lim = W_SLOTS[(W_HOUR + 0x17) % 0x18];
 	if (lim <= W_SLOTS[W_HOUR]) {
 		lim = W_SLOTS[W_HOUR];

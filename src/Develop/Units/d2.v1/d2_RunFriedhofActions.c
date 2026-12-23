@@ -5,19 +5,12 @@ extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
 extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
-extern int g_14b55a0;
-extern int g_14b5570;
-extern int g_14b57bc;
-extern int g_14b5794;
-extern int g_14b57e0;
-extern int g_14b56f0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern int d2_ContactTransportTextId;
-extern int g_14b5734;
 
 int RegisterStatusText(char*, int, int);
 void he_DispatchEntityInteractReturn(int);
@@ -49,16 +42,16 @@ void d2_RunFriedhofActions(int arg)
 	while (main_RunFrameLoop(d2_RunFriedhofActions, 0x67fff) != 0) {
 		d3_TriggerFriedhofChatScript(arg);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
-			ageAction = RegisterStatusText("contact_ALTERN_LASSEN", g_14b55a0, 0x2f);
-			hauntAction = RegisterStatusText("contact_HEIMSUCHUNG", g_14b5570, 0x29);
-			ingredientAction = RegisterStatusText("contact_ZUTATEN_SUCHEN", g_14b57bc, 0x13);
-			graveCareAction = RegisterStatusText("contact_GRAEBER_PFLEGEN", g_14b5794, 0x2a);
-			createHelperAction = RegisterStatusText("contact_GEHILFEN_ERSCHAFFEN", g_14b57e0, 0x28);
-			insuranceAction = RegisterStatusText("contact_VERSICHERUNG", g_14b56f0, 0x2b);
-			burialPlanAction = RegisterStatusText("contact_LIEGEPLAN", g_14b5730, 0x13);
-			transportAction = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+			ageAction = RegisterStatusText("contact_ALTERN_LASSEN", (int) txt_TextEntries[16544], 0x2f);
+			hauntAction = RegisterStatusText("contact_HEIMSUCHUNG", (int) txt_TextEntries[16532], 0x29);
+			ingredientAction = RegisterStatusText("contact_ZUTATEN_SUCHEN", (int) txt_TextEntries[16679], 0x13);
+			graveCareAction = RegisterStatusText("contact_GRAEBER_PFLEGEN", (int) txt_TextEntries[16669], 0x2a);
+			createHelperAction = RegisterStatusText("contact_GEHILFEN_ERSCHAFFEN", (int) txt_TextEntries[16688], 0x28);
+			insuranceAction = RegisterStatusText("contact_VERSICHERUNG", (int) txt_TextEntries[16628], 0x2b);
+			burialPlanAction = RegisterStatusText("contact_LIEGEPLAN", (int) txt_TextEntries[16644], 0x13);
+			transportAction = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
 		}
-		rentGraveAction = RegisterStatusText("contact_GRAB_MIETEN", g_14b5734, 0x16);
+		rentGraveAction = RegisterStatusText("contact_GRAB_MIETEN", (int) txt_TextEntries[16645], 0x16);
 		if (sv_ClickedObjekt != 0) {
 			if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
 				he_DispatchEntityInteractReturn(arg);

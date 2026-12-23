@@ -9,7 +9,7 @@ extern char gm_InWorldHud;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int sv_ClickedObjekt;
-extern int g_14ab9d0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -27,7 +27,7 @@ void d2_RunKerkerplanHotspot(int a, void* msg)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunKerkerplanHotspot, 0x67fff) != 0) {
-		x = RegisterStatusText("ob_KERKERPLAN", g_14ab9d0, 0x16);
+		x = RegisterStatusText("ob_KERKERPLAN", (int) txt_TextEntries[6572], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunKerkerplanDialog(a);
 		}

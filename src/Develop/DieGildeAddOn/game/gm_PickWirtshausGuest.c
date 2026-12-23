@@ -4,6 +4,7 @@ unsigned short gm_RandomMod(int n);
 double gm_RandomFloat01(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* ADDRESS: GOLDTL 0x00492590 */
 /* ADDRESS: GOLDDETL 0x00481440 */
@@ -79,10 +80,10 @@ int gm_PickWirtshausGuest(int kind)
 	sex = gm_RandomMod(2);
 	gm_WirtshausGuestScratch[9] = sex;
 	if (sex == 0) {
-		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), g_14a5dbc[gm_RandomMod(0xbf) & 0xffff], 0xf);
+		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)], 0xf);
 	}
 	else {
-		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), gm_FemaleNames[gm_RandomMod(0x70) & 0xffff], 0xf);
+		strncpy((char*) (gm_WirtshausGuestScratch + 0x30), txt_TextEntries[TXT_FEMALE_NAMES + (gm_RandomMod(0x70) & 0xffff)], 0xf);
 	}
 	switch (v) {
 	case 1:

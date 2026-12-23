@@ -14,7 +14,7 @@ extern int g_6f1bf8;
 extern int g_6f1bb8;
 extern int g_6f1bbc;
 extern int g_6f1bc0;
-extern int g_623658;
+extern int ls_SaveVersion;
 extern int g_6f1bcc;
 extern int g_f89580;
 extern int g_75e130;
@@ -27,7 +27,7 @@ extern int g_6f23fc;
 extern int g_6f1b88;
 extern int g_6f1bfc;
 extern int g_6f1c00;
-extern char* g_f31140;
+extern char* cm_LoadBuf;
 extern char* g_633738;
 extern int g_76f920;
 extern char g_76f9bc[];
@@ -105,7 +105,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_623658 >= 0x10022) {
+	if (ls_SaveVersion >= 0x10022) {
 		ls_ReadVfsDataChecked(&g_6f1bcc, 4, 1, stream);
 	}
 	ls_ReadVfsDataChecked(&g_f89580, 0x18, 1, stream);
@@ -116,10 +116,10 @@ int ls_LoadSavegame(char* savegamePath)
 	if ((g_76f924 & 2) == 0) {
 		g_6f23fc = g_76f9b8;
 	}
-	if (g_623658 >= 0x10030) {
+	if (ls_SaveVersion >= 0x10030) {
 		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);
 	}
-	if (g_623658 >= 0x1003d) {
+	if (ls_SaveVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked(&g_6f1b88, 4, 1, stream);
 	}
 	else {
@@ -145,7 +145,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_623658 >= 0x10045 && amt_fio_LoadAemter(stream, g_623658) == 0) {
+	if (ls_SaveVersion >= 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -163,7 +163,7 @@ int ls_LoadSavegame(char* savegamePath)
 		}
 		return 1;
 	}
-	if (g_623658 < 0x10045 && amt_fio_LoadAemter(stream, g_623658) == 0) {
+	if (ls_SaveVersion < 0x10045 && amt_fio_LoadAemter(stream, ls_SaveVersion) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -171,7 +171,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_623658 >= 0x10016 && ls_LoadGameMatrices(stream) == 0) {
+	if (ls_SaveVersion >= 0x10016 && ls_LoadGameMatrices(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -179,7 +179,7 @@ int ls_LoadSavegame(char* savegamePath)
 		CloseVfsStream(stream);
 		return 0;
 	}
-	if (g_623658 >= 0x1002a && ls_ReloadAvatarStatesWrapper(stream) == 0) {
+	if (ls_SaveVersion >= 0x1002a && ls_ReloadAvatarStatesWrapper(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -200,7 +200,7 @@ int ls_LoadSavegame(char* savegamePath)
 		gm_RebuildLoadedReferences();
 		return 0;
 	}
-	if (g_623658 >= 0x1002e && ls_LoadTabAndWeatherState(stream) == 0) {
+	if (ls_SaveVersion >= 0x1002e && ls_LoadTabAndWeatherState(stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
 	}
@@ -213,46 +213,46 @@ int ls_LoadSavegame(char* savegamePath)
 	d3_RebuildSceneQuadtree();
 	if (ls_LoadCharacter(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
 	g_6f1bfc = gm_LookupEntityRecordById(g_6f1bfc);
 	g_6f1c00 = gm_LookupEntityRecordById(g_6f1c00);
 	if (ls_LoadMissionJobs(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
+	if (ls_SaveVersion >= 0x10029 && ls_LoadCameraBookmarks(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10047 && ls_LoadProdSettings(stream) == 0) {
+	if (ls_SaveVersion >= 0x10047 && ls_LoadProdSettings(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
+	if (ls_SaveVersion >= 0x10049 && ls_LoadAlchemyDrawSlots(stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10052 && ls_LoadHighOfficeTargets(stream, g_623658) == 0) {
+	if (ls_SaveVersion >= 0x10052 && ls_LoadHighOfficeTargets(stream, ls_SaveVersion) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (g_623658 >= 0x10053 && ls_LoadRoutePoints((int) stream) == 0) {
+	if (ls_SaveVersion >= 0x10053 && ls_LoadRoutePoints((int) stream) == 0) {
 		CloseVfsStream(stream);
-		m_FreeTracked((int) g_f31140);
-		g_f31140 = 0;
+		m_FreeTracked((int) cm_LoadBuf);
+		cm_LoadBuf = 0;
 		return 0;
 	}
 	CloseVfsStream(stream);

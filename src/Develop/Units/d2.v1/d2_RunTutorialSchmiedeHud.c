@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ad268;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -35,13 +35,13 @@ void d2_RunTutorialSchmiedeHud(char* e)
 	while (main_RunFrameLoop((void*) d2_RunTutorialSchmiedeHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			if (d2_IsTutorialActionAllowed(0x20) == 1) {
-				prod = RegisterStatusText("contact_PRODUKTION_SCHMIEDEN", g_14ad268, 0x13);
+				prod = RegisterStatusText("contact_PRODUKTION_SCHMIEDEN", (int) txt_TextEntries[8146], 0x13);
 			}
 			else {
 				prod = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x80) == 1) {
-				meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
+				meister = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
 			}
 			else {
 				meister = 0;
@@ -49,19 +49,19 @@ void d2_RunTutorialSchmiedeHud(char* e)
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			if (d2_IsTutorialActionAllowed(0x10) == 1) {
-				lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+				lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
 			}
 			else {
 				lager = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x100) == 1) {
-				transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+				transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
 			}
 			else {
 				transport = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x40) == 1) {
-				personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
+				personal = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
 			}
 			else {
 				personal = 0;

@@ -116,5 +116,5 @@ int gm_GetBuildingSlotLimits(int index, int* out)
 	*(int*) ((char*) out + 4) = *(int*) ((int) plt_PairTable + 4 + index * 8);
 	return 1;
 }
-#endif
 unsigned char _dpad_1002da30[704];
+#endif

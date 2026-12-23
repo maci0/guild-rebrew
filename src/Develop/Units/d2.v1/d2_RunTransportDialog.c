@@ -34,7 +34,7 @@ typedef struct {
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int g_14a566c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern D2_FORM_RECORD d2_Forms[];
 /* clang-format off */
@@ -101,7 +101,7 @@ void d2_RunTransportDialog(char* b)
 			slot->alpha = 0.0f;
 			t0 = *(unsigned int*) &gm_GameTicks;
 			d2_SetForm(h, 4);
-			d2_CreateButtonRow(d2_CurrentWindowId, 0, &pick, 3, g_14a566c, "Import", "Export");
+			d2_CreateButtonRow(d2_CurrentWindowId, 0, &pick, 3, (int) txt_TextEntries[211], "Import", "Export");
 			d2_SetSlotVisibility(pick.x0, 0);
 			a = pick.a;
 			c = pick.b;

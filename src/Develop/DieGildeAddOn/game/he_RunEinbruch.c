@@ -11,7 +11,7 @@ extern char str_empty;
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int gm_GameTime;
 
 /* Out-parameter block of the einbrecher search helper at 0x55be70. */
@@ -36,7 +36,6 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 BUILDING_RECORD* gm_SetupEntityQuery(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern char* txt_TextEntries[];
 int gm_IsEntityAtBuilding(char*, char*);
 int he_DetectNearbyPatrolAction(int*);
 int gm_TryRecordCrime(int, int, int, int, int);
@@ -496,7 +495,7 @@ void he_RunEinbruch(char* aktions_rec)
 								beute_zeile_buf,
 								"%i %s$A",
 								menge,
-								*(char**) (((OBJECT_INSTANCE*) einbrecher)->type.u16 * 8 + (int) d2_ObjektNameTable)
+								*(char**) (((OBJECT_INSTANCE*) einbrecher)->type.u16 * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
 							);
 							strcat(beute_summe_buf, beute_zeile_buf);
 							cm_SendSellObjekt(

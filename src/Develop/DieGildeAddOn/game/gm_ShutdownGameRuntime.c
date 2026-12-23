@@ -17,8 +17,6 @@ extern int d3snd_BookSampleBank;
 extern int d3snd_DoorRoomSampleBank;
 extern int d3snd_CartSampleBank;
 extern int d3snd_FootstepSampleBank;
-extern int d3_SnowEffect;
-extern int d3_RainEffect;
 extern int d3_ActiveSky;
 extern char d3_FloorFogClampEnabled;
 extern char* SonnenstrahlenObjekt;
@@ -60,6 +58,7 @@ void gm_ClearMissionTable(void);
 #define gm_ClearMissionJobs gm_ClearMissionTable
 #endif
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDTL 0x0053fa80 */
 /* ADDRESS: GOLDDETL 0x00526590 */
 /* ADDRESS: GOLDDE 0x00537f40 */
@@ -113,17 +112,17 @@ void gm_ShutdownGameRuntime(void)
 			ch_DestroyCharacter(*entry);
 		}
 	}
-	if (d3_SnowEffect != 0) {
-		((int (*)(char)) d3_DestroySnowEffect)(d3_SnowEffect);
-		d3_SnowEffect = 0;
+	if (gm_HourlyWeatherSlots.snow_effect != 0) {
+		((int (*)(char)) d3_DestroySnowEffect)(gm_HourlyWeatherSlots.snow_effect);
+		gm_HourlyWeatherSlots.snow_effect = 0;
 	}
-	if (d3_RainEffect != 0) {
-		d3_DestroyRain(d3_RainEffect);
-		d3_RainEffect = 0;
+	if (gm_HourlyWeatherSlots.rain_effect != 0) {
+		d3_DestroyRain(gm_HourlyWeatherSlots.rain_effect);
+		gm_HourlyWeatherSlots.rain_effect = 0;
 	}
 	if (d3_ActiveSky != 0) {
 		int ctx = d3_ActiveSky;
-		for (entry = (int*) ((int) &d3_SnowEffect + 0x4); (int) entry < ((int) &d3_SnowEffect + 0x1c); entry++) {
+		for (entry = (int*) ((int) &gm_HourlyWeatherSlots.snow_effect + 0x4); (int) entry < ((int) &gm_HourlyWeatherSlots.snow_effect + 0x1c); entry++) {
 			if (*entry != 0) {
 				d3_RemoveSkyLayer(ctx, *entry);
 				ctx = d3_ActiveSky;

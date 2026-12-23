@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -12,8 +13,6 @@ typedef struct {
 extern char* g_6f2f60;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_InfoPanelChildWindowId;
-extern int d2_ObjektNameTable[];
-extern char* txt_TextEntries[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_GetControlValue(int slot);
@@ -54,7 +53,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 				sprintf(
 					(char*) (&((D2_CTRL_2EC*) d2_Controls)[slot[-1]]) + 0xbc,
 					"%s~ %li %s",
-					d2_ObjektNameTable[*(unsigned short*) (*slot) * 2],
+					(int) txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) (*slot) * 2],
 					*(unsigned int*) (*slot + 0xe),
 					txt_TextEntries[16361]
 				);
@@ -107,7 +106,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 						sprintf(
 							(char*) (&((D2_CTRL_2EC*) d2_Controls)[d2_InventoryItemButtons[i].btn]) + 0xbc,
 							"%s~ %li St\374ck",
-							d2_ObjektNameTable[*(unsigned short*) (d2_InventoryItemButtons[i].item) * 2],
+							(int) txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) (d2_InventoryItemButtons[i].item) * 2],
 							*(unsigned int*) (d2_InventoryItemButtons[i].item + 0xe)
 						);
 						special =
@@ -143,7 +142,6 @@ unsigned int d2_UpdateActiveItemSlots(void)
 extern char* d2_InventoryPanelEntity;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_InventoryPanelWindowId;
-extern int d2_ObjektNameTable[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 void d2_DestroyElement(int id);
@@ -186,7 +184,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 				sprintf(
 					(char*) (&((D2_CONTROL_TL*) d2_Controls)[slot[-1]]) + 0xcc,
 					"%s~ %li %s",
-					d2_ObjektNameTable[*(unsigned short*) (*slot) * 2],
+					(int) txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) (*slot) * 2],
 					*(unsigned int*) (*slot + 0xe),
 					txt_TextEntries[16361]
 				);
@@ -240,7 +238,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 						sprintf(
 							(char*) (&((D2_CONTROL_TL*) d2_Controls)[d2_InventoryItemButtons[i].btn]) + 0xcc,
 							"%s~ %li St\374ck",
-							d2_ObjektNameTable[*(unsigned short*) (d2_InventoryItemButtons[i].item) * 2],
+							(int) txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) (d2_InventoryItemButtons[i].item) * 2],
 							*(unsigned int*) (d2_InventoryItemButtons[i].item + 0xe)
 						);
 						special =

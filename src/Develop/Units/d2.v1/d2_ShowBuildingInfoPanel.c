@@ -47,7 +47,7 @@ extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char* d2_InteriorBuilding;
-extern int g_14ad0cc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int g_14ad0d4;
 
 int gm_GetEntityMood(unsigned char* s);
@@ -139,7 +139,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 					 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot ||
 				*(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
-				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
+				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, (int) txt_TextEntries[8043]);
 			}
 			else {
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0d4);

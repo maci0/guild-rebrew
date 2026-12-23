@@ -10,8 +10,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern int d2_ActionFailedMessage;
-extern int g_14aac9c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int amt_CanUpgradeBuildingTier2(ZUNFT_UPGRADE_ENTITY_VIEW* e);
 void d2_ShowModalMessageBox(int, int);
@@ -31,7 +30,7 @@ void d2_StartZunftLevel2Action(void)
 	r = amt_CanUpgradeBuildingTier2(&((ZUNFT_UPGRADE_ENTITY_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (r != 1) {
 		if (r == -1) {
-			d2_ShowModalMessageBox(d2_ActionFailedMessage, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[TXT_ACTION_FAILED_MESSAGE], 0);
 			return;
 		}
 		d2_CheckActionBlocker(&((ZUNFT_UPGRADE_ENTITY_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot], 5);
@@ -81,6 +80,6 @@ void d2_StartZunftLevel2Action(void)
 	*(int*) (buf + 8) = 0x7d4190;
 	*(int*) (buf + 0xc) = 1;
 	*(int*) (buf + 0x4c) = 0x727;
-	d2_RunCityScrollMapDialog(1, buf, g_14aac9c, d2_RunZunftLevel2Dialog, 0);
+	d2_RunCityScrollMapDialog(1, buf, (int) txt_TextEntries[5727], d2_RunZunftLevel2Dialog, 0);
 }
 #pragma optimize("", on)

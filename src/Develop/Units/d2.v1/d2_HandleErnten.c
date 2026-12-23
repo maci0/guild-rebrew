@@ -35,9 +35,7 @@ extern int gm_AllEntitiesControllable;
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern char* g_14a555c;
-extern char* g_14a5558;
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 PLANT_RECORD* plt_FindRecordByOwner(int, int);
 void cm_SendCopyEntityData(char*);
@@ -88,10 +86,10 @@ void d2_HandleErnten(char* building, int plant_table)
 	if (entry->f_d.c > 1) {
 		char text[0xf8];
 
-		sprintf(text, g_14a555c, ((OBJEKT_NAME_ENTRY*) d2_ObjektNameTable)[entry->f_a.u16].name);
+		sprintf(text, txt_TextEntries[143], ((OBJEKT_NAME_ENTRY*) &txt_TextEntries[TXT_OBJEKT_NAMES])[entry->f_a.u16].name);
 		d2_SetMouseTooltip(text);
 	}
 	else {
-		d2_SetMouseTooltip(g_14a5558);
+		d2_SetMouseTooltip(txt_TextEntries[142]);
 	}
 }

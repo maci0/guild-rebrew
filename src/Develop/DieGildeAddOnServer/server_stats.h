@@ -10,11 +10,6 @@ void srv_FormatStatDumpBegin(void);
 void srv_FormatStatDumpEnd(void);
 
 extern char srv_EntityKindNames[][24];
-extern char* txt_TextEntries_view_at_4644[];
-extern char* txt_TextEntries_view_at_4632[];
-extern char* txt_TextEntries_view_at_1104[];
-extern char* txt_TextEntries_view_at_1216[];
-extern char* txt_TextEntries_view_at_2100[];
 
 void srv_FormatStatIdentity(unsigned char* entity, char* out);
 

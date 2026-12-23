@@ -3,9 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern char* g_14b5a08;
-extern char* g_14b5a14;
-extern char* g_14b5a18;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -36,7 +34,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			he_PostEntityMessage(*(int*) (e + 4), -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_06");
 		}
 	}
-	e = g_14b5a08;
+	e = txt_TextEntries[16826];
 	offset = (unsigned long) io_MessageFormatBuf - (unsigned long) e;
 	do {
 		ch = *e;
@@ -61,7 +59,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			strcat(io_MessageFormatBuf, buf);
 			found = 1;
 		}
-		strcat(io_MessageFormatBuf, g_14b5a18);
+		strcat(io_MessageFormatBuf, txt_TextEntries[16830]);
 	}
 	else {
 		for (i = 0; i < 4; i++) {
@@ -71,7 +69,7 @@ void he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 			io_FormatTextBuffer(buf, 0x41bb, *(unsigned short*) arr[i]);
 			strcat(io_MessageFormatBuf, buf);
 		}
-		strcat(io_MessageFormatBuf, g_14b5a14);
+		strcat(io_MessageFormatBuf, txt_TextEntries[16829]);
 	}
 	he_PostEntityMessage(senderEntity->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_05");
 }

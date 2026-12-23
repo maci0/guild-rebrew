@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
-extern char* g_14ab248;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char* gm_CityEntity;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -63,7 +63,7 @@ void d2_ShowRenovationDialog(unsigned char* eArg)
 	x = p;
 	n = 100 - (int) e[0x5c];
 	if (n <= 0) {
-		d2_ShowModalMessageBox(g_14ab248, 4);
+		d2_ShowModalMessageBox(txt_TextEntries[6090], 4);
 		return;
 	}
 	x = x * 0.005f;

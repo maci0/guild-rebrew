@@ -45,7 +45,7 @@ extern unsigned char* lpGebaeudePROT;
 extern Ent gm_EntitySlotTable[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-extern int g_14abc98;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int he_HasNoActiveAction0x62(void*);
 void io_FormatTextBuffer(char* buf, int id, ...);
@@ -171,7 +171,7 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 								d3snd_PlayWorkerOrderVoice();
 							}
 							else {
-								d2_ShowModalMessageBox((char*) g_14abc98, 0);
+								d2_ShowModalMessageBox(txt_TextEntries[6750], 0);
 							}
 							d2_DialogCloseRequested = 1;
 						}

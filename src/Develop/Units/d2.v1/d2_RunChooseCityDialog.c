@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -10,7 +11,6 @@ typedef struct {
 extern char* d3_ActiveCamera;
 extern int vfs_RootDir;
 extern int gm_PlayerCount;
-extern char* txt_TextEntries[];
 extern char d2_SelectedPlayerName[];
 extern int main_LoopFlags;
 extern int cut_EventLoopFlags;
@@ -19,8 +19,6 @@ extern short d2_ViewportWidth;
 extern int d3_ViewportZFar;
 extern int d3_ViewportZNear;
 extern int d3_ProjectionDist;
-extern int g_144acf0;
-extern int g_144acf4;
 extern int d2_CurrentWindowId;
 extern short io_CursorXGold;
 extern short io_CursorYGold;
@@ -181,7 +179,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d2_CenterForm(win2, 3);
 	d2_PositionFormWindows(win2, 1);
 	d2_SetForm(win2, 2);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp_ids, 2, g_144acf0, g_144acf4);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp_ids, 2, (int) txt_TextEntries[17100], (int) txt_TextEntries[17101]);
 	ok_id = tmp_ids[0];
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((void*) d2_RunChooseCityDialog, 0x10d6) != 0) {
@@ -299,8 +297,6 @@ extern char* sv_ClickedObjekt;
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern unsigned char gm_PlayerCount;
 extern int vfs_RootDir;
-extern int g_14b5e50;
-extern int g_14b5e54;
 
 void d3_ClearSceneObjectCache(void);
 void d2_ClearStatusTextSlots(void);
@@ -469,7 +465,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	d2_CenterForm(win2, 3);
 	d2_PositionFormWindows(win2, 1);
 	d2_SetForm(win2, 2);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp_ids, 2, g_14b5e50, g_14b5e54);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, tmp_ids, 2, (int) txt_TextEntries[17100], (int) txt_TextEntries[17101]);
 	ok_id = tmp_ids[0];
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((void*) d2_RunChooseCityDialog, 0x10d6) != 0) {

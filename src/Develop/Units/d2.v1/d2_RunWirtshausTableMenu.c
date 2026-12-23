@@ -15,7 +15,7 @@ void d2_OpenMeisterbriefDialog(char*);
 extern int d2_SelectedEntityUiFlags;
 extern char* sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_14abb60;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* Object server loop: probes the two card-table object names, picks the
  * localized name, then pumps the frame delay and dispatches the active dialog. */
@@ -91,14 +91,14 @@ ready:
 	for (;;) {
 		d2_OpenContactEinkaufPanel(app);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
-			first = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			second = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			third = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
+			first = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			second = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			third = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 			/* DE pushes ob_KARTENTISCH directly. */
-			fourth = RegisterStatusText("ob_KARTENTISCH", g_14abb60, 0x16);
+			fourth = RegisterStatusText("ob_KARTENTISCH", (int) txt_TextEntries[6672], 0x16);
 #else
-			fourth = RegisterStatusText(name, g_14abb60, 0x16);
+			fourth = RegisterStatusText(name, (int) txt_TextEntries[6672], 0x16);
 #endif
 		}
 		active = sv_ClickedObjekt;

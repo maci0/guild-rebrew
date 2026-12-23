@@ -47,8 +47,7 @@ typedef struct {
 } House; /* SIZE 0x21c */
 
 extern char* d2_CurrentWindow;
-extern int g_14b5af8;
-extern int g_14b5afc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void gm_AddTime(void*, int, int, int);
 int gm_RandomMod(int);
@@ -130,7 +129,7 @@ void d2_ShowBlutracheDialog(char* participant)
 	gm_GetBuildingOptionCount(participant);
 	d2_SetElementValue(timer2, 0, gm_GetBuildingOptionCount(participant) - 1, 0, 1);
 	d2_SetForm(dlg, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, stage, g_14b5af8, g_14b5afc);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, stage, (int) txt_TextEntries[16886], (int) txt_TextEntries[16887]);
 
 	for (;;) {
 		if ((unsigned int) gm_GameTicks > last + 0x8c || d2_GetControlValue(timer2) != idx) {

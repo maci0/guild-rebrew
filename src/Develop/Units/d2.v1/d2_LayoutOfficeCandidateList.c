@@ -19,8 +19,7 @@ typedef struct {
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern int d2_OfficeTitleText;
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/aemter.h"
 /* clang-format on */
@@ -30,11 +29,11 @@ extern char* txt_TextEntries[];
 /* clang-format on */
 #define OFFICE_WINDOWS d2_Windows
 #define OFFICE_TITLE ((int) txt_TextEntries[5802])
-#define OFFICE_NAMES amt_OfficeNames
+#define OFFICE_NAMES (&txt_TextEntries[TXT_OFFICE_NAMES])
 #else
 #define OFFICE_WINDOWS ((D2_WIN*) d2_Windows)
-#define OFFICE_TITLE d2_OfficeTitleText
-#define OFFICE_NAMES amt_OfficeNames
+#define OFFICE_TITLE ((int) txt_TextEntries[TXT_OFFICE_TITLE])
+#define OFFICE_NAMES (&txt_TextEntries[TXT_OFFICE_NAMES])
 #endif
 
 int d2_ClearAndScrollSubform(int, int, int);

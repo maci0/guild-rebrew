@@ -44,7 +44,7 @@ extern Anim_100e7a0 d2_AnimationSlots[0x30];
 
 extern int d2_MouseCursorResourceId;
 extern int d2_ResourceOffset;
-extern char* g_14a567c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_SetClipRect(int, int, int, int);
 void d2_DrawSpriteFromSet(int, int, Ctx*, int, int);
@@ -106,7 +106,7 @@ void d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 						sprintf(buf, "%i", v);
 					}
 					else {
-						strcpy(buf, g_14a567c);
+						strcpy(buf, txt_TextEntries[215]);
 					}
 				}
 				else {

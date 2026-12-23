@@ -23,7 +23,7 @@ typedef struct Chat {
 } Chat;
 
 extern unsigned char d2_ChatFilterChannelFlags[8];
-extern int g_14ac628;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
@@ -81,7 +81,7 @@ void d2_RunChatConsole(void)
 			n++;
 		}
 	}
-	win = d2_AddWindowTextButton(0, 0, 0xc5, g_14ac628, d2_CurrentWindowId);
+	win = d2_AddWindowTextButton(0, 0, 0xc5, (int) txt_TextEntries[7362], d2_CurrentWindowId);
 	d2_SetElementFont(win, 0x54);
 	d2_SetForm(dlg, 2);
 	edit = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1cc3), str_empty));

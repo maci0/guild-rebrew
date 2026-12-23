@@ -17,10 +17,7 @@ typedef struct {
 /* SIZE 0x50 */
 
 extern int sv_ClickedObjekt;
-extern int g_14aaf18;
-extern int g_14aaf38;
-extern int g_14ad2c0;
-extern int g_14ab04c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
@@ -49,10 +46,10 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 	d2_ClearStatusTextSlots();
 	if (main_RunFrameLoop((void*) d2_RunSabotageActionsHud, 0x67fff) != 0) {
 		do {
-			a = RegisterStatusText("contact_SABOTAGE", g_14aaf18, 0x17);
-			b = RegisterStatusText("contact_VERPRUEGELN", g_14aaf38, 0xd);
-			c = RegisterStatusText("contact_BEI_NACHT_UND_NEBEL", g_14ad2c0, 0xc);
-			d = RegisterStatusText("contact_BESTECHUNG", g_14ab04c, 0x10);
+			a = RegisterStatusText("contact_SABOTAGE", (int) txt_TextEntries[5886], 0x17);
+			b = RegisterStatusText("contact_VERPRUEGELN", (int) txt_TextEntries[5894], 0xd);
+			c = RegisterStatusText("contact_BEI_NACHT_UND_NEBEL", (int) txt_TextEntries[8168], 0xc);
+			d = RegisterStatusText("contact_BESTECHUNG", (int) txt_TextEntries[5963], 0x10);
 			if (sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == a) {
 					Req req;

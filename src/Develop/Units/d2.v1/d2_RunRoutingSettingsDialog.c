@@ -5,14 +5,7 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
 
-extern int g_14b5e9c;
-extern int g_14b5eac;
-extern int g_14b5ed8[];
-extern int g_14b5eb4;
-extern int g_14b5eb8;
-extern int g_14b5ebc;
-extern int g_14b5ec0;
-extern int g_14b5ec4;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -66,21 +59,21 @@ void d2_RunRoutingSettingsDialog(char* p, int arg)
 	d2_SetForm(dlg, 4);
 	io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
 	d2_SetForm(dlg, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 3, g_14b5e9c, g_14b5eac, g_14b5ed8[*(unsigned char*) (p + 0x33)]);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 3, (int) txt_TextEntries[17119], (int) txt_TextEntries[17123], (int) txt_TextEntries[17134 + *(unsigned char*) (p + 0x33)]);
 	ok = ids[0];
 	clear = ids[1];
 	flip = ids[2];
-	d2_SetControlText(flip, g_14b5ed8[*(unsigned char*) (p + 0x33)]);
+	d2_SetControlText(flip, (int) txt_TextEntries[17134 + *(unsigned char*) (p + 0x33)]);
 	d2_SetElementValue(list, 0, 4, *(unsigned char*) (p + 0x31));
 	d2_SetValueGaugeFlags(list, 0x82);
-	d2_SetValueGaugeStepLabels(list, 5, g_14b5eb4, g_14b5eb8, g_14b5ebc, g_14b5ec0, g_14b5ec4);
+	d2_SetValueGaugeStepLabels(list, 5, (int) txt_TextEntries[17125], (int) txt_TextEntries[17126], (int) txt_TextEntries[17127], (int) txt_TextEntries[17128], (int) txt_TextEntries[17129]);
 	while (main_RunFrameLoop(d2_RunRoutingSettingsDialog, 0x657c7) != 0) {
 		if (io_RightButtonReleased != 0 || (d2_DialogButtonAction != -1 && d2_CurrentElementId == ok)) {
 			d2_DialogCloseRequested = 1;
 		}
 		d2_SetForm(dlg, 4);
 		io_AppendText((char*) (*(unsigned char*) (p + 0x33) + 0x42ec));
-		d2_SetControlText(flip, g_14b5ed8[*(unsigned char*) (p + 0x33)]);
+		d2_SetControlText(flip, (int) txt_TextEntries[17134 + *(unsigned char*) (p + 0x33)]);
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == clear) {
 			if (d2_ActiveRouteListHead != 0) {
 				rt_FreeRoutePoints((char*) d2_ActiveRouteListHead);

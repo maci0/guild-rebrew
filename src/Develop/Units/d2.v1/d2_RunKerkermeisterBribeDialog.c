@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern char* g_14ab9f4;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int amt_FindOfficeSlotByType(int, void*);
 char* gm_LookupEntityRecordById(int);
@@ -73,7 +73,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 	}
 	obj = gm_LookupEntityRecordById(rec.x4);
 	if (obj == 0) {
-		d2_ShowModalMessageBox(g_14ab9f4, 0);
+		d2_ShowModalMessageBox(txt_TextEntries[6581], 0);
 		d3_EndCameraAndUiMode();
 		return;
 	}

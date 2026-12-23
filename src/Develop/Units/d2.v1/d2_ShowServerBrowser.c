@@ -8,10 +8,7 @@
 
 extern int d2_DialogButtonAction;          /* 0x0100f1dc */
 extern char* d2_Controls;                  /* 0x01015ea0 */
-extern int g_14ac5e4;                      /* 0x014ac5e4 */
-extern int g_14ac614;                      /* 0x014ac614 */
-extern int g_14ac618;                      /* 0x014ac618 */
-extern int g_14ac61c;                      /* 0x014ac61c */
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int io_RightButtonReleased;         /* 0x014ce8e0 */
 extern char io_LastKeyScancode;            /* 0x014cf950 */
 extern int d2_CurrentElementId;            /* 0x0067d370 */
@@ -180,14 +177,14 @@ int d2_ShowServerBrowser(int load_saved_game)
 	d2_SetForm(dialog, 1);
 	io_AppendText((char*) (0x1ca5));
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 3, g_14ac614, g_14ac618, g_14ac61c);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 3, (int) txt_TextEntries[7357], (int) txt_TextEntries[7358], (int) txt_TextEntries[7359]);
 	d2_SetElementEnabled(buttons[0], 0);
 	while (main_RunFrameLoop(BROWSER_CALLBACK, 0x24087) != 0) {
 		if (gm_GameTicks > last_refresh_tick + 0x5dc || refresh != 0) {
 			int scan_message_dialog;
 			save_match = 1;
 			d2_SuppressOverlay = 1;
-			scan_message_dialog = d2_OpenMessageBox(g_14ac5e4, 0);
+			scan_message_dialog = d2_OpenMessageBox((int) txt_TextEntries[7345], 0);
 			count = nt_ListenForServerAnnouncements(0x3039, 3000, (char*) hosts, 8);
 			d2_DestroyForm(scan_message_dialog);
 			d2_SuppressOverlay = 0;

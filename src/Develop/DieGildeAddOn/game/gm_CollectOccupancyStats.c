@@ -16,17 +16,14 @@ extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern double dbl_1_0_alt;
 extern float flt_0_7;
 extern unsigned char* g_entity_ptr;
-extern unsigned short gm_BuildingSlotLimits[];
+extern unsigned short plt_PairTable[]; /* per-kind limits, 4 words each */
 #if defined(REBREW_GOLD)
 #define g_7f4e0c ((int*) ((char*) gm_EntitySlotTable + 0x16c))
 #define lpGebaeudeINST (*(char**) &g_entity_ptr)
-#define g_696180 (*(unsigned short*) ((char*) gm_BuildingSlotLimits + 0x8))
 #define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
 #define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
-extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
-extern unsigned short g_696180;
 extern float g_99ef90[]; /* cell table, 6 floats per entry */
 extern float g_99ef94[];
 extern float flt_0_7;
@@ -137,22 +134,22 @@ void gm_CollectOccupancyStats(float* out)
 	for (n = 0x100; n != 0; n--) {
 		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
 			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
-			weight_a = weight_a + gm_BuildingSlotLimits[*(unsigned char*) rec * 4];
+			weight_a = weight_a + plt_PairTable[*(unsigned char*) rec * 4];
 			weight_b =
-				weight_b + *((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x4) + *(unsigned char*) rec * 4);
-			sum_c = sum_c + *((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x2) + *(unsigned char*) rec * 4);
-			if (*((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x2) + *(unsigned char*) rec * 4) > 0) {
+				weight_b + *((unsigned short*) ((char*) plt_PairTable + 0x4) + *(unsigned char*) rec * 4);
+			sum_c = sum_c + *((unsigned short*) ((char*) plt_PairTable + 0x2) + *(unsigned char*) rec * 4);
+			if (*((unsigned short*) ((char*) plt_PairTable + 0x2) + *(unsigned char*) rec * 4) > 0) {
 				sum_a = sum_a + proto->level;
 				sum_b = sum_b + proto->level_limit;
 			}
-			if (*((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x6) + *(unsigned char*) rec * 4) != 0) {
+			if (*((unsigned short*) ((char*) plt_PairTable + 0x6) + *(unsigned char*) rec * 4) != 0) {
 				sum_d = sum_d + proto->level;
 				slot0_e = slot0_e + proto->level_limit;
 			}
 		}
 		rec += 0xa9;
 	}
-	limit = (*(int*) ((char*) gm_BuildingSlotLimits + 0x8) & 0xffff) * 2;
+	limit = (*(int*) ((char*) plt_PairTable + 0x8) & 0xffff) * 2;
 	if (weight_a <= limit) {
 		weight_a = limit;
 	}
@@ -199,7 +196,6 @@ void gm_CollectOccupancyStats(float* out)
 	}
 }
 #if !defined(REBREW_GOLD)
-unsigned short gm_BuildingSlotLimits[1] = {0};
 unsigned char _dpad_694b64[5444] = {
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x70, 0x61, 0x74, 0x72, 0x69, 0x7a, 0x69, 0x65, 0x72, 0x5f, 0x4d,
 	0x41, 0x4e, 0x4e, 0x32, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,

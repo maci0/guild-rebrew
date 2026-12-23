@@ -42,8 +42,6 @@ void d3_NormalizeVector(float* v);
 extern float d3_UnitAxisVectors[3];
 static const float flt_255_0 = 255.0f;
 extern VECTOR3 d3_SceneAmbientColor;
-extern float d3_SceneAmbientColorG;
-extern float d3_SceneAmbientColorB;
 extern VECTOR3 d3_SceneLightingVec;
 extern void* d3_Direct3DDevice8;
 void d3_SetRenderMaterialState(
@@ -204,14 +202,14 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						}
 						d3_FloatToInt(
 							&green,
-							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3_SceneAmbientColorG)
+							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y)
 						);
 						if ((unsigned int) green > 0xff) {
 							green = 0xff;
 						}
 						d3_FloatToInt(
 							&blue,
-							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3_SceneAmbientColorB)
+							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z)
 						);
 						if ((unsigned int) blue > 0xff) {
 							blue = 0xff;
@@ -220,9 +218,9 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					else {
 						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x);
 						red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3_SceneAmbientColorG);
+						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3_SceneAmbientColor.y);
 						green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3_SceneAmbientColorB);
+						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3_SceneAmbientColor.z);
 						blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 					}
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);

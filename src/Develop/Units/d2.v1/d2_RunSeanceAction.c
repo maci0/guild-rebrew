@@ -37,7 +37,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern unsigned char g_slot_table[];
-extern int g_14b5650;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int g_14b5674;
 extern int he_GraveSlotTextIds[];
 
@@ -77,7 +77,7 @@ void d2_RunSeanceAction(char* e)
 		v = gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
 		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[rec->f_0]);
-		if (!d2_CreateRentAGraveDialog((int*) &dlg, g_14b5650)) {
+		if (!d2_CreateRentAGraveDialog((int*) &dlg, (int) txt_TextEntries[16588])) {
 			d3_EndCameraAndUiMode();
 			return;
 		}

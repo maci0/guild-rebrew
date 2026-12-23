@@ -1,4 +1,5 @@
-extern char gm_CharacterStatRecords[];
+#include "Develop/DieGildeAddOn/game/currency_units.h"
+
 #if defined(REBREW_GOLDDETL)
 #define GM_UNIT_DESC_BASE 0x810154
 #elif defined(REBREW_GOLD)
@@ -17,5 +18,5 @@ int gm_ConvertUnitsToAmount(int value, int index)
 
 	index &= 0xff;
 	e = *(unsigned short*) (GM_UNIT_DESC_BASE + index * 756);
-	return *(int*) (((int) gm_CharacterStatRecords + 0x224) + e * 4) * value;
+	return gm_CurrencyUnitValues[e - GM_FIRST_CURRENCY_TYPE] * value;
 }

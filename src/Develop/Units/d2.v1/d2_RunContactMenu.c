@@ -1,7 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags, g_14b59e4, g_14b5b38;
+#include "Develop/Units/vfs/txt_text_ids.h"
+extern int sv_ClickedObjekt, d2_SelectedEntityUiFlags;
 int main_RunFrameLoop(void (*)(void*), int);
 int RegisterStatusText(char*, int, int);
 void d2_RunEhrerbietungDialog(void*);
@@ -15,8 +16,8 @@ void d2_RunContactMenu(void* a)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunContactMenu, 0x67fff)) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			x = RegisterStatusText("contact_BLUTRACHE", g_14b59e4, 0x16);
-			y = RegisterStatusText("contact_EHRERBIETUNG", g_14b5b38, 0x16);
+			x = RegisterStatusText("contact_BLUTRACHE", (int) txt_TextEntries[16817], 0x16);
+			y = RegisterStatusText("contact_EHRERBIETUNG", (int) txt_TextEntries[16902], 0x16);
 		}
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == x) {

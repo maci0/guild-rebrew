@@ -1,5 +1,5 @@
 extern int sv_ClickedObjekt;
-extern int d2_DiebesgildeInfoTextId;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -18,9 +18,9 @@ void d2_RunGildeInfoHud(int a)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunGildeInfoHud, 0x67fff) != 0) {
-		z = RegisterStatusText("contact_INFORMATION", d2_DiebesgildeInfoTextId, 0xc);
-		x = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
-		y = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
+		z = RegisterStatusText("contact_INFORMATION", (int) txt_TextEntries[TXT_DIEBESGILDE_INFO], 0xc);
+		x = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0xc);
+		y = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
 				d2_OpenMeisterbriefDialog(a);

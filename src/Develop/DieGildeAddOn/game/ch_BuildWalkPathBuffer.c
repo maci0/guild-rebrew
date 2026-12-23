@@ -25,47 +25,18 @@ int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale);
 #else
 #define ADDR_675AD8 ((int) "ch_t:waypoints")
 #endif
-#if defined(REBREW_GOLD)
-extern unsigned int g_14696e0;
-extern unsigned int g_14696e4;
-extern int* g_14696e8;
-extern int g_14686e0;
-#elif defined(REBREW_GOLDDETL)
-extern unsigned int g_1475b20;
-extern unsigned int g_1475b24;
-extern int* g_1475b28;
-extern int g_1474b20;
-#else
-extern unsigned int g_14d0c20;
-extern unsigned int g_14d0c24;
-extern int* g_14d0c28;
-extern int g_14cfc20;
-#endif
+#include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDETL 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
 /* ADDRESS: GOLDDE 0x00408490 */
 unsigned int ch_BuildWalkPathBuffer(int walk_action)
 {
-#if defined(REBREW_GOLD)
-#define WALK_PATH_COUNT g_14696e0
-#define WALK_PATH_CAPACITY g_14696e4
-#define WALK_PATH_CELLS_PTR g_14696e8
-#define WALK_PATH_CELLS g_14686e0
-#define WALK_PATH_ALLOC_TAG ((int) "ch_t:waypoints")
-#elif defined(REBREW_GOLDDETL)
-#define WALK_PATH_COUNT g_1475b20
-#define WALK_PATH_CAPACITY g_1475b24
-#define WALK_PATH_CELLS_PTR g_1475b28
-#define WALK_PATH_CELLS g_1474b20
+#define WALK_PATH_COUNT ch_WalkPathState.n
+#define WALK_PATH_CAPACITY ch_WalkPathState.max
+#define WALK_PATH_CELLS_PTR (*(int**) &ch_WalkPathState.cells)
+#define WALK_PATH_CELLS (*(int*) ch_WalkPathCells)
 #define WALK_PATH_ALLOC_TAG ADDR_675AD8
-#else
-#define WALK_PATH_COUNT g_14d0c20
-#define WALK_PATH_CAPACITY g_14d0c24
-#define WALK_PATH_CELLS_PTR g_14d0c28
-#define WALK_PATH_CELLS g_14cfc20
-#define WALK_PATH_ALLOC_TAG ADDR_675AD8
-#endif
 	char* obj;
 	char* tex;
 	int startY;

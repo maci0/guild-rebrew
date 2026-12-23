@@ -6,7 +6,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char* g_14a9a28;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 char* gm_LookupEntityRecordById(int);
@@ -64,7 +64,7 @@ int gm_NotifyGeburt(char* event)
 	}
 	if (parent[2] == 6 || parent[2] == 7) {
 		io_FormatTextBuffer(buf, 0x11c1);
-		strcat(buf, g_14a9a28);
+		strcat(buf, txt_TextEntries[4546]);
 		he_SendCmdMessage(parent, event, buf, str_empty);
 	}
 	return 1;

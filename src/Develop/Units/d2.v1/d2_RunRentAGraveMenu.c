@@ -8,8 +8,7 @@ typedef struct {
 } Req;
 /* SIZE 0x28 */
 
-extern int g_14b5780;
-extern int g_14b5784;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -30,7 +29,7 @@ void d2_RunRentAGraveMenu(char* input, Req* s)
 	int ok;
 	int cancel;
 
-	d2_CreateButtonRow(s->x18, 0, ids, 2, g_14b5780, g_14b5784);
+	d2_CreateButtonRow(s->x18, 0, ids, 2, (int) txt_TextEntries[16664], (int) txt_TextEntries[16665]);
 	ok = ids[0];
 	cancel = ids[1];
 	if (*s->x1c == 3) {

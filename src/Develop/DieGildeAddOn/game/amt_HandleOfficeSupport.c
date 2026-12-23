@@ -12,8 +12,7 @@ typedef struct {
 } Query;
 /* SIZE 0x50 */
 
-extern int g_14ac6a0;
-extern int g_14acb40;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -62,13 +61,13 @@ int amt_HandleOfficeSupport(char* e, char* o)
 	r = 2;
 	memset(&q, 0, sizeof(q));
 	if (*(int*) (e + 0x1cc) & 0x80000) {
-		d2_ShowModalMessageBox(g_14ac6a0, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[7392], 0);
 		return 0x81;
 	}
 	q.x10 = 6;
 	q.x4 = 0xc00;
 	q.mask = gm_TargetPersonTypeMask;
-	h = d2_OpenTargetPicker(&q, g_14acb40, 0, 0);
+	h = d2_OpenTargetPicker(&q, (int) txt_TextEntries[7688], 0, 0);
 	if (h == 0) {
 		return 2;
 	}

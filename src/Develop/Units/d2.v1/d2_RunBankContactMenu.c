@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_14ad1b0[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char d2_SelectedEntityUiFlags[];
-extern char d2_MeisterbriefTextId[];
 extern char sv_ClickedObjekt[];
 int main_RunFrameLoop(void* handler_fn, int flags);
 char* RegisterStatusText(char* name, int id, int len);
@@ -29,11 +28,11 @@ void d2_RunBankContactMenu(char* subject)
 		return;
 	}
 	do {
-		s1 = RegisterStatusText("contact_GELDWECHSEL", *(int*) ((int) &d2_MeisterbriefTextId + 0x39c8), 0x10);
-		s2 = RegisterStatusText("contact_KREDITE", *(int*) ((int) &d2_MeisterbriefTextId + 0x3918), 0x10);
+		s1 = RegisterStatusText("contact_GELDWECHSEL", (int) txt_TextEntries[6388], 0x10);
+		s2 = RegisterStatusText("contact_KREDITE", (int) txt_TextEntries[6344], 0x10);
 		if (*(int*) &d2_SelectedEntityUiFlags & 0x200) {
-			s3 = RegisterStatusText("contact_MEISTERBRIEF", *(int*) &d2_MeisterbriefTextId, 0x16);
-			s4 = RegisterStatusText("contact_VERMOEGENSUEBERSICHT", *(int*) &g_14ad1b0, 0x16);
+			s3 = RegisterStatusText("contact_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
+			s4 = RegisterStatusText("contact_VERMOEGENSUEBERSICHT", (int) txt_TextEntries[8100], 0x16);
 		}
 		obj = *(char**) &sv_ClickedObjekt;
 		if (obj) {

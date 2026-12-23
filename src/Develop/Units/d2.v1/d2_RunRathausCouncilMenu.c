@@ -14,11 +14,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int sv_ClickedObjekt;
-extern int g_14aa2f0;
-extern int g_14aa2f4;
-extern int g_14aa2ec;
-extern int g_14ad240;
-extern int g_14ad248;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -37,9 +33,9 @@ void d2_RunRathausCouncilMenu(int building)
 	if (main_RunFrameLoop((void*) d2_RunRathausCouncilMenu, 0x67fff) != 0) {
 		do {
 			if (d2_IsTutorialActionAllowed(0x1000) == 1) {
-				a = RegisterStatusText("ob_GESETZBUCH_STEUERN", g_14aa2f0, 0xc);
-				b = RegisterStatusText("ob_GESETZBUCH_STRAFRECHT", g_14aa2f4, 0xc);
-				c = RegisterStatusText("ob_GESETZBUCH_VERFASSUNG", g_14aa2ec, 0xc);
+				a = RegisterStatusText("ob_GESETZBUCH_STEUERN", (int) txt_TextEntries[5108], 0xc);
+				b = RegisterStatusText("ob_GESETZBUCH_STRAFRECHT", (int) txt_TextEntries[5109], 0xc);
+				c = RegisterStatusText("ob_GESETZBUCH_VERFASSUNG", (int) txt_TextEntries[5107], 0xc);
 			}
 			else {
 				c = 0;
@@ -47,14 +43,14 @@ void d2_RunRathausCouncilMenu(int building)
 				a = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x8000) == 1) {
-				e = RegisterStatusText("contact_BEWERBEN", g_14ad240, 0x16);
+				e = RegisterStatusText("contact_BEWERBEN", (int) txt_TextEntries[8136], 0x16);
 			}
 			else {
 				e = 0;
 			}
 			if ((((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x1c8 & 0x4000) &&
 				((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].xd == 1 && d2_IsTutorialActionAllowed(0x2000) == 1) {
-				d = RegisterStatusText("contact_BUERGERRECHT", g_14ad248, 0x16);
+				d = RegisterStatusText("contact_BUERGERRECHT", (int) txt_TextEntries[8138], 0x16);
 			}
 			else {
 				d = 0;

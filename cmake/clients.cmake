@@ -9,7 +9,8 @@ include("${CMAKE_CURRENT_LIST_DIR}/client-order.cmake")
 # Clients link the shared table definitions after their selected sources.
 function(rebrew_add_client target output source_var)
   add_executable(${target} WIN32 ${${source_var}})
-  target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
+  target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c
+                                    src/Develop/DieGildeAddOn/auxillary/plant_pairs.c)
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
 endfunction()

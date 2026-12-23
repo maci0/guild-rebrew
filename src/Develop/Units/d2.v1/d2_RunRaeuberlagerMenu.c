@@ -7,11 +7,7 @@ typedef struct {
 
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14abaa4;
-extern int g_14abaf4;
-extern int g_14ad108;
-extern int g_14ad178;
-extern int d2_DiebesgildeInfoTextId;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -65,17 +61,17 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 	if (main_RunFrameLoop((void*) d2_RunRaeuberlagerMenu, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText("contact_EINBRUCH", g_14abaa4, 0x17);
-				b = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", g_14abaf4, 0x17);
+				a = RegisterStatusText("contact_EINBRUCH", (int) txt_TextEntries[6625], 0x17);
+				b = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", (int) txt_TextEntries[6645], 0x17);
 				if (t->x247 >= 2) {
-					c = RegisterStatusText("contact_ANGRIFF", g_14ad108, 0x17);
+					c = RegisterStatusText("contact_ANGRIFF", (int) txt_TextEntries[8058], 0x17);
 				}
-				d = RegisterStatusText("contact_TASCHENDIEBSTAHL", g_14ad178, 0x17);
-				e = RegisterStatusText("ob_INFORMATIONSPERGAMENT", d2_DiebesgildeInfoTextId, 0x16);
+				d = RegisterStatusText("contact_TASCHENDIEBSTAHL", (int) txt_TextEntries[8086], 0x17);
+				e = RegisterStatusText("ob_INFORMATIONSPERGAMENT", (int) txt_TextEntries[TXT_DIEBESGILDE_INFO], 0x16);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
-				f = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
-				g = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
+				f = RegisterStatusText("ob_PERSONALBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
+				g = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0x16);
 			}
 			if (sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == a) {

@@ -38,8 +38,6 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 extern int gm_SnowProbability;
-extern int g_7e4468;
-extern int g_7e446c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 
@@ -133,8 +131,8 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 		(Vec24*) &gm_HourlyWeatherSlots.samples.wave_sine_samples,
 		(Vec24*) &gm_HourlyWeatherSlots.samples.wave_cosine_samples
 	);
-	g_7e4468 = 0;
-	g_7e446c = 0;
+	gm_HourlyWeatherSlots.samples.lightning_start_tick = 0;
+	gm_HourlyWeatherSlots.samples.lightning_ticks = 0;
 	gm_HourlyWeatherSlots.applied_weather_hour = -1;
 	maxv = 0;
 	for (i = 0; i < 24; i++) {
@@ -144,29 +142,29 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	}
 	if (gm_HourlyWeatherSlots.snow_mode != 0) {
 		if (gm_HourlyWeatherSlots.snow_mode == 1) {
-			if (d3_RainEffect != 0) {
-				d3_DestroyRain(d3_RainEffect);
-				d3_RainEffect = 0;
+			if (gm_HourlyWeatherSlots.rain_effect != 0) {
+				d3_DestroyRain(gm_HourlyWeatherSlots.rain_effect);
+				gm_HourlyWeatherSlots.rain_effect = 0;
 			}
 		}
-		else if (d3_RainEffect == 0) {
-			d3_RainEffect = (int) d3_CreateRain(maxv);
+		else if (gm_HourlyWeatherSlots.rain_effect == 0) {
+			gm_HourlyWeatherSlots.rain_effect = (int) d3_CreateRain(maxv);
 		}
-		if (d3_SnowEffect == 0) {
-			d3_SnowEffect = (int) d3_CreateSnowEffect(maxv);
+		if (gm_HourlyWeatherSlots.snow_effect == 0) {
+			gm_HourlyWeatherSlots.snow_effect = (int) d3_CreateSnowEffect(maxv);
 		}
-		d3_SetSnowEffectOptions((int*) d3_SnowEffect, 2, 0, 0, 3, 0xff);
-		d3_SetSnowEffectOptions((int*) d3_SnowEffect, 1, 0, 0);
+		d3_SetSnowEffectOptions((int*) gm_HourlyWeatherSlots.snow_effect, 2, 0, 0, 3, 0xff);
+		d3_SetSnowEffectOptions((int*) gm_HourlyWeatherSlots.snow_effect, 1, 0, 0);
 	}
 	else {
-		if (d3_SnowEffect != 0) {
-			d3_DestroySnowEffect(d3_SnowEffect);
-			d3_SnowEffect = 0;
+		if (gm_HourlyWeatherSlots.snow_effect != 0) {
+			d3_DestroySnowEffect(gm_HourlyWeatherSlots.snow_effect);
+			gm_HourlyWeatherSlots.snow_effect = 0;
 		}
-		if (d3_RainEffect == 0) {
-			d3_RainEffect = (int) d3_CreateRain(maxv);
+		if (gm_HourlyWeatherSlots.rain_effect == 0) {
+			gm_HourlyWeatherSlots.rain_effect = (int) d3_CreateRain(maxv);
 		}
-		d3_SetRainEffectOptions((int*) d3_RainEffect, 1, 0, 0);
+		d3_SetRainEffectOptions((int*) gm_HourlyWeatherSlots.rain_effect, 1, 0, 0);
 	}
 	if (d3_ActiveSky == 0) {
 		d3_ActiveSky = (int) d3_CreateSky(-0.95f, -0.2f, 600.0f);

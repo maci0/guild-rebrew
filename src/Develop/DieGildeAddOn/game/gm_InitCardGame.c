@@ -51,7 +51,7 @@ typedef struct {
 /* clang-format on */
 extern Card_1007ce0 gm_CardGameSlots[24];
 extern Player gm_CardGamePlayers[2];
-extern char* g_14a62d8[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 unsigned short gm_RandomMod(int n);
 int gm_FindHeadIconIndex(char* name);
@@ -101,9 +101,9 @@ int gm_InitCardGame(char* owner, Game* game)
 			p->kind = gm_RandomMod(2);
 		}
 		p->level = (char) gm_RandomMod(4) + 1;
-		strncpy(p->first, g_14a62d8[gm_RandomMod(0x95)], 0xf);
+		strncpy(p->first, txt_TextEntries[1006 + gm_RandomMod(0x95)], 0xf);
 		if (p->kind == 0) {
-			strncpy(p->name, g_14a5dbc[gm_RandomMod(0xbf)], 0xf);
+			strncpy(p->name, txt_TextEntries[679 + gm_RandomMod(0xbf)], 0xf);
 			switch (gm_RandomMod(4)) {
 			case 0:
 				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buerger_MANN") + 0x639;
@@ -120,7 +120,7 @@ int gm_InitCardGame(char* owner, Game* game)
 			}
 		}
 		else {
-			strncpy(p->name, gm_FemaleNames[gm_RandomMod(0x70)], 0xf);
+			strncpy(p->name, txt_TextEntries[TXT_FEMALE_NAMES + gm_RandomMod(0x70)], 0xf);
 			switch (gm_RandomMod(4)) {
 			case 0:
 				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buergerin_frau") + 0x639;

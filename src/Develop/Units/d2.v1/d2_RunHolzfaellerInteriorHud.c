@@ -6,8 +6,7 @@ extern int d2_SelectedEntityUiFlags;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int g_14ad288;
-extern int g_14ad0e8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int sv_ClickedObjekt;
 extern int d2_InfoPanelPlantingBtnId;
 
@@ -40,12 +39,12 @@ void d2_RunHolzfaellerInteriorHud(char* e)
 	x = *(int*) (e + 0x71);
 	while (main_RunFrameLoop((void*) d2_RunHolzfaellerInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			holz = RegisterStatusText("contact_PRODUKTION_HOLZ", g_14ad288, 0x13);
-			gelage = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			zs = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0xc);
-			sp = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0xc);
+			lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			holz = RegisterStatusText("contact_PRODUKTION_HOLZ", (int) txt_TextEntries[8154], 0x13);
+			gelage = RegisterStatusText("contact_GELAGE", (int) txt_TextEntries[8050], 0x16);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			zs = RegisterStatusText("ob_ZIELSCHEIBE", (int) txt_TextEntries[6723], 0xc);
+			sp = RegisterStatusText("ob_STROHPUPPE", (int) txt_TextEntries[6724], 0xc);
 		}
 		d3_UpdateBuildingInteriorState();
 		d2_HandleErnten(e, x);

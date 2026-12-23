@@ -12,8 +12,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
 extern char* cm_PacketDeltaBase;
-extern int g_14aba40;
-extern int g_14aba48;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -46,23 +45,21 @@ int d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
-extern char* g_14408e0;
-extern char* g_14408e8;
 extern char g_62c170[];
 extern double g_5eed10;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
 /* clang-format on */
-#define RANSOM_MISSING g_14408e0
-#define RANSOM_NO_ACTION g_14408e8
+#define RANSOM_MISSING txt_TextEntries[6600]
+#define RANSOM_NO_ACTION txt_TextEntries[6602]
 #define RANSOM_FORM g_62c170
 #define RANSOM_OFFSET 0.75
 #define RANSOM_LIMIT g_5eed10
 #define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) g_slot_table)[i].entity_id.s32)
 #define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #else
-#define RANSOM_MISSING ((char*) g_14aba40)
-#define RANSOM_NO_ACTION ((char*) g_14aba48)
+#define RANSOM_MISSING (txt_TextEntries[6600])
+#define RANSOM_NO_ACTION (txt_TextEntries[6602])
 #define RANSOM_FORM "locations\\diebesgilde\\diebesgilde_loesegeld"
 #define RANSOM_OFFSET 0.75
 #define RANSOM_LIMIT 1600000.0

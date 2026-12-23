@@ -84,8 +84,8 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		vfs_ReadVec3(s, &vec);
 		g_5fcc74 = discarded;
 		d3_SceneAmbientColor.x = vec.x;
-		d3_SceneAmbientColorG = vec.y;
-		d3_SceneAmbientColorB = vec.z;
+		d3_SceneAmbientColor.y = vec.y;
+		d3_SceneAmbientColor.z = vec.z;
 		if (version >= 0x3a6c00b5) {
 			vfs_ReadVec3(s, &vec);
 			g_633b1c = vec.x;

@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
-extern int g_14abaac;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 int d2_CheckOwnerBlocked(char* obj);
@@ -85,7 +85,7 @@ void d2_ShowTaschendiebstahlDialog(char* obj)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					d2_ShowModalMessageBox(g_14abaac, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6627], 0);
 				}
 			}
 			else if (d2_DialogButtonAction == 1) {

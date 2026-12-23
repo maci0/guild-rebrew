@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int g_14ab930;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -93,7 +93,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 						);
 					}
 					gs_ClearTargetStraftaten(me->entity_id, v / 2);
-					d2_ShowModalMessageBox(g_14ab930, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6532], 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}

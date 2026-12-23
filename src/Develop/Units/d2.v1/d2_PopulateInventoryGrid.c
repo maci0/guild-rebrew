@@ -26,7 +26,7 @@ typedef struct {
 
 extern char* d2_CurrentWindow;
 extern char str_empty[];
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 unsigned short* gm_QueryEntities(int, int, int, ...);
 unsigned short* gm_NextEntityQueryMatch(void);
@@ -121,7 +121,7 @@ int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char
 		if (q != 0 && gm_AmountToTradeUnits(q->quantity, r->key) != 0) {
 			amount = gm_AmountToTradeUnits(q->quantity, r->key);
 			d2_SetElementValue(r->icon, 0, amount, ent);
-			io_FormatTextBuffer(buf, (int) "%I %s", amount, d2_ObjektNameTable[r->key * 2]);
+			io_FormatTextBuffer(buf, (int) "%I %s", amount, (int) txt_TextEntries[TXT_OBJEKT_NAMES + (r->key * 2)]);
 			d2_SetLabelText(r->label, buf);
 			(*&((D2_GUI_CONTROL*) d2_Controls)[r->label].width) = 0xbe;
 			r->count = amount;

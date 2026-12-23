@@ -41,7 +41,7 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_GetElapsedMinutes(void*, void*);
 void he_FreeAction(char*);
@@ -125,7 +125,7 @@ void he_RunMarktSupervisor(char* action)
 				sprintf(
 					scratch,
 					"he_RunMarktSupervisor(): Could not find markt-lager:%s",
-					*(char**) ((char*) d2_ObjektNameTable + rec.id * 8)
+					*(char**) ((char*) &txt_TextEntries[TXT_OBJEKT_NAMES] + rec.id * 8)
 				);
 				continue;
 			}

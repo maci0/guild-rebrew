@@ -61,8 +61,8 @@ char d3_UpdateObjectLighting(char* o)
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
 		*(int*) (p + 0x30) = *(int*) &d3_SceneAmbientColor.x;
-		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColorG;
-		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColorB;
+		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColor.y;
+		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColor.z;
 	}
 	q.count = 0;
 	q.list = 0;

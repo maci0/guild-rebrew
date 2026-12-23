@@ -15,9 +15,7 @@ typedef struct {
 	char pad[0xf];
 } Msg2c;
 
-extern int g_14a9a04;
-extern int g_14a9a08;
-extern int g_14a9a0c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 WEAPON_SPEC* gm_GetEquippedCombatGear(char* x);
 char* gm_FindEntityActiveItem(char* entity);
@@ -77,7 +75,7 @@ int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 	else if (v == 0x15e || v == 0x160) {
 		rec = gm_FindEntityActiveItem(e);
 		if (rec != 0 && *(int*) (rec + 0x20) <= 0) {
-			d2_ShowStatusBanner((char*) g_14a9a04);
+			d2_ShowStatusBanner(txt_TextEntries[4537]);
 			return -1;
 		}
 		m.f0 = *(int*) (e + 4);
@@ -89,7 +87,7 @@ int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 	else if (v == 0x174) {
 		rec = gm_FindEntityActiveItem(e);
 		if (rec != 0 && *(int*) (rec + 0x20) <= 0) {
-			d2_ShowStatusBanner((char*) g_14a9a08);
+			d2_ShowStatusBanner(txt_TextEntries[4538]);
 		fail:
 			return -1;
 		}
@@ -102,7 +100,7 @@ int cut_AssignTargetOrder(char* context, char* e, char* obj, int col, int row)
 	else if (v == 0x176) { /* x */
 		rec = gm_FindEntityActiveItem(e);
 		if (rec != 0 && *(int*) (rec + 0x20) <= 0) {
-			d2_ShowStatusBanner((char*) g_14a9a0c);
+			d2_ShowStatusBanner(txt_TextEntries[4539]);
 			return -1;
 		}
 		m.f0 = *(int*) (e + 4);

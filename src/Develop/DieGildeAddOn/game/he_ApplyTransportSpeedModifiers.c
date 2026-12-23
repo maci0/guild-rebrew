@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLD 0x00555510 */
 /* ADDRESS: GOLDTL 0x0055d6e0 */
 /* ADDRESS: GOLDDETL 0x005438f0 */
@@ -11,10 +12,10 @@ void he_ApplyTransportSpeedModifiers(char* a, char* b)
 	char* d;
 
 	d = *(char**) (b + 0x3b);
-	if (((int*) d3_SnowEffect) != 0 && *((int*) d3_SnowEffect) > 0x64) {
+	if (((int*) gm_HourlyWeatherSlots.snow_effect) != 0 && *((int*) gm_HourlyWeatherSlots.snow_effect) > 0x64) {
 		*(float*) (d + 0x1a0) = (*(float*) (a + 0xc0) * 0.7);
 	}
-	else if (((int*) d3_RainEffect) != 0 && *((int*) d3_RainEffect) > 0xc8) {
+	else if (((int*) gm_HourlyWeatherSlots.rain_effect) != 0 && *((int*) gm_HourlyWeatherSlots.rain_effect) > 0xc8) {
 		*(float*) (d + 0x1a0) = (*(float*) (a + 0xc0) * 0.8);
 	}
 	else {

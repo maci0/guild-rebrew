@@ -149,7 +149,6 @@ typedef struct {
 } TRADE_PANEL_BUFFERS;
 
 extern char str_empty[];
-extern int d2_RoutingCategoryLabels[];
 extern int d2_SelectedEntityUiFlags;
 extern unsigned char cm_LastCartEscortCount;
 #include "Develop/client_types.h"
@@ -163,8 +162,6 @@ extern int d2_ScrollbarDownButtonId;
 extern char* d2_SelectedBuilding;
 extern int gm_GameTime;
 extern int d2_ViewportWidth;
-extern char* txt_TradeInventoryBannerText;
-extern char* d2_TradeRouteDefaultName;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59d110: addresses read from its body (D18) */
 #define ADDR_772500 ((int) &d2_FileObjTable)
 #define ADDR_779130 0x7214b0
@@ -216,6 +213,7 @@ extern char* d2_TradeRouteDefaultName;
 #define TRADE_ROUTE_FLAG_CLEAR_TEXT 0x14b5ec8
 #define TRADE_ROUTE_FLAG_SET_TEXT 0x14b5ecc
 #endif
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* ADDRESS: GOLDTL 0x005ba910 */
 /* ADDRESS: GOLDDETL 0x0059d110 */
 int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
@@ -321,7 +319,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				for (i = 0; i < 7; i++) {
 					int d;
 
-					d = d2_CreateWindowTextButton(0, 0xc + i * 0x18, d2_RoutingCategoryLabels[i]);
+					d = d2_CreateWindowTextButton(0, 0xc + i * 0x18, (int) txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
 					building_button_ids[i] = d;
 					if (*(unsigned short*) *(int*) ((int) &sv_SelectedBuilding) == building_type_ids[i]) {
 						int k;
@@ -775,7 +773,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						*(int*) (*(int*) ((int) &d2_Controls) + k + 0x1d0) = 0x43;
 						strcpy(
 							(char*) (*(int*) ((int) &d2_Controls) + k + 0xcc),
-							*(char**) ((int) &d2_TradeRouteDefaultName)
+							txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME]
 						);
 						d2_SetElementFont(route_id, 0x54);
 						entity_slots[i].entity_gauge_id = d2_AddWindowValueGauge(
@@ -880,7 +878,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 										cm_SendSetAttribute();
 									}
 									else {
-										d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
+										d2_ShowStatusBanner((int) txt_TextEntries[TXT_TRADE_INVENTORY_BANNER]);
 									}
 								}
 							}
@@ -1210,7 +1208,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							if (entity_slots[j].entity_ptr != 0 &&
 								entity_slots[j].entity_control_id == *(int*) ((int) &d2_CurrentElementId)) {
 								if ((*(char*) (entity_slots[j].entity_ptr + 0x20) & 1) != 0) {
-									d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
+									d2_ShowStatusBanner((int) txt_TextEntries[TXT_TRADE_INVENTORY_BANNER]);
 								}
 								else {
 									entity_slots[j].is_selected = 1;
@@ -1267,7 +1265,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							if (entity_slots[j].entity_ptr != 0 &&
 								*(int*) ((int) &d2_CurrentElementId) == entity_slots[j].entity_control_id) {
 								if ((*(char*) (entity_slots[j].entity_ptr + 0x20) & 1) != 0) {
-									d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
+									d2_ShowStatusBanner((int) txt_TextEntries[TXT_TRADE_INVENTORY_BANNER]);
 								}
 								else {
 									entity_slots[j].is_selected = entity_slots[j].is_selected == 0;
@@ -1390,7 +1388,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							if (entity_slots[i].entity_ptr != 0 &&
 								entity_slots[i].entity_control_id == *(int*) ((int) &d2_CurrentElementId)) {
 								if ((*(char*) (entity_slots[i].entity_ptr + 0x20) & 1) != 0) {
-									d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
+									d2_ShowStatusBanner((int) txt_TextEntries[TXT_TRADE_INVENTORY_BANNER]);
 								}
 								else {
 									entity_slots[i].is_selected = 1;

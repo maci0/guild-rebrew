@@ -13,7 +13,7 @@ typedef struct {
 	int id;
 } Req;
 
-extern char* txt_TargetBuildingPrompt;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 char* d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
 char* gm_SearchTable67(int);
@@ -33,7 +33,7 @@ int gm_ObjSetBuildingFlag0x2000(char* e, char* request)
 		req.c = 0xa0400300;
 		req.d = 1;
 		req.a = 0;
-		r = d2_RunCityScrollMapDialog(1, &req, txt_TargetBuildingPrompt, 0, 0);
+		r = d2_RunCityScrollMapDialog(1, &req, txt_TextEntries[TXT_TARGET_BUILDING_PROMPT], 0, 0);
 	}
 	else {
 		r = gm_SearchTable67(*(int*) (request + 4));

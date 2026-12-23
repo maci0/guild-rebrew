@@ -34,7 +34,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern int g_14abd04;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -90,7 +90,7 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 		}
 	}
 	if (i >= 0x300) {
-		d2_ShowModalMessageBox((char*) g_14abd04, 0);
+		d2_ShowModalMessageBox(txt_TextEntries[6777], 0);
 		return 0;
 	}
 	if (he_HasNoActiveAction0x62(object) == 0) {

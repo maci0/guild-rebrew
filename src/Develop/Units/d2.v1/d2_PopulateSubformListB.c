@@ -18,8 +18,7 @@ enum {
 
 extern short g_f8f128[];
 extern int d2_CurrentWindowId;
-extern int d2_PersonSubformTitleText;
-extern int d2_PersonSubformRightText[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_ClearAndScrollSubform(int, int, int);
 int d2_ShowCenteredText(int, int, int, int, int);
@@ -42,7 +41,7 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 	savedScrollLimit = d2_ClearAndScrollSubform(dialog, selectedForm, textForm);
 
 	d2_ShowCenteredText(
-		d2_PersonSubformTitleText,
+		(int) txt_TextEntries[TXT_PERSON_SUBFORM_TITLE],
 		(int) ((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].breite / 2,
 		8,
 		((int) ((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].breite / 2) * 2,
@@ -59,7 +58,7 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 			*itemPosition = y;
 			d2_DrawPersonCard(d2_PERSON_SUBFORM_CARD_X, y, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
 			d2_CreateRightAlignedText(
-				d2_PersonSubformRightText[itemPosition[6]],
+				(int) txt_TextEntries[TXT_PERSON_SUBFORM_RIGHT + itemPosition[6]],
 				d2_PERSON_SUBFORM_LABEL_X,
 				y + d2_PERSON_SUBFORM_LABEL_Y_OFFSET,
 				d2_PERSON_SUBFORM_LABEL_WIDTH,

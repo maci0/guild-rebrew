@@ -28,14 +28,12 @@ void d3_SetFog(int, int, int);
 #define U8(p) (*(unsigned char*) (p))
 #define F32(p) (*(float*) (p))
 
-extern char d3_SceneAmbientColorB[];
 extern char d3_MegaCamera[];
 extern char d3_SceneAmbientColor[];
 extern char d3_ActiveSky[];
 extern char d3_UniverseStateFlags[];
 extern char d3_DebugSelectedNode[];
 extern char d3_SceneContextSwitched[];
-extern char d3_SceneAmbientColorG[];
 extern char d3_SceneFogStart[];
 extern char d3_SceneFogEnd[];
 extern char d3_ShadowSupermapDepth[];
@@ -94,8 +92,8 @@ char d3_SelectSceneContext(int index, char force)
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xb8) = I32(d3_ActiveSky);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d8) = I32(d3_UniverseStateFlags);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xbc) = I32(d3_SceneAmbientColor);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc0) = I32(d3_SceneAmbientColorG);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc4) = I32(d3_SceneAmbientColorB);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc0) = I32(d3_SceneAmbientColor + 4);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc4) = I32(d3_SceneAmbientColor + 8);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc8) = g_633b1c;
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xcc) = g_633b20;
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd0) = g_633b24;
@@ -212,14 +210,14 @@ char d3_SelectSceneContext(int index, char force)
 		g_5fb5c4 = I32(d3_Universes + index * 0x3e0 + 0x3d0);
 		I32(d3_UniverseStateFlags) = I32(d3_Universes + index * 0x3e0 + 0x3d8);
 		I32(d3_SceneAmbientColor) = I32(d3_Universes + index * 0x3e0 + 0xbc);
-		I32(d3_SceneAmbientColorG) = I32(d3_Universes + index * 0x3e0 + 0xc0);
-		I32(d3_SceneAmbientColorB) = I32(d3_Universes + index * 0x3e0 + 0xc4);
+		I32(d3_SceneAmbientColor + 4) = I32(d3_Universes + index * 0x3e0 + 0xc0);
+		I32(d3_SceneAmbientColor + 8) = I32(d3_Universes + index * 0x3e0 + 0xc4);
 		g_633b1c = I32(d3_Universes + index * 0x3e0 + 0xc8);
 		I32(d3_ActiveCamera) = 0;
 		g_633b20 = I32(d3_Universes + index * 0x3e0 + 0xcc);
 		g_633b24 = I32(d3_Universes + index * 0x3e0 + 0xd0);
 		g_5fcc74 =
-			F32(d3_SceneAmbientColor) * 0.3f + F32(d3_SceneAmbientColorG) * 0.59f + F32(d3_SceneAmbientColorB) * 0.11f;
+			F32(d3_SceneAmbientColor) * 0.3f + F32(d3_SceneAmbientColor + 4) * 0.59f + F32(d3_SceneAmbientColor + 8) * 0.11f;
 		{
 			int copyBytes = 0x48;
 			char* copyPtr = d3_Universes + index * 0x3e0 + 0xe0;

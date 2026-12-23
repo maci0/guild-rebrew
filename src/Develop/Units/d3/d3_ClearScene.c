@@ -20,7 +20,6 @@ void d3_DestroyFloor(void*);
 void d3_FreeSkyDome(void*);
 void d3_CreateSceneCameras(void);
 
-extern float d3_SceneAmbientColorB;
 /* ADDRESS: GOLD 0x004473f0 */
 /* ADDRESS: GOLDDE 0x004473f0 */
 void d3_ClearSceneState(void)
@@ -54,7 +53,7 @@ void d3_ClearSceneState(void)
 	*(int*) &g_633b1c = 0;
 	*(int*) ((char*) &g_633b1c + 0x8) = 0;
 	*(float*) &d3_SceneAmbientColor = 200.0f;
-	d3_SceneAmbientColorB = 200.0f;
+	*(float*) ((char*) &d3_SceneAmbientColor + 0x8) = 200.0f;
 	*(float*) ((char*) &d3_SceneAmbientColor + 0x4) = 200.0f;
 	*(int*) ((char*) &g_633b1c + 0x4) = 0;
 	for (p = (unsigned int*) ((char*) d3_ActiveFogPalette + 0x8); (int) p < 0xfba9b0; p += 3) {
@@ -67,7 +66,7 @@ void d3_ClearSceneState(void)
 		 p += 0x18) {
 		p[-1] = *(unsigned int*) &d3_SceneAmbientColor;
 		p[0] = *(unsigned int*) ((char*) &d3_SceneAmbientColor + 0x4);
-		p[1] = (*(unsigned int*) &d3_SceneAmbientColorB);
+		p[1] = *(unsigned int*) ((char*) &d3_SceneAmbientColor + 0x8);
 		p[2] = *(unsigned int*) &g_633b1c;
 		p[3] = *(unsigned int*) ((char*) &g_633b1c + 0x4);
 		p[4] = *(unsigned int*) ((char*) &g_633b1c + 0x8);

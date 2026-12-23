@@ -16,7 +16,7 @@ typedef struct {
 /* SIZE 0x50 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_14aba0c;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_CheckOwnerBlocked(char*);
 char* he_StartHandlungSearch(int, int, int);
@@ -43,7 +43,7 @@ void d2_StartEntfuehrungDialog(char* building)
 	}
 	for (p = he_StartHandlungSearch(1, 0, 0x3c); p != 0; p = he_fn_Handlung()) {
 		if (((HE_ACTION_RECORD*) p)->f_b4.s32 == *(int*) (building + 1)) {
-			d2_ShowModalMessageBox(g_14aba0c, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6587], 0);
 			return;
 		}
 	}
@@ -51,7 +51,7 @@ void d2_StartEntfuehrungDialog(char* building)
 		if (((HE_ACTION_RECORD*) p)->f_b0 == *(int*) (building + 1)) {
 			q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (q != 0 && (unsigned char) q[0x1b1] > 0) {
-				d2_ShowModalMessageBox(g_14aba0c, 0);
+				d2_ShowModalMessageBox((int) txt_TextEntries[6587], 0);
 				return;
 			}
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(-1, p);

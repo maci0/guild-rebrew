@@ -4,10 +4,7 @@
 #include <string.h>
 #include <windows.h>
 extern int tp_d2_HoveredControl;
-extern int g_14abe74;
-extern int g_14abe78;
-extern int g_14abe80;
-extern int g_14abe84;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -18,9 +15,6 @@ extern int d2_RadioGroupItems[1];
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
-#if defined(REBREW_GOLDDETL)
-#elif !defined(REBREW_GOLD)
-#endif
 
 extern char io_GameIniPath[];
 extern char d2_PlayerFirstName[];
@@ -146,12 +140,12 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 	surnameField = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1ad1), 0x1ad3));
 	d2_SetForm(dlg, 3);
 	io_AppendText((char*) (0x1ad4));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, row_ids, 2, g_14abe74, g_14abe78);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, row_ids, 2, (int) txt_TextEntries[6869], (int) txt_TextEntries[6870]);
 	gender0 = row_ids[0];
 	gender1 = row_ids[1];
 	d2_SetForm(dlg, 4);
 	io_AppendText((char*) (0x1ad7));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, row_ids, 2, g_14abe80, g_14abe84);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, row_ids, 2, (int) txt_TextEntries[6872], (int) txt_TextEntries[6873]);
 	faith0 = row_ids[0];
 	faith1 = row_ids[1];
 	d2_SetForm(dlg, 5);

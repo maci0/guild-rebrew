@@ -1,8 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14b57fc;
-extern int g_14b55f0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -20,8 +19,8 @@ void d2_RunFriedhofInteriorHud(int a)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunFriedhofInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			x = RegisterStatusText("contact_GEHILFEN_VERBESSERN", g_14b57fc, 0x28);
-			y = RegisterStatusText("contact_NEBEL_DES_GRAUENS", g_14b55f0, 0x13);
+			x = RegisterStatusText("contact_GEHILFEN_VERBESSERN", (int) txt_TextEntries[16695], 0x28);
+			y = RegisterStatusText("contact_NEBEL_DES_GRAUENS", (int) txt_TextEntries[16564], 0x13);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {

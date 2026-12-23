@@ -43,7 +43,7 @@ typedef struct {
 	char pad170[0xac];
 } House;
 
-extern char* g_14a5590;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 Unit* d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
 unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
@@ -73,7 +73,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 		req.size = -1;
 		req.kind = 6;
 		req.cd = 0x1a0744300;
-		q = d2_RunCityScrollMapDialog(1, &req, txt_TargetBuildingPrompt, 0, 0);
+		q = d2_RunCityScrollMapDialog(1, &req, txt_TextEntries[TXT_TARGET_BUILDING_PROMPT], 0, 0);
 		if (q == 0) {
 			return 0;
 		}
@@ -82,7 +82,7 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 		req.size = 0x400;
 		req.kind = 6;
 		req.cd = gm_TargetPersonTypeMask;
-		e = d2_OpenTargetPicker(&req, g_14a5590, 0, 0);
+		e = d2_OpenTargetPicker(&req, txt_TextEntries[156], 0, 0);
 		if (e == 0) {
 			return 0;
 		}

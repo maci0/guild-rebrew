@@ -16,7 +16,7 @@ typedef struct {
 } Req;
 /* SIZE 0x50 */
 
-extern int g_14abcc0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_CheckOwnerBlocked(char*);
 void d2_InitPlayerBar(char*, int);
@@ -39,7 +39,7 @@ void d2_ShowProductionSelection(char* a)
 		return;
 	}
 	d2_InitPlayerBar(a, 0);
-	d2_RunCityScrollMapDialog(1, &req, g_14abcc0, (void*) ConfirmProductionSelection, 0);
+	d2_RunCityScrollMapDialog(1, &req, (int) txt_TextEntries[6760], (void*) ConfirmProductionSelection, 0);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
 }

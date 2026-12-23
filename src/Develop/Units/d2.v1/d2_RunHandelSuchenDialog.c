@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -54,12 +55,10 @@ typedef struct {
 extern int d2_CurrentWindowId;
 extern unsigned char g_f8f128[];
 extern D2_CONTROL* d2_Controls;
-extern char* d2_ObjektNameTable[];
 extern int d2_DialogButtonAction;
 extern int g_5fe710;
 extern unsigned char g_770b84[];
 extern POS14 g_770ae0;
-extern char* txt_TextEntries[];
 extern int g_14673a0;
 extern int d2_DialogCloseRequested;
 
@@ -147,7 +146,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		d2_Controls[h].f1cc = 100;
 		d2_Controls[h].f1d0 = 0x10;
 		d2_Controls[h].f74 = 0x54;
-		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[i] * 2]);
+		d2_SetControlText(h, txt_TextEntries[TXT_OBJEKT_NAMES + (int) ids[i] * 2]);
 		handles[i] = h;
 		d2_SetElementEnabled(h, 1);
 	}
@@ -260,7 +259,6 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char g_entity_base[];
 extern s_1015f4c d2_WindowMetricsView[];
-extern int d2_ObjektNameTable[];
 
 typedef struct D2_HANDEL_SUCHEN_REQ {
 	int f00;            /* 0x00 */
@@ -402,7 +400,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		D2_CTL_V1DC(h) = 100;
 		D2_CTL_V1E0(h) = 0x10;
 		D2_CTL_FONT(h) = 0x54;
-		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[i] * 2]);
+		d2_SetControlText(h, txt_TextEntries[TXT_OBJEKT_NAMES + (int) ids[i] * 2]);
 		handles[i] = h;
 		D2_SET_ENABLED(h, 1);
 	}

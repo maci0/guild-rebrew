@@ -55,7 +55,7 @@ extern unsigned char* lpGebaeudePROT;
 extern char* d2_CurrentWindow;
 extern int gm_GameTicks;
 extern int io_RightButtonReleased;
-extern int g_14abc44;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -293,7 +293,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 						}
 					}
 					if (sum == 0) {
-						d2_ShowModalMessageBox((char*) g_14abc44, sum);
+						d2_ShowModalMessageBox(txt_TextEntries[6729], sum);
 					}
 					else {
 						d3snd_PlayWorkerOrderVoice();

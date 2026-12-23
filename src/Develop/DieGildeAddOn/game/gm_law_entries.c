@@ -54,7 +54,6 @@ int gm_ApplyLawChange(char* msg)
 	return 1;
 }
 
-extern char g_9a3825[];
 
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
@@ -67,7 +66,8 @@ int gm_SumStraftatSeverity(int entityId)
 	int cursor;
 
 	sum = 0;
-	for (cursor = (int) g_9a3825; cursor < (int) (g_9a3825 + 0x5a00); cursor += 0x2d) {
+	for (cursor = (int) &cm_CrimeRecords[0].state; cursor < (int) &cm_CrimeRecords[0x200].state;
+		 cursor += sizeof(STRAFTAT_RECORD)) {
 		if (*(int*) (cursor - 0xf) == entityId && *(int*) cursor == 1) {
 			gm_GetLawEntry(*(unsigned char*) (cursor - 9), &buf);
 			sum += buf.severity;

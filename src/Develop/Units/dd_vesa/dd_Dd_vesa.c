@@ -89,9 +89,7 @@ extern int dd_LastDriver;
 extern int dd_DeviceCount;
 extern DD_DEVICE dd_Devices[];
 extern DD_DRIVER dd_Drivers[];
-extern char* dd_DialogCaption;
-extern char* dd_StaticText68;
-extern char* dd_StaticText69;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern const GUID IID_IDirectDraw4;
 extern const GUID IID_IDirect3D3;
 extern unsigned int g_1463568;
@@ -879,9 +877,9 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 	case WM_INITDIALOG:
 		dd_DriverCombo = GetDlgItem(hwnd, 0x66);
 		dd_DeviceCombo = GetDlgItem(hwnd, 0x67);
-		SetWindowTextA(hwnd, dd_DialogCaption);
-		SetDlgItemTextA(hwnd, 0x68, dd_StaticText68);
-		SetDlgItemTextA(hwnd, 0x69, dd_StaticText69);
+		SetWindowTextA(hwnd, txt_TextEntries[TXT_DIALOG_CAPTION]);
+		SetDlgItemTextA(hwnd, 0x68, txt_TextEntries[14464]);
+		SetDlgItemTextA(hwnd, 0x69, txt_TextEntries[14465]);
 		if (DialogArgument4 != 0) {
 			IDirect3D3* d3d;
 

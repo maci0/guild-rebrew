@@ -63,7 +63,7 @@ unsigned char d2_GroundplanMarkerColors[15][3] = {
 };
 extern char str_empty[];
 
-extern char* d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_FindResourceByName(const char* name);
 #if !defined(REBREW_GOLD)
@@ -257,7 +257,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 							}
 						}
 						if (v8) {
-							d2_SetMouseTooltip(d2_ObjektNameTable[v8->type.u16 * 2]);
+							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (v8->type.u16 * 2)]);
 						}
 					}
 				update_interior_selection:
@@ -299,7 +299,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 							}
 						}
 						if (v8) {
-							d2_SetMouseTooltip(d2_ObjektNameTable[v8->type.u16 * 2]);
+							d2_SetMouseTooltip(txt_TextEntries[TXT_OBJEKT_NAMES + (v8->type.u16 * 2)]);
 						}
 					}
 				}

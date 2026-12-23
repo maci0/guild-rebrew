@@ -1,8 +1,5 @@
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ab954;
-extern int g_14ab8f4;
-extern int g_14ab918;
-extern int g_14ab934;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -31,18 +28,18 @@ void d2_RunKircheMenu(char* e, int msg)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunKircheMenu, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			predigt = RegisterStatusText("contact_PREDIGT", g_14ab954, 0x16);
-			weih = RegisterStatusText("ob_WEIHWASSERBECKEN", g_14ab8f4, 0x16);
+			predigt = RegisterStatusText("contact_PREDIGT", (int) txt_TextEntries[6541], 0x16);
+			weih = RegisterStatusText("ob_WEIHWASSERBECKEN", (int) txt_TextEntries[6517], 0x16);
 		}
 		if (*(unsigned short*) (e + 0x27) != gm_LocalPlayerSlot && *(unsigned short*) (e + 0x27) != 0xffff) {
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0xf2) != 0) {
-				beicht = RegisterStatusText("ob_KIRCHE_BEICHTSTUHLRAUM", g_14ab918, 0x16);
+				beicht = RegisterStatusText("ob_KIRCHE_BEICHTSTUHLRAUM", (int) txt_TextEntries[6526], 0x16);
 			}
 			else {
 				beicht = 0;
 			}
-			spende = RegisterStatusText("ob_SPENDENKAESTCHEN", g_14ab934, 0x16);
-			weih = RegisterStatusText("ob_WEIHWASSERBECKEN", g_14ab8f4, 0x16);
+			spende = RegisterStatusText("ob_SPENDENKAESTCHEN", (int) txt_TextEntries[6533], 0x16);
+			weih = RegisterStatusText("ob_WEIHWASSERBECKEN", (int) txt_TextEntries[6517], 0x16);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (d2_SelectedEntityUiFlags & 0x200) {

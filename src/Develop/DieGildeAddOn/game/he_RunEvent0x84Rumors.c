@@ -5,7 +5,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char io_OptHints;
 extern char he_RumorMessageOrder[];
-extern char* g_14ad590[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
@@ -27,7 +27,7 @@ void he_RunEvent0x84Rumors(char* u)
 			he_PostEntityMessage(
 				(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id,
 				-1,
-				g_14ad590[((int*) he_RumorMessageOrder)[((HE_ACTION_RECORD*) u)->f_ac.s32]],
+				txt_TextEntries[8348 + (((int*) he_RumorMessageOrder)[((HE_ACTION_RECORD*) u)->f_ac.s32])],
 				0,
 				0x5f9,
 				0

@@ -10,9 +10,7 @@ void gv_IsGraveSlotFree();
 extern char* lpGebaeudePROT;
 extern int gm_NextEntityId;
 extern int gm_GameTime;
-extern char* g_14a62d8[];
-extern char* g_14a5dbc[];
-extern char* gm_FemaleNames[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int gm_RandomMod(int n);
 GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(int mode, void* table, int flags, void* filter, int extra);
@@ -58,7 +56,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 		*(int*) (hit->f_10 + 0x34) = (gm_RandomMod(0x5e) & 0xffff) + 1;
 		*(int*) (hit->f_10 + 0x40) = gm_GameTime - (gm_RandomMod(4) & 0xffff) - 1;
 		*(int*) (hit->f_10 + 0x38) = gm_RandomMod(2) & 0xffff;
-		strncpy(hit->f_10 + 0x14, g_14a62d8[gm_RandomMod(0x95) & 0xffff], 0xf);
+		strncpy(hit->f_10 + 0x14, txt_TextEntries[1006 + (gm_RandomMod(0x95) & 0xffff)], 0xf);
 		tbl = gm_FindOrAllocHeadSet(*(int*) (hit->f_10 + 0x38), *(int*) (hit->f_10 + 0x34));
 		*(int*) (hit->f_10 + 0x3c) = 0xff;
 		idx = gm_RandomMod(4) & 0xffff;
@@ -72,10 +70,10 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 			idx = (idx + 1) % 4;
 		}
 		if (*(int*) (hit->f_10 + 0x38) == 0) {
-			strncpy(hit->f_10 + 4, g_14a5dbc[gm_RandomMod(0xbf) & 0xffff], 0xf);
+			strncpy(hit->f_10 + 4, txt_TextEntries[679 + (gm_RandomMod(0xbf) & 0xffff)], 0xf);
 		}
 		else {
-			strncpy(hit->f_10 + 4, gm_FemaleNames[gm_RandomMod(0x70) & 0xffff], 0xf);
+			strncpy(hit->f_10 + 4, txt_TextEntries[TXT_FEMALE_NAMES + (gm_RandomMod(0x70) & 0xffff)], 0xf);
 		}
 	}
 	return i;

@@ -31,7 +31,6 @@ extern int snd_MarketAmbientVoice;
 extern unsigned char* d2_VisitedBuilding;
 extern short* sv_SelectedBuilding;
 extern int* gm_MarketEntity;
-extern int* d3_RainEffect;
 extern unsigned char* lpGebaeudePROT;
 extern char gm_AmbientLogBuf;
 extern char g_681820[];
@@ -39,6 +38,7 @@ extern char g_681820[];
 #define flt_64 (64.0f)
 #define flt_time_scale (0.0005f)
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDETL 0x004af1e0 */
 /* ADDRESS: GOLDDE 0x004c0e60 */
@@ -72,8 +72,8 @@ void gm_UpdateAmbientAudio(void)
 		f = (2000.0f - *(float*) (d3_ActiveCamera + 0x50) -
 			 d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c))) *
 			flt_time_scale;
-		if (d3_RainEffect != 0) {
-			metric = *d3_RainEffect;
+		if (gm_HourlyWeatherSlots.rain_effect != 0) {
+			metric = *(int*) gm_HourlyWeatherSlots.rain_effect;
 		}
 		offset = gm_AmbientLastSeason * 100;
 		if ((unsigned) (tickOrOffset - *(int*) (g_681820 + 0x10 + offset)) >

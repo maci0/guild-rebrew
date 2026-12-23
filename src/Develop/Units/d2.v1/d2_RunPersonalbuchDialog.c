@@ -91,7 +91,7 @@ extern unsigned char* lpGebaeudePROT;
 extern char* d2_CurrentWindow;
 extern unsigned char gm_ActiveTownIndex;
 extern char d2_Windows[];
-extern char* txt_NoEntityName;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
@@ -140,7 +140,6 @@ int d2_CreateRadioGroup(int, ...);
 void d3_CloseBookPagerDialog(int*);
 int gm_CheckEntityType(unsigned char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char* txt_TextEntries[];
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -148,8 +147,6 @@ extern short gm_GameTimeTailWord;
 extern int sv_SelectedBuilding;
 extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
-extern char* g_14abbb0;
-extern char* txt_FireWorkerConfirmMsg;
 void d2_CreateGauge(int x, int y, void* gauge);
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLD 0x005ad2a0 */
@@ -228,7 +225,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 	gm_FormatEntityTitleAndName(*(unsigned short*) (gebaeude + 0x25), 1, 2, zahl_a);
 	zeiger = gm_FindBuildingOwner((int) gebaeude);
 	if (zeiger == 0) {
-		strcpy(name_text, txt_NoEntityName);
+		strcpy(name_text, txt_TextEntries[TXT_NO_ENTITY_NAME]);
 	}
 	else {
 		gm_FormatEntityTitleAndName(*(unsigned short*) zeiger, 1, 1, name_text);
@@ -289,7 +286,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 		else {
 			d2_AddToRadioGroup(radio_gruppe, zeilen[i].selection_element);
 		}
-		zeilen[i].name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_NoEntityName, d2_CurrentWindowId);
+		zeilen[i].name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_TextEntries[TXT_NO_ENTITY_NAME], d2_CurrentWindowId);
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
 		GUI(zeilen[i].name_label).value_06c = 1;
@@ -444,7 +441,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 		}
 	hire_done:
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_f && meister.entity_record != 0) {
-			if (d2_ShowModalMessageBox(txt_FireWorkerConfirmMsg, 1) != 0) {
+			if (d2_ShowModalMessageBox(txt_TextEntries[TXT_FIRE_WORKER_CONFIRM], 1) != 0) {
 				for (j = 0; j < 3; j++) {
 					d2_SetForm(fenster[0x8a + j], 2);
 					io_AppendText(str_dollar_C);
@@ -550,7 +547,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				}
 			}
 			else if (zeiger != 0 && zeiger[0xac] == 0x13 && ((int*) (zeiger + 0xb0))[i] != 0) {
-				strcpy(arbeiter_text, g_14abbb0);
+				strcpy(arbeiter_text, txt_TextEntries[6692]);
 				zeilen[i].row_state = 2;
 				d2_SetLabelText(zeilen[i].name_label, arbeiter_text);
 				GUI(zeilen[i].name_label).width = 0xa0;
@@ -571,7 +568,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 						zeilen[i].extra_element_ids[j] = -1;
 					}
 				}
-				strcpy(default_text, txt_NoEntityName);
+				strcpy(default_text, txt_TextEntries[TXT_NO_ENTITY_NAME]);
 				zeilen[i].row_state = 0;
 				d2_SetLabelText(zeilen[i].name_label, default_text);
 				GUI(zeilen[i].name_label).width = 0xa0;

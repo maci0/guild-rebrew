@@ -34,7 +34,7 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 extern char g_7f3f24[];
-extern char* g_14a5398;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -105,7 +105,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 	}
 	h = d2_OpenDependencyDiagram("techtree\\TechTree", a0, q);
 	if (h < 0) {
-		d2_ShowModalMessageBox(g_14a5398, 0);
+		d2_ShowModalMessageBox(txt_TextEntries[30], 0);
 		return;
 	}
 	d2_CenterDialogWindows(h);

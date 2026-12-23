@@ -44,6 +44,7 @@ void d2_ShowWrappedText(int, int, int, int, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
@@ -87,7 +88,7 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 	io_AppendText((char*) (0x1742), *e);
 	d2_SetForm(h, 2);
 	for (k = 0; k < n; k++) {
-		d2_ShowWrappedText(g_14aa314[recs[k].kind].name, 10, k * 0x28 + 10, 0x13b, 0x55);
+		d2_ShowWrappedText(((CRIME_DESCRIPTION_VIEW*) &txt_TextEntries[5117])[recs[k].kind].name, 10, k * 0x28 + 10, 0x13b, 0x55);
 		if (gm_GetLawEntry(recs[k].kind, &st) != 0 && st.severity != 0) {
 			for (i = 0; i < st.severity; i++) {
 				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);

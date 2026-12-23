@@ -8,8 +8,7 @@ enum {
 };
 
 extern int d2_CurrentWindowId;
-extern char* d2_SubformNamePairSeparatorText;
-extern int d2_SubformNamePairRightText[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern short g_f8f128[];
 extern char g_f8f368[];
 extern int g_f8f384[];
@@ -40,7 +39,7 @@ int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned
 	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) *items);
 	labelWidth = halfWidth + halfWidth;
 	d2_ShowCenteredText(personName, halfWidth, 8, labelWidth, 0x55);
-	d2_ShowCenteredText(d2_SubformNamePairSeparatorText, halfWidth, 0x20, labelWidth, 0x55);
+	d2_ShowCenteredText(txt_TextEntries[TXT_SUBFORM_NAME_PAIR_SEPARATOR], halfWidth, 0x20, labelWidth, 0x55);
 	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) items[14]);
 	d2_ShowCenteredText(personName, halfWidth, 0x38, labelWidth, 0x55);
 	if (itemCount > 0) {
@@ -52,7 +51,7 @@ int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned
 			*itemPosition = cardY;
 			d2_DrawPersonCard(d2_NAME_PAIR_CARD_X, cardY, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
 			d2_CreateRightAlignedText(
-				d2_SubformNamePairRightText[itemPosition[6]],
+				(int) txt_TextEntries[TXT_SUBFORM_NAME_PAIR_RIGHT + itemPosition[6]],
 				d2_NAME_PAIR_LABEL_X,
 				cardY + d2_NAME_PAIR_LABEL_Y_OFFSET,
 				d2_NAME_PAIR_LABEL_WIDTH,

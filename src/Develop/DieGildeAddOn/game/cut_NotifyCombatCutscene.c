@@ -15,9 +15,7 @@ typedef struct Stats {
 } Stats;
 /* SIZE 0xb8 */
 
-extern char* g_14a9aa8;
-extern char* g_14a9ab4;
-extern char* g_14a9ac0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char str_empty[];
 
 char* gm_LookupEntityRecordById(int);
@@ -89,11 +87,11 @@ int cut_NotifyCombatCutscene(char* event)
 	if (flags & 1) {
 		io_FormatTextBuffer(buf, 0x11e0, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		{
-			strcat(buf, g_14a9aa8);
+			strcat(buf, txt_TextEntries[4578]);
 			he_SendCmdMessage(partyA, event, buf, str_empty);
 		}
 		io_FormatTextBuffer(buf, 0x11e1, ((ENTITY_SLOT*) partyA)->entity_index.u16);
-		strcat(buf, g_14a9aa8);
+		strcat(buf, txt_TextEntries[4578]);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	}
 	else if (flags & 2) {
@@ -107,19 +105,19 @@ int cut_NotifyCombatCutscene(char* event)
 			((ENTITY_SLOT*) partyB)->entity_index.u16,
 			targetObj
 		);
-		strcat(buf, g_14a9ab4);
+		strcat(buf, txt_TextEntries[4581]);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
 		io_FormatTextBuffer(buf, 0x11e4, ((ENTITY_SLOT*) partyA)->entity_index.u16, combatType, targetObj);
-		strcat(buf, g_14a9ab4);
+		strcat(buf, txt_TextEntries[4581]);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 		return 1;
 	}
 	else if (flags & 4) {
 		io_FormatTextBuffer(buf, 0x11e6, ((ENTITY_SLOT*) partyB)->entity_index.u16);
-		strcat(buf, g_14a9ac0);
+		strcat(buf, txt_TextEntries[4584]);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
 		io_FormatTextBuffer(buf, 0x11e7, ((ENTITY_SLOT*) partyA)->entity_index.u16);
-		strcat(buf, g_14a9ac0);
+		strcat(buf, txt_TextEntries[4584]);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	}
 	return 1;

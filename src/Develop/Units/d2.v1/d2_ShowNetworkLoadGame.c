@@ -46,8 +46,6 @@ typedef struct {
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int vfs_RootDir;
-extern char* g_14ac64c;
-extern char* g_14ac604;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
@@ -87,9 +85,6 @@ extern char* txt_TextEntries[];
 #define NETWORK_SAVE_CONTROL_Y(id) (((D2_CONTROL_TL*) d2_Controls)[id].y)
 #endif
 
-#if defined(REBREW_GOLD)
-#define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
-#endif
 
 /* ADDRESS: GOLDDETL 0x005c24f0 */
 /* ADDRESS: GOLDDE 0x005d4920 */
@@ -162,9 +157,9 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					d2_SetSlotVisibility(slots[i].h, 1);
 					break;
 				}
-				if (!flag || d2_ConfirmTextIdMessageBox((int) g_14ac64c, 0x101)) {
+				if (!flag || d2_ConfirmTextIdMessageBox((int) txt_TextEntries[7371], 0x101)) {
 					if (!ls_CanSaveGame()) {
-						d2_ShowStatusBanner(g_14ac604);
+						d2_ShowStatusBanner(txt_TextEntries[7353]);
 					}
 					else {
 						memset(&m, 0, sizeof(m));

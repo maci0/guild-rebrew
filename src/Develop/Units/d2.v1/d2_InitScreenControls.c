@@ -1,7 +1,7 @@
 extern short d2_GoldScreenHeight;
 extern short d2_GoldViewportWidth;
 extern int d2_GoldHudClockRectSlot;
-extern int d2_GoldHudTopBarWindowId;
+extern int d2_HudTopBarWindowId;
 extern void* d2_GoldHudRightBarShape;
 extern char* d2_GoldUiDrawingSurface;
 extern int d3_GoldViewportLeft;
@@ -45,8 +45,8 @@ void d2_InitHudPanels(int resource_id)
 
 	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
 	d2_GoldHudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
-	d2_GoldHudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
-	d2_CenterWindow(d2_GoldHudTopBarWindowId, 1);
+	d2_HudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
+	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 
 	if (d2_GoldHudRightBarShape != 0) {
 		m_FreeTracked(d2_GoldHudRightBarShape);

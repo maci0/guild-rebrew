@@ -27,9 +27,7 @@ typedef struct Msg5a2db0 {
 #include <string.h>
 /* clang-format on */
 
-extern char* g_14ab4ec;
-extern char* g_14ab54c;
-extern char* g_14ab5cc;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char* sv_ClickedObjekt;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -60,9 +58,9 @@ void d2_RunWirtshausContactMenu(char* target, char* actor)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunWirtshausContactMenu, 0x67fff)) {
 		d2_OpenContactEinkaufPanel(target);
-		p1 = RegisterStatusText("contact_WUERFELSPIEL", g_14ab4ec, 0x16);
-		p2 = RegisterStatusText("contact_STAMMTISCH", g_14ab54c, 0x16);
-		p3 = RegisterStatusText("ob_DUNKLE_ECKE", g_14ab5cc, 0x16);
+		p1 = RegisterStatusText("contact_WUERFELSPIEL", txt_TextEntries[6259], 0x16);
+		p2 = RegisterStatusText("contact_STAMMTISCH", txt_TextEntries[6283], 0x16);
+		p3 = RegisterStatusText("ob_DUNKLE_ECKE", txt_TextEntries[6315], 0x16);
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == p1) {
 				d2_ShowWirtshausDialog(target);

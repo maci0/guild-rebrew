@@ -1,9 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int sv_ClickedObjekt;
-extern int g_14ab0b8;
-extern int g_14aadd8;
-extern int g_14ab098;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -19,9 +17,9 @@ void d2_RunSocialActionsHud(int entity, int mode)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunSocialActionsHud, 0x67fff) != 0) {
-		x = RegisterStatusText("contact_FESTGEBEN", g_14ab0b8, 0x16);
-		y = RegisterStatusText("contact_KAMPF", g_14aadd8, 0xc);
-		z = RegisterStatusText("contact_ANSCHWAERZEN", g_14ab098, 0xc);
+		x = RegisterStatusText("contact_FESTGEBEN", (int) txt_TextEntries[5990], 0x16);
+		y = RegisterStatusText("contact_KAMPF", (int) txt_TextEntries[5806], 0xc);
+		z = RegisterStatusText("contact_ANSCHWAERZEN", (int) txt_TextEntries[5982], 0xc);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
 				d2_ShowFestInvitation(entity, mode);

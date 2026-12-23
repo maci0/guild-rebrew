@@ -27,6 +27,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 
 int d2_ShowModalMessageBox(int, int);
@@ -62,7 +63,7 @@ int ConfirmProductionSelection(int unused, char* a)
 		}
 	}
 	if (i >= 768) {
-		d2_ShowModalMessageBox(g_14abc98, 0);
+		d2_ShowModalMessageBox((int) txt_TextEntries[6750], 0);
 		return 0;
 	}
 	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");

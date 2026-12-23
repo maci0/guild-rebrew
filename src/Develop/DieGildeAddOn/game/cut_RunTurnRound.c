@@ -43,7 +43,7 @@ extern int cut_CurrentTick;              /* 0x00772f30 */
 extern int cut_ClockDeadline;            /* 0x00772f34 */
 extern int cut_ClockExpired;             /* 0x00772f38 */
 extern int cut_SkipMode;                 /* 0x00772f3c */
-extern int g_14ac5e8;                    /* 0x014ac5e8 */
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int g_14ac5ec;                    /* 0x014ac5ec */
 
 extern char cut_ParticipantSlots[];   /* 0x009b0e20 */
@@ -105,7 +105,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 		}
 	wait_for_turn_sync:
 		if (cut_SkipMode == 0) {
-			cm_WaitNetworkSyncBanner(g_14ac5e8);
+			cm_WaitNetworkSyncBanner((int) txt_TextEntries[7346]);
 		}
 	}
 	d2_ShowStatusBanner((int) &str_empty);

@@ -24,7 +24,7 @@ typedef struct {
 	unsigned char state;
 } Gauge;
 
-extern char* g_14abbb0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 char* he_StartHandlungSearch(int, int, int, int, int);
 void d2_SetLabelText(int, char*);
@@ -59,7 +59,7 @@ void d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
 
 	p = he_StartHandlungSearch(2, 0, a3, 3, *(int*) (e + 1));
 	if (p != 0 && *(int*) (p + a4 * 4 + 0xb0) != 0) {
-		src = g_14abbb0;
+		src = txt_TextEntries[6692];
 		dst = buf;
 		while ((*dst++ = *src++) != 0) {
 		}
@@ -79,7 +79,7 @@ void d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
 		return;
 	}
 	d2_ClearGauge(g);
-	src = txt_NoEntityName;
+	src = txt_TextEntries[TXT_NO_ENTITY_NAME];
 	dst = buf;
 	while ((*dst++ = *src++) != 0) {
 	}

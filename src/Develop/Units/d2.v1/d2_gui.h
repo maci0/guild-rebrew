@@ -301,6 +301,7 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 int d2_AllocGuiElement(void);
 int d2_AllocHudRectSlot(int a, int b, int c, int d, int e);
 int d2_AllocateElement(void);
+/* Text table names below are unused. Their number decides operand order in d2_CreateTutorialChapter2. */
 extern int d2_AlternLassenTitleTextId;
 void d2_FormatCityScrollEntryText(int arg, int textBuf);
 void d2_AppendPendingPlayerNames(unsigned char* ctx);

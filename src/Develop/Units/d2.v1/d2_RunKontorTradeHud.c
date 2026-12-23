@@ -5,8 +5,7 @@
 /* clang-format on */
 
 extern int sv_ClickedObjekt;
-extern int g_14ad188;
-extern int g_14ad1a8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -20,8 +19,8 @@ void d2_RunKontorTradeHud(int a)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunKontorTradeHud, 0x67fff) != 0) {
-		x = RegisterStatusText("FERNEINKAUF", g_14ad188, 0x10);
-		y = RegisterStatusText("VERKAUF", g_14ad1a8, 0x10);
+		x = RegisterStatusText("FERNEINKAUF", (int) txt_TextEntries[8090], 0x10);
+		y = RegisterStatusText("VERKAUF", (int) txt_TextEntries[8098], 0x10);
 		d3_UpdateBuildingInteriorState();
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {

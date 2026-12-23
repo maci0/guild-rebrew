@@ -33,18 +33,11 @@ typedef char request_excluded_check[offsetof(REQUEST, excluded) == 0x1c ? 1 : -1
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern int d2_CurrentWindowId, io_RightButtonReleased;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #ifdef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/vfs/txt_text_entries.h"
 /* clang-format on */
-#define g_14b59e8 ((int) txt_TextEntries[0x41b2])
-#define g_14b59ec ((int) txt_TextEntries[0x41b3])
-#define g_14b59f0 (&txt_TextEntries[0x41b4])
-#define g_14b59fc ((int) txt_TextEntries[0x41b7])
-#define g_14b5a00 ((int) txt_TextEntries[0x41b8])
-#else
-extern int g_14b59e8, g_14b59ec, g_14b59fc, g_14b5a00;
-extern char* g_14b59f0[2];
 #endif
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -108,7 +101,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 	}
 	house = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
 	if (house[0x1cc] & 8) {
-		d2_ShowGreenMessageBox(g_14b59e8, g_14b59ec, 0);
+		d2_ShowGreenMessageBox((int) txt_TextEntries[16818], (int) txt_TextEntries[16819], 0);
 		return;
 	}
 	window = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
@@ -134,7 +127,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 #undef WINDOW_WIDTH
 	items[4].y = 220;
 	d2_SetForm(window, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, g_14b59fc, g_14b5a00);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, (int) txt_TextEntries[16823], (int) txt_TextEntries[16824]);
 	do {
 		if (refresh) {
 			count = gm_CountBuildingExtensions(arg) + 1;
@@ -241,7 +234,7 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 						request.enabled = 1;
 						request.size = 0x400;
 						request.kind = 6;
-						p = d2_OpenTargetPicker(&request, g_14b59f0[i != 0], 0, 0);
+						p = d2_OpenTargetPicker(&request, txt_TextEntries[16820 + (i != 0)], 0, 0);
 						items[i].entity = p;
 						cache[i] = p ? ((ENTITY_SLOT*) p)->entity_id.s32 : -1;
 						refresh = 1;

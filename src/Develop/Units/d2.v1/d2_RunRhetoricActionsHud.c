@@ -7,9 +7,7 @@
 extern int sv_ClickedObjekt;
 extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
-extern int g_14ab07c;
-extern int g_14ab750;
-extern int g_14aadd8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -25,9 +23,9 @@ void d2_RunRhetoricActionsHud(int entity, int mode)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunRhetoricActionsHud, 0x67fff) != 0) {
-		x = RegisterStatusText("contact_DROHBRIEF", g_14ab07c, 0xc);
-		y = RegisterStatusText("contact_PAMPHLET", g_14ab750, 0xc);
-		z = RegisterStatusText("contact_RHETORIK", g_14aadd8, 0xc);
+		x = RegisterStatusText("contact_DROHBRIEF", (int) txt_TextEntries[5975], 0xc);
+		y = RegisterStatusText("contact_PAMPHLET", (int) txt_TextEntries[6412], 0xc);
+		z = RegisterStatusText("contact_RHETORIK", (int) txt_TextEntries[5806], 0xc);
 		if (gm_AllEntitiesControllable != 0) {
 			if (io_LastKeyScancode == 0x19) {
 				d2_OpenDuelTargetPicker(entity);

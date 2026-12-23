@@ -18,7 +18,7 @@ extern char s_6a6a40[];
 extern char s_68be9c[];
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -369,7 +369,7 @@ void he_RunRaubzug(char* actionRecord)
 							namen_buf,
 							s_68be9c,
 							treffer_zahl,
-							*(int*) (*(unsigned short*) skript_hnd * 8 + (int) d2_ObjektNameTable)
+							*(int*) (*(unsigned short*) skript_hnd * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
 						);
 						strcat(nachricht_buf, namen_buf);
 						cm_SendSellObjekt(

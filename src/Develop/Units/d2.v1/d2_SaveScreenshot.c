@@ -4,7 +4,6 @@
 extern char str_empty[];
 extern int d2_ScreenshotIndex;
 extern char main_GfxPath[];
-extern char* g_14b5f14;
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 extern char* txt_TextEntries[];
@@ -50,6 +49,6 @@ void d2_SaveScreenshot(void)
 	main_RunFrameLoop(0, main_LoopFlags);
 	sprintf(buf, "%sgamedata/screenshots/gilde%04i.bmp", main_GfxPath, d2_ScreenshotIndex++);
 	D3DXSaveSurfaceToFileA(buf, 0, *(int*) (((char*) d2_ScreenSurface) + 0x24), 0, 0);
-	d2_ShowStatusBanner(g_14b5f14);
+	d2_ShowStatusBanner(txt_TextEntries[17149]);
 #endif
 }

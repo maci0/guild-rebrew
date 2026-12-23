@@ -15,7 +15,7 @@ typedef struct {
 /* SIZE 0x38 */
 
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_14aadc0[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_ClearAndScrollSubform(int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -42,7 +42,7 @@ int d2_LayoutOfficePeerList(int dialogId, int stage, int textStage, unsigned int
 		items[i].card_x = 0x4b;
 		items[i].card_y = i * 0x70 + 0x28;
 		d2_DrawPersonCard(0x4b, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, &items[i], 1);
-		d2_CreateRightAlignedText(g_14aadc0[items[i].label_index], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
+		d2_CreateRightAlignedText((int) txt_TextEntries[5800 + items[i].label_index], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(item_count, items);
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = scroll_limit;

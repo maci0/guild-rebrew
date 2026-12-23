@@ -2,12 +2,6 @@
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #endif
 extern char* d2_CurrentWindow;
-extern char* g_14b5e38;
-extern int g_14b5e3c;
-extern int g_14b5e40;
-extern int g_14b5e44;
-extern int g_14b5e48;
-extern int g_14b5e4c;
 extern int cm_StartingBonusChoices[];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -41,14 +35,6 @@ void d2_DestroyForm(int);
 #define OPPONENTS_ACCEPT_ACTION 2
 #endif
 
-#if defined(REBREW_GOLD)
-#define g_14b5e3c (*(int*) ((char*) txt_TextEntries + 0x10b1c))
-#define g_14b5e40 (*(int*) ((char*) txt_TextEntries + 0x10b20))
-#define g_14b5e44 (*(int*) ((char*) txt_TextEntries + 0x10b24))
-#define g_14b5e48 (*(int*) ((char*) txt_TextEntries + 0x10b28))
-#define g_14b5e4c (*(int*) ((char*) txt_TextEntries + 0x10b2c))
-#define g_14b5e38 (*(char**) ((char*) txt_TextEntries + 0x10b18))
-#endif
 
 /* ADDRESS: GOLDDETL 0x00525680 */
 /* ADDRESS: GOLDDE 0x00537040 */
@@ -72,12 +58,12 @@ void d2_RunChooseOpponentsDialog(int n)
 	w = (10.0f / n * 24.0f);
 	x = (OPPONENTS_WINDOW_HEIGHT - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
-		sprintf(buf, OPPONENTS_NAME_FORMAT, g_14b5e38, i + 0x41);
+		sprintf(buf, OPPONENTS_NAME_FORMAT, txt_TextEntries[17094], i + 0x41);
 		ids[i] = d2_AddWindowValueGauge(0x80, x + i * w, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
 		d2_SetElementValue(ids[i], 0, 4, cm_StartingBonusChoices[i]);
 		d2_SetValueGaugeFlags(ids[i], 0x82);
 		d2_SetValueGaugeLabel(ids[i], buf);
-		d2_SetValueGaugeStepLabels(ids[i], 5, g_14b5e3c, g_14b5e40, g_14b5e44, g_14b5e48, g_14b5e4c);
+		d2_SetValueGaugeStepLabels(ids[i], 5, (int) txt_TextEntries[17095], (int) txt_TextEntries[17096], (int) txt_TextEntries[17097], (int) txt_TextEntries[17098], (int) txt_TextEntries[17099]);
 	}
 	d2_SetForm(h, 2);
 	ok = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x7d)));

@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 #include <string.h>
@@ -31,8 +32,6 @@ extern int g_623658;
 extern short g_766320[];
 extern char* g_f8f080;
 extern SaveListWindowSlot g_f8f134[];
-extern char* g_14413f0[];
-extern char* g_14414e0;
 
 int vfs_ListFilesByExtension(char*, char*, void*);
 int vfs_Tfopen(char*, char*, int);
@@ -120,7 +119,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			(header[0x6c] ? 0x18f : 0x130) + (unsigned char) header[0x60],
 			(header[0x6c] ? 0x27b : 0x253) + (unsigned char) header[0x61],
 			text,
-			g_14413f0[*(int*) (header + 0x98)]
+			txt_TextEntries[7308 + *(int*) (header + 0x98)]
 		);
 	}
 	memset(g_766320, 0, 0x9600);
@@ -129,7 +128,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 			continue;
 		}
 		memset(empty, 0, sizeof(empty));
-		sprintf(empty + 9, g_14414e0, i);
+		sprintf(empty + 9, txt_TextEntries[7368], i);
 		index = ls_AssignSavegameSlot(16, items, i, empty);
 		if (index == -1) {
 			continue;

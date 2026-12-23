@@ -21,8 +21,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int g_14abab4;
-extern int g_14abaac;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -67,7 +66,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 		return 0;
 	}
 	if (gm_HasLevelFor(d2_VisitedBuilding, e) == 0) {
-		d2_ShowModalMessageBox((char*) g_14abab4, 0);
+		d2_ShowModalMessageBox(txt_TextEntries[6629], 0);
 		return 0;
 	}
 	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
@@ -104,7 +103,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 					d3snd_PlayWorkerOrderVoice();
 				}
 				else {
-					d2_ShowModalMessageBox((char*) g_14abaac, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
 				}
 				sv_ClearObjectSelection();
 				d2_DialogCloseRequested = 1;

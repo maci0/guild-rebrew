@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_ActiveTownIndex[];
 extern char main_LoopFlags[];
-extern char g_14b5828[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
 extern int gm_CheckEntityStock(void*, int, unsigned char);
@@ -77,7 +77,7 @@ int d2_RunBonusAmountDialog(void)
 			bonus_amount = 0;
 			goto after;
 		}
-		d2_ShowModalMessageBox(*(int*) &g_14b5828, 4);
+		d2_ShowModalMessageBox((int) txt_TextEntries[16706], 4);
 		*&d2_DialogCloseRequested = loop_argument;
 		bonus_amount = d2_GetControlValue(control_id);
 	after:

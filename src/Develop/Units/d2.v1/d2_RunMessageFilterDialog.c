@@ -1,4 +1,4 @@
-extern int g_14ac660[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -35,7 +35,7 @@ void d2_RunMessageFilterDialog(void)
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[b].value_058)) = 1;
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[b].value_05c)) = 1;
 		d2_SetElementFont(b, 0x55);
-		d2_SetControlText(b, g_14ac660[i]);
+		d2_SetControlText(b, (int) txt_TextEntries[7376 + i]);
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[b].value_1d4)) = 0x78;
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[b].value_1dc)) = 0x1e;
 		*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[b].value_1e0)) = 3;

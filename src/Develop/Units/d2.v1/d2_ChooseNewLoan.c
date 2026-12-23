@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -32,7 +33,6 @@ struct line {
 
 extern unsigned char g_slot_table[];
 extern unsigned short gm_GameTimeHour;
-extern int g_1440510;
 
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 int d2_LoadForm(int, int, char*);
@@ -119,7 +119,7 @@ void d2_ChooseNewLoan(char* p)
 				main_RunFrameLoop(0, 0x677c7);
 			}
 			d2_SetGroupVisibility(h, 0);
-			d2_ShowModalMessageBox(g_1440510, 4);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6356], 4);
 			d2_SetGroupVisibility(h, 1);
 			*(int*) (p + list[i].slot * 0xc + 0x71) = -1;
 			d2_DialogCloseRequested = 1;
@@ -161,7 +161,6 @@ struct line {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_14ab670;
 #include "Develop/client_types.h"
 
 #if defined(REBREW_GOLD)
@@ -257,7 +256,7 @@ void d2_ChooseNewLoan(char* p)
 				main_RunFrameLoop(0, 0x677c7);
 			}
 			d2_SetGroupVisibility(h, 0);
-			d2_ShowModalMessageBox(g_14ab670, 4);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6356], 4);
 			d2_SetGroupVisibility(h, 1);
 			*(int*) (p + list[i].slot * 0xc + 0x71) = -1;
 			d2_DialogCloseRequested = 1;

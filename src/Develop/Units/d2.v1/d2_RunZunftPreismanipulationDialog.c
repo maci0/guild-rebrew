@@ -2,11 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern char g_14aac34[];
-extern char g_14aac38[];
-extern char g_14aac3c[];
-extern int d2_ActionFailedMessage;
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[];
 #if defined(REBREW_GOLD)
@@ -46,10 +42,10 @@ int main_RunFrameLoop(void*, int);
 #else
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
 #define ZUNFT_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL1"
-#define ZUNFT_ERROR d2_ActionFailedMessage
-#define ZUNFT_BUTTON1 (*(char**) &g_14aac34)
-#define ZUNFT_BUTTON2 (*(char**) &g_14aac38)
-#define ZUNFT_BUTTON3 (*(char**) &g_14aac3c)
+#define ZUNFT_ERROR ((int) txt_TextEntries[TXT_ACTION_FAILED_MESSAGE])
+#define ZUNFT_BUTTON1 txt_TextEntries[5701]
+#define ZUNFT_BUTTON2 txt_TextEntries[5702]
+#define ZUNFT_BUTTON3 txt_TextEntries[5703]
 #define ZUNFT_BOUNDS d2_InitWindowBounds
 #define ZUNFT_CURRENT (*(int*) &d2_CurrentElementId)
 #define ZUNFT_FLAG(id) (((D2_CONTROL_TL*) *(void**) &d2_Controls)[id].value_05c)

@@ -13,7 +13,7 @@ extern char g_fb9280[];
 extern int g_6338c4;
 extern char* g_633738;
 extern void* g_633dd4;
-extern char* g_5fb5b0;
+extern char* d3_ActiveScene;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
 extern char* g_fc26e0;
@@ -79,10 +79,10 @@ void d3_Shutdown(void)
 				d3_FreeSkyDome(temp);
 				g_633dd4 = 0;
 			}
-			temp = *(char**) (g_5fb5b0 + 0x3c8);
+			temp = *(char**) (d3_ActiveScene + 0x3c8);
 			if (temp != 0) {
 				m_FreeTracked(temp);
-				*(char**) (g_5fb5b0 + 0x3c8) = 0;
+				*(char**) (d3_ActiveScene + 0x3c8) = 0;
 			}
 		}
 		context += 0x3e0;
@@ -105,10 +105,10 @@ void d3_Shutdown(void)
 		g_633dd4 = 0;
 	}
 	d3_DestroyAllEffects();
-	temp = *(char**) (g_5fb5b0 + 0x3c8);
+	temp = *(char**) (d3_ActiveScene + 0x3c8);
 	if (temp != 0) {
 		m_FreeTracked(temp);
-		*(char**) (g_5fb5b0 + 0x3c8) = 0;
+		*(char**) (d3_ActiveScene + 0x3c8) = 0;
 	}
 	while ((temp = g_fc2ffc) != &g_fc4a40) {
 		(*(void (**)(char*))(temp + 0x1e8))(temp);

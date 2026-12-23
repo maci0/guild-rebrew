@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -22,7 +23,6 @@ typedef struct {
 
 extern unsigned short g_7e3f94;
 extern double g_5eb8e8;
-extern int g_14400d8;
 
 int d2_LoadForm(short, short, char*);
 int gm_CalculateGebaeudeValue(unsigned char*, int);
@@ -86,7 +86,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData((char*) &m);
-			d2_ShowModalMessageBox(g_14400d8, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[6086], 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {
@@ -135,7 +135,6 @@ void cm_SendCopyEntityData(Msg5c23b0*);
 int d2_ShowModalMessageBox(int, int);
 void d2_DestroyForm(int);
 
-extern char* txt_SellBuildingConfirmMsg;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a47f0: addresses read from its body (D18) */
 #define ADDR_8680B4 0x810154
@@ -186,7 +185,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData(&m);
-			d2_ShowModalMessageBox((int) txt_SellBuildingConfirmMsg, 0);
+			d2_ShowModalMessageBox((int) txt_TextEntries[TXT_SELL_BUILDING_CONFIRM], 0);
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction == 1) {

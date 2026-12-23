@@ -5,7 +5,6 @@
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-extern int d2_PlayerInfoPartnerLabel;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char gm_EntitySlotTable[];
@@ -51,7 +50,6 @@ int d2_ShowTxt(short, short, char*, int);
 #define d2_RunStudiumOfferDialog d2_RunStudiumDialog
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* txt_TextEntries[];
 static char str_minus[] = "-";
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -63,9 +61,10 @@ static char str_minus[] = "-";
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*) d2_Controls)[(id)].value_06c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*) d2_Controls)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
-#define PLAYER_INFO_PARTNER_LABEL d2_PlayerInfoPartnerLabel
+#define PLAYER_INFO_PARTNER_LABEL ((int) txt_TextEntries[TXT_PLAYER_INFO_PARTNER_LABEL])
 #endif
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* ADDRESS: GOLD 0x005c5460 */
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDETL 0x005b2ff0 */

@@ -32,8 +32,8 @@ void d3_ApplySceneLightingPreset(void)
 			*(float*) (((char*) d3_ActiveScene) + i * 0x60 + 0x12c) = src[i][1];
 			*(float*) (((char*) d3_ActiveScene) + i * 0x60 + 0x130) = src[i][2];
 			(*(float*) &d3_SceneAmbientColor) = src[i][0];
-			d3_SceneAmbientColorG = src[i][1];
-			d3_SceneAmbientColorB = src[i][2];
+			d3_SceneAmbientColor.y = src[i][1];
+			d3_SceneAmbientColor.z = src[i][2];
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.x = src[i][0];
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.y = src[i][1];
 			((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[i].a.z = src[i][2];

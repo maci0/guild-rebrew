@@ -1,8 +1,8 @@
 #include <string.h>
 
 extern char g_6a23b8[];
-extern int g_6a23ac;
-extern char g_6a375c;
+extern int ls_SaveVersion;
+extern unsigned char gm_PlayerCount;
 extern unsigned char g_773d75;
 extern unsigned short g_774970;
 extern char g_868060[];
@@ -64,7 +64,7 @@ int ls_WriteSaveHeader(void* f, int a1)
     i = 0;
     buf = m_alloc(0xe100, "ls:tmp");
     version = 0x1005a;
-    g_6a23ac = 0x1005a;
+    ls_SaveVersion = 0x1005a;
     if (vfs_fwrite(&version, 4, 1, f) <= 0) {
         goto fail;
     }
@@ -82,7 +82,7 @@ int ls_WriteSaveHeader(void* f, int a1)
     *(int*)(header + 0x28) = *(int*)(base + 0x40);
     *(int*)(header + 0x2c) = *(int*)(base + 0x44);
     header[0x30] = base[0x48];
-    header[0x31] = g_6a375c;
+    header[0x31] = gm_PlayerCount;
 
     if (vfs_fwrite(header + 5, 0x20, 1, f) <= 0) {
         goto fail;

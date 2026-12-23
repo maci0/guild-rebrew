@@ -8,7 +8,7 @@ extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 /* clang-format on */
-extern int g_14abb58;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int RegisterStatusText(char*, int, int);
 
@@ -21,7 +21,7 @@ void d2_RunStadtkasseMenu(int building)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunStadtkasseMenu, 0x67fff) != 0) {
 		if (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x166] != 0) {
-			x = RegisterStatusText("ob_STADTKASSE", g_14abb58, 0x16);
+			x = RegisterStatusText("ob_STADTKASSE", (int) txt_TextEntries[6670], 0x16);
 		}
 		else {
 			x = 0;

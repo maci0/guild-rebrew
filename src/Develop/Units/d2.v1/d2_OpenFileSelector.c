@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -10,7 +11,6 @@ typedef struct {
 } FileSlot;
 
 extern int d2_CurrentWindowId;
-extern char* g_14414f4;
 extern char* d2_Controls;
 extern char* d2_CurrentWindow;
 extern int g_14673a0;
@@ -80,7 +80,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) 0x1ccc));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
-		d2_SetElementValue(list, g_14414f4);
+		d2_SetElementValue(list, txt_TextEntries[7373]);
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {
@@ -156,7 +156,6 @@ typedef struct {
 	int fc;
 } Win;
 
-extern char* g_14ac654;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -194,7 +193,6 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 extern char str_s_s_s_2[];
 extern char str_menu_fileselector[];
-#define g_14ac654 (*(char**) 0x14414f4)
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c10d0 */
@@ -232,7 +230,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out
 		ok = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1ccc)));
 		d2_SetForm(dlg, 0);
 		list = d2_GetWindowListItem(dlg, 0, 0);
-		d2_SetElementValue(list, g_14ac654);
+		d2_SetElementValue(list, txt_TextEntries[7373]);
 	}
 	d2_SetForm(dlg, 1);
 	for (i = 0; i < count; i++) {

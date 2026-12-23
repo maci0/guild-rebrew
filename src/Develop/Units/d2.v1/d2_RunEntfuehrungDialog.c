@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int g_14abaac;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* Kidnapping message handler: validates the request against the current
  * location slot, builds and posts the stealing-guild packet, and pumps the
  * message queue until the dialog reports no further action. */
@@ -117,7 +117,7 @@ int d2_RunEntfuehrungDialog(void* target_entity)
 						}
 					}
 					if (k == 0) {
-						d2_ShowModalMessageBox((void*) g_14abaac, 0);
+						d2_ShowModalMessageBox((void*) txt_TextEntries[6627], 0);
 						*&d2_DialogButtonAction = -1;
 					}
 					else {

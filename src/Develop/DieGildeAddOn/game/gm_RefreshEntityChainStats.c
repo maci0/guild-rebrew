@@ -1,7 +1,6 @@
 #if defined(REBREW_GOLD)
 extern int g_6f1b98;
 extern unsigned char g_770b80[];
-extern int g_a68d2c;
 
 int gm_FindRichestEntity(short* out, int* value);
 void cm_StepCommandQueue(void);
@@ -55,10 +54,10 @@ void gm_RefreshEntityChainStats(void)
 			v = *p;
 			total += v;
 			count += (v != 0);
-			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - g_a68d2c + (int) e, (char*) &v);
+			cm_AppendPacketFieldDelta(4, 1, i * 4 + 0x1d4 - cm_PacketDeltaBase + (int) e, (char*) &v);
 		}
 		count = (r + total) / (count + 1);
-		cm_AppendPacketFieldDelta(4, 1, (int) e - g_a68d2c + 0x1e0, (char*) &r);
+		cm_AppendPacketFieldDelta(4, 1, (int) e - cm_PacketDeltaBase + 0x1e0, (char*) &r);
 		x = (float) count / (float) r;
 		*(double*) dmem = x < 1.0 ? x : 1.0;
 		inv = 1.0f - (float) r / (float) n;

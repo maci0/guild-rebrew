@@ -6,7 +6,6 @@
 extern int g_9baadc;
 extern unsigned char g_9baa96;
 extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
-extern int g_9baa24[8];
 
 /* ADDRESS: GOLDDETL 0x004bb870 */
 /* ADDRESS: GOLDDE 0x004cd510 */
@@ -29,8 +28,8 @@ int gm_AreAllMultiplayerReady(void)
 	}
 	cnt = 0;
 	for (i = 0; i < 8; i++) {
-		if (g_9baa24[i] != 0) {
-			r = d3_GetSceneEntry(g_9baa24[i]);
+		if (lb_LobbyPlayerIdTable.ids[i] != 0) {
+			r = d3_GetSceneEntry(lb_LobbyPlayerIdTable.ids[i]);
 			if (r == 0) {
 				return 0;
 			}

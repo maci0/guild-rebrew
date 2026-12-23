@@ -7,6 +7,5 @@ typedef struct {
 } CRIME_DESCRIPTION_VIEW;
 /* SIZE 0x14 */
 
-extern CRIME_DESCRIPTION_VIEW g_14aa314[];
 
 #endif

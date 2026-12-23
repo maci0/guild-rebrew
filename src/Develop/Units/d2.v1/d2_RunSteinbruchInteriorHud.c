@@ -6,10 +6,7 @@ extern int d2_SelectedEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int g_14ad208;
-extern int g_14ad238;
-extern int g_14ad0f8;
-extern int g_14ad0e8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
@@ -45,17 +42,17 @@ void d2_RunSteinbruchInteriorHud(char* e)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunSteinbruchInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			abbau = RegisterStatusText("contact_ABBAU", g_14ad208, 0xa);
-			suchen = RegisterStatusText("contact_SUCHEN_STEIN", g_14ad238, 0x16);
-			prod = RegisterStatusText("contact_PRODUKTION", g_14ad0f8, 0x13);
-			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			gelage = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
+			lager = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			abbau = RegisterStatusText("contact_ABBAU", (int) txt_TextEntries[8122], 0xa);
+			suchen = RegisterStatusText("contact_SUCHEN_STEIN", (int) txt_TextEntries[8134], 0x16);
+			prod = RegisterStatusText("contact_PRODUKTION", (int) txt_TextEntries[8054], 0x13);
+			transport = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			gelage = RegisterStatusText("contact_GELAGE", (int) txt_TextEntries[8050], 0x16);
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
-				sp = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);
+				sp = RegisterStatusText("ob_STROHPUPPE", (int) txt_TextEntries[6724], 0x17);
 			}
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x34) != 0) {
-				zs = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0x17);
+				zs = RegisterStatusText("ob_ZIELSCHEIBE", (int) txt_TextEntries[6723], 0x17);
 			}
 		}
 		d3_UpdateBuildingInteriorState();

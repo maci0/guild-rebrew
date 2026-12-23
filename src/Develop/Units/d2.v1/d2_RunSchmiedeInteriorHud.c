@@ -3,11 +3,10 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14ad0f8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -40,15 +39,15 @@ void d2_RunSchmiedeInteriorHud(char* e)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunSchmiedeInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			a = RegisterStatusText("contact_PRODUKTION_METALL", g_14ad0f8, 0x13);
-			b = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			c = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-			d = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
+			a = RegisterStatusText("contact_PRODUKTION_METALL", (int) txt_TextEntries[8054], 0x13);
+			b = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			c = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+			d = RegisterStatusText("contact_GELAGE", (int) txt_TextEntries[8050], 0x16);
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
-				f = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);
+				f = RegisterStatusText("ob_STROHPUPPE", (int) txt_TextEntries[6724], 0x17);
 			}
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x34) != 0) {
-				g = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0x17);
+				g = RegisterStatusText("ob_ZIELSCHEIBE", (int) txt_TextEntries[6723], 0x17);
 			}
 		}
 		d3_UpdateBuildingInteriorState();

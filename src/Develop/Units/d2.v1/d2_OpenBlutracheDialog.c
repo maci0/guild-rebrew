@@ -36,9 +36,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern int g_14b5ac0;
-extern int g_14b5ac4;
-extern int g_14b5ac8;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -77,7 +75,7 @@ void d2_OpenBlutracheDialog(char* e)
 	io_AppendText("$C");
 	io_AppendText((char*) (0x41e7), 0x41e6, 0xed6);
 	d2_SetForm(dlg, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5ac0, g_14b5ac4);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, (int) txt_TextEntries[16872], (int) txt_TextEntries[16873]);
 	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -108,7 +106,7 @@ void d2_OpenBlutracheDialog(char* e)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					d2_ShowModalMessageBox(g_14b5ac8, 0);
+					d2_ShowModalMessageBox((int) txt_TextEntries[16874], 0);
 				}
 			}
 			else if (d2_CurrentElementId == ids[1]) {

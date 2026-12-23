@@ -1,7 +1,7 @@
 int main_RunFrameLoop(void*, const char*);
 int RegisterStatusText(const char*, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_14abc58;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int sv_ClickedObjekt;
 
 /* ADDRESS: GOLDTL 0x005a0250 */
@@ -18,7 +18,7 @@ void d2_RunGeliebteHud(int building)
 		return;
 	}
 	while (status != 0) {
-		value = RegisterStatusText("contact_GELIEBTE", g_14abc58, 0x16);
+		value = RegisterStatusText("contact_GELIEBTE", (int) txt_TextEntries[6734], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == value) {
 			d2_ShowGeliebteDialog(building);
 		}

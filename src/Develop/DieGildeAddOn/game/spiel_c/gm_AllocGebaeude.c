@@ -13,7 +13,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern char* lpGebaeudePROT;
 extern int gm_NextEntityId;
-extern char gm_BuildingNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern char* lpGebaeudeINST;
 extern int lpObjektePROT;
 extern char str_empty;
@@ -171,9 +171,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #endif
 		}
 		n = 0;
-		alias = ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].alias;
+		alias = ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].alias;
 		if (**alias != 0) {
-			strcpy(((char*) geb) + 5, ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].name);
+			strcpy(((char*) geb) + 5, ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].name);
 			i = 0;
 		}
 		else {
@@ -186,7 +186,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			if (**alias == 0) {
 				continue;
 			}
-			strcpy(tmp, ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].alias[i]);
+			strcpy(tmp, ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].alias[i]);
 			for (j = 0; j < 0x100; j++) {
 				if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
 					break;

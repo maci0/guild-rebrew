@@ -1,5 +1,5 @@
 extern int g_633444;
-extern int g_1460ae0;
+#include "Develop/Units/net/nt_connection.h"
 extern int g_6f0748;
 extern unsigned char* g_7e3f30;
 extern signed char g_76fa60[];
@@ -30,7 +30,7 @@ int plt_ExecutePlantSlotCommand(int cmd, char* result)
 	found = (char*) 0x0;
 	needs_create = 0;
 
-	if (g_1460ae0 != -1) {
+	if (nt_ClientSocket != -1) {
 		g_6f0748 = *(int*) (cmd + 0x10);
 	}
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));

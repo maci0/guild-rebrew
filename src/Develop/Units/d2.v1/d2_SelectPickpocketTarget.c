@@ -17,7 +17,7 @@ typedef struct {
 } Req;
 /* SIZE 0x50 */
 
-extern int g_14abad4;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 void d2_InitPlayerBar(int, int);
 void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
@@ -34,7 +34,7 @@ void d2_SelectPickpocketTarget(int building)
 	req.kind = 7;
 	req.c = 0x93810;
 	d2_InitPlayerBar(building, 0);
-	d2_RunCityScrollMapDialog(1, &req, g_14abad4, (void*) d2_RunTaschendiebstahlDialog, 0);
+	d2_RunCityScrollMapDialog(1, &req, (int) txt_TextEntries[6637], (void*) d2_RunTaschendiebstahlDialog, 0);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
 }

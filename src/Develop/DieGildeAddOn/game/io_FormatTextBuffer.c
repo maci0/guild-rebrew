@@ -58,7 +58,7 @@ extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
 extern char* io_DirectivePrefixE[];
 extern char* g_14a5450[];
-extern char* d2_ObjektNameTable[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
 extern int txt_EntryCount;
@@ -83,7 +83,6 @@ int sprintf(char*, const char*, ...);
 #define io_DirectivePrefixU ((char**) ((char*) txt_TextEntries + 0xec))
 #define io_DirectivePrefixE ((char**) ((char*) txt_TextEntries + 0xf8))
 #define g_14a5450 ((char**) ((char*) txt_TextEntries + 0x130))
-#define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94
@@ -436,7 +435,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				cursor += 4;
 				ergebnis = *(int*) (cursor - 4);
 				ergebnis = io_SelectDelimitedString(
-					d2_ObjektNameTable[*(unsigned short*) (IO_FORMAT_ENTITY_BASE + ergebnis * 189 * 4) * 2],
+					txt_TextEntries[TXT_OBJEKT_NAMES + *(unsigned short*) (IO_FORMAT_ENTITY_BASE + ergebnis * 189 * 4) * 2],
 					1,
 					8
 				);
@@ -787,6 +786,5 @@ done:
 #undef io_DirectivePrefixU
 #undef io_DirectivePrefixE
 #undef g_14a5450
-#undef d2_ObjektNameTable
 #undef gm_ActiveTownIndex
 #endif

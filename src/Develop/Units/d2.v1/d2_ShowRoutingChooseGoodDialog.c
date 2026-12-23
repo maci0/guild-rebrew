@@ -1,4 +1,5 @@
 extern int g_90d520[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 typedef struct Control {
 	unsigned char pad_0[0x4c];
@@ -17,7 +18,6 @@ extern int d2_CurrentWindowId;
 extern Control* d2_Controls;
 extern int gm_CollectedTradeItemIds[];
 extern unsigned short gm_CollectedTradeItemCount;
-extern char* txt_TextEntries[];
 extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern int d2_DialogButtonAction;
@@ -148,7 +148,6 @@ unsigned int d2_ShowRoutingChooseGoodDialog(unsigned char* building, int a1, uns
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -264,7 +263,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned 
 				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
 				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
-				sprintf(ROUTE_NAME(t), "%s", d2_ObjektNameTable[gm_CollectedTradeItemIds[n] * 2]);
+				sprintf(ROUTE_NAME(t), "%s", (int) txt_TextEntries[TXT_OBJEKT_NAMES + gm_CollectedTradeItemIds[n] * 2]);
 				n++;
 			}
 		}
@@ -365,7 +364,7 @@ tail:
 				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
 				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
 				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
-				sprintf(ROUTE_NAME(t), "%s", d2_ObjektNameTable[g_90d520[n] * 2]);
+				sprintf(ROUTE_NAME(t), "%s", (int) txt_TextEntries[TXT_OBJEKT_NAMES + g_90d520[n] * 2]);
 				n++;
 			}
 		}

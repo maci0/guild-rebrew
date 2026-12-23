@@ -2,12 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern int g_14ad318;
-extern int g_14ad2e0;
-extern int g_14ab018;
-extern int g_14aaf00;
-extern int g_14ad2f0;
-extern int g_14b5e70;
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int sv_ClickedObjekt;
 extern int main_DebugHotkeysEnabled;
 extern char io_LastKeyScancode;
@@ -34,18 +29,18 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunCharacterActionsHud, 0x67fff) != 0) {
 		if (d2_IsTutorialActionAllowed(8) == 1) {
-			verhandeln = RegisterStatusText("contact_VERHANDELN", g_14ad318, 0xc);
-			handwerk = RegisterStatusText("contact_HANDWERKSKUNST", g_14ad2e0, 0xc);
+			verhandeln = RegisterStatusText("contact_VERHANDELN", (int) txt_TextEntries[8190], 0xc);
+			handwerk = RegisterStatusText("contact_HANDWERKSKUNST", (int) txt_TextEntries[8176], 0xc);
 		}
 		else {
 			verhandeln = 0;
 			handwerk = 0;
 		}
 		if (d2_IsTutorialInactive() == 1) {
-			beweis = RegisterStatusText("contact_BEWEISBUCH", g_14ab018, 0xc);
-			spionage = RegisterStatusText("contact_SPIONAGE", g_14aaf00, 0x17);
-			meister = RegisterStatusText("contact_MEISTERPRUEFUNG", g_14ad2f0, 0xc);
-			suicide = RegisterStatusText("contact_SELBSTMORD", g_14b5e70, 0x24);
+			beweis = RegisterStatusText("contact_BEWEISBUCH", (int) txt_TextEntries[5950], 0xc);
+			spionage = RegisterStatusText("contact_SPIONAGE", (int) txt_TextEntries[5880], 0x17);
+			meister = RegisterStatusText("contact_MEISTERPRUEFUNG", (int) txt_TextEntries[8180], 0xc);
+			suicide = RegisterStatusText("contact_SELBSTMORD", (int) txt_TextEntries[17108], 0x24);
 		}
 		else {
 			beweis = 0;

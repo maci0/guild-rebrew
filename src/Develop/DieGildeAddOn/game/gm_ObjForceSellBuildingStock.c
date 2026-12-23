@@ -5,6 +5,7 @@
 #include "spiel.h"
 
 #include <string.h>
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int gm_QueryEntities(int container_id, int arg_count, ...);
@@ -40,7 +41,7 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		request[4] = 6;
 		request[2] = 0xa0744300;
 		request[3] = one;
-		recordAddr = d2_RunCityScrollMapDialog(one, request, txt_TargetBuildingPrompt, 0, 0);
+		recordAddr = d2_RunCityScrollMapDialog(one, request, txt_TextEntries[TXT_TARGET_BUILDING_PROMPT], 0, 0);
 		if (recordAddr == 0) {
 			return 0;
 		}

@@ -20,7 +20,7 @@ typedef struct {
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
-extern D2_ALT_TRIAL_CRIME_KIND g_14aa314[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
@@ -94,7 +94,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	io_AppendText((char*) (0x1742), *subject);
 	d2_SetForm(dlg, 2);
 	for (k = 0; k < n; k++) {
-		d2_ShowWrappedText(g_14aa314[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
+		d2_ShowWrappedText(((D2_ALT_TRIAL_CRIME_KIND*) &txt_TextEntries[5117])[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
 		if (gm_GetLawEntry(rows[k].x1c, &st) != 0 && st.severity != 0) {
 			for (i = 0; i < st.severity; i++) {
 				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);

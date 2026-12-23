@@ -3,7 +3,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char* txt_TextEntries[];
 /* clang-format on */
 
 unsigned short* gm_NextEntityQueryMatch(void);
@@ -11,15 +10,15 @@ void* gm_QueryEntities(int, int, ...);
 char d3_GetObjectScreenRect(void*, int*);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
-extern int d2_ObjektNameTable[];
 extern char* lpObjektePROT;
 extern int d2_LastTextWidth;
 extern int d2_LastTextHeight;
 void d2_AddDirtyRect(int x, int y, int w, int h);
 #define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
 #define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
-#define UPGRADE_BUILDING_NAMES ((char*) d2_ObjektNameTable - 0x1468)
+#define UPGRADE_BUILDING_NAMES ((char*) &txt_TextEntries[TXT_OBJEKT_NAMES] - 0x1468)
 #elif defined(REBREW_GOLDDETL)
 #define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
 #define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
@@ -101,7 +100,7 @@ found:
 		}
 	}
 	else {
-		sprintf(value, "%s %s", *(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
+		sprintf(value, "%s %s", *(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_TextEntries[TXT_HOVER_ENTER_BUILDING_HINT]);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 #if defined(REBREW_GOLD)

@@ -11,7 +11,7 @@
 extern char* g_entity_type_table;
 /* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format on */
 #ifndef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
@@ -247,7 +247,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 					sv_ClearObjectSelection();
 				}
 				else {
-					d2_ShowModalMessageBox(txt_NoWorkerSelectedMsg, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[TXT_NO_WORKER_SELECTED], 4);
 					sv_ClearObjectSelection();
 				}
 			}

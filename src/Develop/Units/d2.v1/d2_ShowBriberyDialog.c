@@ -18,11 +18,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
-#if defined(REBREW_GOLD)
-extern int g_144094c;
-#else
-extern int g_14abaac;
-#endif
+#include "Develop/Units/vfs/txt_text_ids.h"
 int he_HasNoActiveAction0x62(char* obj);
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -140,9 +136,9 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				}
 				else {
 #if defined(REBREW_GOLD)
-					d2_ShowModalMessageBox((char*) g_144094c, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
 #else
-					d2_ShowModalMessageBox((char*) g_14abaac, 0);
+					d2_ShowModalMessageBox(txt_TextEntries[6627], 0);
 #endif
 				}
 				d2_DialogCloseRequested = 1;

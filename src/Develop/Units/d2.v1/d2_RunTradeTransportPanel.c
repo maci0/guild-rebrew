@@ -147,12 +147,10 @@ typedef struct {
 
 extern char str_empty[];
 extern char* g_entity_type_table;
-extern int d2_RoutingCategoryLabels[];
 extern unsigned char cm_LastCartEscortCount;
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
 extern D2_FORM_RECORD d2_Forms[];
-extern char* txt_TextEntries[];
 static const float flt_0_008 = 0.008f;
 extern int d2_InfoPanelChildWindowId;
 extern int d2_PendingTradeCartCostDelta;
@@ -186,6 +184,7 @@ extern char* d2_SelectedBuilding;
 #define TRADE_BANNER_TEXT ((int) txt_TextEntries + 0x3c0)
 #define TRADE_FORM_NAME ((int) "Handel\\Handel_Transport")
 #define TRADE_STALL_FORM_NAME ((int) "panel\\infopanel_marktstand")
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* ADDRESS: GOLD 0x005af320 */
 /* ADDRESS: GOLDDE 0x005af1d0 */
 int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
@@ -289,7 +288,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				for (i = 0; i < 7; i++) {
 					int d;
 
-					d = d2_CreateWindowTextButton(0, 0xc + i * 0x18, d2_RoutingCategoryLabels[i]);
+					d = d2_CreateWindowTextButton(0, 0xc + i * 0x18, (int) txt_TextEntries[TXT_ROUTING_CATEGORY_LABELS + i]);
 					building_button_ids[i] = d;
 					if (*(unsigned short*) *(int*) ((int) &sv_SelectedBuilding) == building_type_ids[i]) {
 

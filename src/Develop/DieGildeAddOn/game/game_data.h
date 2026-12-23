@@ -185,6 +185,7 @@ extern char* d3_AnimListHead;
 extern char* d3_SceneRootSentinelTail;
 extern char* d3_ModelListHead;
 extern char* d3_ObjectListHead;
+/* Text table names below are unused. Their number decides operand order in cut_RunProzess and d3_CreateMorphAnimation. */
 extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];
 extern char* sbs_BankManager;

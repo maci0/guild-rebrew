@@ -159,8 +159,8 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
  * below compile for every target. Keep this include outside the guard. */
 #include "../DieGildeAddOn/game/aemter.h"
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if !defined(REBREW_SERVER)
-extern char* txt_TextEntries_view_at_4660;
 
 char* gm_LookupEntityRecordById(int);
 void srv_FormatStatFamily(char* x, char* out);
@@ -1854,12 +1854,12 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 		name,
 		entity + 0x30,
 		entity[8],
-		txt_TextEntries_view_at_4644[entity[9]],
+		txt_TextEntries[1161 + entity[9]],
 		*(unsigned short*) (entity + 0xa),
-		txt_TextEntries_view_at_4632[entity[0xc]],
-		txt_TextEntries_view_at_1104[entity[0xd]],
-		txt_TextEntries_view_at_1216[entity[0x164]],
-		txt_TextEntries_view_at_2100[entity[0x165]]
+		txt_TextEntries[1158 + entity[0xc]],
+		txt_TextEntries[276 + entity[0xd]],
+		txt_TextEntries[304 + entity[0x164]],
+		txt_TextEntries[525 + entity[0x165]]
 	);
 }
 #endif
@@ -1921,10 +1921,10 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 	sprintf(
 		out,
 		"%s\t%s\t%s\t%s\t",
-		amt_OfficeNames[entity[0x166]],
-		amt_OfficeNames[entity[0x167]],
-		amt_OfficeNames[entity[0x168]],
-		amt_OfficeNames[entity[0x169]]
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x166]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x167]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x168]],
+		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x169]]
 	);
 }
 #endif
@@ -1969,7 +1969,7 @@ void srv_FormatStatFamily(char* x, char* out)
 			sprintf(buf, "%i\t%s", *(int*) (e + 4), e + 0x30);
 		}
 		else {
-			sprintf(buf, "%i\t%s", -1, txt_TextEntries_view_at_4660);
+			sprintf(buf, "%i\t%s", -1, txt_TextEntries[1165]);
 		}
 		strcat(out, buf);
 	}

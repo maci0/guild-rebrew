@@ -7,7 +7,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char d3snd_AmbientEnabled;
 extern volatile int gm_GameTicks;
-extern int d3_RainEffect;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
 int gm_GetSeason(int* p);
@@ -38,6 +37,7 @@ char d3snd_WindNames[3][50] = {"Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_
 #define d3snd_WIND_VOL (&d3snd_WindSoundVol)
 #define d3snd_WIND_INT ((int*) ((unsigned int) &d3snd_WindSoundVol + 4))
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDDETL 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
 /* ADDRESS: GOLDDE 0x004c0470 */
@@ -59,7 +59,7 @@ void d3snd_UpdateRainSoundTier(void)
 		d3snd_RainLastUpdateHour = gm_GameTimeHour;
 		d3snd_RainLastUpdateSlice = gm_GameTimeSliceDword;
 		d3snd_RainLastUpdateTail = gm_GameTimeTailWord;
-		if (d3_RainEffect != 0 && (rain_effect_count = *(int*) d3_RainEffect) != 0) {
+		if (gm_HourlyWeatherSlots.rain_effect != 0 && (rain_effect_count = *(int*) gm_HourlyWeatherSlots.rain_effect) != 0) {
 			scaled_rain_effect_count = rain_effect_count * 8;
 			if (rain_effect_count >= 999) {
 				if (d3snd_RainHeavyNearVoice == 0) {

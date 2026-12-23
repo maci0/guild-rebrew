@@ -1,16 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_SelectedEntityUiFlags;
 extern int sv_ClickedObjekt;
-extern int g_14ad118;
-extern int g_14ad110;
-extern int g_14ad108;
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_14ad170;
-extern int g_14ad140;
-extern int g_14abd28;
-extern int g_14ad168;
-extern int g_14ad0e8;
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -54,24 +47,24 @@ void d2_RunRaeuberInteriorHud(char* e)
 	if (main_RunFrameLoop((void*) d2_RunRaeuberInteriorHud, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText("contact_AUSRUESTEN", g_14ad118, 0xd);
-				b = RegisterStatusText("contact_AUF_LAUER_LEGEN", g_14ad110, 0x15);
-				c = RegisterStatusText("contact_ANGRIFF", g_14ad108, 0x17);
+				a = RegisterStatusText("contact_AUSRUESTEN", (int) txt_TextEntries[8062], 0xd);
+				b = RegisterStatusText("contact_AUF_LAUER_LEGEN", (int) txt_TextEntries[8060], 0x15);
+				c = RegisterStatusText("contact_ANGRIFF", (int) txt_TextEntries[8058], 0x17);
 				if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
-					d = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);
+					d = RegisterStatusText("ob_STROHPUPPE", (int) txt_TextEntries[6724], 0x17);
 				}
 				if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x34) != 0) {
-					f = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0x17);
+					f = RegisterStatusText("ob_ZIELSCHEIBE", (int) txt_TextEntries[6723], 0x17);
 				}
-				k = RegisterStatusText("contact_SCHUTZGELD_ERPRESSEN", g_14ad170, 0x17);
-				l = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", g_14ad140, 0x17);
-				m = RegisterStatusText("contact_RAUBUEBERFALL", g_14abd28, 0x17);
-				g = RegisterStatusText("contact_REGENERATION", g_14ad168, 0x17);
+				k = RegisterStatusText("contact_SCHUTZGELD_ERPRESSEN", (int) txt_TextEntries[8084], 0x17);
+				l = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", (int) txt_TextEntries[8072], 0x17);
+				m = RegisterStatusText("contact_RAUBUEBERFALL", (int) txt_TextEntries[6786], 0x17);
+				g = RegisterStatusText("contact_REGENERATION", (int) txt_TextEntries[8082], 0x17);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
-				h = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
-				i = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0xe);
-				j = RegisterStatusText("TRANSPORT", d2_ContactTransportTextId, 0x15);
+				h = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
+				i = RegisterStatusText("contact_GELAGE", (int) txt_TextEntries[8050], 0xe);
+				j = RegisterStatusText("TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
 			}
 			d3_UpdateBuildingInteriorState();
 			if (sv_ClickedObjekt != 0) {

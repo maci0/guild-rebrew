@@ -5,6 +5,7 @@
 extern char gm_RelationDeltaMatrix[0x300][0x300];
 /* clang-format on */
 
+#include "Develop/Units/vfs/txt_text_ids.h"
 #if defined(REBREW_GOLD)
 extern char* g_entity_type_table;
 
@@ -21,7 +22,6 @@ typedef struct GOLD_PRICE_RECORD {
 	char unknown3c[5];
 } GOLD_PRICE_RECORD;
 #pragma pack(pop)
-extern int d2_ObjektNameTable[];
 typedef struct GOLD_PRICE_PROTO {
 	unsigned char unknown00[0x233];
 	unsigned char costs[2];
@@ -82,7 +82,7 @@ float eval_ObjektPreis2Credits(int id, int percentage)
 			sprintf(
 				error,
 				"eval_ObjektPreis2Credits:Unterobjekt f\xfcr '%s' nicht vorhanden!!!",
-				d2_ObjektNameTable[id * 2]
+				(int) txt_TextEntries[TXT_OBJEKT_NAMES + id * 2]
 			);
 		}
 	}
@@ -118,7 +118,6 @@ extern float g_665be0;
 
 extern char* g_entity_type_table; /* 0x868050 */
 extern int g_99e0a0[];
-extern int d2_ObjektNameTable[];
 
 #pragma optimize("l", off)
 /* ADDRESS: GOLDTL 0x0050b980 */
@@ -178,7 +177,7 @@ float eval_ObjektPreis2Credits(int id, int percent)
 				buf,
 				"eval_ObjektPreis2Credits:Unterobjekt f\xfcr"
 				" '%s' nicht vorhanden!!!",
-				d2_ObjektNameTable[id * 2]
+				(int) txt_TextEntries[TXT_OBJEKT_NAMES + id * 2]
 			);
 		}
 	}

@@ -12,7 +12,7 @@ struct gadget {
 };
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* g_14a5ad8[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -34,7 +34,6 @@ unsigned char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define g_14a5ad8 ((char**) ((char*) txt_TextEntries + 0x7b8))
 #define g_7e23e3 (*(char*) ((char*) d2_MenuPlayerSetup + 0x3))
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
@@ -59,7 +58,6 @@ struct control {
 	char tail[0x128];
 };
 
-extern char* g_143a978[];
 extern int g_5fe710;
 extern unsigned char g_75e5a3;
 
@@ -112,7 +110,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		entries[i + 11] = id;
 		((struct control*) d2_Controls)[id].value = 1;
 		((struct control*) d2_Controls)[id].flags = columns;
-		src = g_143a978[profession];
+		src = txt_TextEntries[494 + profession];
 		dst = ((struct control*) d2_Controls)[id].label;
 		do {
 			ch = *src++;
@@ -173,7 +171,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		ids[i] = id;
 		PROFESSION_CONTROL_VALUE(id) = 1;
 		PROFESSION_CONTROL_FLAGS(id) = 3;
-		strcpy(PROFESSION_CONTROL_LABEL(id), g_14a5ad8[t]);
+		strcpy(PROFESSION_CONTROL_LABEL(id), txt_TextEntries[494 + t]);
 		PROFESSION_CONTROL_COLOR(id) = 0x56;
 		d2_AddToRadioGroup(list, id);
 	}

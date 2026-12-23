@@ -20,7 +20,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern char* g_14a5590;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -54,7 +54,7 @@ int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg)
 		req.size = 0x400;
 		req.kind = 6;
 		req.cd = gm_TargetPersonTypeMask;
-		e = (ENTITY_RECORD*) d2_OpenTargetPicker(&req, g_14a5590, 0, 0);
+		e = (ENTITY_RECORD*) d2_OpenTargetPicker(&req, txt_TextEntries[156], 0, 0);
 		if (e == 0) {
 			return 0;
 		}

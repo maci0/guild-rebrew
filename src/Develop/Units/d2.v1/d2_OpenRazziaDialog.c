@@ -13,7 +13,7 @@ typedef struct {
 	int id;
 } Req;
 
-extern char* g_14abcd0;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 int d2_CheckOwnerBlocked(int);
 void d2_InitPlayerBar(int, int);
@@ -35,7 +35,7 @@ void d2_OpenRazziaDialog(int e)
 		if (e != 0) {
 			req.id = 0x727;
 			d2_InitPlayerBar(e, 0);
-			d2_RunCityScrollMapDialog(1, &req, g_14abcd0, d2_RunStadtwacheDispatchDialog, 0);
+			d2_RunCityScrollMapDialog(1, &req, txt_TextEntries[6764], d2_RunStadtwacheDispatchDialog, 0);
 			d2_RestoreHudAfterDialog();
 			sv_ClearObjectSelection();
 		}

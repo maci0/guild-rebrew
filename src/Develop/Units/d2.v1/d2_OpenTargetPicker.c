@@ -18,7 +18,7 @@ void d2_DestroyForm(int);
 int d2_RunOfficeListDialog(int, char*, char*, int, void*);
 int d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
 
-extern char g_14a9de8[];
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 /* ADDRESS: GOLDTL 0x005cd440 */
 /* ADDRESS: GOLD 0x005c1280 */
@@ -74,7 +74,7 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 		e = btn[i];
 		((D2_GUI_CONTROL*) d2_Controls)[e].font = 0x55;
 		d2_ShowCenteredText(
-			*(int*) (g_14a9de8 + order[i] * 4),
+			*(int*) (((char*) &txt_TextEntries[4786]) + order[i] * 4),
 			((D2_GUI_CONTROL*) d2_Controls)[e].x - ((D2_GUI_WINDOW*) d2_CurrentWindow)->x + 0x20,
 			((D2_GUI_CONTROL*) d2_Controls)[e].y - ((D2_GUI_WINDOW*) d2_CurrentWindow)->y - 0x19,
 			200,

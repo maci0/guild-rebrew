@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern int d2_SelectedEntityUiFlags;
-extern int g_14b5874;
+#include "Develop/Units/vfs/txt_text_ids.h"
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -46,11 +46,11 @@ void d2_RunFriedhofKapelleMenu(char* e)
 	while (main_RunFrameLoop((void*) d2_RunFriedhofKapelleMenu, 0x67fff) != 0) {
 		d3_TriggerFriedhofChatScript(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			r1 = RegisterStatusText("contact_PRODUKTION_FRIEDHOFSKAPELLE", g_14b5874, 0x13);
-			r2 = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			r3 = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
-			r4 = RegisterStatusText("ob_GEHILFENBUCH", d2_PersonalbuchTextId, 0xc);
-			r5 = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			r1 = RegisterStatusText("contact_PRODUKTION_FRIEDHOFSKAPELLE", (int) txt_TextEntries[16725], 0x13);
+			r2 = RegisterStatusText("contact_TRANSPORT", (int) txt_TextEntries[TXT_CONTACT_TRANSPORT], 0x15);
+			r3 = RegisterStatusText("ob_MEISTERBRIEF", (int) txt_TextEntries[TXT_MEISTERBRIEF], 0xc);
+			r4 = RegisterStatusText("ob_GEHILFENBUCH", (int) txt_TextEntries[TXT_PERSONALBUCH], 0xc);
+			r5 = RegisterStatusText("contact_LAGER", (int) txt_TextEntries[TXT_CONTACT_LAGER], 0xe);
 			he_DispatchEntityInteractReturn(e);
 		}
 		if (sv_ClickedObjekt != 0) {

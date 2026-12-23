@@ -9,17 +9,7 @@
 #include <string.h>
 
 /* Text-ID / picker globals referenced by the dialog. */
-extern int g_14b5a24;
-extern int g_14b5a28;
-extern int g_14b5a2c;
-extern int g_14b5a48;
-extern int g_14b5a4c;
-extern int g_14b5a50;
-extern int g_14b5a54;
-extern int g_14b5a58;
-extern int g_14b5a5c;
-extern int g_14b5a80;
-extern int g_14b5a84;
+#include "Develop/Units/vfs/txt_text_ids.h"
 
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
@@ -83,7 +73,7 @@ void d2_RunBlutracheDialog(char* entity)
 
 	if ((((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) != 0) {
 		d3snd_PlaySoundEffect(-7, 0, "RAUSWURF", -1);
-		d2_ShowGreenMessageBox(g_14b5a24, g_14b5a28, 0);
+		d2_ShowGreenMessageBox((int) txt_TextEntries[16833], (int) txt_TextEntries[16834], 0);
 		return;
 	}
 	memset(query, 0, sizeof(query));
@@ -93,7 +83,7 @@ void d2_RunBlutracheDialog(char* entity)
 	query[2] = gm_TargetPersonTypeMask;
 	query[4] = 6;
 	query[3] = gm_TargetPersonFilter;
-	target = d2_OpenTargetPicker(query, g_14b5a2c, 0, 0);
+	target = d2_OpenTargetPicker(query, (int) txt_TextEntries[16835], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -106,9 +96,9 @@ void d2_RunBlutracheDialog(char* entity)
 	d2_SetForm(dialog, 2);
 	control = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(control, 0, 5, 0, 1);
-	d2_SetValueGaugeStepLabels(control, 6, g_14b5a48, g_14b5a4c, g_14b5a50, g_14b5a54, g_14b5a58, g_14b5a5c);
+	d2_SetValueGaugeStepLabels(control, 6, (int) txt_TextEntries[16842], (int) txt_TextEntries[16843], (int) txt_TextEntries[16844], (int) txt_TextEntries[16845], (int) txt_TextEntries[16846], (int) txt_TextEntries[16847]);
 	d2_SetForm(dialog, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5a80, g_14b5a84);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, (int) txt_TextEntries[16856], (int) txt_TextEntries[16857]);
 	do {
 		max_val = gm_GetBuildingSlotCapacity(entity) - 1;
 		val = d2_GetControlValue(control);

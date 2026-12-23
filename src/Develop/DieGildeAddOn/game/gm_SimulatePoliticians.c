@@ -1,21 +1,21 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLDDETL)
-#define POLITICIAN_RAIN_EFFECT ((d3_RainEffect))
-#define POLITICIAN_SNOW_EFFECT ((d3_SnowEffect))
+#define POLITICIAN_RAIN_EFFECT ((gm_HourlyWeatherSlots.rain_effect))
+#define POLITICIAN_SNOW_EFFECT ((gm_HourlyWeatherSlots.snow_effect))
 #define POLITICIAN_CHANCE ((0.5f))
 #define POLITICIAN_BUILDING_INST ((lpGebaeudeINST))
 #define POLITICIAN_BUILDING_PROT ((lpGebaeudePROT))
 #define POLITICIAN_GAME_HOUR ((*(int*) ((char*) &gm_GameTime + 0x4)))
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
-#define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
-#define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
+#define POLITICIAN_RAIN_EFFECT (gm_HourlyWeatherSlots.rain_effect)
+#define POLITICIAN_SNOW_EFFECT (gm_HourlyWeatherSlots.snow_effect)
 #define POLITICIAN_CHANCE (0.5f)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
 #else
-#define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
-#define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
+#define POLITICIAN_RAIN_EFFECT (gm_HourlyWeatherSlots.rain_effect)
+#define POLITICIAN_SNOW_EFFECT (gm_HourlyWeatherSlots.snow_effect)
 #define POLITICIAN_CHANCE (0.5f)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
@@ -25,8 +25,6 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 
@@ -45,8 +43,6 @@ typedef struct {
 	char pad1[0x24c];
 } GebProt_559aa0;
 
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 
@@ -65,6 +61,7 @@ extern int he_PickNearestWirtshaus(char* entity, int count, void** list, int* ou
 extern void gm_SearchTable67(int value);
 extern void ch_PlayRandomGesture(char* entity);
 
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDTL 0x00559aa0 */
 /* ADDRESS: GOLDDETL 0x0053fe00 */
 /* ADDRESS: GOLDDE 0x00551780 */
