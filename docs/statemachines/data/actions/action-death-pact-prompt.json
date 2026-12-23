@@ -195,7 +195,7 @@
         "gm_AddTime"
       ],
       "doc": "Late in the day: due = now + 24 hours, then the hour word of the due time is set to 0xc.",
-      "src": "he_AcceptDeathPactPayment.c:19"
+      "src": "he_AcceptDeathPactPayment.c:20"
     },
     {
       "from": "requested",
@@ -208,7 +208,7 @@
         "gm_AddTime"
       ],
       "doc": "The player has six hours to answer the demand of the pact with death. due = now + 6 hours.",
-      "src": "he_AcceptDeathPactPayment.c:24"
+      "src": "he_AcceptDeathPactPayment.c:25"
     },
     {
       "from": "s0",

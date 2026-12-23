@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_DisplaySetupDlgProc` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041adc0` | [`d3_DisplaySetupDlgProc.c`](../../../../src/Develop/Units/d3/d3_DisplaySetupDlgProc.c) |
+| `d3_DisplaySetupDlgProc` | native disassembly | RELOC | GOLDTL `0x0041adc0` | [`d3_DisplaySetupDlgProc.c`](../../../../src/Develop/Units/d3/d3_DisplaySetupDlgProc.c) |
 
 ## Notes
 

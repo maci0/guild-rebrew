@@ -100,7 +100,7 @@
       "to": "foreground",
       "event": "activate",
       "doc": "An activation while already in the foreground is ignored.",
-      "src": "main_WindowProc.c:55"
+      "src": "main_WindowProc.c:57"
     },
     {
       "from": "background",
@@ -108,7 +108,7 @@
       "event": "activate",
       "guard": "!engine_up",
       "doc": "The engine is not open yet, so there is nothing to recover; only the flag is cleared.",
-      "src": "main_WindowProc.c:58"
+      "src": "main_WindowProc.c:60"
     },
     {
       "from": "background",
@@ -126,7 +126,7 @@
         "io_AcquireMouse"
       ],
       "doc": "The 3D device survived the switch. Audio and input are taken back and the game timer runs again.",
-      "src": "main_WindowProc.c:62"
+      "src": "main_WindowProc.c:64"
     },
     {
       "from": "background",
@@ -137,7 +137,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "The device was lost but can be reset right away.",
-      "src": "main_WindowProc.c:70"
+      "src": "main_WindowProc.c:72"
     },
     {
       "from": "background",
@@ -148,7 +148,7 @@
         "Sleep"
       ],
       "doc": "The device is lost and cannot be reset yet, typically while another fullscreen program still owns the display.",
-      "src": "main_WindowProc.c:74"
+      "src": "main_WindowProc.c:76"
     },
     {
       "from": "wait-device",
@@ -159,7 +159,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "The device became resettable.",
-      "src": "main_WindowProc.c:76"
+      "src": "main_WindowProc.c:78"
     },
     {
       "from": "wait-device",
@@ -170,7 +170,7 @@
         "d3_TestCooperativeLevel"
       ],
       "doc": "Still not resettable; the window procedure keeps blocking.",
-      "src": "main_WindowProc.c:74"
+      "src": "main_WindowProc.c:76"
     },
     {
       "from": "reset-device",
@@ -195,7 +195,7 @@
         "io_AcquireMouse"
       ],
       "doc": "Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing.",
-      "src": "main_WindowProc.c:78"
+      "src": "main_WindowProc.c:80"
     },
     {
       "from": "foreground",
@@ -213,7 +213,7 @@
         "SetWindowPos"
       ],
       "doc": "The player switched away: input and audio are released, the game timer stops and the window goes behind all others.",
-      "src": "main_WindowProc.c:101"
+      "src": "main_WindowProc.c:103"
     },
     {
       "from": "foreground",
@@ -223,14 +223,14 @@
         "SetWindowPos"
       ],
       "doc": "Focus is lost before the engine is open; only the flag is set and the window is moved back.",
-      "src": "main_WindowProc.c:109"
+      "src": "main_WindowProc.c:111"
     },
     {
       "from": "background",
       "to": "background",
       "event": "deactivate",
       "doc": "A second deactivation while already in the background is ignored.",
-      "src": "main_WindowProc.c:96"
+      "src": "main_WindowProc.c:98"
     }
   ],
   "notes": [

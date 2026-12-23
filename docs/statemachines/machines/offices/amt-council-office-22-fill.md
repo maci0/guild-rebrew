@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | run |  | Enough buildings | The owners of category 7 buildings are collected as candidates. | `appointed = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3882` |
-| 1 | Enough buildings | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seat is left as it is. |  |  | `aemter.c:3898` |
-| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `aemter.c:3916` |
-| 3 | Pick by wealth | automatic | `richer && has_holder` | Done | A richer candidate replaces the holder. Players are told who lost and who got the seat. | `appointed = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:3925` |
-| 4 | Pick by wealth | automatic | `richer` | Done | The seat was empty and the richest candidate takes it. Players are told. | `appointed = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:3930` |
-| 5 | Pick by wealth | automatic |  | Done | The current holder is still the richest, so nothing changes. |  |  | `aemter.c:3923` |
+| 0 | Idle | run |  | Enough buildings | The owners of category 7 buildings are collected as candidates. | `appointed = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3880` |
+| 1 | Enough buildings | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seat is left as it is. |  |  | `aemter.c:3896` |
+| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `aemter.c:3914` |
+| 3 | Pick by wealth | automatic | `richer && has_holder` | Done | A richer candidate replaces the holder. Players are told who lost and who got the seat. | `appointed = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:3923` |
+| 4 | Pick by wealth | automatic | `richer` | Done | The seat was empty and the richest candidate takes it. Players are told. | `appointed = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:3928` |
+| 5 | Pick by wealth | automatic |  | Done | The current holder is still the richest, so nothing changes. |  |  | `aemter.c:3921` |
 
 ## Events
 

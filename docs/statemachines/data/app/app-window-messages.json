@@ -130,7 +130,7 @@
         "PostQuitMessage"
       ],
       "doc": "The window is being closed, so the program is asked to end.",
-      "src": "main_WindowProc.c:38"
+      "src": "main_WindowProc.c:40"
     },
     {
       "from": "idle",
@@ -144,7 +144,7 @@
         "ValidateRect"
       ],
       "doc": "A repaint request is acknowledged without drawing.",
-      "src": "main_WindowProc.c:41"
+      "src": "main_WindowProc.c:43"
     },
     {
       "from": "idle",
@@ -159,7 +159,7 @@
         "d2_ClearSurface"
       ],
       "doc": "The background is not erased by Windows; the game clears its own surface if it exists.",
-      "src": "main_WindowProc.c:44"
+      "src": "main_WindowProc.c:46"
     },
     {
       "from": "idle",
@@ -170,7 +170,7 @@
         "ret = 0"
       ],
       "doc": "Focus changed; devices, audio and the game timer follow the new focus state.",
-      "src": "main_WindowProc.c:49"
+      "src": "main_WindowProc.c:51"
     },
     {
       "from": "idle",
@@ -184,7 +184,7 @@
         "ValidateRect"
       ],
       "doc": "The wheel message is consumed so Windows does not process it.",
-      "src": "main_WindowProc.c:112"
+      "src": "main_WindowProc.c:114"
     },
     {
       "from": "idle",
@@ -195,7 +195,7 @@
         "ret = 0x424d5144"
       ],
       "doc": "A suspend query is refused. 0x424D5144 is BROADCAST_QUERY_DENY.",
-      "src": "main_WindowProc.c:115"
+      "src": "main_WindowProc.c:117"
     },
     {
       "from": "idle",
@@ -209,7 +209,7 @@
         "msx_ReacquireWaveDriver"
       ],
       "doc": "One audio driver is taken back after another program released it.",
-      "src": "main_WindowProc.c:121"
+      "src": "main_WindowProc.c:123"
     },
     {
       "from": "idle",
@@ -219,63 +219,63 @@
         "DefWindowProcA"
       ],
       "doc": "Unhandled messages, and power messages other than the suspend query, go to Windows.",
-      "src": "main_WindowProc.c:119"
+      "src": "main_WindowProc.c:121"
     },
     {
       "from": "quit",
       "to": "idle",
       "event": "handled",
       "doc": "The program is on its way to end, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc.c:39"
+      "src": "main_WindowProc.c:41"
     },
     {
       "from": "paint",
       "to": "idle",
       "event": "handled",
       "doc": "Nothing had to be redrawn, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc.c:42"
+      "src": "main_WindowProc.c:44"
     },
     {
       "from": "erase",
       "to": "idle",
       "event": "handled",
       "doc": "Windows is told that the background is already erased (1), so it does not paint over the game picture.",
-      "src": "main_WindowProc.c:48"
+      "src": "main_WindowProc.c:50"
     },
     {
       "from": "activate",
       "to": "idle",
       "event": "handled",
       "doc": "The game has adapted to gaining or losing the focus, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc.c:94"
+      "src": "main_WindowProc.c:96"
     },
     {
       "from": "wheel",
       "to": "idle",
       "event": "handled",
       "doc": "The wheel message is used up and Windows is told so (1).",
-      "src": "main_WindowProc.c:113"
+      "src": "main_WindowProc.c:115"
     },
     {
       "from": "power",
       "to": "idle",
       "event": "handled",
       "doc": "The PC is kept from suspending while the game runs: Windows gets the deny value.",
-      "src": "main_WindowProc.c:116"
+      "src": "main_WindowProc.c:118"
     },
     {
       "from": "wave",
       "to": "idle",
       "event": "handled",
       "doc": "The sound driver has been dealt with, and Windows is told the message was handled (0).",
-      "src": "main_WindowProc.c:122"
+      "src": "main_WindowProc.c:124"
     },
     {
       "from": "default",
       "to": "idle",
       "event": "handled",
       "doc": "Windows has handled the message itself; the result of DefWindowProcA is passed on.",
-      "src": "main_WindowProc.c:119"
+      "src": "main_WindowProc.c:121"
     }
   ],
   "notes": [

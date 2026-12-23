@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunHandelSuchenDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x0059ecc0` | [`d2_RunHandelSuchenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c) |
+| `d2_RunHandelSuchenDialog` | native disassembly | RELOC | GOLDTL `0x0059ecc0` | [`d2_RunHandelSuchenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c) |
 
 ## Notes
 

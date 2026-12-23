@@ -127,7 +127,7 @@
         "voices = 0",
         "sample = 0"
       ],
-      "src": "ch_Update.c:48",
+      "src": "ch_Update.c:49",
       "doc": "A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched."
     },
     {

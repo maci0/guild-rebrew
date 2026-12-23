@@ -1021,11 +1021,6 @@
     "reason": "Helper of turn events 0x32 and 0x33: picks one of the person's first eight shops or workshops at random and sells off the given share of every stocked good in its store."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_EntitiesDifferByOwnerPtr.c",
-    "verdict": "stateless",
-    "reason": "Tells whether two persons have different home buildings at +0x16c."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_EntityKindMatchesAny.c",
     "verdict": "stateless",
     "reason": "Tells whether a person's trade byte +0x164 equals any of the listed values; no caller in the C sources."

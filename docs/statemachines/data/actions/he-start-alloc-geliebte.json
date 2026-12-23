@@ -92,7 +92,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "he_StartAllocGeliebte.c:22",
+      "src": "he_StartAllocGeliebte.c:24",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -108,7 +108,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:29",
+      "src": "he_StartAllocGeliebte.c:31",
       "doc": "The chosen character no longer exists."
     },
     {
@@ -124,7 +124,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:33",
+      "src": "he_StartAllocGeliebte.c:35",
       "doc": "The chosen character is already somebody's lover."
     },
     {
@@ -143,7 +143,7 @@
         "cm_SendTraceEnd",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:37",
+      "src": "he_StartAllocGeliebte.c:39",
       "doc": "The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32."
     }
   ],

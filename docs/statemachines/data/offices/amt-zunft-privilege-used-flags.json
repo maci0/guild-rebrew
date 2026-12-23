@@ -105,7 +105,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Price manipulation is marked as used for this character.",
-      "src": "aemter.c:4664"
+      "src": "aemter.c:4662"
     },
     {
       "from": "*",
@@ -118,7 +118,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The unrest privilege is marked as used for this character.",
-      "src": "aemter.c:4742"
+      "src": "aemter.c:4740"
     },
     {
       "from": "*",
@@ -131,7 +131,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The office intrigue is marked as used, even when the attempt failed.",
-      "src": "aemter.c:4823"
+      "src": "aemter.c:4821"
     },
     {
       "from": "*",

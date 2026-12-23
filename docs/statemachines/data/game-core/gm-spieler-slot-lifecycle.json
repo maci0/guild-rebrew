@@ -165,7 +165,7 @@
         "alive = 100"
       ],
       "doc": "The first slot with id 0xffff is taken for the new person.",
-      "src": "spiel.c:5704"
+      "src": "spiel.c:5856"
     },
     {
       "from": "dead-held",
@@ -175,7 +175,7 @@
         "alive = 100"
       ],
       "doc": "No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again.",
-      "src": "spiel.c:5710"
+      "src": "spiel.c:5862"
     },
     {
       "from": "allocating",
@@ -185,7 +185,7 @@
         "ret = 0xffff"
       ],
       "doc": "A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code.",
-      "src": "spiel.c:6048"
+      "src": "spiel.c:6200"
     },
     {
       "from": "allocating",
@@ -194,7 +194,7 @@
         "ret = 1"
       ],
       "doc": "The person is complete and the caller gets the slot index.",
-      "src": "spiel.c:6296"
+      "src": "spiel.c:6448"
     },
     {
       "from": "alive",
@@ -256,7 +256,7 @@
       "to": "swapped",
       "event": "swap-identity",
       "doc": "This slot belongs to the heir. The dying head's record is moved in here with role 9.",
-      "src": "spiel.c:5595"
+      "src": "spiel.c:5747"
     },
     {
       "from": "swapped",
@@ -268,7 +268,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The old head, now in the heir's former slot, is killed with its data kept.",
-      "src": "spiel.c:5658"
+      "src": "spiel.c:5810"
     },
     {
       "from": "alive",

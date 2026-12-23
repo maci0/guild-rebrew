@@ -150,7 +150,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5602",
+      "src": "command.c:5918",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -192,7 +192,7 @@
         "gm_AddTime"
       ],
       "doc": "Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes.",
-      "src": "he_RunBetriebsPruefung.c:78"
+      "src": "he_RunBetriebsPruefung.c:86"
     },
     {
       "from": "s1",
@@ -200,7 +200,7 @@
       "event": "tick",
       "guard": "walking",
       "doc": "Due time = now + 4 minutes, state stays 1.",
-      "src": "he_RunBetriebsPruefung.c:85"
+      "src": "he_RunBetriebsPruefung.c:93"
     },
     {
       "from": "s1",
@@ -219,7 +219,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7.",
-      "src": "he_RunBetriebsPruefung.c:125"
+      "src": "he_RunBetriebsPruefung.c:133"
     },
     {
       "from": "s1",
@@ -235,7 +235,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Text 0x1a76 to the action owner, 0x1a78 to the building owner.",
-      "src": "he_RunBetriebsPruefung.c:103"
+      "src": "he_RunBetriebsPruefung.c:111"
     },
     {
       "from": "s2",
@@ -248,7 +248,7 @@
         "he_FreeAction"
       ],
       "doc": "The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record.",
-      "src": "he_RunBetriebsPruefung.c:138"
+      "src": "he_RunBetriebsPruefung.c:147"
     }
   ],
   "notes": [

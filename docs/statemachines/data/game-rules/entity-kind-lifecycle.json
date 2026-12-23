@@ -17,7 +17,7 @@
     },
     {
       "function": "gm_TransferEntityBuildings",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005099e0",
       "basis": "native"

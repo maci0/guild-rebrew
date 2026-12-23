@@ -56,8 +56,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `hour >= 0x17` | 0 Open popup | Late in the day: due = now + 24 hours, then the hour word of the due time is set to 0xc. | `delay_hours = 0x18` | `gm_AddTime` | `he_AcceptDeathPactPayment.c:19` |
-| 1 | Record allocated | create |  | 0 Open popup | The player has six hours to answer the demand of the pact with death. due = now + 6 hours. | `delay_hours = 6` | `gm_AddTime` | `he_AcceptDeathPactPayment.c:24` |
+| 0 | Record allocated | create | `hour >= 0x17` | 0 Open popup | Late in the day: due = now + 24 hours, then the hour word of the due time is set to 0xc. | `delay_hours = 0x18` | `gm_AddTime` | `he_AcceptDeathPactPayment.c:20` |
+| 1 | Record allocated | create |  | 0 Open popup | The player has six hours to answer the demand of the pact with death. due = now + 6 hours. | `delay_hours = 6` | `gm_AddTime` | `he_AcceptDeathPactPayment.c:25` |
 | 2 | 0 Open popup | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 3 | 1 Popup open | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 4 | -2 Cancelled | tick |  | Record freed | The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record. | `result = 4` | `d2_CloseActionPopup` `he_FreeAction` | `he_HandleDeathPactPrompt.c:47` |

@@ -866,7 +866,7 @@ Game functions cited as the source of a machine.
 | `d2_DrawProduktionSlotGrid` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_DrawSpriteGridSlot` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_DrawStatusBannerText` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | RELOC |
-| `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | SIZE_MISMATCH |
+| `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | NEAR_MATCHING |
 | `d2_EnterBuildingObjekt` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | native | SIZE_MISMATCH |
 | `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
 | `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | NEAR_MATCHING |
@@ -1135,7 +1135,7 @@ Game functions cited as the source of a machine.
 | `d2_RunGraveyardDialog` | [Graveyard grave entry](machines/ui/ui-d2-graveyard-dialog.md) | source | RELOC |
 | `d2_RunGraveyardDialog` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunGraveyardPickerDialog` | [Graveyard grave picker](machines/ui/ui-d2-graveyard-picker-dialog.md) | native | SIZE_MISMATCH |
-| `d2_RunHandelSuchenDialog` | [Handel suchen (search for trade) dialog](machines/ui/ui-d2-handel-suchen-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunHandelSuchenDialog` | [Handel suchen (search for trade) dialog](machines/ui/ui-d2-handel-suchen-dialog.md) | native | RELOC |
 | `d2_RunHighOfficePrivilegeDialog` | [High office privilege entry](machines/ui/ui-d2-high-office-privilege-dialog.md) | source | RELOC |
 | `d2_RunHighOfficePrivilegeDialog` | [Office, title and council screens](machines/ui/map-ui-office.md) | source | RELOC |
 | `d2_RunHolzfaellerInteriorHud` | [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) | source | RELOC |
@@ -1587,7 +1587,7 @@ Game functions cited as the source of a machine.
 | `d3_DispatchBinaryChunks` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | RELOC |
 | `d3_DispatchBinaryChunks` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | RELOC |
 | `d3_DispatchBinaryChunks` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | RELOC |
-| `d3_DisplaySetupDlgProc` | [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md) | native | SIZE_MISMATCH |
+| `d3_DisplaySetupDlgProc` | [Display setup dialog procedure](machines/engine3d/d3-display-setup-dialog.md) | native | RELOC |
 | `d3_DisposeObject` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | RELOC |
 | `d3_DisposeObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
 | `d3_DisposeSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | RELOC |
@@ -1761,7 +1761,7 @@ Game functions cited as the source of a machine.
 | `d3_StartChildAnimByName` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | RELOC |
 | `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
 | `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
-| `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | SIZE_MISMATCH |
+| `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | NEAR_MATCHING |
 | `d3_StepObjectBasisTransform` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | SIZE_MISMATCH |
 | `d3_StepParticleEmitter` | [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md) | source | RELOC |
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | NEAR_MATCHING |
@@ -1809,8 +1809,8 @@ Game functions cited as the source of a machine.
 | `d3_UpdateCannonProjectiles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateCharacterBoxSelection` | [Rubber band character selection mark](machines/engine3d/d3-character-box-selection.md) | source | RELOC |
 | `d3_UpdateChildObjectLightCallback` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | SIZE_MISMATCH |
-| `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | SIZE_MISMATCH |
+| `d3_UpdateConquerFlag` | [Battle flag point marker](machines/engine3d/d3-conquer-flag.md) | native | RELOC |
+| `d3_UpdateConquerFlag` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | RELOC |
 | `d3_UpdateDaylightPhase` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | RELOC |
 | `d3_UpdateDaylightPhase` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | RELOC |
 | `d3_UpdateDaylightPhase` | [Daylight phase and scene lighting](machines/engine3d/d3-daylight-phase.md) | source | RELOC |
@@ -1823,7 +1823,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateDriftEmitter` | [Emitter particle phase oscillators](machines/engine3d/d3-emitter-particle-phase.md) | source | RELOC |
 | `d3_UpdateDriftEmitter` | [Particle emitter lifecycle](machines/engine3d/d3-particle-emitter-lifecycle.md) | source | RELOC |
 | `d3_UpdateExplosionParticles` | [Explosion fragment track](machines/engine3d/d3-explosion-particles.md) | source | RELOC |
-| `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | SIZE_MISMATCH |
+| `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | RELOC |
 | `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | SIZE_MISMATCH |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | NEAR_MATCHING |
 | `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | RELOC |
@@ -1872,7 +1872,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | RELOC |
-| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | NEAR_MATCHING |
+| `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSoundSourcePan` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | RELOC |
 | `d3_UpdateSoundSourceVolume` | [Positional sound source voice](machines/engine3d/d3snd-positional-source-voice.md) | source | RELOC |
 | `d3_UpdateSunRays` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | native | SIZE_MISMATCH |
@@ -1908,11 +1908,11 @@ Game functions cited as the source of a machine.
 | `d3snd_PlayAmbientVoice` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | RELOC |
 | `d3snd_PlayAmbientVoice` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | RELOC |
 | `d3snd_StopAllAmbientVoices` | [Interior ambient voice list](machines/engine3d/d3snd-interior-ambient-voices.md) | source | RELOC |
-| `d3snd_UpdateAmbientSources` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | SIZE_MISMATCH |
-| `d3snd_UpdateAmbientSources` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | SIZE_MISMATCH |
-| `d3snd_UpdateAmbientSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | SIZE_MISMATCH |
-| `d3snd_UpdateAmbientSources` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | SIZE_MISMATCH |
-| `d3snd_UpdateAmbientSources` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | SIZE_MISMATCH |
+| `d3snd_UpdateAmbientSources` | [3D engine overview](machines/engine3d/engine3d-overview.md) | native | NEAR_MATCHING |
+| `d3snd_UpdateAmbientSources` | [Ambient water sound sources](machines/engine3d/d3snd-ambient-water-sources.md) | native | NEAR_MATCHING |
+| `d3snd_UpdateAmbientSources` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | native | NEAR_MATCHING |
+| `d3snd_UpdateAmbientSources` | [Water probe direction state](machines/engine3d/d3snd-water-probe-slot.md) | native | NEAR_MATCHING |
+| `d3snd_UpdateAmbientSources` | [Water splash one-shot timer](machines/engine3d/d3snd-water-splash-timer.md) | native | NEAR_MATCHING |
 | `d3snd_UpdateRainSoundTier` | [Rain sound intensity tiers](machines/engine3d/d3snd-rain-sound-tier.md) | source | RELOC |
 | `d3snd_UpdateRainSoundTier` | [Sounds in the 3D world](machines/engine3d/map-engine3d-sound.md) | source | RELOC |
 | `d3snd_UpdateRainSoundTier` | [Wind gust timer](machines/engine3d/d3snd-wind-gust-timer.md) | source | RELOC |
@@ -2488,8 +2488,8 @@ Game functions cited as the source of a machine.
 | `he_AllocRndGeselle` | [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) | source | RELOC |
 | `he_AllocSellObjekt` | [Mercenary plunder action, kind 0x57](machines/actions/action-0x57-soeldner-pluendern.md) | source | RELOC |
 | `he_AllocTransport` | [Transport action (kind 0x0f)](machines/actions/he-run-transport.md) | source | RELOC |
-| `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | NEAR_MATCHING |
-| `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | NEAR_MATCHING |
+| `he_AssignActionSlot` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | native | RELOC |
+| `he_AssignActionSlot` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | native | RELOC |
 | `he_BroadcastLeaderboard` | [Action 0x79: periodic player ranking broadcast](machines/actions/action-0x79-leaderboard.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `he_CancelInvalidBuildingAction` | [Active action list dispatch (he_RunQueuedActions)](machines/actions/action-queued-dispatch.md) | source | RELOC |

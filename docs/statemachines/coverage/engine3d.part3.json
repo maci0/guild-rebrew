@@ -128,11 +128,6 @@
     "machine": "d3sm-mesh-draw-gate"
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_AcquireAmbientVoice.c",
-    "verdict": "machine",
-    "machine": "d3snd-ambient-voice-slot"
-  },
-  {
     "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
     "verdict": "machine",
     "machine": "d3snd-ambient-water-sources"

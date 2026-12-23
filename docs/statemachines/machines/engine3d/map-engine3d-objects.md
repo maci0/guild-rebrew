@@ -156,7 +156,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_ReleaseAnim` | C source | RELOC | GOLDTL `0x00434760` | [`d3_ReleaseAnim.c`](../../../../src/Develop/Units/d3/d3_ReleaseAnim.c) |
 | `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`PreloadAnim.c`](../../../../src/Develop/Units/d3/PreloadAnim.c) |
-| `d3_UpdateConquerFlag` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d87f0` | [`d3_UpdateConquerFlag.c`](../../../../src/Develop/Units/d3/d3_UpdateConquerFlag.c) |
+| `d3_UpdateConquerFlag` | native disassembly | RELOC | GOLDTL `0x004d87f0` | [`d3_UpdateConquerFlag.c`](../../../../src/Develop/Units/d3/d3_UpdateConquerFlag.c) |
 | `d3_GetObjectMesh` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00436930` | [`d3_GetObjectMesh.c`](../../../../src/Develop/Units/d3/d3_GetObjectMesh.c) |
 | `d3_UpdateBuildStageMeshes` | C source | RELOC | GOLDTL `0x00573e10` | [`d3_UpdateBuildStageMeshes.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c) |
 | `d3_HandleDebugObjectInput` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |

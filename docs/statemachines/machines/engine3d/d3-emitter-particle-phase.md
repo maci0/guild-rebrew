@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3_particle_emitters.c:205` |
-| 1 | any state | update | `phase + elapsed * rate >= 6283 \|\| phase + elapsed * rate <= -6283` | Wrapped | The wave completed a cycle and continues from the start of the next one. | `phase = (phase + elapsed * rate) % 6283` |  | `d3_particle_emitters.c:279` |
-| 2 | any state | update |  | Advancing | Time passed, so the wave moves on. | `phase = phase + elapsed * rate` |  | `d3_particle_emitters.c:275` |
+| 0 | any state | spawn |  | Advancing | A new particle starts each of its waves at a random point, so particles do not pulse in step. | `phase = rnd` |  | `d3_particle_emitters.c:207` |
+| 1 | any state | update | `phase + elapsed * rate >= 6283 \|\| phase + elapsed * rate <= -6283` | Wrapped | The wave completed a cycle and continues from the start of the next one. | `phase = (phase + elapsed * rate) % 6283` |  | `d3_particle_emitters.c:281` |
+| 2 | any state | update |  | Advancing | Time passed, so the wave moves on. | `phase = phase + elapsed * rate` |  | `d3_particle_emitters.c:277` |
 
 ## Events
 
@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.
-- The same statements appear for the drift emitter at d3_particle_emitters.c:528 to 513.
+- The same statements appear for the drift emitter at d3_particle_emitters.c:530 to 513.

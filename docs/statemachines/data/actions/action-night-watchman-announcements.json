@@ -131,7 +131,7 @@
         "he_FreeAction"
       ],
       "doc": "The day changed: the record is freed in any state.",
-      "src": "he_RunNightWatchmanAnnouncements.c:44"
+      "src": "he_RunNightWatchmanAnnouncements.c:46"
     },
     {
       "from": "s0",
@@ -147,7 +147,7 @@
         "gm_RandomMod"
       ],
       "doc": "Signal sound, and with voice_roll the spoken morning lines chosen by the opening hour (7, 8 with a season 2 variant, 9) plus a 2 in 10 extra line. Due time = now with hour = closing hour, minute 0.",
-      "src": "he_RunNightWatchmanAnnouncements.c:120"
+      "src": "he_RunNightWatchmanAnnouncements.c:122"
     },
     {
       "from": "s0",
@@ -157,7 +157,7 @@
         "gm_AddTime"
       ],
       "doc": "Not the opening hour: due time = now, then gm_AddTime(gm_GameTime, 0, 0, 1).",
-      "src": "he_RunNightWatchmanAnnouncements.c:55"
+      "src": "he_RunNightWatchmanAnnouncements.c:57"
     },
     {
       "from": "s1",
@@ -173,7 +173,7 @@
         "gm_RandomMod"
       ],
       "doc": "Evening lines chosen by the closing hour (19, 20 with a season 2 variant, 21). Due time = today 0x16:0x1e.",
-      "src": "he_RunNightWatchmanAnnouncements.c:193"
+      "src": "he_RunNightWatchmanAnnouncements.c:195"
     },
     {
       "from": "s1",
@@ -182,7 +182,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:128",
+      "src": "he_RunNightWatchmanAnnouncements.c:130",
       "doc": "It is not closing time yet. The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -199,7 +199,7 @@
         "he_FreeAction"
       ],
       "doc": "Signal sound and, with voice_roll, NACHTWAECHTER_NACHTS_ENDE.",
-      "src": "he_RunNightWatchmanAnnouncements.c:212"
+      "src": "he_RunNightWatchmanAnnouncements.c:214"
     },
     {
       "from": "s2",
@@ -208,7 +208,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:198",
+      "src": "he_RunNightWatchmanAnnouncements.c:200",
       "doc": "The time is outside the night window (hour 22 or later, minutes 30 to 49). The watchman stays silent; the due time is set to now and gm_AddTime(&gm_GameTime, 0, 0, 1) runs, as in state 0."
     },
     {
@@ -218,28 +218,28 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunNightWatchmanAnnouncements.c:216",
+      "src": "he_RunNightWatchmanAnnouncements.c:218",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:214",
+      "src": "he_RunNightWatchmanAnnouncements.c:216",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:214",
+      "src": "he_RunNightWatchmanAnnouncements.c:216",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNightWatchmanAnnouncements.c:214",
+      "src": "he_RunNightWatchmanAnnouncements.c:216",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

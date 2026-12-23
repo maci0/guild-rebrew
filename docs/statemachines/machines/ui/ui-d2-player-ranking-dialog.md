@@ -49,13 +49,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The ranking is requested and the players are ranked. | `close_requested = 0` | `gm_RankPlayers` | `d2_RunPlayerRankingDialog.c:75` |
-| 1 | Prechecks | automatic | `count == 0` | Rejected | There is no player to rank, so the screen does not open. |  |  | `d2_RunPlayerRankingDialog.c:76` |
-| 2 | Prechecks | automatic | `!tutorial_allows` | Rejected | The tutorial does not allow the ranking at this point. |  |  | `d2_RunPlayerRankingDialog.c:79` |
-| 3 | Prechecks | automatic |  | Dialog loop | The ranking opens. The tutorial is told that screen 10 opened, a form sized for the player count is loaded and one row per player is drawn. | `big_form = count > 6`<br>`row_step = count <= 4 ? 0x50 : 0x3a` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunPlayerRankingDialog.c:82` |
-| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog.c:124` |
-| 5 | Dialog loop | frame | `close_requested` | Closed | The ranking disappears and the tutorial is notified. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunPlayerRankingDialog.c:128` |
-| 6 | Dialog loop | frame |  | Dialog loop | An idle frame: the ranking stays on screen unchanged. |  |  | `d2_RunPlayerRankingDialog.c:127` |
+| 0 | Not running | enter |  | Prechecks | The ranking is requested and the players are ranked. | `close_requested = 0` | `gm_RankPlayers` | `d2_RunPlayerRankingDialog.c:74` |
+| 1 | Prechecks | automatic | `count == 0` | Rejected | There is no player to rank, so the screen does not open. |  |  | `d2_RunPlayerRankingDialog.c:75` |
+| 2 | Prechecks | automatic | `!tutorial_allows` | Rejected | The tutorial does not allow the ranking at this point. |  |  | `d2_RunPlayerRankingDialog.c:78` |
+| 3 | Prechecks | automatic |  | Dialog loop | The ranking opens. The tutorial is told that screen 10 opened, a form sized for the player count is loaded and one row per player is drawn. | `big_form = count > 6`<br>`row_step = count <= 4 ? 0x50 : 0x3a` | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_AddWindowValueGauge` `d2_SetElementValue` | `d2_RunPlayerRankingDialog.c:81` |
+| 4 | Dialog loop | right-click |  | Dialog loop | The player dismisses the ranking with the right mouse button. | `close_requested = 1` |  | `d2_RunPlayerRankingDialog.c:123` |
+| 5 | Dialog loop | frame | `close_requested` | Closed | The ranking disappears and the tutorial is notified. |  | `d2_DestroyForm` `d2_DispatchTutorialInput` | `d2_RunPlayerRankingDialog.c:127` |
+| 6 | Dialog loop | frame |  | Dialog loop | An idle frame: the ranking stays on screen unchanged. |  |  | `d2_RunPlayerRankingDialog.c:126` |
 
 ## Events
 

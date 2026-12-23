@@ -79,9 +79,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | Being created | Replica: the create handler does nothing. The state arrives with cm_ExSetHE. |  |  | `he_StartAllocGeliebte.c:22` |
-| 1 | Being created | create | `!lover_found \|\| lover_taken` | -1 Finished or cancelled | The chosen person is gone or is already somebody's lover, so no relationship starts. |  | `cm_SendSetHE` | `he_StartAllocGeliebte.c:30` |
-| 2 | Being created | create |  | 2 Starting | The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1. |  | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_StartAllocGeliebte.c:44` |
+| 0 | Being created | create | `replica` | Being created | Replica: the create handler does nothing. The state arrives with cm_ExSetHE. |  |  | `he_StartAllocGeliebte.c:24` |
+| 1 | Being created | create | `!lover_found \|\| lover_taken` | -1 Finished or cancelled | The chosen person is gone or is already somebody's lover, so no relationship starts. |  | `cm_SendSetHE` | `he_StartAllocGeliebte.c:32` |
+| 2 | Being created | create |  | 2 Starting | The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1. |  | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `cm_SendSetHE` | `he_StartAllocGeliebte.c:46` |
 | 3 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f.c:30` |
 | 4 | -2 Owner invalid | tick | `replica` | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x6f.c:35` |
 | 5 | -2 Owner invalid | tick |  | Freed | Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty. | `favor_penalty = (-8 - days) * 5` | `cm_RequestChangeBits` `cm_RequestCopyEntityData` `he_FreeAction` | `he_RunAction0x6f.c:49` |

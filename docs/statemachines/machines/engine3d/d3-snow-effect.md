@@ -73,7 +73,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_CreateSnowEffect.c`](../../../../src/Develop/Units/d3/d3_CreateSnowEffect.c) |
 | `d3_SetSnowEffectOptions` | C source | RELOC | GOLDTL `0x00416300` | [`d3_SetSnowEffectOptions.c`](../../../../src/Develop/Units/d3/d3_SetSnowEffectOptions.c) |
-| `d3_UpdateSnowFlakes` | native disassembly | NEAR_MATCHING | GOLDTL `0x00416540` | [`d3_UpdateSnowFlakes.c`](../../../../src/Develop/Units/d3/d3_UpdateSnowFlakes.c) |
+| `d3_UpdateSnowFlakes` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00416540` | [`d3_UpdateSnowFlakes.c`](../../../../src/Develop/Units/d3/d3_UpdateSnowFlakes.c) |
 
 ## Sub-machines
 

@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update.c:48` |
+| 0 | any state | new-pass |  | same state | A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched. | `voices = 0`<br>`sample = 0` |  | `ch_Update.c:49` |
 | 1 | Waiting for a footfall frame | walk-step | `gated \|\| frame == last` | Waiting for a footfall frame | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:37` |
 | 2 | Footfall frame latched | walk-step | `gated \|\| frame == last` | Footfall frame latched | The sound is suppressed, or the animation is still on the frame that already sounded. | `sample = 0` |  | `ch_PlayFootstepSound.c:50` |
 | 3 | Footfall frame latched | walk-step | `frame != 4 && frame != 12 && frame != 18 && frame != 24` | Waiting for a footfall frame | The latch keeps the old frame. | `sample = 0` |  | `ch_PlayFootstepSound.c:53` |

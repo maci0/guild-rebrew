@@ -841,12 +841,6 @@
     "reason": "Queues command 0x38 with building, new owner and previous owner."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetObjektRoute.c",
-    "verdict": "part-of",
-    "machine": "cm-command-dispatch-60-69",
-    "reason": "Copies an object's route points into a buffer, stages them (0x40 bytes each) and queues command 0x68 with the object id and point count; native GOLDTL 0x004c6e20 does the same."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-60-69",

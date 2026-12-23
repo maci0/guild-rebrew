@@ -49,17 +49,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | In the foreground | activate |  | In the foreground | An activation while already in the foreground is ignored. |  |  | `main_WindowProc.c:55` |
-| 1 | In the background | activate | `!engine_up` | In the foreground | The engine is not open yet, so there is nothing to recover; only the flag is cleared. |  |  | `main_WindowProc.c:58` |
-| 2 | In the background | activate | `coop == 0 \|\| coop == 1` | In the foreground | The 3D device survived the switch. Audio and input are taken back and the game timer runs again. | `timer_paused = 0`<br>`devices_acquired = 1` | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:62` |
-| 3 | In the background | activate | `coop == 2` | Rebuilding device objects | The device was lost but can be reset right away. |  | `d3_TestCooperativeLevel` | `main_WindowProc.c:70` |
-| 4 | In the background | activate |  | Waiting for the 3D device | The device is lost and cannot be reset yet, typically while another fullscreen program still owns the display. |  | `d3_TestCooperativeLevel` `Sleep` | `main_WindowProc.c:74` |
-| 5 | Waiting for the 3D device | poll | `coop == 2` | Rebuilding device objects | The device became resettable. |  | `d3_TestCooperativeLevel` | `main_WindowProc.c:76` |
-| 6 | Waiting for the 3D device | poll |  | Waiting for the 3D device | Still not resettable; the window procedure keeps blocking. |  | `Sleep` `d3_TestCooperativeLevel` | `main_WindowProc.c:74` |
-| 7 | Rebuilding device objects | poll |  | In the foreground | Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing. | `timer_paused = 0`<br>`devices_acquired = 1` | `d3_ReleaseRenderVertexBuffers` `d3_ReleaseBackBuffer` `d2_OnLostRenderToSurface` `d2_ReleaseQuadVertexBufferThunk` `d3_ResetDeviceObjects` `d2_RebuildQuadVertexBuffer` `d2_ResetRenderToSurface` `d3_AcquireBackBuffer` `d3_CreateRenderVertexBuffers` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:78` |
-| 8 | In the foreground | deactivate | `engine_up` | In the background | The player switched away: input and audio are released, the game timer stops and the window goes behind all others. | `timer_paused = 1`<br>`devices_acquired = 0` | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc.c:101` |
-| 9 | In the foreground | deactivate |  | In the background | Focus is lost before the engine is open; only the flag is set and the window is moved back. |  | `SetWindowPos` | `main_WindowProc.c:109` |
-| 10 | In the background | deactivate |  | In the background | A second deactivation while already in the background is ignored. |  |  | `main_WindowProc.c:96` |
+| 0 | In the foreground | activate |  | In the foreground | An activation while already in the foreground is ignored. |  |  | `main_WindowProc.c:57` |
+| 1 | In the background | activate | `!engine_up` | In the foreground | The engine is not open yet, so there is nothing to recover; only the flag is cleared. |  |  | `main_WindowProc.c:60` |
+| 2 | In the background | activate | `coop == 0 \|\| coop == 1` | In the foreground | The 3D device survived the switch. Audio and input are taken back and the game timer runs again. | `timer_paused = 0`<br>`devices_acquired = 1` | `d3_TestCooperativeLevel` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:64` |
+| 3 | In the background | activate | `coop == 2` | Rebuilding device objects | The device was lost but can be reset right away. |  | `d3_TestCooperativeLevel` | `main_WindowProc.c:72` |
+| 4 | In the background | activate |  | Waiting for the 3D device | The device is lost and cannot be reset yet, typically while another fullscreen program still owns the display. |  | `d3_TestCooperativeLevel` `Sleep` | `main_WindowProc.c:76` |
+| 5 | Waiting for the 3D device | poll | `coop == 2` | Rebuilding device objects | The device became resettable. |  | `d3_TestCooperativeLevel` | `main_WindowProc.c:78` |
+| 6 | Waiting for the 3D device | poll |  | Waiting for the 3D device | Still not resettable; the window procedure keeps blocking. |  | `Sleep` `d3_TestCooperativeLevel` | `main_WindowProc.c:76` |
+| 7 | Rebuilding device objects | poll |  | In the foreground | Device objects are rebuilt, then audio, input and the timer resume and the player can go on playing. | `timer_paused = 0`<br>`devices_acquired = 1` | `d3_ReleaseRenderVertexBuffers` `d3_ReleaseBackBuffer` `d2_OnLostRenderToSurface` `d2_ReleaseQuadVertexBufferThunk` `d3_ResetDeviceObjects` `d2_RebuildQuadVertexBuffer` `d2_ResetRenderToSurface` `d3_AcquireBackBuffer` `d3_CreateRenderVertexBuffers` `msx_ReacquireAllWaveDrivers` `io_AcquireKeyboard` `io_AcquireMouse` | `main_WindowProc.c:80` |
+| 8 | In the foreground | deactivate | `engine_up` | In the background | The player switched away: input and audio are released, the game timer stops and the window goes behind all others. | `timer_paused = 1`<br>`devices_acquired = 0` | `io_AcquireKeyboard` `io_AcquireMouse` `msx_ReleaseAllDrivers` `SetWindowPos` | `main_WindowProc.c:103` |
+| 9 | In the foreground | deactivate |  | In the background | Focus is lost before the engine is open; only the flag is set and the window is moved back. |  | `SetWindowPos` | `main_WindowProc.c:111` |
+| 10 | In the background | deactivate |  | In the background | A second deactivation while already in the background is ignored. |  |  | `main_WindowProc.c:98` |
 
 ## Events
 

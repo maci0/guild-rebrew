@@ -317,11 +317,6 @@
     "reason": "Returns the water type of the run in the block's water table that contains the grid cell, -1 when none."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetFormatBpp.c",
-    "verdict": "lookup",
-    "reason": "Maps a surface format id 0x14 to 0x1f to bits per pixel through a fixed table."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_GetFormatName.c",
     "verdict": "lookup",
     "reason": "Maps a surface format id 0x14 to 0x1f to its entry in d3_FormatNameTable."
@@ -1669,11 +1664,6 @@
     "file": "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c",
     "verdict": "stateless",
     "reason": "Visitor callback: appends flagged objects to a list of four."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateOutline.c",
-    "verdict": "stateless",
-    "reason": "Orders points into a polygon outline; no state is kept."
   },
   {
     "file": "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c",

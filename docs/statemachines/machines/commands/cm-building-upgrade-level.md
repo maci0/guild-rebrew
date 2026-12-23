@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Below highest level | upgrade | `!found` | Below highest level | The building to upgrade does not exist. | `ret = 1` |  | `command.c:6539` |
-| 1 | Below highest level | upgrade | `level + 1 >= max_level` | Highest level | The owner extends the building to its final level. Half of the damage is repaired on the way. | `level++`<br>`cond += (100 - cond) / 2`<br>`ret = 0` | `gm_SetBuildingWorkerLimits` `gm_AllocBuildingDefaults` `gv_UpgradeField` `gm_ObjectsAvailble` | `command.c:6549` |
-| 2 | Below highest level | upgrade |  | Below highest level | The owner extends the building by one level. Half of the damage is repaired on the way. | `level++`<br>`cond += (100 - cond) / 2`<br>`ret = 0` | `gm_SetBuildingWorkerLimits` `gm_AllocBuildingDefaults` `gv_UpgradeField` `gm_ObjectsAvailble` | `command.c:6549` |
-| 3 | Highest level | upgrade |  | Highest level | No further upgrade exists for this building. Reports 'cm_ExSetGebUpgrade(): already highest level'. | `ret = 1` |  | `command.c:6546` |
+| 0 | Below highest level | upgrade | `!found` | Below highest level | The building to upgrade does not exist. | `ret = 1` |  | `command.c:6855` |
+| 1 | Below highest level | upgrade | `level + 1 >= max_level` | Highest level | The owner extends the building to its final level. Half of the damage is repaired on the way. | `level++`<br>`cond += (100 - cond) / 2`<br>`ret = 0` | `gm_SetBuildingWorkerLimits` `gm_AllocBuildingDefaults` `gv_UpgradeField` `gm_ObjectsAvailble` | `command.c:6865` |
+| 2 | Below highest level | upgrade |  | Below highest level | The owner extends the building by one level. Half of the damage is repaired on the way. | `level++`<br>`cond += (100 - cond) / 2`<br>`ret = 0` | `gm_SetBuildingWorkerLimits` `gm_AllocBuildingDefaults` `gv_UpgradeField` `gm_ObjectsAvailble` | `command.c:6865` |
+| 3 | Highest level | upgrade |  | Highest level | No further upgrade exists for this building. Reports 'cm_ExSetGebUpgrade(): already highest level'. | `ret = 1` |  | `command.c:6862` |
 
 ## Events
 
@@ -67,8 +67,8 @@ stateDiagram-v2
 
 ## Notes
 
-- gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6555).
-- On success the result record gets status 2, byte 1 cleared and result 0 (command.c:6562). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.
-- Before the lookup, on every path, the server writes gm_NextObjectId into command field +0x14 (command.c:6530). The client handler copies it into gm_NextEntityId when online.
+- gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6871).
+- On success the result record gets status 2, byte 1 cleared and result 0 (command.c:6878). cm_ExecCommand already presets these values before every dispatch, and handlers such as cm_ExJoinLeaveElection write 1 on success, so a caller polling the status sees an upgrade as not accepted. The server passes no result record, so this only matters for a caller with one.
+- Before the lookup, on every path, the server writes gm_NextObjectId into command field +0x14 (command.c:6846). The client handler copies it into gm_NextEntityId when online.
 - The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.
 - Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice.

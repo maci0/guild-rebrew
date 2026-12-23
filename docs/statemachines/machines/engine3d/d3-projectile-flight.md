@@ -73,7 +73,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateCannonProjectiles` | C source | RELOC | GOLDTL `0x004efde0` | [`d3_UpdateCannonProjectiles.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonProjectiles.c) |
-| `d3_StepBallisticProjectile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005e9870` | [`d3_StepBallisticProjectile.c`](../../../../src/Develop/Units/d3/d3_StepBallisticProjectile.c) |
+| `d3_StepBallisticProjectile` | native disassembly | NEAR_MATCHING | GOLDTL `0x005e9870` | [`d3_StepBallisticProjectile.c`](../../../../src/Develop/Units/d3/d3_StepBallisticProjectile.c) |
 | `d3_StepProjectileHeun` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005e9da0` | [`d3_StepProjectileHeun.c`](../../../../src/Develop/Units/d3/d3_StepProjectileHeun.c) |
 | `d3_StepProjectile` | native disassembly | NEAR_MATCHING | GOLDTL `0x005e94b0` | [`d3_StepProjectile.c`](../../../../src/Develop/Units/d3/d3_StepProjectile.c) |
 | `d3_StepProjectilePhysics` | native disassembly | NEAR_MATCHING | GOLDTL `0x005e90e0` | [`d3_StepProjectilePhysics.c`](../../../../src/Develop/Units/d3/d3_StepProjectilePhysics.c) |

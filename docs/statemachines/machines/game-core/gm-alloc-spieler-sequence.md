@@ -74,24 +74,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Find a slot | step | `!has_free && !has_dead` | 0xffff returned | All 768 slots hold living people. The log says 'gm_AllocSpieler: array overflow...'. | `ret = 0xffff` |  | `spiel.c:5719` |
-| 1 | Find a slot | step |  | Common fields | A slot is claimed. A recycled dead slot first lowers the population counter. |  |  | `spiel.c:5728` |
-| 2 | Common fields | step |  | Choose creation path | The blank person has an id and the requested role. | `role = type` |  | `spiel.c:5765` |
-| 3 | Choose creation path | automatic | `type == 0x10 && preset_ok` | Preset citizen | A prepared character is available and is copied into the slot. | `role = 3` | `ahm_InitRandomEntity` | `spiel.c:5820` |
-| 4 | Choose creation path | automatic | `type == 0x15 \|\| type == 0x16` | Dynasty head | A dynasty head is requested. |  |  | `spiel.c:5882` |
-| 5 | Choose creation path | automatic | `type == 0x10` | Home, gender and parents | No prepared character is left, so the citizen is generated like anyone else, with role 3. | `role = 3` |  | `spiel.c:5880` |
-| 6 | Choose creation path | automatic |  | Home, gender and parents | An ordinary person is generated. |  |  | `spiel.c:5891` |
-| 7 | Preset citizen | step |  | Slot index returned | The preset citizen gets a running family number. If older than the adult age (12) its health reserve is reduced per year as in the tail, then the slot index returns without the rest of the common tail. | `fam = next_family`<br>`next_family++`<br>`ret = 1` |  | `spiel.c:5878` |
-| 8 | Dynasty head | step |  | Slot index returned | The dynasty setup fills the rest of the record. | `ret = 1` | `InitNewDynastyEntity` | `spiel.c:5883` |
-| 9 | Home, gender and parents | step | `!parents_found` | Generate from tables | Mother or father is unknown, so the person is rolled from the tables. |  | `gm_LookupEntityRecordById` `gm_EntityClassCheck` `gm_IsInRange` | `spiel.c:5931` |
-| 10 | Home, gender and parents | step |  | Inherit from parents | Both parents exist, so this is a birth. |  | `gm_LookupEntityRecordById` | `spiel.c:6100` |
-| 11 | Generate from tables | step |  | Assign family | Traits are rolled. If only the father is known the child is still entered in his list of children. |  | `gm_MapEntityStatRange` `gm_RandomStatModifier` `gm_RandomFloat01` | `spiel.c:6033` |
-| 12 | Assign family | automatic | `(type == 5 \|\| type == 6 \|\| type == 7) && human_families >= 0x10` | 0xffff returned | A seventeenth dynasty is refused with the log 'gm_CurrentHumanFamilyCount overflow'. The function returns 0xffff, but the slot it claimed keeps its index, id and rolled traits, and gm_ActiveCharacterCount stays raised: a half-built person remains in the table. | `ret = 0xffff` |  | `spiel.c:6041` |
-| 13 | Assign family | automatic | `type == 5 \|\| type == 6 \|\| type == 7` | Aging and finish | The person founds a dynasty and gets the next of the 16 dynasty records. Bit 0x8000 marks a dynasty family. | `fam = human_families \| 0x8000`<br>`human_families++` |  | `spiel.c:6050` |
-| 14 | Assign family | automatic | `type >= 0xa` | Aging and finish | Roles from 0xa up belong to no family. | `fam = 0x7fff` |  | `spiel.c:6054` |
-| 15 | Assign family | automatic |  | Aging and finish | A common person gets the next running family number. | `fam = next_family`<br>`next_family++` |  | `spiel.c:6058` |
-| 16 | Inherit from parents | step |  | Aging and finish | The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child. |  | `gm_RandomFloat01` `gm_RandomQuadratic` `gm_LookupEntityRecordById` | `spiel.c:6184` |
-| 17 | Aging and finish | step |  | Slot index returned | The finished person is logged with id and name and handed to the caller. | `ret = 1` | `ahm_ResetEntityState` `gm_RandomMod` | `spiel.c:6281` |
+| 0 | Find a slot | step | `!has_free && !has_dead` | 0xffff returned | All 768 slots hold living people. The log says 'gm_AllocSpieler: array overflow...'. | `ret = 0xffff` |  | `spiel.c:5871` |
+| 1 | Find a slot | step |  | Common fields | A slot is claimed. A recycled dead slot first lowers the population counter. |  |  | `spiel.c:5880` |
+| 2 | Common fields | step |  | Choose creation path | The blank person has an id and the requested role. | `role = type` |  | `spiel.c:5917` |
+| 3 | Choose creation path | automatic | `type == 0x10 && preset_ok` | Preset citizen | A prepared character is available and is copied into the slot. | `role = 3` | `ahm_InitRandomEntity` | `spiel.c:5972` |
+| 4 | Choose creation path | automatic | `type == 0x15 \|\| type == 0x16` | Dynasty head | A dynasty head is requested. |  |  | `spiel.c:6034` |
+| 5 | Choose creation path | automatic | `type == 0x10` | Home, gender and parents | No prepared character is left, so the citizen is generated like anyone else, with role 3. | `role = 3` |  | `spiel.c:6032` |
+| 6 | Choose creation path | automatic |  | Home, gender and parents | An ordinary person is generated. |  |  | `spiel.c:6043` |
+| 7 | Preset citizen | step |  | Slot index returned | The preset citizen gets a running family number. If older than the adult age (12) its health reserve is reduced per year as in the tail, then the slot index returns without the rest of the common tail. | `fam = next_family`<br>`next_family++`<br>`ret = 1` |  | `spiel.c:6030` |
+| 8 | Dynasty head | step |  | Slot index returned | The dynasty setup fills the rest of the record. | `ret = 1` | `InitNewDynastyEntity` | `spiel.c:6035` |
+| 9 | Home, gender and parents | step | `!parents_found` | Generate from tables | Mother or father is unknown, so the person is rolled from the tables. |  | `gm_LookupEntityRecordById` `gm_EntityClassCheck` `gm_IsInRange` | `spiel.c:6083` |
+| 10 | Home, gender and parents | step |  | Inherit from parents | Both parents exist, so this is a birth. |  | `gm_LookupEntityRecordById` | `spiel.c:6252` |
+| 11 | Generate from tables | step |  | Assign family | Traits are rolled. If only the father is known the child is still entered in his list of children. |  | `gm_MapEntityStatRange` `gm_RandomStatModifier` `gm_RandomFloat01` | `spiel.c:6185` |
+| 12 | Assign family | automatic | `(type == 5 \|\| type == 6 \|\| type == 7) && human_families >= 0x10` | 0xffff returned | A seventeenth dynasty is refused with the log 'gm_CurrentHumanFamilyCount overflow'. The function returns 0xffff, but the slot it claimed keeps its index, id and rolled traits, and gm_ActiveCharacterCount stays raised: a half-built person remains in the table. | `ret = 0xffff` |  | `spiel.c:6193` |
+| 13 | Assign family | automatic | `type == 5 \|\| type == 6 \|\| type == 7` | Aging and finish | The person founds a dynasty and gets the next of the 16 dynasty records. Bit 0x8000 marks a dynasty family. | `fam = human_families \| 0x8000`<br>`human_families++` |  | `spiel.c:6202` |
+| 14 | Assign family | automatic | `type >= 0xa` | Aging and finish | Roles from 0xa up belong to no family. | `fam = 0x7fff` |  | `spiel.c:6206` |
+| 15 | Assign family | automatic |  | Aging and finish | A common person gets the next running family number. | `fam = next_family`<br>`next_family++` |  | `spiel.c:6210` |
+| 16 | Inherit from parents | step |  | Aging and finish | The child is entered in each parent's five child entries at the first one that is empty (-1) or names a dead person (role 0xf). If none is, that parent does not list the child. |  | `gm_RandomFloat01` `gm_RandomQuadratic` `gm_LookupEntityRecordById` | `spiel.c:6336` |
+| 17 | Aging and finish | step |  | Slot index returned | The finished person is logged with id and name and handed to the caller. | `ret = 1` | `ahm_ResetEntityState` `gm_RandomMod` | `spiel.c:6433` |
 
 ## Events
 
@@ -127,8 +127,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The model's parents_found input stands for 'mother != 0 && father != 0' at spiel.c:5931.
+- The model's parents_found input stands for 'mother != 0 && father != 0' at spiel.c:6083.
 - gm_AllocSpieler exists only in the servers. The client twin gm_AllocClientSpieler (GOLDTL 0x0050a7e0, 3872 bytes) is SIZE_MISMATCH. Verified from its bytes: the two slot searches (0x0050a7f5, 0x0050a820), the population counter at 0x00773d70, the role 0x10 path through gm_PickUnusedPresetCharacter (0x0050a99f), the role 0x15/0x16 path ending in amt_InitRulerEntity (0x0050b6e9), both parent lookups (0x0050ac9d, 0x0050acb0), the family counters 0x00773d68 and 0x00773d6c with the limit 0x10 (0x0050b4a6), ahm_ResetEntityState (0x0050b674) and the final log string.
 - The client range 0x0050acb0 to 0x0050b650 was compared with the server body (SERVER 0x10018850, EXACT) by the order of calls, pushed constants and float constants read from both binaries. The ability, talent and health arithmetic is the same; the client only repeats the final * 0.5 in one branch (0x0050aebd) where the server jumps to a shared multiply (0x10018f5e). Client-only steps, not modelled: the head icon calls (gm_FindHeadIconIndex at 0x0050aa69, ch_AssignHeadIcon at 0x0050b65b), gm_GetEntityTableEntry in the dynasty branch (0x0050b4c2, where the server logs instead), and the name roll: the client copies a random surname (gm_RandomMod(0x95), table 0x014a62d8) to +0x40 and a first name to +0x30, from gm_RandomMod(0xbf) at 0x014a5dbc for gender 0 or gm_RandomMod(0x70) at 0x014a60d0 otherwise, 15 bytes each (0x0050b562 to 0x0050b5ef). The server rolls gm_RandomMod(0x10) twice at that point and discards both (0x10019541, 0x10019572).
 - Client-only step not in the server: on the no-parent path, roles 5 and 7 (not 6) get field +0x54 set to the first value of 0x59a..0x5a1 that no slot uses at +0x54; when all eight are taken +0x54 stays 0 (GOLDTL 0x0050b4df..0x0050b507, loop end 0x0050b5c5).
-- SERVERDE increments the population counter one statement earlier (spiel.c:5763) and clamps with a negated compare. The behavior is the same.
+- SERVERDE increments the population counter one statement earlier (spiel.c:5915) and clamps with a negated compare. The behavior is the same.

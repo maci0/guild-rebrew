@@ -243,12 +243,6 @@
     "reason": "Word wraps and draws text (with hyphen splitting, centering, right alignment and an optional dark backdrop) and decrements d2_DrawDepthIndex after each queued glyph so all glyphs of a text share one depth (native dec at 0x46c217)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
-    "verdict": "machine",
-    "machine": "ui-d2-route-point-edit-dialog",
-    "reason": "Modal editor of one trade route stop: creates upper and lower ware slots on demand, lets the player pick goods, removes the stop and rebuilds the stop markers, and writes the slot quantities back on close."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_EditSlotTextInput.c",
     "verdict": "part-of",
     "machine": "ui-d2-save-game-dialog",
@@ -485,16 +479,6 @@
     "verdict": "machine",
     "machine": "ui-d2-lobby-chat-log",
     "reason": "Puts the chat log read cursor on the oldest kept record (write index minus count, or write index + 1 after wrap-around) and returns that record, or 0 when the log is empty."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetElementResourceSize.c",
-    "verdict": "stateless",
-    "reason": "Returns the width and height of a picture control's resource, or of its current frame for animation kinds 5 and 8."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetEntityGearIcons.c",
-    "verdict": "stateless",
-    "reason": "Collects the icon ids for a character's current job (from he_ActionJobNames, plus the job's item) and its equipped combat gear into an array and returns the count."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_GetFieldData.c",
@@ -965,7 +949,7 @@
     "file": "src/Develop/Units/d2.v1/d2_RebuildQuadVertexBuffer.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:430)."
+    "reason": "Recreates the quad vertex buffer through d2_CreateQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:432)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RefreshRentAGraveOptions.c",
@@ -983,7 +967,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ReleaseQuadVertexBufferThunk.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:430)."
+    "reason": "Forwards to d2_ReleaseQuadVertexBuffer on the reset-device to foreground transition (main_WindowProc.c:432)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ReleaseRenderToSurface.c",
@@ -1082,12 +1066,6 @@
     "reason": "Called once per frame from main_RunFrameLoop.c:594, it sets d2_DrawDepthIndex back to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ResetElementTriple.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-route-point-edit-dialog",
-    "reason": "Sets the three element ids of a route ware slot to -1 so d2_EditRoutePointDialog recreates the slot on its next pass."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ResetFormBackground.c",
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
@@ -1103,7 +1081,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ResetRenderToSurface.c",
     "verdict": "part-of",
     "machine": "app-window-activation",
-    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc.c:430)."
+    "reason": "Calls the reset method (vtable +0x20) of d2_RenderToSurface on the reset-device to foreground transition (main_WindowProc.c:432)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ResetRouteRadioGroup.c",

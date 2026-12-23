@@ -74,11 +74,6 @@
     "reason": "Guard that lets this client simulate an entity only when offline, the entity is a player or hashes to the local shard, and flags 0x3000 at +0x1cc are clear."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsMapTileWalkable.c",
-    "verdict": "stateless",
-    "reason": "Bounds-checks a tile against the active scene's grid and returns 0 for tile type 0 or 0xd."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c",
     "verdict": "lookup",
     "reason": "Maps an object prototype's kind to 1 for the raw material kinds 1, 3, 4, 0xb, 0x1a, 0x1b and 0x1c."
@@ -904,12 +899,6 @@
     "verdict": "part-of",
     "machine": "ai-master-production",
     "reason": "Picks a random free graveyard field and sends the worker allocation command, called by ai_TryHireWorker in the graveyard upkeep step."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_BuryInGrave.c",
-    "verdict": "part-of",
-    "machine": "cm-graveyard-command-dispatch",
-    "reason": "Graveyard command handler that writes a dead person's id, names, attributes and burial time into the first empty or oldest grave entry of an active plot slot."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c",

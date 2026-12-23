@@ -86,14 +86,14 @@
     "gm_RankPlayers"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunCompareDialog.c:78"
+   "src": "d2_RunCompareDialog.c:77"
   },
   {
    "from": "c-open",
    "to": "skipped",
    "guard": "count == 0 || !tutorial_ok",
    "doc": "No ranked houses or the tutorial blocks the view.",
-   "src": "d2_RunCompareDialog.c:79"
+   "src": "d2_RunCompareDialog.c:78"
   },
   {
    "from": "c-open",
@@ -105,7 +105,7 @@
     "d2_AddWindowValueGauge"
    ],
    "doc": "The ranking list is built and shown.",
-   "src": "d2_RunCompareDialog.c:85"
+   "src": "d2_RunCompareDialog.c:84"
   },
   {
    "from": "open",
@@ -116,7 +116,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunCompareDialog.c:127"
+   "src": "d2_RunCompareDialog.c:126"
   }
  ],
  "notes": [

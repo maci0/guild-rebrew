@@ -592,11 +592,6 @@
     "reason": "GOLD: sums glyph advances and kerning of a string in a font, skipping '~', plus the default spacing."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c",
-    "verdict": "stateless",
-    "reason": "Returns a dependency diagram node's depth: the cached value when not 0xffff, else one more than the deeper of its two parents, found recursively; it writes nothing."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CanCloseWindowDuringTutorial.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",

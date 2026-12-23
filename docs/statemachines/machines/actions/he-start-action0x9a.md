@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `no_active_0x9a` | 0 requested, due in 24 hours | The search found no kind 0x9a record for this actor and target, so the record is first kept alive for one day. This happens only in the rare case described for no_active_0x9a. | `state0_sent = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `he_HasNoActiveAction0x9a` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x9a.c:16` |
-| 1 | Record filled, action_state 0 | create |  | -1 Cancel requested | The search found a kind 0x9a record for the pair, normally the new record itself, so the record is cancelled with due time now and freed on its next dispatch. This is the usual outcome. | `requested_state = -1` | `gm_LookupEntityRecordById` `he_HasNoActiveAction0x9a` `cm_SendSetHE` | `he_StartAction0x9a.c:23` |
-| 2 | 0 requested, due in 24 hours | automatic |  | -1 Cancel requested | The cancel request is also sent after the one day request; the record seems to serve only as a cooldown marker. | `requested_state = -1` | `cm_SendSetHE` | `he_StartAction0x9a.c:23` |
+| 0 | Record filled, action_state 0 | create | `no_active_0x9a` | 0 requested, due in 24 hours | The search found no kind 0x9a record for this actor and target, so the record is first kept alive for one day. This happens only in the rare case described for no_active_0x9a. | `state0_sent = 1`<br>`requested_state = 0` | `gm_LookupEntityRecordById` `he_HasNoActiveAction0x9a` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x9a.c:18` |
+| 1 | Record filled, action_state 0 | create |  | -1 Cancel requested | The search found a kind 0x9a record for the pair, normally the new record itself, so the record is cancelled with due time now and freed on its next dispatch. This is the usual outcome. | `requested_state = -1` | `gm_LookupEntityRecordById` `he_HasNoActiveAction0x9a` `cm_SendSetHE` | `he_StartAction0x9a.c:25` |
+| 2 | 0 requested, due in 24 hours | automatic |  | -1 Cancel requested | The cancel request is also sent after the one day request; the record seems to serve only as a cooldown marker. | `requested_state = -1` | `cm_SendSetHE` | `he_StartAction0x9a.c:25` |
 
 ## Events
 

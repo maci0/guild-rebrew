@@ -85,7 +85,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x9a.c:16",
+      "src": "he_StartAction0x9a.c:18",
       "doc": "The search found no kind 0x9a record for this actor and target, so the record is first kept alive for one day. This happens only in the rare case described for no_active_0x9a."
     },
     {
@@ -100,7 +100,7 @@
         "he_HasNoActiveAction0x9a",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x9a.c:23",
+      "src": "he_StartAction0x9a.c:25",
       "doc": "The search found a kind 0x9a record for the pair, normally the new record itself, so the record is cancelled with due time now and freed on its next dispatch. This is the usual outcome."
     },
     {
@@ -112,7 +112,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x9a.c:23",
+      "src": "he_StartAction0x9a.c:25",
       "doc": "The cancel request is also sent after the one day request; the record seems to serve only as a cooldown marker."
     }
   ],
