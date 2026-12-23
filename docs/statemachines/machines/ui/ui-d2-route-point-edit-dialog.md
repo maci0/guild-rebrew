@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_EditRoutePointDialog.c:167` |
+| 0 | Editing | frame | `clicked == 0` | Editing | Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1. | `remove_enabled = !(has_head && points <= 1)` | `rt_CountRoutePoints` `d2_SetElementEnabled` `d2_CreateRouteWareSlot` `d2_SetElementValue` `d2_GetControlValue` | `d2_EditRoutePointDialog.c:168` |
 | 1 | Editing | frame | `clicked == 1` | Close requested | Close button or right click. | `write_back = 1` |  | `d2_EditRoutePointDialog.c:165` |
 | 2 | Editing | frame | `clicked == 3` | Choosing upper slot ware | An upper slot icon was clicked. |  | `d2_SetGroupVisibility` | `d2_EditRoutePointDialog.c:239` |
 | 3 | Choosing upper slot ware | automatic | `ware_changed` | Editing | The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware. |  | `d2_DestroyElementTriple` `d2_SetGroupVisibility` | `d2_EditRoutePointDialog.c:248` |

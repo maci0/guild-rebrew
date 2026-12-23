@@ -136,7 +136,7 @@
         "d2_SetElementValue",
         "d2_GetControlValue"
       ],
-      "src": "d2_EditRoutePointDialog.c:167",
+      "src": "d2_EditRoutePointDialog.c:168",
       "doc": "Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1."
     },
     {

@@ -3905,9 +3905,9 @@ instruction, and edition differences.
 
 ### [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md)
 
-- The cursor advances by cnt, the particle count of the whole effect, after every texture group (line 193, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
+- The cursor advances by cnt, the particle count of the whole effect, after every texture group (line 459, native 0x00452b50 adds esi = cnt), not by the number of vertices that group wrote. An effect with several texture groups therefore skips unused space and wraps sooner.
 - Native GOLDTL 0x00452740 was read for the cursor logic only (compare at 0x004528bd, reset at 0x004528c3, lock flag at 0x004528eb-0x004528f7, draw at 0x00452b45, advance at 0x00452b52); it matches the C body. The rest of the function body was not compared.
-- GOLD d3_UpdateAndRenderEffect (0x00455a80) is a stub in the reconstruction and was not examined.
+- GOLD d3_UpdateAndRenderEffect (0x00455a80) draws without this vertex buffer and has no cursor (d3_UpdateAndRenderEffect.c:7-286).
 
 ### [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md)
 
