@@ -12,28 +12,29 @@ void d2_ShowPrivilegMessage(void* buf, int mode, int y);
 int gm_HandleRankBelow3Privilege(char* entity, int* command)
 {
 	char buf[0x100];
-	int v;
-	int r;
+	int result;
 
-	v = *command;
-	if (v != 3 && v != 1) {
+	if (*command != 3 && *command != 1) {
 		return 1;
 	}
 	if (*(unsigned char*) (entity + 0xd) < 3) {
-		r = 2;
-		if (v == 3 && entity[2] == 6) {
+		result = 2;
+	}
+	else {
+		result = 4;
+	}
+	if (result == 2) {
+		if (*command == 3 && entity[2] == 6) {
 			io_FormatTextBuffer(
 				buf,
 				(void*) 0x1d34,
 				(entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd)
 			);
 			d2_ShowPrivilegMessage(buf, 0, 0x657c7);
-			return r;
 		}
-		if (v == 1 && entity[2] == 6) {
+		else if (*command == 1 && entity[2] == 6) {
 			io_FormatTextBuffer((char*) command + 0x14, str_fmt_s, 0x1d33);
 		}
-		return r;
 	}
-	return 4;
+	return result;
 }

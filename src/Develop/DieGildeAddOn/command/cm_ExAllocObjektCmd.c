@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/net/nt_connection.h"
 
 #include <string.h>
 

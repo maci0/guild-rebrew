@@ -5267,6 +5267,20 @@
     ]
   },
   {
+    "va": 4372224,
+    "size": 6,
+    "name": "fcn.0042b700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, evt_LoadAndRunGfxScript; ret. main_OpenEngine passes this address where GOLDTL passes evt_GetLoadAndRunGfxScriptFunc.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:22.845113+00:00"
+      }
+    ]
+  },
+  {
     "va": 4372240,
     "size": 11,
     "name": "fcn.0042b710"
@@ -13642,14 +13656,56 @@
     "name": "fcn.00495f90"
   },
   {
+    "va": 4808624,
+    "size": 6,
+    "name": "fcn.00495fb0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808640,
     "size": 32,
     "name": "fcn.00495fc0"
   },
   {
+    "va": 4808672,
+    "size": 6,
+    "name": "fcn.00495fe0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808688,
     "size": 32,
     "name": "fcn.00495ff0"
+  },
+  {
+    "va": 4808720,
+    "size": 6,
+    "name": "fcn.00496010",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
+      }
+    ]
   },
   {
     "va": 4808736,
@@ -13662,9 +13718,37 @@
     "name": "fcn.00496040"
   },
   {
+    "va": 4808800,
+    "size": 6,
+    "name": "fcn.00496060",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808816,
     "size": 32,
     "name": "fcn.00496070"
+  },
+  {
+    "va": 4808848,
+    "size": 6,
+    "name": "fcn.00496090",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
+      }
+    ]
   },
   {
     "va": 4808864,
@@ -14079,6 +14163,20 @@
         "reason": "Over-merged Gold rows: each row's code ends on a RET at the size of its same-name Europa1400Gold_TL twin; the rest of the row is one or two further functions (capstone linear sweep: no jump crosses the split; each new start is referenced once as an address constant, i.e. a handler table entry; 23 of 26 new functions have exactly the size of the Gold_TL function in the same position). Head SIZE excludes trailing padding, as for 3157 of 3355 matched Gold rows.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-08T21:23:55.478235+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4825968,
+    "size": 6,
+    "name": "fcn.0049a370",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:03.999184+00:00"
       }
     ]
   },
@@ -31749,6 +31847,20 @@
           "size": 154,
           "name": "fcn.0055ecac"
         }
+      }
+    ]
+  },
+  {
+    "va": 5631168,
+    "size": 134,
+    "name": "fcn.0055ecc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 134,
+        "reason": "Equal to GildeGold.exe 0x55e9d0 (134 bytes) with addresses masked; he_RegisterActionHandlers registers it in the slot of he_StartSimPersonal.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T21:20:59.642381+00:00"
       }
     ]
   },

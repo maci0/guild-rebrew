@@ -45,7 +45,7 @@
 // GOLD 0x005df746 139 _atol
 // GOLD 0x005df7d1 n/a _atoi
 // GOLD 0x005df7dc 117 __isctype
-// GOLD 0x005df860 n/a _memcpy
+// GOLD 0x005df860 n/a _memmove
 // GOLD 0x005dfb95 156 _strtok
 // GOLD 0x005dfc31 95 _fgets
 // GOLD 0x005dfc90 n/a _strncmp
@@ -361,7 +361,7 @@
 // GOLDDE 0x005df5f6 139 _atol
 // GOLDDE 0x005df681 n/a _atoi
 // GOLDDE 0x005df68c 117 __isctype
-// GOLDDE 0x005df710 821 _memcpy
+// GOLDDE 0x005df710 821 _memmove
 // GOLDDE 0x005dfa45 156 _strtok
 // GOLDDE 0x005dfae1 95 _fgets
 // GOLDDE 0x005dfb40 n/a _strncmp

@@ -1,5 +1,7 @@
 /* ADDRESS: GOLDTL 0x00499db0 */
 /* ADDRESS: GOLDDETL 0x004887f0 */
+/* ADDRESS: GOLD 0x0049a370 */
+/* ADDRESS: GOLDDE 0x0049a380 */
 int cm_RunApsSparen(void)
 {
 	return 26;

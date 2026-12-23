@@ -62,7 +62,7 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
 	int* animation;
-	int* frame_data = 0;
+	int* frame_data;
 	int last_frame;
 	int i;
 	int copy_count;
@@ -76,12 +76,10 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 		animation[0] = frameCount;
 		*(D3_ANIMATION_OPTIONS*) (animation + 0xb) = flags;
 		animation[4] = 100;
-		animation[0xe] = 0x3f800000;
-
-		animation[0xf] = 0;
-
 		*(unsigned char*) ((char*) animation + 0x2d) = *(unsigned char*) ((char*) animation + 0x2d) & 0xdf;
 		*(unsigned char*) ((char*) animation + 0x34) = *(unsigned char*) ((char*) animation + 0x34) & 0xdf | 0x10;
+		animation[0xe] = 0x3f800000;
+		animation[0xf] = 0;
 		frame_data = (int*) m_alloc(frameCount * 0x58, "d3_int:CrObjAnimFrameData");
 		animation[0x10] = (int) frame_data;
 		copy_count = *animation * 0x58;

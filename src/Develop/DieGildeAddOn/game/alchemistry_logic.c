@@ -9,6 +9,7 @@
 #include "entity.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 extern char* txt_TextEntries[];
 /* clang-format on */
 

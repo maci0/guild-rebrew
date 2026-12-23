@@ -540,11 +540,10 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 		}
 	}
 
-	*(unsigned char**) &dst = (unsigned char*) selection + 8;
-	*(unsigned int*) &selection = 32;
 	{
 		int n;
-		n = (int) (*(unsigned int*) &selection);
+		n = 32;
+		dst = (unsigned char*) (selection + 2);
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (dst);

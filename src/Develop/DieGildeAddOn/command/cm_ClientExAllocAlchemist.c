@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 
 #include <stdlib.h>
 unsigned int ahm_ExAllocAlchemist(int);

@@ -11,7 +11,6 @@ plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextP
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 ls_SaveGame.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
-nt_Recv.c.obj : error LNK2001: unresolved external symbol _nt_ClientSocket
 ls_SaveMarketsAndSeasons.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
 ls_SaveNodePools.c.obj : error LNK2001: unresolved external symbol _cm_LastBuildingId
 d3_StepBallisticProjectile.c.obj : error LNK2001: unresolved external symbol _tp_ch_PathGrid
@@ -21,8 +20,6 @@ cm_DispatchCartTransfer.c.obj : error LNK2001: unresolved external symbol _cm_La
 cm_DistributeStartingWares.c.obj : error LNK2001: unresolved external symbol _gm_BonusStartEnabled
 cm_DistributeStartingWares.c.obj : error LNK2001: unresolved external symbol _cm_StartingBonusChoices
 cm_EnqueueClientPacket.c.obj : error LNK2001: unresolved external symbol _cm_LastSyncCount
-cm_EnqueueClientPacket.c.obj : error LNK2001: unresolved external symbol _nt_SendBuffer
-nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_ConnectionClosed
 cut_WaitTicks.c.obj : error LNK2001: unresolved external symbol _cut_ActiveCutscene
 he_CountActiveTradeActions.c.obj : error LNK2001: unresolved external symbol _ai_DispatchedTradeCount
 ai_RunWorkshopMaster.c.obj : error LNK2001: unresolved external symbol _ai_MeisterDebugState
@@ -58,7 +55,6 @@ d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _m
 main_RunGameLoop.c.obj : error LNK2001: unresolved external symbol _nt_NetSyncFlags
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_CityEntity
 cm_PollCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_PolledCommandCount
-cm_PollCommandQueue.c.obj : error LNK2001: unresolved external symbol _nt_RecvBuffer
 gm_GetGameSpeedSetting.c.obj : error LNK2001: unresolved external symbol _cm_GameSpeedSetting
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 cm_ResetCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_NextLocalTickDeadline
@@ -82,7 +78,6 @@ command.c.obj : error LNK2001: unresolved external symbol _g_774988
 command.c.obj : error LNK2001: unresolved external symbol _ch_PathGridSceneCache
 command.c.obj : error LNK2001: unresolved external symbol _gm_RandomSeed
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
-gm_CanEvaluateMaster.c.obj : error LNK2001: unresolved external symbol _nt_LocalShardIndex
 command.c.obj : error LNK2001: unresolved external symbol _hst_DueHistoryScrollActive
 command.c.obj : error LNK2001: unresolved external symbol _gm_SyncGameTime
 command.c.obj : error LNK2001: unresolved external symbol _ai_SysMessageRoundFlag
@@ -544,7 +539,6 @@ cut_ResolveSimpleCombat.c.obj : error LNK2001: unresolved external symbol _cut_C
 cut_RunAuction.c.obj : error LNK2001: unresolved external symbol _cut_TrialVerdicts
 cut_RunCombatCutscene.c.obj : error LNK2001: unresolved external symbol _g_9b4908
 cut_RunCombatFlightOutro.c.obj : error LNK2001: unresolved external symbol _tp_cut_CombatAmbientTrack
-cut_RunPleiteCutscene.c.obj : error LNK2001: unresolved external symbol _g_5438c0
 cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVoteRecord2Field84
 cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVoteRecord1Field84
 cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _g_14a97d4
@@ -876,7 +870,6 @@ gm_SetSlotCallback.c.obj : error LNK2001: unresolved external symbol _gm_CannonT
 gm_ShutdownGameRuntime.c.obj : error LNK2001: unresolved external symbol _gm_GameSessionRunning
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _d3_RainEffect
 he_RunTransport.c.obj : error LNK2001: unresolved external symbol _d3_SnowEffect
-gm_ShutdownGameRuntime.c.obj : error LNK2001: unresolved external symbol _g_538060
 gm_SolveBallisticTrajectory.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpZ
 gm_SolveBallisticTrajectory.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpY
 gm_SolveBallisticTrajectory.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpX
@@ -1092,7 +1085,6 @@ main_InitComMovieState.c.obj : error LNK2001: unresolved external symbol _main_M
 main_InitComMovieState.c.obj : error LNK2001: unresolved external symbol _main_NextVideoId
 main_InitFrameProfile.c.obj : error LNK2001: unresolved external symbol _sv_EntityGreyTintFlags
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3_AnimCacheBudget
-main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _evt_GetLoadAndRunGfxScriptFunc
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _main_WindowActivated
 main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _ahm_ReloadProtoFlag
@@ -1242,9 +1234,6 @@ sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _d2_ActiveCam
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_HoveredInteriorItem
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_HoveredBuilding
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_HoveredWindow
-sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _d2_EnteredBuildingObjektName
-sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _d2_EnteredBuildingObjekt
-sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _d2_EnteredBuildingEntity
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_SelectedInteriorItem
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_ActiveSceneCharacter
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _sv_SelectedObjekt
@@ -1651,8 +1640,6 @@ d2_InitOverlayState.c.obj : error LNK2001: unresolved external symbol _d2_Overla
 d2_InitPlayerBar.c.obj : error LNK2001: unresolved external symbol _d2_PlayerBarWorkerSlots
 d2_InitPlayerBar.c.obj : error LNK2001: unresolved external symbol _d2_PlayerBarEntityFilterMode
 d2_InitPlayerBar.c.obj : error LNK2001: unresolved external symbol _d2_PlayerBarFormId
-d2_InitWorkerOverlaySlots.c.obj : error LNK2001: unresolved external symbol _g_14abc14
-d2_InitWorkerOverlaySlots.c.obj : error LNK2001: unresolved external symbol _d2_WorkerOverlayCartCount
 d2_IsPrivilegeMessageEnabled.c.obj : error LNK2001: unresolved external symbol _g_7749f4
 d2_LayoutCardGameRow.c.obj : error LNK2001: unresolved external symbol _g_776658
 d2_LayoutCardGameRow.c.obj : error LNK2001: unresolved external symbol _d2_CardSpriteBaseOffset
@@ -1714,7 +1701,6 @@ d2_OpenContactEinkaufPanel.c.obj : error LNK2001: unresolved external symbol _g_
 d2_OpenContactEinkaufPanel.c.obj : error LNK2001: unresolved external symbol _g_14ad0e0
 d2_OpenDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _g_1038150
 d2_OpenDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _d2_DepDiagramOpenTick
-d2_OpenDuelTargetPicker.c.obj : error LNK2001: unresolved external symbol _g_5c0d90
 d2_OpenFileSelector.c.obj : error LNK2001: unresolved external symbol _g_14ac654
 d2_OpenFriedhofFogDialog.c.obj : error LNK2001: unresolved external symbol _g_14b55f8
 d2_OpenFriedhofGehilfenDialog.c.obj : error LNK2001: unresolved external symbol _g_14b57e4
@@ -1917,7 +1903,6 @@ d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd26fc
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd25b0
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd25c8
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _tp_d3_SceneState
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d3_GetSceneState
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbyPlayerProfile
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_FireWorkerConfirmMsg
 d2_RunPlayerEditorDialog.c.obj : error LNK2001: unresolved external symbol _g_102cbcc
@@ -2309,6 +2294,7 @@ d3_FindSceneObjectByName.c.obj : error LNK2001: unresolved external symbol _d3_F
 d3_FreeOctreeNodes.c.obj : error LNK2001: unresolved external symbol _d3_OctreeAuxBuffer
 d3_GetFormatName.c.obj : error LNK2001: unresolved external symbol _d3_FormatNameTable
 d3_GetObjectScreenRect.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
+d3_GetSceneState.c.obj : error LNK2001: unresolved external symbol _d3_LobbySceneState
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfFovY
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfHeight
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfFovX
@@ -2335,7 +2321,6 @@ d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _g_1
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _g_1040954
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3d_CapsFVFCaps
 d3_InitSceneState.c.obj : error LNK2001: unresolved external symbol _lb_LobbySessionParam
-d3_InitSceneState.c.obj : error LNK2001: unresolved external symbol _d3_LobbySceneState
 d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollLastTick
 d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollVOffsets
 d3_InitTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollUOffsets
@@ -2618,8 +2603,6 @@ nt_CloseBroadcastSocket.c.obj : error LNK2001: unresolved external symbol _nt_Br
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_WsaInitialized
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _imp_WSACleanup
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _imp_shutdown
-nt_ConnectTcp.c.obj : error LNK2001: unresolved external symbol _nt_SendOffset
-nt_ConnectTcp.c.obj : error LNK2001: unresolved external symbol _nt_RecvOffset
 nt_FlushSend.c.obj : error LNK2001: unresolved external symbol _nt_SentBytes
 nt_FormatPacketStats.c.obj : error LNK2001: unresolved external symbol _nt_PacketStats
 nt_FormatPacketStats.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedPacketCount

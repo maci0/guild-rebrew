@@ -8,6 +8,7 @@ typedef struct CM_WORKPLACE_COORDS {
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 #include "Develop/game_common.h"
 
 #include <stdlib.h>

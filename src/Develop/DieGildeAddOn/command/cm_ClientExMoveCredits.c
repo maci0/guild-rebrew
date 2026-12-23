@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 
 int cm_ResolveSpecialEntityId(char*, int);
 int gm_AddObjekt(int, int, int);

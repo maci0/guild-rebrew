@@ -85,8 +85,8 @@ extern char main_HudOverlayTriggered;
 extern char g_774988[];
 extern unsigned int main_FrameCountdownTicks;
 extern int g_14ac5e8;
-extern int g_538060;
-extern char g_5438c0[];
+extern void gm_AdvanceGameClock(void);
+extern void main_RunGameLoop(int skipBuildingInit);
 extern char gm_SyncGameTime[];
 extern char str_empty[];
 extern int CursorOsBypass;
@@ -184,7 +184,7 @@ extern void d2_OpenPlayerStats();
 extern void d2_RunMessageFilterDialog();
 extern void d2_RunStadtStatistikDialog();
 extern void d2_RunStammbaumDialog(int, int, int, int);
-/* takes TIMER_CALLBACK; void* keeps this header-free view; caller passes &g_538060 */
+/* takes TIMER_CALLBACK; void* keeps this header-free view; callers pass gm_AdvanceGameClock */
 extern void tb_SetCallbackPaused(void*, int);
 extern int d2_RunMessageBox(int parent, int flags);
 extern void d2_HandleMissionTurnEnd();
@@ -626,7 +626,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					}
 					else {
 						main_RoundEndRequested = 1;
-						main_ExitToFrameHandler((int) g_5438c0);
+						main_ExitToFrameHandler((int) main_RunGameLoop);
 					}
 				}
 			}
@@ -714,10 +714,10 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			(nt_ClientSocket == -1 && (unsigned short) gm_GameTimeHour >= 0x17 && *roundEndRequested == 0)) {
 			if (!((gm_ClientModeFlags & 0x80))) {
 				main_RoundEndRequested = 1;
-				tb_SetCallbackPaused(&g_538060, 1);
+				tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
 				main_LoopFlags |= 0x100000;
 				d2_RunMessageBox(g_14a5524, 0xc4);
-				main_ExitToFrameHandler((int) g_5438c0);
+				main_ExitToFrameHandler((int) main_RunGameLoop);
 			}
 		}
 	}
@@ -728,9 +728,9 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (suppress_round_end == 0 && main_HudOverlayTriggered == 0 && gm_ActiveMissionEntityId != -1 &&
 		gm_InWorldHud != 0) {
 		main_HudOverlayTriggered = 1;
-		tb_SetCallbackPaused(&g_538060, 1);
+		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
 		d2_HandleMissionTurnEnd(0x65fff);
-		tb_SetCallbackPaused(&g_538060, 0);
+		tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		main_HudOverlayTriggered = 0;
 	}
 	if (g_774988[0] != 0 && !(main_LoopFlags & 0x200000)) {

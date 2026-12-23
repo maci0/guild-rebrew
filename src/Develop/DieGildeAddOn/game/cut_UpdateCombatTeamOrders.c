@@ -15,37 +15,36 @@ void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x004d4430 */
-void cut_UpdateCombatTeamOrders(char* a0)
+void cut_UpdateCombatTeamOrders(char* orders)
 {
+	int* team;
 	int* p;
-	register int* base;
+	int* slot;
+	char* entity;
+	char* node;
+	int target;
+	int map;
 	int i;
-	int n;
-	int v;
-	int* x;
-	int t;
-
-	char* e;
-	char* r;
-	float pos[4]; /* native frame has one more word than three floats */
+	int attack;
 	int col;
 	int row;
 	float height;
-	char* volatile self;
+	float pos[4]; /* native frame has one more word than three floats */
+	char* volatile list;
 
 	if (cut_DuelTurnCounter < 1) {
 		return;
 	}
-	self = a0;
-	p = (int*) ((char*) self + 0x98);
-	for (n = 16; n != 0; n--, p = (int*) ((char*) p + 0x2c)) {
+	list = orders;
+	p = (int*) (list + 0x98);
+	for (i = 0; i < 16; i++, p += 11) {
 		if (cut_DuelTurnCounter > 1) {
 			if (p[0] == 3 || p[0] == 4) {
 				continue;
 			}
 			if (p[0] == 2) {
-				e = gm_LookupEntityRecordIn32SlotTable(p[3]);
-				if (e[8] != 0) {
+				entity = gm_LookupEntityRecordIn32SlotTable(p[3]);
+				if (entity[8] != 0) {
 					continue;
 				}
 			}
@@ -54,52 +53,43 @@ void cut_UpdateCombatTeamOrders(char* a0)
 		p[0] = 0;
 	}
 	if ((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) {
-		base = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
+		team = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
 	}
 	else {
-		base = (int*) ((char*) cut_ActiveBattleContext + 0x80);
+		team = (int*) ((char*) cut_ActiveBattleContext + 0x80);
 	}
 	for (i = 0; i < 16; i++) {
-		if (base[i] == -1) {
+		if (team[i] == -1) {
 			continue;
 		}
-		e = gm_LookupEntityRecordIn32SlotTable(base[i]);
-		gm_FindOrCreateEntitySlot((char*) self, e);
-		v = (gm_GetEntityHealthRatio(e) * 100.0);
-		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-		if (v >= 20) {
-			t = cut_FindCombatTarget(e);
-			if (t == 0) {
-				continue;
+		entity = gm_LookupEntityRecordIn32SlotTable(team[i]);
+		gm_FindOrCreateEntitySlot(list, entity);
+		if ((int) (gm_GetEntityHealthRatio(entity) * 100.0) < 20 && (unsigned short) gm_RandomMod(100) > 30) {
+			attack = 0;
+		}
+		else {
+			attack = 1;
+		}
+		if (attack) {
+			target = cut_FindCombatTarget(entity);
+			if (target != 0) {
+				slot = gm_FindOrCreateEntitySlot(list, entity);
+				slot[0] = ((ENTITY_SLOT*) entity)->entity_id.s32;
+				slot[1] = 2;
+				slot[4] = *(int*) (target + 4);
 			}
-			x = gm_FindOrCreateEntitySlot((char*) self, e);
-			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
-			x[1] = 2;
-			x[4] = *(int*) (t + 4);
-			goto next_iter;
 		}
-		else if ((unsigned short) gm_RandomMod(100) <= 0x1e) {
-			t = cut_FindCombatTarget(e);
-			if (t == 0) {
-				continue;
+		else {
+			map = *(int*) (d3_ActiveScene + 0xb0);
+			node = d3_FindNearestEscapeNode(entity);
+			d3_TransformPoint(node, node + 0x4c, pos);
+			if (d3sm_3D2SuperMap(map, pos, &col, &row, &height) == 0) {
+				slot = gm_FindOrCreateEntitySlot(list, entity);
+				slot[0] = ((ENTITY_SLOT*) entity)->entity_id.s32;
+				slot[1] = 3;
+				slot[4] = col;
+				slot[5] = row;
 			}
-			x = gm_FindOrCreateEntitySlot((char*) self, e);
-			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
-			x[1] = 2;
-			x[4] = *(int*) (t + 4);
-			goto next_iter;
 		}
-		t = *(int*) (d3_ActiveScene + 0xb0);
-		r = d3_FindNearestEscapeNode(e);
-		d3_TransformPoint(r, r + 0x4c, pos);
-		if (d3sm_3D2SuperMap(t, pos, &col, &row, &height)) {
-			continue;
-		}
-		x = gm_FindOrCreateEntitySlot((char*) self, e);
-		x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
-		x[1] = 3;
-		x[4] = col;
-		x[5] = row;
-	next_iter:;
 	}
 }

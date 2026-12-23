@@ -4,6 +4,7 @@ extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/net/nt_connection.h"
 
 #include <string.h>
 #include <windows.h>

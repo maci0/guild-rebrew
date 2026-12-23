@@ -23,9 +23,7 @@ extern unsigned short* sv_SelectedObjekt;
 extern char* sv_ActiveSceneCharacter;
 extern int he_StreifeTargetGroup;
 extern int d2_InsideBuildingActive;
-extern char* d2_EnteredBuildingEntity;
-extern char* d2_EnteredBuildingObjekt;
-extern char d2_EnteredBuildingObjektName[];
+#include "Develop/Units/d2.v1/d2_entered_building.h"
 extern char* d2_SelectedItem;
 extern char* d2_SelectedBuilding;
 extern int io_LeftButtonClicked;
@@ -115,12 +113,12 @@ void sv_HandleObjects(void)
 	}
 	if (d2_InsideBuildingActive != 0) {
 		v = d2_VisitedBuilding != 0 ? d2_VisitedBuilding : d2_InteriorBuilding;
-		if (v == d2_EnteredBuildingEntity) {
-			if (sv_SelectedBuilding == d2_EnteredBuildingObjekt ||
-				(d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0 && d2_EnteredBuildingObjekt != 0 &&
-				 *(unsigned short*) d2_EnteredBuildingObjekt == 0xfd)) {
-				if (d2_EnteredBuildingObjektName[0] != 0) {
-					found = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
+		if (v == d2_EnteredBuilding.entity) {
+			if (sv_SelectedBuilding == d2_EnteredBuilding.objekt ||
+				(d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0 && d2_EnteredBuilding.objekt != 0 &&
+				 *(unsigned short*) d2_EnteredBuilding.objekt == 0xfd)) {
+				if (d2_EnteredBuilding.name[0] != 0) {
+					found = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuilding.name);
 					if (found != 0) {
 						d2_HoveredSceneObject = found;
 						created = 1;
@@ -130,16 +128,16 @@ void sv_HandleObjects(void)
 						sprintf(
 							buf,
 							"sv_HandleObjects(): Could not find QuickJump.ContactName: %s",
-							d2_EnteredBuildingObjektName
+							d2_EnteredBuilding.name
 						);
 					}
 				}
 				d2_InsideBuildingActive = 0;
 			}
-			if (v == d2_EnteredBuildingEntity &&
-				(d2_EnteredBuildingObjekt == 0 || *(unsigned short*) d2_EnteredBuildingObjekt == 0xfd)) {
-				if (d2_EnteredBuildingObjektName[0] != 0) {
-					found = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
+			if (v == d2_EnteredBuilding.entity &&
+				(d2_EnteredBuilding.objekt == 0 || *(unsigned short*) d2_EnteredBuilding.objekt == 0xfd)) {
+				if (d2_EnteredBuilding.name[0] != 0) {
+					found = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuilding.name);
 					if (found != 0) {
 						d2_HoveredSceneObject = found;
 						created = 1;
@@ -149,7 +147,7 @@ void sv_HandleObjects(void)
 						sprintf(
 							buf,
 							"sv_HandleObjects(): Could not find QuickJump.ContactName: %s",
-							d2_EnteredBuildingObjektName
+							d2_EnteredBuilding.name
 						);
 					}
 				}

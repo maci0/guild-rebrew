@@ -16,7 +16,9 @@ void nt_RecordPacketStats(char* buf, int len, int flag);
 #define NT_RECV_FORMAT_SEQUENCE "nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li"
 
 /* ADDRESS: GOLDTL 0x004210a0 */
+/* ADDRESS: GOLD 0x00424c80 */
 /* ADDRESS: GOLDDETL 0x0041df70 */
+/* ADDRESS: GOLDDE 0x00424c80 */
 int nt_Recv(void)
 {
 	int(__stdcall * receiveBytes)(unsigned int, char*, int, int);
@@ -33,19 +35,14 @@ int nt_Recv(void)
 	}
 	receiveBytes = imp_recv;
 	if (nt_RecvOffset < 3) {
-		receivedCount = receiveBytes(
-			nt_ClientSocket,
-			nt_RecvBuffer + (*(int*) &nt_RecvOffset & 0xffff),
-			3 - (*(int*) &nt_RecvOffset & 0xffff),
-			0
-		);
+		receivedCount = receiveBytes(nt_ClientSocket, nt_RecvBuffer + nt_RecvOffset, 3 - nt_RecvOffset, 0);
 		if (receivedCount == 0) {
 			goto fail;
 		}
 		if (receivedCount == -1) {
 			goto got_error;
 		}
-		(*(int*) &nt_ReceivedBytes) += receivedCount;
+		nt_ReceivedBytes += receivedCount;
 		nt_RecvOffset = nt_RecvOffset + receivedCount;
 		if (nt_RecvOffset < 3) {
 			return 0;
@@ -53,8 +50,8 @@ int nt_Recv(void)
 	}
 	receivedCount = receiveBytes(
 		nt_ClientSocket,
-		nt_RecvBuffer + (*(int*) &nt_RecvOffset & 0xffff),
-		*(unsigned short*) (nt_RecvBuffer + 1) - (*(int*) &nt_RecvOffset & 0xffff),
+		nt_RecvBuffer + nt_RecvOffset,
+		*(unsigned short*) (nt_RecvBuffer + 1) - nt_RecvOffset,
 		0
 	);
 	if (receivedCount == 0) {
@@ -73,7 +70,7 @@ int nt_Recv(void)
 	ret_one:
 		return 1;
 	}
-	(*(int*) &nt_ReceivedBytes) += receivedCount;
+	nt_ReceivedBytes += receivedCount;
 	nt_RecvOffset = nt_RecvOffset + receivedCount;
 	packet = nt_RecvBuffer;
 	if (nt_RecvOffset != *(unsigned short*) (packet + 1)) {
@@ -97,7 +94,7 @@ int nt_Recv(void)
 		}
 	}
 purge:
-	nt_RecordPacketStats(nt_RecvBuffer, *(int*) &nt_RecvOffset & 0xffff, 1);
+	nt_RecordPacketStats(nt_RecvBuffer, nt_RecvOffset, 1);
 	nt_RecvBuffer = 0;
 	nt_RecvOffset = 0;
 	return 0;

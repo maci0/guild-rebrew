@@ -11,6 +11,7 @@ extern char str_empty[];
 /* clang-format off */
 extern int cut_BombSampleBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 /* clang-format on */
 /* Release the client path/mode tables and reset the scene clock state. */
 

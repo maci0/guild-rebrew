@@ -19,7 +19,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern char g_5438c0[];
+extern void main_RunGameLoop(int skipBuildingInit);
 
 ENTITY_SLOT* gm_LookupEntityRecordById(void* p);
 void msx_StartMusicIfAllowed(char* s);
@@ -127,7 +127,7 @@ void cut_RunPleiteCutscene(void* arg)
 	if ((flags & 8) != 0) {
 		obj->health.c = 0;
 		main_ExitGameLoopFlag = 1;
-		main_ExitToFrameHandler(g_5438c0);
+		main_ExitToFrameHandler((int) main_RunGameLoop);
 	}
 	else {
 		gm_LiquidateEntityAssets(obj, f.big, 0);

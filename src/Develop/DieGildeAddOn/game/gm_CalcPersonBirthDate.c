@@ -22,8 +22,8 @@ int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 	if (person->health.c != 0) {
 		return 0;
 	}
-	age = person->season_born;
-	gameTime[0] = age;
+	gameTime[0] = person->season_born;
+	age = gameTime[0];
 	gm_PackGameTime(gameTime, packed);
 	seed = *(short*) (packed + 2) ^ person->f_30;
 	packed[1] = (((seed >> 3) % 7 + age % 0x13) % 0xc + 1);

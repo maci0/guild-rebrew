@@ -25,7 +25,7 @@
 // GOLDDETL 0x00605ae8 9 __errno
 // GOLDDETL 0x00605af1 9 ___doserrno
 // GOLDDETL 0x00605b00 47 __alloca_probe
-// GOLDDETL 0x00605b30 821 _memcpy
+// GOLDDETL 0x00605b30 821 _memmove
 // GOLDDETL 0x00605e65 340 _qsort
 // GOLDDETL 0x00605fb9 78 _shortsort
 // GOLDDETL 0x00606007 44 _swap
@@ -46,7 +46,7 @@
 // GOLDDETL 0x0060671e 353 __ftell_lk
 // GOLDDETL 0x0060687f 44 _fseek
 // GOLDDETL 0x006068ab 141 __fseek_lk
-// GOLDDETL 0x00606938 25 __wctime
+// GOLDDETL 0x00606938 25 _ctime
 // GOLDDETL 0x00606951 220 _time
 // GOLDDETL 0x00606a2d 45 __cinit
 // GOLDDETL 0x00606a5a 17 _exit
@@ -389,7 +389,7 @@
 // GOLDDETL 0x006140dd 213 __getdcwd_lk
 // GOLDDETL 0x006141b2 55 __validdrive
 // GOLDTL 0x00608f01 n/a _flsall
-// GOLDTL 0x0060a930 n/a _memcpy
+// GOLDTL 0x0060a930 n/a _d3dx8_interior_0060a930
 // GOLDTL 0x0060acf2 466 ___initstdio
 // GOLDTL 0x0060c319 n/a ?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z
 // GOLDTL 0x0060c7fa n/a _setlocale
@@ -433,7 +433,7 @@
 // GOLDTL 0x0064d6f8 n/a __errno
 // GOLDTL 0x0064d701 9 ___doserrno
 // GOLDTL 0x0064d710 n/a __alloca_probe
-// GOLDTL 0x0064d740 821 _memcpy
+// GOLDTL 0x0064d740 821 _memmove
 // GOLDTL 0x0064da75 n/a _qsort
 // GOLDTL 0x0064dbc9 n/a _shortsort
 // GOLDTL 0x0064dc17 n/a _swap
@@ -454,7 +454,7 @@
 // GOLDTL 0x0064e32e 353 __ftell_lk
 // GOLDTL 0x0064e48f 44 _fseek
 // GOLDTL 0x0064e4bb 141 __fseek_lk
-// GOLDTL 0x0064e548 25 __wctime
+// GOLDTL 0x0064e548 25 _ctime
 // GOLDTL 0x0064e561 220 _time
 // GOLDTL 0x0064e63d 45 __cinit
 // GOLDTL 0x0064e66a 17 _exit
@@ -492,7 +492,7 @@
 // GOLDTL 0x0064f56f 200 __findnext
 // GOLDTL 0x0064f637 32 __findclose
 // GOLDTL 0x0064f657 100 ___timet_from_ft
-// GOLDTL 0x0064f6bb 42 __rmdir
+// GOLDTL 0x0064f6bb 42 _remove
 // GOLDTL 0x0064f6e5 11 __unlink
 // GOLDTL 0x0064f6f0 20 __CIacos
 // GOLDTL 0x0064f704 183 _acos
@@ -763,7 +763,7 @@
 // GOLDTL 0x00657d10 n/a __filbuf
 // GOLDTL 0x00657dec 101 __read
 // GOLDTL 0x00657e51 473 __read_lk
-// GOLDTL 0x00658030 821 CopyOverlappingBytes
+// GOLDTL 0x00658030 821 _memcpy
 // GOLDTL 0x00658365 101 __write
 // GOLDTL 0x006583ca n/a __write_lk
 // GOLDTL 0x00658555 329 ___crtGetStringTypeA

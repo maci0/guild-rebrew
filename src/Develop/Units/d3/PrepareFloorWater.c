@@ -224,6 +224,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 	int x;
 	int y;
 	int i;
+	int pos;
 	int index;
 	int start;
 	int cell_col;
@@ -267,22 +268,23 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 		water_mask = m_alloc(floor->heightGridSide * floor->heightGridSide, "d3_fl:Water(water_mask)");
 		for (y = 0; y < floor->heightGridSide - 4; y++) {
 			for (x = 0; x < floor->heightGridSide - 4; x++) {
-				index = y * floor->heightGridSide + x;
-				if (floor->textureMap.up[index] == floor->waterTextureSlot) {
+				pos = y * floor->heightGridSide + x;
+				if (floor->textureMap.up[pos] == floor->waterTextureSlot) {
 					found = 1;
 					i = y / floor->floorCellSpan;
 					cell_col = x / floor->floorCellSpan;
-					floor->cells[i][cell_col].waterCellEnabled = 1;
+					cell = &floor->cells[i][cell_col];
+					cell->waterCellEnabled = 1;
 					if (y % floor->floorCellSpan == 0 && y > 0) {
 						floor->cells[i - 1][cell_col].waterCellEnabled = 1;
 					}
 					if (x % floor->floorCellSpan == 0 && x > 0) {
-						floor->cells[i][cell_col - 1].waterCellEnabled = 1;
+						cell[-1].waterCellEnabled = 1;
 					}
 					if (x % floor->floorCellSpan == 0 && x > 0 && y % floor->floorCellSpan == 0 && y > 0) {
 						floor->cells[i - 1][cell_col - 1].waterCellEnabled = 1;
 					}
-					water_mask[index] = 0xff;
+					water_mask[pos] = 0xff;
 					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide] = 0xff;
 					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide] = 0xff;
 					water_mask
@@ -566,8 +568,8 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 							cell->waterDrawRecords =
 								m_alloc(draw_count * sizeof(WATER_DRAW_RECORD), str_d3fl_TileRegions);
 						}
-						cell->indexBuffer->vtbl->Lock(cell->indexBuffer, 0, 0, &indices, 0);
 						index_count = 0;
+						cell->indexBuffer->vtbl->Lock(cell->indexBuffer, 0, 0, &indices, 0);
 						i = 0;
 						for (region = 0; region < 0xff; region++) {
 							if (used[region]) {

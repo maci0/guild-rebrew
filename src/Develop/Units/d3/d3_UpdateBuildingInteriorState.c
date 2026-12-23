@@ -14,8 +14,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int d2_EnteredBuildingObjekt;
-extern unsigned char* d2_EnteredBuildingEntity;
+#include "Develop/Units/d2.v1/d2_entered_building.h"
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int gm_QueryEntities(int, int, int, int, int);
 /* clang-format off */
@@ -37,29 +36,29 @@ void d3_UpdateBuildingInteriorState(void)
 		if ((*r == 6 || *r == 2) &&
 			(gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, sv_SelectedObjekt, 0) & 0x4000)) {
 			x = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
-			d2_EnterObjektInterior((int) sv_SelectedObjekt);
+			d2_EnterObjektInterior((void*) sv_SelectedObjekt);
 			d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
 			d3_SetupInteriorScene(d2_InteriorBuilding, x);
 			main_BaseFrameLoopDepth = main_FrameLoopDepth;
 		}
 	}
-	if (d2_InsideBuildingActive != 0 && d2_EnteredBuildingObjekt != 0 &&
-		d2_EnteredBuildingEntity == d2_InteriorBuilding) {
+	if (d2_InsideBuildingActive != 0 && d2_EnteredBuilding.objekt != 0 &&
+		(unsigned char*) d2_EnteredBuilding.entity == d2_InteriorBuilding) {
 		x = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
-		if (d2_EnteredBuildingObjekt != x) {
-			d2_EnterObjektInterior(d2_EnteredBuildingObjekt);
+		if (d2_EnteredBuilding.objekt != (char*) x) {
+			d2_EnterObjektInterior((void*) d2_EnteredBuilding.objekt);
 			d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
 			d3_SetupInteriorScene(d2_InteriorBuilding, x);
 		}
 		else {
 			d2_InsideBuildingActive = 0;
-			d2_EnteredBuildingObjekt = 0;
-			d2_EnteredBuildingEntity = 0;
+			d2_EnteredBuilding.objekt = 0;
+			d2_EnteredBuilding.entity = 0;
 		}
 	}
 	if (sv_SelectedInteriorItem != 0 && sv_SelectedPersonCount == 0) {
 		x = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
-		d2_EnterObjektInterior(sv_SelectedInteriorItem);
+		d2_EnterObjektInterior((void*) sv_SelectedInteriorItem);
 		d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
 		d3_SetupInteriorScene(d2_InteriorBuilding, x);
 	}

@@ -45,5 +45,5 @@ def test_scoped_pool_head_extents() -> None:
     assert re.search(r"char rest\[0x14\]", hp)
     snow = _read(ROOT / "src/Develop/Units/d3/d3_SetSnowEffectOptions.c")
     assert 0x18 + 0x70 - 0x18 == 0x70  # flake stride region used by loop
-    assert "flt_inv_65534" in snow
-    assert "flt_2500_0" in snow
+    assert "3.051851e-5f" in snow
+    assert "2500.0f" in snow

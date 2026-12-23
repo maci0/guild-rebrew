@@ -4,7 +4,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char g_5c0d90[];
+extern int d2_RunAction0x35Dialog(unsigned short* obj);
 
 /* clang-format off */
 #include <string.h>
@@ -29,6 +29,6 @@ void d2_OpenDuelTargetPicker(int enabled)
 	*(int*) (buf + 8) = (*(int*) &gm_TargetPersonTypeMask);
 	*(int*) (buf + 0xc) = gm_TargetPersonFilter;
 	io_FormatTextBuffer(buf + 0x50, 0x190d);
-	d2_OpenTargetPicker(buf, buf + 0x50, 0, (int) g_5c0d90);
+	d2_OpenTargetPicker(buf, buf + 0x50, 0, (int) d2_RunAction0x35Dialog);
 	d3_EndCameraAndUiMode();
 }

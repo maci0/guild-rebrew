@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/net/nt_connection.h"
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
 

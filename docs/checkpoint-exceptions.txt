@@ -227,3 +227,7 @@ GOLDTL 0x004ac300 Behaviour fix 2026-12-24: gm_GetBardEventEntry EXACT to RELOC;
 GOLDTL 0x004f5da0 Behaviour fix 2026-12-24: gm_CountStraftatenForEntity EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x0050b7a0 Behaviour fix 2026-12-24: gm_AmountToTradeUnits EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLDTL 0x00546ed0 Behaviour fix 2026-12-24: he_TickEventDeals EXACT to RELOC; a fixed native address became the variable, all bytes still match.
+GOLD 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
+GOLDDE 0x005060d0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
+GOLDDETL 0x004f42a0 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.
+GOLDTL 0x00509120 Matching edit 2026-12-24: gm_CalcPersonBirthDate NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 89.6 to 94.4.

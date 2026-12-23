@@ -10,6 +10,7 @@ void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 /* Timed action 0x3a (HE_SIM_PERSONAL) START: start = now, due = today 06:15:00. */
 /* ADDRESS: GOLDDETL 0x0054cfe0 */
 /* ADDRESS: GOLDDE 0x0055e9d0 */
+/* ADDRESS: GOLD 0x0055ecc0 */
 void he_StartSimPersonal(char* h)
 {
 	*(int*) (h + 0xb0) = 3;

@@ -16,8 +16,8 @@ extern char d3_SceneRenderListTailSentinel[];
 char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 {
 	char *slot, *camera, *dst;
-	volatile char* src;
-	volatile int n;
+	char* src;
+	int n;
 	int i;
 	char flags, glow;
 	if (!level || level->f_80 || level->f_a4) {
@@ -64,8 +64,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		slot += 12;
 	}
 	n = 0x48;
-	slot = ((char*) level) + 0x12c;
 	src = ((char*) level) + 0xe0;
+	slot = ((char*) level) + 0x12c;
 	for (i = 0; i < 7; ++i) {
 		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xbc);
 		*(int*) slot = *(int*) (((char*) level) + 0xc0);
@@ -75,12 +75,10 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 0x10) = *(int*) (((char*) level) + 0xd0);
 		dst = slot + 0x14;
 		{
-			char* src2;
-			src2 = (char*) src;
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) dst;
-				const char* copy_src_ = (const char*) src2;
+				const char* copy_src_ = (const char*) src;
 				int copy_len_ = (int) n;
 
 				while (copy_len_-- > 0) {
@@ -96,7 +94,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
-				mov esi, src2        ; esi = source
+				mov esi, src         ; esi = source
 				mov ebx, n           ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary

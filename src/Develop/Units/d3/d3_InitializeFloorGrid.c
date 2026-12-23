@@ -12,11 +12,9 @@ void d3_UpdateFloorLighting(char* floor);
 void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 {
 	unsigned int n;
-	char* chunk[1];
-	volatile int j;
-	volatile int i;
-	volatile int count;
-	char* p[1];
+	D3_FLOOR_CHUNK* chunk;
+	int i;
+	int j;
 
 	floor->waterTextureSlot.c = 255;
 	n = floor->heightGridSide.u32;
@@ -31,16 +29,15 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		n = floor->heightGridSide.u32;
 		floor->lightOffsets.vp = m_alloc(n * n * 4, "d3_fl:LightOffset");
 	}
-	count = 0x64;
-	chunk[0] = ((char*) floor) + 0xe0;
-	i = 8;
-	do {
-		j = 8;
-		do {
-			p[0] = chunk[0];
+	for (i = 0; i < 8; i++) {
+		for (j = 0; j < 8; j++) {
+			chunk = &floor->chunks[i][j];
 			{
 				char* dst;
-				dst = (char*) (p[0]);
+				int count;
+
+				count = sizeof(*chunk);
+				dst = (char*) chunk;
 #ifdef NOASM
 				{
 					char* fill_dst_ = (char*) dst;
@@ -77,10 +74,9 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 				/* clang-format on */
 #endif
 			}
-			d3_InitFloorChunkGeometry(p[0], floor->floorCellSpan.u32, floor->chunkRenderModeFlags & 15);
-			chunk[0] += 0x64;
-		} while (--j != 0);
-	} while (--i != 0);
+			d3_InitFloorChunkGeometry((char*) chunk, floor->floorCellSpan.u32, floor->chunkRenderModeFlags & 15);
+		}
+	}
 	d3_BuildFloorGeometry((int*) floor);
 	d3_UpdateFloorLighting((char*) floor);
 	floor->renderFlags.c |= 1;

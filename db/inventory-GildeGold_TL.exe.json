@@ -3713,6 +3713,20 @@
     "name": "fcn.004249b0"
   },
   {
+    "va": 4344304,
+    "size": 6,
+    "name": "fcn.004249f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, evt_LoadAndRunGfxScript; ret. main_OpenEngine passes this address where GOLDTL passes evt_GetLoadAndRunGfxScriptFunc.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-23T21:20:41.359013+00:00"
+      }
+    ]
+  },
+  {
     "va": 4344320,
     "size": 11,
     "name": "fcn.00424a00"
@@ -13582,6 +13596,20 @@
     "va": 4962640,
     "size": 15,
     "name": "fcn.004bb950"
+  },
+  {
+    "va": 4962656,
+    "size": 6,
+    "name": "fcn.004bb960",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, d3_LobbySceneState; ret. d2_RunNetLobbySetup calls it where the other clients call d3_GetSceneState.",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-23T21:20:50.614425+00:00"
+      }
+    ]
   },
   {
     "va": 4962672,

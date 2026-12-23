@@ -32,6 +32,7 @@ typedef struct {
 /* clang-format off */
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
 

@@ -1,17 +1,23 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
-extern float d3_FrustumCornerRays[];
 /* clang-format on */
 
-/* shortcut: native views remain until Gold storage ownership is bound. */
+extern float d3_FrustumCornerRays[];
+
 #define d3_SKY_VIEWPORT ((int*) d3_ViewportRect)
-#define d3_SKY_CORNER_RAYS ((float (*)[4]) d3_FrustumCornerRays)
+
+typedef struct D3_SKY_DOME {
+	float vertices[6 * 8][8]; /* x, y, z, rhw */
+	float samples[6 * 8][4];  /* [3]: direction of the vertex */
+	char unknown_900[0x1a8];
+	int last_index;
+} D3_SKY_DOME;
 
 /* ADDRESS: GOLDDE 0x0045d690 */
-void d3_ResetSkyDomeNormals(register char* sky, char flags)
+void d3_ResetSkyDomeNormals(char* sky, char flags)
 {
-	unsigned char _mk_9 = 3;
+	D3_SKY_DOME* dome;
 	float direction[4];
 	float edges[2][4];
 	float row_fraction;
@@ -19,15 +25,12 @@ void d3_ResetSkyDomeNormals(register char* sky, char flags)
 	float column_step, row_step;
 	int viewport_width, viewport_height;
 	int row, column;
-	int sample;
-	float (*dome_samples)[4];
-	float (*vertices)[8];
 
-	if (sky == 0) {
+	dome = (D3_SKY_DOME*) sky;
+	if (dome == 0) {
 		return;
 	}
-	*(int*) (sky + 0xaa8) = -1;
-	/* The native entry point tests only the low flag byte. */
+	dome->last_index = -1;
 	if (flags == 0) {
 		return;
 	}
@@ -35,26 +38,21 @@ void d3_ResetSkyDomeNormals(register char* sky, char flags)
 	viewport_height = d3_SKY_VIEWPORT[3] - d3_SKY_VIEWPORT[1];
 	column_step = (float) viewport_width * 0.14285715f;
 	row_step = (float) viewport_height * 0.2f;
-	vertices = (float (*)[8]) sky;
-	dome_samples = (float (*)[4])(sky + 0x600);
 	screen_y = d3_SKY_VIEWPORT[1];
 	for (row = 0; row < 6; row++) {
 		row_fraction = (float) row * 0.2f;
-		d3_LerpVec3(d3_SKY_CORNER_RAYS[3], d3_SKY_CORNER_RAYS[1], row_fraction, edges[0]);
-		d3_LerpVec3(d3_SKY_CORNER_RAYS[2], d3_SKY_CORNER_RAYS[0], row_fraction, edges[1]);
+		d3_LerpVec3(&d3_FrustumCornerRays[12], &d3_FrustumCornerRays[4], row_fraction, edges[0]);
+		d3_LerpVec3(&d3_FrustumCornerRays[8], d3_FrustumCornerRays, row_fraction, edges[1]);
 		screen_x = d3_SKY_VIEWPORT[0];
-		column = 0;
-		for (; column < 8;) {
+		for (column = 0; column < 8; column++) {
 			d3_LerpVec3(edges[0], edges[1], (float) column * 0.14285715f, direction);
 			d3_NormalizeVector(direction);
-			sample = column + (row * 8);
-			vertices[sample][0] = screen_x;
-			vertices[sample][1] = screen_y;
-			vertices[sample][2] = 1.0f;
-			vertices[sample][3] = 1.0f;
-			dome_samples[sample][_mk_9] = atan2(direction[0], direction[2]);
+			dome->samples[row * 8 + column][3] = atan2(direction[0], direction[2]);
+			dome->vertices[row * 8 + column][0] = screen_x;
+			dome->vertices[row * 8 + column][1] = screen_y;
+			dome->vertices[row * 8 + column][2] = 1.0f;
+			dome->vertices[row * 8 + column][3] = 1.0f;
 			screen_x += column_step;
-			column++;
 		}
 		screen_y += row_step;
 	}

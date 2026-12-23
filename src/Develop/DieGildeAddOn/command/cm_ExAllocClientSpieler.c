@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/Units/net/nt_connection.h"
 
 #include <stdlib.h>
 #include <string.h>

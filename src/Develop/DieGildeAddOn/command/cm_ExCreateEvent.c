@@ -8,6 +8,7 @@ typedef Msg_aed340 CM_EVENT_REQUEST;
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/net/nt_connection.h"
 extern char cm_MessageBoxText[];
 
 int d2_IsPrivilegeMessageEnabled(int);

@@ -3653,6 +3653,20 @@
     "name": "fcn.0042b6c0"
   },
   {
+    "va": 4372224,
+    "size": 6,
+    "name": "fcn.0042b700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, evt_LoadAndRunGfxScript; ret. main_OpenEngine passes this address where GOLDTL passes evt_GetLoadAndRunGfxScriptFunc.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:32.062641+00:00"
+      }
+    ]
+  },
+  {
     "va": 4372240,
     "size": 11,
     "name": "fcn.0042b710"
@@ -9238,14 +9252,56 @@
     "name": "fcn.00495fa0"
   },
   {
+    "va": 4808640,
+    "size": 6,
+    "name": "fcn.00495fc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808656,
     "size": 32,
     "name": "fcn.00495fd0"
   },
   {
+    "va": 4808688,
+    "size": 6,
+    "name": "fcn.00495ff0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808704,
     "size": 32,
     "name": "fcn.00496000"
+  },
+  {
+    "va": 4808736,
+    "size": 6,
+    "name": "fcn.00496020",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
   },
   {
     "va": 4808752,
@@ -9258,9 +9314,37 @@
     "name": "fcn.00496050"
   },
   {
+    "va": 4808816,
+    "size": 6,
+    "name": "fcn.00496070",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
+  },
+  {
     "va": 4808832,
     "size": 32,
     "name": "fcn.00496080"
+  },
+  {
+    "va": 4808864,
+    "size": 6,
+    "name": "fcn.004960a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
   },
   {
     "va": 4808880,
@@ -9517,6 +9601,20 @@
     "va": 4825744,
     "size": 227,
     "name": "fcn.0049a290"
+  },
+  {
+    "va": 4825984,
+    "size": 6,
+    "name": "fcn.0049a380",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "The body is mov eax, constant; ret. GOLDTL has the same function with the same constant, and the handler table entry that names it there holds this address here.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T21:20:13.270812+00:00"
+      }
+    ]
   },
   {
     "va": 4826000,

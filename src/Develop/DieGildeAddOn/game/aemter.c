@@ -3426,7 +3426,10 @@ done:
 			break;
 		}
 	}
-	return (flag & 2) >> 1;
+	if ((flag & 2) != 0) {
+		return 1;
+	}
+	return 0;
 #undef OFFICE_ENTITY_SCAN_START
 #undef OFFICE_ENTITY_SCAN_END
 }

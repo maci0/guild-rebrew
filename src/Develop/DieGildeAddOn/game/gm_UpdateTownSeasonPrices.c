@@ -29,6 +29,7 @@ typedef struct {
 } Stamp;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 
 void gm_PackGameTime(char*, Stamp*);
 void cm_SendRandomMarktSlotDelta(int);

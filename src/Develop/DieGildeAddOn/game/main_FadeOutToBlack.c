@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 /* clang-format on */
 #ifndef REBREW_GOLD
 /* clang-format off */

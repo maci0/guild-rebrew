@@ -7,7 +7,7 @@ extern char ch_CharacterSlots[];
 /* Global shutdown of the game runtime. */
 
 extern int str_empty;
-extern int g_538060;
+extern void gm_AdvanceGameClock(void);
 extern int cut_SkipMode;
 extern int gm_BookSceneModelId;
 extern int d3snd_SoundEnabled;
@@ -75,7 +75,7 @@ void gm_ShutdownGameRuntime(void)
 	d2_SetMouseTooltip(&str_empty);
 	d2_ShowStatusBanner(&str_empty);
 	d2_SuppressOverlay = 1;
-	tb_CloseFunction(&g_538060);
+	tb_CloseFunction((void*) gm_AdvanceGameClock);
 	cut_SkipMode = 0;
 	evt_CloseAllScripts();
 	if (gm_BookSceneModelId != 0) {

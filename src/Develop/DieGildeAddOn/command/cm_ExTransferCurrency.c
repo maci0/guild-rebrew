@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 #pragma pack(push, 1)
 typedef struct CM_TRANSFER_CURRENCY_CMD {
 	char packet_header[0x10];

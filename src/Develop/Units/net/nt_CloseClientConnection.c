@@ -19,3 +19,5 @@ void nt_CloseClientConnection(void)
 	imp_WSACleanup();
 	nt_WsaInitialized = 0;
 }
+
+NT_CONNECTION nt_Connection;

@@ -17,8 +17,18 @@ listed in the [DirectX input guide](../docs/directx-inputs.md).
 
 ## Placeholder stubs
 
-Each client links one generated `symbol_stubs.c`, which defines exactly the
-names its link leaves unresolved without it. GoldTL also links the C++
+Each client links two generated files that define exactly the names its link
+leaves unresolved without them:
+
+- `data-layout.s` holds the variables with a known native address. It is one
+  zero-filled block with each name at its native distance from the block start,
+  so tables, strides and views of one object share bytes. It contains addresses
+  and no bytes of the original. The block is `.bss` and adds nothing to the file size.
+- `symbol_stubs.c` holds the functions, the variables without an address, and the
+  variables that `specials.toml` gives a value.
+
+`aliases.toml` lists second C names of one native object with the name of its
+data row. GoldTL also links the C++
 `ctl_locale_stubs.cpp` object. These supply comparison definitions, including
 zero-filled globals and empty functions. Their declarations do not establish
 native types or allocation sizes. Regenerate the file when a real provider
@@ -97,7 +107,32 @@ and `--reference original/de/GildeGold_TL.exe`. For the [German Gold client](../
 use `stubs/goldde/`, `build/goldde`, target `gildegold`, `--module GOLDDE` and
 `--reference original/de/GildeGold.exe`. Keep the first log line per
 decorated symbol for the German scaffolds (`awk '!seen[$NF]++'`).
-Run clang-format on the generated C file and relink.
+Run clang-format on the generated C file, then move the variables into the data
+layout and relink:
+
+```sh
+uv run --frozen python scripts/client_data_layout.py addresses gold \
+  --objects build/consolidation-baseline-pp/CMakeFiles/europa1400gold.dir \
+  --reference original/Europa1400Gold.exe
+uv run --frozen python scripts/client_data_layout.py build gold
+uv run --frozen cmake --build build/consolidation-baseline-pp --config Release --target europa1400gold --parallel "$(nproc)"
+uv run --frozen python scripts/client_data_layout.py check gold \
+  --map build/consolidation-baseline-pp/Europa1400Gold.map --reference original/Europa1400Gold.exe
+```
+
+`addresses` reads the operands of EXACT and RELOC functions and prints the address
+of each variable without a data row, and each second name. A `function` line is a
+variable name that the source uses for code: name the function there. Review the output, then
+repeat with `--apply` to write the data rows and `aliases.toml`. It must run while
+`symbol_stubs.c` still holds the variables, so before `build`.
+
+`check` fails when a name lies at another distance than in the original. It also prints:
+
+- `overlap`: an object that a source file defines and that shares native bytes with
+  placed names. The two have separate storage, so writes through one name are not
+  seen through the other. Express the view in the source to remove the entry.
+- `needs a value`: a placed name that is not zero when the original starts. Give it
+  a source definition.
 
 The generator refuses a name that a conditional macro may alias and asks for a
 `specials.toml` entry; review the ABI and add one. It also refuses one C name

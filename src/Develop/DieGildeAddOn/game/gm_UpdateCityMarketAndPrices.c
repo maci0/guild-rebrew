@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 void gm_PackGameTime(int*, char*);
 void gm_UpdateMarketStockSlots(int);
 void cm_SendRandomMarktSlotDelta(int);

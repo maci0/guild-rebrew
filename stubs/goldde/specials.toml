@@ -1650,9 +1650,6 @@ impl = ""
 [specials.cut_NextCutsceneId]
 impl = ""
 
-[specials.str_dummy_TUER]
-impl = ""
-
 [specials.cut_ExecuteCutscene]
 impl = ""
 

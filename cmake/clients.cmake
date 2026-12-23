@@ -483,20 +483,18 @@ foreach(_client europa1400gold europa1400gold_tl gildegold gildegold_tl)
         set(_client_reference_target "GildeGold_TL.exe")
         set(_client_stub_dir golddetl)
       endif()
-      if(NOT _client STREQUAL "gildegold_tl")
-        # Bind native addresses without allocating duplicate storage.
-        find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
-        set(_client_native_addresses "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/native-addresses.s")
-        set(_client_native_address_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-native-addresses.obj")
-        add_custom_command(OUTPUT "${_client_native_address_obj}"
-          COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
-            "${_client_native_addresses}" -o "${_client_native_address_obj}"
-          DEPENDS "${_client_native_addresses}" "${_REBREW_LLVM_MC}"
-          COMMENT "Bind ${_client_stub_dir} native addresses"
-          VERBATIM)
-        set_source_files_properties("${_client_native_address_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-        target_sources(${_client} PRIVATE "${_client_native_address_obj}")
-      endif()
+      # One zero-filled block holds the variables no source file defines, at their native distances.
+      find_program(_REBREW_LLVM_MC llvm-mc REQUIRED)
+      set(_client_data_layout "${PROJECT_SOURCE_DIR}/stubs/${_client_stub_dir}/data-layout.s")
+      set(_client_data_layout_obj "${CMAKE_CURRENT_BINARY_DIR}/${_client_stub_dir}-data-layout.obj")
+      add_custom_command(OUTPUT "${_client_data_layout_obj}"
+        COMMAND "${_REBREW_LLVM_MC}" -filetype=obj -triple i686-pc-windows-msvc
+          "${_client_data_layout}" -o "${_client_data_layout_obj}"
+        DEPENDS "${_client_data_layout}" "${_REBREW_LLVM_MC}"
+        COMMENT "Lay out the ${_client_stub_dir} variables without a source definition"
+        VERBATIM)
+      set_source_files_properties("${_client_data_layout_obj}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+      target_sources(${_client} PRIVATE "${_client_data_layout_obj}")
       rebrew_use_native_link_time(${_client} "${_client_reference_target}" "${REBREW_PE_RUNNER}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"

@@ -121,27 +121,19 @@ void d3_EvictOrCacheSurface(void* tex)
 	unsigned int* texture_words;
 	unsigned int* slot;
 	unsigned int* interface_ptr;
-	unsigned int slot_capacity;
 	unsigned int slot_index;
 	unsigned int oldest_tick;
 	unsigned int* oldest_slot;
 
-	slot_capacity = SURFACE_CACHE_CAPACITY;
-	if (SURFACE_CACHE_USED == slot_capacity) {
-		oldest_tick = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
-		oldest_slot = 0;
+	oldest_tick = *(unsigned int*) GOLD_D3_TICK_ADDRESS;
+	oldest_slot = 0;
+	if (SURFACE_CACHE_USED == SURFACE_CACHE_CAPACITY) {
 		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
-		if (slot_capacity > 0) {
-			unsigned int remaining;
-
-			remaining = slot_capacity;
-			do {
-				if (slot[2] > 0 && slot[3] < oldest_tick) {
-					oldest_tick = slot[3];
-					oldest_slot = slot;
-				}
-				slot += 5;
-			} while (--remaining > 0);
+		for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot += 5) {
+			if (slot[2] > 0 && slot[3] < oldest_tick) {
+				oldest_tick = slot[3];
+				oldest_slot = slot;
+			}
 		}
 		if (oldest_slot != 0) {
 			d3_StoreSurfaceCacheSlot((int*) oldest_slot, tex);
@@ -150,17 +142,12 @@ void d3_EvictOrCacheSurface(void* tex)
 	}
 	else {
 		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
-		slot_index = 0;
-		if (slot_capacity > 0) {
-			do {
-				if (slot[2] == 0) {
-					d3_StoreSurfaceCacheSlot((int*) slot, tex);
-					SURFACE_CACHE_USED = SURFACE_CACHE_USED + 1;
-					return;
-				}
-				slot_index++;
-				slot += 5;
-			} while (slot_index < slot_capacity);
+		for (slot_index = 0; slot_index < SURFACE_CACHE_CAPACITY; slot_index++, slot += 5) {
+			if (slot[2] == 0) {
+				d3_StoreSurfaceCacheSlot((int*) slot, tex);
+				SURFACE_CACHE_USED++;
+				return;
+			}
 		}
 		return;
 	}

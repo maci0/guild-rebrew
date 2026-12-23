@@ -27,9 +27,8 @@ extern int io_LeftButtonDragLock;
 extern int io_LeftButtonClicked;
 extern unsigned short d2_CursorStateId;
 extern int d2_InsideBuildingActive;
-extern int d2_EnteredBuildingEntity;
-extern int d2_EnteredBuildingObjekt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/d2_entered_building.h"
 int gm_GetSeason(char*);
 void d3_ResetWorldSceneState(void);
 void d3_BuildFloorGeometry(int* floor);
@@ -200,9 +199,9 @@ void d2_RunWorldHudLoop(void)
 			d2_HandleMarketSquareObjects((int) gm_MarketEntity);
 		}
 		if (d2_InsideBuildingActive) {
-			v9 = d2_EnteredBuildingEntity;
-			if (d2_EnteredBuildingObjekt) {
-				*(unsigned short*) (v9 + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
+			v9 = (int) d2_EnteredBuilding.entity;
+			if (d2_EnteredBuilding.objekt) {
+				*(unsigned short*) (v9 + 0x29) = *(unsigned short*) d2_EnteredBuilding.objekt;
 				if (!(*(unsigned char*) (v9 + 0x5a) & 1)) {
 					if (*(int*) (v9 + 0x61) && !gm_IsWarehouse((void*) v9)) {
 						d3_SnapCameraToEntity(v9);

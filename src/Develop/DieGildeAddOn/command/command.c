@@ -1932,6 +1932,10 @@ void nt_Disconnect(void);
 #undef nt_SendBuffer
 #endif
 
+#ifndef REBREW_SERVER
+#include "Develop/Units/net/nt_connection.h"
+#endif
+
 extern char g_774988[];
 extern int g_5edc10[];
 /* ADDRESS: GOLDDETL 0x004b2740 */
@@ -4310,7 +4314,6 @@ write_sale_result:
 	}
 	return 0;
 #else
-	extern int nt_ClientSocket;
 	extern int gm_NextEntityId;
 	extern unsigned short gm_LocalPlayerSlot;
 	extern char cm_LastObjectId[];
@@ -5999,7 +6002,6 @@ extern int d3_CurrentFloor;
 extern char gm_EntityIdField[];
 extern unsigned int gm_RandomSeed;
 extern char ls_NetSavePeerChecksums[];
-extern unsigned int nt_LocalShardIndex;
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDETL 0x004b6d30 */
 /* ADDRESS: GOLD 0x004c89b0 */
@@ -6435,7 +6437,6 @@ int cm_ExAllocCutscene(int* obj, char* result)
 	return ret;
 #if defined(REBREW_GOLDDETL)
 #undef cm_IncomingPacketData
-#undef nt_ClientSocket
 #undef gm_ClientModeFlags
 #undef gm_LocalPlayerSlot
 #undef gm_EntityIdField

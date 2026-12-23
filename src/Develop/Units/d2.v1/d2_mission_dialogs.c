@@ -1,5 +1,6 @@
 extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/net/nt_connection.h"
 
 int d2_RunActiveHistoryMissionDialog(void);
 int d2_RunMissionDialog();

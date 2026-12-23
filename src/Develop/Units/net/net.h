@@ -15,7 +15,11 @@ void nt_SendBroadcast(int packetBuffer, int packetLength);
 int nt_FlushSend(void);
 #endif
 
+#ifdef REBREW_SERVER
 extern int nt_ClientSocket;
+#else
+#include "Develop/Units/net/nt_connection.h"
+#endif
 void nt_LogWinsockError(int err_code);
 extern char s_Cant_set_SO_RCVBUF[];
 extern char s_Cant_set_SO_SNDBUF[];
@@ -45,7 +49,6 @@ void nt_CloseBroadcastSocket(void);
 void nt_CloseClientConnection(void);
 void nt_FormatPacketStats(void);
 extern char nt_IniHostName[128];
-extern unsigned int nt_LocalShardIndex;
 void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived);
 void nt_LogWinsockError(int err_code);
 void nt_ResetPacketStats(void);
@@ -65,14 +68,9 @@ extern unsigned char* nt_SendCmd;
 struct NT_SOCKADDR_IN;
 struct netslot;
 extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
-extern int nt_ConnectionClosed;
 extern int nt_LastRecvSequence;
 extern char nt_LocalIpString[];
 extern struct netslot nt_PublishedSessionSlot;
-extern char* nt_RecvBuffer;
-extern unsigned short nt_RecvOffset;
-extern unsigned char* nt_SendBuffer;
-extern unsigned short nt_SendOffset;
 extern int nt_ServerDllHandle;
 extern char nt_ServerDllPath[];
 #endif

@@ -259,8 +259,13 @@ extern int g_14abc30;
 extern int g_14abc98;
 extern int d2_ContactLagerTextId;
 extern int d2_ContactTransportTextId;
+#ifdef REBREW_SERVER
 extern int nt_ClientSocket;
 extern int nt_ConnectionClosed;
+#else
+struct NT_CONNECTION;
+extern struct NT_CONNECTION nt_Connection;
+#endif
 extern int io_LeftButtonClicked;
 extern int io_LeftButtonHeld;
 extern int io_LeftButtonDoubleClicked;

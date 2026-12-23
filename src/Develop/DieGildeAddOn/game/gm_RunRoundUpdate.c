@@ -68,6 +68,7 @@ int gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/net/nt_connection.h"
 #include "Develop/client_types.h"
 typedef struct ResetProto {
 	unsigned char kind;

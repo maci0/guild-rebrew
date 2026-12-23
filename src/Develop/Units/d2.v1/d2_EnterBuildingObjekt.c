@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_entered_building.h"
 
 #include <string.h>
-extern char* d2_EnteredBuildingEntity;
-extern char* d2_EnteredBuildingObjekt;
-extern char d2_EnteredBuildingObjektName[];
 extern char* lpGebaeudePROT;
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT */
@@ -43,17 +41,14 @@ void d2_RunWorldHudLoop(void);
 /* ADDRESS: GOLDDE 0x00521960 */
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 {
-	register char* hit;
+	char* hit;
 	char* old;
 	int saved;
 	BUILDING_PROTO_VIEW* row;
 	int n;
-	register int zero;
-	register int one;
 
-	zero = 0;
-	hit = zero;
-	if (d2_InsideBuildingActive != zero) {
+	hit = 0;
+	if (d2_InsideBuildingActive != 0) {
 		return;
 	}
 #if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
@@ -62,33 +57,32 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 		return;
 	}
 #endif
-	if (gm_LocalPlayerSlot != 0xffff && gm_EntityBlockedField[(int) gm_LocalPlayerSlot * 540] != zero) {
+	if (gm_LocalPlayerSlot != 0xffff && gm_EntityBlockedField[(int) gm_LocalPlayerSlot * 540] != 0) {
 		row = &((BUILDING_PROTO_VIEW*) lpGebaeudePROT)[(unsigned char) *buildingRecord];
 		if (row->type != 6 && (row->type != 4 || *(int*) (buildingRecord + 0x65) !=
 													 *(int*) (gm_EntityIdField + (int) gm_LocalPlayerSlot * 540))) {
 			return;
 		}
 	}
-	if (d2_VisitedBuilding != zero) {
+	if (d2_VisitedBuilding != 0) {
 		hit = d2_VisitedBuilding;
 	}
-	else if (d2_InteriorBuilding != zero) {
+	else if (d2_InteriorBuilding != 0) {
 		hit = d2_InteriorBuilding;
 	}
-	one = 1;
-	d2_EnteredBuildingEntity = buildingRecord;
-	d2_EnteredBuildingObjekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), one, one, objektId);
+	d2_EnteredBuilding.entity = buildingRecord;
+	d2_EnteredBuilding.objekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), 1, 1, objektId);
 	if (*buildingRecord == 0x47) {
-		d2_EnteredBuildingObjekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), one, zero, 0xfd);
+		d2_EnteredBuilding.objekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), 1, 0, 0xfd);
 	}
-	strcpy(d2_EnteredBuildingObjektName, entryText);
-	d2_InsideBuildingActive = one;
-	if (d2_EnteredBuildingObjekt != zero && *(unsigned short*) d2_EnteredBuildingObjekt != zero) {
-		if (d2_EnteredBuildingObjekt != sv_SelectedBuilding) {
+	strcpy(d2_EnteredBuilding.name, entryText);
+	d2_InsideBuildingActive = 1;
+	if (d2_EnteredBuilding.objekt != 0 && *(unsigned short*) d2_EnteredBuilding.objekt != 0) {
+		if (d2_EnteredBuilding.objekt != sv_SelectedBuilding) {
 			if (buildingRecord == hit) {
-				if (gm_CheckEntityType(hit) != zero) {
-					*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
-					if (sv_SelectedBuilding != zero) {
+				if (gm_CheckEntityType(hit) != 0) {
+					*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuilding.objekt;
+					if (sv_SelectedBuilding != 0) {
 						d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth + 1;
 						return;
 					}
@@ -98,17 +92,17 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 			}
 			old = sv_SelectedBuilding;
 			saved = d2_SceneOverlayModalCount;
-			*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
-			if (gm_CheckEntityType(buildingRecord) == zero && gm_IsWarehouse(buildingRecord) == zero) {
-				sv_SelectedBuilding = d2_EnteredBuildingObjekt;
-				d2_InsideBuildingActive = zero;
-				d2_SceneOverlayModalCount = zero;
-				n = init_EnsureObjektSceneContext(d2_EnteredBuildingObjekt);
-				if (((SCENE_CONTEXT_VIEW*) d3_Universes)[n].needs_load != zero) {
-					init_LoadObjektScene(*(unsigned short*) d2_EnteredBuildingObjekt);
+			*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuilding.objekt;
+			if (gm_CheckEntityType(buildingRecord) == 0 && gm_IsWarehouse(buildingRecord) == 0) {
+				sv_SelectedBuilding = d2_EnteredBuilding.objekt;
+				d2_InsideBuildingActive = 0;
+				d2_SceneOverlayModalCount = 0;
+				n = init_EnsureObjektSceneContext(d2_EnteredBuilding.objekt);
+				if (((SCENE_CONTEXT_VIEW*) d3_Universes)[n].needs_load != 0) {
+					init_LoadObjektScene(*(unsigned short*) d2_EnteredBuilding.objekt);
 				}
 				sv_SelectedBuilding = old;
-				d2_InsideBuildingActive = one;
+				d2_InsideBuildingActive = 1;
 				d2_SceneOverlayModalCount = saved;
 			}
 			main_ExitToFrameHandler(ENTER_BUILDING_HUD);
@@ -118,13 +112,13 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			return;
 		}
-		d2_InsideBuildingActive = zero;
+		d2_InsideBuildingActive = 0;
 		return;
 	}
-	if (((hit == buildingRecord)) && ((d2_InteriorBuilding == zero))) {
-		d2_InsideBuildingActive = zero;
+	if (((hit == buildingRecord)) && ((d2_InteriorBuilding == 0))) {
+		d2_InsideBuildingActive = 0;
 		return;
 	}
 	main_ExitToFrameHandler(ENTER_BUILDING_HUD);
 }
-unsigned char _dpad_7e2708[88];
+D2_ENTERED_BUILDING d2_EnteredBuilding;

@@ -53,23 +53,25 @@ int* d3_CreateTexture(
 #define CREATE_TEXTURE_COUNT d3_TextureCount
 #endif
 	int* p;
-	int fn;
-	char* fd;
+	struct {
+		char* dst;
+		int count;
+	} fill;
 	D3_TEXTURE_CREATE_RECORD* t;
 	int g;
 
-	/* The native passes the fill-destination slot as the unused out index. */
-	p = d3_AllocTextureSlot(colorKey, (int*) &fd);
-	fd = (char*) p;
+	/* The unused out index goes to the fill operands, which are set below. */
+	p = d3_AllocTextureSlot(colorKey, (int*) &fill);
+	fill.dst = (char*) p;
 	if (p == 0) {
 		return 0;
 	}
-	fn = 4;
+	fill.count = sizeof(p);
 	/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (fd);
-		int fill_len_ = (int) (fn);
+		char* fill_dst_ = fill.dst;
+		int fill_len_ = fill.count;
 
 		while (fill_len_-- > 0) {
 			*fill_dst_++ = 0;
@@ -84,8 +86,8 @@ int* d3_CreateTexture(
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, fd          ; edi = destination
-		mov ebx, fn          ; ebx = byte count
+		mov edi, fill.dst    ; edi = destination
+		mov ebx, fill.count  ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -104,15 +106,14 @@ int* d3_CreateTexture(
 #endif
 	strncpy((char*) p, name, 0x3f);
 	t = (D3_TEXTURE_CREATE_RECORD*) p;
+	t->texture_handle = 0;
 	t->width = texSize;
 	t->source_width = texSize;
 	t->coordinate_mask = (texSize * texSize - 1) | (texSize - 1);
 	t->pad4c = 0;
 	t->style_key = colorKey;
-	t->texture_handle = 0;
 	g = ((unsigned char*) &colorKey)[1];
 	t->repeated_color_byte = (g << 8 | g) << 8 | g;
-	*(int*) &t->animation_frame_count = 0;
 	t->format = format;
 	t->reference_count = 1;
 	t->animation_group_id = -1;
@@ -120,7 +121,7 @@ int* d3_CreateTexture(
 	t->frame_delay_control = frameDelay;
 	t->is_alias = 0;
 	t->mip_enabled = noMipmaps == 0;
-	t->texture_handle = 0;
+	*(int*) &t->animation_frame_count = 0;
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;
