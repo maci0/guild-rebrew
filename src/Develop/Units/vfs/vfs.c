@@ -1870,9 +1870,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				((vfs_mode_bits*) (stream + 0x13c))->read = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
 				((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
-				vfs_OpenStreamCount++;
-			done:
-				return stream;
+				goto count_stream;
 			}
 		}
 	not_found:
@@ -1919,11 +1917,17 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		((vfs_mode_bits*) (stream + 0x13c))->b5 = 0;
 		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
-		vfs_OpenStreamCount++;
-		goto done;
 	}
-	sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
-	ReportMessage(entry);
+	else {
+		sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
+		ReportMessage(entry);
+	}
+done:
+/* own label: sharing done, the compiler keeps the write path's copy of the mode bits */
+count_stream:
+	if (stream != 0) {
+		vfs_OpenStreamCount++;
+	}
 	return stream;
 }
 #endif
