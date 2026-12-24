@@ -90,7 +90,6 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	int o0;
 	int o1;
 	int o2;
-	float* x;
 	float* y;
 	float* z;
 	float* nx;
@@ -198,6 +197,8 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	switch (count) {
 	case 3:
 		for (i = 0; i < OBJ_POINT_COUNT(object); i++) {
+			float* x;
+
 			o0 = i * 3;
 			o1 = o0 + 1;
 			o2 = o0 + 2;
@@ -253,6 +254,8 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 		break;
 	case 2:
 		for (i = 0; i < OBJ_POINT_COUNT(object); i++) {
+			float* x;
+
 			o0 = i * 3;
 			o1 = o0 + 1;
 			o2 = o0 + 2;
@@ -305,6 +308,8 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 		break;
 	case 1:
 		for (i = 0; i < OBJ_POINT_COUNT(object); i++) {
+			float* x;
+
 			o0 = i * 3;
 			o1 = o0 + 1;
 			o2 = o0 + 2;
