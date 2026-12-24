@@ -768,7 +768,7 @@ VAR _d3snd_ShopGreetingSampleBank, 0x71c19c
 VAR _cm_PolledCommandCount, 0x71c1a0
 VAR _main_FrameCountdownTicks, 0x71c1a4
 VAR _lb_ChatLogCount, 0x71c1a8
-VAR _d2_ChatLogReadCursor, 0x71c1ac
+VAR _lb_ChatLogReadCursor, 0x71c1ac
 VAR _cut_HoveredCombatObject, 0x71c1b0
 VAR _cut_TacticalCombatPaused, 0x71c1b4
 VAR _cut_CombatAttackerEntity, 0x71c1b8
@@ -1537,14 +1537,14 @@ VAR _cut_BattleArenaScale, 0x961ec0
 VAR _d2_EntityStatusPopupWinIds, 0x961ee0
 VAR _lb_ChatLogRecords, 0x961f60
 VAR _lb_ChatLogWriteIndex, 0x9625b4
-VAR _d3_LobbySceneState, 0x9625c0
-VAR _d3_LobbySceneDirty, 0x9625c4
+VAR _lb_SessionState, 0x9625c0
+VAR _lb_LobbyChanged, 0x9625c4
 VAR _g_9baa08, 0x9625c8
 VAR _d2_BrowserSelectedHost, 0x962620
 VAR _nt_PublishedSessionSlot, 0x962630
 VAR _g_9baa96, 0x962656
 VAR _g_9baadc, 0x96269c
-VAR _d3_SceneEntries, 0x9626a0
+VAR _lb_PlayerRecords, 0x9626a0
 VAR _lb_SavedPlayerFirstName, 0x962960
 VAR _lb_SavedPlayerLastName, 0x962970
 VAR _lb_NetSessionFlags, 0x962980

@@ -1275,6 +1275,7 @@ int srv_SendPlayerData(unsigned int* conn)
 	return 0;
 }
 
+#if defined(REBREW_SERVER)
 /* Processes received network data from all connected clients.
  * Reads incoming packets, reassembles fragmented data, and
  * dispatches complete commands for processing. */
@@ -1457,6 +1458,7 @@ done:
 	return 0;
 #undef LB_SLOT
 }
+#endif
 
 void list_unlink_relink(char* ctx, char* node);
 
