@@ -18,7 +18,7 @@ extern unsigned char g_6f23f8;
 extern signed char g_76faa0[];
 extern char g_fd7ba0[];
 extern float g_5ebba4[];
-extern void* g_1468ae0[];
+extern void* ch_CharacterSlots[];
 extern int g_633738;
 extern char* d3_ActiveScene;
 extern char g_622eec[];
@@ -26,7 +26,6 @@ extern char g_622f00[];
 extern char g_60c3c4[];
 extern char g_5f6bd8[];
 extern char g_60c4b0[];
-extern char ch_WalkPathState[];
 
 int main_RunFrameLoop(int, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, int, int, int);
@@ -51,7 +50,7 @@ void ch_PlaceOnGround(char*, int);
 int sprintf(char*, const char*, ...);
 char* strupr(char*);
 
-#define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
+#define OBJ_SCENE_CHARACTER_END ((int) (ch_CharacterSlots + 0x300))
 /* ADDRESS: GOLD 0x0050d7f0 */
 /* ADDRESS: GOLDDE 0x0050d7f0 */
 void init_LoadObjektScene(int objectTypeIndex)
@@ -122,7 +121,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 				d3sm_Rebuild((char*) *(int*) (d3_ActiveScene + 0xb0), g_633738);
 				d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
 				d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (int) d3_InitBuildingSceneAnimRates);
-				characterSlot = g_1468ae0;
+				characterSlot = ch_CharacterSlots;
 				do {
 					character = *characterSlot;
 					if (character != 0 && *(int*) (character + 0x88) == (int) (g_fd7ba0 + contextIndex * 0xf8 * 4)) {
@@ -196,9 +195,7 @@ extern char gm_InWorldHud;
 void ReportMessage(const char*);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
-struct path_421350;
-extern struct path_421350 ch_WalkPathState;
-#define OBJ_SCENE_CHARACTER_END ((int) &ch_WalkPathState)
+#define OBJ_SCENE_CHARACTER_END ((int) (ch_CharacterSlots + 0x300))
 
 void init_LoadObjektScene(int objectTypeIndex)
 {
@@ -335,9 +332,7 @@ void ch_SetPosition(char*, float*, int);
 void ReportMessage(const char*);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
-struct path_421350;
-extern struct path_421350 ch_WalkPathState;
-#define OBJ_SCENE_CHARACTER_END ((int) &ch_WalkPathState)
+#define OBJ_SCENE_CHARACTER_END ((int) (ch_CharacterSlots + 0x300))
 
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDETL 0x004fb960 */

@@ -9013,7 +9013,6 @@ d2_UpdateHoverTooltip.c.obj : error LNK2001: unresolved external symbol _hst_Due
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _g_60c4b0
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _g_5f6bd8
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _g_60c3c4
-init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _g_1468ae0
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _g_633738
 ls_LoadSavegame.c.obj : error LNK2001: unresolved external symbol _g_633738
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_633738
