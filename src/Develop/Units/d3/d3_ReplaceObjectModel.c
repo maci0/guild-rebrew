@@ -1,79 +1,60 @@
-#ifdef REBREW_GOLD
-extern void d3_DisposeObject(int);
-extern int d3_GetNextSceneNode(int);
-extern void d3_CleanupObjectDrawData(int);
-extern void d3_LoadModel(int, int);
-void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name);
-extern void d3_ReloadAllTextures(int, int);
-extern void d3_UpdateObjectLighting(int);
-/* ADDRESS: GOLD 0x00447340 */
-/* ADDRESS: GOLDDE 0x00447340 */
-unsigned char d3_ReplaceObjectModel(int object, int name)
-{
-	int iVar1;
-	int iVar2;
-	int uVar2;
-
-	if (object != 0) {
-		if (*(int*) (object + 0x1fc) != 0) {
-			d3_DisposeObject(*(int*) (object + 0x1fc));
-			*(int*) (object + 0x1fc) = 0;
-		}
-		iVar1 = *(int*) (object + 0x1f0);
-		if (iVar1 != 0 && (*(unsigned char*) (iVar1 + 0x210) & 1) == 0) {
-			uVar2 = d3_GetNextSceneNode(object);
-			d3_DisposeObject(iVar1);
-			*(int*) (object + 0x1f0) = uVar2;
-		}
-		d3_CleanupObjectDrawData(object);
-		d3_LoadModel(name, name);
-		d3_AttachCachedModelParts((char*) object, 0, (char*) name);
-		d3_ReloadAllTextures(0, 0);
-		iVar2 = *(int*) (object + 0x1ec);
-		if (iVar2 != 0 && *(int*) (iVar2 + 0x104) != 0) {
-			d3_UpdateObjectLighting(object);
-			return 1;
-		}
-	}
-	return 0;
-}
-#else
+/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
-
-void d3_DisposeObject(char*);
-char* d3_GetNextSceneNode(char*);
-
-void d3_LoadModel(int, int);
-void d3_AttachCachedModelParts(char*, int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
+/* clang-format on */
 
+/* Offsets of the sibling, flags and child of an object and of the first mesh of a model. */
+#ifdef REBREW_GOLD
+#define OBJECT_SIBLING 0x1f0
+#define OBJECT_FLAGS 0x210
+#define OBJECT_CHILD 0x1fc
+#define MODEL_FIRST_MESH 0x104
+#define RELOAD_TEXTURES() d3_ReloadAllTextures(0, 0)
+#else
+#define OBJECT_SIBLING 0x1f4
+#define OBJECT_FLAGS 0x214
+#define OBJECT_CHILD 0x200
+#define MODEL_FIRST_MESH 0x40c
+#define RELOAD_TEXTURES() d3_ReloadAllTextures(0)
+#endif
+
+void d3_DisposeObject(char* object);
+char* d3_GetNextSceneNode(char* object);
+void d3_LoadModel(int name, int path);
+void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* name);
+
+/* ADDRESS: GOLD 0x00447340 */
 /* ADDRESS: GOLDDETL 0x0043b1e0 */
-char d3_ReplaceObjectModel(char* o, int model_name)
+/* ADDRESS: GOLDDE 0x00447340 */
+char d3_ReplaceObjectModel(char* object, int name)
 {
-	char* p;
-	char* n;
+	char* sibling;
+	char* model;
+	char* next;
 
-	if (o == 0) {
+	if (object == 0) {
 		return 0;
 	}
-	if (*(char**) (o + 0x200) != 0) {
-		d3_DisposeObject(*(char**) (o + 0x200));
-		*(char**) (o + 0x200) = 0;
+	if (*(char**) (object + OBJECT_CHILD) != 0) {
+		d3_DisposeObject(*(char**) (object + OBJECT_CHILD));
+		*(char**) (object + OBJECT_CHILD) = 0;
 	}
-	p = *(char**) (o + 0x1f4);
-	if (p != 0 && (p[0x214] & 1) == 0) {
-		n = d3_GetNextSceneNode(o);
-		d3_DisposeObject(p);
-		*(char**) (o + 0x1f4) = n;
+	sibling = *(char**) (object + OBJECT_SIBLING);
+	if (sibling != 0 && (sibling[OBJECT_FLAGS] & 1) == 0) {
+		next = d3_GetNextSceneNode(object);
+		d3_DisposeObject(sibling);
+		*(char**) (object + OBJECT_SIBLING) = next;
 	}
-	d3_CleanupObjectDrawData((D3_OBJECT*) (o));
-	d3_LoadModel(model_name, model_name);
-	d3_AttachCachedModelParts(o, 0, model_name);
-	d3_ReloadAllTextures(0);
-	p = *(char**) (o + 0x1ec);
-	if (p != 0 && *(int*) (p + 0x40c) != 0) {
+	d3_CleanupObjectDrawData((void*) object);
+	d3_LoadModel(name, name);
+	d3_AttachCachedModelParts(object, 0, (char*) name);
+	RELOAD_TEXTURES();
+	model = *(char**) (object + 0x1ec);
+	if (model != 0 && *(int*) (model + MODEL_FIRST_MESH) != 0) {
+#ifdef REBREW_GOLD
+		d3_UpdateObjectLighting((void*) object);
+#endif
 		return 1;
 	}
 	return 0;
 }
-#endif
