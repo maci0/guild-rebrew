@@ -191073,3 +191073,51 @@ file = "src/Develop/Units/d3/d3_d3d.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:37:20+00:00"
 type = "unsigned int"
+
+["GOLD.0x006f2678"]
+storage_kind = "object"
+type = "int"
+name = "lb_UnusedFlag"
+size = 4
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+kind = "GLOBAL"
+note = "No code in any client names it; the variable and its name are inferred from the 4 byte hole."
+updated_by = "data"
+updated_at = "2026-12-24T23:43:52+00:00"
+
+["GOLDDE.0x006f2678"]
+storage_kind = "object"
+type = "int"
+name = "lb_UnusedFlag"
+size = 4
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+kind = "GLOBAL"
+note = "No code in any client names it; the variable and its name are inferred from the 4 byte hole."
+updated_by = "data"
+updated_at = "2026-12-24T23:43:55+00:00"
+
+["GOLDTL.0x00774a30"]
+storage_kind = "object"
+type = "int"
+name = "lb_UnusedFlag"
+size = 4
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+kind = "GLOBAL"
+note = "No code in any client names it; the variable and its name are inferred from the 4 byte hole."
+updated_by = "data"
+updated_at = "2026-12-24T23:43:58+00:00"
+
+["GOLDDETL.0x0071db50"]
+storage_kind = "object"
+type = "int"
+name = "lb_UnusedFlag"
+size = 4
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+kind = "GLOBAL"
+note = "No code in any client names it; the variable and its name are inferred from the 4 byte hole."
+updated_by = "data"
+updated_at = "2026-12-24T23:44:00+00:00"

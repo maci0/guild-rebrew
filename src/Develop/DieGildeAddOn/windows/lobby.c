@@ -122,9 +122,11 @@ void d2_PopulateNetLobbyPlayerList(void);
 int d2_NetLobbyReadyEditButtonIds[2] = {-1};
 int d2_NetLobbyLeaveBtnId = -1;
 int d2_NetLobbyForm = -1;
-static LB_LOBBY_PLAYER_ID_TABLE* lb_LobbyPlayerList;
-static int d2_LobbyChatPrevLineCount;
-static int d2_LobbyChatLineCount;
+/* No code names these 4 bytes of .bss. Not static, since CL drops an unused static. */
+int lb_UnusedFlag = 0;
+static LB_LOBBY_PLAYER_ID_TABLE* lb_LobbyPlayerList = 0;
+static int d2_LobbyChatPrevLineCount = 0;
+static int d2_LobbyChatLineCount = 0;
 int d2_NetLobbySelectedPlayerId;
 LB_PLAYER_RECORD d2_NetLobbyPlayerProfile;
 LB_PLAYER_RECORD* d2_LobbyLocalPlayerEntry;
