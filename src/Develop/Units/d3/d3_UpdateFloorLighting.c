@@ -27,11 +27,6 @@ typedef struct {
 	int(__stdcall* UnlockVertexBuffer)(D3_X_MESH*);                             /* 0x3c */
 } FLOOR_MESH_VTABLE;
 
-/* Light colour of the floor, 0..1, or 255 without a light. */
-typedef struct {
-	float unused, red, green, blue;
-} FLOOR_LIGHT;
-
 /* The handler stores the first light it finds. */
 typedef struct {
 	D3_FLOOR_TL* floor;
@@ -133,9 +128,9 @@ void d3_UpdateFloorLighting(char* floor_data)
 			int x, y, wrap;
 
 			strength = *(float*) (search.light + 0x94) * 0.5f;
-			((FLOOR_LIGHT*) floor->pad_8c)->red = *(float*) (search.light + 0x5c) * 0.003921569f;
-			((FLOOR_LIGHT*) floor->pad_8c)->green = *(float*) (search.light + 0x60) * 0.003921569f;
-			((FLOOR_LIGHT*) floor->pad_8c)->blue = *(float*) (search.light + 0x64) * 0.003921569f;
+			floor->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
+			floor->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
+			floor->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
 			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
 			wrap = size - 1;
 			heights = floor->heightMap.up;
@@ -161,9 +156,9 @@ void d3_UpdateFloorLighting(char* floor_data)
 			}
 		}
 		else {
-			((FLOOR_LIGHT*) floor->pad_8c)->red = 255.0f;
-			((FLOOR_LIGHT*) floor->pad_8c)->green = 255.0f;
-			((FLOOR_LIGHT*) floor->pad_8c)->blue = 255.0f;
+			floor->lightRed = 255.0f;
+			floor->lightGreen = 255.0f;
+			floor->lightBlue = 255.0f;
 		}
 	}
 	for (cell_y = 0; cell_y < 8; cell_y++) {
@@ -187,24 +182,21 @@ void d3_UpdateFloorLighting(char* floor_data)
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
 							round_to_int(
-								d3_SceneLightingVec.x +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x),
+								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
 								&red
 							);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
 							round_to_int(
-								d3_SceneLightingVec.y +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y),
+								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
 								&green
 							);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
 							round_to_int(
-								d3_SceneLightingVec.z +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z),
+								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
 								&blue
 							);
 							if ((unsigned int) blue > 0xff) {
@@ -212,14 +204,11 @@ void d3_UpdateFloorLighting(char* floor_data)
 							}
 						}
 						else {
-							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(
-								shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y,
-								&green
-							);
+							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->uniqueVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
@@ -240,24 +229,21 @@ void d3_UpdateFloorLighting(char* floor_data)
 						shade = (light & 0x7f) * 2.0f;
 						if (light & 0x80) {
 							round_to_int(
-								d3_SceneLightingVec.x +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x),
+								d3_SceneLightingVec.x + (shade * floor->lightRed + d3_SceneAmbientColor.x),
 								&red
 							);
 							if ((unsigned int) red > 0xff) {
 								red = 0xff;
 							}
 							round_to_int(
-								d3_SceneLightingVec.y +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y),
+								d3_SceneLightingVec.y + (shade * floor->lightGreen + d3_SceneAmbientColor.y),
 								&green
 							);
 							if ((unsigned int) green > 0xff) {
 								green = 0xff;
 							}
 							round_to_int(
-								d3_SceneLightingVec.z +
-									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z),
+								d3_SceneLightingVec.z + (shade * floor->lightBlue + d3_SceneAmbientColor.z),
 								&blue
 							);
 							if ((unsigned int) blue > 0xff) {
@@ -265,14 +251,11 @@ void d3_UpdateFloorLighting(char* floor_data)
 							}
 						}
 						else {
-							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x, &red);
+							round_to_int(shade * floor->lightRed + d3_SceneAmbientColor.x, &red);
 							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
-							round_to_int(
-								shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y,
-								&green
-							);
+							round_to_int(shade * floor->lightGreen + d3_SceneAmbientColor.y, &green);
 							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
-							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z, &blue);
+							round_to_int(shade * floor->lightBlue + d3_SceneAmbientColor.z, &blue);
 							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
 						vertex->color = (mesh->blendVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;

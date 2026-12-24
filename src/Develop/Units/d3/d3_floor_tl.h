@@ -70,7 +70,11 @@ typedef struct D3_FLOOR_TL {
 		int s32;
 	} cellZAxisY;
 	float cellZAxisZ;               /* +0x088 */
-	unsigned char pad_8c[0x14];     /* +0x08c */
+	unsigned char pad_8c[0x4];      /* +0x08c */
+	float lightRed;                 /* +0x090: light colour 0..1, or 255 without a light */
+	float lightGreen;               /* +0x094 */
+	float lightBlue;                /* +0x098 */
+	unsigned char pad_9c[0x4];      /* +0x09c */
 	D3_FLOOR_CELL cells[8][8];      /* +0x0a0 */
 	int waterRegions;               /* +0x7da0 */
 	char f_7da4;                    /* +0x7da4 */
