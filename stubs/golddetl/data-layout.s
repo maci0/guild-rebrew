@@ -375,7 +375,6 @@ VAR _lc_BauplatzPrefixes, 0x653da0
 VAR _d2_BuildMenuSelectedCategory, 0x654250
 VAR _d2_CityScrollMapDragEnabled, 0x655524
 VAR _flt_5_33, 0x655528
-VAR _d2_SelectionDialogTabs, 0x656400
 VAR _main_ScreenWidth, 0x656a88
 VAR _main_ScreenHeight, 0x656a8c
 VAR _d2_CardGameFormId, 0x657070

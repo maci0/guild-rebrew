@@ -10550,8 +10550,6 @@ d2_ClearRadioGroup.c.obj : error LNK2001: unresolved external symbol _d2_RadioGr
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
 d2_RunChoosePlayerDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
 d2_RunDiebesgildeInfoDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
-d2_ClearTabGroups.c.obj : error LNK2001: unresolved external symbol _d2_SelectionDialogTabs
-d2_ShowTabbedSelectionDialog.c.obj : error LNK2001: unresolved external symbol _d2_SelectionDialogTabs
 d2_CloseActionPopup.c.obj : error LNK2001: unresolved external symbol _d2_ActionPopupCount
 d2_CreateActionPopupSlot.c.obj : error LNK2001: unresolved external symbol _d2_ActionPopupCount
 d2_ToggleActionPopupBar.c.obj : error LNK2001: unresolved external symbol _d2_ActionPopupCount

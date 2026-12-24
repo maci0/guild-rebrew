@@ -1443,7 +1443,6 @@ d2_Open.c.obj : error LNK2001: unresolved external symbol _d2_OverlaySprites
 d2_ClearOwnerDirtyRects.c.obj : error LNK2001: unresolved external symbol _d2_DirtyRects
 d2_ClearPreviewTexture.c.obj : error LNK2001: unresolved external symbol _d2_CityMapPreviewSurface
 d2_RunPlayerEditorDialog.c.obj : error LNK2001: unresolved external symbol _d2_RadioGroups
-d2_ClearTabGroups.c.obj : error LNK2001: unresolved external symbol _d2_SelectionDialogTabs
 d2_CloseActionPopup.c.obj : error LNK2001: unresolved external symbol _d2_ActionPopupCount
 d2_CloseExpelWorkersWindow.c.obj : error LNK2001: unresolved external symbol _d2_CardGameFormId
 d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowElementIdView
