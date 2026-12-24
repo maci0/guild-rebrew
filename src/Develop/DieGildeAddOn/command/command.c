@@ -1899,6 +1899,7 @@ void nt_Disconnect(void);
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_assign_office_body.h"
 #include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
@@ -1906,12 +1907,15 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_execute_office_body.h"
 #include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -1925,6 +1929,7 @@ void nt_Disconnect(void);
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/cm_market_slot_delta.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
@@ -4299,6 +4304,304 @@ void cm_SendUpdateSlot80(char* data, char slot_kind)
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+/* ADDRESS: GOLD 0x004c5710 */
+/* ADDRESS: GOLDTL 0x004c61d0 */
+/* ADDRESS: GOLDDETL 0x004b3a90 */
+/* ADDRESS: GOLDDE 0x004c5710 */
+int cm_SendMarktSlotDelta(CM_MARKET_SLOT* source_slot, unsigned char town_index)
+{
+	CM_MARKET_SLOT slot_delta;
+	CM_MARKET_SLOT_DELTA_PACKET packet;
+	CM_MARKET_SLOT* current_slot;
+
+	current_slot = (CM_MARKET_SLOT*) gm_FindSlotById(town_index, source_slot->slot_id);
+	slot_delta = *source_slot;
+	packet.command_type = 0x40;
+	slot_delta.unknown_10 -= current_slot->unknown_10;
+	slot_delta.unknown_14 -= current_slot->unknown_14;
+	slot_delta.unknown_18 -= current_slot->unknown_18;
+	slot_delta.basis_stock -= current_slot->basis_stock;
+	slot_delta.price_factor -= current_slot->price_factor;
+	slot_delta.unknown_2c -= current_slot->unknown_2c;
+	slot_delta.market_price -= current_slot->market_price;
+	packet.town_index = town_index;
+	packet.slot_id = source_slot->slot_id;
+	packet.unknown_10_delta = slot_delta.unknown_10;
+	packet.unknown_14_delta = slot_delta.unknown_14;
+	packet.unknown_18_delta = slot_delta.unknown_18;
+	packet.basis_stock_delta = slot_delta.basis_stock;
+	packet.price_factor_delta = slot_delta.price_factor;
+	packet.unknown_2c_delta = slot_delta.unknown_2c;
+	packet.market_price_delta = slot_delta.market_price;
+	return cm_EnqueueClientPacket((struct pkt99*) &packet);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* Opcode 0x41; cmdt_UPDATE_ECONOMY_STATS belongs in command_ids.h. */
+#define cmdt_UPDATE_ECONOMY_STATS 0x41
+/* ADDRESS: GOLD 0x004c5800 */
+/* ADDRESS: GOLDTL 0x004c62c0 */
+/* ADDRESS: GOLDDETL 0x004b3b80 */
+/* ADDRESS: GOLDDE 0x004c5800 */
+void cm_RequestUpdateEconomyStats(void* src)
+{
+	char buf[0x9c];
+	CLIENT_QUEUED_PACKET* pkt;
+
+	pkt = (CLIENT_QUEUED_PACKET*) buf;
+	pkt->type = cmdt_UPDATE_ECONOMY_STATS;
+	memcpy(pkt->data, src, 0x3a);
+	cm_EnqueueClientPacket(pkt);
+}
+
+/* ADDRESS: GOLD 0x004c5840 */
+/* ADDRESS: GOLDTL 0x004c6300 */
+/* ADDRESS: GOLDDETL 0x004b3bc0 */
+/* ADDRESS: GOLDDE 0x004c5840 */
+void cm_RequestUpdateBuildingSmoke(int building_id)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x42;
+	*(int*) (buf + 0x10) = building_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5870 */
+/* ADDRESS: GOLDTL 0x004c6330 */
+/* ADDRESS: GOLDDETL 0x004b3bf0 */
+/* ADDRESS: GOLDDE 0x004c5870 */
+void cm_RequestUpdateResidenceDecor(int entityId)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x43;
+	*(int*) (buf + 0x10) = entityId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c58a0 */
+/* ADDRESS: GOLDTL 0x004c6360 */
+/* ADDRESS: GOLDDETL 0x004b3c20 */
+/* ADDRESS: GOLDDE 0x004c58a0 */
+void cm_SendAssignOffice(CM_ASSIGN_OFFICE_BODY* body)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ASSIGN_OFFICE;
+	*(CM_ASSIGN_OFFICE_BODY*) (buf + 0x10) = *body;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c63a0 */
+/* ADDRESS: GOLD 0x004c58e0 */
+/* ADDRESS: GOLDDETL 0x004b3c60 */
+/* ADDRESS: GOLDDE 0x004c58e0 */
+int cm_SendExecuteOffice(char* data)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_EXECUTE_OFFICE;
+	*(CM_EXECUTE_OFFICE_BODY*) (buf + 0x10) = *(CM_EXECUTE_OFFICE_BODY*) data;
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5930 */
+/* ADDRESS: GOLDTL 0x004c63f0 */
+/* ADDRESS: GOLDDETL 0x004b3cb0 */
+/* ADDRESS: GOLDDE 0x004c5930 */
+void cm_RequestSetLaw(CM_SET_LAW_BODY* body)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_SET_LAW;
+	*(CM_SET_LAW_BODY*) (buf + 0x10) = *body;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5970 */
+/* ADDRESS: GOLDTL 0x004c6430 */
+/* ADDRESS: GOLDDETL 0x004b3cf0 */
+/* ADDRESS: GOLDDE 0x004c5970 */
+void cm_RequestChangePlayerHe(int entity_id, int kind, int unused)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x47;
+	*(int*) (buf + 0x10) = entity_id;
+	*(int*) (buf + 0x14) = kind;
+	*(int*) (buf + 0x18) = unused;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c59b0 */
+/* ADDRESS: GOLDTL 0x004c6470 */
+/* ADDRESS: GOLDDETL 0x004b3d30 */
+/* ADDRESS: GOLDDE 0x004c59b0 */
+void cm_RequestSetEntityLevel(int entityId, char level)
+{
+	char buf[0x9c];
+	CM_SET_ENTITY_LEVEL_CMD* packet;
+
+	packet = (CM_SET_ENTITY_LEVEL_CMD*) buf;
+	packet->command_id = cmdt_SET_ENTITY_LEVEL;
+	packet->entity_id = entityId;
+	packet->level = (unsigned char) level;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c64b0 */
+/* ADDRESS: GOLD 0x004c59f0 */
+/* ADDRESS: GOLDDETL 0x004b3d70 */
+/* ADDRESS: GOLDDE 0x004c59f0 */
+void cm_SendAllocCharacter(
+	char entityType,
+	int buildingId,
+	int targetRecordId,
+	char gender,
+	char variant,
+	char itemId,
+	char* name
+)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ALLOC_CHARACTER;
+	buf[0x14] = entityType;
+	*(int*) (buf + 0x17) = buildingId;
+	*(int*) (buf + 0x1b) = targetRecordId;
+	buf[0x1f] = gender;
+	buf[0x20] = variant;
+	buf[0x21] = itemId;
+	strcpy(buf + 0x26, name);
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5a70 */
+/* ADDRESS: GOLDTL 0x004c6530 */
+/* ADDRESS: GOLDDETL 0x004b3df0 */
+/* ADDRESS: GOLDDE 0x004c5a70 */
+void cm_SendKillTransporter(int transporter_id)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_KILL_TRANSPORTER;
+	*(int*) (buf + 0x10) = transporter_id;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c5aa0 */
+/* ADDRESS: GOLDTL 0x004c6560 */
+/* ADDRESS: GOLDDETL 0x004b3e20 */
+/* ADDRESS: GOLDDE 0x004c5aa0 */
+void cm_RequestSendChat(char* src)
+{
+	char buf[0x9c];
+	char* p;
+
+	p = buf;
+	*p = 0x4b;
+	memcpy(p + 0x10, src, 0x80);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) p);
+}
+
+typedef struct {
+	float v[4];
+} FLOAT4_PACK;
+/* SIZE 0x10 */
+typedef struct {
+	float v[3];
+} FLOAT3_PACK;
+/* ADDRESS: GOLDDETL 0x004b3e60 */
+/* ADDRESS: GOLD 0x004c5ae0 */
+/* ADDRESS: GOLDTL 0x004c65a0 */
+/* ADDRESS: GOLDDE 0x004c5ae0 */
+int cm_RequestCreateGeb(int entity_id, int building_kind, float* position, FLOAT3_PACK* rotation)
+{
+	char packet[0x19c];
+
+	packet[0] = cmdt_CREATE_GEB;
+	if (building_kind == 0) {
+		return -1;
+	}
+	*(int*) (packet + 0x10) = entity_id;
+	packet[0x18] = building_kind;
+	*(FLOAT4_PACK*) (packet + 0x19) = *(FLOAT4_PACK*) position;
+	*(FLOAT3_PACK*) (packet + 0x29) = *rotation;
+	sprintf(packet + 0x9c, "cm_RequestCreateGeb(): pos %f   %f   %f", position[0], position[1], position[2]);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
+}
+
+/* ADDRESS: GOLD 0x004c5b90 */
+/* ADDRESS: GOLDTL 0x004c6650 */
+/* ADDRESS: GOLDDETL 0x004b3f10 */
+/* ADDRESS: GOLDDE 0x004c5b90 */
+void cm_RequestCancelEntityEvent(int entity_id)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x4d;
+	*(int*) (buf + 0x10) = entity_id;
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5bc0 */
+/* ADDRESS: GOLDTL 0x004c6680 */
+/* ADDRESS: GOLDDETL 0x004b3f40 */
+/* ADDRESS: GOLDDE 0x004c5bc0 */
+int cm_RequestChTalkAction(char* actorName, int destX, int destY, char* targetName)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x4e;
+	strcpy(buf + 0x10, actorName);
+	*(int*) (buf + 0x28) = destX;
+	*(int*) (buf + 0x2c) = destY;
+	if (targetName != 0) {
+		strcpy(buf + 0x30, targetName);
+	}
+	else {
+		buf[0x30] = 0;
+	}
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c6700 */
+int cm_SendUpdateCharacterSubRecord(char* e)
+{
+	char tmp[2][2];
+	char buf[0x9c];
+	char* q;
+	int pos;
+	int end;
+	int i;
+
+	tmp[0][0] = 0;
+	tmp[0][1] = 0;
+	tmp[1][0] = 0;
+	tmp[1][1] = 0;
+	q = *(char**) (e + 0x128);
+	pos = *(int*) (q + 0xf8);
+	end = *(int*) (q + 0xf0);
+	for (i = 0; pos + i < end && i < 2; i++) {
+		tmp[i][0] = (*(char**) (q + 0xf4))[(pos + i) * 2];
+		tmp[i][1] = (*(char**) (q + 0xf4))[(pos + i) * 2 + 1];
+	}
+	buf[0] = 0x4f;
+	strcpy(buf + 0x10, *(char**) (e + 0x34));
+	*(int*) (buf + 0x28) = pos;
+	*(int*) (buf + 0x2c) = end;
+	*(short*) (buf + 0x30) = *(short*) tmp[0];
+	*(short*) (buf + 0x32) = *(short*) tmp[1];
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
 /* ADDRESS: GOLD 0x004c5dc0 */
 /* ADDRESS: GOLDTL 0x004c6940 */
 /* ADDRESS: GOLDDETL 0x004b4140 */
@@ -5060,9 +5363,6 @@ extern int cm_NextCrimeId;
  * match structurally. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-#if defined(REBREW_SERVERDE)
-#include "cm_SendMarktSlotDelta.c"
-#endif
 
 /* ADDRESS: SERVERDE 0x1000bde0 */
 int cm_ChkMoveCredits(int cmd, char* result)
