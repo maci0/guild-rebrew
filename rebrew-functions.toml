@@ -33333,12 +33333,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:31+00:00"
-file = "src/Develop/Units/vfs/SetSoundControlValue.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/SetSoundControlValue.c"
 symbol = "_SetSoundControlValue"
 kind = "FUNCTION"
 name = "SetSoundControlValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/SetSoundControlValue.c"
 
 ["GOLD.0x00417dd0".verification]
 source_hash = "9ac8a9e2d45b3a008f9ac39839c108301c9805286b323b60823a5a32da6f7dac"
@@ -78508,13 +78509,13 @@ kind = "FUNCTION"
 size = 1196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:30:23+00:00"
-file = "src/Develop/Unassigned/wr_object.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/wr_object.c"
 name = "wr_object"
 symbol = "_wr_object"
 kind = "FUNCTION"
 similarity = 96.143958
-moved_from = "src/Develop/Units/d3/wr_object.c"
+moved_from = "src/Develop/Unassigned/wr_object.c"
 
 ["GOLD.0x0044a2c0".verification]
 source_hash = "c9fcd1abf8abf6be3a98420a1260799bbf4e92559edb5004aa82e101f90b34ba"
@@ -82743,13 +82744,14 @@ kind = "FUNCTION"
 ["GOLD.0x0044ee70"]
 size = 52
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:25:48+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_ReadStreamToken.c"
 name = "vfs_ReadStreamToken"
 symbol = "_vfs_ReadStreamToken"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
 
 ["GOLD.0x0044ee70".verification]
 source_hash = "4673350847e48100a20f149a7e76525c6df050e69f3be90842a0bb881c96b74a"
@@ -84291,12 +84293,13 @@ measured_at = "2026-12-12T00:56:28+00:00"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipCString.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipCString.c"
 name = "vfs_SkipCString"
 symbol = "_vfs_SkipCString"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipCString.c"
 
 ["GOLD.0x0044f740".verification]
 source_hash = "f773fa7bbbce181b1f2016a9fb2f26824b5438af896836357f8f34e41652b912"
@@ -84505,12 +84508,13 @@ measured_at = "2026-12-12T17:42:14+00:00"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipDword.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipDword.c"
 name = "vfs_SkipDword"
 symbol = "_vfs_SkipDword"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipDword.c"
 
 ["GOLD.0x0044f7a0".verification]
 source_hash = "accfe34b914373818108f5eb325baa43c61788c186e4dbc95937768942f236a5"
@@ -84575,12 +84579,13 @@ kind = "FUNCTION"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipInt.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipInt.c"
 symbol = "_vfs_SkipInt"
 kind = "FUNCTION"
 name = "vfs_SkipInt"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipInt.c"
 
 ["GOLD.0x0044f7c0".verification]
 source_hash = "515da6a9eb82faa3b48531ea3457b27fadb287dcdd0f2e51867be5e3e5ad59f9"
@@ -85075,13 +85080,14 @@ kind = "FUNCTION"
 ["GOLD.0x00450790"]
 size = 184
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T17:14:49+00:00"
-file = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 name = "vfs_OpenFastChunk"
 symbol = "_vfs_OpenFastChunk"
 kind = "FUNCTION"
 similarity = 98.529411
+moved_from = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
 
 ["GOLD.0x00450790".verification]
 source_hash = "8fe0c619aa5bd024bb1a22a5cb6637bf8c9f87106556812b5c71b020738dbf4e"
@@ -385536,13 +385542,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00417dd0"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/SetSoundControlValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/SetSoundControlValue.c"
 name = "SetSoundControlValue"
 kind = "FUNCTION"
 symbol = "_SetSoundControlValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/SetSoundControlValue.c"
 
 ["GOLDDE.0x00417dd0".verification]
 source_hash = "9ac8a9e2d45b3a008f9ac39839c108301c9805286b323b60823a5a32da6f7dac"
@@ -403478,13 +403485,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 1196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Unassigned/wr_object.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/wr_object.c"
 name = "wr_object"
 kind = "FUNCTION"
 symbol = "_wr_object"
 similarity = 96.143958
-moved_from = "src/Develop/Units/d3/wr_object.c"
+moved_from = "src/Develop/Unassigned/wr_object.c"
 
 ["GOLDDE.0x0044a2c0".verification]
 source_hash = "c9fcd1abf8abf6be3a98420a1260799bbf4e92559edb5004aa82e101f90b34ba"
@@ -405264,13 +405271,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044eea0"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_ReadStreamToken.c"
 name = "vfs_ReadStreamToken"
 kind = "FUNCTION"
 symbol = "_vfs_ReadStreamToken"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
 
 ["GOLDDE.0x0044eea0".verification]
 source_hash = "5ba336bc55bb9e25a340d29862d4cf50c173269d8c9f1edf8e58dabe01a198c7"
@@ -405396,13 +405404,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044f010"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipInt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipInt.c"
 name = "vfs_SkipInt"
 kind = "FUNCTION"
 symbol = "_vfs_SkipInt"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipInt.c"
 
 ["GOLDDE.0x0044f010".verification]
 source_hash = "c0f84f196ec29ad9872fdc1d1663466849d0c0b7e9e5cfc0b238c37980abc1c2"
@@ -406188,13 +406197,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044f770"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipCString.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipCString.c"
 name = "vfs_SkipCString"
 kind = "FUNCTION"
 symbol = "_vfs_SkipCString"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipCString.c"
 
 ["GOLDDE.0x0044f770".verification]
 source_hash = "5be87ae5bcef5bc498ce8cf0d7286ab52006e05c39436d8cba203dca90808f7f"
@@ -406287,13 +406297,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044f7d0"]
 size = 23
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipDword.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipDword.c"
 name = "vfs_SkipDword"
 kind = "FUNCTION"
 symbol = "_vfs_SkipDword"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipDword.c"
 
 ["GOLDDE.0x0044f7d0".verification]
 source_hash = "14848b31c692663e70804465a3b3707348eeca3532ce9a9ce8da570f1053f48e"
@@ -406459,13 +406470,14 @@ measured_at = "2026-12-21T08:59:16+00:00"
 ["GOLDDE.0x004507a0"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 name = "vfs_OpenFastChunk"
 kind = "FUNCTION"
 symbol = "_vfs_OpenFastChunk"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
 
 ["GOLDDE.0x004507a0".verification]
 source_hash = "ecd13bedef0739b33f281a439832be3d7f3ddf8108311573c9fcfc8643f15e53"
@@ -546727,13 +546739,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x004170d0"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/vfs/SetSoundControlValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/SetSoundControlValue.c"
 name = "SetSoundControlValue"
 kind = "FUNCTION"
 symbol = "_SetSoundControlValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/SetSoundControlValue.c"
 
 ["GOLDDETL.0x004170d0".verification]
 source_hash = "9ac8a9e2d45b3a008f9ac39839c108301c9805286b323b60823a5a32da6f7dac"
@@ -563997,13 +564010,14 @@ measured_at = "2026-12-22T23:57:17+00:00"
 ["GOLDDETL.0x004428e0"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/gv_SpawnIfPending.c"
 name = "gv_SpawnIfPending"
 kind = "FUNCTION"
 symbol = "_gv_SpawnIfPending"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c"
 
 ["GOLDDETL.0x004428e0".verification]
 source_hash = "49c63b7337cff7a83402f70f33c5e60f9f4490db8ab42a9c4ed6016d398e1115"
@@ -564956,13 +564970,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x004434c0"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_ReadStreamToken.c"
 name = "vfs_ReadStreamToken"
 kind = "FUNCTION"
 symbol = "_vfs_ReadStreamToken"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
 
 ["GOLDDETL.0x004434c0".verification]
 source_hash = "4673350847e48100a20f149a7e76525c6df050e69f3be90842a0bb881c96b74a"
@@ -565847,13 +565862,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x00443d80"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipCString.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipCString.c"
 name = "vfs_SkipCString"
 kind = "FUNCTION"
 symbol = "_vfs_SkipCString"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipCString.c"
 
 ["GOLDDETL.0x00443d80".verification]
 source_hash = "f773fa7bbbce181b1f2016a9fb2f26824b5438af896836357f8f34e41652b912"
@@ -565946,13 +565962,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x00443de0"]
 size = 23
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipDword.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipDword.c"
 name = "vfs_SkipDword"
 kind = "FUNCTION"
 symbol = "_vfs_SkipDword"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipDword.c"
 
 ["GOLDDETL.0x00443de0".verification]
 source_hash = "accfe34b914373818108f5eb325baa43c61788c186e4dbc95937768942f236a5"
@@ -566118,13 +566135,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x00444db0"]
 size = 184
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 name = "vfs_OpenFastChunk"
 kind = "FUNCTION"
 symbol = "_vfs_OpenFastChunk"
 similarity = 98.529411
+moved_from = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
 
 ["GOLDDETL.0x00444db0".verification]
 source_hash = "8fe0c619aa5bd024bb1a22a5cb6637bf8c9f87106556812b5c71b020738dbf4e"
@@ -736394,12 +736412,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-file = "src/Develop/Units/vfs/SetSoundControlValue.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/SetSoundControlValue.c"
 symbol = "_SetSoundControlValue"
 kind = "FUNCTION"
 name = "SetSoundControlValue"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/SetSoundControlValue.c"
 
 ["GOLDTL.0x00419390".verification]
 source_hash = "9ac8a9e2d45b3a008f9ac39839c108301c9805286b323b60823a5a32da6f7dac"
@@ -766890,12 +766909,13 @@ measured_at = "2026-12-22T23:56:57+00:00"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/gv_SpawnIfPending.c"
 symbol = "_gv_SpawnIfPending"
 kind = "FUNCTION"
 name = "gv_SpawnIfPending"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SpawnIfPending.c"
 
 ["GOLDTL.0x0044c440".verification]
 source_hash = "49c63b7337cff7a83402f70f33c5e60f9f4490db8ab42a9c4ed6016d398e1115"
@@ -768598,12 +768618,13 @@ updated_by = "verify"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_ReadStreamToken.c"
 symbol = "_vfs_ReadStreamToken"
 kind = "FUNCTION"
 name = "vfs_ReadStreamToken"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
 
 ["GOLDTL.0x0044d770".verification]
 source_hash = "4673350847e48100a20f149a7e76525c6df050e69f3be90842a0bb881c96b74a"
@@ -774206,12 +774227,13 @@ updated_by = "verify"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipCString.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipCString.c"
 symbol = "_vfs_SkipCString"
 kind = "FUNCTION"
 name = "vfs_SkipCString"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipCString.c"
 
 ["GOLDTL.0x0044e070".verification]
 source_hash = "f773fa7bbbce181b1f2016a9fb2f26824b5438af896836357f8f34e41652b912"
@@ -775094,12 +775116,13 @@ updated_by = "verify"
 size = 23
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_SkipDword.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SkipDword.c"
 symbol = "_vfs_SkipDword"
 kind = "FUNCTION"
 name = "vfs_SkipDword"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_SkipDword.c"
 
 ["GOLDTL.0x0044e0d0".verification]
 source_hash = "accfe34b914373818108f5eb325baa43c61788c186e4dbc95937768942f236a5"
@@ -775775,13 +775798,14 @@ updated_by = "test"
 ["GOLDTL.0x0044f010"]
 size = 205
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-27T13:44:51+00:00"
-file = "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_SeekFastChunkOffset.c"
 symbol = "_vfs_SeekFastChunkOffset"
 name = "vfs_SeekFastChunkOffset"
 kind = "FUNCTION"
 similarity = 98.701298
+moved_from = "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c"
 
 ["GOLDTL.0x0044f010".verification]
 source_hash = "4519b08cc18e7c668dc33673eaa8fb7a9b470d73cc12ba0f45faf6007bc7de3e"
@@ -775849,12 +775873,13 @@ measured_at = "2026-12-17T04:01:56+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
+updated_at = "2026-12-24T18:17:15+00:00"
+file = "src/Develop/Units/d3/vfs_OpenFastChunk.c"
 symbol = "_vfs_OpenFastChunk"
 kind = "FUNCTION"
 name = "vfs_OpenFastChunk"
 similarity = 98.529411
+moved_from = "src/Develop/Units/vfs/vfs_OpenFastChunk.c"
 
 ["GOLDTL.0x0044f190".verification]
 source_hash = "8fe0c619aa5bd024bb1a22a5cb6637bf8c9f87106556812b5c71b020738dbf4e"
