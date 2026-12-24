@@ -26,6 +26,8 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 	int stepTicks;
 	int i;
 	int used;
+	int filled;
+	D3_FLIGHT_KEYFRAME* frame;
 	char* waypoint;
 	char* obj;
 
@@ -126,21 +128,25 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 	frames[0].position[2] = 0.0f;
 	i = 0;
 	used = 1;
+	filled = 1;
+	frame = &frames[1];
 	for (; i < count; i++) {
 		waypoint = waypoints[i];
 		if (waypoint != 0) {
-			d3_TransformPoint(waypoint, (float*) (waypoint + 0x4c), frames[used].position);
-			frames[used - 1].duration = stepTicks;
-			frames[used].rotation[0] -= *(float*) (obj + 0x84);
-			frames[used].rotation[1] -= *(float*) (obj + 0x88);
-			frames[used].rotation[2] -= *(float*) (obj + 0x8c);
-			frames[used].position[0] -= *(float*) (obj + 0x4c);
-			frames[used].position[1] -= *(float*) (obj + 0x50);
-			frames[used].position[2] -= *(float*) (obj + 0x54);
+			d3_TransformPoint(waypoint, (float*) (waypoint + 0x4c), frame->position);
 			/* A null waypoint leaves the output frame where it is. */
-			used++;
+			filled = used + 1;
+			used = filled;
+			frame[-1].duration = stepTicks;
+			frame->rotation[0] -= *(float*) (obj + 0x84);
+			frame->rotation[1] -= *(float*) (obj + 0x88);
+			frame->rotation[2] -= *(float*) (obj + 0x8c);
+			frame->position[0] -= *(float*) (obj + 0x4c);
+			frame->position[1] -= *(float*) (obj + 0x50);
+			frame->position[2] -= *(float*) (obj + 0x54);
+			frame++;
 		}
 	}
-	frames[used].duration = 0;
+	frames[filled].duration = 0;
 	return d3_CreateObjectAnimation(obj, options, count + 1, (D3_OBJ_ANIM_FRAME*) frames);
 }
