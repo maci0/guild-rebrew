@@ -594,8 +594,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					else if (walk->options.layer & OPT_PINGPONG) {
 						walk->time = -walk->time;
 						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
-						walk->options.layer &= ~OPT_REVERSE;
 						walk->frame = 0;
+						walk->options.layer &= ~OPT_REVERSE;
 						if (walk->options.mode > 0) {
 							walk->options.mode--;
 							if (walk->options.mode == 1) {
