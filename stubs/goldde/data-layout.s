@@ -331,9 +331,7 @@ VAR _g_6a2916, 0x623bbe
 VAR _g_6a2920, 0x623bc8
 VAR _g_6a292a, 0x623bd2
 VAR _d3_DaylightNightStartSec, 0x623bdc
-VAR _d3_DayLightVectors, 0x623be0
 VAR _d3_SummerAmbientColorPresets, 0x623cc0
-VAR _d3_NightLightVectors, 0x623d30
 VAR _d3_WinterAmbientColorPresets, 0x623e10
 VAR _d3_LastDaylightPhaseIndex, 0x623e80
 VAR _d2_ProgressOverlayGaugeId, 0x623e84
@@ -343,7 +341,6 @@ VAR _d2_EventBarLastCount, 0x623e90
 VAR _d3_DaylightPhaseFraction, 0x623e94
 VAR _sv_HoverCursorX, 0x623e98
 VAR _sv_HoverCursorY, 0x623e9c
-VAR _d2_ScrollPergaForm, 0x623ea0
 VAR _ch_UpdateCharactersEnabled, 0x623eac
 VAR _main_RenderSceneLayerFlag, 0x623eb0
 VAR _main_RenderHudLayerFlag, 0x623eb4
