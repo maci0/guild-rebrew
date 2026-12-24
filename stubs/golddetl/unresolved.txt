@@ -1651,7 +1651,6 @@ d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _g_7
 d2_UpdateCityScrollMap.c.obj : error LNK2001: unresolved external symbol _d2_HoverLatchedFlag
 d2_UpdateCombatFrame.c.obj : error LNK2001: unresolved external symbol _d2_CombatSpecialActionBtnId
 d2_UpdateCombatUnitHud.c.obj : error LNK2001: unresolved external symbol _g_9b4840
-d2_UpdateHoverTooltip.c.obj : error LNK2001: unresolved external symbol _g_14a5310
 d2_UpdateKanoneCamera.c.obj : error LNK2001: unresolved external symbol _d2_KanoneShiftSpeedKey
 d2_UpdateKanoneDialog.c.obj : error LNK2001: unresolved external symbol _g_9a9210
 d2_UpdateKanoneDialog.c.obj : error LNK2001: unresolved external symbol _g_9a920c
