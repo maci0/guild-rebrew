@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Question shown | The player picked a skill action in the residence. | `sent = 0` | `he_GetActionProgress` `d2_LoadForm` `d2_SetElementEnabled` | `d2_RunDomizilSkillConfirmDialog.c:63` |
-| 1 | Question shown | click-yes | `!in_progress && kind != 3` | Returned 1 | The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first. | `sent = 1` | `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunDomizilSkillConfirmDialog.c:92` |
-| 2 | Question shown | click-no |  | Returned 1 | The player declines, so the action is not started. |  |  | `d2_RunDomizilSkillConfirmDialog.c:104` |
-| 3 | Question shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillConfirmDialog.c:87` |
+| 0 | Not open | open |  | Question shown | The player picked a skill action in the residence. | `sent = 0` | `he_GetActionProgress` `d2_LoadForm` `d2_SetElementEnabled` | `d2_RunDomizilSkillConfirmDialog:12` |
+| 1 | Question shown | click-yes | `!in_progress && kind != 3` | Returned 1 | The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first. | `sent = 1` | `gm_RandomMod` `cm_SendCopyEntityData` | `d2_RunDomizilSkillConfirmDialog:41` |
+| 2 | Question shown | click-no |  | Returned 1 | The player declines, so the action is not started. |  |  | `d2_RunDomizilSkillConfirmDialog:53` |
+| 3 | Question shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilSkillConfirmDialog:36` |
 
 ## Events
 
@@ -72,5 +72,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The guard on yes models the disabled button (line 83); the click handler itself does not test it.
+- The guard on yes models the disabled button (d2_RunDomizilSkillConfirmDialog:33); the click handler itself does not test it.
 - Why kind 3 can never be confirmed is not visible here. Loop flags 0x677c7.

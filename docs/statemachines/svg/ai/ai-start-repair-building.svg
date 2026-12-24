@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1463 706" width="1463" height="706" role="img" aria-labelledby="t d" data-machine="ai-start-repair-building" data-body="0 74 1463 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1463 706" width="1463" height="706" role="img" aria-labelledby="t d" data-machine="ai-start-repair-building" data-key="b88d389a2b69" data-body="0 74 1463 632">
 <title id="t">AI method 0xf Repair Building (pick)</title><desc id="d">Pick callback of computer player method 0xf: repair a building. With an empty request it picks the own building in worst condition below a random limit and budgets 95% of the treasury. With a preset building request (type 4) it only prices the repair against the caller's budget.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 642" width="580" height="642" role="img" aria-labelledby="t d" data-machine="amt-office-dismissal-vote" data-body="0 74 580 568">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 642" width="580" height="642" role="img" aria-labelledby="t d" data-machine="amt-office-dismissal-vote" data-key="9923398d35d9" data-body="0 74 580 568">
 <title id="t">AI vote on a dismissal motion</title><desc id="d">Vote on one slot with status 2. Every office holder of the group votes through ai_CompareOfficeCandidates. If more votes fall on index 0 than on index 1 the holder is removed and the seat opens, otherwise the holder is confirmed. Voters then change their relation to the holder.</desc>
 <style>
 .fa-bg{fill:#0a1130}

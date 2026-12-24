@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 744" width="1179" height="744" role="img" aria-labelledby="t d" data-machine="ch-walk-rotation" data-body="0 74 1179 670">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1179 744" width="1179" height="744" role="img" aria-labelledby="t d" data-machine="ch-walk-rotation" data-key="5289a508788f" data-body="0 74 1179 670">
 <title id="t">Walk rotation (ch_WalkOnPathRotation)</title><desc id="d">The sign of the yaw field (+0x108) of a walk entry selects the turn direction toward the current waypoint. At zero the character walks straight and the function only checks whether it overshot the waypoint.</desc>
 <style>
 .fa-bg{fill:#0a1130}

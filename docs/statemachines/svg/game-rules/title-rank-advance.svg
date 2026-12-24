@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 622" width="1059" height="622" role="img" aria-labelledby="t d" data-machine="title-rank-advance" data-body="0 74 1059 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 622" width="1059" height="622" role="img" aria-labelledby="t d" data-machine="title-rank-advance" data-key="dbb8b82d3218" data-body="0 74 1059 548">
 <title id="t">Title rank advance</title><desc id="d">gm_AdvanceTitle checks one person's wealth against the threshold of the next Titel (title of nobility, byte +0x0d, 1 to 9). Persons of the lowest title are only invited to acquire the next one. From title 2 on the title rises by one step.</desc>
 <style>
 .fa-bg{fill:#0a1130}

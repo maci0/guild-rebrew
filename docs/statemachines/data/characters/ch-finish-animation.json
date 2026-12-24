@@ -8,14 +8,12 @@
   "summary": "ch_FinishAnimation is polled by animation handlers. On the first call of an entry without a clip it attaches the motion of the entry's kind. Later it returns -1 once the clip ended or the entry was cancelled, and the stage byte (+0x10) while the clip still runs.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_FinishAnimation.c",
       "function": "ch_FinishAnimation",
       "module": "GOLDTL",
       "va": "0x00404f60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_AttachMotion.c",
       "function": "ch_AttachMotion",
       "module": "GOLDTL",
       "va": "0x00404150",
@@ -105,7 +103,7 @@
       "calls": [
         "ch_AttachMotion"
       ],
-      "src": "ch_FinishAnimation.c:27",
+      "src": "ch_FinishAnimation:12",
       "doc": "First call of the action: the motion that belongs to the action kind is attached and starts to play."
     },
     {
@@ -119,7 +117,7 @@
       "calls": [
         "ch_AttachMotion"
       ],
-      "src": "ch_FinishAnimation.c:29",
+      "src": "ch_FinishAnimation:14",
       "doc": "First call of the action, but the motion could not be attached. The caller is told to keep waiting."
     },
     {
@@ -129,7 +127,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "ch_FinishAnimation.c:33",
+      "src": "ch_FinishAnimation:18",
       "doc": "Nothing plays any more, so the caller is told that the animation is finished."
     },
     {
@@ -143,7 +141,7 @@
       "calls": [
         "d3_ApplyAnimDelta"
       ],
-      "src": "ch_FinishAnimation.c:42",
+      "src": "ch_FinishAnimation:27",
       "doc": "The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove."
     },
     {
@@ -158,7 +156,7 @@
         "d3_ApplyAnimDelta",
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_FinishAnimation.c:49",
+      "src": "ch_FinishAnimation:34",
       "doc": "The clip ended. The character keeps its end position and the clip is removed."
     },
     {
@@ -172,7 +170,7 @@
       "calls": [
         "d3_ApplyAnimDelta"
       ],
-      "src": "ch_FinishAnimation.c:61",
+      "src": "ch_FinishAnimation:46",
       "doc": "The action was cancelled during an animation event, so the animation counts as finished."
     },
     {
@@ -187,7 +185,7 @@
         "d3_ApplyAnimDelta",
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_FinishAnimation.c:69",
+      "src": "ch_FinishAnimation:54",
       "doc": "The action was cancelled, so the clip is removed and the animation counts as finished."
     },
     {
@@ -197,7 +195,7 @@
       "actions": [
         "ret = stage"
       ],
-      "src": "ch_FinishAnimation.c:75",
+      "src": "ch_FinishAnimation:60",
       "doc": "The clip is still playing and the caller gets the current stage."
     }
   ],

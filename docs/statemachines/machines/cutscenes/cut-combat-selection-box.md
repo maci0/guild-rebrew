@@ -43,13 +43,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nobody selected | press | `free` | Pulling a frame | The player starts a frame. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:32` |
-| 1 | Fighters selected | press | `free` | Pulling a frame | A new frame replaces the old selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox.c:31` |
-| 2 | Pulling a frame | release | `caught > 0` | Fighters selected | The fighters inside the frame are selected. | `selected = caught` | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:26` |
-| 3 | Pulling a frame | release |  | Nobody selected | The frame was empty. |  | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox.c:26` |
-| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear. | `selected = 0` | `gm_GetEntityControlMask` `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` `d3_SetObjectGreyTint` | `cut_UpdateCombatSelectionBox.c:54` |
-| 5 | Fighters selected | click |  | Fighters selected | The target makes no sense, so the selection stays. |  |  | `cut_UpdateCombatSelectionBox.c:55` |
-| 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox.c:109` |
+| 0 | Nobody selected | press | `free` | Pulling a frame | The player starts a frame. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox:14` |
+| 1 | Fighters selected | press | `free` | Pulling a frame | A new frame replaces the old selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` `d3_BeginSelectionBox` | `cut_UpdateCombatSelectionBox:13` |
+| 2 | Pulling a frame | release | `caught > 0` | Fighters selected | The fighters inside the frame are selected. | `selected = caught` | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox:8` |
+| 3 | Pulling a frame | release |  | Nobody selected | The frame was empty. |  | `d3_ClearSelectionBox` | `cut_UpdateCombatSelectionBox:8` |
+| 4 | Fighters selected | click | `accepted` | Nobody selected | All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear. | `selected = 0` | `gm_GetEntityControlMask` `cut_DispatchTacticalOrder` `d3snd_PlaySoundEffect` `d3_SetObjectGreyTint` | `cut_UpdateCombatSelectionBox:36` |
+| 5 | Fighters selected | click |  | Fighters selected | The target makes no sense, so the selection stays. |  |  | `cut_UpdateCombatSelectionBox:37` |
+| 6 | Fighters selected | right-click |  | Nobody selected | The player drops the selection. | `selected = 0` | `cut_ClearStatusOverlaySlots` | `cut_UpdateCombatSelectionBox:91` |
 
 ## Events
 

@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Check | A flag change inside a group is tested in advance. |  |  | `command.c:6309` |
-| 1 | Check | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `command.c:6311` |
-| 2 | Check | automatic | `lover_conflict` | Rejected, returns 1 | A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:6288). Geliebte means lover. | `ret = 1` |  | `command.c:6316` |
-| 3 | Check | automatic |  | Check passed | Nothing speaks against the change. | `ret = 0` |  | `command.c:6318` |
-| 4 | Idle | exec |  | Apply | A flag command arrives for execution. |  |  | `command.c:9509` |
-| 5 | Apply | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `command.c:9511` |
-| 6 | Apply | automatic | `width == 1` | Width 1 | The flags sit in a one byte field. | `ret = 0` |  | `command.c:9516` |
-| 7 | Apply | automatic | `width == 2` | Width 2 | The field is two bytes wide. | `ret = 0` |  | `command.c:9520` |
-| 8 | Apply | automatic | `width == 4` | Width 4 | The field is four bytes wide. | `ret = 0` |  | `command.c:9524` |
-| 9 | Apply | automatic |  | Other width: field untouched | The size is none of 1, 2 or 4. | `ret = 0` |  | `command.c:9529` |
-| 10 | Check passed | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:6318` |
-| 11 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:6316` |
-| 12 | Width 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:9532` |
-| 13 | Width 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:9532` |
-| 14 | Width 4 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:9532` |
-| 15 | Other width: field untouched | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:9532` |
+| 0 | Idle | check |  | Check | A flag change inside a group is tested in advance. |  |  | `cm_ChkChangeBits:8` |
+| 1 | Check | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `cm_ChkChangeBits:10` |
+| 2 | Check | automatic | `lover_conflict` | Rejected, returns 1 | A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (SERVER.cm_ChkChangeBits:27). Geliebte means lover. | `ret = 1` |  | `cm_ChkChangeBits:15` |
+| 3 | Check | automatic |  | Check passed | Nothing speaks against the change. | `ret = 0` |  | `cm_ChkChangeBits:17` |
+| 4 | Idle | exec |  | Apply | A flag command arrives for execution. |  |  | `cm_ExModifyEntityFieldBits:8` |
+| 5 | Apply | automatic | `!found` | Rejected, returns 1 | The person, building or object whose flags should change does not exist. | `ret = 1` |  | `cm_ExModifyEntityFieldBits:10` |
+| 6 | Apply | automatic | `width == 1` | Width 1 | The flags sit in a one byte field. | `ret = 0` |  | `cm_ExModifyEntityFieldBits:15` |
+| 7 | Apply | automatic | `width == 2` | Width 2 | The field is two bytes wide. | `ret = 0` |  | `cm_ExModifyEntityFieldBits:19` |
+| 8 | Apply | automatic | `width == 4` | Width 4 | The field is four bytes wide. | `ret = 0` |  | `cm_ExModifyEntityFieldBits:23` |
+| 9 | Apply | automatic |  | Other width: field untouched | The size is none of 1, 2 or 4. | `ret = 0` |  | `cm_ExModifyEntityFieldBits:28` |
+| 10 | Check passed | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ChkChangeBits:17` |
+| 11 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ChkChangeBits:15` |
+| 12 | Width 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExModifyEntityFieldBits:31` |
+| 13 | Width 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExModifyEntityFieldBits:31` |
+| 14 | Width 4 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExModifyEntityFieldBits:31` |
+| 15 | Other width: field untouched | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExModifyEntityFieldBits:31` |
 
 ## Events
 
@@ -110,4 +110,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twins: cm_ChkChangeBits at command.c:6262 and cm_ExChangeBits at command.c:9551.
+- Server twins: cm_ChkChangeBits at SERVER.cm_ChkChangeBits:1 and cm_ExChangeBits at cm_ExChangeBits:1.

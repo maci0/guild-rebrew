@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!has_camera \|\| paused` | Suspended | The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor is released. io_SetMouseCursorPos receives the cursor x for both coordinates (line 99), so the cursor is placed at (x, x), not at its old position. | `pan_active = 0`<br>`cursor_bypass = 1`<br>returns `0` | `io_SetMouseCursorPos` | `d3_UpdateCameraController.c:76` |
-| 1 | any state | frame | `ui_busy` | Held by UI | The mouse is busy with a selection box or tooltip, so the camera keeps still this frame. | returns `pan_active` |  | `d3_UpdateCameraController.c:42` |
-| 2 | any state | frame | `right_drag` | Player controls camera | The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera. The pan flag of the last frame stays and still decides whether the pose is saved on the player's entity. | returns `pan_active` | `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` `gm_GetEntityTableEntry` | `d3_UpdateCameraController.c:47` |
-| 3 | any state | frame |  | Player controls camera | Normal play: keys and screen edges pan the camera, the wheel changes height, and the pose is stored for the player when it moved. | `pan_active = pan_input`<br>returns `pan_active` | `d3_PanCameraFromInput` `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` `gm_GetEntityTableEntry` | `d3_UpdateCameraController.c:44` |
+| 0 | any state | frame | `!has_camera \|\| paused` | Suspended | The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor is released. io_SetMouseCursorPos receives the cursor x for both coordinates (d3_UpdateCameraController:61), so the cursor is placed at (x, x), not at its old position. | `pan_active = 0`<br>`cursor_bypass = 1`<br>returns `0` | `io_SetMouseCursorPos` | `d3_UpdateCameraController:40` |
+| 1 | any state | frame | `ui_busy` | Held by UI | The mouse is busy with a selection box or tooltip, so the camera keeps still this frame. | returns `pan_active` |  | `d3_UpdateCameraController:6` |
+| 2 | any state | frame | `right_drag` | Player controls camera | The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera. The pan flag of the last frame stays and still decides whether the pose is saved on the player's entity. | returns `pan_active` | `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` `gm_GetEntityTableEntry` | `d3_UpdateCameraController:11` |
+| 3 | any state | frame |  | Player controls camera | Normal play: keys and screen edges pan the camera, the wheel changes height, and the pose is stored for the player when it moved. | `pan_active = pan_input`<br>returns `pan_active` | `d3_PanCameraFromInput` `d3_UpdateCameraFromMouse` `d3_AdjustCameraHeight` `gm_GetEntityTableEntry` | `d3_UpdateCameraController:8` |
 
 ## Events
 
@@ -82,8 +82,8 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_UpdateCameraFromMouse is skipped while main_LoopFlags has mask 0x8000 set (line 48), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (line 51).
-- The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (line 54).
+- d3_UpdateCameraFromMouse is skipped while main_LoopFlags has mask 0x8000 set (d3_UpdateCameraController:10), and d3_AdjustCameraHeight runs only when cut_CameraUpdateEnabled is set and Tab is not held (d3_UpdateCameraController:13).
+- The camera pose is saved to the player's entity only in the outermost frame loop and outside buildings (d3_UpdateCameraController:16).
 - CursorOsBypass is the shared cursor capture flag. Inside this part it is cleared by d3-camera-mouse-drag (0x0052c0f6) and d3-free-camera-input (0x0044923f, 0x00449311) and set again when those drags end and by the suspended branch here.
-- GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (lines 80 to 92). GOLDDETL twin at 0x005156d0.
+- GOLD (0x00527680) uses its own viewport size globals and cursor variable in the suspended branch (d3_UpdateCameraController:42-54). GOLDDETL twin at 0x005156d0.
 - The flag read here, 0x14ce8e8 (C name io_MiddleButtonHeld), is the right button drag latch: io_UpdateMouseClickState sets its source (input state index 10, 0x14ce948) while DirectInput button 1 (the right button, swapped with the left when 0x6b5c94 is set) is down for more than 0x0f ticks or has moved more than 3 pixels (0x00411d2a, 0x00411d6b), and io_PopQueuedInputState copies it to 0x14ce8e8 (0x00412709). The middle button (DirectInput button 2) feeds state indices 12 to 15 only.

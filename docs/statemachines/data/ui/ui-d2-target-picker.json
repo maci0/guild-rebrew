@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenTargetPicker",
-      "file": "src/Develop/Units/d2.v1/d2_OpenTargetPicker.c",
       "module": "GOLDTL",
       "va": "0x005cd440",
       "status": "RELOC",

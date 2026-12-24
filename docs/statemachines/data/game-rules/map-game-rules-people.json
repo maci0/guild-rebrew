@@ -8,14 +8,12 @@
   "summary": "People and dynasties: the 12 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
       "function": "gm_HandleAllianceCommand",
       "module": "GOLDTL",
       "va": "0x00549c50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "gm_AllocClientSpieler",
       "module": "GOLD",
       "va": "0x00507690",
@@ -23,27 +21,23 @@
     },
     {
       "function": "he_SetEntityScriptFlag",
-      "file": "src/Develop/DieGildeAddOn/game/he_SetEntityScriptFlag.c",
       "module": "GOLDTL",
       "va": "0x005904a0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateActiveEntities",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
       "module": "GOLDTL",
       "va": "0x004ff0f0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "gm_ApplyRandomEntityDefect",
       "module": "GOLDTL",
       "va": "0x00508540",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
       "function": "gm_AdvanceHistoricalEntry",
       "module": "GOLDTL",
       "va": "0x004adfe0",
@@ -51,41 +45,35 @@
     },
     {
       "function": "gm_RunDuelChallengeAction",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c",
       "module": "GOLDTL",
       "va": "0x005d6030",
       "basis": "source"
     },
     {
       "function": "gm_RunIntimidationAction",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c",
       "module": "GOLDTL",
       "va": "0x005d63e0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateEntityAgingAndTraining",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c",
       "module": "GOLDTL",
       "va": "0x00541ff0",
       "basis": "source"
     },
     {
       "function": "gm_FindRichestEntity",
-      "file": "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c",
       "module": "GOLDTL",
       "va": "0x004fd400",
       "basis": "native"
     },
     {
       "function": "gm_UseSpecialObject",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UseSpecialObject.c",
       "module": "GOLDTL",
       "va": "0x005dbf10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c",
       "function": "gm_AdvanceTitle",
       "module": "GOLDTL",
       "va": "0x004f6d60",

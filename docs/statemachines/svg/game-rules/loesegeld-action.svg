@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1157 784" width="1157" height="784" role="img" aria-labelledby="t d" data-machine="loesegeld-action" data-body="0 74 1157 710">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1157 784" width="1157" height="784" role="img" aria-labelledby="t d" data-machine="loesegeld-action" data-key="687c05d31bbe" data-body="0 74 1157 710">
 <title id="t">Loesegeld ransom action</title><desc id="d">Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xac is asked to pay the amount in +0xb4 to the entity in +0xb0. A player answers a popup, an NPC decides by a roll once the due time passes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

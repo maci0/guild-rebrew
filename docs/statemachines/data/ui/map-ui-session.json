@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d2_RunCreatePlayerWizard",
-      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
       "module": "GOLDTL",
       "va": "0x005144a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
@@ -24,42 +22,36 @@
     },
     {
       "function": "d2_RunActiveHistoryMissionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
       "module": "GOLDTL",
       "va": "0x004b5b40",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c",
       "function": "d2_ShowServerBrowser",
       "module": "GOLDTL",
       "va": "0x00539930",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c",
       "function": "d2_ShowLoadingScreen",
       "module": "GOLDTL",
       "va": "0x0053f4c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_mission_dialogs.c",
       "function": "d2_HandleMissionTurnEnd",
       "module": "GOLDTL",
       "va": "0x004b6470",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
       "function": "d2_StartLocalSessionSetup",
       "module": "GOLDTL",
       "va": "0x00539490",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
       "function": "d2_StepTutorialStateMachine",
       "module": "GOLDTL",
       "va": "0x0057e0a0",
@@ -67,14 +59,12 @@
     },
     {
       "function": "d2_OpenTutorialMainDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c",
       "module": "GOLDTL",
       "va": "0x0057ffd0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c",
       "function": "d2_RunTutorialOfficeStep",
       "module": "GOLDTL",
       "va": "0x0057fea0",
@@ -82,7 +72,6 @@
     },
     {
       "function": "d2_DispatchTutorialInput",
-      "file": "src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c",
       "module": "GOLDTL",
       "va": "0x0057e880",
       "basis": "source"

@@ -48,11 +48,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction.c:58` |
-| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction.c:58` |
-| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction.c:58` |
-| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction.c:58` |
-| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction.c:58` |
+| 0 | 0 rounds | round | `payer_found` | 1 round | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
+| 1 | 1 round | round | `payer_found` | 2 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
+| 2 | 2 rounds | round | `payer_found` | 3 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
+| 3 | 3 rounds | round | `payer_found` | 4 rounds | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
+| 4 | 4 rounds | round | `payer_found` | 5 rounds, action_state = 1 | One more day has passed: the student's two skills are raised and the round is counted. |  |  | `he_RunApTraitAction:32` |
 
 ## Events
 

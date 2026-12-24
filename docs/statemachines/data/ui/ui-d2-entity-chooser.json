@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_HandleEntityChooser",
-      "file": "src/Develop/Units/d2.v1/d2_HandleEntityChooser.c",
       "module": "GOLDTL",
       "va": "0x00599f90",
       "basis": "source"
@@ -117,7 +116,7 @@
       "event": "tick",
       "guard": "!trigger",
       "doc": "Neither the key nor one of the two buttons was used.",
-      "src": "d2_HandleEntityChooser.c:32"
+      "src": "d2_HandleEntityChooser:6"
     },
     {
       "from": "idle",
@@ -127,7 +126,7 @@
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "The player asked for the city map.",
-      "src": "d2_HandleEntityChooser.c:44"
+      "src": "d2_HandleEntityChooser:18"
     },
     {
       "from": "map",
@@ -135,14 +134,14 @@
       "event": "closed",
       "guard": "!picked",
       "doc": "The map was closed without a pick, or selection is locked.",
-      "src": "d2_HandleEntityChooser.c:45"
+      "src": "d2_HandleEntityChooser:19"
     },
     {
       "from": "map",
       "to": "route",
       "event": "closed",
       "doc": "The player picked a building on the city map. The game now decides whether to move the camera there or to enter it.",
-      "src": "d2_HandleEntityChooser.c:48"
+      "src": "d2_HandleEntityChooser:22"
     },
     {
       "from": "route",
@@ -152,7 +151,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "From inside a building the player goes to a Kontor's main room 0xfd.",
-      "src": "d2_HandleEntityChooser.c:50"
+      "src": "d2_HandleEntityChooser:24"
     },
     {
       "from": "route",
@@ -162,7 +161,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "From inside a building the player goes to the picked building without a room id (-1).",
-      "src": "d2_HandleEntityChooser.c:53"
+      "src": "d2_HandleEntityChooser:27"
     },
     {
       "from": "route",
@@ -172,14 +171,14 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "A Kontor the player may use is entered directly at its main room.",
-      "src": "d2_HandleEntityChooser.c:58"
+      "src": "d2_HandleEntityChooser:32"
     },
     {
       "from": "route",
       "to": "nothing",
       "guard": "is_kontor",
       "doc": "A Kontor the player may not use is ignored.",
-      "src": "d2_HandleEntityChooser.c:60"
+      "src": "d2_HandleEntityChooser:34"
     },
     {
       "from": "route",
@@ -189,7 +188,7 @@
         "d3_FocusCameraOnEntity"
       ],
       "doc": "In the town view other buildings are only shown, not entered.",
-      "src": "d2_HandleEntityChooser.c:63"
+      "src": "d2_HandleEntityChooser:37"
     },
     {
       "from": "route",
@@ -198,7 +197,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "While visiting a building the player switches to the picked one at its stored room id.",
-      "src": "d2_HandleEntityChooser.c:66"
+      "src": "d2_HandleEntityChooser:40"
     }
   ],
   "notes": [

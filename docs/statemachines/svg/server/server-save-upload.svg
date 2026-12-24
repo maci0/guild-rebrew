@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 632" width="1191" height="632" role="img" aria-labelledby="t d" data-machine="server-save-upload" data-body="0 74 1191 558">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1191 632" width="1191" height="632" role="img" aria-labelledby="t d" data-machine="server-save-upload" data-key="baa8a36e9922" data-body="0 74 1191 558">
 <title id="t">Savegame upload from the host</title><desc id="d">The host slot (flag 8) sends the savegame to the server. Command 8 announces the size, each command 9 carries 0x80 bytes. When the received count reaches the size, flag 8 is cleared and the receive loop of ServerMainThread ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}

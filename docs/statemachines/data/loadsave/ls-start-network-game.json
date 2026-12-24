@@ -9,14 +9,12 @@
   "stateVar": "position in ls_StartNetworkGame; nt_NetSyncFlags",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
       "function": "ls_StartNetworkGame",
       "module": "GOLD",
       "va": "0x00510e80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
       "function": "ls_StartNetworkGame",
       "module": "GOLDTL",
       "va": "0x005145a0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c",
       "function": "sv_WaitForNetworkSync",
       "module": "GOLDTL",
       "va": "0x00535770",
@@ -214,7 +211,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not sent the start command yet.",
-      "src": "ls_StartNetworkGame.c:85"
+      "src": "ls_StartNetworkGame:17"
     },
     {
       "from": "wait-role",
@@ -225,7 +222,7 @@
         "d2_ShowNetworkLoadStatus"
       ],
       "doc": "This client is the host and must provide the world.",
-      "src": "ls_StartNetworkGame.c:89"
+      "src": "ls_StartNetworkGame:21"
     },
     {
       "from": "wait-role",
@@ -238,7 +235,7 @@
         "d2_ShowNetworkLoadStatus"
       ],
       "doc": "This client joins and only receives the world.",
-      "src": "ls_StartNetworkGame.c:98"
+      "src": "ls_StartNetworkGame:30"
     },
     {
       "from": "upload",
@@ -252,7 +249,7 @@
         "ls_SendGame"
       ],
       "doc": "The start savegame could not be opened or read.",
-      "src": "ls_StartNetworkGame.c:94"
+      "src": "ls_StartNetworkGame:26"
     },
     {
       "from": "upload",
@@ -266,7 +263,7 @@
         "d2_ShowNetworkLoadStatus"
       ],
       "doc": "The upload is queued completely. The host now receives the same data back like every other client.",
-      "src": "ls_StartNetworkGame.c:98"
+      "src": "ls_StartNetworkGame:30"
     },
     {
       "from": "download",
@@ -280,7 +277,7 @@
         "ls_WaitAndLoadNetSave"
       ],
       "doc": "The received savegame could not be loaded.",
-      "src": "ls_StartNetworkGame.c:100"
+      "src": "ls_StartNetworkGame:32"
     },
     {
       "from": "download",
@@ -290,7 +287,7 @@
         "ls_WaitAndLoadNetSave"
       ],
       "doc": "The world is loaded on this client.",
-      "src": "ls_StartNetworkGame.c:103"
+      "src": "ls_StartNetworkGame:35"
     },
     {
       "from": "screen",
@@ -303,7 +300,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The backdrop is on screen and the player setup is saved for the next session.",
-      "src": "ls_StartNetworkGame.c:110"
+      "src": "ls_StartNetworkGame:42"
     },
     {
       "from": "alloc",
@@ -316,7 +313,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The request could not be queued and is tried again.",
-      "src": "ls_StartNetworkGame.c:138"
+      "src": "ls_StartNetworkGame:70"
     },
     {
       "from": "alloc",
@@ -327,7 +324,7 @@
         "cm_SendAllocClientSpieler"
       ],
       "doc": "The request for the player character is on its way.",
-      "src": "ls_StartNetworkGame.c:123"
+      "src": "ls_StartNetworkGame:55"
     },
     {
       "from": "alloc-wait",
@@ -340,7 +337,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not answered yet.",
-      "src": "ls_StartNetworkGame.c:153"
+      "src": "ls_StartNetworkGame:85"
     },
     {
       "from": "alloc-wait",
@@ -351,7 +348,7 @@
         "cm_RequestSysMessage"
       ],
       "doc": "The player character exists. The host announces the mission setting and the random seed.",
-      "src": "ls_StartNetworkGame.c:157"
+      "src": "ls_StartNetworkGame:89"
     },
     {
       "from": "mission",
@@ -363,7 +360,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The mission announcement has not arrived.",
-      "src": "ls_StartNetworkGame.c:166"
+      "src": "ls_StartNetworkGame:98"
     },
     {
       "from": "mission",
@@ -374,7 +371,7 @@
         "gm_AllocRandomMissionJob"
       ],
       "doc": "A mission is set: the player character gets a mission job.",
-      "src": "ls_StartNetworkGame.c:170",
+      "src": "ls_StartNetworkGame:102",
       "guard": "mission != 0xff"
     },
     {
@@ -382,7 +379,7 @@
       "to": "money",
       "event": "step",
       "doc": "No mission (0xff, which the host itself announces): no mission job.",
-      "src": "ls_StartNetworkGame.c:170"
+      "src": "ls_StartNetworkGame:102"
     },
     {
       "from": "money",
@@ -393,7 +390,7 @@
         "gm_ConvertUnitsToAmount"
       ],
       "doc": "The cheat start flag is set: the dynasty is given 500000 units.",
-      "src": "ls_StartNetworkGame.c:176",
+      "src": "ls_StartNetworkGame:108",
       "guard": "cheat_money"
     },
     {
@@ -405,7 +402,7 @@
         "gm_ConvertUnitsToAmount"
       ],
       "doc": "Normal start: the dynasty is given 2000 units.",
-      "src": "ls_StartNetworkGame.c:185"
+      "src": "ls_StartNetworkGame:117"
     },
     {
       "from": "wait-go",
@@ -417,7 +414,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Other players are still being allocated.",
-      "src": "ls_StartNetworkGame.c:192"
+      "src": "ls_StartNetworkGame:124"
     },
     {
       "from": "wait-go",
@@ -428,7 +425,7 @@
         "gm_InitCityAndTradeState"
       ],
       "doc": "The server released the start; the host initializes the active town's city and trade state.",
-      "src": "ls_StartNetworkGame.c:196",
+      "src": "ls_StartNetworkGame:128",
       "guard": "is_host"
     },
     {
@@ -436,7 +433,7 @@
       "to": "sync-1",
       "event": "step",
       "doc": "The server released the start; a joining client goes straight to the sync point.",
-      "src": "ls_StartNetworkGame.c:200"
+      "src": "ls_StartNetworkGame:132"
     },
     {
       "from": "sync-1",
@@ -447,7 +444,7 @@
         "sv_WaitForNetworkSync"
       ],
       "doc": "Not every client reached the sync point. After 1500 ms a wait message appears.",
-      "src": "ls_StartNetworkGame.c:200"
+      "src": "ls_StartNetworkGame:132"
     },
     {
       "from": "sync-1",
@@ -458,7 +455,7 @@
         "init_LocalData"
       ],
       "doc": "All clients are at the same point and build their local data.",
-      "src": "ls_StartNetworkGame.c:201"
+      "src": "ls_StartNetworkGame:133"
     },
     {
       "from": "sync-2",
@@ -469,14 +466,14 @@
         "sv_WaitForNetworkSync"
       ],
       "doc": "Not every client finished its local data.",
-      "src": "ls_StartNetworkGame.c:203"
+      "src": "ls_StartNetworkGame:135"
     },
     {
       "from": "sync-2",
       "to": "host-market",
       "event": "step",
       "doc": "All clients are ready to play.",
-      "src": "ls_StartNetworkGame.c:204"
+      "src": "ls_StartNetworkGame:136"
     },
     {
       "from": "host-market",
@@ -493,7 +490,7 @@
         "d2_ShowMissionForEntity"
       ],
       "doc": "The host fills the markets for everybody and sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5.",
-      "src": "ls_StartNetworkGame.c:204"
+      "src": "ls_StartNetworkGame:136"
     },
     {
       "from": "host-market",
@@ -505,13 +502,13 @@
         "d2_ShowMissionForEntity"
       ],
       "doc": "A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5.",
-      "src": "ls_StartNetworkGame.c:219"
+      "src": "ls_StartNetworkGame:151"
     }
   ],
   "notes": [
     "Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both 1149 bytes long, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.",
-    "The server side of these waits: command 4 with payload 9 or 2 (server.c:401) sets the role bits, command 4 with payload 4 (server.c:629) sets the go bit. See server-main-thread-phases.",
-    "System message meanings read in the client handler: 6 stores one byte in a global (command.c:10437), 9 stores the mission index byte and a dword (command.c:10425). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:124).",
+    "The server side of these waits: command 4 with payload 9 or 2 (ServerMainThread:184) sets the role bits, command 4 with payload 4 (ServerMainThread:412) sets the go bit. See server-main-thread-phases.",
+    "System message meanings read in the client handler: 6 stores one byte in a global (cm_ExSysMessage:79), 9 stores the mission index byte and a dword (cm_ExSysMessage:67). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame:56).",
     "Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown."
   ]
 }

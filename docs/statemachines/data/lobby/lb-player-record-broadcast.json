@@ -11,8 +11,7 @@
       "function": "lb_ExPlayerRecordBroadcast",
       "module": "SERVER",
       "va": "0x10014af0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -108,7 +107,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A player has changed his own lobby entry, for example the colour.",
-      "src": "lobbycommands.c:304"
+      "src": "lb_ExPlayerRecordBroadcast:7"
     },
     {
       "from": "validate",
@@ -118,7 +117,7 @@
         "reply = 2"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:306"
+      "src": "lb_ExPlayerRecordBroadcast:9"
     },
     {
       "from": "validate",
@@ -128,7 +127,7 @@
         "reply = 2"
       ],
       "doc": "A player tried to change somebody else's entry.",
-      "src": "lobbycommands.c:314"
+      "src": "lb_ExPlayerRecordBroadcast:17"
     },
     {
       "from": "validate",
@@ -137,8 +136,8 @@
       "actions": [
         "slot_kept = 1"
       ],
-      "doc": "The wanted slot is in use by another lobby player (search at lobbycommands.c:330-345).",
-      "src": "lobbycommands.c:342"
+      "doc": "The wanted slot is in use by another lobby player (search at lb_ExPlayerRecordBroadcast:33-48).",
+      "src": "lb_ExPlayerRecordBroadcast:45"
     },
     {
       "from": "validate",
@@ -151,7 +150,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free or unchanged.",
-      "src": "lobbycommands.c:348"
+      "src": "lb_ExPlayerRecordBroadcast:51"
     },
     {
       "from": "keep-slot",
@@ -164,25 +163,25 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record with the old slot is stored and announced. The sender sees its colour jump back.",
-      "src": "lobbycommands.c:348"
+      "src": "lb_ExPlayerRecordBroadcast:51"
     },
     {
       "from": "stored",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:367"
+      "src": "lb_ExPlayerRecordBroadcast:70"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:311"
+      "src": "lb_ExPlayerRecordBroadcast:14"
     }
   ],
   "notes": [
-    "The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:347-348), so a record change cannot set or clear ready.",
+    "The ready value of the stored record is copied back from the old record before the memcpy (lb_ExPlayerRecordBroadcast:50-51), so a record change cannot set or clear ready.",
     "The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.",
     "In the clients the handler of the incite hatred privilege carried the same name until 2026-12-25, see lb-client-hatred-reply-check."
   ]

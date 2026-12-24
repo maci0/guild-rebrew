@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 576" width="742" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-marktplatz-click-dispatch" data-body="0 74 742 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 742 576" width="742" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-marktplatz-click-dispatch" data-key="31d1e5ac32ea" data-body="0 74 742 502">
 <title id="t">Market square object clicks</title><desc id="d">Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them.</desc>
 <style>
 .fa-bg{fill:#0a1130}

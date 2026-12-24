@@ -9,21 +9,18 @@
   "stateVar": "srv_DownloadState.total_size, srv_DownloadState.received, slot flag 0x8",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_SendGame",
       "module": "GOLDTL",
       "va": "0x005259f0",
@@ -131,7 +128,7 @@
       "calls": [
         "m_alloc"
       ],
-      "src": "server.c:1379",
+      "src": "srv_LoadBuf:113",
       "doc": "The host announced an empty savegame, so the upload is complete at once."
     },
     {
@@ -147,7 +144,7 @@
         "m_alloc"
       ],
       "doc": "The 8 per slot relay offsets are set to 0xffffffff and a buffer of total bytes is allocated with the tag \"srv_LoadBuf\".",
-      "src": "server.c:1351"
+      "src": "srv_LoadBuf:85"
     },
     {
       "from": "await-size",
@@ -157,8 +154,8 @@
         "received = cmd == 9 ? 0x80 : 0",
         "flag8 = 0"
       ],
-      "doc": "The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (server.c:1376).",
-      "src": "server.c:1379"
+      "doc": "The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (srv_LoadBuf:110).",
+      "src": "srv_LoadBuf:113"
     },
     {
       "from": "receiving",
@@ -169,7 +166,7 @@
         "received += 0x80",
         "flag8 = 0"
       ],
-      "src": "server.c:1379",
+      "src": "srv_LoadBuf:113",
       "doc": "The last chunk arrived and the savegame is complete."
     },
     {
@@ -180,7 +177,7 @@
       "actions": [
         "received += 0x80"
       ],
-      "src": "server.c:1376",
+      "src": "srv_LoadBuf:110",
       "doc": "One more chunk of the savegame arrived."
     },
     {
@@ -196,46 +193,46 @@
         "m_alloc"
       ],
       "doc": "A second command 8 restarts the download with a new buffer. The old buffer is not freed here.",
-      "src": "server.c:1351"
+      "src": "srv_LoadBuf:85"
     },
     {
       "from": "receiving",
       "to": "receiving",
       "event": "packet",
       "doc": "Other types are ignored while received is below total_size.",
-      "src": "server.c:1379"
+      "src": "srv_LoadBuf:113"
     },
     {
       "from": "await-size",
       "to": "failed",
       "event": "io-fail",
-      "src": "server.c:445",
+      "src": "ServerMainThread:228",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "receiving",
       "to": "failed",
       "event": "io-fail",
-      "src": "server.c:445",
+      "src": "ServerMainThread:228",
       "doc": "A connection failed during the upload."
     },
     {
       "from": "await-size",
       "to": "aborted",
       "event": "shutdown",
-      "src": "server.c:423",
+      "src": "ServerMainThread:206",
       "doc": "The host game asked the server to stop during the upload."
     },
     {
       "from": "receiving",
       "to": "aborted",
       "event": "shutdown",
-      "src": "server.c:423",
+      "src": "ServerMainThread:206",
       "doc": "The host game asked the server to stop during the upload."
     }
   ],
   "notes": [
-    "The chunk is copied without a bound check against total_size (server.c:1376). The client rounds the size up to a multiple of 0x80 (loadsave.c:6296), so its last chunk ends exactly at total_size.",
+    "The chunk is copied without a bound check against total_size (srv_LoadBuf:110). The client rounds the size up to a multiple of 0x80 (ls_SendGame:18), so its last chunk ends exactly at total_size.",
     "The comparison received >= total_size is unsigned in the code.",
     "The client side of this exchange is ls-send-game in the loadsave slice.",
     "SERVERDE sleeps 15 ms on every 16th pass of the receive loop."

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 594" width="1379" height="594" role="img" aria-labelledby="t d" data-machine="action-kredit" data-body="0 74 1379 520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 594" width="1379" height="594" role="img" aria-labelledby="t d" data-machine="action-kredit" data-key="8ec37e548165" data-body="0 74 1379 520">
 <title id="t">Kredit (loan) action</title><desc id="d">Runs action kind 0x23, Kredit (a loan from a lender building to a borrower). While action_state is 0 each call collects one interest payment when the loan is flagged active (bit 2 of flags) and counts down the term at +0xbc. When the term runs out the principal is collected and the record is freed. A missing borrower ends the loan through cm_SendSetHE(-1). Kind 0x23 is HE_KREDIT (loan) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

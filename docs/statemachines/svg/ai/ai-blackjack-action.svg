@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 603" width="864" height="603" role="img" aria-labelledby="t d" data-machine="ai-blackjack-action" data-body="0 74 864 529">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864 603" width="864" height="603" role="img" aria-labelledby="t d" data-machine="ai-blackjack-action" data-key="9a9a540bfb7c" data-body="0 74 864 529">
 <title id="t">AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)</title><desc id="d">Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17. Its current stage selects the rule: before the start it opens, after a roll it rolls again while far from 17 and otherwise gambles or stands, and once standing it stays in. The give-up answer of the standing stage cannot occur in play (see notes).</desc>
 <style>
 .fa-bg{fill:#0a1130}

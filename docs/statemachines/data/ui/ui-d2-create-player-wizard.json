@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunCreatePlayerWizard",
-      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
       "module": "GOLDTL",
       "va": "0x005144a0",
       "status": "RELOC",
@@ -76,7 +75,7 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "Copies the record's names into the name globals and sets the city name to \"Eurer Stadt\". The wizard reloads both names from the [Network] section of the game ini at its start (0x0053d4a0), so the record's names are not what it shows.",
-      "src": "d2_RunCreatePlayerWizard.c:20"
+      "src": "d2_RunCreatePlayerWizard:3"
     },
     {
       "from": "player",
@@ -86,7 +85,7 @@
         "d2_ShowChooseProfessionDialog"
       ],
       "doc": "The player data is entered and the profession choice follows. The result of the wizard is ignored.",
-      "src": "d2_RunCreatePlayerWizard.c:24"
+      "src": "d2_RunCreatePlayerWizard:7"
     },
     {
       "from": "profession",
@@ -96,7 +95,7 @@
         "ret = 1"
       ],
       "doc": "The result is ignored; the record is always updated. Besides the copied fields the short at record +0xa is set to 0x12 (18); its meaning is not established here.",
-      "src": "d2_RunCreatePlayerWizard.c:25"
+      "src": "d2_RunCreatePlayerWizard:8"
     }
   ],
   "notes": [

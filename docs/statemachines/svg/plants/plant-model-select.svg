@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 660" width="571" height="660" role="img" aria-labelledby="t d" data-machine="plant-model-select" data-body="0 74 571 586">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 660" width="571" height="660" role="img" aria-labelledby="t d" data-machine="plant-model-select" data-key="9a2960f02e3c" data-body="0 74 571 586">
 <title id="t">Plant model load (init_SetPflanzenMap)</title><desc id="d">init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

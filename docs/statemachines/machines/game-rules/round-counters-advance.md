@@ -49,13 +49,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
-| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
-| 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters.c:61` |
-| 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters.c:74` |
-| 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters.c:96` |
-| 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `gm_AdvanceRoundCounters.c:96` |
-| 6 | Reset building counters | automatic |  | Done | For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `gm_AdvanceRoundCounters.c:98` |
+| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
+| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters:13` |
+| 2 | Shift histories | automatic |  | Recompute tax slots | The five yearly tax histories (GoldTL 0x0099f6a0 to 0x0099f7f0) are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters:27` |
+| 3 | Recompute tax slots | automatic | `(flag & 1) != 0` | Faith law | With mask 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters:40` |
+| 4 | Recompute tax slots | automatic |  | Reset building counters | Without mask 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters:62` |
+| 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `gm_AdvanceRoundCounters:62` |
+| 6 | Reset building counters | automatic |  | Done | For all 256 buildings the crime takings counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `gm_AdvanceRoundCounters:64` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 at line 216 and 2 at line 254. Mask 1 enables the faith law step, so 3 runs it and 2 skips it. |
+| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 (gm_RunRoundUpdate:127) and 2 (gm_RunRoundUpdate:165). Mask 1 enables the faith law step, so 3 runs it and 2 skips it. |
 | `batch` | internal | int | 0 | 0..80 | g_6f1b98, commands queued since the last flush of the command queue. |
 
 ## Sources
@@ -82,5 +82,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld.c:139), robbery (he_RunAngriff.c:197), burglary (he_RunEinbruch.c:465), pickpocketing (he_RunTaschendieb.c:276) and combat loot (d2_ShowCombatEndCutscene.c:275, 467, 580).
-- The building scan at lines 77 to 93 fills two local arrays that are never read.
+- The five history arrays (GoldTL 0x0099f6a0, 0x0099f6e4, 0x0099f728, 0x0099f76c, 0x0099f7b0; the C names g_91b580 and so on are placeholders) hold 17 yearly tax totals each, the newest at the end. During the year the tax functions add to the newest entry when bit 2 of their flag is set: law 9 gm_CollectCityTaxOffers (0x004fc6ea), law 0x0a gm_ApplySteuerLaw0aToSlots (0x004fc7ea), law 0x0d gm_CalcLaw0x0dTaxSlot (0x004fc92d), law 0x0c gm_CalcLaw0x0cTaxSlot (0x004fca51), law 0x0b gm_ApplyLaw0x0bTaxSlot (0x004fcb3d). d2_ShowTaxStatistics (0x004fc490) lists the first array by round, and ls_SaveCityStatsAndCrimeGrid and ls_LoadStatsAndCrimeGrid store them. Building field +0x4d sums the money taken by crimes and fights credited to that building: ransom (gm_HandleLoesegeld:99), robbery (he_RunAngriff:165), burglary (he_RunEinbruch:356), pickpocketing (he_RunTaschendieb:231) and combat loot (d2_ShowCombatEndCutscene:196,388,501).
+- The building scan at gm_AdvanceRoundCounters:43-59 fills two local arrays that are never read.

@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Scheduled | tick |  | 0 Scheduled | No case for 0: the handler returns. |  |  | `he_RunAction0x17.c:14` |
-| 1 | 0 Scheduled | set-3 |  | 3 Hold | The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there. |  |  | `command.c:10219` |
-| 2 | 3 Hold | tick |  | 3 Hold | The meeting is still in step 3. The record asks to be looked at again in one minute. | `rearmed++` | `gm_AddTime` | `he_RunAction0x17.c:16` |
-| 3 | 0 Scheduled | set-9 |  | 9 Done | The meeting is declared finished before it reached step 3. The sender is unknown. |  |  | `command.c:10219` |
-| 4 | 3 Hold | set-9 |  | 9 Done | The meeting is declared finished. The sender is unknown. |  |  | `command.c:10219` |
-| 5 | 9 Done | tick |  | Freed | The finished meeting is removed from the action list. |  | `he_FreeAction` | `he_RunAction0x17.c:20` |
+| 0 | 0 Scheduled | tick |  | 0 Scheduled | No case for 0: the handler returns. |  |  | `he_RunAction0x17:3` |
+| 1 | 0 Scheduled | set-3 |  | 3 Hold | The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there. |  |  | `cm_ExSetHE:18` |
+| 2 | 3 Hold | tick |  | 3 Hold | The meeting is still in step 3. The record asks to be looked at again in one minute. | `rearmed++` | `gm_AddTime` | `he_RunAction0x17:5` |
+| 3 | 0 Scheduled | set-9 |  | 9 Done | The meeting is declared finished before it reached step 3. The sender is unknown. |  |  | `cm_ExSetHE:18` |
+| 4 | 3 Hold | set-9 |  | 9 Done | The meeting is declared finished. The sender is unknown. |  |  | `cm_ExSetHE:18` |
+| 5 | 9 Done | tick |  | Freed | The finished meeting is removed from the action list. |  | `he_FreeAction` | `he_RunAction0x17:9` |
 
 ## Events
 
@@ -75,4 +75,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The writers of states 3 and 9 and the creator of kind 0x17 records are not in the reconstructed source. Searched: every literal 0x17 or 23 stored as an action kind, every he_StartHandlungSearch call (none asks for 0x17), every cm_SendSetHE outside the he_ files (none sends 3 or 9) and every direct write of 9 to +0x70 (only he_RunPruegel.c:160, its own record). The values must arrive from a sender whose kind is computed at run time or from the server; finding it needs a native cross-reference search. The handler ignores every value except 3 and 9, including -1 and -2. he_CancelInvalidBuildingAction.c:75 writes -2 for any kind when the owner entity is gone, so such a kind 0x17 record is never freed by this handler.
+- The writers of states 3 and 9 and the creator of kind 0x17 records are not in the reconstructed source. Searched: every literal 0x17 or 23 stored as an action kind, every he_StartHandlungSearch call (none asks for 0x17), every cm_SendSetHE outside the he_ files (none sends 3 or 9) and every direct write of 9 to +0x70 (only he_RunPruegel:126, its own record). The values must arrive from a sender whose kind is computed at run time or from the server; finding it needs a native cross-reference search. The handler ignores every value except 3 and 9, including -1 and -2. he_CancelInvalidBuildingAction:41 writes -2 for any kind when the owner entity is gone, so such a kind 0x17 record is never freed by this handler.

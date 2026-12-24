@@ -52,20 +52,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | HUD loop | The player enters the inside of a Raeuber (robber) building and the clickable room objects become active. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberInteriorHud.c:46` |
-| 1 | HUD loop | click-lager | `ui_flag_400` | HUD loop | Opens the storage options of this building so goods can be moved in and out. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRaeuberInteriorHud.c:72` |
-| 2 | HUD loop | click-gelage | `ui_flag_400` | HUD loop | Opens the feast dialog, where the gang is treated to a drinking bout. | `opened = 2` | `d2_RunGelageDialog` | `d2_RunRaeuberInteriorHud.c:75` |
-| 3 | HUD loop | click-transport | `ui_flag_400` | HUD loop | Opens the transport panel to load a cart of this building. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunRaeuberInteriorHud.c:78` |
-| 4 | HUD loop | click-ausruesten | `ui_flag_200` | HUD loop | Opens the equipment dialog to arm the robbers. | `opened = 4` | `d2_RunEquipmentDialog` | `d2_RunRaeuberInteriorHud.c:81` |
-| 5 | HUD loop | click-zielscheibe | `ui_flag_200 && has_zielscheibe` | HUD loop | Opens the worker training dialog. The archery target is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud.c:84` |
-| 6 | HUD loop | click-strohpuppe | `ui_flag_200 && has_strohpuppe` | HUD loop | Opens the worker training dialog. The straw dummy is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud.c:84` |
-| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares this dialog with the two training objects is not clear from this file. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud.c:84` |
-| 8 | HUD loop | click-auf-lauer | `ui_flag_200` | HUD loop | Opens the Ueberfall (ambush) dialog to post robbers on a road. | `opened = 6` | `d2_OpenUeberfallDialog` | `d2_RunRaeuberInteriorHud.c:87` |
-| 9 | HUD loop | click-angriff | `ui_flag_200` | HUD loop | Starts choosing a victim for an attack. The handler behind contact_ANGRIFF is named d2_SelectPickpocketTarget in the source. | `opened = 7` | `d2_SelectPickpocketTarget` | `d2_RunRaeuberInteriorHud.c:90` |
-| 10 | HUD loop | click-schutzgeld | `ui_flag_200` | HUD loop | Starts choosing the building whose owner is to pay protection money. | `opened = 8` | `d2_SelectSchutzgeldTarget` | `d2_RunRaeuberInteriorHud.c:93` |
-| 11 | HUD loop | click-ausspionieren | `ui_flag_200` | HUD loop | Starts choosing the building to spy on. The handler behind contact_GEBAEUDE_AUSSPIONIEREN is named d2_SelectBriberyTarget in the source. | `opened = 9` | `d2_SelectBriberyTarget` | `d2_RunRaeuberInteriorHud.c:96` |
-| 12 | HUD loop | click-raubueberfall | `ui_flag_200` | HUD loop | Starts choosing the target of a Raubzug (raid). | `opened = 10` | `d2_StartRaubzugTargetSelect` | `d2_RunRaeuberInteriorHud.c:99` |
-| 13 | HUD loop | loop-end |  | Closed | The player leaves the robber building. Nothing needs to be cleaned up. |  |  | `d2_RunRaeuberInteriorHud.c:102` |
+| 0 | Not running | enter |  | HUD loop | The player enters the inside of a Raeuber (robber) building and the clickable room objects become active. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberInteriorHud:28` |
+| 1 | HUD loop | click-lager | `ui_flag_400` | HUD loop | Opens the storage options of this building so goods can be moved in and out. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRaeuberInteriorHud:54` |
+| 2 | HUD loop | click-gelage | `ui_flag_400` | HUD loop | Opens the feast dialog, where the gang is treated to a drinking bout. | `opened = 2` | `d2_RunGelageDialog` | `d2_RunRaeuberInteriorHud:57` |
+| 3 | HUD loop | click-transport | `ui_flag_400` | HUD loop | Opens the transport panel to load a cart of this building. | `opened = 3` | `d2_OpenTransportPanel` | `d2_RunRaeuberInteriorHud:60` |
+| 4 | HUD loop | click-ausruesten | `ui_flag_200` | HUD loop | Opens the equipment dialog to arm the robbers. | `opened = 4` | `d2_RunEquipmentDialog` | `d2_RunRaeuberInteriorHud:63` |
+| 5 | HUD loop | click-zielscheibe | `ui_flag_200 && has_zielscheibe` | HUD loop | Opens the worker training dialog. The archery target is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
+| 6 | HUD loop | click-strohpuppe | `ui_flag_200 && has_strohpuppe` | HUD loop | Opens the worker training dialog. The straw dummy is one of three ways into it. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
+| 7 | HUD loop | click-regeneration | `ui_flag_200` | HUD loop | Opens the worker training dialog. Why the rest spot shares this dialog with the two training objects is not clear from this file. | `opened = 5` | `d2_RunWorkerTrainingDialog` | `d2_RunRaeuberInteriorHud:66` |
+| 8 | HUD loop | click-auf-lauer | `ui_flag_200` | HUD loop | Opens the Ueberfall (ambush) dialog to post robbers on a road. | `opened = 6` | `d2_OpenUeberfallDialog` | `d2_RunRaeuberInteriorHud:69` |
+| 9 | HUD loop | click-angriff | `ui_flag_200` | HUD loop | Starts choosing a victim for an attack. The handler behind contact_ANGRIFF is named d2_SelectPickpocketTarget in the source. | `opened = 7` | `d2_SelectPickpocketTarget` | `d2_RunRaeuberInteriorHud:72` |
+| 10 | HUD loop | click-schutzgeld | `ui_flag_200` | HUD loop | Starts choosing the building whose owner is to pay protection money. | `opened = 8` | `d2_SelectSchutzgeldTarget` | `d2_RunRaeuberInteriorHud:75` |
+| 11 | HUD loop | click-ausspionieren | `ui_flag_200` | HUD loop | Starts choosing the building to spy on. The handler behind contact_GEBAEUDE_AUSSPIONIEREN is named d2_SelectBriberyTarget in the source. | `opened = 9` | `d2_SelectBriberyTarget` | `d2_RunRaeuberInteriorHud:78` |
+| 12 | HUD loop | click-raubueberfall | `ui_flag_200` | HUD loop | Starts choosing the target of a Raubzug (raid). | `opened = 10` | `d2_StartRaubzugTargetSelect` | `d2_RunRaeuberInteriorHud:81` |
+| 13 | HUD loop | loop-end |  | Closed | The player leaves the robber building. Nothing needs to be cleaned up. |  |  | `d2_RunRaeuberInteriorHud:84` |
 
 ## Events
 

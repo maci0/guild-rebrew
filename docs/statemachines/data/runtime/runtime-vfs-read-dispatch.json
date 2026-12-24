@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "vfs_ReadData",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x004306b0",
       "basis": "source"
@@ -130,7 +129,7 @@
         "backend = 0"
       ],
       "doc": "No file was given, so nothing can be read (null stream).",
-      "src": "vfs.c:2193"
+      "src": "vfs_ReadData:11"
     },
     {
       "from": "idle",
@@ -142,7 +141,7 @@
         "backend = 0"
       ],
       "doc": "The stream was opened for writing and cannot be read.",
-      "src": "vfs.c:2197"
+      "src": "vfs_ReadData:15"
     },
     {
       "from": "idle",
@@ -154,7 +153,7 @@
         "backend = 0"
       ],
       "doc": "A file stream without a handle is rejected.",
-      "src": "vfs.c:2202"
+      "src": "vfs_ReadData:20"
     },
     {
       "from": "idle",
@@ -166,7 +165,7 @@
         "backend = 0"
       ],
       "doc": "Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data.",
-      "src": "vfs.c:2215"
+      "src": "vfs_ReadData:33"
     },
     {
       "from": "idle",
@@ -178,7 +177,7 @@
         "backend = 0"
       ],
       "doc": "A null destination is rejected.",
-      "src": "vfs.c:2219"
+      "src": "vfs_ReadData:37"
     },
     {
       "from": "idle",
@@ -188,7 +187,7 @@
         "probed = 0"
       ],
       "doc": "The request is in order; next the kind of file decides how it is read.",
-      "src": "vfs.c:2222"
+      "src": "vfs_ReadData:40"
     },
     {
       "from": "select",
@@ -202,7 +201,7 @@
         "inflate"
       ],
       "doc": "Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced.",
-      "src": "vfs.c:2226"
+      "src": "vfs_ReadData:44"
     },
     {
       "from": "select",
@@ -213,7 +212,7 @@
         "ret = min(total, avail)"
       ],
       "doc": "Raw memory stream: bytes are copied out of the buffer, at most as many as are left.",
-      "src": "vfs.c:2231"
+      "src": "vfs_ReadData:49"
     },
     {
       "from": "select",
@@ -228,7 +227,7 @@
         "unzReadCurrentFile"
       ],
       "doc": "Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text \"vfs: gz-compressed file ... in zip found!\" is formatted when it matches. The first-read bit is cleared.",
-      "src": "vfs.c:2283"
+      "src": "vfs_ReadData:101"
     },
     {
       "from": "select",
@@ -242,7 +241,7 @@
         "gzread"
       ],
       "doc": "A file on disk is read and unpacked by the gzip layer.",
-      "src": "vfs.c:2300"
+      "src": "vfs_ReadData:118"
     },
     {
       "from": "select",
@@ -255,11 +254,11 @@
         "fread"
       ],
       "doc": "Plain C file. The result is the item count returned by fread.",
-      "src": "vfs.c:2303"
+      "src": "vfs_ReadData:121"
     }
   ],
   "notes": [
     "The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.",
-    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2211)."
+    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs_ReadData:29)."
   ]
 }

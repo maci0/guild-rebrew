@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 498" width="723" height="498" role="img" aria-labelledby="t d" data-machine="ch-start-movement-request" data-body="0 74 723 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 498" width="723" height="498" role="img" aria-labelledby="t d" data-machine="ch-start-movement-request" data-key="502875efef47" data-body="0 74 723 424">
 <title id="t">Start movement request (packet 0x35)</title><desc id="d">ch_StartMovement builds the client packet 0x35 that asks the server to move an entity. For mode 0 without a target it first resolves the target from the destination record and falls back to mode 1 when nothing is found.</desc>
 <style>
 .fa-bg{fill:#0a1130}

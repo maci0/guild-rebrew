@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 941 752" width="941" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-transport-dialog" data-body="0 74 941 678">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 941 752" width="941" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-transport-dialog" data-key="59a58a06059d" data-body="0 74 941 678">
 <title id="t">Trade transport dialog (import/export pages)</title><desc id="d">Trade post dialog with an import page and an export page. The local sel holds the wanted page and shown the built page; when they differ the form is destroyed and rebuilt. Each frame syncs and draws the production slot grid of the page.</desc>
 <style>
 .fa-bg{fill:#0a1130}

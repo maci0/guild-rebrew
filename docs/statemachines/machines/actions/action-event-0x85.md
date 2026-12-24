@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!enabled` | Freed | The automatic tour was switched off and stops at once. Writes action_state = -1 (line 32) and falls into the -1 case, which frees the record (line 71). The slot type is not restored on this path. |  | `he_FreeAction` | `he_RunEvent0x85.c:33` |
-| 1 | 0 Wait for world view | tick | `enabled && !in_world` | 0 Wait for world view | The world view is not shown yet, so the tour keeps waiting. |  |  | `he_RunEvent0x85.c:37` |
-| 2 | 0 Wait for world view | tick | `enabled && in_world` | 1 Touring | The world view is up: the dynasty slot is switched to kind 5 (computer dynasty) and the tour of buildings begins. | `slot_type = 5` |  | `he_RunEvent0x85.c:39` |
-| 3 | 1 Touring | tick | `enabled && hour >= 0x16` | 2 End of day | It is hour 0x16 or later, so no more buildings are visited today. |  |  | `he_RunEvent0x85.c:44` |
-| 4 | 1 Touring | tick | `enabled && hour < 0x16` | 1 Touring | The tour enters one random building of the dynasty, or the market. Collects up to 0x40 buildings of the dynasty plus gm_MarketEntity and picks one at random. With gm_RandomMod(4) != 0 and a non-market pick it enters at the building's primary slot or entry object, otherwise with -1. | `visits++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_RandomMod` `gm_FindBuildingPrimarySlot` `gm_SetupEntityQuery` `d2_EnterBuildingObjekt` | `he_RunEvent0x85.c:64` |
-| 5 | 2 End of day | tick | `enabled` | Freed | The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released. | `slot_type = 6` | `he_FreeAction` | `he_RunEvent0x85.c:69` |
+| 0 | any state | tick | `!enabled` | Freed | The automatic tour was switched off and stops at once. Writes action_state = -1 (he_RunEvent0x85:10) and falls into the -1 case, which frees the record (he_RunEvent0x85:49). The slot type is not restored on this path. |  | `he_FreeAction` | `he_RunEvent0x85:10` |
+| 1 | 0 Wait for world view | tick | `enabled && !in_world` | 0 Wait for world view | The world view is not shown yet, so the tour keeps waiting. |  |  | `he_RunEvent0x85:14` |
+| 2 | 0 Wait for world view | tick | `enabled && in_world` | 1 Touring | The world view is up: the dynasty slot is switched to kind 5 (computer dynasty) and the tour of buildings begins. | `slot_type = 5` |  | `he_RunEvent0x85:16` |
+| 3 | 1 Touring | tick | `enabled && hour >= 0x16` | 2 End of day | It is hour 0x16 or later, so no more buildings are visited today. |  |  | `he_RunEvent0x85:21` |
+| 4 | 1 Touring | tick | `enabled && hour < 0x16` | 1 Touring | The tour enters one random building of the dynasty, or the market. Collects up to 0x40 buildings of the dynasty plus gm_MarketEntity and picks one at random. With gm_RandomMod(4) != 0 and a non-market pick it enters at the building's primary slot or entry object, otherwise with -1. | `visits++` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `gm_RandomMod` `gm_FindBuildingPrimarySlot` `gm_SetupEntityQuery` `d2_EnterBuildingObjekt` | `he_RunEvent0x85:41` |
+| 5 | 2 End of day | tick | `enabled` | Freed | The tour ends: the dynasty slot is switched back to kind 6 (local human player) and the record is released. | `slot_type = 6` | `he_FreeAction` | `he_RunEvent0x85:46` |
 
 ## Events
 
@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.
-- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:311 and cut_birth_death_events.c:149.
-- Externally written -1 or -2 also free the record (he_RunEvent0x85.c:70); no writer was found in this slice.
-- he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85.c:11).
+- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn:110 and cut_PlayBirthCutscene:74.
+- Externally written -1 or -2 also free the record (he_RunEvent0x85:47); no writer was found in this slice.
+- he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85:4).

@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunPredigt.c",
       "function": "he_RunPredigt",
       "module": "GOLDTL",
       "va": "0x0054a6a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c",
       "function": "he_AllocPredigt",
       "module": "GOLDTL",
       "va": "0x0054a5a0",
@@ -163,7 +161,7 @@
       "to": "created",
       "event": "start",
       "guard": "suspended",
-      "src": "he_AllocPredigt.c:32",
+      "src": "he_AllocPredigt:7",
       "doc": "The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced."
     },
     {
@@ -175,7 +173,7 @@
         "gm_ResolveEntityById",
         "cm_SendSetHE"
       ],
-      "src": "he_AllocPredigt.c:41",
+      "src": "he_AllocPredigt:16",
       "doc": "The church building does not exist, so the sermon cycle ends before it begins."
     },
     {
@@ -189,7 +187,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0).",
-      "src": "he_AllocPredigt.c:51"
+      "src": "he_AllocPredigt:26"
     },
     {
       "from": "s0",
@@ -419,7 +417,7 @@
     "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
     "he_RunPredigt was NEAR_MATCHING at the time in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. Addresses: GOLD 0x005427d0, GOLDDE 0x00542590, GOLDTL 0x0054a6a0 and GOLDDETL 0x00530b80.",
     "The function writes -1 itself; -2 and outside writes of -1 are the cancel event.",
-    "Choosing the sermon topic (ai_SelectThemaPredigt.c, the player's dialog) and the collection (gm_ApplyPredigtCollection.c) are outside this machine.",
+    "Choosing the sermon topic (ai_SelectThemaPredigt, the player's dialog) and the collection (gm_ApplyPredigtCollection) are outside this machine.",
     "Creation: he_EnsureCityBuilding0x2bActions (GOLDTL 0x005471c0, GOLD 0x0053f3f0, GOLDDETL 0x0052d7b0, all RELOC), called from gm_InitStartingEntitiesAndRelations and he_RunDailyActionMaintenance, walks the church buildings (filter 1, 5, 7) and sends a kind 0x2b create (cm_SendCopyEntityData, owner the city) for each church without a kind 0x2b action. Its found flag (ebp) is cleared once before the loop (0x005471dc) and set at 0x0054728b, never reset per building: once one church in the walk has its action, no later church in the same walk gets one. A church that comes earlier in the walk than every church with an action still gets its action, so the daily pass fills the gaps only up to the first church that already has one."
   ]
 }

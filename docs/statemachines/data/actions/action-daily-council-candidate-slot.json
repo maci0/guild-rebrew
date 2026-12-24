@@ -9,7 +9,6 @@
   "stateVar": "e->b4 or e->b8 (-1 = empty)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
       "function": "he_RunDailyCouncilEvent",
       "module": "GOLDTL",
       "va": "0x0055aca0",
@@ -22,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:3122) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty."
+      "doc": "Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (amt_SpawnOfficeCandidate:8) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty."
     },
     {
       "name": "status",
@@ -79,8 +78,8 @@
       "calls": [
         "amt_SpawnOfficeCandidate"
       ],
-      "doc": "Line 83 for +0xb4, line 84 for +0xb8.",
-      "src": "he_RunDailyCouncilEvent.c:85"
+      "doc": "he_RunDailyCouncilEvent:42 for +0xb4, he_RunDailyCouncilEvent:43 for +0xb8.",
+      "src": "he_RunDailyCouncilEvent:42"
     },
     {
       "from": "pending",
@@ -94,16 +93,16 @@
         "cm_GetCommandResult",
         "amt_PurchaseOfficeApplication"
       ],
-      "doc": "Lines 90-94 for +0xb4, 106-110 for +0xb8.",
-      "src": "he_RunDailyCouncilEvent.c:96"
+      "doc": "he_RunDailyCouncilEvent:49-53 for +0xb4, 106-110 for +0xb8.",
+      "src": "he_RunDailyCouncilEvent:53"
     },
     {
       "from": "pending",
       "to": "empty",
       "event": "poll",
       "guard": "status == 2",
-      "doc": "Failed spawn: slot cleared without an application (line 97, line 113).",
-      "src": "he_RunDailyCouncilEvent.c:99"
+      "doc": "Failed spawn: slot cleared without an application (he_RunDailyCouncilEvent:56, he_RunDailyCouncilEvent:72).",
+      "src": "he_RunDailyCouncilEvent:56"
     },
     {
       "from": "pending",
@@ -111,7 +110,7 @@
       "event": "poll",
       "guard": "status == 0",
       "doc": "Still running: the slot keeps its id and the event stays in state 1.",
-      "src": "he_RunDailyCouncilEvent.c:91"
+      "src": "he_RunDailyCouncilEvent:48"
     }
   ],
   "notes": []

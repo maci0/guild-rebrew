@@ -44,14 +44,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 3 In deck | draw | `deck_left > 0` | 0..2 In a hand | The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken. | `holder = seat`<br>`deck_left--`<br>`face_up = 0` |  | `gm_DrawCard.c:38` |
-| 1 | 0..2 In a hand | deal-open |  | 0..2 In a hand | The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see. | `face_up = 1` |  | `gm_DealInitialCards.c:26` |
-| 2 | 0..2 In a hand | replace | `slot_idx < 2` | 4 Discarded | The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat. | `holder = -1` | `gm_DrawCard` | `gm_ReplaceCardSlot.c:26` |
-| 3 | 0..2 In a hand | reset |  | 3 In deck | The table is reset and the card goes back into the deck. | `holder = -1`<br>`deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:53` |
-| 4 | 4 Discarded | reset |  | 3 In deck | The table is reset and the discarded card goes back into the deck. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:53` |
-| 5 | 3 In deck | reset |  | 3 In deck | A reset leaves an undrawn card in the deck and refills the counter. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound.c:46` |
-| 6 | 0..2 In a hand | settle |  | 3 In deck | After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound. | `holder = -1`<br>`face_up = 0` |  | `gm_card_game_settlement.c:67` |
-| 7 | 4 Discarded | settle |  | 3 In deck | After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value. | `face_up = 0` |  | `gm_card_game_settlement.c:67` |
+| 0 | 3 In deck | draw | `deck_left > 0` | 0..2 In a hand | The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken. | `holder = seat`<br>`deck_left--`<br>`face_up = 0` |  | `gm_DrawCard:20` |
+| 1 | 0..2 In a hand | deal-open |  | 0..2 In a hand | The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see. | `face_up = 1` |  | `gm_DealInitialCards:10` |
+| 2 | 0..2 In a hand | replace | `slot_idx < 2` | 4 Discarded | The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat. | `holder = -1` | `gm_DrawCard` | `gm_ReplaceCardSlot:7` |
+| 3 | 0..2 In a hand | reset |  | 3 In deck | The table is reset and the card goes back into the deck. | `holder = -1`<br>`deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:16` |
+| 4 | 4 Discarded | reset |  | 3 In deck | The table is reset and the discarded card goes back into the deck. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:16` |
+| 5 | 3 In deck | reset |  | 3 In deck | A reset leaves an undrawn card in the deck and refills the counter. | `deck_left = 24`<br>`face_up = 0` |  | `gm_ResetCardGameRound:9` |
+| 6 | 0..2 In a hand | settle |  | 3 In deck | After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound. | `holder = -1`<br>`face_up = 0` |  | `gm_SettleCardGameRound:15` |
+| 7 | 4 Discarded | settle |  | 3 In deck | After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value. | `face_up = 0` |  | `gm_SettleCardGameRound:15` |
 
 ## Events
 

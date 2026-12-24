@@ -95,5 +95,5 @@ stateDiagram-v2
 - Edition difference recorded in the C source and confirmed in both binaries: GOLD 0x0055c220 tests d2_DialogButtonAction (0xf8a668) with test eax, eax at 0x0055c603 (0 accepts), GOLDTL with cmp eax, 2 at 0x564843 (2 accepts). Both then compare with 1 for decline (GOLD 0x0055c6dc). Apart from addresses, the d2 popup helpers and 4 bytes of trailing nop padding, the two dumps have the same instructions.
 - The AI reject path frees the record twice in the native code (calls at 0x564797 and 0x5647a0). The player reject path frees it once.
 - In state 1 the bidder and building lookups are not null-checked before use.
-- he_StartGebaeudeKaufangebot sets +0x52 to now + gm_RandomMod(10) + 10 and sets building flag 0x200 in field +0x5a (he_StartGebaeudeKaufangebot.c:25).
+- he_StartGebaeudeKaufangebot sets +0x52 to now + gm_RandomMod(10) + 10 and sets building flag 0x200 in field +0x5a (he_StartGebaeudeKaufangebot:9).
 - The dispatch is a 4-entry jump table at 0x5649bc indexed by action_state + 2. cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer) names the receiver first, so the bidder pays the owner.

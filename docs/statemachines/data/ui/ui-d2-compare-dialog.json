@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunCompareDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunCompareDialog.c",
    "module": "GOLD",
    "va": "0x005c8440",
    "status": "RELOC",
@@ -86,14 +85,14 @@
     "gm_RankPlayers"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunCompareDialog.c:73"
+   "src": "d2_RunCompareDialog:21"
   },
   {
    "from": "c-open",
    "to": "skipped",
    "guard": "count == 0 || !tutorial_ok",
    "doc": "No ranked houses or the tutorial blocks the view.",
-   "src": "d2_RunCompareDialog.c:74"
+   "src": "d2_RunCompareDialog:22"
   },
   {
    "from": "c-open",
@@ -105,7 +104,7 @@
     "d2_AddWindowValueGauge"
    ],
    "doc": "The ranking list is built and shown.",
-   "src": "d2_RunCompareDialog.c:80"
+   "src": "d2_RunCompareDialog:28"
   },
   {
    "from": "open",
@@ -116,7 +115,7 @@
     "d2_DispatchTutorialInput"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunCompareDialog.c:122"
+   "src": "d2_RunCompareDialog:70"
   }
  ],
  "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1535 434" width="1535" height="434" role="img" aria-labelledby="t d" data-machine="ai-master-production-flag-produce" data-body="0 74 1535 360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1535 434" width="1535" height="434" role="img" aria-labelledby="t d" data-machine="ai-master-production-flag-produce" data-key="2b558844eef0" data-body="0 74 1535 360">
 <title id="t">Goods plan flag 8: produce now</title><desc id="d">Flag 8 in ai_ProductionGoodsPlans[i].flags marks the good a Meister will have produced in the current pass. The choice phase sets it, the prune step removes it when the store does not hold what is needed, and the dispatch loop turns each surviving mark into a worker action. The table build clears it on every pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

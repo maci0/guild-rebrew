@@ -8,7 +8,6 @@
   "summary": "Confirms the start of a courtship with the target. Accept sends command 0x41 and steps the command queue until the command has a status, then returns 1.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c",
       "function": "d2_RunWerbungDialog",
       "module": "GOLDTL",
       "va": "0x005d2d30",
@@ -81,7 +80,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:80",
+      "src": "d2_RunWerbungDialog:20",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -91,7 +90,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunWerbungDialog.c:84",
+      "src": "d2_RunWerbungDialog:24",
       "doc": "The player agrees to start courting the target and the order is sent."
     },
     {
@@ -103,7 +102,7 @@
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
-      "src": "d2_RunWerbungDialog.c:94",
+      "src": "d2_RunWerbungDialog:34",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -119,7 +118,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:97",
+      "src": "d2_RunWerbungDialog:37",
       "doc": "The server confirmed; the courtship has started and the caller is told so."
     },
     {
@@ -130,7 +129,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:100",
+      "src": "d2_RunWerbungDialog:40",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

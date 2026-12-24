@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 534" width="1175" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-amtsbewerbung-dialog" data-body="0 74 1175 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 534" width="1175" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-amtsbewerbung-dialog" data-key="6b130f10eb66" data-body="0 74 1175 460">
 <title id="t">Amtsbewerbung (office application) dialog</title><desc id="d">Shows the applicants for one office as up to four person cards and polls them every frame. The form is created on the first frame with an office record and redrawn when the number of applicants changes. Three buttons: apply, show the office list, show office info.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 558" width="664" height="558" role="img" aria-labelledby="t d" data-machine="music-override" data-body="0 74 664 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 558" width="664" height="558" role="img" aria-labelledby="t d" data-machine="music-override" data-key="f8053b6c8b92" data-body="0 74 664 484">
 <title id="t">Music override for cutscenes</title><desc id="d">msx_OverrideMusicTrack replaces the background music with a fixed track or ducks the master volume, and switches the 3D ambient sound off. msx_RestoreMusicVolume ends the override. cut_RunGfxCutscene and cut_CleanupCombatScene are the callers found.</desc>
 <style>
 .fa-bg{fill:#0a1130}

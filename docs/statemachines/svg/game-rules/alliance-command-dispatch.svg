@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 504" width="1086" height="504" role="img" aria-labelledby="t d" data-machine="alliance-command-dispatch" data-body="0 74 1086 430">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1086 504" width="1086" height="504" role="img" aria-labelledby="t d" data-machine="alliance-command-dispatch" data-key="307ff53dfdc9" data-body="0 74 1086 430">
 <title id="t">Alliance command dispatch</title><desc id="d">gm_HandleAllianceCommand reacts to five commands about a Stammtisch (regulars' table) of up to four persons attached to a building; the repository calls the group an alliance. It tells the human players involved and, for 'exec', moves money to the building owner and raises favor among all members.</desc>
 <style>
 .fa-bg{fill:#0a1130}

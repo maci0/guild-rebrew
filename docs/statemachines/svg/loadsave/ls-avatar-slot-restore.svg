@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 558" width="588" height="558" role="img" aria-labelledby="t d" data-machine="ls-avatar-slot-restore" data-body="0 74 588 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 558" width="588" height="558" role="img" aria-labelledby="t d" data-machine="ls-avatar-slot-restore" data-key="674a046bea74" data-body="0 74 588 484">
 <title id="t">Preset character slot state on load</title><desc id="d">While ls_LoadAvatarStates reads the saved avatar list, each of the 32 preset character slots is first marked unseen. A saved record with the slot's key restores its state. Slots that no record named end with state 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

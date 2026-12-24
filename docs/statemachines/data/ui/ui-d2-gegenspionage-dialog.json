@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunGegenspionageDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
       "module": "GOLDTL",
       "va": "0x005d7640",
       "status": "RELOC",
@@ -163,7 +162,7 @@
       "to": "c-cmd",
       "event": "open",
       "doc": "An office holder uses the change seats privilege.",
-      "src": "d2_RunGegenspionageDialog.c:50"
+      "src": "d2_RunGegenspionageDialog:19"
     },
     {
       "from": "c-cmd",
@@ -173,7 +172,7 @@
         "ret = 0x60"
       ],
       "doc": "The command carries neither type 3 nor type 4 with a target.",
-      "src": "d2_RunGegenspionageDialog.c:57"
+      "src": "d2_RunGegenspionageDialog:26"
     },
     {
       "from": "c-cmd",
@@ -183,13 +182,13 @@
         "ret = 0x20"
       ],
       "doc": "This office rank has no subordinate ranks whose seats could be swapped.",
-      "src": "d2_RunGegenspionageDialog.c:72"
+      "src": "d2_RunGegenspionageDialog:41"
     },
     {
       "from": "c-cmd",
       "to": "c-who",
       "doc": "All 768 entity slots are scanned for the two lower ranks.",
-      "src": "d2_RunGegenspionageDialog.c:74"
+      "src": "d2_RunGegenspionageDialog:43"
     },
     {
       "from": "c-who",
@@ -202,7 +201,7 @@
         "amt_SendAndWaitOfficeCommand"
       ],
       "doc": "The computer character has the two officials swap seats.",
-      "src": "d2_RunGegenspionageDialog.c:91"
+      "src": "d2_RunGegenspionageDialog:60"
     },
     {
       "from": "c-who",
@@ -212,7 +211,7 @@
         "ret = 0x20"
       ],
       "doc": "The computer character lacks the points or the officials, or the swap failed.",
-      "src": "d2_RunGegenspionageDialog.c:89"
+      "src": "d2_RunGegenspionageDialog:58"
     },
     {
       "from": "c-who",
@@ -226,7 +225,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "An office is vacant; text 0x1dcb says the swap cannot be made.",
-      "src": "d2_RunGegenspionageDialog.c:94"
+      "src": "d2_RunGegenspionageDialog:63"
     },
     {
       "from": "c-who",
@@ -235,7 +234,7 @@
         "d2_LoadForm"
       ],
       "doc": "The player is asked to confirm.",
-      "src": "d2_RunGegenspionageDialog.c:98"
+      "src": "d2_RunGegenspionageDialog:67"
     },
     {
       "from": "ask",
@@ -251,14 +250,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The swap is sent. Text 0x1dca reports success, 0x1dcb failure.",
-      "src": "d2_RunGegenspionageDialog.c:110"
+      "src": "d2_RunGegenspionageDialog:79"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-yes",
       "doc": "The player lacks the 6 action points; nothing happens.",
-      "src": "d2_RunGegenspionageDialog.c:109"
+      "src": "d2_RunGegenspionageDialog:78"
     },
     {
       "from": "ask",
@@ -268,7 +267,7 @@
         "ret = 1"
       ],
       "doc": "The player declines, so the seats stay as they are.",
-      "src": "d2_RunGegenspionageDialog.c:120"
+      "src": "d2_RunGegenspionageDialog:89"
     },
     {
       "from": "ask",
@@ -278,13 +277,13 @@
         "ret = 1"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGegenspionageDialog.c:124"
+      "src": "d2_RunGegenspionageDialog:93"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The rank to subordinate mapping (lines 60 to 74) is a lookup embedded in this function.",
-    "The frame loop key is gm_HandleGegenspionage, not this function (line 128). Loop flags 0x657c7.",
+    "The rank to subordinate mapping (d2_RunGegenspionageDialog:28-42) is a lookup embedded in this function.",
+    "The frame loop key is gm_HandleGegenspionage, not this function (d2_RunGegenspionageDialog:96). Loop flags 0x657c7.",
     "The dialog loads the form privillegien\\sessel_vertauschen (string at 0x006acd38, loaded at 0x005d7778), so the privilege is the seat swap despite the source name."
   ]
 }

@@ -10,42 +10,36 @@
   "sources": [
     {
       "function": "gm_UpdateDisasterState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c",
       "module": "GOLDTL",
       "va": "0x004fb7a0",
       "basis": "native"
     },
     {
       "function": "gm_InitDisasterState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
       "module": "GOLDTL",
       "va": "0x004fb650",
       "basis": "source"
     },
     {
       "function": "gm_EnableDisasterState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
       "module": "GOLDTL",
       "va": "0x004fb6e0",
       "basis": "source"
     },
     {
       "function": "gm_DisableDisasterState",
-      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
       "module": "GOLDTL",
       "va": "0x004fb740",
       "basis": "source"
     },
     {
       "function": "gm_DispatchDisasterCommand",
-      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
       "module": "GOLDTL",
       "va": "0x004fbc90",
       "basis": "source"
     },
     {
       "function": "gm_RunRoundUpdate",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
@@ -213,7 +207,7 @@
         "cm_SendRandomEventState"
       ],
       "doc": "The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often.",
-      "src": "gm_RunRoundUpdate.c:240"
+      "src": "gm_RunRoundUpdate:148"
     },
     {
       "from": "charging",
@@ -370,7 +364,7 @@
         "enabled = 0"
       ],
       "doc": "Disasters are switched off on every machine.",
-      "src": "gm_disaster_state.c:201"
+      "src": "gm_DispatchDisasterCommand:10"
     },
     {
       "from": "off",
@@ -380,7 +374,7 @@
         "enabled = 1"
       ],
       "doc": "Disasters are switched on again; the meter keeps its old value.",
-      "src": "gm_disaster_state.c:198"
+      "src": "gm_DispatchDisasterCommand:7"
     },
     {
       "from": "off",

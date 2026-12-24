@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1077 256" width="1077" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-menu" data-body="0 74 1077 182">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1077 256" width="1077" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-menu" data-key="a7bfa5d35c32" data-body="0 74 1077 182">
 <title id="t">Zunft (guild) level 2 menu</title><desc id="d">Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.</desc>
 <style>
 .fa-bg{fill:#0a1130}

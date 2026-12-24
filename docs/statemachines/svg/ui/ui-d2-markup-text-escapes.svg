@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1483 1106" width="1483" height="1106" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-text-escapes" data-body="0 74 1483 1032">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1483 1106" width="1483" height="1106" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-text-escapes" data-key="79ffe46ff8fb" data-body="0 74 1483 1032">
 <title id="t">Text markup commands ($ escapes)</title><desc id="d">All longer UI texts go through one layout routine. Plain characters are written as they come. A $ followed by a letter is a command: line breaks, alignment, tab stops, indents, font and color changes, and inline pictures, buttons and edit fields.</desc>
 <style>
 .fa-bg{fill:#0a1130}

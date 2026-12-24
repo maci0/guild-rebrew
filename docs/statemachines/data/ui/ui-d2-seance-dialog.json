@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSeanceDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSeanceDialog.c",
       "module": "GOLDTL",
       "va": "0x0058e510",
       "status": "RELOC",
@@ -121,7 +120,7 @@
         "outcome = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceDialog.c:41",
+      "src": "d2_RunSeanceDialog:14",
       "calls": [
         "d3snd_SelectVoiceCode",
         "d2_RunSeance"
@@ -132,7 +131,7 @@
       "from": "ritual",
       "to": "resolve",
       "event": "ritual-done",
-      "src": "d2_RunSeanceDialog.c:43",
+      "src": "d2_RunSeanceDialog:16",
       "calls": [
         "gm_FindMostWantedCrimeTarget",
         "gv_CalcSeanceBonus",
@@ -148,7 +147,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceDialog.c:82",
+      "src": "d2_RunSeanceDialog:55",
       "calls": [
         "io_AppendText",
         "d3snd_QueueSound"
@@ -162,7 +161,7 @@
       "actions": [
         "outcome = 0"
       ],
-      "src": "d2_RunSeanceDialog.c:63",
+      "src": "d2_RunSeanceDialog:36",
       "calls": [
         "cm_RequestLinkEvidence",
         "gm_IncreaseEntityStat",
@@ -177,7 +176,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunSeanceDialog.c:71",
+      "src": "d2_RunSeanceDialog:44",
       "calls": [
         "cm_RequestMoveCredits",
         "io_AppendText",
@@ -192,7 +191,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceDialog.c:86",
+      "src": "d2_RunSeanceDialog:59",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -200,7 +199,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested && script_running",
-      "src": "d2_RunSeanceDialog.c:90",
+      "src": "d2_RunSeanceDialog:63",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -212,7 +211,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceDialog.c:90",
+      "src": "d2_RunSeanceDialog:63",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -222,7 +221,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceDialog.c:89",
+      "src": "d2_RunSeanceDialog:62",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

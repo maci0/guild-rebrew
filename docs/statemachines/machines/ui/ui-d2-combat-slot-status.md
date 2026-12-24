@@ -50,12 +50,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so there is nothing to report. |  |  | `d2_ShowCombatSlotStatus.c:28` |
-| 1 | Read slot state | call | `state == 1` | 1 Moving | The fighter is in slot state 1 and the matching one line status is shown. | `textId = 0x1174` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:32` |
-| 2 | Read slot state | call | `state == 2` | 2 Attacking | The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red. | `textId = 0x1177` | `gm_LookupEntityRecordIn32SlotTable` `d3sm_3D2SuperMap` `d3_SetObjectColorRgb` `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:36` |
-| 3 | Read slot state | call | `state == 3` | 3 Escaping | The fighter is in slot state 3 and the matching status line is shown. | `textId = 0x1175` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:55` |
-| 4 | Read slot state | call | `state == 4` | 4 Conquering | The fighter is in slot state 4 and the matching status line is shown. | `textId = 0x117c` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus.c:59` |
-| 5 | Read slot state | call |  | No banner | The slot is in a state that has no banner text (0 or above 4). |  |  | `d2_ShowCombatSlotStatus.c:31` |
+| 0 | Read slot state | call | `!haveSlot` | No banner | No combat slot could be found or created for this fighter, so there is nothing to report. |  |  | `d2_ShowCombatSlotStatus:16` |
+| 1 | Read slot state | call | `state == 1` | 1 Moving | The fighter is in slot state 1 and the matching one line status is shown. | `textId = 0x1174` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:20` |
+| 2 | Read slot state | call | `state == 2` | 2 Attacking | The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red. | `textId = 0x1177` | `gm_LookupEntityRecordIn32SlotTable` `d3sm_3D2SuperMap` `d3_SetObjectColorRgb` `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:24` |
+| 3 | Read slot state | call | `state == 3` | 3 Escaping | The fighter is in slot state 3 and the matching status line is shown. | `textId = 0x1175` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:43` |
+| 4 | Read slot state | call | `state == 4` | 4 Conquering | The fighter is in slot state 4 and the matching status line is shown. | `textId = 0x117c` | `d2_ShowStatusBanner` | `d2_ShowCombatSlotStatus:47` |
+| 5 | Read slot state | call |  | No banner | The slot is in a state that has no banner text (0 or above 4). |  |  | `d2_ShowCombatSlotStatus:19` |
 
 ## Events
 
@@ -79,4 +79,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder.c:96 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder.c:73 to 111 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder.c:49 (escape), 4 from cut_AssignConquerTarget.c:45 (conquer object), 7 from cut_AssignGuardOrder.c:46 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0.
+- This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder:54 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder:43-81 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder:26 (escape), 4 from cut_AssignConquerTarget:20 (conquer object), 7 from cut_AssignGuardOrder:23 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0.

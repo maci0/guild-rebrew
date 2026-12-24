@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not allocated | alloc | `!heap_ready` | Not allocated | The allocator is not set up (before client start or after exit), so the request yields no memory. | `ret = 0` |  | `m_alloc.c:514` |
-| 1 | Not allocated | alloc | `size == 0` | Not allocated | A request for zero bytes yields no memory and is not counted. | `ret = 0` |  | `m_alloc.c:524` |
-| 2 | Not allocated | alloc | `!malloc_ok` | Not allocated | Formats "Out of Memory Error: Malloc - Failed %s for %u bytes". The balance and the group's call counter were already raised. | `balance++`<br>`groups += new_group`<br>`ret = 0` | `malloc` `sprintf` | `m_alloc.c:581` |
-| 3 | Not allocated | alloc | `slot_free` | Tracked | Finds or creates the group node named by the tag prefix up to and including the first ':', zero fills the block, takes the first slot with a null pointer and updates global and group totals and peaks. | `balance++`<br>`groups += new_group`<br>`block_size = size`<br>`blocks++`<br>`bytes += size`<br>`peak_blocks = max(peak_blocks, blocks)`<br>`peak_bytes = max(peak_bytes, bytes)`<br>`ret = 1` | `strchr` `malloc` | `m_alloc.c:656` |
-| 4 | Not allocated | alloc |  | Allocated without slot | No free slot. The pointer is returned without being recorded. | `balance++`<br>`groups += new_group`<br>`ret = 1` | `malloc` | `m_alloc.c:682` |
-| 5 | Tracked | free |  | Not allocated | The game no longer needs this memory and gives it back. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals. | `balance--`<br>`blocks--`<br>`bytes -= block_size`<br>`block_size = 0` | `free` | `m_alloc.c:820` |
-| 6 | Allocated without slot | free |  | Allocated without slot | The pointer is not found in the slot table. The function returns without freeing. | `balance--` |  | `m_alloc.c:817` |
-| 7 | Not allocated | free |  | Not allocated | Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_alloc.c:805). | `balance--` |  | `m_alloc.c:817` |
-| 8 | Tracked | is-tracked |  | Tracked | The pointer is known to the allocator, so callers may treat it as a valid game object handle. | `tracked = 1` |  | `m_alloc.c:745` |
-| 9 | Allocated without slot | is-tracked |  | Allocated without slot | The pointer has no slot, so the allocator does not recognise it even though the memory is valid. | `tracked = 0` |  | `m_alloc.c:745` |
-| 10 | Not allocated | is-tracked |  | Not allocated | The pointer was freed or never came from the allocator and is reported as unknown. | `tracked = 0` |  | `m_alloc.c:745` |
+| 0 | Not allocated | alloc | `!heap_ready` | Not allocated | The allocator is not set up (before client start or after exit), so the request yields no memory. | `ret = 0` |  | `m_alloc:16` |
+| 1 | Not allocated | alloc | `size == 0` | Not allocated | A request for zero bytes yields no memory and is not counted. | `ret = 0` |  | `m_alloc:26` |
+| 2 | Not allocated | alloc | `!malloc_ok` | Not allocated | Formats "Out of Memory Error: Malloc - Failed %s for %u bytes". The balance and the group's call counter were already raised. | `balance++`<br>`groups += new_group`<br>`ret = 0` | `malloc` `sprintf` | `m_alloc:83` |
+| 3 | Not allocated | alloc | `slot_free` | Tracked | Finds or creates the group node named by the tag prefix up to and including the first ':', zero fills the block, takes the first slot with a null pointer and updates global and group totals and peaks. | `balance++`<br>`groups += new_group`<br>`block_size = size`<br>`blocks++`<br>`bytes += size`<br>`peak_blocks = max(peak_blocks, blocks)`<br>`peak_bytes = max(peak_bytes, bytes)`<br>`ret = 1` | `strchr` `malloc` | `m_alloc:158` |
+| 4 | Not allocated | alloc |  | Allocated without slot | No free slot. The pointer is returned without being recorded. | `balance++`<br>`groups += new_group`<br>`ret = 1` | `malloc` | `m_alloc:184` |
+| 5 | Tracked | free |  | Not allocated | The game no longer needs this memory and gives it back. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals. | `balance--`<br>`blocks--`<br>`bytes -= block_size`<br>`block_size = 0` | `free` | `m_FreeTracked:65` |
+| 6 | Allocated without slot | free |  | Allocated without slot | The pointer is not found in the slot table. The function returns without freeing. | `balance--` |  | `m_FreeTracked:62` |
+| 7 | Not allocated | free |  | Not allocated | Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_FreeTracked:50). | `balance--` |  | `m_FreeTracked:62` |
+| 8 | Tracked | is-tracked |  | Tracked | The pointer is known to the allocator, so callers may treat it as a valid game object handle. | `tracked = 1` |  | `m_is_tracked:18` |
+| 9 | Allocated without slot | is-tracked |  | Allocated without slot | The pointer has no slot, so the allocator does not recognise it even though the memory is valid. | `tracked = 0` |  | `m_is_tracked:18` |
+| 10 | Not allocated | is-tracked |  | Not allocated | The pointer was freed or never came from the allocator and is reported as unknown. | `tracked = 0` |  | `m_is_tracked:18` |
 
 ## Events
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 ## Notes
 
-- m_is_tracked(0) returns 1 (m_alloc.c:747). Script commands such as SetEmitterFlags use it as their handle check.
-- A tag prefix of 16 or more characters formats the warning "m_alloc_debug: GroupInformation too long: %s" and is still copied into a 16 byte stack buffer (m_alloc.c:533).
-- SERVER: the untracked case raises the fatal error "No more free memory slots..." and m_FreeTracked logs "Memory freed more than once or tried to free invalid pointer" and raises "Memory-Underflow Error" when the byte total goes negative (m_alloc.c:684, m_alloc.c:778, m_alloc.c:797). SERVERDE keeps the log line but not the fatal errors.
+- m_is_tracked(0) returns 1 (m_is_tracked:20). Script commands such as SetEmitterFlags use it as their handle check.
+- A tag prefix of 16 or more characters formats the warning "m_alloc_debug: GroupInformation too long: %s" and is still copied into a 16 byte stack buffer (m_alloc:35).
+- SERVER: the untracked case raises the fatal error "No more free memory slots..." and m_FreeTracked logs "Memory freed more than once or tried to free invalid pointer" and raises "Memory-Underflow Error" when the byte total goes negative (m_alloc:186, m_FreeTracked:23, m_FreeTracked:42). SERVERDE keeps the log line but not the fatal errors.
 - Group nodes are never removed before shutdown, so the groups variable only grows.

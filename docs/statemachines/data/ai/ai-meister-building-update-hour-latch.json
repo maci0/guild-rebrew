@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_UpdateMeisterBuilding",
-      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c",
       "module": "GOLDTL",
       "va": "0x0047e270",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "ai_StartMeisterProduction",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
       "module": "GOLDTL",
       "va": "0x0047ebc0",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "ai_RunWorkshopMaster",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c",
       "module": "GOLDTL",
       "va": "0x00483f20",
       "status": "RELOC",

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1505 1208" width="1505" height="1208" role="img" aria-labelledby="t d" data-machine="action-duell-cutscene" data-body="0 74 1505 1134">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1505 1208" width="1505" height="1208" role="img" aria-labelledby="t d" data-machine="action-duell-cutscene" data-key="ed0b3d8d9f73" data-body="0 74 1505 1134">
 <title id="t">Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)</title><desc id="d">A character insults another, and the two may fight a Duell (duel). Kind 0x47, HE_BELEIDIGUNG (insult) in he_ActionNames. The create handler records crime 4 and decides the answer: a player target gets a prompt action (kind 0x46, HE_BELEIDIGUNG_MSG) and the record waits in state 1, an AI target accepts (state 2) or declines (state -1) on a skill roll. In state 2 the record waits for its due time, then the driving peer queues the duel cutscene packet and ends the action. Bit 0x400 in entity field +0x1c8 marks both duelists while the duel is pending.</desc>
 <style>
 .fa-bg{fill:#0a1130}

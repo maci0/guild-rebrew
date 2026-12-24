@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d2_EnterMenuScreen",
-      "file": "src/Develop/Units/d2.v1/d2_EnterMenuScreen.c",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
     },
     {
       "function": "d2_RestoreHudAfterPause",
-      "file": "src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c",
       "module": "GOLD",
       "va": "0x005d71d0",
       "basis": "source"
@@ -108,7 +106,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys.",
-      "src": "d2_EnterMenuScreen.c:24"
+      "src": "d2_EnterMenuScreen:7"
     },
     {
       "from": "fading-to-town",
@@ -127,7 +125,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The dirty rectangle is set to the whole screen.",
-      "src": "d2_EnterMenuScreen.c:28"
+      "src": "d2_EnterMenuScreen:11"
     },
     {
       "from": "town-view",
@@ -138,7 +136,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The options menu loop has ended. The screen fades to black again.",
-      "src": "d2_RestoreHudAfterPause.c:29"
+      "src": "d2_RestoreHudAfterPause:5"
     },
     {
       "from": "fading-to-hud",
@@ -153,7 +151,7 @@
         "d2_ReleaseOverlaySprite"
       ],
       "doc": "The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames.",
-      "src": "d2_RestoreHudAfterPause.c:33"
+      "src": "d2_RestoreHudAfterPause:9"
     },
     {
       "from": "fading-to-hud",
@@ -171,7 +169,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The dirty rectangle is set to the 3D viewport.",
-      "src": "d2_RestoreHudAfterPause.c:39"
+      "src": "d2_RestoreHudAfterPause:15"
     }
   ],
   "notes": [

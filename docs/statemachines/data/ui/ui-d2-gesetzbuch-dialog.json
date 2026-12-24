@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunGesetzbuchDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunGesetzbuchDialog.c",
    "module": "GOLDTL",
    "va": "0x005ce460",
    "status": "RELOC",
@@ -102,7 +101,7 @@
    "to": "c-book",
    "event": "open",
    "doc": "The player clicks a law book.",
-   "src": "d2_RunGesetzbuchDialog.c:56"
+   "src": "d2_RunGesetzbuchDialog:17"
   },
   {
    "from": "c-book",
@@ -114,13 +113,13 @@
     "d2_GetWindowListItem"
    ],
    "doc": "The book opens with its title and law list.",
-   "src": "d2_RunGesetzbuchDialog.c:58"
+   "src": "d2_RunGesetzbuchDialog:19"
   },
   {
    "from": "c-book",
    "to": "closed",
    "doc": "Any other command value is ignored.",
-   "src": "d2_RunGesetzbuchDialog.c:82"
+   "src": "d2_RunGesetzbuchDialog:43"
   },
   {
    "from": "book",
@@ -131,14 +130,14 @@
     "d2_RunGesetzbuchInfoDialog"
    ],
    "doc": "The law's text id is base + 5 * line index; the value shown depends on law_kind.",
-   "src": "d2_RunGesetzbuchDialog.c:111"
+   "src": "d2_RunGesetzbuchDialog:72"
   },
   {
    "from": "in-info",
    "to": "book",
    "event": "sub-closed",
    "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-   "src": "d2_RunGesetzbuchDialog.c:128"
+   "src": "d2_RunGesetzbuchDialog:89"
   },
   {
    "from": "book",
@@ -149,13 +148,13 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchDialog.c:129"
+   "src": "d2_RunGesetzbuchDialog:90"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The per book constants (lines 56 to 79) are a lookup embedded in the function.",
-  "A law kind outside 0..3 opens no info box (switch without default, line 111).",
+  "The per book constants (d2_RunGesetzbuchDialog:18-41) are a lookup embedded in the function.",
+  "A law kind outside 0..3 opens no info box (switch without default, d2_RunGesetzbuchDialog:73).",
   "Loop flags 0x677c7."
  ]
 }

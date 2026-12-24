@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1223 1380" width="1223" height="1380" role="img" aria-labelledby="t d" data-machine="runtime-overview" data-body="0 74 1223 1306">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1223 1380" width="1223" height="1380" role="img" aria-labelledby="t d" data-machine="runtime-overview" data-key="883ca3fdead2" data-body="0 74 1223 1306">
 <title id="t">Runtime services overview</title><desc id="d">Services below the game: start and stop of the engine runtime, the virtual file system, text and sound compilation, display setup and drawing helpers.</desc>
 <style>
 .fa-bg{fill:#0a1130}

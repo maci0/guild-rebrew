@@ -8,14 +8,12 @@
   "summary": "Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c",
       "function": "cut_AssignCombatTeamOrders",
       "module": "GOLDTL",
       "va": "0x004d3fe0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c",
       "function": "cut_ScoreCombatUnitMode",
       "module": "GOLDTL",
       "va": "0x004d3e90",
@@ -133,14 +131,14 @@
       "calls": [
         "cut_GetCombatActionWeights"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:56",
+      "src": "cut_AssignCombatTeamOrders:43",
       "doc": "The party gathers its men."
     },
     {
       "from": "idle",
       "to": "done",
       "event": "plan",
-      "src": "cut_AssignCombatTeamOrders.c:56",
+      "src": "cut_AssignCombatTeamOrders:43",
       "doc": "There is nobody left to command."
     },
     {
@@ -155,7 +153,7 @@
       "calls": [
         "cut_ScoreCombatUnitMode"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:77",
+      "src": "cut_AssignCombatTeamOrders:64",
       "doc": "The best man takes the task and is out of the choice for the next one."
     },
     {
@@ -169,14 +167,14 @@
       "calls": [
         "cut_ScoreCombatUnitMode"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:81",
+      "src": "cut_AssignCombatTeamOrders:68",
       "doc": "The best man keeps his old task, so this draw is wasted."
     },
     {
       "from": "draw",
       "to": "orders",
       "guard": "left <= 0",
-      "src": "cut_AssignCombatTeamOrders.c:84",
+      "src": "cut_AssignCombatTeamOrders:71",
       "doc": "All draws are used up."
     },
     {
@@ -186,11 +184,11 @@
       "calls": [
         "cut_AssignCombatUnitOrder"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:86",
+      "src": "cut_AssignCombatTeamOrders:73",
       "doc": "Every man of the party has been told what to do."
     }
   ],
   "notes": [
-    "Suitability (cut_ScoreCombatUnitMode.c): strong men attack, weak men and men without ammunition loot, men already conquering keep conquering, and wounded men guard or escape."
+    "Suitability (cut_ScoreCombatUnitMode): strong men attack, weak men and men without ammunition loot, men already conquering keep conquering, and wounded men guard or escape."
   ]
 }

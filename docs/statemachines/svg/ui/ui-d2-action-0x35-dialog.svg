@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1289 674" width="1289" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-action-0x35-dialog" data-body="0 74 1289 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1289 674" width="1289" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-action-0x35-dialog" data-key="3c3402f542a8" data-body="0 74 1289 600">
 <title id="t">Pamphlet (smear campaign) order dialog, action 0x35</title><desc id="d">The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d. The action itself is actions/action-0x35-pamphlet.</desc>
 <style>
 .fa-bg{fill:#0a1130}

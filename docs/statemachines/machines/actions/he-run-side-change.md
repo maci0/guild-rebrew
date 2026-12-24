@@ -77,6 +77,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The per-pass target is computed at 0x0055a977 to 0x0055a9d0 as: f_ac if ceil(f_ac + f_b0) > f_ac, otherwise ceil(f_ac + f_b0). The guard before it requires f_b0 > 0, so the target always equals f_ac and the first full pass sets f_ac to 0. The next call then frees the record. The C body at he_RunSideChange.c:44 writes the same comparison.
+- The per-pass target is computed at 0x0055a977 to 0x0055a9d0 as: f_ac if ceil(f_ac + f_b0) > f_ac, otherwise ceil(f_ac + f_b0). The guard before it requires f_b0 > 0, so the target always equals f_ac and the first full pass sets f_ac to 0. The next call then frees the record. The C body at he_RunSideChange:25 writes the same comparison.
 - The function has 538 bytes in GOLD, GOLDTL and GOLDDETL. Only the GoldTL bytes were read.
 - The field delta written per entity is one byte at offset 0xc with the value 1 - f_b4.

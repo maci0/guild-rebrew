@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 766" width="1260" height="766" role="img" aria-labelledby="t d" data-machine="he-run-ueberfall" data-body="0 74 1260 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 766" width="1260" height="766" role="img" aria-labelledby="t d" data-machine="he-run-ueberfall" data-key="c6e82d31785b" data-body="0 74 1260 692">
 <title id="t">Ueberfall (highway ambush) action (kind 0x48)</title><desc id="d">Up to 8 raiders walk to an ambush point named at +0xac and wait there. Each wait tick rolls for an attack; a hit stages a fight cutscene packet and the action follows the cutscene until it ends. The wait ends 48 hours after the start (deadline at +0xcc). Kind 0x48 is HE_UEBERFALL (ambush) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

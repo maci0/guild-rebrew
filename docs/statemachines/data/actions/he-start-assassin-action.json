@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
       "function": "he_StartAssassinAction",
       "module": "GOLDTL",
       "va": "0x00576b40",
@@ -51,7 +50,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -89,7 +88,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAssassinAction.c:23",
+      "src": "he_StartAssassinAction:6",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -109,7 +108,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_StartAssassinAction.c:27",
+      "src": "he_StartAssassinAction:10",
       "doc": "Each house may have only one assassin contract at a time; the extra one is refused with a message."
     },
     {
@@ -126,7 +125,7 @@
         "cm_SendAllocCharacter",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAssassinAction.c:42",
+      "src": "he_StartAssassinAction:25",
       "doc": "The contract is accepted and the game asks for the assassin character to be created."
     }
   ],

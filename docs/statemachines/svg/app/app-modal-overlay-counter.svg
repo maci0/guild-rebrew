@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 522" width="737" height="522" role="img" aria-labelledby="t d" data-machine="app-modal-overlay-counter" data-body="0 74 737 448">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 522" width="737" height="522" role="img" aria-labelledby="t d" data-machine="app-modal-overlay-counter" data-key="34cf098c2803" data-body="0 74 737 448">
 <title id="t">Scene overlay modal counter</title><desc id="d">d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present while it is positive. Each frame adds one when the handler result is 0 or the player is inside a building, and subtracts one at the end, so a frame that would show a half-built scene is skipped. Loaders set it higher to skip several frames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 1198" width="802" height="1198" role="img" aria-labelledby="t d" data-machine="runtime-err-report-dispatch" data-body="0 74 802 1124">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 1198" width="802" height="1198" role="img" aria-labelledby="t d" data-machine="runtime-err-report-dispatch" data-key="87d12a1c734e" data-body="0 74 802 1124">
 <title id="t">Error report dispatch</title><desc id="d">Routes a report call to its outputs. Each of the five entry points first checks that the handler is started, then tests bits of the output flag word to decide whether to format the text, hand it to the log sinks and show a message box. Only the fatal report can end the process.</desc>
 <style>
 .fa-bg{fill:#0a1130}

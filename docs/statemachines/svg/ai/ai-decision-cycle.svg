@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 732" width="566" height="732" role="img" aria-labelledby="t d" data-machine="ai-decision-cycle" data-body="0 74 566 658">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 732" width="566" height="732" role="img" aria-labelledby="t d" data-machine="ai-decision-cycle" data-key="428bab78652c" data-body="0 74 566 658">
 <title id="t">AI decision: choose and run one method</title><desc id="d">How a computer controlled character picks its next deed. It lists the people it can act on, lets every registered method (Methode, one of 72 AI actions) score itself against the character's drives, stores the winner with its two order records, and runs it. This is the decision half of an entity turn; scheduling, hiring and the feud update are in ai-entity-turn-scheduler and ai-entity-turn.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunScrollPerga",
-      "file": "src/Develop/Units/d2.v1/d2_RunScrollPerga.c",
       "module": "GOLDTL",
       "va": "0x005b4460",
       "status": "RELOC",
@@ -77,7 +76,7 @@
         "alive = 1",
         "close_requested = 0"
       ],
-      "src": "d2_RunScrollPerga.c:11",
+      "src": "d2_RunScrollPerga:3",
       "calls": [
         "d2_CreateScrollPerga"
       ],
@@ -90,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunScrollPerga.c:14",
+      "src": "d2_RunScrollPerga:6",
       "doc": "The player ends the scroll with the right mouse button."
     },
     {
@@ -101,7 +100,7 @@
       "actions": [
         "alive = 0"
       ],
-      "src": "d2_RunScrollPerga.c:18",
+      "src": "d2_RunScrollPerga:10",
       "calls": [
         "d2_DestroyScrollPerga"
       ],
@@ -111,7 +110,7 @@
       "from": "scrolling",
       "to": "scrolling",
       "event": "frame",
-      "src": "d2_RunScrollPerga.c:13",
+      "src": "d2_RunScrollPerga:5",
       "calls": [
         "d2_UpdateScrollPerga"
       ],

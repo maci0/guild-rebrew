@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 684" width="821" height="684" role="img" aria-labelledby="t d" data-machine="history-date-parse" data-body="0 74 821 610">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 684" width="821" height="684" role="img" aria-labelledby="t d" data-machine="history-date-parse" data-key="ed5a3526c5c9" data-body="0 74 821 610">
 <title id="t">Chronicle date label</title><desc id="d">hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.</desc>
 <style>
 .fa-bg{fill:#0a1130}

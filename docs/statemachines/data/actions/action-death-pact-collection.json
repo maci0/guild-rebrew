@@ -9,14 +9,12 @@
   "stateVar": "*(int*) (action + 0x70)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPactCollection.c",
       "function": "he_RunDeathPactCollection",
       "module": "GOLDTL",
       "va": "0x0057a180",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x8e.c",
       "function": "he_StartAction0x8e",
       "module": "GOLDTL",
       "va": "0x0057a130",
@@ -119,13 +117,13 @@
         "gm_AddTime"
       ],
       "doc": "The debtor of the Pakt mit dem Tod (pact with death) has three days before the debt is collected. due = now + 72 hours, action_state = 0.",
-      "src": "he_StartAction0x8e.c:14"
+      "src": "he_StartAction0x8e:5"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8e is not checked for a dead owner."
     },
     {
@@ -139,7 +137,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:53",
+      "src": "he_RunDeathPactCollection:42",
       "doc": "The debtor no longer exists, so there is nobody to collect from and the action is dropped."
     },
     {
@@ -156,7 +154,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor has enough money and pays, so nobody has to die. cm_RequestMoveCredits(-1, owner id, g_773d75, amount) takes the amount from the debtor and gives it to nobody.",
-      "src": "he_RunDeathPactCollection.c:32"
+      "src": "he_RunDeathPactCollection:21"
     },
     {
       "from": "s0",
@@ -171,7 +169,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001).",
-      "src": "he_RunDeathPactCollection.c:41"
+      "src": "he_RunDeathPactCollection:30"
     },
     {
       "from": "s0",
@@ -185,7 +183,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor cannot pay and has no living children: he takes the -1001 delta himself.",
-      "src": "he_RunDeathPactCollection.c:48"
+      "src": "he_RunDeathPactCollection:37"
     },
     {
       "from": "sm2",
@@ -198,7 +196,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:53",
+      "src": "he_RunDeathPactCollection:42",
       "doc": "The debtor no longer exists, so the action is dropped."
     },
     {
@@ -214,7 +212,7 @@
         "he_FreeAction"
       ],
       "doc": "A cancelled record still collects: the handler runs the same path for any state from -2 to 0.",
-      "src": "he_RunDeathPactCollection.c:32"
+      "src": "he_RunDeathPactCollection:21"
     },
     {
       "from": "sm2",
@@ -228,7 +226,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:41",
+      "src": "he_RunDeathPactCollection:30",
       "doc": "Death takes its due from the family: every listed child of the debtor receives a lethal health loss."
     },
     {
@@ -242,13 +240,13 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:48",
+      "src": "he_RunDeathPactCollection:37",
       "doc": "The debtor has no living children listed, so the debtor receives the lethal health loss."
     }
   ],
   "notes": [
-    "The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection.c:20-25). No writer of such a value was found in the files read, so those states are not modelled.",
-    "On the health penalty path he_FreeAction is called twice (lines 48 and 51). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.",
+    "The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection:9-14). No writer of such a value was found in the files read, so those states are not modelled.",
+    "On the health penalty path he_FreeAction is called twice (he_RunDeathPactCollection:39,42). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.",
     "The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.",
     "Addresses: GOLD 0x00571ce0, GOLDDE 0x005719e0, GOLDTL 0x0057a180 and GOLDDETL 0x0055ffe0."
   ]

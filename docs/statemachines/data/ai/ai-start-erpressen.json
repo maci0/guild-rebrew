@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartErpressen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartErpressen.c",
       "module": "GOLDTL",
       "va": "0x0049d0d0",
       "status": "RELOC",
@@ -85,7 +84,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen.c:21",
+      "src": "ai_StartErpressen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -95,7 +94,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen.c:21",
+      "src": "ai_StartErpressen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -105,7 +104,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartErpressen.c:21",
+      "src": "ai_StartErpressen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -113,13 +112,13 @@
       "to": "rejected",
       "guard": "k != 0",
       "returns": "0",
-      "src": "ai_StartErpressen.c:38",
+      "src": "ai_StartErpressen:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-k",
       "to": "c-target",
-      "src": "ai_StartErpressen.c:29",
+      "src": "ai_StartErpressen:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -133,14 +132,14 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0x2c",
-      "src": "ai_StartErpressen.c:35",
+      "src": "ai_StartErpressen:15",
       "doc": "The actor holds the privilege and a victim was found."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartErpressen.c:38",
+      "src": "ai_StartErpressen:18",
       "doc": "The actor lacks the privilege or no victim fits."
     }
   ],

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831 688" width="831" height="688" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-price-pass" data-body="0 74 831 614">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 831 688" width="831" height="688" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-price-pass" data-key="87cac3538af4" data-body="0 74 831 614">
 <title id="t">Meister trade pricing pass</title><desc id="d">Three loops over ai_ProductionGoodsPlans that decide how much of each produced good the Meister offers for sale. They write the sell quantity (+0x44) of each goods plan: a margin sale, a Notverkauf (emergency sale) that tops the planned sales up to 32000, and a dump of lanes that are more than three quarters full. Runs once per odd game hour.</desc>
 <style>
 .fa-bg{fill:#0a1130}

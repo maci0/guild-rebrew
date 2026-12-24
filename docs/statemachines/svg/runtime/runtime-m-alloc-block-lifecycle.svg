@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 534" width="793" height="534" role="img" aria-labelledby="t d" data-machine="runtime-m-alloc-block-lifecycle" data-body="0 74 793 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 534" width="793" height="534" role="img" aria-labelledby="t d" data-machine="runtime-m-alloc-block-lifecycle" data-key="3235b76e166b" data-body="0 74 793 460">
 <title id="t">Tracked heap block lifecycle</title><desc id="d">Life of one heap block from m_alloc to m_FreeTracked. A block is tracked when a 16 byte slot holds its pointer, tag, size and group node. The call also maintains the global byte and block counters, their peaks and the per group statistics.</desc>
 <style>
 .fa-bg{fill:#0a1130}

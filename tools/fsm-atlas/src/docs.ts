@@ -63,7 +63,8 @@ export function machineMarkdown(m: Machine, all: Machine[], report: CoverageRepo
   }
   L.push("## Sources", "", "| Function | Evidence | Byte verdict | Address | File |", "| --- | --- | --- | --- | --- |");
   for (const s of m.sources) {
-    const file = s.file ? `[\`${s.file.split("/").pop()}\`](../../../../${s.file})` : "";
+    const path = report.paths[s.function];
+    const file = path ? `[\`${path.split("/").pop()}\`](../../../../${path})` : "";
     L.push(`| ${code(s.function)} | ${s.basis === "native" ? "native disassembly" : "C source"} | ${report.status[s.function] ?? ""} | ${s.module && s.va ? `${s.module} ${code(s.va)}` : ""} | ${file} |`);
   }
   L.push("");
@@ -88,7 +89,7 @@ export function machineMarkdown(m: Machine, all: Machine[], report: CoverageRepo
 export function sliceMarkdown(slice: string, list: Machine[], report: CoverageReport): string {
   const sc = report.slices.find((s) => s.slice === slice);
   const L = [`# ${slice}: state machines`, "", "Generated. Do not edit.", "", "[Atlas](../../README.md) · [Coverage](../../coverage.md)", ""];
-  if (sc) L.push(`${sc.machines} machines, ${sc.states} states, ${sc.transitions} transitions. ${sc.ruled} of ${sc.candidates} source files ruled on.`, "");
+  if (sc) L.push(`${sc.machines} machines, ${sc.states} states, ${sc.transitions} transitions. ${sc.ruled} of ${sc.candidates} functions ruled on.`, "");
   const ids = new Set(list.map((m) => m.id));
   const kids = (id: string): Machine[] => list.filter((m) => m.parent === id).sort((a, b) => a.level - b.level || a.title.localeCompare(b.title));
   const walk = (m: Machine, depth: number): void => {
@@ -118,7 +119,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "",
     "![Atlas](svg/atlas.svg)",
     "",
-    `${report.machines} machines, ${report.states} states, ${report.transitions} transitions. ${report.ruled} of ${report.candidates} source files and native functions ruled on (${report.pct.toFixed(1)}%).`,
+    `${report.machines} machines, ${report.states} states, ${report.transitions} transitions. ${report.ruled} of ${report.candidates} functions ruled on (${report.pct.toFixed(1)}%).`,
     "",
     "Each machine page has a rendered SVG, a Mermaid chart, and tables of states,",
     "transitions, events, variables and sources. The simulator runs the same",
@@ -145,7 +146,8 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "",
     "```sh",
     "cd tools/fsm-atlas && bun install --frozen-lockfile",
-    "bun run check    # definitions valid, every file ruled on",
+    "bun run refs     # references follow the C sources",
+    "bun run check    # definitions and references valid, every function ruled on",
     "bun run build    # Markdown, SVG, coverage and tools/fsm-atlas/dist/",
     "```",
     "",

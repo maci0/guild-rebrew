@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 336" width="508" height="336" role="img" aria-labelledby="t d" data-machine="d3snd-interior-ambient-voices" data-body="0 74 508 262">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 336" width="508" height="336" role="img" aria-labelledby="t d" data-machine="d3snd-interior-ambient-voices" data-key="7714dfe057a6" data-body="0 74 508 262">
 <title id="t">Interior ambient voice list</title><desc id="d">Ambient sounds started for a building interior are recorded in d3snd_ActiveAmbientVoices so they can be stopped together. d3snd_PlayAmbientVoice starts a voice with its volume scaled by d3snd_AmbientVolumeScale and records its handle while fewer than 16 are recorded. d3snd_StopAllAmbientVoices, called from d3_CleanupBuildingScene when the player leaves, stops every recorded voice and empties the list.</desc>
 <style>
 .fa-bg{fill:#0a1130}

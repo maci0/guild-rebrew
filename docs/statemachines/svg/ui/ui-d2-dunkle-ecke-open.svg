@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 297" width="1248" height="297" role="img" aria-labelledby="t d" data-machine="ui-d2-dunkle-ecke-open" data-body="0 74 1248 223">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 297" width="1248" height="297" role="img" aria-labelledby="t d" data-machine="ui-d2-dunkle-ecke-open" data-key="b415d7e2f5c0" data-body="0 74 1248 223">
 <title id="t">Dunkle Ecke (dark corner) entry</title><desc id="d">Entry point of the Dunkle Ecke (dark corner) of a tavern, where shady services are offered. It looks up the corner object (type 0x12c) and opens the owner dialog in the player's own tavern or the guest view elsewhere.</desc>
 <style>
 .fa-bg{fill:#0a1130}

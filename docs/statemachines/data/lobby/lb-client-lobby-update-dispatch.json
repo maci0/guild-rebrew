@@ -12,15 +12,13 @@
       "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_DispatchLobbyCommand",
       "module": "GOLDTL",
       "va": "0x004cd980",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -139,14 +137,14 @@
         "dirty = 1"
       ],
       "doc": "The answer to a player list query. The client replaces its table of lobby player ids with the server's.",
-      "src": "lobbycommands.c:922"
+      "src": "lb_ExLobbyClientCommand:11"
     },
     {
       "from": "u0",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -158,14 +156,14 @@
         "dirty = 1"
       ],
       "doc": "A player's ready box changed. The matching list entry gets the new mark.",
-      "src": "lobbycommands.c:929"
+      "src": "lb_ExLobbyClientCommand:18"
     },
     {
       "from": "u1",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -177,14 +175,14 @@
         "dirty = 1"
       ],
       "doc": "A new player entered the lobby. Its entry is put into the first free row of the list.",
-      "src": "lobbycommands.c:936"
+      "src": "lb_ExLobbyClientCommand:25"
     },
     {
       "from": "u2",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -196,14 +194,14 @@
         "dirty = 1"
       ],
       "doc": "A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here.",
-      "src": "lobbycommands.c:946"
+      "src": "lb_ExLobbyClientCommand:35"
     },
     {
       "from": "u3",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -215,14 +213,14 @@
         "dirty = 1"
       ],
       "doc": "A player changed its entry (name, colour slot). The row is overwritten.",
-      "src": "lobbycommands.c:954"
+      "src": "lb_ExLobbyClientCommand:43"
     },
     {
       "from": "u4",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -234,14 +232,14 @@
         "dirty = 1"
       ],
       "doc": "The answer to an entry query. The row is overwritten with the server's copy.",
-      "src": "lobbycommands.c:961"
+      "src": "lb_ExLobbyClientCommand:50"
     },
     {
       "from": "u5",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -253,14 +251,14 @@
         "dirty = 1"
       ],
       "doc": "A chat line arrived. It is appended to the lobby chat log the player sees.",
-      "src": "lobbycommands.c:965"
+      "src": "lb_ExLobbyClientCommand:54"
     },
     {
       "from": "u6",
       "to": "idle",
       "event": "return",
       "doc": "The update is applied and the lobby screen is marked for redraw.",
-      "src": "lobbycommands.c:974"
+      "src": "lb_ExLobbyClientCommand:63"
     },
     {
       "from": "idle",
@@ -270,8 +268,8 @@
       "actions": [
         "status = 2"
       ],
-      "doc": "The row lookup failed (returns -2), or for a join no free row exists (returns -1, lobbycommands.c:934).",
-      "src": "lobbycommands.c:927"
+      "doc": "The row lookup failed (returns -2), or for a join no free row exists (returns -1, lb_ExLobbyClientCommand:23).",
+      "src": "lb_ExLobbyClientCommand:16"
     },
     {
       "from": "idle",
@@ -282,26 +280,26 @@
         "status = 2"
       ],
       "doc": "The handler returns 1 without touching the list.",
-      "src": "lobbycommands.c:968"
+      "src": "lb_ExLobbyClientCommand:57"
     },
     {
       "from": "failed",
       "to": "idle",
       "event": "return",
       "doc": "The handler returns an error code. The screen is not redrawn.",
-      "src": "lobbycommands.c:927"
+      "src": "lb_ExLobbyClientCommand:16"
     },
     {
       "from": "unknown",
       "to": "idle",
       "event": "return",
       "doc": "The handler returns 1. The screen is not redrawn.",
-      "src": "lobbycommands.c:968"
+      "src": "lb_ExLobbyClientCommand:57"
     }
   ],
   "notes": [
-    "lb_DispatchLobbyCommand only forwards its two arguments (command.c:14852).",
-    "Types 4 and 5 run identical code (lobbycommands.c:949-962).",
+    "lb_DispatchLobbyCommand only forwards its two arguments (lb_DispatchLobbyCommand:3).",
+    "Types 4 and 5 run identical code (lb_ExLobbyClientCommand:38-51).",
     "A refusal from the server arrives as packet type 2, not 0x5f, and is handled by the command table's reject slot, so this function never sees it.",
     "lb_ExLobbyClientCommand: GOLD 0x004cd870, GOLDDE 0x004cd870, GOLDTL 0x004ce430 and GOLDDETL 0x004bbbd0."
   ]

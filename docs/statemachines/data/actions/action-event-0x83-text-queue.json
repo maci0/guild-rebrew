@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent0x83TextQueue.c",
       "function": "he_RunEvent0x83TextQueue",
       "module": "GOLDTL",
       "va": "0x005700d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_OpenProfessionHelpEvents.c",
       "function": "he_OpenProfessionHelpEvents",
       "module": "GOLDTL",
       "va": "0x00570000",
@@ -113,7 +111,7 @@
       "calls": [
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:49",
+      "src": "he_RunEvent0x83TextQueue:24",
       "doc": "The last help text of the script was shown (when help is on), so the queue stops and the record idles."
     },
     {
@@ -129,7 +127,7 @@
       "calls": [
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:48"
+      "src": "he_RunEvent0x83TextQueue:23"
     },
     {
       "from": "cancelled",
@@ -138,27 +136,27 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:33",
+      "src": "he_RunEvent0x83TextQueue:8",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x83TextQueue.c:31",
+      "src": "he_RunEvent0x83TextQueue:6",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x83TextQueue.c:31",
+      "src": "he_RunEvent0x83TextQueue:6",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     }
   ],
   "notes": [
     "GOLD 0x00567d20, GOLDTL 0x005700d0 and GOLDDETL 0x00556090 are RELOC with the same size.",
-    "he_OpenProfessionHelpEvents picks the script by the local player's profession class (help_events_hw, help_events_alpa, help_events_kirche, help_events_wirt, help_events_dieb) and seeds +0x52, +0x56 and +0x58 from the first step (he_OpenProfessionHelpEvents.c:43).",
+    "he_OpenProfessionHelpEvents picks the script by the local player's profession class (help_events_hw, help_events_alpa, help_events_kirche, help_events_wirt, help_events_dieb) and seeds +0x52, +0x56 and +0x58 from the first step (he_OpenProfessionHelpEvents:23).",
     "The writer of -1 / -2 is outside this function."
   ]
 }

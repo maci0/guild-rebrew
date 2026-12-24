@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 808" width="472" height="808" role="img" aria-labelledby="t d" data-machine="ui-d2-thief-rescue-attempt" data-body="0 74 472 734">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 808" width="472" height="808" role="img" aria-labelledby="t d" data-machine="ui-d2-thief-rescue-attempt" data-key="2d3d0a8b3257" data-body="0 74 472 734">
 <title id="t">Breakout attempt of the captive player</title><desc id="d">Runs when the local player's own character is held captive and the player clicks the breakout text in the cell. After a confirmation box and an action point check it rolls once against a chance built from three skills. Success frees the character and ends the kidnapping action, failure only posts messages. Both ends leave the interior UI mode.</desc>
 <style>
 .fa-bg{fill:#0a1130}

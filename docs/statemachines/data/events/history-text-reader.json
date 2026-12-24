@@ -9,49 +9,42 @@
   "stateVar": "hst_HistoryTextActive",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c",
       "function": "hst_LoadHistoryText",
       "module": "GOLDTL",
       "va": "0x004b1e60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_SetHistoryScrollModeFlag.c",
       "function": "hst_SetHistoryScrollModeFlag",
       "module": "GOLDTL",
       "va": "0x004b20d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_ReadNextChronicleEntry.c",
       "function": "hst_ReadNextChronicleEntry",
       "module": "GOLDTL",
       "va": "0x004b3720",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_ReadDueText.c",
       "function": "hst_ReadDueText",
       "module": "GOLDTL",
       "va": "0x004b33c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c",
       "function": "hst_ParseTextPasses",
       "module": "GOLDTL",
       "va": "0x004b2dd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
       "function": "WinMain",
       "module": "GOLDTL",
       "va": "0x00544c50",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
       "function": "main_RunGameLoop",
       "module": "GOLDTL",
       "va": "0x005438c0",
@@ -191,7 +184,7 @@
         "txt_ReloadTextFile"
       ],
       "doc": "The town has no history file, so there is no chronicle in this game.",
-      "src": "hst_LoadHistoryText.c:50"
+      "src": "hst_LoadHistoryText:19"
     },
     {
       "from": "active",
@@ -204,7 +197,7 @@
         "txt_FindTextBank"
       ],
       "doc": "The cursor is set to the first entry of the town's file and the four person groups are emptied.",
-      "src": "hst_LoadHistoryText.c:57"
+      "src": "hst_LoadHistoryText:26"
     },
     {
       "from": "inactive",
@@ -214,7 +207,7 @@
         "entries_passed = 0"
       ],
       "doc": "Loading sets the cursor but never switches the chronicle on by itself.",
-      "src": "hst_LoadHistoryText.c:57"
+      "src": "hst_LoadHistoryText:26"
     },
     {
       "from": "inactive",

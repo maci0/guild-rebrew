@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No form | build |  | Form built | The caller asks for the list of masters. Every business of the player whose owner lookup (gm_FindBuildingOwner) finds a person other than the player gets a row with its purchase budget slider. | `rows = masters`<br>`ret_valid = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindNextFilteredEntity` | `d2_RunMeisterListeDialog.c:57` |
-| 1 | Form built | automatic | `rows == 0` | Destroyed, returns -1 | No business has a hired master. There is nothing to show. |  | `d2_DestroyForm` | `d2_RunMeisterListeDialog.c:114` |
-| 2 | Form built | automatic |  | Handle returned | At least one master is listed and the panel stays open. | `ret_valid = 1` |  | `d2_RunMeisterListeDialog.c:118` |
+| 0 | No form | build |  | Form built | The caller asks for the list of masters. Every business of the player whose owner lookup (gm_FindBuildingOwner) finds a person other than the player gets a row with its purchase budget slider. | `rows = masters`<br>`ret_valid = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindNextFilteredEntity` | `d2_RunMeisterListeDialog:11` |
+| 1 | Form built | automatic | `rows == 0` | Destroyed, returns -1 | No business has a hired master. There is nothing to show. |  | `d2_DestroyForm` | `d2_RunMeisterListeDialog:68` |
+| 2 | Form built | automatic |  | Handle returned | At least one master is listed and the panel stays open. | `ret_valid = 1` |  | `d2_RunMeisterListeDialog:72` |
 
 ## Events
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by d2_InitMeisterListeDialog.c and d2_OpenPlayerStats.c, which are not covered by this machine.
+- Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, which are not covered by this machine.
 - Only GOLDTL and GOLDDETL addresses exist for this function.

@@ -50,18 +50,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run-drohen | `exec_ok` | Deed done | The character threatens (Drohen) the chosen person. | `ret = 0x28`<br>returns `0x28` | `aip_ExecDrohen` | `ai_RunDrohen.c:9` |
-| 1 | any state | run-drohen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecDrohen` | `ai_RunDrohen.c:9` |
-| 2 | any state | run-pamphlete | `exec_ok` | Deed done | The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x29`<br>`flags_1e8 \|= 0x100`<br>returns `0x29` | `aip_ExecPamphlet` `cm_RequestChangeBits` | `ai_RunPamphlete.c:12` |
-| 3 | any state | run-pamphlete |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecPamphlet` | `ai_RunPamphlete.c:12` |
-| 4 | any state | run-anschwaerzen | `exec_ok` | Deed done | The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x2a`<br>`flags_1e8 \|= 0x200`<br>returns `0x2a` | `aip_ExecAnschwaerzen` `cm_RequestChangeBits` | `ai_RunAnschwaerzen.c:10` |
-| 5 | any state | run-anschwaerzen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecAnschwaerzen` | `ai_RunAnschwaerzen.c:10` |
-| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `ai_DispatchPrivilege` | `ai_RunBeleidigen.c:9` |
-| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunBeleidigen.c:9` |
-| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `ai_DispatchPrivilege` | `ai_RunErpressen.c:9` |
-| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunErpressen.c:9` |
-| 10 | any state | run-use-amt | `exec_ok` | Deed done | The office holder uses a power of its office (Amt). | `ret = 0x27`<br>returns `0x27` | `ai_ExecuteAmtAction` | `ai_RunUseAmt.c:9` |
-| 11 | any state | run-use-amt |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_ExecuteAmtAction` | `ai_RunUseAmt.c:9` |
+| 0 | any state | run-drohen | `exec_ok` | Deed done | The character threatens (Drohen) the chosen person. | `ret = 0x28`<br>returns `0x28` | `aip_ExecDrohen` | `ai_RunDrohen:3` |
+| 1 | any state | run-drohen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecDrohen` | `ai_RunDrohen:3` |
+| 2 | any state | run-pamphlete | `exec_ok` | Deed done | The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x29`<br>`flags_1e8 \|= 0x100`<br>returns `0x29` | `aip_ExecPamphlet` `cm_RequestChangeBits` | `ai_RunPamphlete:3` |
+| 3 | any state | run-pamphlete |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecPamphlet` | `ai_RunPamphlete:3` |
+| 4 | any state | run-anschwaerzen | `exec_ok` | Deed done | The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once. | `ret = 0x2a`<br>`flags_1e8 \|= 0x200`<br>returns `0x2a` | `aip_ExecAnschwaerzen` `cm_RequestChangeBits` | `ai_RunAnschwaerzen:3` |
+| 5 | any state | run-anschwaerzen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `aip_ExecAnschwaerzen` | `ai_RunAnschwaerzen:3` |
+| 6 | any state | run-beleidigen | `exec_ok` | Deed done | The character insults (Beleidigen) the chosen person in public, using privilege 8. | `ret = 0x2b`<br>returns `0x2b` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
+| 7 | any state | run-beleidigen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunBeleidigen:3` |
+| 8 | any state | run-erpressen | `exec_ok` | Deed done | The character blackmails (Erpressen) the chosen person, using privilege 4. | `ret = 0x2c`<br>returns `0x2c` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
+| 9 | any state | run-erpressen |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_DispatchPrivilege` | `ai_RunErpressen:3` |
+| 10 | any state | run-use-amt | `exec_ok` | Deed done | The office holder uses a power of its office (Amt). | `ret = 0x27`<br>returns `0x27` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
+| 11 | any state | run-use-amt |  | Refused | The game refused the deed (wrong order, missing right, target protected); nothing happens. | `ret = 0`<br>returns `0` | `ai_ExecuteAmtAction` | `ai_RunUseAmt:3` |
 
 ## Events
 

@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeDismissalDialog.c:58` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog.c:74` |
-| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too. | `sent = 1`<br>`close_requested = 3` | `amt_HandleOfficeAction` | `d2_RunOfficeDismissalDialog.c:77` |
-| 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog.c:84` |
-| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeDismissalDialog.c:87` |
-| 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeDismissalDialog.c:87` |
+| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeDismissalDialog:9` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog:25` |
+| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to have the named person removed from office. Office action 1 goes to amt_HandleOfficeAction (request x0 = 1 on the local player's entity slot), which rolls for success (random value above 0.3). The player loses 8 health either way. The caller only learns that the player confirmed, and close code 3 closes the dialogs below this one too. | `sent = 1`<br>`close_requested = 3` | `amt_HandleOfficeAction` | `d2_RunOfficeDismissalDialog:28` |
+| 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeDismissalDialog:35` |
+| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeDismissalDialog:38` |
+| 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeDismissalDialog:38` |
 
 ## Events
 

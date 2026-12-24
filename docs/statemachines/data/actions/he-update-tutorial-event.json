@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateTutorialEvent.c",
       "function": "he_UpdateTutorialEvent",
       "module": "GOLDTL",
       "va": "0x0055af40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartTutorialEvent.c",
       "function": "he_StartTutorialEvent",
       "module": "GOLDTL",
       "va": "0x0055af10",
@@ -107,7 +105,7 @@
         "d2_BindTutorialAction",
         "he_FreeAction"
       ],
-      "src": "he_StartTutorialEvent.c:13",
+      "src": "he_StartTutorialEvent:4",
       "doc": "Tutorial mode is not active, so the tutorial UI cannot take the record and it is discarded."
     },
     {
@@ -117,7 +115,7 @@
       "calls": [
         "d2_BindTutorialAction"
       ],
-      "src": "he_StartTutorialEvent.c:16",
+      "src": "he_StartTutorialEvent:7",
       "doc": "Tutorial mode is active: the tutorial UI stores this record and the tutorial can start."
     },
     {
@@ -125,7 +123,7 @@
       "to": "s0",
       "event": "step",
       "guard": "!in_hud",
-      "src": "he_UpdateTutorialEvent.c:16",
+      "src": "he_UpdateTutorialEvent:3",
       "doc": "The player is not in the world view, so the tutorial dialog is not opened yet."
     },
     {
@@ -137,7 +135,7 @@
         "d2_OpenTutorialMainDialog"
       ],
       "doc": "The tutorial main dialog could not be opened (no bound action, popup already open, or popup creation failed), so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2.",
-      "src": "he_UpdateTutorialEvent.c:31"
+      "src": "he_UpdateTutorialEvent:18"
     },
     {
       "from": "s0",
@@ -146,7 +144,7 @@
       "calls": [
         "d2_OpenTutorialMainDialog"
       ],
-      "src": "he_UpdateTutorialEvent.c:31",
+      "src": "he_UpdateTutorialEvent:18",
       "doc": "The tutorial main dialog is open and centred, and the guided tutorial steps begin."
     },
     {
@@ -154,7 +152,7 @@
       "to": "s1",
       "event": "step",
       "guard": "!in_hud",
-      "src": "he_UpdateTutorialEvent.c:16",
+      "src": "he_UpdateTutorialEvent:3",
       "doc": "The player is not in the world view, so no tutorial step runs."
     },
     {
@@ -165,7 +163,7 @@
       "calls": [
         "d2_StepTutorialStateMachine"
       ],
-      "src": "he_UpdateTutorialEvent.c:26",
+      "src": "he_UpdateTutorialEvent:13",
       "doc": "The tutorial lesson is still in progress."
     },
     {
@@ -175,7 +173,7 @@
       "calls": [
         "d2_StepTutorialStateMachine"
       ],
-      "src": "he_UpdateTutorialEvent.c:27",
+      "src": "he_UpdateTutorialEvent:14",
       "doc": "The tutorial step machine reports that the last lesson is done."
     },
     {
@@ -183,7 +181,7 @@
       "to": "s2",
       "event": "step",
       "guard": "!in_hud",
-      "src": "he_UpdateTutorialEvent.c:16",
+      "src": "he_UpdateTutorialEvent:3",
       "doc": "The player is not in the world view, so the exit waits."
     },
     {
@@ -197,13 +195,13 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop.",
-      "src": "he_UpdateTutorialEvent.c:21"
+      "src": "he_UpdateTutorialEvent:8"
     }
   ],
   "notes": [
     "The handler has no case for -1 or -2; a cancelled tutorial record is not freed here.",
     "d2_StepTutorialStateMachine is a UI state machine outside this slice.",
     "Addresses: GOLD 0x00552e10, GOLDDE 0x00552bc0, GOLDTL 0x0055af40 and GOLDDETL 0x005411f0.",
-    "Registered in he_RegisterEventHandlers.c:342."
+    "Registered in he_RegisterEventHandlers:206."
   ]
 }

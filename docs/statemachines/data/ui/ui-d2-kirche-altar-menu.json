@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunKircheAltarMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c",
       "module": "GOLDTL",
       "va": "0x005ace20",
       "status": "RELOC",
@@ -79,7 +78,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKircheAltarMenu.c:15",
+      "src": "d2_RunKircheAltarMenu:6",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -92,7 +91,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheAltarMenu.c:21",
+      "src": "d2_RunKircheAltarMenu:12",
       "calls": [
         "d2_ShowKircheTop5"
       ],
@@ -105,7 +104,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheAltarMenu.c:24",
+      "src": "d2_RunKircheAltarMenu:15",
       "calls": [
         "d2_RunAblassDialog"
       ],
@@ -115,7 +114,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKircheAltarMenu.c:16",
+      "src": "d2_RunKircheAltarMenu:7",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]

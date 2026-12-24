@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunSteinbruchInteriorHud.c",
       "function": "d2_RunSteinbruchInteriorHud",
       "module": "GOLDTL",
       "va": "0x0059cb40",
@@ -157,14 +156,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:61"
+      "src": "d2_RunSteinbruchInteriorHud:39"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:61"
+      "src": "d2_RunSteinbruchInteriorHud:39"
     },
     {
       "from": "idle",
@@ -180,14 +179,14 @@
         "d2_RunGelageDialog"
       ],
       "doc": "The player clicked contact_GELAGE (feast) while it is offered, so the game opens d2_RunGelageDialog on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:64"
+      "src": "d2_RunSteinbruchInteriorHud:42"
     },
     {
       "from": "in-gelage",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:64"
+      "src": "d2_RunSteinbruchInteriorHud:42"
     },
     {
       "from": "idle",
@@ -203,14 +202,14 @@
         "d2_RunProductionTradeDialog"
       ],
       "doc": "The player clicked contact_ABBAU (mining) while it is offered, so the game opens d2_RunProductionTradeDialog on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:67"
+      "src": "d2_RunSteinbruchInteriorHud:45"
     },
     {
       "from": "in-abbau",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:67"
+      "src": "d2_RunSteinbruchInteriorHud:45"
     },
     {
       "from": "idle",
@@ -226,14 +225,14 @@
         "d2_ShowProductionDialog"
       ],
       "doc": "The player clicked contact_SUCHEN_STEIN (search stone) while it is offered, so the game opens d2_ShowProductionDialog on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:70"
+      "src": "d2_RunSteinbruchInteriorHud:48"
     },
     {
       "from": "in-suchen",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:70"
+      "src": "d2_RunSteinbruchInteriorHud:48"
     },
     {
       "from": "idle",
@@ -249,14 +248,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:73"
+      "src": "d2_RunSteinbruchInteriorHud:51"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:73"
+      "src": "d2_RunSteinbruchInteriorHud:51"
     },
     {
       "from": "idle",
@@ -272,14 +271,14 @@
         "d2_RunMetalProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION while it is offered, so the game opens d2_RunMetalProduktionDialog on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:76"
+      "src": "d2_RunSteinbruchInteriorHud:54"
     },
     {
       "from": "in-prod",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:76"
+      "src": "d2_RunSteinbruchInteriorHud:54"
     },
     {
       "from": "idle",
@@ -296,21 +295,21 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked ob_ZIELSCHEIBE or ob_STROHPUPPE (target or straw dummy) while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunSteinbruchInteriorHud.c:79"
+      "src": "d2_RunSteinbruchInteriorHud:57"
     },
     {
       "from": "in-training",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunSteinbruchInteriorHud.c:79"
+      "src": "d2_RunSteinbruchInteriorHud:57"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunSteinbruchInteriorHud.c:43"
+      "src": "d2_RunSteinbruchInteriorHud:21"
     }
   ],
   "notes": [

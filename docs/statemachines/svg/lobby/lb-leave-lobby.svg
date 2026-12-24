@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 710" width="580" height="710" role="img" aria-labelledby="t d" data-machine="lb-leave-lobby" data-body="0 74 580 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 710" width="580" height="710" role="img" aria-labelledby="t d" data-machine="lb-leave-lobby" data-key="ba8317a891db" data-body="0 74 580 636">
 <title id="t">Leave request handling</title><desc id="d">Server handler of lobby request 3 (lb_BroadcastStateChange). It marks the sender's slot for closing, tells every lobby member who left and whether it was the host, and leaves the actual disconnect to the lobby loop.</desc>
 <style>
 .fa-bg{fill:#0a1130}

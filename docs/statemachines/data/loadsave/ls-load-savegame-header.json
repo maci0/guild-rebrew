@@ -9,14 +9,12 @@
   "stateVar": "ls_FileVersion, position in ls_LoadSavegameHeader",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_LoadSavegameHeader",
       "module": "SERVER",
       "va": "0x10012470",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_LoadSavegameHeader",
       "module": "GOLDTL",
       "va": "0x00521eb0",
@@ -118,7 +116,7 @@
         "m_alloc"
       ],
       "doc": "The file is empty or unreadable.",
-      "src": "loadsave.c:2798"
+      "src": "ls_LoadSavegameHeader:18"
     },
     {
       "from": "version",
@@ -128,7 +126,7 @@
         "m_alloc"
       ],
       "doc": "The format version is known.",
-      "src": "loadsave.c:2801"
+      "src": "ls_LoadSavegameHeader:21"
     },
     {
       "from": "basic",
@@ -139,7 +137,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the basic fields.",
-      "src": "loadsave.c:2802"
+      "src": "ls_LoadSavegameHeader:22"
     },
     {
       "from": "basic",
@@ -147,7 +145,7 @@
       "event": "step",
       "guard": "version >= 0x10028",
       "doc": "The file is new enough to hold session fields and a preview.",
-      "src": "loadsave.c:2819"
+      "src": "ls_LoadSavegameHeader:39"
     },
     {
       "from": "basic",
@@ -157,7 +155,7 @@
         "m_FreeTracked"
       ],
       "doc": "A very old file has neither session fields nor a preview.",
-      "src": "loadsave.c:2887"
+      "src": "ls_LoadSavegameHeader:107"
     },
     {
       "from": "extended",
@@ -168,14 +166,14 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the session fields.",
-      "src": "loadsave.c:2820"
+      "src": "ls_LoadSavegameHeader:40"
     },
     {
       "from": "extended",
       "to": "preview",
       "event": "step",
       "doc": "The session fields are read.",
-      "src": "loadsave.c:2874"
+      "src": "ls_LoadSavegameHeader:94"
     },
     {
       "from": "preview",
@@ -186,7 +184,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the preview picture.",
-      "src": "loadsave.c:2874"
+      "src": "ls_LoadSavegameHeader:94"
     },
     {
       "from": "preview",
@@ -197,7 +195,7 @@
         "m_FreeTracked"
       ],
       "doc": "The preview is stored in ls_SavePreviewPixels (client only).",
-      "src": "loadsave.c:2887"
+      "src": "ls_LoadSavegameHeader:107"
     },
     {
       "from": "tail",
@@ -208,7 +206,7 @@
         "ret = 0"
       ],
       "doc": "The game no longer reads this format.",
-      "src": "loadsave.c:2890"
+      "src": "ls_LoadSavegameHeader:110"
     },
     {
       "from": "tail",
@@ -219,7 +217,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the tail fields.",
-      "src": "loadsave.c:2894"
+      "src": "ls_LoadSavegameHeader:114"
     },
     {
       "from": "tail",
@@ -229,12 +227,12 @@
         "ret = 1"
       ],
       "doc": "Everything about the savegame is known: version, title, options and preview picture.",
-      "src": "loadsave.c:2910"
+      "src": "ls_LoadSavegameHeader:130"
     }
   ],
   "notes": [
     "Field meanings named here come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. The flag byte at +4 is tested with 2 and 4 by srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread. Other fields are not named.",
-    "Every early return 0 before loadsave.c:2887 leaves the 0xe100 byte scratch buffer allocated.",
-    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (loadsave.c:2783). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
+    "Every early return 0 before ls_LoadSavegameHeader:107 leaves the 0xe100 byte scratch buffer allocated.",
+    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (ls_LoadSavegameHeader:3). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
   ]
 }

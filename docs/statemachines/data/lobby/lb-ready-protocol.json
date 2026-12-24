@@ -11,29 +11,25 @@
       "function": "lb_RequestToggleReady",
       "module": "GOLDTL",
       "va": "0x004ce210",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_ExPlayerReadyStatus",
       "module": "SERVER",
       "va": "0x100146c0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOnServer/server.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -119,7 +115,7 @@
         "cm_EnqueueClientPacket"
       ],
       "doc": "The player toggles ready. The client sends command 0x5f, request 1.",
-      "src": "lobbycommands.c:823"
+      "src": "lb_RequestToggleReady:12"
     },
     {
       "from": "requested",
@@ -127,7 +123,7 @@
       "event": "server-recv",
       "guard": "valid",
       "doc": "The server accepts and tells everybody.",
-      "src": "lobbycommands.c:78"
+      "src": "lb_ExPlayerReadyStatus:24"
     },
     {
       "from": "requested",
@@ -135,14 +131,14 @@
       "event": "server-recv",
       "guard": "!valid",
       "doc": "The server rejects the request (wrong state, foreign id or bad value) and tells only the sender.",
-      "src": "lobbycommands.c:63"
+      "src": "lb_ExPlayerReadyStatus:9"
     },
     {
       "from": "refused",
       "to": "shown",
       "event": "client-recv",
       "doc": "The refusal arrives as packet type 2. The reject handler leaves the request failed.",
-      "src": "command.c:6804"
+      "src": "cm_RejectCommand:1"
     },
     {
       "from": "accepted",
@@ -152,7 +148,7 @@
         "shown_ready = !shown_ready"
       ],
       "doc": "Each client writes the new mark into the player's row and redraws the lobby.",
-      "src": "lobbycommands.c:929"
+      "src": "lb_ExLobbyClientCommand:18"
     },
     {
       "from": "shown",
@@ -160,7 +156,7 @@
       "event": "loop",
       "guard": "all_ready",
       "doc": "Every seat is taken and every player is ready, so the server starts the game.",
-      "src": "server.c:373"
+      "src": "ServerMainThread:156"
     },
     {
       "from": "shown",
@@ -168,11 +164,11 @@
       "event": "loop",
       "guard": "!all_ready",
       "doc": "Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself.",
-      "src": "server.c:309"
+      "src": "ServerMainThread:92"
     }
   ],
   "notes": [
-    "The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup.c:305), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, line 300) and then opens the player editor (line 307).",
+    "The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup:213), copies the field into the control and closes the dialog when lb_AreAllPlayersReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, d2_RunNetLobbySetup:225) and then opens the player editor (d2_RunNetLobbySetup:232).",
     "The simulator toggles shown_ready on each accepted round trip. The real value is the one carried in the packet.",
     "The reject handler cited for the refusal is the client build of cm_RejectCommand in command.c."
   ]

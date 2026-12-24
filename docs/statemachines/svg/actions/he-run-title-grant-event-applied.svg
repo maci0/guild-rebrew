@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 392" width="420" height="392" role="img" aria-labelledby="t d" data-machine="he-run-title-grant-event-applied" data-body="0 74 420 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 392" width="420" height="392" role="img" aria-labelledby="t d" data-machine="he-run-title-grant-event-applied" data-key="82e06dee0ee5" data-body="0 74 420 318">
 <title id="t">Title applied flag</title><desc id="d">f_b4 of the title grant action guards the write of the new title byte to the player's own character, so that rebuilding the popup (state 1 back to state 0) does not send the change twice. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

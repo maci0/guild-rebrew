@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunMissionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunMissionDialog.c",
       "module": "GOLDTL",
       "va": "0x004b5df0",
       "status": "RELOC",
@@ -176,7 +175,7 @@
         "sysmsg_x10 = -1",
         "outcome = 0"
       ],
-      "src": "d2_RunMissionDialog.c:215",
+      "src": "d2_RunMissionDialog:19",
       "doc": "The game opens the mission result dialog for the local player."
     },
     {
@@ -186,7 +185,7 @@
       "actions": [
         "level = spec_level + 1"
       ],
-      "src": "d2_RunMissionDialog.c:223",
+      "src": "d2_RunMissionDialog:27",
       "calls": [
         "gm_LookupMissionSpec",
         "memset"
@@ -196,13 +195,13 @@
     {
       "from": "job-scan",
       "to": "briefing",
-      "src": "d2_RunMissionDialog.c:221",
+      "src": "d2_RunMissionDialog:25",
       "doc": "The player has no mission job on record, so no follow-up mission can be offered. No job: the spec pointer stays 0 and level stays -1."
     },
     {
       "from": "briefing",
       "to": "open",
-      "src": "d2_RunMissionDialog.c:230",
+      "src": "d2_RunMissionDialog:34",
       "calls": [
         "d2_RunMissionBriefingDialog",
         "d2_LoadForm",
@@ -222,7 +221,7 @@
         "done = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog.c:244",
+      "src": "d2_RunMissionDialog:48",
       "doc": "The player accepts a follow-up mission. The dialog closes and the new mission is set up after the loop."
     },
     {
@@ -233,7 +232,7 @@
         "sysmsg_x10 = 0",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog.c:248",
+      "src": "d2_RunMissionDialog:52",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -250,7 +249,7 @@
         "cancel = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunMissionDialog.c:258",
+      "src": "d2_RunMissionDialog:62",
       "calls": [
         "cm_RequestSysMessage",
         "cm_GetCommandStatus",
@@ -263,7 +262,7 @@
       "to": "after",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMissionDialog.c:270",
+      "src": "d2_RunMissionDialog:74",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -273,7 +272,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMissionDialog.c:270",
+      "src": "d2_RunMissionDialog:74",
       "doc": "No button was pressed this frame; the dialog stays on screen."
     },
     {
@@ -284,7 +283,7 @@
         "sysmsg_x10 = 0",
         "outcome = 2"
       ],
-      "src": "d2_RunMissionDialog.c:272",
+      "src": "d2_RunMissionDialog:76",
       "calls": [
         "gm_AllocRandomMissionJob",
         "cm_RequestSysMessage",
@@ -300,7 +299,7 @@
       "actions": [
         "outcome = 3"
       ],
-      "src": "d2_RunMissionDialog.c:283",
+      "src": "d2_RunMissionDialog:87",
       "calls": [
         "main_ExitToGameLoop"
       ],
@@ -312,7 +311,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunMissionDialog.c:286",
+      "src": "d2_RunMissionDialog:90",
       "doc": "The player chose to keep playing; the function returns to the running game."
     }
   ],

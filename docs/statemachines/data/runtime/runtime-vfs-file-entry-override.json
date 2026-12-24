@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "vfs_AddFile",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042e740",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "vfs_Tfopen",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042ff50",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "vfs_RemoveFile",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042fe60",
       "basis": "source"
@@ -355,7 +352,7 @@
         "remove"
       ],
       "doc": "The file is deleted from disk and from the directory table.",
-      "src": "vfs.c:1494"
+      "src": "vfs_RemoveFile:21"
     },
     {
       "from": "written",
@@ -368,7 +365,7 @@
         "remove"
       ],
       "doc": "A file the game wrote, such as a save game, is deleted again.",
-      "src": "vfs.c:1494"
+      "src": "vfs_RemoveFile:21"
     },
     {
       "from": "packed",
@@ -378,7 +375,7 @@
         "replaced = 0"
       ],
       "doc": "Archive members cannot be deleted. The call reports failure.",
-      "src": "vfs.c:1482"
+      "src": "vfs_RemoveFile:9"
     }
   ],
   "notes": [
@@ -387,6 +384,6 @@
     "In the tie case the code clears source, zip position, entry count and archive number (0x0042ea2a). The model shows this as the switch to the loose file.",
     "The model treats an add with date 0xffffffff (the add call inside vfs_Tfopen) as the open-write event.",
     "vfs_Tfopen marks the entry as written (0x0043047b to 0x00430485) before it opens the file. If the open fails afterwards the entry keeps the date 0xffffffff.",
-    "vfs_RemoveFile also fails, returning 0 and keeping the entry, when the directory is not loaded (vfs.c:1484)."
+    "vfs_RemoveFile also fails, returning 0 and keeping the entry, when the directory is not loaded (vfs_RemoveFile:11)."
   ]
 }

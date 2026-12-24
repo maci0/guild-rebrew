@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 733 636" width="733" height="636" role="img" aria-labelledby="t d" data-machine="he-run-transport-wear-check" data-body="0 74 733 562">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 733 636" width="733" height="636" role="img" aria-labelledby="t d" data-machine="he-run-transport-wear-check" data-key="6a9889e2ee83" data-body="0 74 733 562">
 <title id="t">Transport tick counter, loss roll and wear roll</title><desc id="d">After each travel tick he_RunTransport increments the counter at +0xd4. On tick 5 the transporter can be lost. From tick 5 on, a one-time roll stored in byte +0xf1 decides whether the transporter takes 10 points of condition damage. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

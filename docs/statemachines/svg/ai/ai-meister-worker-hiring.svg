@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 907 544" width="907" height="544" role="img" aria-labelledby="t d" data-machine="ai-meister-worker-hiring" data-body="0 74 907 470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 907 544" width="907" height="544" role="img" aria-labelledby="t d" data-machine="ai-meister-worker-hiring" data-key="1945ca0d5f72" data-body="0 74 907 470">
 <title id="t">Meister promotes and hires workers</title><desc id="d">ai_ManageMeisterWorkers runs once at 07:00, 12:00 and 18:00 for each workshop master. It promotes (Befoerdern, action 0x32) employees of the workshop's worker role whose field +0x174 has reached 4, counts staff and open hiring actions, and posts a hiring action (kind 6) when the building has room, the budget covers the wage and a random test passes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

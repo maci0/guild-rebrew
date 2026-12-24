@@ -10,42 +10,36 @@
   "sources": [
     {
       "function": "gm_InitCardGame",
-      "file": "src/Develop/DieGildeAddOn/game/gm_InitCardGame.c",
       "module": "GOLDTL",
       "va": "0x004a6bb0",
       "basis": "source"
     },
     {
       "function": "gm_ResetCardGameRound",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
       "module": "GOLDTL",
       "va": "0x004a6ea0",
       "basis": "source"
     },
     {
       "function": "gm_CollectCardGameAnte",
-      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
       "module": "GOLDTL",
       "va": "0x004a8770",
       "basis": "source"
     },
     {
       "function": "gm_SettleCardGameRound",
-      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
       "module": "GOLDTL",
       "va": "0x004a87b0",
       "basis": "source"
     },
     {
       "function": "gm_StepCardGameRound",
-      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
       "module": "GOLDTL",
       "va": "0x004a6f50",
       "basis": "source"
     },
     {
       "function": "gm_ResolveCardGameWinner",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c",
       "module": "GOLDTL",
       "va": "0x004a82b0",
       "basis": "native"
@@ -169,21 +163,21 @@
       "to": "check",
       "event": "init",
       "doc": "The player sits down to play cards.",
-      "src": "gm_InitCardGame.c:64"
+      "src": "gm_InitCardGame:1"
     },
     {
       "from": "seated",
       "to": "check",
       "event": "init",
       "doc": "The dialog is opened again and the table is set up from scratch.",
-      "src": "gm_InitCardGame.c:64"
+      "src": "gm_InitCardGame:1"
     },
     {
       "from": "settled",
       "to": "check",
       "event": "init",
       "doc": "The dialog is opened again and the table is set up from scratch.",
-      "src": "gm_InitCardGame.c:64"
+      "src": "gm_InitCardGame:1"
     },
     {
       "from": "check",
@@ -191,7 +185,7 @@
       "guard": "!owner_ok",
       "returns": "0",
       "doc": "The caller is not the local player, so no game is created and gm_CardGameState stays null.",
-      "src": "gm_InitCardGame.c:73"
+      "src": "gm_InitCardGame:10"
     },
     {
       "from": "check",
@@ -210,7 +204,7 @@
         "gm_ResetCardGameRound"
       ],
       "doc": "The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first.",
-      "src": "gm_InitCardGame.c:142"
+      "src": "gm_InitCardGame:79"
     },
     {
       "from": "seated",
@@ -220,7 +214,7 @@
         "step = 1"
       ],
       "doc": "The first step asks the dialog to start the round.",
-      "src": "gm_StepCardGameRound.c:17"
+      "src": "gm_StepCardGameRound:4"
     },
     {
       "from": "round",
@@ -238,7 +232,7 @@
         "gm_DealInitialCards"
       ],
       "doc": "Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat.",
-      "src": "gm_card_game_settlement.c:41"
+      "src": "gm_CollectCardGameAnte:3"
     },
     {
       "from": "round",
@@ -249,7 +243,7 @@
         "step++"
       ],
       "doc": "Betting, fourth card, card exchange and fifth card follow one step at a time.",
-      "src": "gm_StepCardGameRound.c:27"
+      "src": "gm_StepCardGameRound:14"
     },
     {
       "from": "round",
@@ -267,7 +261,7 @@
         "cm_RequestTransferCurrencyNoKill"
       ],
       "doc": "Showdown: the player holds the best hand and receives the whole pot. All cards return to the deck.",
-      "src": "gm_card_game_settlement.c:58"
+      "src": "gm_SettleCardGameRound:6"
     },
     {
       "from": "round",
@@ -283,7 +277,7 @@
         "gm_ResolveCardGameWinner"
       ],
       "doc": "Showdown: a guest holds the best hand, so the player gets nothing back. All cards return to the deck.",
-      "src": "gm_card_game_settlement.c:57"
+      "src": "gm_SettleCardGameRound:5"
     },
     {
       "from": "settled",
@@ -294,7 +288,7 @@
         "pot = 0"
       ],
       "doc": "Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat (+0xb0, 0 to 2; 0 means the player opens and sets the stake) is rolled again.",
-      "src": "gm_ResetCardGameRound.c:38"
+      "src": "gm_ResetCardGameRound:1"
     },
     {
       "from": "round",
@@ -305,14 +299,14 @@
         "pot = 0"
       ],
       "doc": "The round is abandoned and the table is reset.",
-      "src": "gm_ResetCardGameRound.c:38"
+      "src": "gm_ResetCardGameRound:1"
     }
   ],
   "notes": [
     "The step sequence between ante and showdown is documented in card-game-round.",
     "The GoldTL native code of gm_ResolveCardGameWinner (0x004a82b0, 908 bytes) was read in full and agrees with the C body on every branch.",
     "Winner rule: seats that folded (field +0x2c not negative) are skipped, the higher hand rank of gm_EvaluateCardHand wins, equal ranks are decided by pair rank, kicker or gm_GetHighestCard, and a full tie goes to the later seat.",
-    "Quirk present in both native and C (gm_ResolveCardGameWinner.c line 112): when the provisional winner and guest 2 both hold rank 0, the cards of guest 1 are compared instead of those of guest 2, so guest 2 cannot win a pure high card showdown on his own cards.",
+    "Quirk present in both native and C (gm_ResolveCardGameWinner:149): when the provisional winner and guest 2 both hold rank 0, the cards of guest 1 are compared instead of those of guest 2, so guest 2 cannot win a pure high card showdown on his own cards.",
     "gm_SettleCardGameRound credits only field +0xa0. Later bets are added to it by gm_CollectCardGameBets, which is outside this file set, so pot here is the ante part only.",
     "The deck has 6 ranks times 4 suits (gm_InitCardGame fills gm_CardGameSlots)."
   ]

@@ -12,33 +12,28 @@
       "function": "d2_ShowWirtshausDialog",
       "module": "GOLDTL",
       "va": "0x005a1430",
-      "basis": "source",
-      "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDialog.c"
+      "basis": "source"
     },
     {
       "function": "gm_KillAllSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00506cd0",
       "basis": "source"
     },
     {
       "function": "gm_AllocClientSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050a7e0",
       "basis": "native"
     },
     {
       "function": "ls_LoadDynamicEntities",
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "module": "GOLDTL",
       "va": "0x00522ac0",
       "basis": "source"
     },
     {
       "function": "gm_BeginPlayerTurn",
-      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
       "module": "GOLDTL",
       "va": "0x00540020",
       "basis": "native"
@@ -233,7 +228,7 @@
         "offered = 0"
       ],
       "doc": "A new game clears the dynasty records, so the chance of every dynasty starts at 0.",
-      "src": "spiel.c:7060"
+      "src": "gm_KillAllSpieler:12"
     },
     {
       "from": "*",
@@ -251,7 +246,7 @@
       "to": "*",
       "event": "load",
       "doc": "The saved chance replaces the current one (savegame version 0x10014 or later; older savegames keep the cleared value).",
-      "src": "loadsave.c:3743"
+      "src": "ls_LoadDynamicEntities:63"
     }
   ],
   "notes": [

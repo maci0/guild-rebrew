@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 1154" width="662" height="1154" role="img" aria-labelledby="t d" data-machine="runtime-d3-floor-water-prepare" data-body="0 74 662 1080">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 1154" width="662" height="1154" role="img" aria-labelledby="t d" data-machine="runtime-d3-floor-water-prepare" data-key="0d6489496914" data-body="0 74 662 1080">
 <title id="t">Floor tile water build</title><desc id="d">PrepareFloorWater builds the water layer of one terrain tile. It finds the tile's texture slot named WASSER (water), derives a water mask and a water height map from the tile, groups connected water cells into regions with their own animated texture, and builds the per cell strip and triangle tables that the renderer draws. A tile without water releases everything from an earlier build. The file sits under Units/m_alloc by address, it is 3D terrain code.</desc>
 <style>
 .fa-bg{fill:#0a1130}

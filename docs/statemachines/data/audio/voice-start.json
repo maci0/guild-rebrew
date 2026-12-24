@@ -8,14 +8,12 @@
   "summary": "sb_StartVoice makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
       "function": "sb_StartVoice",
       "module": "GOLDTL",
       "va": "0x00423670",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
       "function": "sb_StartVoice",
       "module": "GOLD",
       "va": "0x00427110",
@@ -225,7 +223,7 @@
         "flag_fade_in = 0",
         "result = 0"
       ],
-      "src": "sb_StartVoice.c:40",
+      "src": "sb_StartVoice:20",
       "doc": "Sound is available, so the start sequence begins."
     },
     {
@@ -235,14 +233,14 @@
       "actions": [
         "result = 0"
       ],
-      "src": "sb_StartVoice.c:36",
+      "src": "sb_StartVoice:16",
       "doc": "The game runs without a sample driver. Nothing is played."
     },
     {
       "from": "load",
       "to": "pick",
       "guard": "loaded",
-      "src": "sb_StartVoice.c:51",
+      "src": "sb_StartVoice:31",
       "doc": "The sound data is already in memory."
     },
     {
@@ -255,7 +253,7 @@
       "calls": [
         "sb_FindSampleBank"
       ],
-      "src": "sb_StartVoice.c:46",
+      "src": "sb_StartVoice:26",
       "doc": "The sample belongs to no loaded sample bank, so its data cannot be fetched."
     },
     {
@@ -269,7 +267,7 @@
         "sb_LoadEntry"
       ],
       "doc": "The result of sb_LoadEntry is returned as is.",
-      "src": "sb_StartVoice.c:43"
+      "src": "sb_StartVoice:23"
     },
     {
       "from": "load",
@@ -278,21 +276,21 @@
         "sb_FindSampleBank",
         "sb_LoadEntry"
       ],
-      "src": "sb_StartVoice.c:43",
+      "src": "sb_StartVoice:23",
       "doc": "The sound data was not in memory and is loaded from its sample bank file now."
     },
     {
       "from": "pick",
       "to": "decoder",
       "guard": "sample_type == 1",
-      "src": "sb_StartVoice.c:53",
+      "src": "sb_StartVoice:33",
       "doc": "The sample is a single recording. That recording is used."
     },
     {
       "from": "pick",
       "to": "decoder",
       "guard": "sample_type == 2 && fixed",
-      "src": "sb_StartVoice.c:58",
+      "src": "sb_StartVoice:38",
       "doc": "The caller fixed which variation to play (prioritised voice). The index comes from the voice's priority field."
     },
     {
@@ -305,7 +303,7 @@
       "calls": [
         "rand"
       ],
-      "src": "sb_StartVoice.c:61",
+      "src": "sb_StartVoice:41",
       "doc": "One variation of the group is picked at random so repeated sounds do not all sound the same."
     },
     {
@@ -314,7 +312,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "sb_StartVoice.c:66",
+      "src": "sb_StartVoice:46",
       "doc": "The sample record has an unknown kind. The start is aborted."
     },
     {
@@ -324,7 +322,7 @@
       "actions": [
         "ext = 1"
       ],
-      "src": "sb_StartVoice.c:71",
+      "src": "sb_StartVoice:51",
       "doc": "The recording is a WAV file."
     },
     {
@@ -334,7 +332,7 @@
       "actions": [
         "ext = 2"
       ],
-      "src": "sb_StartVoice.c:74",
+      "src": "sb_StartVoice:54",
       "doc": "The recording is an MP3 file."
     },
     {
@@ -343,7 +341,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "sb_StartVoice.c:77",
+      "src": "sb_StartVoice:57",
       "doc": "The recording has an unknown format. The start is aborted."
     },
     {
@@ -356,7 +354,7 @@
       "calls": [
         "msx_SetSampleData"
       ],
-      "src": "sb_StartVoice.c:86",
+      "src": "sb_StartVoice:66",
       "doc": "The sound library rejected the data. The start is aborted."
     },
     {
@@ -365,7 +363,7 @@
       "calls": [
         "msx_SetSampleData"
       ],
-      "src": "sb_StartVoice.c:89",
+      "src": "sb_StartVoice:69",
       "doc": "The data was accepted. Loudness and pan are set next."
     },
     {
@@ -380,7 +378,7 @@
         "msx_SetSamplePan"
       ],
       "doc": "The sound begins silently and will swell up. fade_start_tick = now, volume 0.",
-      "src": "sb_StartVoice.c:91"
+      "src": "sb_StartVoice:71"
     },
     {
       "from": "volume",
@@ -389,7 +387,7 @@
         "msx_SetSampleVolume",
         "msx_SetSamplePan"
       ],
-      "src": "sb_StartVoice.c:95",
+      "src": "sb_StartVoice:75",
       "doc": "No fade in was asked for. The sound will start at the voice's loudness."
     },
     {
@@ -404,7 +402,7 @@
         "msx_StartSample"
       ],
       "doc": "Sample loop count 1, repeat_start_tick 0. The repeat is done by sb_UpdateVoices.",
-      "src": "sb_StartVoice.c:101"
+      "src": "sb_StartVoice:81"
     },
     {
       "from": "loop",
@@ -417,7 +415,7 @@
         "msx_StartSample"
       ],
       "doc": "The sound is given the number of repetitions stored in the voice. Sample loop count = voice->loop_count.",
-      "src": "sb_StartVoice.c:105"
+      "src": "sb_StartVoice:85"
     }
   ],
   "notes": [

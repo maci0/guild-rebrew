@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1752 836" width="1752" height="836" role="img" aria-labelledby="t d" data-machine="he-run-spionage" data-body="0 74 1752 762">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1752 836" width="1752" height="836" role="img" aria-labelledby="t d" data-machine="he-run-spionage" data-key="685aedeac361" data-body="0 74 1752 762">
 <title id="t">Spionage (spy) job</title><desc id="d">Runs action kind 0x18. A hired spy is spawned, walks from building to building in the town and, when the job time is over, walks to the watched house and delivers a report. Every state change is requested with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x18 is HE_SPIONAGE (espionage) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

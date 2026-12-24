@@ -59,15 +59,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not saving | call | `!mode4` | Nothing saved | The game is not in the mode that allows a network save. |  |  | `ls_SaveNetworkGame.c:56` |
-| 1 | Not saving | call |  | Sync before save | A network save starts and old answers are forgotten. | `answers = 0` |  | `ls_SaveNetworkGame.c:52` |
-| 2 | Sync before save | step |  | Header probe | All clients stand at the same point. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame.c:57` |
-| 3 | Header probe | step |  | Collect answers | The header checksum is known and announced to all players. |  | `ls_LoadSavePreview` `ls_WriteSaveHeader` `ls_LoadSavegameHeader` `vfs_CalcCrc32` `cm_RequestSysMessage` | `ls_SaveNetworkGame.c:84` |
-| 4 | Collect answers | step | `answers < players` | Collect answers | Some players have not answered yet. |  | `cm_StepCommandQueue` | `ls_SaveNetworkGame.c:86` |
-| 5 | Collect answers | step |  | Sync after answers | Every player has reported, so all can save together. |  |  | `ls_SaveNetworkGame.c:95` |
-| 6 | Sync after answers | step |  | Write server part | All clients are at the same point again. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame.c:95` |
-| 7 | Write server part | step |  | Write client part | The file for the server is on disk. Next comes the player's own file. | `files++` | `ls_SaveGame` | `ls_SaveNetworkGame.c:97` |
-| 8 | Write client part | step |  | Saved | The client part is on disk. It replaces the header only probe file of the same name. | `files++` | `ls_SaveGame` `d2_ShowStatusBanner` | `ls_SaveNetworkGame.c:99` |
+| 0 | Not saving | call | `!mode4` | Nothing saved | The game is not in the mode that allows a network save. |  |  | `ls_SaveNetworkGame:16` |
+| 1 | Not saving | call |  | Sync before save | A network save starts and old answers are forgotten. | `answers = 0` |  | `ls_SaveNetworkGame:12` |
+| 2 | Sync before save | step |  | Header probe | All clients stand at the same point. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame:17` |
+| 3 | Header probe | step |  | Collect answers | The header checksum is known and announced to all players. |  | `ls_LoadSavePreview` `ls_WriteSaveHeader` `ls_LoadSavegameHeader` `vfs_CalcCrc32` `cm_RequestSysMessage` | `ls_SaveNetworkGame:44` |
+| 4 | Collect answers | step | `answers < players` | Collect answers | Some players have not answered yet. |  | `cm_StepCommandQueue` | `ls_SaveNetworkGame:46` |
+| 5 | Collect answers | step |  | Sync after answers | Every player has reported, so all can save together. |  |  | `ls_SaveNetworkGame:55` |
+| 6 | Sync after answers | step |  | Write server part | All clients are at the same point again. |  | `cm_SaveGameAndWait` | `ls_SaveNetworkGame:55` |
+| 7 | Write server part | step |  | Write client part | The file for the server is on disk. Next comes the player's own file. | `files++` | `ls_SaveGame` | `ls_SaveNetworkGame:57` |
+| 8 | Write client part | step |  | Saved | The client part is on disk. It replaces the header only probe file of the same name. | `files++` | `ls_SaveGame` `d2_ShowStatusBanner` | `ls_SaveNetworkGame:59` |
 
 ## Events
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Every client of the network game runs this function: system message 15 (command.c:10486) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop.c:749). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (command.c:10500, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (loadsave.c:546).
-- The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame.c:71,76).
-- The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame.c:86).
+- Every client of the network game runs this function: system message 15 (cm_ExSysMessage:128) stores the save slot and title on all machines, and each main loop then calls ls_SaveNetworkGame (main_RunFrameLoop:531). Each client sends system message 0x10 with its own entity id and header CRC and waits for one per player. The handler of message 0x10 (cm_ExSysMessage:142, GOLDTL 0x004c9830 to 0x004c985f) only stores the pair in the first free slot of ls_NetSavePeerChecksums and writes no file. Each client then writes its own .SRV and .SAV files, and ls_WriteSaveHeader stores the eight collected CRCs in the header (ls_WriteSaveHeader:160).
+- The results of both ls_SaveGame calls and of ls_WriteSaveHeader in the header probe are not checked. When the probe file cannot be opened for writing or reading, that step is skipped and the CRC sent stays 0 (ls_SaveNetworkGame:31,36).
+- The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame:46).
 - GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC.

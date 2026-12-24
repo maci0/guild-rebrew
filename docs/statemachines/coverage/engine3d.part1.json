@@ -1,335 +1,379 @@
 [
   {
-    "file": "src/Develop/Units/d3/d3_RestoreItemStates.c",
+    "functions": ["d3_RestoreItemStates"],
     "verdict": "stateless",
     "reason": "GOLD helper that walks a list and writes saved item words back into their items; it keeps no state between calls and branches only on list bounds."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
+    "functions": ["EvtSensenmann"],
     "verdict": "machine",
     "machine": "evt-sensenmann"
   },
   {
-    "file": "src/Develop/Units/d3/PreloadAnim.c",
+    "functions": ["PreloadAnim"],
     "verdict": "machine",
     "machine": "d3-anim-stream-preload"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
+    "functions": ["anm_QueueAnimalModel", "anm_QueueDefaultAnimalModels", "anm_SpawnQueuedAnimals"],
     "verdict": "machine",
     "machine": "anm-queued-animal-models"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_SetLowPolyMode.c",
+    "functions": ["ch_SetLowPolyMode"],
     "verdict": "machine",
     "machine": "ch-low-poly-mode"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c",
+    "functions": ["cut_StartSceneCutscene"],
     "verdict": "machine",
     "machine": "cut-start-scene-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c",
+    "functions": ["cut_UpdateActiveBombs"],
     "verdict": "machine",
     "machine": "cut-active-bombs"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateObjectMemorySize.c",
+    "functions": ["d3_AccumulateObjectMemorySize"],
     "verdict": "stateless",
     "reason": "Visitor callback that adds one object's memory size to a running total; no state variable or mode."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AdjustCameraHeight.c",
+    "functions": ["d3_AdjustCameraHeight"],
     "verdict": "machine",
     "machine": "d3-camera-height-follow"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AdvanceMatSlot.c",
+    "functions": ["d3_AdvanceMatSlot"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyBuildingTextureSet.c",
+    "functions": ["d3_ApplyBuildingTextureSet"],
     "verdict": "stateless",
     "reason": "Selects the texture sets for all levels of a building prototype on one object; a loop over levels with name prefix filters, no retained state."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
+    "functions": ["d3_ApplyGraphicsOptions"],
     "verdict": "machine",
     "machine": "d3-graphics-options-apply"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AttachMatchingAnimation.c",
+    "functions": ["d3_AttachMatchingAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },
   {
-    "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
+    "functions": ["d3_BeginScenePass"],
     "verdict": "machine",
     "machine": "d3-scene-pass"
   },
   {
-    "file": "src/Develop/Units/d3/d3_BeginSelectionBox.c",
+    "functions": ["d3_BeginSelectionBox"],
     "verdict": "machine",
     "machine": "d3-selection-box"
   },
   {
-    "file": "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
+    "functions": ["d3_BindEntitySceneObject"],
     "verdict": "machine",
     "machine": "d3-bind-entity-scene-object"
   },
   {
-    "file": "src/Develop/Units/d3/d3_BlendMeshVertices.c",
+    "functions": ["d3_BlendMeshVertices", "d3_CalcMorphFrameWeights"],
     "verdict": "stateless",
     "reason": "Per-vertex blending of animation frames into the render vertices. The branches pick one of three unrolled emission blocks by the number of visible morph layers (1 to 3). Native GOLDTL 0x00435910 checked: no global writes, only float constant reads and calls to d3_SelectBaseMorphSlot and d3_CalcMorphFrameWeights."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildFloorBlendWeights.c",
+    "functions": ["d3_BuildFloorBlendWeights"],
     "verdict": "stateless",
     "reason": "GOLD helper that computes a fixed-point blend ramp for floor texture layers; arithmetic only. Native GOLD 0x0043f080 checked: no global access and no calls."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
+    "functions": ["d3_BuildFloorTileTextures"],
     "verdict": "machine",
     "machine": "d3-gold-floor-tile-texture-build"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearSceneState.c",
+    "functions": ["d3_ClearSceneState"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_CloseBookPagerDialog.c",
+    "functions": ["d3_CloseBookPagerDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-book-lifecycle",
     "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD d3_CloseBookPagerDialog modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c",
+    "functions": ["D3DXMatrixIdentity", "d3_CollectObjectScreenCorners"],
     "verdict": "stateless",
     "reason": "Finds the texture slot named in selectionBounds[0], projects the mesh vertices and records the four extreme screen corners of the faces that use that texture, setting the hit byte at +0x84. Geometry only. Native GOLDTL 0x00444ff0 checked: no global writes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateFlightAnimation.c",
+    "functions": ["d3_CreateFlightAnimation"],
     "verdict": "part-of",
     "machine": "d3-path-anim-playback",
     "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0: option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
   },
   {
-    "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
+    "functions": [
+      "d2_PackColorForPixelFormat",
+      "d3_ApplyGammaRamp",
+      "d3_ClearDisplayAdapterList",
+      "d3_CompareDisplayModes",
+      "d3_CreateGraphicsDevice",
+      "d3_DisplaySetupDlgProc",
+      "d3_DrawOverlayText",
+      "d3_EnumerateDisplayAdapters",
+      "d3_FormatDisplayMode",
+      "d3_FormatGuid",
+      "d3_GetFormatBpp",
+      "d3_GetFormatName",
+      "d3_InvalidateDeviceResources",
+      "d3_LoadSavedDisplayConfig",
+      "d3_ParseDisplayMode",
+      "d3_ParseGuid",
+      "d3_PresentFrame",
+      "d3_ReleaseGraphicsInterfaces",
+      "d3_RemoveDisplayAdapter",
+      "d3_ResetGraphicsDevice",
+      "d3_RestoreDeviceResources",
+      "d3_SetGammaParams",
+      "d3_ShowDisplaySetupDialog",
+      "d3_TestCooperativeLevel",
+      "dd_BeginLines",
+      "dd_EndLines",
+      "dd_Line",
+      "gfx_UnpackPixelRgb"
+    ],
     "verdict": "machine",
     "machine": "d3-graphics-device-create"
   },
   {
-    "file": "src/Develop/Units/d3/d3_DeinitUniverse.c",
+    "functions": ["d3_DeinitUniverse"],
     "verdict": "machine",
     "machine": "d3-universe-state-flags"
   },
   {
-    "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
+    "functions": ["d3_DispatchBinaryChunks"],
     "verdict": "machine",
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "file": "src/Develop/Units/d3/d3_DisposeObject.c",
+    "functions": ["d3_DisposeObject"],
     "verdict": "machine",
     "machine": "d3-object-dispose"
   },
   {
-    "file": "src/Develop/Units/d3/d3_interface.c",
+    "functions": [
+      "d3_CreateSceneResource",
+      "d3_DisposeSceneContext",
+      "d3_DrawRotatedTextureQuad",
+      "d3_MoveObjectToScene",
+      "d3_RefreshObjectEffects",
+      "d3_ReleaseSceneResource",
+      "d3_SelectSceneContext",
+      "d3_TransferObjectSceneCallback"
+    ],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_EndCameraAndUiMode.c",
+    "functions": ["d3_EndCameraAndUiMode"],
     "verdict": "machine",
     "machine": "d3-camera-control"
   },
   {
-    "file": "src/Develop/Units/d3/d3_EndScenePass.c",
+    "functions": ["d3_EndScenePass"],
     "verdict": "part-of",
     "machine": "d3-scene-pass"
   },
   {
-    "file": "src/Develop/Units/d3/d3_FinalizeBinMeshSection.c",
+    "functions": ["d3_FinalizeBinMeshSection"],
     "verdict": "part-of",
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "file": "src/Develop/Units/d3/d3_FinalizeMeshSection.c",
+    "functions": ["d3_FinalizeMeshSection"],
     "verdict": "part-of",
     "machine": "d3-text-block-parser"
   },
   {
-    "file": "src/Develop/Units/d3/d3_GenerateEnvironmentTexCoords.c",
+    "functions": ["d3_GenerateEnvironmentTexCoords"],
     "verdict": "stateless",
     "reason": "GOLD: computes environment map texture coordinates from morph or static normals; arithmetic only. Native GOLD 0x00458e60 checked: no global writes, only constant reads."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetNextSceneNode.c",
+    "functions": ["d3_GetNextSceneNode"],
     "verdict": "stateless",
     "reason": "Iterator step: returns the next node; only when the node's +0x1f8 mode is 0 does it skip nodes whose bit 0 of +0x210 is clear. No state besides the list position passed in."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetShadowPlaneHeight.c",
+    "functions": ["d3_GetShadowPlaneHeight", "d3_RenderObjectShadowMap"],
     "verdict": "stateless",
     "reason": "d3_GetShadowPlaneHeight returns the ground height under an object. The GOLD d3_RenderObjectShadowMap in the same file (native 0x0045be00 checked) rasterizes the shadow: it increments 0x633dc0, which d3_RenderSceneObject zeroes right before the call and tests right after (a result passed through a global), sets bit 0x10 of +0x210 and holds the locked surface in 0x1463590 only while rasterizing. Neither keeps a mode or status."
   },
   {
-    "file": "src/Develop/Units/d3/d3_HandleCameraLevelKey.c",
+    "functions": ["d3_HandleCameraLevelKey"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },
   {
-    "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
+    "functions": ["d3_HandleDebugCameraHotkeys"],
     "verdict": "machine",
     "machine": "d3-debug-camera-hotkeys"
   },
   {
-    "file": "src/Develop/Units/d3/d3_HandleEventNone.c",
+    "functions": ["d3_HandleEventNone"],
     "verdict": "stateless",
     "reason": "Empty event handler that returns 1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InflateObject.c",
+    "functions": ["d3_InflateObject"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
     "reason": "GOLD: builds the vertex and face banks of an object from its model data and sets bit 4 of +0x210. These are the banks that bit 1 of d3_UniverseStateFlags records as released. Read in C only."
   },
   {
-    "file": "src/Develop/Units/d3/d3_Init.c",
+    "functions": ["d3_Init"],
     "verdict": "machine",
     "machine": "d3-engine-init"
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitFloorChunkGeometry.c",
+    "functions": ["d3_InitFloorChunkGeometry"],
     "verdict": "part-of",
     "machine": "d3-floor-chunk-lod",
     "reason": "GOLD: allocates a floor chunk's point, polygon, split and bp buffers when missing and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), which is the start condition of d3-floor-chunk-lod."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitUniverse.c",
+    "functions": ["d3_InitUniverse"],
     "verdict": "part-of",
     "machine": "d3-universe-state-flags"
   },
   {
-    "file": "src/Develop/Units/d3/d3_LeaveSceneCamerasUnchanged.c",
+    "functions": ["d3_LeaveSceneCamerasUnchanged"],
     "verdict": "stateless",
     "reason": "Empty function."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadCachedModel.c",
+    "functions": ["d3_LoadCachedModel"],
     "verdict": "stateless",
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
   },
   {
-    "file": "src/Develop/Units/d3/d3_MatchObjectTypeMask.c",
+    "functions": ["d3_MatchObjectTypeMask"],
     "verdict": "lookup",
     "reason": "Maps an object kind (0 to 8) to one bit of a visit mask and tests it; a fixed switch table."
   },
   {
-    "file": "src/Develop/Units/d3/d3_PanCameraFromInput.c",
+    "functions": ["d3_PanCameraFromInput"],
     "verdict": "machine",
     "machine": "d3-camera-edge-pan"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ParseMatBlendMode.c",
+    "functions": ["d3_ParseMatBlendMode"],
     "verdict": "part-of",
     "machine": "d3-text-block-parser"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ParseTextBlock.c",
+    "functions": ["d3_ParseTextBlock"],
     "verdict": "machine",
     "machine": "d3-text-block-parser"
   },
   {
-    "file": "src/Develop/Units/d3/d3_PreloadLowPolyAnims.c",
+    "functions": ["d3_PreloadLowPolyAnims"],
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
   },
   {
-    "file": "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c",
+    "functions": ["d3_PrepareObjectMaterialClipPlane"],
     "verdict": "machine",
     "machine": "d3-gold-material-clip-plane"
   },
   {
-    "file": "src/Develop/Units/d3/d3_QuantizeImagePixels.c",
+    "functions": ["d3_QuantizeImagePixels"],
     "verdict": "stateless",
     "reason": "Colour quantization pixel loop, same algorithm as d3_QuantizeImagePixels; the dithering direction toggle is local. Native GOLDTL 0x0041c470 checked: no global writes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RasterizeHeightRows.c",
+    "functions": ["d3_FillHeightSpan", "d3_RasterizeHeightRows"],
     "verdict": "stateless",
     "reason": "GOLD scanline fill of height values. It advances the global edge accumulators (0xfc5334, 0xfc533c, 0xfc2de8 and the row pointers) that d3_SetupLeftEdgeStep and d3_SetupRightEdgeStep set for each triangle, so they restart with every triangle. Native GOLD 0x00459fa0 checked, same globals."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c",
+    "functions": ["d3_RasterizeHeightTriangle", "d3_SetupRightEdgeStep"],
     "verdict": "stateless",
     "reason": "Sorts the three vertices into the global raster vertex arrays, sets up the edges and calls d3_RasterizeTriangleSpans twice; those globals are per-triangle working registers. Native GOLDTL 0x00456080 checked."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RasterizeTriangleSpans.c",
+    "functions": ["d3_RasterizeTriangleSpans"],
     "verdict": "stateless",
     "reason": "Triangle span rasterizer; numeric loops over edges and rows."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReadRegistryConfig.c",
+    "functions": ["d3_ReadRegistryConfig"],
     "verdict": "machine",
     "machine": "d3-lod-mode"
   },
   {
-    "file": "src/Develop/Units/d3/d3_RebuildFloorLightMask.c",
+    "functions": ["round_to_int"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update"
   },
   {
-    "file": "src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c",
+    "functions": [
+      "CopyBytes",
+      "d3_BuildFloorChunkBounds",
+      "d3_LoadFloorPatchFromSpec",
+      "d3_PrepareFloorWaterBatch",
+      "d3_ReloadFloorTextureMipmaps"
+    ],
     "verdict": "stateless",
     "reason": "GOLD floor helpers (texture layer rebuild, mipmap reload, patch load from a spec, chunk bounds, water batch). They build data in one pass; the floor texture mode they read is modelled in d3-floor-texture-mode. d3_PrepareFloorWaterBatch also adds to per-frame face and vertex counters and appends faces to the render queue (cursor 0xfc2dc8, count 0xfc2dcc), a queue and not a mode. Native GOLD 0x00442390, 0x00442ac0 and 0x004430c0 checked."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitSceneLevel.c",
+    "functions": ["d3_InitSceneLevel"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_FindFreeSceneContext.c",
+    "functions": ["d3_FindFreeSceneContext"],
     "verdict": "part-of",
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_Shutdown.c",
+    "functions": ["d3_Shutdown"],
     "verdict": "part-of",
     "machine": "d3-engine-init"
   },
   {
-    "file": "src/Develop/Units/d3/StartObjectTransformAnimation.c",
+    "functions": ["StartObjectTransformAnimation"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateCameraToStoredTransform.c",
+    "functions": ["d3_AnimateCameraToStoredTransform"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateObjectTransform.c",
+    "functions": ["d3_AnimateObjectTransform"],
     "verdict": "part-of",
     "machine": "d3-camera-control"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearSelectionBox.c",
+    "functions": ["d3_ClearSelectionBox"],
     "verdict": "part-of",
     "machine": "d3-selection-box"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
+    "functions": ["d3_DrawDragSelectionBox", "d3_UpdateControllableBoxHighlights", "d3_UpdateSelectionBoxHighlights"],
     "verdict": "part-of",
     "machine": "d3-selection-box"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SpawnBombObject.c",
+    "functions": ["d3_SpawnBombObject"],
     "verdict": "part-of",
     "machine": "cut-active-bombs"
   }

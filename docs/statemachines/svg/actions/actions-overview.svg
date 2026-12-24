@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 460" width="995" height="460" role="img" aria-labelledby="t d" data-machine="actions-overview" data-body="0 74 995 386">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 995 460" width="995" height="460" role="img" aria-labelledby="t d" data-machine="actions-overview" data-key="6d18e1ff93f7" data-body="0 74 995 386">
 <title id="t">Actions (Handlungen) overview</title><desc id="d">An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it. Each kind of action is a child of the action record lifecycle.</desc>
 <style>
 .fa-bg{fill:#0a1130}

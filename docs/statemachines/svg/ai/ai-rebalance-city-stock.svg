@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1682 744" width="1682" height="744" role="img" aria-labelledby="t d" data-machine="ai-rebalance-city-stock" data-body="0 74 1682 670">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1682 744" width="1682" height="744" role="img" aria-labelledby="t d" data-machine="ai-rebalance-city-stock" data-key="43184d765d4e" data-body="0 74 1682 670">
 <title id="t">Lager Meister city stock rebalance</title><desc id="d">ai_RebalanceCityStock is the sale led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, loads the first goods plan and further matching plans as sale lines, lists purchases from the same trade partner, moves credits between town accounts and sends a kind 0x0b trade message.</desc>
 <style>
 .fa-bg{fill:#0a1130}

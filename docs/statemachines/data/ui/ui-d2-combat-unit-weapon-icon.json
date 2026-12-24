@@ -9,7 +9,6 @@
   "stateVar": "g_9b4840[i].name",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
       "function": "d2_UpdateCombatUnitHud",
       "module": "GOLDTL",
       "va": "0x004d0a20",
@@ -100,7 +99,7 @@
         "d2_SetElementScale"
       ],
       "doc": "First weapon record seen: add the icon element for weapon + 0xdf.",
-      "src": "d2_UpdateCombatUnitHud.c:241"
+      "src": "d2_UpdateCombatUnitHud:64"
     },
     {
       "from": "shown",
@@ -117,7 +116,7 @@
         "d2_SetElementScale"
       ],
       "doc": "Weapon changed: destroy the old element and add a new one.",
-      "src": "d2_UpdateCombatUnitHud.c:233"
+      "src": "d2_UpdateCombatUnitHud:56"
     },
     {
       "from": "shown",
@@ -128,7 +127,7 @@
         "ammo_text = (ammo_class == 1 || ammo_class == 2) && has_item"
       ],
       "doc": "The icon already shows this weapon. Only the count label is refreshed.",
-      "src": "d2_UpdateCombatUnitHud.c:237"
+      "src": "d2_UpdateCombatUnitHud:60"
     }
   ],
   "notes": [

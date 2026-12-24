@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_RenderSceneCameras",
-      "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
       "module": "GOLDTL",
       "va": "0x004441c0",
       "basis": "source"

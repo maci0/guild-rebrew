@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 248" width="844" height="248" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkermeister-menu" data-body="0 74 844 174">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 248" width="844" height="248" role="img" aria-labelledby="t d" data-machine="ui-d2-kerkermeister-menu" data-key="01cdcd59e930" data-body="0 74 844 174">
 <title id="t">Kerkermeister menu loop</title><desc id="d">Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when main_RunFrameLoop returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 766" width="787" height="766" role="img" aria-labelledby="t d" data-machine="ai-start-dunkle-ecke" data-body="0 74 787 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 766" width="787" height="766" role="img" aria-labelledby="t d" data-machine="ai-start-dunkle-ecke" data-key="a51c8789fe35" data-body="0 74 787 692">
 <title id="t">AI method 0x32 Dunkle Ecke (pick)</title><desc id="d">Pick callback of computer player method 0x32: do business in the dark corner (Dunkle Ecke) of a tavern. With stat 4 at a rank above 2 it accepts a preset request or sends an informant out from an own tavern; otherwise, or when that fails, it looks for crime evidence on sale in another owner's tavern.</desc>
 <style>
 .fa-bg{fill:#0a1130}

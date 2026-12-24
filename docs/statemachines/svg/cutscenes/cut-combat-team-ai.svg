@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1215 672" width="1215" height="672" role="img" aria-labelledby="t d" data-machine="cut-combat-team-ai" data-body="0 74 1215 598">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1215 672" width="1215" height="672" role="img" aria-labelledby="t d" data-machine="cut-combat-team-ai" data-key="ceaca34c6358" data-body="0 74 1215 598">
 <title id="t">Give up, attack or flee (turn-based party AI)</title><desc id="d">Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit. No code refers to it, so it is probably unused.</desc>
 <style>
 .fa-bg{fill:#0a1130}

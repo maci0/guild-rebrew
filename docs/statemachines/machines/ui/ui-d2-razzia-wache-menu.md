@@ -46,14 +46,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player enters the Wache (guard house) room that can order a Razzia (raid). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRazziaWacheMenu.c:30` |
-| 1 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRazziaWacheMenu.c:43` |
-| 2 | Menu loop | click-ausruesten | `ui_flag_200` | Menu loop | Opens the equipment dialog to arm the guards. | `opened = 2` | `d2_RunEquipmentDialog` | `d2_RunRazziaWacheMenu.c:46` |
-| 3 | Menu loop | click-razzia | `ui_flag_200` | Menu loop | Opens the dialog that orders a raid on a suspect building. | `opened = 3` | `d2_OpenRazziaDialog` | `d2_RunRazziaWacheMenu.c:49` |
-| 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the spy picker to choose a building to scout. | `opened = 4` | `d2_StartThievesGuildSpyPicker` | `d2_RunRazziaWacheMenu.c:52` |
-| 5 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the information dialog shared with the Diebesgilde (thieves guild). | `opened = 5` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRazziaWacheMenu.c:55` |
-| 6 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to load a cart of this building. | `opened = 6` | `d2_OpenTransportPanel` | `d2_RunRazziaWacheMenu.c:58` |
-| 7 | Menu loop | loop-end |  | Closed | The player leaves the guard house. |  |  | `d2_RunRazziaWacheMenu.c:61` |
+| 0 | Not running | enter |  | Menu loop | The player enters the Wache (guard house) room that can order a Razzia (raid). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRazziaWacheMenu:16` |
+| 1 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the selected building. Second argument is sv_SelectedBuilding+0x14. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunRazziaWacheMenu:29` |
+| 2 | Menu loop | click-ausruesten | `ui_flag_200` | Menu loop | Opens the equipment dialog to arm the guards. | `opened = 2` | `d2_RunEquipmentDialog` | `d2_RunRazziaWacheMenu:32` |
+| 3 | Menu loop | click-razzia | `ui_flag_200` | Menu loop | Opens the dialog that orders a raid on a suspect building. | `opened = 3` | `d2_OpenRazziaDialog` | `d2_RunRazziaWacheMenu:35` |
+| 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the spy picker to choose a building to scout. | `opened = 4` | `d2_StartThievesGuildSpyPicker` | `d2_RunRazziaWacheMenu:38` |
+| 5 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the information dialog shared with the Diebesgilde (thieves guild). | `opened = 5` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRazziaWacheMenu:41` |
+| 6 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to load a cart of this building. | `opened = 6` | `d2_OpenTransportPanel` | `d2_RunRazziaWacheMenu:44` |
+| 7 | Menu loop | loop-end |  | Closed | The player leaves the guard house. |  |  | `d2_RunRazziaWacheMenu:47` |
 
 ## Events
 

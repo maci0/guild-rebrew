@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573 307" width="573" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-beat-up" data-body="0 74 573 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 573 307" width="573" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-beat-up" data-key="90aeae457a3b" data-body="0 74 573 233">
 <title id="t">Run: Verpruegeln (beat up)</title><desc id="d">Executes method 0x18: the character has a victim beaten up. An action message of kind 0x1a (HE_PRUEGEL) is sent with the victim at +0x60, a building picked by gm_SelectRandomEntityCandidate at +0x58 (the victim's home or current building, or a random building of a fixed type list) and the order's value +0x10 at +0x84.</desc>
 <style>
 .fa-bg{fill:#0a1130}

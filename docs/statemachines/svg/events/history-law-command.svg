@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749 302" width="749" height="302" role="img" aria-labelledby="t d" data-machine="history-law-command" data-body="0 74 749 228">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749 302" width="749" height="302" role="img" aria-labelledby="t d" data-machine="history-law-command" data-key="e1fccd40a49e" data-body="0 74 749 228">
 <title id="t">Chronicle law change</title><desc id="d">The commands GESETZ and GESETZ_REL change one of two town laws: RECHTSPRECHUNG_HAERTE (severity of justice, law 0) or AEMTEREINKOMMEN (income of offices, law 0xf). GESETZ sets a value; GESETZ_REL was meant to add to or subtract from the current one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

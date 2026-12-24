@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBaumeister",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBaumeister.c",
       "module": "GOLDTL",
       "va": "0x0049e1e0",
       "status": "RELOC",
@@ -195,7 +194,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister.c:34",
+      "src": "ai_StartBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -205,7 +204,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister.c:34",
+      "src": "ai_StartBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,7 +214,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBaumeister.c:34",
+      "src": "ai_StartBaumeister:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -223,13 +222,13 @@
       "to": "rejected",
       "guard": "game_time < 4 || busy != 0 || office != 0xa || a1 != 0",
       "returns": "0",
-      "src": "ai_StartBaumeister.c:48",
+      "src": "ai_StartBaumeister:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-hall",
-      "src": "ai_StartBaumeister.c:48",
+      "src": "ai_StartBaumeister:15",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -240,7 +239,7 @@
         "gm_GetGuildHall"
       ],
       "returns": "0",
-      "src": "ai_StartBaumeister.c:52",
+      "src": "ai_StartBaumeister:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -249,7 +248,7 @@
       "calls": [
         "gm_GetGuildHall"
       ],
-      "src": "ai_StartBaumeister.c:52",
+      "src": "ai_StartBaumeister:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -262,7 +261,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBaumeister.c:57",
+      "src": "ai_StartBaumeister:24",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -273,7 +272,7 @@
         "gm_SumQueryEntryValues",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBaumeister.c:61",
+      "src": "ai_StartBaumeister:28",
       "doc": "The funds are sufficient. The town buildings are inspected."
     },
     {
@@ -287,7 +286,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "First building whose repair sub-method is accepted ends the scan.",
-      "src": "ai_StartBaumeister.c:81"
+      "src": "ai_StartBaumeister:48"
     },
     {
       "from": "c-scan",
@@ -296,7 +295,7 @@
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBaumeister.c:105",
+      "src": "ai_StartBaumeister:72",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -304,7 +303,7 @@
       "to": "rejected",
       "guard": "rnd8 != 0",
       "returns": "0",
-      "src": "ai_StartBaumeister.c:106",
+      "src": "ai_StartBaumeister:73",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -317,7 +316,7 @@
       ],
       "returns": "0x2f",
       "doc": "The master builder will have a category 3 building of a type other than 9 or 10 (a well, by the run callback's log tag) raised to type 9. out2 names the last such building found.",
-      "src": "ai_StartBaumeister.c:109"
+      "src": "ai_StartBaumeister:76"
     },
     {
       "from": "c-roll",
@@ -328,7 +327,7 @@
         "ret = 0x2f"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister.c:118",
+      "src": "ai_StartBaumeister:85",
       "doc": "No other building is free but a type 9 building is: it is upgraded to type 10."
     },
     {
@@ -343,20 +342,20 @@
         "ai_PrepareBuildSite"
       ],
       "returns": "0x2f",
-      "src": "ai_StartBaumeister.c:135",
+      "src": "ai_StartBaumeister:102",
       "doc": "Nothing can be upgraded, but a site for a new type 8 building was found."
     },
     {
       "from": "c-roll",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartBaumeister.c:141",
+      "src": "ai_StartBaumeister:108",
       "doc": "Nothing to upgrade and no site for a new building."
     }
   ],
   "notes": [
     "ai_StartBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.",
-    "The build site request leaves b1.kind unwritten in the code (comment at ai_StartBaumeister.c:28).",
+    "The build site request leaves b1.kind unwritten in the code (comment above ai_StartBaumeister).",
     "The building type meanings (9, 10, 8) are not named in the code."
   ]
 }

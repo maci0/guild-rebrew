@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1974 930" width="1974" height="930" role="img" aria-labelledby="t d" data-machine="ui-d2-gebaeude-optionen-dialog" data-body="0 74 1974 856">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1974 930" width="1974" height="930" role="img" aria-labelledby="t d" data-machine="ui-d2-gebaeude-optionen-dialog" data-key="895db254f5a4" data-body="0 74 1974 856">
 <title id="t">Gebaeude options panel</title><desc id="d">Options panel of a Gebaeude (building). The owner or user gets the management options, a stranger gets purchase options. Each option opens its own dialog; three options ask a yes or no question and act directly.</desc>
 <style>
 .fa-bg{fill:#0a1130}

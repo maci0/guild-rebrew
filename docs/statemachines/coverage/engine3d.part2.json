@@ -1,375 +1,460 @@
 [
   {
-    "file": "src/Develop/Units/d3/ts_texture.c",
+    "functions": [
+      "d3_AcquireCachedSurface",
+      "d3_AddPaletteColor",
+      "d3_AddRefTexture",
+      "d3_AllocTextureSlot",
+      "d3_AllocTextureSurface",
+      "d3_AllocateTexturePalette",
+      "d3_CloneTexture",
+      "d3_CloneTextureIfOpaque",
+      "d3_CreateHardwareTexture",
+      "d3_CreateSceneTexture",
+      "d3_CreateTexture",
+      "d3_CreateTextureSurface",
+      "d3_DetachAndReleaseTexture",
+      "d3_EnsureTextureSurface",
+      "d3_EvictOrCacheSurface",
+      "d3_FindTextureByName",
+      "d3_FindTextureVariant",
+      "d3_InitSurfaceCache",
+      "d3_InitTextures",
+      "d3_LerpRangeInt",
+      "d3_LoadAnimatedTextureFrames",
+      "d3_LoadOrReuseTexture",
+      "d3_LoadTexturePaletteBmp",
+      "d3_LoadTextureSurface",
+      "d3_PackTextureFlags",
+      "d3_ReleaseAllRenderTextures",
+      "d3_ReleaseTexture",
+      "d3_ReleaseTextureData",
+      "d3_ReleaseTextureInterface",
+      "d3_ReloadAllTextures",
+      "d3_ReloadTexture",
+      "d3_ResolveTexturePath",
+      "d3_SetTextureColorKey",
+      "d3_SetTextureFormatAndReload",
+      "d3_SetTextureRootPath",
+      "d3_ShutdownSurfaceCache",
+      "d3_ShutdownTextures",
+      "d3_StoreSurfaceCacheSlot",
+      "d3_SyncClonedTextureHandles",
+      "d3_UpdateAnimatedTextures",
+      "d3_UpdateTextureScrollOffsets"
+    ],
     "verdict": "machine",
     "machine": "d3-texture-bank-reload"
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderFloor.c",
+    "functions": ["copy0", "d3_RenderFloor"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "GOLD floor draw stage of the scene pass. Only the entry guards were read, see the machine notes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderScene.c",
+    "functions": ["d3_RenderScene"],
     "verdict": "machine",
     "machine": "d3-render-scene-frame",
     "reason": "Primary source of d3-render-scene-frame. Also a source of d3-gold-material-clip-plane."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
+    "functions": ["d3_RenderSceneCameras"],
     "verdict": "machine",
     "machine": "d3-render-scene-cameras"
   },
   {
-    "file": "src/Develop/Units/d3/d3_sky.c",
+    "functions": [
+      "InitColorTable",
+      "d3_CreateSky",
+      "d3_CreateSkyDomeBuffers",
+      "d3_CreateSkyLayer",
+      "d3_DestroySkySystem",
+      "d3_FreeSkyDome",
+      "d3_RebuildSkyDomeMesh",
+      "d3_ReleaseSkyDomeBuffers",
+      "d3_RemoveSkyLayer",
+      "d3_RenderSkyLayer",
+      "d3_ResetSkyDomeNormals",
+      "d3_SetSkyLayerScrollSpeed",
+      "d3_SetSkyLayerTexture",
+      "d3_SetSkyLayerTransition",
+      "d3_UpdateAndRenderSky"
+    ],
     "verdict": "machine",
     "machine": "d3-sky-dome-update"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResampleHeightMapRegion.c",
+    "functions": ["d3_ResampleHeightMapRegion"],
     "verdict": "stateless",
     "reason": "Hermite-resamples a square byte image in place, first the columns, then the rows, at the given sample spacing; pure function of its arguments. Native GOLDTL 0x00441f90 checked: no global writes, only calls to d3_EvalHermiteSpline."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
+    "functions": ["d3_ResetWorldSceneState"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SaveDisplayOptions.c",
+    "functions": ["d3_SaveDisplayOptions"],
     "verdict": "lookup",
     "reason": "Writes the display options to the registry; the switch only maps the fill mode value 1..3 to a stored setting."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
+    "functions": ["d3_SelectFloorChunkLod"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SelectObjectLod.c",
+    "functions": ["d3_SelectObjectLod"],
     "verdict": "machine",
     "machine": "d3-object-lod-select"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetFloorRenderMode.c",
+    "functions": ["d3_SetFloorRenderMode"],
     "verdict": "machine",
     "machine": "d3-floor-render-mode"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetFloorTextureMode.c",
+    "functions": ["d3_SetFloorTextureMode"],
     "verdict": "machine",
     "machine": "d3-floor-texture-mode"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetHighlightMode.c",
+    "functions": ["d3_SetHighlightMode"],
     "verdict": "machine",
     "machine": "d3-object-highlight-mode"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetRenderMaterialState.c",
+    "functions": ["d3_SetRenderMaterialState"],
     "verdict": "machine",
     "machine": "d3-render-material-state"
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetupLeftEdgeStep.c",
+    "functions": ["d3_SetupLeftEdgeStep"],
     "verdict": "stateless",
     "reason": "Rasteriser helper: computes the left edge slope and start x for one triangle edge into the global scan conversion registers, recomputed for every edge. Native GOLDTL 0x00456400 checked: it writes only those registers."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SpawnObject.c",
+    "functions": ["d3_SpawnObject"],
     "verdict": "machine",
     "machine": "d3-object-spawn"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StartAnimWeightBlend.c",
+    "functions": ["d3_StartAnimWeightBlend"],
     "verdict": "machine",
     "machine": "d3-anim-weight-blend-start"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StartCameraAnimation.c",
+    "functions": ["d3_StartCameraAnimation"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StartCameraFlight.c",
+    "functions": ["d3_StartCameraFlight"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StartChildAnimByName.c",
+    "functions": ["d3_StartChildAnimByName"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepBallisticProjectile.c",
+    "functions": ["d3_StepBallisticProjectile"],
     "verdict": "machine",
     "machine": "d3-projectile-flight"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepObjectBasisTransform.c",
+    "functions": ["d3_StepObjectBasisTransform"],
     "verdict": "part-of",
     "machine": "d3-free-camera-input",
     "reason": "One rotation or translation step along the node basis for the editor drag; keeps no state. Bytes not read."
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
+    "functions": ["d3_StepParticleEmitter"],
     "verdict": "machine",
     "machine": "d3-emitter-particle-slot"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepProjectile.c",
+    "functions": ["d3_StepProjectile"],
     "verdict": "machine",
     "machine": "d3-projectile-flight"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepProjectileHeun.c",
+    "functions": ["d3_StepProjectileHeun"],
     "verdict": "machine",
     "machine": "d3-projectile-flight"
   },
   {
-    "file": "src/Develop/Units/d3/d3_StepProjectilePhysics.c",
+    "functions": ["d3_StepProjectilePhysics"],
     "verdict": "machine",
     "machine": "d3-projectile-flight"
   },
   {
-    "file": "src/Develop/Units/d3/d3_TraceTerrainSegment.c",
+    "functions": ["d3_TraceTerrainSegment"],
     "verdict": "part-of",
     "machine": "d3-projectile-flight",
     "reason": "Terrain hit test that produces the terrain_hit input of the flight machine."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateAllObjectLods.c",
+    "functions": ["d3_UpdateAllObjectLods"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Visits every node with mask 0x40 and fires the update-mesh event."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
+    "functions": ["d3_UpdateAndRenderEffect"],
     "verdict": "machine",
     "machine": "d3-particle-effect-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateAnimatedFloorMaterials.c",
+    "functions": ["d3_UpdateAnimatedFloorMaterials"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "Advances floor texture frames, scroll and wave phases inside the water stage; phases are derived from elapsed ticks."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBloodParticles.c",
+    "functions": ["d3_UpdateBloodParticles"],
     "verdict": "stateless",
     "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_tools.c",
+    "functions": [
+      "d3_CreateExplosionEmitter",
+      "d3_CreateLensFlareEmitter",
+      "d3_CreateObjectParticleEffect",
+      "d3_CreateRain",
+      "d3_CreateSmokeEmitter",
+      "d3_CreateSnowEffect",
+      "d3_DestroyRain",
+      "d3_DestroySnowEffect",
+      "d3_InitLensFlareParticles",
+      "d3_InitSnowMipMaps",
+      "d3_RenderRainLines",
+      "d3_RenderSnowLines",
+      "d3_ResetParticleEmitter",
+      "d3_SetRainEffectOptions",
+      "d3_SetSnowEffectOptions",
+      "d3_SpawnBlutEffect",
+      "d3_SpawnRockDebrisEffect",
+      "d3_UpdateBloodSprayParticles",
+      "d3_UpdateExplosionParticles",
+      "d3_UpdateLensFlareParticles",
+      "d3_UpdateParticleEmitter",
+      "d3_UpdateParticleSystem",
+      "d3_UpdateRain",
+      "d3_UpdateRockDebrisParticles",
+      "d3_UpdateSmokeParticles",
+      "d3_UpdateSnowFlakes"
+    ],
     "verdict": "machine",
     "machine": "d3-blood-spray-particles"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c",
+    "functions": ["d3_UpdateBuildStageMeshes"],
     "verdict": "machine",
     "machine": "d3-build-stage-meshes"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildingInteriorState.c",
+    "functions": ["d3_UpdateBuildingInteriorState"],
     "verdict": "machine",
     "machine": "d3-building-interior-room-switch"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildingSceneScripts.c",
+    "functions": ["d3_UpdateBuildingSceneScripts"],
     "verdict": "machine",
     "machine": "d3-building-scene-scripts"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c",
+    "functions": ["d3_UpdateBuildingSlotVisibility"],
     "verdict": "machine",
     "machine": "d3-building-slot-visibility"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildingView.c",
+    "functions": ["d3_UpdateBuildingView"],
     "verdict": "machine",
     "machine": "d3-scene-view-context"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateBuildingWimpelTextures.c",
+    "functions": ["d3_UpdateBuildingWimpelTextures"],
     "verdict": "stateless",
     "reason": "Applies the owner colour texture set to the Wimpel (pennant) objects of a player and their buildings in one pass; derived from the dynasty record each call."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c",
+    "functions": ["d3_UpdateCameraAnimAndSunRays"],
     "verdict": "machine",
     "machine": "d3-camera-animation"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c",
+    "functions": ["d3_UpdateCameraAtScreenEdges"],
     "verdict": "machine",
     "machine": "d3-camera-edge-preset-view"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCameraController.c",
+    "functions": ["d3_UpdateCameraController"],
     "verdict": "machine",
     "machine": "d3-camera-controller"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCameraFromMouse.c",
+    "functions": ["d3_UpdateCameraFromMouse"],
     "verdict": "machine",
     "machine": "d3-camera-mouse-drag"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
+    "functions": ["d3_UpdateCannonAimCamera", "vec_add", "vec_scale"],
     "verdict": "machine",
     "machine": "d3-cannon-aim-recoil",
     "reason": "Primary source of d3-cannon-aim-recoil. Also a source of ui-d2-kanone-fire-input."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c",
+    "functions": ["d3_UpdateCannonAimMatrices"],
     "verdict": "part-of",
     "machine": "d3-cannon-aim-recoil",
     "reason": "Rebuilds the aim matrices each frame for the recoil view; keeps no state."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
+    "functions": ["d3_UpdateCannonProjectiles"],
     "verdict": "machine",
     "machine": "d3-cannon-projectile-slots"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateCharacterBoxSelection.c",
+    "functions": ["d3_UpdateCharacterBoxSelection"],
     "verdict": "machine",
     "machine": "d3-character-box-selection"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateChildObjectLightCallback.c",
+    "functions": ["d3_UpdateChildObjectLightCallback"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Child light refresh in the last stage of GOLD relighting."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
+    "functions": ["d3_UpdateConquerFlag"],
     "verdict": "machine",
     "machine": "d3-conquer-flag"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+    "functions": ["d3_UpdateDaylightPhase"],
     "verdict": "machine",
     "machine": "d3-daylight-phase"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateEntityTextureVariant.c",
+    "functions": ["d3_UpdateEntityTextureVariant"],
     "verdict": "lookup",
     "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c",
+    "functions": ["d3_UpdateFloorChunkLods"],
     "verdict": "machine",
     "machine": "d3-floor-chunk-lod-smoothing"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateFloorLighting.c",
+    "functions": ["d3_UpdateFloorLighting"],
     "verdict": "stateless",
     "reason": "Rebuilds the whole floor light byte map and the vertex colours from the lights in one pass, only when floor render flag 2 is clear and the floor has a light mask. Native GOLDTL 0x0043ef20 checked: no global writes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateFloorVisibility.c",
+    "functions": ["d3_UpdateFloorVisibility"],
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
     "reason": "Floor cell visibility stage of the frame: writes the per cell frustum byte and visible byte."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c",
+    "functions": ["d3_UpdateFreeCameraInput"],
     "verdict": "machine",
     "machine": "d3-free-camera-input"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c",
+    "functions": ["d3_UpdateFrustumCellVisibility"],
     "verdict": "machine",
     "machine": "d3-frustum-cell-visibility"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+    "functions": ["d3_UpdateLightningAndThunder"],
     "verdict": "machine",
     "machine": "d3-lightning-flash",
     "reason": "Primary source of d3-lightning-flash. Also a source of d3-sun-rays-fade."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
+    "functions": ["d3_UpdateMineExplosions"],
     "verdict": "machine",
     "machine": "d3-mine-explosion"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateMouseDragCamera.c",
+    "functions": ["d3_UpdateMouseDragCamera", "v3add", "v3len"],
     "verdict": "machine",
     "machine": "d3-camera-debug-drag"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c",
+    "functions": ["d3_UpdateNodeShadowMap"],
     "verdict": "machine",
     "machine": "d3-shadow-map-slot"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c",
+    "functions": ["d3_UpdateObjectAnimPose"],
     "verdict": "machine",
     "machine": "d3-child-anim-pose"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectCameraTransform.c",
+    "functions": ["d3_UpdateObjectCameraTransform"],
     "verdict": "machine",
     "machine": "d3-object-view-matrix-cache"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectHierarchyLighting.c",
+    "functions": ["d3_UpdateObjectHierarchyLighting"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Visitor that fires the update event for every node with mask 0x240."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectLighting.c",
+    "functions": ["d3_UpdateObjectLighting"],
     "verdict": "machine",
     "machine": "d3-object-lighting-update"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c",
+    "functions": ["d3_UpdateObjectLodAndLighting"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "Prepare stage of GOLD relighting: view position, LOD mesh and mesh callback."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectLodMesh.c",
+    "functions": ["d3_UpdateObjectLodMesh"],
     "verdict": "part-of",
     "machine": "d3-object-lod-select",
     "reason": "Stores the selected LOD page on the object, the update-mesh event."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateObjectShadowMaps.c",
+    "functions": ["d3_UpdateObjectShadowMaps"],
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "GOLD caller that fires the slot update for every active light."
   },
   {
-    "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",
+    "functions": ["d3_StopCameraFlight"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "GOLD name of the stop event."
   },
   {
-    "file": "src/Develop/Units/d3/d3_RemoveCameraAnim.c",
+    "functions": ["d3_RemoveCameraAnim"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "GOLDTL name of the stop event."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ToggleSceneObjFlag.c",
+    "functions": ["d3_ToggleSceneObjFlag"],
     "verdict": "part-of",
     "machine": "d3-daylight-lamp-stage",
     "reason": "Callback that writes the random lamp rate in both stage changes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c",
+    "functions": ["d3_ToggleObjectHighlightCallback"],
     "verdict": "part-of",
     "machine": "d3-object-highlight-mode",
     "reason": "Per node callback that switches kind 5 and 6."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetRenderStates.c",
+    "functions": ["d3_ResetRenderStates"],
     "verdict": "part-of",
     "machine": "d3-render-material-state",
     "reason": "Source of the reset event."

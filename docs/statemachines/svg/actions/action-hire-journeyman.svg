@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 548" width="588" height="548" role="img" aria-labelledby="t d" data-machine="action-hire-journeyman" data-body="0 74 588 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 548" width="588" height="548" role="img" aria-labelledby="t d" data-machine="action-hire-journeyman" data-key="a4bec5a4e3fb" data-body="0 74 588 474">
 <title id="t">Random journeyman (Geselle) hire action</title><desc id="d">Runs action kind 74. he_AllocRndGeselle requests a new worker for the building at +0xb0 and stores the command id at +0xbc. Each call of he_RunHireJourneymanAction reschedules itself 4 minutes ahead and, while action_state is 0, waits for that command. When it completes the new journeyman walks to the building, the house gets message 0x5ec and the record is freed. Kind 0x4a is HE_RANDOM_GESELLE (random journeyman) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

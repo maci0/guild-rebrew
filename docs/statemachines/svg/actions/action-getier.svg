@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 738" width="878" height="738" role="img" aria-labelledby="t d" data-machine="action-getier" data-body="0 74 878 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 878 738" width="878" height="738" role="img" aria-labelledby="t d" data-machine="action-getier" data-key="91c31ee86c91" data-body="0 74 878 664">
 <title id="t">Getier fangen (catch small animals) action</title><desc id="d">Runs action kind 0x15, Getier. State 0 sends every listed worker to its home building and picks a random delay. State 1 waits for the delay, then sells a random quantity of the goods at +0xae into the building and tells the owner. The function sets action_state to -1 itself; the next call releases the workers and frees the record. Kind 0x15 is HE_GETIER_FANGEN (catch small animals) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

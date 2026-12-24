@@ -61,22 +61,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!entity_found` | Record freed | Logs "he_AllocDiePlayer: player not found!". |  | `ReportMessage` `he_FreeAction` | `he_AllocDiePlayer.c:24` |
-| 1 | Record allocated | create |  | 0 Stop script | The player character is dead from this moment and the death scene can start. Clears the health byte +8 of the entity record and sets the due time to now. |  |  | `he_AllocDiePlayer.c:28` |
-| 2 | 0 Stop script | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | 1 Wait for script exit | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 4 | 2 Start collapse animation | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 5 | 3 Kill player | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 6 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDeathAnimation.c:69` |
-| 7 | 0 Stop script | tick | `!entity_found` | Record freed | The character vanished before the animation could start, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation.c:27` |
-| 8 | 0 Stop script | tick |  | 1 Wait for script exit | Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AssignActionSlot` | `he_RunDeathAnimation.c:33` |
-| 9 | 1 Wait for script exit | tick | `!entity_found` | Record freed | The character vanished while waiting, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation.c:38` |
-| 10 | 1 Wait for script exit | tick | `script_running` | 1 Wait for script exit | The dying character is still finishing what it was doing. The script is active, so the animation waits. |  |  | `he_RunDeathAnimation.c:40` |
-| 11 | 1 Wait for script exit | tick |  | 2 Start collapse animation | The script has ended; the collapse can begin. |  |  | `he_RunDeathAnimation.c:41` |
-| 12 | 2 Start collapse animation | tick | `!entity_found` | Record freed | The character vanished before the collapse, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation.c:47` |
-| 13 | 2 Start collapse animation | tick |  | 3 Kill player | The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour. |  | `he_AssignActionSlot` `ch_CancelActionQueue` `ch_CreateAction` `gm_AddTime` | `he_RunDeathAnimation.c:59` |
-| 14 | 3 Kill player | tick | `entity_found && host` | Record freed | The host tells all peers to kill the player character, then the action ends. | `kill_requested = 1` | `cm_RequestKillSpieler` `he_FreeAction` | `he_RunDeathAnimation.c:64` |
-| 15 | 3 Kill player | tick |  | Record freed | On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host. |  | `he_FreeAction` | `he_RunDeathAnimation.c:69` |
+| 0 | Record allocated | create | `!entity_found` | Record freed | Logs "he_AllocDiePlayer: player not found!". |  | `ReportMessage` `he_FreeAction` | `he_AllocDiePlayer:8` |
+| 1 | Record allocated | create |  | 0 Stop script | The player character is dead from this moment and the death scene can start. Clears the health byte +8 of the entity record and sets the due time to now. |  |  | `he_AllocDiePlayer:12` |
+| 2 | 0 Stop script | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 3 | 1 Wait for script exit | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 4 | 2 Start collapse animation | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 5 | 3 Kill player | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 6 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDeathAnimation:51` |
+| 7 | 0 Stop script | tick | `!entity_found` | Record freed | The character vanished before the animation could start, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation:9` |
+| 8 | 0 Stop script | tick |  | 1 Wait for script exit | Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action. |  | `evt_FindScriptById` `evt_RequestScriptExit` `he_AssignActionSlot` | `he_RunDeathAnimation:15` |
+| 9 | 1 Wait for script exit | tick | `!entity_found` | Record freed | The character vanished while waiting, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation:20` |
+| 10 | 1 Wait for script exit | tick | `script_running` | 1 Wait for script exit | The dying character is still finishing what it was doing. The script is active, so the animation waits. |  |  | `he_RunDeathAnimation:22` |
+| 11 | 1 Wait for script exit | tick |  | 2 Start collapse animation | The script has ended; the collapse can begin. |  |  | `he_RunDeathAnimation:23` |
+| 12 | 2 Start collapse animation | tick | `!entity_found` | Record freed | The character vanished before the collapse, so the action is dropped. |  | `he_FreeAction` | `he_RunDeathAnimation:29` |
+| 13 | 2 Start collapse animation | tick |  | 3 Kill player | The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour. |  | `he_AssignActionSlot` `ch_CancelActionQueue` `ch_CreateAction` `gm_AddTime` | `he_RunDeathAnimation:41` |
+| 14 | 3 Kill player | tick | `entity_found && host` | Record freed | The host tells all peers to kill the player character, then the action ends. | `kill_requested = 1` | `cm_RequestKillSpieler` `he_FreeAction` | `he_RunDeathAnimation:46` |
+| 15 | 3 Kill player | tick |  | Record freed | On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host. |  | `he_FreeAction` | `he_RunDeathAnimation:51` |
 
 ## Events
 

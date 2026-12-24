@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 576" width="484" height="576" role="img" aria-labelledby="t d" data-machine="bank-loan-offer-cache" data-body="0 74 484 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 576" width="484" height="576" role="img" aria-labelledby="t d" data-machine="bank-loan-offer-cache" data-key="b3c1ff2b6f7e" data-body="0 74 484 502">
 <title id="t">Money lender offer cache</title><desc id="d">A money lender building keeps three loan offers (principal, term in days, interest percent) at +0x71, +0x7d and +0x89 for player borrowers. gm_GenerateLoanOffers rolls new offers only while all three principals are 0; after that it hands out the stored ones. d2_ChooseNewLoan marks a taken offer with principal -1, so each offer can be taken once per round; the round end clears the three amounts.</desc>
 <style>
 .fa-bg{fill:#0a1130}

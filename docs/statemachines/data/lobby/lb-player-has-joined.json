@@ -11,8 +11,7 @@
       "function": "lb_ExPlayerHasJoined",
       "module": "SERVER",
       "va": "0x100147b0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -130,7 +129,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A newly connected player wants to join the lobby.",
-      "src": "lobbycommands.c:123"
+      "src": "lb_ExPlayerHasJoined:14"
     },
     {
       "from": "validate",
@@ -140,7 +139,7 @@
         "reply = 2"
       ],
       "doc": "The game is already running. Nobody can join a running game through the lobby.",
-      "src": "lobbycommands.c:125"
+      "src": "lb_ExPlayerHasJoined:16"
     },
     {
       "from": "validate",
@@ -150,7 +149,7 @@
         "reply = 2"
       ],
       "doc": "This connection has joined before. A second join is refused.",
-      "src": "lobbycommands.c:130"
+      "src": "lb_ExPlayerHasJoined:21"
     },
     {
       "from": "validate",
@@ -163,20 +162,20 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby has no free seat. The server logs 'Game is full' and drops the connection.",
-      "src": "lobbycommands.c:146"
+      "src": "lb_ExPlayerHasJoined:37"
     },
     {
       "from": "validate",
       "to": "slot",
       "doc": "The newcomer may join. Its slot index is checked next.",
-      "src": "lobbycommands.c:156"
+      "src": "lb_ExPlayerHasJoined:47"
     },
     {
       "from": "slot",
       "to": "reassigned",
       "guard": "slot_taken",
-      "doc": "Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lobbycommands.c:199-233).",
-      "src": "lobbycommands.c:203"
+      "doc": "Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lb_ExPlayerHasJoined:90-124).",
+      "src": "lb_ExPlayerHasJoined:94"
     },
     {
       "from": "slot",
@@ -188,7 +187,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free. The record is stored as sent.",
-      "src": "lobbycommands.c:238"
+      "src": "lb_ExPlayerHasJoined:129"
     },
     {
       "from": "reassigned",
@@ -201,34 +200,34 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record is stored with the new slot index and announced.",
-      "src": "lobbycommands.c:238"
+      "src": "lb_ExPlayerHasJoined:129"
     },
     {
       "from": "joined",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:254"
+      "src": "lb_ExPlayerHasJoined:145"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:127"
+      "src": "lb_ExPlayerHasJoined:18"
     },
     {
       "from": "full",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:153"
+      "src": "lb_ExPlayerHasJoined:44"
     }
   ],
   "notes": [
     "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
-    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:159 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
-    "The replacement search (lobbycommands.c:160-197 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.",
+    "The ready field of the incoming record is cleared before it is stored (lb_ExPlayerHasJoined:50 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
+    "The replacement search (lb_ExPlayerHasJoined:51-88 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.",
     "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
   ]
 }

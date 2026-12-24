@@ -8,7 +8,6 @@
   "summary": "Model, scene and texture files: the 8 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
       "function": "d3_DispatchBinaryChunks",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_AcquireModel.c",
       "function": "d3_AcquireModel",
       "module": "GOLDTL",
       "va": "0x0044c310",
@@ -24,7 +22,6 @@
     },
     {
       "function": "d3_QuantizeImageOctree",
-      "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
       "module": "GOLDTL",
       "va": "0x0041bcd0",
       "status": "RELOC",
@@ -32,7 +29,6 @@
     },
     {
       "function": "d3_ResetMemoryCountFlags",
-      "file": "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c",
       "module": "GOLDTL",
       "va": "0x00459be0",
       "status": "RELOC",
@@ -40,13 +36,11 @@
     },
     {
       "function": "d3_WriteSceneNodeTree",
-      "file": "src/Develop/Units/d3/d3_WriteSceneNodeTree.c",
       "module": "GOLDTL",
       "va": "0x00446540",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ParseTextBlock.c",
       "function": "d3_ParseTextBlock",
       "module": "GOLDTL",
       "va": "0x0044cdb0",
@@ -55,13 +49,11 @@
     },
     {
       "function": "d3_ReloadAllTextures",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLDTL",
       "va": "0x0045cfa0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_d3d.c",
       "function": "d3_BuildTextureMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",
@@ -139,7 +131,7 @@
     {
       "id": "d3-octree-color-quantize",
       "label": "Octree color quantization",
-      "doc": "Reduces a true color image to a palette when the file loader (vfs_low.c:555, 276 colors) needs an 8-bit image.",
+      "doc": "Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image.",
       "machine": "d3-octree-color-quantize"
     },
     {

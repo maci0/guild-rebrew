@@ -9,21 +9,18 @@
   "sources": [
     {
       "function": "d3_CreateSnowEffect",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"
     },
     {
       "function": "d3_SetSnowEffectOptions",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00416300",
       "basis": "source"
     },
     {
       "function": "d3_UpdateSnowFlakes",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00416540",
       "status": "RELOC",
@@ -110,7 +107,7 @@
       "from": "absent",
       "to": "alloc",
       "event": "create",
-      "src": "d3_tools.c:754",
+      "src": "d3_CreateSnowEffect:10",
       "doc": "The game creates the snowfall with an initial number of flakes."
     },
     {
@@ -121,7 +118,7 @@
         "m_alloc"
       ],
       "doc": "No memory for the snowfall record, so no snow is created. Returns 0.",
-      "src": "d3_tools.c:756"
+      "src": "d3_CreateSnowEffect:12"
     },
     {
       "from": "alloc",
@@ -132,7 +129,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0.",
-      "src": "d3_tools.c:798"
+      "src": "d3_CreateSnowEffect:54"
     },
     {
       "from": "alloc",
@@ -148,13 +145,13 @@
         "d3_LoadTextureSurface"
       ],
       "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
-      "src": "d3_tools.c:759"
+      "src": "d3_CreateSnowEffect:15"
     },
     {
       "from": "alive",
       "to": "alive",
       "event": "set-options",
-      "src": "d3_tools.c:942",
+      "src": "d3_SetSnowEffectOptions:1",
       "doc": "The weather code changes how much snow falls and how the wind pushes it."
     },
     {
@@ -171,6 +168,6 @@
   "notes": [
     "d3_UpdateSnowFlakes was read from GoldTL 0x00416540. Loop bounds, the three wrap loops and the single call were checked. The float factors were re-read from the GOLDTL constant pool and match the C text: 0.0025 camera move scale (0x00662a70, used at 0x0041667f to 0x00416697), 1.9 rotation scale (0x006629b8, at 0x004165ab and 0x004165fa) and 13.5 streak length (0x00662a90, at 0x004169e4).",
     "The effect is destroyed not covered by this machine.",
-    "The three functions share the record type D3_SNOW in d3_tools.c (0x94 bytes) with the flake list pointer at +0x38."
+    "The three functions share the record type D3_SNOW (0x94 bytes) with the flake list pointer at +0x38."
   ]
 }

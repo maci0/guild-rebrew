@@ -9,7 +9,6 @@
   "stateVar": "deal.countdown",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_TickEventDeals.c",
       "function": "he_TickEventDeals",
       "module": "GOLDTL",
       "va": "0x00546ed0",
@@ -56,7 +55,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickEventDeals.c:18",
+      "src": "he_TickEventDeals:6",
       "doc": "The deal's last round is over. Its id field is zeroed, which marks the offer as gone."
     },
     {
@@ -66,7 +65,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickEventDeals.c:17",
+      "src": "he_TickEventDeals:5",
       "doc": "A round passes and the deal offer stays valid for one round less."
     },
     {
@@ -78,7 +77,7 @@
         "countdown--"
       ],
       "doc": "The byte keeps counting down below zero; nothing is cleared.",
-      "src": "he_TickEventDeals.c:17"
+      "src": "he_TickEventDeals:5"
     }
   ],
   "notes": [

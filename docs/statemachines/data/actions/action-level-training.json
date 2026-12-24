@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunLevelTraining.c",
       "function": "he_RunLevelTraining",
       "module": "GOLDTL",
       "va": "0x005516e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocLevelTraining.c",
       "function": "he_AllocLevelTraining",
       "module": "GOLDTL",
       "va": "0x00551650",
@@ -141,7 +139,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Another level training of this house exists: cm_SendSetHE(-1).",
-      "src": "he_AllocLevelTraining.c:21"
+      "src": "he_AllocLevelTraining:9"
     },
     {
       "from": "created",
@@ -154,7 +152,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_AllocLevelTraining.c:26",
+      "src": "he_AllocLevelTraining:14",
       "doc": "The character starts a new job level training; the session counter begins at zero."
     },
     {
@@ -163,7 +161,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunLevelTraining.c:46"
+      "src": "he_RunLevelTraining:15"
     },
     {
       "from": "s1",
@@ -171,7 +169,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunLevelTraining.c:46"
+      "src": "he_RunLevelTraining:15"
     },
     {
       "from": "s0",
@@ -183,7 +181,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The person who pays no longer exists, so the training is called off: due time = now, cm_SendSetHE(-1).",
-      "src": "he_RunLevelTraining.c:82"
+      "src": "he_RunLevelTraining:51"
     },
     {
       "from": "s0",
@@ -200,7 +198,7 @@
         "he_RegisterApEvent"
       ],
       "doc": "The character finishes the third and last day of training, so the new level comes next. cm_SendSetHE((unsigned char) t[0xb8] >= 3) sends state 1. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b.",
-      "src": "he_RunLevelTraining.c:88"
+      "src": "he_RunLevelTraining:57"
     },
     {
       "from": "s0",
@@ -217,7 +215,7 @@
         "he_RegisterApEvent"
       ],
       "doc": "The character finishes the first or second day of training and returns tomorrow. cm_SendSetHE(0), due hour += 0x18. he_RegisterApEvent books -f_b4 as a money entry for the payer with text 0x1a9b.",
-      "src": "he_RunLevelTraining.c:88"
+      "src": "he_RunLevelTraining:57"
     },
     {
       "from": "s1",
@@ -239,7 +237,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The trainee's two job attributes and the new rank are sent, the payer gets message 0x1a9c (icon 0x5f4), cm_SendSetHE(-1).",
-      "src": "he_RunLevelTraining.c:75"
+      "src": "he_RunLevelTraining:44"
     },
     {
       "from": "s1",
@@ -259,7 +257,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The new rank and the two attributes are still set, but the payer at +0xac can no longer be found, so nobody is told. The due time is set to now and cm_SendSetHE(-1) ends the action.",
-      "src": "he_RunLevelTraining.c:68"
+      "src": "he_RunLevelTraining:37"
     },
     {
       "from": "cancelled",
@@ -268,7 +266,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunLevelTraining.c:43",
+      "src": "he_RunLevelTraining:12",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
@@ -276,20 +274,20 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "The training is called off before all three days are done, so no level is gained. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead.",
-      "src": "he_RunLevelTraining.c:42"
+      "src": "he_RunLevelTraining:11"
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
       "doc": "The training is called off after the last day but before the new level is applied. he_ClearEntityActions sends -1 when the trainee's actions are cleared; the scheduler writes -2 when the acting house is gone or dead.",
-      "src": "he_RunLevelTraining.c:42"
+      "src": "he_RunLevelTraining:11"
     }
   ],
   "notes": [
     "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
     "The function writes -1 itself through cm_SendSetHE; -2 is only written from outside (cancel event).",
-    "Creators: ai_ScheduleLevelTraining (GOLDTL 0x00493f80, read in source and native 0x00494200-0x00494245), ai_RunBerufsausbildung.c:11-18 and d2_ShowChooseProfessionDialog2.c:252/259. ai_ScheduleLevelTraining looks at computer houses whose partner (+0x5a) is not a player; of the up to five ids at +0x66 that resolve, have +8 > 0, +0xa + 3 >= float +0x20, byte +0x164 == 0 and no kind 0x5e action, it trains the one with the highest +0xa. Its request has flags 0x11, +8 = trainee, +0xc = -1, +0x58 = payer (record +0xac, the house or its partner, chosen by job stat range and state), +0x5c = gm_GetRangeStatId(range, 1) (record +0xb0, the new rank) and +0x60 = max(0x320, wealth * 0.015f) (record +0xb4, the fee per session). ai_RunBerufsausbildung sends the same layout with flags 0x12.",
+    "Creators: ai_ScheduleLevelTraining (GOLDTL 0x00493f80, read in source and native 0x00494200-0x00494245), ai_RunBerufsausbildung:4-11 and d2_ShowChooseProfessionDialog2:55/259. ai_ScheduleLevelTraining looks at computer houses whose partner (+0x5a) is not a player; of the up to five ids at +0x66 that resolve, have +8 > 0, +0xa + 3 >= float +0x20, byte +0x164 == 0 and no kind 0x5e action, it trains the one with the highest +0xa. Its request has flags 0x11, +8 = trainee, +0xc = -1, +0x58 = payer (record +0xac, the house or its partner, chosen by job stat range and state), +0x5c = gm_GetRangeStatId(range, 1) (record +0xb0, the new rank) and +0x60 = max(0x320, wealth * 0.015f) (record +0xb4, the fee per session). ai_RunBerufsausbildung sends the same layout with flags 0x12.",
     "GOLD 0x00549680 and GOLDDETL 0x00537a90 have the same size (697 bytes), status RELOC."
   ]
 }

@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "gm_AllocObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016760",
       "basis": "source"
     },
     {
       "function": "gm_AllocObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502fe0",
       "status": "RELOC",
@@ -169,7 +167,7 @@
         "f28 = year - 1"
       ],
       "doc": "The object is of type 0x12c and gets its empty selections and year stamp.",
-      "src": "spiel.c:3621"
+      "src": "gm_AllocObjekt:141"
     },
     {
       "from": "entry",
@@ -183,7 +181,7 @@
         "f28 = -1"
       ],
       "doc": "The object is of type 0x12d and gets its empty selections.",
-      "src": "spiel.c:3627"
+      "src": "gm_AllocObjekt:147"
     },
     {
       "from": "entry",
@@ -194,7 +192,7 @@
         "f1c = 6"
       ],
       "doc": "The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown.",
-      "src": "spiel.c:3633"
+      "src": "gm_AllocObjekt:153"
     },
     {
       "from": "entry",
@@ -211,7 +209,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model.",
-      "src": "spiel.c:3636"
+      "src": "gm_AllocObjekt:156"
     },
     {
       "from": "entry",
@@ -222,7 +220,7 @@
         "f20 = 0xf"
       ],
       "doc": "The object is of type 0x15e or 0x160.",
-      "src": "spiel.c:3780"
+      "src": "gm_AllocObjekt:300"
     },
     {
       "from": "entry",
@@ -233,7 +231,7 @@
         "f20 = 6"
       ],
       "doc": "The object is of type 0x174 or 0x176.",
-      "src": "spiel.c:3784"
+      "src": "gm_AllocObjekt:304"
     },
     {
       "from": "entry",
@@ -245,62 +243,62 @@
         "f20 = 0"
       ],
       "doc": "The object is of type 0x24b, 0x256 or 0x266.",
-      "src": "spiel.c:3788"
+      "src": "gm_AllocObjekt:308"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "No special setup for this type.",
-      "src": "spiel.c:3794"
+      "src": "gm_AllocObjekt:314"
     },
     {
       "from": "c-12c",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3626"
+      "src": "gm_AllocObjekt:146"
     },
     {
       "from": "c-12d",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3632"
+      "src": "gm_AllocObjekt:152"
     },
     {
       "from": "c-b8",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3635"
+      "src": "gm_AllocObjekt:155"
     },
     {
       "from": "c-cart",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3779"
+      "src": "gm_AllocObjekt:299"
     },
     {
       "from": "c-15e",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3783"
+      "src": "gm_AllocObjekt:303"
     },
     {
       "from": "c-174",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3787"
+      "src": "gm_AllocObjekt:307"
     },
     {
       "from": "c-24b",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3793"
+      "src": "gm_AllocObjekt:313"
     },
     {
       "from": "c-default",
       "to": "kind-check",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3795"
+      "src": "gm_AllocObjekt:315"
     },
     {
       "from": "kind-check",
@@ -310,13 +308,13 @@
         "f1c = 0"
       ],
       "doc": "Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products.",
-      "src": "spiel.c:3798"
+      "src": "gm_AllocObjekt:318"
     },
     {
       "from": "kind-check",
       "to": "done",
       "doc": "Other kinds keep what the switch set.",
-      "src": "spiel.c:3801"
+      "src": "gm_AllocObjekt:321"
     }
   ],
   "notes": [
