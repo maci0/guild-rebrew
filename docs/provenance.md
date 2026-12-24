@@ -42537,3 +42537,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - Evidence: `docs/handwritten-asm.md`, which had listed the sequence as compiler output. Every row of the changed files was measured before and after in every edition; none is lower.
 - Rejected: one sweep result cleared a single element through `sizeof` of a pointer (`gm_HandleHausbau`), another inverted a test in `ai_CalcMeisterDiebe`. Both mutations are fixed in rebrew-sr.
 - Decision owner: user (sweep, merge and push often).
+- 2026-12-24. Type evidence of `d3.flight_keyframe` renewed for GOLD, and atlas references follow the batch. Decision owner: user (sweep, keep the atlas current). Reason: `d3_CreateFlightAnimation.c` changed outside the type. Verification: `rebrew types bind` compiled the size and offsets; `bun run check` reports 0 errors.
