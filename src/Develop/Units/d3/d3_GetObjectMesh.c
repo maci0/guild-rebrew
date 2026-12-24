@@ -30,19 +30,19 @@ void* d3_GetObjectMesh(char* sceneObject, int* out)
 		}
 		if (sceneObject[0x4a0] != 0) {
 			mesh_layout = *(char**) (sceneObject + 0x318);
-			blended_mesh = (char*) ((D3_MESH*) mesh_layout)->blendedMesh;
-			if (blended_mesh != 0) {
+			r = ((D3_MESH*) mesh_layout)->blendedMesh;
+			if (r != 0) {
+				blended_mesh = (char*) r;
 				if (((int(__stdcall*)(void*, int, void**)) *
 					 (void**) (*(int*) blended_mesh + 0x38))(blended_mesh, 0x2000, (void**) &buf) >= 0) {
 					d3_BlendMeshVertices(sceneObject, (int*) ((D3_MESH*) mesh_layout)->cellVertexCounts, buf, out);
 					((void(__stdcall*)(void*)) * (void**) (*(int*) blended_mesh + 0x3c))(blended_mesh);
 				}
-				r = blended_mesh;
 				goto done;
 			}
 		}
 	}
-	return ((D3_MESH*) *(char**) (sceneObject + 0x318))->originalMesh;
+	r = ((D3_MESH*) *(char**) (sceneObject + 0x318))->originalMesh;
 done:
 	return r;
 }
