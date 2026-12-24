@@ -298,6 +298,6 @@
   "notes": [
     "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8461-8488).",
     "An allocation failure happens after the materials were consumed.",
-    "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
+    "Client handler: the client branch of cm_ExProdObjekt in command.c (GOLDTL 0x004c8460), not a candidate of this slice."
   ]
 }

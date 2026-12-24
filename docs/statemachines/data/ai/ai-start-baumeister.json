@@ -355,7 +355,7 @@
     }
   ],
   "notes": [
-    "ai_StartBaumeister exists in GOLDTL and GOLDDETL only.",
+    "ai_StartBaumeister: GOLD 0x0049e7a0, GOLDDE 0x0049e7a0, GOLDTL 0x0049e1e0 and GOLDDETL 0x0048cc10.",
     "The build site request leaves b1.kind unwritten in the code (comment at ai_StartBaumeister.c:28).",
     "The building type meanings (9, 10, 8) are not named in the code."
   ]
