@@ -8,7 +8,7 @@ void gm_ApplyGameSettings(void)
 {
 	io_SwapMouseButtonsFlag = 0;
 	if (gm_ClientModeFlags & 4) {
-		ch_GameWalkSpeedScale = (((*(unsigned int*) cm_GameSpeedSetting) * 0.25 + 0.5) * 0.8);
+		ch_GameWalkSpeedScale = ((((unsigned int) cm_GameSpeedIndex) * 0.25 + 0.5) * 0.8);
 	}
 	else {
 		ch_GameWalkSpeedScale = (io_OptGameSpeed * 0.00625f + 0.25);

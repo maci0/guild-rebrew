@@ -57,7 +57,7 @@ void cm_EndCommandSync(void);
 int cm_EnqueueCommand(char* src);
 int cm_FindFreeCrimeSlot(void);
 int cm_FlushPendingDataPackets(void);
-extern char cm_GameSpeedSetting[];
+extern int cm_GameSpeedIndex;
 int cm_GetBuildingSlotCount(unsigned char* cmd);
 int cm_GetCommandStatus(int command_handle);
 void cm_InitCommandQueue(void);

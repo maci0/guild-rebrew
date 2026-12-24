@@ -1899,9 +1899,7 @@ void nt_Disconnect(void);
 #include "cm_InitCommandQueue.c"
 #include "cm_SendCommandQueueInit.c"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#define cm_GameSpeedSetting ((char*)&cm_GameSpeedIndex)
 #include "cm_client_request_packets.c"
-#undef cm_GameSpeedSetting
 #include "cm_FlushPendingDataPackets.c"
 #include "cm_IsQueuedCommandComplete.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_ReassembleQueuedCommand.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
@@ -1918,11 +1916,9 @@ void nt_Disconnect(void);
 #include "cm_BeginSecondaryPacketDelta.c"
 #include "cm_AppendDesireDelta.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#define cm_GameSpeedSetting ((char*)&cm_GameSpeedIndex)
 /* cm_SetGameSpeedSetting is now second in cm_client_request_packets.c above. */
 #include "cm_RequestIncreaseGameSpeed.c"
 #include "cm_SendDecreaseGameSpeed.c"
-#undef cm_GameSpeedSetting
 #include "cm_EnqueueCommand.c"
 #include "cm_RecycleCommandQueueNode.c"
 /* clang-format on */

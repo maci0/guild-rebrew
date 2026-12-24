@@ -80,7 +80,7 @@ void cm_SetGameSpeedSetting(unsigned int speed)
 	if (speed >= 4) {
 		speed = 4;
 	}
-	if (speed != (*(unsigned int*) cm_GameSpeedSetting)) {
+	if (speed != ((unsigned int) cm_GameSpeedIndex)) {
 		*(unsigned int*) buf = speed;
 		cm_RequestSysMessage(0x12, buf);
 	}

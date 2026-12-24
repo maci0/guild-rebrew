@@ -41,7 +41,7 @@ void gm_InitGameSession(void)
 	main_ExitGameLoopFlag = 0;
 	main_QuitAppFlag = 0;
 	gm_RoundSkipPromptFlag = 0;
-	(*(int*) cm_GameSpeedSetting) = 2;
+	cm_GameSpeedIndex = 2;
 	tb_OpenFunction(gm_AdvanceGameClock, 0x47);
 	tb_SetCallbackPaused(gm_AdvanceGameClock, 1);
 	he_TickEventDeals();
