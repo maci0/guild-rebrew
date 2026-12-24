@@ -77,12 +77,17 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	int i;
 	int n;
 	int row;
+	int x;
+	int labelX;
+	int labelY;
 	int tx;
 	int ty;
 	int mx;
 	int my;
 	int width;
 	int align;
+	int mark;
+	unsigned int packed;
 	float total;
 	float fill;
 	float limit;
@@ -106,10 +111,11 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	knob = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 3);
 	arrow = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry(bank, 6);
 	value = e->f_7c.s32;
-	max = e->f_84;
 	flags = e->f_88;
-	min = e->f_80;
 	page = e->f_8c;
+	min = e->f_80;
+	max = e->f_84;
+	mark = e->f_90;
 	range = max - min;
 	if (range < 1) {
 		range = 1;
@@ -117,7 +123,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	total = (float) page;
 	ratio = total / range;
 	fill = (float) ((value - min) * ratio);
-	limit = (float) ((e->f_90 - min) * ratio);
+	limit = (float) ((mark - min) * ratio);
 	if (fill > 0.0f && fill < 1.0f) {
 		fill = 1.0f;
 	}
@@ -201,11 +207,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			/* 0x46ada4: colour rows, unclipped when the bar lies inside the surface */
 			if (e->y + e->height <= SURF[0xc] && e->y >= SURF[0xa]) {
 				for (row = 0; row < e->height; row++) {
-					for (i = 0; i < fill; i++) {
+					for (x = 0; x < fill; x++) {
+						packed = d2_PackColorForPixelFormat(col.r, col.g, col.b);
 						d2_WritePixel16(
-							e->x + cap->f_6.u16 + i,
+							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
-							d2_PackColorForPixelFormat(col.r, col.g, col.b),
+							packed,
 							surface
 						);
 					}
@@ -213,11 +220,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			else {
 				for (row = 0; row < e->height; row++) {
-					for (i = 0; i < fill; i++) {
+					for (x = 0; x < fill; x++) {
+						packed = d2_PackColorForPixelFormat(col.r, col.g, col.b);
 						d2_SetPixel16(
-							e->x + cap->f_6.u16 + i,
+							e->x + cap->f_6.u16 + x,
 							e->y + (knob->f_a.u16 - tile->f_a.u16) / 2 + row,
-							d2_PackColorForPixelFormat(col.r, col.g, col.b),
+							packed,
 							surface
 						);
 					}
@@ -303,10 +311,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				else {
 					d2_SelectFont(d2_DefaultFontId + 1);
 				}
-				tx = (int) (e->x + fill + cap->f_6.u16 - (knob->f_6.u16 >> 1));
-				ty = e->y + (knob->f_a.u16 >> 1) - d2_FontHeight / 2 + 1;
-				d2_DrawWordWrappedText(tx, ty, knob->f_6.u16, knob->f_a.u16, surface, buf, 8);
-				d2_AddDirtyRect(tx, ty, d2_LastTextWidth, d2_LastTextHeight);
+				labelX = (int) (e->x + fill + cap->f_6.u16 - (knob->f_6.u16 >> 1));
+				labelY = e->y + (knob->f_a.u16 >> 1) - d2_FontHeight / 2 + 1;
+				d2_DrawWordWrappedText(labelX, labelY, knob->f_6.u16, knob->f_a.u16, surface, buf, 8);
+				d2_AddDirtyRect(labelX, labelY, d2_LastTextWidth, d2_LastTextHeight);
 			}
 			else {
 				if (e->font) {
