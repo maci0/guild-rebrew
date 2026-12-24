@@ -844,10 +844,6 @@ ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_PathGri
 ch_ShutdownCharacters.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap
 ch_ReplanBlockedPath.c.obj : error LNK2001: unresolved external symbol _ch_WalkPathCells
 ch_BuildWalkPath.c.obj : error LNK2001: unresolved external symbol _ch_WalkPathCells
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_14d0c20
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_14d0c24
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_14cfc20
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_14d0c28
 ch_PlayFootstepSound.c.obj : error LNK2001: unresolved external symbol _d3snd_FootstepSampleBank
 ch_WalkOnPath58.c.obj : error LNK2001: unresolved external symbol _d3snd_FootstepSampleBank
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _d3snd_FootstepSampleBank

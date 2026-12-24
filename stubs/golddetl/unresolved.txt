@@ -353,10 +353,6 @@ ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_ActionD
 ch_BackupGrid.c.obj : error LNK2001: unresolved external symbol _ch_GridBackupLayerB
 ch_BackupGrid.c.obj : error LNK2001: unresolved external symbol _ch_GridBackupLayerA
 ch_BuildWalkPath.c.obj : error LNK2001: unresolved external symbol _ch_WalkPathCells
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_1475b20
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_1475b24
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_1474b20
-ch_BuildWalkPathBuffer.c.obj : error LNK2001: unresolved external symbol _g_1475b28
 ch_CheckAniMorph.c.obj : error LNK2001: unresolved external symbol _ch_MorphFrameValue
 spiel.c.obj : error LNK2001: unresolved external symbol _ch_EnsureCharacterMeshes
 ch_CollectCharacterOccupiedCells.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap

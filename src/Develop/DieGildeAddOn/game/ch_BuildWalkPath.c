@@ -1,6 +1,7 @@
+#include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char ch_WalkPathCells[];
+
 #include <string.h>
 
 extern int d3_RemoveObjectAnimation();
@@ -10,11 +11,9 @@ extern int d3_RemoveObjectAnim();
 extern int d3_GetContextIndex();
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-extern struct path_421350 ch_WalkPathState;
 extern float ch_WalkPathWorldOffset[3];
 
 #define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
-#define VA_14D0C20 ((int) &ch_WalkPathState)
 
 extern int ch_FindCharacterByName();
 extern char d3sm_3D2SuperMap();
@@ -23,15 +22,10 @@ extern int ch_DownsamplePath();
 extern int d3_GridPointToWorld();
 extern int CompareVector3WithinTolerance();
 
-struct path_421350 {
-	int n;
-	int max;
-	unsigned char* cells;
-};
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
 float ch_WalkPathWorldOffset[3];
 extern char ch_SceneDebugSwitch;
-/* Path scratch header at VA_14D0C20..0x14d0c2c. */
+/* Scratch path of the walk orders. */
 struct path_421350 ch_WalkPathState;
 
 typedef struct {

@@ -2,12 +2,7 @@ extern int ch_PathUseForwardSearch;
 extern int ch_PathGridMask;
 extern int ch_PathGridShift;
 
-/* SIZE 0xc */
-struct path_421350 {
-	int n;
-	int max;
-	unsigned char* cells;
-};
+#include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 
 /* SIZE 0x1c */
 struct PATH_CELL_REF {

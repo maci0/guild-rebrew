@@ -2435,12 +2435,8 @@ VAR _io_DirectInput, 0x1468414
 VAR _io_KeyUpTable, 0x1468420
 VAR _evt_DefaultEmitterConfig, 0x1468620
 VAR _ch_WalkPathCells, 0x14686e0
-VAR _g_14686e0, 0x14686e0
 VAR _ch_CharacterSlots, 0x1468ae0
 VAR _g_1468ae0, 0x1468ae0
-VAR _g_14696e0, 0x14696e0
-VAR _g_14696e4, 0x14696e4
-VAR _g_14696e8, 0x14696e8
 VAR _ch_ActionDefinitions, 0x1469700
 VAR _ch_GridBackupLayerA, 0x146aa00
 VAR _ch_GridBackupLayerB, 0x14aaa20

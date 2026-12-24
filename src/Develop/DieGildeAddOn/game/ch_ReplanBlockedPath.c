@@ -88,14 +88,7 @@ typedef struct {
 	int flags;
 } OCCUPIED_CELL;
 
-struct path_421350 {
-	int n;
-	int max;
-	unsigned char* cells;
-};
-
-extern struct path_421350 ch_WalkPathState;
-extern char ch_WalkPathCells[];
+#include "Develop/DieGildeAddOn/game/ch_walk_path.h"
 extern float ch_WalkPathWorldOffset[3];
 extern char d3_Universes[];
 extern void* ch_PathGridMap;

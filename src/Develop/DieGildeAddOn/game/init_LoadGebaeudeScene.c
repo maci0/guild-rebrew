@@ -1,5 +1,4 @@
 extern char ch_CharacterSlots[];
-extern struct path_421350 ch_WalkPathState;
 extern void d2_UpdateProgressOverlay(int phase, int cur, int max);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
