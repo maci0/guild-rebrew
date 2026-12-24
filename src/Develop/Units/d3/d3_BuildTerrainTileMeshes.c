@@ -170,7 +170,8 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 	int* attributes;
 	int x, y, i, texture;
 	int mask, best_mask, best_score, score, bits;
-	int unique_squares, blend_squares, top, bottom;
+	int unique_squares, blend_squares;
+	int top_left, top_right, bottom_left, bottom_right;
 	float u, v, u2, v2;
 
 	for (y = 0; y < floor->heightGridSide - 1; y++) {
@@ -379,30 +380,32 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 					for (row = 0; row < rows; row++) {
 						for (col = 0; col < cols; col++) {
 							if (squares[row * floor->floorCellSpan + col] == 1) {
-								bottom = (row + 1) * (floor->floorCellSpan + 1) + col;
-								top = row * (floor->floorCellSpan + 1) + col;
+								top_left = row * (floor->floorCellSpan + 1) + col;
+								top_right = row * (floor->floorCellSpan + 1) + col + 1;
+								bottom_left = (row + 1) * (floor->floorCellSpan + 1) + col;
+								bottom_right = (row + 1) * (floor->floorCellSpan + 1) + col + 1;
 
-								if (vertex_map[top] == -1) {
+								if (vertex_map[top_left] == -1) {
 									mesh->uniqueVertices[count] = POINT(row, col) + 0xff000000;
-									vertex_map[top] = count;
+									vertex_map[top_left] = count;
 									count++;
 									SET_TEXTURE_COORDS(row, col, col == 0, row == 0);
 								}
-								if (vertex_map[top + 1] == -1) {
+								if (vertex_map[top_right] == -1) {
 									mesh->uniqueVertices[count] = POINT(row, col + 1) + 0xff000000;
-									vertex_map[top + 1] = count;
+									vertex_map[top_right] = count;
 									count++;
 									SET_TEXTURE_COORDS(row, col + 1, col == floor->floorCellSpan - 1, row == 0);
 								}
-								if (vertex_map[bottom] == -1) {
+								if (vertex_map[bottom_left] == -1) {
 									mesh->uniqueVertices[count] = POINT(row + 1, col) + 0xff000000;
-									vertex_map[bottom] = count;
+									vertex_map[bottom_left] = count;
 									count++;
 									SET_TEXTURE_COORDS(row + 1, col, col == 0, row == floor->floorCellSpan - 1);
 								}
-								if (vertex_map[bottom + 1] == -1) {
+								if (vertex_map[bottom_right] == -1) {
 									mesh->uniqueVertices[count] = POINT(row + 1, col + 1) + 0xff000000;
-									vertex_map[bottom + 1] = count;
+									vertex_map[bottom_right] = count;
 									count++;
 									SET_TEXTURE_COORDS(
 										row + 1,
@@ -412,21 +415,21 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 									);
 								}
 								if (floor->subdivision[POINT(row, col)] & 0x80) {
-									indices[0] = vertex_map[top];
-									indices[1] = vertex_map[top + 1];
-									indices[2] = vertex_map[bottom];
-									indices[3] = vertex_map[bottom];
-									indices[4] = vertex_map[top + 1];
-									indices[5] = vertex_map[bottom + 1];
+									indices[0] = vertex_map[top_left];
+									indices[1] = vertex_map[top_right];
+									indices[2] = vertex_map[bottom_left];
+									indices[3] = vertex_map[bottom_left];
+									indices[4] = vertex_map[top_right];
+									indices[5] = vertex_map[bottom_right];
 									indices += 6;
 								}
 								else {
-									indices[0] = vertex_map[bottom];
-									indices[1] = vertex_map[top];
-									indices[2] = vertex_map[bottom + 1];
-									indices[3] = vertex_map[bottom + 1];
-									indices[4] = vertex_map[top];
-									indices[5] = vertex_map[top + 1];
+									indices[0] = vertex_map[bottom_left];
+									indices[1] = vertex_map[top_left];
+									indices[2] = vertex_map[bottom_right];
+									indices[3] = vertex_map[bottom_right];
+									indices[4] = vertex_map[top_left];
+									indices[5] = vertex_map[top_right];
 									indices += 6;
 								}
 								mesh->uniqueFaceCount += 2;
@@ -485,38 +488,40 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 					for (row = 0; row < rows; row++) {
 						for (col = 0; col < cols; col++) {
 							if (squares[row * floor->floorCellSpan + col] == 2) {
-								top = row * (floor->floorCellSpan + 1) + col;
-								bottom = (row + 1) * (floor->floorCellSpan + 1) + col;
+								top_left = row * (floor->floorCellSpan + 1) + col;
+								top_right = row * (floor->floorCellSpan + 1) + col + 1;
+								bottom_left = (row + 1) * (floor->floorCellSpan + 1) + col;
+								bottom_right = (row + 1) * (floor->floorCellSpan + 1) + col + 1;
 
-								if (vertex_map[top] == -1) {
+								if (vertex_map[top_left] == -1) {
 									mesh->blendVertices[count] =
 										(floor->textureMap.up[POINT(row, col)] == texture ? 0xff000000 : 0) +
 										POINT(row, col);
-									vertex_map[top] = count;
+									vertex_map[top_left] = count;
 									count++;
 									SET_TEXTURE_COORDS2(row, col, col == 0, row == 0);
 								}
-								if (vertex_map[top + 1] == -1) {
+								if (vertex_map[top_right] == -1) {
 									mesh->blendVertices[count] =
 										(floor->textureMap.up[POINT(row, col + 1)] == texture ? 0xff000000 : 0) +
 										POINT(row, col + 1);
-									vertex_map[top + 1] = count;
+									vertex_map[top_right] = count;
 									count++;
 									SET_TEXTURE_COORDS2(row, col + 1, col == floor->floorCellSpan - 1, row == 0);
 								}
-								if (vertex_map[bottom] == -1) {
+								if (vertex_map[bottom_left] == -1) {
 									mesh->blendVertices[count] =
 										(floor->textureMap.up[POINT(row + 1, col)] == texture ? 0xff000000 : 0) +
 										POINT(row + 1, col);
-									vertex_map[bottom] = count;
+									vertex_map[bottom_left] = count;
 									count++;
 									SET_TEXTURE_COORDS2(row + 1, col, col == 0, row == floor->floorCellSpan - 1);
 								}
-								if (vertex_map[bottom + 1] == -1) {
+								if (vertex_map[bottom_right] == -1) {
 									mesh->blendVertices[count] =
 										(floor->textureMap.up[POINT(row + 1, col + 1)] == texture ? 0xff000000 : 0) +
 										POINT(row + 1, col + 1);
-									vertex_map[bottom + 1] = count;
+									vertex_map[bottom_right] = count;
 									count++;
 									SET_TEXTURE_COORDS2(
 										row + 1,
@@ -532,21 +537,21 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 								}
 								attributes += 2;
 								if (floor->subdivision[POINT(row, col)] & 0x80) {
-									indices[0] = vertex_map[top];
-									indices[1] = vertex_map[top + 1];
-									indices[2] = vertex_map[bottom];
-									indices[3] = vertex_map[bottom];
-									indices[4] = vertex_map[top + 1];
-									indices[5] = vertex_map[bottom + 1];
+									indices[0] = vertex_map[top_left];
+									indices[1] = vertex_map[top_right];
+									indices[2] = vertex_map[bottom_left];
+									indices[3] = vertex_map[bottom_left];
+									indices[4] = vertex_map[top_right];
+									indices[5] = vertex_map[bottom_right];
 									indices += 6;
 								}
 								else {
-									indices[0] = vertex_map[bottom];
-									indices[1] = vertex_map[top];
-									indices[2] = vertex_map[bottom + 1];
-									indices[3] = vertex_map[bottom + 1];
-									indices[4] = vertex_map[top];
-									indices[5] = vertex_map[top + 1];
+									indices[0] = vertex_map[bottom_left];
+									indices[1] = vertex_map[top_left];
+									indices[2] = vertex_map[bottom_right];
+									indices[3] = vertex_map[bottom_right];
+									indices[4] = vertex_map[top_left];
+									indices[5] = vertex_map[top_right];
 									indices += 6;
 								}
 								mesh->blendFaceCount += 2;
