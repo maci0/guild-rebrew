@@ -26456,8 +26456,10 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (8 of 11 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T20:20:38+00:00"
 size = 4
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDTL.0x007e4538".verification]
 status = "DISPLACED"
@@ -26996,8 +26998,10 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (7 of 8 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T20:20:38+00:00"
 size = 4
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDTL.0x007e453c".verification]
 status = "DISPLACED"
@@ -32482,9 +32486,10 @@ name = "d3_SnowEffect"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLD.0x0076061c".verification]
 status = "DISPLACED"
@@ -32500,9 +32505,10 @@ name = "d3_RainEffect"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLD.0x00760618".verification]
 status = "DISPLACED"
@@ -36192,7 +36198,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDETL.0x0078c7d8"]
 kind = "GLOBAL"
@@ -36201,7 +36209,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDETL.0x00615a20"]
 kind = "GLOBAL"
@@ -83931,9 +83941,10 @@ type = "unsigned char *"
 name = "d3_WeatherSkyLayer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLD.0x00760624".verification]
 status = "DISPLACED"
@@ -83948,9 +83959,10 @@ type = "unsigned char *"
 name = "d3_CloudSkyLayer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLD.0x00760628".verification]
 status = "DISPLACED"
@@ -110041,7 +110053,9 @@ name = "d3_WeatherSkyLayer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDETL.0x0078c7e8"]
 type = "unsigned char *"
@@ -110049,7 +110063,9 @@ name = "d3_CloudSkyLayer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDETL.0x0078c800"]
 type = "s_7e46c0[32]"
@@ -158193,7 +158209,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDE.0x0076061c"]
 name = "d3_SnowEffect"
@@ -158202,7 +158220,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDE.0x00760624"]
 name = "d3_WeatherSkyLayer"
@@ -158210,7 +158230,9 @@ type = "unsigned char *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDE.0x00760628"]
 name = "d3_CloudSkyLayer"
@@ -158218,7 +158240,9 @@ type = "unsigned char *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDE.0x00760638"]
 name = "main_LoopFlags"
