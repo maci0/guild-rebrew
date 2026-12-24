@@ -14,6 +14,7 @@ void d3_CalculateAnimNormals(char*, char*);
 int d3_CreateObjectMesh(char*);
 void d3_InvalidateSubTreeFlags(int, int);
 void d3_FreeObjectAnimation(char*);
+void* m_alloc(unsigned int size, const char* tag);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
