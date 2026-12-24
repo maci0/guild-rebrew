@@ -1867,16 +1867,16 @@ built_va = "0x5dee80"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060eac0"]
-file = "src/Develop/DieGildeAddOnServer/server_stats.h"
+file = "src/Develop/DieGildeAddOnServer/server.c"
 name = "srv_EntityKindNames"
 kind = "GLOBAL"
-type = "char[][24]"
+type = "char[10][24]"
 section = ".data"
 storage_kind = "object"
 link_symbol = "_srv_EntityKindNames"
 note = "Inferred existing declaration label for a class-name view. Native code guards ten ordinary 24-byte rows and uses base+240 as fallback. Its neighboring string differs between clients. Complete backing allocation extent and original source expression remain unproven. Declaration only; no additional allocation, backing owner or linked-client data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:13+00:00"
+updated_at = "2026-12-24T22:06:26+00:00"
 size = 240
 
 ["GOLD.0x0060eac0".verification]
@@ -2027,12 +2027,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00617448"]
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
-name = "gm_BuildingSlotLimits"
+name = "plt_PairTable"
 kind = "GLOBAL"
-type = "unsigned short[352]"
+type = "PLANT_PAIR[88]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:06:38+00:00"
+updated_at = "2026-12-24T22:06:26+00:00"
 size = 704
 
 ["GOLD.0x00617448".verification]
@@ -3628,10 +3628,9 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 note = "Canonical unsigned short hour; GOLD int/4 row corrected to TL/GOLDDETL type and 2-byte native access (operands.txt 0x770ae4; contracts unsignedshort majority vs 48 stray int externs). Declaration-only alias view; no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-backing = "gm_CurrentYear"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
+backing = "gm_GameTime"
 
 ["GOLD.0x00770ae4".verification]
 status = "DISPLACED"
@@ -3650,10 +3649,9 @@ size = 4
 section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0x8, extent4; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-backing = "gm_CurrentYear"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
+backing = "gm_GameTime"
 
 ["GOLD.0x00770ae8".verification]
 status = "DISPLACED"
@@ -3672,10 +3670,9 @@ size = 2
 section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved. Accessed calendar slice at 0x770ae0+0xc, extent2; existing base/year view preserved. Relationship to that declaration view is known, but no complete allocation is inferred or named as owner."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-backing = "gm_CurrentYear"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
+backing = "gm_GameTime"
 
 ["GOLD.0x00770aec".verification]
 status = "DISPLACED"
@@ -3711,13 +3708,12 @@ name = "gm_EntityIdField"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
 storage_kind = "alias"
-backing = "g_slot_table"
+backing = "gm_EntitySlotTable"
 size = 4
 note = "Interior entity-id field at g_slot_table+4 (0x21c records; id at +4). Alias view only; g_slot_table backing extent 414720 owner unresolved for GOLD. Accessed width 4."
-status = "DISPLACED"
 
 ["GOLD.0x00770b84".verification]
 status = "DISPLACED"
@@ -3733,13 +3729,12 @@ name = "gm_EntityAgeField"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
 storage_kind = "alias"
-backing = "g_slot_table"
+backing = "gm_EntitySlotTable"
 size = 2
 note = "Interior entity-age field view at g_slot_table+0xa (0x21c records; unsigned short age). Alias view only; backed by g_slot_table extent 414720. Accessed width 2."
-status = "DISPLACED"
 
 ["GOLD.0x00770b8a".verification]
 status = "DISPLACED"
@@ -3755,13 +3750,12 @@ name = "gm_EntityAgeLimitField"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
 storage_kind = "alias"
-backing = "g_slot_table"
+backing = "gm_EntitySlotTable"
 size = 4
 note = "Interior entity-age-limit field view at g_slot_table+0x20 (0x21c records; float age limit). Alias view only; backed by g_slot_table extent 414720. Accessed width 4."
-status = "DISPLACED"
 
 ["GOLD.0x00770ba0".verification]
 status = "DISPLACED"
@@ -3779,11 +3773,10 @@ type = "unsigned char[1]"
 size = 1
 section = ".data"
 storage_kind = "alias"
-backing = "g_slot_table"
+backing = "gm_EntitySlotTable"
 note = "Occupation code at byte 0x164 of the first entity slot. gm_CheckStatLevel maps it to its occupation group; portrait selection uses the same code."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
 
 ["GOLD.0x00770ce4".verification]
 status = "DISPLACED"
@@ -6538,12 +6531,12 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00696178"]
 file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
-name = "gm_BuildingSlotLimits"
+name = "plt_PairTable"
 kind = "GLOBAL"
-type = "unsigned short[352]"
+type = "PLANT_PAIR[88]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:06:40+00:00"
+updated_at = "2026-12-24T22:06:30+00:00"
 size = 704
 
 ["GOLDTL.0x00696178".verification]
@@ -8810,11 +8803,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_CountCharacters.c"
 name = "d3_Universes"
 kind = "GLOBAL"
-type = "char[64][992]"
+type = "char[64][988]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:26+00:00"
-size = 63488
+updated_at = "2026-12-24T22:06:15+00:00"
+size = 63232
 
 ["GOLDTL.0x010432c0".verification]
 status = "DISPLACED"
@@ -28938,17 +28931,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00770b82"]
 storage_kind = "alias"
-backing = "g_slot_table"
+backing = "gm_EntitySlotTable"
 type = "char[1]"
 name = "gm_SlotTableKindView"
 size = 1
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:03+00:00"
 note = "Interior view of g_slot_table (0x00770b80) at offset 2; char[1], 1 bytes; no separate allocation. Reviewed name ledger GOLDTL.0x007f4ca2: Slot7f4ca2[768] interior .kind view at g_slot_table + 2 (g_7f4ca2.h)."
 link_symbol = "_g_7f4ca2"
-status = "DISPLACED"
 
 ["GOLD.0x00770b82".verification]
 status = "DISPLACED"
@@ -32892,11 +32884,11 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00fe81c0"]
 kind = "GLOBAL"
 name = "d3_Universes"
-type = "char[64][992]"
+type = "char[64][988]"
 section = ".data"
-size = 63488
+size = 63232
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-24T22:06:17+00:00"
 
 ["GOLDDETL.0x0065ef44"]
 kind = "GLOBAL"
@@ -85734,13 +85726,12 @@ built_va = "0x620174"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00fa5f20"]
-type = "char[260]"
+type = "char[256]"
 name = "d2_ResourceFilePath"
-size = 260
+size = 256
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:07+00:00"
 
 ["GOLD.0x00fa5f20".verification]
 status = "VERIFIED"
@@ -99047,12 +99038,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDTL.0x0102d040"]
-type = "char[260]"
+type = "char[256]"
 name = "d2_ResourceFilePath"
-size = 260
+size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T22:06:11+00:00"
 
 ["GOLDTL.0x01040484"]
 type = "int"
@@ -111568,12 +111559,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x00fd24a0"]
-type = "char[260]"
+type = "char[256]"
 name = "d2_ResourceFilePath"
-size = 260
+size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T22:06:13+00:00"
 
 ["GOLDDETL.0x00fdd5a0"]
 type = "D2_FORM_RECORD[0x30]"
@@ -148697,14 +148688,15 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0060eae0"]
 name = "srv_EntityKindNames"
-type = "char[][24]"
+type = "char[10][24]"
 size = 240
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 link_symbol = "_srv_EntityKindNames"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:28+00:00"
+file = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x0060ebd0"]
 name = "str_stat_identity_columns"
@@ -148962,13 +148954,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00617468"]
-name = "gm_BuildingSlotLimits"
-type = "unsigned short[352]"
+name = "plt_PairTable"
+type = "PLANT_PAIR[88]"
 size = 704
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:28+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 
 ["GOLDDE.0x00617734"]
 name = "gm_PregnancyAgeWeights"
@@ -159328,9 +159321,9 @@ size = 2
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
-backing = "gm_CurrentYear"
+backing = "gm_GameTime"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:05+00:00"
 
 ["GOLDDE.0x00770ae8"]
 name = "gm_GameTimeSliceDword"
@@ -159339,9 +159332,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
-backing = "gm_CurrentYear"
+backing = "gm_GameTime"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:05+00:00"
 
 ["GOLDDE.0x00770aec"]
 name = "gm_GameTimeTailWord"
@@ -159350,9 +159343,9 @@ size = 2
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "alias"
-backing = "gm_CurrentYear"
+backing = "gm_GameTime"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:05+00:00"
 
 ["GOLDDE.0x00770af0"]
 name = "d2_DependencyDiagramFormId"
@@ -160968,11 +160961,11 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00fa5f20"]
 name = "d2_ResourceFilePath"
-type = "char[260]"
-size = 260
+type = "char[256]"
+size = 256
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T22:06:09+00:00"
 
 ["GOLDDE.0x00fa6038"]
 name = "d2_BildArgument2"
@@ -171100,7 +171093,12 @@ updated_at = "2026-12-24T21:53:57+00:00"
 
 ["GOLDTL.0x0068d780"]
 name = "srv_EntityKindNames"
-type = "char[]"
+type = "char[10][24]"
+size = 240
+section = ".data"
+file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:30+00:00"
 
 ["GOLDTL.0x0068ff68"]
 name = "gm_LawEntries"
@@ -182329,7 +182327,12 @@ updated_at = "2026-12-24T21:54:11+00:00"
 
 ["GOLDDETL.0x00637d70"]
 name = "srv_EntityKindNames"
-type = "char[]"
+type = "char[10][24]"
+size = 240
+section = ".data"
+file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:32+00:00"
 
 ["GOLDDETL.0x0063a4e8"]
 name = "gm_LawEntries"
@@ -182360,7 +182363,12 @@ section = ".data"
 
 ["GOLDDETL.0x006406f8"]
 name = "plt_PairTable"
-type = "int[]"
+type = "PLANT_PAIR[88]"
+size = 704
+section = ".data"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
+updated_by = "data"
+updated_at = "2026-12-24T22:06:32+00:00"
 
 ["GOLDDETL.0x00643b3c"]
 name = "g_6995bc"
@@ -187600,12 +187608,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:21+00:00"
 
 ["GOLDTL.0x0077de60"]
-type = "char[192]"
+type = "char[64]"
 name = "d2_KanoneState"
-size = 192
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:21+00:00"
+updated_at = "2026-12-24T22:06:22+00:00"
 
 ["GOLDTL.0x007e26f0"]
 type = "float[3]"
@@ -188090,12 +188098,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:49+00:00"
 
 ["GOLD.0x006fa020"]
-type = "char[192]"
+type = "char[64]"
 name = "d2_KanoneState"
-size = 192
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:49+00:00"
+updated_at = "2026-12-24T22:06:19+00:00"
 
 ["GOLD.0x0075ec40"]
 type = "MSG"
@@ -188551,12 +188559,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:21+00:00"
 
 ["GOLDDETL.0x007261e0"]
-type = "char[192]"
+type = "char[64]"
 name = "d2_KanoneState"
-size = 192
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:21+00:00"
+updated_at = "2026-12-24T22:06:24+00:00"
 
 ["GOLDDETL.0x00962620"]
 type = "char[128]"
@@ -189034,12 +189042,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:52+00:00"
 
 ["GOLDDE.0x006fa020"]
-type = "char[192]"
+type = "char[64]"
 name = "d2_KanoneState"
-size = 192
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:52+00:00"
+updated_at = "2026-12-24T22:06:20+00:00"
 
 ["GOLDDE.0x0075e760"]
 type = "char[64]"
