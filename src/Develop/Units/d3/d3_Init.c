@@ -271,7 +271,7 @@ char d3_Init(D3_INIT_CONFIG* cfg, int window, int instance)
 		d3_HardwareAvailable =
 			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_RedBits + dd_GreenBits + dd_BlueBits, d3_InitConfig.f28);
 		if (d3_HardwareAvailable) {
-			d3d_ApplyRenderOptions((D3D_RENDER_OPTIONS*) &d3_DefaultRenderStateFlags);
+			d3d_ApplyRenderOptions((D3D_RENDER_OPTIONS*) d3_DefaultRenderStateFlags);
 			d3_SetZEnable(1);
 			d3_SceneBackgroundColor = 0;
 			d3_TextureMipSkip = d3_InitConfig.b3c;
@@ -448,7 +448,7 @@ char d3_Init(D3_INIT_CONFIG* cfg, int window, int instance)
 	d3_InitLightBuffers(0x200, n);
 	d3_CurrentTick = 0;
 	d3_InitTextures(d3_InitConfig.a18, d3_InitConfig.a1c);
-	d3_ResetRenderStates(&d3_DefaultRenderStateFlags);
+	d3_ResetRenderStates((unsigned char*) d3_DefaultRenderStateFlags);
 	d3_SetFogEnabled(1);
 	d3_FogColor = 0;
 	d3_TextureMipSkip = d3_InitConfig.b34;
