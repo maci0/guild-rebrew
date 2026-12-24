@@ -9,7 +9,7 @@ typedef struct {
 
 typedef struct {
 	char p0[0x2c];
-	int(__stdcall* Lock)(Device*, int, int, void*, int);
+	int(__stdcall* Lock)(Device*, unsigned int, unsigned int, void*, unsigned int);
 	int(__stdcall* Unlock)(Device*);
 	char p34[0x88 - 0x34];
 	int(__stdcall* Begin)(Device*);
@@ -59,28 +59,24 @@ void d3_SetRenderMaterialState(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0047c560 */
 /* ADDRESS: GOLDDETL 0x0046b530 */
-int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
+int d2_FlushQueuedQuads(int idx, void* sndArg, char* src)
 {
+	Snd* snd = (Snd*) sndArg;
 	int out;
 	int count;
 	int i;
 	int id;
-	RENDER_QUAD* first;
 	RENDER_QUAD* rec;
 	BankData* data;
 	RENDER_QUAD* p;
 	Sample s;
-	Device* dev;
 
-	dev = tp_d2_QuadVertexBuffer;
-	i = d2_QueuedQuadCount * 0x18;
-	id = idx * 0x18;
-	if ((tp_d2_QuadVertexBuffer)->vtbl->Lock(dev, 0, i - id, &out, 0x2000) < 0) {
+	if ((tp_d2_QuadVertexBuffer)
+			->vtbl->Lock(tp_d2_QuadVertexBuffer, 0, d2_QueuedQuadCount * 0x18 - idx * 0x18, &out, 0x2000) < 0) {
 		return 0;
 	}
 	data = (BankData*) out;
-	first = d2_QueuedQuads + idx;
-	rec = first;
+	rec = &d2_QueuedQuads[idx];
 	for (i = idx; i < d2_QueuedQuadCount; i++) {
 		*data = *(BankData*) rec;
 		rec++;
@@ -109,7 +105,7 @@ int d2_FlushQueuedQuads(int idx, Snd* snd, char* src)
 				goto done;
 			}
 		}
-		rec = first;
+		rec = &d2_QueuedQuads[idx];
 		for (i = idx; i < d2_QueuedQuadCount; i += count, rec += count) {
 			id = rec->tex;
 			p = rec;

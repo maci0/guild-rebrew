@@ -2831,238 +2831,195 @@ int amt_GetRoleLevel(int role)
 /* ADDRESS: GOLDDE 0x004e7c60 */
 void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 {
+	typedef struct {
+		char pad0[4];
+		int id;
+		char pad8[0x160];
+		unsigned char office;
+		char pad169[0xb3];
+	} SLOT_ENTITY;
 	int remain;
 	int i;
 	int k;
 	int n;
 	int b;
-	struct {
-		int relation;
-		unsigned int vote[4];
-		OFFICE_SLOT* recs[4];
-		int ids[4];
-		unsigned int score[6];
-	} work;
-
+	int relation;
 	char* self;
 	char* other;
 	char* ent;
-	OFFICE_SLOT* p;
 
 	int version;
 	int held;
-	int id;
 	int best;
 	int pick;
 	int tie;
-	char* h;
+	SLOT_ENTITY* h;
 
 	remain = 0;
-	for (i = count, p = list; i > 0; i--, p++) {
-		if (p->status == 2) {
+	for (i = 0; i < count; i++) {
+		if (list[i].status == 2) {
 			remain++;
 		}
 	}
-	for (i = 0, p = list; i < count && remain != 0; i++, p++) {
-		work.vote[0] = 0;
-		work.vote[1] = 0;
-		work.vote[2] = 0;
-		if (p->status != 2) {
+	for (i = 0; i < count && remain != 0; i++) {
+		unsigned int vote[3] = {0, 0, 0};
+		unsigned int score[6];
+
+		if (list[i].status != 2) {
 			continue;
 		}
 		remain--;
-		self = gm_LookupEntityRecordById(p->mplayerid);
-		other = gm_LookupEntityRecordById(p->msetter);
+		self = gm_LookupEntityRecordById(list[i].mplayerid);
+		other = gm_LookupEntityRecordById(list[i].msetter);
 		if (self == 0 || other == 0) {
 			continue;
 		}
-		for (k = 0; count > k; k++) {
-			work.score[k] = 3;
+		for (k = 0; k < count; k++) {
+			score[k] = 3;
 			ent = gm_LookupEntityRecordById(list[k].mplayerid);
 			if (ent != 0 && *(char*) (ent + 0x166) != 0 && *(char*) (ent + 0x1b1) == 0) {
 				held = ai_CompareOfficeCandidates(
 					(unsigned short*) ent,
 					(unsigned short*) self,
 					(unsigned short*) other,
-					&work.relation
+					&relation
 				);
-				work.score[k] = held;
-				work.vote[held]++;
+				score[k] = held;
+				vote[score[k]]++;
 			}
 		}
-		if (work.vote[0] > work.vote[1]) {
+		if (vote[0] > vote[1]) {
 			for (k = 0; k < count; k++) {
-				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1 && work.score[k] < 3) {
-					if (work.score[k] == 0) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -10, 1);
+				if (list[k].mplayerid != *(int*) (self + 4) && list[k].mplayerid != -1 && score[k] < 3) {
+					if (score[k] == 0) {
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), -10, 1);
 					}
-					if (work.score[k] == 1) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 10, 1);
+					if (score[k] == 1) {
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), 10, 1);
 					}
 					else {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -4, 1);
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), -4, 1);
 					}
 				}
 			}
-			version = amt_SendOfficeCommand(p->id, 0, 0, 3, 0xff);
-			if (version != -1) {
-				do {
-					if (cm_GetCommandStatus(version) != 0) {
-						break;
-					}
-					cm_StepCommandQueue();
-				} while (1);
+			version = amt_SendOfficeCommand(list[i].id, 0, 0, 3, 0xff);
+			while (version != -1 && !cm_GetCommandStatus(version)) {
+				cm_StepCommandQueue();
 			}
 		}
 		else {
 			for (k = 0; k < count; k++) {
-				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1 && work.score[k] < 3) {
-					if (work.score[k] == 0) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -20, 1);
+				if (list[k].mplayerid != *(int*) (self + 4) && list[k].mplayerid != -1 && score[k] < 3) {
+					if (score[k] == 0) {
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), -20, 1);
 					}
-					else if (work.score[k] == 1) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 0x14, 1);
+					else if (score[k] == 1) {
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), 0x14, 1);
 					}
 					else {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 4, 1);
+						cm_RequestCopyEntityData(list[k].mplayerid, *(int*) (self + 4), 4, 1);
 					}
 				}
 			}
-			version = amt_SendOfficeCommand(p->id, (unsigned char*) self, 0, 1, 0xff);
-			if (version != -1) {
-				do {
-					if (cm_GetCommandStatus(version) != 0) {
-						break;
-					}
-					cm_StepCommandQueue();
-				} while (1);
+			version = amt_SendOfficeCommand(list[i].id, (unsigned char*) self, 0, 1, 0xff);
+			while (version != -1 && !cm_GetCommandStatus(version)) {
+				cm_StepCommandQueue();
 			}
 		}
 	}
 	remain = 0;
-	for (i = count, p = list; i > 0; i--, p++) {
-		if (p->status == 3) {
+	for (i = 0; i < count; i++) {
+		if (list[i].status == 3) {
 			remain++;
 		}
 	}
-	for (i = 0, p = list; i < count && remain != 0; i++, p++) {
-		work.vote[0] = 0;
-		work.vote[1] = 0;
-		work.vote[2] = 0;
-		work.vote[3] = 0;
-		work.score[0] = (unsigned int) -1;
-		work.score[1] = (unsigned int) -1;
-		work.score[2] = (unsigned int) -1;
-		work.score[3] = (unsigned int) -1;
-		work.score[4] = (unsigned int) -1;
-		work.score[5] = (unsigned int) -1;
+	for (i = 0; i < count && remain != 0; i++) {
+		int vote[4] = {0, 0, 0, 0};
+		SLOT_ENTITY* recs[4];
+		int ids[4];
+		int score[6] = {-1, -1, -1, -1, -1, -1};
 
-		if (p->status != 3 || p->pcount == 0) {
+		if (list[i].status != 3 || list[i].pcount == 0) {
 			continue;
 		}
 		remain--;
 		n = 0;
-		{
-			for (h = (char*) g_slot_table; (int) h < (int) (g_slot_table + 0x65400); h += 0x21c) {
-				if (n >= p->pcount || 4 <= n) {
-					break;
-				}
-				if (*(unsigned char*) (h + 0x168) == p->mamt) {
-					work.recs[n] = (OFFICE_SLOT*) h;
-					work.ids[n] = *(int*) (h + 4);
-					n++;
-				}
+		for (h = (SLOT_ENTITY*) gm_EntitySlotTable; (int) h < (int) (gm_EntitySlotTable + 0x65400); h++) {
+			if (n >= list[i].pcount || n >= 4) {
+				break;
+			}
+			if (h->office == list[i].mamt) {
+				recs[n] = h;
+				ids[n] = h->id;
+				n++;
 			}
 		}
 		if (n == 0) {
 			continue;
 		}
 		if (n == 1) {
-			version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[0], 0, 1, 0xff);
-			if (version != -1) {
-				do {
-					if (cm_GetCommandStatus(version) != 0) {
-						break;
-					}
-					cm_StepCommandQueue();
-				} while (1);
+			version = amt_SendOfficeCommand(list[i].id, (unsigned char*) recs[0], 0, 1, 0xff);
+			while (version != -1 && !cm_GetCommandStatus(version)) {
+				cm_StepCommandQueue();
 			}
 		}
 		else {
-			if (n < 4) {
-				for (k = n; k < 4; k++) {
-					work.ids[k] = -1;
-				}
-				for (k = n; k < 4; k++) {
-					work.recs[k] = 0;
-				}
+			for (k = n; k < 4; k++) {
+				recs[k] = 0;
+				ids[k] = -1;
 			}
 			for (k = 0; k < count; k++) {
-				work.score[k] = -1;
+				score[k] = -1;
 				ent = gm_LookupEntityRecordById(list[k].mplayerid);
-				if (ent != 0 && amt_IsNextOfficeStep(ent, p->mamt) != 0 && *(unsigned char*) (ent + 0x1b1) <= 0) {
-					work.score[k] = ai_SelectOfficeCandidate(
-						(unsigned char) p->id,
+				if (ent != 0 && amt_IsNextOfficeStep(ent, list[i].mamt) != 0 && *(unsigned char*) (ent + 0x1b1) <= 0) {
+					score[k] = ((int (*)(unsigned char, unsigned short*, int*, int*)) ai_SelectOfficeCandidate)(
+						list[i].id,
 						(unsigned short*) ent,
-						work.ids,
-						&work.relation
+						ids,
+						&relation
 					);
 				}
 			}
 			for (k = 0; k < count; k++) {
-				if (work.score[k] == -1) {
+				if (score[k] == -1) {
 					continue;
 				}
-				for (i = 0; i < n; i++) {
-					if (*(int*) ((char*) work.recs[i] + 4) == work.score[k]) {
-						work.vote[i]++;
+				for (b = 0; b < n; b++) {
+					if (recs[b]->id == score[k]) {
+						vote[b]++;
 					}
 				}
 			}
-			i = 0;
-			best = -1;
-			pick = -1;
-			tie = 1;
-			for (; i < n; i++) {
-				if ((int) work.vote[i] > best) {
+			for (b = 0, best = -1, pick = -1, tie = 1; b < n; b++) {
+				if (vote[b] > best) {
 					tie = 0;
-					best = work.vote[i];
-					pick = i;
+					best = vote[b];
+					pick = b;
 				}
-				else if ((int) work.vote[i] == best) {
+				else if (vote[b] == best) {
 					tie = 1;
 				}
 			}
 			if (!tie) {
-				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[pick], 0, 1, 0xff);
-				if (version != -1) {
-					do {
-						if (cm_GetCommandStatus(version) != 0) {
-							break;
-						}
-						cm_StepCommandQueue();
-					} while (1);
+				version = amt_SendOfficeCommand(list[i].id, (unsigned char*) recs[pick], 0, 1, 0xff);
+				while (version != -1 && !cm_GetCommandStatus(version)) {
+					cm_StepCommandQueue();
 				}
 			}
 			else {
 				k = (unsigned short) gm_RandomMod(n);
-				for (i = n; i != 0; i--) {
-					if (work.vote[k] == best) {
+				b = n;
+				do {
+					if (vote[k] == best) {
 						pick = k;
 						break;
 					}
+					b--;
 					k = (k + 1) % n;
-				}
-				version = amt_SendOfficeCommand(p->id, (unsigned char*) work.recs[pick], 0, 1, 0xff);
-				if (version != -1) {
-					do {
-						if (cm_GetCommandStatus(version) != 0) {
-							break;
-						}
-						cm_StepCommandQueue();
-					} while (1);
+				} while (b != 0);
+				version = amt_SendOfficeCommand(list[i].id, (unsigned char*) recs[pick], 0, 1, 0xff);
+				while (version != -1 && !cm_GetCommandStatus(version)) {
+					cm_StepCommandQueue();
 				}
 			}
 		}

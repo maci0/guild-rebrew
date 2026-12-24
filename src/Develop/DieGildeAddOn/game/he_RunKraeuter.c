@@ -46,8 +46,10 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDDE 0x00557e20 */
 void he_RunKraeuter(char* action)
 {
+	struct {
+		char text[1024];
 	char name[512];
-	char text[1024];
+	} buf;
 	int win;
 	int value;
 	BUILDING_RECORD* nearest;
@@ -56,14 +58,12 @@ void he_RunKraeuter(char* action)
 	win = gm_GetSeason(&gm_GameTime);
 	value = gm_GameTimeHour & 0xffff;
 	nearest = 0;
-	if ((gm_BuildingCloseHours[win] <= (float) value || (float) value < gm_BuildingOpenHours[win]) &&
-		((HE_ACTION_RECORD*) action)->action_state != -1 && ((HE_ACTION_RECORD*) action)->action_state != -2) {
-		gm_AddTime((int) (action + 0x52), 0, 5, 0);
-		return;
-	}
+	if ((!(gm_BuildingCloseHours[win] <= (float) value) && !((float) value < gm_BuildingOpenHours[win])) ||
+		((HE_ACTION_RECORD*) action)->action_state == -1 || ((HE_ACTION_RECORD*) action)->action_state == -2) {
 	if (((HE_ACTION_RECORD*) action)->house != 0xffff && ((HE_ACTION_RECORD*) action)->owner != -1) {
 		switch (((HE_ACTION_RECORD*) action)->action_state) {
-		case 1: {
+				case 1:
+				{
 			float here[4];
 			float nextp[4];
 			float best;
@@ -111,7 +111,8 @@ void he_RunKraeuter(char* action)
 			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
 			return;
 		}
-		case 2: {
+				case 2:
+				{
 			unsigned char* target_building;
 			int idx;
 
@@ -132,7 +133,8 @@ void he_RunKraeuter(char* action)
 			gm_AddTime((int) (action + 0x52), 0, 10, 0);
 			return;
 		}
-		case 3: {
+				case 3:
+				{
 			BUILDING_RECORD* ent;
 			int found;
 			int idx;
@@ -164,8 +166,8 @@ void he_RunKraeuter(char* action)
 			}
 			break;
 		}
-		case 4: {
-			double scale;
+				case 4:
+				{
 			char* q;
 			unsigned char* target_building;
 			unsigned short* id;
@@ -197,14 +199,12 @@ void he_RunKraeuter(char* action)
 			}
 			season = gm_GetSeason(&gm_GameTime);
 			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*target_building].category == 0x20) {
-				scale = (double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * 0.011111111111111112 + 1.0;
-				amount = gm_RandomMod(6) & 0xffff;
-				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
+						amount = ((double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * 0.011111111111111112 + 1.0) *
+						(double) (((gm_RandomMod(6) & 0xffff) + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]);
 			}
 			else {
-				scale = (double) gm_GetBuildingTechEffect(target_building, 0xb, 1) * 0.011111111111111112 + 1.0;
-				amount = gm_RandomMod(6) & 0xffff;
-				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
+						amount = ((double) gm_GetBuildingTechEffect(target_building, 0xb, 1) * 0.011111111111111112 + 1.0) *
+						(double) (((gm_RandomMod(6) & 0xffff) + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]);
 			}
 			if (season == 3 && !(*(target_building + 0x5b) & 0x20)) {
 				amount = ((double) amount * 0.5);
@@ -213,7 +213,7 @@ void he_RunKraeuter(char* action)
 			if (!*(unsigned short*) (action + 0xae)) {
 				break;
 			}
-			id = (unsigned short*) gm_FindBuildingOwner(target_building);
+					amount = (int) gm_FindBuildingOwner(target_building);
 			if (rec) {
 				cm_SendSellObjekt(
 					((OBJECT_INSTANCE*) q)->entity_id.s32,
@@ -223,20 +223,16 @@ void he_RunKraeuter(char* action)
 					gm_ActiveTownIndex,
 					0
 				);
-				io_FormatTextBuffer(text, 0x1802, 0x17fd, target_building);
-				io_FormatTextBuffer(name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
-				strcat(text, name);
-			}
-			else {
-				io_FormatTextBuffer(text, 0x1804, 0x17fd, target_building);
-			}
+						io_FormatTextBuffer(buf.text, 0x1802, 0x17fd, target_building);
+						io_FormatTextBuffer(buf.name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
+						strcat(buf.text, buf.name);
 			if ((((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 6 ||
 				 ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 7) &&
-				(!id || !(((ENTITY_SLOT*) id)->f_1b4.u8 & 1))) {
+						(!amount || !(((ENTITY_SLOT*) amount)->f_1b4.u8 & 1))) {
 				he_MessageBoxQuickjump(
 					((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
 					-1,
-					text,
+							buf.text,
 					0,
 					0x5ec,
 					((BUILDING_RECORD*) target_building)->entity_id.s32,
@@ -247,8 +243,29 @@ void he_RunKraeuter(char* action)
 			}
 			break;
 		}
+					else {
+						io_FormatTextBuffer(buf.text, 0x1804, 0x17fd, target_building);
+						if ((((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 6 ||
+						((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_state == 7) &&
+						(!amount || !(((ENTITY_SLOT*) amount)->f_1b4.u8 & 1))) {
+							he_MessageBoxQuickjump(
+							((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
+							-1,
+							buf.text,
+							0,
+							0x5ec,
+							((BUILDING_RECORD*) target_building)->entity_id.s32,
+							((HE_ACTION_RECORD*) action)->f_b0,
+							0,
+							0
+							);
+						}
+						break;
+					}
+				}
 		case -2:
-		case -1: {
+				case -1:
+				{
 			BUILDING_RECORD* ent;
 			int idx;
 
@@ -276,4 +293,8 @@ void he_RunKraeuter(char* action)
 		}
 	}
 	he_FreeAction(action);
+}
+	else {
+		gm_AddTime((int) (action + 0x52), 0, 5, 0);
+	}
 }

@@ -37,27 +37,27 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			);
 		}
 		switch (*rec) {
-		case 33:
+			case 33:
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x3c;
+				result |= 0x3c;
 			}
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
 				result |= 0x620;
 			}
 			break;
-		case 2:
-		case 30:
+			case 2:
+			case 30:
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x3c;
+				result |= 0x3c;
 			}
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
 				result |= 0x5661;
 			}
 			break;
-		case 9:
+			case 9:
 			result = 1;
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x403d;
+				result |= 0x403c;
 			}
 			if (*(unsigned short*) (building + 0x27) != playerIndex) {
 				break;
@@ -73,9 +73,9 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				}
 			}
 			break;
-		case 4:
+			case 4:
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x50bd;
+				result |= 0x50bd;
 			}
 			if (*(unsigned short*) (building + 0x27) != playerIndex) {
 				break;
@@ -91,17 +91,17 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				}
 			}
 			break;
-		case 5:
-		case 8:
-		case 14:
-		case 18:
-		case 20:
-		case 21:
-		case 22:
-		case 32:
+			case 5:
+			case 8:
+			case 14:
+			case 18:
+			case 20:
+			case 21:
+			case 22:
+			case 32:
 			result = 0x81;
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x10bd;
+				result |= 0x103c;
 			}
 			if (*(unsigned short*) (building + 0x27) != playerIndex) {
 				break;
@@ -118,10 +118,10 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			}
 			result |= 0x4000;
 			break;
-		case 23:
-		case 24:
-		case 25:
-		case 26:
+			case 23:
+			case 24:
+			case 25:
+			case 26:
 			result = 0x5081;
 			if ((*rec == 0x17 &&
 				 *((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex] + 0x169) == 0x1e) ||
@@ -131,14 +131,14 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				 *((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex] + 0x169) == 0x20) ||
 				(*rec == 0x1a &&
 				 *((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex] + 0x169) == 0x21)) {
-				result = 0x52f1;
+				result |= 0x270;
 			}
 			break;
-		case 11:
-		case 12:
-		case 13:
-		case 17:
-		case 31:
+			case 11:
+			case 12:
+			case 13:
+			case 17:
+			case 31:
 			if (object == 0 || *(unsigned short*) (building + 0x27) == playerIndex) {
 				result = 0x81;
 			}
@@ -148,22 +148,19 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
 				result |= 0x5670;
 			}
-			if (object == 0) {
-				goto finish;
-			}
-			if (*object == 0xfd) {
+			if (object != 0 && *object == 0xfd) {
 				result |= 0x4001;
 			}
 			break;
-		case 16:
+			case 16:
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
-				result = 0x54e1;
+				result |= 0x54e1;
 				for (i = 0; i < 6; i++) {
 					if (rec[0x223 + i] == 0) {
 						break;
 					}
 					if (found == rec[0x223 + i]) {
-						result = 0x76e1;
+						result |= 0x2200;
 						break;
 					}
 				}
@@ -172,14 +169,14 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				result |= 0x3c;
 			}
 			break;
-		case 1:
-		case 3:
-		case 15:
+			case 1:
+			case 3:
+			case 15:
 			geb = (ENTITY_SLOT*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex]));
-			ch = geb->f_166.u8;
 			if (*rec != 3) {
 				result = 0x5081;
 			}
+			ch = geb->f_166.u8;
 			if (ch == 0xf || ch == 0xe || ch == 0xd) {
 				result |= 0x502;
 			}
@@ -198,9 +195,9 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				result &= 0xffffbffe;
 			}
 			break;
-		case 19:
+			case 19:
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x50bd;
+				result |= 0x50bd;
 			}
 			if (*(unsigned short*) (building + 0x27) != playerIndex) {
 				break;
@@ -216,11 +213,11 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				}
 			}
 			break;
-		case 6:
+			case 6:
 			geb = (ENTITY_SLOT*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex]));
 			result = 0x5001;
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
-				result = 0x503d;
+				result |= 0x3c;
 			}
 			if (*(unsigned short*) (building + 0x27) == playerIndex) {
 				result |= 0x5660;
@@ -229,22 +226,23 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 				result |= 0x30;
 			}
 			break;
-		case 28:
+			case 28:
 			geb = (ENTITY_SLOT*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[playerIndex]));
-			if (gm_MapEntityStatRange(geb->occupation_code.u8) != 8) {
-				if (gm_StartFilteredEntitySearch(2, 5, 9, 4, geb->entity_index.u16) == 0) {
-					break;
-				}
+			if (gm_MapEntityStatRange(geb->occupation_code.u8) == 8) {
+				result = 1;
+				break;
 			}
+			if (gm_StartFilteredEntitySearch(2, 5, 9, 4, geb->entity_index.u16) != 0) {
+				result = 1;
+			}
+			break;
+			case 10:
 			result = 1;
 			break;
-		case 10:
-			result = 1;
-			break;
-		case 7:
+			case 7:
 			result = 1;
 			if (object != 0 && (*object == 0xe6 || *object == 0xe5)) {
-				result = 0x1001;
+				result |= 0x1000;
 			}
 			if (*(unsigned short*) (building + 0x25) == playerIndex) {
 				result |= 0x103c;
@@ -261,27 +259,18 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 					}
 				}
 			}
-			else {
-				if (object == 0) {
-					goto finish;
-				}
-				if (*object != 0xf3) {
-					result |= 0x5000;
-				}
+			else if (object != 0 && *object != 0xf3) {
+				result |= 0x5000;
 			}
 			break;
 		}
-		goto common;
 	}
 	else if (actor != 0) {
 		if (*(int*) (actor + 0x16c) != 0 && *(unsigned short*) (*(int*) (actor + 0x16c) + 0x27) == playerIndex) {
 			result = 0x800;
 		}
 	}
-	else {
-		if (object == 0) {
-			goto finish;
-		}
+	else if (object != 0) {
 		id = *object;
 		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) id])) == 6) {
 			if (id >= 0x91 && id <= 0x97) {
@@ -292,16 +281,16 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 			}
 			result |= 0x4000;
 		}
+		else if (id >= 0x91 && id <= 0x97) {
+			result = 1;
+		}
+		else if (id == 0xfd) {
+			result = 0x4001;
+		}
 		else {
-			if (id >= 0x91 && id <= 0x97) {
-				result = 1;
-			}
-			else {
-				result = id == 0xfd ? 0x4001 : 0xffffffff;
-			}
+			result = 0xffffffff;
 		}
 	}
-common:
 	if (object != 0) {
 		id = *object;
 		if (id == 0x27f || id == 0x21b || id == 0x28a || id == 0x120) {
@@ -311,7 +300,6 @@ common:
 			result |= 0x4000;
 		}
 	}
-finish:
 	if (gm_AllEntitiesControllable != 0) {
 		result = 0xffffffff;
 		if (building != 0 && (*rec == 3 || *rec == 0x21)) {

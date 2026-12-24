@@ -10,7 +10,7 @@
 extern int gm_DifficultyLevel;
 
 int gm_IsNpcEntityState(void*);
-int amt_GetEffectiveRoleLevel(int, int);
+int amt_GetEffectiveRoleLevel(unsigned short, int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 unsigned short gm_RandomMod(int);
 void cm_BeginPacketFieldDelta(int, int);
@@ -25,181 +25,152 @@ void he_NotifyFeudEnded(void*, void*);
 
 typedef struct AI_TURN_ENTITY AI_TURN_ENTITY;
 
+#define FEUD_SLOTS ((ENTITY_SLOT*) gm_EntitySlotTable)
+#define FEUD_MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define FEUD_MIN(a, b) (((a) < (b)) ? (a) : (b))
+
+/* ADDRESS: GOLD 0x0047dde0 */
 /* ADDRESS: GOLDTL 0x0047d2a0 */
 /* ADDRESS: GOLDDETL 0x0046c260 */
 /* ADDRESS: GOLDDE 0x0047ddf0 */
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 {
-	AI_TURN_ENTITY* ret;
 	ENTITY_SLOT* entity;
-	register char* h;
-	register ENTITY_SLOT* other;
+	ENTITY_SLOT* other;
 	int best;
 	float bestscore;
-	register int i;
+	int i;
 	int d;
 	float f;
-	unsigned char b;
+	unsigned short self;
+	int action;
 
 	entity = (ENTITY_SLOT*) entityArg;
 	if (entity->patrol_target == -1) {
+		best = -1;
+		bestscore = 128.0f;
 		if (!(entity->f_166.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5)) {
 			return (0);
 		}
-		best = -1;
-		bestscore = 128.0f;
-		i = 0;
-		for (h = gm_EntitySlotTable + 2; (int) h < (int) (gm_EntitySlotTable + 2 + 0x300 * sizeof(ENTITY_RECORD));
-			 h += (int) sizeof(ENTITY_RECORD), i++) {
-			if (!((i != (int) entity->entity_index.u16 && h[0] == 6) || h[0] == 7)) {
-				if (gm_IsNpcEntityState(h - 2) == 0 || (h[0x164] == 0 && h[0x167] == 0)) {
-					continue;
-				}
-			}
-			d = amt_GetEffectiveRoleLevel(i, 0);
-			d = abs(d - amt_GetEffectiveRoleLevel(entity->entity_index.u16, 0));
-			f = (10.0f - (float) d * 0.5f) * 0.1f;
-			if ((float) (signed char) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f < bestscore) {
-				if (gm_CalcEntityFavor(i, (int) entity->entity_index.u16, 1) < 34.0f) {
-					bestscore = (float) (signed char) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f;
-					best = i;
+		for (i = 0; i < 0x300; i++) {
+			self = entity->entity_index.u16;
+			if ((i != self && FEUD_SLOTS[i].entity_state.c == 6) || FEUD_SLOTS[i].entity_state.c == 7 ||
+				(gm_IsNpcEntityState(&FEUD_SLOTS[i]) != 0 &&
+				 (FEUD_SLOTS[i].f_166.c != 0 || FEUD_SLOTS[i].grade.c != 0))) {
+				d = abs(amt_GetEffectiveRoleLevel(i, 0) - amt_GetEffectiveRoleLevel(self, 0));
+				f = (10.0f - (float) d * 0.5f) * 0.1f;
+				if ((float) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f < bestscore) {
+					if (gm_CalcEntityFavor(i, entity->entity_index.u16, 1) < 34.0f) {
+						bestscore = (float) gm_RelationDeltaMatrix[i][entity->entity_index.u16] * f;
+						best = i;
+					}
 				}
 			}
 		}
 		if (best == -1) {
-			{
-				ret = (0);
-				return ret;
-			}
+			return 0;
 		}
-		d = (signed char) gm_EntityRelationMatrix[best][entity->entity_index.u16];
-		d = d / 2 + (signed char) gm_RelationDeltaMatrix[best][entity->entity_index.u16];
-		if (d >= -50 - ((int) gm_RandomMod(0x20) & 0xffff)) {
-			{
-				ret = (0);
-				goto done;
-			}
+		d = gm_EntityRelationMatrix[best][entity->entity_index.u16] / 2 +
+			gm_RelationDeltaMatrix[best][entity->entity_index.u16];
+		if (d < -50 - gm_RandomMod(0x20)) {
+			unsigned char b;
+
+			b = 0;
+			cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+			cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
+			b = abs((int) bestscore) / 3 + 1;
+			b = FEUD_MAX(FEUD_MIN(b, gm_DifficultyLevel * 2 + 0x23), gm_DifficultyLevel * 2 + 0xf);
+			cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
+			cm_AppendPacketFieldDelta(4, 1, 0x210, &FEUD_SLOTS[best].entity_id);
+			cm_AppendPacketFieldDelta(1, 1, 0x214, &gm_RelationDeltaMatrix[best][entity->entity_index.u16]);
+			cm_RequestChangeAttribute();
+			cm_RequestCopyEntityData(FEUD_SLOTS[best].entity_id.s32, entity->entity_id.s32, 0, 2);
+			he_NotifyFeudDeclared(entity, &FEUD_SLOTS[best]);
 		}
-		b = 0;
-		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-		cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
-		d = abs(bestscore);
-		b = (d / 3 + 1);
-		d = gm_DifficultyLevel + gm_DifficultyLevel + 0xf;
-		if ((int) b <= d) {
-			b = (unsigned char) d;
-		}
-		else {
-			i = gm_DifficultyLevel + gm_DifficultyLevel + 0x23;
-			if ((int) b >= i) {
-				b = (unsigned char) i;
-			}
-		}
-		cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
-		h = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[best];
-		cm_AppendPacketFieldDelta(4, 1, 0x210, h + 4);
-		cm_AppendPacketFieldDelta(1, 1, 0x214, &gm_RelationDeltaMatrix[best][entity->entity_index.u16]);
-		cm_RequestChangeAttribute();
-		cm_RequestCopyEntityData(*(int*) (h + 4), entity->entity_id.s32, 0, 2);
-		he_NotifyFeudDeclared(entity, h);
-		{
-			ret = (0);
-			goto done;
-		}
+		return 0;
 	}
 	other = gm_LookupEntityRecordById(entity->patrol_target);
-	if (entity->f_166.c == 0 && entity->grade.c == 0) {
-		if (entity->entity_state.c != 5) {
-			goto reset;
+	/* action: 0 = end the feud, 1 = escalate, 2 = keep level 1, 3 = raise the level */
+	if ((entity->f_166.c != 0 || entity->grade.c != 0 || entity->entity_state.c == 5) && other != 0 &&
+		(other->grade.c != 0 || other->f_166.c != 0 || other->entity_state.c == 6 || other->entity_state.c == 7 ||
+		 other->entity_state.c == 5) &&
+		entity->f_215.u8 <= entity->f_216.u8 + 5) {
+		if (entity->f_215.u8 >= entity->f_216.u8) {
+			action = 2;
+		}
+		else if (gm_RelationDeltaMatrix[other->entity_index.u16][entity->entity_index.u16] + entity->f_214 > 0) {
+			action = 3;
+		}
+		else {
+			action = 1;
 		}
 	}
-	if (other == 0) {
-		goto reset;
+	else {
+		action = 0;
 	}
-	if (other->grade.c == 0 && other->f_166.c == 0 && other->entity_state.c != 6 && other->entity_state.c != 7 &&
-		other->entity_state.c != 5) {
-		goto reset;
-	}
-	if ((unsigned char) entity->f_215.c > (unsigned char) entity->f_216.c + 5) {
-		goto reset;
-	}
-	if ((unsigned char) entity->f_216.c <= (unsigned char) entity->f_215.c) {
-		goto pulse;
-	}
-	d = (signed char) gm_RelationDeltaMatrix[other->entity_index.u16][entity->entity_index.u16];
-	i = (signed char) entity->f_214;
-	if (d + i > 0) {
-		goto pulse2;
-	}
-	if ((unsigned char) entity->f_215.c > 3) {
-		ret = ((AI_TURN_ENTITY*) other);
-		goto done;
-	}
-	b = ((int) gm_RandomMod(2) + 1);
-	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-	cm_AppendPacketFieldValue(1, 1, 0x215, &b);
-	d = (int) (unsigned char) entity->f_215.c + b;
-	if (d > 3) {
-		cm_AppendPacketFieldDelta(1, 1, 0x218, ((char*) entity) + 0x217);
-	}
-	cm_RequestChangeAttribute();
-	d = (int) (unsigned char) entity->f_215.c + b;
-	if (d <= 3) {
-		{
-			ret = (0);
-			goto done;
+	if (action == 0) {
+		unsigned char b;
+		int none;
+		char delta;
+
+		b = 0;
+		delta = 0;
+		none = -1;
+		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+		cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
+		cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
+		cm_AppendPacketFieldDelta(4, 1, 0x210, &none);
+		cm_AppendPacketFieldDelta(1, 1, 0x214, &delta);
+		b = 1;
+		cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
+		cm_RequestChangeAttribute();
+		if (other != 0) {
+			cm_RequestCopyEntityData(entity->patrol_target, entity->entity_id.s32, 0x3c, 2);
+			he_NotifyFeudEnded(entity, other);
 		}
+		goto zero;
 	}
-	he_NotifyFeudEscalated(entity, other);
-	{
-		ret = ((AI_TURN_ENTITY*) other);
-		goto done;
+	/*2*/ if (action == 2) {
+		unsigned char b;
+
+		b = 1;
+		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+		cm_AppendPacketFieldValue(1, 1, 0x215, &b);
+		b = 1;
+		cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
+		cm_RequestChangeAttribute();
+		goto zero;
+	}
+	/*3*/ if (action == 3) {
+		unsigned char b;
+
+		b = entity->f_216.u8 + 1;
+		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+		cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
+		b = 1;
+		cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
+		cm_RequestChangeAttribute();
+		goto zero;
+	}
+	if (entity->f_215.u8 > 3) goto done;
+	/*1*/ {
+		unsigned char b;
+
+		b = gm_RandomMod(2) + 1;
+		cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
+		cm_AppendPacketFieldValue(1, 1, 0x215, &b);
+		if (entity->f_215.u8 + b > 3) {
+			cm_AppendPacketFieldDelta(1, 1, 0x218, &entity->f_217);
+		}
+		cm_RequestChangeAttribute();
+		if (entity->f_215.u8 + b > 3)
+		he_NotifyFeudEscalated(entity, other);
+		else other = 0; goto done;
 	}
 
-reset:
-	b = 0;
-	best = -1;
-	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
-	cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
-	cm_AppendPacketFieldDelta(4, 1, 0x210, &best);
-	b = 0;
-	cm_AppendPacketFieldDelta(1, 1, 0x214, &b);
-	b = 1;
-	cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
-	cm_RequestChangeAttribute();
-	if (other != 0) {
-		cm_RequestCopyEntityData(entity->patrol_target, entity->entity_id.s32, 0x3c, 2);
-		he_NotifyFeudEnded(entity, other);
-	}
-	{
-		ret = (0);
-		goto done;
-	}
-
-pulse:
-	b = 1;
-	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-	cm_AppendPacketFieldValue(1, 1, 0x215, &b);
-	cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
-	cm_RequestChangeAttribute();
-	{
-		ret = (0);
-		return ret;
-	}
-
-pulse2:
-	b = entity->f_216.c + 1;
-	cm_BeginPacketFieldDelta((int) entity, entity->entity_id.s32);
-	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
-	b = 1;
-	cm_AppendPacketFieldDelta(1, 1, 0x218, &b);
-	cm_RequestChangeAttribute();
-	{
-		ret = (0);
-		goto done;
-	}
+zero:
+	other = 0;
 done:
-	return ret;
+	return (AI_TURN_ENTITY*) other;
 }
 unsigned char _dpad_7747b4[76];

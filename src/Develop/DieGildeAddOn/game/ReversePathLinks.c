@@ -4,44 +4,36 @@ typedef struct {
 	unsigned short pad18;
 	unsigned short next;
 } PATH_LINK_NODE;
-/* SIZE 0x1c */
 
 typedef struct {
-	char pad[0x24];
+	char pad24[0x24];
 	PATH_LINK_NODE* table;
 } PATH_LINK_GRID;
-/* SIZE 0x28 */
-
 /* ADDRESS: GOLDTL 0x00421f10 */
 /* ADDRESS: GOLDDETL 0x0041ede0 */
 /* ADDRESS: GOLDDE 0x00425af0 */
-void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short start_node_index)
+/* ADDRESS: GOLD 0x00425af0 */
+void ReversePathLinks(PATH_LINK_GRID* grid, unsigned int startIndex)
 {
-	int last_node_index;
-	int current_node_index;
-	int _sr_c;
+	int v;
+	int tail;
+	int i;
 
-	_sr_c = (grid->table[start_node_index].next == 0xffff);
-	if (_sr_c) {
+	if (grid->table[startIndex & 0xffff].next == 0xffff) {
 		return;
 	}
-	last_node_index = start_node_index;
-	grid->table[start_node_index].prev = 0xffff;
-	if (start_node_index != 0xffff) {
+	v = startIndex & 0xffff;
+	grid->table[startIndex & 0xffff].prev = 0xffff;
+	if (v != 0xffff) {
 		do {
-			if (grid->table[start_node_index].next != 0xffff) {
-				grid->table[grid->table[start_node_index].next].prev = start_node_index;
-				last_node_index = grid->table[start_node_index].next;
+			if (grid->table[v].next != 0xffff) {
+				grid->table[grid->table[v].next].prev = v;
+				tail = grid->table[v].next;
 			}
-			start_node_index = grid->table[start_node_index].next;
-		} while (start_node_index != 0xffff);
+			v = grid->table[v].next;
+		} while (v != 0xffff);
 	}
-	current_node_index = last_node_index;
-	if (current_node_index == 0xffff) {
-		return;
+	for (i = tail; i != 0xffff; i = grid->table[i].prev) {
+		grid->table[i].next = grid->table[i].prev;
 	}
-	do {
-		grid->table[current_node_index].next = grid->table[current_node_index].prev;
-		current_node_index = grid->table[current_node_index].prev;
-	} while (current_node_index != 0xffff);
 }

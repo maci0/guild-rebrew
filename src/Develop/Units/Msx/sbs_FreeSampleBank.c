@@ -13,24 +13,26 @@ int sbs_FreeSampleBank(char* set_name)
 
 	result = 0;
 	previous_set = 0;
-
 	if (set_name != 0) {
 		result = sbs_RemoveSetSamples(set_name, 0);
 		if (result == 0) {
-			for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
-				 sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p) {
-				if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
-					if (previous_set != 0) {
-						((SBS_SET_RECORD*) previous_set)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+			sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p;
+			if (sample_set != 0) {
+				do {
+					if (strcmp(((SBS_SET_RECORD*) sample_set)->set_name, set_name) == 0) {
+						if (previous_set != 0) {
+							((SBS_SET_RECORD*) previous_set)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+						}
+						else {
+							((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+						}
+						m_FreeTracked(sample_set);
+						sbs_BankCount++;
+						break;
 					}
-					else {
-						((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = ((SBS_SET_RECORD*) sample_set)->next_set.p;
-					}
-					m_FreeTracked(sample_set);
-					sbs_BankCount++;
-					break;
-				}
-				previous_set = sample_set;
+					previous_set = sample_set;
+					sample_set = ((SBS_SET_RECORD*) sample_set)->next_set.p;
+				} while (sample_set != 0);
 			}
 		}
 	}

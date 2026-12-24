@@ -46,7 +46,7 @@ void cm_StepCommandQueue(void);
 /* ADDRESS: GOLD 0x004b6110 */
 /* ADDRESS: GOLDDE 0x004b6110 */
 /* ADDRESS: GOLDDETL 0x004a4570 */
-void d2_FinishHistoryMissionDialog(int flags)
+int d2_FinishHistoryMissionDialog(int flags)
 {
 	int level;
 	Req m;
@@ -88,7 +88,6 @@ void d2_FinishHistoryMissionDialog(int flags)
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();
 		}
-		main_ExitToGameLoop(flags);
 	}
 	else {
 		gm_AllocMissionJob(ent->entity_id, r, 1);
@@ -98,5 +97,8 @@ void d2_FinishHistoryMissionDialog(int flags)
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();
 		}
+	}
+	if (r == 0xff) {
+		main_ExitToGameLoop(flags);
 	}
 }

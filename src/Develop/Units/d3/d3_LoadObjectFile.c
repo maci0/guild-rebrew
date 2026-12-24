@@ -19,6 +19,7 @@ int vfs_ReadDword(void* stream, void* dst);
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDETL 0x00440060 */
 /* ADDRESS: GOLDDE 0x0044c3f0 */
+/* ADDRESS: GOLD 0x0044c3f0 */
 int d3_LoadObjectFile(char* path, void* stream, char* parent)
 {
 	int magic;
@@ -28,11 +29,12 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 	char* result;
 	char* object;
 
-	result = 0;
 	if (stream != 0) {
+	result = 0;
 		s = stream;
 	}
 	else {
+		result = 0;
 		s = vfs_Tfopen(path, "rb", vfs_RootDir);
 	}
 	if (s != 0) {
@@ -57,14 +59,14 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 			if (stream == 0) {
 				CloseVfsStream(s);
 			}
-			if (result != 0 && parent != 0) {
-				d3_AttachSceneNode(parent, result);
-			}
 		}
 		else {
 			if (stream == 0) {
 				CloseVfsStream(s);
 			}
+		}
+		if (result != 0 && parent != 0) {
+			d3_AttachSceneNode(parent, result);
 		}
 	}
 	return (int) result;

@@ -33,7 +33,7 @@ typedef D2_FORM_RECORD Obj;
 
 extern D2_FORM_RECORD d2_Forms[];
 
-void d2_CenterWindow(int win, unsigned char flags);
+void d2_CenterWindow(int win, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 extern int d2_CurrentFormIndex;
@@ -80,7 +80,7 @@ typedef int CenterWindow;
 /* ADDRESS: GOLDDETL 0x00465180 */
 /* ADDRESS: GOLD 0x00475720 */
 /* ADDRESS: GOLDDE 0x00475730 */
-void d2_CenterWindow(int idx, unsigned char flags)
+void d2_CenterWindow(int idx, int flags)
 {
 	CenterWindow* p;
 	float value;
@@ -101,13 +101,11 @@ void d2_CenterWindow(int idx, unsigned char flags)
 	else {
 		bound = (float) CENTER_Y(p);
 	}
-	t = CENTER_SCREEN_WIDTH - CENTER_W(p);
-	if ((float) t < value) {
-		value = t;
+	if ((float) (CENTER_SCREEN_WIDTH - CENTER_W(p)) < value) {
+		value = (float) (CENTER_SCREEN_WIDTH - CENTER_W(p));
 	}
-	t = CENTER_SCREEN_HEIGHT - CENTER_H(p);
-	if ((float) t < bound) {
-		bound = t;
+	if ((float) (CENTER_SCREEN_HEIGHT - CENTER_H(p)) < bound) {
+		bound = (float) (CENTER_SCREEN_HEIGHT - CENTER_H(p));
 	}
 	CENTER_MOVE((int) value, (int) bound, CENTER_ID(p));
 }

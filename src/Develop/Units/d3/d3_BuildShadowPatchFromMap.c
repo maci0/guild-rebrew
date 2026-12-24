@@ -49,130 +49,112 @@ typedef struct GOLDTL_TileUv {
 
 /* ADDRESS: GOLDTL 0x00457c10 */
 /* ADDRESS: GOLDDETL 0x0044d3d0 */
-void* d3_BuildShadowPatchFromMap(
-	void* vb,
-	void* ib,
-	GOLDTL_TileMap* map,
-	int step,
-	int* rect,
-	GOLDTL_TileUv* uv,
-	unsigned long diffuse
-)
+int d3_BuildShadowPatchFromMap(void* vb, void* ib, void* mapArg, int step, int* rect, void* uvArg, unsigned long diffuse)
 {
-	GOLDTL_BufferVtbl* ops;
-	unsigned short* idx;
-	unsigned char* tile;
-	GOLDTL_TerrainVertex* verts;
-	void* idxs;
-	int w;
-	int h;
-	int x;
-	int y;
-	int row;
-	int row0;
-	int row1;
-	int height;
-	float fs;
-	float sx;
-	float sz;
-	float base_x;
-	float row_x;
-	float base_y;
-	float height_scale;
-	float base_z;
-	float u;
+	GOLDTL_TileMap* map = (GOLDTL_TileMap*) mapArg;
+	GOLDTL_TileUv* uv = (GOLDTL_TileUv*) uvArg;
+	float hf;
 	float u2;
+	float u;
+	float base_z;
+	float base_x;
+	float p[4];
+	float scale[4];
+	float fs;
+	unsigned char* tile;
+	int wp;
+	int i;
+	int y;
+	int x;
+	int h;
+	int w;
+	int count;
+	void* idxs;
+	GOLDTL_TerrainVertex* verts;
+	GOLDTL_BufferVtbl* ops;
 
-	verts = 0;
 	w = (rect[1] - rect[0]) / step;
-	idxs = 0;
 	h = (rect[3] - rect[2]) / step;
-	ops = *(GOLDTL_BufferVtbl**) vb;
-	ops->Lock(vb, 0, (h + 1) * (w + 1) * 0x18, (void**) &verts, 0x2000);
-	ops = *(GOLDTL_BufferVtbl**) ib;
-	ops->Lock(ib, 0, w * h * 0xc, &idxs, 0x2000);
-	if (verts == 0) {
-		goto cleanup;
-	}
-	if (idxs == 0) {
-		goto cleanup;
-	}
-
-	fs = step;
-	height_scale = map->height_scale;
-	sx = fs * map->cell_x;
-	sz = fs * map->cell_z;
-	uv->du = fs * uv->du;
-	uv->dv = fs * uv->dv;
-	row_x = (float) rect[0] * sx + map->base_x;
-	base_y = map->base_y + 0.5f;
-	base_z = (float) rect[2] * sz + map->base_z;
-	u2 = uv->v;
-	y = rect[2];
-	while (y <= rect[3]) {
-		x = rect[0];
-		base_x = row_x;
-		u = uv->u;
-		while (x <= rect[1]) {
-			height = map->cells[map->stride * y + x];
-			verts->x = base_x;
-			verts->y = height * height_scale + base_y;
-			verts->z = base_z;
-			verts->diffuse = diffuse;
-			verts->u = u;
-			verts->v = u2;
-			verts++;
-			base_x += sx;
-			u += uv->du;
-			x += step;
-		}
-		base_z += sz;
-		u2 += uv->dv;
-		y += step;
-	}
-
-	ops = *(GOLDTL_BufferVtbl**) vb;
-	ops->Unlock(vb);
 	verts = 0;
-
-	tile = (rect[2] / step * map->stride) / step + map->rows[step >> 1] + rect[0] / step;
-	row = 0;
-	row0 = 0;
-	row1 = w + 1;
-	while (row < h) {
-		x = 0;
-		if (w > 0) {
-			do {
-				idx = idxs;
+	idxs = 0;
+	count = 0;
+	wp = w + 1;
+	ops = *(GOLDTL_BufferVtbl**) vb;
+	ops->Lock(vb, 0, (h + 1) * wp * 0x18, (void**) &verts, 0x2000);
+	ops = *(GOLDTL_BufferVtbl**) ib;
+	ops->Lock(ib, 0, h * w * 0xc, &idxs, 0x2000);
+	if (verts != 0 && idxs != 0) {
+		fs = step;
+		scale[0] = map->cell_x * fs;
+		scale[1] = map->height_scale;
+		scale[2] = map->cell_z * fs;
+		uv->du = uv->du * fs;
+		uv->dv = uv->dv * fs;
+		p[0] = (float) rect[0] * scale[0] + map->base_x;
+		p[1] = map->base_y + 0.5f;
+		base_z = (float) rect[2] * scale[2] + map->base_z;
+		u2 = uv->v;
+		y = rect[2];
+		while (y <= rect[3]) {
+			x = rect[0];
+			base_x = p[0];
+			u = uv->u;
+			while (x <= rect[1]) {
+				hf = (float) map->cells[map->stride * y + x];
+				verts->x = base_x;
+				verts->y = hf * scale[1] + p[1];
+				verts->z = base_z;
+				verts->diffuse = diffuse;
+				verts->u = u;
+				verts->v = u2;
+				verts++;
+				base_x += scale[0];
+				u += uv->du;
+				x += step;
+			}
+			base_z += scale[2];
+			u2 += uv->dv;
+			y += step;
+		}
+		ops = *(GOLDTL_BufferVtbl**) vb;
+		ops->Unlock(vb);
+		verts = 0;
+		tile = map->rows[step >> 1] + (rect[2] / step * map->stride) / step;
+		tile += rect[0] / step;
+		i = 0;
+		while (i < h) {
+			wp = w + 1;
+			x = 0;
+			while (x < w) {
 				if (tile[x] & 0x80) {
-					idx[2] = (x + row1);
-					idx[1] = (x + row0 + 1);
-					idx[0] = (x + row0);
-					idx[3] = (x + row1);
-					idx[4] = (x + row0 + 1);
-					idx[5] = (x + row1 + 1);
+					((unsigned short*) idxs)[0] = i * wp + x;
+					((unsigned short*) idxs)[1] = i * wp + x + 1;
+					((unsigned short*) idxs)[2] = (i + 1) * wp + x;
+					((unsigned short*) idxs)[3] = (i + 1) * wp + x;
+					((unsigned short*) idxs)[4] = i * wp + x + 1;
+					((unsigned short*) idxs)[5] = (i + 1) * wp + x + 1;
+					idxs = (char*) idxs + 0xc;
+					count += 2;
 				}
 				else {
-					idx[0] = (x + row1);
-					idx[1] = (x + row0);
-					idx[2] = (x + row1 + 1);
-					idx[3] = (x + row1 + 1);
-					idx[4] = (x + row0);
-					idx[5] = (x + row0 + 1);
+					((unsigned short*) idxs)[0] = (i + 1) * wp + x;
+					((unsigned short*) idxs)[1] = i * wp + x;
+					((unsigned short*) idxs)[2] = (i + 1) * wp + x + 1;
+					((unsigned short*) idxs)[3] = (i + 1) * wp + x + 1;
+					((unsigned short*) idxs)[4] = i * wp + x;
+					((unsigned short*) idxs)[5] = i * wp + x + 1;
+					idxs = (char*) idxs + 0xc;
+					count += 2;
 				}
 				x++;
-				idxs = (char*) idxs + 0xc;
-			} while (x < w);
+			}
+			tile += map->stride / step;
+			i++;
 		}
-		tile += map->stride / step;
-		row0 = row1;
-		row1 += w + 1;
-		row++;
+		ops = *(GOLDTL_BufferVtbl**) ib;
+		ops->Unlock(ib);
+		idxs = 0;
 	}
-	ops = *(GOLDTL_BufferVtbl**) ib;
-	ops->Unlock(ib);
-	idxs = 0;
-cleanup:
 	if (verts != 0) {
 		ops = *(GOLDTL_BufferVtbl**) vb;
 		ops->Unlock(vb);
@@ -181,7 +163,7 @@ cleanup:
 		ops = *(GOLDTL_BufferVtbl**) ib;
 		ops->Unlock(ib);
 	}
-	return vb;
+	return count;
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */

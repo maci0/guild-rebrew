@@ -41,6 +41,9 @@ void d2_DestroyMapDialog(int*);
 #else
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
+extern char* d2_TradeRouteDefaultName;
+#include <stdio.h>
+#include <stdlib.h>
 /* ADDRESS: GOLD 0x004bdaa0 */
 /* ADDRESS: GOLDTL 0x004be340 */
 /* ADDRESS: GOLDDETL 0x004abec0 */
@@ -230,7 +233,7 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			}
 			for (i = 0; i < 3; i++) {
 				n = nodeA[i][1];
-				if (n == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {
+				if (nodeA[i][1] == -1 && route_point->upper_ware_slots.slots[i].ware_id != 0) {
 					d2_CreateRouteWareSlot(
 						(unsigned short*) rec,
 						(int) item,
@@ -248,7 +251,8 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 					d2_SetElementValue(n, 1, value, k);
 				}
 				if (nodeA[i][2] != -1) {
-					d2_SetElementValue(nodeA[i][2], 0, value, d2_GetControlValue(n));
+					n = d2_GetControlValue(n);
+					d2_SetElementValue(nodeA[i][2], (int) ((unsigned __int64) (unsigned int) value << 32), value, n);
 				}
 			}
 			for (i = 0; i < 3; i++) {

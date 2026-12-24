@@ -50,22 +50,24 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 {
 	D2_AMT_TARGET_ROW rec[8];
 	short* p;
-	char* res = 0;
+	char* res;
 	int dlg;
 	char* ent;
 	register char* q;
-	int count;
+	int count = 0;
 	int again;
-	register int sel = 0;
+	register int sel;
 	int i;
 	int j;
 	float f;
 
+	res = 0;
 	p = 0;
 	dlg = d2_LoadForm(0, 0, "special\\amt2");
 	d2_CenterDialogWindows(dlg);
+	sel = 0;
 	again = 1;
-	for (;;) {
+	do {
 		if (again) {
 			d2_SetForm(dlg, 2);
 			io_AppendText(str_dollar_C);
@@ -88,10 +90,11 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				rec[i].text = 0;
 			}
 			if (officeKind == 0) {
-				for (count = 0, q = gm_SlotTableKindView; (int) q < (int) (gm_SlotTableKindView + 0x65400) && count < 8;
-					 q += 0x21c) {
-					if (*q == 6 || *q == 7 || *q == 5) {
-						rec[count].ent = q - 2;
+				count = 0;
+				for (i = 0; i < 768 && count < 8; i++) {
+					if (gm_EntitySlotTable[i * 0x21c + 2] == 6 || gm_EntitySlotTable[i * 0x21c + 2] == 7 ||
+						gm_EntitySlotTable[i * 0x21c + 2] == 5) {
+						rec[count].ent = (char*) &gm_EntitySlotTable[i * 0x21c];
 						count++;
 					}
 				}
@@ -127,7 +130,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				goto fail;
 			}
 			for (i = 0; i < count; i++) {
-				ent = rec[i].ent;
+				ent = (char*) gm_EntitySlotTable + (rec[i].ent - (char*) gm_EntitySlotTable);
 				q = (char*) (rec + i);
 				if (!ent) {
 					continue;
@@ -147,7 +150,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 						}
 					}
 				}
-				*(int*) (q + 0x24) = 0;
+				rec[i].text3 = 0;
 				if (CountMatchingStraftatEntries(*(int*) (ent + 4), gm_LocalPlayerSlot) > 0) {
 					*(int*) (q + 0x24) = 0x6cd;
 				}
@@ -209,22 +212,21 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 		}
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
-			goto loopend;
 		}
-		if (io_MiddleButtonHeld) {
-			if (sel == 0) {
-				res = 0;
-				p = 0;
-				j = 0;
-				if (count > 0) {
-					while (j < count) {
-						if (rec[j].h2 == d2_CurrentElementId) {
-							break;
+		else {
+			if (io_MiddleButtonHeld) {
+				if (!sel) {
+					res = 0;
+					p = 0;
+					for (i = 0; i < count; i++) {
+						if (rec[i].h2 == d2_CurrentElementId) {
+							goto found2;
 						}
-						j++;
 					}
-					if ((j > -1) && (j < count)) {
-						ent = rec[j].ent;
+					goto loopend;
+				found2:
+					if ((i > -1) && (i < count)) {
+						ent = rec[i].ent;
 						if (ent) {
 							p = 0;
 							again = 1;
@@ -234,31 +236,31 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 							}
 						}
 					}
+					goto loopend;
 				}
+			}
+			else if (sel) {
+				sel = 0;
+				p = 0;
+				again = 1;
 				goto loopend;
 			}
-		}
-		else if (sel) {
-			p = 0;
-			sel = 0;
-			again = 1;
-			goto loopend;
-		}
-		if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
-			res = 0;
-			if (0 < count) {
-				j = 0;
-				while (j < count) {
-					if (rec[j].h1 == d2_CurrentElementId) {
-						break;
+			if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
+				res = 0;
+				for (i = 0; i < count; i++) {
+					if (rec[i].h1 == d2_CurrentElementId) {
+						goto found1;
 					}
-					j++;
 				}
-				if ((j > -1) && (j < count)) {
-					ent = rec[j].ent;
+				goto setagain1;
+			found1:
+				if ((i > -1) && (i < count)) {
+					ent = rec[i].ent;
 					if (*(unsigned short*) ent == 0xffff) {
 						p = 0;
 						sel = 0;
+						again = 1;
+						goto loopend;
 					}
 					else if (!cb) {
 						d2_DialogCloseRequested = 1;
@@ -270,15 +272,14 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 						d2_SetFormVisibility(dlg, 1);
 					}
 				}
+			setagain1:
+				again = 1;
 			}
-			again = 1;
 		}
-	loopend:
-		if (!main_RunFrameLoop((int) d2_RunOfficeListDialog, 0x657c7)) {
-			d2_DestroyForm(dlg);
-			return res;
-		}
-	}
+	loopend:;
+	} while (main_RunFrameLoop((int) d2_RunOfficeListDialog, 0x657c7));
+	d2_DestroyForm(dlg);
+	return res;
 fail:
 	d2_DialogCloseRequested = 1;
 	main_RunFrameLoop((int) d2_RunOfficeListDialog, 0x657c7);

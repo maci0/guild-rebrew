@@ -26,7 +26,6 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 {
 	unsigned char result;
 	unsigned char sel;
-	unsigned char tickFlags;
 	int transformObject;
 	int p;
 	int i;
@@ -45,17 +44,15 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 		((ObjFlags214*) (o + 0x214))->moved_last = sel;
 		((ObjFlags214*) (o + 0x214))->moved = 0;
 		if (*(int*) (p + 0xb0) == d3_CurrentTick) {
-			tickFlags = *(unsigned char*) (p + 0x163d) | 0x40;
-			*(unsigned char*) (p + 0x163d) = tickFlags;
-			return tickFlags;
+			*(unsigned char*) (p + 0x163d) |= 0x40;
 		}
-		if (sel != 0 || ((ObjFlags214*) (o + 0x214))->force != 0) {
+		else if (sel != 0 || ((ObjFlags214*) (o + 0x214))->force != 0) {
 			d3_UpdateObjectCameraTransform((unsigned int) o, d3_ActiveCamera, 0);
 			*(unsigned char*) (p + 0x163d) =
 				d3_TestObjectFrustum((unsigned int) o, transformObject, *(int*) (o + 0x1ec) + 0x48);
-			((D3_DRAW_PART_TL*) transformObject)->f_300.s32 = 0;
-			((D3_DRAW_PART_TL*) transformObject)->f_304.s32 = 0;
-			((D3_DRAW_PART_TL*) transformObject)->f_308.s32 = 0;
+			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = 0.0f;
+			((D3_DRAW_PART_TL*) transformObject)->f_304.f32 = 0.0f;
+			((D3_DRAW_PART_TL*) transformObject)->f_308.f32 = 0.0f;
 			for (i = 0; i < 8; i++) {
 				((float*) (transformObject + 0x284))[i * 4] = ((float*) (transformObject + 4))[i * 20];
 				((float*) (transformObject + 0x280))[i * 4] = ((float*) transformObject)[i * 20];

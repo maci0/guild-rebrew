@@ -419,25 +419,19 @@ void dd_ReleaseDisplayResources(void)
 /* ADDRESS: GOLDDE 0x0041bf80 */
 int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor)
 {
-	DD_DRIVER* driver;
-	void* destination;
-	volatile int size;
-
-	driver = &dd_Drivers[dd_DriverCount];
-	strcpy(driver->description, description);
-	strcpy(driver->name, name);
-	if (guid == 0) {
-		driver->guid = 0;
-		destination = driver->gap;
+	strcpy(dd_Drivers[dd_DriverCount].description, description);
+	strcpy(dd_Drivers[dd_DriverCount].name, name);
+	if (!guid) {
+		dd_Drivers[dd_DriverCount].guid = 0;
 		{
 			int n2;
 			char* dst;
-			n2 = (int) ((16));
-			dst = (char*) destination;
+			n2 = 16;
+			dst = (char*) dd_Drivers[dd_DriverCount].gap;
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) dst;
-				int fill_len_ = (int) n2;
+				char* fill_dst_ = (char*) (dst);
+				int fill_len_ = (int) (n2);
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -472,15 +466,16 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 		}
 	}
 	else {
-		destination = driver->gap;
 		{
 			int n;
-			n = (int) ((16));
+			char* destination;
+			n = 16;
+			destination = (char*) dd_Drivers[dd_DriverCount].gap;
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) destination;
+				char* copy_dst_ = (char*) (destination);
 				const char* copy_src_ = (const char*) guid;
-				int copy_len_ = (int) n;
+				int copy_len_ = (int) (n);
 
 				while (copy_len_-- > 0) {
 					*copy_dst_++ = *copy_src_++;
@@ -513,8 +508,7 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 			/* clang-format on */
 #endif
 		}
-		driver = &dd_Drivers[dd_DriverCount];
-		driver->guid = (GUID*) driver->gap;
+		dd_Drivers[dd_DriverCount].guid = (GUID*) dd_Drivers[dd_DriverCount].gap;
 	}
 	dd_DriverCount++;
 	return dd_DriverCount != 8;

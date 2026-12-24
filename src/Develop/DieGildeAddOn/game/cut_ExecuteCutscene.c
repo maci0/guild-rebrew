@@ -21,7 +21,6 @@ extern int cm_PacketDeltaBase;
 extern int cut_SkipMode;
 /* The unnamed globals carry their GOLDTL address; the other editions map them to their own. */
 #if defined(REBREW_GOLD)
-#define g_6b5c34 g_631064
 #define g_9a9648 cut_SavedContextIndex
 #define g_9b0020 g_92bee0
 #define g_9b0940 g_92c600
@@ -35,7 +34,6 @@ void cut_DestroyAllCharacters(void);
 void gm_PauseGameSimulation(void);
 void gm_ResumeGameSimulation(void);
 #elif defined(REBREW_GOLDDETL)
-#define g_6b5c34 g_65ef54
 #define g_9a9648 g_9516d0
 #define g_9b0020 g_9580a0
 #define g_9b0940 g_9587c0
@@ -46,7 +44,6 @@ void gm_ResumeGameSimulation(void);
 #else
 #define CUT_SCENE_CONTROL_COUNT 0x400
 #endif
-extern int g_6b5c34;
 extern int g_9a9648;
 unsigned short g_9b0020[CUT_SCENE_CONTROL_COUNT];
 char g_9b0940[0x480];
@@ -75,6 +72,7 @@ void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
 /* ADDRESS: GOLDTL 0x004e5a00 */
 /* ADDRESS: GOLDDETL 0x004d2250 */
 /* ADDRESS: GOLDDE 0x004e4060 */
+/* ADDRESS: GOLD 0x004e4060 */
 void cut_ExecuteCutscene(int* event)
 {
 #if defined(REBREW_GOLDDE) || defined(REBREW_GOLDDETL)
@@ -82,7 +80,11 @@ void cut_ExecuteCutscene(int* event)
 #else
 #define CUT_SCENE_DISPLAY_FLAGS 0x110080
 #endif
+#if defined(REBREW_GOLD)
+	unsigned char* e = (unsigned char*) event;
+#else
 #define e ((unsigned char*) event)
+#endif
 	int flag;
 	int ready;
 	float savedSpeed;
@@ -118,7 +120,7 @@ void cut_ExecuteCutscene(int* event)
 	int* record;
 
 	savedSpeed = ch_GameWalkSpeedScale;
-	saved_6b5c34 = g_6b5c34;
+	saved_6b5c34 = ch_LowPolyMode;
 	flag = 0;
 	count = 0;
 	savedFogClamp = 0;
@@ -238,7 +240,7 @@ fill_tail:
 		ch_GameWalkSpeedScale = 0.6f;
 		d3_FogDistanceScale = 1.0f;
 		count = 0;
-		g_6b5c34 = 0;
+		ch_LowPolyMode = 0;
 		d2_SetOverlayAnimation(0, 0);
 		sv_ClearObjectSelection();
 		ResetDisplayCounters();
@@ -307,7 +309,7 @@ fill_tail:
 	cut_DuelHudFormId = savedForm;
 	if (cut_SkipMode == 0) {
 		cut_DestroyAllActiveCharacters();
-		g_6b5c34 = saved_6b5c34;
+		ch_LowPolyMode = saved_6b5c34;
 		if (gm_ClientModeFlags & 8) {
 			gm_ResumeGame();
 		}
