@@ -886,7 +886,6 @@ ls_LoadHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_Histo
 txt_loadTextFile.c.obj : error LNK2001: unresolved external symbol _txt_TextBanks
 hst_LoadHistoryText.c.obj : error LNK2001: unresolved external symbol _hst_HistoryTextSize
 io_FormatTextBuffer.c.obj : error LNK2001: unresolved external symbol _hst_CommandlineErrorFlag
-hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandCallbacks
 hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandTagFourcc
 ls_SaveHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_DueEventReadOffset
 init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a4

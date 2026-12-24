@@ -8899,7 +8899,6 @@ hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol 
 hst_ParseDate.c.obj : error LNK2001: unresolved external symbol _hst_CommandlineErrorFlag
 hst_ParseText_Real.c.obj : error LNK2001: unresolved external symbol _hst_CommandlineErrorFlag
 io_AppendText.c.obj : error LNK2001: unresolved external symbol _hst_CommandlineErrorFlag
-hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandCallbacks
 hst_ParseCommandline_1st_Pass.c.obj : error LNK2001: unresolved external symbol _hst_CommandTagFourcc
 ls_SaveHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_DueEventReadOffset
 hst_ResetHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_DueEventReadOffset

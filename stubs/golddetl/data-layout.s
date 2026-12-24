@@ -219,7 +219,6 @@ VAR _hst_DueEventStartOffset, 0x62a2fc
 VAR _hst_DueEventEndOffset, 0x62a300
 VAR _hst_DueEventReadOffset, 0x62a304
 VAR _hst_CommandTagFourcc, 0x62ad9d
-VAR _hst_CommandCallbacks, 0x62ade8
 VAR _ch_AmbientLivestockNames, 0x62b920
 VAR _s_6815c0, 0x62bc10
 VAR _s_6815c8, 0x62bc18

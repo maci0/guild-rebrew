@@ -25,7 +25,7 @@ extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern void* hst_CommandCallbacks[62];
+extern void* hst_CommandCallbacks[27];
 /* clang-format on */
 
 int hst_HistoryTextBase = 0xffffffff;
@@ -493,3 +493,66 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #undef hst_CommandNames
 #endif
 }
+
+int hst_HandleFest(int, int, char*);
+int hst_HandleBelagerungStart(void);
+int hst_HandleAufstand(void);
+int hst_CmdBrand(void);
+int hst_HandleWirbelsturm(void);
+int hst_CmdStadtkasse(int, int, char*);
+int hst_HandleVermoegenSteuer(int, int, char*);
+int hst_HandleVermoegen(int*, int, char*);
+int hst_HandleAnsehenBeiAmtstraegern(int*, int, char*);
+int hst_HandleKillPlayer(char*, int);
+int hst_HandleStrafeHinrichtung(int*, int, char*);
+int hst_HandleStrafeKerker(int*, int, char*);
+int hst_CmdAmtstraegerInventarPlus(int, int, char*);
+int hst_HandleGesetz(int, int, char*);
+int hst_HandleGesetzRel(int, int, char*);
+int cm_ParseChurchDebugArgument(int, int, char*);
+int hst_HandleAufruhr(void);
+int hst_HandleGildensitzeBrach(int, int, char*);
+int hst_AdjustMarketCategoryPrices(int, int, char*);
+int he_ScheduleSellObjektForPersons(void);
+int hst_CmdSoeldnerMarodieren(void);
+int hst_CmdFernhandelRaubritter(int, int, char*);
+int hst_SendPlayerRoundNotice(void);
+int gm_SendPlayerMorningEvents(void);
+int hst_TriggerDueEvent(void);
+int gm_ParsePlagueCommand(int, int, char*);
+int hst_CmdInventarPlus(char*, int, char*);
+
+/* Handlers of the history commands, in the order of hst_CommandNames. */
+/* ADDRESS: GOLDTL 0x00680798 */
+/* ADDRESS: GOLDDETL 0x0062ade8 */
+/* ADDRESS: GOLD 0x00601b30 */
+/* ADDRESS: GOLDDE 0x00601b50 */
+void* hst_CommandCallbacks[27] = {
+	(void*) hst_HandleFest,
+	(void*) hst_HandleBelagerungStart,
+	(void*) hst_HandleAufstand,
+	(void*) hst_CmdBrand,
+	(void*) hst_HandleWirbelsturm,
+	(void*) hst_CmdStadtkasse,
+	(void*) hst_HandleVermoegenSteuer,
+	(void*) hst_HandleVermoegen,
+	(void*) hst_HandleAnsehenBeiAmtstraegern,
+	(void*) hst_HandleKillPlayer,
+	(void*) hst_HandleStrafeHinrichtung,
+	(void*) hst_HandleStrafeKerker,
+	(void*) hst_CmdAmtstraegerInventarPlus,
+	(void*) hst_HandleGesetz,
+	(void*) hst_HandleGesetzRel,
+	(void*) cm_ParseChurchDebugArgument,
+	(void*) hst_HandleAufruhr,
+	(void*) hst_HandleGildensitzeBrach,
+	(void*) hst_AdjustMarketCategoryPrices,
+	(void*) he_ScheduleSellObjektForPersons,
+	(void*) hst_CmdSoeldnerMarodieren,
+	(void*) hst_CmdFernhandelRaubritter,
+	(void*) hst_SendPlayerRoundNotice,
+	(void*) gm_SendPlayerMorningEvents,
+	(void*) hst_TriggerDueEvent,
+	(void*) gm_ParsePlagueCommand,
+	(void*) hst_CmdInventarPlus,
+};
