@@ -58275,13 +58275,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042fa10"]
 size = 471
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:25+00:00"
-file = "src/Develop/Units/vfs/vfs_BuildFilePath.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:08:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_FormatFilePath"
 symbol = "_vfs_FormatFilePath"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_BuildFilePath.c"
 
 ["GOLD.0x0042fa10".verification]
 source_hash = "eb507107b193044871f47b7017e079145b15332de244d86600b59cfe812bed08"
@@ -396412,13 +396413,14 @@ measured_at = "2026-12-24T17:51:15+00:00"
 ["GOLDDE.0x0042fa10"]
 size = 471
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/vfs/vfs_BuildFilePath.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:08:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_FormatFilePath"
 kind = "FUNCTION"
 symbol = "_vfs_FormatFilePath"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_BuildFilePath.c"
 
 ["GOLDDE.0x0042fa10".verification]
 source_hash = "eb507107b193044871f47b7017e079145b15332de244d86600b59cfe812bed08"
