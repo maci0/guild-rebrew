@@ -352,7 +352,7 @@ void d2_RenderFormToTextures(int k)
 			win->top = oh2;
 			for (col = 0; col < win->count; col++) {
 				obj = &((D2_CONTROL_TL*) d2_Controls)[win->children[col]];
-				sx = (*obj).x - *(int*) (base + 0x188);
+				sx = ((D2_CONTROL_TL*) d2_Controls)[win->children[col]].x - *(int*) (base + 0x188);
 				sy = ybase - *(int*) (base + 0x18c) + (*obj).y;
 				if ((*obj).value_004 != 0) {
 					ctop = (*obj).clip_bottom + ybase < 0x100 ? (*obj).clip_bottom + ybase : 0x100;
