@@ -184,6 +184,7 @@ function(rebrew_client_path_order sources)
       "DieGildeAddOn/loadsave/ls_SaveNetworkGame.c|Units/vfs/ls_SaveNetworkGame.c"
       "DieGildeAddOn/loadsave/ls_SaveRoutes.c|Units/vfs/ls_SaveRoutes.c"
       "DieGildeAddOn/loadsave/ls_SaveWeatherState.c|Units/vfs/ls_SaveWeatherState.c"
+      "DieGildeAddOn/windows/lobby.c|Units/d2.v1/d2_RunNetLobbySetup.c"
       "Unassigned/tb_CloseFunction.c|DieGildeAddOn/game/tb_CloseFunction.c"
       "Unassigned/tb_IsCallbackPaused.c|Units/m_alloc/tb_IsCallbackPaused.c"
       "Unassigned/tb_OpenFunction.c|Units/m_alloc/tb_OpenFunction.c"

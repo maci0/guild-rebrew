@@ -314624,13 +314624,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 2595
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunNetLobbySetup"
 symbol = "_d2_RunNetLobbySetup"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 
 ["GOLD.0x0058a1e0".verification]
 source_hash = "5ebc8b06ddf1a1c4475c7158ab6a6a992af4735458f2ead21085503ff71c0076"
@@ -314807,12 +314808,13 @@ updated_by = "test"
 size = 135
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T23:17:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowPlayerSelectionForm"
-symbol = "_d2_ShowPlayerSelectionForm"
+updated_at = "2026-12-24T23:29:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_InitNetLobbyButtons"
+symbol = "_d2_InitNetLobbyButtons"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLD.0x0058ac10".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -314987,12 +314989,13 @@ kind = "FUNCTION"
 size = 83
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:09:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_InitNetLobbyScrollbar"
 kind = "FUNCTION"
 name = "d2_InitNetLobbyScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
 
 ["GOLD.0x0058aca0".verification]
 source_hash = "a57bd118f669f3f04481bb0a384a5ec76b66fa346adbb49c877f94e8cd81ad99"
@@ -315019,13 +315022,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x0058ad00"]
 size = 355
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T13:16:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_DrawCityCoatOfArms"
 symbol = "_d2_DrawCityCoatOfArms"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
 
 ["GOLD.0x0058ad00".verification]
 source_hash = "bf660be0ca39421e866a71166a06e90d29a86539549ff7a15de4dc477ed0d006"
@@ -315195,12 +315199,13 @@ kind = "FUNCTION"
 size = 375
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T23:17:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowSceneSelectionInfo"
-symbol = "_d2_ShowSceneSelectionInfo"
+updated_at = "2026-12-24T23:29:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_DrawNetLobbyPlayerInfo"
+symbol = "_d2_DrawNetLobbyPlayerInfo"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLD.0x0058ae70".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -315370,12 +315375,13 @@ kind = "FUNCTION"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:04:42+00:00"
-file = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d3_FlushLoadAndPreloadQueue"
 kind = "FUNCTION"
 name = "d3_FlushLoadAndPreloadQueue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
 
 ["GOLD.0x0058aff0".verification]
 source_hash = "2b22b538cf06b49ffdf69fd8ae71ed7b1ae09760ff3389dadbdf7e3e5a15e092"
@@ -315403,12 +315409,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 425
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T23:18:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowScenePlayerList"
-symbol = "_d2_ShowScenePlayerList"
+updated_at = "2026-12-24T23:29:25+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_PopulateNetLobbyPlayerList"
+symbol = "_d2_PopulateNetLobbyPlayerList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLD.0x0058b070".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -315577,13 +315584,14 @@ kind = "FUNCTION"
 ["GOLD.0x0058b220"]
 size = 2347
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:56:23+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunPlayerEditorDialog"
 symbol = "_d2_RunPlayerEditorDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
 
 ["GOLD.0x0058b220".verification]
 source_hash = "f9545051d0d5010d4b3150ec35f14c8537939e2bfc91c62245dca20cbb5df460"
@@ -315758,13 +315766,14 @@ updated_by = "test"
 ["GOLD.0x0058bb50"]
 size = 348
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T08:46:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:52+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RefreshNetLobbyChatLog"
 symbol = "_d2_RefreshNetLobbyChatLog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
 
 ["GOLD.0x0058bb50".verification]
 source_hash = "a3b4dc806def3ab40878ec8a0c0a470ce045dfdf7ebe81f862ebf44d298d4377"
@@ -515007,13 +515016,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 2595
 status = "RELOC"
 blocker = "inline __asm block-fill prelude at 0x589f39 (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 symbol = "_d2_RunNetLobbySetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 
 ["GOLDDE.0x00589f10".verification]
 source_hash = "5ebc8b06ddf1a1c4475c7158ab6a6a992af4735458f2ead21085503ff71c0076"
@@ -515046,13 +515056,14 @@ updated_by = "test"
 ["GOLDDE.0x0058a940"]
 size = 135
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowPlayerSelectionForm"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:33+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_InitNetLobbyButtons"
 kind = "FUNCTION"
-symbol = "_d2_ShowPlayerSelectionForm"
+symbol = "_d2_InitNetLobbyButtons"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLDDE.0x0058a940".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -515079,13 +515090,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058a9d0"]
 size = 83
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_InitNetLobbyScrollbar"
 kind = "FUNCTION"
 symbol = "_d2_InitNetLobbyScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
 
 ["GOLDDE.0x0058a9d0".verification]
 source_hash = "a57bd118f669f3f04481bb0a384a5ec76b66fa346adbb49c877f94e8cd81ad99"
@@ -515112,13 +515124,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058aa30"]
 size = 355
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_DrawCityCoatOfArms"
 kind = "FUNCTION"
 symbol = "_d2_DrawCityCoatOfArms"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
 
 ["GOLDDE.0x0058aa30".verification]
 source_hash = "bf660be0ca39421e866a71166a06e90d29a86539549ff7a15de4dc477ed0d006"
@@ -515145,13 +515158,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 ["GOLDDE.0x0058aba0"]
 size = 375
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowSceneSelectionInfo"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:33+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_DrawNetLobbyPlayerInfo"
 kind = "FUNCTION"
-symbol = "_d2_ShowSceneSelectionInfo"
+symbol = "_d2_DrawNetLobbyPlayerInfo"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLDDE.0x0058aba0".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -515178,13 +515192,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058ad20"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d3_FlushLoadAndPreloadQueue"
 kind = "FUNCTION"
 symbol = "_d3_FlushLoadAndPreloadQueue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
 
 ["GOLDDE.0x0058ad20".verification]
 source_hash = "2b22b538cf06b49ffdf69fd8ae71ed7b1ae09760ff3389dadbdf7e3e5a15e092"
@@ -515211,13 +515226,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058ada0"]
 size = 425
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
-name = "d2_ShowScenePlayerList"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:33+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
+name = "d2_PopulateNetLobbyPlayerList"
 kind = "FUNCTION"
-symbol = "_d2_ShowScenePlayerList"
+symbol = "_d2_PopulateNetLobbyPlayerList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowSceneSelection.c"
 
 ["GOLDDE.0x0058ada0".verification]
 source_hash = "13b09ba71e83882f4df638cb45317dc316d5c114ca42e81ab6a39db144fa5ec8"
@@ -515244,13 +515260,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058af50"]
 size = 2347
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:56:45+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunPlayerEditorDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunPlayerEditorDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
 
 ["GOLDDE.0x0058af50".verification]
 source_hash = "f9545051d0d5010d4b3150ec35f14c8537939e2bfc91c62245dca20cbb5df460"
@@ -515316,13 +515333,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x0058ba70"]
 size = 348
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T09:23:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:00+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RefreshNetLobbyChatLog"
 kind = "FUNCTION"
 symbol = "_d2_RefreshNetLobbyChatLog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
 
 [["GOLDDE.0x0058ba70".status_history]]
 old_status = "NEAR_MATCHING"
@@ -678954,13 +678972,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 2584
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 symbol = "_d2_RunNetLobbySetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 
 ["GOLDDETL.0x005783a0".verification]
 source_hash = "5ebc8b06ddf1a1c4475c7158ab6a6a992af4735458f2ead21085503ff71c0076"
@@ -678993,13 +679012,14 @@ updated_by = "test"
 ["GOLDDETL.0x00578dc0"]
 size = 132
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyButtons.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_InitNetLobbyButtons"
 kind = "FUNCTION"
 symbol = "_d2_InitNetLobbyButtons"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyButtons.c"
 
 ["GOLDDETL.0x00578dc0".verification]
 source_hash = "09c0cc62b1801c2a1fd50dd2d3035c42dbeaf939d5e8668b67f20cd4471a3208"
@@ -679026,13 +679046,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00578e50"]
 size = 83
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_InitNetLobbyScrollbar"
 kind = "FUNCTION"
 symbol = "_d2_InitNetLobbyScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
 
 ["GOLDDETL.0x00578e50".verification]
 source_hash = "a57bd118f669f3f04481bb0a384a5ec76b66fa346adbb49c877f94e8cd81ad99"
@@ -679059,13 +679080,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00578eb0"]
 size = 345
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T18:12:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_DrawCityCoatOfArms"
 kind = "FUNCTION"
 symbol = "_d2_DrawCityCoatOfArms"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
 
 ["GOLDDETL.0x00578eb0".verification]
 source_hash = "bf660be0ca39421e866a71166a06e90d29a86539549ff7a15de4dc477ed0d006"
@@ -679098,13 +679120,14 @@ updated_by = "test"
 ["GOLDDETL.0x00579010"]
 size = 368
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawNetLobbyPlayerInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_DrawNetLobbyPlayerInfo"
 kind = "FUNCTION"
 symbol = "_d2_DrawNetLobbyPlayerInfo"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawNetLobbyPlayerInfo.c"
 
 ["GOLDDETL.0x00579010".verification]
 source_hash = "6f8039bbd2e772d601203d608c2a3827b88948d9bdc7882b54bcf2a95a956ade"
@@ -679132,12 +679155,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:04:42+00:00"
-file = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d3_FlushLoadAndPreloadQueue"
 kind = "FUNCTION"
 symbol = "_d3_FlushLoadAndPreloadQueue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
 
 ["GOLDDETL.0x00579180".verification]
 source_hash = "2b22b538cf06b49ffdf69fd8ae71ed7b1ae09760ff3389dadbdf7e3e5a15e092"
@@ -679164,13 +679188,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00579200"]
 size = 415
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_PopulateNetLobbyPlayerList"
 kind = "FUNCTION"
 symbol = "_d2_PopulateNetLobbyPlayerList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 
 ["GOLDDETL.0x00579200".verification]
 source_hash = "4b578f74a21c55f381e9f705dd8d27e93b78ff4fc879a99785a90bba0e792518"
@@ -679197,13 +679222,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005793a0"]
 size = 2289
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T05:23:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RunPlayerEditorDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunPlayerEditorDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
 
 ["GOLDDETL.0x005793a0".verification]
 source_hash = "f9545051d0d5010d4b3150ec35f14c8537939e2bfc91c62245dca20cbb5df460"
@@ -679237,12 +679263,13 @@ updated_by = "test"
 size = 340
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:36:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
+updated_at = "2026-12-24T23:30:07+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 name = "d2_RefreshNetLobbyChatLog"
 kind = "FUNCTION"
 symbol = "_d2_RefreshNetLobbyChatLog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
 
 ["GOLDDETL.0x00579ca0".verification]
 source_hash = "a3b4dc806def3ab40878ec8a0c0a470ce045dfdf7ebe81f862ebf44d298d4377"
@@ -934125,13 +934152,14 @@ updated_by = "test"
 size = 2584
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-24T18:52:04+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_RunNetLobbySetup"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 
 ["GOLDTL.0x005926f0".verification]
 source_hash = "5ebc8b06ddf1a1c4475c7158ab6a6a992af4735458f2ead21085503ff71c0076"
@@ -934171,12 +934199,13 @@ updated_by = "test"
 size = 132
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyButtons.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_InitNetLobbyButtons"
 kind = "FUNCTION"
 name = "d2_InitNetLobbyButtons"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyButtons.c"
 
 ["GOLDTL.0x00593110".verification]
 source_hash = "09c0cc62b1801c2a1fd50dd2d3035c42dbeaf939d5e8668b67f20cd4471a3208"
@@ -934204,12 +934233,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 83
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:09:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_InitNetLobbyScrollbar"
 kind = "FUNCTION"
 name = "d2_InitNetLobbyScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitNetLobbyScrollbar.c"
 
 ["GOLDTL.0x005931a0".verification]
 source_hash = "a57bd118f669f3f04481bb0a384a5ec76b66fa346adbb49c877f94e8cd81ad99"
@@ -934236,13 +934266,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x00593200"]
 size = 345
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T18:12:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_DrawCityCoatOfArms"
 name = "d2_DrawCityCoatOfArms"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c"
 
 ["GOLDTL.0x00593200".verification]
 source_hash = "bf660be0ca39421e866a71166a06e90d29a86539549ff7a15de4dc477ed0d006"
@@ -934282,12 +934313,13 @@ updated_by = "test"
 size = 368
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawNetLobbyPlayerInfo.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_DrawNetLobbyPlayerInfo"
 name = "d2_DrawNetLobbyPlayerInfo"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawNetLobbyPlayerInfo.c"
 
 ["GOLDTL.0x00593360".verification]
 source_hash = "6f8039bbd2e772d601203d608c2a3827b88948d9bdc7882b54bcf2a95a956ade"
@@ -934351,12 +934383,13 @@ updated_by = "test"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:04:42+00:00"
-file = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d3_FlushLoadAndPreloadQueue"
 kind = "FUNCTION"
 name = "d3_FlushLoadAndPreloadQueue"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FlushLoadAndPreloadQueue.c"
 
 ["GOLDTL.0x005934d0".verification]
 source_hash = "2b22b538cf06b49ffdf69fd8ae71ed7b1ae09760ff3389dadbdf7e3e5a15e092"
@@ -934384,12 +934417,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 415
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:09:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_PopulateNetLobbyPlayerList"
 kind = "FUNCTION"
 name = "d2_PopulateNetLobbyPlayerList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 
 ["GOLDTL.0x00593550".verification]
 source_hash = "4b578f74a21c55f381e9f705dd8d27e93b78ff4fc879a99785a90bba0e792518"
@@ -934416,13 +934450,14 @@ measured_at = "2026-12-24T22:15:10+00:00"
 ["GOLDTL.0x005936f0"]
 size = 2289
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T05:23:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_RunPlayerEditorDialog"
 name = "d2_RunPlayerEditorDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
 
 ["GOLDTL.0x005936f0".verification]
 source_hash = "f9545051d0d5010d4b3150ec35f14c8537939e2bfc91c62245dca20cbb5df460"
@@ -934462,12 +934497,13 @@ updated_by = "test"
 size = 493
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:36:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_ChooseProfession"
 kind = "FUNCTION"
 name = "d2_ChooseProfession"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
 
 ["GOLDTL.0x00593ff0".verification]
 source_hash = "a3b4dc806def3ab40878ec8a0c0a470ce045dfdf7ebe81f862ebf44d298d4377"
@@ -934495,12 +934531,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 340
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:36:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
+updated_at = "2026-12-24T23:29:44+00:00"
+file = "src/Develop/DieGildeAddOn/windows/lobby.c"
 symbol = "_d2_RefreshNetLobbyChatLog"
 kind = "FUNCTION"
 name = "d2_RefreshNetLobbyChatLog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c"
 
 ["GOLDTL.0x005941e0".verification]
 source_hash = "a3b4dc806def3ab40878ec8a0c0a470ce045dfdf7ebe81f862ebf44d298d4377"
@@ -1377728,22 +1377765,6 @@ evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi
 source_hash = "331b546e42483fca49f0e323e0c6b87713ce56c6e260eac28b3c9bb46aaaf678"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58dc5f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLD]
-source_hash = "b5d18a431e3dee31d00594d6c09a6683f661186ffb7f0b2a359a05c1fa08792d"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58a209, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDDE]
-source_hash = "b5d18a431e3dee31d00594d6c09a6683f661186ffb7f0b2a359a05c1fa08792d"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x589f39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDDETL]
-source_hash = "b5d18a431e3dee31d00594d6c09a6683f661186ffb7f0b2a359a05c1fa08792d"
-evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDTL]
-source_hash = "b5d18a431e3dee31d00594d6c09a6683f661186ffb7f0b2a359a05c1fa08792d"
-evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x592719, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_ReadRegistryConfig.c".d3_ReadRegistryConfig.GOLDTL]
 source_hash = "a5f5c6609e880eaed6cb704da8bb873eb6be0310974bf376a8e3ab83fbbb6555"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44c966, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1377907,6 +1377928,23 @@ evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd af
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/loadsave.c".ls_SaveFiguresAndAnimQueue.GOLDDE]
 source_hash = "6771d2deb2be683b43c8d1fcd565b6a8146eff9b765253ed3a373556e1185449"
 evidence = "The German GildeGold.exe body at 0x0051aff0 equals Gold 0x0051b020 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDTL]
+source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x592719, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLD]
+source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58a209, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDE]
+source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x589f39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDETL]
+source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 

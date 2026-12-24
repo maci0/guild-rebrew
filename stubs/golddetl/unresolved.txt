@@ -1064,14 +1064,6 @@ d2_DrawField.c.obj : error LNK2001: unresolved external symbol _d2_TooltipTarget
 d2_DrawFieldSliderPopup.c.obj : error LNK2001: unresolved external symbol _d2_SliderCaptureY
 d2_DrawFieldSliderPopup.c.obj : error LNK2001: unresolved external symbol _d2_SliderCaptureX
 d2_DrawHistoryGraph.c.obj : error LNK2001: unresolved external symbol _g_99ec2c
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c71
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c6b
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c72
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c82
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c70
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _g_779c6c
-d2_DrawNetLobbyPlayerInfo.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbySelectedPlayerIdx
-d3_FlushLoadAndPreloadQueue.c.obj : error LNK2001: unresolved external symbol _lb_LobbyPlayerList
 d2_DrawProduktionSlotGrid.c.obj : error LNK2001: unresolved external symbol _d2_WareInputLanes
 d2_DrawStatusBannerText.c.obj : error LNK2001: unresolved external symbol _d2_StatusBannerText
 d2_DrawValueGauge.c.obj : error LNK2001: unresolved external symbol _d2_WhiteSurface
@@ -1094,7 +1086,6 @@ d2_InitDefaultMenueProfile.c.obj : error LNK2001: unresolved external symbol _d2
 d2_InitDefaultMenueProfile.c.obj : error LNK2001: unresolved external symbol _d2_PlayerFaith
 d2_InitDefaultMenueProfile.c.obj : error LNK2001: unresolved external symbol _d2_PlayerCoatOfArms
 d2_InitDefaultMenueProfile.c.obj : error LNK2001: unresolved external symbol _d2_PlayerProfession
-d2_InitNetLobbyButtons.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbyEditCharBtnId
 d2_InitOverlayState.c.obj : error LNK2001: unresolved external symbol _d2_OverlayLargeTexSlot
 d2_InitOverlayState.c.obj : error LNK2001: unresolved external symbol _d2_OverlayTexSlots
 d2_InitOverlayState.c.obj : error LNK2001: unresolved external symbol _d2_OverlayCursorSurface
@@ -1138,9 +1129,6 @@ d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_GeldInf
 d2_OpenPlayerStats.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsActiveTab
 d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _d2_CardGameButtonIds
 d2_OpenPokerDialog.c.obj : error LNK2001: unresolved external symbol _d2_CardGameBetGaugeId
-d2_PopulateNetLobbyPlayerList.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbySelectedPlayerId
-d2_PopulateNetLobbyPlayerList.c.obj : error LNK2001: unresolved external symbol _d2_LobbyLocalPlayerEntry
-d2_PopulateNetLobbyPlayerList.c.obj : error LNK2001: unresolved external symbol _d2_LobbyPlayerSlotButtons
 d2_ProcessMouseInput.c.obj : error LNK2001: unresolved external symbol _d2_WindowScrollChangedNoop
 d2_ProcessMouseInput.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlots
 d2_ProcessMouseInput.c.obj : error LNK2001: unresolved external symbol _tp_d2_HoveredControl
@@ -1185,11 +1173,6 @@ d2_RunKanoneUI.c.obj : error LNK2001: unresolved external symbol _d3_ZeroRotatio
 d2_RunKanoneUI.c.obj : error LNK2001: unresolved external symbol _d2_KanoneState
 d2_RunMeisterListeDialog.c.obj : error LNK2001: unresolved external symbol _d2_ScrollbarCountLabelId
 d2_RunMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_RunMsgBoxActiveLock
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd26fc
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd25b0
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _g_fd25c8
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _tp_d3_SceneState
-d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_NetLobbyPlayerProfile
 d2_RunPlayerEditorDialog.c.obj : error LNK2001: unresolved external symbol _g_102cbcc
 d2_RunProdSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_ProdSettingsFocusMode
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_RoundSummaryPendingFlag
@@ -1289,8 +1272,6 @@ d2_form_controls.c.obj : error LNK2001: unresolved external symbol _d2_ScreenHal
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_ProgressBarStartTick
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_MessageBoxActiveLock
 d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlotCount
-d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatPrevLineCount
-d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatLineCount
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask16
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _shp_SuppressDraw
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _shp_RenderStateReady
