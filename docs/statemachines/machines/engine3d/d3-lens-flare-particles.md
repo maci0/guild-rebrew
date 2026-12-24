@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateLensFlareParticles` | native disassembly | NEAR_MATCHING | GOLDTL `0x004172e0` | [`d3_UpdateLensFlareParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateLensFlareParticles.c) |
+| `d3_UpdateLensFlareParticles` | native disassembly | RELOC | GOLDTL `0x004172e0` | [`d3_UpdateLensFlareParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateLensFlareParticles.c) |
 
 ## Notes
 

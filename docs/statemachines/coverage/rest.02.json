@@ -389,11 +389,6 @@
     "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c",
-    "verdict": "stateless",
-    "reason": "Converts an action pool index to a pointer, -1 to null; used when loading saved queues."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryIndex.c",
     "verdict": "stateless",
     "reason": "Converts an action pool pointer to its index (stride 0x194), null to -1; used when saving queues."

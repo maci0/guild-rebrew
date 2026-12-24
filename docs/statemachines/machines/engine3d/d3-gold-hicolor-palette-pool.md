@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_AllocateTexturePalette` | native disassembly | SIZE_MISMATCH | GOLD `0x0045ff60` | [`d3_LerpRangeInt.c`](../../../../src/Develop/Units/d3/d3_LerpRangeInt.c) |
-| `d3_AddPaletteColor` | native disassembly | NEAR_MATCHING | GOLD `0x0045fe00` | [`d3_LerpRangeInt.c`](../../../../src/Develop/Units/d3/d3_LerpRangeInt.c) |
+| `d3_AddPaletteColor` | native disassembly | RELOC | GOLD `0x0045fe00` | [`d3_LerpRangeInt.c`](../../../../src/Develop/Units/d3/d3_LerpRangeInt.c) |
 | `d3_InitTextureStorage` | C source | RELOC | GOLD `0x0045fa70` | [`d3_InitTextureStorage.c`](../../../../src/Develop/Units/d3/d3_InitTextureStorage.c) |
 | `d3_ReleaseAllRenderTextures` | C source | RELOC | GOLD `0x0045fcf0` | [`d3_ReleaseAllRenderTextures.c`](../../../../src/Develop/Units/d3/d3_ReleaseAllRenderTextures.c) |
 

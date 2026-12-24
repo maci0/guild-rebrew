@@ -5,17 +5,17 @@
 <text class="t" x="32" y="66">1430 machines, 7846 states, 16687 transitions</text>
 <text class="big" x="948" y="72" text-anchor="end">100.0%</text>
 <rect x="32" y="92" width="916" height="10" rx="5" fill="#1b2860"/>
-<rect x="32.0" y="92" width="218.7" height="10" fill="#e3b44b"/>
-<rect x="250.7" y="92" width="453.5" height="10" fill="#9a7a33"/>
-<rect x="704.2" y="92" width="0.2" height="10" fill="#4f7fd6"/>
-<rect x="704.4" y="92" width="21.4" height="10" fill="#3fbf68"/>
-<rect x="725.8" y="92" width="221.8" height="10" fill="#2f3b6e"/>
+<rect x="32.0" y="92" width="218.8" height="10" fill="#e3b44b"/>
+<rect x="250.8" y="92" width="453.6" height="10" fill="#9a7a33"/>
+<rect x="704.4" y="92" width="0.2" height="10" fill="#4f7fd6"/>
+<rect x="704.5" y="92" width="21.4" height="10" fill="#3fbf68"/>
+<rect x="726.0" y="92" width="221.7" height="10" fill="#2f3b6e"/>
 <rect x="947.6" y="92" width="0.4" height="10" fill="#5b6485"/>
 <rect x="32" y="116" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="48" y="125">machine 1215</text>
 <rect x="164" y="116" width="10" height="10" rx="2" fill="#9a7a33"/><text class="s" x="180" y="125">part-of 2519</text>
 <rect x="296" y="116" width="10" height="10" rx="2" fill="#4f7fd6"/><text class="s" x="312" y="125">twin 1</text>
 <rect x="428" y="116" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="444" y="125">lookup 119</text>
-<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1232</text>
+<rect x="560" y="116" width="10" height="10" rx="2" fill="#2f3b6e"/><text class="s" x="576" y="125">stateless 1231</text>
 <rect x="692" y="116" width="10" height="10" rx="2" fill="#5b6485"/><text class="s" x="708" y="125">library 2</text>
 <rect x="824" y="116" width="10" height="10" rx="2" fill="#d8463f"/><text class="s" x="840" y="125">unruled 0</text>
 <text class="s" x="32" y="159">actions</text>
@@ -1160,7 +1160,7 @@
 <rect x="293" y="362" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/Msx/sbs_UpdateSampleSizes.c</title></rect>
 <rect x="304" y="362" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Units/Msx/sbs_sample_rename.c</title></rect>
 <text class="s" x="32" y="394">characters</text>
-<text class="n" x="948" y="394" text-anchor="end">151/151</text>
+<text class="n" x="948" y="394" text-anchor="end">150/150</text>
 <rect x="150" y="385" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c</title></rect>
 <rect x="161" y="385" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/ch_AssignHeadIcon.c</title></rect>
 <rect x="172" y="385" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c</title></rect>
@@ -1291,27 +1291,26 @@
 <rect x="689" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_FindWalkableCell.c</title></rect>
 <rect x="700" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_FreeMap.c</title></rect>
 <rect x="711" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_GenerateNearbyWalkablePoints.c</title></rect>
-<rect x="722" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_GetQueueEntryByIndex.c</title></rect>
-<rect x="733" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_GetQueueEntryIndex.c</title></rect>
-<rect x="744" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c</title></rect>
-<rect x="755" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c</title></rect>
-<rect x="766" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RandomIndex.c</title></rect>
-<rect x="777" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c</title></rect>
-<rect x="788" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RunQueuedAniScript.c</title></rect>
-<rect x="799" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SelectNearbyPosition.c</title></rect>
-<rect x="810" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SetCameraView.c</title></rect>
-<rect x="821" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SetToDummy.c</title></rect>
-<rect x="832" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c</title></rect>
-<rect x="843" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateActorPtrs.c</title></rect>
-<rect x="854" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateAllCharacterAllocations.c</title></rect>
-<rect x="865" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateCharacterTable.c</title></rect>
-<rect x="876" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateObjectTables.c</title></rect>
-<rect x="887" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c</title></rect>
-<rect x="898" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateQueueTable.c</title></rect>
-<rect x="909" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateSceneObjects.c</title></rect>
-<rect x="920" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c</title></rect>
-<rect x="931" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/character_c/ch_SetPosition.c</title></rect>
-<rect x="942" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c</title></rect>
+<rect x="722" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_GetQueueEntryIndex.c</title></rect>
+<rect x="733" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c</title></rect>
+<rect x="744" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c</title></rect>
+<rect x="755" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RandomIndex.c</title></rect>
+<rect x="766" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c</title></rect>
+<rect x="777" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_RunQueuedAniScript.c</title></rect>
+<rect x="788" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SelectNearbyPosition.c</title></rect>
+<rect x="799" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SetCameraView.c</title></rect>
+<rect x="810" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_SetToDummy.c</title></rect>
+<rect x="821" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c</title></rect>
+<rect x="832" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateActorPtrs.c</title></rect>
+<rect x="843" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateAllCharacterAllocations.c</title></rect>
+<rect x="854" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateCharacterTable.c</title></rect>
+<rect x="865" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateObjectTables.c</title></rect>
+<rect x="876" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c</title></rect>
+<rect x="887" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateQueueTable.c</title></rect>
+<rect x="898" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_ValidateSceneObjects.c</title></rect>
+<rect x="909" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c</title></rect>
+<rect x="920" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/character_c/ch_SetPosition.c</title></rect>
+<rect x="931" y="396" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/rd_ProjectWorldToSupermap.c</title></rect>
 <text class="s" x="32" y="428">commands</text>
 <text class="n" x="948" y="428" text-anchor="end">236/236</text>
 <rect x="150" y="419" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c</title></rect>
@@ -5150,5 +5149,5 @@
 <rect x="238" y="1260" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/wr_object.c</title></rect>
 <rect x="249" y="1260" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/rt_CloneRoutePoints.c</title></rect>
 <rect x="260" y="1260" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/rt_FreeRoutePoints.c</title></rect>
-<text class="k" x="32" y="1315">5088 of 5088 source files and native functions ruled on</text>
+<text class="k" x="32" y="1315">5087 of 5087 source files and native functions ruled on</text>
 </svg>

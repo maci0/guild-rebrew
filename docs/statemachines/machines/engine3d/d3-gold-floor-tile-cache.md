@@ -81,7 +81,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_InitFloorTileCache` | native disassembly | RELOC | GOLD `0x0043f180` | [`d3_InitFloorTileCache.c`](../../../../src/Develop/Units/d3/d3_InitFloorTileCache.c) |
-| `d3_FindFloorTileCacheEntry` | native disassembly | SIZE_MISMATCH | GOLD `0x0043fb00` | [`d3_FindFloorTileCacheEntry.c`](../../../../src/Develop/Units/d3/d3_FindFloorTileCacheEntry.c) |
+| `d3_FindFloorTileCacheEntry` | native disassembly | RELOC | GOLD `0x0043fb00` | [`d3_FindFloorTileCacheEntry.c`](../../../../src/Develop/Units/d3/d3_FindFloorTileCacheEntry.c) |
 | `d3_AcquireFloorTextureCacheSlot` | C source | EXACT | GOLD `0x0043faa0` | [`d3_AcquireFloorTextureCacheSlot.c`](../../../../src/Develop/Units/d3/d3_AcquireFloorTextureCacheSlot.c) |
 | `d3_AcquireFloorTileTexture` | C source | RELOC | GOLD `0x0043fc10` | [`d3_AcquireFloorTileTexture.c`](../../../../src/Develop/Units/d3/d3_AcquireFloorTileTexture.c) |
 | `d3_ResetFloorTileCache` | C source | RELOC | GOLD `0x0043f990` | [`d3_ResetFloorTileCache.c`](../../../../src/Develop/Units/d3/d3_ResetFloorTileCache.c) |
