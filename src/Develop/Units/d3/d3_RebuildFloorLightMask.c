@@ -1,164 +1,195 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 
-#include <float.h>
 #include <math.h>
-#include <string.h>
+
 extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char* node, float* input, float* output);
 char d3_CollectFloorLightCallback(char* node, void* context);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 
-/* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
+/* The handler stores the first light it finds. */
+typedef struct {
+	D3_FLOOR_GOLD* floor;
+	char* light;
+} LIGHT_SEARCH;
+
+/* Sets size bytes at dst to 0. */
+__inline static void fill0(void* dst, int count)
+{
+#ifdef NOASM
+	{
+		char* fill_dst_ = dst;
+		int fill_len_ = count;
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: bytewise up to a 4-byte boundary, then dwords, then the tail.
+	 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
+	 * used. Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, dst         ; edi = destination
+		mov ebx, count       ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+}
+
+/* Stores a float as an integer, rounded by the current FPU mode (to nearest). The same three instructions as
+ * d3_FloatToInt, with the arguments in the other order: native takes the address of the result before it computes a
+ * value that needs a call. Clobbers edx. */
+__inline static void round_to_int(float value, int* out)
+{
+#ifdef NOASM
+	double base = floor(value);
+	double fraction = value - base;
+
+	*out = (int) base;
+	if (fraction > 0.5 || (fraction == 0.5 && (*out & 1))) {
+		++*out;
+	}
+#else
+	/* clang-format off */
+	__asm {
+		fld value               ; st0 = value
+		mov edx, out            ; edx = destination
+		fistp dword ptr [edx]   ; store rounded, pop
+	}
+	/* clang-format on */
+#endif
+}
+
+/* Rebuilds the light mask from the slopes of the height map, then the triangle direction of every cell at three
+ * levels of detail. */
 /* ADDRESS: GOLD 0x00441860 */
 /* ADDRESS: GOLDDE 0x00441860 */
 void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 {
-	char* context[2];
-	char* light;
-	unsigned char *heights, *mask, *output, *previous, *next, *corners;
-	float direction[4];
-	float normal[4];
-	float strength, gradient, vertical, horizontal, vertical_squared;
-	float slope_x, slope_y, inverse_length, dot;
-	int slope_x_int, slope_y_int;
-	int channel;
-	int channel_index;
-	unsigned char corner0, corner2, corner3;
-	volatile unsigned char corner1;
-	unsigned char* out_cell;
-	int width, row, x, y, level, size;
-	volatile int step;
-	volatile int steps[3];
+	LIGHT_SEARCH search;
+	/* The rounded light value, later the level of detail. Inferred: native keeps both in one stack slot. */
+	unsigned int value;
 
 	if ((self->renderFlags.c & 2) != 0 || self->lightMask.vp == 0) {
 		return;
 	}
 	d3_InvalidateFloorChunks((char*) self);
-	width = self->heightGridSide.s32;
-	mask = self->lightMask.up;
 	{
-		int n;
-		n = (int) (width * width);
-#ifdef NOASM
-		{
-			char* fill_dst_ = (char*) mask;
-			int fill_len_ = (int) n;
+		int size = self->heightGridSide.s32;
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
-			}
-		}
-#else
-		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
-		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
-		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
-		 * (docs/handwritten-asm.md). */
-		/* clang-format off */
-		__asm {
-			mov edi, mask        ; edi = destination
-			mov ebx, n           ; ebx = byte count
-			xor eax, eax         ; fill value 0
-			lea ecx, [edi+edi*2] ; ecx = 3 * destination
-			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-			sub ebx, ecx         ; bytes left after the head
-			jle short L1         ; too short for the aligned path: do it all bytewise
-			rep stosb            ; fill one byte at a time
-			mov ecx, ebx         ; ecx = bytes after the head
-			and ebx, 3           ; ebx = tail bytes
-			shr ecx, 2           ; ecx = whole dwords
-			rep stosd            ; fill four bytes at a time
-		L1:
-			add ecx, ebx         ; ecx = remaining bytes
-			rep stosb            ; fill one byte at a time
-		}
-		/* clang-format on */
-#endif
-	}
-	context[1] = 0;
-	context[0] = (char*) self;
-	d3_VisitSceneObjects(*(char**) &d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, context);
-	light = context[1];
-	if (light != 0) {
-		strength = *(float*) (light + 0x94) * 0.5f;
-		self->lightRed = *(float*) (light + 0x5c) * 0.003921569f;
-		self->lightGreen = *(float*) (light + 0x60) * 0.003921569f;
-		self->lightBlue = *(float*) (light + 0x64) * 0.003921569f;
-		d3_TransformDirection(light, d3_UnitAxisVectors, direction);
-		gradient = self->negativeCellStep;
-		gradient *= self->heightUnitScale.f32;
-		gradient += gradient;
-		mask = self->lightMask.up;
-		heights = self->heightMap.up;
-		vertical = self->negativeCellStep;
-		vertical *= self->horizontalCellSize.f32;
-		vertical *= (-4.0f);
-		horizontal = self->heightUnitScale.f32;
-		horizontal *= self->horizontalCellSize.f32;
-		horizontal += horizontal;
-		vertical_squared = vertical * vertical;
-		for (y = 0; y < width; ++y) {
-			row = y * width;
-			previous = heights + ((y - 1) & (width - 1)) * width;
-			next = heights + ((y + 1) & (width - 1)) * width;
-			for (x = 0; x < width; ++x) {
-				slope_x_int = heights[row + ((x + 1) & (width - 1))];
-				slope_x_int -= heights[row + ((x - 1) & (width - 1))];
-				slope_x = (float) slope_x_int * gradient;
-				slope_y_int = next[x];
-				slope_y_int -= previous[x];
-				slope_y = (float) slope_y_int * horizontal;
-				inverse_length = 1.0f / (float) sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
-				normal[0] = inverse_length * slope_x;
-				normal[1] = vertical * inverse_length;
-				normal[2] = inverse_length * slope_y;
-				dot = (direction[1] * normal[1] + direction[0] * normal[0]) + (direction[2] * normal[2]);
-				if (dot < 0.0f) {
-					channel_index = -(int) (dot * -1023.0);
-					d3_FloatToInt(&channel, strength * d3_FloorLightFalloffTable[-channel_index]);
-					mask[row + x] |= (unsigned char) ((unsigned int) channel > 127 ? 127 : channel);
+		fill0(self->lightMask.vp, self->heightGridSide.s32 * self->heightGridSide.s32);
+		search.floor = self;
+		search.light = 0;
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
+		if (search.light != 0) {
+			unsigned char *heights, *mask;
+			float normal[4];
+			float direction[4];
+			float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
+			int x, y;
+
+			strength = *(float*) (search.light + 0x94) * 0.5f;
+			self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
+			self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
+			self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
+			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			heights = self->heightMap.up;
+			slope_x_scale = self->negativeCellStep;
+			slope_x_scale *= self->heightUnitScale.f32;
+			slope_x_scale += slope_x_scale;
+			mask = self->lightMask.up;
+			up = self->negativeCellStep;
+			up *= self->horizontalCellSize.f32;
+			up *= -4.0f;
+			slope_y_scale = self->heightUnitScale.f32;
+			slope_y_scale *= self->horizontalCellSize.f32;
+			slope_y_scale += slope_y_scale;
+			for (y = 0; y < size; y++) {
+				for (x = 0; x < size; x++) {
+					dx = (heights[y * size + ((x + 1) & (size - 1))] - heights[y * size + ((x - 1) & (size - 1))]) *
+						 slope_x_scale;
+					dy = (heights[((y + 1) & (size - 1)) * size + x] - heights[((y - 1) & (size - 1)) * size + x]) *
+						 slope_y_scale;
+					scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
+					normal[0] = dx * scale;
+					normal[1] = up * scale;
+					normal[2] = dy * scale;
+					dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
+					if (dot < 0.0f) {
+						round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], (int*) &value);
+						mask[y * size + x] |= value > 0x7f ? 0x7f : value;
+					}
 				}
 			}
 		}
+		else {
+			self->lightRed = 255.0f;
+			self->lightGreen = 255.0f;
+			self->lightBlue = 255.0f;
+		}
 	}
-	else {
-		self->lightRed = 255.0f;
-		self->lightGreen = 255.0f;
-		self->lightBlue = 255.0f;
-	}
-	steps[0] = 1;
-	steps[1] = 2;
-	steps[2] = 4;
-	for (level = 0; level < 3; ++level) {
-		step = steps[level];
-		output = ((unsigned char**) &self->fullResolutionSubdivision)[level];
-		size = self->heightGridSide.s32 / step;
-		for (y = 0; y < size - 1; ++y) {
-			out_cell = output;
-			for (x = 0; x < size - 1; ++x) {
-				corners = self->lightMask.up + (self->heightGridSide.s32 * y + x) * step;
-				corner0 = corners[0] >> 7;
-				corner1 = corners[step] >> 7;
-				corner2 = corners[self->heightGridSide.s32 * step] >> 7;
-				corner3 = corners[(self->heightGridSide.s32 + 1) * step] >> 7;
-				if ((corner0 && corner1 && corner2 && !corner3) || (corner0 && !corner1 && !corner2 && !corner3) ||
-					(!corner0 && !corner1 && !corner2 && corner3)) {
-					*out_cell |= 0x80;
+	{
+		int steps[3];
+		int x, y, step, size;
+		unsigned char *output, *cell;
+
+		steps[0] = 1;
+		steps[1] = 2;
+		steps[2] = 4;
+		for (value = 0; value < 3; value++) {
+			step = steps[value];
+			size = self->heightGridSide.s32 / step;
+			output = ((unsigned char**) &self->fullResolutionSubdivision)[value];
+			for (y = 0; y < size - 1; y++, output += size) {
+				for (x = 0, cell = output; x < size - 1; x++, cell++) {
+					int corner = (self->heightGridSide.s32 * y + x) * step;
+					unsigned char c0 = self->lightMask.up[corner] >> 7;
+					unsigned char c1 = self->lightMask.up[corner + step] >> 7;
+					unsigned char c2 = self->lightMask.up[corner + self->heightGridSide.s32 * step] >> 7;
+					unsigned char c3 = self->lightMask.up[corner + (self->heightGridSide.s32 + 1) * step] >> 7;
+
+					/* The diagonal cuts off a corner that differs from the other three. */
+					/* NOLINTBEGIN(bugprone-branch-clone): native keeps these branches apart. */
+					if ((!c0 && c1 && c2 && c3) || (c0 && !c1 && !c2 && !c3)) {
+						*cell |= 0x80;
+					}
+					else if (
+						(c0 && !c1 && c2 && c3) || (!c0 && c1 && !c2 && !c3) || (c0 && c1 && !c2 && c3) ||
+						(!c0 && !c1 && c2 && !c3)
+					) {
+						*cell &= 0x7f;
+					}
+					else if ((c0 && c1 && c2 && !c3) || (!c0 && !c1 && !c2 && c3)) {
+						*cell |= 0x80;
+					}
+					else if (c0 && !c1 && !c2 && c3) {
+						*cell &= 0x7f;
+					}
+					else if (!c0 && c1 && c2 && !c3) {
+						*cell |= 0x80;
+					}
+					/* NOLINTEND(bugprone-branch-clone) */
 				}
-				else if (
-					(corner0 && corner1 && !corner2 && corner3) || (corner0 && !corner1 && corner2 && corner3) ||
-					(!corner0 && corner1 && corner2 && !corner3) || (!corner0 && corner1 && !corner2 && !corner3) ||
-					(!corner0 && !corner1 && corner2 && !corner3)
-				) {
-					*out_cell &= 0x7f;
-				}
-				++out_cell;
 			}
-			output += size;
 		}
 	}
 }
