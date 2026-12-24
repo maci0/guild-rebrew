@@ -104,7 +104,6 @@ int io_AppendText(char* format_selector, ...)
 	char directive;
 	char c;
 	int next;
-	char* number_text;
 	int digit_count;
 
 	text_index = 0;
@@ -380,36 +379,48 @@ int io_AppendText(char* format_selector, ...)
 					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
 						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
 						ENTRY_CHILD = -1;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 					else {
 						ENTRY_CHILD = -1;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 				}
 				else if (text[text_index + 1] == 'n') {
 					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
 						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
 						ENTRY_CHILD = -1;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 					else {
 						ENTRY_CHILD = -1;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 				}
 				else if (text[text_index + 1] == 't') {
 					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
 						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
 						ENTRY_CHILD = IO_SMALL_FONT_ICON;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 					else {
 						ENTRY_CHILD = 5;
+						ENTRY_CHILD_COUNT++;
+						text_index += 2;
 					}
 				}
 				else {
 					ENTRY_CHILD = NEXT_ARG(int);
+					ENTRY_CHILD_COUNT++;
+					text_index += 2;
 				}
 				/* NOLINTEND(bugprone-branch-clone) */
 				redraw = 1;
-				ENTRY_CHILD_COUNT++;
-				text_index += 2;
 				break;
 			case 'I':
 				if (digit != -1) {
@@ -466,9 +477,9 @@ int io_AppendText(char* format_selector, ...)
 						return -1;
 					}
 					text_index++;
-					number_text = text + (text_index - (result != -1) - 2);
-					memmove(number_text + strlen(work), text + text_index, strlen(text) + 1 - text_index);
-					memcpy(number_text, work, strlen(work));
+					article = text + (text_index - (result != -1) - 2);
+					memmove(article + strlen(work), text + text_index, strlen(text) + 1 - text_index);
+					memcpy(article, work, strlen(work));
 				}
 				break;
 			case 'v':
