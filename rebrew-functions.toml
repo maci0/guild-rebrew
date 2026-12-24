@@ -70422,13 +70422,14 @@ measured_at = "2026-12-24T22:14:48+00:00"
 ["GOLD.0x0043e6c0"]
 size = 68
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:24:54+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 symbol = "_d3_FindSceneEventId"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLD.0x0043e6c0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -70521,12 +70522,13 @@ kind = "FUNCTION"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:11+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindEventName"
 kind = "FUNCTION"
 name = "d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLD.0x0043e710".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -70554,13 +70556,13 @@ measured_at = "2026-12-24T21:43:16+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_SetObjectEvent"
 kind = "FUNCTION"
 name = "d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLD.0x0043e740".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -70588,13 +70590,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 name = "d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLD.0x0043e820".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -70622,13 +70624,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_WriteEventTable"
 kind = "FUNCTION"
 name = "d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLD.0x0043e900".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -70656,13 +70658,13 @@ measured_at = "2026-12-24T22:14:48+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 symbol = "_d3_ReadObjectEvents"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLD.0x0043e970".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -70755,13 +70757,13 @@ kind = "FUNCTION"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:40+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 symbol = "_d3e_ReadSceneEvents"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLD.0x0043ea10".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -401517,13 +401519,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0043e6c0"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 kind = "FUNCTION"
 symbol = "_d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDDE.0x0043e6c0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -401550,13 +401553,14 @@ measured_at = "2026-12-24T20:29:31+00:00"
 ["GOLDDE.0x0043e710"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindEventName"
 kind = "FUNCTION"
 symbol = "_d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDDE.0x0043e710".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -401584,13 +401588,13 @@ measured_at = "2026-12-24T21:44:55+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SetObjectEvent"
 kind = "FUNCTION"
 symbol = "_d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDDE.0x0043e740".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -401618,13 +401622,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 symbol = "_d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDDE.0x0043e820".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -401652,13 +401656,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_WriteEventTable"
 kind = "FUNCTION"
 symbol = "_d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDDE.0x0043e900".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -401686,13 +401690,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 kind = "FUNCTION"
 symbol = "_d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDDE.0x0043e970".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -401720,13 +401724,13 @@ measured_at = "2026-12-24T22:16:22+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:44+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 kind = "FUNCTION"
 symbol = "_d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDDE.0x0043ea10".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -562599,13 +562603,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004342b0"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindSceneEventId"
 kind = "FUNCTION"
 symbol = "_d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDDETL.0x004342b0".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -562632,13 +562637,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00434300"]
 size = 44
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_FindEventName"
 kind = "FUNCTION"
 symbol = "_d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDDETL.0x00434300".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -562666,13 +562672,13 @@ measured_at = "2026-12-24T21:45:08+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SetObjectEvent"
 kind = "FUNCTION"
 symbol = "_d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDDETL.0x00434330".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -562700,13 +562706,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 symbol = "_d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDDETL.0x00434410".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -562734,13 +562740,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_WriteEventTable"
 kind = "FUNCTION"
 symbol = "_d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDDETL.0x004344f0".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -562768,13 +562774,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_ReadObjectEvents"
 kind = "FUNCTION"
 symbol = "_d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDDETL.0x00434560".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -562802,13 +562808,13 @@ measured_at = "2026-12-24T22:16:39+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:48+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3e_ReadSceneEvents"
 kind = "FUNCTION"
 symbol = "_d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDDETL.0x00434600".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -763156,12 +763162,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_HandleEventNone.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_HandleEventNone"
 name = "d3_HandleEventNone"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_HandleEventNone.c"
 
 ["GOLDTL.0x0043b4e0".verification]
 source_hash = "50df0b289928f328394e7e5e94b54d89b1cf18625f39fe17404d7e90fe910b98"
@@ -763194,13 +763201,14 @@ updated_by = "verify"
 ["GOLDTL.0x0043b4f0"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:38:04+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_GetEventNoneHandler"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDTL.0x0043b4f0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -763240,12 +763248,13 @@ updated_by = "test"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneEventId.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindSceneEventId"
 kind = "FUNCTION"
 name = "d3_FindSceneEventId"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneEventId.c"
 
 ["GOLDTL.0x0043b500".verification]
 source_hash = "7bf44287ba4c75aa9feeae7f80df03599641988837ce8ec68285148b69144b39"
@@ -763273,12 +763282,13 @@ measured_at = "2026-12-24T20:27:50+00:00"
 size = 44
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:11+00:00"
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_FindEventName"
 kind = "FUNCTION"
 name = "d3_FindEventName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
 
 ["GOLDTL.0x0043b550".verification]
 source_hash = "8e1ccdd868e8736186771d206298e8c17f41940a0d92b6e70fe436e80a531bb8"
@@ -763306,13 +763316,13 @@ measured_at = "2026-12-24T21:43:33+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectEvent.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_SetObjectEvent"
 kind = "FUNCTION"
 name = "d3_SetObjectEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_SetObjectEvent.c"
+moved_from = "src/Develop/Units/d3/d3_SetObjectEvent.c"
 
 ["GOLDTL.0x0043b580".verification]
 source_hash = "4c02387ab4e5dd6ce2014309e5b1a426729621456dc0627e0139bd58fd2fa5fb"
@@ -763340,13 +763350,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 224
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_RegisterSceneEvent"
 kind = "FUNCTION"
 name = "d3e_RegisterSceneEvent"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
+moved_from = "src/Develop/Units/d3/d3e_RegisterSceneEvent.c"
 
 ["GOLDTL.0x0043b660".verification]
 source_hash = "58196e0a8717d61938e2f900a1c02ba6ce9db636297f6b13000c40d310fe3aee"
@@ -763374,13 +763384,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_WriteEventTable.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_WriteEventTable"
 kind = "FUNCTION"
 name = "d3_WriteEventTable"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/d3_WriteEventTable.c"
+moved_from = "src/Develop/Units/d3/d3_WriteEventTable.c"
 
 ["GOLDTL.0x0043b740".verification]
 source_hash = "3ccd3e59644c2393d63b1d1ae4474bf5a1bbbd7d0f6e641250e803a238820983"
@@ -763408,13 +763418,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_scene_helpers.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3_ReadObjectEvents"
 kind = "FUNCTION"
 name = "d3_ReadObjectEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_scene_helpers.c"
+moved_from = "src/Develop/Units/d3/d3_scene_helpers.c"
 
 ["GOLDTL.0x0043b7b0".verification]
 source_hash = "73521a7c2a6e2b3918c0428bb2fed5f37d50fb6fc3fe814462279c9d3897db3e"
@@ -763442,13 +763452,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 145
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_at = "2026-12-24T23:25:35+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 symbol = "_d3e_ReadSceneEvents"
 kind = "FUNCTION"
 name = "d3e_ReadSceneEvents"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
+moved_from = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
 
 ["GOLDTL.0x0043b850".verification]
 source_hash = "d7f08f55d04901cb756aef3b5331fa07d212ba2b5cb119dee4c7a89033af4c6b"
@@ -1378069,15 +1378079,16 @@ writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-24T21:44:57+00:00"
 ["GOLDDETL.0x004342a0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:45:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:48+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDDETL.0x004342a0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -1378101,15 +1378112,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T21:45:08+00:00"
 ["GOLD.0x0043e6b0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:43:16+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:40+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLD.0x0043e6b0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
@@ -1378133,15 +1378145,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-24T21:43:16+00:00"
 ["GOLDDE.0x0043e6b0"]
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_GetEventNoneHandler"
 kind = "FUNCTION"
 symbol = "_d3_GetEventNoneHandler"
 size = 6
-updated_by = "verify"
-updated_at = "2026-12-24T21:44:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:25:44+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
 
 ["GOLDDE.0x0043e6b0".verification]
 source_hash = "875e3eee48ab2d8075b84e7045d56296e68ba2a3c297fc19c22b78d818c58dd6"
