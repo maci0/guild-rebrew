@@ -12,9 +12,9 @@ extern int g_f8a630;
 extern unsigned char g_14650e4;
 extern unsigned char g_1463581;
 extern unsigned char g_1464fc4;
-extern unsigned char g_1463579;
-extern unsigned char g_1463578;
-extern unsigned char g_1464fbc;
+extern unsigned char dd_RedShift;
+extern unsigned char dd_GreenShift;
+extern unsigned char dd_BlueShift;
 extern unsigned short g_f8a11c;
 extern unsigned int g_f8a640;
 int shp_BuildLightTable(signed char bias);
@@ -37,9 +37,9 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	}
 	g_f8a64c = blendMode;
 	g_f8a630 = suppressDraw;
-	blueShift = g_1464fbc;
-	greenShift = g_1463578;
-	redShift = g_1463579;
+	blueShift = dd_BlueShift;
+	greenShift = dd_GreenShift;
+	redShift = dd_RedShift;
 	shp_RenderStateReady = 1;
 	mask = (((1U << (7 - g_1464fc4)) - 1) << blueShift) | (((1U << (7 - g_1463581)) - 1) << greenShift) |
 		   (((1U << (7 - g_14650e4)) - 1) << redShift);
