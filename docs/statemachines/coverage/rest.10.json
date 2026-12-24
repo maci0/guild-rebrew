@@ -152,11 +152,6 @@
     "reason": "GOLD search for a child of an object by name or pointer: detaches the object's sibling link for the visit with d3_MatchSceneObjectCallback and restores it afterwards."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FindSceneObjectI.c",
-    "verdict": "stateless",
-    "reason": "Same name-or-pointer child search as d3_FindSceneObject with d3_FindSceneObjectMatchCallback; the sibling link at +0x1f0 is saved and restored around the visit."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_FindTextureByName.c",
     "verdict": "lookup",
     "reason": "Returns the first texture bank entry with a positive reference count whose name matches case-insensitively."

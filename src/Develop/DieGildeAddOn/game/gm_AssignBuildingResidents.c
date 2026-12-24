@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 /* clang-format on */
-void gv_IsGraveSlotFree();
+void gv_eval_SlotFrei();
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include <string.h>
@@ -38,7 +38,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 	i = 0;
 
 	for (; i < count; i++) {
-		hit = gv_FindSlotEntryFiltered(0, building, 0, (void*) gv_IsGraveSlotFree, 0);
+		hit = gv_FindSlotEntryFiltered(0, building, 0, (void*) gv_eval_SlotFrei, 0);
 		if (hit == 0) {
 			return i;
 		}

@@ -9,8 +9,10 @@ extern char d2_TutorialActive[];
 void d2_DestroyForm(int);
 int d2_StartTutorial();
 
+/* ADDRESS: GOLD 0x00577e20 */
 /* ADDRESS: GOLDTL 0x005803f0 */
 /* ADDRESS: GOLDDETL 0x00566190 */
+/* ADDRESS: GOLDDE 0x00577b60 */
 void d2_HideTutorialHint(void)
 {
 	d2_SetForm(*(int*) (*(int*) &d2_TutorialState + 0x24), 0);

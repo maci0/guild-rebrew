@@ -11,7 +11,7 @@ extern float gv_GraveOwnerShare[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-int gv_IsGraveSlotFree(void*, int*);
+int gv_eval_SlotFrei(void*, int*);
 void gm_SubObjectNoKill(int, int, int);
 void gm_AddObjekt(int, int, int);
 void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
@@ -53,7 +53,7 @@ int gv_RentGravePlot(char* req)
 	if (*(int*) (req + 0xc) < 0 || *(int*) (req + 0xc) > 3) {
 		return -5;
 	}
-	slot = gv_FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_IsGraveSlotFree, *(int*) (req + 0xc));
+	slot = gv_FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_eval_SlotFrei, *(int*) (req + 0xc));
 	if (slot == 0) {
 		return -7;
 	}

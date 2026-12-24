@@ -208,6 +208,10 @@ int gv_eval_SameOwner(int* wanted, int* entry)
  * gm_ResolveEntityById and storing it into `slot + 4`. */
 
 /* ADDRESS: SERVERDE 0x1000f510 */
+/* ADDRESS: GOLD 0x004ef760 */
+/* ADDRESS: GOLDTL 0x004f1840 */
+/* ADDRESS: GOLDDETL 0x004dd930 */
+/* ADDRESS: GOLDDE 0x004ef760 */
 int gv_eval_SlotFrei(void* unused, int* entry)
 {
 	(void) unused;

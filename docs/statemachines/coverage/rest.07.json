@@ -572,12 +572,6 @@
     "reason": "Chapter 5 lesson callback: on action 0 pays the player 0x2bc0 and sends a sale of item 0x155 from the town's holder of that item."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-tutorial-lesson",
-    "reason": "GOLD: clears and hides the tutorial inline form (d2_TutorialState[9]) that the tutorial step machine shows and brings to front."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_HideTutorialPrompt.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-main-dialog",

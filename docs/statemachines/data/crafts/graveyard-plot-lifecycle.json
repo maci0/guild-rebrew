@@ -262,7 +262,7 @@
         "gm_AddObjekt",
         "he_NotifyFriedhofEvent08"
       ],
-      "doc": "The first free plot of the section (gv_IsGraveSlotFree) gets the renter's id and word +0x50, a paid-until year of now plus the term, condition 255 and empty burial records. A price above 0 is taken from the renter and the share gv_GraveOwnerShare[plot type] goes to the graveyard owner, who is told when he is a human player and not the renter. Plot types above 3 return -5, no free plot -7.",
+      "doc": "The first free plot of the section (gv_eval_SlotFrei) gets the renter's id and word +0x50, a paid-until year of now plus the term, condition 255 and empty burial records. A price above 0 is taken from the renter and the share gv_GraveOwnerShare[plot type] goes to the graveyard owner, who is told when he is a human player and not the renter. Plot types above 3 return -5, no free plot -7.",
       "src": "spiel_client_004f.c:62"
     },
     {

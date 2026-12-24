@@ -57520,13 +57520,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042ee50"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:49:11+00:00"
-file = "src/Develop/Units/vfs/vfs_CompareFilenameNoCase.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:08+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_ComparePathNoCase"
 symbol = "_vfs_ComparePathNoCase"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_CompareFilenameNoCase.c"
 
 ["GOLD.0x0042ee50".verification]
 source_hash = "c6af0651237194504f75d5d276d49f7b0c6b2de0c4063a76364241626827a1d1"
@@ -77863,13 +77864,14 @@ measured_at = "2026-12-12T17:42:14+00:00"
 ["GOLD.0x00449770"]
 size = 127
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-15T13:53:34+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneObjectI.c"
-symbol = "_d3_FindSceneObjectI"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:08+00:00"
+file = "src/Develop/Units/d3/d3_scene_object_find.c"
+symbol = "_d3_FindSceneObjectByPtrOrName"
 kind = "FUNCTION"
-name = "d3_FindSceneObjectI"
+name = "d3_FindSceneObjectByPtrOrName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneObjectI.c"
 
 ["GOLD.0x00449770".verification]
 source_hash = "df43b5d0867b2992dc7e926dc27987df0502b05cd791bd90d9e5e49095544b8a"
@@ -224354,12 +224356,13 @@ kind = "FUNCTION"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotEmpty.c"
-name = "gv_IsGraveSlotFree"
-symbol = "_gv_IsGraveSlotFree"
+updated_at = "2026-12-24T19:06:08+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+name = "gv_eval_SlotFrei"
+symbol = "_gv_eval_SlotFrei"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotEmpty.c"
 
 ["GOLD.0x004ef760".verification]
 source_hash = "725098b1d39f129c34ac638255594ebb6083b48476534e0c8e4ed9395ba772ca"
@@ -305765,12 +305768,13 @@ measured_at = "2026-12-12T00:56:32+00:00"
 size = 47
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c"
-name = "d2_HideActionStatusPanel"
-symbol = "_d2_HideActionStatusPanel"
+updated_at = "2026-12-24T19:06:08+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+name = "d2_HideTutorialHint"
+symbol = "_d2_HideTutorialHint"
 kind = "FUNCTION"
 similarity = 92.857142
+moved_from = "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c"
 
 ["GOLD.0x00577e20".verification]
 source_hash = "bd06038650cb5f3472115ebc5dd77b9a46ece94d720dce6bc563c542e462d3b4"
@@ -395930,13 +395934,14 @@ measured_at = "2026-12-24T17:51:15+00:00"
 ["GOLDDE.0x0042ee50"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:49:28+00:00"
-file = "src/Develop/Units/vfs/vfs_CompareFilenameNoCase.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:15+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_ComparePathNoCase"
 kind = "FUNCTION"
 symbol = "_vfs_ComparePathNoCase"
 similarity = 100.0
+moved_from = "src/Develop/Units/vfs/vfs_CompareFilenameNoCase.c"
 
 ["GOLDDE.0x0042ee50".verification]
 source_hash = "c6af0651237194504f75d5d276d49f7b0c6b2de0c4063a76364241626827a1d1"
@@ -403686,13 +403691,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00449770"]
 size = 127
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneObjectI.c"
-name = "d3_FindSceneObjectI"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:15+00:00"
+file = "src/Develop/Units/d3/d3_scene_object_find.c"
+name = "d3_FindSceneObjectByPtrOrName"
 kind = "FUNCTION"
-symbol = "_d3_FindSceneObjectI"
+symbol = "_d3_FindSceneObjectByPtrOrName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneObjectI.c"
 
 ["GOLDDE.0x00449770".verification]
 source_hash = "df43b5d0867b2992dc7e926dc27987df0502b05cd791bd90d9e5e49095544b8a"
@@ -467575,13 +467581,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ef760"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotEmpty.c"
-name = "gv_IsGraveSlotFree"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:15+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+name = "gv_eval_SlotFrei"
 kind = "FUNCTION"
-symbol = "_gv_IsGraveSlotFree"
+symbol = "_gv_eval_SlotFrei"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotEmpty.c"
 
 ["GOLDDE.0x004ef760".verification]
 source_hash = "725098b1d39f129c34ac638255594ebb6083b48476534e0c8e4ed9395ba772ca"
@@ -509494,13 +509501,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00577b60"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c"
-name = "d2_HideActionStatusPanel"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:15+00:00"
+file = "src/Develop/Units/d2.v1/d2_tutorial.c"
+name = "d2_HideTutorialHint"
 kind = "FUNCTION"
-symbol = "_d2_HideActionStatusPanel"
+symbol = "_d2_HideTutorialHint"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HideActionStatusPanel.c"
 
 ["GOLDDE.0x00577b60".verification]
 source_hash = "3af5de075ac1eadbdcee45828c79bf209aafb2f088602b999477794f6124aec1"
@@ -629062,13 +629070,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004dd930"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotFree.c"
-name = "gv_IsGraveSlotFree"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:06:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+name = "gv_eval_SlotFrei"
 kind = "FUNCTION"
-symbol = "_gv_IsGraveSlotFree"
+symbol = "_gv_eval_SlotFrei"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotFree.c"
 
 ["GOLDDETL.0x004dd930".verification]
 source_hash = "dfd26b15fcb39d8dd02d5a08cda4e080a6f7e5e2eaa5bf254dfc14e1e19162e7"
@@ -868524,12 +868533,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotFree.c"
-symbol = "_gv_IsGraveSlotFree"
+updated_at = "2026-12-24T19:06:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
+symbol = "_gv_eval_SlotFrei"
 kind = "FUNCTION"
-name = "gv_IsGraveSlotFree"
+name = "gv_eval_SlotFrei"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsGraveSlotFree.c"
 
 ["GOLDTL.0x004f1840".verification]
 source_hash = "dfd26b15fcb39d8dd02d5a08cda4e080a6f7e5e2eaa5bf254dfc14e1e19162e7"

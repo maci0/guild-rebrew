@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void gv_IsGraveSlotFree();
+void gv_eval_SlotFrei();
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char* lpGebaeudeINST;
@@ -84,7 +84,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			return 0;
 		}
 		do {
-			targetSlot = gv_FindSlotEntryFiltered(0, rec, 0, (int) gv_IsGraveSlotFree, grade);
+			targetSlot = gv_FindSlotEntryFiltered(0, rec, 0, (int) gv_eval_SlotFrei, grade);
 			if (targetSlot != 0) {
 				break;
 			}
@@ -107,7 +107,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 	}
 	else if (n != 0 && 0x23 <= (gm_RandomMod(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
 		graveSlot = (int*) cand[gm_RandomMod(n) & 0xffff];
-		targetSlot = gv_FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_IsGraveSlotFree, 0xff);
+		targetSlot = gv_FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_eval_SlotFrei, 0xff);
 		if (targetSlot != 0) {
 			int price, dummy;
 			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->f_0, 1, &dummy);

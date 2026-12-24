@@ -270,7 +270,11 @@ VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 }
 
 /* bsearch comparator: a name against a file entry. */
-int vfs_CompareKey(const char* key, const char** file)
+/* ADDRESS: GOLDTL 0x0042e640 */
+/* ADDRESS: GOLD 0x0042ee10 */
+/* ADDRESS: GOLDDETL 0x00428100 */
+/* ADDRESS: GOLDDE 0x0042ee10 */
+int vfs_CompareFileKey(const char* key, const char** file)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 240, "vfs_CompareKey(): enter", 1);
@@ -278,33 +282,16 @@ int vfs_CompareKey(const char* key, const char** file)
 }
 
 /* bsearch comparator: a name against a file entry, ignoring case. */
-int vfs_CompareKeyNoCase(const char* key, const char** file)
+/* ADDRESS: GOLD 0x0042ee50 */
+/* ADDRESS: GOLDTL 0x0042e680 */
+/* ADDRESS: GOLDDETL 0x00428140 */
+/* ADDRESS: GOLDDE 0x0042ee50 */
+int vfs_ComparePathNoCase(const char* key, const char** file)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 248, "vfs_CompareKeyNoCase(): enter", 1);
 	return stricmp(key, *file);
 }
-
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLDTL 0x0042e640 */
-/* ADDRESS: GOLD 0x0042ee10 */
-/* ADDRESS: GOLDDETL 0x00428100 */
-/* ADDRESS: GOLDDE 0x0042ee10 */
-int vfs_CompareFileKey(const char* a, const char** b)
-{
-	return strcmp(a, *b);
-}
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-
-/* ADDRESS: GOLDTL 0x0042e680 */
-/* ADDRESS: GOLDDETL 0x00428140 */
-int vfs_ComparePathNoCase(int lookup_path, int* entry_path)
-{
-	return strcmpi((const char*) lookup_path, (const char*) *entry_path);
-}
-#endif
 
 /* Binary-searches dir's sorted files for name, optionally recursing into subdirectories; stores the
  * owning directory in *found_dir. */
@@ -326,7 +313,7 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
 			dir->files,
 			dir->count,
 			sizeof(VFS_FILE),
-			(int (*)(const void*, const void*))(g_vfs_case_sensitive != 0 ? vfs_CompareKeyNoCase : vfs_CompareKey)
+			(int (*)(const void*, const void*))(g_vfs_case_sensitive != 0 ? vfs_ComparePathNoCase : vfs_CompareFileKey)
 		);
 		if (f != 0) {
 			*found_dir = dir;

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 int _strcmpi(const char*, const char*);
 
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void* context);
@@ -29,12 +30,14 @@ int d3_FindSceneObjectMatchCallback(char* s, char** st)
 	return st[2] != s;
 }
 
+/* ADDRESS: GOLD 0x00449770 */
 /* ADDRESS: GOLDTL 0x004456e0 */
 /* ADDRESS: GOLDDETL 0x0043d470 */
+/* ADDRESS: GOLDDE 0x00449770 */
 char* d3_FindSceneObjectByPtrOrName(char* o, int flags, char* ptr, char* name)
 {
 	char* st[3];
-	int saved;
+	D3_OBJECT* saved;
 
 	if (ptr == 0 && name == 0) {
 		return 0;
@@ -43,12 +46,12 @@ char* d3_FindSceneObjectByPtrOrName(char* o, int flags, char* ptr, char* name)
 	st[0] = name;
 	st[2] = 0;
 	if (o != 0) {
-		saved = *(int*) (o + 0x1f4);
-		*(int*) (o + 0x1f4) = 0;
+		saved = ((D3_OBJECT*) o)->naechstes;
+		((D3_OBJECT*) o)->naechstes = 0;
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, o, flags | 0x200, d3_FindSceneObjectMatchCallback, st);
 	if (o != 0) {
-		*(int*) (o + 0x1f4) = saved;
+		((D3_OBJECT*) o)->naechstes = saved;
 	}
 	return st[2];
 }
