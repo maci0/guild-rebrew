@@ -7697,15 +7697,16 @@ built_va = "0x87fea4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d38"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LastCrimeId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T16:45:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:23:06+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c"
 
 ["GOLDTL.0x00773d38".verification]
 status = "DISPLACED"
@@ -8140,17 +8141,18 @@ built_va = "0x882b0c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007f4c00"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestUpdateGameTime.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_GameTime"
 kind = "GLOBAL"
 type = "pos14_7f4c00"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T03:09:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:22:58+00:00"
 storage_kind = "object"
 link_symbol = "_g_current_year"
 note = "Declaration-only packed calendar view; native delimiter operands read its first four bytes as an integer year. _g_current_year is the inferred shared C scalar-view spelling, independently resolved against native operands; not another allocation. The existing 14-byte declaration does not establish the complete backing extent or storage owner; both remain unresolved."
 size = 14
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestUpdateGameTime.c"
 
 ["GOLDTL.0x007f4c00".verification]
 status = "DISPLACED"
