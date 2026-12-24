@@ -57,10 +57,11 @@ typedef struct D3_SUPERMAP {
 	unsigned char* heights;
 } D3_SUPERMAP;
 
+#define SUPERMAP ((D3_SUPERMAP*) dstMap)
+
 /* ADDRESS: GOLDDE 0x0045dc00 */
 void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 {
-	D3_SUPERMAP* dst = (D3_SUPERMAP*) dstMap;
 	unsigned int dstW, srcW, scale, half, blocks, x, y, k;
 	float invScaleY;
 	unsigned int hist[15];
@@ -69,12 +70,15 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	unsigned char hv;
 	unsigned int st;
 	unsigned int mid;
+	unsigned int mask;
 
-	dstW = dst->size;
+	dstW = SUPERMAP->size;
 	srcW = srcMap[0];
-	invScaleY = 1.0f / dst->heightScale;
+	invScaleY = 1.0f / SUPERMAP->heightScale;
 	scale = dstW / srcW;
 	if (scale == 0) {
+		D3_SUPERMAP* target = SUPERMAP;
+
 		s = srcW / dstW;
 		if (dstW > 0) {
 			for (y = 0; y < dstW; y++) {
@@ -84,11 +88,12 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
 							hv = ((unsigned char*) srcMap[4])[sy * srcW + sx];
 							sum += (unsigned int) (int) (((double) hv * (double) ((float*) srcMap)[0x31] +
-														  (double) ((float*) srcMap)[0x25] - (double) dst->baseHeight) *
+														  (double) ((float*) srcMap)[0x25] -
+														  (double) SUPERMAP->baseHeight) *
 														 (double) invScaleY);
 						}
 					}
-					dst->heights[y * dstW + x] = (sum / (s * s));
+					target->heights[y * dstW + x] = (sum / (s * s));
 					{
 						int n;
 						char* dst;
@@ -145,59 +150,57 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 						}
 					}
 					if (bestType != -1) {
-						dst->tiles[y * dstW + x].surface = bestType;
+						target->tiles[y * dstW + x].surface = bestType;
 					}
 					else {
-						dst->tiles[y * dstW + x].surface = 0;
+						target->tiles[y * dstW + x].surface = 0;
 					}
 				}
 			}
 		}
 	}
 	else {
-		if (srcW > 0) {
-			for (y = 0; y < srcW; y++) {
-				for (x = 0; x < srcW; x++) {
-					hv = ((unsigned char*) srcMap[4])[y * srcW + x];
-					dst->heights[(y * scale) * dstW + x * scale] =
-						(int) (((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25] -
-								(double) dst->baseHeight) *
-							   (double) invScaleY);
-					dst->tiles[(y * scale) * dstW + x * scale].surface = d3_GetTerrainSurfaceType(x, y, (int*) srcMap);
-				}
+		for (y = 0; y < srcW; y++) {
+			for (x = 0; x < srcW; x++) {
+				hv = ((unsigned char*) srcMap[4])[y * srcW + x];
+				SUPERMAP->heights[(y * scale) * dstW + x * scale] =
+					(int) (((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25] -
+							(double) SUPERMAP->baseHeight) *
+						   (double) invScaleY);
+				SUPERMAP->tiles[(y * scale) * dstW + x * scale].surface = d3_GetTerrainSurfaceType(x, y, (int*) srcMap);
 			}
 		}
 	}
-	while (scale > 1) {
+	for (; scale > 1; scale >>= 1) {
 		half = scale >> 1;
 		blocks = dstW / scale;
+		mask = dstW - 1;
 		for (y = 0; y < blocks; y++) {
 			for (x = 0; x < blocks; x++) {
-				mid = (dst->heights[(y * scale) * dstW + x * scale] +
-					   dst->heights[(y * scale) * dstW + ((x * scale + scale) & (dstW - 1))] +
-					   dst->heights[((y * scale + scale) & (dstW - 1)) * dstW + x * scale] +
-					   dst->heights[((y * scale + scale) & (dstW - 1)) * dstW + ((x * scale + scale) & (dstW - 1))]) /
+				mid = (SUPERMAP->heights[(y * scale) * dstW + x * scale] +
+					   SUPERMAP->heights[(y * scale) * dstW + ((x * scale + scale) & mask)] +
+					   SUPERMAP->heights[((y * scale + scale) & mask) * dstW + x * scale] +
+					   SUPERMAP->heights[((y * scale + scale) & mask) * dstW + ((x * scale + scale) & mask)]) /
 					  4;
-				dst->heights[(y * scale) * dstW + x * scale + half] =
-					(mid + (dst->heights[(y * scale) * dstW + x * scale] +
-							dst->heights[(y * scale) * dstW + ((x * scale + scale) & (dstW - 1))]) *
+				SUPERMAP->heights[(y * scale) * dstW + x * scale + half] =
+					(mid + (SUPERMAP->heights[(y * scale) * dstW + x * scale] +
+							SUPERMAP->heights[(y * scale) * dstW + ((x * scale + scale) & mask)]) *
 							   2) /
 					5;
-				dst->heights[(y * scale + half) * dstW + x * scale] =
-					(mid + (dst->heights[(y * scale) * dstW + x * scale] +
-							dst->heights[((y * scale + scale) & (dstW - 1)) * dstW + x * scale]) *
+				SUPERMAP->heights[(y * scale + half) * dstW + x * scale] =
+					(mid + (SUPERMAP->heights[(y * scale) * dstW + x * scale] +
+							SUPERMAP->heights[((y * scale + scale) & mask) * dstW + x * scale]) *
 							   2) /
 					5;
-				dst->heights[(y * scale + half) * dstW + x * scale + half] = mid;
-				dst->tiles[(y * scale) * dstW + x * scale + half].surface =
-					dst->tiles[(y * scale) * dstW + x * scale].surface;
-				dst->tiles[(y * scale + half) * dstW + x * scale].surface =
-					dst->tiles[(y * scale) * dstW + x * scale].surface;
-				dst->tiles[(y * scale + half) * dstW + x * scale + half].surface =
-					dst->tiles[(y * scale) * dstW + x * scale].surface;
+				SUPERMAP->heights[(y * scale + half) * dstW + x * scale + half] = mid;
+				SUPERMAP->tiles[(y * scale) * dstW + x * scale + half].surface =
+					SUPERMAP->tiles[(y * scale) * dstW + x * scale].surface;
+				SUPERMAP->tiles[(y * scale + half) * dstW + x * scale].surface =
+					SUPERMAP->tiles[(y * scale) * dstW + x * scale].surface;
+				SUPERMAP->tiles[(y * scale + half) * dstW + x * scale + half].surface =
+					SUPERMAP->tiles[(y * scale) * dstW + x * scale].surface;
 			}
 		}
-		scale = half;
 	}
 }
 
