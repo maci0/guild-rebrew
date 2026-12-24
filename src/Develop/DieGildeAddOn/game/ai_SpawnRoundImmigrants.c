@@ -16,7 +16,8 @@
 #include <string.h>
 extern char gm_EntitySlotTable[];
 /* clang-format on */
-static const float flt_4_0 = 4.0f;
+/* Added to the round count in the immigration threshold; the name is inferred. */
+static const float ai_ImmigrationDelayByDifficulty[5] = {4.0f, 3.0f, 2.5f, 1.5f, 1.0f};
 
 typedef int i32;
 typedef unsigned int u32;
@@ -134,7 +135,7 @@ void ai_SpawnRoundImmigrants(void)
 	schwierigkeit = gm_DifficultyLevel;
 	schwierigkeit = (4 < schwierigkeit ? 4 : schwierigkeit) > 0 ? (4 < schwierigkeit ? 4 : schwierigkeit) : 0;
 	zahl = gm_GameTime / 4 + 1;
-	schwelle = (float) zahl / ((float) zahl + ((float*) &flt_4_0)[schwierigkeit]);
+	schwelle = (float) zahl / ((float) zahl + ai_ImmigrationDelayByDifficulty[schwierigkeit]);
 	gm_ReplenishPersonFunds();
 	memset(typ_zaehler, 0, 0x84);
 	memset(stadt_zaehler, 0, 0x84);

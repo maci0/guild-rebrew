@@ -12,8 +12,9 @@
 #include <windows.h>
 
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
-/* Twelve names of D3DFORMAT 0x14 to 0x1f, followed by their bits per pixel. */
+/* Names and bits per pixel of D3DFORMAT 0x14 to 0x1f. */
 extern const char d3_FormatNameTable[12][12];
+extern const int d3_FormatBitsPerPixel[12];
 extern HWND d3_DisplaySetupModeCombo;
 extern int d3d_DeviceType;
 extern int d3d_PresentWindow;
@@ -345,7 +346,7 @@ int d3_GetFormatBpp(int format)
 	if (format < 0x14 || format > 0x1f) {
 		return 0;
 	}
-	return ((int*) ((int) &d3_FormatNameTable + 0x40))[format];
+	return d3_FormatBitsPerPixel[format - 0x14];
 }
 
 /* Creates the Direct3D device on the configured adapter in the closest display mode. */

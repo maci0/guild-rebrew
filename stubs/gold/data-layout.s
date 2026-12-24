@@ -19,7 +19,6 @@ VAR _g_dbl_662950, 0x5eb830
 VAR _d3_ZeroVec4, 0x5ebba4
 VAR _g_5ebba4, 0x5ebba4
 VAR _d3_ZeroRotationVec4, 0x5ebbb4
-VAR _g_6641a0, 0x5ecf18
 VAR _hst_HistoricalOfficeEntries, 0x600f48
 VAR _hst_HistoricalRulerEntries, 0x600f4c
 VAR _d3_GoldViewportLeft, 0x6248ac

@@ -13,6 +13,7 @@ extern unsigned char* d3_CloudSkyLayer;
 extern int d3_ActiveSky;
 
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
+#include "Develop/DieGildeAddOn/game/sky_presets.h"
 #define W_HOUR gm_HourlyWeatherSlots.applied_weather_hour
 #define W_RAIN gm_HourlyWeatherSlots.rain_effect
 #define W_SNOW gm_HourlyWeatherSlots.snow_effect
@@ -24,21 +25,10 @@ void d3_SetRainEffectOptions(int, ...);
 void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51e570: addresses read from its body (D18) */
-#define ADDR_6A2600 "Sky_Schoen_01"
-#define ADDR_6A2730 "Sky_Mittel_01"
-#define ADDR_6A2818 "sky_schwer_01"
-#define SKY_STATE 0x2a
-#elif defined(REBREW_GOLD)
-#define ADDR_6A2600 "Sky_Schoen_01"
-#define ADDR_6A2730 "Sky_Mittel_01"
-#define ADDR_6A2818 "sky_schwer_01"
+#if defined(REBREW_GOLD)
 #define SKY_STATE 0x26
 #else
 #define SKY_STATE 0x2a
-#define ADDR_6A2600 "Sky_Schoen_01"
-#define ADDR_6A2730 "Sky_Mittel_01"
-#define ADDR_6A2818 "sky_schwer_01"
 #endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
 /* ADDRESS: GOLD 0x005301d0 */
@@ -107,24 +97,24 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	if (d3_WeatherSkyLayer[SKY_STATE] == 0) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
-			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) &gm_FineSkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2600 + i * 0x4c);
+			name = (char*) &gm_FineSkyPresets[i];
 		}
 		else if (lim < 0x96) {
 			i = (unsigned int) gm_RandomMod(3);
-			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) &gm_CloudySkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2730 + i * 0x4c);
+			name = (char*) &gm_CloudySkyPresets[i];
 		}
 		else {
 			i = (unsigned int) gm_RandomMod(2);
-			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_WeatherSkyLayer + 0x1c), (char*) &gm_DarkSkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2818 + i * 0x4c);
+			name = (char*) &gm_DarkSkyPresets[i];
 		}
 		d3_SetSkyLayerTexture(d3_WeatherSkyLayer, name);
 		*(int*) d3_WeatherSkyLayer = *(int*) (name + 0x40);
@@ -135,24 +125,24 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	if (d3_WeatherSkyLayer[SKY_STATE] == 0xff) {
 		if (lim < 0x32) {
 			i = (unsigned int) gm_RandomMod(4);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_FineSkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2600 + i * 0x4c);
+			name = (char*) &gm_FineSkyPresets[i];
 		}
 		else if (lim < 0x96) {
 			i = (unsigned int) gm_RandomMod(3);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_CloudySkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2730 + i * 0x4c);
+			name = (char*) &gm_CloudySkyPresets[i];
 		}
 		else {
 			i = (unsigned int) gm_RandomMod(2);
-			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
+			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) &gm_DarkSkyPresets[i]) == 0) {
 				i++;
 			}
-			name = (char*) (ADDR_6A2818 + i * 0x4c);
+			name = (char*) &gm_DarkSkyPresets[i];
 		}
 		d3_SetSkyLayerTexture(d3_SkyLayers, name);
 		*(int*) d3_SkyLayers = *(int*) (name + 0x40);

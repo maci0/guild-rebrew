@@ -19,7 +19,6 @@ VAR _d3_ZeroVec4, 0x662d70
 VAR _g_662d74, 0x662d74
 VAR _g_662d78, 0x662d78
 VAR _d3_ZeroRotationVec4, 0x662d80
-VAR _g_6641a0, 0x6641a0
 VAR _d3_LightAtten0Base, 0x67bbfc
 VAR _d3_LightAtten1Base, 0x67bc00
 VAR _d3_LightAtten0Scale, 0x67bc0c
