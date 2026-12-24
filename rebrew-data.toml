@@ -6133,14 +6133,15 @@ built_va = "0x8781ee"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067db50"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "ai_DifficultyFactor"
 kind = "GLOBAL"
 type = "float"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:21:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
 
 ["GOLDTL.0x0067db50".verification]
 status = "DISPLACED"
@@ -6151,14 +6152,15 @@ built_va = "0x691de0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067db54"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "ai_DifficultyRate"
 kind = "GLOBAL"
 type = "float"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:21:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
 
 ["GOLDTL.0x0067db54".verification]
 status = "DISPLACED"
