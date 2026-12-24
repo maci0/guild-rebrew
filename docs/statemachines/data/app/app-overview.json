@@ -21,7 +21,7 @@
       "module": "GOLDTL",
       "va": "0x00519190",
       "basis": "native",
-      "status": "NEAR_MATCHING"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
