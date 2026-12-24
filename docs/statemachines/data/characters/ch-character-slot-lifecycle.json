@@ -389,6 +389,6 @@
     "When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create.c:42); the following i < 0x300 test then rejects it.",
     "ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot.c:14-17).",
     "ch_SpawnEntityCharacter stores the result of ch_CreateAtPosition at entity +0x184, names the model sp_<entity id> and links the model back to the entity.",
-    "ch_ClearCharacters.c carries only the GOLDDETL address 0x0040af70; the GOLDTL address is taken from functions.tsv."
+    "ch_ClearCharacters: GOLD 0x0040b240, GOLDDE 0x0040b240, GOLDTL 0x0040c070 and GOLDDETL 0x0040af70."
   ]
 }

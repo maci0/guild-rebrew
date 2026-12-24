@@ -240,6 +240,6 @@
     "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:54).",
     "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
     "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
-    "he_StartResourceSuchen exists in GOLD (0x0056a600), GOLDTL and GOLDDETL (0x00558970). he_RunResourceSuchen has ADDRESS annotations for GOLDTL and GOLDDETL (0x005589e0); functions.tsv also lists GOLD 0x0056a670, status RELOC in all three."
+    "he_StartResourceSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."
   ]
 }

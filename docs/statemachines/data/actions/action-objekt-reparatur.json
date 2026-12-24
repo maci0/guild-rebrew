@@ -244,6 +244,6 @@
     "State 1 does not check the result of gm_ResolveEntityById.",
     "The start handler lives in he_StartReparatur.c and is registered for kind 0x10 in he_RegisterActionHandlers.c.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
-    "GOLDDETL 0x00545510, same size (656 bytes); no GOLD entry in the function table."
+    "he_RunObjektReparatur: GOLD 0x00557120, GOLDDE 0x00556ed0, GOLDTL 0x0055f300 and GOLDDETL 0x00545510, 656 bytes each."
   ]
 }

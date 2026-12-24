@@ -514,6 +514,6 @@
     "he_NotifyHauchDesVerfalls posts text 0x40ad as message 0x5fa (sound str_NACHRICHTEN_FRIEDHOF_00) to the house; a nonzero last argument appends text 0x40ae with the agent role title.",
     "In state 2 a second lookup of the agent failing writes -1 (0x00578ac9); the machine covers this with the per-call agent check.",
     "he_StartHauchDesVerfalls returns without doing anything when bit 4 of flags is set.",
-    "GOLD has no he_RunHauchDesVerfalls entry in functions.tsv."
+    "he_RunHauchDesVerfalls: GOLD 0x00570570, GOLDDE 0x005702e0, GOLDTL 0x00578a10 and GOLDDETL 0x0055e8e0."
   ]
 }

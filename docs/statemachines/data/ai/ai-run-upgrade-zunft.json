@@ -156,6 +156,6 @@
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "Source header lists only GOLDDETL; GOLD 0x004a0e60 and GOLDTL 0x004a08a0 from functions.tsv."
+    "Addresses: GOLD 0x004a0e60, GOLDDE 0x004a0e60, GOLDTL 0x004a08a0 and GOLDDETL 0x0048f2d0."
   ]
 }

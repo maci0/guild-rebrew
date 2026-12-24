@@ -182,6 +182,6 @@
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
     "The comment block above ai_RunBuergermeisterRathaus in the source describes a dialog record; the code is the same treasury funded upgrade as the Kerker routine.",
-    "Editions: Kerker GOLD 0x0049e680, GOLDDETL 0x0048caf0; Rathaus GOLDDETL 0x0048c6a0 (no GOLD row)."
+    "Kerker: GOLD 0x0049e680, GOLDDE 0x0049e680, GOLDTL 0x0049e0c0 and GOLDDETL 0x0048caf0. Rathaus: GOLD 0x0049e230, GOLDDE 0x0049e230, GOLDTL 0x0049dc70 and GOLDDETL 0x0048c6a0."
   ]
 }

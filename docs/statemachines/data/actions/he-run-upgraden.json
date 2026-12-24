@@ -225,7 +225,7 @@
     }
   ],
   "notes": [
-    "RELOC in GOLD 0x00571f30, GOLDTL 0x0057a3d0 and GOLDDETL 0x00560230. he_StartUpgraden is RELOC in GOLDTL 0x0057a260 and GOLDDETL 0x005600c0; no GOLD address is recorded for it.",
+    "he_RunUpgraden: GOLD 0x00571f30, GOLDDE 0x00571c30, GOLDTL 0x0057a3d0 and GOLDDETL 0x00560230. he_StartUpgraden: GOLD 0x00571dc0, GOLDDE 0x00571ac0, GOLDTL 0x0057a260 and GOLDDETL 0x005600c0.",
     "Other state values return without effect."
   ],
   "subsystem": "actions"

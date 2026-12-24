@@ -302,7 +302,7 @@
   ],
   "notes": [
     "If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod.c:59); the model treats them as inputs.",
-    "The source header lists only the GOLDDETL address; functions.tsv gives GOLDTL 0x00495400.",
+    "Addresses: GOLD 0x00495a40, GOLDDE 0x00495a50, GOLDTL 0x00495400 and GOLDDETL 0x00483ec0.",
     "The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines."
   ]
 }

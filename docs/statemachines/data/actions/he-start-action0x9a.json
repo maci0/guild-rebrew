@@ -119,7 +119,7 @@
   "notes": [
     "Create handler registered for action kind 0x9a; the per-step handler is he_FreeActionEvent154Thunk, which owns the states after this decision.",
     "The cancel at line 23 is unconditional. With the per-step handler being a free thunk the action seems to exist only as a one day marker that he_HasNoActiveAction0x9a can find; how the two queued requests are ordered against the due time is decided outside this file.",
-    "Not present in the GOLD function table.",
+    "Addresses: GOLD 0x0056f260, GOLDDE 0x0056efc0, GOLDTL 0x005776a0 and GOLDDETL 0x0055d5d0.",
     "he_StartAction0x9a is the only caller of he_HasNoActiveAction0x9a. gm_LookupEntityRecordById(f_b0) is not checked for null before he_HasNoActiveAction0x9a reads entity_id."
   ]
 }

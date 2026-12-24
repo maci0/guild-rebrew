@@ -355,6 +355,6 @@
     "The door object is the child named dummy_TUER; the building object itself is used when it is missing.",
     "ai_FindPathFromNearestWalkable (0x004bdbe0) was treated as a black box.",
     "Both the merged output path and the last scratch path (the door path) are painted.",
-    "GOLD has no row for this function. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56)."
+    "rd_ConnectBuildingToSupermap: GOLD 0x004bcc20, GOLDDE 0x004bcc20, GOLDTL 0x004bd4e0 and GOLDDETL 0x004ab060. GOLDDETL 0x004ab060 was disassembled and compared with GOLDTL 0x004bd4e0: both are 519 instructions with the same opcodes and operands apart from addresses; the only call targets that differ are unnamed runtime library routines (0x0064d228, 0x0064d470, 0x0066080a against 0x00605618, 0x00605860, 0x00613f56)."
   ]
 }
