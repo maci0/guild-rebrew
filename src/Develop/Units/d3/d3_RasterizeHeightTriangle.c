@@ -115,10 +115,10 @@ void d3_RasterizeHeightTriangle(
 		return;
 	}
 	if (d3_RasterVertexY[d3_TriangleVertexNeighbors[top].next] == ymin) {
-		i = d3_TriangleVertexNeighbors[top].previous;
 		upper2 = d3_TriangleVertexNeighbors[top].next;
-		lower2 = d3_TriangleVertexNeighbors[upper2].next;
 		upper1 = top;
+		i = d3_TriangleVertexNeighbors[top].previous;
+		lower2 = d3_TriangleVertexNeighbors[d3_TriangleVertexNeighbors[top].next].next;
 	}
 	else if (d3_RasterVertexY[d3_TriangleVertexNeighbors[top].previous] == ymin) {
 		upper1 = d3_TriangleVertexNeighbors[top].previous;
@@ -127,10 +127,10 @@ void d3_RasterizeHeightTriangle(
 		lower2 = d3_TriangleVertexNeighbors[top].next;
 	}
 	else {
-		i = d3_TriangleVertexNeighbors[top].previous;
 		lower2 = d3_TriangleVertexNeighbors[top].next;
-		upper1 = top;
+		i = d3_TriangleVertexNeighbors[top].previous;
 		upper2 = top;
+		upper1 = top;
 	}
 	dy1 = v[5] - v[3];
 	dy2 = v[1] - v[3];
