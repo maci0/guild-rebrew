@@ -506,6 +506,7 @@ extern char* d2_OverlaySprites[];
 void d2_PauseTutorialUpdates(void);
 extern int d2_PlayerStatsActiveTab;
 #include "d2_plot_radius.h"
+void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b);
 void d2_PollRadioSlotControl(int* p);
 void d2_PollRadioSlots(void);
 int d2_PollTutorialVoiceDone(void);

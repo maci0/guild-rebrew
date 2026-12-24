@@ -29,7 +29,6 @@ void d2_CenterForm(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_SetForm(int, int);
 void d2_DestroyForm(int);
-void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
 
 /* ADDRESS: GOLDTL 0x005b5290 */
 void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
