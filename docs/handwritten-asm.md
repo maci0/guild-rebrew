@@ -197,6 +197,17 @@ its NOASM body returns 1.
   front of both pixel loops.
 - Status: 18 % before, RELOC after. NOASM: the earlier C.
 
+## d3_RenderSortedTrianglesHW
+
+- Gold and GoldDE 0x43a7d0.
+- Native: six equal copies of the plain vertex output (first at 0x43aa6b) and
+  three of the clipped one (0x43ae05, 0x43aebf, 0x43af2b). Each reloads its
+  pointers from the stack into edi, esi and edx (and ecx), then moves the
+  fields through eax. The clipped one runs `fdiv` during the integer moves.
+  A block copy (0x43ae78) duplicates the first vertex of the fan.
+- Reconstruction: inline helpers `d3_EmitVertex` and `d3_EmitClippedVertex`.
+- Status: 60 % before, 90.5 % after; the rest is registers and stack slots.
+
 ## int 3 checks
 
 - 31 blocks in 18 files (pointer and slot validators such as

@@ -1199,11 +1199,6 @@
     "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectHullEdges.c",
-    "verdict": "stateless",
-    "reason": "Gold-only: for each unmarked point pair it builds a plane through the origin and keeps the pair as a hull edge when no other point lies below it, marking the pair in the caller's flag matrix."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_GetSceneById.c",
     "verdict": "stateless",
     "reason": "Gold-only wrapper that returns d3_LookupSceneEntry(id)."

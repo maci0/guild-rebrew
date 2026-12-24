@@ -40,13 +40,44 @@ typedef struct D3_OUTLINE_VEC {
 	float w;
 } D3_OUTLINE_VEC;
 
-unsigned char d3_CollectHullEdges(
-	unsigned int count,
-	unsigned char* flags,
-	float** points,
-	unsigned int* out_count,
-	float** out
-);
+/* ADDRESS: GOLD 0x00454770 */
+/* ADDRESS: GOLDDE 0x00454780 */
+unsigned char d3_CollectHullEdges(unsigned int count, unsigned char* flags, float** points, int* out_count, float** out)
+{
+	unsigned int i, j, k;
+	float normal[4];
+
+	*out_count = 0;
+	i = 0;
+	if (i < count) {
+		do {
+			j = 0;
+			do {
+				if (i != j && flags[i * count + j] == 0) {
+					d3_CalculateTriangleNormal(d3_ZeroVec4, points[i], points[j], normal);
+					k = 0;
+					do {
+						if (k != i && k != j &&
+							normal[1] * points[k][1] + normal[2] * points[k][2] + normal[0] * points[k][0] < -0.01) {
+							break;
+						}
+						++k;
+					} while (k < count);
+					if (k == count) {
+						out[*out_count] = points[i];
+						out[++*out_count] = points[j];
+						++*out_count;
+						flags[j * count + i] = 1;
+						flags[i * count + j] = 1;
+					}
+				}
+				++j;
+			} while (j < count);
+			++i;
+		} while (i < count);
+	}
+	return 1;
+}
 
 /* Builds the outline of a point set as start/end pairs, joining collinear hull edges.
  * The caller frees *out_points. Returns 0 for fewer than three points. */
@@ -178,7 +209,7 @@ unsigned char d3_CreateOutline(float** points, unsigned int count, unsigned int*
 				continue;
 			}
 			for (k = 0; k < outline_count; k += 2) {
-				if ((outline[k] == start && outline[k + 1] == end) || (outline[k] == end && outline[k + 1] == start)) {
+				if ((outline[k] == start && outline[k + 1] == end) || (outline[k + 1] == start && outline[k] == end)) {
 					break;
 				}
 			}

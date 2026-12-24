@@ -57,11 +57,14 @@ typedef struct D3_QUEUE_TRIANGLE {
 	float depth_offset;
 	float offset_u;
 	float offset_v;
-	unsigned int flags0 : 6;
-	unsigned int one_sided : 1;
-	unsigned int flags7 : 11;
-	unsigned int reversed : 1;
-	unsigned int flags19 : 13;
+	unsigned char flags0 : 6;
+	unsigned char one_sided : 1;
+	unsigned char flags7 : 1;
+	unsigned char pad25;
+	unsigned char flags16 : 2;
+	unsigned char reversed : 1;
+	unsigned char flags19 : 5;
+	unsigned char pad27;
 } D3_QUEUE_TRIANGLE;
 
 /* SIZE 0x08 */

@@ -14,20 +14,13 @@ void he_FreeAction(char*);
 void he_StartDeathPact(char* action)
 {
 	int count;
+	unsigned short* actor;
 
 	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4) {
 		return;
 	}
-	count = ai_CollectMatchingBuildings(
-		(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house],
-		5,
-		4,
-		0,
-		0.0f,
-		0.0f,
-		5,
-		(int*) (action + 0xb4)
-	);
+	actor = (unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house];
+	count = ai_CollectMatchingBuildings(actor, 5, 4, 0, 0.0f, 0.0f, 5, (int*) (action + 0xb4));
 	if (count == 0) {
 		he_FreeAction(action);
 		return;

@@ -36,36 +36,96 @@ void d3d_DrawTriangleList(int a, int b, unsigned int c);
 void d3d_LogResultError(const char*, int, const char*);
 void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
 
-#define SCREEN_DEPTH(vertex) (((vertex)->z + d3_TriangleDepthOffset) * d3_DepthScale)
+/* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
+ * is (docs/handwritten-asm.md). */
+__inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* vertex, float* uv)
+{
+#ifdef NOASM
+	out->x = vertex->screen_x;
+	out->y = vertex->screen_y;
+	*(int*) &out->reciprocal_w = vertex->reciprocal_w;
+	out->color = vertex->color;
+	out->specular = vertex->status.specular;
+	out->depth = (vertex->z + d3_TriangleDepthOffset) * d3_DepthScale;
+	out->u = uv[0] + d3_TriangleOffsetU;
+	out->v = uv[1] + d3_TriangleOffsetV;
+#else
+	/* clang-format off */
+	__asm {
+		mov edi, out
+		mov esi, vertex
+		mov edx, uv
+		mov eax, [esi+16]    ; screen x and y
+		mov [edi], eax
+		mov eax, [esi+20]
+		mov [edi+4], eax
+		mov eax, [esi+28]    ; 1 / w
+		mov [edi+12], eax
+		mov eax, [esi+64]    ; color
+		mov [edi+16], eax
+		mov eax, [esi+76]    ; specular
+		mov [edi+20], eax
+		fld dword ptr [esi+8]
+		fadd d3_TriangleDepthOffset
+		fmul d3_DepthScale
+		fstp dword ptr [edi+8]
+		fld dword ptr [edx]
+		fadd d3_TriangleOffsetU
+		fstp dword ptr [edi+24]
+		fld dword ptr [edx+4]
+		fadd d3_TriangleOffsetV
+		fstp dword ptr [edi+28]
+	}
+	/* clang-format on */
+#endif
+}
 
-#define EMIT_VERTEX(source, coords)                                                                                    \
-	do {                                                                                                               \
-		out = next++;                                                                                                  \
-		vertex = (source);                                                                                             \
-		uv = (coords);                                                                                                 \
-		out->x = vertex->screen_x;                                                                                     \
-		out->y = vertex->screen_y;                                                                                     \
-		*(int*) &out->reciprocal_w = vertex->reciprocal_w;                                                             \
-		out->color = vertex->color;                                                                                    \
-		out->specular = vertex->status.specular;                                                                       \
-		out->depth = SCREEN_DEPTH(vertex);                                                                             \
-		out->u = uv[0] + d3_TriangleOffsetU;                                                                           \
-		out->v = uv[1] + d3_TriangleOffsetV;                                                                           \
-	} while (0)
+/* Writes one screen vertex of a clipped triangle. Clobbers eax, ecx, edx, esi and edi. Asm because the original is
+ * (docs/handwritten-asm.md). */
+__inline static void d3_EmitClippedVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* vertex)
+{
+	float* v = &vertex->clip_v;
+	float* u = &vertex->clip_u;
 
-#define EMIT_CLIPPED_VERTEX(target, source)                                                                            \
-	do {                                                                                                               \
-		out = (target);                                                                                                \
-		vertex = (source);                                                                                             \
-		out->reciprocal_w = 1.0f / vertex->z;                                                                          \
-		out->u = vertex->clip_u;                                                                                       \
-		out->v = vertex->clip_v;                                                                                       \
-		out->x = vertex->screen_x;                                                                                     \
-		out->y = vertex->screen_y;                                                                                     \
-		out->color = vertex->color;                                                                                    \
-		out->specular = vertex->status.specular;                                                                       \
-		out->depth = SCREEN_DEPTH(vertex);                                                                             \
-	} while (0)
+#ifdef NOASM
+	out->reciprocal_w = 1.0f / vertex->z;
+	out->u = *u;
+	out->v = *v;
+	out->x = vertex->screen_x;
+	out->y = vertex->screen_y;
+	out->color = vertex->color;
+	out->specular = vertex->status.specular;
+	out->depth = (vertex->z + d3_TriangleDepthOffset) * d3_DepthScale;
+#else
+	/* clang-format off */
+	__asm {
+		mov edi, out
+		mov esi, vertex
+		mov ecx, u
+		mov edx, v
+		fld1
+		fdiv dword ptr [esi+8] ; 1 / z while the integer moves run
+		mov eax, [ecx]
+		mov [edi+24], eax
+		mov eax, [edx]
+		mov [edi+28], eax
+		mov eax, [esi+16]    ; screen x and y
+		mov [edi], eax
+		mov eax, [esi+20]
+		mov [edi+4], eax
+		mov eax, [esi+64]    ; color
+		mov [edi+16], eax
+		mov eax, [esi+76]    ; specular
+		mov [edi+20], eax
+		fstp dword ptr [edi+12]
+		fld dword ptr [esi+8]
+		fadd d3_TriangleDepthOffset
+		fmul d3_DepthScale
+		fstp dword ptr [edi+8]
+	}
+	/* clang-format on */
+#endif
+}
 
 /* Draws the sorted queue from the first entry to the last, one batch per texture. */
 /* ADDRESS: GOLD 0x0043a7d0 */
@@ -76,7 +136,6 @@ void d3_RenderSortedTrianglesHW(void)
 	D3_SCREEN_VERTEX* second;
 	D3_SCREEN_VERTEX* third;
 	D3_SCREEN_VERTEX* next;
-	D3_SCREEN_VERTEX* out;
 	D3_QUEUE_VERTEX** list;
 	D3_QUEUE_VERTEX* vertex;
 	D3_QUEUE_TRIANGLE* triangle;
@@ -85,7 +144,6 @@ void d3_RenderSortedTrianglesHW(void)
 	void* surface;
 	void* buffer;
 	float* triangle_uv;
-	float* uv;
 	float near_depth;
 	float reciprocal;
 	int storage;
@@ -149,8 +207,8 @@ void d3_RenderSortedTrianglesHW(void)
 			}
 		}
 		if (texture != 0) {
-			d3_TriangleOffsetV = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f] + triangle->offset_v;
 			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
+			d3_TriangleOffsetV = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f] + triangle->offset_v;
 		}
 		else {
 			d3_TriangleOffsetV = 0.0f;
@@ -162,16 +220,16 @@ void d3_RenderSortedTrianglesHW(void)
 			 0x3f) +
 				planes->mirrored ==
 			0) {
-			if (!environment) {
-				EMIT_VERTEX(triangle->vertices[0], triangle_uv);
-				EMIT_VERTEX(triangle->vertices[1], triangle_uv + 2);
-				EMIT_VERTEX(triangle->vertices[2], triangle_uv + 4);
+			if (environment) {
+				d3_EmitVertex(next++, triangle->vertices[0], &triangle->vertices[0]->env_u);
+				d3_EmitVertex(next++, triangle->vertices[1], &triangle->vertices[1]->env_u);
+				d3_EmitVertex(next++, triangle->vertices[2], &triangle->vertices[2]->env_u);
 				count += 3;
 			}
 			else {
-				EMIT_VERTEX(triangle->vertices[0], &triangle->vertices[0]->env_u);
-				EMIT_VERTEX(triangle->vertices[1], &triangle->vertices[1]->env_u);
-				EMIT_VERTEX(triangle->vertices[2], &triangle->vertices[2]->env_u);
+				d3_EmitVertex(next++, triangle->vertices[0], triangle_uv);
+				d3_EmitVertex(next++, triangle->vertices[1], triangle_uv + 2);
+				d3_EmitVertex(next++, triangle->vertices[2], triangle_uv + 4);
 				count += 3;
 			}
 		}
@@ -213,13 +271,56 @@ void d3_RenderSortedTrianglesHW(void)
 						vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 					}
 				}
-				EMIT_CLIPPED_VERTEX(&fan, list[0]);
+				d3_EmitClippedVertex(&fan, list[0]);
 				for (k = 1; k < d3_ClipOutputCount - 1; k++) {
-					*next++ = fan;
-					second = next++;
-					EMIT_CLIPPED_VERTEX(second, list[k]);
-					third = next++;
-					EMIT_CLIPPED_VERTEX(third, list[k + 1]);
+					{
+						int n;
+						char* dst;
+						char* src;
+						n = sizeof(fan);
+						src = (char*) &fan;
+						dst = (char*) next++;
+#ifdef NOASM
+						{
+							char* copy_dst_ = dst;
+							const char* copy_src_ = src;
+							int copy_len_ = (int) n;
+
+							while (copy_len_-- > 0) {
+								*copy_dst_++ = *copy_src_++;
+							}
+						}
+#else
+						/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+						/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+					}
+					second = next;
+					d3_EmitClippedVertex(next++, list[k]);
+					third = next;
+					d3_EmitClippedVertex(next++, list[k + 1]);
 					count += 3;
 					if ((int) (triangle->one_sided - triangle->reversed - planes->mirrored) == 1 &&
 						(fan.y - third->y) * (fan.x - second->x) < (fan.y - second->y) * (fan.x - third->x)) {
