@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Compare the functions of a merged unit with the objects of the separate files (on a VM, in the project tree).
 
-    uv run --frozen python tools/placement/unitmeasure.py PLAN MERGED.c [--base DIR] [--json FILE]
+    uv run --frozen python tools/placement/unitmeasure.py PLAN MERGED.c [--old TREE] [--base DIR] [--json FILE]
 
 PLAN is the output of `unitmerge.py plan UNIT`. Each file of the plan is compiled alone, MERGED.c as one
 object, for every client that has a row. Code bytes and relocation targets have to be equal; string
 literals and constants compare by content. Exit 1 when a function differs or an object is missing.
 
 Results: same; names (same code, another symbol); code A>B (code size before and after); missing.
+--old names a project tree with the sources from before the merge, so that changed headers count as well.
 --base keeps the objects of the separate files, so a second run compiles only the merged file.
 """
 
@@ -43,7 +44,7 @@ COMMON = [
 Code = tuple[bytes, list[tuple[int, int, str]]]
 
 
-def compile_files(target: str, files: list[str], out: str) -> str:
+def compile_files(target: str, files: list[str], out: str, tree: str = ".") -> str:
     os.makedirs(out, exist_ok=True)
     toolchain = "/REBREW_TOOLCHAIN:msvc-6.0-sp5" + ("" if target == "SERVER" else "-pp")
     command = [
@@ -55,7 +56,8 @@ def compile_files(target: str, files: list[str], out: str) -> str:
         toolchain,
     ]
     done = subprocess.run(
-        [*command, *COMMON, *FLAGS[target], f"/Fo{out}/", *files],
+        [*command, *COMMON, *FLAGS[target], f"/Fo{os.path.relpath(out, tree)}/", *files],
+        cwd=tree,
         capture_output=True,
         text=True,
         check=False,
@@ -130,6 +132,7 @@ def main() -> int:
     )
     parser.add_argument("plan")
     parser.add_argument("merged")
+    parser.add_argument("--old", default=".", help="project tree with the separate files")
     parser.add_argument("--base", help="directory that keeps the objects of the separate files")
     parser.add_argument("--json", help="write the results of all functions here")
     parser.add_argument("--jobs", type=int, default=4)
@@ -141,17 +144,17 @@ def main() -> int:
     root = os.path.relpath(scratch.name)
     base = options.base or root + "/base"
     stem = os.path.splitext(os.path.basename(options.merged))[0]
-    jobs: list[tuple[str, list[str], str]] = []
+    jobs: list[tuple[str, list[str], str, str]] = []
     for target in targets:
         files = list(dict.fromkeys(row[1] for row in plan if target + ":" in row[2]))
         for k in range(4):
             out = f"{base}/{target}.{k}"
             if files[k::4] and not os.path.exists(out + "/done"):
-                jobs.append((target, files[k::4], out))
-        jobs.append((target, [options.merged], f"{root}/new/{target}"))
+                jobs.append((target, files[k::4], out, options.old))
+        jobs.append((target, [options.merged], f"{root}/new/{target}", "."))
     failed = False
     with ThreadPoolExecutor(options.jobs) as pool:
-        for (target, _, out), text in zip(
+        for (target, _, out, _), text in zip(
             jobs, pool.map(lambda j: compile_files(*j), jobs), strict=True
         ):
             errors = [line for line in text.splitlines() if re.search(r": (?:fatal )?error ", line)]
