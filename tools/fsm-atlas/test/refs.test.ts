@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { enclosingFunction, mapInFunction, moveLine, moveRefs, parseDiff } from "../src/refs";
+import { enclosingFunction, mapInFunction, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
 
 const changes = parseDiff(
   [
@@ -64,6 +64,12 @@ test("an added file shifts no other file's references", () => {
 test("references follow moves and renames", () => {
   expect(moveRefs("moved.c:7", changes)).toBe("moved.c:7");
   expect(moveRefs("old_name.c:2, 9", changes)).toBe("new_name.c:2, 10");
+});
+
+test("a whole quoted path follows its rename, other text does not", () => {
+  const paths = renamedPaths("similarity index 100%\nrename from src/x/moved.c\nrename to src/y/moved.c\ndiff --git a/src/x/foo.c b/src/x/foo.c\n");
+  expect(movePaths('{ "file": "src/x/moved.c", "doc": "see src/x/moved.c" }', paths)).toBe('{ "file": "src/y/moved.c", "doc": "see src/x/moved.c" }');
+  expect(movePaths('"src/x/foo.c"', paths)).toBe('"src/x/foo.c"');
 });
 
 test("a name shared by several changed files is not moved", () => {

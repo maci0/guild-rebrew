@@ -105,6 +105,21 @@ export function parseDiff(diff: string, added: Map<string, string> = new Map()):
   return out;
 }
 
+// Old path to new path of every file the diff renamed.
+export function renamedPaths(diff: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const m of diff.matchAll(/^rename from (.+)\nrename to (.+)$/gm)) out.set(m[1], m[2]);
+  return out;
+}
+
+// Replaces each quoted path in `paths` by its new path.
+export function movePaths(text: string, paths: Map<string, string>): string {
+  return text.replace(/"(src\/[^"\n]+)"/g, (all: string, path: string) => {
+    const to = paths.get(path);
+    return to === undefined ? all : `"${to}"`;
+  });
+}
+
 // New number of an old line. `edited` marks a line the diff replaced or removed.
 export function moveLine(hunks: Hunk[], line: number): { line: number; edited: boolean } {
   let offset = 0;
@@ -159,7 +174,9 @@ export function updateRefs(from?: string): void {
   const from_ = git("rev-parse", "--verify", "--end-of-options", `${from ?? readFileSync(REV_FILE, "utf8").trim()}^{commit}`).trim();
   const head = git("rev-parse", "HEAD").trim();
   const added = new Map<string, string>();
-  const changes = parseDiff(git("diff", "-U0", "-M", "--no-ext-diff", from_, head, "--", SRC_ROOT), added);
+  const diff = git("diff", "-U0", "-M", "--no-ext-diff", from_, head, "--", SRC_ROOT);
+  const changes = parseDiff(diff, added);
+  const paths = renamedPaths(diff);
   // A move that also rewrote most of the file reads as a delete plus an add of the
   // same name; compare the two blobs directly.
   for (const [name, change] of changes) {
@@ -167,6 +184,7 @@ export function updateRefs(from?: string): void {
     if (!change.deleted || change.ambiguous || to === undefined) continue;
     const hunks = parseDiff(`diff --git a/${name} b/${name}\n${git("diff", "-U0", "--no-ext-diff", `${from_}:${change.path}`, `${head}:${to}`)}`).get(name) ?? [];
     changes.set(name, hunks);
+    if (change.path) paths.set(change.path, to);
   }
   const hostText = new Map<string, string>();
   for (const [, change] of changes) {
@@ -204,7 +222,7 @@ export function updateRefs(from?: string): void {
     const path = join(ATLAS, f);
     const text = readFileSync(path, "utf8");
     const edited: string[] = [];
-    const moved = moveRefs(text, changes, edited);
+    const moved = movePaths(moveRefs(text, changes, edited), paths);
     for (const e of edited) console.log(`review ${f}: ${e}${e.endsWith(")") ? "" : " (the line was edited)"}`);
     if (moved === text) continue;
     writeFileSync(path, moved);
