@@ -48,6 +48,7 @@ order. The clients' units so far:
 | --- | --- | --- | --- |
 | `Units/d3_tools/d3_tools.c` | 0x413b30 to 0x417142 | 0x415310 to 0x418637 | from the one-byte `d3_InflateObjectTree` to the sun rays and vertex buffers |
 | `Units/dd_vesa/Dd_vesa.c` | 0x418ce0 to 0x41ebb2 | none | from the 3D sound sources to the scaling of surfaces |
+| `Units/d8_vesa/d8_vesa.c` | none | 0x41a2a0 to 0x41bcc9 | from the 3D sound sources to the octree quantization |
 | `Units/Msx/msx.c` | 0x423770 to 0x424502 | 0x41fa10 to 0x420892 | from the video list to `net.c` |
 | `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
 | `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |
@@ -167,7 +168,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
 | none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
-| `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
+| none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |
 
 Files whose function is unnamed, and prefixes without a subsystem (`tb_`, `client_`,
 `gold_`, `z_`), stay in `Unassigned/`. Files a server row names are not

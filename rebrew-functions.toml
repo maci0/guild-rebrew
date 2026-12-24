@@ -548365,13 +548365,14 @@ updated_by = "test"
 ["GOLDDETL.0x00417fe0"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ClearDisplayAdapterList.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ClearDisplayAdapterList"
 kind = "FUNCTION"
 symbol = "_d3_ClearDisplayAdapterList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearDisplayAdapterList.c"
 
 ["GOLDDETL.0x00417fe0".verification]
 source_hash = "a46504b8cd210cd1c8f45fd41d44dd38138d7cd00e3aebbb4d1eaee0e20ca3ae"
@@ -548399,13 +548400,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_RemoveDisplayAdapter.c"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_RemoveDisplayAdapter"
 kind = "FUNCTION"
 symbol = "_d3_RemoveDisplayAdapter"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_RemoveDisplayAdapter.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveDisplayAdapter.c"
 
 ["GOLDDETL.0x00418000".verification]
 source_hash = "13c3fff3da6f23bbe6f47f7141c8bd43c1df2631c3050922d68a8e77466a94d2"
@@ -548444,14 +548445,14 @@ updated_by = "test"
 ["GOLDDETL.0x004180c0"]
 size = 1359
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:08:18+00:00"
-file = "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_EnumerateDisplayAdapters"
 kind = "FUNCTION"
 symbol = "_d3_EnumerateDisplayAdapters"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c"
+moved_from = "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c"
 
 ["GOLDDETL.0x004180c0".verification]
 source_hash = "39639422d9c50d28fbd4cf669c907442b40239bfbea3011fa6be32f6cf095280"
@@ -548484,13 +548485,14 @@ updated_by = "test"
 ["GOLDDETL.0x00418610"]
 size = 127
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_CompareDisplayModes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_CompareDisplayModes"
 kind = "FUNCTION"
 symbol = "_d3_CompareDisplayModes"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CompareDisplayModes.c"
 
 ["GOLDDETL.0x00418610".verification]
 source_hash = "886a4f1d697e2e90fc24f024945ef8112eb79e4d15dda2ff7782735f65ebd32f"
@@ -548517,14 +548519,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00418690"]
 size = 25
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:29:51+00:00"
-file = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_GetFormatBpp"
 kind = "FUNCTION"
 symbol = "_d3_GetFormatBpp"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_GetFormatBpp.c"
+moved_from = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
 
 ["GOLDDETL.0x00418690".verification]
 source_hash = "382bc2deafc6f8db5ed62f5dc168d0bb9db18d696ae5ae9bb2ebd7a1989469e0"
@@ -548562,13 +548564,14 @@ updated_by = "verify"
 ["GOLDDETL.0x004186b0"]
 size = 1031
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:06:54+00:00"
-file = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:49:50+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 symbol = "_d3_CreateGraphicsDevice"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
 
 ["GOLDDETL.0x004186b0".verification]
 source_hash = "23228bac2bb417f5a80572b6c4092314edd00fcfc6132435f6c274e65241466a"
@@ -548600,13 +548603,14 @@ updated_by = "test"
 ["GOLDDETL.0x00418ac0"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ShowDisplaySetupDialog"
 kind = "FUNCTION"
 symbol = "_d3_ShowDisplaySetupDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c"
 
 ["GOLDDETL.0x00418ac0".verification]
 source_hash = "276d6c307f2459960c2a29f9498c70148b511d139423e4c13104bfdeed802120"
@@ -548633,13 +548637,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00418b00"]
 size = 1012
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:03:17+00:00"
-file = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_DisplaySetupDlgProc"
 kind = "FUNCTION"
 symbol = "_d3_DisplaySetupDlgProc@16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
 
 ["GOLDDETL.0x00418b00".verification]
 source_hash = "382bc2deafc6f8db5ed62f5dc168d0bb9db18d696ae5ae9bb2ebd7a1989469e0"
@@ -548684,13 +548689,14 @@ updated_by = "test"
 ["GOLDDETL.0x00418f00"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_GetFormatName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_GetFormatName"
 kind = "FUNCTION"
 symbol = "_d3_GetFormatName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetFormatName.c"
 
 ["GOLDDETL.0x00418f00".verification]
 source_hash = "49b9fa8334e39e6fb8bbeeccd13c106e083048f91f1d17efb26c80adc6d7c336"
@@ -548717,13 +548723,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00418f20"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_FormatGuid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_FormatGuid"
 kind = "FUNCTION"
 symbol = "_d3_FormatGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FormatGuid.c"
 
 ["GOLDDETL.0x00418f20".verification]
 source_hash = "b05ad40941493066f1ba6edaa2027706ea06c16dc577022b3e79b2ec78003ed5"
@@ -548750,13 +548757,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00418f90"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_FormatDisplayMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_FormatDisplayMode"
 kind = "FUNCTION"
 symbol = "_d3_FormatDisplayMode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FormatDisplayMode.c"
 
 ["GOLDDETL.0x00418f90".verification]
 source_hash = "7a849a51317ff692f2569771e55bb3cb43b29703c9dce99ea3e8184014840099"
@@ -548783,13 +548791,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00418fd0"]
 size = 272
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_LoadSavedDisplayConfig"
 kind = "FUNCTION"
 symbol = "_d3_LoadSavedDisplayConfig"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c"
 
 ["GOLDDETL.0x00418fd0".verification]
 source_hash = "7f70857336e76e3c3e97108424c57518a89a98c517eda04b2c89c1f7905fd58f"
@@ -548816,13 +548825,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004190e0"]
 size = 199
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ParseGuid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ParseGuid"
 kind = "FUNCTION"
 symbol = "_d3_ParseGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ParseGuid.c"
 
 ["GOLDDETL.0x004190e0".verification]
 source_hash = "91c82f26f78442e597ebddfe67d62c71b869351be407d2c7adc8da90c7853cbd"
@@ -548849,13 +548859,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004191b0"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ParseDisplayMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ParseDisplayMode"
 kind = "FUNCTION"
 symbol = "_d3_ParseDisplayMode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ParseDisplayMode.c"
 
 ["GOLDDETL.0x004191b0".verification]
 source_hash = "a39bed1ddc2770ea85a956a60aa6eb97de367dfbb9b3a9b3edf237d04c3da711"
@@ -548882,13 +548893,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004191f0"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:12+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ReleaseGraphicsInterfaces"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseGraphicsInterfaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
 
 ["GOLDDETL.0x004191f0".verification]
 source_hash = "421c1d7ca34c92e6726250ec1bc1409cce6ddc66944bc1d173265d2dda81adb7"
@@ -548915,13 +548927,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00419250"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/dd_vesa/dd_BeginLines.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "dd_BeginLines"
 kind = "FUNCTION"
 symbol = "_dd_BeginLines"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_BeginLines.c"
 
 ["GOLDDETL.0x00419250".verification]
 source_hash = "5158f2185b27f8f2e882864e5a573e3778b590bc5a8a94d5efca979e8e921cda"
@@ -549026,13 +549039,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00419460"]
 size = 46
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:38:47+00:00"
-file = "src/Develop/Units/d3/d3_InvalidateDeviceResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_InvalidateDeviceResources"
 kind = "FUNCTION"
 symbol = "_d3_InvalidateDeviceResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InvalidateDeviceResources.c"
 
 ["GOLDDETL.0x00419460".verification]
 source_hash = "d78a7a0a8e7be26a3a0d4a86f31388f604858dc752d43b6c1027caeebd74c7b7"
@@ -549071,13 +549085,14 @@ updated_by = "test"
 ["GOLDDETL.0x00419490"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:22+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ResetGraphicsDevice"
 kind = "FUNCTION"
 symbol = "_d3_ResetGraphicsDevice"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDDETL.0x00419490".verification]
 source_hash = "1fe565c09db7ddeb57a90b42b481f0f13d715d11590704cb984db6f915b29b68"
@@ -549104,13 +549119,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004194c0"]
 size = 78
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:32+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_SetGammaParams"
 kind = "FUNCTION"
 symbol = "_d3_SetGammaParams"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDDETL.0x004194c0".verification]
 source_hash = "c5ae1875602cecd6b3045fb92f0357fa04f18c8148540349d8fb4da656b1bff7"
@@ -549137,13 +549153,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00419510"]
 size = 457
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_ApplyGammaRamp.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_ApplyGammaRamp"
 kind = "FUNCTION"
 symbol = "_d3_ApplyGammaRamp"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ApplyGammaRamp.c"
 
 ["GOLDDETL.0x00419510".verification]
 source_hash = "72f82d60de1e91a3f38a2f63f0df8cf2315f9bc9e52e741bde40ce8f3c044c23"
@@ -549170,13 +549187,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x004196e0"]
 size = 84
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_RestoreDeviceResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_RestoreDeviceResources"
 kind = "FUNCTION"
 symbol = "_d3_RestoreDeviceResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RestoreDeviceResources.c"
 
 ["GOLDDETL.0x004196e0".verification]
 source_hash = "4c143bf70e30535db8af499e6be46370a8f70bd8bf7ed1ed29c45f7765f7f276"
@@ -549203,13 +549221,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00419740"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d3/d3_TestCooperativeLevel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_TestCooperativeLevel"
 kind = "FUNCTION"
 symbol = "_d3_TestCooperativeLevel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TestCooperativeLevel.c"
 
 ["GOLDDETL.0x00419740".verification]
 source_hash = "dc6727d1630fe45b7f4d3e910ab1051433ee3fb0134e6c7f146e27fc72278143"
@@ -549236,13 +549255,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x00419760"]
 size = 175
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d2_PackColorForPixelFormat"
 kind = "FUNCTION"
 symbol = "_d2_PackColorForPixelFormat"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c"
 
 ["GOLDDETL.0x00419760".verification]
 source_hash = "e4e56fecd7cdc40035796e8a35cf0c1d3cf836fae7bef1c84a8482be6d7cade3"
@@ -549270,13 +549290,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 317
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:09+00:00"
-file = "src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c"
+updated_at = "2026-12-24T20:49:24+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 symbol = "_gfx_UnpackPixelRgb"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c"
+moved_from = "src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c"
 
 ["GOLDDETL.0x00419810".verification]
 source_hash = "6432c71d4b89ec28823056905a408bcb13d8ffc985153307484b9d68b8d588ea"
@@ -549321,13 +549341,14 @@ updated_by = "test"
 ["GOLDDETL.0x00419950"]
 size = 25
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:39:08+00:00"
-file = "src/Develop/Units/d3/d3_PresentFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:42+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_PresentFrame"
 kind = "FUNCTION"
 symbol = "_d3_PresentFrame"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PresentFrame.c"
 
 ["GOLDDETL.0x00419950".verification]
 source_hash = "d7a8cd0d628ed6f55509951ca81c03739b0f7c7be6fcb816df3c2d8d23582fef"
@@ -738703,12 +738724,13 @@ measured_at = "2026-10-23T10:34:38+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ClearDisplayAdapterList.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ClearDisplayAdapterList"
 kind = "FUNCTION"
 name = "d3_ClearDisplayAdapterList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearDisplayAdapterList.c"
 
 ["GOLDTL.0x0041a2a0".verification]
 source_hash = "a46504b8cd210cd1c8f45fd41d44dd38138d7cd00e3aebbb4d1eaee0e20ca3ae"
@@ -738988,13 +739010,13 @@ updated_by = "verify"
 size = 184
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_RemoveDisplayAdapter.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_RemoveDisplayAdapter"
 kind = "FUNCTION"
 name = "d3_RemoveDisplayAdapter"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_RemoveDisplayAdapter.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveDisplayAdapter.c"
 
 ["GOLDTL.0x0041a2c0".verification]
 source_hash = "13c3fff3da6f23bbe6f47f7141c8bd43c1df2631c3050922d68a8e77466a94d2"
@@ -739033,14 +739055,14 @@ updated_by = "test"
 ["GOLDTL.0x0041a380"]
 size = 1359
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:32:47+00:00"
-file = "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_EnumerateDisplayAdapters"
 name = "d3_EnumerateDisplayAdapters"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c"
+moved_from = "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c"
 
 ["GOLDTL.0x0041a380".verification]
 source_hash = "39639422d9c50d28fbd4cf669c907442b40239bfbea3011fa6be32f6cf095280"
@@ -739136,12 +739158,13 @@ measured_at = "2026-10-23T10:34:18+00:00"
 size = 127
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CompareDisplayModes.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_CompareDisplayModes"
 name = "d3_CompareDisplayModes"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CompareDisplayModes.c"
 
 ["GOLDTL.0x0041a8d0".verification]
 source_hash = "886a4f1d697e2e90fc24f024945ef8112eb79e4d15dda2ff7782735f65ebd32f"
@@ -739168,14 +739191,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x0041a950"]
 size = 25
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:49+00:00"
-file = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_GetFormatBpp"
 kind = "FUNCTION"
 name = "d3_GetFormatBpp"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_GetFormatBpp.c"
+moved_from = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
 
 ["GOLDTL.0x0041a950".verification]
 source_hash = "382bc2deafc6f8db5ed62f5dc168d0bb9db18d696ae5ae9bb2ebd7a1989469e0"
@@ -739219,13 +739242,14 @@ updated_by = "verify"
 ["GOLDTL.0x0041a970"]
 size = 1031
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T17:06:37+00:00"
-file = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:49:50+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_CreateGraphicsDevice"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
 
 ["GOLDTL.0x0041a970".verification]
 source_hash = "23228bac2bb417f5a80572b6c4092314edd00fcfc6132435f6c274e65241466a"
@@ -739264,12 +739288,13 @@ updated_by = "test"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ShowDisplaySetupDialog"
 name = "d3_ShowDisplaySetupDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c"
 
 ["GOLDTL.0x0041ad80".verification]
 source_hash = "276d6c307f2459960c2a29f9498c70148b511d139423e4c13104bfdeed802120"
@@ -739308,13 +739333,14 @@ updated_by = "test"
 ["GOLDTL.0x0041adc0"]
 size = 1012
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:02:58+00:00"
-file = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_DisplaySetupDlgProc@16"
 name = "d3_DisplaySetupDlgProc"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
 
 ["GOLDTL.0x0041adc0".verification]
 source_hash = "382bc2deafc6f8db5ed62f5dc168d0bb9db18d696ae5ae9bb2ebd7a1989469e0"
@@ -739366,12 +739392,13 @@ updated_by = "test"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_GetFormatName.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_GetFormatName"
 kind = "FUNCTION"
 name = "d3_GetFormatName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetFormatName.c"
 
 ["GOLDTL.0x0041b1c0".verification]
 source_hash = "49b9fa8334e39e6fb8bbeeccd13c106e083048f91f1d17efb26c80adc6d7c336"
@@ -739399,12 +739426,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FormatGuid.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_FormatGuid"
 kind = "FUNCTION"
 name = "d3_FormatGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FormatGuid.c"
 
 ["GOLDTL.0x0041b1e0".verification]
 source_hash = "b05ad40941493066f1ba6edaa2027706ea06c16dc577022b3e79b2ec78003ed5"
@@ -739432,12 +739460,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_FormatDisplayMode.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_FormatDisplayMode"
 kind = "FUNCTION"
 name = "d3_FormatDisplayMode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FormatDisplayMode.c"
 
 ["GOLDTL.0x0041b250".verification]
 source_hash = "7a849a51317ff692f2569771e55bb3cb43b29703c9dce99ea3e8184014840099"
@@ -739465,12 +739494,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 272
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_LoadSavedDisplayConfig"
 kind = "FUNCTION"
 name = "d3_LoadSavedDisplayConfig"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c"
 
 ["GOLDTL.0x0041b290".verification]
 source_hash = "7f70857336e76e3c3e97108424c57518a89a98c517eda04b2c89c1f7905fd58f"
@@ -739498,12 +739528,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 199
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ParseGuid.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ParseGuid"
 kind = "FUNCTION"
 name = "d3_ParseGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ParseGuid.c"
 
 ["GOLDTL.0x0041b3a0".verification]
 source_hash = "91c82f26f78442e597ebddfe67d62c71b869351be407d2c7adc8da90c7853cbd"
@@ -739531,12 +739562,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ParseDisplayMode.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ParseDisplayMode"
 kind = "FUNCTION"
 name = "d3_ParseDisplayMode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ParseDisplayMode.c"
 
 ["GOLDTL.0x0041b470".verification]
 source_hash = "a39bed1ddc2770ea85a956a60aa6eb97de367dfbb9b3a9b3edf237d04c3da711"
@@ -739564,12 +739596,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:54+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
+updated_at = "2026-12-24T20:50:12+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ReleaseGraphicsInterfaces"
 kind = "FUNCTION"
 name = "d3_ReleaseGraphicsInterfaces"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
 
 ["GOLDTL.0x0041b4b0".verification]
 source_hash = "421c1d7ca34c92e6726250ec1bc1409cce6ddc66944bc1d173265d2dda81adb7"
@@ -739597,12 +739630,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 159
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_DrawOverlayText.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_DrawOverlayText"
 name = "d3_DrawOverlayText"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DrawOverlayText.c"
 
 ["GOLDTL.0x0041b510".verification]
 source_hash = "26a3e4d0f38f6570554ba844f6274755d3640fda4aaf8c4f8b28ab8ed1a79b5b"
@@ -739642,12 +739676,13 @@ updated_by = "test"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/dd_vesa/dd_BeginLines.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_dd_BeginLines"
 kind = "FUNCTION"
 name = "dd_BeginLines"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_BeginLines.c"
 
 ["GOLDTL.0x0041b5b0".verification]
 source_hash = "5158f2185b27f8f2e882864e5a573e3778b590bc5a8a94d5efca979e8e921cda"
@@ -739752,13 +739787,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x0041b7c0"]
 size = 46
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:38:36+00:00"
-file = "src/Develop/Units/d3/d3_InvalidateDeviceResources.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_InvalidateDeviceResources"
 kind = "FUNCTION"
 name = "d3_InvalidateDeviceResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InvalidateDeviceResources.c"
 
 ["GOLDTL.0x0041b7c0".verification]
 source_hash = "d78a7a0a8e7be26a3a0d4a86f31388f604858dc752d43b6c1027caeebd74c7b7"
@@ -739792,12 +739828,13 @@ updated_by = "test"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:14:05+00:00"
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+updated_at = "2026-12-24T20:50:22+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ResetGraphicsDevice"
 kind = "FUNCTION"
 name = "d3_ResetGraphicsDevice"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDTL.0x0041b7f0".verification]
 source_hash = "1fe565c09db7ddeb57a90b42b481f0f13d715d11590704cb984db6f915b29b68"
@@ -739825,12 +739862,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:14:18+00:00"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+updated_at = "2026-12-24T20:50:32+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_SetGammaParams"
 name = "d3_SetGammaParams"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x0041b820".verification]
 source_hash = "c5ae1875602cecd6b3045fb92f0357fa04f18c8148540349d8fb4da656b1bff7"
@@ -739870,12 +739908,13 @@ updated_by = "test"
 size = 457
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ApplyGammaRamp.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_ApplyGammaRamp"
 name = "d3_ApplyGammaRamp"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ApplyGammaRamp.c"
 
 ["GOLDTL.0x0041b870".verification]
 source_hash = "72f82d60de1e91a3f38a2f63f0df8cf2315f9bc9e52e741bde40ce8f3c044c23"
@@ -739909,12 +739948,13 @@ updated_by = "test"
 size = 84
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_RestoreDeviceResources.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_RestoreDeviceResources"
 kind = "FUNCTION"
 name = "d3_RestoreDeviceResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RestoreDeviceResources.c"
 
 ["GOLDTL.0x0041ba40".verification]
 source_hash = "4c143bf70e30535db8af499e6be46370a8f70bd8bf7ed1ed29c45f7765f7f276"
@@ -739942,12 +739982,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_TestCooperativeLevel.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_TestCooperativeLevel"
 name = "d3_TestCooperativeLevel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TestCooperativeLevel.c"
 
 ["GOLDTL.0x0041baa0".verification]
 source_hash = "dc6727d1630fe45b7f4d3e910ab1051433ee3fb0134e6c7f146e27fc72278143"
@@ -739981,12 +740022,13 @@ updated_by = "test"
 size = 175
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d2_PackColorForPixelFormat"
 kind = "FUNCTION"
 name = "d2_PackColorForPixelFormat"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c"
 
 ["GOLDTL.0x0041bac0".verification]
 source_hash = "e4e56fecd7cdc40035796e8a35cf0c1d3cf836fae7bef1c84a8482be6d7cade3"
@@ -740027,13 +740069,13 @@ size = 317
 status = "RELOC"
 blocker = "hand-written inline __asm blocks (docs/handwritten-asm.md): pushaw/popaw and 16-bit channel math"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-file = "src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c"
+updated_at = "2026-12-24T20:49:24+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_gfx_UnpackPixelRgb"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c"
+moved_from = "src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c"
 
 ["GOLDTL.0x0041bb70".verification]
 source_hash = "6432c71d4b89ec28823056905a408bcb13d8ffc985153307484b9d68b8d588ea"
@@ -740078,13 +740120,14 @@ updated_by = "test"
 ["GOLDTL.0x0041bcb0"]
 size = 25
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:38:58+00:00"
-file = "src/Develop/Units/d3/d3_PresentFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:49+00:00"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 symbol = "_d3_PresentFrame"
 kind = "FUNCTION"
 name = "d3_PresentFrame"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PresentFrame.c"
 
 ["GOLDTL.0x0041bcb0".verification]
 source_hash = "d7a8cd0d628ed6f55509951ca81c03739b0f7c7be6fcb816df3c2d8d23582fef"
@@ -1375238,14 +1375281,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "50a9a33c6a2345972f9da42b53e0ab6886da61fcabeff7df5036b2335792c078"
 evidence = "The German GildeGold.exe body at 0x0057b750 equals Gold 0x0057ba10 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x57b792. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c".gfx_UnpackPixelRgb.GOLDTL]
-source_hash = "ab0a6e17c7a4a3ddf7fa730a026bd3a93a09143cda43244d73ca5452d3c513f4"
-evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
-
-[source.definitions."src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c".gfx_UnpackPixelRgb.GOLDDETL]
-source_hash = "ab0a6e17c7a4a3ddf7fa730a026bd3a93a09143cda43244d73ca5452d3c513f4"
-evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
-
 [source.definitions."src/Develop/Units/d3/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
 source_hash = "a50664c080239a697ccf09be62ac76fa6a6aaa4c5eeb205603c040e26652906a"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44011a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1375876,14 +1375911,6 @@ evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2
 source_hash = "d5515bd08e77aec72b5eba366d4fc73af0bb0e85b752da991b8b53e128fb0bef"
 evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x493fa4, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_CreateGraphicsDevice.c".d3_CreateGraphicsDevice.GOLDDETL]
-source_hash = "95a177bb4b6bace03e1aab27b9a6c62fc6375ff23578ec9e9c87b681c73d0381"
-evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418a34, 0x418a7a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateGraphicsDevice.c".d3_CreateGraphicsDevice.GOLDTL]
-source_hash = "95a177bb4b6bace03e1aab27b9a6c62fc6375ff23578ec9e9c87b681c73d0381"
-evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41acf4, 0x41ad3a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_CreateFlightAnimation.c".d3_CreateFlightAnimation.GOLD]
 source_hash = "fbea7a14c97140d12fd643fd82cd1bb7a6b74dd8ea8dc55e6a6ac010c5a520a9"
 evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x413988, 0x4139b7, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1376160,6 +1376187,22 @@ evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3a
 [source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLDDE]
 source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"
 evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3ac test the ID flag and the MMX bit; no MSVC 6 C construct emits these instructions (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/d8_vesa/d8_vesa.c".gfx_UnpackPixelRgb.GOLDTL]
+source_hash = "ab0a6e17c7a4a3ddf7fa730a026bd3a93a09143cda43244d73ca5452d3c513f4"
+evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
+
+[source.definitions."src/Develop/Units/d8_vesa/d8_vesa.c".gfx_UnpackPixelRgb.GOLDDETL]
+source_hash = "ab0a6e17c7a4a3ddf7fa730a026bd3a93a09143cda43244d73ca5452d3c513f4"
+evidence = "Inference: very likely original inline assembly. The native 565 and 555 branches each run pushaw (66 60), 16-bit and/shr channel masks into stack byte slots and popaw (66 61) inside a normal compiler frame; MSVC 6 emits pushaw/popaw only for inline pusha/popa. Evidence: docs/handwritten-asm.md."
+
+[source.definitions."src/Develop/Units/d8_vesa/d8_vesa.c".d3_CreateGraphicsDevice.GOLDDETL]
+source_hash = "2efa776049a193c654e0f9007f5f1975996308ec3c40b7462db1c9a7694b88b5"
+evidence = "The native GOLDDETL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418a34, 0x418a7a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d8_vesa/d8_vesa.c".d3_CreateGraphicsDevice.GOLDTL]
+source_hash = "2efa776049a193c654e0f9007f5f1975996308ec3c40b7462db1c9a7694b88b5"
+evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41acf4, 0x41ad3a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
