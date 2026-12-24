@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterTrade` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
+| `ai_MeisterTrade` | native disassembly | NEAR_MATCHING | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
 | `ai_PlayCardGameTurn` | C source | RELOC | GOLDTL `0x004a7900` | [`ai_PlayCardGameTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c) |
 | `ai_UpdateEntityTurn` | C source | RELOC | GOLDTL `0x0047d810` | [`ai_UpdateEntityTurn.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c) |
 | `ai_RollWirtshausDice` | C source | RELOC | GOLDTL `0x004929e0` | [`ai_RollWirtshausDice.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c) |

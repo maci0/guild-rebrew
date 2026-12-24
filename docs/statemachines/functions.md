@@ -49,7 +49,7 @@ Game functions cited as the source of a machine.
 | `ai_BuyStallGoods` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | RELOC |
 | `ai_BuyStallGoods` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | RELOC |
 | `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | RELOC |
-| `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | SIZE_MISMATCH |
+| `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | RELOC |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | RELOC |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | RELOC |
 | `ai_CalcMeisterWache` | [Computer players overview](machines/ai/ai-overview.md) | native | RELOC |
@@ -97,14 +97,14 @@ Game functions cited as the source of a machine.
 | `ai_ManageMeisterWorkers` | [Meister promotes and hires workers](machines/ai/ai-meister-worker-hiring.md) | source | RELOC |
 | `ai_MatchesBuildingFilter` | [Building filter for AI searches](machines/ai/ai-building-filter.md) | native | RELOC |
 | `ai_MeisterCollectTrans` | [Meister cart check latch (f_1b4 bit 0x80)](machines/ai/ai-meister-collect-trans-latch.md) | source | RELOC |
-| `ai_MeisterTrade` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [All systems of the game](machines/app/game-systems.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Computer players overview](machines/ai/ai-overview.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Goods plan sell quantity (+0x44)](machines/ai/ai-meister-trade-sell-quantity.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Meister trade pricing latch (f_1b4 bit 0x200)](machines/ai/ai-meister-trade-price-latch.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Meister trade pricing pass](machines/ai/ai-meister-trade-price-pass.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Meister trade: unload one cart position](machines/ai/ai-meister-trade-cart-unload.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTrade` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | SIZE_MISMATCH |
+| `ai_MeisterTrade` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [All systems of the game](machines/app/game-systems.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Computer players overview](machines/ai/ai-overview.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Goods plan sell quantity (+0x44)](machines/ai/ai-meister-trade-sell-quantity.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Meister trade pricing latch (f_1b4 bit 0x200)](machines/ai/ai-meister-trade-price-latch.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Meister trade pricing pass](machines/ai/ai-meister-trade-price-pass.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Meister trade: unload one cart position](machines/ai/ai-meister-trade-cart-unload.md) | native | NEAR_MATCHING |
+| `ai_MeisterTrade` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | NEAR_MATCHING |
 | `ai_MeisterTradeAllgemein` | [AI Meister general trade (request type 0x116)](machines/ai/ai-meister-trade-allgemein.md) | native | SIZE_MISMATCH |
 | `ai_MeisterTradeAllgemein` | [Meister trade pricing latch (f_1b4 bit 0x200)](machines/ai/ai-meister-trade-price-latch.md) | native | SIZE_MISMATCH |
 | `ai_MeisterTradeAllgemein` | [Meister trade pricing pass](machines/ai/ai-meister-trade-price-pass.md) | native | SIZE_MISMATCH |
@@ -998,7 +998,7 @@ Game functions cited as the source of a machine.
 | `d2_RenderAllElements` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | SIZE_MISMATCH |
 | `d2_RenderFormToTextures` | [UI control drawing by kind](machines/ui/ui-d2-render-element-kinds.md) | native | SIZE_MISMATCH |
 | `d2_RenderHoverTooltips` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | native | RELOC |
-| `d2_RenderMarkupLine` | [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md) | native | SIZE_MISMATCH |
+| `d2_RenderMarkupLine` | [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md) | native | RELOC |
 | `d2_RenderMarkupText` | [Text markup alignment mode](machines/ui/ui-d2-markup-align-mode.md) | native | SIZE_MISMATCH |
 | `d2_RenderMarkupText` | [Text markup commands ($ escapes)](machines/ui/ui-d2-markup-text-escapes.md) | native | SIZE_MISMATCH |
 | `d2_RenderMarkupText` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | SIZE_MISMATCH |

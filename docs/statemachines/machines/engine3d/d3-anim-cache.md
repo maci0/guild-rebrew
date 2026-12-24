@@ -53,8 +53,8 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not loaded | load |  | Cached, unused | The loaded animation is linked behind d3_AnimListTail without a reference. | `refs = 0` | `d3_LoadBinaryAnimStream` | `d3_LoadAndRegisterBinaryAnim.c:15` |
-| 1 | Cached, unused | attach | `attach_ok` | In use | An object starts playing the cached animation; the use tick is set to d3_CurrentTick. | `refs++` |  | `d3_anim_frames.c:277` |
-| 2 | In use | attach | `attach_ok` | In use | Another slot starts playing the same animation. | `refs++` |  | `d3_anim_frames.c:277` |
+| 1 | Cached, unused | attach | `attach_ok` | In use | An object starts playing the cached animation; the use tick is set to d3_CurrentTick. | `refs++` |  | `d3_anim_frames.c:1167` |
+| 2 | In use | attach | `attach_ok` | In use | Another slot starts playing the same animation. | `refs++` |  | `d3_anim_frames.c:1167` |
 | 3 | In use | release | `refs > 1` | In use | One of several slots stops playing the animation. | `refs--` |  | `d3_ReleaseAnim.c:67` |
 | 4 | In use | release | `force` | Freed | A forced release of the last reference unlinks the animation and frees its frame data at once. | `refs = 0` | `m_FreeTracked` | `d3_ReleaseAnim.c:69` |
 | 5 | In use | release |  | Last reference dropped | The last slot stopped playing the animation. | `refs = 0` |  | `d3_ReleaseAnim.c:91` |

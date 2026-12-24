@@ -44,7 +44,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | attach |  | Unarmed | A newly attached animation has no follow window. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `d3_anim_frames.c:291` |
+| 0 | any state | attach |  | Unarmed | A newly attached animation has no follow window. | `start = -1`<br>`end = -1`<br>`track = -1`<br>`node = 0`<br>`moved = 0` |  | `d3_anim_frames.c:1181` |
 | 1 | Unarmed | arm |  | Armed | Code marks a frame range, a track and a node that the animation will carry, for example an item held in a hand. What uses this in the game is unknown. Values are examples. Native evidence is only the four tests against -1 and null. | `start = 2`<br>`end = 4`<br>`track = 0`<br>`node = 1` |  | `0x00432a24` |
 | 2 | Armed | update | `frame >= start && frame < end` | Following | Playback entered the marked range. The node's current position (node+0x4c..0x54) is stored in slot+0x20..0x28 and the node is moved by the track point's offset from the start frame. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432a86` |
 | 3 | Following | update | `frame >= start && frame < end` | Following | Playback went back before the marked range, so the node is left alone for now. | `moved = 1` | `d3_LerpVec3` `d3_TransformDirection` `d3_SetNodePosition` | `0x00432aa1` |
@@ -75,5 +75,5 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00432480` | [`d3_UpdateSceneObjectAnimCallback.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c) |
+| `d3_UpdateSceneObjectAnimCallback` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00432480` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_AttachAnimationToContext` | C source | RELOC | GOLDTL `0x00434970` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |

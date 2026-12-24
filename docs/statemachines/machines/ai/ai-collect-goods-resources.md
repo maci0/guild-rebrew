@@ -65,7 +65,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_CollectGoodsResources` | C source | RELOC | GOLDTL `0x00485650` | [`ai_CollectGoodsResources.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c) |
 | `ai_CalcMeisterWache` | native disassembly | RELOC | GOLDTL `0x00480330` | [`ai_CalcMeisterWache.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c) |
-| `ai_CalcMeisterDiebe` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004813b0` | [`ai_CalcMeisterDiebe.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c) |
+| `ai_CalcMeisterDiebe` | native disassembly | RELOC | GOLDTL `0x004813b0` | [`ai_CalcMeisterDiebe.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c) |
 | `ai_CalcMeisterRaeuber` | C source | RELOC | GOLDTL `0x004823c0` | [`ai_CalcMeisterRaeuber.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c) |
 
 ## Notes
