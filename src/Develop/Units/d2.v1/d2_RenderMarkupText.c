@@ -9,6 +9,8 @@
 /* The two client generations share one source: the Gold clients keep window and control geometry in words, the
  * T&L clients in ints. */
 #if defined(REBREW_GOLD)
+/* Third colour of the font palette. */
+#define MARKUP_BLUE {0, 0, 0xdc}
 #define MARKUP_BUTTON_IMAGE "_BUTTON_RED"
 #define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 0x2e))
 #define MARKUP_DEFAULT_FONT d2_DefaultFontId
@@ -19,6 +21,7 @@
 #define MARKUP_RESIZE ((void (*)(short, short, int)) d2_ResizeWindow)
 #define MARKUP_SET_FIELD_TEXT d2_SetFieldEntryText
 #else
+#define MARKUP_BLUE {0x60, 0x60, 0xdc}
 #define MARKUP_BUTTON_IMAGE "_IMG"
 #define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 8))
 #define MARKUP_DEFAULT_FONT d2_DefaultFont
@@ -668,11 +671,7 @@ void d2_RenderMarkupText(int surface, int window)
 					unsigned char palette[9][3] = {
 						{0xdc, 0, 0},
 						{0, 0xdc, 0},
-#if defined(REBREW_GOLD)
-						{0, 0, 0xdc},
-#else
-						{0x60, 0x60, 0xdc},
-#endif
+						MARKUP_BLUE,
 						{0xff, 0xff, 0},
 						{0xff, 0, 0xa8},
 						{0xff, 0xff, 0xff},
