@@ -47,8 +47,14 @@ class Item:
         return replace(self, targets=targets)
 
 
+# strings, characters and comments
+_TOKENS = re.compile(r""""(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])+'|/\*.*?\*/""", re.S)
+_TOKENS_B = re.compile(_TOKENS.pattern.encode(), re.S)
+
+
 def strip_comments(text: str) -> str:
-    return re.sub(r"/\*.*?\*/", " ", text, flags=re.S)
+    """Blank for each comment; a /* inside a string is text."""
+    return _TOKENS.sub(lambda m: " " if m[0][0] == "/" else m[0], text)
 
 
 def squeeze(text: str) -> str:
@@ -63,6 +69,10 @@ def mask(source: bytes) -> bytes:
     def blank(match: re.Match[bytes]) -> bytes:
         return re.sub(rb"[^\n]", b" ", match[0])
 
+    # the grammar ends the body of a macro at /*, even inside a string
+    source = _TOKENS_B.sub(
+        lambda m: m[0] if m[0][:1] == b"/" else m[0].replace(b"/*", b"  "), source
+    )
     source = re.sub(rb"__asm\s*\{[^}]*\}", blank, source)
     source = re.sub(rb"__asm\b[^\n]*", blank, source)
     return re.sub(rb"\b(?:%s)" % _CALLING, blank, source)
@@ -160,8 +170,7 @@ def _type_text(node: tree_sitter.Node, declarator: tree_sitter.Node | None) -> s
         if c.type not in ("storage_class_specifier", "comment", "type_qualifier", ";", ",", "=")
         and (declarator is None or c.end_byte <= declarator.start_byte)
     ]
-    text = " ".join(words)
-    return re.sub(r"\s+", " ", re.sub(r"\b(?:struct|union|enum)\s+(?=\w)", "", text)).strip()
+    return re.sub(r"\s+", " ", " ".join(words)).strip()
 
 
 def first_constant(node: tree_sitter.Node) -> tree_sitter.Node | None:
@@ -201,6 +210,38 @@ def signature(node: tree_sitter.Node) -> Signature | None:
             )
         params.append(text + "*" * depth)
     return Signature(declared_name(declarator), _type_text(node, outer) + stars, tuple(params))
+
+
+def retype(item: Item, result: str, params: dict[int, str]) -> Item:
+    """The definition with other types for its result ("" keeps it) and some parameters."""
+    code = item.text.encode()
+    root = _PARSER.parse(mask(code)).root_node
+    function = next(n for n in root.children if n.type == "function_definition")
+    outer = declarator = function.child_by_field_name("declarator")
+    while declarator.type != "function_declarator":
+        declarator = declarator.child_by_field_name("declarator")
+    edits = []
+    if result:
+        edits.append((function.child_by_field_name("type").start_byte, outer.start_byte, result))
+    given = [
+        c
+        for c in declarator.child_by_field_name("parameters").named_children
+        if c.type != "comment"
+    ]
+    for index, kind in params.items():
+        name = given[index].child_by_field_name("declarator")
+        edits.append((given[index].child_by_field_name("type").start_byte, name.start_byte, kind))
+    for start, end, kind in sorted(edits, reverse=True):
+        code = code[:start] + kind.encode() + b" " + code[end:]
+    text = code.decode()
+    sig = signature(
+        next(
+            n
+            for n in _PARSER.parse(mask(code)).root_node.children
+            if n.type == "function_definition"
+        )
+    )
+    return replace(item, text=text, sig=sig, body=item.body + len(text) - len(item.text))
 
 
 def _variable_type(node: tree_sitter.Node, declarator: tree_sitter.Node) -> str:
@@ -248,6 +289,14 @@ def select_lines(source: bytes, target: str) -> bytes:
     return b"\n".join(out)
 
 
+def _broken(items: list[Item]) -> bool:
+    """Text outside every item, or a definition that swallowed the next one."""
+    return any(
+        item.kind == "raw" or (item.kind == "func" and re.search(r"^\}.*\n", item.text, re.M))
+        for item in items
+    )
+
+
 def parse(path: str, source: bytes | None = None) -> list[Item]:
     """Items of a file in source order; conditionals are resolved into target sets."""
     if source is None:
@@ -255,7 +304,7 @@ def parse(path: str, source: bytes | None = None) -> list[Item]:
             source = handle.read()
     source = source.replace(b"\r\n", b"\n")
     out = _parse(path, source)
-    if not any(item.kind == "raw" for item in out):
+    if not _broken(out):
         return out
     # a conditional splits a definition: parse what each target sees and join the pieces by position
     pieces: dict[tuple[str, str, int], Item] = {}
@@ -275,9 +324,7 @@ def parse(path: str, source: bytes | None = None) -> list[Item]:
                     item.text = source[item.start : end].decode("utf-8", "replace")
                 pieces[key] = item
     joined = sorted(pieces.values(), key=lambda i: i.start)
-    if any(item.kind == "raw" for item in joined):
-        return out
-    return joined
+    return out if _broken(joined) else joined
 
 
 def _parse(path: str, source: bytes) -> list[Item]:
