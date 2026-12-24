@@ -375,7 +375,7 @@ typedef struct FORM_FILE_WINDOW {
 	short control_count;
 	int control_kind[48];
 	char control_name[48][64];
-	unsigned char control_param[48][4];
+	int control_param[48];
 	char caption[64];
 	char font[64];   /* 0xe90 */
 	int parent;      /* 0xed0, one based */
@@ -471,11 +471,11 @@ int d2_LoadForm(int x, int y, char* name)
 	FORM_WINDOW* window;
 	int window_id;
 	int control;
+	int text_control;
 	int text;
 	unsigned char param;
 	int wide;
 	int high;
-	unsigned char* bytes;
 
 	strcpy(path, name);
 	if (!d2_LoadFormDirectFlag) {
@@ -598,7 +598,6 @@ int d2_LoadForm(int x, int y, char* name)
 		window_id = FORMS[slot].windows[i];
 		FORMS[slot].window_count++;
 		for (j = 0; j < current->control_count; j++) {
-			bytes = current->control_param[j];
 			if (current->control_kind[j] < 0x40) {
 				control = d2_AddElementToWindow(
 					current->control_x[j],
@@ -606,11 +605,11 @@ int d2_LoadForm(int x, int y, char* name)
 					d2_FindResourceByName(current->control_name[j]),
 					window_id
 				);
-				if (*(int*) bytes == 0x12) {
+				if (current->control_param[j] == 0x12) {
 					CONTROLS[control].value_058 = 1;
 					CONTROLS[control].value_05c = 0;
 				}
-				if (*(int*) bytes == 8) {
+				if (current->control_param[j] == 8) {
 					CONTROLS[control].value_058 = 0;
 					CONTROLS[control].value_05c = 1;
 				}
@@ -619,23 +618,23 @@ int d2_LoadForm(int x, int y, char* name)
 			if (current->control_kind[j] == 'C' && strcmp(current->control_name[j], str_empty) != 0) {
 				text = txt_FindEntryIndex(current->control_name[j]);
 				if (text != -1) {
-					control =
+					text_control =
 						d2_ShowTxt(current->control_x[j], current->control_y[j], txt_TextEntries[text], window_id);
-					CONTROLS[control].value_008 = txt_FindEntryIndex(current->control_name[j]);
-					CONTROLS[control].value_050 = (int) &FORMS[slot];
+					CONTROLS[text_control].value_008 = txt_FindEntryIndex(current->control_name[j]);
+					CONTROLS[text_control].value_050 = (int) &FORMS[slot];
 				}
 			}
 			else if (current->control_kind[j] == 'A') {
-				param = bytes[0];
-				wide = bytes[1];
-				high = (*(int*) bytes >> 16) & 0xff;
+				param = (unsigned char) current->control_param[j];
+				wide = (current->control_param[j] >> 8) & 0xff;
+				high = (current->control_param[j] >> 16) & 0xff;
 				control = ((
 					int (*)(int, int, int, int, unsigned char, int)
 				) d2_AddWindowInputIcon)(current->control_x[j], current->control_y[j], wide, high, param, window_id);
 				CONTROLS[control].value_050 = (int) &FORMS[slot];
 			}
 			else if (current->control_kind[j] == 'E') {
-				param = bytes[0];
+				param = (unsigned char) current->control_param[j];
 				control = d2_AddWindowValueGauge(
 					current->control_x[j],
 					current->control_y[j],
