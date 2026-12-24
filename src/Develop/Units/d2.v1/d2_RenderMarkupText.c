@@ -179,7 +179,6 @@ void d2_RenderMarkupText(int surface, int window)
 	int word_length;
 	D2_MARKUP_COLOR color;
 	char tail[0x100];
-	char caption[0x200];
 	char whole[0x100];
 	char message[0x100];
 	char label[0x80];
@@ -235,8 +234,8 @@ void d2_RenderMarkupText(int surface, int window)
 	d2_SharedTempX = line_left;
 	d2_FontHeight = MARKUP_FONT_HEIGHT(d2_CurrentFontBank);
 	d2_MarkupRunCount = 0;
-	pos = 0;
 	text_length = strlen(win->text);
+	pos = 0;
 	while (pos < text_length && win->text[pos]) {
 		MARKUP_TOKENS[d2_MarkupRunCount].style = 0;
 		while (win->text[pos] == '%' || win->text[pos] == '$') {
@@ -405,6 +404,7 @@ void d2_RenderMarkupText(int surface, int window)
 					slot = win->images[image];
 					if (slot == -1) {
 						int x;
+						char caption[0x200];
 
 						x = d2_SharedTempX;
 						slot = d2_FindResourceByName(MARKUP_BUTTON_IMAGE);
@@ -567,11 +567,12 @@ void d2_RenderMarkupText(int surface, int window)
 						}
 						slot = d2_AddWindowInputIcon(x - win->x, d2_SharedTempY - win->y, 0, d2_FontHeight, 1, window);
 						field = &MARKUP_FIELDS[MARKUP_CONTROLS[slot].value_088];
-						if (win->images[image] > 0x4800) {
-							strcpy(field->text, (char*) win->images[image]);
+						slot = win->images[image];
+						if (slot > 0x4800) {
+							strcpy(field->text, (char*) slot);
 						}
 						else {
-							strcpy(field->text, txt_TextEntries[win->images[image]]);
+							strcpy(field->text, txt_TextEntries[slot]);
 						}
 						field->width = d2_MeasureTextWidth(field->text, field->font);
 						MARKUP_CONTROLS[field->control].width = field->width;
@@ -695,6 +696,8 @@ void d2_RenderMarkupText(int surface, int window)
 				break;
 #if defined(REBREW_GOLD)
 			case '$':
+				escaped = 1;
+				break;
 #endif
 			case '%':
 				escaped = 1;
