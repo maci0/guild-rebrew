@@ -36,7 +36,77 @@ typedef struct IDirectDraw IDirectDraw;
 typedef struct IDirectDraw4 IDirectDraw4;
 typedef struct IDirect3D3 IDirect3D3;
 
-typedef int(__stdcall* DD_ENUMDEVICES_CB)(void*, char*, char*, unsigned char*, unsigned char*, int);
+/* Fields of D3DDEVICEDESC (DirectX 6) that dd_ExtractDeviceCaps reads; the offsets are native. */
+typedef struct DD_PRIM_CAPS {
+	unsigned int size;
+	unsigned int misc;
+	unsigned int raster;
+	unsigned int zCompare;
+	unsigned int srcBlend;
+	unsigned int destBlend;
+	unsigned int alphaCompare;
+	unsigned int shade;
+	unsigned int texture;
+	unsigned int filter;
+	unsigned int blend;
+	unsigned int address;
+	unsigned int stippleWidth;
+	unsigned int stippleHeight;
+} DD_PRIM_CAPS;
+
+typedef struct DD_CAPS_DESC {
+	unsigned int size;
+	unsigned int flags;
+	unsigned int colorModel;
+	unsigned int deviceCaps;
+	unsigned int transform[2];
+	int clipping;
+	unsigned int lighting[4];
+	DD_PRIM_CAPS line;
+	DD_PRIM_CAPS tri;
+	unsigned int renderDepths;
+	unsigned int zDepths;
+	unsigned int maxBufferSize;
+	unsigned int maxVertexCount;
+	unsigned int minTextureWidth;
+	unsigned int minTextureHeight;
+	unsigned int maxTextureWidth;
+	unsigned int maxTextureHeight;
+	unsigned int limits[14];
+	unsigned int textureOps;
+	unsigned short blendStages;
+	unsigned short simultaneousTextures;
+} DD_CAPS_DESC;
+
+/* Capability block of a device record; one fill clears its 0x2c bytes. Names are inferred. */
+typedef struct DD_DEVICE_CAPS {
+	unsigned char alphaShade : 1;
+	unsigned char stipple : 1;
+	unsigned char perspective : 1;
+	unsigned char transform : 1;
+	unsigned char linear : 1;
+	unsigned char zBuffer : 1;
+	unsigned char raster11 : 1;
+	unsigned char dither : 1;
+	unsigned char raster5 : 1;
+	unsigned char multitexture : 1;
+	unsigned char software : 1;
+	unsigned char stippleOnly : 1;
+	unsigned char wBuffer : 1;
+	unsigned char raster7 : 1;
+	unsigned int minTextureWidth;
+	unsigned int minTextureHeight;
+	unsigned int maxTextureWidth;
+	unsigned int maxTextureHeight;
+	int zValue;
+	int srcBlend;
+	int destBlend;
+	int addSrcBlend;
+	int addDestBlend;
+	int filter;
+} DD_DEVICE_CAPS;
+
+typedef int(__stdcall* DD_ENUMDEVICES_CB)(void*, char*, char*, DD_CAPS_DESC*, DD_CAPS_DESC*, int);
 
 typedef struct DD_VTABLE {
 	int(__stdcall* QueryInterface)(void* self, const GUID* iid, void** out);
@@ -64,16 +134,15 @@ struct IDirect3D3 {
 };
 
 /* Callback record, stride 0x338. Name at +0x110, description at +0x10,
- * GUID at +0, flag bit 0x04 at +0x30d. The dialog reads this layout;
+ * GUID at +0. The dialog reads this layout;
  * 0x41c460 writes it.
  */
 typedef struct DD_DEVICE {
 	GUID guid;
 	char description[256];
 	char name[256];
-	char gap[253];
-	char flag;
-	char tail[42];
+	DD_CAPS_DESC desc;
+	DD_DEVICE_CAPS caps;
 } DD_DEVICE;
 
 /* Driver record, stride 0x214. Stored GUID pointer at +0, description at
@@ -140,14 +209,14 @@ int __stdcall DirectDrawEnumerateExA(
 );
 
 int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor);
-void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device);
+void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device);
 int dd_GetBitDepthFlag(int bits_per_pixel);
 int __stdcall dd_EnumDevicesCallback(
 	void* guid,
 	char* description,
 	char* name,
-	unsigned char* capsA,
-	unsigned char* capsB,
+	DD_CAPS_DESC* hardware,
+	DD_CAPS_DESC* emulation,
 	int depth
 );
 char* d3_FormatGuid(Guid* guid, char* out);
@@ -419,21 +488,15 @@ void dd_ReleaseDisplayResources(void)
 /* ADDRESS: GOLDDE 0x0041bf80 */
 int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor)
 {
-	DD_DRIVER* driver;
-	void* destination;
-	volatile int size;
-
-	driver = &dd_Drivers[dd_DriverCount];
-	strcpy(driver->description, description);
-	strcpy(driver->name, name);
+	strcpy(dd_Drivers[dd_DriverCount].description, description);
+	strcpy(dd_Drivers[dd_DriverCount].name, name);
 	if (guid == 0) {
-		driver->guid = 0;
-		destination = driver->gap;
+		dd_Drivers[dd_DriverCount].guid = 0;
 		{
 			int n2;
 			char* dst;
-			n2 = (int) ((16));
-			dst = (char*) destination;
+			n2 = 16;
+			dst = dd_Drivers[dd_DriverCount].gap;
 #ifdef NOASM
 			{
 				char* fill_dst_ = (char*) dst;
@@ -472,13 +535,14 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 		}
 	}
 	else {
-		destination = driver->gap;
 		{
 			int n;
-			n = (int) ((16));
+			char* dst;
+			n = 16;
+			dst = dd_Drivers[dd_DriverCount].gap;
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) destination;
+				char* copy_dst_ = dst;
 				const char* copy_src_ = (const char*) guid;
 				int copy_len_ = (int) n;
 
@@ -494,7 +558,7 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, destination ; edi = destination
+				mov edi, dst         ; edi = destination
 				mov esi, guid        ; esi = source
 				mov ebx, n           ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -513,102 +577,24 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 			/* clang-format on */
 #endif
 		}
-		driver = &dd_Drivers[dd_DriverCount];
-		driver->guid = (GUID*) driver->gap;
+		dd_Drivers[dd_DriverCount].guid = (GUID*) dd_Drivers[dd_DriverCount].gap;
 	}
 	dd_DriverCount++;
 	return dd_DriverCount != 8;
 }
 
-/* Fields of D3DDEVICEDESC (DirectX 6) that dd_ExtractDeviceCaps reads; the offsets are native. */
-typedef struct DD_PRIM_CAPS {
-	unsigned int size;
-	unsigned int misc;
-	unsigned int raster;
-	unsigned int zCompare;
-	unsigned int srcBlend;
-	unsigned int destBlend;
-	unsigned int alphaCompare;
-	unsigned int shade;
-	unsigned int texture;
-	unsigned int filter;
-	unsigned int blend;
-	unsigned int address;
-	unsigned int stippleWidth;
-	unsigned int stippleHeight;
-} DD_PRIM_CAPS;
-
-typedef struct DD_CAPS_DESC {
-	unsigned int size;
-	unsigned int flags;
-	unsigned int colorModel;
-	unsigned int deviceCaps;
-	unsigned int transform[2];
-	int clipping;
-	unsigned int lighting[4];
-	DD_PRIM_CAPS line;
-	DD_PRIM_CAPS tri;
-	unsigned int renderDepths;
-	unsigned int zDepths;
-	unsigned int maxBufferSize;
-	unsigned int maxVertexCount;
-	unsigned int minTextureWidth;
-	unsigned int minTextureHeight;
-	unsigned int maxTextureWidth;
-	unsigned int maxTextureHeight;
-	unsigned int limits[14];
-	unsigned int textureOps;
-	unsigned short blendStages;
-	unsigned short simultaneousTextures;
-} DD_CAPS_DESC;
-
-/* Capability block of a device record; one fill clears its 0x2c bytes. Names are inferred. */
-typedef struct DD_DEVICE_CAPS {
-	unsigned char alphaShade : 1;
-	unsigned char stipple : 1;
-	unsigned char perspective : 1;
-	unsigned char transform : 1;
-	unsigned char linear : 1;
-	unsigned char zBuffer : 1;
-	unsigned char raster11 : 1;
-	unsigned char dither : 1;
-	unsigned char raster5 : 1;
-	unsigned char multitexture : 1;
-	unsigned char keep : 1;
-	unsigned char stippleOnly : 1;
-	unsigned char wBuffer : 1;
-	unsigned char raster7 : 1;
-	unsigned int minTextureWidth;
-	unsigned int minTextureHeight;
-	unsigned int maxTextureWidth;
-	unsigned int maxTextureHeight;
-	int zValue;
-	int srcBlend;
-	int destBlend;
-	int addSrcBlend;
-	int addDestBlend;
-	int filter;
-} DD_DEVICE_CAPS;
-
-typedef struct DD_DEVICE_RECORD {
-	unsigned char head[0x30c];
-	DD_DEVICE_CAPS caps;
-} DD_DEVICE_RECORD;
-
 /* Inferred name; native capability masks and record offsets define the contract. */
 /* ADDRESS: GOLD 0x0041c080 */
 /* ADDRESS: GOLDDE 0x0041c080 */
-void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
+void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device)
 {
-	DD_CAPS_DESC* desc = (DD_CAPS_DESC*) caps;
-	DD_DEVICE_RECORD* record = (DD_DEVICE_RECORD*) device;
 	int usable;
-	unsigned int keep;
+	unsigned int software;
 
-	keep = record->caps.keep;
+	software = device->caps.software;
 	{
 		int bytes = sizeof(DD_DEVICE_CAPS);
-		char* dst = (char*) &record->caps;
+		char* dst = (char*) &device->caps;
 
 #ifdef NOASM
 		{
@@ -646,90 +632,90 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		/* clang-format on */
 #endif
 	}
-	record->caps.keep = keep;
+	device->caps.software = software;
 
 	usable = (desc->flags & 0x300) && (desc->flags & 0x40) && (desc->tri.blend & 0x82);
-	record->caps.transform = (desc->flags & 1) && desc->clipping == 1;
+	device->caps.transform = (desc->flags & 1) && desc->clipping == 1;
 	if (desc->flags & 0x40) {
-		record->caps.zBuffer = !(desc->tri.raster & 0x8000);
-		if (record->caps.zBuffer) {
-			record->caps.zValue = 1;
-			record->caps.wBuffer = (desc->tri.raster & 0x40000) != 0;
+		device->caps.zBuffer = !(desc->tri.raster & 0x8000);
+		if (device->caps.zBuffer) {
+			device->caps.zValue = 1;
+			device->caps.wBuffer = (desc->tri.raster & 0x40000) != 0;
 		}
 		else {
-			record->caps.zValue = 0;
+			device->caps.zValue = 0;
 		}
-		record->caps.dither = (desc->tri.raster & 1) != 0;
-		record->caps.raster11 = (desc->tri.raster & 0x800) != 0;
-		record->caps.alphaShade = (desc->tri.shade & 0x1000) || (desc->tri.shade & 0x4000);
-		if (!record->caps.alphaShade) {
-			record->caps.stipple = (desc->tri.shade & 0x2000) || (desc->tri.raster & 0x200);
+		device->caps.dither = (desc->tri.raster & 1) != 0;
+		device->caps.raster11 = (desc->tri.raster & 0x800) != 0;
+		device->caps.alphaShade = (desc->tri.shade & 0x1000) || (desc->tri.shade & 0x4000);
+		if (!device->caps.alphaShade) {
+			device->caps.stipple = (desc->tri.shade & 0x2000) || (desc->tri.raster & 0x200);
 		}
-		record->caps.stippleOnly = !record->caps.alphaShade && record->caps.stipple;
-		record->caps.raster7 = (desc->tri.raster & 0x80) != 0;
+		device->caps.stippleOnly = !device->caps.alphaShade && device->caps.stipple;
+		device->caps.raster7 = (desc->tri.raster & 0x80) != 0;
 	}
 	if (usable) {
-		record->caps.perspective = (desc->tri.texture & 1) != 0;
-		record->caps.linear = (desc->tri.filter & 2) != 0;
-		record->caps.filter = 1;
+		device->caps.perspective = (desc->tri.texture & 1) != 0;
+		device->caps.linear = (desc->tri.filter & 2) != 0;
+		device->caps.filter = 1;
 		if (desc->tri.filter & 2) {
 			if (desc->tri.filter & 0x20) {
-				record->caps.filter = 3;
+				device->caps.filter = 3;
 			}
 			else if (desc->tri.filter & 8) {
-				record->caps.filter = 2;
+				device->caps.filter = 2;
 			}
 		}
 		else {
 			if (desc->tri.filter & 0x10) {
-				record->caps.filter = 3;
+				device->caps.filter = 3;
 			}
 			else if (desc->tri.filter & 4) {
-				record->caps.filter = 2;
+				device->caps.filter = 2;
 			}
 		}
-		record->caps.raster5 = (desc->tri.raster & 0x20) != 0;
-		record->caps.multitexture = desc->simultaneousTextures >= 2 && (desc->textureOps & 8) && !record->caps.keep;
-		record->caps.minTextureWidth = desc->minTextureWidth;
-		record->caps.minTextureHeight = desc->minTextureHeight;
-		record->caps.maxTextureWidth = desc->maxTextureWidth;
-		if (record->caps.maxTextureWidth == 0) {
-			record->caps.maxTextureWidth = 0x400;
+		device->caps.raster5 = (desc->tri.raster & 0x20) != 0;
+		device->caps.multitexture = desc->simultaneousTextures >= 2 && (desc->textureOps & 8) && !device->caps.software;
+		device->caps.minTextureWidth = desc->minTextureWidth;
+		device->caps.minTextureHeight = desc->minTextureHeight;
+		device->caps.maxTextureWidth = desc->maxTextureWidth;
+		if (device->caps.maxTextureWidth == 0) {
+			device->caps.maxTextureWidth = 0x400;
 		}
-		record->caps.maxTextureHeight = desc->maxTextureHeight;
-		if (record->caps.maxTextureHeight == 0) {
-			record->caps.maxTextureHeight = 0x400;
+		device->caps.maxTextureHeight = desc->maxTextureHeight;
+		if (device->caps.maxTextureHeight == 0) {
+			device->caps.maxTextureHeight = 0x400;
 		}
 		if ((desc->tri.destBlend & 0x20) && (desc->tri.srcBlend & 0x10)) {
-			record->caps.srcBlend = 6;
-			record->caps.destBlend = 5;
+			device->caps.srcBlend = 6;
+			device->caps.destBlend = 5;
 		}
 		else {
 			if (desc->tri.destBlend & 0x20) {
-				record->caps.srcBlend = 6;
+				device->caps.srcBlend = 6;
 			}
 			else if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
-				record->caps.srcBlend = 2;
+				device->caps.srcBlend = 2;
 			}
 			else if (desc->tri.destBlend & 4) {
-				record->caps.srcBlend = 3;
+				device->caps.srcBlend = 3;
 			}
 			else if (desc->tri.destBlend & 0x100) {
-				record->caps.srcBlend = 9;
+				device->caps.srcBlend = 9;
 			}
 			else {
-				record->caps.srcBlend = 1;
-				record->caps.alphaShade = 0;
+				device->caps.srcBlend = 1;
+				device->caps.alphaShade = 0;
 			}
-			record->caps.destBlend = 2;
+			device->caps.destBlend = 2;
 		}
 		if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
-			record->caps.addSrcBlend = 2;
-			record->caps.addDestBlend = 2;
+			device->caps.addSrcBlend = 2;
+			device->caps.addDestBlend = 2;
 		}
 		else {
-			record->caps.addSrcBlend = record->caps.srcBlend;
-			record->caps.addDestBlend = record->caps.destBlend;
+			device->caps.addSrcBlend = device->caps.srcBlend;
+			device->caps.addDestBlend = device->caps.destBlend;
 		}
 	}
 }
@@ -758,69 +744,213 @@ int __stdcall dd_EnumDevicesCallback(
 	void* guid,
 	char* description,
 	char* name,
-	unsigned char* capsA,
-	unsigned char* capsB,
+	DD_CAPS_DESC* hardware,
+	DD_CAPS_DESC* emulation,
 	int depth
 )
 {
-	unsigned int flags;
-	unsigned int kind;
-	unsigned char* caps;
-	unsigned char* device;
-	unsigned char* volatile dest[1];
-	volatile int size;
+	unsigned int kind = hardware->colorModel;
+	unsigned int depths = dd_GetBitDepthFlag(depth);
 
-	flags = dd_GetBitDepthFlag(depth);
-	kind = *(unsigned int*) (capsA + 8);
-	if (kind != 0) {
-		if ((*(unsigned int*) (capsA + 0x9c) & flags) == 0) {
+	if (kind) {
+		int n;
+		if (!(hardware->renderDepths & depths)) {
 			return 1;
 		}
 		if (kind == 1) {
 			return 1;
 		}
-		if ((capsA[4] & 0x40) == 0) {
+		if (!(hardware->flags & 0x40)) {
 			return 1;
 		}
-		caps = capsA;
-		device = &dd_Devices[dd_DeviceCount];
-		depth = 0x10;
-		size = depth;
-		dest[0] = device;
-		memcpy(dest[0], guid, size);
-		strcpy((char*) (device + 0x10), description);
-		strcpy((char*) (device + 0x110), name);
-		size = 0xfc;
-		dest[0] = device + 0x210;
-		memcpy(dest[0], caps, size);
-		device[0x30d] &= 0xfb;
-		dd_ExtractDeviceCaps(device + 0x210, device);
+		{
+			char* dst;
+			n = sizeof(GUID);
+			dst = (char*) &dd_Devices[dd_DeviceCount].guid;
+#ifdef NOASM
+			{
+				char* copy_dst_ = dst;
+				const char* copy_src_ = (const char*) guid;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, guid        ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		strcpy(dd_Devices[dd_DeviceCount].description, description);
+		strcpy(dd_Devices[dd_DeviceCount].name, name);
+		{
+			char* dst;
+			n = sizeof(DD_CAPS_DESC);
+			dst = (char*) &dd_Devices[dd_DeviceCount].desc;
+#ifdef NOASM
+			{
+				char* copy_dst_ = dst;
+				const char* copy_src_ = (const char*) hardware;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, hardware        ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L2         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		dd_Devices[dd_DeviceCount].caps.software = 0;
+		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
 		dd_DeviceCount++;
-		return dd_DeviceCount != 8;
 	}
-	if ((*(unsigned int*) (capsB + 0x9c) & flags) == 0) {
-		return 1;
+	else {
+		int n;
+
+		if (!(emulation->renderDepths & depths)) {
+			return 1;
+		}
+		if (emulation->colorModel == 1) {
+			return 1;
+		}
+		if (!(emulation->flags & 0x40)) {
+			return 1;
+		}
+		{
+			char* dst;
+			n = sizeof(GUID);
+			dst = (char*) &dd_Devices[dd_DeviceCount].guid;
+#ifdef NOASM
+			{
+				char* copy_dst_ = dst;
+				const char* copy_src_ = (const char*) guid;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, guid        ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L3         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L3:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		strcpy(dd_Devices[dd_DeviceCount].description, description);
+		strcpy(dd_Devices[dd_DeviceCount].name, name);
+		{
+			char* dst;
+			n = sizeof(DD_CAPS_DESC);
+			dst = (char*) &dd_Devices[dd_DeviceCount].desc;
+#ifdef NOASM
+			{
+				char* copy_dst_ = dst;
+				const char* copy_src_ = (const char*) emulation;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, emulation        ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L4         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L4:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		dd_Devices[dd_DeviceCount].caps.software = 1;
+		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
+		dd_DeviceCount++;
 	}
-	if (*(unsigned int*) (capsB + 8) == 1) {
-		return 1;
-	}
-	if ((capsB[4] & 0x40) == 0) {
-		return 1;
-	}
-	caps = capsB;
-	depth = 0x10;
-	device = &dd_Devices[dd_DeviceCount];
-	dest[0] = device;
-	size = depth;
-	memcpy(dest[0], guid, size);
-	strcpy((char*) (device + 0x10), description);
-	strcpy((char*) (device + 0x110), name);
-	size = 0xfc;
-	dest[0] = device + 0x210;
-	memcpy(dest[0], caps, size);
-	device[0x30d] |= 4;
-	dd_ExtractDeviceCaps(device + 0x210, device);
-	dd_DeviceCount++;
 	return dd_DeviceCount != 8;
 }
 #pragma optimize("", on)
@@ -971,7 +1101,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				strcat(text, ")");
 				added = (int) SendMessageA(dd_DeviceCombo, CB_ADDSTRING, 0, (LPARAM) text);
 				SendMessageA(dd_DeviceCombo, CB_SETITEMDATA, (WPARAM) added, (LPARAM) &dd_Devices[i].guid);
-				if ((dd_Devices[i].flag & 4) == 0) {
+				if (!dd_Devices[i].caps.software) {
 					saved = added;
 				}
 			}
@@ -1018,7 +1148,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				strcat(text, ")");
 				added = (int) SendMessageA(dd_DeviceCombo, CB_ADDSTRING, 0, (LPARAM) text);
 				SendMessageA(dd_DeviceCombo, CB_SETITEMDATA, (WPARAM) added, (LPARAM) &dd_Devices[i].guid);
-				if ((dd_Devices[i].flag & 4) == 0) {
+				if (!dd_Devices[i].caps.software) {
 					saved = added;
 				}
 			}
@@ -1053,7 +1183,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				data = (int) SendMessageA(dd_DriverCombo, CB_GETCURSEL, 0, 0);
 				data = (int) SendMessageA(dd_DriverCombo, CB_GETITEMDATA, (WPARAM) data, 0);
 				if (data != 0) {
-					value = d3_FormatGuid((GUID*) data, guidtext);
+					value = d3_FormatGuid((Guid*) data, guidtext);
 					if (value != 0) {
 						io_WriteRegistryString(key, (int) "dd_Guid", value);
 					}
@@ -1066,7 +1196,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 			data = (int) SendMessageA(dd_DeviceCombo, CB_GETCURSEL, 0, 0);
 			data = (int) SendMessageA(dd_DeviceCombo, CB_GETITEMDATA, (WPARAM) data, 0);
 			if (data != 0) {
-				value = d3_FormatGuid((GUID*) data, guidtext);
+				value = d3_FormatGuid((Guid*) data, guidtext);
 				if (value != 0) {
 					io_WriteRegistryString(key, (int) "d3d_Guid", value);
 				}
@@ -1459,13 +1589,81 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 			return;
 		}
 		if (rect == 0) {
-			memset(g_1463584, 0, dd_SoftwareBufferSize);
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) g_1463584;
+				int fill_len_ = dd_SoftwareBufferSize;
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+	 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+	 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+	__asm {
+		mov edi, g_1463584 ; edi = destination
+		mov ebx, dd_SoftwareBufferSize ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 		}
 		else {
 			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
 			width = (rect->right - rect->left) * g_1463568;
 			for (y = rect->top; y < rect->bottom; y++) {
-				memset(line, 0, width);
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) line;
+					int fill_len_ = width;
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
+				}
+#else
+				/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+	 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+	 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+	__asm {
+		mov edi, line ; edi = destination
+		mov ebx, width ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L3         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L3:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 				line += g_1464fac;
 			}
 		}
@@ -1475,13 +1673,81 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 			return;
 		}
 		if (rect == 0) {
-			memset(g_1463584, 0, dd_SoftwareBufferSize);
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) g_1463584;
+				int fill_len_ = dd_SoftwareBufferSize;
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+	 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+	 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+	__asm {
+		mov edi, g_1463584 ; edi = destination
+		mov ebx, dd_SoftwareBufferSize ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L2         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L2:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 		}
 		else if (g_14635a0 == 0) {
 			line = (char*) g_1463584 + rect->left * g_1463568 + rect->top * g_1464fac;
 			width = (rect->right - rect->left) * g_1463568;
 			for (y = rect->top; y < rect->bottom; y++) {
-				memset(line, 0, width);
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) line;
+					int fill_len_ = width;
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
+				}
+#else
+				/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+	 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+	 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+	__asm {
+		mov edi, line ; edi = destination
+		mov ebx, width ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L4         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L4:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 				line += g_1464fac;
 			}
 		}
@@ -1489,7 +1755,41 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 			line = (char*) g_14635a0 + rect->left * g_1463568 - rect->top * g_1464fac;
 			width = (rect->right - rect->left) * g_1463568;
 			for (y = rect->top; y < rect->bottom; y++) {
-				memset(line, 0, width);
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) line;
+					int fill_len_ = width;
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
+				}
+#else
+				/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+	 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+	 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+	 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+	 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+	__asm {
+		mov edi, line ; edi = destination
+		mov ebx, width ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L5         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L5:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 				line -= g_1464fac;
 			}
 		}
