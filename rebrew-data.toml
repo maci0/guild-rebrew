@@ -4952,9 +4952,11 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:44:45+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x014681ea".verification]
 status = "DISPLACED"
@@ -8951,9 +8953,11 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:44:51+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf72a".verification]
 status = "DISPLACED"
@@ -25521,8 +25525,10 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_view_frustum.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (7 of 10 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
 size = 4
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x010529c8".verification]
 status = "DISPLACED"
@@ -25940,8 +25946,10 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_SelectClickedCombatWorker.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (3 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf736".verification]
 status = "DISPLACED"
@@ -27682,9 +27690,11 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 note = "Type conflict resolved from source usage evidence: dereferenced *g_104336c. Inferred pointer label from rd_ConnectBuildingToSupermap, which assigns this pointer to rd_SupermapScenePtr, checks for NULL and passes it to d3sm_CreateMap. The GoldTL map supplies the existing comparison symbol."
 updated_by = "data"
-updated_at = "2026-12-08T03:46:57+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
 size = 4
 link_symbol = "_rd_SupermapSceneSource"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x0104336c".verification]
 status = "DISPLACED"
@@ -33984,7 +33994,9 @@ type = "float"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x006159cc"]
 kind = "GLOBAL"
@@ -35289,7 +35301,9 @@ type = "char"
 section = ".data"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x0071c1bc"]
 kind = "GLOBAL"
@@ -36255,7 +36269,9 @@ section = ".data"
 size = 1
 note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:44:57+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x00653d40"]
 kind = "GLOBAL"
@@ -39100,7 +39116,9 @@ name = "d3_InitConfig"
 size = 88
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x01052bc8"]
 type = "float"
@@ -40358,7 +40376,9 @@ name = "flt_neg_50_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d2_CannonBarrelBasePos"
 
 ["GOLDTL.0x006628fc"]
 type = "float"
@@ -45317,7 +45337,9 @@ name = "d3_SpanPixelCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x01052bc0"]
 type = "float"
@@ -56339,9 +56361,10 @@ type = "void *"
 name = "d3_AnimListHead"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "d3_AnimListTailSentinel"
 
 ["GOLD.0x00fc26e0".verification]
 status = "DISPLACED"
@@ -59441,7 +59464,9 @@ name = "d3_InitConfig"
 size = 88
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:43+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff7ac8"]
 type = "float"
@@ -65101,7 +65126,9 @@ name = "d3_SpanPixelCount"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:51+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff7ac0"]
 type = "float"
@@ -65556,7 +65583,9 @@ name = "gm_CannonShotDirection"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:26+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00fb5760"]
 type = "COMMAND_STATUS_SLOT[32768]"
@@ -65597,7 +65626,9 @@ name = "gm_CannonShotVelocity"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:26+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x0100dbc0"]
 type = "void *[16]"
@@ -65628,9 +65659,10 @@ type = "float[3]"
 name = "gm_CannonShotDirection"
 size = 12
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06d0".verification]
 status = "DISPLACED"
@@ -65662,9 +65694,10 @@ type = "float[3]"
 name = "gm_CannonShotVelocity"
 size = 12
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06b0".verification]
 status = "DISPLACED"
@@ -65729,7 +65762,9 @@ name = "gm_CannonShotDirection"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:28+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x00f5d320"]
 type = "COMMAND_STATUS_SLOT[32768]"
@@ -65770,7 +65805,9 @@ name = "gm_CannonShotVelocity"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T01:21:28+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x00fb5700"]
 type = "void *[16]"
@@ -79623,9 +79660,10 @@ type = "float"
 name = "gm_CannonOriginX"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06a0".verification]
 status = "DISPLACED"
@@ -79640,9 +79678,10 @@ type = "float"
 name = "gm_CannonOriginY"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06a4".verification]
 status = "DISPLACED"
@@ -79657,9 +79696,10 @@ type = "float"
 name = "gm_CannonOriginZ"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06a8".verification]
 status = "DISPLACED"
@@ -79674,9 +79714,10 @@ type = "float"
 name = "gm_CannonSpreadAxisX"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06c0".verification]
 status = "DISPLACED"
@@ -79691,9 +79732,10 @@ type = "float"
 name = "gm_CannonSpreadAxisY"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06c4".verification]
 status = "DISPLACED"
@@ -79708,9 +79750,10 @@ type = "float"
 name = "gm_CannonSpreadAxisZ"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06c8".verification]
 status = "DISPLACED"
@@ -79725,9 +79768,10 @@ type = "int"
 name = "gm_CannonTrajectoryPtr"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06e0".verification]
 status = "VERIFIED"
@@ -79740,9 +79784,10 @@ type = "int"
 name = "gm_CannonAmmoKind"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06e4".verification]
 status = "DISPLACED"
@@ -79757,9 +79802,10 @@ type = "int"
 name = "gm_CannonShotPower"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06e8".verification]
 status = "DISPLACED"
@@ -79774,9 +79820,10 @@ type = "int"
 name = "gm_CannonFxIndex"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f06ec".verification]
 status = "DISPLACED"
@@ -79791,9 +79838,10 @@ type = "int"
 name = "gm_CannonShotCost"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f0704".verification]
 status = "DISPLACED"
@@ -79808,9 +79856,10 @@ type = "int"
 name = "gm_CannonShotDamage"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLD.0x006f0708".verification]
 status = "DISPLACED"
@@ -83519,12 +83568,12 @@ built_va = "0x6b45b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0075e160"]
-type = "int[7]"
+type = "int[6]"
 name = "cm_StartingBonusChoices"
-size = 28
+size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:53+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0075e160".verification]
 status = "DISPLACED"
@@ -84458,9 +84507,10 @@ type = "struct netslot"
 name = "nt_PublishedSessionSlot"
 size = 112
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "d2_BrowserSelectedHost"
 
 ["GOLD.0x00936470".verification]
 status = "DISPLACED"
@@ -86789,9 +86839,10 @@ type = "char"
 name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x014681d8".verification]
 status = "DISPLACED"
@@ -86806,9 +86857,10 @@ type = "char"
 name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x014681f2".verification]
 status = "DISPLACED"
@@ -86823,9 +86875,10 @@ type = "char"
 name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x014681f8".verification]
 status = "DISPLACED"
@@ -86840,9 +86893,10 @@ type = "unsigned char"
 name = "io_UpKeyDown"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x01468288".verification]
 status = "DISPLACED"
@@ -86857,9 +86911,10 @@ type = "unsigned char"
 name = "io_LeftKeyDown"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x0146828b".verification]
 status = "DISPLACED"
@@ -86874,9 +86929,10 @@ type = "unsigned char"
 name = "io_RightKeyDown"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x0146828d".verification]
 status = "DISPLACED"
@@ -86891,9 +86947,10 @@ type = "unsigned char"
 name = "io_DownKeyDown"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLD.0x01468290".verification]
 status = "DISPLACED"
@@ -95344,7 +95401,9 @@ name = "gm_CannonOriginX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772854"]
 type = "float"
@@ -95352,7 +95411,9 @@ name = "gm_CannonOriginY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772858"]
 type = "float"
@@ -95360,7 +95421,9 @@ name = "gm_CannonOriginZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772870"]
 type = "float"
@@ -95368,7 +95431,9 @@ name = "gm_CannonSpreadAxisX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772874"]
 type = "float"
@@ -95376,7 +95441,9 @@ name = "gm_CannonSpreadAxisY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772878"]
 type = "float"
@@ -95384,7 +95451,9 @@ name = "gm_CannonSpreadAxisZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772890"]
 type = "int"
@@ -95392,7 +95461,9 @@ name = "gm_CannonTrajectoryPtr"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772894"]
 type = "int"
@@ -95400,7 +95471,9 @@ name = "gm_CannonAmmoKind"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x00772898"]
 type = "int"
@@ -95408,7 +95481,9 @@ name = "gm_CannonShotPower"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x0077289c"]
 type = "int"
@@ -95416,7 +95491,9 @@ name = "gm_CannonFxIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x007728b4"]
 type = "int"
@@ -95424,7 +95501,9 @@ name = "gm_CannonShotCost"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x007728b8"]
 type = "int"
@@ -95432,7 +95511,9 @@ name = "gm_CannonShotDamage"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDTL.0x007728c0"]
 type = "int"
@@ -97491,12 +97572,12 @@ storage_kind = "alias"
 backing = "gm_SyncGameTime"
 
 ["GOLDTL.0x007e1fa0"]
-type = "int[7]"
+type = "int[6]"
 name = "cm_StartingBonusChoices"
-size = 28
+size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:21+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x007e21a0"]
 type = "char[260]"
@@ -97900,7 +97981,9 @@ name = "nt_PublishedSessionSlot"
 size = 112
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d2_BrowserSelectedHost"
 
 ["GOLDTL.0x009badc8"]
 type = "int"
@@ -98963,7 +99046,9 @@ name = "d3_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x010529cc"]
 type = "int"
@@ -98971,7 +99056,9 @@ name = "d3_RasterSpanZStep"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x010529d0"]
 type = "float"
@@ -98979,7 +99066,9 @@ name = "d3_FogCutoffZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x010529d4"]
 type = "float"
@@ -98987,7 +99076,9 @@ name = "d3_ViewportHeightF"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x010529d8"]
 type = "float"
@@ -98995,7 +99086,9 @@ name = "d3_ViewportWidthF"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x01052a40"]
 type = "char[356]"
@@ -99003,7 +99096,9 @@ name = "d3_AnimListSentinel"
 size = 356
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDTL.0x01052bb4"]
 type = "float"
@@ -99306,7 +99401,9 @@ name = "d3d_CapsRasterCaps"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce798"]
 type = "unsigned int"
@@ -99314,7 +99411,9 @@ name = "d3_MaxTextureWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce79c"]
 type = "unsigned int"
@@ -99322,7 +99421,9 @@ name = "d3_CapsMaxTextureDim"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce7ac"]
 type = "unsigned int"
@@ -99330,7 +99431,9 @@ name = "d3d_CapsMaxAnisotropy"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce7cc"]
 type = "unsigned int"
@@ -99338,7 +99441,9 @@ name = "d3d_CapsFVFCaps"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce7e0"]
 type = "unsigned int"
@@ -99346,7 +99451,9 @@ name = "d3d_CapsMaxActiveLights"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDTL.0x014ce860"]
 type = "int"
@@ -99493,7 +99600,9 @@ name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf732"]
 type = "char"
@@ -99501,7 +99610,9 @@ name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf738"]
 type = "char"
@@ -99509,7 +99620,9 @@ name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf7c8"]
 type = "unsigned char"
@@ -99517,7 +99630,9 @@ name = "io_UpKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf7cb"]
 type = "unsigned char"
@@ -99525,7 +99640,9 @@ name = "io_LeftKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf7cd"]
 type = "unsigned char"
@@ -99533,7 +99650,9 @@ name = "io_RightKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cf7d0"]
 type = "unsigned char"
@@ -99541,7 +99660,9 @@ name = "io_DownKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:18+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDTL.0x014cfb60"]
 type = "EMITTER_CONFIG"
@@ -107604,7 +107725,9 @@ name = "gm_CannonOriginX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bb74"]
 type = "float"
@@ -107612,7 +107735,9 @@ name = "gm_CannonOriginY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bb78"]
 type = "float"
@@ -107620,7 +107745,9 @@ name = "gm_CannonOriginZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bb90"]
 type = "float"
@@ -107628,7 +107755,9 @@ name = "gm_CannonSpreadAxisX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bb94"]
 type = "float"
@@ -107636,7 +107765,9 @@ name = "gm_CannonSpreadAxisY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bb98"]
 type = "float"
@@ -107644,7 +107775,9 @@ name = "gm_CannonSpreadAxisZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbb0"]
 type = "int"
@@ -107652,7 +107785,9 @@ name = "gm_CannonTrajectoryPtr"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbb4"]
 type = "int"
@@ -107660,7 +107795,9 @@ name = "gm_CannonAmmoKind"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbb8"]
 type = "int"
@@ -107668,7 +107805,9 @@ name = "gm_CannonShotPower"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbbc"]
 type = "int"
@@ -107676,7 +107815,9 @@ name = "gm_CannonFxIndex"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbd4"]
 type = "int"
@@ -107684,7 +107825,9 @@ name = "gm_CannonShotCost"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbd8"]
 type = "int"
@@ -107692,7 +107835,9 @@ name = "gm_CannonShotDamage"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDETL.0x0071bbe0"]
 type = "int"
@@ -110119,7 +110264,9 @@ name = "nt_PublishedSessionSlot"
 size = 112
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d2_BrowserSelectedHost"
 
 ["GOLDDETL.0x00962988"]
 type = "int"
@@ -111159,7 +111306,9 @@ name = "d3_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff78cc"]
 type = "int"
@@ -111167,7 +111316,9 @@ name = "d3_RasterSpanZStep"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff78d0"]
 type = "float"
@@ -111175,7 +111326,9 @@ name = "d3_FogCutoffZ"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff78d4"]
 type = "float"
@@ -111183,7 +111336,9 @@ name = "d3_ViewportHeightF"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff78d8"]
 type = "float"
@@ -111191,7 +111346,9 @@ name = "d3_ViewportWidthF"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff7940"]
 type = "char[356]"
@@ -111199,7 +111356,9 @@ name = "d3_AnimListSentinel"
 size = 356
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3_Universes"
 
 ["GOLDDETL.0x00ff7ab4"]
 type = "float"
@@ -111502,7 +111661,9 @@ name = "d3d_CapsRasterCaps"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x01473698"]
 type = "unsigned int"
@@ -111510,7 +111671,9 @@ name = "d3_MaxTextureWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x0147369c"]
 type = "unsigned int"
@@ -111518,7 +111681,9 @@ name = "d3_CapsMaxTextureDim"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x014736ac"]
 type = "unsigned int"
@@ -111526,7 +111691,9 @@ name = "d3d_CapsMaxAnisotropy"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x014736cc"]
 type = "unsigned int"
@@ -111534,7 +111701,9 @@ name = "d3d_CapsFVFCaps"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x014736e0"]
 type = "unsigned int"
@@ -111542,7 +111711,9 @@ name = "d3d_CapsMaxActiveLights"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
 
 ["GOLDDETL.0x01473760"]
 type = "int"
@@ -111665,7 +111836,9 @@ name = "d2_KanoneShiftSpeedKey"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x01474632"]
 type = "char"
@@ -111673,7 +111846,9 @@ name = "d2_KanoneFireKeyPending"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x01474638"]
 type = "char"
@@ -111681,7 +111856,9 @@ name = "main_DemoRecordTriggerFlag"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x014746c8"]
 type = "unsigned char"
@@ -111689,7 +111866,9 @@ name = "io_UpKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x014746cb"]
 type = "unsigned char"
@@ -111697,7 +111876,9 @@ name = "io_LeftKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x014746cd"]
 type = "unsigned char"
@@ -111705,7 +111886,9 @@ name = "io_RightKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x014746d0"]
 type = "unsigned char"
@@ -111713,7 +111896,9 @@ name = "io_DownKeyDown"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T02:42:31+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDETL.0x01474a60"]
 type = "EMITTER_CONFIG"
@@ -154450,7 +154635,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06a4"]
 name = "gm_CannonOriginY"
@@ -154458,7 +154645,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06a8"]
 name = "gm_CannonOriginZ"
@@ -154466,7 +154655,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06b0"]
 name = "gm_CannonShotVelocity"
@@ -154474,7 +154665,9 @@ type = "float[3]"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06c0"]
 name = "gm_CannonSpreadAxisX"
@@ -154482,7 +154675,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06c4"]
 name = "gm_CannonSpreadAxisY"
@@ -154490,7 +154685,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06c8"]
 name = "gm_CannonSpreadAxisZ"
@@ -154498,7 +154695,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06d0"]
 name = "gm_CannonShotDirection"
@@ -154506,7 +154705,9 @@ type = "float[3]"
 size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06e0"]
 name = "gm_CannonTrajectoryPtr"
@@ -154514,7 +154715,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06e4"]
 name = "gm_CannonAmmoKind"
@@ -154522,7 +154725,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06e8"]
 name = "gm_CannonShotPower"
@@ -154530,7 +154735,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f06ec"]
 name = "gm_CannonFxIndex"
@@ -154538,7 +154745,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f0704"]
 name = "gm_CannonShotCost"
@@ -154546,7 +154755,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f0708"]
 name = "gm_CannonShotDamage"
@@ -154554,7 +154765,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "gm_CannonShot"
 
 ["GOLDDE.0x006f0710"]
 name = "gm_CurrentHistoricalOfficeId"
@@ -157547,11 +157760,11 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0075e160"]
 name = "cm_StartingBonusChoices"
-type = "int[7]"
-size = 28
+type = "int[6]"
+size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:57+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x0075e1c0"]
 name = "nt_IniHostName"
@@ -158602,7 +158815,9 @@ type = "struct netslot"
 size = 112
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "d2_BrowserSelectedHost"
 
 ["GOLDDE.0x009364e0"]
 name = "d3_SceneEntries"
@@ -159969,7 +160184,9 @@ type = "void *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "d3_AnimListTailSentinel"
 
 ["GOLDDE.0x00fc2700"]
 name = "d3_SceneRootSentinel"
@@ -161311,7 +161528,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x014681ea"]
 name = "io_ShiftKeyDown"
@@ -161320,7 +161539,9 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x014681f2"]
 name = "d2_KanoneFireKeyPending"
@@ -161328,7 +161549,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x014681f8"]
 name = "main_DemoRecordTriggerFlag"
@@ -161336,7 +161559,9 @@ type = "char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x01468288"]
 name = "io_UpKeyDown"
@@ -161344,7 +161569,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x0146828b"]
 name = "io_LeftKeyDown"
@@ -161352,7 +161579,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x0146828d"]
 name = "io_RightKeyDown"
@@ -161360,7 +161589,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x01468290"]
 name = "io_DownKeyDown"
@@ -161368,7 +161599,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "io_KeyDownTable"
 
 ["GOLDDE.0x014683c0"]
 name = "io_PolledCursorX"
@@ -162378,7 +162611,9 @@ type = "unsigned char"
 name = "g_fe7671"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-23T10:13:31+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "d3d_AppliedOptions"
 
 ["GOLD.0x01463570"]
 type = "unsigned char"
@@ -162797,7 +163032,9 @@ type = "unsigned char"
 name = "g_fe7671"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-23T10:13:37+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "d3d_AppliedOptions"
 
 ["GOLDDE.0x01463570"]
 type = "unsigned char"
@@ -163141,7 +163378,9 @@ type = "int"
 name = "g_fe73f8"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
+storage_kind = "alias"
+backing = "d3_InitConfig"
 
 ["GOLDDE.0x00fbb860"]
 type = "float[4]"
@@ -163232,7 +163471,9 @@ type = "int"
 name = "g_fe73f8"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
+storage_kind = "alias"
+backing = "d3_InitConfig"
 
 ["GOLD.0x00f8a520"]
 type = "Anim[16]"
@@ -164838,11 +165079,11 @@ type = "char[]"
 
 ["GOLD.0x0075e760"]
 name = "main_GameVersionText"
-type = "char[256]"
-size = 256
+type = "char[64]"
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:53+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0075e7a0"]
 name = "g_7e25e0"
@@ -165090,10 +165331,10 @@ size = 4
 ["GOLD.0x007d6a60"]
 name = "gm_SeasonTable"
 type = "int[]"
-size = 43584
+size = 16
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:53+00:00"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x007e3f60"]
 name = "g_7e3f60"
@@ -165115,51 +165356,91 @@ type = "char[]"
 name = "g_875378"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0087537c"]
 name = "g_87537c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00875380"]
 name = "g_875380"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00875384"]
 name = "g_875384"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00875388"]
 name = "g_875388"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0087538c"]
 name = "g_87538c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00875390"]
 name = "g_875390"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00875398"]
 name = "g_875398"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x0087539c"]
 name = "g_87539c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x008753a0"]
 name = "g_8753a0"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x008753dc"]
 name = "gm_ObjectQueryTraversalStackPopBase"
@@ -165800,11 +166081,19 @@ updated_at = "2026-12-23T22:52:53+00:00"
 name = "g_100b0e0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00f86a74"]
 name = "g_100b0f4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00f86a80"]
 name = "g_100b100"
@@ -165984,6 +166273,10 @@ type = "int[]"
 name = "g_00fa5aa4"
 type = "int[8]"
 size = 32
+storage_kind = "alias"
+backing = "d2_RadioGroups"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fa5aa8"]
 name = "d2_RadioGroupItems"
@@ -166292,26 +166585,46 @@ updated_at = "2026-12-23T22:52:58+00:00"
 name = "g_fbb8a4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8a8"]
 name = "g_fbb8a8"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8ac"]
 name = "g_fbb8ac"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8b0"]
 name = "g_fbb8b0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8b4"]
 name = "g_fbb8b4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8c0"]
 name = "d3_FloorWaterUpperUv"
@@ -166325,26 +166638,46 @@ updated_at = "2026-12-23T22:52:58+00:00"
 name = "g_fbb8c4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8c8"]
 name = "g_fbb8c8"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8cc"]
 name = "g_fbb8cc"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8d0"]
 name = "g_fbb8d0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb8d4"]
 name = "g_fbb8d4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb900"]
 name = "g_fbb900"
@@ -166458,6 +166791,10 @@ size = 4
 name = "g_fe7420"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "d3_InitConfig"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe75c0"]
 name = "d3_PolyList2"
@@ -166479,11 +166816,19 @@ updated_at = "2026-12-23T22:53:03+00:00"
 name = "g_fe798d"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "d3d_UsedCard"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe79a0"]
 name = "g_fe79a0"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedCard"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe79c0"]
 name = "d3d_UsedTexFormat"
@@ -166497,26 +166842,46 @@ updated_at = "2026-12-23T22:53:03+00:00"
 name = "g_fe79c4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe79fc"]
 name = "g_fe79fc"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe7a00"]
 name = "g_fe7a00"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe7a04"]
 name = "g_fe7a04"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe7a0d"]
 name = "g_fe7a0d"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe7e40"]
 name = "txt_TextRecords"
@@ -169139,36 +169504,64 @@ updated_at = "2026-12-23T22:53:07+00:00"
 name = "g_1467488"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x01467dbc"]
 name = "g_1467dbc"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014681c1"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014681cf"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014681dd"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014681de"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014681f6"]
 name = "g_14681f6"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x014686e0"]
 name = "ch_WalkPathCells"
@@ -170429,6 +170822,10 @@ type = "unsigned int[]"
 name = "g_868118"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "gm_TownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x0086834c"]
 name = "g_86834c"
@@ -170825,6 +171222,10 @@ updated_at = "2026-12-23T22:52:21+00:00"
 name = "g_9b4bc0"
 type = "int[32]"
 size = 128
+storage_kind = "alias"
+backing = "gm_SmallEntityTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x009b4bc4"]
 name = "g_9b4bc4"
@@ -171110,11 +171511,19 @@ size = 4
 name = "g_100b0e0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x0100b0f4"]
 name = "g_100b0f4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x0100b100"]
 name = "g_100b100"
@@ -173979,11 +174388,19 @@ updated_at = "2026-12-23T22:52:26+00:00"
 name = "g_14ce744"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014ce77c"]
 name = "g_14ce77c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014ce890"]
 name = "g_14ce890"
@@ -174002,31 +174419,55 @@ updated_at = "2026-12-23T22:52:26+00:00"
 name = "g_14ce9c8"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014cf2fc"]
 name = "g_14cf2fc"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014cf701"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014cf70f"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014cf71d"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014cf71e"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:18+00:00"
 
 ["GOLDTL.0x014d0c24"]
 name = "g_14d0c24"
@@ -175856,10 +176297,10 @@ size = 4
 ["GOLDDE.0x007d6a60"]
 name = "gm_SeasonTable"
 type = "int[]"
-size = 43584
+size = 16
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:57+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x007e3f60"]
 name = "g_7e3f60"
@@ -175881,51 +176322,91 @@ type = "char[]"
 name = "g_875378"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x0087537c"]
 name = "g_87537c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00875380"]
 name = "g_875380"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00875384"]
 name = "g_875384"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00875388"]
 name = "g_875388"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x0087538c"]
 name = "g_87538c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00875390"]
 name = "g_875390"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00875398"]
 name = "g_875398"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x0087539c"]
 name = "g_87539c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x008753a0"]
 name = "g_8753a0"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "gm_ObjectProducerBuildings"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x008753dc"]
 name = "gm_ObjectQueryTraversalStackPopBase"
@@ -176566,11 +177047,19 @@ updated_at = "2026-12-23T22:53:57+00:00"
 name = "g_100b0e0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00f86a74"]
 name = "g_100b0f4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00f86a80"]
 name = "g_100b100"
@@ -176750,6 +177239,10 @@ type = "int[]"
 name = "g_00fa5aa4"
 type = "int[8]"
 size = 32
+storage_kind = "alias"
+backing = "d2_RadioGroups"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fa5aa8"]
 name = "d2_RadioGroupItems"
@@ -177058,26 +177551,46 @@ updated_at = "2026-12-23T22:54:02+00:00"
 name = "g_fbb8a4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8a8"]
 name = "g_fbb8a8"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8ac"]
 name = "g_fbb8ac"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8b0"]
 name = "g_fbb8b0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8b4"]
 name = "g_fbb8b4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterLowerUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8c0"]
 name = "d3_FloorWaterUpperUv"
@@ -177091,26 +177604,46 @@ updated_at = "2026-12-23T22:54:02+00:00"
 name = "g_fbb8c4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8c8"]
 name = "g_fbb8c8"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8cc"]
 name = "g_fbb8cc"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8d0"]
 name = "g_fbb8d0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb8d4"]
 name = "g_fbb8d4"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "d3_FloorWaterUpperUv"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb900"]
 name = "g_fbb900"
@@ -177224,6 +177757,10 @@ size = 4
 name = "g_fe7420"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "d3_InitConfig"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe75c0"]
 name = "d3_PolyList2"
@@ -177245,11 +177782,19 @@ updated_at = "2026-12-23T22:54:06+00:00"
 name = "g_fe798d"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "d3d_UsedCard"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe79a0"]
 name = "g_fe79a0"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedCard"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe79c0"]
 name = "d3d_UsedTexFormat"
@@ -177263,26 +177808,46 @@ updated_at = "2026-12-23T22:54:06+00:00"
 name = "g_fe79c4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe79fc"]
 name = "g_fe79fc"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe7a00"]
 name = "g_fe7a00"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe7a04"]
 name = "g_fe7a04"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe7a0d"]
 name = "g_fe7a0d"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "d3d_UsedTexFormat"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe7e40"]
 name = "txt_TextRecords"
@@ -179905,36 +180470,64 @@ updated_at = "2026-12-23T22:54:11+00:00"
 name = "g_1467488"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x01467dbc"]
 name = "g_1467dbc"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014681c1"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014681cf"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014681dd"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014681de"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014681f6"]
 name = "g_14681f6"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x014686e0"]
 name = "ch_WalkPathCells"
@@ -181197,6 +181790,10 @@ type = "unsigned int[]"
 name = "g_868118"
 type = "unsigned int"
 size = 4
+storage_kind = "alias"
+backing = "gm_TownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x008103ec"]
 name = "g_86834c"
@@ -181919,11 +182516,19 @@ updated_at = "2026-12-23T22:53:25+00:00"
 name = "g_100b0e0"
 type = "float"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x00fb2c34"]
 name = "g_100b0f4"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "ai_ResourceRequests"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x00fb2c40"]
 name = "g_100b100"
@@ -182073,6 +182678,10 @@ updated_at = "2026-12-23T22:53:25+00:00"
 name = "g_102cbc4"
 type = "int[8]"
 size = 32
+storage_kind = "alias"
+backing = "d2_RadioGroups"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x00fd2028"]
 name = "d2_RadioGroupItems"
@@ -182294,6 +182903,10 @@ name = "d3_SceneContextSlots"
 name = "rd_SupermapSceneSource"
 type = "int *"
 size = 4
+storage_kind = "alias"
+backing = "d3_Universes"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x00fe8278"]
 name = "g_1043378"
@@ -184891,11 +185504,19 @@ updated_at = "2026-12-23T22:53:25+00:00"
 name = "g_1473644"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x0147367c"]
 name = "g_14ce77c"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "d3d_DeviceCaps"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x01473790"]
 name = "g_14ce890"
@@ -184914,31 +185535,55 @@ updated_at = "2026-12-23T22:53:25+00:00"
 name = "g_14ce9c8"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x014741fc"]
 name = "g_14cf2fc"
 type = "int"
 size = 4
+storage_kind = "alias"
+backing = "io_QueuedInputStates"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x01474601"]
 name = "g_14cf701"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x0147460f"]
 name = "io_TabKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x0147461d"]
 name = "io_LeftControlKeyDown"
 type = "char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x0147461e"]
 name = "g_14cf71e"
 type = "unsigned char"
 size = 1
+storage_kind = "alias"
+backing = "io_KeyDownTable"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:31+00:00"
 
 ["GOLDDETL.0x01474b20"]
 name = "ch_WalkPathCells"
@@ -186670,12 +187315,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:52+00:00"
 
 ["GOLDDE.0x0075e760"]
-type = "char[256]"
+type = "char[64]"
 name = "main_GameVersionText"
-size = 256
+size = 64
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:57+00:00"
+updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x0075ec40"]
 type = "MSG"
@@ -187065,3 +187710,18 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 type = "int"
 size = 4
+
+["GOLDTL.0x006996b0"]
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T02:42:39+00:00"
+
+["GOLD.0x0061a980"]
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T02:43:17+00:00"
+
+["GOLDDETL.0x00643c30"]
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T02:43:25+00:00"

@@ -43,8 +43,27 @@ GOLDTL is the only client with a debug directory
 keeps unused functions and identical copies. The original command lines are lost;
 the options are inferred from the images.
 
-A control with LINK 6.00.8447 (2026-12-24) linked one `/O2` object holding an uncalled
-function and two identical called functions, with `/INCREMENTAL:NO`:
+A control with LINK 6.00.8447 (2026-12-24) links one object with an uncalled function
+and two identical called functions:
+
+```c
+int g;
+int __cdecl used(int a) { return a * 7 + g; }
+int __cdecl same_a(int a) { return a * 31 + 5; }
+int __cdecl same_b(int a) { return a * 31 + 5; }
+int __cdecl unused_one(int a) { g = a; return a ^ 0x1234; }
+int __cdecl start(void) { return used(1) + same_a(g) + same_b(g + 1); }
+```
+
+```sh
+uv run --frozen rebrew build driver cl -- /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp \
+  /nologo /c /O2 /Gd t.c /Fot.obj
+uv run --frozen rebrew build driver link -- /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp \
+  /nologo /nodefaultlib /entry:start /subsystem:windows /incremental:no \
+  /map:t.map /out:t.exe t.obj
+```
+
+Adding these options to the link gives:
 
 | Options | Uncalled function | Identical functions |
 |---|---|---|
@@ -69,7 +88,8 @@ Two GOLDTL functions can therefore share one address elsewhere, for example
 in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
 GOLDTL has both before merging them. `cmake/clients.cmake` still passes
 `/OPT:NOREF` to all four, so the reconstructed links keep both copies. That agrees
-with GOLDTL; the other three references point to `/OPT:REF`.
+with GOLDTL; the other three references point to `/OPT:REF`. The reconstructed GOLDDETL
+link of 2026-12-23 is 2,805,760 bytes, 311,296 more than its reference.
 
 ### Size of the T&L clients
 
@@ -88,12 +108,23 @@ constants leads to it from the entry point or from a dword in a data section. An
 unused vtable still makes its methods reachable, so the counts are lower bounds.
 
 None of the 593 game functions has a German twin in the T&L maps under
-[`docs/de/`](de/README.md). Many are debug and tool code, for example `d2_DispatchDebugHotkey`,
-`d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and `shp_GrabBit24`. A GOLDTL
-function without a German twin may therefore be unused code that the German link
-removed. The German image also lacks the strings of the D3DX shader assembler and
-the `.x` skin mesh templates. `Europa1400Gold.exe` and `GildeGold.exe` have no debug
-directory and are both 2,301,952 bytes.
+[`docs/de/`](de/README.md). Many are debug and tool code, for example
+`d2_DispatchDebugHotkey`, `d2_RunCharacterDebugDialog`, `d2_RunSceneChecker` and
+`shp_GrabBit24`. A GOLDTL function without a German twin may therefore be unused code
+that the German link removed.
+
+Another 119 game functions (5,099 bytes) have no German twin but are
+reachable. Of these, 73 equal a function that has a twin, so the German link folded
+them. The other 46 (2,818 bytes) are unexplained.
+
+GOLDTL has 46 imports that GOLDDETL lacks, and GOLDDETL has none of its own. Only
+unreachable functions use 37 of them: 20 from `mss32.dll`, 12 from `KERNEL32.dll`, 3
+from `USER32.dll`, `DirectDrawCreateEx` and `WS2_32.dll` ordinal 57. D3DX8 and LIBCMT
+functions that count as reachable use the other nine, all from `KERNEL32.dll`.
+
+The German image also lacks the strings of the D3DX shader assembler and the `.x` skin
+mesh templates. `Europa1400Gold.exe` and `GildeGold.exe` have no debug directory and
+are both 2,301,952 bytes.
 
 ## Debug directory of the English T&L client
 
