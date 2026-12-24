@@ -1494,7 +1494,7 @@ d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryItemButtons
 d2_ConvertShapeBankTo16.c.obj : error LNK2001: unresolved external symbol _s_67da58
-d2_CopyRgb24ToSurface16.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
+GFX.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _g_5fe73c
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields
 d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsBuildingCount
@@ -1658,7 +1658,7 @@ d3_UpdateObjectShadowMaps.c.obj : error LNK2001: unresolved external symbol _d3_
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV1
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV2
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
-d2_LockSurface.c.obj : error LNK2001: unresolved external symbol _dd_DisplayMode
+GFX.c.obj : error LNK2001: unresolved external symbol _dd_DisplayMode
 d2_MarkDialogFormControls.c.obj : error LNK2001: unresolved external symbol _d2_MarkedDialogControlIds
 d2_MarkDialogFormControls.c.obj : error LNK2001: unresolved external symbol _d2_MarkedDialogControlCount
 d2_PositionControl.c.obj : error LNK2001: unresolved external symbol _d2_ResourceFilePath
@@ -1948,8 +1948,8 @@ d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectS
 d2_hud_rect_slots.c.obj : error LNK2001: unresolved external symbol _d2_HudRectSlotCount
 d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatPrevLineCount
 d2_profession_lobby_dialogs.c.obj : error LNK2001: unresolved external symbol _d2_LobbyChatLineCount
-d2_CreateSurface.c.obj : error LNK2001: unresolved external symbol _g_631204
-d2_CreateSurface.c.obj : error LNK2001: unresolved external symbol _DialogArgument1
+GFX.c.obj : error LNK2001: unresolved external symbol _g_631204
+GFX.c.obj : error LNK2001: unresolved external symbol _DialogArgument1
 shp_EncodeSpriteBlock.c.obj : error LNK2001: unresolved external symbol _g_100f1a0
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _g_f8a640
 shp_InitRenderState.c.obj : error LNK2001: unresolved external symbol _g_f8a11c
