@@ -119,7 +119,7 @@
       "event": "note",
       "guard": "count_a >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "d2_AddSlotDirtyRect.c:16"
+      "src": "d2_AddSlotDirtyRect.c:20"
     },
     {
       "from": "page-a",
@@ -129,7 +129,7 @@
         "count_a++"
       ],
       "doc": "The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair.",
-      "src": "d2_AddSlotDirtyRect.c:68"
+      "src": "d2_AddSlotDirtyRect.c:72"
     },
     {
       "from": "page-b",
@@ -137,7 +137,7 @@
       "event": "note",
       "guard": "count_b >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "d2_AddSlotDirtyRect.c:16"
+      "src": "d2_AddSlotDirtyRect.c:20"
     },
     {
       "from": "page-b",
@@ -147,7 +147,7 @@
         "count_b++"
       ],
       "doc": "The rectangle is stored for the second page.",
-      "src": "d2_AddSlotDirtyRect.c:68"
+      "src": "d2_AddSlotDirtyRect.c:72"
     },
     {
       "from": "page-a",

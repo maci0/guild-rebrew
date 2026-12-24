@@ -254,7 +254,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The old picture fades to black before the menu is built. The last key scancode is cleared; d2_DialogCloseRequested, main_QuitRequested and main_ExitGameLoopFlag are not written here.",
-      "src": "d2_AddStatusTextButton.c:490"
+      "src": "d2_AddStatusTextButton.c:480"
     },
     {
       "from": "fade-out",
@@ -278,7 +278,7 @@
         "d2_CreateRadioGroup"
       ],
       "doc": "Behind the black screen the city and player scenes, the menu form and its buttons are set up. Seven buttons always exist; slots 5 and 6 are options for players and save tools for developers.",
-      "src": "d2_AddStatusTextButton.c:503"
+      "src": "d2_AddStatusTextButton.c:493"
     },
     {
       "from": "music-pick",
@@ -293,7 +293,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "d2_AddStatusTextButton.c:627",
+      "src": "d2_AddStatusTextButton.c:617",
       "doc": "The menu appears with the track Rittersleut."
     },
     {
@@ -309,7 +309,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "d2_AddStatusTextButton.c:630",
+      "src": "d2_AddStatusTextButton.c:620",
       "doc": "The menu appears with the track MauerUndTor."
     },
     {
@@ -325,7 +325,7 @@
         "d2_StartScreenFade",
         "msx_SetFadeDuration"
       ],
-      "src": "d2_AddStatusTextButton.c:633",
+      "src": "d2_AddStatusTextButton.c:623",
       "doc": "The menu appears with the track KraeuterUndPhiolen."
     },
     {
@@ -337,7 +337,7 @@
         "msx_SetFadeDuration"
       ],
       "doc": "Music is switched off, so the menu appears in silence. With or without music the black cover is replaced by a fade in.",
-      "src": "d2_AddStatusTextButton.c:637"
+      "src": "d2_AddStatusTextButton.c:627"
     },
     {
       "from": "menu",
@@ -355,7 +355,7 @@
         "gm_ResetHistoricalCursors",
         "d2_StartSinglePlayerChooseCity"
       ],
-      "src": "d2_AddStatusTextButton.c:649",
+      "src": "d2_AddStatusTextButton.c:639",
       "doc": "City choice confirmed: set mask 1 of the client mode flags and request the close. The menu stays hidden."
     },
     {
@@ -372,7 +372,7 @@
         "d2_StartSinglePlayerChooseCity"
       ],
       "doc": "City choice cancelled: the menu is shown again. The backdrop was cleared and is not reloaded on this path.",
-      "src": "d2_AddStatusTextButton.c:658"
+      "src": "d2_AddStatusTextButton.c:648"
     },
     {
       "from": "menu",
@@ -390,7 +390,7 @@
         "d2_InitDefaultMenueProfile"
       ],
       "doc": "Player count 1, player name \"Tutorial\".",
-      "src": "d2_AddStatusTextButton.c:663"
+      "src": "d2_AddStatusTextButton.c:653"
     },
     {
       "from": "menu",
@@ -403,7 +403,7 @@
         "d2_SetSlotVisibility",
         "d2_ChooseTutorial"
       ],
-      "src": "d2_AddStatusTextButton.c:672",
+      "src": "d2_AddStatusTextButton.c:662",
       "doc": "Tutorial choice cancelled: show the menu again."
     },
     {
@@ -419,7 +419,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowLoadGameMenu"
       ],
-      "src": "d2_AddStatusTextButton.c:709",
+      "src": "d2_AddStatusTextButton.c:699",
       "doc": "A save was loaded: request the close. The menu window is made visible again first."
     },
     {
@@ -433,7 +433,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowLoadGameMenu"
       ],
-      "src": "d2_AddStatusTextButton.c:712",
+      "src": "d2_AddStatusTextButton.c:702",
       "doc": "The player backed out of the load dialog and sees the menu again."
     },
     {
@@ -449,7 +449,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowChooseNetworkDialog"
       ],
-      "src": "d2_AddStatusTextButton.c:716",
+      "src": "d2_AddStatusTextButton.c:706",
       "doc": "A network game is ready, so the menu closes for good."
     },
     {
@@ -465,7 +465,7 @@
         "d2_ShowChooseNetworkDialog"
       ],
       "doc": "Network dialog cancelled: the client mode flags are reset to 0.",
-      "src": "d2_AddStatusTextButton.c:720"
+      "src": "d2_AddStatusTextButton.c:710"
     },
     {
       "from": "menu",
@@ -478,7 +478,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowGameOptions"
       ],
-      "src": "d2_AddStatusTextButton.c:738",
+      "src": "d2_AddStatusTextButton.c:728",
       "doc": "Open the game options dialog, then show the menu again."
     },
     {
@@ -496,7 +496,7 @@
         "d2_ShowGraphicsOptions"
       ],
       "doc": "A pending graphics change closes the menu so the caller can apply it.",
-      "src": "d2_AddStatusTextButton.c:729"
+      "src": "d2_AddStatusTextButton.c:719"
     },
     {
       "from": "menu",
@@ -513,7 +513,7 @@
         "d2_SetBackdropResource"
       ],
       "doc": "The flag is set here and cleared at the top of the next frame, which reloads backdrop 0x797.",
-      "src": "d2_AddStatusTextButton.c:724"
+      "src": "d2_AddStatusTextButton.c:714"
     },
     {
       "from": "menu",
@@ -527,7 +527,7 @@
         "d2_SetSlotVisibility",
         "d2_ShowSoundOptions"
       ],
-      "src": "d2_AddStatusTextButton.c:733",
+      "src": "d2_AddStatusTextButton.c:723",
       "doc": "Open the sound options dialog, then show the menu again."
     },
     {
@@ -545,7 +545,7 @@
         "msx_StartTrackInternal"
       ],
       "doc": "With music on, cd2 ZumGutenEnd plays during the credits (fade 1000) and the menu track restarts afterwards.",
-      "src": "d2_AddStatusTextButton.c:751"
+      "src": "d2_AddStatusTextButton.c:741"
     },
     {
       "from": "menu",
@@ -556,7 +556,7 @@
         "quit = 1",
         "closeRequested = 1"
       ],
-      "src": "d2_AddStatusTextButton.c:743",
+      "src": "d2_AddStatusTextButton.c:733",
       "doc": "The player leaves the program, so both the menu and the outer game loop end."
     },
     {
@@ -574,7 +574,7 @@
         "main_LoadCitySelectionScene"
       ],
       "doc": "File selector for an INI under main_CitiesDataPath. On a pick the city name is read from section A_ALLGEMEIN, key Stadtname, and main_LoadCitySelectionScene(name, 0) runs.",
-      "src": "d2_AddStatusTextButton.c:675"
+      "src": "d2_AddStatusTextButton.c:665"
     },
     {
       "from": "menu",
@@ -591,7 +591,7 @@
         "main_LoadCitySelectionScene"
       ],
       "doc": "Same with main_LoadCitySelectionScene(name, 1).",
-      "src": "d2_AddStatusTextButton.c:691"
+      "src": "d2_AddStatusTextButton.c:681"
     },
     {
       "from": "menu",
@@ -602,7 +602,7 @@
         "d2_ShowAmountDialog"
       ],
       "doc": "The text file check runs over the open menu.",
-      "src": "d2_AddStatusTextButton.c:748"
+      "src": "d2_AddStatusTextButton.c:738"
     },
     {
       "from": "menu",
@@ -613,7 +613,7 @@
         "closeRequested = 1"
       ],
       "doc": "Escape requests quit without setting main_ExitGameLoopFlag.",
-      "src": "d2_AddStatusTextButton.c:765"
+      "src": "d2_AddStatusTextButton.c:755"
     },
     {
       "from": "closing",
@@ -630,7 +630,7 @@
         "msx_StopTrack"
       ],
       "doc": "The menu screen is taken down and its music starts to fade.",
-      "src": "d2_AddStatusTextButton.c:770"
+      "src": "d2_AddStatusTextButton.c:760"
     },
     {
       "from": "closing",
@@ -644,7 +644,7 @@
         "d3_ClearSceneState",
         "msx_SetFadeDuration"
       ],
-      "src": "d2_AddStatusTextButton.c:787",
+      "src": "d2_AddStatusTextButton.c:777",
       "doc": "No menu music is playing, so the function returns at once."
     },
     {
@@ -652,7 +652,7 @@
       "to": "left",
       "event": "music-stopped",
       "doc": "The music is silent. After one more second the caller continues with the chosen game or the exit.",
-      "src": "d2_AddStatusTextButton.c:785"
+      "src": "d2_AddStatusTextButton.c:775"
     }
   ],
   "notes": [

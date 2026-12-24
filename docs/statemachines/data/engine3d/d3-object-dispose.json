@@ -141,7 +141,7 @@
       "event": "dispose",
       "guard": "is_null",
       "doc": "A null pointer is ignored, which lets callers dispose optional objects without checking.",
-      "src": "d3_DisposeObject.c:133"
+      "src": "d3_DisposeObject.c:134"
     },
     {
       "from": "alive",
@@ -154,7 +154,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly.",
-      "src": "d3_DisposeObject.c:139"
+      "src": "d3_DisposeObject.c:140"
     },
     {
       "from": "in-universe",
@@ -164,7 +164,7 @@
         "m_FreeTracked"
       ],
       "doc": "The object's owner (for example a building binding) is told the object is going away, and its extension block is freed.",
-      "src": "d3_DisposeObject.c:144"
+      "src": "d3_DisposeObject.c:145"
     },
     {
       "from": "callbacks-run",
@@ -175,7 +175,7 @@
         "d3_FreeObjectAnimation"
       ],
       "doc": "Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set.",
-      "src": "d3_DisposeObject.c:154"
+      "src": "d3_DisposeObject.c:155"
     },
     {
       "from": "detached",
@@ -188,7 +188,7 @@
         "m_FreeTracked"
       ],
       "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",
-      "src": "d3_DisposeObject.c:163"
+      "src": "d3_DisposeObject.c:164"
     },
     {
       "from": "unlinked",
@@ -198,7 +198,7 @@
         "d3_DisposeObject"
       ],
       "doc": "Recursive calls for the child (has_child) and for the next sibling (has_free_sibling).",
-      "src": "d3_DisposeObject.c:176"
+      "src": "d3_DisposeObject.c:177"
     },
     {
       "from": "subtree-freed",
@@ -214,7 +214,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",
-      "src": "d3_DisposeObject.c:182"
+      "src": "d3_DisposeObject.c:183"
     }
   ],
   "notes": [

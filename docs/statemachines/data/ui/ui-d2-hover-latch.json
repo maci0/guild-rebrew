@@ -67,14 +67,14 @@
       "event": "frame",
       "guard": "over_control && right_held",
       "doc": "The player holds the right button over a control: it becomes the subject of the tooltip.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:297"
+      "src": "d2_UpdateMouseHoverAndScroll.c:248"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "The player only moves the mouse or is not over a control.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:294"
+      "src": "d2_UpdateMouseHoverAndScroll.c:245"
     },
     {
       "from": "latched",
@@ -82,7 +82,7 @@
       "event": "frame",
       "guard": "moved && over_control && right_held",
       "doc": "The player slid to another spot or control with the button still down, so the latch is taken again there.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:287"
+      "src": "d2_UpdateMouseHoverAndScroll.c:238"
     },
     {
       "from": "latched",
@@ -90,7 +90,7 @@
       "event": "frame",
       "guard": "moved",
       "doc": "The player moved away from the control or pressed the left button, so the question is dropped.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:287"
+      "src": "d2_UpdateMouseHoverAndScroll.c:238"
     },
     {
       "from": "latched",
@@ -101,14 +101,14 @@
         "io_ClearInputButtonFlags"
       ],
       "doc": "The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:305"
+      "src": "d2_UpdateMouseHoverAndScroll.c:256"
     },
     {
       "from": "latched",
       "to": "latched",
       "event": "frame",
       "doc": "The player keeps holding the button and the tooltip stays.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:302"
+      "src": "d2_UpdateMouseHoverAndScroll.c:253"
     }
   ],
   "notes": [
