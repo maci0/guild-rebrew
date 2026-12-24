@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
       "module": "GOLDTL",
       "va": "0x005bf580",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

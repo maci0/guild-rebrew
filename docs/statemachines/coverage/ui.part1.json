@@ -215,11 +215,6 @@
     "reason": "Primary source of ui-d2-confirm-meisterbrief-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateButtonRow.c",
-    "verdict": "stateless",
-    "reason": "Creates a row of buttons. Construction only."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CreateElementCore.c",
     "verdict": "machine",
     "machine": "ui-element-lifecycle",

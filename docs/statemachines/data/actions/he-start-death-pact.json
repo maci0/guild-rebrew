@@ -13,7 +13,7 @@
       "function": "he_StartDeathPact",
       "module": "GOLDTL",
       "va": "0x00578e10",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

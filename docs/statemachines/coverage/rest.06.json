@@ -1164,12 +1164,6 @@
     "reason": "Adds a text element right-aligned in a box of the given width and sets its font."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-trade-route-editor",
-    "reason": "Adds the capacity gauge and ware field of one cart route ware slot for d2_EditRoutePointDialog and names the ware."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CreateShowTxtElement.c",
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
@@ -1237,12 +1231,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-dependency-diagram-open",
     "reason": "Frees the window of the dependency diagram form."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-trade-route-editor",
-    "reason": "Destroys the three elements of a route ware slot that are set and resets all three ids to -1."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_DestroyElementWindow.c",

@@ -258,12 +258,6 @@
     "reason": "When sitting flag 0x10 of +0x8c is set, removes the sitting clip at +0x74 (loading the meshes first if needed) and clears the flag."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c",
-    "verdict": "part-of",
-    "machine": "ch-replan-blocked-path",
-    "reason": "Writes the grid cells a character blocks into the caller's list: the pulled model's cell, its own cell, its next one or two waypoints when walking, plus diagonal fill cells, terminated by a zero flag."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_CollectContextCharacters.c",
     "verdict": "part-of",
     "machine": "d3-scene-view-context",
@@ -274,11 +268,6 @@
     "verdict": "part-of",
     "machine": "ch-context-characters-update",
     "reason": "Gold variant that refills ch_ContextCharacters with the small-table characters whose model belongs to the active scene, the list cut_UpdateCombatEffects walks."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c",
-    "verdict": "stateless",
-    "reason": "Converts a supermap grid point to world space and then to path grid coordinates, returning 0 when the first step fails."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c",
@@ -637,11 +626,6 @@
     "file": "src/Develop/DieGildeAddOn/game/ch_ValidateSceneObjects.c",
     "verdict": "stateless",
     "reason": "Runs the object table validation and the empty scene traversal hook."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c",
-    "verdict": "stateless",
-    "reason": "Converts a world position to grid cell coordinates by subtracting the grid origin, dividing by the cell size and rounding."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_dummy_nodes.c",
