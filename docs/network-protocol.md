@@ -191,9 +191,7 @@ at `14`.
 | 5 | Look up player record | Requested ID at `14`. Reply replaces that area with the `0x57`-byte record. |
 | 6 | Route lobby message | Destination ID at `18`. Zero broadcasts to active lobby connections. A directed message goes to the recipient and is echoed to the sender when distinct. |
 
-Sources: [lobby handlers](../src/Develop/DieGildeAddOn/command/lobbycommands.c),
-[ready request](../src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c),
-[leave request](../src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c).
+Sources: [lobby handlers and requests](../src/Develop/DieGildeAddOn/command/lobbycommands.c).
 
 ### Save transfer
 
@@ -457,7 +455,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 
 Lobby chat (`5f/06`) writes the sender ID at `14`, destination/channel at
 `18` and a 64-byte text field at `1c`. The writer NUL-terminates the text.
-[Lobby chat writer](../src/Develop/DieGildeAddOn/command/cm_SendChatMessage.c)
+[Lobby chat writer](../src/Develop/DieGildeAddOn/command/lobbycommands.c)
 
 ## Evidence limits
 
