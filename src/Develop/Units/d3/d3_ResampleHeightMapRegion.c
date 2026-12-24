@@ -24,7 +24,6 @@ void d3_ResampleHeightMapRegion(
 	int start_column;
 	int start_row;
 	int column;
-	int next_column;
 	int row;
 	float parameter_step;
 
@@ -78,32 +77,33 @@ void d3_ResampleHeightMapRegion(
 		}
 	}
 	for (row = MAX(start_row, 0); row < row_limit; row++) {
-		for (column = start_column; column < column_limit; column = next_column) {
+		for (column = start_column; column < column_limit; column += sample_spacing) {
 			float parameter;
 			float start_height;
 			float end_height;
 			float start_tangent;
 			float end_tangent;
 			int offset;
+			int row_offset;
 			int wrapped_column;
 			int next_wrapped_column;
 
+			row_offset = row * image_size;
 			wrapped_column = column & wrap_mask;
-			next_column = column + sample_spacing;
-			next_wrapped_column = next_column & wrap_mask;
-			start_height = pixels[row * image_size + wrapped_column];
-			end_height = pixels[row * image_size + (next_column & wrap_mask)];
-			start_tangent = pixels[row * image_size + ((wrapped_column + sample_spacing) & wrap_mask)] -
-							pixels[row * image_size + ((wrapped_column - sample_spacing) & wrap_mask)];
-			end_tangent = pixels[row * image_size + ((next_wrapped_column + sample_spacing) & wrap_mask)] -
-						  pixels[row * image_size + ((next_wrapped_column - sample_spacing) & wrap_mask)];
+			next_wrapped_column = (column + sample_spacing) & wrap_mask;
+			start_height = pixels[row_offset + wrapped_column];
+			end_height = pixels[row_offset + next_wrapped_column];
+			start_tangent = pixels[row_offset + ((wrapped_column + sample_spacing) & wrap_mask)] -
+							pixels[row_offset + ((wrapped_column - sample_spacing) & wrap_mask)];
+			end_tangent = pixels[row_offset + ((next_wrapped_column + sample_spacing) & wrap_mask)] -
+						  pixels[row_offset + ((next_wrapped_column - sample_spacing) & wrap_mask)];
 			for (offset = 1, parameter = parameter_step; offset < sample_spacing;
 				 offset++, parameter += parameter_step) {
 				if (column + offset >= image_size) {
 					break;
 				}
 				if (column + offset >= 0) {
-					pixels[row * image_size + column + offset] = (unsigned char) CLAMP(
+					pixels[row_offset + column + offset] = (unsigned char) CLAMP(
 						d3_EvalHermiteSpline(start_height, end_height, start_tangent, end_tangent, parameter)
 					);
 				}
