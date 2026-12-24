@@ -8,7 +8,6 @@
   "summary": "io_InitDirectInputMouse creates the DirectInput object and the mouse and keyboard devices in a fixed order. Any failing step ends the setup with return value 0. Afterwards the devices are released and taken back whenever the game window loses and regains the focus.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c",
       "function": "io_InitDirectInputMouse",
       "module": "GOLDTL",
       "va": "0x00411820",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_AcquireKeyboard.c",
       "function": "io_AcquireKeyboard",
       "module": "GOLDTL",
       "va": "0x004117c0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_AcquireMouse.c",
       "function": "io_AcquireMouse",
       "module": "GOLDTL",
       "va": "0x004117f0",
@@ -32,7 +29,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
       "function": "main_WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
@@ -143,7 +139,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The DirectInput interface is available.",
-      "src": "io_InitDirectInputMouse.c:60"
+      "src": "io_InitDirectInputMouse:12"
     },
     {
       "from": "none",
@@ -156,7 +152,7 @@
         "io_FormatInputError"
       ],
       "doc": "DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory.",
-      "src": "io_InitDirectInputMouse.c:62"
+      "src": "io_InitDirectInputMouse:14"
     },
     {
       "from": "dinput",
@@ -164,7 +160,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse device was created and its data format set.",
-      "src": "io_InitDirectInputMouse.c:80"
+      "src": "io_InitDirectInputMouse:32"
     },
     {
       "from": "dinput",
@@ -177,7 +173,7 @@
         "io_FormatInputError"
       ],
       "doc": "No mouse device or data format.",
-      "src": "io_InitDirectInputMouse.c:81"
+      "src": "io_InitDirectInputMouse:33"
     },
     {
       "from": "mouse-device",
@@ -185,7 +181,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse is configured. A failing cooperative level is only reported; setup continues.",
-      "src": "io_InitDirectInputMouse.c:107"
+      "src": "io_InitDirectInputMouse:59"
     },
     {
       "from": "mouse-device",
@@ -198,7 +194,7 @@
         "io_FormatInputError"
       ],
       "doc": "Event notification or buffer size could not be set.",
-      "src": "io_InitDirectInputMouse.c:108"
+      "src": "io_InitDirectInputMouse:60"
     },
     {
       "from": "mouse-config",
@@ -209,7 +205,7 @@
         "io_AcquireKeyboard"
       ],
       "doc": "The keyboard device was created.",
-      "src": "io_InitDirectInputMouse.c:126"
+      "src": "io_InitDirectInputMouse:78"
     },
     {
       "from": "mouse-config",
@@ -223,7 +219,7 @@
         "io_FormatInputError"
       ],
       "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
-      "src": "io_InitDirectInputMouse.c:127"
+      "src": "io_InitDirectInputMouse:79"
     },
     {
       "from": "keyboard-device",
@@ -231,7 +227,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
-      "src": "io_InitDirectInputMouse.c:131"
+      "src": "io_InitDirectInputMouse:83"
     },
     {
       "from": "keyboard-device",
@@ -244,7 +240,7 @@
         "io_FormatInputError"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
-      "src": "io_InitDirectInputMouse.c:142"
+      "src": "io_InitDirectInputMouse:94"
     },
     {
       "from": "keyboard-config",
@@ -258,7 +254,7 @@
         "io_BuildKeyTranslateTable"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInputMouse.c:153"
+      "src": "io_InitDirectInputMouse:105"
     },
     {
       "from": "acquired",
@@ -272,7 +268,7 @@
         "SetWindowPos"
       ],
       "doc": "The player switched to another program: the devices and sound drivers are released, the game timer is paused and the window is moved to the bottom.",
-      "src": "main_WindowProc.c:240"
+      "src": "main_WindowProc:73"
     },
     {
       "from": "acquired",
@@ -282,7 +278,7 @@
       "calls": [
         "SetWindowPos"
       ],
-      "src": "main_WindowProc.c:238"
+      "src": "main_WindowProc:71"
     },
     {
       "from": "released",
@@ -295,21 +291,21 @@
         "io_AcquireMouse"
       ],
       "doc": "The player came back. If the 3D device was lost the client waits for it and rebuilds its buffers, then the timer resumes, the sound drivers and both input devices are acquired again.",
-      "src": "main_WindowProc.c:228"
+      "src": "main_WindowProc:61"
     },
     {
       "from": "acquired",
       "to": "acquired",
       "event": "focus-gained",
       "doc": "Activation while the devices are already held changes nothing.",
-      "src": "main_WindowProc.c:193"
+      "src": "main_WindowProc:26"
     },
     {
       "from": "released",
       "to": "released",
       "event": "focus-lost",
       "doc": "A repeated deactivation changes nothing.",
-      "src": "main_WindowProc.c:234"
+      "src": "main_WindowProc:67"
     }
   ],
   "notes": [

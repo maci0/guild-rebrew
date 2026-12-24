@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 526" width="671" height="526" role="img" aria-labelledby="t d" data-machine="ui-d2-text-input-keys" data-body="0 74 671 452">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 526" width="671" height="526" role="img" aria-labelledby="t d" data-machine="ui-d2-text-input-keys" data-key="478db0800516" data-body="0 74 671 452">
 <title id="t">Input field key handling</title><desc id="d">Handles one key press for the input field that has the keyboard focus. Backspace deletes the last character, Enter ends the input, Tab moves the focus to the next or previous visible field of the same window, Escape and the function keys are left for others, and any other key appends a character if the field has room.</desc>
 <style>
 .fa-bg{fill:#0a1130}

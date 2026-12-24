@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 760" width="434" height="760" role="img" aria-labelledby="t d" data-machine="ui-d2-host-network-game" data-body="0 74 434 686">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 434 760" width="434" height="760" role="img" aria-labelledby="t d" data-machine="ui-d2-host-network-game" data-key="132f198d6981" data-body="0 74 434 686">
 <title id="t">Host a network game</title><desc id="d">Main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.</desc>
 <style>
 .fa-bg{fill:#0a1130}

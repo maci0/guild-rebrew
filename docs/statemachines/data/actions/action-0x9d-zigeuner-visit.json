@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9d.c",
       "function": "he_RunAction0x9d",
       "module": "GOLDTL",
       "va": "0x0057bd80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9d.c",
       "function": "he_StartAction0x9d",
       "module": "GOLDTL",
       "va": "0x0057bcb0",
@@ -122,7 +120,7 @@
       "to": "s0",
       "event": "create",
       "guard": "replica",
-      "src": "he_StartAction0x9d.c:19",
+      "src": "he_StartAction0x9d:7",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -133,7 +131,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x9d.c:26",
+      "src": "he_StartAction0x9d:14",
       "doc": "The person the service is aimed at does not exist. Nothing is delivered."
     },
     {
@@ -144,7 +142,7 @@
         "gm_TryRecordCrime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x9d.c:36",
+      "src": "he_StartAction0x9d:24",
       "doc": "The service is booked. Buying it counts as offence 0x1c by the customer against the target."
     },
     {
@@ -152,7 +150,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "replica || !cmd_done",
-      "src": "he_RunAction0x9d.c:24",
+      "src": "he_RunAction0x9d:7",
       "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
     },
     {
@@ -160,7 +158,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "replica || !cmd_done",
-      "src": "he_RunAction0x9d.c:24",
+      "src": "he_RunAction0x9d:7",
       "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
     },
     {
@@ -171,7 +169,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d.c:36",
+      "src": "he_RunAction0x9d:19",
       "doc": "The target person no longer exists. The action ends without further effect."
     },
     {
@@ -182,7 +180,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d.c:36",
+      "src": "he_RunAction0x9d:19",
       "doc": "The target person no longer exists. The action ends without further effect."
     },
     {
@@ -198,7 +196,7 @@
         "gm_RandomMod",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d.c:46",
+      "src": "he_RunAction0x9d:29",
       "doc": "The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning."
     },
     {
@@ -212,14 +210,14 @@
         "he_ChargeOrCurseZigeuner",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x9d.c:50",
+      "src": "he_RunAction0x9d:33",
       "doc": "The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner."
     },
     {
@@ -229,7 +227,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9d.c:55",
+      "src": "he_RunAction0x9d:38",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -239,7 +237,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9d.c:55",
+      "src": "he_RunAction0x9d:38",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

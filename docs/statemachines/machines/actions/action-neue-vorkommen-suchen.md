@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunNeueVorkommenSuchen.c:27` |
-| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen.c:38` |
-| 2 | 1 Wait for dismiss | tick |  | 1 Wait for dismiss | The player has not dismissed the message yet, so it stays open. |  |  | `he_RunNeueVorkommenSuchen.c:30` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen.c:35` |
-| 4 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen.c:35` |
-| 5 | 1 Wait for dismiss | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen.c:35` |
+| 0 | 0 Open popup | tick |  | 1 Wait for dismiss | The player is shown the message that a deposit of the named resource was found. |  | `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunNeueVorkommenSuchen:11` |
+| 1 | 1 Wait for dismiss | tick | `prompt_active && button == 2` | Freed | The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen:22` |
+| 2 | 1 Wait for dismiss | tick |  | 1 Wait for dismiss | The player has not dismissed the message yet, so it stays open. |  |  | `he_RunNeueVorkommenSuchen:14` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunNeueVorkommenSuchen:19` |
+| 4 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen:19` |
+| 5 | 1 Wait for dismiss | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunNeueVorkommenSuchen:19` |
 
 ## Events
 

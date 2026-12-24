@@ -9,7 +9,6 @@
   "stateVar": "gm_CachedDebugMode",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
       "function": "gm_DispatchDebugMode",
       "module": "GOLDTL",
       "va": "0x005365d0",
@@ -67,7 +66,7 @@
         "gm_DispatchDebugActionKeys"
       ],
       "doc": "Numpad 1 selects the action test keys. The same key press is then passed to that set.",
-      "src": "gm_DispatchDebugMode.c:19"
+      "src": "gm_DispatchDebugMode:5"
     },
     {
       "from": "*",
@@ -78,7 +77,7 @@
         "d2_DispatchDebugHotkey"
       ],
       "doc": "Numpad 2 selects the interface debug keys.",
-      "src": "gm_DispatchDebugMode.c:22"
+      "src": "gm_DispatchDebugMode:8"
     },
     {
       "from": "*",
@@ -89,7 +88,7 @@
         "gm_DispatchDebugSubsystemKeys"
       ],
       "doc": "Numpad 0 selects the subsystem toggles.",
-      "src": "gm_DispatchDebugMode.c:25"
+      "src": "gm_DispatchDebugMode:11"
     },
     {
       "from": "mode0",
@@ -99,7 +98,7 @@
         "gm_DispatchDebugSubsystemKeys"
       ],
       "doc": "Any other key is handled as a subsystem toggle key.",
-      "src": "gm_DispatchDebugMode.c:29"
+      "src": "gm_DispatchDebugMode:15"
     },
     {
       "from": "mode1",
@@ -109,7 +108,7 @@
         "gm_DispatchDebugActionKeys"
       ],
       "doc": "Any other key is handled as an action test key.",
-      "src": "gm_DispatchDebugMode.c:32"
+      "src": "gm_DispatchDebugMode:18"
     },
     {
       "from": "mode2",
@@ -119,7 +118,7 @@
         "d2_DispatchDebugHotkey"
       ],
       "doc": "Any other key is handled by the interface debug keys.",
-      "src": "gm_DispatchDebugMode.c:35"
+      "src": "gm_DispatchDebugMode:21"
     }
   ],
   "notes": [

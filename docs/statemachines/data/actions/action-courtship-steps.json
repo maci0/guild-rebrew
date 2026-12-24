@@ -9,14 +9,12 @@
   "stateVar": "action_record[0xb8] >= action_record[0xb9]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunCourtship.c",
       "function": "he_RunCourtship",
       "module": "GOLDTL",
       "va": "0x0054ca10",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
       "function": "he_StartCourtship",
       "module": "GOLDTL",
       "va": "0x0054c800",
@@ -99,7 +97,7 @@
         "steps_done = 0",
         "steps_required = calc_steps"
       ],
-      "src": "he_StartCourtship.c:65",
+      "src": "he_StartCourtship:46",
       "doc": "A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_StartCourtship writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset."
     },
     {

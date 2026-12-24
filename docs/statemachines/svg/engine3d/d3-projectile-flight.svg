@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 498" width="483" height="498" role="img" aria-labelledby="t d" data-machine="d3-projectile-flight" data-body="0 74 483 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 498" width="483" height="498" role="img" aria-labelledby="t d" data-machine="d3-projectile-flight" data-key="ce75eb0f57a7" data-body="0 74 483 424">
 <title id="t">Cannonball flight state</title><desc id="d">Each cannonball entry has a state word at +0x5c: 0 idle, 1 flying, 2 hit the terrain, 3 left the map. The step functions integrate the flight and set 2 or 3; d3_UpdateCannonProjectiles then removes the ball model, applies the impact and returns the entry to idle.</desc>
 <style>
 .fa-bg{fill:#0a1130}

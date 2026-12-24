@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "amt_SpawnHistoricalOfficeHolders",
-      "file": "src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ad1c0",
@@ -18,7 +17,6 @@
     },
     {
       "function": "amt_InitRulerEntity",
-      "file": "src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004adcd0",
@@ -26,7 +24,6 @@
     },
     {
       "function": "amt_RetireExpiredRulers",
-      "file": "src/Develop/DieGildeAddOn/game/amt_RetireExpiredRulers.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004acf60",
@@ -34,7 +31,6 @@
     },
     {
       "function": "amt_SetType26OfficeHolder",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8700",
@@ -42,7 +38,6 @@
     },
     {
       "function": "amt_SetOfficeType0x27Handle",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8730",
@@ -157,14 +152,14 @@
         "cm_RequestAllocSpieler"
       ],
       "doc": "The time of the next historical ruler has come, so his character is created.",
-      "src": "amt_SpawnHistoricalOfficeHolders.c:34"
+      "src": "amt_SpawnHistoricalOfficeHolders:19"
     },
     {
       "from": "vacant",
       "to": "vacant",
       "event": "spawn-check",
       "doc": "The slot is held, the list is exhausted or the next ruler's start year is still ahead.",
-      "src": "amt_SpawnHistoricalOfficeHolders.c:31"
+      "src": "amt_SpawnHistoricalOfficeHolders:16"
     },
     {
       "from": "requested",
@@ -184,7 +179,7 @@
         "gm_AdvanceHistoricalEntry"
       ],
       "doc": "The historical ruler takes office under his real name and title, and the first character of type 6 (the local player) is told. Mode 0x15 sets bit 0x1000 and writes the handle into the slot with role 0x26, any other mode sets 0x2000 and uses role 0x27. Name and title come from the historical entry. Message 0x42b3 or 0x42b5 is sent to that one character only, when the year counter is above 0. The historical entry pointer is advanced.",
-      "src": "amt_InitRulerEntity.c:157"
+      "src": "amt_InitRulerEntity:91"
     },
     {
       "from": "reigning",
@@ -197,14 +192,14 @@
         "he_PostEntityMessage"
       ],
       "doc": "Status 1 system command without a character, then the ruler is killed. Players get message 0x42b2 (slot 0x26) or 0x42b4 (slot 0x27).",
-      "src": "amt_RetireExpiredRulers.c:54"
+      "src": "amt_RetireExpiredRulers:25"
     },
     {
       "from": "reigning",
       "to": "reigning",
       "event": "retire-check",
       "doc": "The current ruler's end year is still ahead, so he stays in office.",
-      "src": "amt_RetireExpiredRulers.c:51"
+      "src": "amt_RetireExpiredRulers:22"
     },
     {
       "from": "reigning",
@@ -214,7 +209,7 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached.",
-      "src": "spiel.c:6957"
+      "src": "gm_KillSpieler:23"
     },
     {
       "from": "retiring",
@@ -224,19 +219,19 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "The requested kill of the retired ruler clears his slot as well.",
-      "src": "spiel.c:6957"
+      "src": "gm_KillSpieler:23"
     },
     {
       "from": "retiring",
       "to": "vacant",
       "event": "command-applied",
       "doc": "The ruler slot is empty again and the next historical ruler can be spawned.",
-      "src": "aemter.c:1525"
+      "src": "amt_ApplyOfficeAssignment:156"
     }
   ],
   "notes": [
     "amt_SetType26OfficeHolder and amt_SetOfficeType0x27Handle write the slot holder directly, scanning slots 41 down to 1. They do not change the slot status, which stays at its reset value 0 until a command touches the slot.",
-    "amt_InitRulerEntity also fills the whole 768 by 768 relation matrix with random values from -32 to 31 and zeroes the relation delta matrix every time a ruler is created (amt_InitRulerEntity.c:87).",
+    "amt_InitRulerEntity also fills the whole 768 by 768 relation matrix with random values from -32 to 31 and zeroes the relation delta matrix every time a ruler is created (amt_InitRulerEntity:21).",
     "It gives the ruler 16000000 units of the town's currency object, fixed stats and five random bytes of 210 to 251.",
     "The retire step compares gm_CurrentHistoricalRulerId and gm_CurrentHistoricalOfficeId entries. Both steps need both ruler slots to exist and return early otherwise.",
     "The office command in the retire step passes the first byte of the slot copy as slot id."

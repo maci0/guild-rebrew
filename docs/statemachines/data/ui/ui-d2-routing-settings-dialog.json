@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRoutingSettingsDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c",
       "module": "GOLDTL",
       "va": "0x004bf8e0",
       "status": "RELOC",
@@ -130,7 +129,7 @@
         "toggle_sent = 0",
         "gauge_sent = 0"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:53",
+      "src": "d2_RunRoutingSettingsDialog:11",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -150,7 +149,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:86",
+      "src": "d2_RunRoutingSettingsDialog:44",
       "doc": "The player is done with the settings."
     },
     {
@@ -160,7 +159,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:86",
+      "src": "d2_RunRoutingSettingsDialog:44",
       "doc": "The player leaves the dialog. Slider changes are still committed."
     },
     {
@@ -171,7 +170,7 @@
         "route_cleared = 1",
         "close_requested = 2"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:92",
+      "src": "d2_RunRoutingSettingsDialog:50",
       "calls": [
         "rt_FreeRoutePoints",
         "d2_ClearRoutePointSlot",
@@ -190,7 +189,7 @@
         "mode33 = !mode33",
         "toggle_sent++"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:110",
+      "src": "d2_RunRoutingSettingsDialog:68",
       "calls": [
         "cm_BeginPacketFieldDelta",
         "cm_AppendCommandSyncField",
@@ -203,14 +202,14 @@
       "to": "commit",
       "event": "frame",
       "guard": "close_requested != 0",
-      "src": "d2_RunRoutingSettingsDialog.c:85",
+      "src": "d2_RunRoutingSettingsDialog:43",
       "doc": "The dialog was asked to close and goes on to commit the slider."
     },
     {
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunRoutingSettingsDialog.c:85",
+      "src": "d2_RunRoutingSettingsDialog:43",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     },
     {
@@ -220,7 +219,7 @@
       "actions": [
         "gauge_sent = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:119",
+      "src": "d2_RunRoutingSettingsDialog:77",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -234,7 +233,7 @@
     {
       "from": "commit",
       "to": "closed",
-      "src": "d2_RunRoutingSettingsDialog.c:127",
+      "src": "d2_RunRoutingSettingsDialog:85",
       "calls": [
         "d2_DestroyForm",
         "io_ClearInputState"

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 346" width="630" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-hover-latch" data-body="0 74 630 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 346" width="630" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-hover-latch" data-key="2e92ddf302f1" data-body="0 74 630 272">
 <title id="t">Held right button hover latch</title><desc id="d">Holding the right mouse button over a control asks for information about it. The control is latched while the button stays down and the cursor stays within 5 pixels. Tooltips read the latch to decide what to explain.</desc>
 <style>
 .fa-bg{fill:#0a1130}

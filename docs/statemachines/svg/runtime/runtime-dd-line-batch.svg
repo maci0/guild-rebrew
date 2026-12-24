@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789 600" width="789" height="600" role="img" aria-labelledby="t d" data-machine="runtime-dd-line-batch" data-body="0 74 789 526">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789 600" width="789" height="600" role="img" aria-labelledby="t d" data-machine="runtime-dd-line-batch" data-key="8ae0b6d2f810" data-body="0 74 789 526">
 <title id="t">2D line batch</title><desc id="d">dd_BeginLines, dd_Line and dd_EndLines draw screen space lines in one batch. Begin locks the line vertex buffer, each line adds two vertices, and End unlocks the buffer and draws all lines as a line list. The vertex counter is -1 outside of a batch, and calls in the wrong order report a message.</desc>
 <style>
 .fa-bg{fill:#0a1130}

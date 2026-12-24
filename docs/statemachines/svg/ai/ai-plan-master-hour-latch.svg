@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 516" width="706" height="516" role="img" aria-labelledby="t d" data-machine="ai-plan-master-hour-latch" data-body="0 74 706 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 516" width="706" height="516" role="img" aria-labelledby="t d" data-machine="ai-plan-master-hour-latch" data-key="503435377624" data-body="0 74 706 442">
 <title id="t">Product reset latch at hours 8 and 13</title><desc id="d">Bit 0x100 of the Meister's flag word f_1b4 makes the graveyard Meister drop his remembered product (f_1bc) exactly once when the clock reaches hour 8 and once at hour 13. In all other hours the bit is cleared and the remembered product is kept as long as it can be produced.</desc>
 <style>
 .fa-bg{fill:#0a1130}

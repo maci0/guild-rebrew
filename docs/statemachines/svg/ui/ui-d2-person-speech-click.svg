@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2145 1199" width="2145" height="1199" role="img" aria-labelledby="t d" data-machine="ui-d2-person-speech-click" data-body="0 74 2145 1125">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2145 1199" width="2145" height="1199" role="img" aria-labelledby="t d" data-machine="ui-d2-person-speech-click" data-key="dce5e065e22d" data-body="0 74 2145 1125">
 <title id="t">What a clicked person says</title><desc id="d">When the player clicks a person in the street, that person says something: a hint about the job they are doing (crimes included), a comment on the state of the town, or a remark on a recent event. The function picks one text and hands it to the label above the character.</desc>
 <style>
 .fa-bg{fill:#0a1130}

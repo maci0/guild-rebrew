@@ -9,14 +9,12 @@
   "stateVar": "d2_DependencyDiagramNodes[i].state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "d2_UpdateDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050ee80",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "d2_BuildDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050e830",

@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "ai_UpdateEntityTurn",
-      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
       "module": "GOLDTL",
       "va": "0x0047d810",
       "basis": "source"
     },
     {
       "function": "ai_SelectEntityMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c",
       "module": "GOLDTL",
       "va": "0x00495180",
       "basis": "source"
     },
     {
       "function": "ai_RunSelectedMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c",
       "module": "GOLDTL",
       "va": "0x00495690",
       "basis": "source"
@@ -119,7 +116,7 @@
         "ai_BuildActionCandidates"
       ],
       "doc": "The character's turn reaches the decision part; the list of possible target persons is rebuilt.",
-      "src": "ai_UpdateEntityTurn.c:110"
+      "src": "ai_UpdateEntityTurn:73"
     },
     {
       "from": "candidates",
@@ -127,7 +124,7 @@
       "event": "step",
       "guard": "busy",
       "doc": "A busy or jailed character cannot start anything this turn.",
-      "src": "ai_UpdateEntityTurn.c:112"
+      "src": "ai_UpdateEntityTurn:75"
     },
     {
       "from": "candidates",
@@ -137,7 +134,7 @@
         "ai_SelectEntityMethod"
       ],
       "doc": "The character is free and looks for the most rewarding action.",
-      "src": "ai_UpdateEntityTurn.c:112"
+      "src": "ai_UpdateEntityTurn:75"
     },
     {
       "from": "selecting",
@@ -145,7 +142,7 @@
       "event": "step",
       "guard": "pick == 0",
       "doc": "No method could produce a plan; the turn ends without an action.",
-      "src": "ai_UpdateEntityTurn.c:112"
+      "src": "ai_UpdateEntityTurn:75"
     },
     {
       "from": "selecting",
@@ -153,7 +150,7 @@
       "event": "step",
       "guard": "!changed",
       "doc": "The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time.",
-      "src": "ai_UpdateEntityTurn.c:113"
+      "src": "ai_UpdateEntityTurn:76"
     },
     {
       "from": "selecting",
@@ -163,7 +160,7 @@
         "ai_RunSelectedMethod"
       ],
       "doc": "A new plan exists and is carried out now.",
-      "src": "ai_UpdateEntityTurn.c:115"
+      "src": "ai_UpdateEntityTurn:78"
     },
     {
       "from": "running",
@@ -174,7 +171,7 @@
         "executed = pick"
       ],
       "doc": "The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1.",
-      "src": "ai_RunSelectedMethod.c:65"
+      "src": "ai_RunSelectedMethod:49"
     },
     {
       "from": "running",
@@ -184,7 +181,7 @@
         "executed = 0"
       ],
       "doc": "The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3.",
-      "src": "ai_RunSelectedMethod.c:74"
+      "src": "ai_RunSelectedMethod:58"
     }
   ],
   "notes": [

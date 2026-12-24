@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_QueryEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016460",
       "basis": "source"
     },
     {
       "function": "gm_NextEntityQueryMatch",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502850",
       "basis": "source"
     },
     {
       "function": "gm_NextQueryItemMatch",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "basis": "source"
     }
   ],
@@ -132,7 +129,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is written. Shown as idle for simplicity.",
-      "src": "spiel.c:3198"
+      "src": "SERVER.gm_QueryEntities:8"
     },
     {
       "from": "*",
@@ -144,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset.",
-      "src": "spiel.c:3255"
+      "src": "SERVER.gm_QueryEntities:65"
     },
     {
       "from": "*",
@@ -156,7 +153,7 @@
         "ret = 0"
       ],
       "doc": "The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code.",
-      "src": "spiel.c:3269"
+      "src": "SERVER.gm_QueryEntities:79"
     },
     {
       "from": "*",
@@ -166,7 +163,7 @@
         "active = 1"
       ],
       "doc": "With tag 7 the cursor is the base of lpObjekteINST.",
-      "src": "spiel.c:3273"
+      "src": "SERVER.gm_QueryEntities:83"
     },
     {
       "from": "armed",
@@ -180,7 +177,7 @@
         "gm_NextEntityQueryMatch"
       ],
       "doc": "The first object that passes the filters is handed to the caller.",
-      "src": "spiel.c:3274"
+      "src": "SERVER.gm_QueryEntities:84"
     },
     {
       "from": "armed",
@@ -194,7 +191,7 @@
         "gm_NextEntityQueryMatch"
       ],
       "doc": "Nothing in the container passes the filters.",
-      "src": "spiel.c:3274"
+      "src": "SERVER.gm_QueryEntities:84"
     },
     {
       "from": "stale",
@@ -206,7 +203,7 @@
         "ret = 1"
       ],
       "doc": "Continues from the previous query's cursor with the new filters.",
-      "src": "spiel.c:2676"
+      "src": "gm_NextEntityQueryMatch:15"
     },
     {
       "from": "stale",
@@ -218,7 +215,7 @@
         "ret = 0"
       ],
       "doc": "Nothing passes the filters from the old position on.",
-      "src": "spiel.c:2673"
+      "src": "gm_NextEntityQueryMatch:12"
     },
     {
       "from": "matched",
@@ -229,7 +226,7 @@
         "ret = 1"
       ],
       "doc": "The next matching object is handed to the caller.",
-      "src": "spiel.c:2685"
+      "src": "gm_NextEntityQueryMatch:24"
     },
     {
       "from": "matched",
@@ -240,7 +237,7 @@
         "ret = 0"
       ],
       "doc": "No further object matches, the lookup is over.",
-      "src": "spiel.c:2777"
+      "src": "gm_NextEntityQueryMatch:116"
     },
     {
       "from": "exhausted",
@@ -250,7 +247,7 @@
         "ret = 0"
       ],
       "doc": "The search is over and finds no further object.",
-      "src": "spiel.c:2673"
+      "src": "gm_NextEntityQueryMatch:12"
     },
     {
       "from": "idle",
@@ -260,13 +257,13 @@
         "ret = 0"
       ],
       "doc": "No lookup is running, so there is nothing to return.",
-      "src": "spiel.c:2673"
+      "src": "gm_NextEntityQueryMatch:12"
     }
   ],
   "notes": [
     "Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.",
     "The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.",
-    "gm_NextQueryItemMatch (spiel.c:3039) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
-    "gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (spiel.c:3191): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth)."
+    "gm_NextQueryItemMatch (gm_NextQueryItemMatch:1) is a second iterator over the same globals that returns on the first match without advancing past it. No target has a row for it, and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.",
+    "gm_QueryEntities: GOLD 0x004ffe90, GOLDDE 0x004ffe90, GOLDTL 0x00502cd0, GOLDDETL 0x004ee060, SERVER 0x10016460 and SERVERDE 0x10014d10. gm_ff_Objekt is its name in the server's log text. The client body was compared line by line with the server body (SERVER.gm_QueryEntities:1): same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth)."
   ]
 }

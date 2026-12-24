@@ -52,11 +52,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl.c:68` |
-| 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl.c:69` |
-| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl.c:73` |
-| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl.c:94` |
-| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl.c:98` |
+| 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl:41` |
+| 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl:42` |
+| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl:46` |
+| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl:67` |
+| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl:71` |
 
 ## Events
 

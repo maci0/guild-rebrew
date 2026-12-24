@@ -9,21 +9,18 @@
   "stateVar": "slot flag 0x400, then 0x8",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_AcceptConnections",
       "module": "SERVER",
       "va": "0x1000a080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",
@@ -115,7 +112,7 @@
     {
       "id": "no-host-start",
       "label": "Started without host",
-      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at server.c:388: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further.",
+      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets runs at ServerMainThread:171: it closes every client socket and the listen socket, calls WSACleanup, frees the entities and shuts down the allocator and the log. ServerMainThread then still sends the start commands (payload 2) into the slot buffers; their sockets are closed, and what follows was not traced further.",
       "kind": "final"
     }
   ],
@@ -125,14 +122,14 @@
       "to": "host",
       "event": "accept",
       "guard": "slot_index == 0",
-      "src": "server.c:1054",
+      "src": "srv_AcceptConnections:63",
       "doc": "The first seat is taken, so this client becomes the host."
     },
     {
       "from": "no-host",
       "to": "no-host",
       "event": "accept",
-      "src": "server.c:1054",
+      "src": "srv_AcceptConnections:63",
       "doc": "A client in another seat joins as a normal player."
     },
     {
@@ -145,7 +142,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:1323",
+      "src": "srv_LoadBuf:57",
       "doc": "A normal player is told its connection id and that it is not the host."
     },
     {
@@ -158,14 +155,14 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:1323",
+      "src": "srv_LoadBuf:57",
       "doc": "The host is told its connection id and that it is the host."
     },
     {
       "from": "host",
       "to": "session-ended",
       "event": "leave",
-      "src": "server.c:353",
+      "src": "ServerMainThread:136",
       "doc": "The host left the lobby, so the server shuts the session down."
     },
     {
@@ -175,7 +172,7 @@
       "actions": [
         "start_payload = 9"
       ],
-      "src": "server.c:438",
+      "src": "ServerMainThread:221",
       "doc": "The lobby is over and the host is told to send the savegame."
     },
     {
@@ -189,13 +186,13 @@
         "srv_CleanupSockets",
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:388",
+      "src": "ServerMainThread:171",
       "doc": "No host exists when the lobby ends. Instead of asking anyone for a savegame the server tears down its sockets and its game state with srv_CleanupSockets."
     }
   ],
   "notes": [
-    "A leave request from a non host slot only closes that slot (server.c:362).",
-    "The reply to command 3 carries the connection id at +0x14 and 1 for the host or 2 for other clients at +0x18 (server.c:1320).",
-    "SERVERDE writes the same two reply fields with an if and else instead of a conditional expression (server.c:1311)."
+    "A leave request from a non host slot only closes that slot (ServerMainThread:145).",
+    "The reply to command 3 carries the connection id at +0x14 and 1 for the host or 2 for other clients at +0x18 (srv_LoadBuf:54).",
+    "SERVERDE writes the same two reply fields with an if and else instead of a conditional expression (srv_LoadBuf:45)."
   ]
 }

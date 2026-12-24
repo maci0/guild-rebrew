@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 586" width="997" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-schwarzes-brett-dialog" data-body="0 74 997 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 997 586" width="997" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-schwarzes-brett-dialog" data-key="d433b6eec6fc" data-body="0 74 997 512">
 <title id="t">Schwarzes Brett (notice board) dialog: take down a pamphlet</title><desc id="d">The player reads the Schwarzes Brett (public notice board) and can take down pamphlets. It lists up to 4 running pamphlet campaigns (action kind 0x35, HE_PAMPHLET) with a button each. Pressing a button costs 2 action points: the action gets the current game time as its due time and is sent with cm_SendSetHE and state -1, which ends it. The list is rebuilt every 500 game ticks. A right click closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

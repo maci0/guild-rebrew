@@ -1,1103 +1,1095 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowWrappedText.c",
+    "functions": ["d2_ShowWrappedText"],
     "verdict": "stateless",
     "reason": "Creates a text element through d2_ShowTxt, clears its value, sets the wrap width and font; no state is kept."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShutdownOverlayState.c",
+    "functions": ["d2_ShutdownOverlayState"],
     "verdict": "stateless",
     "reason": "Shutdown cleanup: releases the cursor surface and the three overlay texture slots plus the large one and resets their keys to -1; no machine tracks these slots."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShutdownTutorial.c",
+    "functions": ["d2_ShutdownTutorial"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Releases the six tutorial sample banks and node list, destroys the tutorial forms and zeroes d2_TutorialState, d2_TutorialActive and d2_TutorialPaused, returning the lesson to its idle state."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SortCrimeRecordsByKind.c",
+    "functions": ["d2_SortCrimeRecordsByKind"],
     "verdict": "stateless",
     "reason": "Selection sort of the crime record array by the kind byte at +0x1c."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SwapWordBytesExceptLast.c",
+    "functions": ["d2_SwapWordBytesExceptLast"],
     "verdict": "stateless",
     "reason": "Byte-swaps each 16-bit word of a buffer except the last one and returns 1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SubRefcount.c",
+    "functions": ["d2_SubRefcount"],
     "verdict": "part-of",
     "machine": "ui-element-destroy",
     "reason": "Decrements the resource refcount at +0x40 of a file object table entry (redirected for alias kinds 5 and 8), reporting an error when it is already zero."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SwitchKanoneMode.c",
+    "functions": ["d2_SwitchKanoneMode"],
     "verdict": "part-of",
     "machine": "ui-d2-kanone-ui",
     "reason": "Modal two phase animation that slides the cannon and camera nodes out, swaps the visible ammunition object, stores the new ammunition type in f_a0 and slides back in."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c",
+    "functions": ["d2_SyncProduktionSlotGrid"],
     "verdict": "part-of",
     "machine": "ui-d2-produktion-stock-slot",
     "reason": "Claims and frees the 16 d2_StockUiSlots for the item types in storage, refreshes their fill and capacity values, and on a click on a fill element cycles the stored fill level 0 to 4 and sends it to the server."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ToggleActionPopupBar.c",
+    "functions": ["d2_ToggleActionPopupBar"],
     "verdict": "part-of",
     "machine": "ui-d2-action-popup-focus",
     "reason": "Hides the open action popup bar and its slot forms, then either opens the bar again (counting used slots) or sets d2_ActionPopupCount and d2_ActionPopupSelectedIndex to -1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ToggleMouseClipBounds.c",
+    "functions": ["d2_ToggleMouseClipBounds"],
     "verdict": "stateless",
     "reason": "Saves the four mouse clip bounds and widens them to +-32000, or restores the saved values; a save and restore pair with no state tested elsewhere."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_TurnBookPagesBack.c",
+    "functions": ["d2_TurnBookPagesBack"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
     "reason": "Wrapper that turns the open book two pages back through d2_TurnBookPages."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_TurnBookPagesForward.c",
+    "functions": ["d2_TurnBookPagesForward"],
     "verdict": "part-of",
     "machine": "ui-d2-paged-panel",
     "reason": "Wrapper that turns the open book two pages forward through d2_TurnBookPages."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_TutorialAllowsFlag.c",
+    "functions": ["d2_TutorialAllowsFlag"],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Guard that answers whether the current tutorial step permits an action bit: always yes without a tutorial, no while state 5 or field +0x3c is 2 or the timer is paused, else tests the step's mask at +0x68."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_WindowScrollChangedNoop.c",
+    "functions": ["d2_WindowScrollChangedNoop"],
     "verdict": "stateless",
     "reason": "Empty callback for a window scroll change."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c",
+    "functions": ["d2_WaitHistoryMissionDialog"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_mission_dialogs.c",
+    "functions": ["d2_DispatchMissionBriefing", "d2_DispatchMissionDialog", "d2_HandleMissionTurnEnd"],
     "verdict": "machine",
     "machine": "ui-d2-mission-turn-end-dialogs"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SubDisplayCounter.c",
+    "functions": ["d2_SubDisplayCounter"],
     "verdict": "machine",
     "machine": "ui-d2-display-counter-slots"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_camera_bookmarks.c",
+    "functions": ["d2_ClearBookmarkSlot", "d2_ResetBookmarkSlots", "d2_RunGebHotkeysDialog"],
     "verdict": "part-of",
     "machine": "app-frame-hotkeys",
     "reason": "Resets and clears the 11 main_CameraBookmarks slots (F1 to F11 scan codes) and runs the building hotkey dialog that saves or clears the selected slot; the hotkeys that use the slots live in app-frame-hotkeys."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_duell_prompts.c",
+    "functions": ["d2_PromptDuellAcceptDialog", "d2_PromptDuellChoiceDialog", "d2_RunDuellPromptDialog"],
     "verdict": "part-of",
     "machine": "cut-duel-move",
     "reason": "Duel prompt dialogs under a turn timer: the first round asks accept (state[0x94] 1) or refuse (0), later rounds store the chosen move 2, 3 or 4 in state[0x94], which cut-duel-move reads as the choice."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_form_controls.c",
+    "functions": [
+      "d2_CenterForm",
+      "d2_CenterWindow",
+      "d2_GetFormControl",
+      "d2_GetFormControlValue",
+      "d2_SetControlValue"
+    ],
     "verdict": "stateless",
     "reason": "Centers a window or form on screen with scale and clamping, and gets or sets form control values by index."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_gui.c",
+    "functions": ["d2_SetElementImage"],
     "verdict": "part-of",
     "machine": "ui-element-lifecycle",
     "reason": "Replaces a control's image, dropping the old resource refcount and taking one on the new resource for kinds below 0x40, and resets its size and clip fields."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_hud_rect_slots.c",
+    "functions": ["d2_AllocHudRectSlot", "d2_FreeHudRectSlot"],
     "verdict": "machine",
     "machine": "ui-d2-hud-rect-slots"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_paintbox_drawing.c",
+    "functions": ["d2_ClearPaintbox", "d2_ClearPaintboxRect", "d2_DrawShape"],
     "verdict": "stateless",
     "reason": "Clears the current window's paintbox surface, or a rectangle of it, and draws a resource shape into it, reporting an error when the window or paintbox is missing."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_perfume_production_menus.c",
+    "functions": ["d2_RunMixingProductionMenu", "d2_RunParfumerieProductionMenu"],
     "verdict": "part-of",
     "machine": "gebaeude-room-menus-high",
     "reason": "Room menu loops of the Parfumerie and the mixing workshop: register the contact hotspots allowed by d2_SelectedEntityUiFlags and open Produktion, Transport, Personalbuch, Lager, Handel suchen or Meisterbrief on a click (the mixing menu belongs to gebaeude-room-menus-low)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c",
+    "functions": ["d2_ChooseProfession", "d2_RefreshNetLobbyChatLog"],
     "verdict": "part-of",
     "machine": "ui-d2-net-lobby-setup",
     "reason": "Profession picker of the network lobby that stores the chosen profession in d2_PlayerProfession, and the lobby chat refresh that scrolls the log when d2_LobbyChatLineCount grows past d2_LobbyChatPrevLineCount."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c",
+    "functions": ["d2_RunGelageDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-inventory-item-slot",
     "reason": "Opens the inventory panel once (only while d2_InventoryPanelWindowId is -1) and resets its six item buttons; also holds the Gelage (feast) dialog launched from the workshop HUDs, which sends the chosen amount as packet type 0x38."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_radio_slots.c",
-    "verdict": "stateless",
-    "reason": "Only the definition of the d2_RadioSlots array; no code."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_route_state.c",
-    "verdict": "stateless",
-    "reason": "Only defines three globals of the trade route editor (list head, radio slot count, radio group id); no code."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_initial_state.c",
-    "verdict": "stateless",
-    "reason": "Start values of variables only, no function."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_scroll_perga.c",
+    "functions": ["d2_CreateScrollPerga", "d2_UpdateScrollPerga"],
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
     "reason": "Creates the parchment scroll form only while d2_ScrollPergaForm is -1 and animates its top and bottom roll frames from the window scroll offset."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_shape_bank.c",
+    "functions": ["d2_AppendShapeToBank", "d2_SetShapeBankPalette"],
     "verdict": "stateless",
     "reason": "Copies a palette into a shape bank and appends a shape to a bank buffer, initialising the header on first use and tracking count and maximum size."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_tutorial.c",
+    "functions": [
+      "d2_CloseTutorialProgress",
+      "d2_HideTutorialHint",
+      "d2_IsTutorialInactive",
+      "d2_ResetTutorialStep",
+      "d2_StartTutorialWithPages"
+    ],
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Tutorial helpers: hide the hint form, destroy the progress dialog, reset the step fields +0x1c and +0x20, test d2_TutorialActive, and start the tutorial with a five page argument."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c",
+    "functions": ["d3snd_PlaySoundEffectIfAllowed"],
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
     "reason": "Plays a sound effect unless cut_SkipMode is set, so skipped cutscenes stay silent."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hst_ShowDueHistoryScroll.c",
+    "functions": ["hst_ShowDueHistoryScroll"],
     "verdict": "part-of",
     "machine": "history-text-reader",
     "reason": "Requests system message 5, spins the command queue while hst_DueHistoryScrollActive is set, then shows the text scroll for hst_HistoryTextActive 1 or the history scroll dialog for 2."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_FrameLoopNoop.c",
+    "functions": ["main_FrameLoopNoop"],
     "verdict": "stateless",
     "reason": "Empty frame loop callback."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_AcceptRenderState.c",
+    "functions": ["shp_AcceptRenderState"],
     "verdict": "stateless",
     "reason": "Returns 1 unconditionally."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_BuildLightTable.c",
+    "functions": ["shp_BuildLightTable"],
     "verdict": "stateless",
     "reason": "Allocates the 64K entry 16 bit light table and fills it with every color brightened by a bias, clamped at 255 per channel; also holds a clip rect setter."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_ConvertTo16.c",
+    "functions": ["shp_ConvertTo16"],
     "verdict": "stateless",
     "reason": "Routes a 24 bit or 8 bit shape to the matching 16 bit converter when mode is 1."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBank.c",
+    "functions": ["shp_ShowShapeFromBank"],
     "verdict": "stateless",
     "reason": "Blits shape idx of a shape bank, failing on a null bank or an index past the count."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBankWithMode.c",
+    "functions": ["shp_ShowShapeFromBankWithMode"],
     "verdict": "stateless",
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 5 and restored afterwards."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_WriteFrameOffsets.c",
+    "functions": ["shp_WriteFrameOffsets"],
     "verdict": "stateless",
     "reason": "Copies the frame offset table into a shape header at its stored offset."
   },
   {
-    "file": "src/Develop/Units/d2.v1/shp_bank_rendering.c",
+    "functions": ["shp_ShowShapeFromBankRle", "shp_SuppressBankEntryDraw"],
     "verdict": "stateless",
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 1 (RLE) or 3 and restored afterwards."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_ResourceShutdownNoop.c",
+    "functions": ["vfs_ResourceShutdownNoop"],
     "verdict": "stateless",
     "reason": "Empty resource shutdown hook."
   },
   {
-    "file": "src/Develop/Units/d3/AttachAnimLoopedToAll.c",
+    "functions": ["AttachAnimLoopedToAll"],
     "verdict": "stateless",
     "reason": "Scene script command that copies two names and two ints into a query and runs d3_AttachMatchingAnimation over every object of the active scene."
   },
   {
-    "file": "src/Develop/Units/d3/CameraFlightEnhanced.c",
+    "functions": ["CameraFlightEnhanced"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight, parks the script on itself through +0xc60 in wait mode, and on later polls keeps waiting while d3_CameraAnimating or d3_ActiveCameraAnimation is set."
   },
   {
-    "file": "src/Develop/Units/d3/CompareVector3WithinTolerance.c",
+    "functions": ["CompareVector3WithinTolerance"],
     "verdict": "stateless",
     "reason": "Returns 1 when all three components of two vectors differ by at most eps."
   },
   {
-    "file": "src/Develop/Units/d3/CreateObject.c",
+    "functions": ["CreateObject"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at x, y, z with zero rotation (GOLD also updates its lighting)."
   },
   {
-    "file": "src/Develop/Units/d3/CreateObjectAtDummy.c",
+    "functions": ["CreateObjectAtDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that spawns a model at a dummy node's world position and rotation."
   },
   {
-    "file": "src/Develop/Units/d3/CreateObjectGroupAtDummy.c",
+    "functions": ["CreateObjectGroupAtDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that loads an object file and places it at a dummy node's world position and rotation."
   },
   {
-    "file": "src/Develop/Units/d3/CreateParticle.c",
+    "functions": ["CreateParticle"],
     "verdict": "stateless",
     "reason": "Scene script command that creates a 100 particle blood system and seeds each particle's position, height and alpha."
   },
   {
-    "file": "src/Develop/Units/d3/CreateRain.c",
+    "functions": ["CreateRain"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper around d3_CreateRain."
   },
   {
-    "file": "src/Develop/Units/d3/DeleteRain.c",
+    "functions": ["DeleteRain"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper around d3_DestroyRain."
   },
   {
-    "file": "src/Develop/Units/d3/DetachAnimFromAll.c",
+    "functions": ["DetachAnimFromAll"],
     "verdict": "stateless",
     "reason": "Scene script command that removes animations whose name contains the argument from every object of the active scene."
   },
   {
-    "file": "src/Develop/Units/d3/FindTableEntryIndex.c",
+    "functions": ["FindTableEntryIndex"],
     "verdict": "lookup",
     "reason": "Maps a binary chunk tag to its index in the 0x40 entry handler table, returning 0x27 when the tag is not found before the 0x28 terminator."
   },
   {
-    "file": "src/Develop/Units/d3/GetObjectHandle.c",
+    "functions": ["GetObjectHandle"],
     "verdict": "stateless",
     "reason": "Scene script command that finds a scene object by id and logs a script error when it is missing."
   },
   {
-    "file": "src/Develop/Units/d3/GetRndObjectHandle.c",
+    "functions": ["GetRndObjectHandle"],
     "verdict": "stateless",
     "reason": "Scene script command that collects up to 32 sub-objects matching a name and returns a random one."
   },
   {
-    "file": "src/Develop/Units/d3/GetVideoWindow.c",
+    "functions": ["GetVideoWindow"],
     "verdict": "stateless",
     "reason": "Returns the window handle of a video list node found by id, or 0."
   },
   {
-    "file": "src/Develop/Units/d3/LightCalc.c",
+    "functions": ["LightCalc"],
     "verdict": "stateless",
     "reason": "Scene script command wrapper that calls UpdateSceneLighting with its byte argument."
   },
   {
-    "file": "src/Develop/Units/d3/NewCameraFlight.c",
+    "functions": ["NewCameraFlight"],
     "verdict": "part-of",
     "machine": "script-command-call",
     "reason": "Blocking scene script command: starts a six waypoint camera flight (duration / 14), parks the script on itself through +0xc60 in wait mode and keeps it waiting while the camera still animates."
   },
   {
-    "file": "src/Develop/Units/d3/RenameObject.c",
+    "functions": ["RenameObject"],
     "verdict": "stateless",
     "reason": "Scene script command that copies the source name over the destination name buffer."
   },
   {
-    "file": "src/Develop/Units/d3/SaveGroup.c",
+    "functions": ["SaveGroup"],
     "verdict": "stateless",
     "reason": "Writes a list of scene nodes to a group file, re-parenting them under their common parent first, and refuses roots with different parents."
   },
   {
-    "file": "src/Develop/Units/d3/SelectAllTextureSets.c",
+    "functions": ["SelectAllTextureSets"],
     "verdict": "stateless",
     "reason": "Scene script command that selects the matching texture set on every object of the active scene whose name matches."
   },
   {
-    "file": "src/Develop/Units/d3/SetCameraToDummy.c",
+    "functions": ["SetCameraToDummy"],
     "verdict": "stateless",
     "reason": "Scene script command that moves the active camera to a named dummy's position and rotation, logging a script error when it is missing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_DestroyCharacter.c",
+    "functions": ["ch_DestroyCharacter"],
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateAnimDelta.c",
+    "functions": ["d3_AccumulateAnimDelta"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Moves a node by the summed keyframe position deltas between the slot's stored key and time and the new ones, then stores the new key and time in the slot (+0xc, +0x10)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateMeshCounts.c",
+    "functions": ["d3_AccumulateMeshCounts"],
     "verdict": "stateless",
     "reason": "Adds two pending mesh counters into their totals and zeroes them."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateMeshHeightRange.c",
+    "functions": ["d3_AccumulateMeshHeightRange"],
     "verdict": "stateless",
     "reason": "Walks a node tree and widens the min and max height of mesh triangles that overlap a box, returning 1 when no mesh was found."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateObjectBounds.c",
+    "functions": ["d3_AccumulateObjectBounds"],
     "verdict": "stateless",
     "reason": "Scene visitor that widens a bounding box by the eight bound corners of a mesh object."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AccumulateObjectLights.c",
+    "functions": ["d3_AccumulateObjectLights"],
     "verdict": "stateless",
     "reason": "GOLD helper that adds the light of each point light and the sun lights in a query list to the vertex or face colors of one mesh object; nothing persists beyond the colors it adds."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireBackBuffer.c",
+    "functions": ["d3_AcquireBackBuffer"],
     "verdict": "stateless",
     "reason": "Calls the Direct3D device method at vtable +0x40 to fetch back buffer 0 into the screen surface record."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireFloorTextureCacheSlot.c",
+    "functions": ["d3_AcquireFloorTextureCacheSlot"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD floor texture cache: returns the first empty slot or else the least recently stamped one, restamping it and clearing +0x58 of the texture it held, so the tile is rebuilt by the texture build pass."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireFloorTileTexture.c",
+    "functions": ["d3_AcquireFloorTileTexture"],
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "GOLD: returns the cached texture for a terrain patch or fills a reclaimed cache slot with the patch cells, creating the texture on first use and clearing the built flag at slot +0x40 so the build pass draws it again."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireModel.c",
+    "functions": ["d3_AcquireModel"],
     "verdict": "part-of",
     "machine": "d3-lod-mode",
     "reason": "Returns a cached model by variant name or loads it and its shadow variant, bumping their use count at +0x1e0, and in d3_LODMode 1 also loads LOD levels 1 and 2."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AcquireSlot170.c",
+    "functions": ["d3_AcquireSlot170"],
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
     "reason": "Reserves a gm_CannonTowers slot for an id, returning 1 if the id already holds one; because the test is free >= -1, a full table writes the id to index -1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AddFLChunk.c",
+    "functions": ["d3_AddFLChunk"],
     "verdict": "stateless",
     "reason": "Converts a fast mesh file: merges duplicate points, removes duplicate and unused materials, rotates points and texture corners and appends the rebuilt mesh chunk to the file."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AddObjectDrawData.c",
+    "functions": ["d3_AddObjectDrawData"],
     "verdict": "part-of",
     "machine": "rd-object-reader",
     "reason": "Allocates and initialises an object's draw data block (four animation contexts, light scale 1.0, flag 0x40) when the object has none yet."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AlignObjectToTerrain.c",
+    "functions": ["d3_AlignObjectToTerrain"],
     "verdict": "stateless",
     "reason": "Measures a building's footprint against the floor and the meshes of its siblings, moves it vertically onto the low or high bound and sets alignment flag 0x04; each call recomputes from geometry and returns 1 on any rejection."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AllocBgiPolyBuffer.c",
+    "functions": ["d3_AllocBgiPolyBuffer"],
     "verdict": "stateless",
     "reason": "Reads a polygon count from a BGI stream and allocates the 0xe0000 byte polygon buffer once when the count is positive."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AllocObjectGeometry.c",
+    "functions": ["d3_AllocObjectGeometry"],
     "verdict": "stateless",
     "reason": "GOLD: frees and reallocates an object's face and vertex arrays sized from its counts."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AllocOctreeNodes.c",
+    "functions": ["d3_AllocOctreeNodes"],
     "verdict": "stateless",
     "reason": "Allocates the six levels of the color quantization octree and zeroes the palette count, failing if any allocation fails."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AllocRenderVertexBuffer.c",
+    "functions": ["d3_AllocRenderVertexBuffer"],
     "verdict": "machine",
     "machine": "d3-render-vertex-buffer-cursor"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AllocShadowTextures.c",
+    "functions": ["d3_AllocShadowTextures"],
     "verdict": "stateless",
     "reason": "Creates up to three render-to-surface objects for shadow sizes doubling from d3_ShadowTextureSize to the maximum and clears the unused entries."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateCameraToNode.c",
+    "functions": ["d3_AnimateCameraToNode"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Starts a camera transform animation (mode 8) towards a node's position and rotation."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateCameraToObject.c",
+    "functions": ["d3_AnimateCameraToObject"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Cancels any running camera animation (clearing d3_ActiveCameraAnimation and d3_CameraAnimating) and starts a new flight to a point behind and above an object, with a duration scaled by distance."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateObjectRotationOffset.c",
+    "functions": ["d3_AnimateObjectRotationOffset"],
     "verdict": "part-of",
     "machine": "d3-path-anim-playback",
     "reason": "Starts a 0x46 tick transform animation that turns an object by a fixed yaw offset in place."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AnimateObjectToTransform.c",
+    "functions": ["d3_AnimateObjectToTransform"],
     "verdict": "part-of",
     "machine": "d3-camera-animation",
     "reason": "Builds a two key transform animation to a target pose; refuses while the camera is animating, and for the camera records the target and sets d3_CameraAnimating and d3_ActiveCameraAnimation."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AppendObjectSibling.c",
+    "functions": ["d3_AppendObjectSibling"],
     "verdict": "stateless",
     "reason": "Links a scene node after the last sibling of another node and copies its parent and root bit."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AppendVfsAssetPath.c",
+    "functions": ["d3_AppendVfsAssetPath"],
     "verdict": "stateless",
     "reason": "Resolves \"*\" plus two path parts against the object base directory into d3_ResolvedAssetPath."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyAnimDelta.c",
+    "functions": ["d3_ApplyAnimDelta"],
     "verdict": "stateless",
     "reason": "Moves and turns a node by the position and rotation difference between two keyframes of an animation, per flag bits 1 and 2."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyDisplayFlags.c",
+    "functions": ["d3_ApplyDisplayFlags"],
     "verdict": "stateless",
     "reason": "Deinitialises the universe stored at 0x772f48 if there is one; despite the name it applies no flags."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyLightingVectorsToObject.c",
+    "functions": ["d3_ApplyLightingVectorsToObject"],
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Copies one of four lighting vector presets into an object's mesh lights, chosen by gm_HourlyWeatherSlots.snow_mode (summer or winter) and the object's flag bit 0x04 at +0x215."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyMaterialVertexColors.c",
+    "functions": ["d3_ApplyMaterialVertexColors"],
     "verdict": "stateless",
     "reason": "GOLD: writes material dependent vertex colors and alpha (grey from lighting or a fixed alpha byte) into each face of a mesh."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyObjectAnimation.c",
+    "functions": ["d3_ApplyObjectAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Loads an animation stream by name if absent and attaches it to the object's animation context with layer bits from flags, or else loads a .oam object animation and sets the same bits."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyObjectTextureSetCallback.c",
+    "functions": ["d3_ApplyObjectTextureSetCallback"],
     "verdict": "stateless",
     "reason": "Scene visitor that selects texture set id on every object except kinds 2 to 4 and names starting with pfl or vg."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplySceneLightingPreset.c",
+    "functions": ["d3_ApplySceneLightingPreset"],
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Applies the summer or winter lighting preset (by snow_mode) to every object and copies the seven ambient colors into the scene, the global ambient and d3_CurrentLightingPreset."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplySeasonTextureSet.c",
+    "functions": ["d3_ApplySeasonTextureSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the texture set of d3_CurrentSeason on every object except kinds 2 and 4."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyVegetationTextureSet.c",
+    "functions": ["d3_ApplyVegetationTextureSet"],
     "verdict": "part-of",
     "machine": "d3-terrain-season-textures",
     "reason": "Scene visitor that selects the d3_CurrentSeason texture set on plant and vegetation objects (names pfl_, vg_, !vg_)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyWimpelTextureCallback.c",
+    "functions": ["d3_ApplyWimpelTextureCallback"],
     "verdict": "stateless",
     "reason": "Scene visitor that gives an sp_WIMPEL pennant the texture set of the owning entity's color (value +0x54 plus 0x66)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyWorldTransformToObject.c",
+    "functions": ["d3_ApplyWorldTransformToObject"],
     "verdict": "stateless",
     "reason": "Converts a world position and rotation matrix into the object's parent space and sets them."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AssignOctreePalette.c",
+    "functions": ["d3_AssignOctreePalette"],
     "verdict": "stateless",
     "reason": "Recursively walks the color octree and gives every leaf with pixels the next palette index and its average color."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AttachModelPart.c",
+    "functions": ["d3_AttachModelPart"],
     "verdict": "stateless",
     "reason": "Binds a cached stock model to an object part: copies its texture set with texture references, counts the part in the set, picks an LOD if none is current and raises the model's use count."
   },
   {
-    "file": "src/Develop/Units/d3/d3_AttachSceneNode.c",
+    "functions": ["d3_AttachSceneNode"],
     "verdict": "stateless",
     "reason": "Links a node as the first or appended child of a parent, or registers it as a scene root when there is no parent."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BindAnimTrackNodes.c",
+    "functions": ["d3_BindAnimTrackNodes"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "For each of the three animation slots, records up to four indices of animation tracks whose names match child nodes of the object (-1 first)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c",
+    "functions": ["d3_BlendObjectMorphVertices"],
     "verdict": "stateless",
     "reason": "GOLD: sums the weighted morph frame deltas of the three animation layers into a mesh's vertices, transforms them by the matrix (tracking frame depth extremes for flag 0x20 objects) and regenerates environment UVs."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c",
+    "functions": ["d3_BlendSceneLightingPreset"],
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
     "reason": "Blends lighting preset slot and slot+1 by t into object lights, ambient color, light vector, fog palette and sky color, calls UpdateSceneLighting and stores the slot at 0x67a95c; rejects slot >= 7 or t outside 0..1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BlitFloorTileCells.c",
+    "functions": ["d3_BlitFloorTileCells"],
     "verdict": "stateless",
     "reason": "GOLD: draws each cell of a floor tile by blending the four corner terrain textures through the active blitter and setting the blit stride globals."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BlitWeightedFloorRows16.c",
+    "functions": ["d3_BlitWeightedFloorRows16"],
     "verdict": "stateless",
     "reason": "GOLD: writes 16 bit floor pixels as a weighted mix of four source textures, or a straight color lookup when all four sources are the same."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c",
+    "functions": ["d3_BuildBasisMatrixFromDir"],
     "verdict": "stateless",
     "reason": "Builds an orthonormal basis matrix from a direction and a roll angle, falling back to other up vectors and then to identity when degenerate."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildEulerRotationMatrix.c",
+    "functions": ["d3_BuildEulerRotationMatrix"],
     "verdict": "stateless",
     "reason": "Builds a 4x4 rotation matrix from three Euler angles."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildFloorTileAtlasCoordinates.c",
+    "functions": ["d3_BuildFloorTileAtlasCoordinates", "d3_RotateAtlasPoint"],
     "verdict": "stateless",
     "reason": "GOLD: writes one inset base record and 63 randomly placed, rotated and scaled texture coordinate records for the floor tile atlas."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildOctreeHistogram.c",
+    "functions": ["d3_BuildOctreeHistogram"],
     "verdict": "stateless",
     "reason": "Counts pixel colors into the octree leaves, accumulates their sums up the tree and builds the heap of used leaves for quantization."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildSceneShadows.c",
+    "functions": ["d3_BuildSceneShadows"],
     "verdict": "part-of",
     "machine": "d3-debug-shadow-toggle",
     "reason": "Sets the shadow render states and, only while d3_ShadowRenderEnabled is set, projects the shadows of every visible and culled object, then restores the projection matrix."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildShadowPatchFromHeightGrid.c",
+    "functions": ["d3_BuildShadowPatchFromHeightGrid"],
     "verdict": "stateless",
     "reason": "Fills a vertex and index buffer with a terrain patch from a height grid, skipping triangles whose corner heights differ by more than 25 / scale."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildShadowPatchFromMap.c",
+    "functions": ["d3_BuildShadowPatchFromMap"],
     "verdict": "stateless",
     "reason": "Fills a vertex and index buffer with a terrain patch from the tile map at a given step, choosing the diagonal of each quad from tile bit 0x80."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildStockObjectMesh.c",
+    "functions": ["d3_BuildStockObjectMesh"],
     "verdict": "stateless",
     "reason": "Builds a D3DX mesh for a stock object from its vertices and faces, welds and optimizes it and clones it to FVF 0x112."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildViewMatrix.c",
+    "functions": ["d3_BuildViewMatrix"],
     "verdict": "stateless",
     "reason": "Multiplies a node's matrix up its parent chain into a world or view matrix (TL also refreshes the node's translation fields; GOLD subtracts the view node position)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcCameraViewOffset.c",
+    "functions": ["d3_CalcCameraViewOffset"],
     "verdict": "stateless",
     "reason": "Returns the camera position plus the camera view matrix applied to an offset scaled by amount."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcFloorFogDistance.c",
+    "functions": ["d3_CalcFloorFogDistance"],
     "verdict": "stateless",
     "reason": "Intersects the camera frustum corner rays with the floor quad's planes and returns the nearest positive crossing as the fog distance."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcGridPointDistance.c",
+    "functions": ["d3_CalcGridPointDistance"],
     "verdict": "stateless",
     "reason": "Returns the world distance between two terrain grid points of the active scene."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcMeshBinarySize.c",
+    "functions": ["d3_CalcMeshBinarySize"],
     "verdict": "stateless",
     "reason": "Computes the byte size of a mesh chunk from its point, face, material and bone counts and name lengths."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcObjectWorldBounds.c",
+    "functions": ["d3_CalcObjectWorldBounds"],
     "verdict": "stateless",
     "reason": "Computes an object's axis aligned world bounds from its eight bound corners (GOLD temporarily resets the camera transform)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c",
+    "functions": ["d3_CalcSpeedRangeFromMass"],
     "verdict": "stateless",
     "reason": "Divides two speeds by the mass at +0x10 and scales them by a constant."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalculateMeshNormals.c",
+    "functions": ["d3_CalculateMeshNormals"],
     "verdict": "stateless",
     "reason": "Computes each face normal and sets every vertex normal to the normalized sum of the normals of its faces."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalculateObjectMemorySize.c",
+    "functions": ["d3_CalculateObjectMemorySize"],
     "verdict": "stateless",
     "reason": "Sums the memory used by the object parts selected by flags (draw data, meshes, animations, textures, path, extra block)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CalculateTriangleNormal.c",
+    "functions": ["d3_CalculateTriangleNormal"],
     "verdict": "stateless",
     "reason": "Returns the normalized cross product normal of a triangle."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CaptureSceneLightingPreset.c",
+    "functions": ["d3_CaptureSceneLightingPreset"],
     "verdict": "stateless",
     "reason": "Editor helper that saves every object's keyframe and the scene ambient color and light vector into lighting preset slot n (below 7), optionally writing it to disk."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ChangeObjectTransparency.c",
+    "functions": ["d3_ChangeObjectTransparency"],
     "verdict": "machine",
     "machine": "d3-object-transparency-mode"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClampNormalizeFloat.c",
+    "functions": ["d3_ClampNormalizeFloat"],
     "verdict": "stateless",
     "reason": "Clamps a value to 0..60 and divides it by 60."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c",
+    "functions": ["d3_ClassifyBuildingSceneObject"],
     "verdict": "part-of",
     "machine": "d3sm-mesh-draw-gate",
     "reason": "GOLD twin of d3_ClassifyBuildingSceneObject: for gb_ scene objects sets bit 2 of +0x212, or bits 2 and 3 for gates (_TOR_ name or category 0x1f), the pass exclusion bits the supermap projection tests."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClassifyMeshClipFlags.c",
+    "functions": ["d3_ClassifyMeshClipFlags"],
     "verdict": "stateless",
     "reason": "GOLD: sets each vertex's frustum outside bits for the planes in the mask and marks faces that are not fully outside, with their vertices, as accepted."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClassifySceneLightNode.c",
+    "functions": ["d3_ClassifySceneLightNode"],
     "verdict": "stateless",
     "reason": "Per frame scene visitor that sorts nodes into the visible or culled mesh list, the shadow light list (at most 4), the directional light list or the point light list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CleanupBuildingScene.c",
+    "functions": ["d3_CleanupBuildingScene"],
     "verdict": "part-of",
     "machine": "gebaeude-visit",
     "reason": "On leaving a building interior: stops scene and ambient sounds, restores the update vertex limits, ends the shop intro script and resets evt_ShopIntroScriptId and ch_RenderSceneId to -1."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CleanupObjectResources.c",
+    "functions": ["d3_CleanupObjectResources"],
     "verdict": "part-of",
     "machine": "d3-object-dispose",
     "reason": "Releases an object's resources before reload or disposal: restores its kind from the backup field, clears matching aux slots for kind 8, cleans its aux slots and draw data (GOLD also frees light nodes)."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearAllSceneContexts.c",
+    "functions": ["d3_ClearAllSceneContexts"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "Clears the main scene, every building and category scene context (index set to -1) and frees the 64 path grid slots."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearAuxSlotState.c",
+    "functions": ["d3_ClearAuxSlotState"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Zeroes the overlay coordinates of each used aux slot of an object with the aux flag; also run on every object when the interior supermap is rebuilt."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c",
+    "functions": ["d3_ClearMatchingAuxSlot"],
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Scene visitor that releases every aux slot of an object bound to a given id and clears the slot's id and coordinates."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearSceneObjectCache.c",
+    "functions": ["d3_ClearSceneObjectCache"],
     "verdict": "part-of",
     "machine": "ui-d2-status-text-hotspot-cache",
     "reason": "Zeroes the first word of every 0xc8 byte entry of the scene object cache, freeing all entries."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearSlotAnimation.c",
+    "functions": ["d3_ClearSlotAnimation"],
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Removes a named animation from whichever of the object's three animation slots plays it and invalidates the subtree."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CloneObject.c",
+    "functions": ["d3_CloneObject"],
     "verdict": "stateless",
     "reason": "Allocates a copy of a scene object named with a trailing underscore, copying transform, light info, body and flags, adding draw data and model parts, and placing it at the source pose."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectAffectingLights.c",
+    "functions": ["d3_CollectAffectingLights"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD two pass light query: the first pass flags lights (+0x1a8) whose range reaches the object or that are active sun lights and counts them, the second fills the list with the flagged lights."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectBkBoundingBox.c",
+    "functions": ["d3_CollectBkBoundingBox"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends the bounding box of each bk_ object not yet listed to the growing g_aux_entity_buffer."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectCombatArenaMarkers.c",
+    "functions": ["d3_CollectCombatArenaMarkers"],
     "verdict": "part-of",
     "machine": "cut-battle-arena-setup",
     "reason": "Resets cut_CombatUnitCount and spawns the combat flag objects at every marker of the battle scene."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectConquerNode.c",
+    "functions": ["d3_CollectConquerNode"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_CONQUER nodes to d3_CollectedNodes for a nearest-node search."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectEnemyWareNode.c",
+    "functions": ["d3_CollectEnemyWareNode"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends WARE_ nodes owned by another entity to d3_CollectedNodes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectEscapePointsCallback.c",
+    "functions": ["d3_CollectEscapePointsCallback"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends sp_ESCAPE nodes to a list for the nearest escape point search."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectFackelObjects.c",
+    "functions": ["d3_CollectFackelObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 ub_FACKEL_ (torch) objects."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectFlaggedObjects.c",
+    "functions": ["d3_CollectFlaggedObjects"],
     "verdict": "stateless",
     "reason": "GOLD: zeroes the collected count at 0xfb9264 and runs the collector at 0x45c9b0 over scene objects of mask 0x10 for this frame."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectFloorLightCallback.c",
+    "functions": ["d3_CollectFloorLightCallback"],
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
     "reason": "Floor light mask builder: remembers the first flagged sun light and marks with bit 0x80 every floor cell inside the circle a point light casts on the ground."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectMapLandmarkNodes.c",
+    "functions": ["d3_CollectMapLandmarkNodes"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists river bridges (icon 0x1a to 0x1d by heading), mountains (0x1e) and large walls (0x1f) for the map, up to 128 entries."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectMatchingSceneObjects.c",
+    "functions": ["d3_CollectMatchingSceneObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 512 objects whose name contains a search string."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectMatchingSubObjects.c",
+    "functions": ["d3_CollectMatchingSubObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects whose name contains a search string."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectObjectCallback.c",
+    "functions": ["d3_CollectObjectCallback"],
     "verdict": "stateless",
     "reason": "Scene visitor that appends every object to a list of up to 64."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectObjectPointLighting.c",
+    "functions": ["d3_CollectObjectPointLighting"],
     "verdict": "part-of",
     "machine": "d3-object-lighting-update",
     "reason": "GOLD: computes one point light's contribution to an object's vertices and appends the lit vertices with their clamped colors to the light's contribution list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectPolyScreenCorners.c",
+    "functions": ["d3_CollectPolyScreenCorners"],
     "verdict": "stateless",
     "reason": "GOLD: finds the screen corners of the visible polygons using a texture and, from them, the texture coordinates under a screen point."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectPrefixSceneObjects.c",
+    "functions": ["d3_CollectPrefixSceneObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists bk_ (or prefixed) objects that do not lie within 100 units of an existing building."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectSceneLights.c",
+    "functions": ["d3_CollectSceneLights"],
     "verdict": "stateless",
     "reason": "Per frame reset of the active light slots, object and light lists and counters, then classification of every scene node."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectSceneObjectsByName.c",
+    "functions": ["d3_CollectSceneObjectsByName"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 objects with an exact name."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectTreeSceneObjects.c",
+    "functions": ["d3_CollectTreeSceneObjects"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists leaf trees (icon 0x17) and fir trunks (0x18) for the map, up to 48."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectTurmSchieferdach.c",
+    "functions": ["d3_CollectTurmSchieferdach"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists slate tower roofs (icon 0x16) for the map, up to 128."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c",
+    "functions": ["d3_CollectUnusedSceneObjects"],
     "verdict": "stateless",
     "reason": "Lists prefixed scene objects and drops those whose parent or bk_ children lie within 100 units of an existing building."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CollectWimpelNodes.c",
+    "functions": ["d3_CollectWimpelNodes"],
     "verdict": "stateless",
     "reason": "Scene visitor that lists up to 32 sp_WIMPEL (pennant) nodes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CompareLightWeightDesc.c",
+    "functions": ["d3_CompareLightWeightDesc"],
     "verdict": "stateless",
     "reason": "qsort comparator ordering lights by weight, largest first."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComposeNodeMatrix.c",
+    "functions": ["d3_ComposeNodeMatrix"],
     "verdict": "stateless",
     "reason": "GOLD: multiplies a node's matrix up its parent chain, refreshing each node's translation fields from position and offsets unless flags is set."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComposeObserverMatrix.c",
+    "functions": ["d3_ComposeObserverMatrix"],
     "verdict": "stateless",
     "reason": "Builds a node's world matrix and, with an observer, converts it into the observer's view space."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeBoundsAndBox.c",
+    "functions": ["d3_ComputeBoundsAndBox"],
     "verdict": "stateless",
     "reason": "Stores a mesh's bounding radius at +0x1d4 and writes its eight bounding box corners after the last vertex."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeNodeBoundsBox.c",
+    "functions": ["d3_ComputeNodeBoundsBox"],
     "verdict": "stateless",
     "reason": "Transforms the eight bound corners of a mesh node by a matrix, using the morph frame bounds of the playing animations when the node is animated."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c",
+    "functions": ["d3_ComputeObjectBoundingSphere"],
     "verdict": "stateless",
     "reason": "Computes an object's bounding sphere center and radius from its eight transformed bound corners."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeObjectBounds.c",
+    "functions": ["d3_ComputeObjectBounds"],
     "verdict": "stateless",
     "reason": "Computes an object's world min and max from its bound corners and stores them in its draw data at +0x90 and +0xa0."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c",
+    "functions": ["d3_ComputeObjectFootprintCorners"],
     "verdict": "stateless",
     "reason": "Returns the four ground corners of a mesh object's vertices below a height limit, in object space."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c",
+    "functions": ["d3_ComputeObjectWorldBounds"],
     "verdict": "stateless",
     "reason": "Computes an object's world bounds from its bound corners and widens them by all child nodes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeObjectYawToTarget.c",
+    "functions": ["d3_ComputeObjectYawToTarget"],
     "verdict": "stateless",
     "reason": "Returns the yaw of an object's forward axis in the main scene context, restoring the previous context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeQuadHeightRange.c",
+    "functions": ["d3_ComputeQuadHeightRange"],
     "verdict": "stateless",
     "reason": "Combines the floor height ranges of the two triangles of a quad, returning 1 when both miss the floor."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeSceneBoundingBox.c",
+    "functions": ["d3_ComputeSceneBoundingBox"],
     "verdict": "stateless",
     "reason": "Returns the bounding box of all mesh objects of the active scene."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeSplineTangents.c",
+    "functions": ["d3_ComputeSplineTangents"],
     "verdict": "stateless",
     "reason": "Computes the Hermite position and rotation tangents of a spline key from its neighbours, weighted by key durations."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ComputeYawToTarget.c",
+    "functions": ["d3_ComputeYawToTarget"],
     "verdict": "stateless",
     "reason": "Returns the signed horizontal angle between an object's forward axis and the direction to a target point."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ConfigureSceneRenderQuality.c",
+    "functions": ["d3_ConfigureSceneRenderQuality"],
     "verdict": "part-of",
     "machine": "d3-graphics-options-apply",
     "reason": "Resets the aux slots of every active scene context, reallocates shadow textures (setting the shadow quality bit when a size is requested), sets floor mipmapping and reloads textures when the mip skip changes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ConvertSurfaceFormat.c",
+    "functions": ["d3_ConvertSurfaceFormat"],
     "verdict": "stateless",
     "reason": "GOLD (native 0x004205c0 has the same two converter calls and copy loop): copies rows between equal size surfaces or converts indexed or 24 bit pixels to 16 bit."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CopyActiveCameraFields.c",
+    "functions": ["d3_CopyActiveCameraFields"],
     "verdict": "stateless",
     "reason": "Copies the active camera's position and rotation into a buffer."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CopyOctreePalette.c",
+    "functions": ["d3_CopyOctreePalette"],
     "verdict": "stateless",
     "reason": "Copies the 256 entry red, green and blue octree palette into a planar output palette."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CountBuildStageMeshes.c",
+    "functions": ["d3_CountBuildStageMeshes"],
     "verdict": "part-of",
     "machine": "hausbau-action",
     "reason": "Finds the he_<serial> construction object of a Hausbau (house building) action and returns the highest build stage number in its child mesh names, resetting their pick masks."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateDeviceTexture.c",
+    "functions": ["d3_CreateDeviceTexture"],
     "verdict": "stateless",
     "reason": "Releases the previous texture in the output slot and creates a square Direct3D texture with the given mip levels."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateEntityFlagPennant.c",
+    "functions": ["d3_CreateEntityFlagPennant"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Creates the owner's pennants on the flag dummies of a building whose owner is of kind 5, 6 or 7."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateMapTableTowerMarker.c",
+    "functions": ["d3_CreateMapTableTowerMarker"],
     "verdict": "stateless",
     "reason": "Places an sp_STADTTURM tower marker on the map table between its two corner dummies at a scaled town position and starts its pennant animation."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateMorphAnimation.c",
+    "functions": ["d3_CreateMorphAnimation"],
     "verdict": "part-of",
     "machine": "ch-ani-morph",
     "reason": "Builds a two frame morph animation from a source frame to a target model or animation frame (point and bone deltas, quantized) and links it into the animation list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateObjectMesh.c",
+    "functions": ["d3_CreateObjectMesh"],
     "verdict": "stateless",
     "reason": "Creates a D3DX mesh for an object and copies its face indices and vertex data into it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreatePennantAtFlagDummy.c",
+    "functions": ["d3_CreatePennantAtFlagDummy"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Scene visitor that puts an animated sp_WIMPEL pennant in the owner's color on every dummy_FAHNE of a building."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateRenderVertexBuffers.c",
+    "functions": ["d3_CreateRenderVertexBuffers"],
     "verdict": "stateless",
     "reason": "Creates the rain and snow vertex buffers on the Direct3D device."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateSceneCameras.c",
+    "functions": ["d3_CreateSceneCameras"],
     "verdict": "stateless",
     "reason": "Spawns the main camera and, in editor mode, the top, front and side view cameras at fixed poses."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
+    "functions": ["d3_CreateSceneModelObject"],
     "verdict": "machine",
     "machine": "d3-spawn-model-object"
   },
   {
-    "file": "src/Develop/Units/d3/d3_initial_state.c",
-    "verdict": "stateless",
-    "reason": "Start values of variables only, no function."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateSceneRain.c",
+    "functions": ["d3_CreateSceneRain"],
     "verdict": "part-of",
     "machine": "cut-hinrichtung",
     "reason": "Unless cut_SkipMode is set, creates the cutscene rain effect and stores it in d3_ActiveRain."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c",
+    "functions": ["d3_DeactivateObjectAnimation"],
     "verdict": "part-of",
     "machine": "ch-animation-pause",
     "reason": "Clears the active bit of every one of the object's three animation slots whose name matches the given animation."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroyAllEffects.c",
+    "functions": ["d3_DestroyAllEffects"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD shutdown helper that destroys effects from the head of the scene render list until the list is empty."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroyEntityWimpelNodes.c",
+    "functions": ["d3_DestroyEntityWimpelNodes"],
     "verdict": "part-of",
     "machine": "gm-assign-building-owner",
     "reason": "Collects all pennant nodes under an entity's scene object, removes each from the scene cell tree and destroys it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroyFloor.c",
+    "functions": ["d3_DestroyFloor"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "GOLD floor destructor that frees the tile layer buffers, the 8x8 patch records, water region textures and side tables, resets the floor tile cache and frees the floor."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySceneRain.c",
+    "functions": ["d3_DestroySceneRain"],
     "verdict": "part-of",
     "machine": "cut-hinrichtung",
     "reason": "Unless cut_SkipMode is set, destroys the cutscene rain in d3_ActiveRain and clears it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySceneSlotObjects.c",
+    "functions": ["d3_DestroySceneSlotObjects"],
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
     "reason": "At shutdown, switches to scene context 0, destroys the three scene objects of each of the eight gm_CannonTowers entries and restores the previous context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySkyLayer.c",
+    "functions": ["d3_DestroySkyLayer"],
     "verdict": "part-of",
     "machine": "ui-d2-parent-profession-selection",
     "reason": "Unless cut_SkipMode is set, removes the cutscene sky layer, frees the cutscene sky dome and clears d3_ActiveSky."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DestroySunRayObject.c",
+    "functions": ["d3_DestroySunRayObject"],
     "verdict": "part-of",
     "machine": "d3-sun-rays-fade",
     "reason": "Destroys the sun ray object in its own scene context, clears SonnenstrahlenAktiv and restores the previous context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c",
+    "functions": ["d3_DetachEntitySceneSubtree"],
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Releases an entity's scene slot and removes its subtree from the scene cell tree when one exists."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DisableAllLights.c",
+    "functions": ["d3_DisableAllLights"],
     "verdict": "stateless",
     "reason": "Turns off every device light up to d3_MaxActiveLights and clears each d3_ActiveLights enabled flag; no caller in the reconstruction."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DisposeAllSceneContexts.c",
+    "functions": ["d3_DisposeAllSceneContexts"],
     "verdict": "part-of",
     "machine": "d3-scene-context",
     "reason": "Selects each of the 64 scene contexts in turn and clears its scene state; no caller in the reconstruction."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DownsampleSurface16.c",
+    "functions": ["d3_DownsampleSurface16", "d3_DownsampleSurface24", "d3_DownsampleSurface32", "d3_ScatterSurface8"],
     "verdict": "stateless",
     "reason": "Box-filter downsampling of 16, 24 and 32 bit surfaces by channel mask, plus a nearest scatter for 8 bit surfaces."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DrawBuildingUpgradeLabel.c",
+    "functions": ["d3_DrawBuildingUpgradeLabel"],
     "verdict": "stateless",
     "reason": "Draws the hover label for a \"gate\" scene node of the visited or interior building, naming the matching ware or building and an enter hint above the node's screen rectangle."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DrawObjectShadowPatches.c",
+    "functions": ["d3_DrawObjectShadowPatches"],
     "verdict": "stateless",
     "reason": "Draws up to four shadow patches of an object from their vertex and index buffers and adds their counts to the render statistics."
   },
   {
-    "file": "src/Develop/Units/d3/d3_DrawSelectionBox.c",
+    "functions": ["d3_DrawSelectionBox"],
     "verdict": "part-of",
     "machine": "d3-selection-box",
     "reason": "Draws the four edges of the drag selection rectangle while d3_SelectionBoxActive is set."
   },
   {
-    "file": "src/Develop/Units/d3/d3_EmitOrientedNodeEffect.c",
+    "functions": ["d3_EmitOrientedNodeEffect"],
     "verdict": "stateless",
     "reason": "Computes a position offset from a node's anchor and the heading and pitch toward it, then animates the object at 0x6b8014 there over 0x28 ticks; no caller in the reconstruction."
   }

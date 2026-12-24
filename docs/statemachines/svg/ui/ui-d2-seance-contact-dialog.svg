@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 234" width="808" height="234" role="img" aria-labelledby="t d" data-machine="ui-d2-seance-contact-dialog" data-body="0 74 808 160">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 808 234" width="808" height="234" role="img" aria-labelledby="t d" data-machine="ui-d2-seance-contact-dialog" data-key="0d4143291336" data-body="0 74 808 160">
 <title id="t">Seance contact menu loop</title><desc id="d">Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

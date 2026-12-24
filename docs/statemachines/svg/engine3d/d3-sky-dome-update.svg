@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 622" width="702" height="622" role="img" aria-labelledby="t d" data-machine="d3-sky-dome-update" data-body="0 74 702 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 622" width="702" height="622" role="img" aria-labelledby="t d" data-machine="d3-sky-dome-update" data-key="e8d2c278e410" data-body="0 74 702 548">
 <title id="t">Sky dome update and draw</title><desc id="d">Per frame sky work: rebuild the dome mesh when it was invalidated, advance the alpha fade and texture scroll of every layer, find the last fully opaque layer and draw from it to the end of the list.</desc>
 <style>
 .fa-bg{fill:#0a1130}

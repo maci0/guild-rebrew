@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1765 1038" width="1765" height="1038" role="img" aria-labelledby="t d" data-machine="action-hire-worker-job" data-body="0 74 1765 964">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1765 1038" width="1765" height="1038" role="img" aria-labelledby="t d" data-machine="action-hire-worker-job" data-key="f32b5c3508f9" data-body="0 74 1765 964">
 <title id="t">Hire worker (kind 6) action</title><desc id="d">Runs action kind 6, which hires workers into the building at +0x10. Twelve counters at +0xb0 hold how many hires are still wanted. The action loops through wait and request (1), wait for the new character and send it into the building (2), pay the wage and report (3), then back to 1 until all counters are zero. Kind 0x06 is HE_ARBEITER_EINSTELLEN (hire workers) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "d3_HasAnySceneObjectSlot",
-      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
       "module": "GOLDTL",
       "va": "0x004463b0",
       "basis": "source"
     },
     {
       "function": "d3_CheckObjectHasActiveSlot",
-      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
       "module": "GOLDTL",
       "va": "0x004462b0",
       "basis": "source"
@@ -119,7 +117,7 @@
         "d3_VisitSceneObjects"
       ],
       "doc": "The answer is reset and the scene walk starts.",
-      "src": "d3_scene_slot_scan.c:60"
+      "src": "d3_HasAnySceneObjectSlot:5"
     },
     {
       "from": "*",
@@ -129,7 +127,7 @@
         "found = 0"
       ],
       "doc": "There are only seven slots, so a higher index is answered with no at once.",
-      "src": "d3_scene_slot_scan.c:63"
+      "src": "d3_HasAnySceneObjectSlot:8"
     },
     {
       "from": "scanning",
@@ -140,7 +138,7 @@
         "found = 1"
       ],
       "doc": "For kinds 5 and 6 either of the two strength fields makes the slot live.",
-      "src": "d3_scene_slot_scan.c:35"
+      "src": "d3_CheckObjectHasActiveSlot:11"
     },
     {
       "from": "scanning",
@@ -151,28 +149,28 @@
         "found = 1"
       ],
       "doc": "For kind 7 only the first strength field counts.",
-      "src": "d3_scene_slot_scan.c:44"
+      "src": "d3_CheckObjectHasActiveSlot:20"
     },
     {
       "from": "scanning",
       "to": "scanning",
       "event": "visit",
       "doc": "This object has no live slot n, or is of kind 8 or another kind. The walk goes on.",
-      "src": "d3_scene_slot_scan.c:52"
+      "src": "d3_CheckObjectHasActiveSlot:28"
     },
     {
       "from": "scanning",
       "to": "idle",
       "event": "end",
       "doc": "No object had a live slot. The answer is no.",
-      "src": "d3_scene_slot_scan.c:61"
+      "src": "d3_HasAnySceneObjectSlot:6"
     },
     {
       "from": "hit",
       "to": "idle",
       "event": "end",
       "doc": "An object has a live slot n, so the answer is yes.",
-      "src": "d3_scene_slot_scan.c:61"
+      "src": "d3_HasAnySceneObjectSlot:6"
     }
   ],
   "notes": [

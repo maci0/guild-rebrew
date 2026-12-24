@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "gm_Open",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10015950",
       "basis": "source"
     },
     {
       "function": "gm_InitObjektHersteller",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x100156c0",
       "basis": "source"
@@ -128,7 +126,7 @@
       "to": "alloc-geb-prot",
       "event": "step",
       "doc": "Every town's market starts with the default product list and prices.",
-      "src": "spiel.c:1191"
+      "src": "gm_Open:26"
     },
     {
       "from": "alloc-geb-prot",
@@ -139,7 +137,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the building prototypes is available.",
-      "src": "spiel.c:1220"
+      "src": "gm_Open:55"
     },
     {
       "from": "alloc-geb-prot",
@@ -150,7 +148,7 @@
         "ret = -1"
       ],
       "doc": "Logs 'Memory could not be allocated!'.",
-      "src": "spiel.c:1223"
+      "src": "gm_Open:58"
     },
     {
       "from": "alloc-geb-inst",
@@ -161,7 +159,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the 256 building instances is available.",
-      "src": "spiel.c:1225"
+      "src": "gm_Open:60"
     },
     {
       "from": "alloc-geb-inst",
@@ -172,7 +170,7 @@
         "ret = -2"
       ],
       "doc": "The building instance table could not be allocated.",
-      "src": "spiel.c:1228"
+      "src": "gm_Open:63"
     },
     {
       "from": "load-geb",
@@ -180,7 +178,7 @@
       "event": "step",
       "guard": "file_ok",
       "doc": "fread of 0x58 records of 0x24d bytes from <map_id>A_Geb.dat.",
-      "src": "spiel.c:1241"
+      "src": "gm_Open:76"
     },
     {
       "from": "load-geb",
@@ -191,7 +189,7 @@
         "ret = -3"
       ],
       "doc": "The map's building data file is missing. The log says the Gebaeude data could not be loaded.",
-      "src": "spiel.c:1239"
+      "src": "gm_Open:74"
     },
     {
       "from": "alloc-obj-prot",
@@ -202,7 +200,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the object prototypes is available.",
-      "src": "spiel.c:1243"
+      "src": "gm_Open:78"
     },
     {
       "from": "alloc-obj-prot",
@@ -213,7 +211,7 @@
         "ret = -4"
       ],
       "doc": "The object prototype table could not be allocated.",
-      "src": "spiel.c:1245"
+      "src": "gm_Open:80"
     },
     {
       "from": "alloc-obj-inst",
@@ -224,7 +222,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the object instances is available.",
-      "src": "spiel.c:1247"
+      "src": "gm_Open:82"
     },
     {
       "from": "alloc-obj-inst",
@@ -235,7 +233,7 @@
         "ret = -5"
       ],
       "doc": "The object instance table could not be allocated.",
-      "src": "spiel.c:1249"
+      "src": "gm_Open:84"
     },
     {
       "from": "load-obj",
@@ -243,7 +241,7 @@
       "event": "step",
       "guard": "file_ok",
       "doc": "fread of 0x2dc records of 0x41 bytes from <map_id>A_Obj.dat.",
-      "src": "spiel.c:1263"
+      "src": "gm_Open:98"
     },
     {
       "from": "load-obj",
@@ -254,7 +252,7 @@
         "ret = -6"
       ],
       "doc": "The map's object data file is missing. The log says the Objekt data could not be loaded.",
-      "src": "spiel.c:1261"
+      "src": "gm_Open:96"
     },
     {
       "from": "init-hersteller",
@@ -264,7 +262,7 @@
         "gm_InitObjektHersteller"
       ],
       "doc": "For every good the game now knows the simplest workshop that can make it, which prices use later.",
-      "src": "spiel.c:1269"
+      "src": "gm_Open:104"
     },
     {
       "from": "kill-all-spieler",
@@ -274,14 +272,14 @@
         "gm_KillAllSpieler"
       ],
       "doc": "No characters are left from a previous game.",
-      "src": "spiel.c:1271"
+      "src": "gm_Open:106"
     },
     {
       "from": "fix-room-counts",
       "to": "seed-rng",
       "event": "step",
       "doc": "Each building prototype's room count now includes its automatically created rooms.",
-      "src": "spiel.c:1301"
+      "src": "gm_Open:136"
     },
     {
       "from": "seed-rng",
@@ -294,7 +292,7 @@
         "srv_SeedRandomWithTime"
       ],
       "doc": "All game data is loaded and a world can be created.",
-      "src": "spiel.c:1329"
+      "src": "gm_Open:164"
     }
   ],
   "notes": [

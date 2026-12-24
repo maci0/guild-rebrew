@@ -12,7 +12,7 @@
     "category": "exploit",
     "machine": "mission-condition-check",
     "text": "In a game with several human players, the building monopoly mission goal counts the buildings of all human players together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building whose owner is a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.",
-    "evidence": ["gm_HasBuildingGroupMonopoly.c:12", "gm_SummarizeBuildingOwnership.c:36"],
+    "evidence": ["gm_HasBuildingGroupMonopoly:1", "gm_SummarizeBuildingOwnership:21"],
     "basis": "source"
   },
   {
@@ -21,7 +21,7 @@
     "machine": "ai-start-domizil",
     "machines": ["ai-start-sculpture"],
     "text": "The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to ai_StartKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.",
-    "evidence": ["GOLDTL 0x0048d810", "GOLDTL 0x0048e9a0", "ai_StartKreditNehmen.c:68"],
+    "evidence": ["GOLDTL 0x0048d810", "GOLDTL 0x0048e9a0", "ai_StartKreditNehmen:23"],
     "basis": "native"
   },
   {
@@ -29,7 +29,7 @@
     "category": "bug",
     "machine": "gm-alloc-karren-spawn",
     "text": "Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead of a building, the loop resolves the same id again forever and the game hangs; the server build logs \"Karren in Spieler erzeugt?!?\" (cart created inside a player) on every pass.",
-    "evidence": ["spiel.c:2310", "spiel.c:2323", "GOLDTL 0x00503259"],
+    "evidence": ["gm_AllocObjekt:169", "gm_AllocObjekt:182", "GOLDTL 0x00503259"],
     "basis": "source"
   },
   {
@@ -37,7 +37,7 @@
     "category": "bug",
     "machine": "gm-alloc-spieler-sequence",
     "text": "Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.",
-    "evidence": ["spiel.c:5523", "spiel.c:5803"],
+    "evidence": ["gm_AllocSpieler:91", "gm_AllocSpieler:371"],
     "basis": "source"
   },
   {
@@ -45,7 +45,7 @@
     "category": "bug",
     "machine": "ui-d2-loesegeld-dialog",
     "text": "The ransom base is meant to be a roll of 1.2 to 2.0 million capped at the captive's wealth. The cap compares the wealth with one roll and, when that roll is lower, uses a second independent roll instead, so for a captive worth between 1.2 and 2.0 million the base can be higher than his wealth. The ransom asked is 2 to 10 percent of that base, depending on how many rounds the captive is still to be held.",
-    "evidence": ["d2_RunLoesegeldDialog.c:142"],
+    "evidence": ["d2_RunLoesegeldDialog:64"],
     "basis": "source"
   },
   {
@@ -53,7 +53,7 @@
     "category": "bug",
     "machine": "ui-d2-equipment-dialog",
     "text": "One click in the equipment dialog can hand a worker two weapons. After a weapon from the building's store is handed out, the same click also scans the trade cart slots and hands out a selected cart weapon, and the cart path skips the \"already armed\" test that the store path makes.",
-    "evidence": ["d2_RunEquipmentDialog.c:141", "d2_RunEquipmentDialog.c:174"],
+    "evidence": ["d2_RunEquipmentDialog:79", "d2_RunEquipmentDialog:112"],
     "basis": "source"
   },
   {
@@ -61,7 +61,7 @@
     "category": "dead",
     "machine": "history-command-dispatch",
     "text": "The history script command FERNHANDEL_RAUBRITTER (robber knights on a long-distance trade route) never does anything. It checks that its argument starts with a direction letter (N, S, O, W or A), then converts that same letter with atoi, gets 0 and skips sending event 0x51.",
-    "evidence": ["hst_CmdFernhandelRaubritter.c:26", "hst_CmdFernhandelRaubritter.c:30", "GOLDTL 0x004b1900"],
+    "evidence": ["hst_CmdFernhandelRaubritter:13", "hst_CmdFernhandelRaubritter:17", "GOLDTL 0x004b1900"],
     "basis": "source"
   },
   {
@@ -69,7 +69,7 @@
     "category": "bug",
     "machine": "alliance-command-dispatch",
     "text": "When a Stammtisch (regulars' table) meets, favour between the owner and each member rises by 3, but favour between two members rises by 6 in each direction. The member loop visits every ordered pair and sends both directions each time, so each direction gets two +3 updates.",
-    "evidence": ["gm_HandleAllianceCommand.c:195", "command.c:5467"],
+    "evidence": ["gm_HandleAllianceCommand:174", "cm_ExCopyEntityData:178"],
     "basis": "source"
   },
   {
@@ -85,7 +85,7 @@
     "category": "bug",
     "machine": "d3-anim-cache",
     "text": "Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.",
-    "evidence": ["d3_ReleaseAnim.c:100", "d3_ReleaseUnusedAnimations.c:20"],
+    "evidence": ["d3_ReleaseAnim:41", "d3_ReleaseUnusedAnimations:14"],
     "basis": "source"
   },
   {
@@ -93,7 +93,7 @@
     "category": "odd",
     "machine": "server-main-thread-phases",
     "text": "When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.",
-    "evidence": ["server.c:390", "server.c:455", "server.c:535"],
+    "evidence": ["ServerMainThread:156", "ServerMainThread:221", "ServerMainThread:301"],
     "basis": "source"
   },
   {
@@ -133,7 +133,7 @@
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
     "text": "Action 0x0c (HE_OBJEKT_BAUEN, build object) waits once a minute for a progress counter to pass 32 before it binds the new object to its 3D model and frees itself. It sets that counter to 0 and nothing counts it up, so the action never ends.",
-    "evidence": ["he_RunAction0x0c.c:46", "he_RunAction0x0c.c:57"],
+    "evidence": ["he_RunAction0x0c:30", "he_RunAction0x0c:41"],
     "basis": "source"
   },
   {
@@ -149,7 +149,7 @@
     "category": "bug",
     "machine": "ai-start-cannon-tower",
     "text": "When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.",
-    "evidence": ["ai_FindEntityInFavorRange.c:48", "GOLDTL 0x004a5f6d", "ai_StartCannonTower.c:87"],
+    "evidence": ["ai_FindEntityInFavorRange:38", "GOLDTL 0x004a5f6d", "ai_StartCannonTower:46"],
     "basis": "source"
   },
   {
@@ -157,7 +157,7 @@
     "category": "bug",
     "machine": "ui-d2-blutrache-curse-dialog",
     "text": "The fortune teller's blood feud curse costs 32000 per level, but the money check asks only for as many coins as the curse level (0 to 5). A nearly broke player therefore passes the check, and the full price is then requested from him anyway.",
-    "evidence": ["GOLDTL 0x005e5cdb", "GOLDTL 0x005e5d37", "gm_CheckEntityStock.c"],
+    "evidence": ["GOLDTL 0x005e5cdb", "GOLDTL 0x005e5d37", "gm_CheckEntityStock"],
     "basis": "native"
   },
   {
@@ -165,7 +165,7 @@
     "category": "bug",
     "machine": "ui-d2-combat-end-cutscene",
     "text": "After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_AdjustGebaeudeCondition, which adds it; the game's real damage events pass negative numbers.",
-    "evidence": ["GOLDTL 0x004d73f0", "gm_AdjustGebaeudeCondition.c"],
+    "evidence": ["GOLDTL 0x004d73f0", "gm_AdjustGebaeudeCondition"],
     "basis": "native"
   },
   {
@@ -173,7 +173,7 @@
     "category": "bug",
     "machine": "music-scheduler",
     "text": "The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as \"not known yet\" and only records the new season, but 0 is spring.",
-    "evidence": ["msx_StopOutdoorTrackOnSeason.c:62", "gm_GetSeason.c"],
+    "evidence": ["msx_StopOutdoorTrackOnSeason:23", "gm_GetSeason"],
     "basis": "source"
   },
   {
@@ -181,7 +181,7 @@
     "category": "bug",
     "machine": "entity-turn-event-handlers-1d-38",
     "text": "Random event 0x31, in which a dynasty wins a cart in a bet, silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.",
-    "evidence": ["gm_DamageRandomBuilding.c:155", "gm_DamageRandomBuilding.c:172", "GOLDTL 0x0068127c", "GOLDTL 0x004ba9f0"],
+    "evidence": ["gm_DamageRandomBuilding:41", "gm_DamageRandomBuilding:58", "GOLDTL 0x0068127c", "GOLDTL 0x004ba9f0"],
     "basis": "source"
   },
   {
@@ -189,7 +189,7 @@
     "category": "dead",
     "machine": "sb-sample-bank",
     "text": "The sound cache tries to evict the oldest sample by detaching it from the voices that use it, but the test written as (flags | 0x10) != 0 is always true. The search gives up as soon as any voice uses the sample, and the detaching line after it never runs.",
-    "evidence": ["sb_FindVoiceBySample.c:97", "sb_FindVoiceBySample.c:101"],
+    "evidence": ["sb_FindOldestUnusedSample:51", "sb_FindOldestUnusedSample:55"],
     "basis": "source"
   },
   {
@@ -197,7 +197,7 @@
     "category": "odd",
     "machine": "server-connection-timeout",
     "text": "The server never drops a client that simply goes silent. Its sockets are non-blocking, so reading from a quiet connection reports \"would block\" and returns at once; the \"Connection timed out\" branch runs only when the read returns 0, which means the client has already closed the connection.",
-    "evidence": ["server.c:924", "server.c:1166", "server.c:1174"],
+    "evidence": ["srv_CreateListenSocket:55", "srv_ReceivePacketHeader:23", "srv_ReceivePacketHeader:31"],
     "basis": "source"
   },
   {
@@ -205,7 +205,7 @@
     "category": "dead",
     "machine": "app-rainier-protection-check",
     "text": "GoldTL contains a protection check that loads math64.dll, calls its _Rainier@0 export and does arithmetic on the result. Its only caller has no call, jump or pointer referring to it, so the check never runs.",
-    "evidence": ["main_RunRainierProtectionCheck.c:25", "GOLDTL 0x00544a90", "GOLDTL 0x00544c30"],
+    "evidence": ["main_RunRainierProtectionCheck:18", "GOLDTL 0x00544a90", "GOLDTL 0x00544c30"],
     "basis": "native"
   },
   {
@@ -246,7 +246,7 @@
     "category": "dead",
     "machine": "ai-entity-turn-scheduler",
     "text": "After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The cursor is already taken modulo 768 inside the loop, so the test is never true and that block never runs.",
-    "evidence": ["ai_StepEntityTurns.c:104", "ai_StepEntityTurns.c:107"],
+    "evidence": ["ai_StepEntityTurns:57", "ai_StepEntityTurns:60"],
     "basis": "source"
   },
   {
@@ -254,7 +254,7 @@
     "category": "odd",
     "machine": "cut-duel-move",
     "text": "In a duel, the test for a knockout (health below 20 percent) runs before the current shot's damage is applied. A duellist who was brought below 20 percent stays up for that shot and collapses at the next shot fired at him, even if it misses, and the shot that knocks him out takes no health.",
-    "evidence": ["cut_ResolveDuelShot.c:84", "gm_CheckDuelKnockout.c:27"],
+    "evidence": ["cut_ResolveDuelShot:49", "gm_CheckDuelKnockout:5"],
     "basis": "source"
   },
   {
@@ -262,7 +262,7 @@
     "category": "odd",
     "machine": "cut-duel",
     "text": "A computer duellist turns early (cheats) in about one duel in five. After the duel the doctor gives an honest fighter back 5 health per damage point he took, but refuses to treat a cheater, whose only reward is a remark about the cheating.",
-    "evidence": ["cut_SelectDuellResponse.c:11", "GOLDTL 0x004e0f4a", "GOLDTL 0x004e0fb4"],
+    "evidence": ["cut_SelectDuellResponse:6", "GOLDTL 0x004e0f4a", "GOLDTL 0x004e0fb4"],
     "basis": "native"
   },
   {
@@ -270,7 +270,7 @@
     "category": "bug",
     "machine": "ai-run-blutrache",
     "text": "A computer player's blood feud should turn the victim against up to four people, but its participant count only grows when a lookup fails. With valid participants only the first is affected, and each failed lookup adds an empty entry that the loop then reads through.",
-    "evidence": ["ai_RunBlutrache.c:35", "ai_RunBlutrache.c:41", "ai_RunBlutrache.c:50"],
+    "evidence": ["ai_RunBlutrache:24", "ai_RunBlutrache:30", "ai_RunBlutrache:39"],
     "basis": "source"
   },
   {
@@ -278,7 +278,13 @@
     "category": "odd",
     "machine": "action-death-pact-collection",
     "text": "The third séance pays the player a quarter of his wealth (at least 160000, at most 800000), and 72 hours later death collects the same amount and pays it to nobody. The debt is paid only if the player then has more than the amount; otherwise every listed child of his takes a health loss of 1001, or he takes it himself when he has no children.",
-    "evidence": ["GOLDTL 0x0058e813", "GOLDTL 0x0058e8f2", "he_StartAction0x8e.c:12", "he_RunDeathPactCollection.c:29", "he_RunDeathPactCollection.c:39"],
+    "evidence": [
+      "GOLDTL 0x0058e813",
+      "GOLDTL 0x0058e8f2",
+      "he_StartAction0x8e:4",
+      "he_RunDeathPactCollection:20",
+      "he_RunDeathPactCollection:30"
+    ],
     "basis": "source"
   },
   {
@@ -286,7 +292,7 @@
     "category": "bug",
     "machine": "ai-run-studium",
     "text": "When a computer player sends someone to study, the order goes to the person whose id is 0 instead of the planned student. The handler looks up the fixed id 0 and never reads the student id from the order.",
-    "evidence": ["ai_RunStudium.c:22", "GOLDTL 0x004a10a5"],
+    "evidence": ["ai_RunStudium:11", "GOLDTL 0x004a10a5"],
     "basis": "source"
   },
   {
@@ -302,7 +308,7 @@
     "category": "bug",
     "machine": "lb-player-has-joined",
     "text": "When a player joins the lobby asking for a seat someone else already holds, the server looks for a free seat number but marks the taken ones by connection position, not by seat number. The newcomer gets the first unmarked position as his seat number, which another player may still hold.",
-    "evidence": ["lobbycommands.c:218", "lobbycommands.c:224"],
+    "evidence": ["lb_ExPlayerHasJoined:110", "lb_ExPlayerHasJoined:116"],
     "basis": "source"
   },
   {
@@ -327,7 +333,7 @@
     "category": "bug",
     "machine": "ai-method-verfluchen",
     "text": "In GoldTL, the computer dynasty can gain the quoted cost of a curse. Its run callback sends a transfer from the caster to destination -1 with the amount negated, and the debit handler subtracts that negative amount from the caster’s balance.",
-    "evidence": ["GOLDTL 0x004abb47", "ai_RunVerfluchen.c:18", "command.c:3507", "spiel.c:2651"],
+    "evidence": ["GOLDTL 0x004abb47", "ai_RunVerfluchen:5", "cm_ExTransferCurrencyNoKill:1", "gm_SubObjectNoKill:36"],
     "basis": "native"
   },
   {
@@ -353,7 +359,7 @@
     "text": "In GoldTL, the branch for a round counter divisible by five can request immigrants from multiple classes. After the probability check, the random draw starts a search of the eligibility mask, and the subsequent allocation loop still tests the full mask.",
     "evidence": ["GOLDTL 0x0054856a", "GOLDTL 0x00548589", "GOLDTL 0x005485b6"],
     "basis": "native"
-   },
+  },
   {
     "title": "A repeat upgrade order can charge twice",
     "category": "bug",
@@ -376,7 +382,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.",
-    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression.c:207", "evt_EvaluateExpression.c:231"],
+    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression:144", "evt_EvaluateExpression:168"],
     "basis": "source"
   },
   {
@@ -384,7 +390,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.",
-    "evidence": ["GOLDTL 0x00426680", "evt_ReadToken.c:100", "evt_MatchTokenPrefix.c:8"],
+    "evidence": ["GOLDTL 0x00426680", "evt_ReadToken:61", "evt_MatchTokenPrefix:6"],
     "basis": "source"
   },
   {
@@ -392,7 +398,7 @@
     "category": "odd",
     "machine": "cm-health-clamp",
     "text": "GoldTL command 0x5a adds a signed change to a character’s action-point total and clamps it to 0 through 50. A character with 46 points who gains 14 ends up with 50.",
-    "evidence": ["GOLDTL 0x004cd620", "cm_ExModifyHealth.c:25", "main_RundenBeginn.c:144"],
+    "evidence": ["GOLDTL 0x004cd620", "cm_ExModifyHealth:15", "main_RundenBeginn:118"],
     "basis": "source"
   },
   {
@@ -400,7 +406,7 @@
     "category": "bug",
     "machine": "ui-d2-sound-options-dialog",
     "text": "Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.",
-    "evidence": ["GOLDTL 0x005e3150", "d2_ShowSoundOptions.c:120", "d2_ShowSoundOptions.c:132", "d2_ShowSoundOptions.c:144"],
+    "evidence": ["GOLDTL 0x005e3150", "d2_ShowSoundOptions:73", "d2_ShowSoundOptions:85", "d2_ShowSoundOptions:97"],
     "basis": "source"
   },
   {
@@ -408,7 +414,7 @@
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
     "text": "The GoldTL cannon window’s exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.",
-    "evidence": ["GOLDTL 0x00586c10", "d2_RunKanoneUI.c:326"],
+    "evidence": ["GOLDTL 0x00586c10", "d2_RunKanoneUI:204"],
     "basis": "source"
   },
   {
@@ -416,12 +422,7 @@
     "category": "bug",
     "machine": "action-hire-journeyman",
     "text": "Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.",
-    "evidence": [
-      "GOLDTL 0x00550150",
-      "GOLDTL 0x00546190",
-      "he_RunHireJourneymanAction.c:30",
-      "he_FreeAction.c:65"
-    ],
+    "evidence": ["GOLDTL 0x00550150", "GOLDTL 0x00546190", "he_RunHireJourneymanAction:15", "he_FreeAction:37"],
     "basis": "source"
   },
   {
@@ -429,12 +430,7 @@
     "category": "bug",
     "machine": "gm-objekt-lifecycle",
     "text": "Removing an object from a stack clears its type and decrements the object count. The recursive cleanup unlinks its children and releases their resources while leaving their slot types set.",
-    "evidence": [
-      "GOLDTL 0x00502e30",
-      "GOLDTL 0x00502f80",
-      "spiel.c:2008",
-      "spiel.c:2097"
-    ],
+    "evidence": ["GOLDTL 0x00502e30", "GOLDTL 0x00502f80", "gm_RemoveObjectByType:25", "gm_FreeObjectListRecursive:11"],
     "basis": "source"
   },
   {
@@ -442,12 +438,7 @@
     "category": "bug",
     "machine": "loesegeld-action",
     "text": "Accepting the ransom in the player prompt sets state 3, then the shared exit overwrites it with -1. The computer branch returns with state 3 still set.",
-    "evidence": [
-      "GOLDTL 0x00569a90",
-      "gm_HandleLoesegeld.c:140",
-      "gm_HandleLoesegeld.c:162",
-      "gm_HandleLoesegeld.c:225"
-    ],
+    "evidence": ["GOLDTL 0x00569a90", "gm_HandleLoesegeld:101", "gm_HandleLoesegeld:123", "gm_HandleLoesegeld:186"],
     "basis": "source"
   },
   {
@@ -457,10 +448,10 @@
     "text": "The divorce prompt displays the sum of an 8% share and a separately rounded 4% share of wealth. The funds check and the actual transfer use only the 8% share.",
     "evidence": [
       "GOLDTL 0x005d52d0",
-      "d2_RunDivorceAction.c:87",
-      "d2_RunDivorceAction.c:94",
-      "d2_RunDivorceAction.c:108",
-      "d2_RunDivorceAction.c:125"
+      "d2_RunDivorceAction:39",
+      "d2_RunDivorceAction:46",
+      "d2_RunDivorceAction:60",
+      "d2_RunDivorceAction:77"
     ],
     "basis": "source"
   },
@@ -469,10 +460,7 @@
     "category": "bug",
     "machine": "he-update-geb-abreissen",
     "text": "If the target building is already missing when the demolition order starts, the handler returns in state 0 with the action still allocated. The next update starts at the same building lookup.",
-    "evidence": [
-      "GOLDTL 0x00564210",
-      "he_UpdateGebAbreissen.c:51"
-    ],
+    "evidence": ["GOLDTL 0x00564210", "he_UpdateGebAbreissen:11"],
     "basis": "source"
   },
   {
@@ -483,9 +471,9 @@
     "evidence": [
       "GOLDTL 0x0057a180",
       "GOLDTL 0x00546190",
-      "he_RunDeathPactCollection.c:29",
-      "he_RunDeathPactCollection.c:48",
-      "he_FreeAction.c:64"
+      "he_RunDeathPactCollection:20",
+      "he_RunDeathPactCollection:39",
+      "he_FreeAction:36"
     ],
     "basis": "source"
   },
@@ -494,12 +482,7 @@
     "category": "dead",
     "machine": "action-pruegel",
     "text": "When the brawl resolves, the handler jumps to state 4. It has a walk-home branch for state 3, but its own transitions never enter it.",
-    "evidence": [
-      "GOLDTL 0x00562ba0",
-      "he_RunPruegel.c:119",
-      "he_RunPruegel.c:145",
-      "he_RunPruegel.c:182"
-    ],
+    "evidence": ["GOLDTL 0x00562ba0", "he_RunPruegel:84", "he_RunPruegel:110", "he_RunPruegel:147"],
     "basis": "source"
   },
   {
@@ -507,11 +490,7 @@
     "category": "odd",
     "machine": "action-captive-release-offer",
     "text": "A refusal posts the same notice for players and AI. The AI refusal also sends a copy-entity-data command with arguments 10 and 1.",
-    "evidence": [
-      "GOLDTL 0x00566d00",
-      "he_RunCaptiveReleaseOffer.c:64",
-      "he_RunCaptiveReleaseOffer.c:88"
-    ],
+    "evidence": ["GOLDTL 0x00566d00", "he_RunCaptiveReleaseOffer:49", "he_RunCaptiveReleaseOffer:73"],
     "basis": "source"
   },
   {
@@ -519,11 +498,7 @@
     "category": "odd",
     "machine": "entity-turn-event-dispatch",
     "text": "The turn-event routine draws the number of extra events from its current private random state. It then seeds the generator from GetTickCount before drawing each event’s payload value.",
-    "evidence": [
-      "GOLDTL 0x004bbc30",
-      "gm_entity_turn_events.c:60",
-      "gm_entity_turn_events.c:69"
-    ],
+    "evidence": ["GOLDTL 0x004bbc30", "gm_SendRandomTurnEvents:7", "gm_SendRandomTurnEvents:16"],
     "basis": "source"
   },
   {
@@ -535,8 +510,8 @@
       "GOLDTL 0x004bea00",
       "GOLDTL 0x004bf74c",
       "GOLDTL 0x004bf758",
-      "d2_RunChooseRoutingGoodDialog.c:63",
-      "d2_RunChooseRoutingGoodDialog.c:99"
+      "d2_RunChooseRoutingGoodDialog:15",
+      "d2_RunChooseRoutingGoodDialog:51"
     ],
     "basis": "native"
   },
@@ -545,11 +520,7 @@
     "category": "odd",
     "machine": "cut-prozess-prompt",
     "text": "The trial prompt can preset the middle sentence. When the timer reaches zero, the dialog exits with the saved selection instead of reevaluating the sentence buttons.",
-    "evidence": [
-      "GOLDTL 0x004dfa5f",
-      "GOLDTL 0x004dfafc",
-      "GOLDTL 0x004dfb4c"
-    ],
+    "evidence": ["GOLDTL 0x004dfa5f", "GOLDTL 0x004dfafc", "GOLDTL 0x004dfb4c"],
     "basis": "native"
   },
   {
@@ -560,9 +531,9 @@
     "evidence": [
       "GOLDTL 0x00506ab0",
       "GOLDTL 0x004f57e0",
-      "spiel.c:4090",
-      "spiel.c:4103",
-      "cm_FindFreeCrimeSlot.c:18"
+      "gm_KillSpieler:40",
+      "gm_KillSpieler:53",
+      "cm_FindFreeCrimeSlot:8"
     ],
     "basis": "source"
   },
@@ -571,12 +542,7 @@
     "category": "bug",
     "machine": "ambient-audio",
     "text": "Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.",
-    "evidence": [
-      "GOLDTL 0x004c16c0",
-      "GOLDTL 0x004c1c20",
-      "gm_UpdateAmbientAudio.c:103",
-      "gm_UpdateAmbientAudio.c:221"
-    ],
+    "evidence": ["GOLDTL 0x004c16c0", "GOLDTL 0x004c1c20", "gm_UpdateAmbientAudio:40", "gm_UpdateAmbientAudio:190"],
     "basis": "source"
   },
   {
@@ -584,11 +550,7 @@
     "category": "bug",
     "machine": "action-0x2e",
     "text": "The threat start handler requests cancellation if either person lookup fails. It then sends the start command and uses both lookup results, so the missing person causes a crash.",
-    "evidence": [
-      "GOLDTL 0x0054b150",
-      "he_StartAction0x2e.c:44",
-      "he_StartAction0x2e.c:51"
-    ],
+    "evidence": ["GOLDTL 0x0054b150", "he_StartAction0x2e:15", "he_StartAction0x2e:22"],
     "basis": "source"
   },
   {
@@ -596,10 +558,7 @@
     "category": "bug",
     "machine": "action-meisterpruefung-notice",
     "text": "Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.",
-    "evidence": [
-      "GOLDTL 0x00565100",
-      "he_RunMeisterpruefungNotice.c:79"
-    ],
+    "evidence": ["GOLDTL 0x00565100", "he_RunMeisterpruefungNotice:51"],
     "basis": "source"
   },
   {
@@ -607,12 +566,7 @@
     "category": "bug",
     "machine": "d3-cannon-projectile-slots",
     "text": "A cannonball that leaves the map clears just its own hit ID before passing the shared hit buffer to the cannon window. The window copies the full record, including other fields left over from earlier updates.",
-    "evidence": [
-      "GOLDTL 0x004efde0",
-      "GOLDTL 0x00586bd0",
-      "d3_UpdateCannonProjectiles.c:135",
-      "d2_OnKanoneSlotUpdate.c:20"
-    ],
+    "evidence": ["GOLDTL 0x004efde0", "GOLDTL 0x00586bd0", "d3_UpdateCannonProjectiles:74", "d2_OnKanoneSlotUpdate:9"],
     "basis": "source"
   },
   {
@@ -620,11 +574,7 @@
     "category": "bug",
     "machine": "ai-method-selection",
     "text": "The AI adds a crime adjustment to the divisor for positive effects. If the actor’s value at +0x10C is below 2, more severity lowers the divisor and increases a positive contribution while the divisor stays positive.",
-    "evidence": [
-      "GOLDTL 0x004a4680",
-      "ai_ComputeActionScore.c:44",
-      "ai_ComputeActionScore.c:85"
-    ],
+    "evidence": ["GOLDTL 0x004a4680", "ai_ComputeActionScore:32", "ai_ComputeActionScore:73"],
     "basis": "source"
   },
   {
@@ -634,9 +584,9 @@
     "text": "When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.",
     "evidence": [
       "GOLDTL 0x0059c000",
-      "d2_ResetBuildingUiSlots.c:74",
-      "d2_ResetBuildingUiSlots.c:327",
-      "d2_ResetBuildingUiSlots.c:351"
+      "d2_ResetBuildingUiSlots:33",
+      "d2_RunMetalProduktionDialog:115",
+      "d2_RunMetalProduktionDialog:143"
     ],
     "basis": "source"
   },
@@ -645,12 +595,7 @@
     "category": "bug",
     "machine": "action-event-0x84-rumors",
     "text": "The hints action uses index 26 after reading all 26 shuffled entries. It then parks in state 1, which has no handler branch.",
-    "evidence": [
-      "GOLDTL 0x00570250",
-      "GOLDTL 0x0077e020",
-      "he_InitEvent0x84Rumors.c:26",
-      "he_RunEvent0x84Rumors.c:29"
-    ],
+    "evidence": ["GOLDTL 0x00570250", "GOLDTL 0x0077e020", "he_InitEvent0x84Rumors:15", "he_RunEvent0x84Rumors:13"],
     "basis": "source"
   },
   {
@@ -661,11 +606,11 @@
     "evidence": [
       "GOLDTL 0x00531d20",
       "GOLDTL 0x0042e410",
-      "d2_UpdateHoverTooltip.c:77",
-      "d2_UpdateHoverTooltip.c:105",
-      "d2_UpdateHoverTooltip.c:129",
-      "d2_UpdateHoverTooltip.c:319",
-      "zufall.c:19"
+      "d2_UpdateHoverTooltip:30",
+      "d2_UpdateHoverTooltip:58",
+      "d2_UpdateHoverTooltip:82",
+      "d2_UpdateHoverTooltip:272",
+      "gm_RandomMod:1"
     ],
     "basis": "source"
   },
@@ -674,10 +619,7 @@
     "category": "bug",
     "machine": "ai-start-upgrade-zunft",
     "text": "The condition update requests a collapse only for building categories below 0x17, with additional exclusions among those categories. Buildings outside that range can reach zero condition without a collapse request from this routine.",
-    "evidence": [
-      "GOLDTL 0x0050ff70",
-      "gm_AdjustGebaeudeCondition.c:37"
-    ],
+    "evidence": ["GOLDTL 0x0050ff70", "gm_AdjustGebaeudeCondition:19"],
     "basis": "source"
   },
   {
@@ -685,11 +627,7 @@
     "category": "bug",
     "machine": "ui-d2-training-row",
     "text": "When a worker leaves the equipment list, the row updater clears the worker reference and destroys the portrait, background and window. It skips the six item-button records, which are checked separately for rows with a worker still present.",
-    "evidence": [
-      "GOLDTL 0x005c6a10",
-      "d2_UpdateTrainingRows.c:62",
-      "d2_UpdateTrainingRows.c:79"
-    ],
+    "evidence": ["GOLDTL 0x005c6a10", "d2_UpdateTrainingRows:28", "d2_UpdateTrainingRows:45"],
     "basis": "source"
   },
   {
@@ -697,12 +635,7 @@
     "category": "odd",
     "machine": "ui-d2-message-filter-mask",
     "text": "Employee death and accident notices both use message category 0x60A. The same filter applies to notifications from both paths.",
-    "evidence": [
-      "GOLDTL 0x004fe5f0",
-      "GOLDTL 0x00549580",
-      "gm_AgeAndUpdateEntity.c:276",
-      "he_HandleAccidentOutcome.c:97"
-    ],
+    "evidence": ["GOLDTL 0x004fe5f0", "GOLDTL 0x00549580", "gm_AgeAndUpdateEntity:246", "he_HandleAccidentOutcome:50"],
     "basis": "source"
   },
   {
@@ -710,12 +643,7 @@
     "category": "odd",
     "machine": "gm-gebaeude-filter-search",
     "text": "The wealth calculation sums buildings matched by filter 3, which compares the ownership field at +0x25. A building whose current holder at +0x27 differs is counted for the person in the first field.",
-    "evidence": [
-      "GOLDTL 0x0050dac0",
-      "GOLDTL 0x00503e80",
-      "spiel.c:2785",
-      "spiel.c:7195"
-    ],
+    "evidence": ["GOLDTL 0x0050dac0", "GOLDTL 0x00503e80", "gm_FindNextFilteredEntity:55", "gm_CalcPersonWealth:16"],
     "basis": "source"
   },
   {
@@ -723,12 +651,7 @@
     "category": "bug",
     "machine": "action-schutzgeld",
     "text": "Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.",
-    "evidence": [
-      "GOLDTL 0x00553110",
-      "GOLDTL 0x00553823",
-      "GOLDTL 0x00553875",
-      "he_RunSchutzgeldDialog.c:81"
-    ],
+    "evidence": ["GOLDTL 0x00553110", "GOLDTL 0x00553823", "GOLDTL 0x00553875", "he_RunSchutzgeldDialog:44"],
     "basis": "native"
   },
   {
@@ -739,9 +662,9 @@
     "evidence": [
       "GOLDTL 0x00553110",
       "GOLDTL 0x00546190",
-      "he_RunSchutzgeldDialog.c:49",
-      "he_RunSchutzgeldDialog.c:110",
-      "he_FreeAction.c:65"
+      "he_RunSchutzgeldDialog:12",
+      "he_RunSchutzgeldDialog:74",
+      "he_FreeAction:37"
     ],
     "basis": "source"
   },
@@ -750,11 +673,7 @@
     "category": "bug",
     "machine": "he-run-schutzgeld-dialog",
     "text": "The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.",
-    "evidence": [
-      "GOLDTL 0x00553110",
-      "he_RunSchutzgeldDialog.c:110",
-      "he_RunSchutzgeldDialog.c:118"
-    ],
+    "evidence": ["GOLDTL 0x00553110", "he_RunSchutzgeldDialog:75", "he_RunSchutzgeldDialog:81"],
     "basis": "source"
   },
   {
@@ -762,10 +681,7 @@
     "category": "bug",
     "machine": "gs-straftat-text-format",
     "text": "The sabotage formatter uses the same template with victim and building in one order for German and English, and reversed for French. The Italian and Spanish language cases leave the output untouched by this branch.",
-    "evidence": [
-      "GOLDTL 0x004f53a0",
-      "gs_FormatStraftatTextHigh.c:60"
-    ],
+    "evidence": ["GOLDTL 0x004f53a0", "gs_FormatStraftatTextHigh:42"],
     "basis": "source"
   },
   {
@@ -773,10 +689,7 @@
     "category": "bug",
     "machine": "ui-d2-gebaeude-optionen-dialog",
     "text": "The buy button checks whether the player has strictly more cash than the asking price. A player with exactly the asking price never reaches the confirmation prompt.",
-    "evidence": [
-      "GOLDTL 0x005c3f10",
-      "d2_RunGebaeudeOptionenDialog.c:391"
-    ],
+    "evidence": ["GOLDTL 0x005c3f10", "d2_RunGebaeudeOptionenDialog:277"],
     "basis": "source"
   },
   {
@@ -784,12 +697,7 @@
     "category": "bug",
     "machine": "ui-d2-loan-dialog",
     "text": "The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the current bank’s count, so nine loans elsewhere do not trigger the overall limit.",
-    "evidence": [
-      "GOLDTL 0x005a45c8",
-      "GOLDTL 0x005a45e9",
-      "GOLDTL 0x005a4609",
-      "GOLDTL 0x005a4622"
-    ],
+    "evidence": ["GOLDTL 0x005a45c8", "GOLDTL 0x005a45e9", "GOLDTL 0x005a4609", "GOLDTL 0x005a4622"],
     "basis": "native"
   },
   {
@@ -801,9 +709,9 @@
       "GOLDTL 0x00579460",
       "GOLDTL 0x00579390",
       "GOLDTL 0x004fe5f0",
-      "he_HandleDeathPactPrompt.c:84",
-      "he_AcceptDeathPactPayment.c:39",
-      "gm_AgeAndUpdateEntity.c:245"
+      "he_HandleDeathPactPrompt:49",
+      "he_AcceptDeathPactPayment:11",
+      "gm_AgeAndUpdateEntity:215"
     ],
     "basis": "source"
   },
@@ -816,8 +724,8 @@
       "GOLDTL 0x00526bf0",
       "GOLDTL 0x004730c0",
       "GOLDTL 0x00473320",
-      "d2_UpdateProgressOverlay.c:127",
-      "d2_StartScreenFade.c:40"
+      "d2_UpdateProgressOverlay:79",
+      "d2_StartScreenFade:19"
     ],
     "basis": "source"
   },
@@ -826,11 +734,7 @@
     "category": "bug",
     "machine": "action-handelsroute-trade",
     "text": "The buy path subtracts the reserve from stock and compares the result with the requested amount as unsigned. A negative difference can therefore leave the requested amount in place, subject to the later budget limit.",
-    "evidence": [
-      "GOLDTL 0x00573684",
-      "GOLDTL 0x0057368b",
-      "GOLDTL 0x005736bd"
-    ],
+    "evidence": ["GOLDTL 0x00573684", "GOLDTL 0x0057368b", "GOLDTL 0x005736bd"],
     "basis": "native"
   },
   {
@@ -852,11 +756,7 @@
     "category": "odd",
     "machine": "app-round-loop",
     "text": "The round-opening report formats both the six-point bonus from item 0x2C1 and the one-point bonus from item 0x15B with text 0x2052. It passes different arguments and registers different point values.",
-    "evidence": [
-      "GOLDTL 0x0053fc80",
-      "main_RundenBeginn.c:86",
-      "main_RundenBeginn.c:93"
-    ],
+    "evidence": ["GOLDTL 0x0053fc80", "main_RundenBeginn:60", "main_RundenBeginn:67"],
     "basis": "source"
   },
   {
@@ -864,11 +764,7 @@
     "category": "odd",
     "machine": "action-hire-worker-job",
     "text": "On the hiring step the handler pays the first wage and adds the same amount to the dynasty record’s field at +0x4C. The credit to that field is part of the hire action.",
-    "evidence": [
-      "GOLDTL 0x0055c740",
-      "he_RunHireWorkerJob.c:189",
-      "he_RunHireWorkerJob.c:200"
-    ],
+    "evidence": ["GOLDTL 0x0055c740", "he_RunHireWorkerJob:153", "he_RunHireWorkerJob:164"],
     "basis": "source"
   },
   {
@@ -876,11 +772,7 @@
     "category": "bug",
     "machine": "action-0x0c-objekt-bauen",
     "text": "The action zeroes its progress counter on entering state 2. It advances the due clock each time through that state, but it can only finish normally when something else raises the counter above 32.",
-    "evidence": [
-      "GOLDTL 0x00573a80",
-      "he_RunAction0x0c.c:45",
-      "he_RunAction0x0c.c:50"
-    ],
+    "evidence": ["GOLDTL 0x00573a80", "he_RunAction0x0c:29", "he_RunAction0x0c:34"],
     "basis": "source"
   },
   {
@@ -888,12 +780,7 @@
     "category": "bug",
     "machine": "action-heimsuchung",
     "text": "The haunting handler sets the due date to now and sends the transition to state 5. The packet copies the due date immediately, before the handler adds the extra rounds to its local record.",
-    "evidence": [
-      "GOLDTL 0x005784d0",
-      "GOLDTL 0x004c5620",
-      "he_RunHeimsuchung.c:116",
-      "cm_SendSetHE.c:22"
-    ],
+    "evidence": ["GOLDTL 0x005784d0", "GOLDTL 0x004c5620", "he_RunHeimsuchung:96", "cm_SendSetHE:8"],
     "basis": "source"
   },
   {
@@ -903,9 +790,9 @@
     "text": "An alchemy refinement with valid prerequisites keeps processing after it is marked -1. During open hours its state check returns without freeing the record. The invalid-prerequisite path sets -2 and frees it.",
     "evidence": [
       "GOLDTL 0x00575e10",
-      "he_RunAhmRefineRecipe.c:34",
-      "he_RunAhmRefineRecipe.c:60",
-      "he_RunAhmRefineRecipe.c:76"
+      "he_RunAhmRefineRecipe:13",
+      "he_RunAhmRefineRecipe:39",
+      "he_RunAhmRefineRecipe:55"
     ],
     "basis": "source"
   },
@@ -914,12 +801,7 @@
     "category": "odd",
     "machine": "action-0x97-ahm-boost-essence",
     "text": "The start handler schedules the boost after consuming positive essence capacity. The run handler checks the existing essence value separately and aborts if that value is zero or negative.",
-    "evidence": [
-      "GOLDTL 0x00576070",
-      "GOLDTL 0x00576180",
-      "he_StartAhmBoostEssence.c:22",
-      "he_RunAhmBoostEssence.c:34"
-    ],
+    "evidence": ["GOLDTL 0x00576070", "GOLDTL 0x00576180", "he_StartAhmBoostEssence:7", "he_RunAhmBoostEssence:13"],
     "basis": "source"
   },
   {
@@ -927,12 +809,7 @@
     "category": "odd",
     "machine": "grid-path-search",
     "text": "Forward and bidirectional path search increment a shared 16-bit generation marker and stamp the starting node with it. After 65,536 increments the marker repeats.",
-    "evidence": [
-      "GOLDTL 0x00421890",
-      "GOLDTL 0x004214c0",
-      "RunForwardPathSearch.c:72",
-      "RunBidirectionalPathSearch.c:74"
-    ],
+    "evidence": ["GOLDTL 0x00421890", "GOLDTL 0x004214c0", "RunForwardPathSearch:25", "RunBidirectionalPathSearch:27"],
     "basis": "source"
   },
   {
@@ -940,12 +817,7 @@
     "category": "odd",
     "machine": "market-foreign-slot",
     "text": "The foreign-town stock update ends by stepping the command queue until it is empty. The active-town branch waits for individual sale commands but bypasses that final queue drain.",
-    "evidence": [
-      "GOLDTL 0x005019d3",
-      "GOLDTL 0x00501bba",
-      "GOLDTL 0x00501cfd",
-      "GOLDTL 0x00501d06"
-    ],
+    "evidence": ["GOLDTL 0x005019d3", "GOLDTL 0x00501bba", "GOLDTL 0x00501cfd", "GOLDTL 0x00501d06"],
     "basis": "native"
   },
   {
@@ -953,12 +825,7 @@
     "category": "bug",
     "machine": "action-rohstoffsuchen",
     "text": "The cancelled search takes the same yield branch as normal completion and raises truncated progress to at least one. If the destination exists and has space, it can receive a unit even when progress was zero.",
-    "evidence": [
-      "GOLDTL 0x00579a29",
-      "GOLDTL 0x00579a49",
-      "GOLDTL 0x00579a62",
-      "he_RunRohstoffsuchen.c:167"
-    ],
+    "evidence": ["GOLDTL 0x00579a29", "GOLDTL 0x00579a49", "GOLDTL 0x00579a62", "he_RunRohstoffsuchen:115"],
     "basis": "native"
   },
   {
@@ -966,12 +833,7 @@
     "category": "odd",
     "machine": "he-run-taschendieb",
     "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action’s owner from that total, independently of the amounts debited earlier.",
-    "evidence": [
-      "GOLDTL 0x00552a60",
-      "he_RunTaschendieb.c:163",
-      "he_RunTaschendieb.c:238",
-      "he_RunTaschendieb.c:270"
-    ],
+    "evidence": ["GOLDTL 0x00552a60", "he_RunTaschendieb:118", "he_RunTaschendieb:193", "he_RunTaschendieb:225"],
     "basis": "source"
   },
   {
@@ -979,11 +841,7 @@
     "category": "bug",
     "machine": "he-run-transport-wear-check",
     "text": "When a condition loss would make an object’s condition negative, the update sends a zero delta. A cart with less than ten condition therefore keeps its condition when the transport handler requests a loss of ten.",
-    "evidence": [
-      "GOLDTL 0x0050fef0",
-      "gm_ChangeObjektZustand.c:22",
-      "he_RunTransport.c:237"
-    ],
+    "evidence": ["GOLDTL 0x0050fef0", "gm_ChangeObjektZustand:13", "he_RunTransport:144"],
     "basis": "source"
   },
   {
@@ -994,8 +852,8 @@
     "evidence": [
       "GOLDTL 0x00501490",
       "GOLDTL 0x005156a0",
-      "gm_FindObjektPrototypeByName.c:24",
-      "d3_UpdateBuildingSlotVisibility.c:221"
+      "gm_FindObjektPrototypeByName:10",
+      "d3_UpdateBuildingSlotVisibility:202"
     ],
     "basis": "source"
   },
@@ -1004,12 +862,7 @@
     "category": "odd",
     "machine": "gebaeude-visit",
     "text": "The visitor camera for someone else’s category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.",
-    "evidence": [
-      "GOLDTL 0x005a76b0",
-      "GOLDTL 0x00451840",
-      "gm_RunGebaeudeVisit.c:186",
-      "CompareVector3WithinTolerance.c:10"
-    ],
+    "evidence": ["GOLDTL 0x005a76b0", "GOLDTL 0x00451840", "gm_RunGebaeudeVisit:90", "CompareVector3WithinTolerance:3"],
     "basis": "source"
   },
   {
@@ -1020,9 +873,9 @@
     "evidence": [
       "GOLDTL 0x0050e600",
       "GOLDTL 0x0050e670",
-      "gm_GetKircheRank.c:17",
-      "gm_GetKircheTop5.c:26",
-      "d2_RunAblassDialog.c:139"
+      "gm_GetKircheRank:13",
+      "gm_GetKircheTop5:12",
+      "d2_RunAblassDialog:88"
     ],
     "basis": "source"
   },
@@ -1031,10 +884,7 @@
     "category": "odd",
     "machine": "ui-d2-confirm-meisterbrief-dialog",
     "text": "The master advertisement searches for hiring actions at the same building and blocks on the master job byte 0. Worker vacancies with a different job byte do not stop the advertisement.",
-    "evidence": [
-      "GOLDTL 0x005ceb20",
-      "d2_ConfirmMeisterbrief.c:111"
-    ],
+    "evidence": ["GOLDTL 0x005ceb20", "d2_ConfirmMeisterbrief:39"],
     "basis": "source"
   },
   {
@@ -1042,11 +892,7 @@
     "category": "odd",
     "machine": "ui-d2-ablass-dialog",
     "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
-    "evidence": [
-      "GOLDTL 0x005ab3e0",
-      "d2_RunAblassDialog.c:74",
-      "d2_RunAblassDialog.c:115"
-    ],
+    "evidence": ["GOLDTL 0x005ab3e0", "d2_RunAblassDialog:23", "d2_RunAblassDialog:64"],
     "basis": "source"
   },
   {
@@ -1057,9 +903,9 @@
     "evidence": [
       "GOLDTL 0x005b1f10",
       "GOLDTL 0x005b1ff0",
-      "ls_SaveProdSettings.c:22",
-      "ls_LoadProdSettings.c:27",
-      "hp_prod_entry.h:5"
+      "ls_SaveProdSettings:15",
+      "ls_LoadProdSettings:14",
+      "HP_PROD_SHARE:2"
     ],
     "basis": "source"
   },
@@ -1068,11 +914,7 @@
     "category": "odd",
     "machine": "cm-command-dispatch-40-5f",
     "text": "With no network connection, character allocation stamps the system timer into the command and seeds the game random generator from it. In network play the handler seeds it from the value already in the packet.",
-    "evidence": [
-      "GOLDTL 0x004cc590",
-      "cm_ExAllocCharacter.c:33",
-      "cm_ExAllocCharacter.c:44"
-    ],
+    "evidence": ["GOLDTL 0x004cc590", "cm_ExAllocCharacter:7", "cm_ExAllocCharacter:18"],
     "basis": "source"
   },
   {
@@ -1084,8 +926,8 @@
       "GOLDTL 0x0041560f",
       "GOLDTL 0x004156a0",
       "GOLDTL 0x0042e41a",
-      "d3_SetRainEffectOptions.c:92",
-      "zufall.c:19"
+      "d3_SetRainEffectOptions:45",
+      "gm_RandomMod:1"
     ],
     "basis": "native"
   },
@@ -1094,12 +936,7 @@
     "category": "odd",
     "machine": "d3-blood-spray-particles",
     "text": "The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.",
-    "evidence": [
-      "GOLDTL 0x0040fb80",
-      "GOLDTL 0x0040f9d0",
-      "CreateParticle.c:55",
-      "d3_UpdateBloodParticles.c:56"
-    ],
+    "evidence": ["GOLDTL 0x0040fb80", "GOLDTL 0x0040f9d0", "CreateParticle:12", "d3_UpdateBloodParticles:9"],
     "basis": "source"
   },
   {
@@ -1107,12 +944,7 @@
     "category": "odd",
     "machine": "ui-d2-gesetzbuch-dialog",
     "text": "The list formats the law name using the ID stored in the law record. Its details dialog instead computes the template from the law’s row position and category base.",
-    "evidence": [
-      "GOLDTL 0x004f5110",
-      "GOLDTL 0x005ce460",
-      "gm_FormatLawName.c:20",
-      "d2_RunGesetzbuchDialog.c:111"
-    ],
+    "evidence": ["GOLDTL 0x004f5110", "GOLDTL 0x005ce460", "gm_FormatLawName:15", "d2_RunGesetzbuchDialog:73"],
     "basis": "source"
   },
   {
@@ -1120,11 +952,7 @@
     "category": "bug",
     "machine": "ui-d2-sabotage-dialog",
     "text": "The order prompt names the building’s current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.",
-    "evidence": [
-      "GOLDTL 0x005bf0d0",
-      "d2_RunSabotageDialog.c:122",
-      "d2_RunSabotageDialog.c:147"
-    ],
+    "evidence": ["GOLDTL 0x005bf0d0", "d2_RunSabotageDialog:86", "d2_RunSabotageDialog:111"],
     "basis": "source"
   },
   {
@@ -1132,11 +960,7 @@
     "category": "odd",
     "machine": "ui-d2-council-vote-dialog",
     "text": "Both frame-loop call sites in the office session dialog pass d2_RunCouncilVoteDialog. The council vote dialog passes its own address too, so the two dialogs use the same callback identity.",
-    "evidence": [
-      "GOLDTL 0x004dc561",
-      "GOLDTL 0x004dc5c5",
-      "GOLDTL 0x004dc313"
-    ],
+    "evidence": ["GOLDTL 0x004dc561", "GOLDTL 0x004dc5c5", "GOLDTL 0x004dc313"],
     "basis": "native"
   },
   {
@@ -1144,11 +968,7 @@
     "category": "bug",
     "machine": "ai-secret-room-mode-setup",
     "text": "The planner derives three action-point thresholds from the target’s rank. It also compares the participants’ combined wealth against those same thresholds, then uses the lower of the wealth tier and the action-point tier to pick a price.",
-    "evidence": [
-      "GOLDTL 0x0048ddd0",
-      "ai_SetupSecretRoomMode2.c:36",
-      "ai_SetupSecretRoomMode2.c:49"
-    ],
+    "evidence": ["GOLDTL 0x0048ddd0", "ai_SetupSecretRoomMode2:17", "ai_SetupSecretRoomMode2:30"],
     "basis": "source"
   },
   {
@@ -1156,11 +976,7 @@
     "category": "odd",
     "machine": "cannon-shot-solution",
     "text": "After the shot passes the normal cost check, the planner rejects it if a quarter of the actor’s cash cannot cover the shot cost.",
-    "evidence": [
-      "GOLDTL 0x004a6210",
-      "gm_ComputeCannonShot.c:149",
-      "gm_ComputeCannonShot.c:153"
-    ],
+    "evidence": ["GOLDTL 0x004a6210", "gm_ComputeCannonShot:81", "gm_ComputeCannonShot:85"],
     "basis": "source"
   },
   {
@@ -1168,11 +984,7 @@
     "category": "bug",
     "machine": "ai-start-amtsbewerbung",
     "text": "The office picker scans backward for an entry that outranks the new one, then inserts at that entry’s index. This pushes the higher-ranked entry down instead of placing the new opening after it.",
-    "evidence": [
-      "GOLDTL 0x004e8d10",
-      "aemter.c:2096",
-      "aemter.c:2114"
-    ],
+    "evidence": ["GOLDTL 0x004e8d10", "amt_SelectOfficeCandidates:78", "amt_SelectOfficeCandidates:96"],
     "basis": "source"
   },
   {
@@ -1180,11 +992,7 @@
     "category": "odd",
     "machine": "he-run-set-geb-upgrade",
     "text": "The building upgrade start handler sets bit 0x40 in the building record immediately, then queues a command to set that bit again.",
-    "evidence": [
-      "GOLDTL 0x00563bb0",
-      "he_StartAction0x1e.c:49",
-      "he_StartAction0x1e.c:54"
-    ],
+    "evidence": ["GOLDTL 0x00563bb0", "he_StartAction0x1e:26", "he_StartAction0x1e:31"],
     "basis": "source"
   },
   {
@@ -1192,11 +1000,7 @@
     "category": "odd",
     "machine": "ui-d2-weinkeller-dialog",
     "text": "The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.",
-    "evidence": [
-      "GOLDTL 0x005a3e10",
-      "d2_RunWeinkellerDialog.c:53",
-      "d2_RunWeinkellerDialog.c:60"
-    ],
+    "evidence": ["GOLDTL 0x005a3e10", "d2_RunWeinkellerDialog:24", "d2_RunWeinkellerDialog:31"],
     "basis": "source"
   },
   {
@@ -1204,12 +1008,7 @@
     "category": "odd",
     "machine": "ch-fade-action",
     "text": "If a figure leaves the current scene or sector before its fade starts, the handler sets its visibility immediately and removes the fade action. Figures in the shown scene normally get a 50-tick transparency ramp.",
-    "evidence": [
-      "GOLDTL 0x0040ba30",
-      "ch_UpdateFade.c:51",
-      "ch_UpdateFade.c:56",
-      "ch_UpdateFade.c:80"
-    ],
+    "evidence": ["GOLDTL 0x0040ba30", "ch_UpdateFade:9", "ch_UpdateFade:14", "ch_UpdateFade:38"],
     "basis": "source"
   },
   {
@@ -1220,9 +1019,9 @@
     "evidence": [
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x0042e410",
-      "gm_UpdateAmbientAnimals.c:39",
-      "gm_UpdateAmbientAnimals.c:45",
-      "zufall.c:19"
+      "gm_UpdateAmbientAnimals:11",
+      "gm_UpdateAmbientAnimals:17",
+      "gm_RandomMod:1"
     ],
     "basis": "source"
   },
@@ -1235,8 +1034,8 @@
       "GOLDTL 0x004bbd70",
       "GOLDTL 0x005331cf",
       "GOLDTL 0x005331dd",
-      "gm_UpdateAmbientAnimals.c:94",
-      "gm_UpdateAmbientAnimals.c:114"
+      "gm_UpdateAmbientAnimals:66",
+      "gm_UpdateAmbientAnimals:86"
     ],
     "basis": "native"
   },
@@ -1245,11 +1044,7 @@
     "category": "bug",
     "machine": "ui-d2-alchemistry-workshop-dialog",
     "text": "The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.",
-    "evidence": [
-      "GOLDTL 0x00585910",
-      "d2_RunAlchemistryWorkshopDialog.c:114",
-      "d2_RunAlchemistryWorkshopDialog.c:240"
-    ],
+    "evidence": ["GOLDTL 0x00585910", "d2_RunAlchemistryWorkshopDialog:37", "d2_RunAlchemistryWorkshopDialog:170"],
     "basis": "source"
   },
   {
@@ -1257,11 +1052,7 @@
     "category": "odd",
     "machine": "ui-d2-kanone-ui",
     "text": "Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. The cache write itself is local and is not a command.",
-    "evidence": [
-      "GOLDTL 0x00588200",
-      "GOLDTL 0x009a921c",
-      "d2_UpdateKanoneDialog.c:265"
-    ],
+    "evidence": ["GOLDTL 0x00588200", "GOLDTL 0x009a921c", "d2_UpdateKanoneDialog:87"],
     "basis": "source"
   },
   {
@@ -1269,11 +1060,7 @@
     "category": "odd",
     "machine": "cut-birth-cutscene",
     "text": "The birth scene draws a game random number for each cry. If input interrupts either of the two waits before the cries, the loop and its draws are skipped.",
-    "evidence": [
-      "GOLDTL 0x004e2890",
-      "cut_birth_death_events.c:106",
-      "cut_birth_death_events.c:121"
-    ],
+    "evidence": ["GOLDTL 0x004e2890", "cut_PlayBirthCutscene:31", "cut_PlayBirthCutscene:46"],
     "basis": "source"
   },
   {
@@ -1281,11 +1068,7 @@
     "category": "odd",
     "machine": "cm-cart-transfer",
     "text": "The dispatcher sets each matching message action’s due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.",
-    "evidence": [
-      "GOLDTL 0x005b9df0",
-      "cm_DispatchCartTransfer.c:47",
-      "cm_DispatchCartTransfer.c:51"
-    ],
+    "evidence": ["GOLDTL 0x005b9df0", "cm_DispatchCartTransfer:9", "cm_DispatchCartTransfer:13"],
     "basis": "source"
   },
   {
@@ -1293,11 +1076,7 @@
     "category": "bug",
     "machine": "he-transport-stadt-stadt",
     "text": "The second-leg handler searches for the cart in the transporter’s container and then outside it. If both searches fail, the handler reaches an INT3 instruction.",
-    "evidence": [
-      "GOLDTL 0x0055e1eb",
-      "GOLDTL 0x0055e1f7",
-      "GOLDTL 0x0055e475"
-    ],
+    "evidence": ["GOLDTL 0x0055e1eb", "GOLDTL 0x0055e1f7", "GOLDTL 0x0055e475"],
     "basis": "native"
   },
   {
@@ -1305,12 +1084,7 @@
     "category": "bug",
     "machine": "round-update",
     "text": "The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.",
-    "evidence": [
-      "GOLDTL 0x00495890",
-      "ai_RollNpcActionFlags.c:19",
-      "ai_RollNpcActionFlags.c:24",
-      "gm_RunRoundUpdate.c:231"
-    ],
+    "evidence": ["GOLDTL 0x00495890", "ai_RollNpcActionFlags:6", "ai_RollNpcActionFlags:11", "gm_RunRoundUpdate:142"],
     "basis": "source"
   },
   {
@@ -1318,11 +1092,7 @@
     "category": "bug",
     "machine": "action-predigt",
     "text": "The city scans churches for an existing service action. Once it finds one, it keeps the found flag set for the rest of the scan, so later churches without a service receive no new action in that pass.",
-    "evidence": [
-      "GOLDTL 0x005471c0",
-      "he_EnsureCityBuilding0x2bActions.c:43",
-      "he_EnsureCityBuilding0x2bActions.c:49"
-    ],
+    "evidence": ["GOLDTL 0x005471c0", "he_EnsureCityBuilding0x2bActions:3", "he_EnsureCityBuilding0x2bActions:9"],
     "basis": "source"
   },
   {
@@ -1330,11 +1100,7 @@
     "category": "odd",
     "machine": "title-rank-advance",
     "text": "The title update checks rank, wealth and the availability of the charter office. It sets the charter flag and can notify the player again without checking whether that flag was already set.",
-    "evidence": [
-      "GOLDTL 0x004f6d60",
-      "gm_AdvanceTitle.c:69",
-      "gm_AdvanceTitle.c:78"
-    ],
+    "evidence": ["GOLDTL 0x004f6d60", "gm_AdvanceTitle:32", "gm_AdvanceTitle:41"],
     "basis": "source"
   },
   {
@@ -1342,11 +1108,7 @@
     "category": "bug",
     "machine": "action-kredit",
     "text": "When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.",
-    "evidence": [
-      "GOLDTL 0x00564b90",
-      "he_RunKredit.c:55",
-      "he_RunKredit.c:145"
-    ],
+    "evidence": ["GOLDTL 0x00564b90", "he_RunKredit:30", "he_RunKredit:120"],
     "basis": "source"
   },
   {
@@ -1354,11 +1116,7 @@
     "category": "odd",
     "machine": "action-kredit",
     "text": "If the borrower cannot cover the interest, the collection routine can liquidate goods. The loan handler sends its notice to the borrower only if the bank’s owner is a player character.",
-    "evidence": [
-      "GOLDTL 0x00564b90",
-      "he_RunKredit.c:63",
-      "he_RunKredit.c:68"
-    ],
+    "evidence": ["GOLDTL 0x00564b90", "he_RunKredit:38", "he_RunKredit:43"],
     "basis": "source"
   },
   {
@@ -1366,11 +1124,7 @@
     "category": "bug",
     "machine": "entity-defect-flags",
     "text": "The random affliction routine checks the first illness slot when building its list of candidates. When that illness is selected, it writes the severity into the fourth slot, leaving the first eligible for selection again.",
-    "evidence": [
-      "GOLDTL 0x005086f0",
-      "gm_ApplyRandomAffliction.c:45",
-      "gm_ApplyRandomAffliction.c:83"
-    ],
+    "evidence": ["GOLDTL 0x005086f0", "gm_ApplyRandomAffliction:21", "gm_ApplyRandomAffliction:59"],
     "basis": "source"
   },
   {
@@ -1378,11 +1132,7 @@
     "category": "bug",
     "machine": "map-game-rules-economy",
     "text": "The justice calculation sums seven weighted law values. It returns that sum plus the last weighted value again.",
-    "evidence": [
-      "GOLDTL 0x004fc520",
-      "gm_GetLiteracyRate.c:15",
-      "gm_GetLiteracyRate.c:20"
-    ],
+    "evidence": ["GOLDTL 0x004fc520", "gm_GetJusticeRating:11", "gm_GetJusticeRating:16"],
     "basis": "source"
   },
   {
@@ -1390,11 +1140,7 @@
     "category": "odd",
     "machine": "cm-command-dispatch-40-5f",
     "text": "The allocation packet has a one-byte item field. Item IDs above 255 lose their high bits before the receiver reads them.",
-    "evidence": [
-      "GOLDTL 0x004c64b0",
-      "cm_SendAllocCharacter.c:15",
-      "cm_SendAllocCharacter.c:27"
-    ],
+    "evidence": ["GOLDTL 0x004c64b0", "cm_SendAllocCharacter:7", "cm_SendAllocCharacter:19"],
     "basis": "source"
   },
   {
@@ -1405,9 +1151,9 @@
     "evidence": [
       "GOLDTL 0x0057ad50",
       "GOLDTL 0x00546190",
-      "he_RunAction0x90.c:19",
-      "he_RunAction0x90.c:27",
-      "he_FreeAction.c:65"
+      "he_RunAction0x90:6",
+      "he_RunAction0x90:14",
+      "he_FreeAction:37"
     ],
     "basis": "source"
   },
@@ -1416,11 +1162,7 @@
     "category": "bug",
     "machine": "action-zigeuner-event-dispatch",
     "text": "For a target without an office in the ordinary non-player branch, the curse raises favour with a random office tier by 20 to 35. The officeholder and player branches subtract favour.",
-    "evidence": [
-      "GOLDTL 0x0057c020",
-      "he_ApplyZigeunerFavorPenalty.c:32",
-      "he_ApplyZigeunerFavorPenalty.c:36"
-    ],
+    "evidence": ["GOLDTL 0x0057c020", "he_ApplyZigeunerFavorPenalty:11", "he_ApplyZigeunerFavorPenalty:15"],
     "basis": "source"
   },
   {
@@ -1428,12 +1170,7 @@
     "category": "odd",
     "machine": "he-transport-stadt-stadt",
     "text": "The town-to-town handler can choose a random transporter stop in the source building and calculate its position. The walk request uses the grid coordinates computed earlier instead of the new position.",
-    "evidence": [
-      "GOLDTL 0x0055e0eb",
-      "GOLDTL 0x0055e101",
-      "GOLDTL 0x0055e141",
-      "he_TransportStadtStadt.c:118"
-    ],
+    "evidence": ["GOLDTL 0x0055e0eb", "GOLDTL 0x0055e101", "GOLDTL 0x0055e141", "he_TransportStadtStadt:72"],
     "basis": "native"
   },
   {
@@ -1441,12 +1178,7 @@
     "category": "odd",
     "machine": "d3-daylight-lamp-stage",
     "text": "When the daylight stage changes, the frame update visits the lamps and draws their offsets from the game’s random-float helper. It chooses a positive offset from 0.3 to 0.9 for one stage and a negative offset in the same range for the other.",
-    "evidence": [
-      "GOLDTL 0x0052a910",
-      "GOLDTL 0x0052a960",
-      "d3_ToggleSceneObjFlag.c:13",
-      "d3_UpdateDaylightPhase.c:131"
-    ],
+    "evidence": ["GOLDTL 0x0052a910", "GOLDTL 0x0052a960", "d3_ToggleSceneObjFlag:6", "d3_UpdateDaylightPhase:75"],
     "basis": "source"
   },
   {
@@ -1454,11 +1186,7 @@
     "category": "odd",
     "machine": "ui-d2-finish-history-mission-dialog",
     "text": "The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.",
-    "evidence": [
-      "GOLDTL 0x004b6425",
-      "GOLDTL 0x004b643c",
-      "d2_FinishHistoryMissionDialog.c:92"
-    ],
+    "evidence": ["GOLDTL 0x004b6425", "GOLDTL 0x004b643c", "d2_FinishHistoryMissionDialog:45"],
     "basis": "native"
   },
   {
@@ -1471,8 +1199,8 @@
       "GOLDTL 0x004c940b",
       "GOLDTL 0x004c9414",
       "GOLDTL 0x0054da10",
-      "he_DetectNearbyPatrolAction.c:84",
-      "he_UpdateRobberyAction.c:84"
+      "he_DetectNearbyPatrolAction:58",
+      "he_UpdateRobberyAction:50"
     ],
     "basis": "native"
   },
@@ -1481,10 +1209,7 @@
     "category": "odd",
     "machine": "cut-combat-turn-round",
     "text": "The scripted round saves the cutscene generator’s seed at entry and restores it on exit. The round’s draws therefore do not advance the cutscene generator seen by the next caller.",
-    "evidence": [
-      "GOLDTL 0x004e51da",
-      "GOLDTL 0x004e595e"
-    ],
+    "evidence": ["GOLDTL 0x004e51da", "GOLDTL 0x004e595e"],
     "basis": "native"
   },
   {
@@ -1492,12 +1217,7 @@
     "category": "bug",
     "machine": "he-run-side-change",
     "text": "The action adds the remaining pass count to the remaining headcount, then caps the result at the headcount. With passes still to go, the cap is already the full remaining group, so the first pass can flip everyone eligible.",
-    "evidence": [
-      "GOLDTL 0x0055a97b",
-      "GOLDTL 0x0055a98f",
-      "GOLDTL 0x0055a9a4",
-      "he_RunSideChange.c:47"
-    ],
+    "evidence": ["GOLDTL 0x0055a97b", "GOLDTL 0x0055a98f", "GOLDTL 0x0055a9a4", "he_RunSideChange:26"],
     "basis": "native"
   },
   {
@@ -1505,11 +1225,7 @@
     "category": "odd",
     "machine": "map-engine3d-terrain",
     "text": "The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.",
-    "evidence": [
-      "GOLDTL 0x00441720",
-      "d3_GetFloorHeight.c:42",
-      "d3_GetFloorHeight.c:62"
-    ],
+    "evidence": ["GOLDTL 0x00441720", "GOLD.d3_GetFloorHeight:35", "GOLD.d3_GetFloorHeight:55"],
     "basis": "source"
   },
   {
@@ -1517,12 +1233,7 @@
     "category": "odd",
     "machine": "ai-run-change-profession",
     "text": "After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.",
-    "evidence": [
-      "GOLDTL 0x0049f230",
-      "GOLDTL 0x004cd620",
-      "ai_RunChangeProfession.c:14",
-      "cm_ExModifyHealth.c:19"
-    ],
+    "evidence": ["GOLDTL 0x0049f230", "GOLDTL 0x004cd620", "ai_RunChangeProfession:6", "cm_ExModifyHealth:9"],
     "basis": "source"
   },
   {
@@ -1530,10 +1241,7 @@
     "category": "bug",
     "machine": "ai-start-graveyard-owner",
     "text": "The picker builds a list of eligible idle graveyard workers but returns empty if the list has fewer than two. One available worker therefore cannot satisfy callers of this picker.",
-    "evidence": [
-      "GOLDTL 0x0048f450",
-      "ai_PickIdleGraveyardWorker.c:39"
-    ],
+    "evidence": ["GOLDTL 0x0048f450", "ai_PickIdleGraveyardWorker:19"],
     "basis": "source"
   },
   {
@@ -1541,11 +1249,7 @@
     "category": "bug",
     "machine": "cut-combat-team-ai",
     "text": "The target selector ranks each candidate by distance times health ratio. When a candidate wins, it saves the raw distance as the threshold, so the next candidate can win without beating the previous candidate’s weighted score.",
-    "evidence": [
-      "GOLDTL 0x004d2f70",
-      "cut_FindCombatTarget.c:26",
-      "cut_FindCombatTarget.c:38"
-    ],
+    "evidence": ["GOLDTL 0x004d2f70", "cut_FindCombatTarget:16", "cut_FindCombatTarget:28"],
     "basis": "source"
   },
   {
@@ -1553,12 +1257,7 @@
     "category": "bug",
     "machine": "cut-combat-unit-order",
     "text": "The AI can find a grid cell for its bomb order and pass the cell without a target entity. The order builder rejects the missing entity before it reads the cell.",
-    "evidence": [
-      "GOLDTL 0x004d1020",
-      "GOLDTL 0x004d4250",
-      "cut_AssignCombatUnitOrder.c:48",
-      "cut_AssignTargetOrder.c:49"
-    ],
+    "evidence": ["GOLDTL 0x004d1020", "GOLDTL 0x004d4250", "cut_AssignCombatUnitOrder:26", "cut_AssignTargetOrder:18"],
     "basis": "source"
   },
   {
@@ -1566,11 +1265,7 @@
     "category": "bug",
     "machine": "ui-d2-worker-training-dialog",
     "text": "The dialog displays a separate count for healing. Its order loop instead starts from the sum of active stealth and combat training and stops at three, so those trainings can block new healing orders.",
-    "evidence": [
-      "GOLDTL 0x005c79a0",
-      "d2_RunWorkerTrainingDialog.c:219",
-      "d2_RunWorkerTrainingDialog.c:235"
-    ],
+    "evidence": ["GOLDTL 0x005c79a0", "d2_RunWorkerTrainingDialog:120", "d2_RunWorkerTrainingDialog:136"],
     "basis": "source"
   },
   {
@@ -1580,9 +1275,9 @@
     "text": "The office salary total stores the selected law’s floating-point multiplier in an integer before multiplying any salaries. A multiplier below one becomes zero, while 1.05 and 1.1 both become one.",
     "evidence": [
       "GOLDTL 0x004ec710",
-      "amt_CalcTotalOfficeSalaries.c:12",
-      "amt_CalcTotalOfficeSalaries.c:17",
-      "type_adjustments.c:38"
+      "amt_CalcTotalOfficeSalaries:4",
+      "amt_CalcTotalOfficeSalaries:9",
+      "amt_OfficePayLawMultipliers:1"
     ],
     "basis": "source"
   },
@@ -1591,12 +1286,7 @@
     "category": "odd",
     "machine": "ai-start-upgrade-zunft",
     "text": "When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.",
-    "evidence": [
-      "GOLDTL 0x004a04b0",
-      "ai_StartUpgradeZunft.c:81",
-      "ai_StartUpgradeZunft.c:129",
-      "ai_StartUpgradeZunft.c:148"
-    ],
+    "evidence": ["GOLDTL 0x004a04b0", "ai_StartUpgradeZunft:40", "ai_StartUpgradeZunft:88", "ai_StartUpgradeZunft:107"],
     "basis": "source"
   },
   {
@@ -1604,12 +1294,7 @@
     "category": "bug",
     "machine": "ui-d2-pause-options-menu",
     "text": "The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.",
-    "evidence": [
-      "GOLDTL 0x005e2590",
-      "GOLDTL 0x005e43f0",
-      "msx_ApplyAudioSettings.c:19",
-      "d2_RunPauseOptionsMenu.c:180"
-    ],
+    "evidence": ["GOLDTL 0x005e2590", "GOLDTL 0x005e43f0", "msx_ApplyAudioSettings:5", "d2_RunPauseOptionsMenu:130"],
     "basis": "source"
   },
   {
@@ -1617,11 +1302,7 @@
     "category": "bug",
     "machine": "ui-d2-divorce-action",
     "text": "After submitting the settlement, the dialog clears its text, writes the confirmation and requests closure in the same button handler. There is no separate confirmation screen to acknowledge.",
-    "evidence": [
-      "GOLDTL 0x005d52d0",
-      "d2_RunDivorceAction.c:125",
-      "d2_RunDivorceAction.c:134"
-    ],
+    "evidence": ["GOLDTL 0x005d52d0", "d2_RunDivorceAction:77", "d2_RunDivorceAction:86"],
     "basis": "source"
   },
   {
@@ -1629,11 +1310,7 @@
     "category": "bug",
     "machine": "ai-start-stammtisch",
     "text": "An AI player alone at the regulars’ table first has a one-in-four chance of planning to leave. If that draw fails, the favour average divides zero by zero, and the comparison that would produce a further plan fails.",
-    "evidence": [
-      "GOLDTL 0x0049f290",
-      "ai_StartStammtisch.c:112",
-      "ai_StartStammtisch.c:118"
-    ],
+    "evidence": ["GOLDTL 0x0049f290", "ai_StartStammtisch:76", "ai_StartStammtisch:82"],
     "basis": "source"
   },
   {
@@ -1641,11 +1318,7 @@
     "category": "odd",
     "machine": "d3-building-scene-scripts",
     "text": "The building scene slot is cached by category. On its allocation path, the first type to reserve an empty category slot supplies the scene name, and later types of that category reuse the slot.",
-    "evidence": [
-      "GOLDTL 0x005155e0",
-      "init_AllocateGebaeudeSceneSlot.c:67",
-      "init_AllocateGebaeudeSceneSlot.c:77"
-    ],
+    "evidence": ["GOLDTL 0x005155e0", "init_AllocateGebaeudeSceneSlot:6", "init_AllocateGebaeudeSceneSlot:16"],
     "basis": "source"
   },
   {
@@ -1653,11 +1326,7 @@
     "category": "bug",
     "machine": "ui-d2-kredit-freigabe-dialog",
     "text": "The lending reserve control starts at the money already held in the building, but its maximum comes from the current holder’s cash. These are separate balances, so the initial value can be above the maximum.",
-    "evidence": [
-      "GOLDTL 0x005a4bb0",
-      "d2_RunKreditFreigabeDialog.c:63",
-      "d2_RunKreditFreigabeDialog.c:69"
-    ],
+    "evidence": ["GOLDTL 0x005a4bb0", "d2_RunKreditFreigabeDialog:17", "d2_RunKreditFreigabeDialog:23"],
     "basis": "source"
   },
   {
@@ -1665,12 +1334,7 @@
     "category": "bug",
     "machine": "ui-d2-animation-slot",
     "text": "The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.",
-    "evidence": [
-      "GOLDTL 0x0047a090",
-      "d2_UpdateAnimations.c:110",
-      "d2_UpdateAnimations.c:135",
-      "d2_UpdateAnimations.c:167"
-    ],
+    "evidence": ["GOLDTL 0x0047a090", "d2_UpdateAnimations:83", "d2_UpdateAnimations:108", "d2_UpdateAnimations:140"],
     "basis": "source"
   },
   {
@@ -1678,11 +1342,7 @@
     "category": "bug",
     "machine": "ui-d2-friedhof-upgrade-worker-dialog",
     "text": "The dialog updates its remembered worker when it finds a ticked person. If all ticks are cleared, both the buttons and the upgrade request still use the previous worker.",
-    "evidence": [
-      "GOLDTL 0x00590070",
-      "d2_RunFriedhofUpgradeWorkerDialog.c:91",
-      "d2_RunFriedhofUpgradeWorkerDialog.c:133"
-    ],
+    "evidence": ["GOLDTL 0x00590070", "d2_RunFriedhofUpgradeWorkerDialog:48", "d2_RunFriedhofUpgradeWorkerDialog:90"],
     "basis": "source"
   },
   {
@@ -1690,11 +1350,7 @@
     "category": "bug",
     "machine": "ui-d2-quick-chat-overlay",
     "text": "The overlay compares the last message tick with the current tick minus 570 using unsigned arithmetic. Before tick 570 the cutoff wraps to a large value and ordinary chat timestamps fail the display test.",
-    "evidence": [
-      "GOLDTL 0x00536b10",
-      "d2_UpdateQuickChatOverlay.c:10",
-      "d2_UpdateQuickChatOverlay.c:43"
-    ],
+    "evidence": ["GOLDTL 0x00536b10", "d2_UpdateQuickChatOverlay:5"],
     "basis": "source"
   },
   {
@@ -1702,12 +1358,7 @@
     "category": "bug",
     "machine": "ui-d2-lobby-chat-log",
     "text": "The lobby chat reader computes the initial slot by subtracting its line count from the write index. When this goes negative it starts after the write index, and the iterator stops at the write index, so a full ring omits its oldest line.",
-    "evidence": [
-      "GOLDTL 0x004ce000",
-      "GOLDTL 0x004ce040",
-      "lobbycommands.c:641",
-      "lobbycommands.c:665"
-    ],
+    "evidence": ["GOLDTL 0x004ce000", "GOLDTL 0x004ce040", "lb_GetFirstChatRecord:4-6", "lb_GetNextChatRecord:13"],
     "basis": "source"
   },
   {
@@ -1715,11 +1366,7 @@
     "category": "bug",
     "machine": "ui-d2-lobby-chat-log",
     "text": "The lobby formatter writes a private message only for its sender or recipient. It still appends the formatting buffer for a whisper between other players, so it can display the preceding line again.",
-    "evidence": [
-      "GOLDTL 0x005941e0",
-      "d2_profession_lobby_dialogs.c:152",
-      "d2_profession_lobby_dialogs.c:160"
-    ],
+    "evidence": ["GOLDTL 0x005941e0", "d2_RefreshNetLobbyChatLog:23", "d2_RefreshNetLobbyChatLog:31"],
     "basis": "source"
   },
   {
@@ -1727,13 +1374,7 @@
     "category": "bug",
     "machine": "ui-d2-seance",
     "text": "With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.",
-    "evidence": [
-      "GOLDTL 0x0058e220",
-      "GOLDTL 0x00423460",
-      "d2_RunSeance.c:82",
-      "d2_RunSeance.c:91",
-      "d3snd_QueueSound.c:14"
-    ],
+    "evidence": ["GOLDTL 0x0058e220", "GOLDTL 0x00423460", "d2_RunSeance:40", "d2_RunSeance:49", "d3snd_QueueSound:5"],
     "basis": "source"
   },
   {
@@ -1741,12 +1382,7 @@
     "category": "bug",
     "machine": "cut-hochzeit-cutscene",
     "text": "The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.",
-    "evidence": [
-      "GOLDTL 0x004e2090",
-      "GOLDTL 0x00423460",
-      "cut_PlayHochzeitCutscene.c:84",
-      "sb_CheckVoicePlaying.c:14"
-    ],
+    "evidence": ["GOLDTL 0x004e2090", "GOLDTL 0x00423460", "cut_PlayHochzeitCutscene:57", "sb_CheckVoicePlaying:9"],
     "basis": "source"
   },
   {
@@ -1758,8 +1394,8 @@
       "GOLDTL 0x004edec0",
       "GOLDTL 0x004ecaa0",
       "GOLDTL 0x004ecb40",
-      "ls_LoadAlchemyDrawSlots.c:67",
-      "ahm_alchemy_recipe_state.c:32"
+      "ls_LoadAlchemyDrawSlots:52",
+      "ahm_ResetAlchemyState:6"
     ],
     "basis": "source"
   },
@@ -1770,9 +1406,9 @@
     "text": "The fallback search resumes at the next building slot and examines only 255 of the 256 slots. With one qualifying shelter, one search finds it and the next scans every other slot and returns empty.",
     "evidence": [
       "GOLDTL 0x00500480",
-      "sim.c:695",
-      "sim.c:707",
-      "sim.c:720"
+      "gm_FindFallbackPublicBuilding:8",
+      "gm_FindFallbackPublicBuilding:20",
+      "gm_FindFallbackPublicBuilding:33"
     ],
     "basis": "source"
   },
@@ -1786,7 +1422,7 @@
       "GOLDTL 0x00525779",
       "GOLDTL 0x005258eb",
       "GOLDTL 0x005258f7",
-      "ls_fio_SaveObjekteINST.c:45"
+      "ls_fio_SaveObjekteINST:40"
     ],
     "basis": "native"
   },
@@ -1795,11 +1431,7 @@
     "category": "odd",
     "machine": "gm-portrait-scratch-ring",
     "text": "The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.",
-    "evidence": [
-      "GOLDTL 0x004fdb0d",
-      "GOLDTL 0x004fdb18",
-      "gm_SelectEntityHeadSet.c:73"
-    ],
+    "evidence": ["GOLDTL 0x004fdb0d", "GOLDTL 0x004fdb18", "gm_SelectEntityHeadSet:42"],
     "basis": "native"
   },
   {
@@ -1807,11 +1439,7 @@
     "category": "odd",
     "machine": "script-expression-eval",
     "text": "The expression evaluator always reads the right side of && and ||. It combines the operands with bitwise AND or OR, so the right side still runs when the left side alone would determine a conventional Boolean result.",
-    "evidence": [
-      "GOLDTL 0x00428800",
-      "evt_EvaluateExpression.c:226",
-      "evt_InitScriptEngine.c:56"
-    ],
+    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression:163", "evt_InitScriptEngine:41"],
     "basis": "source"
   },
   {
@@ -1819,12 +1447,7 @@
     "category": "bug",
     "machine": "script-expression-eval",
     "text": "The semicolon handler only pops an open single-statement block when the nesting count exceeds one. A block at the first level can stay on the stack until the function’s closing brace, which pops the block instead of returning from the function.",
-    "evidence": [
-      "GOLDTL 0x00428800",
-      "GOLDTL 0x004291c0",
-      "evt_EvaluateExpression.c:263",
-      "evt_ExecuteStatements.c:58"
-    ],
+    "evidence": ["GOLDTL 0x00428800", "GOLDTL 0x004291c0", "evt_EvaluateExpression:200", "evt_ExecuteStatements:13"],
     "basis": "source"
   },
   {
@@ -1836,9 +1459,9 @@
       "GOLDTL 0x004bc010",
       "GOLDTL 0x004bc1e0",
       "GOLDTL 0x004bbd70",
-      "gm_AllocAmbientAnimalSlot.c:23",
-      "gm_SpawnAmbientCat.c:15",
-      "gm_UpdateAmbientAnimals.c:74"
+      "gm_AllocAmbientAnimalSlot:13",
+      "gm_SpawnAmbientCat:5",
+      "gm_UpdateAmbientAnimals:46"
     ],
     "basis": "source"
   },
@@ -1847,12 +1470,7 @@
     "category": "bug",
     "machine": "ambient-animal-slot",
     "text": "The ageing check divides the absolute creation tick plus the grace period by the ticks elapsed since that threshold. The unsigned quotient must fall below one before the random draw can mark an animal done, so later spawns can wait longer. Winter can mark animals done separately.",
-    "evidence": [
-      "GOLDTL 0x004bbf18",
-      "GOLDTL 0x004bbf2f",
-      "GOLDTL 0x004bbf45",
-      "gm_UpdateAmbientAnimals.c:91"
-    ],
+    "evidence": ["GOLDTL 0x004bbf18", "GOLDTL 0x004bbf2f", "GOLDTL 0x004bbf45", "gm_UpdateAmbientAnimals:63"],
     "basis": "native"
   },
   {
@@ -1860,10 +1478,7 @@
     "category": "bug",
     "machine": "cut-combat-turn-round",
     "text": "The all-voted check reads the participant record without checking whether the associated person still exists. A seat that is still marked used and has a handle keeps the round waiting while its done flag remains clear.",
-    "evidence": [
-      "GOLDTL 0x004e4fc0",
-      "cut_AreAllPlayersDone.c:22"
-    ],
+    "evidence": ["GOLDTL 0x004e4fc0", "cut_AreAllPlayersDone:7"],
     "basis": "source"
   },
   {
@@ -1871,11 +1486,7 @@
     "category": "bug",
     "machine": "ui-d2-person-dialog",
     "text": "For a skill above its base value, the front row draws the odd last segment with the same graphic as the full segments. The ordinary row switches to the half-star graphic for that segment.",
-    "evidence": [
-      "GOLDTL 0x00534210",
-      "d2_DrawSkillBar.c:84",
-      "d2_DrawSkillBar.c:102"
-    ],
+    "evidence": ["GOLDTL 0x00534210", "d2_DrawSkillBar:54", "d2_DrawSkillBar:72"],
     "basis": "source"
   },
   {
@@ -1883,11 +1494,7 @@
     "category": "dead",
     "machine": "ai-run-selected-method",
     "text": "The graveyard method table registers a séance starter. That function only returns zero, so selecting this method never starts the action.",
-    "evidence": [
-      "GOLDTL 0x004901b0",
-      "ai_StartUseSeance.c:2",
-      "ai_RegisterGraveyardMethods.c:175"
-    ],
+    "evidence": ["GOLDTL 0x004901b0", "ai_StartUseSeance:1", "ai_RegisterGraveyardMethods:161"],
     "basis": "source"
   },
   {
@@ -1895,12 +1502,7 @@
     "category": "bug",
     "machine": "action-record-lifecycle",
     "text": "When an action carries the active-list flag, the free routine searches the UI list first. If the pointer check fails it returns before clearing the action or decrementing the active count.",
-    "evidence": [
-      "GOLDTL 0x00546190",
-      "he_FreeAction.c:41",
-      "he_FreeAction.c:47",
-      "he_FreeAction.c:64"
-    ],
+    "evidence": ["GOLDTL 0x00546190", "he_FreeAction:13", "he_FreeAction:19", "he_FreeAction:36"],
     "basis": "source"
   },
   {
@@ -1908,12 +1510,7 @@
     "category": "bug",
     "machine": "app-io-format-text-directives",
     "text": "The integer width branch uses the template %0%ii to construct a second format string. It passes that result directly to the next formatting call.",
-    "evidence": [
-      "GOLDTL 0x0051b52e",
-      "GOLDTL 0x0051b534",
-      "GOLDTL 0x0051b547",
-      "GOLDTL 0x006a2354"
-    ],
+    "evidence": ["GOLDTL 0x0051b52e", "GOLDTL 0x0051b534", "GOLDTL 0x0051b547", "GOLDTL 0x006a2354"],
     "basis": "native"
   },
   {
@@ -1921,10 +1518,7 @@
     "category": "odd",
     "machine": "amt-historical-ruler-lifecycle",
     "text": "Initializing a pope or emperor refills every cell in the 768-by-768 favour matrix with a random value from -32 to 31. It clears the entire favour-change matrix alongside it.",
-    "evidence": [
-      "GOLDTL 0x004adcd0",
-      "amt_InitRulerEntity.c:76"
-    ],
+    "evidence": ["GOLDTL 0x004adcd0", "amt_InitRulerEntity:19"],
     "basis": "source"
   },
   {
@@ -1934,9 +1528,9 @@
     "text": "Some night watch lines roll against the shared game generator only when the announcement option is enabled. Turning the option off skips those draws along with the speech.",
     "evidence": [
       "GOLDTL 0x0056e980",
-      "he_RunNightWatchmanAnnouncements.c:61",
-      "he_RunNightWatchmanAnnouncements.c:134",
-      "he_RunNightWatchmanAnnouncements.c:203"
+      "he_RunNightWatchmanAnnouncements:23",
+      "he_RunNightWatchmanAnnouncements:78",
+      "he_RunNightWatchmanAnnouncements:129"
     ],
     "basis": "source"
   },
@@ -1945,11 +1539,7 @@
     "category": "bug",
     "machine": "d3-terrain-surface-type-cache",
     "text": "The terrain cache tests 15 substrings to classify a nonempty texture name. The last substring is empty, so any name that misses all earlier entries is assigned surface type 14 instead of keeping the default.",
-    "evidence": [
-      "GOLDTL 0x0045a2e0",
-      "GOLDTL 0x00662dc8",
-      "d3sm_GetCellMaterial.c:19"
-    ],
+    "evidence": ["GOLDTL 0x0045a2e0", "GOLDTL 0x00662dc8", "d3sm_GetCellMaterial:13"],
     "basis": "source"
   },
   {
@@ -1960,8 +1550,8 @@
     "evidence": [
       "GOLDTL 0x005455b0",
       "GOLDTL 0x00545670",
-      "d2_EvictOldestActionPopupSlot.c:20",
-      "d2_CreateActionPopupSlot.c:37"
+      "d2_EvictOldestActionPopupSlot:13-22",
+      "d2_CreateActionPopupSlot:20"
     ],
     "basis": "source"
   },
@@ -1970,10 +1560,7 @@
     "category": "odd",
     "machine": "d3-building-slot-visibility",
     "text": "After the visibility update binds an equipment slot, it clears two bits in the item’s flags directly. That mask update is local to the binding routine and is not sent as a command.",
-    "evidence": [
-      "GOLDTL 0x005156a0",
-      "d3_UpdateBuildingSlotVisibility.c:218"
-    ],
+    "evidence": ["GOLDTL 0x005156a0", "d3_UpdateBuildingSlotVisibility:199"],
     "basis": "source"
   },
   {
@@ -1983,9 +1570,9 @@
     "text": "The dialog draws a random hour when it opens. If no play is running, a timed refresh or a different choice can roll the hour again even without confirming an order.",
     "evidence": [
       "GOLDTL 0x005e5ea0",
-      "d2_ShowBlutracheDialog.c:97",
-      "d2_ShowBlutracheDialog.c:138",
-      "d2_ShowBlutracheDialog.c:156"
+      "d2_ShowBlutracheDialog:18",
+      "d2_ShowBlutracheDialog:59",
+      "d2_ShowBlutracheDialog:77"
     ],
     "basis": "source"
   },
@@ -1994,11 +1581,7 @@
     "category": "odd",
     "machine": "ui-friedhof-chat-cooldown",
     "text": "The graveyard’s scene update makes a random check before starting incidental chatter. When it proceeds, it uses the same game generator to select speakers for the local script.",
-    "evidence": [
-      "GOLDTL 0x00590500",
-      "d3_TriggerFriedhofChatScript.c:39",
-      "d3_TriggerFriedhofChatScript.c:52"
-    ],
+    "evidence": ["GOLDTL 0x00590500", "d3_TriggerFriedhofChatScript:22", "d3_TriggerFriedhofChatScript:35"],
     "basis": "source"
   },
   {
@@ -2006,11 +1589,7 @@
     "category": "odd",
     "machine": "app-sv-click-target",
     "text": "The selection reset clears the selected item and building, then scans objects in the relevant building. It directly clears mask 2 on each cart record it finds.",
-    "evidence": [
-      "GOLDTL 0x00530510",
-      "sv_ResetSelectionState.c:23",
-      "sv_ResetSelectionState.c:51"
-    ],
+    "evidence": ["GOLDTL 0x00530510", "sv_ResetSelectionState:9", "sv_ResetSelectionState:37"],
     "basis": "source"
   },
   {
@@ -2021,9 +1600,9 @@
     "evidence": [
       "GOLDTL 0x0056e170",
       "GOLDTL 0x0056e3c0",
-      "he_RunDeathAnimation.c:48",
-      "he_RunDeathAnimation.c:63",
-      "he_RunCharacterDeath.c:103"
+      "he_RunDeathAnimation:31",
+      "he_RunDeathAnimation:46",
+      "he_RunCharacterDeath:71"
     ],
     "basis": "source"
   },
@@ -2032,12 +1611,7 @@
     "category": "odd",
     "machine": "ui-d2-message-filter-mask",
     "text": "A disabled message is dropped before its event record is created. In local play this skips allocating the serial it would have used. In network play the handler first takes the serial from the incoming command.",
-    "evidence": [
-      "GOLDTL 0x004c9160",
-      "GOLDTL 0x0057de80",
-      "cm_ExCreateEvent.c:41",
-      "cm_ExCreateEvent.c:43"
-    ],
+    "evidence": ["GOLDTL 0x004c9160", "GOLDTL 0x0057de80", "cm_ExCreateEvent:23", "cm_ExCreateEvent:25"],
     "basis": "source"
   },
   {
@@ -2045,11 +1619,7 @@
     "category": "odd",
     "machine": "objekt-price-cache",
     "text": "The price routine can return a newly calculated recipe value and save a truncated version in the item prototype. Later calls use the cached units, which can produce a different price for the same item.",
-    "evidence": [
-      "GOLDTL 0x0050b980",
-      "eval_ObjektPreis2Credits.c:138",
-      "eval_ObjektPreis2Credits.c:182"
-    ],
+    "evidence": ["GOLDTL 0x0050b980", "eval_ObjektPreis2Credits:16", "eval_ObjektPreis2Credits:60"],
     "basis": "source"
   },
   {
@@ -2057,11 +1627,7 @@
     "category": "odd",
     "machine": "ui-d2-kerker-zelle-menu",
     "text": "If a non-player prisoner lacks a figure, opening the cell menu creates one for the scene. Closing the menu destroys the figure that this visit created and clears the link.",
-    "evidence": [
-      "GOLDTL 0x005af140",
-      "d2_RunKerkerZelleMenu.c:40",
-      "d2_RunKerkerZelleMenu.c:79"
-    ],
+    "evidence": ["GOLDTL 0x005af140", "d2_RunKerkerZelleMenu:18-20", "d2_RunKerkerZelleMenu:59"],
     "basis": "source"
   },
   {
@@ -2073,8 +1639,8 @@
       "GOLDTL 0x005a0a40",
       "GOLDTL 0x005a0ad0",
       "GOLDTL 0x005a0cd0",
-      "d2_ShowWirtshausDiceStep.c:41",
-      "d2_RenderDiceRollIcons.c:32"
+      "d2_ShowWirtshausDiceStep:28",
+      "d2_RenderDiceRollIcons:23"
     ],
     "basis": "source"
   },
@@ -2083,11 +1649,7 @@
     "category": "odd",
     "machine": "cm-cart-transfer",
     "text": "The transport cleanup helper finds the cart’s existing transport action, makes it due immediately and queues state -1 for that action.",
-    "evidence": [
-      "GOLDTL 0x005b9fb0",
-      "GOLDTL 0x004c5620",
-      "cm_CompleteAction0x0f.c:16"
-    ],
+    "evidence": ["GOLDTL 0x005b9fb0", "GOLDTL 0x004c5620", "cm_CompleteAction0x0f:5"],
     "basis": "source"
   },
   {
@@ -2097,10 +1659,10 @@
     "text": "The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.",
     "evidence": [
       "GOLDTL 0x00427830",
-      "evt_ParseVarDecl.c:43",
-      "evt_ParseVarDecl.c:48",
-      "evt_ParseVarDecl.c:110",
-      "evt_InitScriptEngine.c:50"
+      "evt_ParseVarDecl:28",
+      "evt_ParseVarDecl:33",
+      "evt_ParseVarDecl:95",
+      "evt_InitScriptEngine:35"
     ],
     "basis": "source"
   },
@@ -2109,11 +1671,7 @@
     "category": "bug",
     "machine": "script-statement-dispatch",
     "text": "After parsing a function’s arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.",
-    "evidence": [
-      "GOLDTL 0x00427830",
-      "evt_ParseVarDecl.c:91",
-      "evt_ParseVarDecl.c:97"
-    ],
+    "evidence": ["GOLDTL 0x00427830", "evt_ParseVarDecl:76", "evt_ParseVarDecl:82"],
     "basis": "source"
   },
   {
@@ -2121,11 +1679,7 @@
     "category": "bug",
     "machine": "he-start-handlung-search",
     "text": "When the first used slot is also the last used slot, the iterator’s initial cursor equals its end address. It returns empty before testing that slot against the requested action type.",
-    "evidence": [
-      "GOLDTL 0x005463a0",
-      "GOLDTL 0x005462ef",
-      "GOLDTL 0x005462f1"
-    ],
+    "evidence": ["GOLDTL 0x005463a0", "GOLDTL 0x005462ef", "GOLDTL 0x005462f1"],
     "basis": "native"
   },
   {
@@ -2138,8 +1692,8 @@
       "GOLDTL 0x004b20d0",
       "GOLDTL 0x004acf60",
       "GOLDTL 0x004ad1c0",
-      "amt_RetireExpiredRulers.c:50",
-      "amt_SpawnHistoricalOfficeHolders.c:30"
+      "amt_RetireExpiredRulers:22",
+      "amt_SpawnHistoricalOfficeHolders:16"
     ],
     "basis": "native"
   },
@@ -2162,12 +1716,7 @@
     "category": "dead",
     "machine": "round-update",
     "text": "The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.",
-    "evidence": [
-      "GOLDTL 0x0053f959",
-      "GOLDTL 0x005434ae",
-      "GOLDTL 0x00774965",
-      "gm_RunRoundUpdate.c:262"
-    ],
+    "evidence": ["GOLDTL 0x0053f959", "GOLDTL 0x005434ae", "GOLDTL 0x00774965", "gm_RunRoundUpdate:173"],
     "basis": "native"
   },
   {
@@ -2180,7 +1729,7 @@
       "GOLDTL 0x0040c400",
       "GOLDTL 0x0040c410",
       "GOLDTL 0x0040c420",
-      "evt_RegisterCoreCommands.c:26"
+      "evt_RegisterCoreCommands:4"
     ],
     "basis": "source"
   },
@@ -2189,12 +1738,7 @@
     "category": "bug",
     "machine": "action-resource-suchen",
     "text": "When the goods lookup finds no matching building type, it leaves the shared list and count intact. The deposit handler uses that list even after a failed lookup, so it can consider goods left by a previous query.",
-    "evidence": [
-      "GOLDTL 0x005039e0",
-      "GOLDTL 0x00572a50",
-      "gm_CollectTradeItemsByKind.c:27",
-      "he_RunResourceSuchen.c:65"
-    ],
+    "evidence": ["GOLDTL 0x005039e0", "GOLDTL 0x00572a50", "gm_CollectTradeItemsByKind:13", "he_RunResourceSuchen:39"],
     "basis": "source"
   },
   {
@@ -2206,9 +1750,9 @@
       "GOLDTL 0x004ad6a0",
       "GOLDTL 0x00545670",
       "GOLDTL 0x0055b020",
-      "amt_AssignSpecialOffices.c:161",
-      "d2_CreateActionPopupSlot.c:24",
-      "d2_ShowTitleAward.c:300"
+      "amt_AssignSpecialOffices:73",
+      "d2_CreateActionPopupSlot:7",
+      "d2_ShowTitleAward:71"
     ],
     "basis": "source"
   },
@@ -2221,8 +1765,8 @@
       "GOLDTL 0x004b1b60",
       "GOLDTL 0x004b1e60",
       "GOLDTL 0x004b1f80",
-      "hst_LoadHistoryText.c:95",
-      "hst_TriggerDueEvent.c:38"
+      "hst_LoadHistoryText:64",
+      "hst_TriggerDueEvent:10"
     ],
     "basis": "source"
   },
@@ -2231,12 +1775,7 @@
     "category": "bug",
     "machine": "ui-d2-building-view-right-click",
     "text": "The frame updater recalculates a scratch rights word separately from the word used by room controls. The latter recalculates on a building or room change, or an explicit refresh flag, so it can remain stale while the player stays in the room.",
-    "evidence": [
-      "GOLDTL 0x00533719",
-      "GOLDTL 0x00533738",
-      "GOLDTL 0x0053374f",
-      "GOLDTL 0x00533772"
-    ],
+    "evidence": ["GOLDTL 0x00533719", "GOLDTL 0x00533738", "GOLDTL 0x0053374f", "GOLDTL 0x00533772"],
     "basis": "native"
   },
   {
@@ -2249,7 +1788,7 @@
       "GOLDTL 0x004be7c0",
       "GOLDTL 0x004be7e4",
       "GOLDTL 0x005039e0",
-      "gm_CollectTradeItemsByKind.c:27"
+      "gm_CollectTradeItemsByKind:13"
     ],
     "basis": "native"
   },
@@ -2292,8 +1831,8 @@
       "GOLDTL 0x005dc077",
       "GOLDTL 0x005dc0ac",
       "GOLDTL 0x005dc108",
-      "cm_RequestChangeAttribute.c:15",
-      "d2_UpdateActiveItemSlots.c:62-65"
+      "cm_RequestChangeAttribute:5",
+      "d2_UpdateActiveItemSlots:38-41"
     ],
     "basis": "native"
   },
@@ -2316,12 +1855,7 @@
     "category": "bug",
     "machine": "hausbau-action",
     "text": "When a construction reaches exactly stage 2, the authoritative side requests system message 0xc, which rebuilds the outdoor scene map on every client. GoldTL makes that request only while the main scene context is active. If the host is looking into a room on that tick, the request is skipped and is not retried. The next rebuild comes from the completion message.",
-    "evidence": [
-      "GOLDTL 0x00574e7b",
-      "GOLDTL 0x00574ec9",
-      "GOLDTL 0x005752ee",
-      "command.c:5762-5770"
-    ],
+    "evidence": ["GOLDTL 0x00574e7b", "GOLDTL 0x00574ec9", "GOLDTL 0x005752ee", "cm_ExSysMessage:118-124"],
     "basis": "native"
   },
   {
@@ -2333,8 +1867,8 @@
       "GOLDTL 0x00413b8c",
       "GOLDTL 0x00413bb4",
       "GOLDTL 0x00413bd6",
-      "d3_ComputeQuadHeightRange.c:22-23",
-      "d3_AlignObjectToTerrain.c:119-145"
+      "d3_ComputeQuadHeightRange:10-11",
+      "d3_AlignObjectToTerrain:63-89"
     ],
     "basis": "native"
   },
@@ -2349,7 +1883,7 @@
       "GOLDTL 0x0054b911",
       "GOLDTL 0x0054bcab",
       "GOLDTL 0x0054c1ad",
-      "he_CreateEventFromRequest.c:113"
+      "he_CreateEventFromRequest:68"
     ],
     "basis": "native"
   },
@@ -2364,7 +1898,7 @@
       "GOLDTL 0x0056f42d",
       "GOLDTL 0x0056f4b1",
       "GOLDTL 0x0056f4d2",
-      "cm_ApplyFieldDeltaPacket.c:68-74"
+      "cm_ApplyFieldDeltaPacket:62-68"
     ],
     "basis": "native"
   },

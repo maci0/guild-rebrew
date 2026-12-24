@@ -88,5 +88,5 @@ stateDiagram-v2
 - Native check: GOLDTL 0x004079f0 sets the counter to -1 at 0x00407a17, pushes dreh_90_links at 0x00407b14 for angles of 0.2 and above and dreh_90_rechts at 0x00407b0c for angles below -0.2, sets the started byte at 0x00407b2a and handles later calls from 0x00407cda (clip end at 0x00407d0f, final remove at 0x00407d71), the same branches as the C body. GOLD 0x00406e60 has the same branches.
 - When parameter +0x34 is zero the target rotation stored in the entry is the current rotation plus the angle; when it is set the entry's rotation fields are not written by this handler.
 - The direction choice agrees with ch_StartTurn90Animation (see ch-turn90-start).
-- After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, C line 143-151), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.
+- After the clip-end removal +0x70 keeps its pointer (no store between 0x00407d0f and 0x00407d51, ch_ExecuteTurn90:108-116), so the next ch_CheckAniMorph pass sees an ended clip there and runs its own delta and removal on it before clearing the slot.
 - A NaN angle fails both comparisons, so no clip is attached.

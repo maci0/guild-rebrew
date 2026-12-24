@@ -8,7 +8,6 @@
  "summary": "Offers three cart types (object types 0x134 to 0x136) as radio options. The confirm button shows name and price of the current choice; confirming checks the money, asks a yes/no question and then pays and requests the cart.",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c",
    "function": "d2_ShowNewCartDialog",
    "module": "GOLDTL",
    "va": "0x005b9980",
@@ -143,14 +142,14 @@
     "gm_CollectEntityCarts",
     "d2_ShowModalMessageBox"
    ],
-   "src": "d2_ShowNewCartDialog.c:60",
+   "src": "d2_ShowNewCartDialog:16",
    "doc": "The business already owns three carts, so the purchase is refused with a message."
   },
   {
    "from": "msg-max",
    "to": "rejected",
    "event": "ok",
-   "src": "d2_ShowNewCartDialog.c:63",
+   "src": "d2_ShowNewCartDialog:19",
    "doc": "The player closes the message."
   },
   {
@@ -169,7 +168,7 @@
     "d2_CreateRadioGroup",
     "d2_SelectRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog.c:65",
+   "src": "d2_ShowNewCartDialog:21",
    "doc": "Fewer than three carts exist, so the three cart types are offered."
   },
   {
@@ -179,7 +178,7 @@
    "actions": [
     "choice = 0"
    ],
-   "src": "d2_ShowNewCartDialog.c:83",
+   "src": "d2_ShowNewCartDialog:39",
    "doc": "The player selects the first cart type."
   },
   {
@@ -189,7 +188,7 @@
    "actions": [
     "choice = 1"
    ],
-   "src": "d2_ShowNewCartDialog.c:83",
+   "src": "d2_ShowNewCartDialog:39",
    "doc": "The player selects the second cart type."
   },
   {
@@ -199,7 +198,7 @@
    "actions": [
     "choice = 2"
    ],
-   "src": "d2_ShowNewCartDialog.c:83",
+   "src": "d2_ShowNewCartDialog:39",
    "doc": "The player selects the third cart type."
   },
   {
@@ -214,7 +213,7 @@
     "io_FormatTextBuffer",
     "d2_ShowModalMessageBox"
    ],
-   "src": "d2_ShowNewCartDialog.c:96",
+   "src": "d2_ShowNewCartDialog:52",
    "doc": "The player can pay for the chosen cart and is asked to confirm."
   },
   {
@@ -226,7 +225,7 @@
     "gm_CheckEntityStock"
    ],
    "doc": "Not enough money: nothing visible happens in this function.",
-   "src": "d2_ShowNewCartDialog.c:97"
+   "src": "d2_ShowNewCartDialog:53"
   },
   {
    "from": "confirm",
@@ -244,14 +243,14 @@
     "d2_ClearRadioGroup"
    ],
    "doc": "The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes.",
-   "src": "d2_ShowNewCartDialog.c:111"
+   "src": "d2_ShowNewCartDialog:67"
   },
   {
    "from": "confirm",
    "to": "open",
    "event": "answer",
    "guard": "!yes",
-   "src": "d2_ShowNewCartDialog.c:110",
+   "src": "d2_ShowNewCartDialog:66",
    "doc": "The player answers no and returns to the cart selection."
   },
   {
@@ -262,7 +261,7 @@
     "d2_DestroyForm",
     "d2_ClearRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog.c:139",
+   "src": "d2_ShowNewCartDialog:95",
    "doc": "The player right clicks to leave without buying."
   }
  ],

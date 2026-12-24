@@ -9,7 +9,6 @@
   "stateVar": "int at 0x014635ac (display mode)",
   "sources": [
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_InitDisplayMode",
       "module": "GOLD",
       "va": "0x0041d2e0",

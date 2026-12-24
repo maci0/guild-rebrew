@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunPauseOptionsMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c",
       "module": "GOLDTL",
       "va": "0x005e43f0",
       "status": "RELOC",
@@ -209,7 +208,7 @@
         "save_enabled = (!net_game || net_host) && !tutorial",
         "timer_paused = !net_game"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:217",
+      "src": "d2_RunPauseOptionsMenu:8",
       "calls": [
         "ls_CaptureSavePreview",
         "d2_EnterMenuScreen",
@@ -230,7 +229,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:266",
+      "src": "d2_RunPauseOptionsMenu:57",
       "doc": "The player dismisses the menu with the right mouse button or Escape and returns to the game."
     },
     {
@@ -243,7 +242,7 @@
         "quit_app = 1",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:274",
+      "src": "d2_RunPauseOptionsMenu:65",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowLoadGameMenu",
@@ -258,7 +257,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:280",
+      "src": "d2_RunPauseOptionsMenu:71",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowLoadGameMenu"
@@ -273,7 +272,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:286",
+      "src": "d2_RunPauseOptionsMenu:77",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunSaveGameDialog"
@@ -287,7 +286,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:289",
+      "src": "d2_RunPauseOptionsMenu:80",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowNetworkLoadGame"
@@ -303,7 +302,7 @@
         "opened = 7",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:296",
+      "src": "d2_RunPauseOptionsMenu:87",
       "calls": [
         "io_FormatTextBuffer",
         "d2_ConfirmTextIdMessageBox",
@@ -321,7 +320,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:308",
+      "src": "d2_RunPauseOptionsMenu:99",
       "calls": [
         "d2_ConfirmTextIdMessageBox",
         "d2_SetFormVisibility"
@@ -335,7 +334,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:313",
+      "src": "d2_RunPauseOptionsMenu:104",
       "calls": [
         "d2_ShowGameOptions"
       ],
@@ -348,7 +347,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:318",
+      "src": "d2_RunPauseOptionsMenu:109",
       "calls": [
         "d2_ShowGraphicsOptions"
       ],
@@ -361,7 +360,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:323",
+      "src": "d2_RunPauseOptionsMenu:114",
       "calls": [
         "d2_ShowSoundOptions"
       ],
@@ -374,7 +373,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:327",
+      "src": "d2_RunPauseOptionsMenu:118",
       "doc": "The player chose to continue playing; the menu closes on the next frame."
     },
     {
@@ -386,7 +385,7 @@
         "pause_menu_open = 0",
         "timer_paused = net_game ? timer_paused : 0"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:332",
+      "src": "d2_RunPauseOptionsMenu:123",
       "calls": [
         "d2_RestoreHudAfterPause",
         "d2_ClearRadioGroup",
@@ -401,7 +400,7 @@
       "from": "menu",
       "to": "menu",
       "event": "frame",
-      "src": "d2_RunPauseOptionsMenu.c:265",
+      "src": "d2_RunPauseOptionsMenu:56",
       "calls": [
         "d2_UpdateRadioGroup"
       ],
@@ -409,7 +408,7 @@
     }
   ],
   "notes": [
-    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (lines 175 to 186) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
+    "main_ExitToFrameHandler (GOLDTL 0x005356b0, RELOC) returns to this function: it only sets d2_DialogCloseRequested to the number of frame loops above main_RunGameLoop on the handler stack. The next main_RunFrameLoop call of this menu then returns 0, so the cleanup (d2_RunPauseOptionsMenu:125-136) always runs, here with main_ExitGameLoopFlag set; the final test then skips d2_ResumeTutorialUpdates.",
     "GOLDTL and GOLDDETL share one body. The file holds a second body for GOLD and GOLDDE with the same control flow, buttons, flag tests and exits. Addresses: GOLD 0x005d78c0, GOLDDE 0x005d7770, GOLDTL 0x005e43f0 and GOLDDETL 0x005c5800.",
     "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
     "Bit 0x10 of gm_ClientModeFlags marks the hosting side: it is set only by d2_StartLocalSessionSetup, which sets the host name to 127.0.0.1 and publishes the local session, and by ls_LoadNetworkSaveHeader (0x50) when a network save is loaded for hosting. With bit 4 (network game) set, the save button stays enabled only for the host."

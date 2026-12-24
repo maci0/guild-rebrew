@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 450" width="465" height="450" role="img" aria-labelledby="t d" data-machine="d3-terrain-surface-type-cache" data-body="0 74 465 376">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 450" width="465" height="450" role="img" aria-labelledby="t d" data-machine="d3-terrain-surface-type-cache" data-key="c39947dbb82e" data-body="0 74 465 376">
 <title id="t">Terrain surface type cache</title><desc id="d">The surface type of a floor cell, which the supermap build (d3sm_BuildFromTerrain, GOLD d3_ResampleTerrainSupermap) stores per supermap cell, comes from the texture layer of the cell. The eight-entry table mapping layers to the 15 surface names is built from the floor's texture names and remembered together with the floor pointer in d3_CachedTerrainMap; it is rebuilt only when a different floor is queried.</desc>
 <style>
 .fa-bg{fill:#0a1130}

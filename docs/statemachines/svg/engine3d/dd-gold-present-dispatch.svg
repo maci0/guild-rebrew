@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1514 864" width="1514" height="864" role="img" aria-labelledby="t d" data-machine="dd-gold-present-dispatch" data-body="0 74 1514 790">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1514 864" width="1514" height="864" role="img" aria-labelledby="t d" data-machine="dd-gold-present-dispatch" data-key="c6cccccbe81f" data-body="0 74 1514 790">
 <title id="t">Present by display mode (GOLD)</title><desc id="d">dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.</desc>
 <style>
 .fa-bg{fill:#0a1130}

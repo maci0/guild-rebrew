@@ -8,7 +8,6 @@
   "summary": "One call of plt_SetPlantMapSlot. It looks for a used slot at the map cell, falls back to the first free slot, then writes the plant id and applies the mode. The result is the slot pointer or 0.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
       "function": "plt_SetPlantMapSlot",
       "module": "GOLDTL",
       "va": "0x004bcda0",
@@ -151,7 +150,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:33",
+      "src": "plt_SetPlantMapSlot:12",
       "doc": "A caller asks to set the plant at a garden cell and the building has a plant table."
     },
     {
@@ -162,7 +161,7 @@
         "ret = 0"
       ],
       "doc": "The building has no plant table, so nothing can be planted there and the call returns 0.",
-      "src": "plt_SetPlantMapSlot.c:94"
+      "src": "plt_SetPlantMapSlot:73"
     },
     {
       "from": "done",
@@ -175,7 +174,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:33",
+      "src": "plt_SetPlantMapSlot:12",
       "doc": "The next request for the same garden arrives after a successful one."
     },
     {
@@ -185,7 +184,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:94",
+      "src": "plt_SetPlantMapSlot:73",
       "doc": "A request arrives for a building without a plant table. Nothing can be planted there."
     },
     {
@@ -199,7 +198,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:33",
+      "src": "plt_SetPlantMapSlot:12",
       "doc": "A new request arrives after a failed one and the building has a plant table."
     },
     {
@@ -209,20 +208,20 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:94",
+      "src": "plt_SetPlantMapSlot:73",
       "doc": "Another request for a building without a plant table fails the same way."
     },
     {
       "from": "find-cell",
       "to": "apply",
       "guard": "cell_used",
-      "src": "plt_SetPlantMapSlot.c:44",
+      "src": "plt_SetPlantMapSlot:23",
       "doc": "The cell already holds a plant, so that slot is reused and keeps its slot id."
     },
     {
       "from": "find-cell",
       "to": "find-free",
-      "src": "plt_SetPlantMapSlot.c:47",
+      "src": "plt_SetPlantMapSlot:26",
       "doc": "Nothing grows on the cell yet, so the function looks for an unused slot."
     },
     {
@@ -232,7 +231,7 @@
       "actions": [
         "new_id = 1"
       ],
-      "src": "plt_SetPlantMapSlot.c:59",
+      "src": "plt_SetPlantMapSlot:38",
       "doc": "An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object."
     },
     {
@@ -241,7 +240,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:56",
+      "src": "plt_SetPlantMapSlot:35",
       "doc": "The garden is full: all 64 slots hold plants, so the new plant is refused."
     },
     {
@@ -253,7 +252,7 @@
         "ret = 1"
       ],
       "doc": "Plain planting: the cell gets the plant type as a stage 1 seedling without an owner.",
-      "src": "plt_SetPlantMapSlot.c:68"
+      "src": "plt_SetPlantMapSlot:47"
     },
     {
       "from": "apply",
@@ -268,7 +267,7 @@
         "d3_DestroyObject"
       ],
       "doc": "Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more.",
-      "src": "plt_SetPlantMapSlot.c:71"
+      "src": "plt_SetPlantMapSlot:50"
     },
     {
       "from": "apply",
@@ -281,11 +280,11 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_SetPlantMapSlot.c:83",
+      "src": "plt_SetPlantMapSlot:62",
       "doc": "Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is."
     }
   ],
   "notes": [
-    "plt_SetPlantMapSlot.c also binds GOLD 0x004bc7c0."
+    "plt_SetPlantMapSlot also binds GOLD 0x004bc7c0."
   ]
 }

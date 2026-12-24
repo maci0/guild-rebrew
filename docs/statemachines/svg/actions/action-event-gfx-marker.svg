@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 829 512" width="829" height="512" role="img" aria-labelledby="t d" data-machine="action-event-gfx-marker" data-body="0 74 829 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 829 512" width="829" height="512" role="img" aria-labelledby="t d" data-machine="action-event-gfx-marker" data-key="503e96a14647" data-body="0 74 829 438">
 <title id="t">Action info marker over a building (event_gfx_slot)</title><desc id="d">Controls the small animated icon shown in the town view over the object an action concerns (coin for a sale, hammer for repair or upgrade, spyglass for spying, exclamation mark for a notice). The timed dispatch pass creates the icon once per record when the building info option is on; a prune pass and the action handlers remove it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

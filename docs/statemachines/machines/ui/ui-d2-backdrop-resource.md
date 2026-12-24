@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No backdrop | set |  | Backdrop set | The resource is resolved into the backdrop surface and its reference count is raised so it stays loaded. | `has_backdrop = 1`<br>`res_id = idx` | `d2_ResolveResourceEntry` `d2_AddRefcount` | `d2_SetBackdropResource.c:34` |
-| 1 | Backdrop set | set |  | Backdrop set | Switching pictures first releases the old one, then resolves and references the new one. | `res_id = idx` | `d2_ClearBackdropResource` `d2_ResolveResourceEntry` `d2_AddRefcount` | `d2_SetBackdropResource.c:31` |
-| 2 | Backdrop set | clear |  | No backdrop | The reference on the resource is given back and the surface pointer is cleared, so the next frame has no backdrop. | `has_backdrop = 0`<br>`res_id = -1` | `d2_SubRefcount` | `d2_ClearBackdropResource.c:11` |
-| 3 | No backdrop | clear |  | No backdrop | Clearing without a backdrop changes nothing; d2_ClearScreen does not even call the release then. | `res_id = -1` |  | `d2_ClearScreen.c:45` |
+| 0 | No backdrop | set |  | Backdrop set | The resource is resolved into the backdrop surface and its reference count is raised so it stays loaded. | `has_backdrop = 1`<br>`res_id = idx` | `d2_ResolveResourceEntry` `d2_AddRefcount` | `d2_SetBackdropResource:6` |
+| 1 | Backdrop set | set |  | Backdrop set | Switching pictures first releases the old one, then resolves and references the new one. | `res_id = idx` | `d2_ClearBackdropResource` `d2_ResolveResourceEntry` `d2_AddRefcount` | `d2_SetBackdropResource:3` |
+| 2 | Backdrop set | clear |  | No backdrop | The reference on the resource is given back and the surface pointer is cleared, so the next frame has no backdrop. | `has_backdrop = 0`<br>`res_id = -1` | `d2_SubRefcount` | `d2_ClearBackdropResource:3` |
+| 3 | No backdrop | clear |  | No backdrop | Clearing without a backdrop changes nothing; d2_ClearScreen does not even call the release then. | `res_id = -1` |  | `d2_ClearScreen:7` |
 | 4 | Backdrop set | render |  | Backdrop set | The frame starts by drawing the backdrop over the full screen. |  | `d2_SetClipRect` `d2_DrawSpriteFromSet` | `0x0046a1f2` |
 | 5 | No backdrop | render |  | No backdrop | The frame is drawn without a backdrop. |  |  | `0x0046a1f2` |
 

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartAmtsbewerbung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c",
       "module": "GOLDTL",
       "va": "0x00496e60",
       "status": "RELOC",
@@ -187,7 +186,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAmtsbewerbung.c:35",
+      "src": "ai_StartAmtsbewerbung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -197,7 +196,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAmtsbewerbung.c:35",
+      "src": "ai_StartAmtsbewerbung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -207,7 +206,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartAmtsbewerbung.c:35",
+      "src": "ai_StartAmtsbewerbung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,26 +214,26 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:46",
+      "src": "ai_StartAmtsbewerbung:12",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-title",
-      "src": "ai_StartAmtsbewerbung.c:48",
+      "src": "ai_StartAmtsbewerbung:14",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
       "from": "c-title",
       "to": "c-sub",
       "guard": "xd < 2",
-      "src": "ai_StartAmtsbewerbung.c:50",
+      "src": "ai_StartAmtsbewerbung:16",
       "doc": "The title is too low, so the actor asks for a method that raises it (request type 0xd)."
     },
     {
       "from": "c-title",
       "to": "c-time",
-      "src": "ai_StartAmtsbewerbung.c:107",
+      "src": "ai_StartAmtsbewerbung:73",
       "doc": "The title is sufficient for an office."
     },
     {
@@ -247,14 +246,14 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartAmtsbewerbung.c:102",
+      "src": "ai_StartAmtsbewerbung:68",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:105",
+      "src": "ai_StartAmtsbewerbung:71",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -262,13 +261,13 @@
       "to": "rejected",
       "guard": "hour < 0xd",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:107",
+      "src": "ai_StartAmtsbewerbung:73",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-time",
       "to": "c-x168",
-      "src": "ai_StartAmtsbewerbung.c:107",
+      "src": "ai_StartAmtsbewerbung:73",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -276,13 +275,13 @@
       "to": "rejected",
       "guard": "x168 != 0",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:110",
+      "src": "ai_StartAmtsbewerbung:76",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x168",
       "to": "c-age",
-      "src": "ai_StartAmtsbewerbung.c:110",
+      "src": "ai_StartAmtsbewerbung:76",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -293,7 +292,7 @@
         "gm_EstimateEntityDeathAge"
       ],
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:113",
+      "src": "ai_StartAmtsbewerbung:79",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -302,7 +301,7 @@
       "calls": [
         "amt_SelectOfficeCandidates"
       ],
-      "src": "ai_StartAmtsbewerbung.c:116",
+      "src": "ai_StartAmtsbewerbung:82",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -312,7 +311,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartAmtsbewerbung.c:131",
+      "src": "ai_StartAmtsbewerbung:97",
       "doc": "At least one office is open to the actor."
     },
     {
@@ -323,13 +322,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:119",
+      "src": "ai_StartAmtsbewerbung:85",
       "doc": "No office is open and the one in four roll for the privilege fallback failed."
     },
     {
       "from": "c-cand",
       "to": "c-priv",
-      "src": "ai_StartAmtsbewerbung.c:121",
+      "src": "ai_StartAmtsbewerbung:87",
       "doc": "No office is open and the roll allows the privilege fallback."
     },
     {
@@ -343,14 +342,14 @@
         "ai_SelectPrivilegeAction"
       ],
       "returns": "0x27",
-      "src": "ai_StartAmtsbewerbung.c:127",
+      "src": "ai_StartAmtsbewerbung:93",
       "doc": "The privilege action is possible. The actor will run method 0x27 (UseAmt) with it."
     },
     {
       "from": "c-priv",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:138",
+      "src": "ai_StartAmtsbewerbung:104",
       "doc": "The privilege action is not possible either."
     },
     {
@@ -362,13 +361,13 @@
       ],
       "returns": "10",
       "doc": "The character will apply for the office that was drawn. out1 = {type 10, a office type}.",
-      "src": "ai_StartAmtsbewerbung.c:135"
+      "src": "ai_StartAmtsbewerbung:101"
     },
     {
       "from": "c-office",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartAmtsbewerbung.c:138",
+      "src": "ai_StartAmtsbewerbung:104",
       "doc": "The drawn candidate is not a regular office."
     }
   ],

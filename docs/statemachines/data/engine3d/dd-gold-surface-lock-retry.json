@@ -8,7 +8,6 @@
   "summary": "d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.",
   "sources": [
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "d3_LockSurface",
       "module": "GOLD",
       "va": "0x0041de30",
@@ -81,7 +80,7 @@
       "event": "lock-result",
       "guard": "hr == 0",
       "doc": "The picture memory is open and the game can draw into it.",
-      "src": "Dd_vesa.c:2861"
+      "src": "d3_LockSurface:12"
     },
     {
       "from": "trying",
@@ -89,14 +88,14 @@
       "event": "lock-result",
       "guard": "hr == 1",
       "doc": "Result 0x887601c2 means the surface was lost, which can be repaired.",
-      "src": "Dd_vesa.c:2864"
+      "src": "d3_LockSurface:15"
     },
     {
       "from": "trying",
       "to": "failed",
       "event": "lock-result",
       "doc": "Any other error ends the attempt.",
-      "src": "Dd_vesa.c:2865"
+      "src": "d3_LockSurface:16"
     },
     {
       "from": "restoring",
@@ -104,14 +103,14 @@
       "event": "restore-result",
       "guard": "restore_ok",
       "doc": "The surface has memory again, so the lock is repeated.",
-      "src": "Dd_vesa.c:2864"
+      "src": "d3_LockSurface:15"
     },
     {
       "from": "restoring",
       "to": "failed",
       "event": "restore-result",
       "doc": "The surface cannot be restored yet, typically while the game is still in the background.",
-      "src": "Dd_vesa.c:2865"
+      "src": "d3_LockSurface:16"
     }
   ],
   "notes": [

@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No elements (ids -1) | refresh | `item` | Tile elements exist | The slot has an item type: create gauge, icon, badge and price labels as the mode asks. | `gauge = 1`<br>`icon = make_icon ? 2 : 1`<br>`badge = (mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0)`<br>`price_a = (mode & 2) != 0`<br>`price_b = (mode & 1) != 0` | `d2_AddWindowValueGauge` `d2_AddWindowField` `d2_AddElementToWindow` `d2_ShowTxt` | `d2_UpdateProduktionSlotTile.c:137` |
-| 1 | Tile elements exist | refresh | `item` | Tile elements exist | Refresh prices, amount range, progress and positions. Create any element still missing. | `badge = badge ? badge : ((mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0))`<br>`price_a \|= (mode & 2) != 0`<br>`price_b \|= (mode & 1) != 0` | `d2_SetLabelText` `d2_SetElementValue` `d2_PositionControl` `he_StartHandlungSearch` | `d2_UpdateProduktionSlotTile.c:177` |
-| 2 | Tile elements exist | refresh | `!item` | No elements (ids -1) | The slot lost its item type: destroy every element and close the extra window. | `gauge = 0`<br>`icon = 0`<br>`badge = 0`<br>`price_a = 0`<br>`price_b = 0` | `d2_DestroyElement` `d2_CloseWindow` | `d2_UpdateProduktionSlotTile.c:290` |
+| 0 | No elements (ids -1) | refresh | `item` | Tile elements exist | The slot has an item type: create gauge, icon, badge and price labels as the mode asks. | `gauge = 1`<br>`icon = make_icon ? 2 : 1`<br>`badge = (mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0)`<br>`price_a = (mode & 2) != 0`<br>`price_b = (mode & 1) != 0` | `d2_AddWindowValueGauge` `d2_AddWindowField` `d2_AddElementToWindow` `d2_ShowTxt` | `d2_UpdateProduktionSlotTile:16` |
+| 1 | Tile elements exist | refresh | `item` | Tile elements exist | Refresh prices, amount range, progress and positions. Create any element still missing. | `badge = badge ? badge : ((mode & 1) ? 0x747 : ((mode & 2) ? 0x746 : 0))`<br>`price_a \|= (mode & 2) != 0`<br>`price_b \|= (mode & 1) != 0` | `d2_SetLabelText` `d2_SetElementValue` `d2_PositionControl` `he_StartHandlungSearch` | `d2_UpdateProduktionSlotTile:56` |
+| 2 | Tile elements exist | refresh | `!item` | No elements (ids -1) | The slot lost its item type: destroy every element and close the extra window. | `gauge = 0`<br>`icon = 0`<br>`badge = 0`<br>`price_a = 0`<br>`price_b = 0` | `d2_DestroyElement` `d2_CloseWindow` | `d2_UpdateProduktionSlotTile:169` |
 
 ## Events
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (lines 220 to 249).
+- The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (d2_UpdateProduktionSlotTile:109-137).
 - First price (mode mask 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode mask 1): season price times 0.9, or the same town price for type 0x47.
 - Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has mask 0x200. For both icon kinds, control field +0x60 is 1 when the quantity is 0.
 - GOLD uses the 0x3c4 window stride for the same steps. Addresses: GOLD 0x0058e780, GOLDDE 0x0058e6a0, GOLDTL 0x00596d70 and GOLDDETL 0x0057c830.

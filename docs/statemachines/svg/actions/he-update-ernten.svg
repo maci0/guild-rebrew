@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1154 1134" width="1154" height="1134" role="img" aria-labelledby="t d" data-machine="he-update-ernten" data-body="0 74 1154 1060">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1154 1134" width="1154" height="1134" role="img" aria-labelledby="t d" data-machine="he-update-ernten" data-key="413729880d04" data-body="0 74 1154 1060">
 <title id="t">Ernten (harvest) action</title><desc id="d">Action kind 0x28: a worker harvests one plant of a building's plant map. he_StartErnten claims the plant and binds the worker; he_UpdateErnten then steps action_state 0 to 3, one state per call, with the due time at +0x52 setting the waits. Kind 0x28 is HE_ERNTEN (harvest) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

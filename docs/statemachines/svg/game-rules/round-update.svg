@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 1716" width="765" height="1716" role="img" aria-labelledby="t d" data-machine="round-update" data-body="0 74 765 1642">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 765 1716" width="765" height="1716" role="img" aria-labelledby="t d" data-machine="round-update" data-key="0689f27479e5" data-body="0 74 765 1642">
 <title id="t">Round change update</title><desc id="d">gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.</desc>
 <style>
 .fa-bg{fill:#0a1130}

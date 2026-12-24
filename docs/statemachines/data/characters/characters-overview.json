@@ -8,21 +8,18 @@
   "summary": "What a person in the 3D world does: the update pass, the action queue, movement, flags, held objects and creation, together with the scene records and paths they use.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
       "function": "ob_HandleBepflanzung",
       "module": "GOLDTL",
       "va": "0x005c5310",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/character.c",
       "function": "ch_ExecuteAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
       "function": "ch_Update",
       "module": "GOLDTL",
       "va": "0x00405e20",
@@ -30,27 +27,23 @@
     },
     {
       "function": "ch_Create",
-      "file": "src/Develop/DieGildeAddOn/game/ch_Create.c",
       "module": "GOLDTL",
       "va": "0x00403200",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
       "function": "rd_ConnectBuildingToSupermap",
       "module": "GOLDTL",
       "va": "0x004bd4e0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
       "function": "cut_UpdateCombatEffects",
       "module": "GOLD",
       "va": "0x004cf000",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_CreateCharacterAtSceneObject.c",
       "function": "ch_CreateCharacterAtSceneObject",
       "module": "GOLDTL",
       "va": "0x0053b090",
@@ -58,34 +51,29 @@
     },
     {
       "function": "gm_SelectEntityHeadSet",
-      "file": "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c",
       "module": "GOLDTL",
       "va": "0x004fda30",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateHeldObjectAttachment.c",
       "function": "ch_UpdateHeldObjectAttachment",
       "module": "GOLDTL",
       "va": "0x004ce9e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/rd_object.c",
       "function": "rd_object",
       "module": "GOLDTL",
       "va": "0x00447110",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "ch_StartMovement",
       "module": "GOLDTL",
       "va": "0x004c5da0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c",
       "function": "ch_StepToTargetPosition",
       "module": "GOLDTL",
       "va": "0x00405760",

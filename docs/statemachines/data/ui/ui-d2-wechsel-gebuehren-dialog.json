@@ -8,7 +8,6 @@
   "summary": "Edits the two fee values of a building (fields +0x69 and +0x6d). Accept sends both as a field delta; cancel or right click closes without sending.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWechselGebuehrenDialog.c",
       "function": "d2_RunWechselGebuehrenDialog",
       "module": "GOLDTL",
       "va": "0x005a6570",
@@ -63,7 +62,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:55",
+      "src": "d2_RunWechselGebuehrenDialog:20",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -73,7 +72,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:55",
+      "src": "d2_RunWechselGebuehrenDialog:20",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -90,7 +89,7 @@
         "cm_RequestChangeAttribute",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:58",
+      "src": "d2_RunWechselGebuehrenDialog:23",
       "doc": "The player accepts the two fee values and they are stored on the building."
     }
   ],

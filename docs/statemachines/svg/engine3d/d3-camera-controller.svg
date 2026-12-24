@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 364" width="767" height="364" role="img" aria-labelledby="t d" data-machine="d3-camera-controller" data-body="0 74 767 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 364" width="767" height="364" role="img" aria-labelledby="t d" data-machine="d3-camera-controller" data-key="28852575dd7c" data-body="0 74 767 290">
 <title id="t">Player camera controller</title><desc id="d">d3_UpdateCameraController is the per frame entry for player control of the town map camera. With a camera present and the game timer running it reads keyboard panning, mouse dragging and the height adjustment and stores the camera pose on the local player's entity. While the timer is paused or no camera exists it drops the pan flag and gives the mouse cursor back.</desc>
 <style>
 .fa-bg{fill:#0a1130}

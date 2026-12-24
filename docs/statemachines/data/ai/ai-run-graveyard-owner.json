@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "ai_RunGraveyardOwner",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunGraveyardOwner.c",
       "module": "GOLDTL",
       "va": "0x0048fdd0",
       "basis": "source"
     },
     {
       "function": "ai_RunDeathPact",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunDeathPact.c",
       "module": "GOLDTL",
       "va": "0x0048fba0",
       "basis": "source"
@@ -111,7 +109,7 @@
       ],
       "returns": "0",
       "doc": "The target building is gone or the power is unknown.",
-      "src": "ai_RunGraveyardOwner.c:25"
+      "src": "ai_RunGraveyardOwner:7"
     },
     {
       "from": "*",
@@ -128,7 +126,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner sends a haunting.",
-      "src": "ai_RunGraveyardOwner.c:28"
+      "src": "ai_RunGraveyardOwner:10"
     },
     {
       "from": "*",
@@ -145,7 +143,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner calls the fog.",
-      "src": "ai_RunGraveyardOwner.c:30"
+      "src": "ai_RunGraveyardOwner:12"
     },
     {
       "from": "*",
@@ -162,7 +160,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner lets the building decay.",
-      "src": "ai_RunGraveyardOwner.c:32"
+      "src": "ai_RunGraveyardOwner:14"
     },
     {
       "from": "*",
@@ -179,7 +177,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner seals a death pact. This path cannot fail.",
-      "src": "ai_RunGraveyardOwner.c:34"
+      "src": "ai_RunGraveyardOwner:16"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 622" width="747" height="622" role="img" aria-labelledby="t d" data-machine="app-pending-save" data-body="0 74 747 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 622" width="747" height="622" role="img" aria-labelledby="t d" data-machine="app-pending-save" data-key="bf5cff773297" data-body="0 74 747 548">
 <title id="t">Deferred save requests in the frame loop</title><desc id="d">Two save requests are parked until a frame runs without flag 0x200000 in main_LoopFlags. A nonempty title in g_774988 with cm_SaveRequestSlot triggers ls_SaveNetworkGame; a positive main_FrameCountdownTicks triggers cm_SaveGameAndWait once per frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 1154" width="987" height="1154" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-dialog-order" data-body="0 74 987 1080">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 987 1154" width="987" height="1154" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-dialog-order" data-key="629b656e9304" data-body="0 74 987 1080">
 <title id="t">Produktion dialog order checks</title><desc id="d">Decision chain run when a ware row button is pressed while workers are selected in the Produktion dialog. It checks storage room and the four ingredients, looks for a running type 4 action for the ware, otherwise asks the tutorial and sends a new production request and waits for its result, then assigns the selected workers.</desc>
 <style>
 .fa-bg{fill:#0a1130}

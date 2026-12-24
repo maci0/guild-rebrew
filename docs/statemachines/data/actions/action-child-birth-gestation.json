@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "he_RunChildBirth",
-      "file": "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c",
       "module": "GOLDTL",
       "va": "0x005513d0",
       "basis": "native"

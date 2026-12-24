@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSeanceItemsDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSeanceItemsDialog.c",
       "module": "GOLDTL",
       "va": "0x0058ea60",
       "status": "RELOC",
@@ -121,7 +120,7 @@
         "outcome = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceItemsDialog.c:66",
+      "src": "d2_RunSeanceItemsDialog:15",
       "calls": [
         "d3snd_SelectVoiceCode",
         "d2_RunSeance"
@@ -132,7 +131,7 @@
       "from": "ritual",
       "to": "resolve",
       "event": "ritual-done",
-      "src": "d2_RunSeanceItemsDialog.c:84",
+      "src": "d2_RunSeanceItemsDialog:33",
       "calls": [
         "gm_CheckEntityObjectSlots",
         "gm_RandomMod",
@@ -149,7 +148,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceItemsDialog.c:137",
+      "src": "d2_RunSeanceItemsDialog:86",
       "calls": [
         "io_AppendText",
         "d3snd_PlaySoundEffect"
@@ -163,7 +162,7 @@
       "actions": [
         "outcome = 0"
       ],
-      "src": "d2_RunSeanceItemsDialog.c:113",
+      "src": "d2_RunSeanceItemsDialog:62",
       "calls": [
         "cm_SendSellObjekt",
         "gm_IncreaseEntityStat",
@@ -178,7 +177,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunSeanceItemsDialog.c:126",
+      "src": "d2_RunSeanceItemsDialog:75",
       "calls": [
         "cm_RequestMoveCredits",
         "io_AppendText",
@@ -193,7 +192,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceItemsDialog.c:141",
+      "src": "d2_RunSeanceItemsDialog:90",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -201,7 +200,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested && script_running",
-      "src": "d2_RunSeanceItemsDialog.c:145",
+      "src": "d2_RunSeanceItemsDialog:94",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -213,7 +212,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceItemsDialog.c:145",
+      "src": "d2_RunSeanceItemsDialog:94",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -223,7 +222,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceItemsDialog.c:144",
+      "src": "d2_RunSeanceItemsDialog:93",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

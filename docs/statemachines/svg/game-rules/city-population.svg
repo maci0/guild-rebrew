@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 396" width="843" height="396" role="img" aria-labelledby="t d" data-machine="city-population" data-body="0 74 843 322">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 396" width="843" height="396" role="img" aria-labelledby="t d" data-machine="city-population" data-key="199d09503db9" data-body="0 74 843 322">
 <title id="t">City population drift</title><desc id="d">The shown city population moves toward a target. In the round update gm_UpdateEconomyStats sets the target from the occupancy statistics and sends target, population and slope to all clients (cm_ExUpdateCityEconomy, gm_UpdateCityEconomyStats); gm_StepCityPopulation moves the population along the slope during the day hours.</desc>
 <style>
 .fa-bg{fill:#0a1130}

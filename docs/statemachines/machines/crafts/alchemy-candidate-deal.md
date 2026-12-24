@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | turn | `count == 0` | No candidates | Without candidate prototypes nothing is dealt. |  |  | `alchemistry_logic.c:287` |
-| 1 | any state | turn | `draw_idx + 3 >= count` | List used up | Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list. | `draw_idx += 3`<br>`offered = 3` |  | `alchemistry_logic.c:291` |
-| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `alchemistry_logic.c:292` |
-| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `alchemistry_logic.c:319` |
-| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `alchemistry_logic.c:1020` |
-| 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `alchemistry_logic.c:1020` |
-| 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `alchemistry_logic.c:1107` |
-| 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `alchemistry_logic.c:312` |
-| 8 | Candidates on offer | load |  | Candidates on offer | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `alchemistry_logic.c:312` |
+| 0 | any state | turn | `count == 0` | No candidates | Without candidate prototypes nothing is dealt. |  |  | `ahm_DealPlayerPrototypes:6` |
+| 1 | any state | turn | `draw_idx + 3 >= count` | List used up | Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes:10` |
+| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes:11` |
+| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `ahm_ResetAlchemyState:13` |
+| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot:7` |
+| 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot:7` |
+| 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `ahm_DispatchAlchemistCommand:8` |
+| 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_ResetAlchemyState:6` |
+| 8 | Candidates on offer | load |  | Candidates on offer | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_ResetAlchemyState:6` |
 
 ## Events
 
@@ -87,6 +87,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder.c) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 "Do you want to engage >%s %s<?", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.
+- d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 "Do you want to engage >%s %s<?", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.
 - The shuffle swaps two random list positions 2 * count times.
 - ahm_PickRandomUnknownRecipe (same file) picks a recipe the alchemist does not know yet by walking the recipe table with a random step. It keeps no state.

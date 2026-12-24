@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 1024" width="675" height="1024" role="img" aria-labelledby="t d" data-machine="ui-d2-scene-tooltip" data-body="0 74 675 950">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 1024" width="675" height="1024" role="img" aria-labelledby="t d" data-machine="ui-d2-scene-tooltip" data-key="d86a34fcdbcc" data-body="0 74 675 950">
 <title id="t">Scene and element tooltip</title><desc id="d">The single hover tooltip form. Called once per frame from main_RunFrameLoop. A latched element hover or a scene object under the cursor with the right button held opens a tooltip for an Objekt (item), a Gebaeude (building), a contact or a person. Leaving the hover or releasing the button destroys it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

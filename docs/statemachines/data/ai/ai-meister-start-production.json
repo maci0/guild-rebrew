@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartMeisterProduction",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
       "module": "GOLDTL",
       "va": "0x0047ebc0",
       "status": "RELOC",
@@ -468,7 +467,7 @@
       "calls": [
         "ai_DispatchMeisterAction"
       ],
-      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:140-145 (not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder.",
+      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction:67-72 (not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder.",
       "src": "0x0047f29c"
     },
     {
@@ -483,12 +482,12 @@
     }
   ],
   "notes": [
-    "Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047ebc0 and agree with ai_StartMeisterProduction.c.",
+    "Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x0047ebc0 and agree with ai_StartMeisterProduction.",
     "Checked in the GOLDTL native code of ai_StartMeisterProduction, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x0047f374..0x0047f43a); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0047f451..0x0047f4d6); this variant also skips a worker whose current action (+0x17c) has kind 0x14 or 0x15 (0x0047f498..0x0047f4ac), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x0047f5a3..0x0047f646). The snapshots do not change the planning.",
     "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
     "The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.",
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
-    "Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:137 and :178.",
+    "Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction:64,105.",
     "The hour latch works as in ai-meister-building-update-hour-latch."
   ]
 }

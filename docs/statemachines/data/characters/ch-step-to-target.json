@@ -8,7 +8,6 @@
   "summary": "Byte +0x110 of a character counts the remaining steps of a short glide to the target position at +0x114. Each ch_StepToTargetPosition call moves the node offset 0.4 units toward the target and decrements the counter.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_StepToTargetPosition.c",
       "function": "ch_StepToTargetPosition",
       "module": "GOLDTL",
       "va": "0x00405760",
@@ -91,13 +90,13 @@
         "snapped = 0"
       ],
       "doc": "External write; the source line is the gate that reads it.",
-      "src": "ch_StepToTargetPosition.c:20"
+      "src": "ch_StepToTargetPosition:10"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "step",
-      "src": "ch_StepToTargetPosition.c:20",
+      "src": "ch_StepToTargetPosition:10",
       "doc": "No glide is active, so the step does nothing."
     },
     {
@@ -114,7 +113,7 @@
         "d3_SetNodePosition"
       ],
       "doc": "The target vector is reset to d3_ZeroVec4.",
-      "src": "ch_StepToTargetPosition.c:52"
+      "src": "ch_StepToTargetPosition:42"
     },
     {
       "from": "gliding",
@@ -129,7 +128,7 @@
         "d3_SetObjectPosition"
       ],
       "doc": "The budget ran out before the target was reached. The offset stays as it is.",
-      "src": "ch_StepToTargetPosition.c:47"
+      "src": "ch_StepToTargetPosition:37"
     },
     {
       "from": "gliding",
@@ -142,7 +141,7 @@
         "d3_NormalizeVector",
         "d3_SetObjectPosition"
       ],
-      "src": "ch_StepToTargetPosition.c:47",
+      "src": "ch_StepToTargetPosition:37",
       "doc": "The character slides one step closer and one step of its budget is used up."
     },
     {
@@ -156,11 +155,11 @@
       "calls": [
         "FindPath"
       ],
-      "src": "ch_BuildWalkPath.c:155",
+      "src": "ch_BuildWalkPath:113",
       "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are."
     }
   ],
   "notes": [
-    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:155, clears it. gm_EquipDuelist.c:21 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
   ]
 }

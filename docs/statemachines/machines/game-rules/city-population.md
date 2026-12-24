@@ -41,9 +41,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No population yet | stats |  | Drifting toward target | First statistics pass: the target is the statistics figure and the city starts at 95 percent of it. | `target = projected`<br>`population = projected * 95 / 100`<br>`slope1000 = (target - population) * 734 / 1000` | `gm_CollectOccupancyStats` `cm_RequestUpdateEconomyStats` | `0x004fb3c9` |
 | 1 | Drifting toward target | stats |  | Drifting toward target | Later passes move the target only half way to the new figure, which smooths jumps. The slope is set so the gap closes over about 1363 game minutes; it is not recomputed before the next pass, so the population can overshoot the target. | `target += (projected - target) / 2`<br>`slope1000 = (target - population) * 734 / 1000` | `gm_CollectOccupancyStats` `cm_RequestUpdateEconomyStats` | `0x004fb3e1` |
-| 2 | Drifting toward target | tick | `minutes > 0 && target != 0 && hour > 6 && hour < 21` | Drifting toward target | During the day people arrive or leave in proportion to the minutes that passed. | `population += minutes * slope1000 / 1000`<br>`population = max(population, target / 4)` |  | `gm_StepCityPopulation.c:36` |
-| 3 | Drifting toward target | tick |  | Drifting toward target | At night, or without a target, the population stands still. When minutes have passed the clock mark is left unchanged, so the night minutes are applied at the first step after 6:59; with no minutes passed the mark is refreshed. |  |  | `gm_StepCityPopulation.c:31` |
-| 4 | No population yet | tick |  | No population yet | Without a target there is nothing to move toward. |  |  | `gm_StepCityPopulation.c:35` |
+| 2 | Drifting toward target | tick | `minutes > 0 && target != 0 && hour > 6 && hour < 21` | Drifting toward target | During the day people arrive or leave in proportion to the minutes that passed. | `population += minutes * slope1000 / 1000`<br>`population = max(population, target / 4)` |  | `gm_StepCityPopulation:12` |
+| 3 | Drifting toward target | tick |  | Drifting toward target | At night, or without a target, the population stands still. When minutes have passed the clock mark is left unchanged, so the night minutes are applied at the first step after 6:59; with no minutes passed the mark is refreshed. |  |  | `gm_StepCityPopulation:7` |
+| 4 | No population yet | tick |  | No population yet | Without a target there is nothing to move toward. |  |  | `gm_StepCityPopulation:11` |
 
 ## Events
 

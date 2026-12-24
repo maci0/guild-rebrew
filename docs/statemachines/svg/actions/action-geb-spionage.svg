@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1126 936" width="1126" height="936" role="img" aria-labelledby="t d" data-machine="action-geb-spionage" data-body="0 74 1126 862">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1126 936" width="1126" height="936" role="img" aria-labelledby="t d" data-machine="action-geb-spionage" data-key="fb2b73849b5b" data-body="0 74 1126 862">
 <title id="t">GebSpionage (building espionage) action, kind 0x40</title><desc id="d">Sends up to 8 spies (entity ids at +0x8c) from their own building (+0xb0) to the target building (+0xac). State 0 starts the walk, state 1 waits for arrival and computes the observation time from the target's protection level and the spies' average skill 2, state 2 sends them home, reports the target's wealth and stock value as a war event (cm_RequestAllocWarEvent) and frees the record. Failed building lookups write -1; the -1 / -2 handler recalls the spies. Kind 0x40 is HE_GEB_SPIONAGE (building espionage) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

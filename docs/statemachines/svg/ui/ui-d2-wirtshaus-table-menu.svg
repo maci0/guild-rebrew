@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 546" width="988" height="546" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-table-menu" data-body="0 74 988 472">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 546" width="988" height="546" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-table-menu" data-key="94fbb69fa38e" data-body="0 74 988 472">
 <title id="t">Wirtshaus (tavern) table menu</title><desc id="d">Frame loop of the owner view of the tavern. Before the loop it shows the language specific card table object. With UI flag 0x200 it offers transport, storage, master certificate and the card table.</desc>
 <style>
 .fa-bg{fill:#0a1130}

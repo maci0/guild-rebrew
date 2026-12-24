@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 976" width="1047" height="976" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-inventory-transfer" data-body="0 74 1047 902">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 976" width="1047" height="976" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-inventory-transfer" data-key="5b09b558bbb4" data-body="0 74 1047 902">
 <title id="t">Trade panel: moving goods by click</title><desc id="d">What one click in the trade panel does with the amounts the player has picked up. Goods can sit in three places (storage, cart cargo, character inventory); the place holding picked amounts is the source and the clicked place is the target.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1202 660" width="1202" height="660" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-line-tokens" data-body="0 74 1202 586">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1202 660" width="1202" height="660" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-line-tokens" data-key="52860b351acf" data-body="0 74 1202 586">
 <title id="t">Text line drawing tokens</title><desc id="d">Draws one already laid out text line, stored by the layout pass as a list of word records (0x10119e0, 0x10c bytes each, count at 0x772530). Most markup commands were consumed by the layout pass. A few remain as words starting with $ and are handled while drawing: tab positions, highlight, a hidden marker and the two bracket symbols. Any other word, including other $ words, is drawn as text.</desc>
 <style>
 .fa-bg{fill:#0a1130}

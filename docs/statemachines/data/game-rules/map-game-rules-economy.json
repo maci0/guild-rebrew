@@ -9,48 +9,41 @@
   "sources": [
     {
       "function": "gm_TryAutoUpgradeBuildingSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"
     },
     {
       "function": "gm_UpdateMarketStockSlots",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005017a0",
       "basis": "native"
     },
     {
       "function": "gm_RunGebaeudeVisit",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
       "module": "GOLDTL",
       "va": "0x005a76b0",
       "basis": "source"
     },
     {
       "function": "gm_GenerateLoanOffers",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050d6d0",
       "basis": "source"
     },
     {
       "function": "eval_ObjektPreis2Credits",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050b980",
       "basis": "source"
     },
     {
       "function": "gm_QueryEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502cd0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c",
       "function": "gm_AdjustProductionShare",
       "module": "GOLDTL",
       "va": "0x005b1ce0",
@@ -58,14 +51,12 @@
     },
     {
       "function": "gm_ResolveWirtshausOffer",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveWirtshausOffer.c",
       "module": "GOLDTL",
       "va": "0x004927c0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateBuildingSmokeEffect",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c",
       "module": "GOLDTL",
       "va": "0x0052db70",
       "basis": "source"

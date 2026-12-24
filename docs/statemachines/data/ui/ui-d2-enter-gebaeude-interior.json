@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_EnterGebaeudeInterior",
-      "file": "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c",
       "module": "GOLDTL",
       "va": "0x005a80d0",
       "basis": "native"

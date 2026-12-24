@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRathausCouncilMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunRathausCouncilMenu.c",
       "module": "GOLDTL",
       "va": "0x005a9c50",
       "status": "RELOC",
@@ -132,7 +131,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:32",
+      "src": "d2_RunRathausCouncilMenu:9",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -146,7 +145,7 @@
       "actions": [
         "opened = 0x112"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:60",
+      "src": "d2_RunRathausCouncilMenu:37",
       "calls": [
         "d2_RunGesetzbuchDialog"
       ],
@@ -160,7 +159,7 @@
       "actions": [
         "opened = 0x111"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:63",
+      "src": "d2_RunRathausCouncilMenu:40",
       "calls": [
         "d2_RunGesetzbuchDialog"
       ],
@@ -174,7 +173,7 @@
       "actions": [
         "opened = 0x113"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:66",
+      "src": "d2_RunRathausCouncilMenu:43",
       "calls": [
         "d2_RunGesetzbuchDialog"
       ],
@@ -188,7 +187,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:69",
+      "src": "d2_RunRathausCouncilMenu:46",
       "calls": [
         "d2_RunBuergerrechtDialog"
       ],
@@ -202,7 +201,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRathausCouncilMenu.c:72",
+      "src": "d2_RunRathausCouncilMenu:49",
       "calls": [
         "d2_ShowOfficeApplicationDialog"
       ],
@@ -212,7 +211,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRathausCouncilMenu.c:75",
+      "src": "d2_RunRathausCouncilMenu:52",
       "doc": "The player leaves the council room."
     }
   ],

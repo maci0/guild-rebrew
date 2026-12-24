@@ -54,15 +54,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Eligibility check | call | `check == -1` | Message box: check returned -1 | The guild rule check reports a hard refusal. |  | `d2_ShowModalMessageBox` | `d2_RunZunftPreismanipulationDialog.c:75` |
-| 1 | Message box: check returned -1 | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZunftPreismanipulationDialog.c:77` |
-| 2 | Eligibility check | call | `check != 1` | d2_CheckActionBlocker(player, 3) shown | The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so for result 0 with enough points the call returns with nothing shown. |  | `d2_CheckActionBlocker` | `d2_RunZunftPreismanipulationDialog.c:79` |
-| 3 | Eligibility check | call |  | Form open | The player may manipulate a price and sees the seven goods. | `cur = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonRow` | `d2_RunZunftPreismanipulationDialog.c:82` |
-| 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:112` |
-| 5 | Form open | btn-cancel |  | Form destroyed | The player cancels, so no price is changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:117` |
-| 6 | Form open | btn-up |  | Form destroyed | The player manipulates the price of the selected good in the positive direction. | `dir = 1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:120` |
-| 7 | Form open | btn-down |  | Form destroyed | The player manipulates the price of the selected good in the negative direction. | `dir = -1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog.c:128` |
-| 8 | Form open | icon | `clicked != cur` | Form open | The player selects a different good and its description is shown. | `cur = clicked` | `io_AppendText` | `d2_RunZunftPreismanipulationDialog.c:138` |
+| 0 | Eligibility check | call | `check == -1` | Message box: check returned -1 | The guild rule check reports a hard refusal. |  | `d2_ShowModalMessageBox` | `d2_RunZunftPreismanipulationDialog:16` |
+| 1 | Message box: check returned -1 | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZunftPreismanipulationDialog:18` |
+| 2 | Eligibility check | call | `check != 1` | d2_CheckActionBlocker(player, 3) shown | The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so for result 0 with enough points the call returns with nothing shown. |  | `d2_CheckActionBlocker` | `d2_RunZunftPreismanipulationDialog:20` |
+| 3 | Eligibility check | call |  | Form open | The player may manipulate a price and sees the seven goods. | `cur = 0` | `d2_LoadForm` `d2_AddElementToWindow` `d2_CreateButtonRow` | `d2_RunZunftPreismanipulationDialog:23` |
+| 4 | Form open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:53` |
+| 5 | Form open | btn-cancel |  | Form destroyed | The player cancels, so no price is changed. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:58` |
+| 6 | Form open | btn-up |  | Form destroyed | The player manipulates the price of the selected good in the positive direction. | `dir = 1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:61` |
+| 7 | Form open | btn-down |  | Form destroyed | The player manipulates the price of the selected good in the negative direction. | `dir = -1`<br>`good = cur + 1` | `gm_ExecZunftPreismanipulation` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZunftPreismanipulationDialog:69` |
+| 8 | Form open | icon | `clicked != cur` | Form open | The player selects a different good and its description is shown. | `cur = clicked` | `io_AppendText` | `d2_RunZunftPreismanipulationDialog:79` |
 
 ## Events
 

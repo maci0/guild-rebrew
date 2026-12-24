@@ -48,17 +48,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!ail_up` | same state | With the sound library down, starting fails with -1 and the stream stays as it is. | `ret = -1` |  | `msx_StartStream.c:24` |
-| 1 | any state | close | `!ail_up` | same state | With the sound library down, closing fails with -1 and the stream stays in the table. | `ret = -1` |  | `msx_CloseStream.c:25` |
-| 2 | No handle | open | `!ail_up \|\| !slot_free` | No handle | The library is down, the driver is unknown or its stream table is full. No stream is opened. | `ret = -1` |  | `msx_OpenStream.c:32` |
-| 3 | No handle | open | `!ail_open_ok` | No handle | The sound library could not open the file (missing or unsupported). No stream is opened. | `ret = -1` | `AIL_open_stream` `AIL_last_error` | `msx_OpenStream.c:27` |
-| 4 | No handle | open |  | Open, not started | The file is open for streaming and registered with its driver. | `count = 1`<br>`ret = 0` | `AIL_open_stream` | `msx_OpenStream.c:24` |
-| 5 | Open, not started | start | `ail_up` | Started | Playback of the stream begins. | `ret = 0` | `AIL_start_stream` | `msx_StartStream.c:17` |
-| 6 | Started | start | `ail_up` | Started | Starting a running stream restarts it. | `ret = 0` | `AIL_start_stream` | `msx_StartStream.c:17` |
-| 7 | No handle | start |  | No handle | Starting a handle the game does not know fails with -1. | `ret = -1` |  | `msx_StartStream.c:20` |
-| 8 | Open, not started | close | `ail_up` | No handle | The stream is closed before it was started and its table slot is freed. | `count = 0`<br>`ret = 0` | `AIL_close_stream` | `msx_CloseStream.c:21` |
-| 9 | Started | close | `ail_up` | No handle | The stream is closed and its table slot is freed. The music or ambient sound stops. | `count = 0`<br>`ret = 0` | `AIL_close_stream` | `msx_CloseStream.c:21` |
-| 10 | No handle | close |  | No handle | Closing a handle the game does not know fails with -1. | `ret = -1` |  | `msx_CloseStream.c:25` |
+| 0 | any state | start | `!ail_up` | same state | With the sound library down, starting fails with -1 and the stream stays as it is. | `ret = -1` |  | `msx_StartStream:14` |
+| 1 | any state | close | `!ail_up` | same state | With the sound library down, closing fails with -1 and the stream stays in the table. | `ret = -1` |  | `msx_CloseStream:14` |
+| 2 | No handle | open | `!ail_up \|\| !slot_free` | No handle | The library is down, the driver is unknown or its stream table is full. No stream is opened. | `ret = -1` |  | `msx_OpenStream:20` |
+| 3 | No handle | open | `!ail_open_ok` | No handle | The sound library could not open the file (missing or unsupported). No stream is opened. | `ret = -1` | `AIL_open_stream` `AIL_last_error` | `msx_OpenStream:15` |
+| 4 | No handle | open |  | Open, not started | The file is open for streaming and registered with its driver. | `count = 1`<br>`ret = 0` | `AIL_open_stream` | `msx_OpenStream:12` |
+| 5 | Open, not started | start | `ail_up` | Started | Playback of the stream begins. | `ret = 0` | `AIL_start_stream` | `msx_StartStream:7` |
+| 6 | Started | start | `ail_up` | Started | Starting a running stream restarts it. | `ret = 0` | `AIL_start_stream` | `msx_StartStream:7` |
+| 7 | No handle | start |  | No handle | Starting a handle the game does not know fails with -1. | `ret = -1` |  | `msx_StartStream:10` |
+| 8 | Open, not started | close | `ail_up` | No handle | The stream is closed before it was started and its table slot is freed. | `count = 0`<br>`ret = 0` | `AIL_close_stream` | `msx_CloseStream:10` |
+| 9 | Started | close | `ail_up` | No handle | The stream is closed and its table slot is freed. The music or ambient sound stops. | `count = 0`<br>`ret = 0` | `AIL_close_stream` | `msx_CloseStream:10` |
+| 10 | No handle | close |  | No handle | Closing a handle the game does not know fails with -1. | `ret = -1` |  | `msx_CloseStream:14` |
 
 ## Events
 
@@ -91,4 +91,4 @@ stateDiagram-v2
 ## Notes
 
 - msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.
-- msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:24) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx.c:77), but not before releasing the ambient driver.
+- msx_ReleaseWaveDriver (msx_ReleaseWaveDriver:14) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers:5), but not before releasing the ambient driver.

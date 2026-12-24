@@ -41,15 +41,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `duplicate \|\| building_occupied` | -1 Written directly | The victim or the hideout is already part of another kidnapping, or the hideout already holds someone. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren.c:32` |
-| 1 | Record filled, action_state 0 | create | `victim_flag_1b1` | -1 Written directly | The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren.c:36` |
-| 2 | Record filled, action_state 0 | create |  | 0 Armed | Victim and hideout are free, so the kidnapping may proceed. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren.c:39` |
+| 0 | Record filled, action_state 0 | create | `duplicate \|\| building_occupied` | -1 Written directly | The victim or the hideout is already part of another kidnapping, or the hideout already holds someone. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren:14` |
+| 1 | Record filled, action_state 0 | create | `victim_flag_1b1` | -1 Written directly | The victim is already blocked (held captive or jailed; entity byte +0x1b1 counts the blocked hours) and cannot be kidnapped. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren:18` |
+| 2 | Record filled, action_state 0 | create |  | 0 Armed | Victim and hideout are free, so the kidnapping may proceed. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_StartFilteredEntitySearch` `gm_LookupEntityRecordById` `gm_AddTime` | `he_StartEntfuehren:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69). |
 
 ## Variables
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 ## Notes
 
 - Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.
-- The due time is now + 1 second on every path (lines 38 and 39). Building field +0x65 is the hideout's captive slot: spiel.c:4959 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren.c:248 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld.c:101 and :192 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: command.c:14672 adds the requested delta (kidnapping 5 at he_RunEntfuehren.c:250, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment.c:100-118), gm_ApplyHourlyEntityUpdates.c:48 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.
+- The due time is now + 1 second on every path (he_StartEntfuehren:21,22). Building field +0x65 is the hideout's captive slot: gm_AllocGebaeude:233 sets it to -1 for building kinds 0xb-0xd, he_RunEntfuehren:179 writes the victim's entity id there when the kidnapping succeeds, and gm_HandleLoesegeld:61,152 clear it on release. Entity byte +0x1b1 is the hours-blocked counter: cm_ExBlockCharacter:15 adds the requested delta (kidnapping 5 at he_RunEntfuehren:181, court sentences 1, 2, 3 or 0xff at cut_ExecuteProzessPunishment:72-90), gm_ApplyHourlyEntityUpdates:20 counts it down each hour, and releases send minus its value. A nonzero byte means the victim is already held or jailed.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 1312" width="956" height="1312" role="img" aria-labelledby="t d" data-machine="ui-d2-church-sermon-dialog" data-body="0 74 956 1238">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 1312" width="956" height="1312" role="img" aria-labelledby="t d" data-machine="ui-d2-church-sermon-dialog" data-key="514a6a9bd862" data-body="0 74 956 1238">
 <title id="t">Church sermon dialog</title><desc id="d">Owner dialog of the Kirche (church) for the Predigt (sermon) object. The dialog state mirrors the sermon object: not prepared, prepared without target, or aimed at a person. Every 100 game ticks the state is read again from the object.</desc>
 <style>
 .fa-bg{fill:#0a1130}

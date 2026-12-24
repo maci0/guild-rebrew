@@ -1,5 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import type { Sources } from "./source";
 
 export const SRC_ROOT = "src/Develop";
 
@@ -7,26 +6,18 @@ const SWITCH = /\bswitch\s*\(/;
 const STATE_WRITE =
   /[A-Za-z_]*(state|phase|mode|status|step|stage|progress|countdown|timer|pending)[A-Za-z_0-9]*\s*(=[^=]|\+\+|--|\+=|-=|\|=|&=)/i;
 const NAMED =
-  /^(GOLD\.|GOLDDETL\.|SERVER\.)?[a-z0-9]+_(Run|Step|Update|Tick|Handle|Dispatch|Process|Advance|Poll|Start|Begin|Finish|End|Enter|Leave|Exit|Open|Close|Set[A-Za-z]*(State|Mode|Phase|Status))/;
+  /^[a-z0-9]+_(Run|Step|Update|Tick|Handle|Dispatch|Process|Advance|Poll|Start|Begin|Finish|End|Enter|Leave|Exit|Open|Close|Set[A-Za-z]*(State|Mode|Phase|Status))/;
 
-export type Candidate = { file: string; signals: string[]; slice: string; lines: number };
-
-function walk(dir: string, out: string[]): void {
-  for (const name of readdirSync(dir).sort()) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p, out);
-    else if (name.endsWith(".c")) out.push(p);
-  }
-}
+export type Candidate = { name: string; path: string; signals: string[]; slice: string; lines: number };
 
 // Slice = documentation chapter. Derived from path and function prefix only.
-export function sliceOf(file: string): string {
+export function sliceOf(file: string, name: string): string {
   const rel = file.slice(SRC_ROOT.length + 1);
-  const base = (rel.split("/").pop() as string).replace(/^(GOLD|GOLDDETL|SERVER)\./, "");
-  const prefix = /^([a-z0-9]+)_/.exec(base)?.[1] ?? "";
+  const base = rel.split("/").at(-1) as string;
+  const prefix = /^([a-z0-9]+)_/.exec(name)?.[1] ?? "";
   if (rel.startsWith("DieGildeAddOnServer/")) return "server";
   if (rel.startsWith("Units/net/")) return "network";
-  if (rel.startsWith("DieGildeAddOn/command/")) return prefix === "lb" || base.startsWith("lobby") ? "lobby" : "commands";
+  if (rel.startsWith("DieGildeAddOn/command/")) return prefix === "lb" || name.startsWith("lobby") ? "lobby" : "commands";
   if (rel.startsWith("DieGildeAddOn/loadsave/")) return "loadsave";
   if (rel.startsWith("DieGildeAddOn/auxillary/")) return "plants";
   if (rel.startsWith("Units/d2.v1/") || prefix === "d2" || prefix === "gfx" || prefix === "shp") return "ui";
@@ -50,18 +41,17 @@ export function sliceOf(file: string): string {
   return "unassigned";
 }
 
-export function scan(root: string): { all: string[]; candidates: Candidate[] } {
-  const files: string[] = [];
-  walk(join(root, SRC_ROOT), files);
-  const all = files.map((f) => relative(root, f));
-  const candidates: Candidate[] = [];
-  for (const file of all) {
-    const text = readFileSync(join(root, file), "utf8");
+/** Every function of the C sources, with the signs that it may drive a state machine. */
+export function scan(sources: Sources): Candidate[] {
+  const names = new Set<string>();
+  for (const [path, defs] of sources.files()) if (path.startsWith(`${SRC_ROOT}/`) && path.endsWith(".c")) for (const d of defs) if (d.kind === "function") names.add(d.name);
+  return [...names].sort().map((name) => {
+    const bodies = sources.bodies(name);
+    const text = bodies.map((d) => sources.text(d).join("\n")).join("\n");
     const signals: string[] = [];
     if (SWITCH.test(text)) signals.push("switch");
     if (STATE_WRITE.test(text)) signals.push("state-write");
-    if (NAMED.test(file.split("/").pop() as string)) signals.push("name");
-    if (signals.length) candidates.push({ file, signals, slice: sliceOf(file), lines: text.split("\n").length });
-  }
-  return { all, candidates };
+    if (NAMED.test(name)) signals.push("name");
+    return { name, path: bodies[0].path, signals, slice: sliceOf(bodies[0].path, name), lines: bodies.reduce((n, d) => n + d.end - d.start + 1, 0) };
+  });
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 714" width="837" height="714" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-details-trial-dialog" data-body="0 74 837 640">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 714" width="837" height="714" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-details-trial-dialog" data-key="b241229f84e6" data-body="0 74 837 640">
 <title id="t">Beweise details and accuse dialog</title><desc id="d">Lists the evidence against one person, one line per crime with severity icons, and offers a button that starts the court trial. The button is missing when the person is immune through privilege 0x16 and disabled when no record is flagged usable.</desc>
 <style>
 .fa-bg{fill:#0a1130}

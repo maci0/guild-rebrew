@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 424" width="1143" height="424" role="img" aria-labelledby="t d" data-machine="special-object-use" data-body="0 74 1143 350">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1143 424" width="1143" height="424" role="img" aria-labelledby="t d" data-machine="special-object-use" data-key="c5fe772fcb9c" data-body="0 74 1143 350">
 <title id="t">Special object use dispatcher</title><desc id="d">Runs one use of a special object (potions, gifts, tools of mischief). gm_UseSpecialObject looks the object id up in gm_SpecialObjectOffers, refuses it when the user already carries one of the entry's blocking flags, calls the entry's effect handler and, when the effect succeeds, sets the entry's flags on the user, starts the reuse timer or consumes the object, records the entry's crime and shows the result text to the player.</desc>
 <style>
 .fa-bg{fill:#0a1130}

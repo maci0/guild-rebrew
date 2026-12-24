@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 515" width="1040" height="515" role="img" aria-labelledby="t d" data-machine="object-query-setup" data-body="0 74 1040 441">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 515" width="1040" height="515" role="img" aria-labelledby="t d" data-machine="object-query-setup" data-key="05e43b2390e8" data-body="0 74 1040 441">
 <title id="t">Object query filter setup</title><desc id="d">gm_QueryEntities starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_NextEntityQueryMatch.</desc>
 <style>
 .fa-bg{fill:#0a1130}

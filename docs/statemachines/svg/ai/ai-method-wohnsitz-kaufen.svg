@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 932" width="1136" height="932" role="img" aria-labelledby="t d" data-machine="ai-method-wohnsitz-kaufen" data-body="0 74 1136 858">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1136 932" width="1136" height="932" role="img" aria-labelledby="t d" data-machine="ai-method-wohnsitz-kaufen" data-key="ff767ff2bf3a" data-body="0 74 1136 858">
 <title id="t">AI method 0x10 Wohnsitz kaufen</title><desc id="d">Computer player method 0x10: buy a house that is offered for sale. The pick callback needs an existing residence and no running action 0xd, takes 66% of the season treasury as budget, allows house types 4 to 7 by privilege and drops the types up to the level of the current home. It then looks for a matching building with a sale offer (action 0x1b): an affordable one becomes a purchase order, an unaffordable one triggers a loan request when the missing share is small enough. The run callback buys the ordered building at the offered price.</desc>
 <style>
 .fa-bg{fill:#0a1130}

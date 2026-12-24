@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "gm_ChangePlayerIdentityImpl",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10018530",
       "basis": "source"
     },
     {
       "function": "gm_ChangePlayerIdentityImpl",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
       "basis": "source"
     }
   ],
@@ -125,7 +123,7 @@
         "ret = -1"
       ],
       "doc": "The old head is unknown, nothing is changed.",
-      "src": "spiel.c:10746"
+      "src": "gm_ChangePlayerIdentityImpl:27"
     },
     {
       "from": "lookup-from",
@@ -135,7 +133,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The old head of the family is found, so the handover can begin with his houses.",
-      "src": "spiel.c:10745"
+      "src": "gm_ChangePlayerIdentityImpl:26"
     },
     {
       "from": "release-residences",
@@ -147,7 +145,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "The residences are with the town for the moment.",
-      "src": "spiel.c:10752"
+      "src": "gm_ChangePlayerIdentityImpl:33"
     },
     {
       "from": "lookup-to",
@@ -158,7 +156,7 @@
         "ret = -2"
       ],
       "doc": "The heir is unknown. The residences have already gone to the town.",
-      "src": "spiel.c:10769"
+      "src": "gm_ChangePlayerIdentityImpl:50"
     },
     {
       "from": "lookup-to",
@@ -168,7 +166,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The heir is found and takes over from the old head.",
-      "src": "spiel.c:10768"
+      "src": "gm_ChangePlayerIdentityImpl:49"
     },
     {
       "from": "clear-offices",
@@ -178,7 +176,7 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "Offices do not pass to the heir.",
-      "src": "spiel.c:10776"
+      "src": "gm_ChangePlayerIdentityImpl:57"
     },
     {
       "from": "build-records",
@@ -191,28 +189,28 @@
         "gm_GetOppositeStatIndex"
       ],
       "doc": "Both records are ready in local buffers.",
-      "src": "spiel.c:10778"
+      "src": "gm_ChangePlayerIdentityImpl:59"
     },
     {
       "from": "swap-slots",
       "to": "reparent-objects",
       "event": "step",
       "doc": "The two people have changed places in the table.",
-      "src": "spiel.c:10809"
+      "src": "gm_ChangePlayerIdentityImpl:90"
     },
     {
       "from": "reparent-objects",
       "to": "swap-relations",
       "event": "step",
       "doc": "Inventories point at the right owner again.",
-      "src": "spiel.c:10812"
+      "src": "gm_ChangePlayerIdentityImpl:93"
     },
     {
       "from": "swap-relations",
       "to": "transfer-items",
       "event": "step",
       "doc": "Family links are consistent again.",
-      "src": "spiel.c:10823"
+      "src": "gm_ChangePlayerIdentityImpl:104"
     },
     {
       "from": "transfer-items",
@@ -222,7 +220,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The heir has the old head's money.",
-      "src": "spiel.c:10856"
+      "src": "gm_ChangePlayerIdentityImpl:137"
     },
     {
       "from": "finish",
@@ -235,11 +233,11 @@
         "gm_KillSpieler"
       ],
       "doc": "The old head is dead and kept in the family tree.",
-      "src": "spiel.c:10867"
+      "src": "gm_ChangePlayerIdentityImpl:148"
     }
   ],
   "notes": [
-    "Only the servers have rows for this function. gm_ChangePlayerIdentityImpl.c is a second copy of the same body that addresses the tables through raw server addresses (0x100358a0 and neighbours). It has no row of its own.",
+    "Only the servers have rows for this function. gm_ChangePlayerIdentityImpl is a second copy of the same body that addresses the tables through raw server addresses (0x100358a0 and neighbours). It has no row of its own.",
     "Field +0x194 = 4 gives the continuing character 4 action points."
   ]
 }

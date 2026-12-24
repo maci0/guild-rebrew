@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunChooseHistoryMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryMenu.c",
       "module": "GOLDTL",
       "va": "0x0053e020",
       "status": "RELOC",
@@ -185,7 +184,7 @@
         "d2_AddToRadioGroup"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:61"
+      "src": "d2_RunChooseHistoryMenu:18"
     },
     {
       "from": "list",
@@ -202,28 +201,28 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6.",
-      "src": "d2_RunChooseHistoryMenu.c:99"
+      "src": "d2_RunChooseHistoryMenu:56"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChooseHistoryMenu.c:95"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "key-esc",
       "doc": "The player presses Esc to leave the dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:95"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:95"
+      "src": "d2_RunChooseHistoryMenu:52"
     },
     {
       "from": "player",
@@ -235,7 +234,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player backed out of the player data; the list returns.",
-      "src": "d2_RunChooseHistoryMenu.c:129"
+      "src": "d2_RunChooseHistoryMenu:86"
     },
     {
       "from": "player",
@@ -245,7 +244,7 @@
         "d2_RunChooseCharacterIntroDialog"
       ],
       "doc": "The player data is complete.",
-      "src": "d2_RunChooseHistoryMenu.c:135"
+      "src": "d2_RunChooseHistoryMenu:92"
     },
     {
       "from": "intro",
@@ -256,7 +255,7 @@
         "d2_RunParentProfessionSelection"
       ],
       "doc": "The player wants to choose parents.",
-      "src": "d2_RunChooseHistoryMenu.c:136"
+      "src": "d2_RunChooseHistoryMenu:93"
     },
     {
       "from": "intro",
@@ -266,7 +265,7 @@
         "d2_ShowChooseProfessionDialog"
       ],
       "doc": "The player wants to pick a profession directly.",
-      "src": "d2_RunChooseHistoryMenu.c:144"
+      "src": "d2_RunChooseHistoryMenu:101"
     },
     {
       "from": "intro",
@@ -277,7 +276,7 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the creation mode, so the player data wizard opens again. retry_selection makes the next frame run the accept path again.",
-      "src": "d2_RunChooseHistoryMenu.c:156"
+      "src": "d2_RunChooseHistoryMenu:113"
     },
     {
       "from": "parents",
@@ -288,7 +287,7 @@
         "ret = 1"
       ],
       "doc": "Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero.",
-      "src": "d2_RunChooseHistoryMenu.c:162"
+      "src": "d2_RunChooseHistoryMenu:119"
     },
     {
       "from": "profession",
@@ -303,7 +302,7 @@
         "gm_FindHeadIconIndex"
       ],
       "doc": "A profession was picked; the setup is complete.",
-      "src": "d2_RunChooseHistoryMenu.c:145"
+      "src": "d2_RunChooseHistoryMenu:102"
     },
     {
       "from": "profession",
@@ -315,14 +314,14 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the profession choice.",
-      "src": "d2_RunChooseHistoryMenu.c:151"
+      "src": "d2_RunChooseHistoryMenu:108"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "Only GoldTL has this function (0x0053e020).",
-    "The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (line 121).",
-    "Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (lines 144 to 173).",
+    "The unsigned byte 0xff stored for the default item reads back as -1 through the signed gm_SelectedMissionIndex (d2_RunChooseHistoryMenu:73).",
+    "Quirk kept from the code: when d2_RunParentProfessionSelection fails, accepted_selection stays nonzero and the menu still closes as accepted (d2_RunChooseHistoryMenu:96-125).",
     "Loop flags 0xc6."
   ]
 }

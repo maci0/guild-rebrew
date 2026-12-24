@@ -68,22 +68,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunCharacterActionsHud.c:30` |
-| 1 | Menu loop | click-verhandeln | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 0) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 0)` | `d2_RunCharacterActionsHud.c:52` |
-| 2 | Menu loop | click-handwerk | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 1) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 1)` | `d2_RunCharacterActionsHud.c:55` |
-| 3 | Menu loop | click-beweisbuch | `tutorial_inactive` | d2_RunOwnBeweiseSichtenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunOwnBeweiseSichtenDialog` | `d2_RunCharacterActionsHud.c:58` |
-| 4 | Menu loop | click-spionage | `tutorial_inactive` | d2_RunMeisterpruefungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunMeisterpruefungDialog` | `d2_RunCharacterActionsHud.c:61` |
-| 5 | Menu loop | click-meisterpruefung | `tutorial_inactive` | d2_OpenSpionageTargetPicker | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenSpionageTargetPicker` | `d2_RunCharacterActionsHud.c:64` |
-| 6 | Menu loop | click-selbstmord | `tutorial_inactive` | d2_ShowWeinkellerDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowWeinkellerDialog` | `d2_RunCharacterActionsHud.c:67` |
-| 7 | Menu loop | key-x | `debug_keys` | d2_ShowGeliebteDialog | Only tested in a frame without a clicked object. |  | `d2_ShowGeliebteDialog` | `d2_RunCharacterActionsHud.c:70` |
-| 8 | d2_RunTalenteDialog(e, mode, 0) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 9 | d2_RunTalenteDialog(e, mode, 1) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 10 | d2_RunOwnBeweiseSichtenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 11 | d2_RunMeisterpruefungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 12 | d2_OpenSpionageTargetPicker | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 13 | d2_ShowWeinkellerDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 14 | d2_ShowGeliebteDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud.c:30` |
-| 15 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunCharacterActionsHud.c:30` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunCharacterActionsHud:11` |
+| 1 | Menu loop | click-verhandeln | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 0) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 0)` | `d2_RunCharacterActionsHud:33` |
+| 2 | Menu loop | click-handwerk | `tutorial_action8` | d2_RunTalenteDialog(e, mode, 1) | The player clicks this contact in the room and its dialog opens. |  | `d2_RunTalenteDialog(e, mode, 1)` | `d2_RunCharacterActionsHud:36` |
+| 3 | Menu loop | click-beweisbuch | `tutorial_inactive` | d2_RunOwnBeweiseSichtenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunOwnBeweiseSichtenDialog` | `d2_RunCharacterActionsHud:39` |
+| 4 | Menu loop | click-spionage | `tutorial_inactive` | d2_RunMeisterpruefungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunMeisterpruefungDialog` | `d2_RunCharacterActionsHud:42` |
+| 5 | Menu loop | click-meisterpruefung | `tutorial_inactive` | d2_OpenSpionageTargetPicker | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenSpionageTargetPicker` | `d2_RunCharacterActionsHud:45` |
+| 6 | Menu loop | click-selbstmord | `tutorial_inactive` | d2_ShowWeinkellerDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowWeinkellerDialog` | `d2_RunCharacterActionsHud:48` |
+| 7 | Menu loop | key-x | `debug_keys` | d2_ShowGeliebteDialog | Only tested in a frame without a clicked object. |  | `d2_ShowGeliebteDialog` | `d2_RunCharacterActionsHud:51` |
+| 8 | d2_RunTalenteDialog(e, mode, 0) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 9 | d2_RunTalenteDialog(e, mode, 1) | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 10 | d2_RunOwnBeweiseSichtenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 11 | d2_RunMeisterpruefungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 12 | d2_OpenSpionageTargetPicker | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 13 | d2_ShowWeinkellerDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 14 | d2_ShowGeliebteDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunCharacterActionsHud:11` |
+| 15 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunCharacterActionsHud:11` |
 
 ## Events
 
@@ -116,5 +116,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (lines 64 to 69); either the handle variables or the callee names are swapped in the reconstruction.
-- The SELBSTMORD handle is not reset when the tutorial is active (line 49 to 53), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state.
+- The callee names follow the current C names. The SPIONAGE handle routes to d2_RunMeisterpruefungDialog and the MEISTERPRUEFUNG handle to d2_OpenSpionageTargetPicker (d2_RunCharacterActionsHud:44-46); either the handle variables or the callee names are swapped in the reconstruction.
+- The SELBSTMORD handle is not reset when the tutorial is active (d2_RunCharacterActionsHud:26-30), so it keeps its last value, and it is uninitialised if the tutorial is active from the first frame. A click on a SELBSTMORD object registered in an earlier frame therefore still opens its dialog; the guard models only the current tutorial state.

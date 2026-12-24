@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1752 656" width="1752" height="656" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-fern-einkauf" data-body="0 74 1752 582">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1752 656" width="1752" height="656" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-fern-einkauf" data-key="195227a9ee6f" data-body="0 74 1752 582">
 <title id="t">Lager Meister Fern-Einkauf (long distance purchase)</title><desc id="d">ai_MeisterTradeFernEinkauf is the purchase led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, lists up to three purchases starting with the first resource request, moves credits between town accounts to cover them, adds matching sale goods and sends a kind 0x0b trade message. It advances one cart per loop pass inside a single call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

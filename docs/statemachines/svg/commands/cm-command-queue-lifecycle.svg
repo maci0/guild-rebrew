@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 636" width="736" height="636" role="img" aria-labelledby="t d" data-machine="cm-command-queue-lifecycle" data-body="0 74 736 562">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 736 636" width="736" height="636" role="img" aria-labelledby="t d" data-machine="cm-command-queue-lifecycle" data-key="e88191ba3d3b" data-body="0 74 736 562">
 <title id="t">Command queue setup and handshake</title><desc id="d">Builds the command node pool, clears the status slots, sends the type 3 init packet and waits for the server's type 3 reply before commands flow. A missing or wrong reply closes the connection.</desc>
 <style>
 .fa-bg{fill:#0a1130}

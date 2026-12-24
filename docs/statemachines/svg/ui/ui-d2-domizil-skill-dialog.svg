@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 688" width="534" height="688" role="img" aria-labelledby="t d" data-machine="ui-d2-domizil-skill-dialog" data-body="0 74 534 614">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 534 688" width="534" height="688" role="img" aria-labelledby="t d" data-machine="ui-d2-domizil-skill-dialog" data-key="ac194c68dca8" data-body="0 74 534 614">
 <title id="t">Alchemist bonus payment dialog</title><desc id="d">Slider dialog &quot;Pay bonus&quot; of the alchemist's contract: the player pays the alchemist hired for the country seat (Domizil) between a tenth and the full score as a bonus. The paid share raises a float value on the alchemist in proportion, which the game text calls his disposition towards the player.</desc>
 <style>
 .fa-bg{fill:#0a1130}

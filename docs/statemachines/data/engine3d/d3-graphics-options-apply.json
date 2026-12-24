@@ -8,7 +8,6 @@
   "summary": "d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
       "function": "d3_ApplyGraphicsOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
@@ -176,7 +175,7 @@
         "d3_UpdateSceneDetailLevel"
       ],
       "doc": "Shadow detail 0 means no shadows, 1 means 0x20 pixel shadow textures, 2 means 0x40 pixel ones. Levels 0 and 1 also set the default mirror flag for characters; level 2 clears it.",
-      "src": "d3_ApplyGraphicsOptions.c:212"
+      "src": "d3_ApplyGraphicsOptions:16"
     },
     {
       "from": "shadow",
@@ -191,7 +190,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "LOD option 0 selects mode 2 (low detail models), option 1 mode 4 (high detail), anything else 0. When the mode changes, context 0 is selected and d3_ReloadSceneResources(0x40, 3, 0) swaps the models.",
-      "src": "d3_ApplyGraphicsOptions.c:228"
+      "src": "d3_ApplyGraphicsOptions:32"
     },
     {
       "from": "lod",
@@ -201,7 +200,7 @@
         "d3_ConfigureSceneRenderQuality"
       ],
       "doc": "The renderer gets floor mipmapping, texture reduction (2 minus the texture scale option) and the shadow size. Outside buildings the fog distance scale becomes 1 minus fog density percent.",
-      "src": "d3_ApplyGraphicsOptions.c:241",
+      "src": "d3_ApplyGraphicsOptions:45",
       "actions": [
         "fog_set = !in_building"
       ]
@@ -214,7 +213,7 @@
         "ch_SetLowPolyMode"
       ],
       "doc": "All 768 character slots that live in the world scene get the mirror flag, then the low poly mode is set from the character detail option.",
-      "src": "d3_ApplyGraphicsOptions.c:245"
+      "src": "d3_ApplyGraphicsOptions:49"
     },
     {
       "from": "characters",
@@ -225,7 +224,7 @@
         "d3_SetFloorMipmapping"
       ],
       "doc": "Camera height presets are copied for the chosen limit option; in the world view the camera height is re-evaluated. Floor mipmapping is switched only if it differs.",
-      "src": "d3_ApplyGraphicsOptions.c:251",
+      "src": "d3_ApplyGraphicsOptions:55",
       "actions": [
         "height_reevaluated = in_world_hud"
       ]
@@ -243,7 +242,7 @@
         "d3_SetHighlightMode"
       ],
       "doc": "In context 0 unused scene objects are released and object highlighting is enabled only with graphic details on.",
-      "src": "d3_ApplyGraphicsOptions.c:259"
+      "src": "d3_ApplyGraphicsOptions:63"
     },
     {
       "from": "cleanup",
@@ -253,7 +252,7 @@
         "d3_SetGammaParams"
       ],
       "doc": "Brightness, contrast and gamma are computed per color channel from the master and channel sliders and sent to the device.",
-      "src": "d3_ApplyGraphicsOptions.c:269"
+      "src": "d3_ApplyGraphicsOptions:73"
     }
   ],
   "notes": [

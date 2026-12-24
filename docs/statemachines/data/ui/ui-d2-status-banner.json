@@ -9,14 +9,12 @@
   "stateVar": "d2_StatusBannerText[0]",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowStatusBanner.c",
       "function": "d2_ShowStatusBanner",
       "module": "GOLDTL",
       "va": "0x00533a40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DrawStatusBannerText.c",
       "function": "d2_DrawStatusBannerText",
       "module": "GOLDTL",
       "va": "0x005337f0",
@@ -71,14 +69,14 @@
       "event": "show",
       "guard": "text_empty",
       "doc": "An empty text replaces the announcement, so the banner disappears at once.",
-      "src": "d2_ShowStatusBanner.c:29"
+      "src": "d2_ShowStatusBanner:3"
     },
     {
       "from": "*",
       "to": "shown",
       "event": "show",
       "doc": "The new announcement replaces any older one and its display time starts again.",
-      "src": "d2_ShowStatusBanner.c:29"
+      "src": "d2_ShowStatusBanner:3"
     },
     {
       "from": "shown",
@@ -90,7 +88,7 @@
         "d2_DrawWordWrappedText"
       ],
       "doc": "The announcement is drawn one last time and then removed because its display time is over.",
-      "src": "d2_DrawStatusBannerText.c:36"
+      "src": "d2_DrawStatusBannerText:20"
     },
     {
       "from": "shown",
@@ -101,7 +99,7 @@
         "d2_DrawWordWrappedText"
       ],
       "doc": "The player can read the announcement.",
-      "src": "d2_DrawStatusBannerText.c:32"
+      "src": "d2_DrawStatusBannerText:16"
     }
   ],
   "notes": [

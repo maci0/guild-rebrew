@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "cut_ShowSessionDialog",
-      "file": "src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c",
       "module": "GOLD",
       "va": "0x004dab50",
       "basis": "source"
@@ -136,7 +135,7 @@
         "close_requested = 0"
       ],
       "doc": "A council session asks the local player to vote for an office candidate.",
-      "src": "cut_ShowSessionDialog.c:44"
+      "src": "cut_ShowSessionDialog:15"
     },
     {
       "from": "check",
@@ -146,7 +145,7 @@
         "chosen = -1"
       ],
       "doc": "The office slot for the given key does not exist, so there is nothing to vote on.",
-      "src": "cut_ShowSessionDialog.c:45"
+      "src": "cut_ShowSessionDialog:16"
     },
     {
       "from": "check",
@@ -156,7 +155,7 @@
         "chosen = -1"
       ],
       "doc": "The role of the office has no template entry, so the vote cannot be described.",
-      "src": "cut_ShowSessionDialog.c:48"
+      "src": "cut_ShowSessionDialog:19"
     },
     {
       "from": "check",
@@ -166,7 +165,7 @@
         "chosen = -1"
       ],
       "doc": "None of the four candidate ids belongs to a living entity.",
-      "src": "cut_ShowSessionDialog.c:63"
+      "src": "cut_ShowSessionDialog:34"
     },
     {
       "from": "check",
@@ -186,7 +185,7 @@
         "d2_UpdateProgressBar"
       ],
       "doc": "Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
-      "src": "cut_ShowSessionDialog.c:66"
+      "src": "cut_ShowSessionDialog:37"
     },
     {
       "from": "voting",
@@ -196,7 +195,7 @@
         "close_requested = 1"
       ],
       "doc": "The countdown ran out before the player clicked. The vote the AI computed for the player is used.",
-      "src": "cut_ShowSessionDialog.c:87"
+      "src": "cut_ShowSessionDialog:58"
     },
     {
       "from": "voting",
@@ -208,7 +207,7 @@
         "close_requested = 1"
       ],
       "doc": "The result becomes the entity id of the clicked candidate (record +4).",
-      "src": "cut_ShowSessionDialog.c:92"
+      "src": "cut_ShowSessionDialog:63"
     },
     {
       "from": "voting",
@@ -219,7 +218,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the session continues.",
-      "src": "cut_ShowSessionDialog.c:100"
+      "src": "cut_ShowSessionDialog:71"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1167 410" width="1167" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-brauen-menu" data-body="0 74 1167 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1167 410" width="1167" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-brauen-menu" data-key="b66ea7eee345" data-body="0 74 1167 336">
 <title id="t">Brauerei contact menu</title><desc id="d">Menu loop inside the Brauerei (brewery). Registers the contact texts allowed by d2_SelectedEntityUiFlags each frame and opens the dialog of the clicked contact.</desc>
 <style>
 .fa-bg{fill:#0a1130}

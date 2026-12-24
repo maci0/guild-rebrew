@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartTheater",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartTheater.c",
       "module": "GOLDTL",
       "va": "0x004abbe0",
       "status": "RELOC",
@@ -160,7 +159,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartTheater.c:22",
+      "src": "ai_StartTheater:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -170,7 +169,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartTheater.c:22",
+      "src": "ai_StartTheater:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -180,7 +179,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartTheater.c:22",
+      "src": "ai_StartTheater:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -191,13 +190,13 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartTheater.c:35",
+      "src": "ai_StartTheater:14",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-building",
-      "src": "ai_StartTheater.c:35",
+      "src": "ai_StartTheater:14",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -209,13 +208,13 @@
         "he_HasActiveAction0xa0"
       ],
       "returns": "0",
-      "src": "ai_StartTheater.c:67",
+      "src": "ai_StartTheater:46",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-building",
       "to": "c-cap",
-      "src": "ai_StartTheater.c:70",
+      "src": "ai_StartTheater:49",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -225,7 +224,7 @@
       "actions": [
         "cap = min(best, 10)"
       ],
-      "src": "ai_StartTheater.c:71",
+      "src": "ai_StartTheater:50",
       "doc": "With 4 or more points the building alone limits the size."
     },
     {
@@ -235,7 +234,7 @@
       "actions": [
         "cap = min(best, 7)"
       ],
-      "src": "ai_StartTheater.c:76",
+      "src": "ai_StartTheater:55",
       "doc": "With 3 points the size is capped at 7."
     },
     {
@@ -244,7 +243,7 @@
       "actions": [
         "cap = min(best, 4)"
       ],
-      "src": "ai_StartTheater.c:80",
+      "src": "ai_StartTheater:59",
       "doc": "With 2 points the size is capped at 4."
     },
     {
@@ -260,10 +259,10 @@
       ],
       "returns": "0x46",
       "doc": "The character will stage a play of the rolled size. action = {type 7, +4 building id, +0xc size, +0x10 tier}.",
-      "src": "ai_StartTheater.c:83"
+      "src": "ai_StartTheater:62"
     }
   ],
   "notes": [
-    "best is 4 or 7, so the cap of 10 at line 70 never applies and tier 4 (size >= 7) cannot occur."
+    "best is 4 or 7, so the cap of 10 at ai_StartTheater:50 never applies and tier 4 (size >= 7) cannot occur."
   ]
 }

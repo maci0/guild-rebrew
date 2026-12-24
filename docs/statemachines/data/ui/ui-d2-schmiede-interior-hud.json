@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSchmiedeInteriorHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunSchmiedeInteriorHud.c",
       "module": "GOLDTL",
       "va": "0x0059c800",
       "status": "RELOC",
@@ -123,7 +122,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:38",
+      "src": "d2_RunSchmiedeInteriorHud:16",
       "calls": [
         "d2_DispatchTutorialInput",
         "d2_ClearStatusTextSlots"
@@ -138,7 +137,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:56",
+      "src": "d2_RunSchmiedeInteriorHud:34",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -152,7 +151,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:59",
+      "src": "d2_RunSchmiedeInteriorHud:37",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -166,7 +165,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:62",
+      "src": "d2_RunSchmiedeInteriorHud:40",
       "calls": [
         "d2_RunMetalProduktionDialog"
       ],
@@ -180,7 +179,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:65",
+      "src": "d2_RunSchmiedeInteriorHud:43",
       "calls": [
         "d2_RunGelageDialog"
       ],
@@ -194,7 +193,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:68",
+      "src": "d2_RunSchmiedeInteriorHud:46",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -208,7 +207,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:68",
+      "src": "d2_RunSchmiedeInteriorHud:46",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -218,7 +217,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchmiedeInteriorHud.c:72",
+      "src": "d2_RunSchmiedeInteriorHud:50",
       "calls": [
         "d2_DispatchTutorialInput"
       ],

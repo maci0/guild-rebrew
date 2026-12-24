@@ -9,21 +9,18 @@
   "stateVar": "d2_QueuedQuadCount",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c",
       "function": "d2_QueueClippedTexturedQuad",
       "module": "GOLDTL",
       "va": "0x0047c1f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c",
       "function": "d2_FlushQueuedQuads",
       "module": "GOLDTL",
       "va": "0x0047c560",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ResetDrawState.c",
       "function": "d2_ResetDrawState",
       "module": "GOLDTL",
       "va": "0x0047cdf0",
@@ -125,7 +122,7 @@
         "d2_BuildQuadVertices",
         "d2_SetQuadVertexColor"
       ],
-      "src": "d2_BuildQuadVertices.c:271",
+      "src": "d2_QueueClippedTexturedQuad:67",
       "doc": "The clipped image becomes the first queued quad, tinted 200,200,200."
     },
     {
@@ -137,7 +134,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_BuildQuadVertices.c:271",
+      "src": "d2_QueueClippedTexturedQuad:67",
       "doc": "Another image is queued in front of the earlier ones."
     },
     {
@@ -149,7 +146,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_BuildQuadVertices.c:271",
+      "src": "d2_QueueClippedTexturedQuad:67",
       "doc": "The 1024th image fills the queue."
     },
     {
@@ -157,14 +154,14 @@
       "to": "*",
       "event": "queue",
       "guard": "!visible",
-      "src": "d2_BuildQuadVertices.c:228",
+      "src": "d2_QueueClippedTexturedQuad:24",
       "doc": "An image outside the clip rectangle is not queued."
     },
     {
       "from": "full",
       "to": "full",
       "event": "queue",
-      "src": "d2_BuildQuadVertices.c:224",
+      "src": "d2_QueueClippedTexturedQuad:20",
       "doc": "The image is dropped because the queue is full."
     },
     {
@@ -180,7 +177,7 @@
         "d2_FlushQueuedQuads",
         "d2_BuildQuadVertices"
       ],
-      "src": "d2_QueueTexturedQuad.c:52",
+      "src": "d2_QueueTexturedQuad:32",
       "doc": "The full queue is drawn and emptied, then the new image becomes its first quad."
     },
     {
@@ -194,14 +191,14 @@
       "calls": [
         "d2_FlushQueuedQuads"
       ],
-      "src": "d2_QueueTexturedQuad.c:58",
+      "src": "d2_QueueTexturedQuad:38",
       "doc": "The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued."
     },
     {
       "from": "full",
       "to": "full",
       "event": "queue-auto",
-      "src": "d2_QueueTexturedQuad.c:54",
+      "src": "d2_QueueTexturedQuad:34",
       "doc": "The flush could not lock the vertex buffer, so the queue stays full and the image is dropped."
     },
     {
@@ -213,7 +210,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_QueueTexturedQuad.c:103",
+      "src": "d2_QueueTexturedQuad:83",
       "doc": "The image becomes the first queued quad."
     },
     {
@@ -225,7 +222,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_QueueTexturedQuad.c:103",
+      "src": "d2_QueueTexturedQuad:83",
       "doc": "Another image is queued in front of the earlier ones."
     },
     {
@@ -237,7 +234,7 @@
         "count++",
         "depth++"
       ],
-      "src": "d2_QueueTexturedQuad.c:103",
+      "src": "d2_QueueTexturedQuad:83",
       "doc": "The 1024th image fills the queue."
     },
     {
@@ -245,7 +242,7 @@
       "to": "*",
       "event": "queue-auto",
       "guard": "!visible",
-      "src": "d2_QueueTexturedQuad.c:58",
+      "src": "d2_QueueTexturedQuad:38",
       "doc": "An image outside the clip rectangle is not queued. d2_QueueScaledQuad also skips an image without data or with no size left after clipping."
     },
     {
@@ -304,7 +301,7 @@
       "calls": [
         "d2_ResetQuadDeviceState"
       ],
-      "src": "d2_ResetDrawState.c:10",
+      "src": "d2_ResetDrawState:3",
       "doc": "A new frame starts its draw order at the back again."
     }
   ],

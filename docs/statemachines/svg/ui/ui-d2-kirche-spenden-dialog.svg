@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1474 743" width="1474" height="743" role="img" aria-labelledby="t d" data-machine="ui-d2-kirche-spenden-dialog" data-body="0 74 1474 669">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1474 743" width="1474" height="743" role="img" aria-labelledby="t d" data-machine="ui-d2-kirche-spenden-dialog" data-key="9fea4698e85c" data-body="0 74 1474 669">
 <title id="t">Kirche donation dialog</title><desc id="d">Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and with every other person of the owner's faith, and closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

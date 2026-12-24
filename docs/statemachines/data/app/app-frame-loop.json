@@ -8,7 +8,6 @@
   "summary": "One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word. The phases always run in the same order; the flag bits and the modal overlay counter decide which ones do work. The return value tells the caller whether its loop may continue.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -200,7 +199,7 @@
         "d2_UpdateBuildingCameraAndUi"
       ],
       "doc": "Windows messages and the oldest queued mouse snapshot are taken in, so the frame works on fresh input.",
-      "src": "main_RunFrameLoop.c:237"
+      "src": "main_RunFrameLoop:19"
     },
     {
       "from": "handlers",
@@ -210,7 +209,7 @@
         "result = handler_ok"
       ],
       "doc": "The handler stack decided whether the calling loop may continue.",
-      "src": "main_RunFrameLoop.c:286"
+      "src": "main_RunFrameLoop:68"
     },
     {
       "from": "simulate",
@@ -226,7 +225,7 @@
         "cm_ExecCommand"
       ],
       "doc": "Game logic that must run every frame has run: queued character actions, cutscenes and network commands.",
-      "src": "main_RunFrameLoop.c:321"
+      "src": "main_RunFrameLoop:103"
     },
     {
       "from": "overlay-count",
@@ -240,7 +239,7 @@
         "ProcessActiveContexts"
       ],
       "doc": "The draw permission for this frame is fixed.",
-      "src": "main_RunFrameLoop.c:346"
+      "src": "main_RunFrameLoop:128"
     },
     {
       "from": "scene",
@@ -256,7 +255,7 @@
         "d3_RenderDefaultFrame"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
-      "src": "main_RunFrameLoop.c:352"
+      "src": "main_RunFrameLoop:134"
     },
     {
       "from": "world",
@@ -286,7 +285,7 @@
         "sb_UpdateVoices"
       ],
       "doc": "Characters moved, weather and sound were updated.",
-      "src": "main_RunFrameLoop.c:371"
+      "src": "main_RunFrameLoop:153"
     },
     {
       "from": "picking",
@@ -305,7 +304,7 @@
         "d2_UpdateSceneTooltip"
       ],
       "doc": "The object under the mouse was determined and clicks on the scene were handled.",
-      "src": "main_RunFrameLoop.c:454"
+      "src": "main_RunFrameLoop:236"
     },
     {
       "from": "draw",
@@ -328,7 +327,7 @@
         "d2_SweepFadeOverlays"
       ],
       "doc": "With a positive modal count or without bit 0x80 nothing is drawn; d2_SweepFadeOverlays runs instead when inside a building.",
-      "src": "main_RunFrameLoop.c:543"
+      "src": "main_RunFrameLoop:325"
     },
     {
       "from": "mouse",
@@ -339,7 +338,7 @@
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
-      "src": "main_RunFrameLoop.c:592"
+      "src": "main_RunFrameLoop:374"
     },
     {
       "from": "present",
@@ -352,7 +351,7 @@
         "d3_PresentFrame"
       ],
       "doc": "The frame is complete and is shown to the player.",
-      "src": "main_RunFrameLoop.c:599"
+      "src": "main_RunFrameLoop:381"
     },
     {
       "from": "present",
@@ -361,7 +360,7 @@
         "presented = 0"
       ],
       "doc": "Drawing was blocked or not requested, so the screen keeps its old picture.",
-      "src": "main_RunFrameLoop.c:598"
+      "src": "main_RunFrameLoop:380"
     },
     {
       "from": "hotkeys",
@@ -380,7 +379,7 @@
         "main_ProcessGameHotkeys"
       ],
       "doc": "Keyboard shortcuts and HUD button clicks were handled.",
-      "src": "main_RunFrameLoop.c:602"
+      "src": "main_RunFrameLoop:384"
     },
     {
       "from": "round-end",
@@ -393,7 +392,7 @@
         "d2_HandleMissionTurnEnd"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop.c:705"
+      "src": "main_RunFrameLoop:487"
     },
     {
       "from": "saves",
@@ -407,12 +406,12 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop.c:734"
+      "src": "main_RunFrameLoop:516"
     }
   ],
   "notes": [
-    "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop.c holds one body with small REBREW_GOLD branches.",
-    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (line 526); the simulator output shows the flag part only.",
-    "The mission overlay check at line 592 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
+    "Addresses: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. main_RunFrameLoop holds one body with small REBREW_GOLD branches.",
+    "hotkeys_ran also needs d2_HudThemeResourceId != -1 and main_FrameLoopDepth == main_BaseFrameLoopDepth (main_RunFrameLoop:424); the simulator output shows the flag part only.",
+    "The mission overlay check at main_RunFrameLoop:508 runs d2_HandleMissionTurnEnd(0x65fff) once per frame while gm_ActiveMissionEntityId != -1 in the world HUD, guarded against re-entry by main_HudOverlayTriggered."
   ]
 }

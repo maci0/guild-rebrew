@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 918" width="1059" height="918" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-route-editor" data-body="0 74 1059 844">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 918" width="1059" height="918" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-route-editor" data-key="8ad34401838b" data-body="0 74 1059 844">
 <title id="t">Trade route editor (cart route map)</title><desc id="d">Map dialog that edits the route of a cart. It works on a clone of the route list, lets the player pick a town on the scroll map and add it as a route point, edit the selected point or open the routing settings, and on exit sends the route or clears it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

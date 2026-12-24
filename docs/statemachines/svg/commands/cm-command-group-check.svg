@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 682" width="511" height="682" role="img" aria-labelledby="t d" data-machine="cm-command-group-check" data-body="0 74 511 608">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 682" width="511" height="682" role="img" aria-labelledby="t d" data-machine="cm-command-group-check" data-key="c05dad29cf2c" data-body="0 74 511 608">
 <title id="t">Command group hold and all-or-nothing check</title><desc id="d">Commands between a type 5 packet and a type 6 packet form a group. The queue walker holds the group until the type 6 packet is present, then runs every member's check handler. The result is written into the type bytes: 1 for accepted, 2 for rejected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

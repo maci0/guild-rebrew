@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBuildingUpgradeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c30e0",
       "status": "RELOC",

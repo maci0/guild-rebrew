@@ -61,19 +61,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunDomizilKabinettMenu.c:29` |
-| 1 | Menu loop | click-vergiften | `!busy && (ui_flags & 0x400)` | d2_RunSpyCabinetDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSpyCabinetDialog` | `d2_RunDomizilKabinettMenu.c:44` |
-| 2 | Menu loop | click-spione | `!busy && (ui_flags & 0x400)` | d2_ShowCabinetSpyDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowCabinetSpyDialog` | `d2_RunDomizilKabinettMenu.c:47` |
-| 3 | Menu loop | click-laehmung | `!busy && (ui_flags & 0x400)` | d2_RunSchleichendeLaehmungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSchleichendeLaehmungDialog` | `d2_RunDomizilKabinettMenu.c:50` |
-| 4 | Menu loop | click-beweise | `!busy && (ui_flags & 0x400)` | d2_RunBeweiseFaelschenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunBeweiseFaelschenDialog` | `d2_RunDomizilKabinettMenu.c:53` |
-| 5 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The cabinet is busy, so the click leads to the busy dialog whatever was clicked. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKabinettMenu.c:40` |
-| 6 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the cabinet. |  |  | `d2_RunDomizilKabinettMenu.c:36` |
-| 7 | d2_RunSpyCabinetDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
-| 8 | d2_ShowCabinetSpyDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
-| 9 | d2_RunSchleichendeLaehmungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
-| 10 | d2_RunBeweiseFaelschenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
-| 11 | d2_RunDomizilKabinettDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
-| 12 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunDomizilKabinettMenu.c:29` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunDomizilKabinettMenu:13` |
+| 1 | Menu loop | click-vergiften | `!busy && (ui_flags & 0x400)` | d2_RunSpyCabinetDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSpyCabinetDialog` | `d2_RunDomizilKabinettMenu:28` |
+| 2 | Menu loop | click-spione | `!busy && (ui_flags & 0x400)` | d2_ShowCabinetSpyDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowCabinetSpyDialog` | `d2_RunDomizilKabinettMenu:31` |
+| 3 | Menu loop | click-laehmung | `!busy && (ui_flags & 0x400)` | d2_RunSchleichendeLaehmungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunSchleichendeLaehmungDialog` | `d2_RunDomizilKabinettMenu:34` |
+| 4 | Menu loop | click-beweise | `!busy && (ui_flags & 0x400)` | d2_RunBeweiseFaelschenDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunBeweiseFaelschenDialog` | `d2_RunDomizilKabinettMenu:37` |
+| 5 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The cabinet is busy, so the click leads to the busy dialog whatever was clicked. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKabinettMenu:24` |
+| 6 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the cabinet. |  |  | `d2_RunDomizilKabinettMenu:20` |
+| 7 | d2_RunSpyCabinetDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
+| 8 | d2_ShowCabinetSpyDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
+| 9 | d2_RunSchleichendeLaehmungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
+| 10 | d2_RunBeweiseFaelschenDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
+| 11 | d2_RunDomizilKabinettDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKabinettMenu:13` |
+| 12 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunDomizilKabinettMenu:13` |
 
 ## Events
 

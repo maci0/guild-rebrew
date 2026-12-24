@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c",
       "function": "he_RunSkillDuelEvent",
       "module": "GOLDTL",
       "va": "0x0054b450",
@@ -139,7 +138,7 @@
       "from": "*",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunSkillDuelEvent.c:166",
+      "src": "he_RunSkillDuelEvent:15",
       "doc": "The game aborts the event, for example because a participant's actions were cleared."
     },
     {
@@ -150,7 +149,7 @@
         "he_FreeAction",
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:168",
+      "src": "he_RunSkillDuelEvent:17",
       "doc": "Aborted: the record is released and an open popup is closed. No relation changes."
     },
     {
@@ -158,7 +157,7 @@
       "to": "s2",
       "event": "cancel",
       "doc": "The next call rewrites -1 to 2 before the switch.",
-      "src": "he_RunSkillDuelEvent.c:176"
+      "src": "he_RunSkillDuelEvent:25"
     },
     {
       "from": "s0",
@@ -168,7 +167,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:168",
+      "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters no longer exists, so the matter is dropped before a popup opens."
     },
     {
@@ -180,7 +179,7 @@
         "he_FreeAction",
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:168",
+      "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters vanished while the popup was open: popup closed, no result."
     },
     {
@@ -191,7 +190,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:168",
+      "src": "he_RunSkillDuelEvent:17",
       "doc": "One of the three characters vanished before the roll: no result."
     },
     {
@@ -210,7 +209,7 @@
         "he_FreeAction"
       ],
       "doc": "A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
-      "src": "he_RunSkillDuelEvent.c:264"
+      "src": "he_RunSkillDuelEvent:113"
     },
     {
       "from": "s0",
@@ -227,7 +226,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:264",
+      "src": "he_RunSkillDuelEvent:113",
       "doc": "A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
     },
     {
@@ -239,7 +238,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:182",
+      "src": "he_RunSkillDuelEvent:31",
       "doc": "The popup could not be opened, so the event ends without a decision."
     },
     {
@@ -254,7 +253,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The deciding player is asked. Popup with text 0x1763, deadline 24 hours, sound _NACHRICHTEN_HS_20.",
-      "src": "he_RunSkillDuelEvent.c:191"
+      "src": "he_RunSkillDuelEvent:40"
     },
     {
       "from": "s1",
@@ -271,7 +270,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:264",
+      "src": "he_RunSkillDuelEvent:113",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide for the denigrator."
     },
     {
@@ -289,7 +288,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:264",
+      "src": "he_RunSkillDuelEvent:113",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide against the denigrator."
     },
     {
@@ -300,7 +299,7 @@
       "calls": [
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:196",
+      "src": "he_RunSkillDuelEvent:45",
       "doc": "The player did not answer in time. The popup closes and the next call lets the dice decide."
     },
     {
@@ -308,7 +307,7 @@
       "to": "s1",
       "event": "step",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunSkillDuelEvent.c:199",
+      "src": "he_RunSkillDuelEvent:48",
       "doc": "The popup is open but the player has not pressed a button yet."
     },
     {
@@ -325,7 +324,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:200",
+      "src": "he_RunSkillDuelEvent:49",
       "doc": "The player believes the denigrator: the denigrator is told (text 0x1764) and the decider's favor toward the denigrated drops by 20."
     },
     {
@@ -342,7 +341,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:217",
+      "src": "he_RunSkillDuelEvent:66",
       "doc": "The player does not believe the denigrator: the denigrator is told (text 0x1765) and denigrator and decider lose 15 favor points toward each other."
     },
     {
@@ -354,7 +353,7 @@
         "he_FreeAction"
       ],
       "doc": "Other button values close without a result.",
-      "src": "he_RunSkillDuelEvent.c:235"
+      "src": "he_RunSkillDuelEvent:84"
     },
     {
       "from": "s2",
@@ -371,7 +370,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:242",
+      "src": "he_RunSkillDuelEvent:91",
       "doc": "The roll plus the skill score reaches 1.0: decided for the denigrator, same effects as the player's button 2."
     },
     {
@@ -388,12 +387,12 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:253",
+      "src": "he_RunSkillDuelEvent:102",
       "doc": "The roll falls short: decided against the denigrator, same effects as the player's button 1."
     }
   ],
   "notes": [
-    "When the decider stops being a human player while the popup of state 1 is open, the forced jump to state 2 at line 48 does not close the popup; he_FreeAction runs with the slot still set.",
-    "The abort path frees the record first and reads the slot pointer at +0x74 afterwards (lines 40 to 42)."
+    "When the decider stops being a human player while the popup of state 1 is open, the forced jump to state 2 at he_RunSkillDuelEvent:25 does not close the popup; he_FreeAction runs with the slot still set.",
+    "The abort path frees the record first and reads the slot pointer at +0x74 afterwards (he_RunSkillDuelEvent:17-19)."
   ]
 }

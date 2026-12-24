@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No glide | arm |  | Gliding | External write; the source line is the gate that reads it. | `steps = arm_steps`<br>`snapped = 0` |  | `ch_StepToTargetPosition.c:20` |
-| 1 | No glide | step |  | No glide | No glide is active, so the step does nothing. |  |  | `ch_StepToTargetPosition.c:20` |
-| 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectPosition` `d3_SetNodePosition` | `ch_StepToTargetPosition.c:52` |
-| 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectPosition` | `ch_StepToTargetPosition.c:47` |
-| 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectPosition` | `ch_StepToTargetPosition.c:47` |
-| 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are. | `steps = 0`<br>`snapped = 0` | `FindPath` | `ch_BuildWalkPath.c:155` |
+| 0 | No glide | arm |  | Gliding | External write; the source line is the gate that reads it. | `steps = arm_steps`<br>`snapped = 0` |  | `ch_StepToTargetPosition:10` |
+| 1 | No glide | step |  | No glide | No glide is active, so the step does nothing. |  |  | `ch_StepToTargetPosition:10` |
+| 2 | Gliding | step | `reached` | No glide | The target vector is reset to d3_ZeroVec4. | `steps = 0`<br>`snapped = 1` | `d3_SetObjectPosition` `d3_SetNodePosition` | `ch_StepToTargetPosition:42` |
+| 3 | Gliding | step | `steps <= 1` | No glide | The budget ran out before the target was reached. The offset stays as it is. | `steps = 0`<br>`snapped = 0` | `d3_SetObjectPosition` | `ch_StepToTargetPosition:37` |
+| 4 | Gliding | step |  | Gliding | The character slides one step closer and one step of its budget is used up. | `steps--` | `d3_NormalizeVector` `d3_SetObjectPosition` | `ch_StepToTargetPosition:37` |
+| 5 | Gliding | path-fail |  | No glide | When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are. | `steps = 0`<br>`snapped = 0` | `FindPath` | `ch_BuildWalkPath:113` |
 
 ## Events
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:155, clears it. gm_EquipDuelist.c:21 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused.
+- ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath:113, clears it. gm_EquipDuelist:7 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused.

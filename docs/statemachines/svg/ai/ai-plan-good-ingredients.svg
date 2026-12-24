@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2476 491" width="2476" height="491" role="img" aria-labelledby="t d" data-machine="ai-plan-good-ingredients" data-body="0 74 2476 417">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2476 491" width="2476" height="491" role="img" aria-labelledby="t d" data-machine="ai-plan-good-ingredients" data-key="b910897dd705" data-body="0 74 2476 417">
 <title id="t">Ingredient supply planning for one good</title><desc id="d">ai_PlanGoodIngredients walks the four ingredient slots of one goods plan row. Each used slot is routed by the kind of ingredient: a special good is only flagged as urgent, a good made in the same building is planned recursively, any other good gets a purchase quantity from a supplier. The function always returns 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

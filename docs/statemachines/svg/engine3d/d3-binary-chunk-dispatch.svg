@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 375" width="841" height="375" role="img" aria-labelledby="t d" data-machine="d3-binary-chunk-dispatch" data-body="0 74 841 301">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 375" width="841" height="375" role="img" aria-labelledby="t d" data-machine="d3-binary-chunk-dispatch" data-key="078656c66507" data-body="0 74 841 301">
 <title id="t">Binary model chunk dispatcher</title><desc id="d">d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

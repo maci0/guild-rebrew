@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 896" width="1185" height="896" role="img" aria-labelledby="t d" data-machine="cut-auction" data-body="0 74 1185 822">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1185 896" width="1185" height="896" role="img" aria-labelledby="t d" data-machine="cut-auction" data-key="2ed82e2dfd7e" data-body="0 74 1185 822">
 <title id="t">Auction of a lease (Auktion)</title><desc id="d">Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the highest bidder. Every bidder names one price per round, for at most five rounds. The machine that hosts the event moves the money and the property.</desc>
 <style>
 .fa-bg{fill:#0a1130}

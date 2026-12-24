@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_UpdateAmbientAudio",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
       "module": "GOLDTL",
       "va": "0x004c16c0",
       "basis": "source"
@@ -100,7 +99,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
-      "src": "gm_UpdateAmbientAudio.c:369"
+      "src": "gm_UpdateAmbientAudio:285"
     },
     {
       "from": "off",
@@ -114,7 +113,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the scriptorium room and its track starts.",
-      "src": "gm_UpdateAmbientAudio.c:384"
+      "src": "gm_UpdateAmbientAudio:300"
     },
     {
       "from": "off",
@@ -128,14 +127,14 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters a working workshop and the craft noise starts.",
-      "src": "gm_UpdateAmbientAudio.c:396"
+      "src": "gm_UpdateAmbientAudio:312"
     },
     {
       "from": "off",
       "to": "off",
       "event": "frame",
       "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
-      "src": "gm_UpdateAmbientAudio.c:408"
+      "src": "gm_UpdateAmbientAudio:324"
     },
     {
       "from": "playing",
@@ -149,7 +148,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "The player left the room: the track stops.",
-      "src": "gm_UpdateAmbientAudio.c:411"
+      "src": "gm_UpdateAmbientAudio:327"
     },
     {
       "from": "playing",
@@ -163,7 +162,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "Work in the workshop stopped, so the craft noise stops too.",
-      "src": "gm_UpdateAmbientAudio.c:400"
+      "src": "gm_UpdateAmbientAudio:316"
     },
     {
       "from": "playing",
@@ -177,7 +176,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "A fuller tavern is louder: 9 volume steps per guest.",
-      "src": "gm_UpdateAmbientAudio.c:372"
+      "src": "gm_UpdateAmbientAudio:288"
     },
     {
       "from": "playing",
@@ -190,7 +189,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "Scriptorium and workshops: 6 volume steps per person.",
-      "src": "gm_UpdateAmbientAudio.c:404"
+      "src": "gm_UpdateAmbientAudio:320"
     }
   ],
   "notes": [

@@ -9,35 +9,30 @@
   "stateVar": "plot entry +4 (holder id)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SetGraveHolder",
       "module": "GOLDTL",
       "va": "0x004f2a80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_ExtendProductionTime",
       "module": "GOLDTL",
       "va": "0x004f2880",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_UpdateGraveCondition",
       "module": "GOLDTL",
       "va": "0x004f2d90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_CheckSlotActive",
       "module": "GOLDTL",
       "va": "0x004f15d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
       "function": "gv_UpdateGraveyardPlots",
       "module": "GOLDTL",
       "va": "0x004f3ef0",
@@ -170,7 +165,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot gets a holder. The holder's id and a word copied from the holder's record (+0x50) are stored in the plot.",
-      "src": "friedhof_logic.c:1813"
+      "src": "gv_SetGraveHolder:44"
     },
     {
       "from": "held",
@@ -178,7 +173,7 @@
       "event": "set-holder",
       "guard": "valid",
       "doc": "The plot passes to another holder.",
-      "src": "friedhof_logic.c:1813"
+      "src": "gv_SetGraveHolder:44"
     },
     {
       "from": "held",
@@ -186,7 +181,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay.",
-      "src": "friedhof_logic.c:1813"
+      "src": "gv_SetGraveHolder:44"
     },
     {
       "from": "free",
@@ -194,7 +189,7 @@
       "event": "clear-holder",
       "guard": "valid",
       "doc": "Releasing a free plot changes nothing.",
-      "src": "friedhof_logic.c:1813"
+      "src": "gv_SetGraveHolder:44"
     },
     {
       "from": "held",
@@ -210,7 +205,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The paid-until time moves forward. When the command carries a price, the character named in the command (not necessarily the holder) pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
-      "src": "friedhof_logic.c:1646"
+      "src": "gv_ExtendProductionTime:42"
     },
     {
       "from": "free",
@@ -222,7 +217,7 @@
         "paid = cost"
       ],
       "doc": "The handler does not test for a holder; it needs the paying entity named in the command to exist.",
-      "src": "friedhof_logic.c:1646"
+      "src": "gv_ExtendProductionTime:42"
     },
     {
       "from": "held",
@@ -233,7 +228,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass.",
-      "src": "friedhof_logic.c:2046"
+      "src": "gv_UpdateGraveCondition:45"
     },
     {
       "from": "free",
@@ -244,7 +239,7 @@
         "condition = min(255, max(0, condition + delta))"
       ],
       "doc": "An unrented plot also decays or is cared for.",
-      "src": "friedhof_logic.c:2046"
+      "src": "gv_UpdateGraveCondition:45"
     },
     {
       "from": "free",
@@ -263,7 +258,7 @@
         "he_NotifyFriedhofEvent08"
       ],
       "doc": "The first free plot of the section (gv_eval_SlotFrei) gets the renter's id and word +0x50, a paid-until year of now plus the term, condition 255 and empty burial records. A price above 0 is taken from the renter and the share gv_GraveOwnerShare[plot type] goes to the graveyard owner, who is told when he is a human player and not the renter. Plot types above 3 return -5, no free plot -7.",
-      "src": "friedhof_logic.c:1364"
+      "src": "gv_RentGravePlot:41"
     },
     {
       "from": "held",
@@ -271,14 +266,14 @@
       "event": "bury",
       "guard": "valid && same_family",
       "doc": "The dead person goes into the first empty burial record of the plot, or replaces the record with the oldest burial year (+0x40) when all are used. The record takes the id, both names, the 5 talent bytes, bytes +0x167, +0xd, +0x164, +9, the field +0x18c and the current year.",
-      "src": "friedhof_logic.c:1286"
+      "src": "gv_BuryInGrave:60"
     },
     {
       "from": "held",
       "to": "held",
       "event": "bury",
       "doc": "The checks fail or the plot belongs to another family (-7): nothing is stored.",
-      "src": "friedhof_logic.c:1264"
+      "src": "gv_BuryInGrave:38"
     }
   ],
   "notes": [

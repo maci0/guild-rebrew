@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c",
       "function": "he_RunDeathAnimation",
       "module": "GOLDTL",
       "va": "0x0056e170",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocDiePlayer.c",
       "function": "he_AllocDiePlayer",
       "module": "GOLDTL",
       "va": "0x0056e110",
@@ -132,41 +130,41 @@
         "he_FreeAction"
       ],
       "doc": "Logs \"he_AllocDiePlayer: player not found!\".",
-      "src": "he_AllocDiePlayer.c:24"
+      "src": "he_AllocDiePlayer:8"
     },
     {
       "from": "requested",
       "to": "s0",
       "event": "create",
       "doc": "The player character is dead from this moment and the death scene can start. Clears the health byte +8 of the entity record and sets the due time to now.",
-      "src": "he_AllocDiePlayer.c:28"
+      "src": "he_AllocDiePlayer:12"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
     },
     {
       "from": "s2",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
     },
     {
       "from": "s3",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner."
     },
     {
@@ -176,7 +174,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:69",
+      "src": "he_RunDeathAnimation:51",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -187,7 +185,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:27",
+      "src": "he_RunDeathAnimation:9",
       "doc": "The character vanished before the animation could start, so the action is dropped."
     },
     {
@@ -200,7 +198,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "Requests exit of the running script if there is one, then he_AssignActionSlot(0, 0, index, 0) clears the assigned action.",
-      "src": "he_RunDeathAnimation.c:33"
+      "src": "he_RunDeathAnimation:15"
     },
     {
       "from": "s1",
@@ -210,7 +208,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:38",
+      "src": "he_RunDeathAnimation:20",
       "doc": "The character vanished while waiting, so the action is dropped."
     },
     {
@@ -219,13 +217,13 @@
       "event": "tick",
       "guard": "script_running",
       "doc": "The dying character is still finishing what it was doing. The script is active, so the animation waits.",
-      "src": "he_RunDeathAnimation.c:40"
+      "src": "he_RunDeathAnimation:22"
     },
     {
       "from": "s1",
       "to": "s2",
       "event": "tick",
-      "src": "he_RunDeathAnimation.c:41",
+      "src": "he_RunDeathAnimation:23",
       "doc": "The script has ended; the collapse can begin."
     },
     {
@@ -236,7 +234,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:47",
+      "src": "he_RunDeathAnimation:29",
       "doc": "The character vanished before the collapse, so the action is dropped."
     },
     {
@@ -250,7 +248,7 @@
         "gm_AddTime"
       ],
       "doc": "The dead character loses its home and sinks to the ground. Clears byte +8 and the home pointer +0x16c. With a character object: cancels its action queue and queues character action 0x36 with animation bewegung/zu_boden_sinken. due = now + 1 hour.",
-      "src": "he_RunDeathAnimation.c:59"
+      "src": "he_RunDeathAnimation:41"
     },
     {
       "from": "s3",
@@ -264,7 +262,7 @@
         "cm_RequestKillSpieler",
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:64",
+      "src": "he_RunDeathAnimation:46",
       "doc": "The host tells all peers to kill the player character, then the action ends."
     },
     {
@@ -274,7 +272,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathAnimation.c:69",
+      "src": "he_RunDeathAnimation:51",
       "doc": "On a peer that is not the host (or if the character is gone) the action just ends; the kill request comes from the host."
     }
   ],

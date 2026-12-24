@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2018 500" width="2018" height="500" role="img" aria-labelledby="t d" data-machine="debug-subsystem-toggles" data-body="0 74 2018 426">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2018 500" width="2018" height="500" role="img" aria-labelledby="t d" data-machine="debug-subsystem-toggles" data-key="f24f2b5e07be" data-body="0 74 2018 426">
 <title id="t">Debug subsystem toggles</title><desc id="d">Developer hotkeys of debug mode 0 (GoldTL). Eight keys each flip one global enable flag for a subsystem (actions, simulation, AI, 2D, characters, scripts, 3D scene, panels) and show a banner. Four more keys run one shot test actions.</desc>
 <style>
 .fa-bg{fill:#0a1130}

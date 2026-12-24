@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2125 1066" width="2125" height="1066" role="img" aria-labelledby="t d" data-machine="action-dunkle-ecke" data-body="0 74 2125 992">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2125 1066" width="2125" height="1066" role="img" aria-labelledby="t d" data-machine="action-dunkle-ecke" data-key="8ac5173b5719" data-body="0 74 2125 992">
 <title id="t">Dunkle Ecke (dark corner informant) action 0x74</title><desc id="d">Evidence hunt bought at a Dunkle Ecke (dark corner of a tavern). An informant character is spawned, walks to several buildings, returns to the home building and hands up to three crime records to the building owner as evidence. If the informant cannot be spawned the result is rolled directly one day later.</desc>
 <style>
 .fa-bg{fill:#0a1130}

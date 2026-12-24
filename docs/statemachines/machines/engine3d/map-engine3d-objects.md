@@ -163,7 +163,7 @@ stateDiagram-v2
 | `d3_UpdateSceneObjectLodAndBounds` | native disassembly | RELOC | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
 | `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
-| `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3e_RegisterSceneEvent.c`](../../../../src/Develop/Units/d3/d3e_RegisterSceneEvent.c) |
+| `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3_event.c`](../../../../src/Develop/Units/d3/d3_event.c) |
 | `d3_BindEntitySceneObject` | C source | RELOC | GOLDTL `0x00510820` | [`d3_BindEntitySceneObject.c`](../../../../src/Develop/Units/d3/d3_BindEntitySceneObject.c) |
 | `d3_DisposeObject` | C source | RELOC | GOLDTL `0x004398d0` | [`d3_DisposeObject.c`](../../../../src/Develop/Units/d3/d3_DisposeObject.c) |
 | `d3_SetObjectVisible` | C source | RELOC | GOLDDETL `0x0043b050` | [`d3_SetObjectVisible.c`](../../../../src/Develop/Units/d3/d3_SetObjectVisible.c) |

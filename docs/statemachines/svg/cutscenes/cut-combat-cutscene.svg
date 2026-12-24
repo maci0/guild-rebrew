@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 1544" width="696" height="1544" role="img" aria-labelledby="t d" data-machine="cut-combat-cutscene" data-body="0 74 696 1470">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 1544" width="696" height="1544" role="img" aria-labelledby="t d" data-machine="cut-combat-cutscene" data-key="a0d59b3c0232" data-body="0 74 696 1470">
 <title id="t">Combat cutscene (Kampf) main sequence</title><desc id="d">Runs one fight between two parties (cart raid, building attack or ambush), registered as cutscene type 3. It checks that both sides still exist, then either resolves the fight by a strength roll when cutscenes are skipped, or loads the arena, plays the intro flight, asks the players, runs two turn rounds (handshake and real-time battle) and shows the ending.</desc>
 <style>
 .fa-bg{fill:#0a1130}

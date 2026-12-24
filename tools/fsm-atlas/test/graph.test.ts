@@ -20,7 +20,7 @@ function stubMachine(id: string, opts: Partial<Machine> & { subsystem: string; l
     subsystem: opts.subsystem,
     kind: opts.kind ?? "fsm",
     summary: "A test state machine for verifying graph extraction.",
-    sources: opts.sources ?? [{ function: `fn_${id.replace(/-/g, "_")}`, file: `${id}.c`, basis: "source" }],
+    sources: opts.sources ?? [{ function: `fn_${id.replace(/-/g, "_")}`, basis: "source" }],
     variables: [],
     events: [{ id: "go", label: "go", doc: "Trigger transition." }],
     initial: "a",
@@ -39,7 +39,7 @@ test("buildKnowledgeGraph extracts hierarchy, state links, call edges, shared fu
     level: 1,
     parent: null,
     subsystem: "app",
-    sources: [{ function: "fn_shared", file: "shared.c", basis: "source" }],
+    sources: [{ function: "fn_shared", basis: "source" }],
     states: [
       { id: "a", label: "Loop", doc: "Runs main loop.", machine: "main-loop" },
       { id: "b", label: "Combat", doc: "Opens combat.", machine: "combat-duel" },
@@ -49,7 +49,7 @@ test("buildKnowledgeGraph extracts hierarchy, state links, call edges, shared fu
     level: 2,
     parent: "app-overview",
     subsystem: "app",
-    sources: [{ function: "fn_loop", file: "loop.c", basis: "source" }],
+    sources: [{ function: "fn_loop", basis: "source" }],
     transitions: [{ from: "a", to: "b", event: "go", calls: ["fn_duel"], doc: "Starts duel." }],
     findings: ["Native returns 1 instead of 0."],
   });
@@ -57,13 +57,13 @@ test("buildKnowledgeGraph extracts hierarchy, state links, call edges, shared fu
     level: 2,
     parent: "game-rules-overview",
     subsystem: "game-rules",
-    sources: [{ function: "fn_duel", file: "duel.c", basis: "source" }],
+    sources: [{ function: "fn_duel", basis: "source" }],
   });
   const duelSub = stubMachine("combat-duel-hit", {
     level: 3,
     parent: "combat-duel",
     subsystem: "game-rules",
-    sources: [{ function: "fn_duel", file: "duel.c", basis: "source" }],
+    sources: [{ function: "fn_duel", basis: "source" }],
   });
   const curios: Curiosity[] = [
     {
@@ -72,7 +72,7 @@ test("buildKnowledgeGraph extracts hierarchy, state links, call edges, shared fu
       machine: "combat-duel",
       machines: ["main-loop"],
       text: "A duel can end on frame zero.",
-      evidence: ["duel.c:10"],
+      evidence: ["fn_duel:10"],
       basis: "source",
     },
   ];

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749 378" width="749" height="378" role="img" aria-labelledby="t d" data-machine="ui-text-caret-element" data-body="0 74 749 304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 749 378" width="749" height="378" role="img" aria-labelledby="t d" data-machine="ui-text-caret-element" data-key="c26dd29d7288" data-body="0 74 749 304">
 <title id="t">Text caret element</title><desc id="d">The caret shown behind the text of a selected text field is one GUI element whose id is kept in d2_TextCaretElementId. It is created when a text field is selected, moved when the selection changes to another text field, and destroyed when the selection ends or moves to a field without the text flag.</desc>
 <style>
 .fa-bg{fill:#0a1130}

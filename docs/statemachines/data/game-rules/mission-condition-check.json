@@ -9,7 +9,6 @@
   "stateVar": "request.op",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
       "function": "gm_CheckMissionCondition",
       "module": "GOLDTL",
       "va": "0x004b5070",
@@ -139,7 +138,7 @@
         "gm_LookupMissionSpec"
       ],
       "doc": "The mission watcher asks whether one victory condition of the running mission is fulfilled.",
-      "src": "gm_CheckMissionCondition.c:50"
+      "src": "gm_CheckMissionCondition:6"
     },
     {
       "from": "met",
@@ -152,7 +151,7 @@
         "gm_LookupMissionSpec"
       ],
       "doc": "The next condition is tested.",
-      "src": "gm_CheckMissionCondition.c:50"
+      "src": "gm_CheckMissionCondition:6"
     },
     {
       "from": "not-met",
@@ -165,14 +164,14 @@
         "gm_LookupMissionSpec"
       ],
       "doc": "The next condition is tested.",
-      "src": "gm_CheckMissionCondition.c:50"
+      "src": "gm_CheckMissionCondition:6"
     },
     {
       "from": "gate",
       "to": "not-met",
       "guard": "!in_world || !spec_found",
       "doc": "Conditions only count while the player is in the town view, and only for condition numbers the mission table knows.",
-      "src": "gm_CheckMissionCondition.c:52"
+      "src": "gm_CheckMissionCondition:8"
     },
     {
       "from": "gate",
@@ -183,14 +182,14 @@
         "ret = 1"
       ],
       "doc": "A one time override: when the trigger flag is set in a mission game, the condition counts as fulfilled once and the flag is cleared. Who sets the flag was not found in the C sources; it reads like a test or cheat hook.",
-      "src": "gm_CheckMissionCondition.c:56"
+      "src": "gm_CheckMissionCondition:12"
     },
     {
       "from": "gate",
       "to": "not-met",
       "guard": "!entity_found",
       "doc": "The person the condition is about no longer exists.",
-      "src": "gm_CheckMissionCondition.c:60"
+      "src": "gm_CheckMissionCondition:16"
     },
     {
       "from": "gate",
@@ -200,14 +199,14 @@
         "ret = 1"
       ],
       "doc": "Conditions 11, 19, 23, 28 and 40 compare a level passed in by the caller with the level the mission table asks for.",
-      "src": "gm_CheckMissionCondition.c:99"
+      "src": "gm_CheckMissionCondition:55"
     },
     {
       "from": "gate",
       "to": "not-met",
       "guard": "op == 11 || op == 19 || op == 23 || op == 28 || op == 40",
       "doc": "The level passed in is still below the level the mission table asks for.",
-      "src": "gm_CheckMissionCondition.c:99"
+      "src": "gm_CheckMissionCondition:55"
     },
     {
       "from": "gate",
@@ -220,7 +219,7 @@
         "ai_ExceedsEntityGoldThreshold"
       ],
       "doc": "Condition 1, 6, 14, 22, 32 is fulfilled: the production total (+0x38) of the player's dynasty record (gm_GetEntityTableEntry), converted to the town's coin units, must exceed the mission amount (spec +0x14).",
-      "src": "gm_CheckMissionCondition.c:68"
+      "src": "gm_CheckMissionCondition:24"
     },
     {
       "from": "gate",
@@ -230,7 +229,7 @@
         "ai_ExceedsEntityGoldThreshold"
       ],
       "doc": "Condition 1, 6, 14, 22, 32 is not fulfilled yet: the production total (+0x38) of the player's dynasty record (gm_GetEntityTableEntry), converted to the town's coin units, must exceed the mission amount (spec +0x14).",
-      "src": "gm_CheckMissionCondition.c:68"
+      "src": "gm_CheckMissionCondition:24"
     },
     {
       "from": "gate",
@@ -243,7 +242,7 @@
         "gm_CheckStatRankThreshold"
       ],
       "doc": "Condition 2, 7 is fulfilled: the value gm_GetOppositeStatIndex derives from the player's profession byte +0x164 must reach the mission value.",
-      "src": "gm_CheckMissionCondition.c:71"
+      "src": "gm_CheckMissionCondition:27"
     },
     {
       "from": "gate",
@@ -253,7 +252,7 @@
         "gm_CheckStatRankThreshold"
       ],
       "doc": "Condition 2, 7 is not fulfilled yet: the value gm_GetOppositeStatIndex derives from the player's profession byte +0x164 must reach the mission value.",
-      "src": "gm_CheckMissionCondition.c:71"
+      "src": "gm_CheckMissionCondition:27"
     },
     {
       "from": "gate",
@@ -266,7 +265,7 @@
         "ai_FilterRankCandidateLimit"
       ],
       "doc": "Condition 3, 10, 24 is fulfilled: the player's title byte +0xd must be at least spec[5] and stay so for spec[6] game minutes; the timer kept in the command restarts whenever the title is lower.",
-      "src": "gm_CheckMissionCondition.c:75"
+      "src": "gm_CheckMissionCondition:31"
     },
     {
       "from": "gate",
@@ -276,7 +275,7 @@
         "ai_FilterRankCandidateLimit"
       ],
       "doc": "Condition 3, 10, 24 is not fulfilled yet: the player's title byte +0xd must be at least spec[5] and stay so for spec[6] game minutes; the timer kept in the command restarts whenever the title is lower.",
-      "src": "gm_CheckMissionCondition.c:75"
+      "src": "gm_CheckMissionCondition:31"
     },
     {
       "from": "gate",
@@ -289,7 +288,7 @@
         "gm_HasMinDynastyWealth"
       ],
       "doc": "Condition 5, 13, 21, 30 is fulfilled: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
-      "src": "gm_CheckMissionCondition.c:80"
+      "src": "gm_CheckMissionCondition:36"
     },
     {
       "from": "gate",
@@ -299,7 +298,7 @@
         "gm_HasMinDynastyWealth"
       ],
       "doc": "Condition 5, 13, 21, 30 is not fulfilled yet: the player's wealth (gm_CalcPersonWealth), in the town's coin units, must reach the mission amount.",
-      "src": "gm_CheckMissionCondition.c:80"
+      "src": "gm_CheckMissionCondition:36"
     },
     {
       "from": "gate",
@@ -312,7 +311,7 @@
         "gm_HasMinEntityGold"
       ],
       "doc": "Condition 31 is fulfilled: the player's treasury in the active town (gm_GetSeasonTreasury), in coin units, must reach the mission amount.",
-      "src": "gm_CheckMissionCondition.c:82"
+      "src": "gm_CheckMissionCondition:38"
     },
     {
       "from": "gate",
@@ -322,7 +321,7 @@
         "gm_HasMinEntityGold"
       ],
       "doc": "Condition 31 is not fulfilled yet: the player's treasury in the active town (gm_GetSeasonTreasury), in coin units, must reach the mission amount.",
-      "src": "gm_CheckMissionCondition.c:82"
+      "src": "gm_CheckMissionCondition:38"
     },
     {
       "from": "gate",
@@ -335,7 +334,7 @@
         "gm_HasSkillThreshold"
       ],
       "doc": "Condition 4, 9, 29 is fulfilled: at least spec +0x14 of the player's five skills must reach level spec +0x18 (skill byte / 42).",
-      "src": "gm_CheckMissionCondition.c:86"
+      "src": "gm_CheckMissionCondition:42"
     },
     {
       "from": "gate",
@@ -345,7 +344,7 @@
         "gm_HasSkillThreshold"
       ],
       "doc": "Condition 4, 9, 29 is not fulfilled yet: at least spec +0x14 of the player's five skills must reach level spec +0x18 (skill byte / 42).",
-      "src": "gm_CheckMissionCondition.c:86"
+      "src": "gm_CheckMissionCondition:42"
     },
     {
       "from": "gate",
@@ -358,7 +357,7 @@
         "gm_HasMissionOfficeWithinLimit"
       ],
       "doc": "Condition 15, 16, 17, 18, 34, 35 is fulfilled: the player's Amt byte +0x166 must equal office spec[5] and stay so for spec[6] game minutes; the timer restarts whenever the player holds another office.",
-      "src": "gm_CheckMissionCondition.c:93"
+      "src": "gm_CheckMissionCondition:49"
     },
     {
       "from": "gate",
@@ -368,7 +367,7 @@
         "gm_HasMissionOfficeWithinLimit"
       ],
       "doc": "Condition 15, 16, 17, 18, 34, 35 is not fulfilled yet: the player's Amt byte +0x166 must equal office spec[5] and stay so for spec[6] game minutes; the timer restarts whenever the player holds another office.",
-      "src": "gm_CheckMissionCondition.c:93"
+      "src": "gm_CheckMissionCondition:49"
     },
     {
       "from": "gate",
@@ -381,7 +380,7 @@
         "gm_HasMatureCategory2Building"
       ],
       "doc": "Condition 8 is fulfilled: the player must own a category 2 building of type 5 or higher, built by the player (+0x65), whose time stamp +0x69 lies more than spec +0x18 minutes back.",
-      "src": "gm_CheckMissionCondition.c:101"
+      "src": "gm_CheckMissionCondition:57"
     },
     {
       "from": "gate",
@@ -391,7 +390,7 @@
         "gm_HasMatureCategory2Building"
       ],
       "doc": "Condition 8 is not fulfilled yet: the player must own a category 2 building of type 5 or higher, built by the player (+0x65), whose time stamp +0x69 lies more than spec +0x18 minutes back.",
-      "src": "gm_CheckMissionCondition.c:101"
+      "src": "gm_CheckMissionCondition:57"
     },
     {
       "from": "gate",
@@ -404,7 +403,7 @@
         "gm_HasThreeFullyEquippedBuildings"
       ],
       "doc": "Condition 12 is fulfilled: three buildings of the category that matches the player's profession must each hold every component listed in their prototype.",
-      "src": "gm_CheckMissionCondition.c:103"
+      "src": "gm_CheckMissionCondition:59"
     },
     {
       "from": "gate",
@@ -414,7 +413,7 @@
         "gm_HasThreeFullyEquippedBuildings"
       ],
       "doc": "Condition 12 is not fulfilled yet: three buildings of the category that matches the player's profession must each hold every component listed in their prototype.",
-      "src": "gm_CheckMissionCondition.c:103"
+      "src": "gm_CheckMissionCondition:59"
     },
     {
       "from": "gate",
@@ -427,7 +426,7 @@
         "gm_CheckCombinedAmountThreshold"
       ],
       "doc": "Condition 20, 25, 36 is fulfilled: the ransom total (+0x34) and the crime total (+0x2c) of the player's dynasty record together, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:107"
+      "src": "gm_CheckMissionCondition:63"
     },
     {
       "from": "gate",
@@ -437,7 +436,7 @@
         "gm_CheckCombinedAmountThreshold"
       ],
       "doc": "Condition 20, 25, 36 is not fulfilled yet: the ransom total (+0x34) and the crime total (+0x2c) of the player's dynasty record together, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:107"
+      "src": "gm_CheckMissionCondition:63"
     },
     {
       "from": "gate",
@@ -450,7 +449,7 @@
         "gm_CheckPrimaryAmountThreshold"
       ],
       "doc": "Condition 26, 37 is fulfilled: the fights total (+0x30) of the player's dynasty record, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:110"
+      "src": "gm_CheckMissionCondition:66"
     },
     {
       "from": "gate",
@@ -460,7 +459,7 @@
         "gm_CheckPrimaryAmountThreshold"
       ],
       "doc": "Condition 26, 37 is not fulfilled yet: the fights total (+0x30) of the player's dynasty record, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:110"
+      "src": "gm_CheckMissionCondition:66"
     },
     {
       "from": "gate",
@@ -473,7 +472,7 @@
         "gm_CheckSecondaryAmountThreshold"
       ],
       "doc": "Condition 27 is fulfilled: the trade total (+0x3c) of the player's dynasty record, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:112"
+      "src": "gm_CheckMissionCondition:68"
     },
     {
       "from": "gate",
@@ -483,7 +482,7 @@
         "gm_CheckSecondaryAmountThreshold"
       ],
       "doc": "Condition 27 is not fulfilled yet: the trade total (+0x3c) of the player's dynasty record, in coin units, must exceed the mission amount.",
-      "src": "gm_CheckMissionCondition.c:112"
+      "src": "gm_CheckMissionCondition:68"
     },
     {
       "from": "gate",
@@ -496,7 +495,7 @@
         "gm_HasMinOwnedEntityPercent"
       ],
       "doc": "Condition 41 is fulfilled: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
-      "src": "gm_CheckMissionCondition.c:114"
+      "src": "gm_CheckMissionCondition:70"
     },
     {
       "from": "gate",
@@ -506,7 +505,7 @@
         "gm_HasMinOwnedEntityPercent"
       ],
       "doc": "Condition 41 is not fulfilled yet: the share of persons (kind below 10) who have the player's faith (+0xc) must reach spec +0x14 percent.",
-      "src": "gm_CheckMissionCondition.c:114"
+      "src": "gm_CheckMissionCondition:70"
     },
     {
       "from": "gate",
@@ -519,7 +518,7 @@
         "gm_HasEntityTypes13AndOptionalOwnership"
       ],
       "doc": "Condition 39 is fulfilled: the player must own all buildings of class 0x13 and, where any exist, all of classes 4 and 0x10 (gm_SummarizeEntityOwnership).",
-      "src": "gm_CheckMissionCondition.c:116"
+      "src": "gm_CheckMissionCondition:72"
     },
     {
       "from": "gate",
@@ -529,7 +528,7 @@
         "gm_HasEntityTypes13AndOptionalOwnership"
       ],
       "doc": "Condition 39 is not fulfilled yet: the player must own all buildings of class 0x13 and, where any exist, all of classes 4 and 0x10 (gm_SummarizeEntityOwnership).",
-      "src": "gm_CheckMissionCondition.c:116"
+      "src": "gm_CheckMissionCondition:72"
     },
     {
       "from": "gate",
@@ -542,7 +541,7 @@
         "gm_HasThreeEntityHoldings"
       ],
       "doc": "Condition 38 is fulfilled: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
-      "src": "gm_CheckMissionCondition.c:118"
+      "src": "gm_CheckMissionCondition:74"
     },
     {
       "from": "gate",
@@ -552,7 +551,7 @@
         "gm_HasThreeEntityHoldings"
       ],
       "doc": "Condition 38 is not fulfilled yet: the player must own at least 3 buildings of each of the classes 0x15, 0x14 and 0x12, and all of them.",
-      "src": "gm_CheckMissionCondition.c:118"
+      "src": "gm_CheckMissionCondition:74"
     },
     {
       "from": "gate",
@@ -565,7 +564,7 @@
         "gm_HasThreeType7Entities"
       ],
       "doc": "Condition 33 is fulfilled: the title test of conditions 3, 10 and 24 must hold and the player must own at least 3 buildings of building type 7 (filter 0, the prototype index, not the category).",
-      "src": "gm_CheckMissionCondition.c:120"
+      "src": "gm_CheckMissionCondition:76"
     },
     {
       "from": "gate",
@@ -575,7 +574,7 @@
         "gm_HasThreeType7Entities"
       ],
       "doc": "Condition 33 is not fulfilled yet: the title test of conditions 3, 10 and 24 must hold and the player must own at least 3 buildings of building type 7 (filter 0, the prototype index, not the category).",
-      "src": "gm_CheckMissionCondition.c:120"
+      "src": "gm_CheckMissionCondition:76"
     },
     {
       "from": "gate",
@@ -588,7 +587,7 @@
         "gm_HasBuildingGroupMonopoly"
       ],
       "doc": "Condition 43 is fulfilled: for the classes 0x15, 0x14, 0x12, 0x16, 8 and 9 every existing building must belong to a human player (owner kind 6 or 7, any human player; gm_SummarizeBuildingOwnership ratio 1.0), and the number of these buildings must reach the mission amount (spec +0x14). The sum adds building counts, not building values.",
-      "src": "gm_CheckMissionCondition.c:122"
+      "src": "gm_CheckMissionCondition:78"
     },
     {
       "from": "gate",
@@ -598,7 +597,7 @@
         "gm_HasBuildingGroupMonopoly"
       ],
       "doc": "Condition 43 is not fulfilled yet: for the classes 0x15, 0x14, 0x12, 0x16, 8 and 9 every existing building must belong to a human player (owner kind 6 or 7, any human player; gm_SummarizeBuildingOwnership ratio 1.0), and the number of these buildings must reach the mission amount (spec +0x14). The sum adds building counts, not building values.",
-      "src": "gm_CheckMissionCondition.c:122"
+      "src": "gm_CheckMissionCondition:78"
     },
     {
       "from": "gate",
@@ -611,7 +610,7 @@
         "gm_HasAllCategoryBuildings"
       ],
       "doc": "Condition 44 is fulfilled: every existing building of the classes 0xb, 0xc and 0xd must belong to a human player (owner kind 6 or 7) and spec +0x14 must be at most 3, held for spec +0x18 game minutes; the timer restarts while one of them is not owned.",
-      "src": "gm_CheckMissionCondition.c:124"
+      "src": "gm_CheckMissionCondition:80"
     },
     {
       "from": "gate",
@@ -621,7 +620,7 @@
         "gm_HasAllCategoryBuildings"
       ],
       "doc": "Condition 44 is not fulfilled yet: every existing building of the classes 0xb, 0xc and 0xd must belong to a human player (owner kind 6 or 7) and spec +0x14 must be at most 3, held for spec +0x18 game minutes; the timer restarts while one of them is not owned.",
-      "src": "gm_CheckMissionCondition.c:124"
+      "src": "gm_CheckMissionCondition:80"
     },
     {
       "from": "gate",
@@ -634,7 +633,7 @@
         "gm_CheckCityStatThresholds"
       ],
       "doc": "Condition 45 is fulfilled: the town summary of gm_GetCityStatsSummary must be at most 0.1 and its entries 1, 2 and 3 at least 0.3 each.",
-      "src": "gm_CheckMissionCondition.c:126"
+      "src": "gm_CheckMissionCondition:82"
     },
     {
       "from": "gate",
@@ -644,7 +643,7 @@
         "gm_CheckCityStatThresholds"
       ],
       "doc": "Condition 45 is not fulfilled yet: the town summary of gm_GetCityStatsSummary must be at most 0.1 and its entries 1, 2 and 3 at least 0.3 each.",
-      "src": "gm_CheckMissionCondition.c:126"
+      "src": "gm_CheckMissionCondition:82"
     },
     {
       "from": "gate",
@@ -657,7 +656,7 @@
         "gm_CheckEconomyCandidateLimit"
       ],
       "doc": "Condition 46 is fulfilled: from round 10 on, entry 6 of the town summary must stay at or below spec +0x14 for spec +0x18 game minutes.",
-      "src": "gm_CheckMissionCondition.c:128"
+      "src": "gm_CheckMissionCondition:84"
     },
     {
       "from": "gate",
@@ -667,7 +666,7 @@
         "gm_CheckEconomyCandidateLimit"
       ],
       "doc": "Condition 46 is not fulfilled yet: from round 10 on, entry 6 of the town summary must stay at or below spec +0x14 for spec +0x18 game minutes.",
-      "src": "gm_CheckMissionCondition.c:128"
+      "src": "gm_CheckMissionCondition:84"
     },
     {
       "from": "gate",
@@ -680,7 +679,7 @@
         "gm_HasMinBuildingOwnershipShare"
       ],
       "doc": "Condition 47 is fulfilled: the share of all buildings that belong to a human player (owner kind 6 or 7, entry 2 of gm_SummarizeBuildingOwnership(0)) must reach spec +0x14 percent.",
-      "src": "gm_CheckMissionCondition.c:130"
+      "src": "gm_CheckMissionCondition:86"
     },
     {
       "from": "gate",
@@ -690,7 +689,7 @@
         "gm_HasMinBuildingOwnershipShare"
       ],
       "doc": "Condition 47 is not fulfilled yet: the share of all buildings that belong to a human player (owner kind 6 or 7, entry 2 of gm_SummarizeBuildingOwnership(0)) must reach spec +0x14 percent.",
-      "src": "gm_CheckMissionCondition.c:130"
+      "src": "gm_CheckMissionCondition:86"
     },
     {
       "from": "gate",
@@ -703,7 +702,7 @@
         "gm_HasZeroWeightedLawFactor"
       ],
       "doc": "Condition 48 is fulfilled. The weighted sum gm_CalcWeightedLawFactor over the values of laws 0x11 to 0x1c must be zero. Laws 0x11 to 0x1a carry weights 0.04 to 0.15; laws 0x1b and 0x1c have weight 0 and do not matter.",
-      "src": "gm_CheckMissionCondition.c:132"
+      "src": "gm_CheckMissionCondition:88"
     },
     {
       "from": "gate",
@@ -713,7 +712,7 @@
         "gm_HasZeroWeightedLawFactor"
       ],
       "doc": "Condition 48 is not fulfilled yet. The weighted sum gm_CalcWeightedLawFactor over the values of laws 0x11 to 0x1c must be zero. Laws 0x11 to 0x1a carry weights 0.04 to 0.15; laws 0x1b and 0x1c have weight 0 and do not matter.",
-      "src": "gm_CheckMissionCondition.c:132"
+      "src": "gm_CheckMissionCondition:88"
     },
     {
       "from": "gate",
@@ -726,7 +725,7 @@
         "gm_HasNoType5Owner"
       ],
       "doc": "Condition 49 is fulfilled: no building of the town may belong to a rival dynasty (owner kind 5).",
-      "src": "gm_CheckMissionCondition.c:134"
+      "src": "gm_CheckMissionCondition:90"
     },
     {
       "from": "gate",
@@ -736,19 +735,19 @@
         "gm_HasNoType5Owner"
       ],
       "doc": "Condition 49 is not fulfilled yet: no building of the town may belong to a rival dynasty (owner kind 5).",
-      "src": "gm_CheckMissionCondition.c:134"
+      "src": "gm_CheckMissionCondition:90"
     },
     {
       "from": "gate",
       "to": "not-met",
       "doc": "Unknown condition numbers never count as fulfilled.",
-      "src": "gm_CheckMissionCondition.c:136"
+      "src": "gm_CheckMissionCondition:92"
     }
   ],
   "notes": [
     "All test functions are RELOC in GoldTL and were read; the docs give what each one compares. The dynasty record fields are money totals: +0x2c crime, +0x30 fights, +0x34 ransom, +0x38 production, +0x3c trade. The game names of the building classes and of the town summary entries are not established.",
-    "gm_MissionCheckTriggerFlag is only read and cleared here (lines 53 to 55). No C file in the repository sets it.",
+    "gm_MissionCheckTriggerFlag is only read and cleared here (gm_CheckMissionCondition:10-12). No C file in the repository sets it.",
     "Condition numbers without a case (0, 42 and above 49) return 0. Cases 8, 12, 27, 31, 33, 38, 39 and 41 to 49 are written with the names of mission_ids.h.",
-    "gm_HasMissionOfficeWithinLimit.c and ai_FilterRankCandidateLimit.c are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after ai_FilterCandidateLimit, so the callers (gm_CheckMissionCondition.c:75 and 93, gm_HasThreeType7Entities.c) receive that call's result in eax; pred is that result."
+    "gm_HasMissionOfficeWithinLimit and ai_FilterRankCandidateLimit are declared void, but native GOLDTL 0x004b4830 and 0x004b4730 (both RELOC) end right after ai_FilterCandidateLimit, so the callers (gm_CheckMissionCondition:31,49, gm_HasThreeType7Entities) receive that call's result in eax; pred is that result."
   ]
 }

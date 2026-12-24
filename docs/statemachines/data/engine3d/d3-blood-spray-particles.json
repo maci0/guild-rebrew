@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_UpdateBloodSprayParticles",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00417870",
       "basis": "source"
@@ -21,7 +20,7 @@
       "role": "internal",
       "type": "bool",
       "init": 1,
-      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_tools.c:1848) and the burst clears it."
+      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect:26) and the burst clears it."
     },
     {
       "name": "all_dead",
@@ -84,7 +83,7 @@
       ],
       "returns": "0",
       "doc": "The last drop fell out of view and nobody asked for more: the spray is over.",
-      "src": "d3_tools.c:1782"
+      "src": "d3_UpdateBloodSprayParticles:48"
     },
     {
       "from": "spraying",
@@ -98,7 +97,7 @@
       ],
       "returns": "1",
       "doc": "Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared.",
-      "src": "d3_tools.c:1786"
+      "src": "d3_UpdateBloodSprayParticles:52"
     },
     {
       "from": "spraying",
@@ -109,12 +108,12 @@
       ],
       "returns": "1",
       "doc": "Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending.",
-      "src": "d3_tools.c:1814"
+      "src": "d3_UpdateBloodSprayParticles:80"
     }
   ],
   "notes": [
     "GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).",
-    "A drop is killed when its next y is below -10.0 (line 62).",
-    "No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot.c:71, cut_TriggerUnitCollapse.c:21, cut_unit_defeat_and_pickup.c:60)."
+    "A drop is killed when its next y is below -10.0 (d3_UpdateBloodSprayParticles:31).",
+    "No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot:51, cut_TriggerUnitCollapse:6, cut_HandleUnitDefeat:9)."
   ]
 }

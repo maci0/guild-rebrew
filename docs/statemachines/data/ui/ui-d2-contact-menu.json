@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunContactMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunContactMenu.c",
       "module": "GOLDTL",
       "va": "0x005e6840",
       "status": "RELOC",
@@ -91,7 +90,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunContactMenu.c:16"
+      "src": "d2_RunContactMenu:4"
     },
     {
       "from": "menu",
@@ -102,7 +101,7 @@
         "d2_RunZigeunerBlutracheDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunContactMenu.c:24"
+      "src": "d2_RunContactMenu:12"
     },
     {
       "from": "menu",
@@ -113,32 +112,32 @@
         "d2_RunEhrerbietungDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunContactMenu.c:27"
+      "src": "d2_RunContactMenu:15"
     },
     {
       "from": "in-blutrache",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunContactMenu.c:17"
+      "src": "d2_RunContactMenu:5"
     },
     {
       "from": "in-ehrerbietung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunContactMenu.c:17"
+      "src": "d2_RunContactMenu:5"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunContactMenu.c:17"
+      "src": "d2_RunContactMenu:5"
     }
   ],
   "notes": [
     "GoldTL and GoldDETL only. Loop flags 0x67fff.",
-    "The two contact handles (x, y) start at 0 and keep their last value when mask 0x200 is cleared, so a click on a contact registered in an earlier frame still opens its dialog (lines 15 to 25). The ui_flags guard on the click transitions models only the usual case."
+    "The two contact handles (x, y) start at 0 and keep their last value when mask 0x200 is cleared, so a click on a contact registered in an earlier frame still opens its dialog (d2_RunContactMenu:6-16). The ui_flags guard on the click transitions models only the usual case."
   ]
 }

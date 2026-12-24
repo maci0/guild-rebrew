@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not trading | enter |  | Find the stall | The player clicked a stall. Any selected building or person is deselected first. |  | `d2_DestroySelectionPanel` `sv_ClearObjectSelection` `d2_SetFormVisibility` `gm_QueryEntities` | `d2_OpenMarktstandPanel.c:18` |
-| 1 | Find the stall | automatic | `!stall_found` | Left the stall | The market has no stall of this type. Nothing opens and the info panel comes back. |  | `d2_DispatchTutorialInput` `d2_SetFormVisibility` | `d2_OpenMarktstandPanel.c:34` |
-| 2 | Find the stall | automatic |  | Trade panel running | The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts. |  | `d2_DispatchTutorialInput` `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel.c:28` |
-| 3 | Trade panel running | panel-returned | `still_selected` | Trade panel running | The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again. |  | `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel.c:31` |
-| 4 | Trade panel running | panel-returned |  | Left the stall | The player closed the panel, which cleared the selection. The tutorial is told (inputs 0x18 and 0x17) and the info panel comes back. |  | `d2_DispatchTutorialInput` `d2_SetFormVisibility` | `d2_OpenMarktstandPanel.c:34` |
+| 0 | Not trading | enter |  | Find the stall | The player clicked a stall. Any selected building or person is deselected first. |  | `d2_DestroySelectionPanel` `sv_ClearObjectSelection` `d2_SetFormVisibility` `gm_QueryEntities` | `d2_OpenMarktstandPanel:3` |
+| 1 | Find the stall | automatic | `!stall_found` | Left the stall | The market has no stall of this type. Nothing opens and the info panel comes back. |  | `d2_DispatchTutorialInput` `d2_SetFormVisibility` | `d2_OpenMarktstandPanel:19` |
+| 2 | Find the stall | automatic |  | Trade panel running | The stall exists. The tutorial is told that a stall was opened (input 0x17) and the trade panel starts. |  | `d2_DispatchTutorialInput` `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel:13` |
+| 3 | Trade panel running | panel-returned | `still_selected` | Trade panel running | The trade panel returned but the stall is still selected, for example after a refresh. The panel is opened again. |  | `d2_RunTradeInventoryPanel` | `d2_OpenMarktstandPanel:16` |
+| 4 | Trade panel running | panel-returned |  | Left the stall | The player closed the panel, which cleared the selection. The tutorial is told (inputs 0x18 and 0x17) and the info panel comes back. |  | `d2_DispatchTutorialInput` `d2_SetFormVisibility` | `d2_OpenMarktstandPanel:19` |
 
 ## Events
 

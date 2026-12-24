@@ -9,7 +9,6 @@
   "stateVar": "slot flag word (0 = free), srv_OverflowConnectionFlags",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_AcceptConnections",
       "module": "SERVER",
       "va": "0x1000a080",
@@ -135,14 +134,14 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "server.c:1003",
+      "src": "srv_AcceptConnections:12",
       "doc": "Without a listen socket the server cannot take players, so the call gives up at once."
     },
     {
       "from": "idle",
       "to": "find-slot",
       "event": "call",
-      "src": "server.c:1007",
+      "src": "srv_AcceptConnections:16",
       "doc": "The search for a free player seat starts."
     },
     {
@@ -152,13 +151,13 @@
       "actions": [
         "slot = free_index"
       ],
-      "src": "server.c:1019",
+      "src": "srv_AcceptConnections:28",
       "doc": "A free seat exists and the new player will get it."
     },
     {
       "from": "find-slot",
       "to": "overflow",
-      "src": "server.c:1025",
+      "src": "srv_AcceptConnections:34",
       "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away.",
       "calls": [
         "LogMessageInternal"
@@ -171,7 +170,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "server.c:1026",
+      "src": "srv_AcceptConnections:35",
       "doc": "The spare slot is still busy with an earlier refused client, so this client must wait."
     },
     {
@@ -180,7 +179,7 @@
       "actions": [
         "slot = 8"
       ],
-      "src": "server.c:1029",
+      "src": "srv_AcceptConnections:38",
       "doc": "The spare slot is free and takes the client so that it can be answered and dropped."
     },
     {
@@ -191,7 +190,7 @@
         "ret = -1",
         "slot = -1"
       ],
-      "src": "server.c:1034",
+      "src": "srv_AcceptConnections:43",
       "doc": "No client was waiting to connect."
     },
     {
@@ -201,7 +200,7 @@
         "accept",
         "setsockopt"
       ],
-      "src": "server.c:1038",
+      "src": "srv_AcceptConnections:47",
       "doc": "A client connected and its socket buffers are sized."
     },
     {
@@ -213,7 +212,7 @@
         "ret = 1"
       ],
       "doc": "Slot index 0 becomes the host.",
-      "src": "server.c:1055",
+      "src": "srv_AcceptConnections:64",
       "calls": [
         "GetTickCount",
         "sprintf",
@@ -227,7 +226,7 @@
         "flags = 0x2103",
         "ret = 1"
       ],
-      "src": "server.c:1050",
+      "src": "srv_AcceptConnections:59",
       "doc": "A normal player seat is prepared and waits for the client's hello.",
       "calls": [
         "GetTickCount",

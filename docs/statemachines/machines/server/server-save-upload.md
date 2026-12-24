@@ -54,17 +54,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for command 8 | packet | `cmd == 8 && size == 0` | Upload complete | The host announced an empty savegame, so the upload is complete at once. | `total = size`<br>`received = 0`<br>`flag8 = 0` | `m_alloc` | `server.c:1379` |
-| 1 | Waiting for command 8 | packet | `cmd == 8` | Receiving chunks | The 8 per slot relay offsets are set to 0xffffffff and a buffer of total bytes is allocated with the tag "srv_LoadBuf". | `total = size`<br>`received = 0` | `m_alloc` | `server.c:1351` |
-| 2 | Waiting for command 8 | packet |  | Upload complete | The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (server.c:1376). | `received = cmd == 9 ? 0x80 : 0`<br>`flag8 = 0` |  | `server.c:1379` |
-| 3 | Receiving chunks | packet | `cmd == 9 && received + 0x80 >= total` | Upload complete | The last chunk arrived and the savegame is complete. | `received += 0x80`<br>`flag8 = 0` |  | `server.c:1379` |
-| 4 | Receiving chunks | packet | `cmd == 9` | Receiving chunks | One more chunk of the savegame arrived. | `received += 0x80` |  | `server.c:1376` |
-| 5 | Receiving chunks | packet | `cmd == 8` | Receiving chunks | A second command 8 restarts the download with a new buffer. The old buffer is not freed here. | `total = size`<br>`received = 0` | `m_alloc` | `server.c:1351` |
-| 6 | Receiving chunks | packet |  | Receiving chunks | Other types are ignored while received is below total_size. |  |  | `server.c:1379` |
-| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `server.c:445` |
-| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `server.c:445` |
-| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `server.c:423` |
-| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `server.c:423` |
+| 0 | Waiting for command 8 | packet | `cmd == 8 && size == 0` | Upload complete | The host announced an empty savegame, so the upload is complete at once. | `total = size`<br>`received = 0`<br>`flag8 = 0` | `m_alloc` | `srv_LoadBuf:113` |
+| 1 | Waiting for command 8 | packet | `cmd == 8` | Receiving chunks | The 8 per slot relay offsets are set to 0xffffffff and a buffer of total bytes is allocated with the tag "srv_LoadBuf". | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:85` |
+| 2 | Waiting for command 8 | packet |  | Upload complete | The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (srv_LoadBuf:110). | `received = cmd == 9 ? 0x80 : 0`<br>`flag8 = 0` |  | `srv_LoadBuf:113` |
+| 3 | Receiving chunks | packet | `cmd == 9 && received + 0x80 >= total` | Upload complete | The last chunk arrived and the savegame is complete. | `received += 0x80`<br>`flag8 = 0` |  | `srv_LoadBuf:113` |
+| 4 | Receiving chunks | packet | `cmd == 9` | Receiving chunks | One more chunk of the savegame arrived. | `received += 0x80` |  | `srv_LoadBuf:110` |
+| 5 | Receiving chunks | packet | `cmd == 8` | Receiving chunks | A second command 8 restarts the download with a new buffer. The old buffer is not freed here. | `total = size`<br>`received = 0` | `m_alloc` | `srv_LoadBuf:85` |
+| 6 | Receiving chunks | packet |  | Receiving chunks | Other types are ignored while received is below total_size. |  |  | `srv_LoadBuf:113` |
+| 7 | Waiting for command 8 | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:228` |
+| 8 | Receiving chunks | io-fail |  | Datatransfer failed | A connection failed during the upload. |  |  | `ServerMainThread:228` |
+| 9 | Waiting for command 8 | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:206` |
+| 10 | Receiving chunks | shutdown |  | Loop left by shutdown | The host game asked the server to stop during the upload. |  |  | `ServerMainThread:206` |
 
 ## Events
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The chunk is copied without a bound check against total_size (server.c:1376). The client rounds the size up to a multiple of 0x80 (loadsave.c:6296), so its last chunk ends exactly at total_size.
+- The chunk is copied without a bound check against total_size (srv_LoadBuf:110). The client rounds the size up to a multiple of 0x80 (ls_SendGame:18), so its last chunk ends exactly at total_size.
 - The comparison received >= total_size is unsigned in the code.
 - The client side of this exchange is ls-send-game in the loadsave slice.
 - SERVERDE sleeps 15 ms on every 16th pass of the receive loop.

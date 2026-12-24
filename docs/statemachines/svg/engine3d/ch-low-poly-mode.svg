@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 512" width="888" height="512" role="img" aria-labelledby="t d" data-machine="ch-low-poly-mode" data-body="0 74 888 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 888 512" width="888" height="512" role="img" aria-labelledby="t d" data-machine="ch-low-poly-mode" data-key="a23d20ac5e21" data-body="0 74 888 438">
 <title id="t">Low poly character mode</title><desc id="d">ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it. A cutscene forces 0 while it runs and puts the previous value back afterwards.</desc>
 <style>
 .fa-bg{fill:#0a1130}

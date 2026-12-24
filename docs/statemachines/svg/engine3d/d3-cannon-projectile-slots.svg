@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 548" width="482" height="548" role="img" aria-labelledby="t d" data-machine="d3-cannon-projectile-slots" data-body="0 74 482 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 548" width="482" height="548" role="img" aria-labelledby="t d" data-machine="d3-cannon-projectile-slots" data-key="eac7ddcc8ab7" data-body="0 74 482 474">
 <title id="t">Cannon tower volley slots</title><desc id="d">gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley mask 2 is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest. A slot whose release mask 4 is set is freed (id -1) once it has no volley.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942 742" width="942" height="742" role="img" aria-labelledby="t d" data-machine="runtime-vfs-seek-dispatch" data-body="0 74 942 668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 942 742" width="942" height="742" role="img" aria-labelledby="t d" data-machine="runtime-vfs-seek-dispatch" data-key="0453ce5380ce" data-body="0 74 942 668">
 <title id="t">Stream seek dispatch</title><desc id="d">vfs_fseek moves the read position. Plain and gzip files use their library seek. A zip member cannot seek, so the function reads and discards bytes to move forward and reopens the member to move backward. Memory streams and write streams are not supported.</desc>
 <style>
 .fa-bg{fill:#0a1130}

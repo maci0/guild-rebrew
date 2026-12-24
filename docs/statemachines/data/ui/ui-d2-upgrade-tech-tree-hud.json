@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunUpgradeTechTreeHud.c",
       "function": "d2_RunUpgradeTechTreeHud",
       "module": "GOLDTL",
       "va": "0x0059b050",
@@ -73,21 +72,21 @@
         "d2_RunTechTreeDialog"
       ],
       "doc": "The player clicked object \"UPGRADE\" while it is offered, so the game opens d2_RunTechTreeDialog on top of the room view.",
-      "src": "d2_RunUpgradeTechTreeHud.c:13"
+      "src": "d2_RunUpgradeTechTreeHud:5"
     },
     {
       "from": "in-upgrade",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunUpgradeTechTreeHud.c:13"
+      "src": "d2_RunUpgradeTechTreeHud:5"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunUpgradeTechTreeHud.c:11"
+      "src": "d2_RunUpgradeTechTreeHud:3"
     }
   ]
 }

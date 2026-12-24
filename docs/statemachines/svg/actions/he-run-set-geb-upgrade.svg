@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481 498" width="481" height="498" role="img" aria-labelledby="t d" data-machine="he-run-set-geb-upgrade" data-body="0 74 481 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481 498" width="481" height="498" role="img" aria-labelledby="t d" data-machine="he-run-set-geb-upgrade" data-key="0d390248d9fa" data-body="0 74 481 424">
 <title id="t">Building upgrade (Gebaeude = building), kind 0x1e</title><desc id="d">A building grows to its next stage when its building time is over. Runs action kind 0x1e, HE_GEB_UPGRADEN (upgrade a building) in he_ActionNames. he_StartAction0x1e sets the due time: (value at prototype +0x243 of the next stage minus that of the current one) * 24 hours, at least 24 hours, or 30 minutes when gm_AllEntitiesControllable is set. Then cm_SendSetGebUpgrade applies the upgrade, the owner and the other human players are told, the building's upgrade bit 0x40 is cleared and the record is freed. A cancel only clears the bit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "ai_RunBuergermeisterKerker",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterKerker.c",
       "module": "GOLDTL",
       "va": "0x0049e0c0",
       "basis": "source"
     },
     {
       "function": "ai_RunBuergermeisterRathaus",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c",
       "module": "GOLDTL",
       "va": "0x0049dc70",
       "basis": "source"
@@ -119,7 +117,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the dungeon.",
-      "src": "ai_RunBuergermeisterKerker.c:26",
+      "src": "ai_RunBuergermeisterKerker:7",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -141,7 +139,7 @@
       ],
       "returns": "0x3c",
       "doc": "The mayor orders the dungeon upgrade (log tag upgr_kerker).",
-      "src": "ai_RunBuergermeisterKerker.c:35"
+      "src": "ai_RunBuergermeisterKerker:16"
     },
     {
       "from": "*",
@@ -154,7 +152,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the town hall.",
-      "src": "ai_RunBuergermeisterRathaus.c:34",
+      "src": "ai_RunBuergermeisterRathaus:7",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -176,7 +174,7 @@
       ],
       "returns": "0x31",
       "doc": "The mayor orders the town hall upgrade (log tag upgr_rathaus).",
-      "src": "ai_RunBuergermeisterRathaus.c:43"
+      "src": "ai_RunBuergermeisterRathaus:16"
     }
   ],
   "notes": [

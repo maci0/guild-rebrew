@@ -1,26 +1,36 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c",
+    "functions": ["init_SetPflanzenMap"],
     "verdict": "machine",
     "machine": "plant-model-select"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
+    "functions": ["plt_SetPlantMapSlot"],
     "verdict": "machine",
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c",
+    "functions": ["plt_UpdatePlantStages"],
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c",
+    "functions": ["d3_ShowPflanzenMapEntries"],
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/plant.c",
+    "functions": [
+      "plt_CheckZoneAvailability",
+      "plt_FindCoveringPlant",
+      "plt_FindPlantInfo",
+      "plt_FindRecord",
+      "plt_FindRecordById",
+      "plt_FindRecordByOwner",
+      "plt_LookupBauplatzBox",
+      "plt_SetPlantMap",
+      "rd_AddBKBox"
+    ],
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1409 336" width="1409" height="336" role="img" aria-labelledby="t d" data-machine="gm-objekt-query-traversal" data-body="0 74 1409 262">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1409 336" width="1409" height="336" role="img" aria-labelledby="t d" data-machine="gm-objekt-query-traversal" data-key="cc4d1a2cec47" data-body="0 74 1409 262">
 <title id="t">Object query traversal stack</title><desc id="d">In list mode with tag 6 the iterator walks a tree depth first. It keeps a stack of child list heads in gm_ObjectQueryTraversalStack with the depth in gm_ObjectQueryTraversalDepth. The stack is pushed when a record with children is reached and popped when a sibling list ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}

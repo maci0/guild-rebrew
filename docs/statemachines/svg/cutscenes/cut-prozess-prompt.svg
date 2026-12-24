@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1778 782" width="1778" height="782" role="img" aria-labelledby="t d" data-machine="cut-prozess-prompt" data-body="0 74 1778 708">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1778 782" width="1778" height="782" role="img" aria-labelledby="t d" data-machine="cut-prozess-prompt" data-key="ced708b02684" data-body="0 74 1778 708">
 <title id="t">Questions to a human in court</title><desc id="d">Shows the decision dialog that fits the current phase of the trial to the human player who has to decide. A bar counts down 1500 ticks; when it runs out the default answer counts.</desc>
 <style>
 .fa-bg{fill:#0a1130}

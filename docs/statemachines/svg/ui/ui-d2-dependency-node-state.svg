@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1774 600" width="1774" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-dependency-node-state" data-body="0 74 1774 526">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1774 600" width="1774" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-dependency-node-state" data-key="8dc8c2313f34" data-body="0 74 1774 526">
 <title id="t">Dependency diagram node state</title><desc id="d">Display state of one node of the upgrade and item dependency diagram (tech tree). Each refresh recomputes the state from ownership, the two parent nodes and running Handlung (action) records. A changed state closes the node's windows and rebuilds them with another frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

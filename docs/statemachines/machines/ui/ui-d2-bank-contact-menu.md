@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200). |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` `RegisterStatusText` | `d2_RunBankContactMenu.c:26` |
-| 1 | Not running | enter | `!frame_loop_alive` | Left | The frame loop ended before the first frame, so the bank view is left at once. |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` | `d2_RunBankContactMenu.c:27` |
-| 2 | Hotspot loop | click-meisterbrief | `ui_flag_200` | Hotspot loop | The player clicks the Meisterbrief (master's certificate) hotspot. Its purchase dialog opens. | `opened = 1` | `d2_OpenMeisterbriefDialog` | `d2_RunBankContactMenu.c:39` |
-| 3 | Hotspot loop | click-vermoegen | `ui_flag_200` | Hotspot loop | The player clicks the Vermoegensuebersicht (wealth overview) hotspot. A target selection for the wealth report opens. | `opened = 2` | `d2_SelectWealthOverviewTarget` | `d2_RunBankContactMenu.c:43` |
-| 4 | Hotspot loop | click-geldwechsel | `own_bank` | Hotspot loop | The player clicks money exchange in a bank they own. The owner's dialog for setting exchange terms opens. | `opened = 3` | `d2_RunGeldleiheWechselDialog` | `d2_RunBankContactMenu.c:49` |
-| 5 | Hotspot loop | click-geldwechsel |  | Hotspot loop | The player clicks money exchange in someone else's bank. The customer exchange dialog opens. | `opened = 5` | `d2_ShowMoneyExchangeDialog` | `d2_RunBankContactMenu.c:57` |
-| 6 | Hotspot loop | click-kredite | `own_bank` | Hotspot loop | The player clicks loans in a bank they own. The lender's dialog for granting credit opens. | `opened = 4` | `d2_RunKreditGeberDialog` | `d2_RunBankContactMenu.c:52` |
-| 7 | Hotspot loop | click-kredite |  | Hotspot loop | The player clicks loans in someone else's bank. The borrower's loan dialog opens. | `opened = 6` | `d2_ShowLoanDialog` | `d2_RunBankContactMenu.c:60` |
-| 8 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The bank view closes. |  |  | `d2_RunBankContactMenu.c:66` |
+| 0 | Not running | enter | `frame_loop_alive` | Hotspot loop | The player enters the bank. The status texts are cleared, one frame runs, and then every pass registers the clickable counters again (exchange and loan always, Meisterbrief and wealth overview with UI flag 0x200). |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` `RegisterStatusText` | `d2_RunBankContactMenu:11` |
+| 1 | Not running | enter | `!frame_loop_alive` | Left | The frame loop ended before the first frame, so the bank view is left at once. |  | `d2_ClearStatusTextSlots` `main_RunFrameLoop` | `d2_RunBankContactMenu:12` |
+| 2 | Hotspot loop | click-meisterbrief | `ui_flag_200` | Hotspot loop | The player clicks the Meisterbrief (master's certificate) hotspot. Its purchase dialog opens. | `opened = 1` | `d2_OpenMeisterbriefDialog` | `d2_RunBankContactMenu:24` |
+| 3 | Hotspot loop | click-vermoegen | `ui_flag_200` | Hotspot loop | The player clicks the Vermoegensuebersicht (wealth overview) hotspot. A target selection for the wealth report opens. | `opened = 2` | `d2_SelectWealthOverviewTarget` | `d2_RunBankContactMenu:28` |
+| 4 | Hotspot loop | click-geldwechsel | `own_bank` | Hotspot loop | The player clicks money exchange in a bank they own. The owner's dialog for setting exchange terms opens. | `opened = 3` | `d2_RunGeldleiheWechselDialog` | `d2_RunBankContactMenu:34` |
+| 5 | Hotspot loop | click-geldwechsel |  | Hotspot loop | The player clicks money exchange in someone else's bank. The customer exchange dialog opens. | `opened = 5` | `d2_ShowMoneyExchangeDialog` | `d2_RunBankContactMenu:42` |
+| 6 | Hotspot loop | click-kredite | `own_bank` | Hotspot loop | The player clicks loans in a bank they own. The lender's dialog for granting credit opens. | `opened = 4` | `d2_RunKreditGeberDialog` | `d2_RunBankContactMenu:37` |
+| 7 | Hotspot loop | click-kredite |  | Hotspot loop | The player clicks loans in someone else's bank. The borrower's loan dialog opens. | `opened = 6` | `d2_ShowLoanDialog` | `d2_RunBankContactMenu:45` |
+| 8 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The bank view closes. |  |  | `d2_RunBankContactMenu:51` |
 
 ## Events
 
@@ -86,4 +86,4 @@ stateDiagram-v2
 ## Notes
 
 - The loop has no right click handler of its own. It ends when main_RunFrameLoop returns 0.
-- After the Meisterbrief or wealth handler returns, sv_ClickedObjekt is read again and can match the exchange or loan hotspot in the same frame (lines 40-46).
+- After the Meisterbrief or wealth handler returns, sv_ClickedObjekt is read again and can match the exchange or loan hotspot in the same frame (d2_RunBankContactMenu:26-32).

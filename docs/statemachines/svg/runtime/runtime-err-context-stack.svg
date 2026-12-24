@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1299 354" width="1299" height="354" role="img" aria-labelledby="t d" data-machine="runtime-err-context-stack" data-body="0 74 1299 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1299 354" width="1299" height="354" role="img" aria-labelledby="t d" data-machine="runtime-err-context-stack" data-key="b56a3bfd8c48" data-body="0 74 1299 280">
 <title id="t">Error context stack</title><desc id="d">A fixed array of 0x84 byte frames that records what the game is doing (message, module, line). Code pushes a frame before a risky step and pops it after. Overflow, underflow and freeing a non-empty stack hit a breakpoint instruction.</desc>
 <style>
 .fa-bg{fill:#0a1130}

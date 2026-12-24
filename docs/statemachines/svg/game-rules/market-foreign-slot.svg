@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1089 844" width="1089" height="844" role="img" aria-labelledby="t d" data-machine="market-foreign-slot" data-body="0 74 1089 770">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1089 844" width="1089" height="844" role="img" aria-labelledby="t d" data-machine="market-foreign-slot" data-key="cb26b9bc4e2a" data-body="0 74 1089 770">
 <title id="t">Foreign town goods availability</title><desc id="d">For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there. Every market update adds 24 to 31 to the counter with byte wrap around; the good is offered while the counter is at most 0x80.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 961 524" width="961" height="524" role="img" aria-labelledby="t d" data-machine="ch-footstep-sound" data-body="0 74 961 450">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 961 524" width="961" height="524" role="img" aria-labelledby="t d" data-machine="ch-footstep-sound" data-key="939ac0e841c0" data-body="0 74 961 450">
 <title id="t">Footstep sound latch</title><desc id="d">ch_PlayFootstepSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

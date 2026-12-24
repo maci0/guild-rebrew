@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 307" width="620" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-berufsausbildung" data-body="0 74 620 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 307" width="620" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-berufsausbildung" data-key="61a9c3065ad0" data-body="0 74 620 233">
 <title id="t">Run: Berufsausbildung (vocational training)</title><desc id="d">Executes method 0x3a: the character sends a family member into vocational training. Message kind 0x5e carries the trainee, the payer, the chosen trade and the fee.</desc>
 <style>
 .fa-bg{fill:#0a1130}

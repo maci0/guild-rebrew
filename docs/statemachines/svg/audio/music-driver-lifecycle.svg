@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 756" width="560" height="756" role="img" aria-labelledby="t d" data-machine="music-driver-lifecycle" data-body="0 74 560 682">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 756" width="560" height="756" role="img" aria-labelledby="t d" data-machine="music-driver-lifecycle" data-key="6016942fcc55" data-body="0 74 560 682">
 <title id="t">Music drivers and update thread</title><desc id="d">msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.</desc>
 <style>
 .fa-bg{fill:#0a1130}
