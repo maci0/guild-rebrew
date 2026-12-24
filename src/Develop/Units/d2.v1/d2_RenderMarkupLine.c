@@ -157,7 +157,6 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 	D2_MARKUP_GLYPH* glyph;
 	char* tex;
 	int savedFlags;
-	int flags;
 #if !defined(REBREW_GOLD)
 	int back;
 #endif
@@ -197,15 +196,14 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 	for (i = 0; i < MARKUP_COUNT; i++) {
 		sum += MARKUP_TOKEN(i)->x_position;
 	}
-	flags = MARKUP_FLAGS(w);
-	if (flags & 8) {
+	if (MARKUP_FLAGS(w) & 8) {
 		base = 1;
 	}
 	else {
 		base = 0;
 	}
 #if !defined(REBREW_GOLD)
-	if (flags & 0x20) {
+	if (MARKUP_FLAGS(w) & 0x20) {
 		base += 2;
 	}
 #endif
@@ -217,16 +215,16 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 		}
 	}
 	x = xstart;
-	if ((flags & 0x80) && MARKUP_COUNT > 1 && flag == 0) {
+	if ((MARKUP_FLAGS(w) & 0x80) && MARKUP_COUNT > 1 && flag == 0) {
 		n = (xlimit - sum) - xstart;
 		cnt = MARKUP_COUNT - 1;
 		rem = n % cnt;
 		step = n / cnt;
 	}
-	else if (flags & MARKUP_WINDOW_ALIGN_RIGHT) {
+	else if (MARKUP_FLAGS(w) & MARKUP_WINDOW_ALIGN_RIGHT) {
 		x = (xlimit - (MARKUP_COUNT - 1) * step) - sum;
 	}
-	else if (flags & MARKUP_WINDOW_ALIGN_CENTER) {
+	else if (MARKUP_FLAGS(w) & MARKUP_WINDOW_ALIGN_CENTER) {
 		x = xstart + (((xlimit - (MARKUP_COUNT - 1) * step) - sum) - xstart) / 2;
 	}
 	for (i = 0; i < MARKUP_COUNT; i++) {
@@ -346,10 +344,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 					}
 				}
 				else {
-					for (j = 0;; j++) {
-						if (j >= MARKUP_LENGTH(MARKUP_TOKEN(i)->text)) {
-							break;
-						}
+					for (j = 0; j < MARKUP_LENGTH(MARKUP_TOKEN(i)->text); j++) {
 						lastc = MARKUP_TOKEN(i)->text[j];
 						if (lastc != '~') {
 							glyph = MARKUP_GLYPH(MARKUP_FONT_BANK, (unsigned char) lastc);
