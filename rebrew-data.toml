@@ -169993,7 +169993,8 @@ type = "GM_LAW_ENTRY[29]"
 size = 1044
 file = "src/Develop/DieGildeAddOn/game/law_table.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0068ff80"]
 name = "g_68ff80"
@@ -170010,7 +170011,8 @@ type = "GM_PRIVILEGE_FN[58]"
 size = 232
 file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x006995bc"]
 name = "g_6995bc"
@@ -180973,7 +180975,8 @@ type = "GM_LAW_ENTRY[29]"
 size = 1044
 file = "src/Develop/DieGildeAddOn/game/law_table.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x0063a500"]
 name = "g_68ff80"
@@ -180990,7 +180993,8 @@ type = "GM_PRIVILEGE_FN[58]"
 size = 232
 file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x006406f8"]
 name = "plt_PairTable"
@@ -188205,7 +188209,8 @@ name = "d3_MaterialChunkTable"
 size = 192
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b728"]
 type = "D3_CHUNK_ENTRY[3]"
@@ -188213,7 +188218,8 @@ name = "d3_MaterialListChunkTable"
 size = 36
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b74c"]
 type = "D3_CHUNK_ENTRY[5]"
@@ -188221,7 +188227,8 @@ name = "d3_FaceChunkTable"
 size = 60
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b788"]
 type = "D3_CHUNK_ENTRY[6]"
@@ -188229,7 +188236,8 @@ name = "d3_MeshChunkTable"
 size = 72
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0067b7d0"]
 type = "D3_CHUNK_ENTRY[4]"
@@ -188237,7 +188245,8 @@ name = "d3_ObjectChunkTable"
 size = 48
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDDETL.0x00625f20"]
 type = "D3_CHUNK_ENTRY[16]"
@@ -188245,7 +188254,8 @@ name = "d3_MaterialChunkTable"
 size = 192
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x00625fe0"]
 type = "D3_CHUNK_ENTRY[3]"
@@ -188253,7 +188263,8 @@ name = "d3_MaterialListChunkTable"
 size = 36
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x00626004"]
 type = "D3_CHUNK_ENTRY[5]"
@@ -188261,7 +188272,8 @@ name = "d3_FaceChunkTable"
 size = 60
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x00626040"]
 type = "D3_CHUNK_ENTRY[6]"
@@ -188269,7 +188281,8 @@ name = "d3_MeshChunkTable"
 size = 72
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x00626088"]
 type = "D3_CHUNK_ENTRY[4]"
@@ -188277,7 +188290,8 @@ name = "d3_ObjectChunkTable"
 size = 48
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLD.0x005fc6f8"]
 type = "D3_CHUNK_ENTRY[16]"
@@ -188285,7 +188299,8 @@ name = "d3_MaterialChunkTable"
 size = 192
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
 
 ["GOLD.0x005fc7b8"]
 type = "D3_CHUNK_ENTRY[3]"
@@ -188293,7 +188308,8 @@ name = "d3_MaterialListChunkTable"
 size = 36
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
 
 ["GOLD.0x005fc7dc"]
 type = "D3_CHUNK_ENTRY[5]"
@@ -188301,7 +188317,8 @@ name = "d3_FaceChunkTable"
 size = 60
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
 
 ["GOLD.0x005fc818"]
 type = "D3_CHUNK_ENTRY[6]"
@@ -188309,7 +188326,8 @@ name = "d3_MeshChunkTable"
 size = 72
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
 
 ["GOLD.0x005fc860"]
 type = "D3_CHUNK_ENTRY[4]"
@@ -188317,7 +188335,8 @@ name = "d3_ObjectChunkTable"
 size = 48
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
 
 ["GOLDDE.0x005fc6f8"]
 type = "D3_CHUNK_ENTRY[16]"
@@ -188325,7 +188344,8 @@ name = "d3_MaterialChunkTable"
 size = 192
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
 
 ["GOLDDE.0x005fc7b8"]
 type = "D3_CHUNK_ENTRY[3]"
@@ -188333,7 +188353,8 @@ name = "d3_MaterialListChunkTable"
 size = 36
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
 
 ["GOLDDE.0x005fc7dc"]
 type = "D3_CHUNK_ENTRY[5]"
@@ -188341,7 +188362,8 @@ name = "d3_FaceChunkTable"
 size = 60
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
 
 ["GOLDDE.0x005fc818"]
 type = "D3_CHUNK_ENTRY[6]"
@@ -188349,7 +188371,8 @@ name = "d3_MeshChunkTable"
 size = 72
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
 
 ["GOLDDE.0x005fc860"]
 type = "D3_CHUNK_ENTRY[4]"
@@ -188357,4 +188380,5 @@ name = "d3_ObjectChunkTable"
 size = 48
 file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
