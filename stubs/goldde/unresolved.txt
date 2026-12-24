@@ -1504,7 +1504,6 @@ d2_UpdateMouseHoverAndScroll.c.obj : error LNK2001: unresolved external symbol _
 d2_DestroyHudForm.c.obj : error LNK2001: unresolved external symbol _d2_CombatCommandFormId
 d2_DestroyHudOverlay.c.obj : error LNK2001: unresolved external symbol _d2_HudTreasuryLabelId
 d2_DestroyHudOverlay.c.obj : error LNK2001: unresolved external symbol _d2_HudUnusedBtnId
-d2_DestroyScrollPerga.c.obj : error LNK2001: unresolved external symbol _d2_ScrollPergaForm
 d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_TransporterPanelWinId
 d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_PersonPanelPortraitId
 d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_InfoPanelPickerBtnId
@@ -1997,8 +1996,6 @@ d3_MapImageToOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3
 d3_LoadTexture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
 d3_AnimateObjectToTransform.c.obj : error LNK2001: unresolved external symbol _g_14ce890
 d3_AppendVfsAssetPath.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedAssetPath
-d3_ApplyLightingVectorsToObject.c.obj : error LNK2001: unresolved external symbol _d3_NightLightVectors
-d3_ApplyLightingVectorsToObject.c.obj : error LNK2001: unresolved external symbol _d3_DayLightVectors
 d3_ApplyLobbySceneUpdate.c.obj : error LNK2001: unresolved external symbol _d3_LobbySceneDirty
 d3_ApplyLobbySceneUpdate.c.obj : error LNK2001: unresolved external symbol _g_9baa08
 d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
