@@ -180816,13 +180816,14 @@ kind = "FUNCTION"
 ["GOLD.0x004be790"]
 size = 329
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:37:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:24:06+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_CreateRouteWareSlot"
 symbol = "_d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
 
 ["GOLD.0x004be790".verification]
 source_hash = "b394d04dadc8654593a46bd0fb692b6d30c03c3b2eadccd2a8bf43817a74bafd"
@@ -180979,12 +180980,13 @@ kind = "FUNCTION"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+updated_at = "2026-12-24T17:24:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_DestroyElementTriple"
 symbol = "_d2_DestroyElementTriple"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
 
 ["GOLD.0x004be8e0".verification]
 source_hash = "f31075a8a8ddb5bc68880c778bf0a46e43f82bff7dd4174a3bb35f25a057ccca"
@@ -444317,13 +444319,14 @@ measured_at = "2026-12-23T12:21:46+00:00"
 ["GOLDDE.0x004be790"]
 size = 329
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:24:06+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 symbol = "_d2_CreateRouteWareSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
 
 ["GOLDDE.0x004be790".verification]
 source_hash = "b394d04dadc8654593a46bd0fb692b6d30c03c3b2eadccd2a8bf43817a74bafd"
@@ -444350,13 +444353,14 @@ measured_at = "2026-12-23T12:22:23+00:00"
 ["GOLDDE.0x004be8e0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:24:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_DestroyElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_DestroyElementTriple"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
 
 ["GOLDDE.0x004be8e0".verification]
 source_hash = "f31075a8a8ddb5bc68880c778bf0a46e43f82bff7dd4174a3bb35f25a057ccca"
@@ -604699,13 +604703,14 @@ updated_by = "test"
 ["GOLDDETL.0x004acb80"]
 size = 326
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:24:06+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 symbol = "_d2_CreateRouteWareSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
 
 ["GOLDDETL.0x004acb80".verification]
 source_hash = "b394d04dadc8654593a46bd0fb692b6d30c03c3b2eadccd2a8bf43817a74bafd"
@@ -604732,13 +604737,14 @@ measured_at = "2026-12-23T12:22:42+00:00"
 ["GOLDDETL.0x004accd0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:24:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "d2_DestroyElementTriple"
 kind = "FUNCTION"
 symbol = "_d2_DestroyElementTriple"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
 
 ["GOLDDETL.0x004accd0".verification]
 source_hash = "f31075a8a8ddb5bc68880c778bf0a46e43f82bff7dd4174a3bb35f25a057ccca"
@@ -837124,12 +837130,13 @@ updated_by = "test"
 size = 326
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:08:49+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+updated_at = "2026-12-24T17:24:06+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_CreateRouteWareSlot"
 kind = "FUNCTION"
 name = "d2_CreateRouteWareSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
 
 ["GOLDTL.0x004bf000".verification]
 source_hash = "b394d04dadc8654593a46bd0fb692b6d30c03c3b2eadccd2a8bf43817a74bafd"
@@ -837157,12 +837164,13 @@ measured_at = "2026-12-23T12:21:42+00:00"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
+updated_at = "2026-12-24T17:24:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_DestroyElementTriple"
 kind = "FUNCTION"
 name = "d2_DestroyElementTriple"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyElementTriple.c"
 
 ["GOLDTL.0x004bf150".verification]
 source_hash = "f31075a8a8ddb5bc68880c778bf0a46e43f82bff7dd4174a3bb35f25a057ccca"
