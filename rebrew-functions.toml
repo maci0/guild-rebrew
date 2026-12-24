@@ -91652,13 +91652,14 @@ updated_by = "test"
 ["GOLD.0x00459190"]
 size = 342
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T04:28:41+00:00"
-file = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:49:03+00:00"
+file = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 name = "d3_CalcMorphFrameWeights"
 symbol = "_d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
 
 ["GOLD.0x00459190".verification]
 source_hash = "f8278dde6d6592f142176df26647c4931c2e6f67f4449846528f55fe71646bf4"
@@ -409893,13 +409894,14 @@ updated_by = "test"
 ["GOLDDE.0x004591a0"]
 size = 342
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:49:03+00:00"
+file = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 name = "d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 symbol = "_d3_CalcMorphFrameWeights"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
 
 ["GOLDDE.0x004591a0".verification]
 source_hash = "925062dc00ae6373db429466d7f586f029f05644cb6dac1075e2dd4784e8b7f6"
@@ -559087,13 +559089,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0042ecd0"]
 size = 342
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:49:03+00:00"
+file = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 name = "d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 symbol = "_d3_CalcMorphFrameWeights"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
 
 ["GOLDDETL.0x0042ecd0".verification]
 source_hash = "f8278dde6d6592f142176df26647c4931c2e6f67f4449846528f55fe71646bf4"
@@ -757949,12 +757952,13 @@ measured_at = "2026-12-12T00:55:22+00:00"
 size = 342
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
+updated_at = "2026-12-24T19:49:03+00:00"
+file = "src/Develop/Units/d3/d3_BlendMeshVertices.c"
 symbol = "_d3_CalcMorphFrameWeights"
 kind = "FUNCTION"
 name = "d3_CalcMorphFrameWeights"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c"
 
 ["GOLDTL.0x004357b0".verification]
 source_hash = "f8278dde6d6592f142176df26647c4931c2e6f67f4449846528f55fe71646bf4"
