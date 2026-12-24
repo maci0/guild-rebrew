@@ -3236,3 +3236,11 @@ src/Develop/Units/d3/d3_SampleHeightmap.c	src/Develop/Units/d3/d3sm_RaycastScree
 src/Develop/Units/d3/d3_ClearObjectDrawRecord.c	src/Develop/Units/d3/d3_object.c	moved	proven	d3_ReleaseObjectResources	edition twins folded into one file, one body or two under REBREW_GOLD
 src/Develop/Units/d3/d3_VisitSceneNodes.c	src/Develop/Units/d3/d3_ProjectObjectVertices.c	moved	proven	d3_ProjectObjectVertices	file named after its only function
 src/Develop/Units/d3/d3_model_lifecycle.c	src/Develop/Units/d3/d3_ReleaseStockModel.c	moved	proven	d3_ReleaseStockModel	file named after its only function
+src/Develop/Units/d3/d3_MapImageToOctreePalette.c	src/Develop/Units/d3/d3_QuantizeImagePixels.c	moved	proven	d3_QuantizeImagePixels	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_VisitBuildingScene651c0.c	src/Develop/Units/d3/d3_CreateEntityFlagPennant.c	moved	proven	d3_CreateEntityFlagPennant	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c	src/Develop/Units/d3/d3_CreateParticleEmitter.c	moved	proven	d3_CreateParticleEmitter	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/gfx_CreateSurface.c	src/Develop/Units/d2.v1/d2_CreateSurface.c	moved	proven	d2_CreateSurface	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_CreateGuiWindow.c	src/Develop/Units/d2.v1/d2_CreateWindow.c	moved	proven	d2_CreateWindow	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_BlendLightSet.c	src/Develop/Units/d3/d3_BlendSceneLightingPreset.c	moved	proven	d3_BlendSceneLightingPreset	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_LoadTexture.c	src/Develop/Units/d3/d3_LoadOrReuseTexture.c	moved	proven	d3_LoadOrReuseTexture	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3sm_Build.c	src/Develop/Units/d3/d3sm_Rebuild.c	moved	proven	d3sm_Rebuild	edition twins folded into one file, one body or two under REBREW_GOLD

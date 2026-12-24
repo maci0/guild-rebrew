@@ -274,7 +274,6 @@ function(rebrew_client_path_order sources)
       "Units/d3/d3_SaveSceneFile.c|Units/vfs/d3_SaveSceneFile.c"
       "Units/d3/d3_SetObjectEvent.c|Units/m_alloc/d3_SetObjectEvent.c"
       "Units/d3/d3_UpdateParticleTimeAndAlpha.c|Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c"
-      "Units/d3/d3_VisitBuildingScene651c0.c|Unassigned/d3_VisitBuildingScene651c0.c"
       "Units/d3/d3_WriteEventTable.c|Units/vfs/d3_WriteEventTable.c"
       "Units/d3/d3_WriteSceneNodeTree.c|Units/vfs/d3_WriteSceneNodeTree.c"
       "Units/d3/d3_WriteSceneObjectCallback.c|Units/vfs/d3_WriteSceneObjectCallback.c"

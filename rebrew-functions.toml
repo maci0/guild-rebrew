@@ -41659,13 +41659,14 @@ measured_at = "2026-12-19T07:52:39+00:00"
 ["GOLD.0x00420e70"]
 size = 1427
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:24:22+00:00"
-file = "src/Develop/Units/d3/d3_MapImageToOctreePalette.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_QuantizeImagePixels.c"
 name = "d3_QuantizeImagePixels"
 symbol = "_d3_QuantizeImagePixels"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MapImageToOctreePalette.c"
 
 ["GOLD.0x00420e70".verification]
 source_hash = "03c3665adea36999bc2bc6b6fbc0be677b4268fb34286ed09aadd8a0a20debd7"
@@ -78322,13 +78323,14 @@ kind = "FUNCTION"
 ["GOLD.0x00449de0"]
 size = 898
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:13:28+00:00"
-file = "src/Develop/Units/d3/d3_BlendLightSet.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
 name = "d3_BlendSceneLightingPreset"
 symbol = "_d3_BlendSceneLightingPreset"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BlendLightSet.c"
 
 ["GOLD.0x00449de0".verification]
 source_hash = "e95b60a210f70b0e87280b8880db28a17295d8a73bf4d3e3121e3c93d4cdc44e"
@@ -89984,13 +89986,14 @@ updated_by = "test"
 ["GOLD.0x00457b20"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:57:31+00:00"
-file = "src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
 name = "d3_CreateParticleEmitter"
 symbol = "_d3_CreateParticleEmitter"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c"
 
 ["GOLD.0x00457b20".verification]
 source_hash = "a957cf8602dc3eb97c2bfbc9a4270d4f5b738cb3d2d3549f672baabee67655fa"
@@ -96324,13 +96327,14 @@ measured_at = "2026-12-12T00:56:28+00:00"
 ["GOLD.0x0045e610"]
 size = 2184
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:03:39+00:00"
-file = "src/Develop/Units/d3/d3sm_Build.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3sm_Rebuild.c"
 name = "d3sm_Rebuild"
 symbol = "_d3sm_Rebuild"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3sm_Build.c"
 
 ["GOLD.0x0045e610".verification]
 source_hash = "aa18b52d159ae54afb4d7f2cd7033d28cf770408d254f8ab913cd21a0516075b"
@@ -98901,13 +98905,14 @@ updated_by = "test"
 size = 1246
 status = "RELOC"
 note = "Goal73 native resource lookup/cache role, with Gold differences; Goal83 canonical four arguments: name pointer, full four-byte style, low-byte flags/control; SCENE_RESOURCE* or NULL result. Actual native1246-byte body remains unimplemented; registered source/symbol is an argument-aware NULL placeholder. Original identifier, TU and selected provider unknown. .scratch/goal73/terrain-services/ and .scratch/goal83-resource-thunk/REPORT.md."
-updated_by = "test"
-updated_at = "2026-12-24T03:04:04+00:00"
-file = "src/Develop/Units/d3/d3_LoadTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 name = "d3_LoadOrReuseTexture"
 symbol = "_d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTexture.c"
 
 ["GOLD.0x004605b0".verification]
 source_hash = "048c7ffe309dca11853b95b7908716ccc8f089b366118e63614081eb26d70541"
@@ -115553,13 +115558,14 @@ measured_at = "2026-12-23T12:20:39+00:00"
 ["GOLD.0x00472380"]
 size = 967
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:08:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateWindow.c"
 symbol = "_d2_CreateWindow"
 name = "d2_CreateWindow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c"
 
 ["GOLD.0x00472380".verification]
 source_hash = "03be7ea4dbd89efa09cc3f93a2f3276c25ee40e19c8336ac6cacdf0e7d058735"
@@ -123473,13 +123479,14 @@ updated_by = "test"
 ["GOLD.0x00478cb0"]
 size = 754
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:54:11+00:00"
-file = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 name = "d2_CreateSurface"
 symbol = "_d2_CreateSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
 
 ["GOLD.0x00478cb0".verification]
 source_hash = "574e453e9ff4d5713d33cac9a49eea8766ccf3be99430ab2233e25ad149421b3"
@@ -264211,13 +264218,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_CreateEntityFlagPennant.c"
 name = "d3_CreateEntityFlagPennant"
 symbol = "_d3_CreateEntityFlagPennant"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_VisitBuildingScene651c0.c"
+moved_from = "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c"
 
 ["GOLD.0x00528330".verification]
 source_hash = "8c2509b7f6790e8461d63e870cb7a3f30d12a14d24319e5c273111599b201de8"
@@ -387896,13 +387903,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00420e70"]
 size = 1427
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:16:51+00:00"
-file = "src/Develop/Units/d3/d3_MapImageToOctreePalette.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_QuantizeImagePixels.c"
 name = "d3_QuantizeImagePixels"
 kind = "FUNCTION"
 symbol = "_d3_QuantizeImagePixels"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MapImageToOctreePalette.c"
 
 ["GOLDDE.0x00420e70".verification]
 source_hash = "03c3665adea36999bc2bc6b6fbc0be677b4268fb34286ed09aadd8a0a20debd7"
@@ -403570,13 +403578,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00449de0"]
 size = 898
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:02:55+00:00"
-file = "src/Develop/Units/d3/d3_BlendLightSet.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_BlendSceneLightingPreset.c"
 name = "d3_BlendSceneLightingPreset"
 kind = "FUNCTION"
 symbol = "_d3_BlendSceneLightingPreset"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BlendLightSet.c"
 
 ["GOLDDE.0x00449de0".verification]
 source_hash = "e95b60a210f70b0e87280b8880db28a17295d8a73bf4d3e3121e3c93d4cdc44e"
@@ -408652,13 +408661,14 @@ updated_by = "test"
 ["GOLDDE.0x00457b30"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:57:52+00:00"
-file = "src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_CreateParticleEmitter.c"
 name = "d3_CreateParticleEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateParticleEmitter"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c"
 
 ["GOLDDE.0x00457b30".verification]
 source_hash = "a957cf8602dc3eb97c2bfbc9a4270d4f5b738cb3d2d3549f672baabee67655fa"
@@ -411216,13 +411226,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045e620"]
 size = 2184
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:06:37+00:00"
-file = "src/Develop/Units/d3/d3sm_Build.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3sm_Rebuild.c"
 name = "d3sm_Rebuild"
 kind = "FUNCTION"
 symbol = "_d3sm_Rebuild"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3sm_Build.c"
 
 ["GOLDDE.0x0045e620".verification]
 source_hash = "aa18b52d159ae54afb4d7f2cd7033d28cf770408d254f8ab913cd21a0516075b"
@@ -412158,13 +412169,14 @@ measured_at = "2026-12-22T17:23:57+00:00"
 ["GOLDDE.0x004605c0"]
 size = 1246
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T03:07:03+00:00"
-file = "src/Develop/Units/d3/d3_LoadTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 name = "d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 symbol = "_d3_LoadOrReuseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadTexture.c"
 
 ["GOLDDE.0x004605c0".verification]
 source_hash = "048c7ffe309dca11853b95b7908716ccc8f089b366118e63614081eb26d70541"
@@ -417926,13 +417938,14 @@ measured_at = "2026-12-23T12:21:00+00:00"
 ["GOLDDE.0x00472390"]
 size = 967
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:08:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateWindow.c"
 name = "d2_CreateWindow"
 kind = "FUNCTION"
 symbol = "_d2_CreateWindow"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c"
 
 ["GOLDDE.0x00472390".verification]
 source_hash = "03be7ea4dbd89efa09cc3f93a2f3276c25ee40e19c8336ac6cacdf0e7d058735"
@@ -420961,13 +420974,14 @@ measured_at = "2026-12-22T17:50:21+00:00"
 ["GOLDDE.0x00478cc0"]
 size = 754
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:23:22+00:00"
-file = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 name = "d2_CreateSurface"
 kind = "FUNCTION"
 symbol = "_d2_CreateSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
 
 ["GOLDDE.0x00478cc0".verification]
 source_hash = "574e453e9ff4d5713d33cac9a49eea8766ccf3be99430ab2233e25ad149421b3"
@@ -487077,14 +487091,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005282f0"]
 size = 160
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T03:03:50+00:00"
-file = "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:09+00:00"
+file = "src/Develop/Units/d3/d3_CreateEntityFlagPennant.c"
 name = "d3_CreateEntityFlagPennant"
 kind = "FUNCTION"
 symbol = "_d3_CreateEntityFlagPennant"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_VisitBuildingScene651c0.c"
+moved_from = "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c"
 
 ["GOLDDE.0x005282f0".verification]
 source_hash = "8c2509b7f6790e8461d63e870cb7a3f30d12a14d24319e5c273111599b201de8"
@@ -1373323,14 +1373337,6 @@ evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+
 source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x533a31, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c".d3_CreateParticleEmitter.GOLD]
-source_hash = "af0f725fced9429379a3341c87e388a411a48fd235c81f309d6dda56448215a5"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bcc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c".d3_CreateParticleEmitter.GOLDDE]
-source_hash = "af0f725fced9429379a3341c87e388a411a48fd235c81f309d6dda56448215a5"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bdc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/Units/d3/d3_CreateHardwareTexture.c".d3_CreateHardwareTexture.GOLD]
 source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613e2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1373756,22 +1373762,6 @@ evidence = "The native GOLD code has this block in d3_RenderFloor at 0x4448a6, 0
 source_hash = "8403d052f1678a3deb5d92957f580b654b34886f5285a1805e9acee7e07bb7b9"
 evidence = "The native GOLDDE code has this block in d3_RenderFloor at 0x4448a6, 0x444902, 0x444956, 0x4449b7, 0x444a0b, 0x444edc, 0x444f30, 0x444f94, 0x444fe8, 0x445466, 0x4454b4, 0x445505, 0x445554, 0x4455a4, 0x4455f6, 0x445a93, 0x445ae6, 0x445b3b: count in ebx, lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx, then a byte, a dword and a byte rep pass. No MSVC 6 memcpy or memset spelling computes the alignment that way, and the same block stands in unrelated functions of every client (docs/handwritten-asm.md)."
 
-[source.definitions."src/Develop/Units/d3/d3_LoadTexture.c".d3_LoadOrReuseTexture.GOLD]
-source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46072a, 0x460918, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_LoadTexture.c".d3_LoadOrReuseTexture.GOLDDE]
-source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46073a, 0x460928, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3sm_Build.c".d3sm_Rebuild.GOLD]
-source_hash = "d171a66b4c8eef03b91a4ce88ef0ec2ae181d25a0830bf905d77638f942d5ebe"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e719, 0x45ea82, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3sm_Build.c".d3sm_Rebuild.GOLDDE]
-source_hash = "d171a66b4c8eef03b91a4ce88ef0ec2ae181d25a0830bf905d77638f942d5ebe"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c".ls_CaptureSavePreview.GOLD]
 source_hash = "0ef4ffee898b7b2b351c835837dc878c47bcd32b3214516fb852493848766176"
 evidence = "Inference: original inline assembly fill macro at the native sites 0x5d7388 and 0x5d73fb. Fixed EBX count, LEA ECX,[EDI+EDI*2]; AND ECX,3 alignment and three REP STOS passes (byte, dword, byte), the same core as in the other reviewed definitions; no MSVC 6 memset spelling emits it (docs/handwritten-asm.md)."
@@ -1374040,6 +1374030,30 @@ evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same stru
 [source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLDDE]
 source_hash = "f3acd4373e12c57df71f5c6402c26f0a169e3830b54006938f007f661392c0d6"
 evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_CreateParticleEmitter.c".d3_CreateParticleEmitter.GOLD]
+source_hash = "97a3a712c651746c4fe511cd8e41fddccb5326e19e1daf7fcfd91f5eb783acd7"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bcc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_CreateParticleEmitter.c".d3_CreateParticleEmitter.GOLDDE]
+source_hash = "97a3a712c651746c4fe511cd8e41fddccb5326e19e1daf7fcfd91f5eb783acd7"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bdc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3sm_Rebuild.c".d3sm_Rebuild.GOLD]
+source_hash = "d171a66b4c8eef03b91a4ce88ef0ec2ae181d25a0830bf905d77638f942d5ebe"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e719, 0x45ea82, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3sm_Rebuild.c".d3sm_Rebuild.GOLDDE]
+source_hash = "d171a66b4c8eef03b91a4ce88ef0ec2ae181d25a0830bf905d77638f942d5ebe"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45e729, 0x45ea92, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_LoadOrReuseTexture.c".d3_LoadOrReuseTexture.GOLD]
+source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46072a, 0x460918, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_LoadOrReuseTexture.c".d3_LoadOrReuseTexture.GOLDDE]
+source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46073a, 0x460928, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
