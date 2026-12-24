@@ -271,11 +271,9 @@ typedef struct ShadowDecalUv {
 	float dv;
 } ShadowDecalUv;
 
-/* origin of the floor grid (+0x90), which the record does not declare */
-#define FLOOR_ORIGIN(floor) ((float*) &(floor)->pad_30[0x60])
-
 /* bounds is x0, x1, z0, z1; samples each floor chunk in it at the chunk's current step.
    Bit 7 of the subdivision map picks the diagonal of a cell. */
+/* ADDRESS: GOLD 0x0045af40 */
 /* ADDRESS: GOLDDE 0x0045af50 */
 char d3_BuildShadowLodMesh(
 	D3_FLOOR_GOLD* floor,
@@ -326,9 +324,9 @@ char d3_BuildShadowLodMesh(
 	ShadowDecalPos* pos;
 	ShadowDecalFaceUv* faceUv;
 
-	origin[0] = FLOOR_ORIGIN(floor)[0];
-	origin[1] = FLOOR_ORIGIN(floor)[1];
-	origin[2] = FLOOR_ORIGIN(floor)[2];
+	origin[0] = floor->origin[0];
+	origin[1] = floor->origin[1];
+	origin[2] = floor->origin[2];
 	sx = floor->horizontalCellSize.f32;
 	sy = floor->heightUnitScale.f32;
 	sz = floor->negativeCellStep;
@@ -454,6 +452,7 @@ char d3_BuildShadowLodMesh(
 }
 
 /* bounds is x0, x1, z0, z1; every grid corner in it becomes a point, every cell two triangles */
+/* ADDRESS: GOLD 0x0045b500 */
 /* ADDRESS: GOLDDE 0x0045b510 */
 char d3_BuildShadowGridMesh(
 	int* bounds,
