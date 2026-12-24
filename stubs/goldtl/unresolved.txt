@@ -10893,12 +10893,6 @@ loadsave.c.obj : error LNK2001: unresolved external symbol _cm_NextActionChainId
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_save_info
 loadsave.c.obj : error LNK2001: unresolved external symbol _g_recv_game_buffer
 gv_UpdateGraveyardPlots.c.obj : error LNK2001: unresolved external symbol _gv_GravePlotProgressDecayByType
-gm_law_entries.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_FindLawByKindAndSub.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_ObjTriggerRandomCrime.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_ObjTriggerMultiCrimes.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-ls_SaveCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
-ls_LoadCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
 cut_ExecuteProzessPunishment.c.obj : error LNK2001: unresolved external symbol _g_85a0a2
 gm_AdvanceTitle.c.obj : error LNK2001: unresolved external symbol _g_85a0a2
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_85a0a2

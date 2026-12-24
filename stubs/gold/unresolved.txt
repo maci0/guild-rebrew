@@ -8119,10 +8119,6 @@ gm_EquipDuelist.c.obj : error LNK2001: unresolved external symbol _gm_DuelistEqu
 gm_RebuildLoadedReferences.c.obj : error LNK2001: unresolved external symbol _gm_DuelistEquippedItems
 init_LocalData.c.obj : error LNK2001: unresolved external symbol _gm_DuelistEquippedItems
 loadsave.c.obj : error LNK2001: unresolved external symbol _gm_DuelistEquippedItems
-gm_FindLawByKindAndSub.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_ObjTriggerMultiCrimes.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_ObjTriggerRandomCrime.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
-gm_law_entries.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
 d3_ReleaseLightSlot.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
 d3_ReleaseSlot170.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
 d3_UpdateCannonProjectiles.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
@@ -9608,8 +9604,6 @@ ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6fa
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_7585e4
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f2620
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f261c
-ls_LoadCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
-ls_SaveCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionMapOrSpeed
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionMapOrSpeed
 d2_ShowServerBrowser.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionMapOrSpeed
