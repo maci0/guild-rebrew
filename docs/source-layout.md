@@ -56,7 +56,7 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
-| `d3_InitSnowMipMaps` | `Units/d3_tools/` | Gold 0x416980 cites `d3_tools.c` directly |
+| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
 
