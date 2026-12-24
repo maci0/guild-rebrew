@@ -11674,16 +11674,6 @@ d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d
 d3_BlendLightSet.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
-d3_UpdateObjectLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_WriteSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_RenderFloor.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_SetSceneLightColor.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_UpdateAnimatedObjectLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_BlendLightSet.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
-d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_WinterAmbientColorPresets
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SummerAmbientColorPresets
 d3_AssignOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3_OctreePalette

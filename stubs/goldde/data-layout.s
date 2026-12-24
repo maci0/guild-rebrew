@@ -186,7 +186,6 @@ VAR _d3_MaxLightingUpdateVerts, 0x5fcc70
 VAR _g_5fcc70, 0x5fcc70
 VAR _d3_SceneFogDistance, 0x5fcc74
 VAR _g_5fcc74, 0x5fcc74
-VAR _d3_SceneAmbientColor, 0x5fcc78
 VAR _d3_TerrainSurfaceNames, 0x5fcfa0
 VAR _d3_DefaultMipLevels, 0x5fd0b0
 VAR _g_5fd0b0, 0x5fd0b0

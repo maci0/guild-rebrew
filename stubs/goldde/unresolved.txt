@@ -2002,7 +2002,6 @@ d3_ApplyLightingVectorsToObject.c.obj : error LNK2001: unresolved external symbo
 d3_ApplyLobbySceneUpdate.c.obj : error LNK2001: unresolved external symbol _d3_LobbySceneDirty
 d3_ApplyLobbySceneUpdate.c.obj : error LNK2001: unresolved external symbol _g_9baa08
 d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
-d3_UpdateObjectLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneAmbientColor
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_WinterAmbientColorPresets
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SummerAmbientColorPresets
 d3_AssignOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3_OctreePalette
