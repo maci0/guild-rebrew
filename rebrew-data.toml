@@ -3900,15 +3900,15 @@ built_va = "0x7471a1"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x007e5360"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:54:09+00:00"
 size = 589824
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLD.0x007e5360".verification]
 status = "DISPLACED"
@@ -8279,14 +8279,15 @@ built_va = "0x882bc0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00869480"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:54:09+00:00"
 size = 589824
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLDTL.0x00869480".verification]
 status = "DISPLACED"

@@ -1437,6 +1437,8 @@ int gm_InitGameData(char* dir)
 void* ahm_GetWorkshopOwner(unsigned char* e);
 int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog);
+float amt_CalcOfficeFavor(void*, void*, int, unsigned int);
+void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 int gm_SumQueryEntryValues(int list, unsigned char town);
 void he_PostEntityMessage(int, int, int, int, int, char*);
@@ -16379,17 +16381,29 @@ int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 	return d2_DependencyDiagramFormId;
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x004fa640 */
+/* ADDRESS: GOLDDE 0x0050c4d0 */
 void d2_CloseDependencyDiagram(void)
 {
 	d2_DestroyForm(d2_DependencyDiagramFormId);
 }
-#endif
 #undef DIAGRAM_FORM_STRIDE
 #undef INIT_DEP_WIN
+
+/* ADDRESS: GOLDDETL 0x004fa650 */
+/* ADDRESS: GOLDDE 0x0050c4e0 */
+void gm_DebitCityTreasury(int amount)
+{
+	char* e;
+	OBJECT_INSTANCE* r;
+
+	e = gm_GetGuildHall(1);
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 2, 6, 0, 0x115);
+	cm_RequestTransferCurrencyNoKill(-1, r->entity_id.s32, (*(char*) &gm_ActiveTownIndex), amount);
+}
 #endif /* !REBREW_SERVER */
 
+#if defined(REBREW_SERVER)
 int gm_GetRelationship(int a, int b)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -16399,28 +16413,308 @@ int gm_GetRelationship(int a, int b)
 	}
 	return (signed char) g_relationship_matrix_primary[a * 0x300 + b];
 }
-
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int gm_HasNoGuildHouse(char* entity)
+#else
+/* ADDRESS: GOLD 0x0050c520 */
+/* ADDRESS: GOLDTL 0x0050f950 */
+/* ADDRESS: GOLDDETL 0x004fa690 */
+/* ADDRESS: GOLDDE 0x0050c520 */
+int gm_GetEntityRelation(int row, int column)
 {
-	unsigned char* e;
-	int i;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7279, "gm_HasNoGuildHouse(): enter", 1);
-	if (entity[0x1b1] == 0) {
-		return 0;
+	if (row == column) {
+		return 0x7f;
 	}
-	e = g_entity_ptr;
-	for (i = 0; i < 0x100; i++, e += 0xa9) {
-		if (*e != 0 && g_entity_type_table[*e * 0x24d] == 4 && *(int*) (e + 0x65) == *(int*) (entity + 4)) {
-			return 0;
-		}
-	}
-	return 1;
+	return (signed char) *(((char*) gm_EntityRelationMatrix) + row * 768 + column);
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+/* Favor of an entity towards a target: relation, building techs, office and
+ * special objects, clamped to 0..100. */
+/* ADDRESS: GOLDTL 0x0050f980 */
+/* ADDRESS: GOLDDETL 0x004fa6c0 */
+/* ADDRESS: GOLDDE 0x0050c550 */
+float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags)
+{
+	unsigned int owned_building_quality;
+	unsigned char* entity;
+	int secondOffset;
+	unsigned int entityIndex;
+	float normalized_relation;
+	float score;
+	int office_template_group;
+	unsigned char target_role_level;
+	int building_or_actor_address;
+	unsigned int packed_penalty;
+	unsigned int building_type;
+	char* building_prototype;
+	unsigned int qual;
+	char q[0x18];
+	int firstOffset;
+
+	score = 0.0f;
+	if (entityId == targetId) {
+		return 1e+02f;
+	}
+	if (entityId == 0xffff || targetId == 0xffff) {
+		return 5e+01f;
+	}
+	firstOffset = entityId * 0x21c;
+	building_or_actor_address = *(int*) (firstOffset + ((int) &gm_EntitySlotTable + 0x170));
+	if (building_or_actor_address) {
+		score = gm_GetBuildingTechEffect((void*) building_or_actor_address, 4, 1);
+	}
+	if (*(char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x166))) {
+		amt_GetRoleTemplate(*(unsigned char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x166)), (Rec18_68da68*) q);
+		office_template_group = *(int*) (q + 4);
+		if (office_template_group == 4) {
+			building_or_actor_address = (int) gm_GetGuildHall(1);
+			if (building_or_actor_address) {
+				score = (float) gm_GetBuildingTechEffect((void*) building_or_actor_address, 4, 1) + score;
+			}
+		}
+	}
+	if (*(unsigned char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x169)) >= 0x1e &&
+		*(unsigned char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x169)) <= 0x21) {
+		building_type = 0;
+		switch (*(unsigned char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x169))) {
+		case 0x1f:
+			building_type = 0x18;
+			break;
+		case 0x20:
+			building_type = 0x19;
+			break;
+		case 0x21:
+			building_type = 0x1a;
+			break;
+		case 0x1e:
+			building_type = 0x17;
+			break;
+		}
+		building_or_actor_address = (int) gm_StartFilteredEntitySearch(1, 5, building_type);
+		if (building_or_actor_address && !(*(unsigned char*) (building_or_actor_address + 0x5a) & 1)) {
+			score = (float) gm_GetBuildingTechEffect((void*) building_or_actor_address, 4, 1) + score;
+		}
+	}
+	normalized_relation =
+		(float) (*(char*) (entityId * 0x300 + (int) gm_EntityRelationMatrix + targetId) + 0x7f) * 0.003921569f;
+	score = normalized_relation * 1e+02f + score;
+	entityIndex = 0;
+	qual = 0;
+	entity = (unsigned char*) (unsigned int) g_entity_ptr;
+	do {
+		if (*entity && *(short*) (entity + 0x27) == *(short*) (firstOffset + (int) &gm_EntitySlotTable)) {
+			building_prototype = (char*) ((unsigned int) *entity * 0x24d + (unsigned int) lpGebaeudePROT);
+			if (*building_prototype == '!') {
+				owned_building_quality = (unsigned char) building_prototype[0x247];
+				if (owned_building_quality > qual) {
+					qual = owned_building_quality;
+				}
+			}
+			if (3 <= qual) {
+				break;
+			}
+		}
+		entityIndex += 1;
+		entity = entity + 0xa9;
+	} while (entityIndex < 0x100);
+	building_or_actor_address = firstOffset + (int) &gm_EntitySlotTable;
+	secondOffset = targetId * 0x21c;
+	score = amt_CalcOfficeFavor(
+				(void*) building_or_actor_address,
+				(void*) (secondOffset + (int) &gm_EntitySlotTable),
+				qual,
+				flags
+			) +
+			score;
+	if (*(char*) (secondOffset + ((int) &gm_EntitySlotTable + 0x166))) {
+		amt_GetRoleTemplate(*(unsigned char*) (secondOffset + ((int) &gm_EntitySlotTable + 0x166)), (Rec18_68da68*) q);
+		target_role_level = *(unsigned char*) (q + 8);
+		if (target_role_level > 0 && target_role_level < 4) {
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x155);
+			score = (float) (int) targetId * 1e+01f + score;
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x15d);
+			score = (float) (int) targetId * 1e+01f + score;
+		}
+		else if (target_role_level > 3 && target_role_level < 8) {
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x157);
+			score = (float) (int) targetId * 1e+01f + score;
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x15f);
+			score = (float) (int) targetId * 8.0f + score;
+		}
+		else if (target_role_level > 7 && target_role_level < 10) {
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x159);
+			score = (float) (int) targetId * 7.0f + score;
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x165);
+			score = (float) (int) targetId * 7.0f + score;
+			targetId = gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x166);
+			score = (float) (int) targetId * 15.0f + score;
+		}
+	}
+	if (gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x2b6)) {
+		if (*(char*) (secondOffset + ((int) &gm_EntitySlotTable + 0x166))) {
+			score = score + 5.0f;
+		}
+		if (*(unsigned int*) (secondOffset + ((int) &gm_EntitySlotTable + 0x1cc)) & 0x3e00) {
+			score = score + 5.0f;
+		}
+	}
+	if (*(int*) (secondOffset + ((int) &gm_EntitySlotTable + 0x16c)) &&
+		*(unsigned short*) (*(int*) (secondOffset + ((int) &gm_EntitySlotTable + 0x16c)) + 0x27) == entityId) {
+		score = (float) gm_HasActiveSpecialObject((char*) building_or_actor_address, 0x16b) * 7.0f + score;
+	}
+	packed_penalty = *(unsigned int*) (firstOffset + ((int) &gm_EntitySlotTable + 0x2c)) >> 0xe & 7;
+	if (packed_penalty && *(char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x9)) !=
+							  *(char*) (secondOffset + ((int) &gm_EntitySlotTable + 0x9))) {
+		score = score - (float) (packed_penalty * 3);
+	}
+	packed_penalty = *(unsigned int*) (firstOffset + ((int) &gm_EntitySlotTable + 0x2c)) >> 0x17 & 3;
+	if (packed_penalty) {
+		score = score - (float) (packed_penalty * 3);
+	}
+	if (score < 1e+02f) {
+		if (score > flt_0_0) {
+			return score;
+		}
+		return flt_0_0;
+	}
+	return 1e+02f;
+}
+
+/* ADDRESS: GOLDDETL 0x004faaf0 */
+/* ADDRESS: GOLDDE 0x0050c980 */
+float gm_CalcAvgEntityFavor(int entityIdx, int count, int* ids)
+{
+	float sum;
+	int cnt;
+	int i;
+	unsigned short* e;
+
+	cnt = 0;
+	sum = 0;
+	for (i = 0; i < count; i++) {
+		if (ids[i] != -1) {
+			e = (unsigned short*) gm_LookupEntityRecordById(ids[i]);
+			if (e != 0) {
+				sum = gm_CalcEntityFavor(entityIdx, *e, 0) + sum;
+				cnt++;
+			}
+		}
+	}
+	if (cnt != 0) {
+		return (sum * 0.01 / cnt);
+	}
+	return 0.5f;
+}
+
+/* ADDRESS: GOLDDETL 0x004fab80 */
+/* ADDRESS: GOLDDE 0x0050ca10 */
+void gm_AdjustOfficeHoldersFavor(unsigned short entityId, int delta)
+{
+	int i;
+
+	for (i = 0; i < 768; i++) {
+		if (((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])[0x166] != 0) {
+			cm_RequestCopyEntityData(entityId, i, delta, 1);
+		}
+	}
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0050fe80 */
+int gm_FindLowestRelationSlot(char* base)
+{
+	float best;
+	int best_index;
+	int i;
+	int value;
+
+	best = 1.0e10f;
+	best_index = -1;
+	for (i = 0; i < 768; i++) {
+		if (*(unsigned short*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])) != 0xffff) {
+			value = (signed char) base[(int) gm_EntityRelationMatrix + i * 0x300];
+			if (value < best) {
+				best = value;
+				best_index = i;
+			}
+		}
+	}
+	return best_index;
+}
+#endif
+
+/* ADDRESS: GOLDDETL 0x004fabc0 */
+/* ADDRESS: GOLDDE 0x0050ca50 */
+void gm_ChangeObjektZustand(int id, int delta)
+{
+	char buf[0x80];
+	char v;
+	unsigned char* r;
+
+	v = delta;
+	r = (unsigned char*) gm_QueryEntities(0, 2, 7, 1, id);
+	if (r == 0) {
+		sprintf(buf, "gm_ChangeObjektZustand():Could not find Object-ID: %i", id);
+		return;
+	}
+	if (r[0x12] + delta < 0) {
+		v = 0;
+	}
+	cm_BeginPacketFieldDelta((char*) r, id);
+	cm_AppendPacketFieldValue(1, 1, 0x12, &v);
+	cm_RequestChangeAttribute();
+}
+
+/* ADDRESS: GOLDDETL 0x004fac40 */
+/* ADDRESS: GOLDDE 0x0050cad0 */
+void gm_AdjustGebaeudeCondition(char* o, int delta)
+{
+	char d;
+	char other[0x400];
+	char same[0x400];
+	unsigned char* rec;
+	char* p;
+
+	d = delta;
+	if (delta + o[0x5c] < 0) {
+		d = -o[0x5c];
+	}
+	if (delta + o[0x5c] > 100) {
+		d = 100 - o[0x5c];
+	}
+	cm_BeginPacketFieldDelta(o, *(int*) (o + 1));
+	cm_AppendPacketFieldValue(1, 1, 0x5c, &d);
+	cm_RequestChangeAttribute();
+	if (*o != 0 && d + o[0x5c] <= 0) {
+		rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *o];
+		if (*rec != 0xf && *rec != 0x1c && *rec != 0x1b && *rec != 0xa && *rec != 6 && *rec < 0x17 && *rec != 0x10) {
+			for (p = gm_EntityIdField; (int) p < (int) (gm_EntityIdField + 0x65400); p += sizeof(ENTITY_RECORD)) {
+				if (*(unsigned char*) (p - 2) == 6 || *(unsigned char*) (p - 2) == 7) {
+					if (*(unsigned short*) (p - 4) != *(unsigned short*) (o + 0x27)) {
+						io_FormatTextBuffer(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
+						he_PostEntityMessage(*(int*) p, -1, (int) other, 0, 0x5fe, "_NACHRICHTEN_HS_67");
+					}
+					else {
+						io_FormatTextBuffer(same, 0x1c53, o);
+						he_PostEntityMessage(*(int*) p, -1, (int) same, 0, 0x5fe, "_NACHRICHTEN_HS_66");
+					}
+				}
+			}
+			cm_RequestDestroyBuilding(*(int*) (o + 1));
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x005100f0 */
+/* ADDRESS: GOLDDETL 0x004fadc0 */
+/* ADDRESS: GOLDDE 0x0050cc50 */
+void gm_ModifyHealth(int id, int amount)
+{
+	cm_RequestModifyHealth(id, amount);
+}
+#endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10018690 */
 void gm_EntitySetField(void)
 {
@@ -16445,6 +16739,76 @@ void gm_EntitySetField(void)
 		entity = (int) gm_FindNextFilteredEntity();
 	} while (entity);
 }
+#else
+/* ADDRESS: GOLDTL 0x00510100 */
+/* ADDRESS: GOLDDETL 0x004fadd0 */
+/* ADDRESS: GOLDDE 0x0050cc60 */
+void gm_ResetWarehouseStock(void)
+{
+	char* entity;
+	int state;
+
+	entity = (char*) gm_StartFilteredEntitySearch(1, 0, 0x1e);
+	while (entity != 0) {
+		state = 2;
+		entity = (char*) gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xff);
+		if (entity != 0) {
+			entity = (char*) gm_QueryEntities(*(int*) (entity + 0x14), 1, 5);
+			while (entity != 0) {
+				if (*(int*) (entity + 0xe) != state) {
+					*(int*) (entity + 0xe) = state;
+				}
+				entity = gm_NextEntityQueryMatch();
+			}
+		}
+		entity = gm_FindNextFilteredEntity();
+	}
+}
+#endif
+
+#if defined(REBREW_SERVER)
+int gm_HasNoGuildHouse(char* entity)
+{
+	unsigned char* e;
+	int i;
+
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7279, "gm_HasNoGuildHouse(): enter", 1);
+	if (entity[0x1b1] == 0) {
+		return 0;
+	}
+	e = g_entity_ptr;
+	for (i = 0; i < 0x100; i++, e += 0xa9) {
+		if (*e != 0 && g_entity_type_table[*e * 0x24d] == 4 && *(int*) (e + 0x65) == *(int*) (entity + 4)) {
+			return 0;
+		}
+	}
+	return 1;
+}
+#else
+/* ADDRESS: GOLD 0x0050ccd0 */
+/* ADDRESS: GOLDTL 0x00510170 */
+/* ADDRESS: GOLDDETL 0x004fae40 */
+/* ADDRESS: GOLDDE 0x0050ccd0 */
+int gm_IsActiveWithoutThievesGuild(char* a)
+{
+	char* p;
+	int i;
+
+	if (a[0x1b1] == 0) {
+		return 0;
+	}
+	p = ((char*) lpGebaeudeINST);
+	for (i = 0; i < 0x100; i++) {
+		if (*p != 0 && ((char) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *p].category) == 4 &&
+			*(int*) (p + 0x65) == *(int*) (a + 4)) {
+			return 0;
+		}
+		p += 0xa9;
+	}
+	return 1;
+}
+#endif
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0050cd40 */
@@ -16524,7 +16888,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 
 /* The server link discards its building upgrade counts. */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_CountHouseUpgradesA(char* house)
 {
 	int n;
@@ -16543,9 +16907,28 @@ int gm_CountHouseUpgradesA(char* house)
 	}
 	return n;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004fb0d0 */
+/* ADDRESS: GOLDDE 0x0050cf60 */
+int gm_CountBuildingExtensions(char* p)
+{
+	int r;
+
+	r = 1;
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x27a) != 0) {
+		r = 2;
+	}
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x27b) != 0) {
+		r++;
+	}
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x292) != 0) {
+		r++;
+	}
+	return r;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_CountHouseUpgradesB(char* house)
 {
 	int n;
@@ -16567,9 +16950,31 @@ int gm_CountHouseUpgradesB(char* house)
 	}
 	return n;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004fb140 */
+/* ADDRESS: GOLDDE 0x0050cfd0 */
+int gm_GetBuildingSlotCapacity(char* p)
+{
+	int r;
+
+	r = 2;
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x274) != 0) {
+		r = 3;
+	}
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x27e) != 0) {
+		r++;
+	}
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x28e) != 0) {
+		r++;
+	}
+	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x291) != 0) {
+		r++;
+	}
+	return r;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_CountHouseUpgradesC(char* house)
 {
 	int n;
@@ -16585,9 +16990,25 @@ int gm_CountHouseUpgradesC(char* house)
 	}
 	return n;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004fb1d0 */
+/* ADDRESS: GOLDDE 0x0050d060 */
+int gm_GetBuildingBonusTier(BUILDING_RECORD* building)
+{
+	int n;
+
+	n = 1;
+	if (gm_QueryEntities(building->object_list_head.s32, 2, 6, 0, 0x285)) {
+		n = 2;
+	}
+	if (gm_QueryEntities(building->object_list_head.s32, 2, 6, 0, 0x288)) {
+		n++;
+	}
+	return n;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_CountHouseUpgradesD(char* house)
 {
 	int n;
@@ -16599,6 +17020,22 @@ int gm_CountHouseUpgradesD(char* house)
 		n = 7;
 	}
 	if (gm_QueryEntities(*(int*) (house + 0x5d), 2, 6, 0, 0x289)) {
+		n += 3;
+	}
+	return n;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004fb220 */
+/* ADDRESS: GOLDDE 0x0050d0b0 */
+int gm_GetBuildingOptionCount(char* building)
+{
+	int n;
+
+	n = 4;
+	if (gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x284)) {
+		n = 7;
+	}
+	if (gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x289)) {
 		n += 3;
 	}
 	return n;
