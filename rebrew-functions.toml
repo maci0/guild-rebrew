@@ -141932,13 +141932,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x00494e60"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:19:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 symbol = "_am_InitMethods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLD.0x00494e60".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -142038,13 +142039,14 @@ updated_by = "test"
 size = 579
 status = "RELOC"
 note = "Attested am_RegisterMethod diagnostic; shared reconstructed C89 body and header layout inferred from TL494ed0/Gold495510. Complete579-byte proof,27 operands,seven literal uses and41 rejecting controls per target: .scratch/goal66/method-production-proof.json. Explicit native memcpy call retained with inferred pragma function(memcpy). Callback slots remain opaque address views. Global full extents/storage owners and client raw-link providers unresolved."
-updated_by = "test"
-updated_at = "2026-11-29T10:06:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 symbol = "_am_RegisterMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLD.0x00495510".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -142136,13 +142138,14 @@ kind = "FUNCTION"
 ["GOLD.0x00495760"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 symbol = "_ai_PushActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLD.0x00495760".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -142241,12 +142244,13 @@ updated_by = "test"
 size = 7
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 symbol = "_ai_PopActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 [["GOLD.0x00495780".binding_history]]
 action = "retire"
@@ -142304,12 +142308,13 @@ measured_at = "2026-12-24T22:14:49+00:00"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_IsMethodActive"
 kind = "FUNCTION"
 name = "ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLD.0x00495790".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -142336,13 +142341,14 @@ measured_at = "2026-12-24T22:14:49+00:00"
 ["GOLD.0x004957c0"]
 size = 625
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-08T17:53:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 symbol = "_ai_SelectEntityMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLD.0x004957c0".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -142441,13 +142447,14 @@ updated_by = "verify"
 ["GOLD.0x00495a40"]
 size = 646
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:29:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 symbol = "_ai_SelectBestMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLD.0x00495a40".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -142540,13 +142547,14 @@ kind = "FUNCTION"
 ["GOLD.0x00495cd0"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:32+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 symbol = "_ai_RunSelectedMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLD.0x00495cd0".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -429180,13 +429188,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00494e70"]
 size = 1700
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 kind = "FUNCTION"
 symbol = "_am_InitMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDDE.0x00494e70".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -429213,13 +429222,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495520"]
 size = 579
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDDE.0x00495520".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -429246,13 +429256,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495770"]
 size = 23
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDDE.0x00495770".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -429279,13 +429290,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495790"]
 size = 7
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PopActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDDE.0x00495790".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -429312,13 +429324,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004957a0"]
 size = 39
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_IsMethodActive"
 kind = "FUNCTION"
 symbol = "_ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDDE.0x004957a0".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -429345,13 +429358,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004957d0"]
 size = 625
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectEntityMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDDE.0x004957d0".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -429378,13 +429392,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x00495a50"]
 size = 646
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDDE.0x00495a50".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -429411,13 +429426,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x00495ce0"]
 size = 497
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:36+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 symbol = "_ai_RunSelectedMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDDE.0x00495ce0".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -590041,13 +590057,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x004832e0"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:43:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_InitMethods"
 kind = "FUNCTION"
 symbol = "_am_InitMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDDETL.0x004832e0".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -590080,13 +590097,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483990"]
 size = 579
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "am_RegisterMethod"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDDETL.0x00483990".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -590113,13 +590131,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483be0"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PushActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDDETL.0x00483be0".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -590158,13 +590177,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483c00"]
 size = 7
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 symbol = "_ai_PopActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDDETL.0x00483c00".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -590191,13 +590211,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483c10"]
 size = 39
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_IsMethodActive"
 kind = "FUNCTION"
 symbol = "_ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDDETL.0x00483c10".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -590224,13 +590245,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00483c40"]
 size = 625
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T20:58:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectEntityMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDDETL.0x00483c40".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -590263,13 +590285,14 @@ updated_by = "test"
 ["GOLDDETL.0x00483ec0"]
 size = 646
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_SelectBestMethod"
 kind = "FUNCTION"
 symbol = "_ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDDETL.0x00483ec0".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -590296,13 +590319,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00484150"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:40+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 symbol = "_ai_RunSelectedMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDDETL.0x00484150".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"
@@ -818687,13 +818711,14 @@ updated_by = "test"
 ["GOLDTL.0x00494820"]
 size = 1700
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:49:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_am_InitMethods"
 name = "am_InitMethods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_InitMethods.c"
 
 ["GOLDTL.0x00494820".verification]
 source_hash = "0dc3245e93a0f5c026b131fd9202a0245194cd6bbcd430f3732ebbd1b78d9922"
@@ -818734,12 +818759,13 @@ size = 579
 status = "RELOC"
 note = "Attested am_RegisterMethod diagnostic; shared reconstructed C89 body and header layout inferred from TL494ed0/Gold495510. Complete579-byte proof,27 operands,seven literal uses and41 rejecting controls per target: .scratch/goal66/method-production-proof.json. Explicit native memcpy call retained with inferred pragma function(memcpy). Callback slots remain opaque address views. Global full extents/storage owners and client raw-link providers unresolved."
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:55+00:00"
+updated_at = "2026-12-24T23:31:27+00:00"
 name = "am_RegisterMethod"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "FUNCTION"
 symbol = "_am_RegisterMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLDTL.0x00494ed0".verification]
 source_hash = "90aa9a4ed469e0c4dbf14b39b3c45be81c1b2eff059252a0c919a99c3d370f34"
@@ -818766,13 +818792,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495120"]
 size = 23
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:22:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_PushActiveMethod"
 kind = "FUNCTION"
 name = "ai_PushActiveMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c"
 
 ["GOLDTL.0x00495120".verification]
 source_hash = "bbe59237f9fdc7a40d389a20d9fe917c84848ca73b424df4c79930c0589381e6"
@@ -818806,12 +818833,13 @@ updated_by = "test"
 size = 7
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_PopActiveMethod"
 name = "ai_PopActiveMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c"
 
 ["GOLDTL.0x00495140".verification]
 source_hash = "738eacb9725850811c68cb5a081cbebeb4feade4af1bbcc19682deb99ae2dfe7"
@@ -818845,12 +818873,13 @@ updated_by = "test"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:00:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_IsMethodActive"
 kind = "FUNCTION"
 name = "ai_IsMethodActive"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
 
 ["GOLDTL.0x00495150".verification]
 source_hash = "691470f29cbba3d79e62f5b13ffdb68666f60caf65540f2ac997ca22108686e1"
@@ -818877,13 +818906,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495180"]
 size = 625
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T17:32:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_SelectEntityMethod"
 name = "ai_SelectEntityMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c"
 
 ["GOLDTL.0x00495180".verification]
 source_hash = "6fe1c2e879bbc069d2f62a9938293cc0aa48c4c14a9cc0cff46836004fbaa576"
@@ -818959,12 +818989,13 @@ updated_by = "test"
 size = 646
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_SelectBestMethod"
 kind = "FUNCTION"
 name = "ai_SelectBestMethod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c"
 
 ["GOLDTL.0x00495400".verification]
 source_hash = "3156e5b7237c2508287975d8c45e9212270bc1698d51913e6c90c006f70cc34c"
@@ -818991,13 +819022,14 @@ measured_at = "2026-12-24T22:15:06+00:00"
 ["GOLDTL.0x00495690"]
 size = 497
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:33:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:31:27+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 symbol = "_ai_RunSelectedMethod"
 name = "ai_RunSelectedMethod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
 
 ["GOLDTL.0x00495690".verification]
 source_hash = "b7ab81c77dfe73a5ec4c7533bf27fbbb6e1777f676c81be3f5a6b504d53a5c74"

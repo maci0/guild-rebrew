@@ -3,6 +3,7 @@
 # This adds no provider to either edition.
 function(rebrew_client_path_order sources)
   set(relocated
+      "DieGildeAddOn/ai/ai_method.c|DieGildeAddOn/game/am_InitMethods.c"
       "DieGildeAddOn/auxillary/plt_UpdatePlantStages.c|Units/d3/plt_UpdatePlantStages.c"
       "DieGildeAddOn/command/cm_RequestSellObjekt.c|DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c"
       "DieGildeAddOn/game/ConfirmProductionSelection.c|Units/d2.v1/ConfirmProductionSelection.c"
