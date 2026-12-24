@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 318" width="420" height="318" role="img" aria-labelledby="t d" data-machine="d3-spark-particle-respawn" data-body="0 74 420 244">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 318" width="420" height="318" role="img" aria-labelledby="t d" data-machine="d3-spark-particle-respawn" data-key="bd199dd65aa2" data-body="0 74 420 244">
 <title id="t">Continuous spark particle respawn</title><desc id="d">d3_UpdateParticleEmitter keeps a continuous effect alive: each particle rises and dims while alive, is marked dead when its brightness reaches 0, and is reseeded on the next call. The callback always returns 1, so the effect lasts until its owner removes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

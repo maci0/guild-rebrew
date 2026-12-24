@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTimedEffectAction.c",
       "function": "he_RunTimedEffectAction",
       "module": "GOLDTL",
       "va": "0x00557fe0",
@@ -108,7 +107,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunTimedEffectAction.c:56",
+      "src": "he_RunTimedEffectAction:39",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also writes -1 itself when the effect is finished."
     },
     {
@@ -124,7 +123,7 @@
         "d3_FreeMeshObject",
         "he_FreeAction"
       ],
-      "src": "he_RunTimedEffectAction.c:66",
+      "src": "he_RunTimedEffectAction:49",
       "doc": "The effect object is removed from the scene if it still exists and the record is released."
     },
     {
@@ -134,7 +133,7 @@
       "actions": [
         "effect_ptr = 0"
       ],
-      "src": "he_RunTimedEffectAction.c:47",
+      "src": "he_RunTimedEffectAction:30",
       "doc": "The effect object is no longer referenced, for example after loading a saved game."
     },
     {
@@ -144,7 +143,7 @@
       "actions": [
         "effect_ptr = 0"
       ],
-      "src": "he_RunTimedEffectAction.c:52",
+      "src": "he_RunTimedEffectAction:35",
       "doc": "The effect object is no longer referenced while fading; the next call treats the fade as finished."
     },
     {
@@ -155,7 +154,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTimedEffectAction.c:27",
+      "src": "he_RunTimedEffectAction:10",
       "doc": "The building is gone or not in the scene, so there is nothing to attach the effect to."
     },
     {
@@ -171,7 +170,7 @@
         "he_SpawnTimedRauchEffect",
         "he_SpawnTimedPunkteEffect"
       ],
-      "src": "he_RunTimedEffectAction.c:38",
+      "src": "he_RunTimedEffectAction:21",
       "doc": "The effect was created on the building and starts playing."
     },
     {
@@ -179,7 +178,7 @@
       "to": "cx",
       "event": "step",
       "doc": "The smoke or sparkles could not be created, so the building shows nothing and the action ends. There is no effect object: action_state = -1.",
-      "src": "he_RunTimedEffectAction.c:38"
+      "src": "he_RunTimedEffectAction:21"
     },
     {
       "from": "s1",
@@ -189,7 +188,7 @@
       "calls": [
         "m_is_tracked"
       ],
-      "src": "he_RunTimedEffectAction.c:45",
+      "src": "he_RunTimedEffectAction:28",
       "doc": "The effect's time is up: new particles stop and the remaining ones fade out."
     },
     {
@@ -198,13 +197,13 @@
       "event": "step",
       "guard": "!effect_ptr",
       "doc": "Pointer lost before the end time: spawn again.",
-      "src": "he_RunTimedEffectAction.c:48"
+      "src": "he_RunTimedEffectAction:31"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "step",
-      "src": "he_RunTimedEffectAction.c:41",
+      "src": "he_RunTimedEffectAction:24",
       "doc": "The effect keeps playing; its end time has not come."
     },
     {
@@ -213,13 +212,13 @@
       "event": "step",
       "guard": "!effect_ptr || effect_done",
       "doc": "The last smoke or sparkles have faded, or the effect is already gone, so the action can end. action_state = -1.",
-      "src": "he_RunTimedEffectAction.c:53"
+      "src": "he_RunTimedEffectAction:36"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "step",
-      "src": "he_RunTimedEffectAction.c:52",
+      "src": "he_RunTimedEffectAction:35",
       "doc": "Particles are still fading out."
     }
   ],

@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "gm_AllocObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016760",
       "basis": "source"
     },
     {
       "function": "gm_AllocObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502fe0",
       "status": "RELOC",
@@ -25,56 +23,48 @@
     },
     {
       "function": "gm_AllocateObjectSlot",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502e00",
       "basis": "source"
     },
     {
       "function": "gm_AddObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005037c0",
       "basis": "source"
     },
     {
       "function": "gm_SubObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016de0",
       "basis": "source"
     },
     {
       "function": "gm_SubObjectNoKill",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00503930",
       "basis": "source"
     },
     {
       "function": "gm_RemoveObjectByType",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502e30",
       "basis": "source"
     },
     {
       "function": "gm_RemoveLinkedNodeById",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502f00",
       "basis": "source"
     },
     {
       "function": "gm_FreeObjectListRecursive",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502f80",
       "basis": "source"
     },
     {
       "function": "gm_CleanupObjectEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005012f0",
       "basis": "source"
@@ -197,7 +187,7 @@
         "ret = 0"
       ],
       "doc": "Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason.",
-      "src": "spiel.c:3537"
+      "src": "gm_AllocObjekt:57"
     },
     {
       "from": "free",
@@ -208,7 +198,7 @@
         "ret = 0"
       ],
       "doc": "Servers log 'Kein Platz mehr'.",
-      "src": "spiel.c:3563"
+      "src": "gm_AllocObjekt:83"
     },
     {
       "from": "free",
@@ -224,7 +214,7 @@
         "gm_AllocateObjectSlot"
       ],
       "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented.",
-      "src": "spiel.c:3594"
+      "src": "gm_AllocObjekt:114"
     },
     {
       "from": "free",
@@ -240,7 +230,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected.",
-      "src": "spiel.c:3844"
+      "src": "SERVER.gm_AddObjekt:32"
     },
     {
       "from": "free",
@@ -256,13 +246,13 @@
         "gm_AllocObjekt"
       ],
       "doc": "A missing entry is created with amount 0 and then lowered, so the amount goes negative.",
-      "src": "spiel.c:4032"
+      "src": "gm_SubObjectNoKill:33"
     },
     {
       "from": "initializing",
       "to": "live",
       "doc": "The object is fully set up and usable.",
-      "src": "spiel.c:3801"
+      "src": "gm_AllocObjekt:321"
     },
     {
       "from": "live",
@@ -273,7 +263,7 @@
         "ret = 1"
       ],
       "doc": "The stock of an existing entry grows by the given amount.",
-      "src": "spiel.c:3846"
+      "src": "SERVER.gm_AddObjekt:34"
     },
     {
       "from": "live",
@@ -284,7 +274,7 @@
         "ret = 0"
       ],
       "doc": "Not enough stock: nothing is taken and the caller is told so.",
-      "src": "spiel.c:3976"
+      "src": "SERVER.gm_SubObjekt:28"
     },
     {
       "from": "live",
@@ -296,7 +286,7 @@
         "ret = 1"
       ],
       "doc": "The stock shrinks and some is left.",
-      "src": "spiel.c:3979"
+      "src": "SERVER.gm_SubObjekt:31"
     },
     {
       "from": "live",
@@ -311,7 +301,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The last units are taken and the entry disappears from the store.",
-      "src": "spiel.c:3981"
+      "src": "SERVER.gm_SubObjekt:33"
     },
     {
       "from": "live",
@@ -327,7 +317,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The stock reaches exactly zero and the entry disappears.",
-      "src": "spiel.c:4037"
+      "src": "gm_SubObjectNoKill:38"
     },
     {
       "from": "live",
@@ -338,7 +328,7 @@
         "ret = 1"
       ],
       "doc": "No lower bound test. The entry survives with a negative amount.",
-      "src": "spiel.c:4035"
+      "src": "gm_SubObjectNoKill:36"
     },
     {
       "from": "live",
@@ -353,7 +343,7 @@
         "gm_ClearObjektResources"
       ],
       "doc": "Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list.",
-      "src": "spiel.c:3340"
+      "src": "gm_RemoveObjectByType:35"
     },
     {
       "from": "live",
@@ -363,7 +353,7 @@
         "gm_ClearObjektResources"
       ],
       "doc": "The parent's whole inventory is dropped. The record is unlinked but not yet marked free.",
-      "src": "spiel.c:3423"
+      "src": "gm_FreeObjectListRecursive:12"
     },
     {
       "from": "live",
@@ -374,7 +364,7 @@
         "count--"
       ],
       "doc": "The world reset deletes the object.",
-      "src": "spiel.c:1505"
+      "src": "gm_CleanupObjectEntities:25"
     },
     {
       "from": "orphaned",
@@ -385,7 +375,7 @@
         "count--"
       ],
       "doc": "A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case.",
-      "src": "spiel.c:1508"
+      "src": "gm_CleanupObjectEntities:28"
     }
   ],
   "notes": [

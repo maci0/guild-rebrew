@@ -8,7 +8,6 @@
   "summary": "Display device and options: the 11 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_Init.c",
       "function": "d3_Init",
       "module": "GOLDTL",
       "va": "0x00439020",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
       "function": "d3_ApplyGraphicsOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
@@ -24,7 +22,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_CreateGraphicsDevice",
       "module": "GOLDTL",
       "va": "0x0041a970",
@@ -33,14 +30,12 @@
     },
     {
       "function": "dd_SelectDeviceDialogProc",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c830",
       "basis": "source"
     },
     {
       "function": "d3_EnumerateDisplayAdapters",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041a380",
       "status": "RELOC",
@@ -48,34 +43,29 @@
     },
     {
       "function": "dd_InitDisplayMode",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041d2e0",
       "basis": "native"
     },
     {
       "function": "dd_ReleaseDisplayResources",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041be00",
       "basis": "source"
     },
     {
       "function": "d3_SetHardwareRendering",
-      "file": "src/Develop/Units/d3/d3_SetHardwareRendering.c",
       "module": "GOLD",
       "va": "0x0043bb70",
       "basis": "source"
     },
     {
       "function": "d3d_ApplyRenderOptions",
-      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x00436560",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
@@ -84,7 +74,6 @@
     },
     {
       "function": "d3_SetFogEnabled",
-      "file": "src/Develop/Units/d3/d3_viewport_fog.c",
       "module": "GOLDTL",
       "va": "0x00436f70",
       "basis": "source"

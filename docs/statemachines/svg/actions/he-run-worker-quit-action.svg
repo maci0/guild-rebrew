@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 728" width="500" height="728" role="img" aria-labelledby="t d" data-machine="he-run-worker-quit-action" data-body="0 74 500 654">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 728" width="500" height="728" role="img" aria-labelledby="t d" data-machine="he-run-worker-quit-action" data-key="9e8e20b14eb4" data-body="0 74 500 654">
 <title id="t">Worker quits action (kind 0x33, HE_PERSONAL_KUENDIGEN)</title><desc id="d">One-shot action. A worker whose relation to the employer is -26 or worse leaves the workplace: the workplace link is cleared, the worker walks to a public building and the employer is told. The Start handler drops the action when the person is gone or of class 0x14.</desc>
 <style>
 .fa-bg{fill:#0a1130}

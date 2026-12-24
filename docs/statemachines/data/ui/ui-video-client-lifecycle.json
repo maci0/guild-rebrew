@@ -9,70 +9,60 @@
   "stateVar": "FindVideoById(id) != 0",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/OpenMovieWindow.c",
       "function": "OpenMovieWindow",
       "module": "GOLDTL",
       "va": "0x0041e680",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/OpenVideo.c",
       "function": "OpenVideo",
       "module": "GOLDTL",
       "va": "0x0041ec50",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/PlayVideo.c",
       "function": "PlayVideo",
       "module": "GOLDTL",
       "va": "0x0041f350",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/PauseVideo.c",
       "function": "PauseVideo",
       "module": "GOLDTL",
       "va": "0x0041f460",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/StopVideo.c",
       "function": "StopVideo",
       "module": "GOLDTL",
       "va": "0x0041f490",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/CloseVideo.c",
       "function": "CloseVideo",
       "module": "GOLDTL",
       "va": "0x0041f5f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/ShutdownVideo.c",
       "function": "ShutdownVideo",
       "module": "GOLDTL",
       "va": "0x0041e650",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/AllocVideoListNode.c",
       "function": "AllocVideoListNode",
       "module": "GOLDTL",
       "va": "0x0041f8f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/FreeVideoListNode.c",
       "function": "FreeVideoListNode",
       "module": "GOLDTL",
       "va": "0x0041f940",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/ReleaseVideoInterfaces.c",
       "function": "ReleaseVideoInterfaces",
       "module": "GOLDTL",
       "va": "0x0041f7f0",
@@ -210,28 +200,28 @@
         "SetWindowPos",
         "UpdateWindow"
       ],
-      "src": "PlayVideo.c:64",
+      "src": "PlayVideo:14",
       "doc": "The movie window comes to the front and the graph starts."
     },
     {
       "from": "paused",
       "to": "running",
       "event": "play",
-      "src": "PlayVideo.c:64",
+      "src": "PlayVideo:14",
       "doc": "Run resumes a paused or stopped graph."
     },
     {
       "from": "running",
       "to": "paused",
       "event": "pause",
-      "src": "PauseVideo.c:14",
+      "src": "PauseVideo:9",
       "doc": "Playback is held."
     },
     {
       "from": "running",
       "to": "paused",
       "event": "stop",
-      "src": "StopVideo.c:14",
+      "src": "StopVideo:9",
       "doc": "Playback is stopped without freeing the node."
     },
     {
@@ -243,7 +233,7 @@
         "CloseVideo",
         "DestroyWindow"
       ],
-      "src": "VideoWindowProc.c:53",
+      "src": "VideoWindowProc:31",
       "doc": "The movie reached its end: the client is closed and its window destroyed, which ends a modal PlayVideo loop."
     },
     {
@@ -254,7 +244,7 @@
         "CloseVideo",
         "DestroyWindow"
       ],
-      "src": "VideoWindowProc.c:44",
+      "src": "VideoWindowProc:22",
       "doc": "The player skips: the graph is stopped, the client closed and the window destroyed."
     },
     {
@@ -265,7 +255,7 @@
         "ReleaseVideoInterfaces",
         "FreeVideoListNode"
       ],
-      "src": "CloseVideo.c:16",
+      "src": "CloseVideo:7",
       "doc": "All DirectShow and DirectDraw interfaces of the node are released and the node leaves the list."
     },
     {
@@ -277,7 +267,7 @@
         "FreeVideoListNode",
         "CoUninitialize"
       ],
-      "src": "ShutdownVideo.c:20",
+      "src": "ShutdownVideo:8",
       "doc": "At client shutdown every remaining movie node is released."
     }
   ],

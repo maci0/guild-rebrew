@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923 1558" width="923" height="1558" role="img" aria-labelledby="t d" data-machine="ui-lc-building-placement" data-body="0 74 923 1484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 923 1558" width="923" height="1558" role="img" aria-labelledby="t d" data-machine="ui-lc-building-placement" data-key="08922baf86e9" data-body="0 74 923 1484">
 <title id="t">Building placement (lc_GebaeudeAusrichten)</title><desc id="d">Modal loop in which the player picks a free construction site for a new building. It loads the 3D variants of the building type, marks every unused site of the matching kind with a pennant, opens the city scroll map once, and then lets a ghost of the building follow the mouse, snapping to the nearest free site and turning green there or red elsewhere. A left click on a site asks to confirm the cost; the function returns the chosen site object and the variant file name, or 0. Called from d2_RunStadtBauenDialog and d2_ShowBuildingMenu, whose 'placing' states it details.</desc>
 <style>
 .fa-bg{fill:#0a1130}

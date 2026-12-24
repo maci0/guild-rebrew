@@ -11,36 +11,31 @@
       "function": "gm_HandleIncitingHatredPrivilege",
       "module": "GOLD",
       "va": "0x004f6f10",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
+      "basis": "source"
     },
     {
       "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOnServer/server.c"
+      "basis": "source"
     },
     {
       "function": "lb_RequestToggleReady",
       "module": "GOLDTL",
       "va": "0x004ce210",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_ExLobbyServerCommand",
       "module": "SERVER",
       "va": "0x10014db0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [],

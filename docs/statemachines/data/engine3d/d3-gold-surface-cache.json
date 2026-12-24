@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_InitSurfaceCache",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f600",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_ShutdownSurfaceCache",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f640",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "d3_StoreSurfaceCacheSlot",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f6c0",
       "status": "RELOC",
@@ -34,7 +31,6 @@
     },
     {
       "function": "d3_EvictOrCacheSurface",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f780",
       "status": "RELOC",
@@ -42,7 +38,6 @@
     },
     {
       "function": "d3_AcquireCachedSurface",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045f8c0",
       "status": "RELOC",
@@ -50,14 +45,12 @@
     },
     {
       "function": "d3_ReleaseTextureData",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045fb40",
       "basis": "source"
     },
     {
       "function": "d3_EnsureTextureSurface",
-      "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "basis": "source"
     }
@@ -150,7 +143,7 @@
         "used = 0"
       ],
       "doc": "The slot array is allocated with 20 bytes per slot and all slots empty.",
-      "src": "ts_texture.c:209"
+      "src": "d3_InitSurfaceCache:10"
     },
     {
       "from": "off",
@@ -160,7 +153,7 @@
         "used = 0"
       ],
       "doc": "A capacity of 0 leaves the slot pointer at 0, so nothing is cached.",
-      "src": "ts_texture.c:212"
+      "src": "d3_InitSurfaceCache:13"
     },
     {
       "from": "off",
@@ -253,13 +246,13 @@
       "to": "full",
       "guard": "used == capacity",
       "doc": "The last empty slot was filled.",
-      "src": "ts_texture.c:297"
+      "src": "d3_EvictOrCacheSurface:9"
     },
     {
       "from": "after-change",
       "to": "open",
       "doc": "Empty slots remain.",
-      "src": "ts_texture.c:297"
+      "src": "d3_EvictOrCacheSurface:9"
     },
     {
       "from": "open",
@@ -269,7 +262,7 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "ts_texture.c:229"
+      "src": "d3_ShutdownSurfaceCache:12"
     },
     {
       "from": "full",
@@ -279,13 +272,13 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "ts_texture.c:229"
+      "src": "d3_ShutdownSurfaceCache:12"
     }
   ],
   "notes": [
     "Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.",
-    "d3_ReleaseTextureData (ts_texture.c:513) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.",
-    "When the pool is not full but no slot has width 0 (lines 147 to 160), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.",
+    "d3_ReleaseTextureData (d3_ReleaseTextureData:3) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.",
+    "When the pool is not full but no slot has width 0 (d3_EvictOrCacheSurface:24-32), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.",
     "d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies."
   ]
 }

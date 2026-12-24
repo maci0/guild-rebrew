@@ -8,7 +8,6 @@
   "summary": "What a player goes through: the program starts, the main menu offers a game, a network game meets in the lobby, a world is set up, rounds are played until the session ends, and the program returns to the menu or closes. Each state opens the detailed machine behind it.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
       "function": "WinMain",
       "module": "GOLDTL",
       "va": "0x00544c50",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
       "function": "main_RunGameLoop",
       "module": "GOLDTL",
       "va": "0x005438c0",

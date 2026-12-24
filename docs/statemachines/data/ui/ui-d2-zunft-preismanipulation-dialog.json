@@ -8,7 +8,6 @@
   "summary": "Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipulationDialog.c",
       "function": "d2_RunZunftPreismanipulationDialog",
       "module": "GOLDTL",
       "va": "0x005aa480",
@@ -140,14 +139,14 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:75",
+      "src": "d2_RunZunftPreismanipulationDialog:16",
       "doc": "The guild rule check reports a hard refusal."
     },
     {
       "from": "msg-err",
       "to": "rejected",
       "event": "ok",
-      "src": "d2_RunZunftPreismanipulationDialog.c:77",
+      "src": "d2_RunZunftPreismanipulationDialog:18",
       "doc": "The player closes the notice."
     },
     {
@@ -158,7 +157,7 @@
       "calls": [
         "d2_CheckActionBlocker"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:79",
+      "src": "d2_RunZunftPreismanipulationDialog:20",
       "doc": "The check returned 0 (rank byte +0x169 outside 0x1e to 0x21) or -2 (fewer than 3 points in +0x194). d2_CheckActionBlocker shows the not enough points notice 0x74 only when +0x194 is below 3, so for result 0 with enough points the call returns with nothing shown."
     },
     {
@@ -173,7 +172,7 @@
         "d2_AddElementToWindow",
         "d2_CreateButtonRow"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:82",
+      "src": "d2_RunZunftPreismanipulationDialog:23",
       "doc": "The player may manipulate a price and sees the seven goods."
     },
     {
@@ -184,7 +183,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:112",
+      "src": "d2_RunZunftPreismanipulationDialog:53",
       "doc": "The player right clicks to leave."
     },
     {
@@ -195,7 +194,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:117",
+      "src": "d2_RunZunftPreismanipulationDialog:58",
       "doc": "The player cancels, so no price is changed."
     },
     {
@@ -211,7 +210,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:120",
+      "src": "d2_RunZunftPreismanipulationDialog:61",
       "doc": "The player manipulates the price of the selected good in the positive direction."
     },
     {
@@ -227,7 +226,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:128",
+      "src": "d2_RunZunftPreismanipulationDialog:69",
       "doc": "The player manipulates the price of the selected good in the negative direction."
     },
     {
@@ -241,7 +240,7 @@
       "calls": [
         "io_AppendText"
       ],
-      "src": "d2_RunZunftPreismanipulationDialog.c:138",
+      "src": "d2_RunZunftPreismanipulationDialog:79",
       "doc": "The player selects a different good and its description is shown."
     }
   ],

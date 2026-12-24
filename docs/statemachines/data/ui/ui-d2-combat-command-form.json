@@ -9,14 +9,12 @@
   "stateVar": "d2_CombatCommandFormId",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c",
       "function": "d2_ShowCombatCommandForm",
       "module": "GOLDTL",
       "va": "0x004cffe0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DestroyHudForm.c",
       "function": "d2_DestroyHudForm",
       "module": "GOLDTL",
       "va": "0x004d0050",
@@ -79,7 +77,7 @@
         "d2_LoadForm"
       ],
       "doc": "The unit is visible, so the popup is loaded next to it.",
-      "src": "d2_ShowCombatCommandForm.c:18"
+      "src": "d2_ShowCombatCommandForm:12"
     },
     {
       "from": "none",
@@ -87,7 +85,7 @@
       "event": "show",
       "guard": "!on_screen",
       "doc": "The unit has no screen rectangle, so no popup appears.",
-      "src": "d2_ShowCombatCommandForm.c:18"
+      "src": "d2_ShowCombatCommandForm:12"
     },
     {
       "from": "shown",
@@ -103,7 +101,7 @@
         "d2_LoadForm"
       ],
       "doc": "The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit.",
-      "src": "d2_ShowCombatCommandForm.c:13"
+      "src": "d2_ShowCombatCommandForm:7"
     },
     {
       "from": "shown",
@@ -117,7 +115,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The old popup is destroyed and, because the unit is not on screen, none replaces it.",
-      "src": "d2_ShowCombatCommandForm.c:13"
+      "src": "d2_ShowCombatCommandForm:7"
     },
     {
       "from": "shown",
@@ -130,14 +128,14 @@
         "d2_DestroyForm"
       ],
       "doc": "The popup is destroyed and the id reset.",
-      "src": "d2_DestroyHudForm.c:25"
+      "src": "d2_DestroyHudForm:3"
     },
     {
       "from": "none",
       "to": "none",
       "event": "destroy",
       "doc": "Nothing to destroy.",
-      "src": "d2_DestroyHudForm.c:25"
+      "src": "d2_DestroyHudForm:3"
     }
   ],
   "notes": [

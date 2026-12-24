@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 688" width="1200" height="688" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-upgrade-worker-dialog" data-body="0 74 1200 614">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 688" width="1200" height="688" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-upgrade-worker-dialog" data-key="ce5b04715151" data-body="0 74 1200 614">
 <title id="t">Friedhof improve helper dialog</title><desc id="d">Lets the graveyard owner raise one of three skills of a selected helper. Only possible in season 2 and while no such action runs for the building. Buttons for skills the helper has already maxed are disabled.</desc>
 <style>
 .fa-bg{fill:#0a1130}

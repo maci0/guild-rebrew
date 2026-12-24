@@ -41,11 +41,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No key open | open | `mode == 1 && api_ok` | Open for reading | The settings key exists and is opened with KEY_READ. | `ret = 1` | `RegOpenKeyExA` | `io_OpenRegistryKey.c:16` |
-| 1 | No key open | open | `mode == 2 && api_ok` | Open for writing | The settings key is opened or created with KEY_WRITE. | `ret = 1` | `RegCreateKeyExA` | `io_OpenRegistryKey.c:19` |
-| 2 | No key open | open |  | No key open | The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults. | `ret = -1` |  | `io_OpenRegistryKey.c:28` |
-| 3 | Open for reading | close |  | No key open | The display settings have been read and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey.c:10` |
-| 4 | Open for writing | close |  | No key open | The display settings have been stored and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey.c:10` |
+| 0 | No key open | open | `mode == 1 && api_ok` | Open for reading | The settings key exists and is opened with KEY_READ. | `ret = 1` | `RegOpenKeyExA` | `io_OpenRegistryKey:11` |
+| 1 | No key open | open | `mode == 2 && api_ok` | Open for writing | The settings key is opened or created with KEY_WRITE. | `ret = 1` | `RegCreateKeyExA` | `io_OpenRegistryKey:14` |
+| 2 | No key open | open |  | No key open | The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults. | `ret = -1` |  | `io_OpenRegistryKey:23` |
+| 3 | Open for reading | close |  | No key open | The display settings have been read and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey:3` |
+| 4 | Open for writing | close |  | No key open | The display settings have been stored and the registry key is closed. |  | `RegCloseKey` | `io_CloseRegistryKey:3` |
 
 ## Events
 

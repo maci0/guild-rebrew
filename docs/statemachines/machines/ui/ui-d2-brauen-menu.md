@@ -60,18 +60,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunBrauenMenu.c:34` |
-| 1 | Menu loop | click-personalbuch | `ui_flags & 0x400` | d2_ShowPersonalbuch | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowPersonalbuch` | `d2_RunBrauenMenu.c:48` |
-| 2 | Menu loop | click-lager | `ui_flags & 0x400` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunBrauenMenu.c:51` |
-| 3 | Menu loop | click-meisterbrief | `ui_flags & 0x400` | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunBrauenMenu.c:54` |
-| 4 | Menu loop | click-produktion | `ui_flags & 0x200` | d2_RunProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunProduktionDialog` | `d2_RunBrauenMenu.c:57` |
-| 5 | Menu loop | click-transport | `ui_flags & 0x400` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunBrauenMenu.c:60` |
-| 6 | d2_ShowPersonalbuch | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu.c:35` |
-| 7 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu.c:35` |
-| 8 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu.c:35` |
-| 9 | d2_RunProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu.c:35` |
-| 10 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu.c:35` |
-| 11 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunBrauenMenu.c:35` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunBrauenMenu:14` |
+| 1 | Menu loop | click-personalbuch | `ui_flags & 0x400` | d2_ShowPersonalbuch | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowPersonalbuch` | `d2_RunBrauenMenu:28` |
+| 2 | Menu loop | click-lager | `ui_flags & 0x400` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunBrauenMenu:31` |
+| 3 | Menu loop | click-meisterbrief | `ui_flags & 0x400` | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunBrauenMenu:34` |
+| 4 | Menu loop | click-produktion | `ui_flags & 0x200` | d2_RunProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunProduktionDialog` | `d2_RunBrauenMenu:37` |
+| 5 | Menu loop | click-transport | `ui_flags & 0x400` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunBrauenMenu:40` |
+| 6 | d2_ShowPersonalbuch | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu:15` |
+| 7 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu:15` |
+| 8 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu:15` |
+| 9 | d2_RunProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu:15` |
+| 10 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunBrauenMenu:15` |
+| 11 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunBrauenMenu:15` |
 
 ## Events
 
@@ -100,5 +100,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_OpenContactEinkaufPanel runs every frame before the click test (line 44).
+- d2_OpenContactEinkaufPanel runs every frame before the click test (d2_RunBrauenMenu:25).
 - A contact that was never registered keeps handle 0, so a click cannot match it. The handles are locals kept across frames, so a contact registered once stays clickable for the rest of the loop even if its mask later clears; the guards model only the current flags.

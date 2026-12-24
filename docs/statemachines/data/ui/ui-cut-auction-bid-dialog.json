@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "cut_RunAuctionBidDialog",
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c",
       "module": "GOLDTL",
       "va": "0x004e3de0",
       "basis": "source"
@@ -152,21 +151,21 @@
         "close_requested = 0"
       ],
       "doc": "The lease auction (Pacht) asks one bidder for an offer. The bid placed flag starts cleared.",
-      "src": "cut_RunAuctionBidDialog.c:48"
+      "src": "cut_RunAuctionBidDialog:16"
     },
     {
       "from": "precheck",
       "to": "skipped",
       "guard": "!bidder_listed",
       "doc": "The bidder is not on the auction's list of participants.",
-      "src": "cut_RunAuctionBidDialog.c:54"
+      "src": "cut_RunAuctionBidDialog:22"
     },
     {
       "from": "precheck",
       "to": "skipped",
       "guard": "!slot_valid",
       "doc": "The bidder's slot in the auction record is marked unused (-1).",
-      "src": "cut_RunAuctionBidDialog.c:57"
+      "src": "cut_RunAuctionBidDialog:25"
     },
     {
       "from": "precheck",
@@ -176,7 +175,7 @@
         "bid = min_bid"
       ],
       "doc": "The bidder's entity record no longer exists. The minimum bid is noted but nobody is asked.",
-      "src": "cut_RunAuctionBidDialog.c:64"
+      "src": "cut_RunAuctionBidDialog:32"
     },
     {
       "from": "precheck",
@@ -191,7 +190,7 @@
         "gm_AmountToUnits"
       ],
       "doc": "The bidder cannot pay the minimum bid, so no prompt is shown.",
-      "src": "cut_RunAuctionBidDialog.c:71"
+      "src": "cut_RunAuctionBidDialog:39"
     },
     {
       "from": "precheck",
@@ -210,7 +209,7 @@
         "d2_UpdateProgressBar"
       ],
       "doc": "The prompt opens with a number control from the minimum bid up to what the bidder can pay, under a countdown gauge.",
-      "src": "cut_RunAuctionBidDialog.c:74"
+      "src": "cut_RunAuctionBidDialog:42"
     },
     {
       "from": "bidding",
@@ -220,7 +219,7 @@
         "close_requested = 1"
       ],
       "doc": "The countdown ran out. The prompt closes without a bid.",
-      "src": "cut_RunAuctionBidDialog.c:86"
+      "src": "cut_RunAuctionBidDialog:54"
     },
     {
       "from": "bidding",
@@ -236,7 +235,7 @@
         "gm_ConvertUnitsToAmount"
       ],
       "doc": "The player confirms. The entered amount becomes the bidder's offer.",
-      "src": "cut_RunAuctionBidDialog.c:93"
+      "src": "cut_RunAuctionBidDialog:61"
     },
     {
       "from": "bidding",
@@ -246,7 +245,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses cancel or another button. The prompt closes without a bid.",
-      "src": "cut_RunAuctionBidDialog.c:92"
+      "src": "cut_RunAuctionBidDialog:60"
     },
     {
       "from": "bidding",
@@ -257,11 +256,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the auction cutscene continues.",
-      "src": "cut_RunAuctionBidDialog.c:100"
+      "src": "cut_RunAuctionBidDialog:68"
     }
   ],
   "notes": [
     "Same code in GOLD 0x004e24c0 and GOLDDETL 0x004d07f0 (all RELOC, 514 bytes). GOLD reads the window width as a short at +8 and uses accept code 0.",
-    "The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town. That clamp (d2_ClampAmountToRange.c:13) caps the upper end at min_bid + 0x20 * 10000, so the most a bidder can enter is the smaller of its funds and min_bid + 320000. With min_bid below 1 the clamp returns without writing the upper end, which stays uninitialised."
+    "The control range is min_bid to d2_ClampAmountToRange(min_bid, funds, 0x20), both converted with gm_AmountToUnits for the active town. That clamp (d2_ClampAmountToRange:8) caps the upper end at min_bid + 0x20 * 10000, so the most a bidder can enter is the smaller of its funds and min_bid + 320000. With min_bid below 1 the clamp returns without writing the upper end, which stays uninitialised."
   ]
 }

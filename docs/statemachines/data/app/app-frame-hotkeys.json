@@ -8,7 +8,6 @@
   "summary": "Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over main_RunFrameLoop, main_HandleHotkeyAction and main_ProcessGameHotkeys; several handlers can match in one frame, the machine shows them one at a time.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c",
       "function": "main_HandleHotkeyAction",
       "module": "GOLDTL",
       "va": "0x005924d0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c",
       "function": "main_ProcessGameHotkeys",
       "module": "GOLDTL",
       "va": "0x00592470",
@@ -195,7 +192,7 @@
         "d2_RunPauseOptionsMenu"
       ],
       "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
-      "src": "main_RunFrameLoop.c:602"
+      "src": "main_RunFrameLoop:384"
     },
     {
       "from": "idle",
@@ -206,7 +203,7 @@
         "d2_RunChatConsole"
       ],
       "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
-      "src": "main_RunFrameLoop.c:615"
+      "src": "main_RunFrameLoop:397"
     },
     {
       "from": "idle",
@@ -218,7 +215,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
-      "src": "main_RunFrameLoop.c:619"
+      "src": "main_RunFrameLoop:401"
     },
     {
       "from": "idle",
@@ -229,7 +226,7 @@
         "d2_PauseGameLoop"
       ],
       "doc": "Space pauses a single player game, unless the pause menu is already open.",
-      "src": "main_RunFrameLoop.c:632"
+      "src": "main_RunFrameLoop:414"
     },
     {
       "from": "idle",
@@ -240,7 +237,7 @@
         "d2_SaveScreenshot"
       ],
       "doc": "S takes a screenshot while in the world view.",
-      "src": "main_HandleHotkeyAction.c:24"
+      "src": "main_HandleHotkeyAction:9"
     },
     {
       "from": "idle",
@@ -251,7 +248,7 @@
         "ls_QuickSave"
       ],
       "doc": "Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags.",
-      "src": "main_HandleHotkeyAction.c:27"
+      "src": "main_HandleHotkeyAction:12"
     },
     {
       "from": "idle",
@@ -263,7 +260,7 @@
         "cm_SendDecreaseGameSpeed"
       ],
       "doc": "Numpad plus or minus changes the game speed.",
-      "src": "main_HandleHotkeyAction.c:30"
+      "src": "main_HandleHotkeyAction:15"
     },
     {
       "from": "idle",
@@ -275,7 +272,7 @@
         "d2_FocusBookmarkSlot"
       ],
       "doc": "F12 shows the list of building shortcuts.",
-      "src": "main_ProcessGameHotkeys.c:22"
+      "src": "main_ProcessGameHotkeys:9"
     },
     {
       "from": "idle",
@@ -287,70 +284,70 @@
         "d2_SaveBookmarkSlot"
       ],
       "doc": "Any other key is tried as a camera bookmark: it jumps to the stored view, or stores the view when Shift is held.",
-      "src": "main_ProcessGameHotkeys.c:25"
+      "src": "main_ProcessGameHotkeys:12"
     },
     {
       "from": "pause-menu",
       "to": "idle",
       "event": "done",
       "doc": "The pause menu closed; the previous volume is restored.",
-      "src": "main_RunFrameLoop.c:609"
+      "src": "main_RunFrameLoop:391"
     },
     {
       "from": "chat",
       "to": "idle",
       "event": "done",
       "doc": "The chat line has closed and keys work as shortcuts again.",
-      "src": "main_RunFrameLoop.c:616"
+      "src": "main_RunFrameLoop:398"
     },
     {
       "from": "end-round",
       "to": "idle",
       "event": "done",
       "doc": "The round end was requested or the fast-forward dialog closed.",
-      "src": "main_RunFrameLoop.c:629"
+      "src": "main_RunFrameLoop:411"
     },
     {
       "from": "pause",
       "to": "idle",
       "event": "done",
       "doc": "The player resumed the game.",
-      "src": "main_RunFrameLoop.c:634"
+      "src": "main_RunFrameLoop:416"
     },
     {
       "from": "screenshot",
       "to": "idle",
       "event": "done",
       "doc": "The picture file is written and play goes on.",
-      "src": "main_HandleHotkeyAction.c:25"
+      "src": "main_HandleHotkeyAction:10"
     },
     {
       "from": "quicksave",
       "to": "idle",
       "event": "done",
       "doc": "The game is saved to the quick save slot and play goes on.",
-      "src": "main_HandleHotkeyAction.c:28"
+      "src": "main_HandleHotkeyAction:13"
     },
     {
       "from": "speed",
       "to": "idle",
       "event": "done",
       "doc": "The speed change was applied or sent.",
-      "src": "main_HandleHotkeyAction.c:57"
+      "src": "main_HandleHotkeyAction:42"
     },
     {
       "from": "hotkey-help",
       "to": "idle",
       "event": "done",
       "doc": "The shortcut list was closed.",
-      "src": "main_ProcessGameHotkeys.c:23"
+      "src": "main_ProcessGameHotkeys:10"
     },
     {
       "from": "bookmark",
       "to": "idle",
       "event": "done",
       "doc": "The bookmark was applied or stored.",
-      "src": "main_ProcessGameHotkeys.c:32"
+      "src": "main_ProcessGameHotkeys:19"
     }
   ],
   "notes": [

@@ -106,11 +106,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c)
-  # Keep the shared scene reader before the shadow map builder in Gold.
-  rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
-    src/Develop/Units/d3/d3sm_Rebuild.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
@@ -729,6 +724,12 @@ endif()
 
 if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
+  # d3_d3d.c calls these for every client. The reference link removed them (/OPT:REF),
+  # so no GOLDDETL row selects their files.
+  list(APPEND GOLDDETL_SOURCES
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_ReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_TryReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_WriteRegistryDword.c")
   rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)

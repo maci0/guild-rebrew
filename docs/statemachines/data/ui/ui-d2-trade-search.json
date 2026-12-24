@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunRohstoffsuchenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c",
       "module": "GOLD",
       "va": "0x00585030",
       "status": "RELOC",
@@ -109,7 +108,7 @@
     {
       "id": "open",
       "label": "Dialog open",
-      "doc": "Per frame: sync the production slot grid, recount searches, relabel buttons (lines 152-199)."
+      "doc": "Per frame: sync the production slot grid, recount searches, relabel buttons (d2_RunRohstoffsuchenDialog:93-140)."
     },
     {
       "id": "waiting",
@@ -132,14 +131,14 @@
         "good_count = level >= 2 ? 3 : 2"
       ],
       "doc": "The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two.",
-      "src": "d2_RunRohstoffsuchenDialog.c:95"
+      "src": "d2_RunRohstoffsuchenDialog:20"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "owner_blocked",
       "doc": "The owner is blocked from giving orders in this building, so no dialog appears.",
-      "src": "d2_RunRohstoffsuchenDialog.c:115"
+      "src": "d2_RunRohstoffsuchenDialog:40"
     },
     {
       "from": "check",
@@ -151,7 +150,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",
-      "src": "d2_RunRohstoffsuchenDialog.c:137"
+      "src": "d2_RunRohstoffsuchenDialog:62"
     },
     {
       "from": "open",
@@ -165,7 +164,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it.",
-      "src": "d2_RunRohstoffsuchenDialog.c:250"
+      "src": "d2_RunRohstoffsuchenDialog:175"
     },
     {
       "from": "open",
@@ -179,7 +178,7 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open.",
-      "src": "d2_RunRohstoffsuchenDialog.c:263"
+      "src": "d2_RunRohstoffsuchenDialog:188"
     },
     {
       "from": "waiting",
@@ -189,7 +188,7 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The server processed the search order. The worker selection is cleared and the dialog takes input again.",
-      "src": "d2_RunRohstoffsuchenDialog.c:254"
+      "src": "d2_RunRohstoffsuchenDialog:179"
     },
     {
       "from": "open",
@@ -199,7 +198,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunRohstoffsuchenDialog.c:269"
+      "src": "d2_RunRohstoffsuchenDialog:194"
     },
     {
       "from": "open",
@@ -212,14 +211,14 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
-      "src": "d2_RunRohstoffsuchenDialog.c:167"
+      "src": "d2_RunRohstoffsuchenDialog:92"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x00585030, GOLDDE 0x00584d70, GOLDTL 0x0058d5f0 and GOLDDETL 0x005732b0.",
-    "Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (lines 81-98).",
-    "The right button is only read in frames without a button action (else-if at line 253).",
-    "When cm_SendCopyEntityData returns -1 the wait is skipped (line 236).",
-    "The unused worker ids of the packet are filled with a step of 2 (line 231: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1."
+    "Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (d2_RunRohstoffsuchenDialog:22-39).",
+    "The right button is only read in frames without a button action (else-if at d2_RunRohstoffsuchenDialog:194).",
+    "When cm_SendCopyEntityData returns -1 the wait is skipped (d2_RunRohstoffsuchenDialog:177).",
+    "The unused worker ids of the packet are filled with a step of 2 (d2_RunRohstoffsuchenDialog:172: for i = j; i < 4; i += 2), so with one or three workers one unused entry keeps the value 0 from the memset instead of -1."
   ]
 }

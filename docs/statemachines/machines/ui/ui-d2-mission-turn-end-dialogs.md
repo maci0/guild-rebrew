@@ -55,21 +55,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | turn-end |  | Route | A mission turn ended while the world HUD is shown. |  |  | `d2_mission_dialogs.c:55` |
-| 1 | Route | automatic | `!online` | Done | In single player the history mission dialog is finished directly. |  | `d2_FinishHistoryMissionDialog` | `d2_mission_dialogs.c:63` |
-| 2 | Route | automatic | `holder && mission == 5` | Done | The holder of the history mission chooses a follow up mission, continues, or leaves. |  | `d2_RunActiveHistoryMissionDialog` | `d2_mission_dialogs.c:34` |
-| 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_mission_dialogs.c:36` |
-| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:37-47). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_RunMissionBriefingDialog` `io_AppendText` | `d2_mission_dialogs.c:46` |
-| 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_mission_dialogs.c:48` |
-| 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the follow up is the exit to the game loop. | `r = 3` |  | `d2_WaitHistoryMissionDialog.c:51` |
-| 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at line 57. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog.c:54` |
-| 8 | Waiting for holder | frame |  | Waiting for holder | The holder is still deciding; the frame loop keeps running the form. |  |  | `d2_WaitHistoryMissionDialog.c:58` |
-| 9 | Waiting for holder | close |  | Done | The form was closed before the mission ended, so r is 0 and no follow up dialog opens. |  | `d2_DestroyForm` | `d2_WaitHistoryMissionDialog.c:62` |
-| 10 | Closing | close | `r == 1` | Done | Shows the spec of the mission in gm_MissionJobs. |  | `d2_DestroyForm` `d2_ShowMissionSpecDialog` | `d2_WaitHistoryMissionDialog.c:64` |
-| 11 | Closing | close | `r == 2` | Done | Opens the special mission dialog. |  | `d2_DestroyForm` `d2_RunSpecialMissionDialog` | `d2_WaitHistoryMissionDialog.c:68` |
-| 12 | Closing | close |  | Done | Leaves to the game loop. |  | `d2_DestroyForm` `main_ExitToGameLoop` | `d2_WaitHistoryMissionDialog.c:72` |
-| 13 | Closing | frame |  | Closing | The close request is processed by the next frame. |  |  | `d2_WaitHistoryMissionDialog.c:58` |
-| 14 | Done | turn-end |  | Route | The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set. |  |  | `d2_mission_dialogs.c:55` |
+| 0 | Idle | turn-end |  | Route | A mission turn ended while the world HUD is shown. |  |  | `d2_HandleMissionTurnEnd:1` |
+| 1 | Route | automatic | `!online` | Done | In single player the history mission dialog is finished directly. |  | `d2_FinishHistoryMissionDialog` | `d2_HandleMissionTurnEnd:9` |
+| 2 | Route | automatic | `holder && mission == 5` | Done | The holder of the history mission chooses a follow up mission, continues, or leaves. |  | `d2_RunActiveHistoryMissionDialog` | `d2_DispatchMissionDialog:4` |
+| 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_DispatchMissionDialog:6` |
+| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog:9-19). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_RunMissionBriefingDialog` `io_AppendText` | `d2_DispatchMissionBriefing:4` |
+| 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_DispatchMissionBriefing:6` |
+| 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the follow up is the exit to the game loop. | `r = 3` |  | `d2_WaitHistoryMissionDialog:23` |
+| 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at d2_WaitHistoryMissionDialog:28. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog:26` |
+| 8 | Waiting for holder | frame |  | Waiting for holder | The holder is still deciding; the frame loop keeps running the form. |  |  | `d2_WaitHistoryMissionDialog:30` |
+| 9 | Waiting for holder | close |  | Done | The form was closed before the mission ended, so r is 0 and no follow up dialog opens. |  | `d2_DestroyForm` | `d2_WaitHistoryMissionDialog:34` |
+| 10 | Closing | close | `r == 1` | Done | Shows the spec of the mission in gm_MissionJobs. |  | `d2_DestroyForm` `d2_ShowMissionSpecDialog` | `d2_WaitHistoryMissionDialog:36` |
+| 11 | Closing | close | `r == 2` | Done | Opens the special mission dialog. |  | `d2_DestroyForm` `d2_RunSpecialMissionDialog` | `d2_WaitHistoryMissionDialog:40` |
+| 12 | Closing | close |  | Done | Leaves to the game loop. |  | `d2_DestroyForm` `main_ExitToGameLoop` | `d2_WaitHistoryMissionDialog:44` |
+| 13 | Closing | frame |  | Closing | The close request is processed by the next frame. |  |  | `d2_WaitHistoryMissionDialog:30` |
+| 14 | Done | turn-end |  | Route | The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set. |  |  | `d2_HandleMissionTurnEnd:1` |
 
 ## Events
 
@@ -101,6 +101,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The frame loop condition is main_RunFrameLoop.c:726: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
-- d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).
+- The frame loop condition is main_RunFrameLoop:508: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.
+- d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (d2_WaitHistoryMissionDialog:15), and adds 0x80 for its own frame loop (d2_WaitHistoryMissionDialog:30).
 - For mission index 5 d2_DispatchMissionBriefing calls d2_WaitHistoryMissionDialog in every client (GOLD 0x004b5f10, GOLDDE 0x004b5f10, GOLDTL 0x004b60e0 and GOLDDETL 0x004a4370).

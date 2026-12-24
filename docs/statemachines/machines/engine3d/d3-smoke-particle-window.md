@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3_tools.c:1994` |
-| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3_tools.c:1986` |
-| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3_tools.c:1989` |
+| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3_UpdateSmokeParticles:26` |
+| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3_UpdateSmokeParticles:18` |
+| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3_UpdateSmokeParticles:21` |
 
 ## Events
 
@@ -66,5 +66,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The function returns 1 while at least one record is active and 0 when all are inactive (line 67).
+- The function returns 1 while at least one record is active and 0 when all are inactive (d3_UpdateSmokeParticles:32).
 - Gold stores the keyframe count at track+0xd0, the add-ons at +0xd8.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-player-bar-open" data-body="0 74 420 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 406" width="420" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-player-bar-open" data-key="372d04e70de5" data-body="0 74 420 332">
 <title id="t">Player bar open</title><desc id="d">Opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

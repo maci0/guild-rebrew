@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 470" width="850" height="470" role="img" aria-labelledby="t d" data-machine="ui-d2-loading-screen" data-body="0 74 850 396">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 470" width="850" height="470" role="img" aria-labelledby="t d" data-machine="ui-d2-loading-screen" data-key="723025bb381f" data-body="0 74 850 396">
 <title id="t">Loading screen form</title><desc id="d">The loading screen shown while a game session is set up: a random backdrop, the Loading form (network or single player variant) with a 0x246 wide progress bar, and a status line for network loads. d2_LoadingScreenFormId holds the form; progress updates skip only the value -1, and the fade to black at the end destroys the form without resetting the handle.</desc>
 <style>
 .fa-bg{fill:#0a1130}

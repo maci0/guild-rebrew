@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 750" width="658" height="750" role="img" aria-labelledby="t d" data-machine="action-sim-unfall-krankheiten" data-body="0 74 658 676">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 750" width="658" height="750" role="img" aria-labelledby="t d" data-machine="action-sim-unfall-krankheiten" data-key="7a1123eda1c3" data-body="0 74 658 676">
 <title id="t">Accident and illness sweep, kinds 0x66 and 0x70</title><desc id="d">Two standing actions, kind 0x66 HE_SIM_UNFALL (accidents) and kind 0x70 HE_SIM_KRANKHEITEN (illnesses), walk the 768 person slots with the same cursor. Every 30 game minutes between 10:00 and 17:30 one run rolls an accident or an illness for the next 12 slots, stepping the slot index by a random stride. After 768 visits the sweep restarts the next day at 10:00 with a new start slot and stride.</desc>
 <style>
 .fa-bg{fill:#0a1130}

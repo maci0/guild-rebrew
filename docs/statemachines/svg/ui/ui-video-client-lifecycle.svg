@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613 558" width="613" height="558" role="img" aria-labelledby="t d" data-machine="ui-video-client-lifecycle" data-body="0 74 613 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 613 558" width="613" height="558" role="img" aria-labelledby="t d" data-machine="ui-video-client-lifecycle" data-key="21445f63fb73" data-body="0 74 613 484">
 <title id="t">Movie playback client</title><desc id="d">Each movie the game plays (the JoWooD, 4Head and intro movies at start, the outro at the end) is one node in the tp_VideoListHead list, identified by an id taken from main_NextVideoId. OpenMovieWindow or OpenVideo builds the DirectShow filter graph and the node, PlayVideo runs it, and CloseVideo releases the interfaces and frees the node. A modal movie (flag 0x100, set when the call creates its own window) blocks inside PlayVideo until its window closes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 332" width="912" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-building-groundplan" data-body="0 74 912 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 332" width="912" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-building-groundplan" data-key="e3fb35f0d1f8" data-body="0 74 912 258">
 <title id="t">Building floor plan widget</title><desc id="d">The small picture at the top right of the HUD. In the town it shows the city's coat of arms. Inside a building it shows the floor plan; each room has its own colour in a hidden mask image, so hovering names the room and clicking walks there.</desc>
 <style>
 .fa-bg{fill:#0a1130}

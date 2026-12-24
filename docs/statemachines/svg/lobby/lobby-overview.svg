@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 391" width="1460" height="391" role="img" aria-labelledby="t d" data-machine="lobby-overview" data-body="0 74 1460 317">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 391" width="1460" height="391" role="img" aria-labelledby="t d" data-machine="lobby-overview" data-key="c185abad5227" data-body="0 74 1460 317">
 <title id="t">Multiplayer lobby overview</title><desc id="d">The time between joining a network session and the start of the game: lobby requests, player states, chat and the ready protocol.</desc>
 <style>
 .fa-bg{fill:#0a1130}

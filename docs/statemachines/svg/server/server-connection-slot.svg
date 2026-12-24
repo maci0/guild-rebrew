@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1357 1562" width="1357" height="1562" role="img" aria-labelledby="t d" data-machine="server-connection-slot" data-body="0 74 1357 1488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1357 1562" width="1357" height="1562" role="img" aria-labelledby="t d" data-machine="server-connection-slot" data-key="49c7d934a05c" data-body="0 74 1357 1488">
 <title id="t">Server connection slot flag word</title><desc id="d">Life of one client connection slot on the server, expressed by the flag dword at the start of the slot. The server thread and the lobby and system message handlers set and clear the bits. Each phase of ServerMainThread waits on one of them.</desc>
 <style>
 .fa-bg{fill:#0a1130}

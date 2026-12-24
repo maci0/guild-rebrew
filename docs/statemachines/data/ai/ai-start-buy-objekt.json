@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBuyObjekt",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c",
       "module": "GOLDTL",
       "va": "0x00497030",
       "status": "RELOC",
@@ -376,6 +375,6 @@
     }
   ],
   "notes": [
-    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:33..172."
+    "The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt:12-151."
   ]
 }

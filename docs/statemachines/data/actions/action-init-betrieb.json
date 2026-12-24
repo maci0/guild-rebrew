@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunInitBetrieb.c",
       "function": "he_RunInitBetrieb",
       "module": "GOLDTL",
       "va": "0x0056df50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c",
       "function": "he_StartInitBetrieb",
       "module": "GOLDTL",
       "va": "0x0056de60",
@@ -132,7 +130,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The request for the new master has not completed yet; keep waiting.",
-      "src": "he_RunInitBetrieb.c:31"
+      "src": "he_RunInitBetrieb:12"
     },
     {
       "from": "s0",
@@ -145,7 +143,7 @@
         "he_FreeAction"
       ],
       "doc": "No character was created or the building is gone, so the business stays unstaffed and the record is freed.",
-      "src": "he_RunInitBetrieb.c:37"
+      "src": "he_RunInitBetrieb:18"
     },
     {
       "from": "s0",
@@ -162,7 +160,7 @@
         "he_FreeAction"
       ],
       "doc": "The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
-      "src": "he_RunInitBetrieb.c:56"
+      "src": "he_RunInitBetrieb:37"
     },
     {
       "from": "s0",
@@ -184,7 +182,7 @@
         "he_FreeAction"
       ],
       "doc": "As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free.",
-      "src": "he_RunInitBetrieb.c:73"
+      "src": "he_RunInitBetrieb:54"
     },
     {
       "from": "ending",
@@ -194,19 +192,19 @@
         "he_FreeAction"
       ],
       "doc": "The action was cancelled from outside; the record is freed without changing ownership.",
-      "src": "he_RunInitBetrieb.c:73"
+      "src": "he_RunInitBetrieb:54"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunInitBetrieb.c:70"
+      "src": "he_RunInitBetrieb:51"
     }
   ],
   "notes": [
     "he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.",
-    "The owner slot pointer at he_RunInitBetrieb.c:58 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.",
+    "The owner slot pointer at he_RunInitBetrieb:39 is computed from owner_slot_index even when it is 0xffff; the null test at he_RunInitBetrieb:40 cannot fail. The machine does not model that out-of-range read.",
     "he_RunInitBetrieb: GOLD 0x00565be0, GOLDDE 0x00565940, GOLDTL 0x0056df50 and GOLDDETL 0x00553f50."
   ]
 }

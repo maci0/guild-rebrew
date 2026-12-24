@@ -9,14 +9,12 @@
   "stateVar": "SOUND_VOICE.repeat_start_tick",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
       "function": "sb_UpdateVoices",
       "module": "GOLDTL",
       "va": "0x00422150",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
       "function": "sb_StartVoice",
       "module": "GOLDTL",
       "va": "0x00423670",
@@ -105,7 +103,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices.c:94",
+      "src": "sb_UpdateVoices:78",
       "doc": "The sound finished and must not repeat (single play, stopped or fixed variation). The end callback runs instead."
     },
     {
@@ -115,7 +113,7 @@
       "actions": [
         "start_tick = now"
       ],
-      "src": "sb_UpdateVoices.c:91",
+      "src": "sb_UpdateVoices:75",
       "doc": "The sound finished and is set to repeat. The waiting time starts now."
     },
     {
@@ -123,7 +121,7 @@
       "to": "off",
       "event": "sample-done-tick",
       "guard": "blocked",
-      "src": "sb_UpdateVoices.c:94",
+      "src": "sb_UpdateVoices:78",
       "doc": "The voice was stopped while it waited for its repeat. The repeat is cancelled."
     },
     {
@@ -140,13 +138,13 @@
         "sb_StartVoice"
       ],
       "doc": "The waiting time is over and the sound is played again. sb_StartVoice(voice, 0, repeat_interval) clears repeat_start_tick and sets the sample loop count to 1.",
-      "src": "sb_UpdateVoices.c:87"
+      "src": "sb_UpdateVoices:71"
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "sample-done-tick",
-      "src": "sb_UpdateVoices.c:82",
+      "src": "sb_UpdateVoices:66",
       "doc": "The waiting time between two plays is not over yet."
     },
     {
@@ -156,13 +154,13 @@
       "actions": [
         "start_tick = 0"
       ],
-      "src": "sb_StartVoice.c:100",
+      "src": "sb_StartVoice:80",
       "doc": "A new start of the voice arms the repeat logic again."
     }
   ],
   "notes": [
     "loop_count counts down to 1, at which point the repeat stops. A loop_count of 0 is never decremented and repeats forever.",
-    "If the restart fails (sb_StartVoice returns -1 before line 92), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_UpdateVoices.c:82-87).",
+    "If the restart fails (sb_StartVoice returns -1 before sb_StartVoice:80), repeat_start_tick keeps its old value, so every later update retries and decrements loop_count again until it reaches 1 (sb_UpdateVoices:66-71).",
     "A voice with flag mask 4 gets repeat_interval 0 from sb_StartVoice, so it never repeats this way.",
     "The comparison is unsigned in the code."
   ]

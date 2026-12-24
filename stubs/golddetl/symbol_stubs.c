@@ -135,10 +135,6 @@ void __cdecl d2_LoadingScreenTimerCallback(void)
 {
 }
 
-void __cdecl d3_ShutdownFinalNoop(void)
-{
-}
-
 void __cdecl d3_ShutdownNoop(void)
 {
 }

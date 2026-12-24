@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No cache | init | `capacity > 0` | Free slots left | The slot array is allocated with 20 bytes per slot and all slots empty. | `used = 0` |  | `ts_texture.c:209` |
-| 1 | No cache | init |  | No cache | A capacity of 0 leaves the slot pointer at 0, so nothing is cached. | `used = 0` |  | `ts_texture.c:212` |
+| 0 | No cache | init | `capacity > 0` | Free slots left | The slot array is allocated with 20 bytes per slot and all slots empty. | `used = 0` |  | `d3_InitSurfaceCache:10` |
+| 1 | No cache | init |  | No cache | A capacity of 0 leaves the slot pointer at 0, so nothing is cached. | `used = 0` |  | `d3_InitSurfaceCache:13` |
 | 2 | No cache | store |  | No cache | Without a slot array the capacity is 0, which equals the used count, so the full-pool path finds no slot and the released texture's two interfaces are released at once. |  |  | `0x0045f7df` |
 | 3 | Free slots left | store |  | Count changed | The released surface goes into the first slot with width 0, stamped with the current tick. | `used++` | `d3_StoreSurfaceCacheSlot` | `0x0045f82c` |
 | 4 | All slots used | store | `older_slot` | All slots used | The pool is full: the slot with the oldest tick below the current one releases its surfaces and takes the new one. |  | `d3_StoreSurfaceCacheSlot` | `0x0045f7c7` |
@@ -62,10 +62,10 @@ stateDiagram-v2
 | 7 | All slots used | acquire | `match` | Count changed | A matching cached surface is reused, which frees one slot. | `used--` | `d3d_SetTexturePaletteAndColorKey` | `0x0045f931` |
 | 8 | Free slots left | acquire |  | Free slots left | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
 | 9 | All slots used | acquire |  | All slots used | No cached surface fits, so a new square texture is created. |  | `d3_AllocTextureSurface` | `0x0045f924` |
-| 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `ts_texture.c:297` |
-| 11 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `ts_texture.c:297` |
-| 12 | Free slots left | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `ts_texture.c:229` |
-| 13 | All slots used | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `ts_texture.c:229` |
+| 10 | Count changed | automatic | `used == capacity` | All slots used | The last empty slot was filled. |  |  | `d3_EvictOrCacheSurface:9` |
+| 11 | Count changed | automatic |  | Free slots left | Empty slots remain. |  |  | `d3_EvictOrCacheSurface:9` |
+| 12 | Free slots left | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_ShutdownSurfaceCache:12` |
+| 13 | All slots used | shutdown |  | No cache | Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset. | `used = 0` |  | `d3_ShutdownSurfaceCache:12` |
 
 ## Events
 
@@ -100,6 +100,6 @@ stateDiagram-v2
 ## Notes
 
 - Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.
-- d3_ReleaseTextureData (ts_texture.c:513) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
-- When the pool is not full but no slot has width 0 (lines 147 to 160), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.
+- d3_ReleaseTextureData (d3_ReleaseTextureData:3) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
+- When the pool is not full but no slot has width 0 (d3_EvictOrCacheSurface:24-32), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.
 - d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies.

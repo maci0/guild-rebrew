@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 572" width="666" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-seance-menu" data-body="0 74 666 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 572" width="666" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-seance-menu" data-key="6cf26651d54a" data-body="0 74 666 498">
 <title id="t">Seance menu loop</title><desc id="d">Modal loop over the rent a grave form during a seance. A button press on one of the 8 grave entries stores its index and opens d2_OpenSeanceDialog. A nonzero result closes the loop with return value 1. A right click closes it with 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

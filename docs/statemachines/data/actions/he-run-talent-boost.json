@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c",
       "function": "he_RunTalentBoost",
       "module": "GOLDTL",
       "va": "0x00551d50",
@@ -93,28 +92,28 @@
       "from": "s0",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunTalentBoost.c:42",
+      "src": "he_RunTalentBoost:16",
       "doc": "The game aborts the boost, for example when the house is removed."
     },
     {
       "from": "s0",
       "to": "ignored",
       "event": "cancel",
-      "src": "he_RunTalentBoost.c:43",
+      "src": "he_RunTalentBoost:17",
       "doc": "A plain cancel (-1) arrives. The handler has no branch for it."
     },
     {
       "from": "ignored",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunTalentBoost.c:42",
+      "src": "he_RunTalentBoost:16",
       "doc": "An abort still works on a record stuck after a cancel."
     },
     {
       "from": "ignored",
       "to": "ignored",
       "event": "step",
-      "src": "he_RunTalentBoost.c:44",
+      "src": "he_RunTalentBoost:18",
       "doc": "Nothing happens: the handler returns for every state except 0 and -2, so the record stays allocated."
     },
     {
@@ -124,7 +123,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTalentBoost.c:124",
+      "src": "he_RunTalentBoost:98",
       "doc": "Aborted: the record is released, the talent is unchanged."
     },
     {
@@ -143,7 +142,7 @@
         "he_FreeAction"
       ],
       "doc": "Packet kind 0x6a, sub kind 9, with the talent index and the new level.",
-      "src": "he_RunTalentBoost.c:111"
+      "src": "he_RunTalentBoost:85"
     },
     {
       "from": "s0",
@@ -161,7 +160,7 @@
         "he_FreeAction"
       ],
       "doc": "Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd.",
-      "src": "he_RunTalentBoost.c:117"
+      "src": "he_RunTalentBoost:91"
     },
     {
       "from": "s0",
@@ -173,7 +172,7 @@
         "cm_RequestUpdateResidenceDecor",
         "he_FreeAction"
       ],
-      "src": "he_RunTalentBoost.c:121",
+      "src": "he_RunTalentBoost:95",
       "doc": "A computer house gets the talent gain without any message."
     }
   ],

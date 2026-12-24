@@ -8,7 +8,6 @@
   "summary": "io_OpenRegistryKey(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c",
       "function": "io_OpenRegistryKey",
       "module": "GOLDTL",
       "va": "0x004112b0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_CloseRegistryKey.c",
       "function": "io_CloseRegistryKey",
       "module": "GOLDTL",
       "va": "0x00411340",
@@ -96,7 +94,7 @@
         "RegOpenKeyExA"
       ],
       "doc": "The settings key exists and is opened with KEY_READ.",
-      "src": "io_OpenRegistryKey.c:16"
+      "src": "io_OpenRegistryKey:11"
     },
     {
       "from": "closed",
@@ -110,7 +108,7 @@
         "RegCreateKeyExA"
       ],
       "doc": "The settings key is opened or created with KEY_WRITE.",
-      "src": "io_OpenRegistryKey.c:19"
+      "src": "io_OpenRegistryKey:14"
     },
     {
       "from": "closed",
@@ -120,7 +118,7 @@
         "ret = -1"
       ],
       "doc": "The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults.",
-      "src": "io_OpenRegistryKey.c:28"
+      "src": "io_OpenRegistryKey:23"
     },
     {
       "from": "open-read",
@@ -130,7 +128,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been read and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:10"
+      "src": "io_CloseRegistryKey:3"
     },
     {
       "from": "open-write",
@@ -140,7 +138,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been stored and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:10"
+      "src": "io_CloseRegistryKey:3"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2298 1499" width="2298" height="1499" role="img" aria-labelledby="t d" data-machine="history-context-dispatch" data-body="0 74 2298 1425">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2298 1499" width="2298" height="1499" role="img" aria-labelledby="t d" data-machine="history-context-dispatch" data-key="aba19b3b973c" data-body="0 74 2298 1425">
 <title id="t">Chronicle text placeholder</title><desc id="d">Chronicle texts contain placeholders such as _NEW0_BUERGERMEISTER. hst_ParseContext picks a fitting person, building or amount from the running game and writes its name into the text. A group remembers up to eight picks so that later placeholders and the command line mean the same person.</desc>
 <style>
 .fa-bg{fill:#0a1130}

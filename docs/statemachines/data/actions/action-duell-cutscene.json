@@ -9,28 +9,24 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartDuellCutscene.c",
       "function": "he_StartDuellCutscene",
       "module": "GOLDTL",
       "va": "0x0054f910",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c",
       "function": "he_RunDuellCutscene",
       "module": "GOLDTL",
       "va": "0x0054fd60",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDuell.c",
       "function": "he_AcceptDuell",
       "module": "GOLDTL",
       "va": "0x0054f3b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDuell.c",
       "function": "he_DeclineDuell",
       "module": "GOLDTL",
       "va": "0x0054f4a0",
@@ -43,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested."
+      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested."
     },
     {
       "name": "cmd_done",
@@ -210,7 +206,7 @@
       "event": "create",
       "guard": "!authority",
       "doc": "This peer does not decide about the duel and waits to hear the answer. pending_command_id = -1, due_time = now + 24 hours, +0x56 = 6, +0x58 = 0x1e. Nothing else without flags & 2.",
-      "src": "he_StartDuellCutscene.c:44"
+      "src": "he_StartDuellCutscene:20"
     },
     {
       "from": "created",
@@ -222,7 +218,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartDuellCutscene.c:54"
+      "src": "he_StartDuellCutscene:30"
     },
     {
       "from": "created",
@@ -242,7 +238,7 @@
         "cm_SendSetHE",
         "cm_RequestChangeBits"
       ],
-      "src": "he_StartDuellCutscene.c:143"
+      "src": "he_StartDuellCutscene:119"
     },
     {
       "from": "created",
@@ -264,7 +260,7 @@
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_StartDuellCutscene.c:91"
+      "src": "he_StartDuellCutscene:67"
     },
     {
       "from": "created",
@@ -290,14 +286,14 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartDuellCutscene.c:123"
+      "src": "he_StartDuellCutscene:99"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "set-he",
       "guard": "synced_state == 1",
-      "src": "command.c:10220",
+      "src": "cm_ExSetHE:19",
       "doc": "A peer that does not drive the action learns that the target player is being asked for an answer."
     },
     {
@@ -305,7 +301,7 @@
       "to": "s2",
       "event": "set-he",
       "guard": "synced_state == 2",
-      "src": "command.c:10220",
+      "src": "cm_ExSetHE:19",
       "doc": "A peer that does not drive the action learns that the duel was accepted."
     },
     {
@@ -313,7 +309,7 @@
       "to": "sm1",
       "event": "set-he",
       "guard": "synced_state == -1",
-      "src": "command.c:10220",
+      "src": "cm_ExSetHE:19",
       "doc": "A peer that does not drive the action learns that the duel request ended without a duel."
     },
     {
@@ -337,7 +333,7 @@
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_AcceptDuell.c:30"
+      "src": "he_AcceptDuell:15"
     },
     {
       "from": "s1",
@@ -359,7 +355,7 @@
         "cm_RequestCopyEntityData",
         "cm_SendSetHE"
       ],
-      "src": "he_DeclineDuell.c:62"
+      "src": "he_DeclineDuell:37"
     },
     {
       "from": "s1",
@@ -369,7 +365,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunDuellIntro.c:147"
+      "src": "he_RunDuellIntro:82"
     },
     {
       "from": "s1",
@@ -496,7 +492,7 @@
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The framework found the action's owner gone or dead and marked the record cancelled so the handler cleans up on its next call."
     }
   ],
@@ -506,6 +502,6 @@
     "The cutscene itself (packet id 0xa2, presumably cut_MainDuell) is outside this machine.",
     "he_AcceptDuell and he_DeclineDuell do not check the current state of this record; the model fires them from state 1 because the prompt action exists only on that path.",
     "Create handler registered for action kind 0x47; the per-step handler is he_RunDuellCutscene, which owns the states after this decision.",
-    "Lines 49 to 57: the code tests the 0x400 bit only when one of the two lookups returned 0, so it reads through a null record in that case and never rejects a busy pair whose lookups both succeeded. The model follows the code as written; the simulator falls through to the later branches when lookup_failed is set without busy_0x400, where the native code would fault."
+    "he_StartDuellCutscene:25-33: the code tests the 0x400 bit only when one of the two lookups returned 0, so it reads through a null record in that case and never rejects a busy pair whose lookups both succeeded. The model follows the code as written; the simulator falls through to the later branches when lookup_failed is set without busy_0x400, where the native code would fault."
   ]
 }

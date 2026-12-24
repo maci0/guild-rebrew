@@ -1,151 +1,277 @@
 [
   {
-    "file": "src/Develop/Units/Error/Error.c",
+    "functions": [
+      "AnalyzeInstruction",
+      "CrashDumpClientUnhandledExceptionFilter",
+      "CrashDumpUnhandledExceptionFilter",
+      "DispatchLogOutput",
+      "EmitCrashModuleLine",
+      "GetDebugRecordByIndex",
+      "InitializeLogAndErrorHandler",
+      "LogClientMessage",
+      "LogMessage",
+      "LogMessageInternal",
+      "ReportError",
+      "ReportFatalError",
+      "ReportMessage",
+      "ShutdownClientLogAndErrorHandler",
+      "ShutdownLogAndErrorHandler",
+      "check_memory_protection"
+    ],
     "verdict": "machine",
     "machine": "runtime-err-report-dispatch"
   },
   {
-    "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
+    "functions": [
+      "d3_ClearSoftwareViewport",
+      "d3_LockSurface",
+      "d3_UnlockSurface",
+      "d3d_LogResultError",
+      "dd_BuildGlyphIndexTable",
+      "dd_BuildPixelChannelTables",
+      "dd_DrawLine",
+      "dd_DrawLine16",
+      "dd_EnumDevicesCallback",
+      "dd_EnumDriversCallback",
+      "dd_EnumVideoModesCallback",
+      "dd_EnumerateDisplayModes",
+      "dd_ExtractDeviceCaps",
+      "dd_FillSurfaceRect",
+      "dd_GetBitDepthFlag",
+      "dd_GetPixelMaskShifts",
+      "dd_HasMmx",
+      "dd_InitDisplayMode",
+      "dd_LockDrawingBuffer",
+      "dd_LockDrawingBufferWithWait",
+      "dd_LockPrimarySurface",
+      "dd_PresentDrawingBuffer",
+      "dd_ReleaseDisplayResources",
+      "dd_ReleaseSurface",
+      "dd_RestoreAllSurfacesIfActive",
+      "dd_SelectDeviceDialogProc",
+      "dd_SelectDirectDrawDriver",
+      "dd_SetSoftwareClipRect",
+      "dd_SetSurfaceStringTag",
+      "dd_ShowDeviceSelectionDialog",
+      "dd_UnlockDrawingBuffer"
+    ],
     "verdict": "machine",
     "machine": "runtime-dd-display-mode-enum"
   },
   {
-    "file": "src/Develop/Units/d3/PrepareFloorWater.c",
+    "functions": ["PrepareFloorWater", "d3_InterpolateByteSpan"],
     "verdict": "machine",
     "machine": "runtime-d3-floor-water-prepare"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
+    "functions": ["SetEmitterFlags"],
     "verdict": "machine",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/d3/d3sndw_Init.c",
+    "functions": ["d3sndw_Init"],
     "verdict": "machine",
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c",
+    "functions": ["hp_LookupProdEntry", "hp_UpdateProdSetting", "ls_FreeProdNodes"],
     "verdict": "machine",
     "machine": "runtime-hp-prod-share-normalize"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
+    "functions": ["main_CreateGameWindowAndDevice"],
     "verdict": "machine",
     "machine": "runtime-display-setup"
   },
   {
-    "file": "src/Develop/Units/Msx/sbs_Compile.c",
+    "functions": ["sbs_Compile"],
     "verdict": "machine",
     "machine": "runtime-sbs-compile"
   },
   {
-    "file": "src/Develop/Unassigned/tb_OpenFunction.c",
+    "functions": ["tb_OpenFunction"],
     "verdict": "machine",
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "file": "src/Develop/Unassigned/tb_StartTimer.c",
+    "functions": ["tb_StartTimer"],
     "verdict": "machine",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "file": "src/Develop/Unassigned/tb_TimerCallback.c",
+    "functions": ["tb_TimerCallback"],
     "verdict": "machine",
     "machine": "runtime-tb-timer-tick"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c",
+    "functions": ["main_ShutdownClientSubsystems"],
     "verdict": "machine",
     "machine": "runtime-gold-resolution-fallback"
   },
   {
-    "file": "src/Develop/Units/vfs/txt_OpenText.c",
+    "functions": ["txt_OpenText"],
     "verdict": "machine",
     "machine": "runtime-txt-compile"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs.c",
+    "functions": [
+      "CloseVfsStream",
+      "vfs_AddFile",
+      "vfs_AddFilePath",
+      "vfs_BuildDirPath",
+      "vfs_CompareFileKey",
+      "vfs_CompareFiles",
+      "vfs_CompareFilesNoCase",
+      "vfs_CompareNames",
+      "vfs_ComparePathNoCase",
+      "vfs_FindFile",
+      "vfs_FindPathNode",
+      "vfs_FinishFiles",
+      "vfs_ForEachFile",
+      "vfs_FormatFilePath",
+      "vfs_FreeDirs",
+      "vfs_GetChar",
+      "vfs_GetDirPathOf",
+      "vfs_GetFilePathOf",
+      "vfs_GetRelativePath",
+      "vfs_GetSubDir",
+      "vfs_LookupPath",
+      "vfs_MakeDirs",
+      "vfs_MountPath",
+      "vfs_NormalizeCase",
+      "vfs_OpenStream",
+      "vfs_ReadData",
+      "vfs_RemoveFile",
+      "vfs_ResolvePath",
+      "vfs_ScanArchive",
+      "vfs_TellStream",
+      "vfs_Tfopen",
+      "vfs_ToBackslashes",
+      "vfs_ToSlashes",
+      "vfs_exit",
+      "vfs_fgets",
+      "vfs_fseek",
+      "vfs_ftell",
+      "vfs_fwrite",
+      "vfs_init"
+    ],
     "verdict": "machine",
     "machine": "runtime-vfs-stream-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/vfs_OpenFastChunk.c",
+    "functions": ["vfs_OpenFastChunk"],
     "verdict": "machine",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_low.c",
+    "functions": [
+      "ReadVfsFourDwords",
+      "StripPathAndExt",
+      "vfs_CalcCrc32",
+      "vfs_CopyBytes",
+      "vfs_FileExists",
+      "vfs_FillBytes",
+      "vfs_LoadBmpBuffer",
+      "vfs_ReadBmpInfo",
+      "vfs_ReadByte",
+      "vfs_ReadCString",
+      "vfs_ReadConfigLine",
+      "vfs_ReadDword",
+      "vfs_ReadDwordTL",
+      "vfs_ReadVec3",
+      "vfs_WriteArray",
+      "vfs_WriteByte",
+      "vfs_WriteCString",
+      "vfs_WriteInt",
+      "vfs_WriteInt32",
+      "vfs_WriteVec3",
+      "vfs_WriteVec4"
+    ],
     "verdict": "machine",
     "machine": "ui-bmp-rle8-decode"
   },
   {
-    "file": "src/Develop/Units/m_alloc/m_alloc.c",
+    "functions": [
+      "m_FreeTracked",
+      "m_PoolAlloc",
+      "m_ReportGroupInfo",
+      "m_ShutdownAllocator",
+      "m_alloc",
+      "m_init",
+      "m_is_tracked",
+      "m_pool_clear",
+      "m_pool_first",
+      "m_pool_free",
+      "m_pool_free_all",
+      "m_pool_info",
+      "m_pool_next",
+      "m_pool_stats"
+    ],
     "verdict": "machine",
     "machine": "runtime-m-alloc-block-lifecycle"
   },
   {
-    "file": "src/Develop/Units/Error/ErrorContext.c",
+    "functions": ["DumpErrorContext", "PopErrorContext", "PushErrorContext", "fill0_42e180"],
     "verdict": "machine",
     "machine": "runtime-err-context-stack"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
+    "functions": ["main_InitRuntime"],
     "verdict": "machine",
     "machine": "runtime-engine-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/SetEmitterTextureMode.c",
+    "functions": ["SetEmitterTextureMode"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/d3/d3sndw_Shutdown.c",
+    "functions": ["d3sndw_Shutdown"],
     "verdict": "part-of",
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "file": "src/Develop/Unassigned/tb_ShutdownTimer.c",
+    "functions": ["tb_ShutdownTimer"],
     "verdict": "part-of",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "file": "src/Develop/Units/vfs/txt_CompileTextResources.c",
+    "functions": ["txt_CompileTextResources"],
     "verdict": "part-of",
     "machine": "runtime-txt-compile"
   },
   {
-    "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
+    "functions": ["tr_AllocTraceBuffer", "tr_FreeStartupBuffer"],
     "verdict": "part-of",
     "machine": "runtime-err-context-stack"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/SetEmitterIsTrigger.c",
+    "functions": ["SetEmitterIsTrigger"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/SetEmitterTriggerOnce.c",
+    "functions": ["SetEmitterTriggerOnce"],
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Unassigned/tb_IsCallbackPaused.c",
+    "functions": ["tb_IsCallbackPaused"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "file": "src/Develop/Units/d3/vfs_SeekFastChunkOffset.c",
+    "functions": ["vfs_SeekFastChunkOffset"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "file": "src/Develop/Units/d3/vfs_ReadStreamToken.c",
+    "functions": ["vfs_ReadStreamToken"],
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "file": "src/Develop/Unassigned/tb_SetCallbackPaused.c",
+    "functions": ["tb_SetCallbackPaused"],
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   }

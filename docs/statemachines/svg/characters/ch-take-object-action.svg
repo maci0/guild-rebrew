@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1228 826" width="1228" height="826" role="img" aria-labelledby="t d" data-machine="ch-take-object-action" data-body="0 74 1228 752">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1228 826" width="1228" height="826" role="img" aria-labelledby="t d" data-machine="ch-take-object-action" data-key="38022e7c635a" data-body="0 74 1228 752">
 <title id="t">Take and drop object actions (kinds 49 and 50)</title><desc id="d">Handlers of the take object (kind 49) and drop object (kind 50) actions. Each plays an optional motion and attaches or detaches the object in the hand slot when the motion reaches the trigger frame stored in the entry; the trigger field is then overwritten with 99999999 as a done marker. When the motion ends the slot change is made late if the trigger frame was never reached, and the entry is removed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 498" width="560" height="498" role="img" aria-labelledby="t d" data-machine="d3-sky-layer-alpha-fade" data-body="0 74 560 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 498" width="560" height="498" role="img" aria-labelledby="t d" data-machine="d3-sky-layer-alpha-fade" data-key="b98616fcd941" data-body="0 74 560 424">
 <title id="t">Sky layer alpha fade</title><desc id="d">Each sky layer blends its alpha from a start value to a target value. d3_SetSkyLayerTransition starts or cancels a fade, the per frame sky update advances it and stops it at progress 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 1046" width="472" height="1046" role="img" aria-labelledby="t d" data-machine="gm-alloc-raum-sequence" data-body="0 74 472 972">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 1046" width="472" height="1046" role="img" aria-labelledby="t d" data-machine="gm-alloc-raum-sequence" data-key="c6478ae11f9b" data-body="0 74 472 972">
 <title id="t">gm_AllocRaum room setup</title><desc id="d">Creates one room object (Raum) in a building and fills it: the components that follow the room in the prototype list, the storage slot limits, and for market stalls the product objects.</desc>
 <style>
 .fa-bg{fill:#0a1130}

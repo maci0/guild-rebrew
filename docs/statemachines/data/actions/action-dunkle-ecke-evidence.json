@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) dlg)->f_bc, ((HE_ACTION_RECORD*) dlg)->f_c0",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
       "function": "he_RunDunkleEcke",
       "module": "GOLDTL",
       "va": "0x00557460",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c",
       "function": "he_InitDunkleEcke",
       "module": "GOLDTL",
       "va": "0x00557270",
@@ -92,7 +90,7 @@
         "visits_left = visits_init",
         "evidence = 0"
       ],
-      "src": "he_InitDunkleEcke.c:38",
+      "src": "he_InitDunkleEcke:13",
       "doc": "A new evidence hunt starts with 5 to 8 planned building visits and no evidence."
     },
     {
@@ -121,6 +119,6 @@
     }
   ],
   "notes": [
-    "Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:160-170."
+    "Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke:118-128."
   ]
 }

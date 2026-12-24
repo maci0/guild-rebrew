@@ -9,7 +9,6 @@
   "stateVar": "tb_TimerPaused",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_PauseGameLoop",
       "module": "GOLDTL",
       "va": "0x005e4c50",
@@ -91,7 +90,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The player pauses the game. The timer stops and the Pause banner appears.",
-      "src": "lc_location.c:46"
+      "src": "d2_PauseGameLoop:6"
     },
     {
       "from": "paused",
@@ -102,7 +101,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The game stays paused and keeps drawing frames.",
-      "src": "lc_location.c:49"
+      "src": "d2_PauseGameLoop:9"
     },
     {
       "from": "paused",
@@ -117,7 +116,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The frame loop ended (for example the game is being left). The pause is undone on the way out.",
-      "src": "lc_location.c:55"
+      "src": "d2_PauseGameLoop:15"
     },
     {
       "from": "paused",
@@ -132,12 +131,12 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The space bar ends the pause. The banner is cleared and time runs again.",
-      "src": "lc_location.c:50"
+      "src": "d2_PauseGameLoop:10"
     }
   ],
   "notes": [
     "gm_InWorldHud is set to 1 on exit whatever its value was before the pause.",
     "Loop flag 0x2000 probably enables keyboard handling in main_RunFrameLoop (an inference, not checked); 0x100000 suppresses picking with the mouse.",
-    "This function lives in lc_location.c, which is why it is filed with this slice."
+    "The function stood in one file with d2_RunKerkerplanHotspot, which is why it is filed with this slice."
   ]
 }

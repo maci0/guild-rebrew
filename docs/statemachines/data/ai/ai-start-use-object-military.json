@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseObjectMilitary",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c",
       "module": "GOLDTL",
       "va": "0x00499dc0",
       "status": "RELOC",
@@ -157,7 +156,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:184",
+      "src": "ai_StartUseObjectMilitary:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:184",
+      "src": "ai_StartUseObjectMilitary:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,7 +176,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:184",
+      "src": "ai_StartUseObjectMilitary:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -185,13 +184,13 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:202",
+      "src": "ai_StartUseObjectMilitary:19",
       "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-building",
-      "src": "ai_StartUseObjectMilitary.c:202",
+      "src": "ai_StartUseObjectMilitary:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -203,7 +202,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:206",
+      "src": "ai_StartUseObjectMilitary:23",
       "doc": "No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve."
     },
     {
@@ -213,7 +212,7 @@
         "ai_FindEntityInFavorRange",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartUseObjectMilitary.c:206",
+      "src": "ai_StartUseObjectMilitary:23",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -224,7 +223,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:220",
+      "src": "ai_StartUseObjectMilitary:37",
       "doc": "The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used."
     },
     {
@@ -233,7 +232,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectMilitary.c:220",
+      "src": "ai_StartUseObjectMilitary:37",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -244,7 +243,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:224",
+      "src": "ai_StartUseObjectMilitary:41",
       "doc": "The inventory is full without object 0x161, or the object is blocked, so the method is refused."
     },
     {
@@ -253,7 +252,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectMilitary.c:225",
+      "src": "ai_StartUseObjectMilitary:42",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -267,7 +266,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request for object 0x161 (request code 2).",
-      "src": "ai_StartUseObjectMilitary.c:235"
+      "src": "ai_StartUseObjectMilitary:52"
     },
     {
       "from": "c-own",
@@ -278,7 +277,7 @@
       ],
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseObjectMilitary.c:240"
+      "src": "ai_StartUseObjectMilitary:57"
     },
     {
       "from": "c-own",
@@ -289,18 +288,18 @@
       ],
       "returns": "0x1b",
       "doc": "The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}.",
-      "src": "ai_StartUseObjectMilitary.c:252"
+      "src": "ai_StartUseObjectMilitary:69"
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
       "doc": "Neither the object nor a free slot.",
-      "src": "ai_StartUseObjectMilitary.c:261"
+      "src": "ai_StartUseObjectMilitary:78"
     }
   ],
   "notes": [
-    "A top-level call replaces kind 0 by 0x1c (line 67), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.",
+    "A top-level call replaces kind 0 by 0x1c (ai_StartUseObjectMilitary:17), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.",
     "With no entity attached to the building the mean divides by zero in float; the comparison then decides the branch as the FPU reports it.",
     "Addresses: GOLD 0x0049a380, GOLDDE 0x0049a390, GOLDTL 0x00499dc0 and GOLDDETL 0x00488800."
   ]

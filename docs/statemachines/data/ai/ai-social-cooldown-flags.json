@@ -10,42 +10,36 @@
   "sources": [
     {
       "function": "ai_RunPamphlete",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c",
       "module": "GOLDTL",
       "va": "0x0049ccb0",
       "basis": "source"
     },
     {
       "function": "ai_RunAnschwaerzen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c",
       "module": "GOLDTL",
       "va": "0x0049ce90",
       "basis": "source"
     },
     {
       "function": "ai_RunBestechung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c",
       "module": "GOLDTL",
       "va": "0x00496ca0",
       "basis": "source"
     },
     {
       "function": "ai_StartPamphlete",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c",
       "module": "GOLDTL",
       "va": "0x0049cb20",
       "basis": "source"
     },
     {
       "function": "ai_StartAnschwaerzen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
       "module": "GOLDTL",
       "va": "0x0049cd00",
       "basis": "source"
     },
     {
       "function": "ai_StartBestechung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBestechung.c",
       "module": "GOLDTL",
       "va": "0x00496810",
       "basis": "source"
@@ -151,7 +145,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a pamphleteer.",
-      "src": "ai_RunPamphlete.c:13"
+      "src": "ai_RunPamphlete:4"
     },
     {
       "from": "*",
@@ -164,7 +158,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a denouncer.",
-      "src": "ai_RunAnschwaerzen.c:11"
+      "src": "ai_RunAnschwaerzen:4"
     },
     {
       "from": "*",
@@ -177,7 +171,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a briber.",
-      "src": "ai_RunBestechung.c:53"
+      "src": "ai_RunBestechung:34"
     },
     {
       "from": "*",
@@ -190,7 +184,7 @@
         "gm_RandomMod"
       ],
       "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
-      "src": "ai_StartPamphlete.c:36"
+      "src": "ai_StartPamphlete:13"
     },
     {
       "from": "*",
@@ -203,7 +197,7 @@
         "gm_RandomMod"
       ],
       "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
-      "src": "ai_SelectBestMethod.c:259"
+      "src": "ai_StartAnschwaerzen:8"
     },
     {
       "from": "*",
@@ -216,11 +210,11 @@
         "gm_RandomMod"
       ],
       "doc": "A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead.",
-      "src": "ai_StartBestechung.c:50"
+      "src": "ai_StartBestechung:31"
     }
   ],
   "notes": [
     "No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.",
-    "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower.c:81)."
+    "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower:39)."
   ]
 }

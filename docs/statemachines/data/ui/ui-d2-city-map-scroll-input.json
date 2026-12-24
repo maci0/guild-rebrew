@@ -8,7 +8,6 @@
   "summary": "Lets the player move around the city map by dragging, at the window edge or with the arrow keys, and open a person sheet by holding the right button on a building marker.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCityScrollMap.c",
       "function": "d2_UpdateCityScrollMap",
       "module": "GOLDTL",
       "va": "0x005b11f0",
@@ -87,7 +86,7 @@
         "d2_ScrollMapViewport"
       ],
       "doc": "The map moves with the mouse and the time of the movement is remembered.",
-      "src": "d2_UpdateCityScrollMap.c:125"
+      "src": "d2_UpdateCityScrollMap:31"
     },
     {
       "from": "map",
@@ -98,14 +97,14 @@
         "d2_RunPersonDialog"
       ],
       "doc": "The player asks who owns the building, and the owner's sheet opens.",
-      "src": "d2_UpdateCityScrollMap.c:133"
+      "src": "d2_UpdateCityScrollMap:39"
     },
     {
       "from": "map",
       "to": "map",
       "event": "hold-right",
       "doc": "The map was just moved or the building has no owner to show.",
-      "src": "d2_UpdateCityScrollMap.c:133"
+      "src": "d2_UpdateCityScrollMap:39"
     },
     {
       "from": "map",
@@ -115,14 +114,14 @@
         "d2_ScrollWindow"
       ],
       "doc": "The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right.",
-      "src": "d2_UpdateCityScrollMap.c:262"
+      "src": "d2_UpdateCityScrollMap:168"
     },
     {
       "from": "person",
       "to": "map",
       "event": "sheet-closed",
       "doc": "The player is back on the map.",
-      "src": "d2_UpdateCityScrollMap.c:143"
+      "src": "d2_UpdateCityScrollMap:49"
     }
   ],
   "notes": [

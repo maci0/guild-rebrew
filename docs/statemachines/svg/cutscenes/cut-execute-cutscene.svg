@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 1200" width="442" height="1200" role="img" aria-labelledby="t d" data-machine="cut-execute-cutscene" data-body="0 74 442 1126">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 1200" width="442" height="1200" role="img" aria-labelledby="t d" data-machine="cut-execute-cutscene" data-key="0a41bed90532" data-body="0 74 442 1126">
 <title id="t">Playing one cutscene</title><desc id="d">Frame around every cutscene. It decides whether the local player sees the scene or only its result is computed, freezes the world, opens the text window, calls the handler of the event type, and puts the world back afterwards.</desc>
 <style>
 .fa-bg{fill:#0a1130}

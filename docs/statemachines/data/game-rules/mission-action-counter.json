@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_IncrementMissionActionCount",
-      "file": "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
       "module": "GOLDTL",
       "va": "0x004b4650",
       "basis": "source"
@@ -98,7 +97,7 @@
         "ret = 0"
       ],
       "doc": "The character has no mission (free play or an AI character).",
-      "src": "gm_IncrementMissionActionCount.c:22"
+      "src": "gm_IncrementMissionActionCount:6"
     },
     {
       "from": "none-yet",
@@ -110,7 +109,7 @@
         "ret = 1"
       ],
       "doc": "The first deed of the kind the mission asks for is counted.",
-      "src": "gm_IncrementMissionActionCount.c:32"
+      "src": "gm_IncrementMissionActionCount:16"
     },
     {
       "from": "none-yet",
@@ -121,7 +120,7 @@
         "ret = 1"
       ],
       "doc": "A counting deed, but the mission asks for something else.",
-      "src": "gm_IncrementMissionActionCount.c:34"
+      "src": "gm_IncrementMissionActionCount:18"
     },
     {
       "from": "none-yet",
@@ -131,7 +130,7 @@
         "ret = 0"
       ],
       "doc": "All other mission kinds are state checks, not counters.",
-      "src": "gm_IncrementMissionActionCount.c:60"
+      "src": "gm_IncrementMissionActionCount:44"
     },
     {
       "from": "counting",
@@ -142,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "The character has no mission (free play or an AI character).",
-      "src": "gm_IncrementMissionActionCount.c:22"
+      "src": "gm_IncrementMissionActionCount:6"
     },
     {
       "from": "counting",
@@ -154,7 +153,7 @@
         "ret = 1"
       ],
       "doc": "The deed is the one the mission asks for and is counted.",
-      "src": "gm_IncrementMissionActionCount.c:32"
+      "src": "gm_IncrementMissionActionCount:16"
     },
     {
       "from": "counting",
@@ -165,7 +164,7 @@
         "ret = 1"
       ],
       "doc": "A counting deed, but the mission asks for something else.",
-      "src": "gm_IncrementMissionActionCount.c:34"
+      "src": "gm_IncrementMissionActionCount:18"
     },
     {
       "from": "counting",
@@ -175,7 +174,7 @@
         "ret = 0"
       ],
       "doc": "All other mission kinds are state checks, not counters.",
-      "src": "gm_IncrementMissionActionCount.c:60"
+      "src": "gm_IncrementMissionActionCount:44"
     }
   ],
   "notes": [

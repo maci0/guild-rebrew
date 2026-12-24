@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunChooseMissionDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialog.c",
    "module": "GOLDTL",
    "va": "0x004b41b0",
    "status": "RELOC",
@@ -120,14 +119,14 @@
     "d2_AddToRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseMissionDialog.c:39"
+   "src": "d2_RunChooseMissionDialog:18"
   },
   {
    "from": "open",
    "to": "c-pick",
    "event": "click-accept",
    "doc": "The player confirms the highlighted entry.",
-   "src": "d2_RunChooseMissionDialog.c:61"
+   "src": "d2_RunChooseMissionDialog:40"
   },
   {
    "from": "c-pick",
@@ -138,7 +137,7 @@
     "ret = 0"
    ],
    "doc": "The player chose the free game without a mission.",
-   "src": "d2_RunChooseMissionDialog.c:63"
+   "src": "d2_RunChooseMissionDialog:42"
   },
   {
    "from": "c-pick",
@@ -153,7 +152,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The player chose a mission and confirmed its description.",
-   "src": "d2_RunChooseMissionDialog.c:87"
+   "src": "d2_RunChooseMissionDialog:66"
   },
   {
    "from": "c-pick",
@@ -167,7 +166,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The mission dialog was left without a choice; the list stays open with the free game item selected, because d2_SelectRadioGroup(lst, 0) runs before d2_ChooseMission.",
-   "src": "d2_RunChooseMissionDialog.c:89"
+   "src": "d2_RunChooseMissionDialog:68"
   },
   {
    "from": "open",
@@ -177,7 +176,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseMissionDialog.c:57"
+   "src": "d2_RunChooseMissionDialog:36"
   },
   {
    "from": "open",
@@ -187,7 +186,7 @@
     "ret = 0xff"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseMissionDialog.c:57"
+   "src": "d2_RunChooseMissionDialog:36"
   },
   {
    "from": "open",
@@ -197,7 +196,7 @@
     "ret = 0xff"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionDialog.c:57"
+   "src": "d2_RunChooseMissionDialog:36"
   }
  ],
  "notes": [

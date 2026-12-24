@@ -9,7 +9,6 @@
   "stateVar": "d2_CursorStateId",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatHoverTarget.c",
       "function": "cut_UpdateCombatHoverTarget",
       "module": "GOLDTL",
       "va": "0x004d06d0",
@@ -166,7 +165,7 @@
       "from": "*",
       "to": "normal",
       "event": "ground",
-      "src": "cut_UpdateCombatHoverTarget.c:80",
+      "src": "cut_UpdateCombatHoverTarget:42",
       "doc": "The pointer leaves all targets."
     },
     {
@@ -174,7 +173,7 @@
       "to": "escape",
       "event": "exit",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:131",
+      "src": "cut_UpdateCombatHoverTarget:93",
       "doc": "The selected fighters could leave the battle here."
     },
     {
@@ -182,7 +181,7 @@
       "to": "conquer",
       "event": "point",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:134",
+      "src": "cut_UpdateCombatHoverTarget:96",
       "doc": "The selected fighters could take this point."
     },
     {
@@ -190,7 +189,7 @@
       "to": "loot",
       "event": "goods",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:137",
+      "src": "cut_UpdateCombatHoverTarget:99",
       "doc": "The selected fighters could take these goods."
     },
     {
@@ -198,41 +197,41 @@
       "to": "weapon",
       "event": "person",
       "guard": "selected > 0 && over_button == 0 && attackable",
-      "src": "cut_UpdateCombatHoverTarget.c:146",
+      "src": "cut_UpdateCombatHoverTarget:108",
       "doc": "The selected fighters could attack this person."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "exit",
-      "src": "cut_UpdateCombatHoverTarget.c:126",
+      "src": "cut_UpdateCombatHoverTarget:88",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "point",
-      "src": "cut_UpdateCombatHoverTarget.c:126",
+      "src": "cut_UpdateCombatHoverTarget:88",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "goods",
-      "src": "cut_UpdateCombatHoverTarget.c:126",
+      "src": "cut_UpdateCombatHoverTarget:88",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "person",
-      "src": "cut_UpdateCombatHoverTarget.c:144",
+      "src": "cut_UpdateCombatHoverTarget:106",
       "doc": "The person is one of the own men, or nobody is selected."
     }
   ],
   "notes": [
     "Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).",
-    "Line 144 would show the weapon pointer over own men with the right shift key, but line 88 counts no selected fighter while the key is held, so that case cannot occur.",
+    "cut_UpdateCombatHoverTarget:107 would show the weapon pointer over own men with the right shift key, but cut_UpdateCombatHoverTarget:51 counts no selected fighter while the key is held, so that case cannot occur.",
     "The GOLDTL build of this function was used here."
   ]
 }

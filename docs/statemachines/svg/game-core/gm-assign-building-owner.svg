@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 1360" width="489" height="1360" role="img" aria-labelledby="t d" data-machine="gm-assign-building-owner" data-body="0 74 489 1286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489 1360" width="489" height="1360" role="img" aria-labelledby="t d" data-machine="gm-assign-building-owner" data-key="1ed604524060" data-body="0 74 489 1286">
 <title id="t">gm_AssignBuildingOwner steps</title><desc id="d">Binds a building to an owner and a character slot. It updates the slot's residence pointer, releases the master figure of the building, re-owns the building's carts and, on the clients, updates production settings, cart textures and the ownership pennant.</desc>
 <style>
 .fa-bg{fill:#0a1130}

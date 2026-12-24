@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 636" width="1810" height="636" role="img" aria-labelledby="t d" data-machine="ui-d2-world-hud-loop" data-body="0 74 1810 562">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1810 636" width="1810" height="636" role="img" aria-labelledby="t d" data-machine="ui-d2-world-hud-loop" data-key="08984fe6cf2b" data-body="0 74 1810 562">
 <title id="t">World HUD loop (town view)</title><desc id="d">Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds.</desc>
 <style>
 .fa-bg{fill:#0a1130}

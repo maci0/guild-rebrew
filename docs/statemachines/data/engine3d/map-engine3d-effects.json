@@ -9,27 +9,23 @@
   "sources": [
     {
       "function": "d3_UpdateCannonProjectiles",
-      "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
       "module": "GOLDTL",
       "va": "0x004efde0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAndRenderEffect",
-      "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
       "module": "GOLDTL",
       "va": "0x00452740",
       "basis": "native"
     },
     {
       "function": "d3_CreateParticleEmitter",
-      "file": "src/Develop/Units/d3/d3_CreateParticleEmitter.c",
       "module": "GOLDTL",
       "va": "0x00454460",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_InitRenderVertexBuffer.c",
       "function": "d3_InitRenderVertexBuffer",
       "module": "GOLDDETL",
       "va": "0x00447b30",
@@ -37,20 +33,17 @@
     },
     {
       "function": "d3_UpdateMineExplosions",
-      "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
       "module": "GOLDTL",
       "va": "0x004cf6b0",
       "basis": "native"
     },
     {
       "function": "d3_UpdateRockDebrisParticles",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00418210",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/EvtSensenmann.c",
       "function": "EvtSensenmann",
       "module": "GOLDTL",
       "va": "0x00558e80",
@@ -59,20 +52,17 @@
     },
     {
       "function": "d3_UpdateSmokeParticles",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00417f00",
       "basis": "source"
     },
     {
       "function": "d3_CreateSnowEffect",
-      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c",
       "function": "cut_UpdateActiveBombs",
       "module": "GOLDTL",
       "va": "0x004cf180",

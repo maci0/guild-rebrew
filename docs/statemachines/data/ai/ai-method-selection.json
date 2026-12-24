@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "ai_SelectEntityMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c",
       "module": "GOLDTL",
       "va": "0x00495180",
       "basis": "source"
     },
     {
       "function": "ai_ComputeBaseActionScore",
-      "file": "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c",
       "module": "GOLDTL",
       "va": "0x004a4410",
       "basis": "source"
@@ -171,7 +169,7 @@
         "index++"
       ],
       "doc": "Empty slot, the method just used, a method this character type may not use, or one without a rate routine: skipped.",
-      "src": "ai_SelectEntityMethod.c:71"
+      "src": "ai_SelectEntityMethod:37"
     },
     {
       "from": "scanning",
@@ -182,7 +180,7 @@
         "index++"
       ],
       "doc": "The method does nothing for the character's current drives: skipped.",
-      "src": "ai_SelectEntityMethod.c:91"
+      "src": "ai_SelectEntityMethod:57"
     },
     {
       "from": "scanning",
@@ -193,7 +191,7 @@
         "index++"
       ],
       "doc": "The method scores below both running bests, so its start routine is not even asked.",
-      "src": "ai_SelectEntityMethod.c:95"
+      "src": "ai_SelectEntityMethod:61"
     },
     {
       "from": "scanning",
@@ -204,7 +202,7 @@
         "index++"
       ],
       "doc": "The method would be attractive but its start routine found no way to do it now (no money, no target, cooldown).",
-      "src": "ai_SelectEntityMethod.c:100"
+      "src": "ai_SelectEntityMethod:66"
     },
     {
       "from": "scanning",
@@ -221,7 +219,7 @@
         "index++"
       ],
       "doc": "The method has a plan and becomes the new best in one or both channels.",
-      "src": "ai_SelectEntityMethod.c:103"
+      "src": "ai_SelectEntityMethod:69"
     },
     {
       "from": "scanning",
@@ -234,7 +232,7 @@
       ],
       "returns": "saved_method",
       "doc": "The direct effect channel has a real winner; the character commits to it.",
-      "src": "ai_SelectEntityMethod.c:122"
+      "src": "ai_SelectEntityMethod:88"
     },
     {
       "from": "scanning",
@@ -246,7 +244,7 @@
       ],
       "returns": "saved_method",
       "doc": "Otherwise the character commits to the best 'other effects' plan, or to nothing.",
-      "src": "ai_SelectEntityMethod.c:128"
+      "src": "ai_SelectEntityMethod:94"
     },
     {
       "from": "stored-primary",
@@ -262,7 +260,7 @@
         "step2 = 0"
       ],
       "doc": "The next turn starts a fresh scan.",
-      "src": "ai_SelectEntityMethod.c:57"
+      "src": "ai_SelectEntityMethod:23"
     },
     {
       "from": "stored-secondary",
@@ -278,13 +276,13 @@
         "step2 = 0"
       ],
       "doc": "The next turn starts a fresh scan.",
-      "src": "ai_SelectEntityMethod.c:57"
+      "src": "ai_SelectEntityMethod:23"
     }
   ],
   "notes": [
     "The stored goal is the method kind byte, the model uses the table index; both are equal for registered methods as far as the registration code shows (am_Methods[type]).",
     "ai_ComputeBaseActionScore: a method whose flags match the character's eligibility mask divides its effects by 40 (effect on the current drive) or 50 (other drives); other methods use 50 and 100 and must have a positive effect on the current drive to be rated at all.",
-    "Line 91 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod: GOLD 0x004957c0, GOLDDE 0x004957d0, GOLDTL 0x00495180 and GOLDDETL 0x00483c40.",
+    "ai_SelectEntityMethod:58 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod: GOLD 0x004957c0, GOLDDE 0x004957d0, GOLDTL 0x00495180 and GOLDDETL 0x00483c40.",
     "Start routines may call ai_SelectBestMethod to plan a prerequisite; see ai-sub-method-selection."
   ]
 }

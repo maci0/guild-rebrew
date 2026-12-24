@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry check | call | `n > 0x20 \|\| n == 0` | Returned: count is 0 or above 0x20 | The list is empty or too long, so the request is ignored. |  |  | `d2_SellObjectsDialog.c:23` |
-| 1 | Entry check | call |  | Message box 0xdc with flags 0x101 | The game offers 40 percent of the combined object value and asks the player to confirm. |  | `eval_ObjektPreis2Credits` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_SellObjectsDialog.c:27` |
-| 2 | Message box 0xdc with flags 0x101 | answer | `yes` | Returned | The player accepts: the objects are removed and the money is credited. | `sold = 1` | `gm_RemoveClientEntityLink` `cm_RequestMoveCredits` | `d2_SellObjectsDialog.c:49` |
-| 3 | Message box 0xdc with flags 0x101 | answer | `!yes` | Returned | The player declines and keeps the objects. |  |  | `d2_SellObjectsDialog.c:49` |
+| 0 | Entry check | call | `n > 0x20 \|\| n == 0` | Returned: count is 0 or above 0x20 | The list is empty or too long, so the request is ignored. |  |  | `d2_SellObjectsDialog:8` |
+| 1 | Entry check | call |  | Message box 0xdc with flags 0x101 | The game offers 40 percent of the combined object value and asks the player to confirm. |  | `eval_ObjektPreis2Credits` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_SellObjectsDialog:12` |
+| 2 | Message box 0xdc with flags 0x101 | answer | `yes` | Returned | The player accepts: the objects are removed and the money is credited. | `sold = 1` | `gm_RemoveClientEntityLink` `cm_RequestMoveCredits` | `d2_SellObjectsDialog:34` |
+| 3 | Message box 0xdc with flags 0x101 | answer | `!yes` | Returned | The player declines and keeps the objects. |  |  | `d2_SellObjectsDialog:34` |
 
 ## Events
 

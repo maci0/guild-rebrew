@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 1990" width="524" height="1990" role="img" aria-labelledby="t d" data-machine="player-turn-begin" data-body="0 74 524 1916">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 1990" width="524" height="1990" role="img" aria-labelledby="t d" data-machine="player-turn-begin" data-key="613844de9501" data-body="0 74 524 1916">
 <title id="t">Player turn begin sequence</title><desc id="d">gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.</desc>
 <style>
 .fa-bg{fill:#0a1130}

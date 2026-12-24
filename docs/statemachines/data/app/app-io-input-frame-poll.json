@@ -8,7 +8,6 @@
   "summary": "Order in which one frame reads input. At the start of the frame the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near the end of the frame the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_PopQueuedInputState",
       "module": "GOLDTL",
       "va": "0x00412630",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c",
       "function": "io_PollKeyboardInput",
       "module": "GOLDTL",
       "va": "0x004124b0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_PollMouseInput.c",
       "function": "io_PollMouseInput",
       "module": "GOLDTL",
       "va": "0x00411fe0",
@@ -32,7 +29,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
       "function": "io_UpdateMouseClickState",
       "module": "GOLDTL",
       "va": "0x00411b80",
@@ -40,7 +36,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_ResetInputToCursor",
       "module": "GOLDTL",
       "va": "0x00412610",
@@ -48,7 +43,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_SetMouseCursorPos",
       "module": "GOLDTL",
       "va": "0x004125c0",
@@ -56,7 +50,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_PollDirectInputMouse.c",
       "function": "io_PollDirectInputMouse",
       "module": "GOLDTL",
       "va": "0x004123a0",
@@ -64,7 +57,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -183,7 +175,7 @@
         "io_PopQueuedInputState"
       ],
       "doc": "A new frame begins and fixes the mouse state it will work with.",
-      "src": "main_RunFrameLoop.c:243"
+      "src": "main_RunFrameLoop:25"
     },
     {
       "from": "pop-snapshot",
@@ -193,14 +185,14 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found.",
-      "src": "io_input_state.c:87"
+      "src": "io_PopQueuedInputState:28"
     },
     {
       "from": "keyboard",
       "to": "frame-body",
       "event": "step",
       "doc": "Input for this frame is complete.",
-      "src": "main_RunFrameLoop.c:244"
+      "src": "main_RunFrameLoop:26"
     },
     {
       "from": "frame-body",
@@ -210,7 +202,7 @@
         "io_PollMouseInput"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop.c:592"
+      "src": "main_RunFrameLoop:374"
     },
     {
       "from": "mouse-events",
@@ -221,7 +213,7 @@
         "frames++"
       ],
       "doc": "Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update.",
-      "src": "io_PollMouseInput.c:236"
+      "src": "io_PollMouseInput:11"
     },
     {
       "from": "mouse-events",
@@ -233,14 +225,14 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot.",
-      "src": "io_PollMouseInput.c:249"
+      "src": "io_PollMouseInput:24"
     },
     {
       "from": "mouse-events",
       "to": "clamp",
       "event": "step",
       "doc": "All mouse events since the last frame have been applied; the device buffer is empty.",
-      "src": "io_PollMouseInput.c:331"
+      "src": "io_PollMouseInput:106"
     },
     {
       "from": "clamp",
@@ -255,7 +247,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Relative mode: the movement of the Windows cursor is added to the game cursor and the Windows cursor is put back where the game cursor was.",
-      "src": "io_PollMouseInput.c:347"
+      "src": "io_PollMouseInput:122"
     },
     {
       "from": "clamp",
@@ -268,7 +260,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Absolute mode: the game cursor takes the clamped Windows cursor position.",
-      "src": "io_PollMouseInput.c:357"
+      "src": "io_PollMouseInput:132"
     },
     {
       "from": "clamp",
@@ -278,7 +270,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The Windows cursor is not followed: the cursor keeps the clamped DirectInput position.",
-      "src": "io_PollMouseInput.c:360"
+      "src": "io_PollMouseInput:135"
     },
     {
       "from": "click-state",
@@ -288,7 +280,7 @@
         "frames++"
       ],
       "doc": "The poll is finished. In main_RunFrameLoop the menu mouse position d2_MouseX/Y is then copied from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop.c:593"
+      "src": "main_RunFrameLoop:375"
     },
     {
       "from": "idle",
@@ -299,7 +291,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue.",
-      "src": "io_input_state.c:50"
+      "src": "io_ResetInputToCursor:1"
     },
     {
       "from": "idle",
@@ -311,7 +303,7 @@
         "SetCursorPos"
       ],
       "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events, writes cursor position and the left button held flag straight into the published state, sets CursorOsBypass and moves the Windows cursor there. No caller of it exists in the reconstructed sources.",
-      "src": "io_PollDirectInputMouse.c:49"
+      "src": "io_PollDirectInputMouse:11"
     }
   ],
   "notes": [

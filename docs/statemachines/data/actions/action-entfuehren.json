@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunEntfuehren.c",
       "function": "he_RunEntfuehren",
       "module": "GOLDTL",
       "va": "0x00568ed0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
       "function": "he_StartEntfuehren",
       "module": "GOLDTL",
       "va": "0x00568df0",
@@ -158,7 +156,7 @@
       "actions": [
         "result = 3"
       ],
-      "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (lines 32 and 36), then sets +0x52 to now + 1 second.",
+      "doc": "The kidnapping cannot go ahead: the hideout is in use, or the victim is already targeted or held. Writes -1 to +0x70 (he_StartEntfuehren:15,19), then sets +0x52 to now + 1 second.",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -166,7 +164,7 @@
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren.c:33"
+      "src": "he_StartEntfuehren:15"
     },
     {
       "from": "created",
@@ -177,7 +175,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_StartEntfuehren.c:39"
+      "src": "he_StartEntfuehren:21"
     },
     {
       "from": "s0",
@@ -187,12 +185,12 @@
       "actions": [
         "result = 3"
       ],
-      "doc": "Staging building (line 101) or its entry query (line 106) missing.",
+      "doc": "Staging building (he_RunEntfuehren:23) or its entry query (he_RunEntfuehren:28) missing.",
       "calls": [
         "gm_StartFilteredEntitySearch",
         "gm_SetupEntityQuery"
       ],
-      "src": "he_RunEntfuehren.c:92"
+      "src": "he_RunEntfuehren:23"
     },
     {
       "from": "s0",
@@ -207,7 +205,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:121"
+      "src": "he_RunEntfuehren:52"
     },
     {
       "from": "s1",
@@ -220,7 +218,7 @@
       "calls": [
         "gm_SearchTable67"
       ],
-      "src": "he_RunEntfuehren.c:126",
+      "src": "he_RunEntfuehren:57",
       "doc": "The staging building disappeared while the henchmen were walking, so the kidnapping is aborted."
     },
     {
@@ -233,7 +231,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:147"
+      "src": "he_RunEntfuehren:78"
     },
     {
       "from": "s1",
@@ -245,7 +243,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:143"
+      "src": "he_RunEntfuehren:74"
     },
     {
       "from": "s2",
@@ -255,7 +253,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:309",
+      "src": "he_RunEntfuehren:240",
       "doc": "The victim, the acting dynasty or the hideout building no longer exists, so the kidnapping is aborted."
     },
     {
@@ -266,7 +264,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:157",
+      "src": "he_RunEntfuehren:88",
       "doc": "The victim is already held as a hostage, so the kidnapping is aborted before the henchmen move."
     },
     {
@@ -286,7 +284,7 @@
         "gm_HasActiveSpecialObject",
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEntfuehren.c:192"
+      "src": "he_RunEntfuehren:123"
     },
     {
       "from": "s2",
@@ -296,7 +294,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:197",
+      "src": "he_RunEntfuehren:128",
       "doc": "The roll succeeded but the hideout already holds a hostage, so the kidnapping is aborted without a message."
     },
     {
@@ -307,7 +305,7 @@
       "actions": [
         "result = 1"
       ],
-      "doc": "Moves the victim (if it has a character object) into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts text 0x19bc to the kidnapper and 0x19be to the victim when each is a human player (entity_state 6 or 7), and 0x19c0 to every other human player only when the victim's entity_state is 6 or 5 (line 244), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (line 315).",
+      "doc": "Moves the victim (if it has a character object) into the hideout cell object 0x65 with tag \"dummy_EINGANG_ZELLE\", posts text 0x19bc to the kidnapper and 0x19be to the victim when each is a human player (entity_state 6 or 7), and 0x19c0 to every other human player only when the victim's entity_state is 6 or 5 (he_RunEntfuehren:166), writes the victim id into building +0x65, blocks the victim (cm_SendBlockCharacter(id, 5, 0)), queues action kind 0x3d through cm_SendCopyEntityData, releases the henchmen's slots and frees the record (he_RunEntfuehren:237).",
       "calls": [
         "cm_RequestChrMoveToUniverse",
         "he_MessageBoxQuickjump",
@@ -320,7 +318,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:247"
+      "src": "he_RunEntfuehren:178"
     },
     {
       "from": "s2",
@@ -330,7 +328,7 @@
       "actions": [
         "result = 2"
       ],
-      "doc": "Posts texts 0x19bd (kidnapper) and 0x19bf (victim), applies a health loss of gm_RandomMod(max) * 0.7 + max * 0.5 to each henchman (max is the float at entity +0x1c), releases their slots and frees the record (line 315).",
+      "doc": "Posts texts 0x19bd (kidnapper) and 0x19bf (victim), applies a health loss of gm_RandomMod(max) * 0.7 + max * 0.5 to each henchman (max is the float at entity +0x1c), releases their slots and frees the record (he_RunEntfuehren:237).",
       "calls": [
         "he_PostEntityMessage",
         "gm_RandomMod",
@@ -338,7 +336,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:265"
+      "src": "he_RunEntfuehren:196"
     },
     {
       "from": "cancelled",
@@ -350,8 +348,8 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:342",
-      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren.c:324-337). The record is released."
+      "src": "he_RunEntfuehren:273",
+      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren:255-268). The record is released."
     },
     {
       "from": "s0",
@@ -361,7 +359,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off before the henchmen leave. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren.c:311"
+      "src": "he_RunEntfuehren:242"
     },
     {
       "from": "s1",
@@ -371,7 +369,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off while the henchmen gather. Other code writes -1 or -2; the next call sends them back and releases them.",
-      "src": "he_RunEntfuehren.c:311"
+      "src": "he_RunEntfuehren:242"
     },
     {
       "from": "s2",
@@ -381,12 +379,12 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off just before the attempt, so the victim stays free. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren.c:311"
+      "src": "he_RunEntfuehren:242"
     }
   ],
   "notes": [
     "GOLDTL 0x00568ed0 and GOLD 0x00560bf0 are RELOC. GOLDDETL 0x0054ef10 has the same size (2088 bytes); its disassembly has the same instructions and jump table targets as GOLDTL, ignoring absolute addresses (the two calls to the float-to-integer helper go to that edition's copy, 0x00605618 instead of 0x0064d228). The machine holds for all three editions.",
-    "The header comment in he_RunEntfuehren.c that speaks of a trade window does not describe this code.",
+    "The header comment in he_RunEntfuehren that speaks of a trade window does not describe this code.",
     "The queued kind 0x3d action is action-entfuehrung-hostage.",
     "-2 is never written by this function or its start handler; the cancel event covers external writers of -1 and -2."
   ]

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 388" width="1080" height="388" role="img" aria-labelledby="t d" data-machine="he-trigger-ahm-lab-event" data-body="0 74 1080 314">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 388" width="1080" height="388" role="img" aria-labelledby="t d" data-machine="he-trigger-ahm-lab-event" data-key="d0c216290630" data-body="0 74 1080 314">
 <title id="t">Alchemist laboratory event picker</title><desc id="d">Called from he_RunAhmAction0x98 for a building of category 0x1e (alchemist domicile). Marks which of four outcomes are possible, picks one starting at a random index, runs it and stores the chosen number in the calling action's +0xac field.</desc>
 <style>
 .fa-bg{fill:#0a1130}

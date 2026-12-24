@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPassed.c",
       "function": "he_RunMeisterpruefungPassed",
       "module": "GOLDTL",
       "va": "0x00565350",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefungPassed.c",
       "function": "he_InitMeisterpruefungPassed",
       "module": "GOLDTL",
       "va": "0x005652f0",
@@ -147,7 +145,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed.c:53",
+      "src": "he_RunMeisterpruefungPassed:18",
       "doc": "Only the owning player sees the diploma, and only in the world view after the scheduled time. Until then nothing happens."
     },
     {
@@ -155,7 +153,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed.c:53",
+      "src": "he_RunMeisterpruefungPassed:18",
       "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
     },
     {
@@ -163,7 +161,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "!local_ready",
-      "src": "he_RunMeisterpruefungPassed.c:53",
+      "src": "he_RunMeisterpruefungPassed:18",
       "doc": "Only the owning player sees the diploma, and only in the world view. Until then nothing happens."
     },
     {
@@ -172,7 +170,7 @@
       "event": "tick",
       "guard": "!local_ready",
       "doc": "The gates run before the state switch.",
-      "src": "he_RunMeisterpruefungPassed.c:53"
+      "src": "he_RunMeisterpruefungPassed:18"
     },
     {
       "from": "s0",
@@ -183,7 +181,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPassed.c:73",
+      "src": "he_RunMeisterpruefungPassed:38",
       "doc": "No popup could be opened, so the diploma is not shown and the action ends. The new job level is not set in this case."
     },
     {
@@ -204,7 +202,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Text 0x15c3. If the character's entity_state is 5, 6 or 7, every other house of kind 6 or 7 gets message 0x1c1f and bit 31 of the character's f_1c8 is cleared.",
-      "src": "he_RunMeisterpruefungPassed.c:110"
+      "src": "he_RunMeisterpruefungPassed:75"
     },
     {
       "from": "s1",
@@ -214,7 +212,7 @@
         "sb_FindBankByName",
         "d3snd_QueueSound"
       ],
-      "src": "he_RunMeisterpruefungPassed.c:155",
+      "src": "he_RunMeisterpruefungPassed:120",
       "doc": "The diploma is read aloud: a fanfare, the new job title, the workshop name and the guild's signature."
     },
     {
@@ -223,14 +221,14 @@
       "event": "tick",
       "guard": "!slot_alive",
       "doc": "Popup slot lost: state written to 0, the diploma opens again.",
-      "src": "he_RunMeisterpruefungPassed.c:169"
+      "src": "he_RunMeisterpruefungPassed:134"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "tick",
       "guard": "!prompt_active && !(modal && hud_is_slot)",
-      "src": "he_RunMeisterpruefungPassed.c:172",
+      "src": "he_RunMeisterpruefungPassed:137",
       "doc": "Another popup has the input and no menu forces this one shut, so the diploma stays open."
     },
     {
@@ -238,7 +236,7 @@
       "to": "s2",
       "event": "tick",
       "guard": "button == -1 && !(modal && hud_is_slot)",
-      "src": "he_RunMeisterpruefungPassed.c:180",
+      "src": "he_RunMeisterpruefungPassed:145",
       "doc": "The player has not pressed anything yet, so the diploma stays open."
     },
     {
@@ -250,7 +248,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPassed.c:189",
+      "src": "he_RunMeisterpruefungPassed:154",
       "doc": "The player confirms the diploma and it closes."
     },
     {
@@ -265,7 +263,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPassed.c:194",
+      "src": "he_RunMeisterpruefungPassed:159",
       "doc": "The player closes the diploma with the other button; a menu action that was waiting behind it is cleared too."
     },
     {
@@ -281,13 +279,13 @@
         "he_FreeAction"
       ],
       "doc": "A modal UI action is active: the diploma is closed.",
-      "src": "he_RunMeisterpruefungPassed.c:206"
+      "src": "he_RunMeisterpruefungPassed:171"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "tick",
-      "src": "he_RunMeisterpruefungPassed.c:201",
+      "src": "he_RunMeisterpruefungPassed:166",
       "doc": "The pressed button is not one the diploma knows and no menu action is waiting, so it stays open."
     },
     {
@@ -298,28 +296,28 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungPassed.c:159",
+      "src": "he_RunMeisterpruefungPassed:124",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed.c:159",
+      "src": "he_RunMeisterpruefungPassed:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed.c:159",
+      "src": "he_RunMeisterpruefungPassed:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungPassed.c:159",
+      "src": "he_RunMeisterpruefungPassed:124",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

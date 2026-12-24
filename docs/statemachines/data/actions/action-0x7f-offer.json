@@ -9,21 +9,18 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x7f.c",
       "function": "he_RunAction0x7f",
       "module": "GOLDTL",
       "va": "0x0055a5b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocAction0x7f.c",
       "function": "he_AllocAction0x7f",
       "module": "GOLDTL",
       "va": "0x0055a540",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungNoticePrompt.c",
       "function": "he_RunMeisterpruefungNoticePrompt",
       "module": "GOLDTL",
       "va": "0x0055a3d0",
@@ -36,7 +33,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:61 on the record found by house and serial."
+      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:36 on the record found by house and serial."
     },
     {
       "name": "paid",
@@ -102,7 +99,7 @@
         "gm_AddTime"
       ],
       "doc": "Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link.",
-      "src": "he_RunAction0x7f.c:68"
+      "src": "he_RunAction0x7f:23"
     },
     {
       "from": "s1",
@@ -121,7 +118,7 @@
         "he_FreeAction"
       ],
       "doc": "The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba.",
-      "src": "he_RunAction0x7f.c:88"
+      "src": "he_RunAction0x7f:43"
     },
     {
       "from": "s1",
@@ -135,14 +132,14 @@
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x7f.c:94",
+      "src": "he_RunAction0x7f:49",
       "doc": "The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner."
     },
     {
@@ -153,11 +150,11 @@
         "he_FreeAction"
       ],
       "doc": "Any state outside 0..1 frees the record.",
-      "src": "he_RunAction0x7f.c:94"
+      "src": "he_RunAction0x7f:49"
     }
   ],
   "notes": [
-    "Only lines 60-61 of he_RunMeisterpruefungNoticePrompt.c (the write of +0xb0) were read for this machine.",
+    "Only he_RunMeisterpruefungNoticePrompt:35-36 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.",
     "Kind 0x7e is the question box for a waiting 0x7f record; its \"yes\" sets +0xb0 of that record. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam. No original name of the offer was found; the texts here are 0x10ba and 0x10bb."
   ]
 }

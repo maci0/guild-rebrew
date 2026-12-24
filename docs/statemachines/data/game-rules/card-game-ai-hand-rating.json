@@ -9,7 +9,6 @@
   "stateVar": "gm_CardGameState + 0x30 + i * 0x34 (player record +0x2c), i = 1, 2",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c",
       "function": "gm_EvaluateCardGameBoard",
       "module": "GOLDTL",
       "va": "0x004a7be0",

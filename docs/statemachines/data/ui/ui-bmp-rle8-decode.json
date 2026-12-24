@@ -9,7 +9,6 @@
   "stateVar": "rowIndex, rowOffset, rlePair",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_GetBMPData",
       "module": "GOLDTL",
       "va": "0x004754b0",
@@ -17,7 +16,6 @@
     },
     {
       "function": "vfs_LoadBmpBuffer",
-      "file": "src/Develop/Units/vfs/vfs_low.c",
       "module": "GOLDTL",
       "va": "0x00401650",
       "status": "RELOC",
@@ -168,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "GFX.c:326",
+      "src": "d2_GetBMPData:92",
       "doc": "The file could not be opened: return 0 without touching the buffer."
     },
     {
@@ -187,7 +185,7 @@
         "fread"
       ],
       "doc": "Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36.",
-      "src": "GFX.c:255"
+      "src": "d2_GetBMPData:21"
     },
     {
       "from": "idle",
@@ -202,7 +200,7 @@
         "fread"
       ],
       "doc": "Not RLE8: one fread of biWidth items of biHeight bytes.",
-      "src": "GFX.c:302"
+      "src": "d2_GetBMPData:68"
     },
     {
       "from": "decoding",
@@ -216,7 +214,7 @@
         "memset"
       ],
       "doc": "Encoded run: count bytes of color code at buffer[width * row + col].",
-      "src": "GFX.c:296"
+      "src": "d2_GetBMPData:62"
     },
     {
       "from": "decoding",
@@ -228,7 +226,7 @@
         "row++"
       ],
       "doc": "The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line.",
-      "src": "GFX.c:262"
+      "src": "d2_GetBMPData:28"
     },
     {
       "from": "decoding",
@@ -239,7 +237,7 @@
         "row = height"
       ],
       "doc": "Escape 1, end of bitmap: in d2_GetBMPData rowIndex jumps to the signed biHeight. vfs_LoadBmpBuffer sets the column to 0 and the row to abs(biHeight) instead (0x0040194a).",
-      "src": "GFX.c:266"
+      "src": "d2_GetBMPData:32"
     },
     {
       "from": "decoding",
@@ -254,7 +252,7 @@
         "fread"
       ],
       "doc": "Escape 2, delta: a second pair gives the column and row offsets.",
-      "src": "GFX.c:269"
+      "src": "d2_GetBMPData:35"
     },
     {
       "from": "decoding",
@@ -267,19 +265,19 @@
         "fread"
       ],
       "doc": "Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte.",
-      "src": "GFX.c:274"
+      "src": "d2_GetBMPData:40"
     },
     {
       "from": "row-check",
       "to": "decoding",
       "guard": "row < abs(height)",
-      "src": "GFX.c:258",
+      "src": "d2_GetBMPData:24",
       "doc": "More rows remain: read the next pair."
     },
     {
       "from": "row-check",
       "to": "post",
-      "src": "GFX.c:258",
+      "src": "d2_GetBMPData:24",
       "doc": "All rows are done or end of bitmap was read: leave the loop."
     },
     {
@@ -297,7 +295,7 @@
         "m_FreeTracked"
       ],
       "doc": "Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData.",
-      "src": "GFX.c:305"
+      "src": "d2_GetBMPData:71"
     },
     {
       "from": "post",
@@ -308,7 +306,7 @@
       "calls": [
         "fclose"
       ],
-      "src": "GFX.c:324",
+      "src": "d2_GetBMPData:90",
       "doc": "No flip requested or the height is not positive: close the file and return 1."
     }
   ],
@@ -317,9 +315,9 @@
     "The decoder does not bound col or row against the buffer size.",
     "The open call at 0x004754be goes to 0x0064e2f9, which pushes share mode 0x40 and calls __fsopen 0x0064e2c8; that calls __openfile 0x00656f4b, which parses the mode a byte at a time (0x00656f64). So the call is fopen with a narrow path and the narrow mode \"rb\" at 0x006750e8 (bytes 72 62 00). The library listing names 0x0064e2f9 __wfopen because fopen and _wfopen have the same bytes apart from the call target.",
     "The function has a GOLDTL address only.",
-    "vfs_LoadBmpBuffer is RELOC. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_low.c:488 to vfs_low.c:515.",
+    "vfs_LoadBmpBuffer is RELOC. Its decode loop was read in native code (GOLDTL 0x004018b1 to 0x004019d6: pair read 0x004018ba, escape 0 at 0x00401959, escape 1 at 0x0040194a, escape 2 at 0x0040191a, literal run reading code + (code & 1) bytes at 0x004018e2, encoded run at 0x0040195f, loop test 0x004019d4) and matches the transitions except escape 1. The C source shows the same loop at vfs_LoadBmpBuffer:105 to vfs_LoadBmpBuffer:132.",
     "The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.",
-    "Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_low.c:422 to vfs_low.c:429). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.",
+    "Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_LoadBmpBuffer:39 to vfs_LoadBmpBuffer:46). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.",
     "GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function."
   ]
 }

@@ -51,13 +51,13 @@ stateDiagram-v2
 | 2 | Offset pending | separate | `neighbors` | No offset pending | The flag is set and cleared again because the target cell is not walkable. |  |  | `0x00402fcd` |
 | 3 | No offset pending | separate |  | No offset pending | Nobody is too close, or the push would lead into a blocked cell, so nothing is stored. |  |  | `0x00402d17` |
 | 4 | Offset pending | separate |  | Offset pending | Nobody is too close, or the push would lead into a blocked cell. The older push stays stored. |  |  | `0x00402d17` |
-| 5 | Offset pending | apply | `in_active_scene && !walking` | No offset pending | The standing character is moved by the stored push. | `applied = 1` | `ch_SetPosition` | `character_c/ch_UpdatePendingPositions.c:95` |
-| 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `character_c/ch_UpdatePendingPositions.c:97` |
-| 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `character_c/ch_UpdatePendingPositions.c:81` |
-| 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `character_c/ch_UpdatePendingPositions.c:81` |
-| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectPosition` | `ch_UpdateCharacterObjectPositions.c:19` |
-| 10 | Offset pending | sync |  | Offset pending | The position copy does not touch the stored push. |  |  | `ch_UpdateCharacterObjectPositions.c:18` |
-| 11 | No offset pending | sync |  | No offset pending | The position copy runs with no push stored. |  |  | `ch_UpdateCharacterObjectPositions.c:18` |
+| 5 | Offset pending | apply | `in_active_scene && !walking` | No offset pending | The standing character is moved by the stored push. | `applied = 1` | `ch_SetPosition` | `ch_UpdatePendingPositions:26` |
+| 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `ch_UpdatePendingPositions:28` |
+| 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `ch_UpdatePendingPositions:12` |
+| 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `ch_UpdatePendingPositions:12` |
+| 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectPosition` | `ch_UpdateCharacterObjectPositions:10` |
+| 10 | Offset pending | sync |  | Offset pending | The position copy does not touch the stored push. |  |  | `ch_UpdateCharacterObjectPositions:9` |
+| 11 | No offset pending | sync |  | No offset pending | The position copy runs with no push stored. |  |  | `ch_UpdateCharacterObjectPositions:9` |
 
 ## Events
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 - ch_ApplyCharacterSeparation: GOLDTL 0x00402d00, 744 bytes. Only its flag writes and the three early exits were checked against the disassembly: flag test 0x18 at 0x00402d17 and 0x00402d8c, set at 0x00402f62, clear at 0x00402fcd. The offset computation was later compared with the disassembly (0x00402e06 to 0x00402f79) and matches the C body.
 - Offset per neighbor: direction away from it, length 3 * (limit - 2 * distance) / limit, y = 0. The last neighbor in the list wins.
 - ch_UpdatePendingPositions and ch_UpdateCharacterObjectPositions visit all 768 character slots. ch_ApplyCharacterSeparation stops collecting neighbors after 15.
-- ch_ApplyCharacterSeparation raises the limit to 100 only when the head task byte +9 is '-', but the same test returns early just before (C lines 38 and 41, native 0x00402d45 and 0x00402d51), so the limit is always 50.
+- ch_ApplyCharacterSeparation raises the limit to 100 only when the head task byte +9 is '-', but the same test returns early just before (ch_ApplyCharacterSeparation:28,31, native 0x00402d45 and 0x00402d51), so the limit is always 50.
 - ch_ApplyCharacterSeparation (0x00402d00) has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game. Without it nothing sets flag 0x1, so ch_UpdatePendingPositions finds no pending offset.

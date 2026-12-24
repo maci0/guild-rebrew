@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2195 1137" width="2195" height="1137" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-input-dispatch" data-body="0 74 2195 1063">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2195 1137" width="2195" height="1137" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-input-dispatch" data-key="7f030452fd39" data-body="0 74 2195 1063">
 <title id="t">Tutorial step input dispatch</title><desc id="d">The tutorial reports player actions (a key, an opened window, a closed window) to the current tutorial step. Depending on the step's kind and mode the report moves the step between waiting (4), action seen (5), window open (9, 10) and finished (0xb), or to the follow up state named by the step's configuration.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 586" width="844" height="586" role="img" aria-labelledby="t d" data-machine="action-fire-event" data-body="0 74 844 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 844 586" width="844" height="586" role="img" aria-labelledby="t d" data-machine="action-fire-event" data-key="373f8bf4a0b0" data-body="0 74 844 512">
 <title id="t">Fire event (Brand) spread controller, kind 0x4e</title><desc id="d">Spreads a town fire over the building ids stored at +0xac (16 slots). State 0 plays the sound Brand_Beginn. State 1 picks the listed building nearest to the current one (+0xec). State 2 removes it from the list and queues a house fire action 0x4f for it, waits 10 minutes and returns to state 1. When no candidate is left, state 3 waits until no 0x4f action with this action's serial remains, plays Brand_Ende and frees the record. Kind 0x4e is HE_EVT_GROSS_BRAND (event: great fire) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

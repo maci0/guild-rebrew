@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_ResolveDuelHit",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
       "module": "GOLDTL",
       "va": "0x004d4950",
       "basis": "source"
@@ -177,7 +176,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The gear of both fighters is looked up and the distance is measured. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
-      "src": "gm_ResolveDuelHit.c:51"
+      "src": "gm_ResolveDuelHit:28"
     },
     {
       "from": "idle",
@@ -191,7 +190,7 @@
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "The gear of both fighters is looked up and the distance is measured.",
-      "src": "gm_ResolveDuelHit.c:42"
+      "src": "gm_ResolveDuelHit:19"
     },
     {
       "from": "done",
@@ -210,7 +209,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "A fighter strikes or shoots again, and the new blow is judged from the start. The attacker fights in the active battle with gear of class 1 or 2 (+0x58), so its active item is used up (field +0x20 set to -1) before the hit test, whether or not the blow lands.",
-      "src": "gm_ResolveDuelHit.c:51"
+      "src": "gm_ResolveDuelHit:28"
     },
     {
       "from": "done",
@@ -224,7 +223,7 @@
         "gm_CalcEntityFlatDistance"
       ],
       "doc": "A fighter strikes or shoots again, and the new blow is judged from the start.",
-      "src": "gm_ResolveDuelHit.c:42"
+      "src": "gm_ResolveDuelHit:19"
     },
     {
       "from": "range",
@@ -237,7 +236,7 @@
         "d3_ScheduleActionTimer"
       ],
       "doc": "In range with damage: the target gets a damage timer (variant 1 if it belongs to the defender entity, else 2).",
-      "src": "gm_ResolveDuelHit.c:65"
+      "src": "gm_ResolveDuelHit:42"
     },
     {
       "from": "range",
@@ -246,7 +245,7 @@
         "hit = 0"
       ],
       "doc": "Out of range or no damage rolled: the blow is a miss.",
-      "src": "gm_ResolveDuelHit.c:49"
+      "src": "gm_ResolveDuelHit:26"
     },
     {
       "from": "pain",
@@ -257,7 +256,7 @@
         "sb_PlayVoice"
       ],
       "doc": "One time in ten the target shouts K_C2C_SCHMERZ from its voice bank, three times in ten a generic Schmerzschrei plays.",
-      "src": "gm_ResolveDuelHit.c:70"
+      "src": "gm_ResolveDuelHit:47"
     },
     {
       "from": "sound",
@@ -267,7 +266,7 @@
         "reaction = 0"
       ],
       "doc": "A dead fighter or a blow out of range ends here without sound or reaction.",
-      "src": "gm_ResolveDuelHit.c:88"
+      "src": "gm_ResolveDuelHit:65"
     },
     {
       "from": "sound",
@@ -276,7 +275,7 @@
         "sb_PlayVoice"
       ],
       "doc": "Hit sound \"Treffer\" or the miss sound \"Daneben_s\" of the sword or dagger bank; the pistol always plays \"schuss_s\".",
-      "src": "gm_ResolveDuelHit.c:91"
+      "src": "gm_ResolveDuelHit:68"
     },
     {
       "from": "outcome",
@@ -289,7 +288,7 @@
         "cut_HandleUnitDefeat"
       ],
       "doc": "The target is beaten; the defeat handler takes over.",
-      "src": "gm_ResolveDuelHit.c:122"
+      "src": "gm_ResolveDuelHit:99"
     },
     {
       "from": "outcome",
@@ -305,7 +304,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Weapon 0x16e knocks the target out. Blood sprays and a free target first clutches its arm or belly as on a plain hit, then its alive byte becomes 4 and a status banner (text 0x1188) names the victim.",
-      "src": "gm_ResolveDuelHit.c:140"
+      "src": "gm_ResolveDuelHit:117"
     },
     {
       "from": "outcome",
@@ -320,7 +319,7 @@
         "ch_NewAnimationAction"
       ],
       "doc": "Blood sprays and a free target clutches its arm or belly (kampf/arm_greifen or kampf/bauch_greifen).",
-      "src": "gm_ResolveDuelHit.c:137"
+      "src": "gm_ResolveDuelHit:114"
     },
     {
       "from": "outcome",
@@ -333,7 +332,7 @@
         "ch_NewAnimationAction"
       ],
       "doc": "A missed melee blow is parried (kampf_stich_abwehr).",
-      "src": "gm_ResolveDuelHit.c:150"
+      "src": "gm_ResolveDuelHit:127"
     },
     {
       "from": "outcome",
@@ -346,7 +345,7 @@
         "ch_NewAnimationAction"
       ],
       "doc": "A missed shot makes the target dodge sideways (kampf_ausweichen_seite).",
-      "src": "gm_ResolveDuelHit.c:154"
+      "src": "gm_ResolveDuelHit:131"
     },
     {
       "from": "outcome",
@@ -355,7 +354,7 @@
         "reaction = 0"
       ],
       "doc": "The target is busy with another action and shows no reaction.",
-      "src": "gm_ResolveDuelHit.c:148"
+      "src": "gm_ResolveDuelHit:125"
     }
   ],
   "notes": [

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBuergermeisterRathaus",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterRathaus.c",
       "module": "GOLDTL",
       "va": "0x0049d930",
       "status": "RELOC",
@@ -207,7 +206,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:43",
+      "src": "ai_StartBuergermeisterRathaus:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -217,7 +216,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:43",
+      "src": "ai_StartBuergermeisterRathaus:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -227,7 +226,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:43",
+      "src": "ai_StartBuergermeisterRathaus:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -235,13 +234,13 @@
       "to": "rejected",
       "guard": "q != 0 || office != 0xf || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:62",
+      "src": "ai_StartBuergermeisterRathaus:20",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-drive",
-      "src": "ai_StartBuergermeisterRathaus.c:62",
+      "src": "ai_StartBuergermeisterRathaus:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -249,13 +248,13 @@
       "to": "rejected",
       "guard": "a0 != 0 && drive != 7 && drive != 6",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:65",
+      "src": "ai_StartBuergermeisterRathaus:23",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-drive",
       "to": "c-target",
-      "src": "ai_StartBuergermeisterRathaus.c:65",
+      "src": "ai_StartBuergermeisterRathaus:23",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -267,7 +266,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:70",
+      "src": "ai_StartBuergermeisterRathaus:28",
       "doc": "No owned category 15 building (filter kind 2, mask 0x8000) was found in the building records, or its id does not resolve, so the plan is dropped."
     },
     {
@@ -279,7 +278,7 @@
         "ai_FindEntityInFavorRange",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:77",
+      "src": "ai_StartBuergermeisterRathaus:35",
       "doc": "The town hall exists and its funds are read."
     },
     {
@@ -294,7 +293,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0xf, request code 0.",
-      "src": "ai_StartBuergermeisterRathaus.c:95"
+      "src": "ai_StartBuergermeisterRathaus:53"
     },
     {
       "from": "c-repair",
@@ -304,7 +303,7 @@
         "gm_RandomMod",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:103",
+      "src": "ai_StartBuergermeisterRathaus:61",
       "doc": "No repair is due, or the repair method refused it. The building is checked for a missing upgrade next."
     },
     {
@@ -318,7 +317,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Sub-method under parent id 0x15, request code 1.",
-      "src": "ai_StartBuergermeisterRathaus.c:119"
+      "src": "ai_StartBuergermeisterRathaus:77"
     },
     {
       "from": "c-upgrade",
@@ -326,7 +325,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterRathaus.c:126",
+      "src": "ai_StartBuergermeisterRathaus:84",
       "doc": "No upgrade is missing, or the purchase method refused it. Enlarging the building is considered next."
     },
     {
@@ -334,7 +333,7 @@
       "to": "rejected",
       "guard": "flags_41",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:155",
+      "src": "ai_StartBuergermeisterRathaus:113",
       "doc": "The building has flags 0x41 at +0x5a set (meaning not established) and is not enlarged."
     },
     {
@@ -342,7 +341,7 @@
       "to": "rejected",
       "guard": "btype != 0x24 && btype != 0x25",
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:141",
+      "src": "ai_StartBuergermeisterRathaus:99",
       "doc": "The town hall is already at its largest size."
     },
     {
@@ -354,7 +353,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:131",
+      "src": "ai_StartBuergermeisterRathaus:89",
       "doc": "The town statistic plus a random bonus is below the size threshold."
     },
     {
@@ -365,7 +364,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterRathaus.c:155",
+      "src": "ai_StartBuergermeisterRathaus:113",
       "doc": "The town funds cannot cover 40% of the price."
     },
     {
@@ -382,11 +381,11 @@
       ],
       "returns": "0x31",
       "doc": "The mayor will have the town hall enlarged to its next size. out1 = {type 4, next type, 1, d 0}, out2 = {type 4, building id, 1, d 0}.",
-      "src": "ai_StartBuergermeisterRathaus.c:144"
+      "src": "ai_StartBuergermeisterRathaus:102"
     }
   ],
   "notes": [
     "ai_StartBuergermeisterRathaus: GOLD 0x0049def0, GOLDDE 0x0049def0, GOLDTL 0x0049d930 and GOLDDETL 0x0048c360.",
-    "The result of gm_QueryEntities for object 0x115 is dereferenced without a null check (line 76)."
+    "The result of gm_QueryEntities for object 0x115 is dereferenced without a null check (ai_StartBuergermeisterRathaus:36)."
   ]
 }

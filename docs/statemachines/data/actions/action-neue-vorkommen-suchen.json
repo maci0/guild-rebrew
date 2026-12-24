@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunNeueVorkommenSuchen.c",
       "function": "he_RunNeueVorkommenSuchen",
       "module": "GOLDTL",
       "va": "0x00572da0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartVorkommenGefundenMsg.c",
       "function": "he_StartVorkommenGefundenMsg",
       "module": "GOLDTL",
       "va": "0x00572d90",
@@ -96,7 +94,7 @@
         "d2_SetForm",
         "io_AppendText"
       ],
-      "src": "he_RunNeueVorkommenSuchen.c:27",
+      "src": "he_RunNeueVorkommenSuchen:11",
       "doc": "The player is shown the message that a deposit of the named resource was found."
     },
     {
@@ -109,13 +107,13 @@
         "he_FreeAction"
       ],
       "doc": "The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case.",
-      "src": "he_RunNeueVorkommenSuchen.c:38"
+      "src": "he_RunNeueVorkommenSuchen:22"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunNeueVorkommenSuchen.c:30",
+      "src": "he_RunNeueVorkommenSuchen:14",
       "doc": "The player has not dismissed the message yet, so it stays open."
     },
     {
@@ -126,21 +124,21 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunNeueVorkommenSuchen.c:35",
+      "src": "he_RunNeueVorkommenSuchen:19",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNeueVorkommenSuchen.c:35",
+      "src": "he_RunNeueVorkommenSuchen:19",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNeueVorkommenSuchen.c:35",
+      "src": "he_RunNeueVorkommenSuchen:19",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunWorkshopMaster",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c",
       "module": "GOLDTL",
       "va": "0x00483f20",
       "status": "RELOC",
@@ -483,12 +482,12 @@
     }
   ],
   "notes": [
-    "Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x00483f20 and agree with ai_RunWorkshopMaster.c.",
+    "Branch structure, call order, flag masks and action kinds were read from the GOLDTL decompile at 0x00483f20 and agree with ai_RunWorkshopMaster.",
     "Checked in the GOLDTL native code of ai_RunWorkshopMaster, matching the C: when ai_MeisterDebugState.owner (0x0100dc20) is the building, up to 4 plan rows are copied to ai_TrackedMeisterGoodsPlans (0x0100dc60) with their linked request rows to 0x0100df20 (0x00484669..0x00484783); the worker scan walks the 768 entity slots (0x007f4ca2 to 0x0085a0a2, stride 0x21c) and counts a slot when byte +8 is above 0, the id word is not 0xffff, kind +2 is not 0x0a, +0x16c equals the building, byte +0x165 is set, +0x184 is set and its +0x2c equals the building id (+1) (0x0048479a..0x00484818); this variant counts a worker only when it has no current action or one of kind 4 (0x004847e1..0x004847ee), then stores the count in ai_MeisterHelperCount (0x0100dc34) for the debug building; each dispatched row is copied to ai_MeisterDebugProdRecords (0x0100ddc0) while fewer than 4 are stored (0x004848de..0x00484948). The snapshots do not change the planning.",
     "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
-    "The owner wish search covers all 0x20 table rows. The scans visit ai_ProductionGoodsCount entries of a shuffle of all 32 slot indices (0x004842e6..0x00484319, loop bound 0x0048447b), so they may test stale rows beyond the current table and skip current ones. ai_CollectBuildingGoodsPlan writes only rows below the count (ai_CollectBuildingGoodsPlan.c:73).",
+    "The owner wish search covers all 0x20 table rows. The scans visit ai_ProductionGoodsCount entries of a shuffle of all 32 slot indices (0x004842e6..0x00484319, loop bound 0x0048447b), so they may test stale rows beyond the current table and skip current ones. ai_CollectBuildingGoodsPlan writes only rows below the count (ai_CollectBuildingGoodsPlan:18).",
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
-    "Action 0x8c is handled in ai_DispatchMeisterAction.c:224.",
+    "Action 0x8c is handled in ai_DispatchMeisterAction:151.",
     "The hour latch works as in ai-meister-building-update-hour-latch."
   ]
 }

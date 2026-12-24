@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSabotageActionsHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunSabotageActionsHud.c",
       "module": "GOLDTL",
       "va": "0x0059f6c0",
       "status": "RELOC",
@@ -91,7 +90,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSabotageActionsHud.c:46",
+      "src": "d2_RunSabotageActionsHud:8",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -104,7 +103,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSabotageActionsHud.c:54",
+      "src": "d2_RunSabotageActionsHud:16",
       "calls": [
         "io_FormatTextBuffer",
         "d2_RunCityScrollMapDialog"
@@ -118,7 +117,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSabotageActionsHud.c:109",
+      "src": "d2_RunSabotageActionsHud:71",
       "calls": [
         "io_FormatTextBuffer",
         "d2_OpenTargetPicker",
@@ -133,7 +132,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSabotageActionsHud.c:123",
+      "src": "d2_RunSabotageActionsHud:85",
       "calls": [
         "d2_RunTalenteDialog"
       ],
@@ -146,7 +145,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSabotageActionsHud.c:126",
+      "src": "d2_RunSabotageActionsHud:88",
       "calls": [
         "d2_OpenPaymentTargetPicker"
       ],
@@ -156,7 +155,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSabotageActionsHud.c:130",
+      "src": "d2_RunSabotageActionsHud:92",
       "doc": "The menu ends and the caller continues."
     }
   ],

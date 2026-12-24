@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartHandleGrave",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartHandleGrave.c",
       "module": "GOLDTL",
       "va": "0x0048fe70",
       "status": "RELOC",
@@ -210,7 +209,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartHandleGrave.c:18",
+      "src": "ai_StartHandleGrave:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -220,7 +219,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartHandleGrave.c:18",
+      "src": "ai_StartHandleGrave:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -230,7 +229,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartHandleGrave.c:18",
+      "src": "ai_StartHandleGrave:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -238,13 +237,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a0 != 0",
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:30",
+      "src": "ai_StartHandleGrave:13",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-x50",
-      "src": "ai_StartHandleGrave.c:30",
+      "src": "ai_StartHandleGrave:13",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -252,13 +251,13 @@
       "to": "rejected",
       "guard": "x50_7fff",
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:36",
+      "src": "ai_StartHandleGrave:19",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x50",
       "to": "c-slot",
-      "src": "ai_StartHandleGrave.c:36",
+      "src": "ai_StartHandleGrave:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -266,13 +265,13 @@
       "to": "rejected",
       "guard": "!slot_match",
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:39",
+      "src": "ai_StartHandleGrave:22",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-slot",
       "to": "c-partner",
-      "src": "ai_StartHandleGrave.c:39",
+      "src": "ai_StartHandleGrave:22",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -284,7 +283,7 @@
         "gm_IsNpcEntityState"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:48",
+      "src": "ai_StartHandleGrave:31",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -294,13 +293,13 @@
         "gv_FindSlotEntryFiltered"
       ],
       "doc": "Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot).",
-      "src": "ai_StartHandleGrave.c:62"
+      "src": "ai_StartHandleGrave:45"
     },
     {
       "from": "c-grave",
       "to": "c-upgrade",
       "guard": "grave_grade >= 0",
-      "src": "ai_StartHandleGrave.c:78",
+      "src": "ai_StartHandleGrave:61",
       "doc": "The family already owns a grave and considers a better one."
     },
     {
@@ -310,14 +309,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartHandleGrave.c:108",
+      "src": "ai_StartHandleGrave:91",
       "doc": "The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one."
     },
     {
       "from": "c-grave",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:125",
+      "src": "ai_StartHandleGrave:108",
       "doc": "No grave, and no graveyard or the actor is still too young."
     },
     {
@@ -325,7 +324,7 @@
       "to": "rejected",
       "guard": "grave_grade >= 3",
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:80",
+      "src": "ai_StartHandleGrave:63",
       "doc": "The grave already has the best grade."
     },
     {
@@ -336,7 +335,7 @@
         "gv_FindSlotEntryFiltered"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:93",
+      "src": "ai_StartHandleGrave:76",
       "doc": "No free grave of a higher grade exists there."
     },
     {
@@ -348,7 +347,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:97",
+      "src": "ai_StartHandleGrave:80",
       "doc": "The upgrade costs more than 22% of the treasury allows."
     },
     {
@@ -362,7 +361,7 @@
         "gm_GetEntitySlotIndex"
       ],
       "returns": "0x3e",
-      "src": "ai_StartHandleGrave.c:99",
+      "src": "ai_StartHandleGrave:82",
       "doc": "The upgrade is affordable and is requested."
     },
     {
@@ -374,7 +373,7 @@
         "gv_FindSlotEntryFiltered"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:111",
+      "src": "ai_StartHandleGrave:94",
       "doc": "The graveyard has no free grave."
     },
     {
@@ -386,7 +385,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartHandleGrave.c:116",
+      "src": "ai_StartHandleGrave:99",
       "doc": "The grave costs more than 22% of the treasury."
     },
     {
@@ -397,12 +396,12 @@
         "ret = 0x3e"
       ],
       "returns": "0x3e",
-      "src": "ai_StartHandleGrave.c:118",
+      "src": "ai_StartHandleGrave:101",
       "doc": "The grave is affordable and is requested."
     }
   ],
   "notes": [
     "ai_StartHandleGrave: GOLD 0x004908c0, GOLDDE 0x004908d0, GOLDTL 0x0048fe70 and GOLDDETL 0x0047ed40.",
-    "The upgrade path tolerates a price equal to the budget less than the buy path does: <= at line 95, < at line 114."
+    "The upgrade path tolerates a price equal to the budget less than the buy path does: <= at ai_StartHandleGrave:79, < at ai_StartHandleGrave:98."
   ]
 }

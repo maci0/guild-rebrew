@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 549" width="925" height="549" role="img" aria-labelledby="t d" data-machine="cm-election-or-trade" data-body="0 74 925 475">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 925 549" width="925" height="549" role="img" aria-labelledby="t d" data-machine="cm-election-or-trade" data-key="2704fa3d066b" data-body="0 74 925 475">
 <title id="t">Object 0x12c slot commands (command 0x53)</title><desc id="d">Command 0x53 keeps the evidence offer of a Dunkle Ecke (dark corner, building type 0x16): object 0x12c under the building's object 0x120 holds the ids of three offered pieces of evidence and a year. Code 'cler' (he_ClearDunkleEcke) empties the offer when more than one year has passed. Code 'buy ' (the player in d2_ShowDunkleEcke, the AI in ai_RequestBuyGood) removes one bought piece from the offer.</desc>
 <style>
 .fa-bg{fill:#0a1130}

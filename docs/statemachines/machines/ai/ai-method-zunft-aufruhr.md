@@ -74,26 +74,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr.c:49` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr.c:49` |
-| 2 | Selected (returns 0x37) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr.c:49` |
-| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr.c:49` |
-| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr.c:49` |
-| 5 | Selected (returns 0x37) | run |  | Record type 4? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftAufruhr.c:7` |
-| 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartZunftAufruhr.c:58` |
-| 7 | Top-level call? | automatic |  | Guild rank allows it? | The call is top-level, so the actor checks its guild rank. |  |  | `ai_StartZunftAufruhr.c:58` |
-| 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr.c:64` |
-| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr.c:64` |
-| 10 | Cost within 22% of treasury? | automatic | `max(wealth / 100, 160) > treasury * 22 / 100` | Rejected (returns 0) | The riot would cost more than the actor is willing to spend. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr.c:68` |
-| 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr.c:68` |
-| 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr.c:74` |
-| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr.c:74` |
-| 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_ResolveEntityById` | `ai_StartZunftAufruhr.c:78` |
-| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `ai_StartZunftAufruhr.c:78` |
-| 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `ai_StartZunftAufruhr.c:87` |
-| 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `ai_StartZunftAufruhr.c:90` |
-| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `ai_RunZunftAufruhr.c:12` |
-| 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `ai_RunZunftAufruhr.c:18` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr:1` |
+| 2 | Selected (returns 0x37) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr:1` |
+| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr:1` |
+| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartZunftAufruhr:1` |
+| 5 | Selected (returns 0x37) | run |  | Record type 4? | The decision loop executes the stored method for the entity. |  |  | `ai_RunZunftAufruhr:1` |
+| 6 | Top-level call? | automatic | `busy != 0 \|\| a1 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartZunftAufruhr:10` |
+| 7 | Top-level call? | automatic |  | Guild rank allows it? | The call is top-level, so the actor checks its guild rank. |  |  | `ai_StartZunftAufruhr:10` |
+| 8 | Guild rank allows it? | automatic | `!tier2_ok` | Rejected (returns 0) | The actor's guild rank is too low. | returns `0` | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr:16` |
+| 9 | Guild rank allows it? | automatic |  | Cost within 22% of treasury? | The rank is sufficient. Next is the price. |  | `amt_CanUpgradeBuildingTier2` | `ai_StartZunftAufruhr:16` |
+| 10 | Cost within 22% of treasury? | automatic | `max(wealth / 100, 160) > treasury * 22 / 100` | Rejected (returns 0) | The riot would cost more than the actor is willing to spend. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr:20` |
+| 11 | Cost within 22% of treasury? | automatic |  | Target found? | The actor can afford it and looks for a target. |  | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartZunftAufruhr:20` |
+| 12 | Target found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr:26` |
+| 13 | Target found? | automatic |  | Target record resolved? | A target id was found and is now resolved to its record. |  | `ai_FindEntityInFavorRange` `gm_RandomMod` | `ai_StartZunftAufruhr:26` |
+| 14 | Target record resolved? | automatic | `!target_resolved` | Rejected (returns 0) | The target no longer exists. | returns `0` | `gm_ResolveEntityById` | `ai_StartZunftAufruhr:30` |
+| 15 | Target record resolved? | automatic |  | Any entity belongs to the target? | The target exists. The actor checks that someone belongs to it. |  | `gm_ResolveEntityById` | `ai_StartZunftAufruhr:30` |
+| 16 | Any entity belongs to the target? | automatic | `members == 0` | Rejected (returns 0) | Nobody belongs to the target, so a riot would hit no one. | returns `0` |  | `ai_StartZunftAufruhr:39` |
+| 17 | Any entity belongs to the target? | automatic |  | Selected (returns 0x37) | The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}. | `cost = max(wealth / 100, 160)`<br>`ret = 0x37` |  | `ai_StartZunftAufruhr:42` |
+| 18 | Record type 4? | automatic | `rec_type == 4` | Executed | Message {2, target id, cost}. | `run_ret = 0x37`<br>returns `0x37` | `gm_ExecZunftAufruhr` | `ai_RunZunftAufruhr:6` |
+| 19 | Record type 4? | automatic |  | Run failed (returns 0) | The stored request is not a riot target, so nothing is done. | returns `0` |  | `ai_RunZunftAufruhr:12` |
 
 ## Events
 
@@ -128,5 +128,5 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
+- ai_StartZunftAufruhr also contains ai_RunZunftPreismanipulation, modelled in ai-method-zunft-preismanipulation.
 - The guards use integer arithmetic in place of the float products 0.01f and 0.22f.

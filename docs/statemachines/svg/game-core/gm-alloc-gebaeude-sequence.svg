@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 1396" width="483" height="1396" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-sequence" data-body="0 74 483 1322">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 1396" width="483" height="1396" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-sequence" data-key="b801bc6ecb9b" data-body="0 74 483 1322">
 <title id="t">gm_AllocGebaeude setup sequence</title><desc id="d">Steps gm_AllocGebaeude runs on a free building record: common defaults, on the clients a name pick, the walk over the prototype's component list, the interior object id, the per type init switch and finally worker limits and starting goods.</desc>
 <style>
 .fa-bg{fill:#0a1130}

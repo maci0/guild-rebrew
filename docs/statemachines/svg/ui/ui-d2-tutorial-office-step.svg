@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 378" width="703" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-office-step" data-body="0 74 703 304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 378" width="703" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-office-step" data-key="11116491533e" data-body="0 74 703 304">
 <title id="t">Tutorial office step</title><desc id="d">Tutorial helper with two actions. Action 0 triggers office action type 1. Action 1 finds the first entity slot of type 5 and applies it for the first office candidate.</desc>
 <style>
 .fa-bg{fill:#0a1130}

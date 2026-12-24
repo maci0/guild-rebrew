@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 579" width="998" height="579" role="img" aria-labelledby="t d" data-machine="d3-blended-mesh-lifecycle" data-body="0 74 998 505">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 998 579" width="998" height="579" role="img" aria-labelledby="t d" data-machine="d3-blended-mesh-lifecycle" data-key="5da0d196ecc7" data-body="0 74 998 505">
 <title id="t">Blended mesh of an animated model</title><desc id="d">A model with vertex animation (flag 2 in its flags, original mesh present) gets a second Direct3D mesh at model+0x268 into which the animated vertex positions are blended each time an animated object is drawn. The mesh is created lazily when an animation is attached or the object is first drawn animated, released when a device reset drops device objects, and released for good when the model is freed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

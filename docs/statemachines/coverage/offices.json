@@ -1,197 +1,288 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+    "functions": [
+      "amt_AdjustOfficeHoldersFavor",
+      "amt_ApplyForOffice",
+      "amt_ApplyOfficeAssignment",
+      "amt_AssignEntityOfficeDefault",
+      "amt_AssignOfficeHolder",
+      "amt_CalcOfficeFavor",
+      "amt_CanUpgradeBuildingTier1",
+      "amt_CanUpgradeBuildingTier2",
+      "amt_CanUpgradeBuildingTier3",
+      "amt_CheckHighOfficeEligibility",
+      "amt_CheckZunftTaxLaw",
+      "amt_ClearEntityOffices",
+      "amt_CollectOfficeCandidates",
+      "amt_CollectOfficeGroup7",
+      "amt_CollectOfficeSlotsByGroup",
+      "amt_CountRolesByLevel",
+      "amt_ExpandSlots",
+      "amt_FillOffice0x1c0x1dFromRichest",
+      "amt_FillOffice0x22FromRichest",
+      "amt_FindOfficeHolderByType",
+      "amt_FindOfficeSlotByKey",
+      "amt_FindOfficeSlotByType",
+      "amt_FindOfficeSlotsByKind",
+      "amt_FindOfficeWantingApplicants",
+      "amt_FindVacantRoleBelow",
+      "amt_GetGroupVacancyFlags",
+      "amt_GetOfficeAffinity",
+      "amt_GetOfficeAffinityScore",
+      "amt_GetOfficeGroup",
+      "amt_GetOfficeGroupHumanFlags",
+      "amt_GetOfficeOverlord",
+      "amt_GetRankLimits",
+      "amt_GetRoleGroup",
+      "amt_GetRoleHolder",
+      "amt_GetRoleLevel",
+      "amt_GetRoleTemplate",
+      "amt_GetSlotByRole",
+      "amt_GetSlotByType",
+      "amt_GetSuperiorHolder",
+      "amt_GetTownHallHolder",
+      "amt_HandleOfficeAction",
+      "amt_HasCouncilHolder",
+      "amt_HasIdleSuperior",
+      "amt_HasOccupiedOfficeType7",
+      "amt_IsCandidateInOffice",
+      "amt_IsNextOfficeStep",
+      "amt_IsNextRoleStep",
+      "amt_IsPendingAssignment",
+      "amt_ListCouncilSlots",
+      "amt_ListHeldSlotsOfGroup",
+      "amt_ListPromotionOffices",
+      "amt_ListPromotionRoles",
+      "amt_ListRolesOfLevel",
+      "amt_ListSlotsOfGroup",
+      "amt_ListSuperiors",
+      "amt_LoadOfficeSlots",
+      "amt_NotifyOfficeAppointed",
+      "amt_NotifyOfficeLost",
+      "amt_ProcessOfficeElections",
+      "amt_PurchaseOfficeApplication",
+      "amt_RankAllOffices",
+      "amt_RankAvailableOffices",
+      "amt_RankOpenOffices",
+      "amt_ReleaseEntityOffices",
+      "amt_ResolveOfficeApplications",
+      "amt_SelectOfficeCandidates",
+      "amt_SendOfficeCommand",
+      "amt_SendSameOfficeCommand",
+      "amt_SetOfficeType0x27Handle",
+      "amt_SetType26OfficeHolder",
+      "amt_SpawnOfficeCandidate",
+      "amt_SwapOfficeHolders",
+      "amt_SwapOfficeOccupants",
+      "amt_SyncAllOfficeSlots",
+      "amt_UpdateAllOffices",
+      "amt_VacateOfficeSlot",
+      "amt_ValidateAndAssignOffice",
+      "amt_ValidateCommand",
+      "amt_ValidateOfficeApplication",
+      "amt_ValidateOfficeCandidate",
+      "amt_ValidateOfficeRequest",
+      "amt_calc_zuenfte",
+      "amt_fio_LoadAemter",
+      "amt_fio_SaveAemter",
+      "gm_CheckZunftPreismanipulation",
+      "gm_ExecZunftAufruhr",
+      "gm_ExecZunftPreismanipulation",
+      "srv_GetEntityCouncilSlot",
+      "srv_GetEntityOfficeSlot",
+      "srv_InitBuildingTypeTable"
+    ],
     "verdict": "machine",
     "machine": "amt-office-slot-status"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ExecGebaeudeBauen.c",
+    "functions": ["amt_ExecGebaeudeBauen", "amt_SetMessageTime"],
     "verdict": "stateless",
     "reason": "AI build order helper called by ai_RunBetriebBauen, ai_RunWohnsitzBauen, ai_RunBaumeister, RunBuergermeister and other AI run functions: resolves the building's group file and sends HE message 13 (build) with cost, site position and yaw through cm_SendCopyEntityData. Despite the amt_ prefix it holds no office state and keeps nothing between calls."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_GetDesireByName.c",
+    "functions": ["amt_GetDesireByName"],
     "verdict": "lookup",
     "reason": "Maps a name string to a desire index by comparing against a fixed list. Pure lookup."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c",
+    "functions": ["amt_ApplyOfficeSupportEffect"],
     "verdict": "part-of",
     "machine": "amt-office-holder-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_AssignSpecialOffices.c",
+    "functions": ["amt_AssignSpecialOffices"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_CalcOfficeHolderAges.c",
+    "functions": ["amt_CalcOfficeHolderAges"],
     "verdict": "lookup",
     "reason": "Fills a rank value per seat from a fixed 15 entry table, started at a random index, minus half the role level. Called once from amt_InitOfficeHolders. No state is kept or tested."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c",
+    "functions": ["amt_CalcTotalOfficeSalaries"],
     "verdict": "stateless",
     "reason": "Sums base pay times the pay law multiplier over all held office slots and returns the total. Reads the slot table, writes nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_CollectOfficeHolderRecords.c",
+    "functions": ["amt_CollectOfficeHolderRecords"],
     "verdict": "stateless",
     "reason": "Copies the entity records of the holders of one office group into an output list. Read only."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_GetSpecialOfficeId.c",
+    "functions": ["amt_GetSpecialOfficeId"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c",
+    "functions": ["amt_HandleOfficeSupport"],
     "verdict": "machine",
     "machine": "amt-office-support-privilege"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_InitOfficeHolders.c",
+    "functions": ["amt_InitOfficeHolders"],
     "verdict": "machine",
     "machine": "amt-office-holders-init"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c",
+    "functions": ["amt_InitRulerEntity"],
     "verdict": "machine",
     "machine": "amt-historical-ruler-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c",
+    "functions": ["amt_NominateSpecialOfficeCandidates"],
     "verdict": "machine",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c",
+    "functions": ["amt_NotifyLowRankEligibility"],
     "verdict": "stateless",
     "reason": "Builds one message (text 0x13ac) listing the offices a character may apply for and posts it. One guard on the active byte, no state written."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c",
+    "functions": ["amt_NotifyOfficeSwap"],
     "verdict": "part-of",
     "machine": "amt-office-swap"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ProcessPrivilegeIncome.c",
+    "functions": ["amt_ProcessPrivilegeIncome"],
     "verdict": "part-of",
     "machine": "amt-office-holder-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_RetireExpiredRulers.c",
+    "functions": ["amt_RetireExpiredRulers"],
     "verdict": "part-of",
     "machine": "amt-historical-ruler-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ScoreOfficeCandidate.c",
+    "functions": ["amt_ScoreOfficeCandidate"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SendAction0x45.c",
+    "functions": ["amt_SendAction0x45"],
     "verdict": "stateless",
     "reason": "Fills and sends one message of kind 0x45 for the interrogation dialogs (d2_OpenVerhoerDialog, gm_HandleVerhoerMode2). No branch and no office state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c",
+    "functions": ["amt_SendAndWaitOfficeCommand"],
     "verdict": "part-of",
     "machine": "amt-office-swap"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SendSpecialOfficeSlot.c",
+    "functions": ["amt_SendSpecialOfficeSlot"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SetSpecialOfficeIndex.c",
+    "functions": ["amt_SetSpecialOfficeIndex"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c",
+    "functions": ["amt_SpawnHistoricalOfficeHolders"],
     "verdict": "machine",
     "machine": "amt-historical-ruler-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c",
+    "functions": ["amt_TriggerOfficeActionByType"],
     "verdict": "stateless",
     "reason": "Finds the first city office slot with a given role and sends office command mode 3 for it. Only caller is the tutorial step d2_RunTutorialOfficeStep. The command itself is modelled in amt-office-command."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_VacateSpecialOffice.c",
+    "functions": ["amt_VacateSpecialOffice"],
     "verdict": "part-of",
     "machine": "amt-title-office-cycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_AddBeweis.c",
+    "functions": ["gs_AddBeweis"],
     "verdict": "machine",
     "machine": "gs-evidence-link-slot"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_AllocEvidenceSlot.c",
+    "functions": ["gs_AllocEvidenceSlot"],
     "verdict": "part-of",
     "machine": "gs-evidence-link-slot"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_ClearStraftatenByIds.c",
+    "functions": ["gs_ClearStraftatenByIds"],
     "verdict": "part-of",
     "machine": "gs-straftat-record-state"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_ClearTargetStraftaten.c",
+    "functions": ["gs_ClearTargetStraftaten"],
     "verdict": "part-of",
     "machine": "gs-straftat-record-state"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceForTarget.c",
+    "functions": ["gs_CollectEvidenceForTarget"],
     "verdict": "part-of",
     "machine": "gs-evidence-link-slot"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_CollectEvidenceIndicesForTarget.c",
+    "functions": ["gs_CollectEvidenceIndicesForTarget"],
     "verdict": "part-of",
     "machine": "gs-evidence-link-slot"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_CollectStraftatenByState.c",
+    "functions": ["gs_CollectStraftatenByState"],
     "verdict": "part-of",
     "machine": "gs-straftat-record-state"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatText.c",
+    "functions": ["gs_FormatStraftatText"],
     "verdict": "machine",
     "machine": "gs-straftat-text-format"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextHigh.c",
+    "functions": ["gs_FormatStraftatTextHigh"],
     "verdict": "part-of",
     "machine": "gs-straftat-text-format"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextLow.c",
+    "functions": ["gs_FormatStraftatTextLow"],
     "verdict": "part-of",
     "machine": "gs-straftat-text-format"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextMid.c",
+    "functions": ["gs_FormatStraftatTextMid"],
     "verdict": "part-of",
     "machine": "gs-straftat-text-format"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_RemoveEntityStraftaten.c",
+    "functions": ["gs_RemoveEntityStraftaten"],
     "verdict": "part-of",
     "machine": "gs-straftat-record-state"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
+    "functions": ["gs_RemoveStraftat"],
     "verdict": "machine",
     "machine": "gs-straftat-record-state",
     "reason": "Primary source of gs-straftat-record-state. Also a source of cm-straftat-record-state (gs_RemoveStraftat)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c",
+    "functions": ["gs_StartCourtTrial"],
     "verdict": "machine",
     "machine": "gs-court-trial-start"
   }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1091 820" width="1091" height="820" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-training-dialog" data-body="0 74 1091 746">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1091 820" width="1091" height="820" role="img" aria-labelledby="t d" data-machine="ui-d2-worker-training-dialog" data-key="d331d9a356e8" data-body="0 74 1091 746">
 <title id="t">Worker training and regeneration dialog</title><desc id="d">Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). With workers selected, a row click assigns them, at most 3 trainees in total. Without a selection, a row click selects the workers already in that activity.</desc>
 <style>
 .fa-bg{fill:#0a1130}

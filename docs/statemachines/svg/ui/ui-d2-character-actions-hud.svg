@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1346 494" width="1346" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-character-actions-hud" data-body="0 74 1346 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1346 494" width="1346" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-character-actions-hud" data-key="3a72e0e3404e" data-body="0 74 1346 420">
 <title id="t">Character actions HUD</title><desc id="d">Menu loop for the own character's action contacts. The tutorial state decides which contacts are registered each frame; a click opens the matching dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

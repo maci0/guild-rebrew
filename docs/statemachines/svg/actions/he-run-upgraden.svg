@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 981 728" width="981" height="728" role="img" aria-labelledby="t d" data-machine="he-run-upgraden" data-body="0 74 981 654">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 981 728" width="981" height="728" role="img" aria-labelledby="t d" data-machine="he-run-upgraden" data-key="5b25a55355c3" data-body="0 74 981 654">
 <title id="t">Upgraden action: timed skill training of a character in a Gebaeude</title><desc id="d">Raises one skill byte of a character (offset +0xb0 + 0x80 in the entity record) in steps while the character trains in a Gebaeude. It re-runs every 30 minutes until the skill reaches 252 or the deadline at +0xb8 passes, then reports to the house and frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

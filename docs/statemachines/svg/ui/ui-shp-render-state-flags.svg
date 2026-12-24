@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 332" width="610" height="332" role="img" aria-labelledby="t d" data-machine="ui-shp-render-state-flags" data-body="0 74 610 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 332" width="610" height="332" role="img" aria-labelledby="t d" data-machine="ui-shp-render-state-flags" data-key="a3bec082f5a9" data-body="0 74 610 258">
 <title id="t">Shape renderer state flags</title><desc id="d">shp_InitRenderState stores two switches for the 2D shape renderer: a blend mode and a suppress flag. The suppress flag makes shape draw calls skip the blit and only report the shape size.</desc>
 <style>
 .fa-bg{fill:#0a1130}

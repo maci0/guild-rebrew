@@ -9,14 +9,12 @@
   "stateVar": "HE_ACTION_RECORD.action_state (+0x70)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c",
       "function": "gm_HandleHausbau",
       "module": "GOLDTL",
       "va": "0x005744c0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_AnimateBuildStage.c",
       "function": "d3_AnimateBuildStage",
       "module": "GOLDTL",
       "va": "0x00573d90",
@@ -430,7 +428,7 @@
         "clearing--"
       ],
       "doc": "One plant has finished its removal script: the callback moves it by 1.47 units on x and counts it off.",
-      "src": "d3_AnimateBuildStage.c:21",
+      "src": "d3_AnimateBuildStage:9",
       "calls": [
         "d3_AnimateObjectTransform"
       ]

@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAhmBoostEssence.c",
       "function": "he_RunAhmBoostEssence",
       "module": "GOLDTL",
       "va": "0x00576180",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAhmBoostEssence.c",
       "function": "he_StartAhmBoostEssence",
       "module": "GOLDTL",
       "va": "0x00576070",
@@ -127,7 +125,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot.",
-      "src": "he_StartAhmBoostEssence.c:30"
+      "src": "he_StartAhmBoostEssence:14"
     },
     {
       "from": "created",
@@ -138,7 +136,7 @@
         "ahm_ConsumeEssenceCapacity",
         "he_FreeAction"
       ],
-      "src": "he_StartAhmBoostEssence.c:41",
+      "src": "he_StartAhmBoostEssence:25",
       "doc": "The alchemist is missing or there is nothing to gain, so the research order is dropped at once."
     },
     {
@@ -146,7 +144,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmBoostEssence.c:36",
+      "src": "he_RunAhmBoostEssence:14",
       "doc": "The alchemist left the profession or the subject of the research disappeared. The order is abandoned."
     },
     {
@@ -154,7 +152,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmBoostEssence.c:36",
+      "src": "he_RunAhmBoostEssence:14",
       "doc": "The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost."
     },
     {
@@ -163,7 +161,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAhmBoostEssence.c:73",
+      "src": "he_RunAhmBoostEssence:51",
       "doc": "The abandoned order is removed in the same handler call."
     },
     {
@@ -175,7 +173,7 @@
         "gm_AddTime"
       ],
       "doc": "Closed: restamp and retry in 1 hour.",
-      "src": "he_RunAhmBoostEssence.c:70"
+      "src": "he_RunAhmBoostEssence:48"
     },
     {
       "from": "s1",
@@ -185,7 +183,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:70",
+      "src": "he_RunAhmBoostEssence:48",
       "doc": "The work is finished but the lab is closed. The result is handed over when it opens again."
     },
     {
@@ -203,7 +201,7 @@
         "he_FreeAction"
       ],
       "doc": "Notify the owner, apply the result, detach the alchemist, free.",
-      "src": "he_RunAhmBoostEssence.c:49"
+      "src": "he_RunAhmBoostEssence:27"
     },
     {
       "from": "s0",
@@ -214,7 +212,7 @@
         "gm_AddTime"
       ],
       "doc": "Restamp and retry in 15 minutes.",
-      "src": "he_RunAhmBoostEssence.c:54"
+      "src": "he_RunAhmBoostEssence:32"
     },
     {
       "from": "s0",
@@ -228,7 +226,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:65",
+      "src": "he_RunAhmBoostEssence:43",
       "doc": "The last minutes of work are done. The result will be applied on the next dispatch."
     },
     {
@@ -242,12 +240,12 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:60",
+      "src": "he_RunAhmBoostEssence:38",
       "doc": "Five more minutes of lab work are counted off the remaining time."
     }
   ],
   "notes": [
     "These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.",
-    "State -1 also frees the record (line 37)."
+    "State -1 also frees the record (he_RunAhmBoostEssence:16)."
   ]
 }

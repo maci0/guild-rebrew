@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | enter |  | Owner or guest | The game looks up the Dunkle Ecke (dark corner) object of this room. |  | `gm_QueryEntities` | `d2_OpenDunkleEcke.c:13` |
-| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke.c:22` |
-| 2 | Owner or guest | automatic | `own_building` | Owner dialog | The player owns the tavern and gets the owner's dialog. |  | `d2_RunDunkleEckeOwnerDialog` | `d2_OpenDunkleEcke.c:16` |
-| 3 | Owner or guest | automatic |  | Guest dialog | The player is a guest in a foreign tavern and gets the guest dialog. |  | `d2_ShowDunkleEcke` | `d2_OpenDunkleEcke.c:19` |
-| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke.c:22` |
-| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke.c:22` |
+| 0 | Not open | enter |  | Owner or guest | The game looks up the Dunkle Ecke (dark corner) object of this room. |  | `gm_QueryEntities` | `d2_OpenDunkleEcke:5` |
+| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke:14` |
+| 2 | Owner or guest | automatic | `own_building` | Owner dialog | The player owns the tavern and gets the owner's dialog. |  | `d2_RunDunkleEckeOwnerDialog` | `d2_OpenDunkleEcke:8` |
+| 3 | Owner or guest | automatic |  | Guest dialog | The player is a guest in a foreign tavern and gets the guest dialog. |  | `d2_ShowDunkleEcke` | `d2_OpenDunkleEcke:11` |
+| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke:14` |
+| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenDunkleEcke:14` |
 
 ## Events
 

@@ -51,11 +51,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_FreeTracked` `d3d_LogResultError` | `Dd_vesa.c:1211` |
-| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `Dd_vesa.c:1220` |
-| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_FreeTracked` | `Dd_vesa.c:1215` |
-| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `Dd_vesa.c:1251` |
-| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `Dd_vesa.c:1282` |
+| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_FreeTracked` `d3d_LogResultError` | `dd_ReleaseDisplayResources:10` |
+| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_ReleaseDisplayResources:19` |
+| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_FreeTracked` | `dd_ReleaseDisplayResources:14` |
+| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_ReleaseDisplayResources:50` |
+| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `dd_ReleaseDisplayResources:81` |
 | 5 | any state | enter-mode-4 |  | Mode 4 active | dd-gold-display-mode-setup stores mode 4 at the start of the setup. This machine only releases it. | `mode = 4` |  | `0x0041d30c` |
 | 6 | any state | enter-mode-2 |  | Mode 2 active | dd-gold-display-mode-setup stores mode 2 at the start of the setup. This machine only releases it. | `mode = 2` |  | `0x0041d30c` |
 | 7 | any state | enter-mode-0 |  | Mode 0 | dd-gold-display-mode-setup stores mode 0 at the start of the setup. This machine only releases it. | `mode = 0` |  | `0x0041d30c` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (lines 28 to 30).
+- Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (dd_ReleaseDisplayResources:7-9).
 - The C comment says the native diagnostic names the original file Dd_vesa.c.
-- dd_RestoreAllSurfacesIfActive (line 9) returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
+- dd_RestoreAllSurfacesIfActive:1 returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.
 - The mode has two writers in the GOLD image: the display setup GOLD 0x0041d2e0 stores its fourth argument at 0x0041d30c, and this release stores the step down at 0x0041be31; all other references only read it. The meaning of the numbers comes from the setup (dd-gold-display-mode-setup): 0 GDI DIB section, 1 and 2 DirectDraw window, 3 and 4 exclusive fullscreen, with 2 and 4 drawing in software to a memory picture. The method 20 call with flag 8 in mode 3 is SetCooperativeLevel(hwnd, DDSCL_NORMAL) on the DirectDraw object.

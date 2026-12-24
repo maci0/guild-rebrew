@@ -8,7 +8,6 @@
   "summary": "Read only agenda of an office meeting. It lists pending dismissal votes (slot state 2) and vacant offices (slot state 3) or, for office level 8 and above, the holders of the special office. Only a right click closes it.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c",
       "function": "d2_RunTagesordnungDialog",
       "module": "GOLDTL",
       "va": "0x005ce110",
@@ -85,7 +84,7 @@
       "to": "none",
       "event": "call",
       "guard": "slots <= 0",
-      "src": "d2_RunTagesordnungDialog.c:193",
+      "src": "d2_RunTagesordnungDialog:19",
       "doc": "No office seats exist for this level."
     },
     {
@@ -101,7 +100,7 @@
         "io_AppendText"
       ],
       "doc": "Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id.",
-      "src": "d2_RunTagesordnungDialog.c:231"
+      "src": "d2_RunTagesordnungDialog:57"
     },
     {
       "from": "entry",
@@ -116,7 +115,7 @@
         "io_AppendText"
       ],
       "doc": "Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d.",
-      "src": "d2_RunTagesordnungDialog.c:259"
+      "src": "d2_RunTagesordnungDialog:85"
     },
     {
       "from": "open",
@@ -125,7 +124,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTagesordnungDialog.c:306",
+      "src": "d2_RunTagesordnungDialog:132",
       "doc": "The player right clicks to put the agenda away."
     }
   ],

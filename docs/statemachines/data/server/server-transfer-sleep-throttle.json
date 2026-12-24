@@ -9,7 +9,6 @@
   "stateVar": "sleep_count (local of ServerMainThread, SERVERDE only)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVERDE",
       "va": "0x10008d20",
@@ -68,7 +67,7 @@
         "count++",
         "sleeps++"
       ],
-      "src": "server.c:136",
+      "src": "SERVERDE.SRV_TRANSFER_SLEEP:2",
       "doc": "Every sixteenth pass the loop pauses."
     },
     {
@@ -78,7 +77,7 @@
       "actions": [
         "count++"
       ],
-      "src": "server.c:136",
+      "src": "SERVERDE.SRV_TRANSFER_SLEEP:2",
       "doc": "The other fifteen passes run without a pause."
     },
     {
@@ -90,7 +89,7 @@
         "count++",
         "sleeps++"
       ],
-      "src": "server.c:136",
+      "src": "SERVERDE.SRV_TRANSFER_SLEEP:2",
       "doc": "Every sixteenth pass the loop pauses."
     },
     {
@@ -100,7 +99,7 @@
       "actions": [
         "count++"
       ],
-      "src": "server.c:136",
+      "src": "SERVERDE.SRV_TRANSFER_SLEEP:2",
       "doc": "The other fifteen passes run without a pause."
     },
     {
@@ -110,7 +109,7 @@
       "actions": [
         "count = 0"
       ],
-      "src": "server.c:470",
+      "src": "ServerMainThread:253",
       "doc": "A new transfer phase starts counting from zero."
     },
     {
@@ -120,12 +119,12 @@
       "actions": [
         "count = 0"
       ],
-      "src": "server.c:470",
+      "src": "ServerMainThread:253",
       "doc": "A new transfer phase starts counting from zero."
     }
   ],
   "notes": [
     "The counter is not reset between the send loop and the allocation loop.",
-    "English server.dll: SRV_TRANSFER_SLEEP is Sleep(0x1e) (server.c:140)."
+    "English server.dll: SRV_TRANSFER_SLEEP is Sleep(0x1e) (SRV_TRANSFER_SLEEP:1)."
   ]
 }

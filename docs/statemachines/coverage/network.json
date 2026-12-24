@@ -1,41 +1,51 @@
 [
   {
-    "file": "src/Develop/Units/net/nt_CloseBroadcastSocket.c",
+    "functions": ["nt_CloseBroadcastSocket"],
     "verdict": "machine",
     "machine": "net-broadcast-socket"
   },
   {
-    "file": "src/Develop/Units/net/net.c",
+    "functions": [
+      "nt_CloseClientConnection",
+      "nt_Connect",
+      "nt_ConnectTcp",
+      "nt_CountCmd",
+      "nt_Disconnect",
+      "nt_FlushSend",
+      "nt_FormatPacketStats",
+      "nt_FormatStats",
+      "nt_GetLocalIp",
+      "nt_LogWinsockError",
+      "nt_RecordPacketStats",
+      "nt_Recv",
+      "nt_ResetPacketStats",
+      "nt_ResetStats",
+      "nt_Send"
+    ],
     "verdict": "machine",
     "machine": "net-client-connection"
   },
   {
-    "file": "src/Develop/Units/net/nt_ListenForServerAnnouncements.c",
+    "functions": ["nt_ListenForServerAnnouncements"],
     "verdict": "machine",
     "machine": "net-server-discovery"
   },
   {
-    "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
+    "functions": ["nt_InitBroadcastSocket"],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Opens the socket."
   },
   {
-    "file": "src/Develop/Units/net/nt_SendBroadcast.c",
+    "functions": ["nt_SendBroadcast"],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Sends one datagram when the socket is open."
   },
   {
-    "file": "src/Develop/Units/net/broadcast.c",
+    "functions": ["CloseBroadcastSocket", "SendBroadcastPacket"],
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Server side one shot SendBroadcastPacket (also a source of server-lobby-announce-timer and net-server-discovery) and the server build's CloseBroadcastSocket."
-  },
-  {
-    "file": "src/Develop/download_state.h",
-    "verdict": "part-of",
-    "machine": "net-download-state",
-    "reason": "Defines struct DOWNLOAD_STATE and the field macros."
   }
 ]

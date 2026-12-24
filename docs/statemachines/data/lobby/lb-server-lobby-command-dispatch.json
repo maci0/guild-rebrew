@@ -12,22 +12,19 @@
       "function": "lb_ExLobbyServerCommand",
       "module": "SERVER",
       "va": "0x10014db0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "lb_ExPlayerlist",
       "module": "SERVER",
       "va": "0x100145e0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     },
     {
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOnServer/server.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -45,7 +42,7 @@
     {
       "id": "request",
       "label": "0x5f packet from a lobby connection",
-      "doc": "srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1339)."
+      "doc": "srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (srv_LoadBuf:73)."
     },
     {
       "id": "return",
@@ -64,7 +61,7 @@
       "id": "sub0",
       "label": "0 player list",
       "value": "0",
-      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:31-41). A sender that has not joined or is in the game gets a refusal."
+      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lb_ExPlayerlist:15-25). A sender that has not joined or is in the game gets a refusal."
     },
     {
       "id": "sub1",
@@ -120,15 +117,15 @@
       "to": "sub0",
       "event": "request",
       "guard": "sub == 0",
-      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:31-41). A sender that has not joined or is in the game gets a refusal.",
-      "src": "lobbycommands.c:478"
+      "doc": "A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lb_ExPlayerlist:15-25). A sender that has not joined or is in the game gets a refusal.",
+      "src": "lb_ExLobbyServerCommand:11"
     },
     {
       "from": "sub0",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:478"
+      "src": "lb_ExLobbyServerCommand:11"
     },
     {
       "from": "idle",
@@ -136,14 +133,14 @@
       "event": "request",
       "guard": "sub == 1",
       "doc": "A player ticks or clears its 'ready' box.",
-      "src": "lobbycommands.c:480"
+      "src": "lb_ExLobbyServerCommand:13"
     },
     {
       "from": "sub1",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:480"
+      "src": "lb_ExLobbyServerCommand:13"
     },
     {
       "from": "idle",
@@ -151,14 +148,14 @@
       "event": "request",
       "guard": "sub == 2",
       "doc": "A newly connected player enters the lobby with its name and chosen colour slot.",
-      "src": "lobbycommands.c:482"
+      "src": "lb_ExLobbyServerCommand:15"
     },
     {
       "from": "sub2",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:482"
+      "src": "lb_ExLobbyServerCommand:15"
     },
     {
       "from": "idle",
@@ -166,14 +163,14 @@
       "event": "request",
       "guard": "sub == 3",
       "doc": "A player leaves the lobby. If it is the host, the session ends for everybody.",
-      "src": "lobbycommands.c:484"
+      "src": "lb_ExLobbyServerCommand:17"
     },
     {
       "from": "sub3",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:484"
+      "src": "lb_ExLobbyServerCommand:17"
     },
     {
       "from": "idle",
@@ -181,14 +178,14 @@
       "event": "request",
       "guard": "sub == 4",
       "doc": "A player changes its own lobby entry, for example its colour slot or name.",
-      "src": "lobbycommands.c:486"
+      "src": "lb_ExLobbyServerCommand:19"
     },
     {
       "from": "sub4",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:486"
+      "src": "lb_ExLobbyServerCommand:19"
     },
     {
       "from": "idle",
@@ -196,14 +193,14 @@
       "event": "request",
       "guard": "sub == 5",
       "doc": "A client asks for the current lobby entry of one player.",
-      "src": "lobbycommands.c:488"
+      "src": "lb_ExLobbyServerCommand:21"
     },
     {
       "from": "sub5",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:488"
+      "src": "lb_ExLobbyServerCommand:21"
     },
     {
       "from": "idle",
@@ -211,14 +208,14 @@
       "event": "request",
       "guard": "sub == 6",
       "doc": "A player sends a chat line, either to everybody or as a whisper to one player.",
-      "src": "lobbycommands.c:490"
+      "src": "lb_ExLobbyServerCommand:23"
     },
     {
       "from": "sub6",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:490"
+      "src": "lb_ExLobbyServerCommand:23"
     },
     {
       "from": "idle",
@@ -226,19 +223,19 @@
       "event": "request",
       "guard": "sub > 6",
       "doc": "A lobby packet with an unknown request type, from a newer or broken client.",
-      "src": "lobbycommands.c:492"
+      "src": "lb_ExLobbyServerCommand:25"
     },
     {
       "from": "unknown",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:492"
+      "src": "lb_ExLobbyServerCommand:25"
     }
   ],
   "notes": [
-    "The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1336-1339). A return of -1 means a send failed and ends srv_LoadBuf with -1.",
-    "Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:472-475, not in SERVERDE).",
+    "The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (srv_LoadBuf:70-73). A return of -1 means a send failed and ends srv_LoadBuf with -1.",
+    "Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lb_ExLobbyServerCommand:5-8, not in SERVERDE).",
     "Clients receive the answers as command 0x5f and apply them in lb_ExLobbyClientCommand, see lb-client-lobby-update-dispatch.",
     "During the game the server's command table maps 0x5f to a no-op, so lobby requests have no effect after the start."
   ]

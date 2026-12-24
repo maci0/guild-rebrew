@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1423 399" width="1423" height="399" role="img" aria-labelledby="t d" data-machine="ui-d2-entity-chooser" data-body="0 74 1423 325">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1423 399" width="1423" height="399" role="img" aria-labelledby="t d" data-machine="ui-d2-entity-chooser" data-key="d23a8dcc2a33" data-body="0 74 1423 325">
 <title id="t">City map building chooser</title><desc id="d">HUD handler for the city map button, the compass button and key scancode 0x32. It opens the scrollable city map, lets the player pick a building and then either moves the camera to it or requests entry into it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

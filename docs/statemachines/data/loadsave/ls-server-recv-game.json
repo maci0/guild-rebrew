@@ -9,21 +9,18 @@
   "stateVar": "position in srv_RecvGame",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "srv_RecvGame",
       "module": "SERVER",
       "va": "0x10014260",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_ID2Ptr",
       "module": "SERVER",
       "va": "0x10014070",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "ls_LoadSavegameHeader",
       "module": "SERVER",
       "va": "0x10012470",
@@ -77,7 +74,7 @@
     {
       "id": "call",
       "label": "srv_RecvGame()",
-      "doc": "ServerMainThread calls it after the receive loop (server.c:468)."
+      "doc": "ServerMainThread calls it after the receive loop (ServerMainThread:251)."
     },
     {
       "id": "step",
@@ -175,7 +172,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"ls_RecvGame(): Can't open File\". The upload is empty or not a valid stream.",
-      "src": "loadsave.c:6089"
+      "src": "srv_RecvGame:12"
     },
     {
       "from": "idle",
@@ -185,7 +182,7 @@
         "vfs_OpenStream"
       ],
       "doc": "The uploaded bytes are opened for reading.",
-      "src": "loadsave.c:6084"
+      "src": "srv_RecvGame:7"
     },
     {
       "from": "header",
@@ -195,7 +192,7 @@
         "ls_LoadSavegameHeader"
       ],
       "doc": "The header is read. Its result is not tested.",
-      "src": "loadsave.c:6102"
+      "src": "srv_RecvGame:25"
     },
     {
       "from": "header-check",
@@ -209,13 +206,13 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Counter\". The host sent a normal single player save or a file from another game version.",
-      "src": "loadsave.c:6103"
+      "src": "srv_RecvGame:26"
     },
     {
       "from": "header-check",
       "to": "counters",
       "doc": "The file is a server save of a supported version.",
-      "src": "loadsave.c:6116"
+      "src": "srv_RecvGame:39"
     },
     {
       "from": "counters",
@@ -231,7 +228,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Counter\". One of the eight checked counter reads failed.",
-      "src": "loadsave.c:6125"
+      "src": "srv_RecvGame:48"
     },
     {
       "from": "counters",
@@ -241,7 +238,7 @@
         "ls_ReadVfsDataChecked"
       ],
       "doc": "The counters are set. The crime id counter defaults to 1000000 below version 0x1003d.",
-      "src": "loadsave.c:6139"
+      "src": "srv_RecvGame:62"
     },
     {
       "from": "objects",
@@ -257,7 +254,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Objects\". The server world stays incomplete.",
-      "src": "loadsave.c:6151"
+      "src": "srv_RecvGame:74"
     },
     {
       "from": "objects",
@@ -267,7 +264,7 @@
         "ls_LoadExistingEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "loadsave.c:6150"
+      "src": "srv_RecvGame:73"
     },
     {
       "from": "buildings",
@@ -283,7 +280,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"LoadGame(): Can't load Buildings\". The server world stays incomplete.",
-      "src": "loadsave.c:6166"
+      "src": "srv_RecvGame:89"
     },
     {
       "from": "buildings",
@@ -293,7 +290,7 @@
         "ls_LoadBuildingEntityState"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "loadsave.c:6165"
+      "src": "srv_RecvGame:88"
     },
     {
       "from": "dynasties",
@@ -309,7 +306,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Dynasties\". The server world stays incomplete.",
-      "src": "loadsave.c:6181"
+      "src": "srv_RecvGame:104"
     },
     {
       "from": "dynasties",
@@ -319,7 +316,7 @@
         "ls_LoadDynamicEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "loadsave.c:6180"
+      "src": "srv_RecvGame:103"
     },
     {
       "from": "players",
@@ -335,7 +332,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Players\". The server world stays incomplete.",
-      "src": "loadsave.c:6196"
+      "src": "srv_RecvGame:119"
     },
     {
       "from": "players",
@@ -345,14 +342,14 @@
         "ls_LoadEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "loadsave.c:6195"
+      "src": "srv_RecvGame:118"
     },
     {
       "from": "demote",
       "to": "towns",
       "event": "step",
       "doc": "All loaded human player slots are handed to the computer.",
-      "src": "loadsave.c:6210"
+      "src": "srv_RecvGame:133"
     },
     {
       "from": "towns",
@@ -368,7 +365,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Towns\".",
-      "src": "loadsave.c:6218"
+      "src": "srv_RecvGame:141"
     },
     {
       "from": "towns",
@@ -379,7 +376,7 @@
         "ls_LoadTownData"
       ],
       "doc": "Older files have no Aemter block at this position, so the server keeps its initial offices.",
-      "src": "loadsave.c:6232"
+      "src": "srv_RecvGame:155"
     },
     {
       "from": "towns",
@@ -389,7 +386,7 @@
         "ls_LoadTownData"
       ],
       "doc": "The server knows the towns and reads the Aemter (public offices) next.",
-      "src": "loadsave.c:6217"
+      "src": "srv_RecvGame:140"
     },
     {
       "from": "aemter",
@@ -404,7 +401,7 @@
         "CloseVfsStream"
       ],
       "doc": "Log \"srv_RecvGame(): Can't load Aemter\". This path does not free g_recv_game_buffer.",
-      "src": "loadsave.c:6234"
+      "src": "srv_RecvGame:157"
     },
     {
       "from": "aemter",
@@ -414,7 +411,7 @@
         "amt_fio_LoadAemter"
       ],
       "doc": "The offices and their holders are read.",
-      "src": "loadsave.c:6233"
+      "src": "srv_RecvGame:156"
     },
     {
       "from": "id2ptr",
@@ -430,7 +427,7 @@
         "m_FreeTracked"
       ],
       "doc": "Log \"srv_RecvGame(): Can't convert IDs to Pointers\". The city entity id was not found (log \"ls_ID2Ptr(): Stadtspieler Id not found\").",
-      "src": "loadsave.c:6248"
+      "src": "srv_RecvGame:171"
     },
     {
       "from": "id2ptr",
@@ -444,13 +441,13 @@
         "CloseVfsStream"
       ],
       "doc": "The world is linked and the stream is closed.",
-      "src": "loadsave.c:6258"
+      "src": "srv_RecvGame:181"
     }
   ],
   "notes": [
-    "The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (server.c:562).",
-    "ls_ID2Ptr logs \"ls_ID2Ptr(): Houston, wir haben ein Problem...\" for an object whose owner id cannot be resolved and continues (loadsave.c:5810).",
-    "SERVERDE 0x10012f20 has no log calls (loadsave.c:6089). Its status is RELOC.",
+    "The failure paths free g_recv_game_buffer (0x101de560), not srv_DownloadState.buffer. ServerMainThread frees the download buffer later (ServerMainThread:345).",
+    "ls_ID2Ptr logs \"ls_ID2Ptr(): Houston, wir haben ein Problem...\" for an object whose owner id cannot be resolved and continues (ls_ID2Ptr:68).",
+    "SERVERDE 0x10012f20 has no log calls (srv_RecvGame:12). Its status is RELOC.",
     "The client counterpart for a joining player is ls_WaitAndLoadNetSave (src/Develop/DieGildeAddOn/loadsave/loadsave.c), which reads the same blocks from cm_LoadBuf and belongs to the runtime slice."
   ]
 }

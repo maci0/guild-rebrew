@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3_SetFloorTextureMode",
-      "file": "src/Develop/Units/d3/d3_SetFloorTextureMode.c",
       "module": "GOLD",
       "va": "0x0043f930",
       "basis": "source"
@@ -76,20 +75,20 @@
         "d3_ReloadFloorTextureSlot",
         "d3_RefreshFloorTexturesIfPresent"
       ],
-      "src": "d3_SetFloorTextureMode.c:21",
+      "src": "d3_SetFloorTextureMode:11",
       "doc": "The option changed: terrain textures are reloaded for the town map in view and for every other loaded scene context."
     },
     {
       "from": "steady",
       "to": "steady",
       "event": "set",
-      "src": "d3_SetFloorTextureMode.c:17",
+      "src": "d3_SetFloorTextureMode:7",
       "doc": "The option is unchanged: nothing is reloaded."
     },
     {
       "from": "refresh",
       "to": "steady",
-      "src": "d3_SetFloorTextureMode.c:30",
+      "src": "d3_SetFloorTextureMode:20",
       "doc": "All floors have their textures in the new mode."
     }
   ],

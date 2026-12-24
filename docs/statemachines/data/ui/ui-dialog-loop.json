@@ -9,21 +9,18 @@
   "sources": [
     {
       "function": "main_RunFrameLoop",
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "module": "GOLDTL",
       "va": "0x005373e0",
       "basis": "source"
     },
     {
       "function": "d2_ProcessMouseInput",
-      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
       "module": "GOLDTL",
       "va": "0x00474e80",
       "basis": "source"
     },
     {
       "function": "d2_ChoosePlayerCount",
-      "file": "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c",
       "module": "GOLDTL",
       "va": "0x00539380",
       "basis": "source"
@@ -184,7 +181,7 @@
         "io_AppendText"
       ],
       "doc": "The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear.",
-      "src": "d2_ChoosePlayerCount.c:46"
+      "src": "d2_ChoosePlayerCount:9"
     },
     {
       "from": "form-loaded",
@@ -199,8 +196,8 @@
         "io_ClearInputState",
         "d2_ProcessMouseInput"
       ],
-      "doc": "The handler differs from the stack top, so io_ClearInputState runs first (line 230).",
-      "src": "main_RunFrameLoop.c:273"
+      "doc": "The handler differs from the stack top, so io_ClearInputState runs first (main_RunFrameLoop:28).",
+      "src": "main_RunFrameLoop:55"
     },
     {
       "from": "register",
@@ -210,7 +207,7 @@
         "ret = 0"
       ],
       "doc": "A pending close request refuses the registration. The handler is not pushed and the counter is not decremented.",
-      "src": "main_RunFrameLoop.c:290"
+      "src": "main_RunFrameLoop:72"
     },
     {
       "from": "register",
@@ -223,7 +220,7 @@
         "ReportMessage"
       ],
       "doc": "Message MASTER: Function already registrated.",
-      "src": "main_RunFrameLoop.c:298"
+      "src": "main_RunFrameLoop:80"
     },
     {
       "from": "register",
@@ -233,7 +230,7 @@
         "ret = 1"
       ],
       "doc": "The dialog becomes the active modal layer: it is pushed on the handler stack and the loop body starts to run.",
-      "src": "main_RunFrameLoop.c:305"
+      "src": "main_RunFrameLoop:87"
     },
     {
       "from": "running",
@@ -246,7 +243,7 @@
         "ret = 0"
       ],
       "doc": "The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops.",
-      "src": "main_RunFrameLoop.c:309"
+      "src": "main_RunFrameLoop:91"
     },
     {
       "from": "running",
@@ -264,7 +261,7 @@
         "d3_PresentFrame"
       ],
       "doc": "A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button.",
-      "src": "main_RunFrameLoop.c:287"
+      "src": "main_RunFrameLoop:69"
     },
     {
       "from": "running",
@@ -274,7 +271,7 @@
         "close_requested = 1"
       ],
       "doc": "The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call.",
-      "src": "d2_ChoosePlayerCount.c:62"
+      "src": "d2_ChoosePlayerCount:25"
     },
     {
       "from": "idle",
@@ -284,7 +281,7 @@
         "close_requested = unwind_levels"
       ],
       "doc": "Outside code asks for open dialogs to close while this dialog is not running. The request stays pending and blocks the next dialog from starting.",
-      "src": "main_RunFrameLoop.c:256"
+      "src": "main_RunFrameLoop:38"
     },
     {
       "from": "form-loaded",
@@ -294,7 +291,7 @@
         "close_requested = unwind_levels"
       ],
       "doc": "A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once.",
-      "src": "main_RunFrameLoop.c:256"
+      "src": "main_RunFrameLoop:38"
     },
     {
       "from": "running",
@@ -307,8 +304,8 @@
         "cut_FindCutsceneById",
         "d2_ShowStatusBanner"
       ],
-      "doc": "Line 240: local player in entity state 6 or 7 with a kind 8 cutscene. Line 301: cut_UpdateCutscenes with main_AdvanceDialogActive. Line 590: round end while d2_RunWorldHudLoop is on top.",
-      "src": "main_RunFrameLoop.c:256"
+      "doc": "main_RunFrameLoop:38: local player in entity state 6 or 7 with a kind 8 cutscene. main_RunFrameLoop:117: cut_UpdateCutscenes with main_AdvanceDialogActive. main_RunFrameLoop:506: round end while d2_RunWorldHudLoop is on top.",
+      "src": "main_RunFrameLoop:38"
     },
     {
       "from": "returned",
@@ -319,15 +316,15 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog removes its windows from the screen and returns.",
-      "src": "d2_ChoosePlayerCount.c:75"
+      "src": "d2_ChoosePlayerCount:38"
     }
   ],
   "notes": [
     "main_RunFrameLoop: GOLD 0x005309d0, GOLDDE 0x005309a0, GOLDTL 0x005373e0 and GOLDDETL 0x0051ed60. The GOLD listing was read for the handler part (0x00530aba to 0x00530b90): mouse input with flag 4, the same handler stack at 0x75f780 (8 byte slots, 0x400 bytes, depth 0x6f229c), the \"already registered\" report, and the decrement of d2_DialogCloseRequested (0x6f22a0) with a pop of the stack. A handler of 0 returns 1 (0x00530b8b). The protocol matches the GOLDTL C body.",
     "d2_ProcessMouseInput was SIZE_MISMATCH when this was read. The write of d2_DialogButtonAction was read from GOLDTL 0x00474f2a..0x004750fc and matches the C body.",
-    "d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats lines 51 to 80 with its own form and buttons.",
+    "d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats d2_ChoosePlayerCount:9-38 with its own form and buttons.",
     "Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).",
-    "A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop.c:319). Fade loops and command waits use it.",
+    "A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop:101). Fade loops and command waits use it.",
     "The frame mask (flags) selects what a frame does: 1 game actions, 4 mouse, 0x40 3D scene, 0x80 2D render and present, 0x100 building camera, 0x2000 hotkeys and pause menu, 0x10000 no cutscenes and no round end. Common masks are 0x677c7 (dialog over the world) and 0x24087 (menu)."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 346" width="764" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-dialog-controls" data-body="0 74 764 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 346" width="764" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-kanone-dialog-controls" data-key="2e7563060a5a" data-body="0 74 764 272">
 <title id="t">Kanone dialog control gates</title><desc id="d">Enable and check flags of the Kanone (cannon) dialog controls, recomputed on every refresh: the three barrel radio buttons (single, double, triple barrel), the fire button and the second action button.</desc>
 <style>
 .fa-bg{fill:#0a1130}

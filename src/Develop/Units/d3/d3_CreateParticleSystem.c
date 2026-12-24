@@ -145,7 +145,7 @@ typedef struct D3_PARTICLE_SYSTEM {
 	char* f_318;
 } D3_PARTICLE_SYSTEM;
 
-extern int g_fb9074;
+extern int d3_TextureBank;
 extern int g_6333cc;
 extern int d3_ActiveScene;
 extern char* d3_SceneRenderListTail;
@@ -178,7 +178,7 @@ char* d3_CreateParticleSystem(
 			d3_LoadTextureSurface((SCENE_RESOURCE*) assetHandle, 0);
 			s = (D3_PARTICLE_SYSTEM*) m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_d4 = assetHandle;
-			i = (assetHandle - g_fb9074) >> 7;
+			i = (assetHandle - d3_TextureBank) >> 7;
 			s->f_d8 = i;
 			s->f_d0.s32 = entryCount;
 			s->initial_point_size.f32 = initialPointSize;

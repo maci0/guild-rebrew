@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 696" width="484" height="696" role="img" aria-labelledby="t d" data-machine="action-0x82-skill-modifier" data-body="0 74 484 622">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 696" width="484" height="696" role="img" aria-labelledby="t d" data-machine="action-0x82-skill-modifier" data-key="9d48ebe9bf31" data-body="0 74 484 622">
 <title id="t">Action 0x82 (timed skill modifier expiry)</title><desc id="d">Runs action kind 0x82. The create handler schedules the record +0xb8 hours ahead. On the first dispatch after that time the handler cancels the record, and the next dispatch frees it. The handlers themselves apply no modifier: while the record lives, gm_GetEntitySkill adds its two bonuses (+0xb0 to skill +0xac, +0xb4 to skill +0xad) to the owner's skills, so the record marks the duration of an item effect.</desc>
 <style>
 .fa-bg{fill:#0a1130}

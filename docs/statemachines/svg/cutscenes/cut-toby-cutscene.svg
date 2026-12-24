@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 898" width="420" height="898" role="img" aria-labelledby="t d" data-machine="cut-toby-cutscene" data-body="0 74 420 824">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 898" width="420" height="898" role="img" aria-labelledby="t d" data-machine="cut-toby-cutscene" data-key="86b0b07c480f" data-body="0 74 420 824">
 <title id="t">Toby test cutscene</title><desc id="d">Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. No code path creates a type 0 entry, so it is a leftover developer test scene.</desc>
 <style>
 .fa-bg{fill:#0a1130}

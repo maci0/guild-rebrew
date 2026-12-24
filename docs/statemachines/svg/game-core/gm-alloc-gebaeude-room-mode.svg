@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 580" width="555" height="580" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-room-mode" data-body="0 74 555 506">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 580" width="555" height="580" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-room-mode" data-key="c09dd6b0965a" data-body="0 74 555 506">
 <title id="t">Component walk room flag</title><desc id="d">While gm_AllocGebaeude walks the up to 0x40 component words of the building prototype, one local flag records that a room component (object kind 2 or 6) has been seen. Before that, components marked 0x8000 are created directly in the building. After that only rooms are created here, and gm_AllocRaum creates the components that follow each room inside it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StepActionTimer.c",
       "function": "he_StepActionTimer",
       "module": "GOLDTL",
       "va": "0x005504c0",
@@ -77,7 +76,7 @@
         "he_FreeAction"
       ],
       "doc": "The time set for this action is over, so it ends. The counter at +0xac is used up.",
-      "src": "he_StepActionTimer.c:19"
+      "src": "he_StepActionTimer:6"
     },
     {
       "from": "s0",
@@ -87,14 +86,14 @@
         "ticks--",
         "ret = ticks"
       ],
-      "src": "he_StepActionTimer.c:23",
+      "src": "he_StepActionTimer:10",
       "doc": "The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time."
     },
     {
       "from": "s0",
       "to": "abort",
       "event": "abort",
-      "src": "he_StepActionTimer.c:19",
+      "src": "he_StepActionTimer:6",
       "doc": "The action is aborted from outside, for example because its owner is gone."
     },
     {
@@ -104,13 +103,13 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StepActionTimer.c:20",
+      "src": "he_StepActionTimer:7",
       "doc": "The aborted action is removed."
     }
   ],
   "notes": [
     "Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.",
-    "Registered in he_RegisterEventHandlers.c:203 as the run handler of kind 81 with he_StartRaubritter as start handler.",
+    "Registered in he_RegisterEventHandlers:67 as the run handler of kind 81 with he_StartRaubritter as start handler.",
     "he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each of its calls; he_StepActionTimer writes no due time, so a due record is stepped on every pass."
   ]
 }

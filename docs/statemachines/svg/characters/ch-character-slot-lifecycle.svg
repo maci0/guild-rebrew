@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 738" width="1367" height="738" role="img" aria-labelledby="t d" data-machine="ch-character-slot-lifecycle" data-body="0 74 1367 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 738" width="1367" height="738" role="img" aria-labelledby="t d" data-machine="ch-character-slot-lifecycle" data-key="5fb689c41a8f" data-body="0 74 1367 664">
 <title id="t">Character slot table (ch_CharacterSlots)</title><desc id="d">ch_CharacterSlots holds 768 pointers to 0x244 byte character records. ch_Create takes the first empty slot and writes its index into the record; a save game load claims a given slot with ch_AllocateCharacterSlot. ch_DestroyCharacter empties the slot, marks the record with -1 and frees it together with its action queue entries and 3D objects. Clear and shutdown destroy every occupied slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

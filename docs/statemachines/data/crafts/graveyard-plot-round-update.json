@@ -8,21 +8,18 @@
   "summary": "The per plot part of gv_UpdateGraveyardPlots. A plot without a living holder is released unless bodies lie in it. A held plot decays, may cost the graveyard owner standing when it is in poor condition, and when its rent runs out today the holder renews it, is asked to renew it, or loses it.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
       "function": "gv_UpdateGraveyardPlots",
       "module": "GOLDTL",
       "va": "0x004f3ef0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendSetGraveOwner",
       "module": "GOLDTL",
       "va": "0x004f2a10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendExtendProductionTime",
       "module": "GOLDTL",
       "va": "0x004f2810",

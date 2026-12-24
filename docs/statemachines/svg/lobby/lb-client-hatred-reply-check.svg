@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 549" width="722" height="549" role="img" aria-labelledby="t d" data-machine="lb-client-hatred-reply-check" data-body="0 74 722 475">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 722 549" width="722" height="549" role="img" aria-labelledby="t d" data-machine="lb-client-hatred-reply-check" data-key="167f77863623" data-body="0 74 722 475">
 <title id="t">Incite hatred privilege check</title><desc id="d">Client handler of privilege 37 (generate hatred between 2 people). It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New entry (call counter 0) | tick | `cancel` | Entry removed | The wait was cancelled before it started. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait.c:15` |
-| 1 | New entry (call counter 0) | tick |  | Waiting | The wait starts and remembers the current game time. |  |  | `ch_UpdateWait.c:12` |
-| 2 | Waiting | tick | `elapsed \|\| cancel` | Entry removed | The wait time has passed or the wait was cancelled, so the next action can run. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait.c:14` |
-| 3 | Waiting | tick |  | Waiting | The wait time has not passed yet. |  |  | `ch_UpdateWait.c:14` |
+| 0 | New entry (call counter 0) | tick | `cancel` | Entry removed | The wait was cancelled before it started. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait:7` |
+| 1 | New entry (call counter 0) | tick |  | Waiting | The wait starts and remembers the current game time. |  |  | `ch_UpdateWait:4` |
+| 2 | Waiting | tick | `elapsed \|\| cancel` | Entry removed | The wait time has passed or the wait was cancelled, so the next action can run. |  | `ch_RemoveQueueEntry` | `ch_UpdateWait:6` |
+| 3 | Waiting | tick |  | Waiting | The wait time has not passed yet. |  |  | `ch_UpdateWait:6` |
 
 ## Events
 

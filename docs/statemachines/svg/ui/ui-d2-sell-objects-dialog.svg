@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 572" width="700" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-sell-objects-dialog" data-body="0 74 700 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 572" width="700" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-sell-objects-dialog" data-key="c39c1a382fd6" data-body="0 74 700 498">
 <title id="t">Sell objects confirmation</title><desc id="d">Sums the price of up to 32 objects, offers 40 percent of it in a yes/no message box and on yes removes the objects and credits the local player.</desc>
 <style>
 .fa-bg{fill:#0a1130}

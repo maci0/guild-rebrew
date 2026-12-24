@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1468 423" width="1468" height="423" role="img" aria-labelledby="t d" data-machine="d3-floor-detail-level" data-body="0 74 1468 349">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1468 423" width="1468" height="423" role="img" aria-labelledby="t d" data-machine="d3-floor-detail-level" data-key="2a25f26a37a6" data-body="0 74 1468 349">
 <title id="t">Terrain mesh detail step</title><desc id="d">Chooses how coarse the terrain mesh is drawn. Bits 2 to 4 of the floor's render flags hold one of three modes, and d3_FloorDetailStep holds the matching grid step 1, 2 or 4. The main view follows the terrain detail option, except that small 64 cell floors and wide city maps always use the finest mesh. Secondary render contexts never use step 4.</desc>
 <style>
 .fa-bg{fill:#0a1130}

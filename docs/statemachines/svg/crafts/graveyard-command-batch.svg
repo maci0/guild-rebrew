@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 471 332" width="471" height="332" role="img" aria-labelledby="t d" data-machine="graveyard-command-batch" data-body="0 74 471 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 471 332" width="471" height="332" role="img" aria-labelledby="t d" data-machine="graveyard-command-batch" data-key="e7251c886a22" data-body="0 74 471 258">
 <title id="t">Graveyard upkeep command throttle</title><desc id="d">The upkeep pass counts the commands it sends. Before handling a plot with 0x40 or more commands outstanding it waits until the last sent command has been executed, pumping the command queue itself, and then starts counting again.</desc>
 <style>
 .fa-bg{fill:#0a1130}

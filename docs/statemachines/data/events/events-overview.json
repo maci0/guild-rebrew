@@ -8,21 +8,18 @@
   "summary": "The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
       "function": "evt_AllocScriptEngineBuffers",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c",
       "function": "evt_StartShopIntroScript",
       "module": "GOLDTL",
       "va": "0x00515c60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c",
       "function": "hst_LoadHistoryText",
       "module": "GOLDTL",
       "va": "0x004b1e60",

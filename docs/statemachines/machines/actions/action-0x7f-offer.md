@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Scheduled | tick |  | 1 Prompt open | Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link. |  | `cm_SendCopyEntityData` `gm_AddTime` | `he_RunAction0x7f.c:68` |
-| 1 | 1 Prompt open | tick | `accepted` | Freed | The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba. | `paid = 1` | `gm_GetEntitySkill` `gm_CalcPersonWealth` `gm_ApplyEntityHealthDelta` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f.c:88` |
-| 2 | 1 Prompt open | tick |  | Freed | The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid. | `declined_msg = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f.c:94` |
-| 3 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 4 | -2 Owner invalid | tick |  | Freed | Any state outside 0..1 frees the record. |  | `he_FreeAction` | `he_RunAction0x7f.c:94` |
+| 0 | 0 Scheduled | tick |  | 1 Prompt open | Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link. |  | `cm_SendCopyEntityData` `gm_AddTime` | `he_RunAction0x7f:23` |
+| 1 | 1 Prompt open | tick | `accepted` | Freed | The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba. | `paid = 1` | `gm_GetEntitySkill` `gm_CalcPersonWealth` `gm_ApplyEntityHealthDelta` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f:43` |
+| 2 | 1 Prompt open | tick |  | Freed | The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid. | `declined_msg = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x7f:49` |
+| 3 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 4 | -2 Owner invalid | tick |  | Freed | Any state outside 0..1 frees the record. |  | `he_FreeAction` | `he_RunAction0x7f:49` |
 
 ## Events
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:61 on the record found by house and serial. |
+| `accepted` | input | bool | 0 |  | f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt:36 on the record found by house and serial. |
 | `paid` | output | bool | 0 |  | 1 after the reward was credited to the entity at +0xac with cm_RequestTransferCurrencyNoKill(+0xac, -1, town, amount) and named in message 0x10ba. |
 | `declined_msg` | output | bool | 0 |  | 1 after message 0x10bb. |
 
@@ -76,5 +76,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Only lines 60-61 of he_RunMeisterpruefungNoticePrompt.c (the write of +0xb0) were read for this machine.
+- Only he_RunMeisterpruefungNoticePrompt:35-36 of he_RunMeisterpruefungNoticePrompt (the write of +0xb0) were read for this machine.
 - Kind 0x7e is the question box for a waiting 0x7f record; its "yes" sets +0xb0 of that record. The 0x7e handlers carry Meisterpruefung (master craftsman exam) names, but kinds 0x24 to 0x26 run that exam. No original name of the offer was found; the texts here are 0x10ba and 0x10bb.

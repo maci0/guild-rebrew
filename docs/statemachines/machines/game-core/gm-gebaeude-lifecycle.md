@@ -54,20 +54,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `spiel.c:5004` |
-| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `spiel.c:5039` |
-| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `spiel.c:5040` |
-| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `spiel.c:5040` |
-| 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `spiel.c:6091` |
-| 5 | Allocated, no slot | assign-owner |  | Allocated, no slot | The building gets an owner value but is still bound to no character. Only +0x25 is written. |  |  | `spiel.c:6077` |
-| 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `spiel.c:6091` |
-| 7 | Bound to a character slot | assign-owner |  | Bound to a character slot | Only +0x25 is written. No call in this file sets +0x27 back to 0xffff. |  |  | `spiel.c:6077` |
-| 8 | Allocated, no slot | cleanup |  | Releasing type data | An ownerless building is removed. |  |  | `spiel.c:4482` |
-| 9 | Bound to a character slot | cleanup |  | Releasing type data | An owned building is removed. Its owner loses the residence or workplace link. |  |  | `spiel.c:4482` |
-| 10 | Releasing type data | automatic |  | Free | The building is gone and its record can be used for another one. Byte 0 = 0. The slot field itself is not reset, the model clears it for display. | `slot = 0xffff` |  | `spiel.c:4518` |
-| 11 | Allocated, no slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `spiel.c:1465` |
-| 12 | Bound to a character slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `spiel.c:1465` |
-| 13 | Free | reset-all |  | Free | The whole table is zeroed afterwards. |  |  | `spiel.c:1472` |
+| 0 | Free | alloc | `!has_tables \|\| !slot_free` | Free | With no free record the servers log 'gm_AllocGebaeude(): geb overflow HELP !!!!!!'. | `ret = 0` |  | `gm_AllocGebaeude:278` |
+| 1 | Free | alloc |  | Being set up | A new building is placed and claims a free record. +0x25 and +0x27 both take the owner argument. | `slot = owner`<br>`ret = 1` | `gm_SearchStruct` | `gm_AllocGebaeude:313` |
+| 2 | Being set up | automatic | `slot != 0xffff` | Bound to a character slot | The building was created for a character and belongs to that character's slot from the start. |  |  | `gm_AllocGebaeude:314` |
+| 3 | Being set up | automatic |  | Allocated, no slot | The building was created without an owner, for example a public building. |  |  | `gm_AllocGebaeude:314` |
+| 4 | Allocated, no slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | A previously ownerless building gets a character slot. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
+| 5 | Allocated, no slot | assign-owner |  | Allocated, no slot | The building gets an owner value but is still bound to no character. Only +0x25 is written. |  |  | `gm_AssignBuildingOwner:14` |
+| 6 | Bound to a character slot | assign-owner | `new_slot != 0xffff` | Bound to a character slot | The building moves from one character slot to another. | `slot = new_slot` |  | `gm_AssignBuildingOwner:28` |
+| 7 | Bound to a character slot | assign-owner |  | Bound to a character slot | Only +0x25 is written. No call in this file sets +0x27 back to 0xffff. |  |  | `gm_AssignBuildingOwner:14` |
+| 8 | Allocated, no slot | cleanup |  | Releasing type data | An ownerless building is removed. |  |  | `SERVER.gm_FreeGebaeude:11` |
+| 9 | Bound to a character slot | cleanup |  | Releasing type data | An owned building is removed. Its owner loses the residence or workplace link. |  |  | `SERVER.gm_FreeGebaeude:11` |
+| 10 | Releasing type data | automatic |  | Free | The building is gone and its record can be used for another one. Byte 0 = 0. The slot field itself is not reset, the model clears it for display. | `slot = 0xffff` |  | `SERVER.gm_FreeGebaeude:47` |
+| 11 | Allocated, no slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `gm_ResetAllEntities:8` |
+| 12 | Bound to a character slot | reset-all |  | Free | The world reset removes the building. | `slot = 0xffff` | `gm_FreeGebaeude` | `gm_ResetAllEntities:8` |
+| 13 | Free | reset-all |  | Free | The whole table is zeroed afterwards. |  |  | `gm_ResetAllEntities:15` |
 
 ## Events
 
@@ -115,9 +115,9 @@ stateDiagram-v2
 ## Notes
 
 - gm_FreeGebaeude has one body for the servers and one for the clients, where gm_ResetAllEntities calls it (GoldTL 0x005012c1). The client body also drops the building from the production overview (hp_RemoveProdEntry) when the owner slot has state 6.
-- gm_ChangePlayerIdentityImpl hands every residence of the old character to the town entity through gm_AssignBuildingOwner (spiel.c:10758).
+- gm_ChangePlayerIdentityImpl hands every residence of the old character to the town entity through gm_AssignBuildingOwner (gm_ChangePlayerIdentityImpl:39).
 - gm_AllocGebaeude was read from Gold 0x00501580. GoldTL 0x005043d0 (gm_AllocGebaeude) has the same 519 instructions with every operand equal after a consistent one to one address mapping (for example the jump table 0x00501ad8 is 0x00504928), and GoldDETL 0x004ef750 differs from Gold only by two alignment nops after the function (0x00501b4e).
 - Type specific init, Gold jump table at 0x00501ad8 indexed by type - 4: 4..7 store the game time in +0x69 and the owner's entity id (or -1) in +0x65; 0x0b..0x0d set +0x65 to -1; 0x0e..0x10 set +0x65, +0x69, +0x6d to 10, 3, 5; 0x14..0x16 add object 0x1b5; 0x1e allocates a 0x600 byte plant map and falls into 0x1f, 0x20 (+0x30 = 100, price factor 0.8); 0x35..0x37 clear +0x65..+0x6d; 0x47 sets +0x30 to 80000; 0x48..0x4a allocate the graveyard field and assign 3 residents; 0x4b..0x4d allocate AHM_INFO.
 - gm_BindBuildingSceneObjects was read from GoldTL 0x005109f0. A scene object with +0x218 == 0 and a parent in +0x1fc copies the parent's building pointer (0x00510af4).
-- gm_FreeGebaeude returns -1 for a null pointer and -2 for a record that is already free (lines 27 to 31). It frees the plant map of type 0x1e, the graveyard fields of 0x48..0x4a and AHM_INFO of 0x4b..0x4d, and clears home and work pointers of all 768 entities.
-- No transition models construction. The server construction handlers were read (command.c, both EXACT in SERVER): cm_ExAllocRaum (0x1000d350, command.c:6927) stamps gm_NextEntityId, resolves the owner id to a character slot (0xffff without owner, a log and failure for an unknown owner), calls gm_AllocGebaeude(type, slot), copies the flag word +0x5a from the request and, when the request says so, 12 dwords into +0x65. cm_ExDestroyBuilding (0x1000f680, command.c:12522) looks the building up, removes the links of every kind 0x1d object of class 4 that points at it, clears the workplace pointer +0x16c of all characters and frees the record through gm_FreeGebaeude; the clients do so after removing the scene object and script.
+- gm_FreeGebaeude returns -1 for a null pointer and -2 for a record that is already free (gm_FreeGebaeude:5-9). It frees the plant map of type 0x1e, the graveyard fields of 0x48..0x4a and AHM_INFO of 0x4b..0x4d, and clears home and work pointers of all 768 entities.
+- No transition models construction. The server construction handlers were read (command.c, both EXACT in SERVER): cm_ExAllocRaum (0x1000d350, cm_ExAllocRaum:1) stamps gm_NextEntityId, resolves the owner id to a character slot (0xffff without owner, a log and failure for an unknown owner), calls gm_AllocGebaeude(type, slot), copies the flag word +0x5a from the request and, when the request says so, 12 dwords into +0x65. cm_ExDestroyBuilding (0x1000f680, cm_ExDestroyBuilding:1) looks the building up, removes the links of every kind 0x1d object of class 4 that points at it, clears the workplace pointer +0x16c of all characters and frees the record through gm_FreeGebaeude; the clients do so after removing the scene object and script.

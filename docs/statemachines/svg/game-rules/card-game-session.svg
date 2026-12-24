@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 710" width="643" height="710" role="img" aria-labelledby="t d" data-machine="card-game-session" data-body="0 74 643 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 643 710" width="643" height="710" role="img" aria-labelledby="t d" data-machine="card-game-session" data-key="85e742c7f48a" data-body="0 74 643 636">
 <title id="t">Tavern card game session</title><desc id="d">Life of one card game in the Wirtshaus (tavern): gm_InitCardGame seats the local player against two random guests and sets the stake, each round takes an ante, and gm_SettleCardGameRound pays the pot to the player on a win.</desc>
 <style>
 .fa-bg{fill:#0a1130}

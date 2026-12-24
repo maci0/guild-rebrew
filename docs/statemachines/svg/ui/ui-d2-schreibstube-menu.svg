@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 817 502" width="817" height="502" role="img" aria-labelledby="t d" data-machine="ui-d2-schreibstube-menu" data-body="0 74 817 428">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 817 502" width="817" height="502" role="img" aria-labelledby="t d" data-machine="ui-d2-schreibstube-menu" data-key="c5afbe067ab7" data-body="0 74 817 428">
 <title id="t">Schreibstube menu loop</title><desc id="d">Modal click menu in the Schreibstube (scriptorium). With d2_SelectedEntityUiFlags bit 0x200 it offers writing production, storage, transport, Personalbuch and Meisterbrief. d2_OpenContactEinkaufPanel runs every frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 973 546" width="973" height="546" role="img" aria-labelledby="t d" data-machine="ui-d2-wachstube-menu" data-body="0 74 973 472">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 973 546" width="973" height="546" role="img" aria-labelledby="t d" data-machine="ui-d2-wachstube-menu" data-key="bb131f49120f" data-body="0 74 973 472">
 <title id="t">Wachstube (guard room) menu</title><desc id="d">Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 0x400 gives storage and transport.</desc>
 <style>
 .fa-bg{fill:#0a1130}

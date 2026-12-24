@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `character.c:275` |
-| 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `character.c:271` |
-| 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `character.c:273` |
-| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni.c:72` |
-| 4 | Armed (+0x85 differs from the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation replaced one whose callback never fired. The latch stays open. | `fired = 0` |  | `ch_CheckAniMorph.c:151` |
+| 0 | Armed (+0x85 differs from the started byte) | execute | `has_callback && cur_anim && !pending_anim && frame_reached` | Latched (+0x85 equals the started byte) | The animation reached the frame the action asked for, so the game calls the action's completion callback once. | `fired = 1` |  | `ch_ExecuteAction:17` |
+| 1 | Armed (+0x85 differs from the started byte) | execute |  | Armed (+0x85 differs from the started byte) | The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires. | `fired = 0` |  | `ch_ExecuteAction:13` |
+| 2 | Latched (+0x85 equals the started byte) | execute |  | Latched (+0x85 equals the started byte) | The callback already ran for this animation, so the frame check is skipped. | `fired = 0` |  | `ch_ExecuteAction:15` |
+| 3 | Latched (+0x85 equals the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation was attached, so the callback may fire again for it. | `fired = 0` |  | `ch_AttachAni:48` |
+| 4 | Armed (+0x85 differs from the started byte) | attach |  | Armed (+0x85 differs from the started byte) | A new animation replaced one whose callback never fired. The latch stays open. | `fired = 0` |  | `ch_CheckAniMorph:119` |
 
 ## Events
 

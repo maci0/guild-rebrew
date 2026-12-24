@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 576" width="444" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-room-upgrade-dialog-row" data-body="0 74 444 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 576" width="444" height="576" role="img" aria-labelledby="t d" data-machine="ui-d2-room-upgrade-dialog-row" data-key="103cff6f0a10" data-body="0 74 444 502">
 <title id="t">Room upgrade row state</title><desc id="d">State of one room row in the room upgrade dialog. It is recomputed every frame: a running action 0x1f for the room type turns the row into a progress gauge, an installed room of that type marks it as installed. Both disable the button.</desc>
 <style>
 .fa-bg{fill:#0a1130}

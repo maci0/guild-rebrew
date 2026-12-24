@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Latches clear | use-verhoer |  | Some latch set | The interrogation privilege is marked as used for this round. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer.c:84` |
-| 1 | Some latch set | use-verhoer |  | Some latch set | Another latch was already set; the Verhoer bit is added. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer.c:84` |
-| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:138` |
-| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:138` |
-| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:113` |
-| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:114` |
+| 0 | Latches clear | use-verhoer |  | Some latch set | The interrogation privilege is marked as used for this round. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer:33` |
+| 1 | Some latch set | use-verhoer |  | Some latch set | Another latch was already set; the Verhoer bit is added. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer:33` |
+| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:94` |
+| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots:94` |
+| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:21` |
+| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate:22` |
 
 ## Events
 

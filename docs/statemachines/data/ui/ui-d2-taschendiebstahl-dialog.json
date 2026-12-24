@@ -8,7 +8,6 @@
   "summary": "Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on that target or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\\diebesgilde\\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTaschendiebstahlDialog.c",
       "function": "d2_RunTaschendiebstahlDialog",
       "module": "GOLDTL",
       "va": "0x0059d060",
@@ -118,7 +117,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:87",
+      "src": "d2_RunTaschendiebstahlDialog:26",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -137,7 +136,7 @@
         "he_AssignActionSlot",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:153",
+      "src": "d2_RunTaschendiebstahlDialog:92",
       "doc": "An attack on this target is already running, so the selected men join it."
     },
     {
@@ -150,7 +149,7 @@
         "he_fn_Handlung",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:131",
+      "src": "d2_RunTaschendiebstahlDialog:70",
       "doc": "The player confirmed without having anyone selected."
     },
     {
@@ -170,7 +169,7 @@
         "d3snd_PlayWorkerOrderVoice",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:146",
+      "src": "d2_RunTaschendiebstahlDialog:85",
       "doc": "More than six men were selected; the first six are sent and the player is told about the limit."
     },
     {
@@ -189,7 +188,7 @@
         "d3snd_PlayWorkerOrderVoice",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:134",
+      "src": "d2_RunTaschendiebstahlDialog:73",
       "doc": "The selected men are sent to attack the target and acknowledge the order."
     },
     {
@@ -202,7 +201,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:164",
+      "src": "d2_RunTaschendiebstahlDialog:103",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -210,7 +209,7 @@
       "to": "open",
       "event": "ok",
       "doc": "The form stays open; no close is requested.",
-      "src": "d2_RunTaschendiebstahlDialog.c:131"
+      "src": "d2_RunTaschendiebstahlDialog:70"
     },
     {
       "from": "msg-six",
@@ -219,7 +218,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:149",
+      "src": "d2_RunTaschendiebstahlDialog:88",
       "doc": "The player closes the notice and the order dialog disappears."
     }
   ],

@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunMissionCheck.c",
       "function": "he_RunMissionCheck",
       "module": "GOLDTL",
       "va": "0x005754e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartMissionCheck.c",
       "function": "he_StartMissionCheck",
       "module": "GOLDTL",
       "va": "0x00575470",
@@ -145,7 +143,7 @@
         "he_FreeAction"
       ],
       "doc": "No mission selected: the action is freed in any state.",
-      "src": "he_RunMissionCheck.c:41"
+      "src": "he_RunMissionCheck:8"
     },
     {
       "from": "s0",
@@ -158,7 +156,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:52",
+      "src": "he_RunMissionCheck:19",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -172,7 +170,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:52",
+      "src": "he_RunMissionCheck:19",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -186,7 +184,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:52",
+      "src": "he_RunMissionCheck:19",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -201,7 +199,7 @@
         "gm_AddTime"
       ],
       "doc": "The job lookup runs before the state switch, so a cancelled action without a job is not freed.",
-      "src": "he_RunMissionCheck.c:52"
+      "src": "he_RunMissionCheck:19"
     },
     {
       "from": "s0",
@@ -216,7 +214,7 @@
         "gm_CheckMissionCondition",
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:61",
+      "src": "he_RunMissionCheck:28",
       "doc": "The house has just fulfilled its mission condition. The job is marked so the result can be announced."
     },
     {
@@ -229,7 +227,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:64",
+      "src": "he_RunMissionCheck:31",
       "doc": "The mission condition is not fulfilled yet (or it is too late in the day). The action looks again in 10 minutes."
     },
     {
@@ -245,7 +243,7 @@
         "cm_RequestSysMessage"
       ],
       "doc": "The house has met its mission condition and the result is now announced. cm_RequestSysMessage(8, {job entity}) is sent and its command id stored in +0xac.",
-      "src": "he_RunMissionCheck.c:72"
+      "src": "he_RunMissionCheck:39"
     },
     {
       "from": "s1",
@@ -258,7 +256,7 @@
         "gm_AddTime"
       ],
       "doc": "The mission result cannot be announced yet, because it is 22:00 or later or another mission message is active. The next try is 1 hour and 1 minute later (1 minute is added first, then 1 hour).",
-      "src": "he_RunMissionCheck.c:76"
+      "src": "he_RunMissionCheck:43"
     },
     {
       "from": "s2",
@@ -272,7 +270,7 @@
         "cm_GetCommandStatus",
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:81",
+      "src": "he_RunMissionCheck:48",
       "doc": "The result message has not been handled yet. The action asks again in a minute."
     },
     {
@@ -288,7 +286,7 @@
         "gm_AddTime"
       ],
       "doc": "Status 1: back to watching, next check 24 hours later.",
-      "src": "he_RunMissionCheck.c:85"
+      "src": "he_RunMissionCheck:52"
     },
     {
       "from": "s2",
@@ -302,7 +300,7 @@
         "gm_AddTime"
       ],
       "doc": "Any other status: retry the message in 30 minutes.",
-      "src": "he_RunMissionCheck.c:89"
+      "src": "he_RunMissionCheck:56"
     },
     {
       "from": "cancelled",
@@ -311,33 +309,33 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunMissionCheck.c:92",
+      "src": "he_RunMissionCheck:59",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:92",
+      "src": "he_RunMissionCheck:59",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:92",
+      "src": "he_RunMissionCheck:59",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:92",
+      "src": "he_RunMissionCheck:59",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],
   "notes": [
-    "job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob.c:28/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog.c:66 (single player mission end, through d2_HandleMissionTurnEnd) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.",
+    "job_flag is never reset in this function. Byte +0x20 of the job record returns to 0 when gm_AllocMissionJob:10/35 creates a job, when gm_ResetMissionEntry (RELOC, GOLDTL 0x004b3c00) runs from gm_TransferDynastyEstate for cm_ExChangePlayerIdentity (the player continues as another character), and when the whole job is zeroed by d2_FinishHistoryMissionDialog:18 (single player mission end, through d2_HandleMissionTurnEnd) or by gm_ClearMissionJobs and gm_ClearMissionTable. ls_LoadMissionJobs restores it from a save game.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes)."
   ]

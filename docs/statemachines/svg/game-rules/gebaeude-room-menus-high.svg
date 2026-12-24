@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1886 1382" width="1886" height="1382" role="img" aria-labelledby="t d" data-machine="gebaeude-room-menus-high" data-body="0 74 1886 1308">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1886 1382" width="1886" height="1382" role="img" aria-labelledby="t d" data-machine="gebaeude-room-menus-high" data-key="36637d173375" data-body="0 74 1886 1308">
 <title id="t">Room menus, room types 0x100 and above</title><desc id="d">Half of the room type switch in gm_RunGebaeudeVisit: which interior menu opens for room types from 0x100 (town hall, guild hall, customs, tavern host, brewery, alchemist, tailor, residence extras).</desc>
 <style>
 .fa-bg{fill:#0a1130}

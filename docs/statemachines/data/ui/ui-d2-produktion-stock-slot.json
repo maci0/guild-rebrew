@@ -9,21 +9,18 @@
   "stateVar": "d2_StockUiSlots[i].x0",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c",
       "function": "d2_UpdateProduktionSlotGrid",
       "module": "GOLDTL",
       "va": "0x00597bb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c",
       "function": "d2_SyncWareProduktionSlotGrid",
       "module": "GOLDTL",
       "va": "0x00595e20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c",
       "function": "d2_ResetBuildingUiSlots",
       "module": "GOLDTL",
       "va": "0x00594340",
@@ -108,7 +105,7 @@
         "gm_GetStorageSlotCapacity"
       ],
       "doc": "x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34.",
-      "src": "d2_UpdateProduktionSlotGrid.c:54"
+      "src": "d2_UpdateProduktionSlotGrid:33"
     },
     {
       "from": "claimed",
@@ -123,7 +120,7 @@
         "gm_GetStorageSlotCapacity"
       ],
       "doc": "Refresh the stored amount and the capacity of the claimed type.",
-      "src": "d2_UpdateProduktionSlotGrid.c:70"
+      "src": "d2_UpdateProduktionSlotGrid:49"
     },
     {
       "from": "free",
@@ -139,7 +136,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:257"
+      "src": "d2_SyncWareProduktionSlotGrid:36"
     },
     {
       "from": "claimed",
@@ -153,7 +150,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The type is no longer in storage: x0 is cleared.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:303"
+      "src": "d2_SyncWareProduktionSlotGrid:82"
     },
     {
       "from": "claimed",
@@ -169,7 +166,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The type is still stored: the sync refreshes x2c, x30 and x34.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:265"
+      "src": "d2_SyncWareProduktionSlotGrid:44"
     },
     {
       "from": "claimed",
@@ -179,13 +176,13 @@
         "pending = 0"
       ],
       "doc": "Dialog setup clears all 16 slots and sets their element ids to -1.",
-      "src": "d2_ResetBuildingUiSlots.c:81"
+      "src": "d2_ResetBuildingUiSlots:47"
     }
   ],
   "notes": [
     "d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.",
-    "A new type is dropped silently when all 16 slots are claimed (line 53).",
-    "The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (line 34). That part is a pure lookup.",
+    "A new type is dropped silently when all 16 slots are claimed (d2_UpdateProduktionSlotGrid:32).",
+    "The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13). That part is a pure lookup.",
     "Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled."
   ]
 }

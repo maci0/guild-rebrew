@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 687" width="1580" height="687" role="img" aria-labelledby="t d" data-machine="ui-d2-spionage-dialog" data-body="0 74 1580 613">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 687" width="1580" height="687" role="img" aria-labelledby="t d" data-machine="ui-d2-spionage-dialog" data-key="0bf0f79e514e" data-body="0 74 1580 613">
 <title id="t">Spionage dialog</title><desc id="d">Modal dialog that hires a spy on one person (action type 0x18). Prechecks walk the local player's running type 0x18 actions: an existing one on the same target leads to a cancel question, five or more lead to a refusal. In the loop a three step gauge sets the intensity and the price, confirm sends the action packet and returns 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

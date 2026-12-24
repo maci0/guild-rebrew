@@ -8,7 +8,6 @@
   "summary": "Privilege action that expels one worker of a chosen workshop from town for 5 action points. The AI path acts on the entity named in the request. The player path picks a building on the city map, confirms, and a random worker of that building is removed.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowExpelWorkerDialog.c",
       "function": "d2_ShowExpelWorkerDialog",
       "module": "GOLDTL",
       "va": "0x005d81f0",
@@ -220,7 +219,7 @@
       "actions": [
         "result = 0x20"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:79",
+      "src": "d2_ShowExpelWorkerDialog:19",
       "doc": "A computer controlled office holder lacks the action points this privilege costs, so nothing happens."
     },
     {
@@ -232,7 +231,7 @@
         "result = 0x60"
       ],
       "doc": "With kind 3 and the bit already set the code falls through to the kind 4 test, which fails.",
-      "src": "d2_ShowExpelWorkerDialog.c:82"
+      "src": "d2_ShowExpelWorkerDialog:22"
     },
     {
       "from": "entry",
@@ -251,7 +250,7 @@
         "cm_RequestKillSpieler"
       ],
       "doc": "A building owner of type 6 or 7 gets message 0x1ddf.",
-      "src": "d2_ShowExpelWorkerDialog.c:105"
+      "src": "d2_ShowExpelWorkerDialog:45"
     },
     {
       "from": "entry",
@@ -261,7 +260,7 @@
       "actions": [
         "result = 0x60"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:128",
+      "src": "d2_ShowExpelWorkerDialog:68",
       "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused."
     },
     {
@@ -272,7 +271,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:133",
+      "src": "d2_ShowExpelWorkerDialog:73",
       "doc": "The office holder already used this privilege (bit 0x80), so the player only gets a notice."
     },
     {
@@ -282,7 +281,7 @@
       "actions": [
         "result = 0x81"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:136",
+      "src": "d2_ShowExpelWorkerDialog:76",
       "doc": "The notice is closed and the privilege call ends."
     },
     {
@@ -292,7 +291,7 @@
       "calls": [
         "d2_RunCityScrollMapDialog"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:149",
+      "src": "d2_ShowExpelWorkerDialog:89",
       "doc": "The player may use the privilege and is first asked to pick the workshop on the town map."
     },
     {
@@ -303,7 +302,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:150",
+      "src": "d2_ShowExpelWorkerDialog:90",
       "doc": "The player left the map without a valid building."
     },
     {
@@ -314,7 +313,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:158",
+      "src": "d2_ShowExpelWorkerDialog:98",
       "doc": "A workshop was picked; the confirmation scroll names its owner and the cost of 5 action points."
     },
     {
@@ -327,7 +326,7 @@
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:169",
+      "src": "d2_ShowExpelWorkerDialog:109",
       "doc": "The player confirms. Five action points are charged and the privilege is marked as used."
     },
     {
@@ -338,7 +337,7 @@
       "calls": [
         "cm_StepCommandQueue"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:172",
+      "src": "d2_ShowExpelWorkerDialog:112",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -349,7 +348,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:175",
+      "src": "d2_ShowExpelWorkerDialog:115",
       "doc": "The server accepted the order and the player gets the confirmation text."
     },
     {
@@ -368,7 +367,7 @@
         "cm_RequestKillSpieler",
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:202",
+      "src": "d2_ShowExpelWorkerDialog:142",
       "doc": "A random worker of the chosen workshop is removed from town and the workshop owner, if a player family, receives a letter about it."
     },
     {
@@ -383,7 +382,7 @@
         "d2_DestroyForm"
       ],
       "doc": "No worker found: the action points and the privilege are spent anyway.",
-      "src": "d2_ShowExpelWorkerDialog.c:205"
+      "src": "d2_ShowExpelWorkerDialog:145"
     },
     {
       "from": "open",
@@ -392,7 +391,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:209",
+      "src": "d2_ShowExpelWorkerDialog:149",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -402,7 +401,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:213",
+      "src": "d2_ShowExpelWorkerDialog:153",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     }
   ],

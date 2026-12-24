@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_RunResourceMaster",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "ai_PlanMasterProduction",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
       "module": "GOLDTL",
       "va": "0x00483480",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "ai_CollectBuildingGoodsPlan",
-      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
       "module": "GOLDTL",
       "va": "0x004849b0",
       "status": "RELOC",
@@ -131,7 +128,7 @@
         "counted = 0",
         "action = 0"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:86",
+      "src": "ai_CollectBuildingGoodsPlan:31",
       "doc": "Every pass starts from a fresh row without marks."
     },
     {
@@ -243,6 +240,6 @@
   "notes": [
     "ai_ResourceRequests[i].flags uses bit 0x10 as well, set by ai_PlanGoodIngredients (0x004869d8) for a short special ingredient. The graveyard pass copies it to the plan row at 0x00483c15.",
     "What a worker does for kinds 8 and 0x8c is defined in ai-meister-action-dispatch.",
-    "ai_RunWorkshopMaster.c also tests plan flag 0x10 with 0x400 (C lines 390 to 396). That function is outside this assignment."
+    "ai_RunWorkshopMaster also tests plan flag 0x10 with 0x400 (ai_RunWorkshopMaster:150-155). That function is outside this assignment."
   ]
 }

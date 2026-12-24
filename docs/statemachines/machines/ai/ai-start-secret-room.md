@@ -71,26 +71,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom.c:29` |
-| 1 | Rejected (returns 0) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom.c:29` |
-| 2 | Selected (returns 0x41 or sub-method id) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom.c:29` |
-| 3 | Top-level, not kind 3? | automatic | `kind3 \|\| busy != 0 \|\| (kind != 0x41 && kind != 0)` | Rejected (returns 0) | Wrong caller or wrong kind of entity. | returns `0` |  | `ai_StartSecretRoom.c:36` |
-| 4 | Top-level, not kind 3? | automatic |  | Category 0x1e building? | The actor may use a secret room. It needs the building first. |  |  | `ai_StartSecretRoom.c:36` |
-| 5 | Category 0x1e building? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_StartFilteredEntitySearch` | `ai_StartSecretRoom.c:40` |
-| 6 | Category 0x1e building? | automatic |  | Object 0x266 present? | The building exists. Does it have the secret room object? |  |  | `ai_StartSecretRoom.c:43` |
-| 7 | Object 0x266 present? | automatic | `!has_0x266` | Delegate: buy object 0x266 | The secret room is not built yet, so the actor plans to buy it. |  | `gm_QueryEntities` | `ai_StartSecretRoom.c:44` |
-| 8 | Object 0x266 present? | automatic |  | Action 0x99 already running? | The secret room exists. Is it free? |  |  | `ai_StartSecretRoom.c:58` |
-| 9 | Delegate: buy object 0x266 | automatic | `sub_ret != 0` | Selected (returns 0x41 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSecretRoom.c:51` |
-| 10 | Delegate: buy object 0x266 | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartSecretRoom.c:56` |
-| 11 | Action 0x99 already running? | automatic | `action_active` | Rejected (returns 0) | A secret room action is already running there. | returns `0` | `he_HasActiveAction0x99` | `ai_StartSecretRoom.c:59` |
-| 12 | Action 0x99 already running? | automatic |  | switch (gm_RandomMod(4)) | The room is free, so an action is drawn. |  | `gm_RandomMod` | `ai_StartSecretRoom.c:61` |
-| 13 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 0` | Setup succeeded? | Action 0 is drawn (prepared by ai_PrepareSecretRoomAction0, not covered by this machine). |  | `ai_PrepareSecretRoomAction0` | `ai_StartSecretRoom.c:63` |
-| 14 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 1` | Setup succeeded? | Action 1 is drawn: it targets a rival and is paid from the actor's action points (+0x194). |  | `ai_SetupSecretRoomMode1` | `ai_StartSecretRoom.c:66` |
-| 15 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 2` | Setup succeeded? | Action 2 is drawn: it targets a rival and is priced from both parties' wealth. |  | `ai_SetupSecretRoomMode2` | `ai_StartSecretRoom.c:69` |
-| 16 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 3` | Setup succeeded? | Action 3 is drawn: it has no target and is priced from the actor's wealth. |  | `ai_SetupSecretRoomMode3` | `ai_StartSecretRoom.c:72` |
-| 17 | switch (gm_RandomMod(4)) | automatic |  | Rejected (returns 0) | Default case. gm_RandomMod(4) cannot produce it. | returns `0` |  | `ai_StartSecretRoom.c:75` |
-| 18 | Setup succeeded? | automatic | `setup_ret == 0` | Rejected (returns 0) | The actor cannot meet the conditions of the drawn action. | returns `0` |  | `ai_StartSecretRoom.c:78` |
-| 19 | Setup succeeded? | automatic |  | Selected (returns 0x41 or sub-method id) | out1 = a, out2 = b, out1.c = building id. | `ret = 0x41`<br>returns `0x41` |  | `ai_StartSecretRoom.c:80` |
+| 0 | Not evaluated | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom:1` |
+| 2 | Selected (returns 0x41 or sub-method id) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartSecretRoom:1` |
+| 3 | Top-level, not kind 3? | automatic | `kind3 \|\| busy != 0 \|\| (kind != 0x41 && kind != 0)` | Rejected (returns 0) | Wrong caller or wrong kind of entity. | returns `0` |  | `ai_StartSecretRoom:8` |
+| 4 | Top-level, not kind 3? | automatic |  | Category 0x1e building? | The actor may use a secret room. It needs the building first. |  |  | `ai_StartSecretRoom:8` |
+| 5 | Category 0x1e building? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `gm_StartFilteredEntitySearch` | `ai_StartSecretRoom:12` |
+| 6 | Category 0x1e building? | automatic |  | Object 0x266 present? | The building exists. Does it have the secret room object? |  |  | `ai_StartSecretRoom:15` |
+| 7 | Object 0x266 present? | automatic | `!has_0x266` | Delegate: buy object 0x266 | The secret room is not built yet, so the actor plans to buy it. |  | `gm_QueryEntities` | `ai_StartSecretRoom:16` |
+| 8 | Object 0x266 present? | automatic |  | Action 0x99 already running? | The secret room exists. Is it free? |  |  | `ai_StartSecretRoom:30` |
+| 9 | Delegate: buy object 0x266 | automatic | `sub_ret != 0` | Selected (returns 0x41 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartSecretRoom:23` |
+| 10 | Delegate: buy object 0x266 | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartSecretRoom:28` |
+| 11 | Action 0x99 already running? | automatic | `action_active` | Rejected (returns 0) | A secret room action is already running there. | returns `0` | `he_HasActiveAction0x99` | `ai_StartSecretRoom:31` |
+| 12 | Action 0x99 already running? | automatic |  | switch (gm_RandomMod(4)) | The room is free, so an action is drawn. |  | `gm_RandomMod` | `ai_StartSecretRoom:33` |
+| 13 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 0` | Setup succeeded? | Action 0 is drawn (prepared by ai_PrepareSecretRoomAction0, not covered by this machine). |  | `ai_PrepareSecretRoomAction0` | `ai_StartSecretRoom:35` |
+| 14 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 1` | Setup succeeded? | Action 1 is drawn: it targets a rival and is paid from the actor's action points (+0x194). |  | `ai_SetupSecretRoomMode1` | `ai_StartSecretRoom:38` |
+| 15 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 2` | Setup succeeded? | Action 2 is drawn: it targets a rival and is priced from both parties' wealth. |  | `ai_SetupSecretRoomMode2` | `ai_StartSecretRoom:41` |
+| 16 | switch (gm_RandomMod(4)) | automatic | `rnd4 == 3` | Setup succeeded? | Action 3 is drawn: it has no target and is priced from the actor's wealth. |  | `ai_SetupSecretRoomMode3` | `ai_StartSecretRoom:44` |
+| 17 | switch (gm_RandomMod(4)) | automatic |  | Rejected (returns 0) | Default case. gm_RandomMod(4) cannot produce it. | returns `0` |  | `ai_StartSecretRoom:47` |
+| 18 | Setup succeeded? | automatic | `setup_ret == 0` | Rejected (returns 0) | The actor cannot meet the conditions of the drawn action. | returns `0` |  | `ai_StartSecretRoom:50` |
+| 19 | Setup succeeded? | automatic |  | Selected (returns 0x41 or sub-method id) | out1 = a, out2 = b, out1.c = building id. | `ret = 0x41`<br>returns `0x41` |  | `ai_StartSecretRoom:52` |
 
 ## Events
 
@@ -128,4 +128,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The run callback is ai_RunSecretRoom, registered in ai_RegisterDomizilMethods.c and outside this slice part.
+- The run callback is ai_RunSecretRoom, registered in ai_RegisterDomizilMethods and outside this slice part.

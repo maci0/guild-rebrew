@@ -9,7 +9,6 @@
   "stateVar": "*(unsigned char*) (action + 0xc2)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunSabotage.c",
       "function": "he_RunSabotage",
       "module": "GOLDTL",
       "va": "0x00561380",

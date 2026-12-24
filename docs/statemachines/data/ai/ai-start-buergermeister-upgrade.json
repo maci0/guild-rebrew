@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBuergermeisterUpgrade",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterUpgrade.c",
       "module": "GOLDTL",
       "va": "0x0049d7c0",
       "status": "RELOC",
@@ -132,7 +131,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:37",
+      "src": "ai_StartBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -142,7 +141,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:37",
+      "src": "ai_StartBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -152,7 +151,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:37",
+      "src": "ai_StartBuergermeisterUpgrade:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -160,13 +159,13 @@
       "to": "rejected",
       "guard": "busy != 0 || office != 0xf || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade.c:48",
+      "src": "ai_StartBuergermeisterUpgrade:12",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-drive",
-      "src": "ai_StartBuergermeisterUpgrade.c:48",
+      "src": "ai_StartBuergermeisterUpgrade:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -174,7 +173,7 @@
       "to": "rejected",
       "guard": "kind != 0 && drive != 6 && drive != 9",
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade.c:51",
+      "src": "ai_StartBuergermeisterUpgrade:15",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -183,7 +182,7 @@
       "actions": [
         "tries = 4"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:55",
+      "src": "ai_StartBuergermeisterUpgrade:19",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -199,7 +198,7 @@
         "ai_FindMissingBuildingUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:78",
+      "src": "ai_StartBuergermeisterUpgrade:42",
       "doc": "A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it."
     },
     {
@@ -215,7 +214,7 @@
         "ai_FindMissingBuildingUpgrade",
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBuergermeisterUpgrade.c:86",
+      "src": "ai_StartBuergermeisterUpgrade:50",
       "doc": "This attempt found nothing, so another building is tried."
     },
     {
@@ -228,12 +227,12 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBuergermeisterUpgrade.c:87",
+      "src": "ai_StartBuergermeisterUpgrade:51",
       "doc": "Four attempts found nothing to buy."
     }
   ],
   "notes": [
     "In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.",
-    "The callback is registered as method 0x30 (am_RegisterGameMethods.c:2675) and never returns its own id."
+    "The callback is registered as method 0x30 (am_RegisterGameMethods:2591) and never returns its own id."
   ]
 }

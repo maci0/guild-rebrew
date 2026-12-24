@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 336" width="635" height="336" role="img" aria-labelledby="t d" data-machine="ai-active-method-stack" data-body="0 74 635 262">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 336" width="635" height="336" role="img" aria-labelledby="t d" data-machine="ai-active-method-stack" data-key="f61537f4b6dd" data-body="0 74 635 262">
 <title id="t">Active method stack</title><desc id="d">A small global stack of method ids (ai_ActiveMethodStack with ai_ActiveMethodCount). A method is on the stack while ai_SelectBestMethod asks it for a prerequisite plan. ai_IsMethodActive scans it linearly.</desc>
 <style>
 .fa-bg{fill:#0a1130}

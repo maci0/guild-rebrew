@@ -5,12 +5,11 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "Reduces a true color image to a palette when the file loader (vfs_low.c:555, 276 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
+  "summary": "Reduces a true color image to a palette when the file loader (vfs_LoadBmpBuffer:172; 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
   "stateVar": "d3_OctreeTablesInitialized (one-time latch); the steps run within one call",
   "sources": [
     {
       "function": "d3_QuantizeImageOctree",
-      "file": "src/Develop/Units/d3/d3_QuantizeImageOctree.c",
       "module": "GOLDTL",
       "va": "0x0041bcd0",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "d3_ReduceOctreeColors",
-      "file": "src/Develop/Units/d3/d3_ReduceOctreeColors.c",
       "module": "GOLDTL",
       "va": "0x0041c290",
       "status": "RELOC",
@@ -123,21 +121,21 @@
         "d3_InitOctreeTables"
       ],
       "doc": "The first call of the run builds the lookup tables and sets the latch.",
-      "src": "d3_QuantizeImageOctree.c:11"
+      "src": "d3_QuantizeImageOctree:3"
     },
     {
       "from": "idle",
       "to": "tables",
       "event": "quantize",
       "doc": "Later calls reuse the tables.",
-      "src": "d3_QuantizeImageOctree.c:11"
+      "src": "d3_QuantizeImageOctree:3"
     },
     {
       "from": "done",
       "to": "tables",
       "event": "quantize",
       "doc": "Another image is quantized with the existing tables.",
-      "src": "d3_QuantizeImageOctree.c:11"
+      "src": "d3_QuantizeImageOctree:3"
     },
     {
       "from": "tables",
@@ -147,7 +145,7 @@
         "d3_AllocOctreeNodes"
       ],
       "doc": "Node memory for the octree is allocated.",
-      "src": "d3_QuantizeImageOctree.c:15"
+      "src": "d3_QuantizeImageOctree:7"
     },
     {
       "from": "tables",
@@ -159,7 +157,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Allocation failed; partial memory is freed and the image stays unconverted.",
-      "src": "d3_QuantizeImageOctree.c:16"
+      "src": "d3_QuantizeImageOctree:8"
     },
     {
       "from": "allocated",
@@ -169,7 +167,7 @@
         "d3_BuildOctreeHistogram"
       ],
       "doc": "Every pixel's color is counted in the tree.",
-      "src": "d3_QuantizeImageOctree.c:19"
+      "src": "d3_QuantizeImageOctree:11"
     },
     {
       "from": "allocated",
@@ -181,7 +179,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Building the histogram failed; the tree is freed.",
-      "src": "d3_QuantizeImageOctree.c:20"
+      "src": "d3_QuantizeImageOctree:12"
     },
     {
       "from": "histogram",
@@ -193,7 +191,7 @@
         "d3_QuantizeImagePixels"
       ],
       "doc": "Heap nodes are merged into their parents until at most the requested number of colors remain, palette indexes are assigned and the pixels mapped.",
-      "src": "d3_QuantizeImageOctree.c:23"
+      "src": "d3_QuantizeImageOctree:15"
     },
     {
       "from": "histogram",
@@ -207,7 +205,7 @@
         "d3_FreeOctreeNodes"
       ],
       "doc": "Mapping the pixels failed; the tree is freed.",
-      "src": "d3_QuantizeImageOctree.c:26"
+      "src": "d3_QuantizeImageOctree:18"
     },
     {
       "from": "mapped",
@@ -220,7 +218,7 @@
         "d3_CopyOctreePalette"
       ],
       "doc": "The tree is freed and the palette copied to the caller.",
-      "src": "d3_QuantizeImageOctree.c:29"
+      "src": "d3_QuantizeImageOctree:21"
     }
   ],
   "notes": [

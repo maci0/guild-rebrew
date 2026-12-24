@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 392" width="874" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-display-counter-slots" data-body="0 74 874 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 874 392" width="874" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-display-counter-slots" data-key="4c1caa9df0af" data-body="0 74 874 318">
 <title id="t">Cursor display counter slots</title><desc id="d">d2_DisplayCounters holds 6 slots of (resource key, amount) that d2_DrawCursorAndCounters draws next to the mouse cursor: the goods or workers the player has picked up in a trade, equipment or training dialog. A slot is free when its key is -1. The model follows one key.</desc>
 <style>
 .fa-bg{fill:#0a1130}

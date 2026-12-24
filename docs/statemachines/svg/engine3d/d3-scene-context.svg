@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 538" width="1087" height="538" role="img" aria-labelledby="t d" data-machine="d3-scene-context" data-body="0 74 1087 464">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 538" width="1087" height="538" role="img" aria-labelledby="t d" data-machine="d3-scene-context" data-key="a37a6d847619" data-body="0 74 1087 464">
 <title id="t">Scene context (universe) slot lifecycle</title><desc id="d">Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DisposeSceneContext. Every transition is one call of the listed function.</desc>
 <style>
 .fa-bg{fill:#0a1130}

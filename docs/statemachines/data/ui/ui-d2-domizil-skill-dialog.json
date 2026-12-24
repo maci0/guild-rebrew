@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunDomizilSkillDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilSkillDialog.c",
       "module": "GOLDTL",
       "va": "0x00586800",
       "status": "RELOC",
@@ -110,14 +109,14 @@
         "ahm_GetWorkshopOwner"
       ],
       "doc": "The player chooses to pay the alchemist a bonus.",
-      "src": "d2_RunDomizilSkillDialog.c:49"
+      "src": "d2_RunDomizilSkillDialog:16"
     },
     {
       "from": "c-owner",
       "to": "none",
       "guard": "!owner",
       "doc": "No alchemist is under contract, so there is nobody to pay and no dialog opens.",
-      "src": "d2_RunDomizilSkillDialog.c:52"
+      "src": "d2_RunDomizilSkillDialog:19"
     },
     {
       "from": "c-owner",
@@ -128,7 +127,7 @@
         "d2_SetElementValue"
       ],
       "doc": "An alchemist is under contract, so the player is asked how much bonus to pay. The slider dialog opens.",
-      "src": "d2_RunDomizilSkillDialog.c:55"
+      "src": "d2_RunDomizilSkillDialog:22"
     },
     {
       "from": "ask",
@@ -145,28 +144,28 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The player pays the chosen bonus. The value sent is amount / score * essence value 3 * 0.75.",
-      "src": "d2_RunDomizilSkillDialog.c:87"
+      "src": "d2_RunDomizilSkillDialog:54"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-ok",
       "doc": "The player cannot afford the chosen amount; the dialog stays.",
-      "src": "d2_RunDomizilSkillDialog.c:88"
+      "src": "d2_RunDomizilSkillDialog:55"
     },
     {
       "from": "ask",
       "to": "none",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunDomizilSkillDialog.c:104"
+      "src": "d2_RunDomizilSkillDialog:71"
     },
     {
       "from": "ask",
       "to": "none",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillDialog.c:82"
+      "src": "d2_RunDomizilSkillDialog:49"
     },
     {
       "from": "ask",
@@ -177,12 +176,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes itself at once.",
-      "src": "d2_RunDomizilSkillDialog.c:76"
+      "src": "d2_RunDomizilSkillDialog:43"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog.c:347. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (alchemistry_logic.c:1440). The game's text data names the dialog: 0x403a \"Pay bonus\" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist \"is happy about the bonus and will henceforth be better disposed towards you\", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.",
+    "The ahm_ functions belong to the alchemist hired in a Domizil workshop: ahm_GetWorkshopOwner returns that alchemist, ahm_GetEssenceValue(p, 3) is his byte [0xb] of the info block at building +0x65 divided by 252, and the dialog is opened from d2_RunAlchemistryWorkshopDialog:259. ahm_SendSetFloatValue sends command ahm_ACCUMULATE_CLAMPED_VALUE; on receipt ahm_AccumulateClampedValue (RELOC) adds the value to the float at +4 of that info block and clamps the sum to 0..1. That float starts at (byte / 252 + 1) / 2 when the alchemist is set up (ahm_ExAllocAlchemist:287). The game's text data names the dialog: 0x403a \"Pay bonus\" (key _MN_ALCHIMISTENVERTRAG_PRAEMIE) and the feedback 0x403c says the alchemist \"is happy about the bonus and will henceforth be better disposed towards you\", so the float is his disposition towards the player. 0x403c is not formatted by this dialog. No reader of the float was found in the client sources, so which game rule uses the disposition stays open.",
     "Loop flags 0x677c7."
   ]
 }

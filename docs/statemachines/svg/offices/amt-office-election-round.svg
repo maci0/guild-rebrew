@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1845 728" width="1845" height="728" role="img" aria-labelledby="t d" data-machine="amt-office-election-round" data-body="0 74 1845 654">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1845 728" width="1845" height="728" role="img" aria-labelledby="t d" data-machine="amt-office-election-round" data-key="54f7ce397134" data-body="0 74 1845 654">
 <title id="t">Daily office election round</title><desc id="d">Runs once per day from the game loop. It walks the six city office groups from 6 down to 1, drops dismissal motions whose parties are gone, and decides per group whether a human player is involved. Groups without humans are resolved at once by AI votes. If any group involves a human the function returns 1 and the caller starts the council session instead.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 484" width="451" height="484" role="img" aria-labelledby="t d" data-machine="ui-d2-deal-summary-log" data-body="0 74 451 410">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 451 484" width="451" height="484" role="img" aria-labelledby="t d" data-machine="ui-d2-deal-summary-log" data-key="7c602d81317a" data-body="0 74 451 410">
 <title id="t">Hit result log box</title><desc id="d">A text box owned by the Kanone (cannon) screen that reports the outcome of a shot. Three result rows wait in d2_KanoneHitTable; a row is pending while its state equals its own index. The box is refreshed every 0x15e ticks, prints the first pending row and marks it done.</desc>
 <style>
 .fa-bg{fill:#0a1130}

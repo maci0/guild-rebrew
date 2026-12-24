@@ -62,21 +62,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit.c:40` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit.c:40` |
-| 2 | Selected (returns 0x22 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit.c:40` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectSicherheit.c:51` |
-| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectSicherheit.c:51` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 10` | Rejected (returns 0) | The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit.c:64` |
-| 6 | Inventory usable? | automatic |  | Owns a safety object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit.c:65` |
-| 7 | Owns a safety object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character owns nothing that gives it safety, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2` | `gm_RandomMod` | `ai_StartUseObjectSicherheit.c:69` |
-| 8 | Owns a safety object? | automatic | `cnt_free != 0` | How is the object used? | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectSicherheit.c:91` |
-| 9 | Owns a safety object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectSicherheit.c:124` |
-| 10 | How is the object used? | automatic | `idx == 0` | Delegate to sub-method | Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173. | `request_code = 4` |  | `ai_StartUseObjectSicherheit.c:103` |
-| 11 | How is the object used? | automatic | `idx < 4` | Delegate to sub-method | Slots 1 to 3 are offered with request code 3. | `request_code = 3` |  | `ai_StartUseObjectSicherheit.c:111` |
-| 12 | How is the object used? | automatic |  | Selected (returns 0x22 or sub-method id) | The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}. | `request_code = 0`<br>`ret = 0x22`<br>returns `0x22` |  | `ai_StartUseObjectSicherheit.c:118` |
-| 13 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x22 or sub-method id) | A method takes the request and is returned in place of 0x22. Call sites at lines 79, 102 and 110. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit.c:80` |
-| 14 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit.c:85` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
+| 2 | Selected (returns 0x22 or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectSicherheit:1` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectSicherheit:12` |
+| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectSicherheit:12` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 10` | Rejected (returns 0) | The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit:25` |
+| 6 | Inventory usable? | automatic |  | Owns a safety object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectSicherheit:26` |
+| 7 | Owns a safety object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate to sub-method | The character owns nothing that gives it safety, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}. | `request_code = 2` | `gm_RandomMod` | `ai_StartUseObjectSicherheit:30` |
+| 8 | Owns a safety object? | automatic | `cnt_free != 0` | How is the object used? | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectSicherheit:52` |
+| 9 | Owns a safety object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectSicherheit:85` |
+| 10 | How is the object used? | automatic | `idx == 0` | Delegate to sub-method | Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173. | `request_code = 4` |  | `ai_StartUseObjectSicherheit:64` |
+| 11 | How is the object used? | automatic | `idx < 4` | Delegate to sub-method | Slots 1 to 3 are offered with request code 3. | `request_code = 3` |  | `ai_StartUseObjectSicherheit:72` |
+| 12 | How is the object used? | automatic |  | Selected (returns 0x22 or sub-method id) | The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}. | `request_code = 0`<br>`ret = 0x22`<br>returns `0x22` |  | `ai_StartUseObjectSicherheit:79` |
+| 13 | Delegate to sub-method | automatic | `sub_ret != 0` | Selected (returns 0x22 or sub-method id) | A method takes the request and is returned in place of 0x22. Call sites at ai_StartUseObjectSicherheit:41,64,72. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit:41` |
+| 14 | Delegate to sub-method | automatic |  | Rejected (returns 0) | No method takes the request. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectSicherheit:46` |
 
 ## Events
 

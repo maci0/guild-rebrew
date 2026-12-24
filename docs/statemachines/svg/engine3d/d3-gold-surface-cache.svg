@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 402" width="895" height="402" role="img" aria-labelledby="t d" data-machine="d3-gold-surface-cache" data-body="0 74 895 328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 402" width="895" height="402" role="img" aria-labelledby="t d" data-machine="d3-gold-surface-cache" data-key="ca7be50cf6f4" data-body="0 74 895 328">
 <title id="t">GOLD render surface cache</title><desc id="d">GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextures and emptied by d3_ReleaseAllRenderTextures.</desc>
 <style>
 .fa-bg{fill:#0a1130}

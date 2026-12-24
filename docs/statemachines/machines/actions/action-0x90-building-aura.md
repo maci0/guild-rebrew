@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartAction0x90.c:42` |
-| 1 | Being created | create | `other_active` | -1 Finished or cancelled | The building is already under such an aura. The new one is refused before it costs anything. |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_StartAction0x90.c:48` |
-| 2 | Being created | create |  | 0 Pulsing | Levels +0xb0 and +0xb4 are clamped to 2. Cost in action points = (f_b4 + 2) * (f_b0 + 2). First pulse in 5 minutes. | `pulses = 0` | `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90.c:74` |
-| 3 | 0 Pulsing | tick | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x90.c:23` |
-| 4 | 0 Pulsing | tick | `!building_found` | -1 Finished or cancelled | The target building was torn down. The aura ends early. |  | `cm_SendSetHE` | `he_RunAction0x90.c:30` |
-| 5 | 0 Pulsing | tick | `pulses < 4` | 0 Pulsing | One pulse of the aura hits the building. The next one follows in half an hour. | `pulses++` | `he_ApplyBuildingAura` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90.c:45` |
-| 6 | 0 Pulsing | tick |  | -1 Finished or cancelled | The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90.c:50` |
-| 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 8 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90.c:21` |
-| 9 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90.c:21` |
+| 0 | Being created | create | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartAction0x90:7` |
+| 1 | Being created | create | `other_active` | -1 Finished or cancelled | The building is already under such an aura. The new one is refused before it costs anything. |  | `he_StartHandlungSearch` `cm_SendSetHE` | `he_StartAction0x90:13` |
+| 2 | Being created | create |  | 0 Pulsing | Levels +0xb0 and +0xb4 are clamped to 2. Cost in action points = (f_b4 + 2) * (f_b0 + 2). First pulse in 5 minutes. | `pulses = 0` | `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90:39` |
+| 3 | 0 Pulsing | tick | `replica` | 0 Pulsing | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_RunAction0x90:9` |
+| 4 | 0 Pulsing | tick | `!building_found` | -1 Finished or cancelled | The target building was torn down. The aura ends early. |  | `cm_SendSetHE` | `he_RunAction0x90:16` |
+| 5 | 0 Pulsing | tick | `pulses < 4` | 0 Pulsing | One pulse of the aura hits the building. The next one follows in half an hour. | `pulses++` | `he_ApplyBuildingAura` `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90:31` |
+| 6 | 0 Pulsing | tick |  | -1 Finished or cancelled | The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours. |  | `gm_AddTime` `cm_SendSetHE` | `he_RunAction0x90:36` |
+| 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 8 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90:7` |
+| 9 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x90:7` |
 
 ## Events
 
@@ -93,4 +93,4 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAction0x90.c:20-28 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.
+- he_RunAction0x90:6-14 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed.

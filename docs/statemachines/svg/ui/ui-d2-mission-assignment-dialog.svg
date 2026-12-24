@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 572" width="511" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-assignment-dialog" data-body="0 74 511 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 572" width="511" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-assignment-dialog" data-key="2c1e0025c18e" data-body="0 74 511 498">
 <title id="t">Mission assignment dialog</title><desc id="d">Shows one mission order (Auftrag, form special\mission) with its text and plays the matching voice sample _AUFTRAEGE_VERGABE_HS_nn. The first button accepts, the second button or a right click declines.</desc>
 <style>
 .fa-bg{fill:#0a1130}
