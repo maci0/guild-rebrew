@@ -255,8 +255,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	gm_CollectBuildingStock((char*) HOME, &s1, 0);
 
 	/* every cart of the building */
-	for (objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16); objekt_b;
-		 objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch()) {
+	objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16);
+	while (objekt_b) {
 		if (objekt_b->f_1c.s32 == HOME->entity_id.s32) {
 			if (objekt_b->f_12.u8 < 0x21) {
 				/* repair the cart */
@@ -275,6 +275,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				*(int*) ((char*) &m + 0x84) = 0;
 				m.f5c = 0x64 - objekt_b->f_12.u8;
 				cm_SendCopyEntityData((int) &m);
+				objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				continue;
 			}
 
@@ -403,8 +404,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 											sprintf(
 												line,
 												"ai_MeisterTradeAllgemein(): Fake-Verkauf aus Lager in \"%s\" von %li "
-												"Einheiten "
-												"%s",
+												"Einheiten %s",
 												&HOME->name_first_byte,
 												s1.vals[j],
 												OBJECT_NAME(s1.ids[j])
@@ -712,6 +712,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				;
 			}
 		}
+		objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
 	return 1;
 }
