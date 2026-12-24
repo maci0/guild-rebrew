@@ -42,7 +42,7 @@
       "role": "internal",
       "type": "int",
       "init": 0,
-      "doc": "err_LogOutputFlags (g_log_mode_flags)."
+      "doc": "err_LogOutputFlags."
     },
     {
       "name": "dump_all_frames",

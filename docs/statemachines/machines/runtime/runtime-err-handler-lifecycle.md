@@ -61,7 +61,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `flags_arg` | input | int | 16 | 1 = log files, 2 = message boxes, 4 = OutputDebugString, 8 = console, 16 = crash dump lists all frames, 32 = timestamp in log lines | Fourth argument of InitializeLogAndErrorHandler. The client passes 0x10 (main_InitRuntime:9). |
-| `log_flags` | internal | int | 0 |  | err_LogOutputFlags (g_log_mode_flags). |
+| `log_flags` | internal | int | 0 |  | err_LogOutputFlags. |
 | `dump_all_frames` | output | bool | 0 |  | g_crash_dump_all_frames = (flags >> 4) & 1. |
 | `console` | output | bool | 0 |  | A console was allocated and its output handle stored. |
 | `logs_checked` | output | bool | 0 |  | Each log file was opened and truncated if larger than 0x10000 bytes. |
