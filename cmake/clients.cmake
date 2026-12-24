@@ -355,8 +355,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_SetViewportProjectionParams.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
-    src/Develop/Units/d3/d3_GetSceneEntry.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
