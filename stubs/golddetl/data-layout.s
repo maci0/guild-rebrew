@@ -91,12 +91,6 @@ VAR _d3_OctreeHeapSize, 0x660258
 VAR _d3_OctreeTablesInitialized, 0x66025c
 VAR _d3_OctreeHeap, 0x660260
 VAR _d3_OctreeAuxBuffer, 0x660264
-VAR _err_PanicCallback, 0x660268
-VAR _g_panic_callback, 0x660268
-VAR _g_crash_callback, 0x66026c
-VAR _err_LogOutputFlags, 0x660270
-VAR _g_log_mode_flags, 0x660270
-VAR _g_crash_dump_all_frames, 0x660274
 VAR _m_TrackedSlotCapacity, 0x660284
 VAR _m_AllocatedBytes, 0x660288
 VAR _m_AllocatedBlockCount, 0x66028c
@@ -1536,14 +1530,6 @@ VAR _g_alloc_root_count, 0x14714d4
 VAR _g_alloc_root_size_max, 0x14714d8
 VAR _g_alloc_root_count_max, 0x14714dc
 VAR _g_alloc_root_spare, 0x14714e0
-VAR _err_LogMessageBuffer, 0x1471500
-VAR _g_log_message_buffer, 0x1471500
-VAR _err_OwnerWindow, 0x1473500
-VAR _g_owner_window, 0x1473500
-VAR _err_LogDirBuffer, 0x1473520
-VAR _g_log_buffer, 0x1473520
-VAR _err_LogFileHandle, 0x1473624
-VAR _g_log_file_handle, 0x1473624
 VAR _d3_LastReleaseRefCount, 0x1473628
 VAR _d3d_DeviceType, 0x147362c
 VAR _g_147362c, 0x147362c

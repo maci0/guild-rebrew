@@ -5848,8 +5848,9 @@ kind = "DATA"
 type = "int[12]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
 size = 48
+storage_kind = "object"
 
 ["GOLDTL.0x00677918".verification]
 status = "DISPLACED"
@@ -5863,11 +5864,12 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/Units/Error/Error.c"
 name = "g_log_format_table"
 kind = "DATA"
-type = "char[384]"
+type = "char[12][32]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
 size = 384
+storage_kind = "object"
 
 ["GOLDTL.0x00677948".verification]
 status = "DISPLACED"
@@ -5879,13 +5881,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T19:50:03+00:00"
 ["GOLDTL.0x00677ac8"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_newline"
+name = "str_newline"
 kind = "DATA"
 type = "char[2]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_at = "2026-12-24T23:17:02+00:00"
 size = 2
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
 
 ["GOLDTL.0x00677ac8".verification]
 status = "DISPLACED"
@@ -5897,13 +5901,15 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T19:50:03+00:00"
 ["GOLDTL.0x00677acc"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_default_name"
+name = "str_error_log"
 kind = "DATA"
-type = "char[12]"
+type = "char[11]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
-size = 12
+updated_at = "2026-12-24T23:17:02+00:00"
+size = 11
+storage_kind = "literal"
+link_symbol = "??_C@_0L@INPD@_error?4log?$AA@"
 
 ["GOLDTL.0x00677acc".verification]
 status = "DISPLACED"
@@ -12842,14 +12848,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100270e4"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_newline"
+name = "str_newline"
 kind = "DATA"
 type = "char[2]"
 size = 2
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:17:06+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
+note = "Literal of DispatchLogOutput in Error.c."
 
 ["SERVER.0x100270e4".verification]
 status = "EXACT"
@@ -12883,14 +12891,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x100270e8"]
 file = "src/Develop/Units/Error/Error.c"
-name = "g_log_default_name"
+name = "str_server_log"
 kind = "DATA"
 type = "char[13]"
 size = 13
 section = ".data"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-06T01:18:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:17:37+00:00"
+storage_kind = "literal"
+note = "Literal of DispatchLogOutput in Error.c."
+link_symbol = "??_C@_0N@IKB@__server?4log?$AA@"
 
 ["SERVER.0x100270e8".verification]
 status = "EXACT"
@@ -18079,15 +18089,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034610"]
 file = "src/bss_layout/bss_head.c"
-name = "g_panic_callback"
+name = "err_PanicCallback"
 kind = "GLOBAL"
 type = "void(*)(void)"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x10034610".verification]
 writer = "verify"
@@ -18121,15 +18130,14 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x10034618"]
 file = "src/bss_layout/bss_head.c"
-name = "g_log_mode_flags"
+name = "err_LogOutputFlags"
 kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x10034618".verification]
 writer = "verify"
@@ -22434,15 +22442,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x117640e0"]
 file = "src/bss_layout/bss_late.c"
-name = "g_log_message_buffer"
+name = "err_MessageBuffer"
 kind = "GLOBAL"
 type = "char[8192]"
 size = 8192
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x117640e0".verification]
 writer = "verify"
@@ -22455,15 +22462,14 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x117660e0"]
 file = "src/bss_layout/bss_late.c"
-name = "g_owner_window"
+name = "err_MainWindow"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x117660e0".verification]
 writer = "verify"
@@ -22499,15 +22505,14 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x11766100"]
 file = "src/bss_layout/bss_late.c"
-name = "g_log_buffer"
+name = "err_LogPath"
 kind = "GLOBAL"
 type = "char[260]"
 size = 260
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x11766100".verification]
 writer = "verify"
@@ -22520,15 +22525,14 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x11766204"]
 file = "src/bss_layout/bss_late.c"
-name = "g_log_file_handle"
+name = "err_OutputHandle"
 kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T10:53:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:17+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x11766204".verification]
 writer = "verify"
@@ -31225,9 +31229,10 @@ name = "g_log_level_table"
 type = "int[12]"
 section = ".data"
 size = 48
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x005f6d48".verification]
 status = "DISPLACED"
@@ -31240,12 +31245,13 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f6d78"]
 kind = "DATA"
 name = "g_log_format_table"
-type = "char[384]"
+type = "char[12][32]"
 section = ".data"
 size = 384
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x005f6d78".verification]
 status = "DISPLACED"
@@ -33609,16 +33615,20 @@ type = "int[12]"
 section = ".data"
 size = 48
 updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x00622838"]
 kind = "DATA"
 name = "g_log_format_table"
-type = "char[384]"
+type = "char[12][32]"
 section = ".data"
 size = 384
 updated_by = "data"
-updated_at = "2026-12-08T01:15:58+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x00660284"]
 kind = "GLOBAL"
@@ -36795,7 +36805,9 @@ name = "str_space_lit"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:17:02+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FCOA@?5?$AA@"
 
 ["GOLDTL.0x00679288"]
 type = "char[2]"
@@ -39547,12 +39559,14 @@ updated_at = "2026-12-24T21:53:57+00:00"
 file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDTL.0x006b6f50"]
-type = "int"
+type = "unsigned int"
 name = "err_LogOutputFlags"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x006b802c"]
 type = "int"
@@ -46164,9 +46178,10 @@ type = "char[2]"
 name = "str_space_lit"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FCOA@?5?$AA@"
 
 ["GOLD.0x005f70c4".verification]
 status = "DRIFT"
@@ -49243,13 +49258,14 @@ input_hash = "1afeea0187b53a5a1490ba50dd556d2c57e7bbc5d3ae7f3ac70fb096c838a6ec"
 definition_hash = "f43bc690576a1af452536193744115c339c6c735adcbe41df0023a79f879e4a3"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00632370"]
-type = "int"
+type = "unsigned int"
 name = "err_LogOutputFlags"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x00632370".verification]
 status = "DISPLACED"
@@ -57436,7 +57452,9 @@ name = "str_space_lit"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FCOA@?5?$AA@"
 
 ["GOLDDETL.0x00623fb0"]
 type = "char[2]"
@@ -59881,12 +59899,14 @@ updated_at = "2026-12-24T21:54:11+00:00"
 file = "src/Develop/Units/d2.v1/d2_initial_state.c"
 
 ["GOLDDETL.0x00660270"]
-type = "int"
+type = "unsigned int"
 name = "err_LogOutputFlags"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x0066134c"]
 type = "int"
@@ -68764,12 +68784,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f6ef8"]
 type = "char[2]"
-name = "g_log_newline"
+name = "str_newline"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
 
 ["GOLD.0x005f6ef8".verification]
 status = "DISPLACED"
@@ -68784,9 +68805,10 @@ type = "const char[6]"
 name = "s_fmt_path_join"
 size = 6
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05KEJO@?$CFs?2?$CFs?$AA@"
 
 ["GOLD.0x005f6f0c".verification]
 status = "DISPLACED"
@@ -68801,9 +68823,10 @@ type = "const char[27]"
 name = "s_LogFile_has_been_deleted"
 size = 27
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BL@DAEJ@LogFile?5has?5been?5deleted?$CB?6?$AA@"
 
 ["GOLD.0x005f70d8".verification]
 status = "DISPLACED"
@@ -68818,9 +68841,10 @@ type = "const char[80]"
 name = "s_error_log_banner"
 size = 80
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0FA@KCAA@?$CK?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@"
 
 ["GOLD.0x005f70f8".verification]
 status = "DISPLACED"
@@ -78809,10 +78833,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "void (*)(void)"
 name = "err_PanicCallback"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x00632368".verification]
 status = "DISPLACED"
@@ -86758,12 +86783,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01461440"]
 type = "char[8192]"
-name = "err_LogMessageBuffer"
+name = "err_MessageBuffer"
 size = 8192
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x01461440".verification]
 status = "DISPLACED"
@@ -86775,12 +86801,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01463440"]
 type = "HWND"
-name = "err_OwnerWindow"
+name = "err_MainWindow"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x01463440".verification]
 status = "DISPLACED"
@@ -86792,12 +86819,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01463460"]
 type = "char[260]"
-name = "err_LogDirBuffer"
+name = "err_LogPath"
 size = 260
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x01463460".verification]
 status = "DISPLACED"
@@ -86808,13 +86836,14 @@ built_va = "0x621704"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x01463564"]
-type = "int"
-name = "err_LogFileHandle"
+type = "HANDLE"
+name = "err_OutputHandle"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLD.0x01463564".verification]
 status = "DISPLACED"
@@ -88917,7 +88946,9 @@ name = "s_fmt_path_join"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:47+00:00"
+updated_at = "2026-12-24T23:17:02+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05KEJO@?$CFs?2?$CFs?$AA@"
 
 ["GOLDTL.0x00677ca8"]
 type = "const char[27]"
@@ -88925,7 +88956,9 @@ name = "s_LogFile_has_been_deleted"
 size = 27
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:49+00:00"
+updated_at = "2026-12-24T23:17:02+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BL@DAEJ@LogFile?5has?5been?5deleted?$CB?6?$AA@"
 
 ["GOLDTL.0x00677cc8"]
 type = "const char[80]"
@@ -88933,7 +88966,9 @@ name = "s_error_log_banner"
 size = 80
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:49+00:00"
+updated_at = "2026-12-24T23:17:02+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0FA@KCAA@?$CK?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@"
 
 ["GOLDTL.0x00678164"]
 type = "int"
@@ -94991,9 +95026,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "void (*)(void)"
 name = "err_PanicCallback"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x006b6f68"]
 type = "int"
@@ -99810,35 +99847,43 @@ updated_at = "2026-12-04T15:20:06+00:00"
 
 ["GOLDTL.0x014cc600"]
 type = "char[8192]"
-name = "err_LogMessageBuffer"
+name = "err_MessageBuffer"
 size = 8192
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x014ce600"]
 type = "HWND"
-name = "err_OwnerWindow"
+name = "err_MainWindow"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x014ce620"]
 type = "char[260]"
-name = "err_LogDirBuffer"
+name = "err_LogPath"
 size = 260
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x014ce724"]
-type = "int"
-name = "err_LogFileHandle"
+type = "HANDLE"
+name = "err_OutputHandle"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:06+00:00"
+updated_at = "2026-12-24T23:00:06+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDTL.0x014ce764"]
 type = "unsigned int"
@@ -101791,11 +101836,13 @@ updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006229b8"]
 type = "char[2]"
-name = "g_log_newline"
+name = "str_newline"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:08+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
 
 ["GOLDDETL.0x006229cc"]
 type = "const char[6]"
@@ -101803,7 +101850,9 @@ name = "s_fmt_path_join"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:08+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05KEJO@?$CFs?2?$CFs?$AA@"
 
 ["GOLDDETL.0x00622b98"]
 type = "const char[27]"
@@ -101811,7 +101860,9 @@ name = "s_LogFile_has_been_deleted"
 size = 27
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:08+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BL@DAEJ@LogFile?5has?5been?5deleted?$CB?6?$AA@"
 
 ["GOLDDETL.0x00622bb8"]
 type = "const char[80]"
@@ -101819,7 +101870,9 @@ name = "s_error_log_banner"
 size = 80
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:08+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0FA@KCAA@?$CK?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@"
 
 ["GOLDDETL.0x00622f7c"]
 type = "int"
@@ -107633,9 +107686,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "void (*)(void)"
 name = "err_PanicCallback"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x00660288"]
 type = "int"
@@ -112323,35 +112378,43 @@ updated_at = "2026-12-04T15:20:26+00:00"
 
 ["GOLDDETL.0x01471500"]
 type = "char[8192]"
-name = "err_LogMessageBuffer"
+name = "err_MessageBuffer"
 size = 8192
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x01473500"]
 type = "HWND"
-name = "err_OwnerWindow"
+name = "err_MainWindow"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x01473520"]
 type = "char[260]"
-name = "err_LogDirBuffer"
+name = "err_LogPath"
 size = 260
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x01473624"]
-type = "int"
-name = "err_LogFileHandle"
+type = "HANDLE"
+name = "err_OutputHandle"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:26+00:00"
+updated_at = "2026-12-24T23:00:11+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDETL.0x01473664"]
 type = "unsigned int"
@@ -113030,17 +113093,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x100260b0"]
 type = "char[2]"
-name = "g_log_newline"
+name = "str_newline"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
-storage_kind = "object"
-link_symbol = "_g_log_newline"
+updated_by = "data"
+updated_at = "2026-12-24T23:17:08+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/Units/Error/Error.c (obj:Error.c.obj .data, _g_log_newline, 2 B). Referenced by 4 German reloc(s) (first 0x100026c9)."
-status = "EXACT"
+note = "Literal of DispatchLogOutput in Error.c."
 
 ["SERVERDE.0x100260b0".verification]
 status = "EXACT"
@@ -113882,17 +113944,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x11760cc0"]
 type = "char[8192]"
-name = "err_LogMessageBuffer"
+name = "err_MessageBuffer"
 size = 8192
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:23+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_message_buffer"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11760cc0 (_g_log_message_buffer in src/bss_layout/bss_late.c)."
-status = "EXACT"
 
 ["SERVERDE.0x11760cc0".verification]
 status = "EXACT"
@@ -113904,17 +113965,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x11762cc0"]
 type = "HWND"
-name = "err_OwnerWindow"
+name = "err_MainWindow"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:23+00:00"
 storage_kind = "object"
 link_symbol = "_g_owner_window"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762cc0 (_g_owner_window in src/bss_layout/bss_late.c)."
-status = "EXACT"
 
 ["SERVERDE.0x11762cc0".verification]
 status = "EXACT"
@@ -113926,17 +113986,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x11762ce0"]
 type = "char[260]"
-name = "err_LogDirBuffer"
+name = "err_LogPath"
 size = 260
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:23+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_buffer"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762ce0 (_g_log_buffer in src/bss_layout/bss_late.c)."
-status = "EXACT"
 
 ["SERVERDE.0x11762ce0".verification]
 status = "EXACT"
@@ -113948,17 +114007,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-05T06:27:04+00:00"
 ["SERVERDE.0x11762de4"]
 type = "int"
-name = "err_LogFileHandle"
+name = "err_OutputHandle"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:23+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_file_handle"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762de4 (_g_log_file_handle in src/bss_layout/bss_late.c)."
-status = "EXACT"
 
 ["SERVERDE.0x11762de4".verification]
 status = "EXACT"
@@ -121343,18 +121401,17 @@ built_va = "0x100260b2"
 placement_method = "section-relative-span"
 measured_at = "2026-12-05T06:28:35+00:00"
 ["SERVERDE.0x100260b4"]
-storage_kind = "object"
-link_symbol = "_g_log_default_name"
+storage_kind = "literal"
+link_symbol = "??_C@_0N@IKB@__server?4log?$AA@"
 type = "char[13]"
-name = "g_log_default_name"
+name = "str_server_log"
 size = 13
 section = ".data"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
-note = "Owned by src/Develop/Units/Error/Error.c (obj:Error.c.obj .data, _g_log_default_name, 13 B). Referenced by 1 German reloc(s) (first 0x10002690)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+note = "Literal of DispatchLogOutput in Error.c."
+updated_by = "data"
+updated_at = "2026-12-24T23:17:35+00:00"
 
 ["SERVERDE.0x100260b4".verification]
 status = "EXACT"
@@ -129445,16 +129502,16 @@ built_va = "0x1d0aaaf"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:14:45+00:00"
 ["GOLD.0x005f6efc"]
-storage_kind = "object"
-type = "char[12]"
-name = "g_log_default_name"
-size = 12
+storage_kind = "literal"
+type = "char[11]"
+name = "str_error_log"
+size = 11
 section = ".data"
 file = "src/Develop/Units/Error/Error.c"
 kind = "DATA"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:16:58+00:00"
+link_symbol = "??_C@_0L@INPD@_error?4log?$AA@"
 
 ["GOLD.0x005f6efc".verification]
 status = "DISPLACED"
@@ -129465,15 +129522,16 @@ built_va = "0x5e6b44"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x006229bc"]
-storage_kind = "object"
-type = "char[12]"
-name = "g_log_default_name"
-size = 12
+storage_kind = "literal"
+type = "char[11]"
+name = "str_error_log"
+size = 11
 section = ".data"
 file = "src/Develop/Units/Error/Error.c"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-14T12:23:49+00:00"
+updated_at = "2026-12-24T23:17:04+00:00"
+link_symbol = "??_C@_0L@INPD@_error?4log?$AA@"
 
 ["GOLD.0x009367e0"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
@@ -145339,34 +145397,41 @@ size = 48
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x005f6d78"]
 name = "g_log_format_table"
-type = "char[384]"
+type = "char[12][32]"
 size = 384
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x005f6ef8"]
-name = "g_log_newline"
+name = "str_newline"
 type = "char[2]"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01BJG@?6?$AA@"
 
 ["GOLDDE.0x005f6efc"]
-name = "g_log_default_name"
-type = "char[12]"
-size = 12
+name = "str_error_log"
+type = "char[11]"
+size = 11
 section = ".data"
 kind = "DATA"
-storage_kind = "object"
+storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+link_symbol = "??_C@_0L@INPD@_error?4log?$AA@"
 
 ["GOLDDE.0x005f6f0c"]
 name = "s_fmt_path_join"
@@ -145374,7 +145439,9 @@ type = "const char[6]"
 size = 6
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_05KEJO@?$CFs?2?$CFs?$AA@"
 
 ["GOLDDE.0x005f70c4"]
 name = "str_space_lit"
@@ -145382,7 +145449,9 @@ type = "char[2]"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_01FCOA@?5?$AA@"
 
 ["GOLDDE.0x005f70d8"]
 name = "s_LogFile_has_been_deleted"
@@ -145390,7 +145459,9 @@ type = "const char[27]"
 size = 27
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BL@DAEJ@LogFile?5has?5been?5deleted?$CB?6?$AA@"
 
 ["GOLDDE.0x005f70f8"]
 name = "s_error_log_banner"
@@ -145398,7 +145469,9 @@ type = "const char[80]"
 size = 80
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:17:00+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0FA@KCAA@?$CK?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@"
 
 ["GOLDDE.0x005f74a8"]
 name = "msx_MasterFadeScale"
@@ -154299,17 +154372,21 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "err_PanicCallback"
 type = "void (*)(void)"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x00632370"]
 name = "err_LogOutputFlags"
-type = "int"
+type = "unsigned int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x00632384"]
 name = "m_TrackedSlotCapacity"
@@ -162212,36 +162289,44 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x01461440"]
-name = "err_LogMessageBuffer"
+name = "err_MessageBuffer"
 type = "char[8192]"
 size = 8192
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x01463440"]
-name = "err_OwnerWindow"
+name = "err_MainWindow"
 type = "HWND"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x01463460"]
-name = "err_LogDirBuffer"
+name = "err_LogPath"
 type = "char[260]"
 size = 260
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x01463564"]
-name = "err_LogFileHandle"
-type = "int"
+name = "err_OutputHandle"
+type = "HANDLE"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:00:01+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/Error/Error.c"
 
 ["GOLDDE.0x0146356c"]
 name = "dd_ComResult"
@@ -165233,13 +165318,23 @@ updated_at = "2026-12-23T22:52:35+00:00"
 
 ["GOLD.0x0063236c"]
 name = "g_crash_callback"
-type = "void *"
+type = "void*"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
 
 ["GOLD.0x00632374"]
 name = "g_crash_dump_all_frames"
 type = "char"
 size = 1
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T22:59:56+00:00"
 
 ["GOLD.0x006331a8"]
 name = "sb_SampleBasePath"
@@ -171284,13 +171379,23 @@ size = 4
 
 ["GOLDTL.0x006b6f4c"]
 name = "g_crash_callback"
-type = "void *"
+type = "void*"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:06+00:00"
 
 ["GOLDTL.0x006b6f54"]
 name = "g_crash_dump_all_frames"
 type = "char"
 size = 1
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:06+00:00"
 
 ["GOLDTL.0x006b7190"]
 name = "msx_MasterFadeStartTime"
@@ -176506,13 +176611,23 @@ updated_at = "2026-12-23T22:53:39+00:00"
 
 ["GOLDDE.0x0063236c"]
 name = "g_crash_callback"
-type = "void *"
+type = "void*"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:01+00:00"
 
 ["GOLDDE.0x00632374"]
 name = "g_crash_dump_all_frames"
 type = "char"
 size = 1
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:01+00:00"
 
 ["GOLDDE.0x006331a8"]
 name = "sb_SampleBasePath"
@@ -182516,13 +182631,23 @@ size = 4
 
 ["GOLDDETL.0x0066026c"]
 name = "g_crash_callback"
-type = "void *"
+type = "void*"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:11+00:00"
 
 ["GOLDDETL.0x00660274"]
 name = "g_crash_dump_all_frames"
 type = "char"
 size = 1
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/Error/Error.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:00:11+00:00"
 
 ["GOLDDETL.0x006602a4"]
 name = "tp_VideoListHead"

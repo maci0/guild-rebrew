@@ -130,11 +130,11 @@ int g_alloc_root_count_max = 0;
 int g_alloc_root_spare = 0;
 struct ALLOC_GROUP_NODE* g_list_head = 0;
 char g_gap_117640c8[24] = {0};
-char g_log_message_buffer[8192] = {0};
-int g_owner_window = 0;
+char err_MessageBuffer[8192] = {0};
+void* err_MainWindow = 0;
 char g_gap_117660e4[28] = {0};
-char g_log_buffer[260] = {0};
-int g_log_file_handle = 0;
+char err_LogPath[260] = {0};
+void* err_OutputHandle = 0;
 #if defined(REBREW_SERVERDE)
 unsigned char _dpad_1009aca4[88];
 unsigned char _dpad_100a8cfc[2832];

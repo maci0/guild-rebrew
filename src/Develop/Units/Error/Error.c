@@ -9,28 +9,35 @@
 #include "Units/Error/error_message.h"
 /* clang-format on */
 
-extern char err_LogFileHandle[];
-extern void (*g_panic_callback)(void);
-extern void* g_crash_callback;
-extern char g_crash_dump_all_frames; /* 0x117660e0 - byte access in this TU */
-extern int g_owner_window;
-extern char g_log_message_buffer[];
-
 __declspec(noreturn) void exit(int);
 
-#if !defined(REBREW_SERVER)
-extern int err_PanicCallback;
+/* The variables of this unit. No other unit names them in any edition. The first
+ * four lie in .bss in this order; the last four are COMMON, where LINK places the
+ * names by their hash, so their declared order is free and their names are not. */
+#if defined(REBREW_SERVER)
+/* defined in src/bss_layout for the server links */
+extern void (*err_PanicCallback)(void);
+extern void* g_crash_callback;
 extern unsigned int err_LogOutputFlags;
-extern char err_LogMessageBuffer[];
-extern HWND err_OwnerWindow;
-extern char err_LogDirBuffer[];
+extern char g_crash_dump_all_frames;
+extern char err_MessageBuffer[8192];
+extern HWND err_MainWindow;
+extern char err_LogPath[260];
+extern HANDLE err_OutputHandle;
+#else
+void (*err_PanicCallback)(void) = 0;
+void* g_crash_callback = 0;
+unsigned int err_LogOutputFlags = 0;
+char g_crash_dump_all_frames = 0;
+char err_MessageBuffer[8192];
+HWND err_MainWindow;
+char err_LogPath[260];
+HANDLE err_OutputHandle;
 #endif
 
 void DispatchLogOutput(const char* text, int output_mask, int severity);
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptionPointers);
-#elif defined(REBREW_GOLD)
-int WINAPI CrashDumpClientUnhandledExceptionFilter(struct _EXCEPTION_POINTERS* info);
 #endif
 unsigned char EmitCrashModuleLine(int*);
 char* GetDebugRecordByIndex(char* arg1, unsigned int arg2);
@@ -38,129 +45,34 @@ char check_memory_protection(unsigned int);
 char AnalyzeInstruction(int, int, int, int*);
 void LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
 
+/* One log file per severity level: the server keeps three, the clients twelve. */
 #if defined(REBREW_SERVER)
-int g_log_level_table[3] = {
-	0x01,
-	0x02,
-	0x08,
-};
-
-char g_log_format_table[96] = "__server.log"
-							  "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							  "gilde_server.log"
-							  "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							  "__dbg.log"
-							  "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";
-
-char g_log_newline[2] = {
-	0x0a,
-	0x00,
-};
-
-char g_log_default_name[13] = {
-	0x5f,
-	0x5f,
-	0x73,
-	0x65,
-	0x72,
-	0x76,
-	0x65,
-	0x72,
-	0x2e,
-	0x6c,
-	0x6f,
-	0x67,
-	0x00,
-};
+int g_log_level_table[3] = {0x01, 0x02, 0x08};
+char g_log_format_table[3][32] = {"__server.log", "gilde_server.log", "__dbg.log"};
+#define DEFAULT_LOG_FILE "__server.log"
 #else
-/* Client tables measured in Europa1400Gold_TL.exe:
- *   0x677918  g_log_level_table[12]   1,2,4,8,0x10,0x20,0x40,0x80,0x100,0x200,0x400,0x800
- *   0x677948  g_log_format_table[12][32]  _error.log _ai.log _sim.log _dbg.log
- *                                          _script.log _cutscene.log _meister.log _d3.log
- *                                          _stats.log _msx.log ___tracker.log _meister2.log
- *   0x677ac8  g_log_newline          0x0a,0x00
- *   0x677acc  g_log_default_name     "_error.log"
- */
-int g_log_level_table[12] = {
-	0x01,
-	0x02,
-	0x04,
-	0x08,
-	0x10,
-	0x20,
-	0x40,
-	0x80,
-	0x100,
-	0x200,
-	0x400,
-	0x800,
+int g_log_level_table[12] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800};
+char g_log_format_table[12][32] = {
+	"_error.log",
+	"_ai.log",
+	"_sim.log",
+	"_dbg.log",
+	"_script.log",
+	"_cutscene.log",
+	"_meister.log",
+	"_d3.log",
+	"_stats.log",
+	"_msx.log",
+	"___tracker.log",
+	"_meister2.log",
 };
-
-char g_log_format_table[384] = "_error.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_ai.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_sim.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_dbg.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_script.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_cutscene.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_meister.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_d3.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_stats.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_msx.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "___tracker.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
-							   "_meister2.log"
-							   "\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0";
-
-char g_log_newline[2] = {
-	0x0a,
-	0x00,
-};
-
-char g_log_default_name[12] = {
-	'_',
-	'e',
-	'r',
-	'r',
-	'o',
-	'r',
-	'.',
-	'l',
-	'o',
-	'g',
-	0x00,
-	0x00,
-};
+#define DEFAULT_LOG_FILE "_error.log"
 #endif
 
 /* Dispatches a log message to the configured output handlers
  * (file, debugger, etc.). Routes based on severity level.
  * Server keeps 3 severity levels; the client keeps 12. */
 
-/* THREE ints, not twelve.  The reference gives this table 12 bytes
- * (0x10027078..0x10027084, where g_log_format_table begins) and DispatchLogOutput
- * only ever indexes [0..2].  The initialiser was written as the twelve BYTES
- * 01 00 00 00 02 00 00 00 08 00 00 00 but spelled `int[12]`, which emits 48
- * bytes -- a 36-byte surplus that pushed every later symbol in the section. */
-
-/* Three 0x20-byte log-file names, not one.  InitializeLogAndErrorHandler walks
- * this table from 0x10027084 in 0x20 steps until 0x100270e4 and DispatchLogOutput
- * indexes it as `g_log_format_table + idx * 32`, and the reference has
- * "__server.log", "gilde_server.log" and "__dbg.log" there.  Declaring only the
- * first 13 bytes left the other two absent from the image entirely. */
-
-/* The log module's own literal pool copies (this TU's .data), used because
- * the same text occurs earlier in .rdata/.data and content-scan binding
- * would resolve to those copies instead of the ones this code targets. */
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10002640 */
 /* ADDRESS: SERVERDE 0x10002620 */
@@ -180,14 +92,14 @@ void DispatchLogOutput(const char* msg, int flags, int level)
 		goto fallback;
 
 	found:
-		sprintf(buf, "%s\\%s", g_log_buffer, g_log_format_table + idx * 32);
+		sprintf(buf, "%s\\%s", err_LogPath, g_log_format_table[idx]);
 		stream = (FILE*) fopen(buf, "at");
 		if (stream != 0) {
 			goto do_write;
 		}
 
 	fallback:
-		sprintf(buf, "%s\\%s", g_log_buffer, g_log_default_name);
+		sprintf(buf, "%s\\%s", err_LogPath, DEFAULT_LOG_FILE);
 		stream = (FILE*) fopen(buf, "at");
 		if (stream == 0) {
 			goto skip;
@@ -195,19 +107,19 @@ void DispatchLogOutput(const char* msg, int flags, int level)
 
 	do_write:
 		fputs(msg, stream);
-		fputs(g_log_newline, stream);
+		fputs("\n", stream);
 		fclose(stream);
 	skip:;
 	}
 
 	if (flags & 4) {
 		OutputDebugStringA(msg);
-		OutputDebugStringA(g_log_newline);
+		OutputDebugStringA("\n");
 	}
 
 	if (flags & 8) {
-		WriteConsoleA((HANDLE) g_log_file_handle, msg, strlen(msg), &written, 0);
-		WriteConsoleA((HANDLE) g_log_file_handle, g_log_newline, 1, &written, 0);
+		WriteConsoleA(err_OutputHandle, msg, strlen(msg), &written, 0);
+		WriteConsoleA(err_OutputHandle, "\n", 1, &written, 0);
 	}
 }
 #else
@@ -236,14 +148,14 @@ void DispatchLogOutput(const char* msg, int flags_arg, int level)
 		goto fallback;
 
 	found:
-		sprintf(buf, "%s\\%s", (char*) &g_log_buffer, g_log_format_table + idx * 32);
+		sprintf(buf, "%s\\%s", err_LogPath, g_log_format_table[idx]);
 		stream = (FILE*) fopen(buf, "at");
 		if (stream != 0) {
 			goto do_write;
 		}
 
 	fallback:
-		sprintf(buf, "%s\\%s", (char*) &g_log_buffer, g_log_default_name);
+		sprintf(buf, "%s\\%s", err_LogPath, DEFAULT_LOG_FILE);
 		stream = (FILE*) fopen(buf, "at");
 		if (stream == 0) {
 			goto skip;
@@ -251,19 +163,19 @@ void DispatchLogOutput(const char* msg, int flags_arg, int level)
 
 	do_write:
 		fputs(msg, stream);
-		fputs(g_log_newline, stream);
+		fputs("\n", stream);
 		fclose(stream);
 	skip:;
 	}
 
 	if (flags & 4) {
 		OutputDebugStringA(msg);
-		OutputDebugStringA(g_log_newline);
+		OutputDebugStringA("\n");
 	}
 
 	if (flags & 8) {
-		WriteConsoleA((HANDLE) g_log_file_handle, msg, strlen(msg), &written, 0);
-		WriteConsoleA((HANDLE) g_log_file_handle, g_log_newline, 1, &written, 0);
+		WriteConsoleA(err_OutputHandle, msg, strlen(msg), &written, 0);
+		WriteConsoleA(err_OutputHandle, "\n", 1, &written, 0);
 	}
 }
 #endif
@@ -1176,26 +1088,26 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	FILE* file;
 	char* string_cursor;
 
-	g_panic_callback = (void (*)(void)) a;
-	g_log_mode_flags = d;
+	err_PanicCallback = (void (*)(void)) a;
+	err_LogOutputFlags = d;
 	g_crash_callback = (void*) b;
-	g_owner_window = c;
+	err_MainWindow = (HWND) c;
 	g_crash_dump_all_frames = (d >> 4) & 1;
 	SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER) CrashDumpUnhandledExceptionFilter);
 	now = time(0);
 	GetWindowTextA((HWND) c, path, 0x100);
-	GetModuleFileNameA(0, (char*) &g_log_buffer, 0x104);
-	*strrchr((char*) &g_log_buffer, 0x5c) = 0;
+	GetModuleFileNameA(0, err_LogPath, 0x104);
+	*strrchr(err_LogPath, 0x5c) = 0;
 	sprintf(
-		(char*) &g_log_message_buffer,
+		err_MessageBuffer,
 		"* ------------------------------------------------------------ *\n[%s], Date: %s",
 		path,
 		ctime((long*) &now)
 	);
-	if (g_log_mode_flags & 1) {
-		string_cursor = (char*) &g_log_format_table;
+	if (err_LogOutputFlags & 1) {
+		string_cursor = g_log_format_table[0];
 		do {
-			sprintf(buf, "%s\\%s", (char*) &g_log_buffer, string_cursor);
+			sprintf(buf, "%s\\%s", err_LogPath, string_cursor);
 			file = fopen(buf, "at");
 			if (file != 0) {
 				fseek(file, 0, 2);
@@ -1207,17 +1119,17 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 				fclose(file);
 			}
 			string_cursor += 0x20;
-		} while ((int) string_cursor < (int) ((char*) &g_log_format_table + 0x60));
+		} while ((int) string_cursor < (int) g_log_format_table[3]);
 	}
-	if (g_log_mode_flags & 8) {
+	if (err_LogOutputFlags & 8) {
 		AllocConsole();
-		g_log_file_handle = (int) GetStdHandle((DWORD) -0xb);
+		err_OutputHandle = GetStdHandle((DWORD) -0xb);
 	}
-	string_cursor = (char*) &g_log_level_table;
+	string_cursor = (char*) g_log_level_table;
 	do {
-		DispatchLogOutput((char*) &g_log_message_buffer, g_log_mode_flags, *(int*) string_cursor);
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
 		string_cursor += 4;
-	} while ((int) string_cursor < (int) ((char*) &g_log_level_table + 0xc));
+	} while ((int) string_cursor < (int) &g_log_level_table[3]);
 }
 #else
 /* ADDRESS: GOLD 0x004220b0 */
@@ -1232,26 +1144,26 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	FILE* file;
 	char* string_cursor;
 
-	g_panic_callback = (void (*)(void)) a;
-	g_log_mode_flags = d;
+	err_PanicCallback = (void (*)(void)) a;
+	err_LogOutputFlags = d;
 	g_crash_callback = (void*) b;
-	g_owner_window = c;
+	err_MainWindow = (HWND) c;
 	g_crash_dump_all_frames = (d >> 4) & 1;
 	SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER) CrashDumpClientUnhandledExceptionFilter);
 	now = time(0);
 	GetWindowTextA((HWND) c, path, 0x100);
-	GetModuleFileNameA(0, err_LogDirBuffer, 0x104);
-	*strrchr(err_LogDirBuffer, 0x5c) = 0;
+	GetModuleFileNameA(0, err_LogPath, 0x104);
+	*strrchr(err_LogPath, 0x5c) = 0;
 	sprintf(
-		err_LogMessageBuffer,
+		err_MessageBuffer,
 		"* ------------------------------------------------------------ *\n[%s], Date: %s",
 		path,
 		ctime((long*) &now)
 	);
-	if (g_log_mode_flags & 1) {
-		string_cursor = g_log_format_table;
+	if (err_LogOutputFlags & 1) {
+		string_cursor = g_log_format_table[0];
 		do {
-			sprintf(buf, "%s\\%s", err_LogDirBuffer, string_cursor);
+			sprintf(buf, "%s\\%s", err_LogPath, string_cursor);
 			file = fopen(buf, "at");
 			if (file != 0) {
 				fseek(file, 0, 2);
@@ -1263,17 +1175,17 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 				fclose(file);
 			}
 			string_cursor += 0x20;
-		} while ((int) string_cursor < (int) g_log_newline);
+		} while ((int) string_cursor < (int) g_log_format_table[12]);
 	}
-	if (g_log_mode_flags & 8) {
+	if (err_LogOutputFlags & 8) {
 		AllocConsole();
-		g_log_file_handle = (int) GetStdHandle(STD_OUTPUT_HANDLE);
+		err_OutputHandle = GetStdHandle(STD_OUTPUT_HANDLE);
 	}
 	string_cursor = (char*) g_log_level_table;
 	do {
-		DispatchLogOutput(err_LogMessageBuffer, g_log_mode_flags, *(int*) string_cursor);
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, *(int*) string_cursor);
 		string_cursor += 4;
-	} while ((int) string_cursor < (int) g_log_format_table);
+	} while ((int) string_cursor < (int) &g_log_level_table[12]);
 }
 #endif
 
@@ -1287,15 +1199,15 @@ void ShutdownLogAndErrorHandler(void)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		DispatchLogOutput("Error-Handler closed.\n", g_log_mode_flags, g_log_level_table[i]);
+		DispatchLogOutput("Error-Handler closed.\n", err_LogOutputFlags, g_log_level_table[i]);
 	}
-	if (g_log_mode_flags & 8) {
+	if (err_LogOutputFlags & 8) {
 		FreeConsole();
-		g_log_file_handle = 0;
+		err_OutputHandle = 0;
 	}
-	g_panic_callback = 0;
-	g_owner_window = 0;
-	g_log_mode_flags = 0;
+	err_PanicCallback = 0;
+	err_MainWindow = 0;
+	err_LogOutputFlags = 0;
 }
 #else
 /* ADDRESS: GOLDTL 0x0041d850 */
@@ -1305,16 +1217,16 @@ void ShutdownClientLogAndErrorHandler(void)
 {
 	int a;
 
-	for (a = (int) &g_log_level_table; a < ((int) &g_log_level_table + 0x30); a += 4) {
-		DispatchLogOutput("Error-Handler closed.\n", *(int*) &err_LogOutputFlags, *(int*) a);
+	for (a = (int) g_log_level_table; a < (int) &g_log_level_table[12]; a += 4) {
+		DispatchLogOutput("Error-Handler closed.\n", err_LogOutputFlags, *(int*) a);
 	}
-	if (*(unsigned char*) &err_LogOutputFlags & 8) {
+	if (err_LogOutputFlags & 8) {
 		FreeConsole();
-		*(int*) &err_LogFileHandle = 0;
+		err_OutputHandle = 0;
 	}
-	*(int*) &err_PanicCallback = 0;
-	*(int*) &err_OwnerWindow = 0;
-	*(int*) &err_LogOutputFlags = 0;
+	err_PanicCallback = 0;
+	err_MainWindow = 0;
+	err_LogOutputFlags = 0;
 }
 #endif
 
@@ -1328,30 +1240,30 @@ void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
 	unsigned int flags;
 	int dialogResult;
 
-	if (g_panic_callback == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA((HWND) 0, "ERROR-Handler has not been started...", "Error!", 0x30);
 		return;
 	}
-	flags = g_log_mode_flags;
+	flags = err_LogOutputFlags;
 	if (flags == 0) {
 		return;
 	}
 	if ((flags & 0xf) != 0) {
-		sprintf(g_log_message_buffer, "FATAL ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
-		flags = g_log_mode_flags;
+		sprintf(err_MessageBuffer, "FATAL ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
+		flags = err_LogOutputFlags;
 	}
 	if ((flags & 0xd) != 0) {
-		DispatchLogOutput(g_log_message_buffer, flags, 1);
-		flags = g_log_mode_flags;
+		DispatchLogOutput(err_MessageBuffer, flags, 1);
+		flags = err_LogOutputFlags;
 	}
 	if ((flags & 2) == 0) {
 		return;
 	}
-	dialogResult = MessageBoxA((HWND) g_owner_window, g_log_message_buffer, "Fatal Error! Abort Program?", 0x124);
+	dialogResult = MessageBoxA(err_MainWindow, err_MessageBuffer, "Fatal Error! Abort Program?", 0x124);
 	if (dialogResult != 6) {
 		return;
 	}
-	g_panic_callback();
+	err_PanicCallback();
 	exit(0xf);
 }
 
@@ -1363,21 +1275,21 @@ void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message)
 /* ADDRESS: GOLDTL 0x0041d950 */
 void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 {
-	if (g_panic_callback == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA((HWND) 0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (g_log_mode_flags == 0) {
+	if (err_LogOutputFlags == 0) {
 		return;
 	}
-	if (g_log_mode_flags & 0xf) {
-		sprintf(g_log_message_buffer, "ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
+	if (err_LogOutputFlags & 0xf) {
+		sprintf(err_MessageBuffer, "ERROR (%s:%lu):\n%s\n", modulePath, lineNumber, message);
 	}
-	if (g_log_mode_flags & 0xd) {
-		DispatchLogOutput(g_log_message_buffer, g_log_mode_flags, 1);
+	if (err_LogOutputFlags & 0xd) {
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
 	}
-	if (g_log_mode_flags & 2) {
-		MessageBoxA((HWND) g_owner_window, g_log_message_buffer, "Error!", 0x10030);
+	if (err_LogOutputFlags & 2) {
+		MessageBoxA(err_MainWindow, err_MessageBuffer, "Error!", 0x10030);
 	}
 }
 
@@ -1389,18 +1301,18 @@ void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 /* ADDRESS: SERVERDE 0x10003430 */
 void ReportMessage(const char* msg)
 {
-	if (!g_panic_callback) {
+	if (!err_PanicCallback) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (!g_log_mode_flags) {
+	if (!err_LogOutputFlags) {
 		return;
 	}
-	if (g_log_mode_flags & 0x0d) {
-		sprintf(g_log_message_buffer, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(g_log_message_buffer, g_log_mode_flags, 1);
+	if (err_LogOutputFlags & 0x0d) {
+		sprintf(err_MessageBuffer, "MESSAGE: %s\n", msg);
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
 	}
-	if (g_log_mode_flags & 2) {
+	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);
 	}
 }
@@ -1420,8 +1332,8 @@ void ReportMessage(const char* msg)
 		return;
 	}
 	if (err_LogOutputFlags & 0xd) {
-		sprintf(err_LogMessageBuffer, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(err_LogMessageBuffer, err_LogOutputFlags, 1);
+		sprintf(err_MessageBuffer, "MESSAGE: %s\n", msg);
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, 1);
 	}
 	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);
@@ -1444,26 +1356,19 @@ void LogMessageInternal(char* module, unsigned int line, char* msg, int severity
 {
 	unsigned char flags;
 
-	if (*(int*) &g_panic_callback == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	flags = *(unsigned char*) &g_log_mode_flags;
+	flags = *(unsigned char*) &err_LogOutputFlags;
 	if (flags & 1) {
 		if (flags & 0x20) {
-			sprintf(
-				(char*) &g_log_message_buffer,
-				"Time:%8lu\tModule '%s':\tLine:%lu:\t%s",
-				timeGetTime(),
-				module,
-				line,
-				msg
-			);
+			sprintf(err_MessageBuffer, "Time:%8lu\tModule '%s':\tLine:%lu:\t%s", timeGetTime(), module, line, msg);
 		}
 		else {
-			sprintf((char*) &g_log_message_buffer, "tModule '%s':\tLine:%lu:\t%s", module, line, msg);
+			sprintf(err_MessageBuffer, "tModule '%s':\tLine:%lu:\t%s", module, line, msg);
 		}
-		DispatchLogOutput((char*) &g_log_message_buffer, *(int*) &g_log_mode_flags, severity);
+		DispatchLogOutput(err_MessageBuffer, err_LogOutputFlags, severity);
 	}
 }
 
@@ -1474,24 +1379,24 @@ void LogMessageInternal(char* module, unsigned int line, char* msg, int severity
 #if defined(REBREW_SERVER)
 void LogMessage(char* msg)
 {
-	if (g_panic_callback == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (g_log_mode_flags & 1) {
-		DispatchLogOutput(msg, g_log_mode_flags, 1);
+	if (err_LogOutputFlags & 1) {
+		DispatchLogOutput(msg, err_LogOutputFlags, 1);
 	}
 }
-#elif !defined(REBREW_GOLD)
+#else
 /* ADDRESS: GOLDTL 0x0041daf0 */
-void LogClientMessage(int msg)
+void LogClientMessage(const char* msg)
 {
 	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
 	if (err_LogOutputFlags & 1) {
-		DispatchLogOutput((const char*) msg, err_LogOutputFlags, 1);
+		DispatchLogOutput(msg, err_LogOutputFlags, 1);
 	}
 }
 #endif
