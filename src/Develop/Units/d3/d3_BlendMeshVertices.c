@@ -167,14 +167,14 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 			MORPH_ANIM* anim;
 			int n;
 
-			index = base == &OBJ_LAYERS(object)[i] ? 0 : count;
+			index = base == layer ? 0 : count;
 			anim = OBJ_LAYERS(object)[i].anim;
 			n = OBJ_LAYERS(object)[i].frame;
-			SCALE_VEC(scale[index][0], anim->frames[n].scale, layer->weight);
-			SCALE_VEC(offset[index][0], anim->frames[n].offset, layer->weight);
+			SCALE_VEC(scale[index][0], anim->frames[n].scale, OBJ_LAYERS(object)[i].weight);
+			SCALE_VEC(offset[index][0], anim->frames[n].offset, OBJ_LAYERS(object)[i].weight);
 			SCALE_VEC(scale[index][1], anim->frames[layer->next_frame].scale, layer->weight);
 			SCALE_VEC(offset[index][1], anim->frames[layer->next_frame].offset, layer->weight);
-			d3_CalcMorphFrameWeights(&OBJ_LAYERS(object)[i], &weight[index][1], &weight[index][0]);
+			d3_CalcMorphFrameWeights(layer, &weight[index][1], &weight[index][0]);
 			SCALE_VEC(scale[index][0], scale[index][0], weight[index][0]);
 			SCALE_VEC(offset[index][0], offset[index][0], weight[index][0]);
 			SCALE_VEC(scale[index][1], scale[index][1], weight[index][1]);
