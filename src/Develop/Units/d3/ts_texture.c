@@ -616,7 +616,7 @@ void d3_ReleaseTexture(D3_TEXTURE* texture)
 	d3_TextureCount--;
 }
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 
 /* ADDRESS: GOLDTL 0x0045c110 */
 void d3_ShutdownTextures(void)
@@ -713,6 +713,7 @@ void d3_ReleaseAllRenderTextures(void)
 #endif
 }
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLDTL 0x0045c250 */
 /* ADDRESS: GOLDDE 0x0045fdd0 */
 int d3_LerpRangeInt(float a, float b, float c, float d)
@@ -726,6 +727,7 @@ int d3_LerpRangeInt(float a, float b, float c, float d)
 	}
 	return ((b - a) / c * d + a + 0.5);
 }
+#endif
 
 #ifdef REBREW_GOLD
 

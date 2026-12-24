@@ -230,7 +230,7 @@ long __stdcall D3DXCreateTexture(
 );
 #endif
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004754b0 */
 unsigned char d2_GetBMPData(const char* bitmapPath, void* pixelBuffer, unsigned char flipRows)
 {
@@ -354,6 +354,7 @@ int d2_CompareRgb(char* left, char* right)
 	return 1;
 }
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00478950 */
 /* ADDRESS: GOLDTL 0x004757b0 */
 /* ADDRESS: GOLDDE 0x00478960 */
@@ -363,8 +364,9 @@ void d2_WritePixelRgb(char* pixel, char r, char g, char b)
 	pixel[1] = g;
 	pixel[2] = b;
 }
+#endif
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004757d0 */
 int d2_GetBmpBitDepth(const char* name)
 {
@@ -404,6 +406,7 @@ int d2_ReadBmp24Dimensions(const char* name)
 	return -1;
 }
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
 /* ADDRESS: GOLDDE 0x00478a00 */
@@ -470,6 +473,7 @@ int d2_ReadBmp24Pixels(char* name, unsigned char* rgb_pixels)
 fail_1:
 	return 1;
 }
+#endif
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDTL 0x00475a00 */
@@ -601,7 +605,7 @@ GFX_SURFACE* d2_LoadBmp24Surface(char* name)
 	return t;
 }
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Writes a top-down 24-bit BMP from w*h RGB pixels (rows of at most 1024). */
 /* ADDRESS: GOLDTL 0x00475cb0 */
 int d2_SaveBMP24(const char* name, int w, int h, unsigned char* pixels)
@@ -1498,6 +1502,7 @@ typedef GFX_SURFACE GFX_BLIT_SOURCE;
 typedef GFX_HANDLE GFX_BLIT_TARGET;
 #endif
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479600 */
 /* ADDRESS: GOLDDE 0x00479610 */
 int d2_BlitSurfaceToTexture(int x, int y, int w, int h, GFX_BLIT_SOURCE* t, int sx, int sy, GFX_BLIT_TARGET* target)
@@ -1586,6 +1591,7 @@ int d2_BlitSurfaceToTexture(int x, int y, int w, int h, GFX_BLIT_SOURCE* t, int 
 #endif
 	return 1;
 }
+#endif
 
 #ifndef REBREW_GOLD
 /* ADDRESS: GOLDDETL 0x00468a10 */
@@ -1711,6 +1717,7 @@ int d2_ClearSurface(GFX_SURFACE* tex)
 }
 #endif
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479770 */
 /* ADDRESS: GOLDDE 0x00479780 */
 /* ADDRESS: GOLDTL 0x00476a00 */
@@ -1726,6 +1733,7 @@ GFX_SURFACE* d2_CloneSurface(GFX_SURFACE* req)
 	d2_BlitSurfaceToSurface(0, 0, r->width, r->height, req, 0, 0, r);
 	return r;
 }
+#endif
 
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x004797c0 */
@@ -1915,6 +1923,7 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 }
 #endif
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479b50 */
 /* ADDRESS: GOLDTL 0x00476c70 */
 /* ADDRESS: GOLDDE 0x00479b60 */
@@ -1936,8 +1945,9 @@ int d2_SetPixel16(int x, int y, short value, GFX_SURFACE* img)
 	}
 	return 0;
 }
+#endif
 
-#ifndef REBREW_GOLD
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x00476d00 */
 void d2_DrawVerticalLine(int x, int y, int height, unsigned char r, unsigned char g, unsigned char b, GFX_SURFACE* surf)
 {
@@ -2049,6 +2059,7 @@ void d2_DrawSurfaceLine(
 }
 #endif
 
+#ifndef REBREW_GOLDDETL
 /* ADDRESS: GOLD 0x00479be0 */
 /* ADDRESS: GOLDTL 0x00476f90 */
 /* ADDRESS: GOLDDE 0x00479bf0 */
@@ -2067,6 +2078,7 @@ void d2_DrawSurfaceRect(int x, int y, int w, int h, unsigned char r, unsigned ch
 		}
 	}
 }
+#endif
 
 #ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00479cc0 */
