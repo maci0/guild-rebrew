@@ -5401,8 +5401,6 @@ d2_SetFormElementValue.c.obj : error LNK2001: unresolved external symbol _d2_For
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _g_1038580
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV1
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV2
-d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _s_67d774
-d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _s_67d268
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
 d2_LoadFormDirect.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
 d2_RenderFormToTextures.c.obj : error LNK2001: unresolved external symbol _s_67d7a0
@@ -5662,7 +5660,6 @@ d2_BlitShape.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurface
 d2_DrawGrayscaleShapeFrame.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
 shp_ShowScaledShapeFromBank.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
 d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RenderSurfaceWidth
-d2_ConvertShapeBankTo16.c.obj : error LNK2001: unresolved external symbol _s_67da58
 d2_LoadPackedPalette16.c.obj : error LNK2001: unresolved external symbol _shp_LoadedPalettePointer
 d2_LoadPackedPalette16.c.obj : error LNK2001: unresolved external symbol _shp_LoadedPalette16
 d2_SetActiveTextColor.c.obj : error LNK2001: unresolved external symbol _d2_ActiveTextColorPacked16

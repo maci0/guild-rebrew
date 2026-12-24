@@ -69,8 +69,6 @@ unsigned int srv_OverflowConnectionFlags = 0;
 
 /* String literal globals */
 char s_675504[1] = "";
-char s_67d268[1] = "";
-char s_67d774[1] = "";
 char s_67d7a0[1] = "";
 char s_68b0d8[1] = "";
 char s_68b300[1] = "";

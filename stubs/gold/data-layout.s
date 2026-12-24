@@ -476,7 +476,6 @@ VAR _ch_DirtyGridMaxX, 0x63107c
 VAR _ch_DirtyGridMaxY, 0x631080
 VAR _ch_PathGridSceneCache, 0x631084
 VAR _ch_RenderContextSceneCache, 0x631088
-VAR _ch_GoldPathGridMap, 0x63108c
 VAR _ch_PathGridMap, 0x63108c
 VAR _s_6b5c60, 0x631090
 VAR _str_empty, 0x631090
