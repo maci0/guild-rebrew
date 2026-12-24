@@ -17,7 +17,6 @@
 int ai_TrackedGoodPlanCounts[1] = {0};
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
-int cut_CmdEntryTable[1] = {0};
 int cut_DuelTurnPhase = 0;
 int cut_ServerNextCutsceneId = 0;
 unsigned int d3d_CapsMaxTextureHeight = 0;

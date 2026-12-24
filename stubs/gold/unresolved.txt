@@ -7544,7 +7544,6 @@ cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _tb_Time
 he_RunHausbrand.c.obj : error LNK2001: unresolved external symbol _tb_TimerTicks
 io_PollKeyboardInput.c.obj : error LNK2001: unresolved external symbol _tb_TimerTicks
 io_UpdateMouseClickState.c.obj : error LNK2001: unresolved external symbol _tb_TimerTicks
-cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CmdEntryTable
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockExpired
 cut_UpdateClock.c.obj : error LNK2001: unresolved external symbol _cut_ClockExpired
 d2_UpdateCombatFrame.c.obj : error LNK2001: unresolved external symbol _cut_ClockExpired
