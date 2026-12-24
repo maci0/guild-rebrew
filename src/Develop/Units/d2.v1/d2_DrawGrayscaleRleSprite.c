@@ -1,9 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#if !defined(REBREW_GOLD)
-static const double dbl_0_59 = 0.59;
-#endif
 typedef struct Block {
 	char pad_000[0x0a];
 	unsigned short row_count;
@@ -55,7 +52,7 @@ void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 #if defined(REBREW_GOLD)
 				v = ((float) cr + (float) cb) * 0.2f + (float) cg * 0.59f;
 #else
-				v = ((double) cr + (double) cb) * 0.2 + (double) cg * dbl_0_59;
+				v = ((double) cr + (double) cb) * 0.2 + (double) cg * 0.59;
 #endif
 				*p = d2_PackColorForPixelFormat(v, v, v);
 				px++;
