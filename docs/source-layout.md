@@ -60,6 +60,43 @@ A file with one function carries the function's name. When the Gold and the T&L
 editions need different bodies, one file holds both under `REBREW_GOLD`.
 Each move has a row in [moves.tsv](placement/moves.tsv).
 
+### Bodies in the same file
+
+MSVC 6 can compile a call differently when the body of the called function
+stands earlier in the same file, for example by keeping a value in a register
+across the call. A caller that matches only with the body above it shares the
+file with that function, and native order puts everything between the two into
+the same unit.
+
+For `spiel.c`, 70 of the 73 bodies with a later caller were moved behind their
+callers one at a time (three do not compile there). These callers then change
+their code in all four clients:
+
+| Caller | Needs the body of | GOLDTL | GOLD |
+| --- | --- | --- | --- |
+| `gm_CalcActionCompletionTime` | `gm_AddTime` | 0x507540, 0x500bb0 | 0x504510, 0x4fe140 |
+| `gm_CalcActionCompletionTime` | `gm_GetElapsedMinutes` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
+| `gm_CalcPersonBirthDate` | `gm_PackGameTime` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
+| `gm_AllocObjekt` | `gm_ResolveEntityById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
+| `gm_SubObjectNoKill` | `gm_ResolveEntityById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
+| `gm_TransferDynastyEstate` | `gm_GetOppositeStatIndex` | 0x509620, 0x507d10 | 0x5064d0, 0x504ce0 |
+| `gm_TransferEntityBuildings` | `gm_FindNextFilteredEntity` | 0x5099e0, 0x503e80 | 0x506890, 0x501030 |
+| `gm_TransferEntityBuildings` | `gm_GetBuildingTypeCategory` | 0x5099e0, 0x504bd0 | 0x506890, 0x501d80 |
+| `gm_GetFreeStorageSlotCapacity` | `gm_GetStorageSlotCapacity` | 0x50e170, 0x50dfd0 | 0x50acf0, 0x50ab50 |
+| `d2_BuildDependencyDiagram` | `d2_CalculateDependencyDepth` | 0x50e830, 0x50e780 | 0x50b3a0, 0x50b2f0 |
+| `d2_UpdateDependencyDiagram` | `gm_GetElapsedMinutes` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
+| `gm_GetHireWage` | `gm_MapBuildingCatToGuildSlot` | 0x5101e0, 0x507910 | 0x50cd40, 0x5048e0 |
+| `gm_CalcBuildingProductivity` | `gm_FindBuildingOwner` | 0x510260, 0x50dc90 | 0x50cdc0, 0x50a810 |
+
+The pairs tie `spiel.c` together from 0x500bb0 to 0x510260 in GOLDTL and from
+0x4fe140 to 0x50cdc0 in GOLD. The four building extension counts follow
+directly, up to 0x510550 and 0x50d0b0; no pair stands behind them.
+
+A body can also have to stay out of sight. The server function
+`gm_DaytimeMinutesBetween` has its 515 bytes only without the body of
+`sim_SetSyncParams` in `spiel.c` (506 with it), so that function stays at the
+end of `sim.c`.
+
 ## Subsystem directories
 
 Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c`,
@@ -92,7 +129,7 @@ and last function proven for it, so they are lower bounds:
 | 0x4bcb80 to 0x4bccf0 | `DieGildeAddOn/auxillary/` | `plant.c` |
 | 0x4bcf20 to 0x4c3a10 | `DieGildeAddOn/game/`, unit open | routes, roads, music and voice selection between `plant.c` and `command.c` |
 | 0x4c4d30 to 0x4cda90 | `DieGildeAddOn/command/` | `command.c` |
-| 0x4e7f20 to 0x50e1f0 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
+| 0x4e7f20 to 0x510260 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
 | 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
 

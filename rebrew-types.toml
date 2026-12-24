@@ -62,6 +62,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_draw_data".GOLD.offsets]
+
 [types."d3.draw_part".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_DRAW_PART"
@@ -91,6 +92,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.draw_part".GOLD.offsets]
+
 [types."d3.animation-options".GOLDTL]
 file = "src/Develop/Units/d3/d3_animation_options.h"
 symbol = "D3_ANIMATION_OPTIONS"
@@ -177,6 +179,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object-animation-frame".GOLDTL.offsets]
+
 [types."d3.object-animation-flags".GOLDTL]
 file = "src/Develop/Units/d3/d3_object_anim.h"
 symbol = "D3_OBJ_ANIM_FLAGS"
@@ -191,6 +194,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object-animation-flags".GOLDTL.offsets]
+
 [types."d3.object_aux_slot".GOLDTL]
 file = "src/Develop/Units/d3/d3_object.h"
 symbol = "D3_OBJECT_AUX_SLOT"
@@ -220,6 +224,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object_aux_slot".GOLD.offsets]
+
 [types."amt.office_slot".SERVER]
 file = "src/Develop/DieGildeAddOn/game/aemter.h"
 symbol = "OFFICE_SLOT"
@@ -406,6 +411,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."event.validator_view".GOLD.offsets]
+
 [types."client.timer_callback_slot".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_timer.h"
 symbol = "TIMER_CALLBACK_SLOT"
@@ -574,6 +580,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.universe-view".GOLD.offsets]
+
 [types."lc.gebaeude-bauplatz-result".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_GEBAEUDE_BAUPLATZ"
@@ -603,6 +610,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."lc.gebaeude-bauplatz-result".GOLD.offsets]
+
 [types."d3.object-selection-list32".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/client_placement.h"
 symbol = "LC_OBJECT_LIST"
@@ -632,6 +640,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object-selection-list32".GOLD.offsets]
+
 [types."dd.device_record".GOLD]
 file = "src/Develop/Units/dd_vesa/dd_device.h"
 symbol = "DD_DEVICE"
@@ -804,6 +813,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-window.tl".GOLDTL.offsets]
+
 [types."d2.text-entry.tl".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 symbol = "D2_CONTROL_TL"
@@ -818,6 +828,7 @@ context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d2.text-entry.tl".GOLDTL.offsets]
+
 [types."ch.action_record".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/ch_action.h"
 symbol = "CH_ACTION"
@@ -1152,14 +1163,14 @@ run = 20
 textId = 24
 level = 26
 [types.entity_defect_word.GOLDTL]
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
 evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "3229b5719e6d8a87d3a7e898a54a72ba1106a0894180d3c9d3d2d67bf90ece07"
+source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
 headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -1167,19 +1178,20 @@ binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 [types.entity_defect_word.GOLDTL.offsets]
 
 [types.entity_defect_word.GOLDDETL]
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
 evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Layout unchanged; the source file text moved with the unit files"
 cflags = "/O2 /Gd"
-source_hash = "3229b5719e6d8a87d3a7e898a54a72ba1106a0894180d3c9d3d2d67bf90ece07"
+source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
 headers_hash = "cd710e703033074086402c7777cbeee8a326dc7beeed96ab29ba1bcf5fe9d803"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 
 [types.entity_defect_word.GOLDDETL.offsets]
+
 [types."d3.flight_keyframe".GOLD]
 file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 symbol = "D3_FLIGHT_KEYFRAME"
@@ -1212,6 +1224,7 @@ context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."main.graphics_config.gold".GOLD.offsets]
+
 [types."d2.radio_slot".GOLDTL]
 file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
 symbol = "D2_RADIO_SLOT"

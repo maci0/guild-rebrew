@@ -47,7 +47,7 @@ void io_AppendText(int, char*);
 #endif
 void nt_ConnectTcp(int, int);
 void cm_ResetCommandQueue(void);
-void gm_InitializeGameTables(char*);
+void gm_InitGameData(char*);
 void msx_InitAIL(void);
 int sb_Init(int, int, int, int, int);
 void d3snd_InitSoundSources(int);
@@ -105,7 +105,7 @@ int main_OpenEngine(void)
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
 	sprintf(path, "%sdata\\", "\\project\\game\\");
-	gm_InitializeGameTables(path);
+	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
 	ls_FreeProdSettings();

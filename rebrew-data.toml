@@ -769,15 +769,16 @@ built_va = "0x5b3ed0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005ee8e0"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-19T05:39:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:15+00:00"
 storage_kind = "literal"
 size = 8
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLD.0x005ee8e0".verification]
 status = "DISPLACED"
@@ -3899,15 +3900,15 @@ built_va = "0x7471a1"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x007e5360"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:07+00:00"
 size = 589824
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLD.0x007e5360".verification]
 status = "DISPLACED"
@@ -5623,15 +5624,16 @@ built_va = "0x877c30"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00665b88"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-19T05:39:31+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:15+00:00"
 storage_kind = "literal"
 size = 8
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLDTL.0x00665b88".verification]
 status = "DISPLACED"
@@ -8289,14 +8291,15 @@ built_va = "0x882bc0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00869480"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:07+00:00"
 size = 589824
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLDTL.0x00869480".verification]
 status = "DISPLACED"
@@ -26851,11 +26854,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Deal[256]"
 name = "he_EventDeals"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'Deal[256]' (3 of 4 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:04:58+00:00"
 size = 41984
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDTL.0x007d2020".verification]
 status = "DISPLACED"

@@ -382,7 +382,6 @@ seed_params = [
 # - ai_CalcMeisterLager.c: GoldTL/GoldDETL 715->710 register allocation drift
 # - spiel.c: known MSVC 6.0 typedef-sensitive TU across server/client builds
 skip_files = [
-    "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
     "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
