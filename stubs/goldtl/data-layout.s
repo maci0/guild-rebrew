@@ -147,8 +147,6 @@ VAR _evt_ScriptPath, 0x6790c8
 VAR _evt_ActiveContextId, 0x6791c8
 VAR _evt_NextScriptId, 0x6791cc
 VAR _main_IniLanguage, 0x679888
-VAR _vfs_GzipMagic1f, 0x679e60
-VAR _vfs_GzipMagic8b, 0x679e64
 VAR _d3_AnimCacheBudget, 0x67a0d8
 VAR _d3_CachedViewportWidth, 0x67a28c
 VAR _d3_CachedViewportHeight, 0x67a290
@@ -248,7 +246,6 @@ VAR _d3snd_WindSoundVol, 0x6817f4
 VAR _g_681820, 0x681820
 VAR _msx_MusicFrequency, 0x6819b0
 VAR _msx_PauseStartTime, 0x689d20
-VAR _cm_GameSpeedSetting, 0x68a9cc
 VAR _cm_LastEntityId, 0x68a9d0
 VAR _cm_LastBuildingId, 0x68a9d4
 VAR _cm_LastObjectId, 0x68a9d8
@@ -743,7 +740,6 @@ VAR _g_772620, 0x772620
 VAR _gm_DomizilActionCounter, 0x772624
 VAR _gm_WirtshausGuestScratch, 0x772628
 VAR _gm_CachedCannonActorId, 0x772848
-VAR _gm_CachedCannonBuildingId, 0x77284c
 VAR _gm_CannonShot, 0x77284c
 VAR _gm_CannonOriginX, 0x772850
 VAR _gm_CannonOriginY, 0x772854
@@ -1567,7 +1563,6 @@ VAR _g_91b690, 0x99f7b0
 VAR _g_91b694, 0x99f7b4
 VAR _g_91b6d0, 0x99f7f0
 VAR _g_99f7f0, 0x99f7f0
-VAR _g_9a3825, 0x9a3825
 VAR _d2_ActiveCannonUiState, 0x9a9200
 VAR _g_9a9208, 0x9a9208
 VAR _g_9a920c, 0x9a920c
@@ -2005,9 +2000,6 @@ VAR _txt_FullLabelNames, 0x1335120
 VAR _txt_TextBanks, 0x149d120
 VAR _txt_TextBankBuffers, 0x149d188
 VAR _txt_LabelDepths, 0x14a0b20
-VAR _txt_SellBuildingConfirmMsg, 0x14ab238
-VAR _g_14ad0d4, 0x14ad0d4
-VAR _g_14b5280, 0x14b5280
 VAR _txt_LabelEntryIndices, 0x14b7320
 VAR _evt_GfxScriptStack, 0x14c9320
 VAR _evt_NormalizeDebugOffsets, 0x14c93a0
