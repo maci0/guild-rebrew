@@ -1310,7 +1310,7 @@ VAR _g_76f920, 0x79bae0
 VAR _g_76f924, 0x79bae4
 VAR _g_7f3a30, 0x79bb50
 VAR _g_7f3a34, 0x79bb54
-VAR _g_76f9b8, 0x79bb78
+VAR _ls_LoadedDifficultyLevel, 0x79bb78
 VAR _g_76f9bc, 0x79bb7c
 VAR _ls_NetSavePeerChecksums, 0x79bbe0
 VAR _g_7f3ac4, 0x79bbe4
