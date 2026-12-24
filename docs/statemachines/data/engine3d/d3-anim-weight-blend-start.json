@@ -103,6 +103,6 @@
   ],
   "notes": [
     "The fields are +0x34 start tick, +0x38 end tick, +0x40 current weight, +0x44 from, +0x48 to. The code that advances the weight on later frames is not covered by this machine.",
-    "Only a GOLDTL address is listed in functions.tsv; the file carries no ADDRESS annotation."
+    "Only GOLDTL has a row for d3_StartAnimWeightBlend (0x00435710, 147 bytes)."
   ]
 }

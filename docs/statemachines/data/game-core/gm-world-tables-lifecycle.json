@@ -211,7 +211,7 @@
     }
   ],
   "notes": [
-    "gm_Open has rows only for the two servers in functions.tsv (SERVER EXACT, SERVERDE RELOC). The client copy of this function is not part of this source file.",
+    "Only the servers have rows for gm_Open (SERVER 0x10015950 and SERVERDE 0x100142f0).",
     "Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (spiel.c:5367), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category.",
     "fail_step 2 (building instance table allocation failed) cannot return -2: gm_Open runs memset(g_entity_ptr, 0, 0xa900) before the null test (spiel.c:1225-1229, SERVER EXACT), so a failed allocation writes through a null pointer. The -2 value in the partial transition is only the code value; this out-of-memory path faults."
   ]

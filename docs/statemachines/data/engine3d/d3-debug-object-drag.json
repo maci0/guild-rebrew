@@ -252,6 +252,6 @@
     "d3_DebugMouseAxisXEnabled and d3_DebugMouseAxisYEnabled can lock one cursor axis.",
     "d3_SelectDebugLightAxis maps mode 1, 2, 3 to the top, front and side view cameras and anything else to d3_MegaCamera.",
     "Without a selected node the function returns 0 before any of this and also skips the camera hotkeys.",
-    "No Gold or GOLDDETL address is annotated for these two functions."
+    "Only GOLDTL has rows for d3_HandleDebugObjectInput (0x00449630) and d3_SelectDebugLightAxis (0x00449600)."
   ]
 }

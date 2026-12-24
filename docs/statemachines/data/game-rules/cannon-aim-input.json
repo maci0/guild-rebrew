@@ -222,6 +222,6 @@
   ],
   "notes": [
     "The state is the key itself: the function keeps nothing between frames except the cursor id and the cleared selection.",
-    "Dead code: rebrew binary xrefs finds no caller of 0x00536740 and the 32-bit value 0x00536740 occurs nowhere in Europa1400Gold_TL.exe, so no table points to it either. functions.tsv lists the function only for GOLDTL. The machine describes what the function would do if called."
+    "Dead code: rebrew binary xrefs finds no caller of 0x00536740 and the 32-bit value 0x00536740 occurs nowhere in Europa1400Gold_TL.exe, so no table points to it either. Only GOLDTL has a row for the function. The machine describes what the function would do if called."
   ]
 }
