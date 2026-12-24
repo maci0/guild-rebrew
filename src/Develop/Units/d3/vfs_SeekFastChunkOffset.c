@@ -29,7 +29,7 @@ int vfs_SeekFastChunkOffset(char* a1)
 				CloseVfsStream(stream);
 				return result;
 			}
-			vfs_fseek(stream, a1 - 4, 1);
+			vfs_fseek(stream, (int) (a1 - 4), 1);
 		}
 		else if (marker == 0x2b) {
 			CloseVfsStream(stream);
@@ -37,7 +37,7 @@ int vfs_SeekFastChunkOffset(char* a1)
 		}
 		else {
 			vfs_ReadDwordTL(stream, &a1);
-			vfs_fseek(stream, a1, 1);
+			vfs_fseek(stream, (int) a1, 1);
 		}
 	}
 }
