@@ -43,7 +43,8 @@ typedef struct D3_FLOOR_GOLD {
 	} fullResolutionSubdivision;
 	void* halfResolutionSubdivision;    /* +0x028 */
 	void* quarterResolutionSubdivision; /* +0x02c */
-	unsigned char pad_30[0x70];         /* +0x030 */
+	unsigned char pad_30[0x60];         /* +0x030 */
+	float origin[4];                    /* +0x090 */
 	union {                             /* +0x0a0 */
 		float f32;
 		unsigned int u32;
