@@ -628,7 +628,7 @@ int d2_LoadForm(int x, int y, char* name)
 			else if (current->control_kind[j] == 'A') {
 				param = bytes[0];
 				wide = bytes[1];
-				high = bytes[2];
+				high = (*(int*) bytes >> 16) & 0xff;
 				control = ((
 					int (*)(int, int, int, int, unsigned char, int)
 				) d2_AddWindowInputIcon)(current->control_x[j], current->control_y[j], wide, high, param, window_id);
