@@ -30,35 +30,129 @@ removed C object breaks the byte identity even when code and data stay the same.
 
 ## How the original image is laid out
 
-Measured on 2026-12-25 with CL and LINK of `msvc-6.0-sp5-pp` and compared with the
-four clients. The image follows from the order of the objects and the text of each
-file. No tool has to place anything.
+Measured on 2026-12-25 with CL and LINK of `msvc-6.0-sp5-pp`. The image follows from the
+order of the objects and the text of each file. No tool has to place anything.
+
+A model of these rules predicts the address of every symbol from the objects in link
+order. Its input from the map is the start of each section group and one COMMON address.
+Compared with the linked images, over every relocation field that points to our own code
+or data:
+
+| Image | Fields right | Fields wrong |
+|---|---:|---:|
+| Six small links of generated files | 1,285 | 0 |
+| Our links of the four clients (`a1214cb83`, `/OPT:NOREF`) | 358,718 | 0 |
+| `server.dll` and `server_de.dll`, equal to the originals (`/OPT:REF`, `/ORDER`) | 5,320 | 0 |
+
+The model leaves out fields that point into libraries or the import table (3,730 to
+4,366 per client) and the choice among identical functions
+([Unused and identical functions](#unused-and-identical-functions)).
 
 ### Objects
 
-The Rich header counts the C objects of the compiler (product 48, build 9044):
+The Rich header counts the C objects of the compiler (product 48, build 9044;
+`uv run --frozen rebrew binary pe`). One of them is `cleanup.obj` of `mss32.lib`:
 
-| Client | C objects | Import and library records |
-|---|---:|---|
-| GOLD | 157 | `uv run --frozen rebrew binary pe` |
-| GOLDDE | 157 | same command |
-| GOLDTL | 154 | same command |
-| GOLDDETL | 154 | same command |
+| Client | C objects in the Rich header | Our own units, zlib included |
+|---|---:|---:|
+| GOLD | 157 | 156 |
+| GOLDDE | 157 | 156 |
+| GOLDTL | 154 | 153 |
+| GOLDDETL | 154 | 153 |
 
-The count includes zlib. A client is byte-identical only with this number of C
-files, so each function has to stand in the file of its original unit.
+A client is byte-identical only with this number of C files, so each function has to
+stand in the file of its original unit.
 
-### Order inside `.data`
+The header counts objects as loaded, before `/OPT:REF`. It counts 20 Miles functions
+that only removed functions call, so the sources of all clients hold the functions we
+know only from GOLDTL.
+
+### Order of functions
+
+Functions stand in the order of their definitions. A static function defined before its
+first caller stands directly behind that caller instead. Several such functions follow in
+the order of their definitions, each with the static functions it brings in directly
+behind it. A static function that is declared first and defined later stays at its
+definition. So does one whose address an earlier initialiser holds. A static function
+nothing calls is not in the object.
+
+A static helper behind function F was therefore defined anywhere above F, not
+necessarily next to it.
+
+### Order inside `.data` and `.rdata`
 
 | Part | Order |
 |---|---|
-| Initialised variables (`.data` of an object) | object order, inside an object the order of definition |
-| String literals (one COMDAT each) | object order, inside an object by function; the literals of one function stand in reverse order. An equal literal in a later object is dropped |
-| `static` variables without a value and variables set to 0 | `.bss` after the last initialised byte, in object order. The two kinds are separate groups |
-| Variables without a value and without `static` (COMMON) | after `.bss`, the exact reverse of the symbol tables of all objects: the last object comes first |
+| Initialised variables (`.data` of an object) | object order; inside an object the order of definition, local statics included |
+| String literals (one COMDAT each) | object order, directly behind the variables of the object; see below |
+| `const` variables (`.rdata` of an object) | object order; inside an object the order of definition. A `const` zero stays here |
+| Floating point constants (`__real`, one COMDAT each) | behind the `const` variables of the object, by the same rule as string literals |
+
+The literals of an object form groups. The literals of all initialisers of the file are
+the first group. Each function adds one group, in the order of the functions. A group
+stands in the reverse order in which its literals appear in the generated code; the
+arguments of a call are evaluated from right to left. A literal that occurs several
+times stands at its first mention, and an equal literal in a later object is dropped. A
+literal in removed code, such as `if (0)`, does not exist.
+
+`/OPT:REF` keeps the order: a literal that a removed function mentions first, and a
+remaining function later, stays at the place of the removed function. A literal out of
+order in GOLD, GOLDDE or GOLDDETL points to a removed function. In GOLDTL no floating
+point constant is out of order.
+
+A variable between the literals of two functions proves that an object starts there.
+The four clients prove 80 object starts this way on GOLDTL's functions, 69 of them in
+all four.
+
+### Order inside `.bss`
+
+| Part of an object | Order |
+|---|---|
+| `static` variables without a value | ascending by the hash of the name ([COMMON](#order-of-common-variables-in-a-file)); a local static counts under its linker name `?name@?1??function@@9@9` |
+| Variables set to 0 (also `0.0`, a null pointer, `{0}`), static or not | order of definition |
+| The literal `""` | behind both |
+
+`.bss` starts behind the last initialised byte, in object order. The C library's `.bss`
+follows ours.
+
+A static variable that only removed code mentions keeps its room, without a symbol.
+Removed code is `if (0)`, `while (0)`, code behind `return`, a value or address nobody
+reads, or a static function nobody calls. `sizeof x`, `0 && x` or no mention at all
+gives no room. An unused global, an unused static with a value and an unused `const`
+stay.
+
+### COMMON
+
+Variables without a value and without `static` follow all `.bss`, in the exact reverse
+of the symbol tables of all objects: the last object comes first. A variable several
+files define stands with the first of them, with the largest size. An `extern`
+declaration in an earlier object has no effect on its place.
+
+| Client | End of the initialised data | First COMMON variable |
+|---|---|---|
+| GOLD, GOLDDE | `0x631000` | `0x6f3300` |
+| GOLDTL | `0x6b6000` | `0x7763a0` |
+| GOLDDETL | `0x65f000` | `0x71f4c0` |
+
+At these addresses the unit order turns round: below, the variables ascend through the
+units and end with the C library (`_errno` at `0x6f2fa4` in GOLD); above, they begin with
+the poker dialog, the last unit in `.text`.
 
 A variable's place therefore shows how it was written: below the first COMMON
 variable it is `static` or set to 0, above it is a plain `int x;`.
+
+### Alignment
+
+| Where | Alignment |
+|---|---|
+| Scalars in an object | their size |
+| Arrays, structures and literals in an object | size rounded up to a power of two, at most 4; 8 from 64 bytes on, or with a `double` inside |
+| COMMON | size rounded up to a power of two, at most 32 |
+
+### `/ORDER`
+
+The named COMDATs come first, in the order of the file; everything else follows by the
+rules above. The servers are linked this way.
 
 ### Order of COMMON variables in a file
 
@@ -71,8 +165,9 @@ bucket = ((h >> 16) ^ h) & 0x3ff;
 ```
 
 The symbol table runs from the highest bucket to the lowest; names of one bucket keep
-the order of their first mention. In the image the buckets of one file ascend with
-the address. Six generated files with 2,135 names follow the rule without exception.
+the order of their first mention, for which an `extern` declaration in the file counts.
+In the image the name mentioned last has the lowest address of its bucket, and the
+buckets of one file ascend with the address. Six generated files with 2,135 names follow the rule without exception.
 The names the developers used in messages follow it in the originals:
 
 | Unit | Address order |
