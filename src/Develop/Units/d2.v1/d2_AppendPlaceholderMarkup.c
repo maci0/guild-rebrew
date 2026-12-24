@@ -78,9 +78,9 @@ char* _itoa(int, char*, int);
 int d2_AppendPlaceholderMarkup(int text_id)
 {
 	char zahl_buf[0xc];
-	int grammatik_zustand = 0;
-	int erfolg_flag = 0;
-	int art = 0;
+	int grammatik_zustand;
+	int art;
+	int erfolg_flag = art = grammatik_zustand = 0;
 	char muster[0x10] = "XXXXXXXXX";
 	int i = 0;
 	TEXT_TIME spielzeit;
