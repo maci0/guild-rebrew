@@ -3621,3 +3621,11 @@ src/Develop/Units/net/nt_FlushSend.c	src/Develop/Units/net/net.c	moved	proven	nt
 src/Develop/Units/net/nt_GetLocalIp.c	src/Develop/Units/net/net.c	moved	proven	nt_GetLocalIp	unit net.c: the clients link it as one run behind msx.c from the function that cites the file on; the server file holds the same functions
 src/Develop/Units/d3/d3_WriteSceneFile.c	src/Develop/Units/d3/d3_SaveScene.c	moved	proven	d3_SaveScene	the file follows the new name of its function
 src/Develop/Units/d3/gv_SpawnIfPending.c	src/Develop/Units/d3/d3_ReleaseModelIfUsed.c	moved	proven	d3_ReleaseModelIfUsed	the file follows the new name of its function
+src/Develop/Units/Msx/msx_thread.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_RunTrackThread	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/msx_thread.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_InitDrivers	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/msx_ShutdownDrivers.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_ShutdownDrivers	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/SetMasterVolume.c	src/Develop/Units/Msx/msx.c	moved	proven	SetMasterVolume	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/msx_SetAmbientVolume.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_SetAmbientVolume	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/msx_SetFadeDuration.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_SetFadeDuration	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/msx_UpdateTracks.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_UpdateTracks	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/Msx/FadeMasterVolume.c	src/Develop/Units/Msx/msx.c	moved	proven	FadeMasterVolume	unit msx.c: run around the functions of the attested file, which hold the track table and its thread

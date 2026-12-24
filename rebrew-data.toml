@@ -24758,11 +24758,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "CRITICAL_SECTION"
 name = "msx_TrackLock"
 section = ".bss"
-file = "src/Develop/Units/Msx/msx_thread.c"
+file = "src/Develop/Units/Msx/msx.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T16:00:34+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:19+00:00"
 size = 24
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDTL.0x014cc5a0".verification]
 status = "DISPLACED"

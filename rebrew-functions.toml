@@ -44002,13 +44002,14 @@ kind = "FUNCTION"
 ["GOLD.0x00423770"]
 size = 182
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-19T14:33:50+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_RunTrackThread"
 kind = "FUNCTION"
 name = "msx_RunTrackThread"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLD.0x00423770".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -44035,13 +44036,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00423830"]
 size = 172
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-19T14:34:50+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_InitDrivers"
 kind = "FUNCTION"
 name = "msx_InitDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLD.0x00423830".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -44080,13 +44082,14 @@ updated_by = "test"
 ["GOLD.0x004238e0"]
 size = 77
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:04:22+00:00"
-file = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_ShutdownDrivers"
 symbol = "_msx_ShutdownDrivers"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
 ["GOLD.0x004238e0".verification]
 source_hash = "9c83c625dc167b320000ca95dd7345a0f95e2bfc4d1e8d5e480c9d7c7b113b46"
@@ -44212,12 +44215,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 168
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:31+00:00"
-file = "src/Develop/Units/Msx/SetMasterVolume.c"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_SetMasterVolume"
 kind = "FUNCTION"
 name = "SetMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
 ["GOLD.0x004239a0".verification]
 source_hash = "c9cd319ba3c242222fd865b83fc70c7fe07efadcc6d97d023aa853b53abc761f"
@@ -44245,13 +44249,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_SetAmbientVolume"
 name = "msx_SetAmbientVolume"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolumeImpl.c"
+moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
 ["GOLD.0x00423a50".verification]
 source_hash = "f4610b3597856a742392b868b4a3f74cead2bc8d248cc5877481af71d91e4840"
@@ -44391,13 +44395,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 10
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:23+00:00"
-file = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_SetFadeDuration"
 kind = "FUNCTION"
 name = "msx_SetFadeDuration"
 similarity = 100.0
-moved_from = "src/Develop/Units/Msx/msx_SetAudioFadeDuration.c"
+moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
 ["GOLD.0x00423e70".verification]
 source_hash = "747e08211adf3df22aa63fbbe7ddde652453b0159a54ef1f98cb752b557e5549"
@@ -44424,13 +44428,14 @@ measured_at = "2026-12-24T20:27:29+00:00"
 ["GOLD.0x00423e80"]
 size = 791
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:57:26+00:00"
-file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_UpdateTracks"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
 ["GOLD.0x00423e80".verification]
 source_hash = "7edd684b1647010a8fcbbdd74e1d6c7c38077bf1d3f30567aa5ac8e869ea66c7"
@@ -44530,12 +44535,13 @@ updated_by = "test"
 size = 175
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:31+00:00"
-file = "src/Develop/Units/Msx/FadeMasterVolume.c"
+updated_at = "2026-12-24T20:45:23+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "FadeMasterVolume"
 symbol = "_FadeMasterVolume"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
 [["GOLD.0x004241a0".binding_history]]
 action = "rebind"
@@ -389673,13 +389679,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00423770"]
 size = 182
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_RunTrackThread"
 kind = "FUNCTION"
 symbol = "_msx_RunTrackThread"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDDE.0x00423770".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -389706,13 +389713,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00423830"]
 size = 172
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_InitDrivers"
 kind = "FUNCTION"
 symbol = "_msx_InitDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDDE.0x00423830".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -389739,13 +389747,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x004238e0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_ShutdownDrivers"
 kind = "FUNCTION"
 symbol = "_msx_ShutdownDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
 ["GOLDDE.0x004238e0".verification]
 source_hash = "9c83c625dc167b320000ca95dd7345a0f95e2bfc4d1e8d5e480c9d7c7b113b46"
@@ -389805,13 +389814,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x004239a0"]
 size = 168
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/SetMasterVolume.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "SetMasterVolume"
 kind = "FUNCTION"
 symbol = "_SetMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
 ["GOLDDE.0x004239a0".verification]
 source_hash = "c9cd319ba3c242222fd865b83fc70c7fe07efadcc6d97d023aa853b53abc761f"
@@ -389839,13 +389849,13 @@ measured_at = "2026-12-24T20:29:30+00:00"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_SetAmbientVolume"
 kind = "FUNCTION"
 symbol = "_msx_SetAmbientVolume"
 similarity = 100.0
-moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolumeImpl.c"
+moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
 ["GOLDDE.0x00423a50".verification]
 source_hash = "f4610b3597856a742392b868b4a3f74cead2bc8d248cc5877481af71d91e4840"
@@ -389972,13 +389982,13 @@ measured_at = "2026-12-24T20:29:30+00:00"
 size = 10
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:10:29+00:00"
-file = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_SetFadeDuration"
 kind = "FUNCTION"
 symbol = "_msx_SetFadeDuration"
 similarity = 100.0
-moved_from = "src/Develop/Units/Msx/msx_SetAudioFadeDuration.c"
+moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
 ["GOLDDE.0x00423e70".verification]
 source_hash = "747e08211adf3df22aa63fbbe7ddde652453b0159a54ef1f98cb752b557e5549"
@@ -390005,13 +390015,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x00423e80"]
 size = 791
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:42:41+00:00"
-file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_UpdateTracks"
 kind = "FUNCTION"
 symbol = "_msx_UpdateTracks"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
 ["GOLDDE.0x00423e80".verification]
 source_hash = "7edd684b1647010a8fcbbdd74e1d6c7c38077bf1d3f30567aa5ac8e869ea66c7"
@@ -390044,13 +390055,14 @@ updated_by = "test"
 ["GOLDDE.0x004241a0"]
 size = 175
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/FadeMasterVolume.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:29+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "FadeMasterVolume"
 kind = "FUNCTION"
 symbol = "_FadeMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
 ["GOLDDE.0x004241a0".verification]
 source_hash = "0ec9f793d493e0ad755c36e203157a09ef9f7f83cdcbbe7971fdbbe7f2317614"
@@ -550853,13 +550865,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041ca60"]
 size = 182
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_RunTrackThread"
 kind = "FUNCTION"
 symbol = "_msx_RunTrackThread"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDDETL.0x0041ca60".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -550886,13 +550899,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041cb20"]
 size = 172
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_InitDrivers"
 kind = "FUNCTION"
 symbol = "_msx_InitDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDDETL.0x0041cb20".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -550919,13 +550933,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041cbd0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_ShutdownDrivers"
 kind = "FUNCTION"
 symbol = "_msx_ShutdownDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
 ["GOLDDETL.0x0041cbd0".verification]
 source_hash = "9c83c625dc167b320000ca95dd7345a0f95e2bfc4d1e8d5e480c9d7c7b113b46"
@@ -550985,13 +551000,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041cc90"]
 size = 168
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/Msx/SetMasterVolume.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "SetMasterVolume"
 kind = "FUNCTION"
 symbol = "_SetMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
 ["GOLDDETL.0x0041cc90".verification]
 source_hash = "c9cd319ba3c242222fd865b83fc70c7fe07efadcc6d97d023aa853b53abc761f"
@@ -551019,12 +551035,13 @@ measured_at = "2026-12-24T20:29:51+00:00"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T11:05:33+00:00"
-file = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_SetAmbientVolume"
 kind = "FUNCTION"
 symbol = "_msx_SetAmbientVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
 ["GOLDDETL.0x0041cd40".verification]
 source_hash = "f4610b3597856a742392b868b4a3f74cead2bc8d248cc5877481af71d91e4840"
@@ -551150,13 +551167,14 @@ measured_at = "2026-12-24T20:29:51+00:00"
 ["GOLDDETL.0x0041d160"]
 size = 10
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:29:51+00:00"
-file = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_SetFadeDuration"
 kind = "FUNCTION"
 symbol = "_msx_SetFadeDuration"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
 ["GOLDDETL.0x0041d160".verification]
 source_hash = "747e08211adf3df22aa63fbbe7ddde652453b0159a54ef1f98cb752b557e5549"
@@ -551194,13 +551212,14 @@ updated_by = "verify"
 ["GOLDDETL.0x0041d170"]
 size = 791
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:51:34+00:00"
-file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "msx_UpdateTracks"
 kind = "FUNCTION"
 symbol = "_msx_UpdateTracks"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
 ["GOLDDETL.0x0041d170".verification]
 source_hash = "7edd684b1647010a8fcbbdd74e1d6c7c38077bf1d3f30567aa5ac8e869ea66c7"
@@ -551233,13 +551252,14 @@ updated_by = "test"
 ["GOLDDETL.0x0041d490"]
 size = 175
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/Msx/FadeMasterVolume.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:34+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 name = "FadeMasterVolume"
 kind = "FUNCTION"
 symbol = "_FadeMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
 ["GOLDDETL.0x0041d490".verification]
 source_hash = "0ec9f793d493e0ad755c36e203157a09ef9f7f83cdcbbe7971fdbbe7f2317614"
@@ -742911,13 +742931,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x0041fa10"]
 size = 182
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-19T14:33:50+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_RunTrackThread"
 kind = "FUNCTION"
 name = "msx_RunTrackThread"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDTL.0x0041fa10".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -742944,13 +742965,14 @@ measured_at = "2026-12-24T20:27:49+00:00"
 ["GOLDTL.0x0041fad0"]
 size = 172
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-19T14:34:50+00:00"
-file = "src/Develop/Units/Msx/msx_thread.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:16+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_InitDrivers"
 kind = "FUNCTION"
 name = "msx_InitDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDTL.0x0041fad0".verification]
 source_hash = "a2c46b15d756cff717f38faffc5ab1899fdd001b23956a6bdde1b545b84cb9be"
@@ -743002,12 +743024,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_ShutdownDrivers"
 kind = "FUNCTION"
 name = "msx_ShutdownDrivers"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_ShutdownDrivers.c"
 
 ["GOLDTL.0x0041fb80".verification]
 source_hash = "9c83c625dc167b320000ca95dd7345a0f95e2bfc4d1e8d5e480c9d7c7b113b46"
@@ -743101,12 +743124,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 168
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-file = "src/Develop/Units/Msx/SetMasterVolume.c"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_SetMasterVolume"
 kind = "FUNCTION"
 name = "SetMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/SetMasterVolume.c"
 
 ["GOLDTL.0x0041fc80".verification]
 source_hash = "c9cd319ba3c242222fd865b83fc70c7fe07efadcc6d97d023aa853b53abc761f"
@@ -743134,12 +743158,13 @@ measured_at = "2026-12-24T20:27:49+00:00"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T11:05:33+00:00"
-file = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_SetAmbientVolume"
 kind = "FUNCTION"
 name = "msx_SetAmbientVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_SetAmbientVolume.c"
 
 ["GOLDTL.0x0041fd30".verification]
 source_hash = "f4610b3597856a742392b868b4a3f74cead2bc8d248cc5877481af71d91e4840"
@@ -743466,13 +743491,14 @@ measured_at = "2026-10-31T05:58:30+00:00"
 ["GOLDTL.0x00420200"]
 size = 10
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T20:27:49+00:00"
-file = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_SetFadeDuration"
 kind = "FUNCTION"
 name = "msx_SetFadeDuration"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_SetFadeDuration.c"
 
 ["GOLDTL.0x00420200".verification]
 source_hash = "747e08211adf3df22aa63fbbe7ddde652453b0159a54ef1f98cb752b557e5549"
@@ -743504,13 +743530,14 @@ updated_by = "verify"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:11:27+00:00"
-file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 name = "msx_UpdateTracks"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 
 ["GOLDTL.0x00420210".verification]
 source_hash = "7edd684b1647010a8fcbbdd74e1d6c7c38077bf1d3f30567aa5ac8e869ea66c7"
@@ -743556,12 +743583,13 @@ updated_by = "test"
 size = 175
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
-file = "src/Develop/Units/Msx/FadeMasterVolume.c"
+updated_at = "2026-12-24T20:45:39+00:00"
+file = "src/Develop/Units/Msx/msx.c"
 symbol = "_FadeMasterVolume"
 kind = "FUNCTION"
 name = "FadeMasterVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/FadeMasterVolume.c"
 
 ["GOLDTL.0x00420530".verification]
 source_hash = "0ec9f793d493e0ad755c36e203157a09ef9f7f83cdcbbe7971fdbbe7f2317614"

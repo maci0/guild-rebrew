@@ -339,7 +339,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/Msx/sb_StartVoice.c
     src/Develop/Units/Msx/sb_IsSampleType2.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_ResumeSample.c
-    src/Develop/Units/Msx/msx_UpdateTracks.c)
+    src/Develop/Units/Msx/msx_sample_accessors.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
     src/Develop/Units/d3/d3_SetViewport.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
