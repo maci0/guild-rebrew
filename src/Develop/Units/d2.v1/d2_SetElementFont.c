@@ -1,53 +1,38 @@
-#ifdef REBREW_GOLD
-/* clang-format off */
-#include "Develop/Units/d2.v1/gold_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
-
-#include "Develop/client_types.h"
-/* clang-format on */
-extern Tex_102d278 g_fa6158[];
-
-/* ADDRESS: GOLD 0x004760a0 */
-/* ADDRESS: GOLDDE 0x004760b0 */
-void d2_SetElementFont(int id, int value)
-{
-	GuiEnt* s;
-
-	s = &d2_Controls[id];
-	s->font = value;
-	switch (s->kind) {
-	case 0x40:
-		d2_Windows[s->bild_offset].font = value;
-		break;
-	case 0x41:
-		g_fa6158[s->bild_offset].i[0] = value;
-		break;
-	}
-}
-#else
-/* clang-format off */
-#include "Develop/client_types.h"
-/* clang-format on */
-extern Tex_102d278 g_102d278[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/Units/d2.v1/d2_window_view.h"
+#include "Develop/client_types.h"
 /* clang-format on */
 
+/* Text box records and the offset of the font of a window. */
+#ifdef REBREW_GOLD
+#define TEXT_BOXES g_fa6158
+#define WINDOW_FONT 0x27c
+typedef short WINDOW_FONT_ID;
+#else
+#define TEXT_BOXES g_102d278
+#define WINDOW_FONT 0x28c
+typedef int WINDOW_FONT_ID;
+#endif
+extern Tex_102d278 TEXT_BOXES[];
+
+/* ADDRESS: GOLD 0x004760a0 */
 /* ADDRESS: GOLDTL 0x00472900 */
 /* ADDRESS: GOLDDETL 0x00465ac0 */
-void d2_SetElementFont(int i, int v)
+/* ADDRESS: GOLDDE 0x004760b0 */
+void d2_SetElementFont(int id, int font)
 {
-	D2_CONTROL_TL* e;
+	D2_GUI_CONTROL* control;
 
-	e = &((D2_CONTROL_TL*) d2_Controls)[i];
-	*(int*) &e->font = v;
-	switch (*&e->kind) {
+	control = &((D2_GUI_CONTROL*) d2_Controls)[id];
+	control->font = font;
+	switch (control->kind) {
 	case 0x40:
-		*(int*) (((int) &d2_Controls + 0x32c) + *&e->value_088 * 0x3cc) = v;
+		*(WINDOW_FONT_ID*) ((char*) &d2_Windows[control->value_088] + WINDOW_FONT) = font;
 		break;
 	case 0x41:
-		*(int*) ((int) &g_102d278 + *(int*) &e->value_088 * 0x160) = v;
+		TEXT_BOXES[control->value_088].i[0] = font;
 		break;
 	}
 }
-#endif
