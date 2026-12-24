@@ -1,8 +1,9 @@
-/* AI: a master decides to recruit thieves (Gesetze/slavery economy screen logic). */
+/* AI: hourly decisions of a master thief: supplies, burglary, attack, kidnapping or pickpocketing. */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
@@ -30,647 +31,494 @@ typedef struct GOLDTL_Msg481 {
 	int f80; /* 0x80 */
 	char pad84[0x74];
 } GOLDTL_Msg481; /* SIZE 0xf8 */
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int gm_GameTime;
-extern unsigned char gm_CrimeGrid[];
+extern pos14_7f4c00 gm_GameTime;
 extern LightState ai_MeisterDebugState;
-extern unsigned short gm_GameTimeHour;
 extern char* lpObjektePROT;
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* ai_TrackedGoodPlanEntries;
 extern unsigned short* gm_CityEntity;
 
-int gm_QueryEntities(int, int, int, ...);
-int gm_NextEntityQueryMatch(void);
-int gm_ResolveEntityById(int, int*, int, int);
-void ai_CollectGoodsResources(int, int);
-void ai_PlanMeisterSupplies(int, int, int);
-void ai_ArmMeisterWorkers(int, int);
-void ai_MeisterCollectTrans(int);
-void ai_MeisterTrade(int, int);
-void ai_ManageMeisterWorkers(int);
-void gm_TryAutoUpgradeBuildingSlots(int, int, int);
-void ai_RequestAusbauUpgrade(int, int, int);
-void ai_BuyStallGoods(int);
-void ai_FlagIdleWorkersForRecovery(int);
-void ai_DispatchWorkerRecovery(int);
-void ai_CalcAngriff(int, int);
-int gm_SearchTable67(int);
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
+
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_ResolveEntityById(int, OBJECT_INSTANCE**, int, int);
+void ai_CollectGoodsResources(ENTITY_SLOT*, OBJECT_INSTANCE*);
+void ai_PlanMeisterSupplies(ENTITY_SLOT*, OBJECT_INSTANCE*, int);
+void ai_ArmMeisterWorkers(ENTITY_SLOT*, OBJECT_INSTANCE*);
+void ai_MeisterCollectTrans(ENTITY_SLOT*);
+int ai_MeisterTrade(ENTITY_SLOT*, OBJECT_INSTANCE*);
+void ai_ManageMeisterWorkers(ENTITY_SLOT*);
+void gm_TryAutoUpgradeBuildingSlots(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
+void ai_RequestAusbauUpgrade(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
+void ai_BuyStallGoods(ENTITY_SLOT*);
+void ai_FlagIdleWorkersForRecovery(ENTITY_SLOT*);
+void ai_DispatchWorkerRecovery(ENTITY_SLOT*);
+void ai_CalcAngriff(ENTITY_SLOT*, int);
+BUILDING_RECORD* gm_SearchTable67(int);
 int gm_PosToStatsGrid(int, int*, int*);
-int gm_CalcOwnerAndStockValue(unsigned char*, int);
-int gm_AccumulateTyped2(unsigned char*);
-int gm_CheckEntityType(unsigned char*);
+int gm_CalcOwnerAndStockValue(BUILDING_RECORD*, int);
+int gm_AccumulateTyped2(ENTITY_SLOT*);
+int gm_CheckEntityType(BUILDING_RECORD*);
 int gm_GetBuildingTypeCategory(unsigned int);
-int he_HasNoActiveAction0x62(unsigned char*);
+int he_HasNoActiveAction0x62(BUILDING_RECORD*);
 void cm_SendCopyEntityData(GOLDTL_Msg481*);
-int he_StartHandlungSearch(int, int, int, int, int);
-int he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 unsigned short gm_RandomMod(int);
-float gm_RandomFloat01(void);
+double gm_RandomFloat01(void);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
+#define HOME ((BUILDING_RECORD*) meister->home_building.p)
+#define MEISTER_NAME ((char*) &meister->f_30)
 
-typedef struct Master47de Master47de;
-
-extern char gm_SlotTableKindView[];
-extern unsigned char g_entity_base[];
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDETL 0x00470360 */
 /* ADDRESS: GOLDDE 0x00481ef0 */
-void ai_CalcMeisterDiebe(Master47de* master)
+void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 {
-	ENTITY_SLOT* meister;
+	OBJECT_INSTANCE* objekt;
+	OBJECT_INSTANCE* lager;
+	OBJECT_INSTANCE* besitzer;
+	BUILDING_RECORD* gebaeude;
+	BUILDING_RECORD* ziel;
+	BUILDING_PROTOTYPE* prototyp;
+	HE_ACTION_RECORD* handlung;
 	GOLDTL_Msg481 nachricht;
 	char text_buf[0x400];
-	float faktor = 0.0f;
+	float faktor;
 	float max_faktor;
-	int treffer;
-	int i;
-	int zentrum_x;
 	float beste_wertung;
+	float wert;
+	int zentrum_x;
 	int zentrum_y;
-	int lager_handle;
-	char* besitzer;
-	unsigned char* objekt_ent;
+	int treffer;
 	int summe;
-	int such_treffer;
 	int auswahl;
-	int j;
 	int ressourcen_zahl;
-	unsigned char* ressourcen_zeiger;
-	unsigned char* bester;
-	unsigned char* objekt_handle;
+	int anzahl;
+	int i;
+	int j;
 
-	meister = (ENTITY_SLOT*) master;
-	objekt_handle = 0;
-	lager_handle = (int) objekt_handle;
-	such_treffer = gm_QueryEntities(*(int*) (meister->home_building.s32 + 0x5d), 2, 6, 0, 0x116);
-	for (;;) {
-		if (such_treffer == 0) {
-			break;
-		}
-		if (gm_ResolveEntityById(0, (int*) &objekt_ent, 0, *(int*) (such_treffer + 6)) != 0 &&
-			*(
-				((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) ((OBJECT_INSTANCE*) objekt_ent)->type.u16])
-			) == 2) {
-			objekt_handle = (unsigned char*) such_treffer;
-		}
-		such_treffer = gm_NextEntityQueryMatch();
-		if (objekt_handle == 0) {
-			continue;
-		}
-		break;
-	}
-	lager_handle = (int) objekt_handle;
-	if (objekt_handle == 0) {
-		goto common;
-	}
-	ai_ProductionGoodsCount = 0;
-	ai_ResourceRequestCount = 0;
-	ai_CollectGoodsResources((int) meister, (int) objekt_handle);
-	ai_PlanMeisterSupplies((int) meister, (int) objekt_handle, *(int*) (meister->home_building.s32 + 0x39));
-	ai_ArmMeisterWorkers((int) meister, (int) objekt_handle);
-	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
-		j = 0;
-		if (ai_TrackedGoodPlanCount < 4) {
-			ressourcen_zahl = ai_ResourceRequestCount;
-			ressourcen_zeiger = (unsigned char*) ai_ResourceRequests;
-			do {
-				if (j >= ressourcen_zahl) {
-					break;
-				}
-				{
-					unsigned char* src = ressourcen_zeiger;
-					ressourcen_zeiger = ressourcen_zeiger + 0x40;
-					memcpy(&ai_TrackedGoodPlanEntries[ai_TrackedGoodPlanCount * 0x40], src, 0x40);
-				}
-				ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
-				j = j + 1;
-			} while (ai_TrackedGoodPlanCount < 4);
+	lager = 0;
+	for (objekt = gm_QueryEntities(HOME->object_list_head.s32, 2, 6, 0, 0x116); !lager && objekt;
+		 objekt = gm_NextEntityQueryMatch()) {
+		if (gm_ResolveEntityById(0, &besitzer, 0, objekt->parent_entity_id.s32) &&
+			((OBJECT_PROTOTYPE*) lpObjektePROT)[besitzer->type.u16].kind == 2) {
+			lager = objekt;
 		}
 	}
-	ai_MeisterCollectTrans((int) meister);
-	ai_MeisterTrade((int) meister, lager_handle);
-common:
-	ai_ManageMeisterWorkers((int) meister);
-	gm_TryAutoUpgradeBuildingSlots(lager_handle, (int) meister, 10);
-	ai_RequestAusbauUpgrade(lager_handle, (int) meister, 10);
-	ai_BuyStallGoods((int) meister);
-	if (gm_QueryEntities(*(int*) (meister->home_building.s32 + 0x5d), 2, 6, 0, 0x60) != 0) {
-		ai_FlagIdleWorkersForRecovery((int) meister);
+	if (lager) {
+		ai_ProductionGoodsCount = 0;
+		ai_ResourceRequestCount = 0;
+		ai_CollectGoodsResources(meister, lager);
+		ai_PlanMeisterSupplies(meister, lager, HOME->ai_budget_allowance);
+		ai_ArmMeisterWorkers(meister, lager);
+		if (ai_MeisterDebugState.owner == meister->home_building.p) {
+			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceRequestCount; i++) {
+				ai_MeisterDebugState.lights[ai_MeisterDebugState.count] = ai_ResourceRequests[i];
+				ai_MeisterDebugState.count++;
+			}
+		}
+		ai_MeisterCollectTrans(meister);
+		ai_MeisterTrade(meister, lager);
 	}
-	ai_DispatchWorkerRecovery((int) meister);
-	if (gm_GameTimeHour <= 6 || (meister->entity_id.s32 + ((unsigned int) gm_GameTimeHour & 0xffff)) % 3 != 0) {
-		meister->f_1b4.u32 = meister->f_1b4.u32 & 0xffffffdf;
-		return;
+	ai_ManageMeisterWorkers(meister);
+	gm_TryAutoUpgradeBuildingSlots(lager, meister, 10);
+	ai_RequestAusbauUpgrade(lager, meister, 10);
+	ai_BuyStallGoods(meister);
+	if (gm_QueryEntities(HOME->object_list_head.s32, 2, 6, 0, 0x60)) {
+		ai_FlagIdleWorkersForRecovery(meister);
 	}
-	if ((meister->f_1b4.u32 & 0x20) != 0) {
-		return;
-	}
-	meister->f_1b4.u32 = meister->f_1b4.u32 | 0x20;
-	summe = 0;
-	treffer = 0;
-	{
-		for (i = 0; i < 0x300; i++) {
-			ressourcen_zeiger = (unsigned char*) gm_EntitySlotTable + i * sizeof(ENTITY_RECORD);
-			if (ressourcen_zeiger[8] > 0 && *(unsigned short*) ressourcen_zeiger != 0xffff &&
-				ressourcen_zeiger[2] != 0x0a && *(int*) (ressourcen_zeiger + 0x16c) == meister->home_building.s32 &&
-				ressourcen_zeiger[0x165] != 0 && *(unsigned char**) (ressourcen_zeiger + 0x184) != 0 &&
-				*(int*) (*(unsigned char**) (ressourcen_zeiger + 0x184) + 0x2c) ==
-					*(int*) (*(int*) (ressourcen_zeiger + 0x16c) + 1)) {
-				summe = summe + 1;
-				if (*(int*) (ressourcen_zeiger + 0x17c) == 0) {
-					treffer = treffer + 1;
+	ai_DispatchWorkerRecovery(meister);
+
+	if ((unsigned short) gm_GameTime.b > 6 && ((unsigned short) gm_GameTime.b + meister->entity_id.u32) % 3 == 0) {
+		if (meister->f_1b4.s32 & 0x20) {
+			return;
+		}
+		meister->f_1b4.s32 |= 0x20;
+
+		/* helpers at home, and those without a task */
+		summe = 0;
+		treffer = 0;
+		for (i = 0; i < 768; i++) {
+			if (ENTITIES[i].health.u8 > 0 && ENTITIES[i].entity_index.u16 != 0xffff &&
+				ENTITIES[i].entity_state.u8 != 0xa && ENTITIES[i].home_building.p == meister->home_building.p &&
+				ENTITIES[i].role_id.u8 && ENTITIES[i].character_instance.p &&
+				*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+					((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
+				summe++;
+				if (!ENTITIES[i].f_17c.p) {
+					treffer++;
 				}
 			}
 		}
-	}
-	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
-		ai_MeisterHelperCount = treffer;
-		if (meister->ai_target_entity_id != -1) {
-			ai_MeisterAssignedEntityId = gm_SearchTable67(meister->ai_target_entity_id);
+		if (ai_MeisterDebugState.owner == meister->home_building.p) {
+			ai_MeisterHelperCount = treffer;
+			if (meister->ai_target_entity_id != -1) {
+				ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->ai_target_entity_id);
+			}
 		}
-	}
-	j = summe >> 1;
-	if (j >= summe - j) {
-		j = summe - j;
-	}
-	if (treffer < j) {
-		besitzer = (char*) (((unsigned char*) meister) + 0x30);
-		sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s hat gerade keine Leute...", besitzer);
-		return;
-	}
-	{
-		unsigned char type = ((unsigned char*) ((
-			int
-		) gm_SlotTableKindView))[(unsigned int) (*(unsigned short*) (meister->home_building.s32 + 0x27)) * 0x21c];
-		if (type == 6 || type == 7) {
-			auswahl = gm_RandomMod(2) & 0xffff;
-			if (auswahl != 0 && meister->ai_target_entity_id != -1 && (gm_RandomMod(2) & 0xffff) != 0) {
-				goto L176c;
+		if (treffer < MIN(summe >> 1, summe - (summe >> 1))) {
+			sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s hat gerade keine Leute...", MEISTER_NAME);
+			return;
+		}
+
+		if (ENTITIES[HOME->slot_index.u16].entity_state.u8 != 6 &&
+			ENTITIES[HOME->slot_index.u16].entity_state.u8 != 7) {
+			if (gm_RandomFloat01() > 0.85 && treffer >= 3 && gm_GameTime.a >= 7 - gm_DifficultyLevel) {
+				auswahl = 3;
+			}
+			else {
+				auswahl = gm_RandomMod(3);
 			}
 		}
 		else {
-			if (gm_RandomFloat01() > 0.85 && treffer >= 3 && gm_GameTime >= 7 - gm_DifficultyLevel) {
-				goto L1e70;
-			}
-			auswahl = gm_RandomMod(3) & 0xffff;
-		}
-	}
-	if (auswahl == 1) {
-		if (gm_RandomFloat01() < 0.95) {
-			goto L2267;
-		}
-		besitzer = (char*) (((unsigned char*) meister) + 0x30);
-		sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte entf\374hren", besitzer);
-		max_faktor = 0;
-		zentrum_y = 8;
-		zentrum_x = 8;
-		{
-			int pa;
-			int qa;
-			int b;
-			for (pa = (int) gm_CrimeGrid + 2; pa < (int) gm_CrimeGrid + 0xc2; pa = pa + 0x18) {
-				qa = pa;
-				for (b = 8; b != 0; b--) {
-					float f = (float) *(unsigned short*) (qa - 2) * 0.125f + (float) *(unsigned short*) qa;
-					if (!(max_faktor > f)) {
-						max_faktor = f;
-					}
-					qa = qa + 0xc0;
-				}
+			auswahl = gm_RandomMod(2);
+			if (auswahl && meister->ai_target_entity_id != -1 && gm_RandomMod(2)) {
+				auswahl = 0;
 			}
 		}
-		goto L1e81;
-	}
-	if (auswahl == 0) {
-		goto L176c;
-	}
-	if (auswahl == 3) {
-		goto L1e70;
-	}
-	if (auswahl > 1) {
-		goto L2267;
-	}
-	return;
 
-L176c:
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte einbrechen", besitzer);
-	if (meister->ai_target_entity_id != -1) {
-		bester = ressourcen_zeiger = (unsigned char*) gm_SearchTable67(meister->ai_target_entity_id);
-		/* NOLINTBEGIN(bugprone-branch-clone): native clears target on null or same-town. */
-		if (ressourcen_zeiger == 0) {
-			meister->ai_target_entity_id = -1;
+		/* kidnapping is rare */
+		if (auswahl == 1 && gm_RandomFloat01() < 0.95) {
+			auswahl = 2;
 		}
-		else if (
-			*(unsigned short*) (ressourcen_zeiger + 0x27) == *(unsigned short*) (meister->home_building.s32 + 0x27)
-		) {
-			meister->ai_target_entity_id = -1;
-		}
-		/* NOLINTEND(bugprone-branch-clone) */
-	}
-	if (meister->ai_target_entity_id == -1) {
-		max_faktor = 0;
-		zentrum_x = 8;
-		zentrum_y = 8;
-		{
-			int pa;
-			int qa;
-			int b;
-			for (pa = (int) gm_CrimeGrid + 2; pa < (int) gm_CrimeGrid + 0xc2; pa = pa + 0x18) {
-				qa = pa;
-				for (b = 8; b != 0; b--) {
-					float f = (float) *(unsigned short*) (qa - 2) * 0.125f + (float) *(unsigned short*) qa;
-					if (!(max_faktor > f)) {
-						max_faktor = f;
-					}
-					qa = qa + 0xc0;
+
+		/* burglary, or spying first */
+		if (auswahl == 0) {
+			sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte einbrechen", MEISTER_NAME);
+			if (meister->ai_target_entity_id != -1) {
+				ziel = gm_SearchTable67(meister->ai_target_entity_id);
+				/* NOLINTBEGIN(bugprone-branch-clone): native clears target on null or same-town. */
+				if (!ziel) {
+					meister->ai_target_entity_id = -1;
 				}
+				else if (ziel->slot_index.u16 == HOME->slot_index.u16) {
+					meister->ai_target_entity_id = -1;
+				}
+				/* NOLINTEND(bugprone-branch-clone) */
 			}
-		}
-		if (max_faktor == 0.0f) {
-			max_faktor = 1.0f;
-		}
-		bester = 0;
-		i = 0x100;
-		ressourcen_zeiger = lpGebaeudeINST;
-		for (;;) {
-			if (*ressourcen_zeiger != 0) {
-				unsigned char* bld =
-					(unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *ressourcen_zeiger];
-				unsigned short hid = *(unsigned short*) (ressourcen_zeiger + 0x27);
-				unsigned short hsel = *(unsigned short*) (meister->home_building.s32 + 0x27);
-				if (hid != hsel && hid != 0xffff && (ressourcen_zeiger[0x5a] & 1) == 0 && hid != *gm_CityEntity &&
-					gm_CheckEntityType(ressourcen_zeiger) == 0 && *bld != '!' &&
-					he_HasNoActiveAction0x62(ressourcen_zeiger) != 0) {
-					int node = *(int*) (ressourcen_zeiger + 0x61);
-					if (node == 0 || gm_PosToStatsGrid(node + 0x4c, &zentrum_x, &zentrum_y) == 0) {
-						faktor = 0;
-					}
-					else {
-						int off = (zentrum_y + zentrum_x * 8) * 0x18;
-						faktor = 1.0f - ((float) *(unsigned short*) (gm_CrimeGrid + off) * 0.125f +
-										 (float) *(unsigned short*) (gm_CrimeGrid + off + 2)) /
-											max_faktor;
-					}
-					j = gm_GetBuildingProtLevel(ressourcen_zeiger);
-					faktor = (8.0f - (float) j) * faktor * 0.5;
-					faktor = (float) (gm_RandomMod(100) & 0xffff) * faktor * 0.01;
-					if (bester == 0) {
-						beste_wertung = faktor;
-					}
-					else {
-						int a2 = gm_CalcOwnerAndStockValue(ressourcen_zeiger, lager_handle != 0);
-						float fa = (float) a2 * faktor;
-						int b2 = gm_CalcOwnerAndStockValue(bester, lager_handle != 0);
-						if (!(fa > (float) b2 * beste_wertung)) {
-							goto L1a0c2;
+			if (meister->ai_target_entity_id == -1) {
+				max_faktor = 0.0f;
+				for (zentrum_y = 0; zentrum_y < 8; zentrum_y++) {
+					for (zentrum_x = 0; zentrum_x < 8; zentrum_x++) {
+						wert = (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
+							   (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].supply;
+						if (!(max_faktor > wert)) {
+							max_faktor = wert;
 						}
-						beste_wertung = faktor;
 					}
-					bester = ressourcen_zeiger;
+				}
+				if (max_faktor == 0.0f) {
+					max_faktor = 1.0f;
+				}
+				ziel = 0;
+				for (i = 0, gebaeude = (BUILDING_RECORD*) lpGebaeudeINST; i < 256; i++, gebaeude++) {
+					if (gebaeude->type.u8) {
+						prototyp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[gebaeude->type.u8];
+						if (gebaeude->slot_index.u16 != HOME->slot_index.u16 && gebaeude->slot_index.u16 != 0xffff &&
+							!(gebaeude->state_flags.u8[0] & 1) && gebaeude->slot_index.u16 != *gm_CityEntity &&
+							!gm_CheckEntityType(gebaeude) && prototyp->category != 0x21 &&
+							he_HasNoActiveAction0x62(gebaeude)) {
+							if (gebaeude->scene_object.p &&
+								gm_PosToStatsGrid(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
+								faktor = 1.0f - ((unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
+												 (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].supply) /
+													max_faktor;
+							}
+							else {
+								faktor = 0.0f;
+							}
+							faktor = (8.0f - gm_GetBuildingProtLevel((unsigned char*) gebaeude)) * faktor * 0.5;
+							faktor = gm_RandomMod(100) * faktor * 0.01;
+							/* NOLINTNEXTLINE(bugprone-branch-clone): native keeps both stores. */
+							if (!ziel) {
+								beste_wertung = faktor;
+								ziel = gebaeude;
+							}
+							else if (
+								gm_CalcOwnerAndStockValue(gebaeude, lager != 0) * faktor >
+								gm_CalcOwnerAndStockValue(ziel, lager != 0) * beste_wertung
+							) {
+								beste_wertung = faktor;
+								ziel = gebaeude;
+							}
+						}
+					}
+				}
+				if (ziel) {
+					meister->ai_target_entity_id = ziel->entity_id.s32;
+				}
+				else {
+					meister->ai_target_entity_id = -1;
 				}
 			}
-		L1a0c2:
-			ressourcen_zeiger = ressourcen_zeiger + 0xa9;
-			if (--i == 0) {
-				break;
-			}
-		}
-		if (bester == 0) {
-			meister->ai_target_entity_id = -1;
-			goto L2267;
-		}
-		meister->ai_target_entity_id = *(int*) (bester + 1);
-	}
-	if (bester == 0) {
-		goto L2267;
-	}
-	such_treffer = gm_QueryEntities(*(int*) (meister->home_building.s32 + 0x5d), 1, 0, 0xca);
-	for (;;) {
-		if (such_treffer == 0) {
-			goto Lcae;
-		}
-		if (*(int*) (such_treffer + 0x2a) == *(int*) (bester + 1)) {
-			if (*(unsigned char*) (such_treffer + 0x37) >= 0x5f) {
-				break;
-			}
-			faktor = (float) *(unsigned char*) (such_treffer + 0x37);
-			auswahl = gm_RandomMod(0x14) & 0xffff;
-			if (faktor < (float) auswahl + (float) *(unsigned char*) (such_treffer + 0x36) * 2.0f) {
-				goto Lcae;
-			}
-			break;
-		}
-		such_treffer = gm_NextEntityQueryMatch();
-	}
-	such_treffer = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (meister->home_building.s32 + 1));
-	for (;;) {
-		if (such_treffer == 0) {
-			break;
-		}
-		if (*(int*) (such_treffer + 0xac) == *(int*) (bester + 1)) {
-			goto Lc7e;
-		}
-		such_treffer = he_fn_Handlung();
-	}
-	such_treffer = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (meister->home_building.s32 + 1));
-	for (;;) {
-		if (such_treffer == 0) {
-			break;
-		}
-		if (*(int*) (bester + 1) == *(int*) (such_treffer + 0xac)) {
-			goto Lc7e;
-		}
-		such_treffer = he_fn_Handlung();
-	}
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s bricht bei '%s' ein", besitzer, (char*) (bester + 5));
-	memset(&nachricht, 0, sizeof nachricht);
-	{
-		BUILDING_RECORD* h = (BUILDING_RECORD*) meister->home_building.s32;
-		nachricht.message_type = 0x3f;
-		nachricht.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
-		nachricht.home_building_entity_id = h->entity_id.s32;
-		nachricht.game_time = gm_GameTime;
-		nachricht.game_time_hour = *(int*) &gm_GameTimeHour;
-		nachricht.game_time_slice = gm_GameTimeSliceDword;
-		nachricht.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
-		nachricht.f36 = 1;
-		nachricht.f58 = *(int*) (bester + 1);
-		nachricht.f5c = h->entity_id.s32;
-	}
-	i = 0;
-	ressourcen_zahl = (treffer < 8) ? treffer : 8;
-	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
-		do {
-			if ((int) p >= (int) g_entity_base + 0x165) {
-				break;
-			}
-			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
-				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
-				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				nachricht.candidate_entity_ids[i] = *(int*) (p - 0x161);
-				i = i + 1;
-			}
-			p = p + 0x21c;
-		} while (i < ressourcen_zahl);
-	}
-	if (i < 8) {
-		for (; i < 8; i++) {
-			nachricht.candidate_entity_ids[i] = -1;
-		}
-	}
-	if (nachricht.candidate_entity_ids[0] != -1) {
-		cm_SendCopyEntityData(&nachricht);
-	}
-	meister->ai_target_entity_id = -1;
-	return;
-
-Lc7e:
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(
-		text_buf,
-		"ai_CalcMeisterDiebe(): Meister %s hat aber noch eine Spionage bei '%s' nicht beendet",
-		besitzer,
-		(char*) (bester + 5)
-	);
-	return;
-
-Lcae:
-	such_treffer = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (meister->home_building.s32 + 1));
-	for (;;) {
-		if (such_treffer == 0) {
-			break;
-		}
-		if (*(int*) (such_treffer + 0xac) == *(int*) (bester + 1)) {
-			goto Le3e;
-		}
-		such_treffer = he_fn_Handlung();
-	}
-	such_treffer = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (meister->home_building.s32 + 1));
-	for (;;) {
-		if (such_treffer == 0) {
-			break;
-		}
-		if (*(int*) (such_treffer + 0xac) == *(int*) (bester + 1)) {
-			goto Le3e;
-		}
-		such_treffer = he_fn_Handlung();
-	}
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s spioniert bei '%s'", besitzer, (char*) (bester + 5));
-	memset(&nachricht, 0, sizeof nachricht);
-	{
-		BUILDING_RECORD* h = (BUILDING_RECORD*) meister->home_building.s32;
-		nachricht.message_type = 0x40;
-		nachricht.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
-		nachricht.home_building_entity_id = h->entity_id.s32;
-		nachricht.game_time = gm_GameTime;
-		nachricht.game_time_hour = *(int*) &gm_GameTimeHour;
-		nachricht.game_time_slice = gm_GameTimeSliceDword;
-		nachricht.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
-		nachricht.f36 = 1;
-		nachricht.f58 = *(int*) (bester + 1);
-		nachricht.f5c = h->entity_id.s32;
-	}
-	ressourcen_zahl = (treffer < 8) ? treffer : 8;
-	i = 0;
-	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
-		do {
-			if ((int) p >= (int) g_entity_base + 0x165) {
-				break;
-			}
-			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
-				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
-				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				nachricht.candidate_entity_ids[i] = *(int*) (p - 0x161);
-				i = i + 1;
-			}
-			p = p + 0x21c;
-		} while (i < ressourcen_zahl);
-	}
-	if (i < 8) {
-		for (; i < 8; i++) {
-			nachricht.candidate_entity_ids[i] = -1;
-		}
-	}
-	cm_SendCopyEntityData(&nachricht);
-	return;
-
-Le3e:
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(
-		text_buf,
-		"ai_CalcMeisterDiebe(): Meister %s hat schon eine Spionage bei '%s' laufen",
-		besitzer,
-		(char*) (bester + 5)
-	);
-	return;
-
-L1e70:
-	ai_CalcAngriff((int) meister, (int) objekt_handle);
-	goto L2267;
-
-L1e81:
-	if (max_faktor == 0.0f) {
-		max_faktor = 1.0f;
-	}
-	bester = 0;
-	i = 0x100;
-	ressourcen_zeiger = lpGebaeudeINST;
-	for (;;) {
-		if (*ressourcen_zeiger != 0) {
-			int cat = gm_GetBuildingTypeCategory(*ressourcen_zeiger);
-			unsigned short hid = *(unsigned short*) (ressourcen_zeiger + 0x27);
-			unsigned short hsel = *(unsigned short*) (meister->home_building.s32 + 0x27);
-			if (hid != hsel && hid != 0xffff && (ressourcen_zeiger[0x5a] & 1) == 0 && cat != 3 && cat != 5 &&
-				cat != 0) {
-				unsigned char* candidate = (unsigned char*) ((int) gm_EntitySlotTable) + (unsigned int) hid * 0x21c;
-				BUILDING_RECORD* q = (BUILDING_RECORD*) *(int*) ((unsigned char*) ((int) gm_EntitySlotTable) +
-																 (unsigned int) hid * 0x21c + 0x16c);
-				if ((q == 0 || q->slot_index.u16 != hsel) &&
-					((unsigned char*) ((int) gm_EntitySlotTable))[(unsigned int) hid * 0x21c + 2] <= 7) {
-					int node = *(int*) (ressourcen_zeiger + 0x61);
-					if (node == 0 || gm_PosToStatsGrid(node + 0x4c, &zentrum_x, &zentrum_y) == 0) {
-						faktor = 0;
+			if (ziel) {
+				for (objekt = gm_QueryEntities(HOME->object_list_head.s32, 1, 0, 0xca); objekt;
+					 objekt = gm_NextEntityQueryMatch()) {
+					if (*(int*) ((char*) objekt + 0x2a) == ziel->entity_id.s32) {
+						break;
+					}
+				}
+				if (objekt &&
+					(objekt->f_37 >= 0x5f || !((float) objekt->f_37 < gm_RandomMod(20) + objekt->f_36.u8 * 2.0f))) {
+					handlung = he_StartHandlungSearch(2, 0, 0x40, 3, HOME->entity_id.s32);
+					while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
+						handlung = he_fn_Handlung();
+					}
+					if (!handlung) {
+						handlung = he_StartHandlungSearch(2, 0, 0x3f, 3, HOME->entity_id.s32);
+						while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
+							handlung = he_fn_Handlung();
+						}
+					}
+					if (!handlung) {
+						sprintf(
+							text_buf,
+							"ai_CalcMeisterDiebe(): Meister %s bricht bei '%s' ein",
+							MEISTER_NAME,
+							&ziel->name_first_byte
+						);
+						memset(&nachricht, 0, sizeof(nachricht));
+						nachricht.message_type = 0x3f;
+						nachricht.owner_entity_id = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+						nachricht.home_building_entity_id = HOME->entity_id.s32;
+						nachricht.game_time = gm_GameTime.a;
+						nachricht.game_time_hour = gm_GameTime.b;
+						nachricht.game_time_slice = gm_GameTime.c;
+						nachricht.game_time_tail_word = gm_GameTime.d;
+						nachricht.f36 = 1;
+						nachricht.f58 = ziel->entity_id.s32;
+						nachricht.f5c = HOME->entity_id.s32;
+						ressourcen_zahl = MIN(treffer, 8);
+						anzahl = 0;
+						for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
+							if (ENTITIES[i].entity_index.u16 != 0xffff &&
+								ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
+								!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+								*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+									((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
+								nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
+								anzahl++;
+							}
+						}
+						for (; anzahl < 8; anzahl++) {
+							nachricht.candidate_entity_ids[anzahl] = -1;
+						}
+						if (nachricht.candidate_entity_ids[0] == -1) {
+							return;
+						}
+						cm_SendCopyEntityData(&nachricht);
+						meister->ai_target_entity_id = -1;
 					}
 					else {
-						int off = (zentrum_y + zentrum_x * 8) * 0x18;
-						faktor = 1.0f - ((float) *(unsigned short*) (gm_CrimeGrid + off) * 0.125f +
-										 (float) *(unsigned short*) (gm_CrimeGrid + off + 2)) /
-											max_faktor;
+						sprintf(
+							text_buf,
+							"ai_CalcMeisterDiebe(): Meister %s hat aber noch eine Spionage bei '%s' nicht beendet",
+							MEISTER_NAME,
+							&ziel->name_first_byte
+						);
 					}
-					faktor = (float) (gm_RandomMod(100) & 0xffff) * faktor * 0.01;
-					if (bester != 0) {
-						int a2 = gm_AccumulateTyped2(
-							(unsigned char*) ((int) gm_EntitySlotTable) +
-							(unsigned int) *(unsigned short*) (ressourcen_zeiger + 0x27) * 0x21c
-						);
-						float fa = (float) a2 * faktor;
-						int b2 = gm_AccumulateTyped2(
-							(unsigned char*) ((int) gm_EntitySlotTable) +
-							(unsigned int) *(unsigned short*) (bester + 0x27) * 0x21c
-						);
-						if (!(fa > (float) b2 * beste_wertung)) {
-							goto L1a0c;
+					return;
+				}
+				handlung = he_StartHandlungSearch(2, 0, 0x40, 3, HOME->entity_id.s32);
+				while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
+					handlung = he_fn_Handlung();
+				}
+				if (!handlung) {
+					handlung = he_StartHandlungSearch(2, 0, 0x3f, 3, HOME->entity_id.s32);
+					while (handlung && handlung->f_ac.s32 != ziel->entity_id.s32) {
+						handlung = he_fn_Handlung();
+					}
+				}
+				if (!handlung) {
+					sprintf(
+						text_buf,
+						"ai_CalcMeisterDiebe(): Meister %s spioniert bei '%s'",
+						MEISTER_NAME,
+						&ziel->name_first_byte
+					);
+					memset(&nachricht, 0, sizeof(nachricht));
+					nachricht.message_type = 0x40;
+					nachricht.owner_entity_id = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+					nachricht.home_building_entity_id = HOME->entity_id.s32;
+					nachricht.game_time = gm_GameTime.a;
+					nachricht.game_time_hour = gm_GameTime.b;
+					nachricht.game_time_slice = gm_GameTime.c;
+					nachricht.game_time_tail_word = gm_GameTime.d;
+					nachricht.f36 = 1;
+					nachricht.f58 = ziel->entity_id.s32;
+					nachricht.f5c = HOME->entity_id.s32;
+					ressourcen_zahl = MIN(treffer, 8);
+					anzahl = 0;
+					for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
+						if (ENTITIES[i].entity_index.u16 != 0xffff &&
+							ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
+							!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+							*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+								((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
+							nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
+							anzahl++;
 						}
-						beste_wertung = faktor;
 					}
-					beste_wertung = faktor;
-					bester = ressourcen_zeiger;
+					for (; anzahl < 8; anzahl++) {
+						nachricht.candidate_entity_ids[anzahl] = -1;
+					}
+					cm_SendCopyEntityData(&nachricht);
+				}
+				else {
+					sprintf(
+						text_buf,
+						"ai_CalcMeisterDiebe(): Meister %s hat schon eine Spionage bei '%s' laufen",
+						MEISTER_NAME,
+						&ziel->name_first_byte
+					);
+				}
+				return;
+			}
+			auswahl = 2;
+		}
+
+		/* attack */
+		if (auswahl == 3) {
+			ai_CalcAngriff(meister, treffer);
+			auswahl = 2;
+		}
+
+		/* kidnapping */
+		if (auswahl == 1) {
+			sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte entf\374hren", MEISTER_NAME);
+			max_faktor = 0.0f;
+			for (zentrum_y = 0; zentrum_y < 8; zentrum_y++) {
+				for (zentrum_x = 0; zentrum_x < 8; zentrum_x++) {
+					wert = (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
+						   (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].supply;
+					if (!(max_faktor > wert)) {
+						max_faktor = wert;
+					}
 				}
 			}
-		}
-	L1a0c:
-		ressourcen_zeiger = ressourcen_zeiger + 0xa9;
-		if (--i == 0) {
-			break;
-		}
-	}
-	if (gm_QueryEntities(*(int*) (meister->home_building.s32 + 0x5d), 1, 0, 0x65) == 0 || bester == 0 ||
-		*(int*) (meister->home_building.s32 + 0x65) != -1) {
-		goto L2267;
-	}
-	if (he_StartHandlungSearch(2, 0, 0x3c, 3, *(int*) (meister->home_building.s32 + 1)) != 0) {
-		return;
-	}
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(
-		text_buf,
-		"ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'",
-		besitzer,
-		(char*) (bester + 5),
-		(char*) ((unsigned int) *(unsigned short*) (bester + 0x27) * 0x21c + ((int) gm_EntityNameField))
-	);
-	memset(&nachricht, 0, sizeof nachricht);
-	{
-		BUILDING_RECORD* h = (BUILDING_RECORD*) meister->home_building.s32;
-		nachricht.message_type = 0x3c;
-		nachricht.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
-		nachricht.home_building_entity_id = h->entity_id.s32;
-		nachricht.game_time = gm_GameTime;
-		nachricht.game_time_hour = *(int*) &gm_GameTimeHour;
-		nachricht.game_time_slice = gm_GameTimeSliceDword;
-		nachricht.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
-		nachricht.f36 = 1;
-		nachricht.f58 = *(int*) ((unsigned int) *(unsigned short*) (bester + 0x27) * 0x21c + ((int) gm_EntityIdField));
-		nachricht.f5c = *(int*) (bester + 1);
-		nachricht.f60 = h->entity_id.s32;
-	}
-	ressourcen_zahl = MIN(treffer, gm_RandomMod(3) + 1);
-	i = 0;
-	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
-		do {
-			if ((int) p >= (int) g_entity_base + 0x165) {
-				break;
+			if (max_faktor == 0.0f) {
+				max_faktor = 1.0f;
 			}
-			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
-				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
-				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				nachricht.candidate_entity_ids[i] = *(int*) (p - 0x161);
-				i = i + 1;
+			ziel = 0;
+			for (i = 0, gebaeude = (BUILDING_RECORD*) lpGebaeudeINST; i < 256; i++, gebaeude++) {
+				if (gebaeude->type.u8) {
+					j = gm_GetBuildingTypeCategory(gebaeude->type.u8);
+					if (gebaeude->slot_index.u16 != HOME->slot_index.u16 && gebaeude->slot_index.u16 != 0xffff &&
+						!(gebaeude->state_flags.u8[0] & 1) && j != 3 && j != 5 && j != 0 &&
+						(!ENTITIES[gebaeude->slot_index.u16].home_building.p ||
+						 ((BUILDING_RECORD*) ENTITIES[gebaeude->slot_index.u16].home_building.p)->slot_index.u16 !=
+							 HOME->slot_index.u16) &&
+						ENTITIES[gebaeude->slot_index.u16].entity_state.u8 <= 7) {
+						if (gebaeude->scene_object.p &&
+							gm_PosToStatsGrid(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
+							faktor = 1.0f - ((unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
+											 (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].supply) /
+												max_faktor;
+						}
+						else {
+							faktor = 0.0f;
+						}
+						faktor = gm_RandomMod(100) * faktor * 0.01;
+						/* NOLINTNEXTLINE(bugprone-branch-clone): native keeps both stores. */
+						if (!ziel) {
+							beste_wertung = faktor;
+							ziel = gebaeude;
+						}
+						else if (
+							gm_AccumulateTyped2(&ENTITIES[gebaeude->slot_index.u16]) * faktor >
+							gm_AccumulateTyped2(&ENTITIES[ziel->slot_index.u16]) * beste_wertung
+						) {
+							beste_wertung = faktor;
+							ziel = gebaeude;
+						}
+					}
+				}
 			}
-			p = p + 0x21c;
-		} while (i < ressourcen_zahl);
-	}
-	if (i < 8) {
-		for (; i < 8; i++) {
-			nachricht.candidate_entity_ids[i] = -1;
+			if (gm_QueryEntities(HOME->object_list_head.s32, 1, 0, 0x65) && ziel && HOME->f_65.s32 == -1) {
+				if (he_StartHandlungSearch(2, 0, 0x3c, 3, HOME->entity_id.s32)) {
+					return;
+				}
+				sprintf(
+					text_buf,
+					"ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'",
+					MEISTER_NAME,
+					(char*) &ENTITIES[ziel->slot_index.u16].f_30,
+					&ziel->name_first_byte
+				);
+				memset(&nachricht, 0, sizeof(nachricht));
+				nachricht.message_type = 0x3c;
+				nachricht.owner_entity_id = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+				nachricht.home_building_entity_id = HOME->entity_id.s32;
+				nachricht.game_time = gm_GameTime.a;
+				nachricht.game_time_hour = gm_GameTime.b;
+				nachricht.game_time_slice = gm_GameTime.c;
+				nachricht.game_time_tail_word = gm_GameTime.d;
+				nachricht.f36 = 1;
+				nachricht.f58 = ENTITIES[ziel->slot_index.u16].entity_id.s32;
+				nachricht.f5c = ziel->entity_id.s32;
+				nachricht.f60 = HOME->entity_id.s32;
+				ressourcen_zahl = MIN(treffer, gm_RandomMod(3) + 1);
+				anzahl = 0;
+				for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
+					if (ENTITIES[i].entity_index.u16 != 0xffff &&
+						ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 &&
+						!ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+						*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+							((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
+						nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
+						anzahl++;
+					}
+				}
+				for (; anzahl < 8; anzahl++) {
+					nachricht.candidate_entity_ids[anzahl] = -1;
+				}
+				if (nachricht.candidate_entity_ids[0] == -1) {
+					return;
+				}
+				cm_SendCopyEntityData(&nachricht);
+				meister->ai_target_entity_id = -1;
+				return;
+			}
+			auswahl = 2;
 		}
-	}
-	if (nachricht.candidate_entity_ids[0] != -1) {
-		cm_SendCopyEntityData(&nachricht);
-	}
-	meister->ai_target_entity_id = -1;
-	return;
 
-L2267:
-	besitzer = (char*) (((unsigned char*) meister) + 0x30);
-	sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte Taschen dieben", besitzer);
-	memset(&nachricht, 0, sizeof nachricht);
-	{
-		BUILDING_RECORD* h = (BUILDING_RECORD*) meister->home_building.s32;
-		unsigned int id = h->slot_index.u16;
-		nachricht.message_type = 0x61;
-		nachricht.owner_entity_id = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
-		nachricht.home_building_entity_id = h->entity_id.s32;
-		nachricht.game_time = gm_GameTime;
-		nachricht.game_time_hour = *(int*) &gm_GameTimeHour;
-		nachricht.game_time_slice = gm_GameTimeSliceDword;
-		nachricht.game_time_tail_word = *(unsigned short*) ((int) &gm_GameTimeTailWord);
-		nachricht.f36 = 1;
-		nachricht.f80 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
-	}
-	ressourcen_zahl = (treffer < 8) ? treffer : 8;
-	i = 0;
-	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
-		do {
-			if ((int) p >= (int) g_entity_base + 0x165) {
-				break;
+		/* pickpocketing */
+		if (auswahl > 1) {
+			sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte Taschen dieben", MEISTER_NAME);
+			memset(&nachricht, 0, sizeof(nachricht));
+			nachricht.message_type = 0x61;
+			nachricht.owner_entity_id = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+			nachricht.home_building_entity_id = HOME->entity_id.s32;
+			nachricht.game_time = gm_GameTime.a;
+			nachricht.game_time_hour = gm_GameTime.b;
+			nachricht.game_time_slice = gm_GameTime.c;
+			nachricht.game_time_tail_word = gm_GameTime.d;
+			nachricht.f36 = 1;
+			nachricht.f80 = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+			ressourcen_zahl = MIN(treffer, 8);
+			anzahl = 0;
+			for (i = 0; anzahl < ressourcen_zahl && i < 768; i++) {
+				if (ENTITIES[i].entity_index.u16 != 0xffff && ENTITIES[i].home_building.p == meister->home_building.p &&
+					ENTITIES[i].role_id.u8 && !ENTITIES[i].f_17c.p && ENTITIES[i].character_instance.p &&
+					*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+						((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32) {
+					nachricht.candidate_entity_ids[anzahl] = ENTITIES[i].entity_id.s32;
+					anzahl++;
+				}
 			}
-			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
-				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
-				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
-				nachricht.candidate_entity_ids[i] = *(int*) (p - 0x161);
-				i = i + 1;
+			for (; anzahl < 8; anzahl++) {
+				nachricht.candidate_entity_ids[anzahl] = -1;
 			}
-			p = p + 0x21c;
-		} while (i < ressourcen_zahl);
-	}
-	if (i < 8) {
-		for (; i < 8; i++) {
-			nachricht.candidate_entity_ids[i] = -1;
+			if (nachricht.candidate_entity_ids[0] != -1) {
+				cm_SendCopyEntityData(&nachricht);
+			}
 		}
 	}
-	if (nachricht.candidate_entity_ids[0] != -1) {
-		cm_SendCopyEntityData(&nachricht);
+	else {
+		meister->f_1b4.s32 &= ~0x20;
 	}
-	return;
 }
