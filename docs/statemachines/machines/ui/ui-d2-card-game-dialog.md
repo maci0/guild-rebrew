@@ -122,7 +122,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x005e6e00 and agree with the C body.
+- The transitions were read from GoldTL 0x005e6e00 and agree with the C body.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Both loops pass 0x777c7 as loop flags to main_RunFrameLoop.
 - The return value is 1 for every exit from the round loop, including a quit before the round is settled.

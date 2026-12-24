@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `!suspended` | 0 Announce | Due time = now + 0x18 hours, hour 9, minute 0, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x67.c:19` |
+| 0 | Created | start | `!suspended` | 0 Announce | Due time = now + 0x18 hours, hour 9, minute 0, cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendSetHE` | `he_StartPacht.c:19` |
 | 1 | 0 Announce | tick | `suspended` | 0 Announce | The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced. |  |  | `0x00554bbb` |
 | 2 | 1 Collect bidders | tick | `suspended` | 1 Collect bidders | The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced. |  |  | `0x00554bbb` |
 | 3 | 0 Announce | tick | `!building_found` | -1 Ended | The building to be leased no longer exists, so there is no auction. cm_SendSetHE(-1). |  | `gm_StartFilteredEntitySearch` `cm_SendSetHE` | `0x00554e28` |
@@ -83,12 +83,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunPacht` | native disassembly | RELOC | GOLDTL `0x00554b90` | [`he_RunPacht.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPacht.c) |
-| `he_StartPacht` | C source | RELOC | GOLDTL `0x00554b20` | [`he_StartAction0x67.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x67.c) |
+| `he_StartPacht` | C source | RELOC | GOLDTL `0x00554b20` | [`he_StartPacht.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartPacht.c) |
 
 ## Notes
 
 - cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).
-- he_RunPacht is SIZE_MISMATCH in all three editions (826 bytes each); states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.
+- he_RunPacht has 826 bytes in all three editions; states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.
 - The function does not test pending_command_id, although it stores the command id of cm_SendSetHE there.
 - The function writes -1 itself; the cancel event stands for an outside writer of -1. -2 is not handled.
 - The staged packet's receiver (the lease bidding itself) is outside this file.

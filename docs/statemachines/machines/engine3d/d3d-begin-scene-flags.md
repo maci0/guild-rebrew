@@ -4,13 +4,13 @@ Generated from [`data/engine3d/d3d-begin-scene-flags.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Frame and scene rendering](map-engine3d-frame.md)
 
-Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code.
+Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3d-begin-scene-flags)
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| flags | 3 (Component) | 4 | 4 | `g_633432 (fog), g_5f9448 (depth)` |
+| flags | 3 (Component) | 4 | 4 | `d3d_AlternateBlend (fog), d3d_BlendDisablesZWrite (depth)` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -36,17 +36,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No fog, no depth |  | initial | A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off. |  |
 | Depth only |  | normal | A 3D pass without fog. |  |
-| Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3_RenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_RenderSky.c:84). |  |
+| Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_sky.c:532). |  |
 | Fog and depth |  | normal | The normal outdoor 3D pass: far objects fade into the fog colour and the depth buffer sorts the scene. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2921` |
-| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2935` |
-| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2946` |
-| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2969` |
+| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2929` |
+| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2943` |
+| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2954` |
+| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2977` |
 
 ## Events
 
@@ -60,9 +60,9 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `fog_arg` | input | bool | 0 |  | First argument: the frame uses distance fog. |
 | `depth_arg` | input | bool | 1 |  | Third argument (named light in the C text): the frame uses the depth buffer. |
-| `no_zwrite` | input | bool | 0 |  | g_63342e: depth writes are disabled globally. |
-| `fog` | output | bool | 0 |  | g_633432, the remembered fog switch. |
-| `depth` | output | bool | 0 |  | g_5f9448, the remembered depth switch. |
+| `no_zwrite` | input | bool | 0 |  | d3d_balpha: alpha blending is on, so depth writes stay off. |
+| `fog` | output | bool | 0 |  | d3d_AlternateBlend, the remembered fog switch. d3d_SetBlendAndAlphaState turns fog off for additive blending and on again for normal blending only when it is set. |
+| `depth` | output | bool | 0 |  | d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetBlendAndAlphaState turns depth writes off as blending starts and on again as it ends. |
 | `zwrite` | output | bool | 0 |  | Render state 0xe (D3DRENDERSTATE_ZWRITEENABLE) as set. |
 
 ## Sources
@@ -76,4 +76,4 @@ stateDiagram-v2
 - Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.
 - Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.
 - Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.
-- Readers of g_633432 and g_5f9448 are not covered by this machine.
+- d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine.

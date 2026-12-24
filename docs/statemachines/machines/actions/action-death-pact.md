@@ -155,7 +155,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunDeathPact` | native disassembly | RELOC | GOLDTL `0x00578ed0` | [`he_RunDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDeathPact.c) |
-| `he_StartDeathPact` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
+| `he_StartDeathPact` | native disassembly | RELOC | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
 | `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_AcceptDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c) |
 | `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_DeclineDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c) |
 
@@ -165,7 +165,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunDeathPact is NEAR_MATCHING and he_StartDeathPact is SIZE_MISMATCH in GoldTL. Both were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.
+- he_RunDeathPact and he_StartDeathPact were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.
 - States 1 and 2 loop once per collected building: state 2 decrements action_state back to 1 while +0xb4[idx] is nonzero and idx < 5.
 - State 2 repeats the actor lookup and writes -1 if it fails. The function entry already frees the record in that case, so this path is not modelled.
 - The prompt for a human victim is a separate record of kind 0x8b, see action-death-pact-prompt. Accepting sets bit 0x1 of the victim's field +0x1cc through cm_RequestChangeBits, which is the bit tested in victim_can_pay.

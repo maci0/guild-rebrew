@@ -152,6 +152,6 @@
   "notes": [
     "A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.",
     "init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.",
-    "Other writers, not modelled as events: gm_RunGebaeudeVisit.c:375 and d2_UpdateProgressOverlay.c:91 and 134 set 1, d2_RestoreHudAfterPause.c:47 and 47 set 3 or 6, d2_RestoreHudAfterPause.c:36 sets 6, and d2_EnterBuildingObjekt.c:94 to 101 saves the count, sets it to 0 for a load and restores it."
+    "Other writers, not modelled as events: gm_RunGebaeudeVisit.c:375 and d2_UpdateProgressOverlay.c:91 and 134 set 1, d2_RestoreHudAfterPause.c:36 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt.c:94 to 101 saves the count, sets it to 0 for a load and restores it."
   ]
 }

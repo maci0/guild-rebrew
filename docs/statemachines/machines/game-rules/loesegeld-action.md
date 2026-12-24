@@ -101,5 +101,5 @@ stateDiagram-v2
 
 - For an NPC victim in state 0 or 2 the call returns without change until the due time (line 54).
 - The C names the +0xac entity hostage and the +0xb0 entity ransom_payer. cm_RequestTransferCurrencyNoKill takes the destination first, so the +0xac entity pays and the +0xb0 entity receives.
-- Gold (0x00561760, SIZE_MISMATCH) was compared with the GoldTL listing after masking absolute addresses: the only difference inside the function is the pay test, test eax, eax at 0x00561855 (button value 0, LOESEGELD_PAY_ACTION) where GoldTL compares with 2 at 0x00569b85. The recorded size of 1376 bytes runs past the function's ret into the code that follows at 0x00561c40.
+- Gold (0x00561760) was compared with the GoldTL listing after masking absolute addresses: the only difference inside the function is the pay test, test eax, eax at 0x00561855 (button value 0, LOESEGELD_PAY_ACTION) where GoldTL compares with 2 at 0x00569b85. The recorded size of 1376 bytes runs past the function's ret into the code that follows at 0x00561c40.
 - A state outside -2..3 returns without freeing (line 251).

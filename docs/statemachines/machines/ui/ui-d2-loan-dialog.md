@@ -64,8 +64,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | `frame` | Frame | One pass of the dialog frame loop. |
 | `rmb` | Right mouse button released | io_RightButtonReleased is nonzero in a frame. |
-| `btn-new` | First button (g_14ab658): new loan | The player presses the first button, which starts a new loan. |
-| `btn-row` | Second button (g_14ab65c): act on the selected credit | The player presses the second button with a credit selected. |
+| `btn-new` | First button (txt_TextEntries[0x18ce]): new loan | The player presses the first button, which starts a new loan. |
+| `btn-row` | Second button (txt_TextEntries[0x18cf]): act on the selected credit | The player presses the second button with a credit selected. |
 | `returned` | Nested dialog returns | The nested loan dialog has closed. |
 
 ## Variables
@@ -86,10 +86,10 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL native code (function status NEAR_MATCHING); the C body in the repository agrees with the native control flow where it was compared.
+- Transitions were read from the GOLDTL native code; the C body in the repository agrees with the native control flow where it was compared.
 - A radio group is created only for 1, 2 or 3 rows. With 3 or more credits only the second button is created.
 - Each row shows text 0x18d6 with the credit fields +0xb4, +0xc0 and the string at +0xc4.
-- Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global g_14ab65c.
+- Despite its name d2_AcceptLoanOffer repays the selected credit: after a yes or no question (text 0x18d5) the amount at +0xb4 moves from the borrower to the lender and the credit record is freed. The button text is the global txt_TextEntries[0x18cf].
 - Both buttons react only to button action 2.
 - GOLDDETL address 0x005891a0; GOLD has no entry in functions.tsv.
 - With more than 3 credits no radio group is created and the radio handle is -1, yet the second button's enable test still reads the radio selection at index -1 (0x005a4868) and a press indexes the rows with that value (0x005a48ee). Whether a player can reach 4 or more credits with one lender is not shown here, since this dialog stops offering loans at 3.

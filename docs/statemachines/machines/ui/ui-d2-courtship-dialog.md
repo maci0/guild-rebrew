@@ -112,7 +112,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x005d3120; it agrees with the C body.
+- Read from GoldTL 0x005d3120; it agrees with the C body.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Buttons are handled only in mode 4 (0x005d348c). A gift click that the player cannot pay leaves the dialog open.
 - Gift reaction text: 0x1d02 plus a random index; the range depends on the progress step (0x005d353b to 0x005d3594).

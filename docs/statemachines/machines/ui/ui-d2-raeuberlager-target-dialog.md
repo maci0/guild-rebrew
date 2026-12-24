@@ -56,7 +56,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Prechecks | The player picked a building to demand Schutzgeld (protection money) from, action 0x62. The source comment calls it the Jahrmarkt (fair) dialog, which does not fit. | `msgbox = 0`<br>`sent = 0`<br>`close_requested = 0` |  | `d2_RunRaeuberlagerTargetDialog.c:75` |
 | 1 | Prechecks | automatic | `!has_object` | Rejected | No target object was passed, so there is nothing to ask. |  |  | `d2_RunRaeuberlagerTargetDialog.c:76` |
 | 2 | Prechecks | automatic | `already_targeted` | Rejected | Somebody already demands protection money from this building. The player is told so (text 0x1a91) and nothing opens. | `msgbox = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:82` |
-| 3 | Prechecks | automatic | `!any_slot_flag` | Rejected | No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (g_14abd04) is shown. | `msgbox = 2` | `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:93` |
+| 3 | Prechecks | automatic | `!any_slot_flag` | Rejected | No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (txt_TextEntries[0x1a79]) is shown. | `msgbox = 2` | `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:93` |
 | 4 | Prechecks | automatic | `!action_free` | Rejected | Meant for a target that already pays protection money (a running action 0x62 with answer field +0xb8 at 1, text 0x1a89). The branch cannot fire: he_HasNoActiveAction0x62 runs the same search as the first check, and any action 0x62 whose +0xb0 is this target already ended the function there with text 0x1a91. | `msgbox = 3` | `he_HasNoActiveAction0x62` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunRaeuberlagerTargetDialog.c:98` |
 | 5 | Prechecks | automatic |  | Dialog loop | All checks passed. The player sees a two entry dialog: demand the money, or cancel. |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunRaeuberlagerTargetDialog.c:101` |
 | 6 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. Nothing is sent. | `close_requested = 1` |  | `d2_RunRaeuberlagerTargetDialog.c:111` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 | `any_slot_flag` | input | bool | 1 |  | At least one of the 0x300 entity records has a nonzero byte at unk_17c[12], which is entity byte +0x188, the selection mark the building dialogs set on picked workers. |
 | `action_free` | input | bool | 1 |  | he_HasNoActiveAction0x62(object) is nonzero: no action 0x62 on this building has its answer field +0xb8 at 1. Always true when reached, because the first check already rejected every action 0x62 on this target. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. |
-| `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a91, 2 = g_14abd04 text, 3 = text 0x1a89 | Message box shown by a failed precheck. |
+| `msgbox` | output | int | 0 | 0 = none, 1 = text 0x1a91, 2 = txt_TextEntries[0x1a79] text, 3 = text 0x1a89 | Message box shown by a failed precheck. |
 | `sent` | output | bool | 0 |  | The type 0x62 packet was sent with cm_SendCopyEntityData. |
 
 ## Sources

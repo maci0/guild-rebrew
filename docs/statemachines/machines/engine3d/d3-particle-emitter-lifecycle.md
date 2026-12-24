@@ -55,10 +55,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No emitter | create |  | Select update callback | Game code asks for a new particle effect at a position. |  |  | `d3_CreateParticleEmitter.c:36` |
-| 1 | Select update callback | automatic | `mode > 2 \|\| !alloc_ok` | No emitter | The behaviour number is unknown or memory ran out, so no effect appears. Returns 0. |  |  | `d3_CreateParticleEmitter.c:67` |
-| 2 | Select update callback | automatic | `finite` | Burst armed | A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first. | `expired = 0`<br>`trigger = 1`<br>`ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter.c:110` |
-| 3 | Select update callback | automatic |  | Endless emission | A lasting effect starts and will run until something else removes it. | `ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter.c:68` |
+| 0 | No emitter | create |  | Select update callback | Game code asks for a new particle effect at a position. |  |  | `d3_CreateParticleEmitter.c:45` |
+| 1 | Select update callback | automatic | `mode > 2 \|\| !alloc_ok` | No emitter | The behaviour number is unknown or memory ran out, so no effect appears. Returns 0. |  |  | `d3_CreateParticleEmitter.c:76` |
+| 2 | Select update callback | automatic | `finite` | Burst armed | A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first. | `expired = 0`<br>`trigger = 1`<br>`ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter.c:119` |
+| 3 | Select update callback | automatic |  | Endless emission | A lasting effect starts and will run until something else removes it. | `ret = 1` | `d3_CreateParticleSystem` `d3_SetEffectPosition` `d3_SetEffectDirection` | `d3_CreateParticleEmitter.c:77` |
 | 4 | Endless emission | update |  | Endless emission | A frame passes: dead particles are replaced and live ones move and fade. | `prewarm = 0`<br>`trigger = 0`<br>`ret = 1` |  | `d3_particle_emitters.c:315` |
 | 5 | Endless emission | particle-expired |  | Endless emission | A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode. | `expired++` |  | `d3_particle_emitters.c:311` |
 | 6 | Burst armed | update |  | Burst draining | The burst is released: the particles appear. Up to limit dead slots are spawned in this update. | `prewarm = 0`<br>`trigger = 0`<br>`ret = expired >= limit ? 0 : 1` |  | `d3_particle_emitters.c:318` |

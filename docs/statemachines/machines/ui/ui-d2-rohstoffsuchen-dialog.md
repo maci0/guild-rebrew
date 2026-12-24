@@ -99,7 +99,7 @@ stateDiagram-v2
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested (0x774654). |
 | `good` | output | int | -1 | -1..2 | Index of the goods button that was sent last. |
 | `sent` | output | int | 0 |  | Number of search orders sent. |
-| `msgbox` | output | bool | 0 |  | The message box with text g_14b556c (no worker available) was shown. |
+| `msgbox` | output | bool | 0 |  | The message box with text txt_TextEntries[0x4093] (no worker available) was shown. |
 
 ## Sources
 
@@ -109,7 +109,7 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing of 0x0058d5f0 (0x0058d5f0 to 0x0058dbcb). The C body was used for names only.
+- All transitions were read from the GOLDTL listing of 0x0058d5f0 (0x0058d5f0 to 0x0058dbcb). The C body was used for names only.
 - The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.
 - The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.
 - GOLDDETL 0x005732b0 (1510 bytes) has the same instruction sequence as GOLDTL apart from absolute addresses. In GOLD the same dialog (form HANDEL\HANDEL_SUCHEN, string 0x62a634) is d2_RunRohstoffsuchenDialog at 0x00585030 (RELOC, src/Develop/Units/d2.v1/d2_OpenTradeSearch.c). Its listing has the same calls and conditional branches in the same order; only the GOLD names of the helpers and the control record offsets differ.

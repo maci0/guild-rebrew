@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The function has no case for -1 or -2; a cancelled record is not freed here.
-- Registered with he_StartUpgradeDummy (he_InitAction0x02.c) for kind 2 in he_RegisterActionHandlers.c:130. The starter is not covered by this machine.
+- Registered with he_StartUpgradeDummy (he_StartUpgradeDummy.c) for kind 2 in he_RegisterActionHandlers.c:130. The starter is not covered by this machine.
 - RELOC in GOLD 0x005540e0, GOLDTL 0x0055c270 and GOLDDETL 0x005424c0.

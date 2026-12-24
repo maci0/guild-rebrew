@@ -103,7 +103,7 @@ stateDiagram-v2
 - Release does not close streams or samples still registered for the driver. Their table blocks are freed.
 - msx_SetSampleHandleLimit refuses a change when more than one driver is open.
 - msx_OpenDigOutput was NEAR_MATCHING when this was read. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.
-- The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput.c:29 to msx_OpenDigOutput.c:36).
+- The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput.c:32 to msx_OpenDigOutput.c:39).
 - The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.
 - Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.
 - Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16].

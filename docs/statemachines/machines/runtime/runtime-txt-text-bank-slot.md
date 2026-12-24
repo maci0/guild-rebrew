@@ -81,7 +81,7 @@ stateDiagram-v2
 | `txt_ReloadTextFile` | C source | RELOC | GOLDTL `0x0042d6b0` | [`vfs_text.c`](../../../../src/Develop/Units/vfs/vfs_text.c) |
 | `txt_ReleaseTextBank` | C source | RELOC | GOLDDETL `0x00427610` | [`txt_ReleaseTextBank.c`](../../../../src/Develop/Units/vfs/txt_ReleaseTextBank.c) |
 | `txt_ReleaseTextBanks` | C source | RELOC | GOLDTL `0x0042d5f0` | [`txt_ReleaseTextBanks.c`](../../../../src/Develop/Units/vfs/txt_ReleaseTextBanks.c) |
-| `txt_ResetHistoryTextBanks` | C source | RELOC | GOLDTL `0x004b2070` | [`txt_ResetHistoryTextBanks.c`](../../../../src/Develop/Units/vfs/txt_ResetHistoryTextBanks.c) |
+| `txt_ResetHistoryTextBanks` | C source | RELOC | GOLDTL `0x004b2070` | [`txt_ResetHistoryTextBanks.c`](../../../../src/Develop/DieGildeAddOn/game/txt_ResetHistoryTextBanks.c) |
 | `txt_LoadTextFileDefinition` | C source | RELOC | GOLDTL `0x0042bd20` | [`txt_LoadTextFileDefinition.c`](../../../../src/Develop/Units/vfs/txt_LoadTextFileDefinition.c) |
 
 ## Notes

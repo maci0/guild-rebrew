@@ -74,5 +74,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GoldTL 0x00438450 (C status SIZE_MISMATCH). The branch structure matches the C text.
+- Read from GoldTL 0x00438450. The branch structure matches the C text.
 - Every visit increments d3_FrameUpdatedObjectCount (0x00438466); a visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount.

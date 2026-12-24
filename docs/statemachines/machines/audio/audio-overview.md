@@ -91,10 +91,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`msx_StopOutdoorTrackOnSeason.c`](../../../../src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c) |
+| `msx_StopOutdoorTrackOnSeason` | C source | RELOC | GOLDTL `0x004c2860` | [`msx_StopOutdoorTrackOnSeason.c`](../../../../src/Develop/DieGildeAddOn/game/msx_StopOutdoorTrackOnSeason.c) |
 | `msx_InitAIL` | C source | RELOC | GOLDTL `0x0042a080` | [`msx_InitAIL.c`](../../../../src/Develop/Units/Msx/msx_InitAIL.c) |
-| `msx_InitDrivers` | C source | RELOC | GOLDTL `0x0041fad0` | [`msx_thread.c`](../../../../src/Develop/Units/Msx/msx_thread.c) |
-| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`FadeMasterVolume.c`](../../../../src/Develop/Units/Msx/FadeMasterVolume.c) |
+| `msx_InitDrivers` | C source | RELOC | GOLDTL `0x0041fad0` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_StartTrack` | C source | RELOC | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb_AllocVoice.c`](../../../../src/Develop/Units/Msx/sb_AllocVoice.c) |
 | `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |

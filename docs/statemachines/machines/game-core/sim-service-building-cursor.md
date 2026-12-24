@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Between calls | request | `has_home` | Between calls | The character has a home and is sent there. Returns the home building. *sub is the id of the building's main object from sim_StartEntityQueryByType, or -1. | `ret = 1` | `sim_StartEntityQueryByType` | `sim.c:810` |
-| 1 | Between calls | request |  | Scanning records | A homeless character is sent to a public building, so the scan starts after the last one handed out. | `idx = cursor & 0xff`<br>`tries = 0xff` |  | `sim.c:821` |
-| 2 | Scanning records | probe | `hit` | Between calls | A public building is found and the character is sent there. *sub = -1, *id = building id. | `cursor = idx + 1`<br>`ret = 1` |  | `sim.c:827` |
-| 3 | Scanning records | probe | `tries <= 1` | Between calls | 255 probes without a hit. The stored cursor is unchanged. | `ret = 0` |  | `sim.c:834` |
-| 4 | Scanning records | probe |  | Scanning records | This record is empty or not a public building, try the next one. | `idx = (idx + 1) % 256`<br>`tries--` |  | `sim.c:833` |
+| 0 | Between calls | request | `has_home` | Between calls | The character has a home and is sent there. Returns the home building. *sub is the id of the building's main object from sim_StartEntityQueryByType, or -1. | `ret = 1` | `sim_StartEntityQueryByType` | `sim.c:812` |
+| 1 | Between calls | request |  | Scanning records | A homeless character is sent to a public building, so the scan starts after the last one handed out. | `idx = cursor & 0xff`<br>`tries = 0xff` |  | `sim.c:823` |
+| 2 | Scanning records | probe | `hit` | Between calls | A public building is found and the character is sent there. *sub = -1, *id = building id. | `cursor = idx + 1`<br>`ret = 1` |  | `sim.c:829` |
+| 3 | Scanning records | probe | `tries <= 1` | Between calls | 255 probes without a hit. The stored cursor is unchanged. | `ret = 0` |  | `sim.c:836` |
+| 4 | Scanning records | probe |  | Scanning records | This record is empty or not a public building, try the next one. | `idx = (idx + 1) % 256`<br>`tries--` |  | `sim.c:835` |
 
 ## Events
 
@@ -73,5 +73,5 @@ stateDiagram-v2
 ## Notes
 
 - The stored cursor is idx + 1 without a wrap, so it can be 0x100. The next call then reads record 0x100, one past the table, before the index wraps. The model masks the start index instead.
-- The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:766) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.
-- sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:748).
+- The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:768) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.
+- sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:750).

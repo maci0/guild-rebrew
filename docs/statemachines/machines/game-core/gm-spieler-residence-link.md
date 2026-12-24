@@ -52,16 +52,16 @@ stateDiagram-v2
 | 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim.c:597` |
 | 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim.c:598` |
 | 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim.c:597` |
-| 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:6072` |
-| 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:6799` |
-| 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:6799` |
-| 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `command.c:6817` |
-| 8 | Has a home | set-wohnsitz |  | Has a home | The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one. |  |  | `command.c:6817` |
-| 9 | No home | own-residence |  | Has a home | The first residence becomes the dynasty's home. |  |  | `spiel.c:3779` |
-| 10 | Has a home | own-residence | `better` | Has a home | A residence of equal or higher prototype index replaces the current home. |  |  | `spiel.c:3778` |
-| 11 | Has a home | own-residence |  | Has a home | A lesser residence is owned but the home stays. |  |  | `spiel.c:3777` |
-| 12 | Has a home | lose-building |  | No home | The home pointer is cleared when it points at the building that changes owner or is removed. |  |  | `spiel.c:3771` |
-| 13 | Has a home | die |  | No home | A dead resident frees a place in the house. Only category 1 houses with a count above 0 are decremented. | `residents = max(residents - 1, 0)` |  | `spiel.c:4160` |
+| 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:11107` |
+| 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:12423` |
+| 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:12423` |
+| 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `command.c:12441` |
+| 8 | Has a home | set-wohnsitz |  | Has a home | The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one. |  |  | `command.c:12441` |
+| 9 | No home | own-residence |  | Has a home | The first residence becomes the dynasty's home. |  |  | `spiel.c:6097` |
+| 10 | Has a home | own-residence | `better` | Has a home | A residence of equal or higher prototype index replaces the current home. |  |  | `spiel.c:6096` |
+| 11 | Has a home | own-residence |  | Has a home | A lesser residence is owned but the home stays. |  |  | `spiel.c:6095` |
+| 12 | Has a home | lose-building |  | No home | The home pointer is cleared when it points at the building that changes owner or is removed. |  |  | `spiel.c:6089` |
+| 13 | Has a home | die |  | No home | A dead resident frees a place in the house. Only category 1 houses with a count above 0 are decremented. | `residents = max(residents - 1, 0)` |  | `spiel.c:7002` |
 
 ## Events
 
@@ -91,12 +91,12 @@ stateDiagram-v2
 | `gm_AllocSpieler` | C source | EXACT | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_CleanupBuildingEntity` | C source | UNKNOWN | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_FreeGebaeude` | C source | RELOC | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `cm_ExSetWohnsitz` | C source | EXACT | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
 - When gm_AssignBuildingOwner (GoldTL 0x005059b0) moves a residence to another slot, it clears the old owner's home pointer if it names that building (0x00505a54-0x00505a5d) and does not search the old owner's remaining residences. A dynasty that owns a second residence, for example after the head changes identity and a house changes hands, stays without a home pointer until it is assigned another residence.
-- gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5741).
-- ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:430), gm_AllocSpieler clears both when a slot is taken (spiel.c:5937), and loading a game clears the field (loadsave.c:415, 2187, 2751).
-- gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:3002). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here.
+- gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:10783).
+- ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:1268), gm_AllocSpieler clears both when a slot is taken (spiel.c:10972), and loading a game clears the field (loadsave.c:123, 3967, 5790).
+- gm_FreeGebaeude clears the pointer through g_entity_records (spiel.c:4507). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here.

@@ -102,9 +102,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_PresentDrawingBuffer` | native disassembly | SIZE_MISMATCH | GOLD `0x0041e390` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_PresentDrawingBuffer` | native disassembly | RELOC | GOLD `0x0041e390` | [`Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/Dd_vesa.c) |
 
 ## Notes
 
-- Read from Europa1400Gold.exe 0x0041e390 (SIZE_MISMATCH). The Flip flags argument is 1, or 9 when the byte at 0x00631221 is 0. In the DirectDraw headers 1 is DDFLIP_WAIT and 8 is DDFLIP_NOVSYNC; the binary does not name them.
+- Read from Europa1400Gold.exe 0x0041e390. The Flip flags argument is 1, or 9 when the byte at 0x00631221 is 0. In the DirectDraw headers 1 is DDFLIP_WAIT and 8 is DDFLIP_NOVSYNC; the binary does not name them.
 - The GDI branch (0x0041e5e9 to 0x0041e651) calls GetDC on the window at 0x01463574, CreateCompatibleDC, SelectObject of the DIB section at 0x014650e0, BitBlt of width 0x01463598 by height 0x01463594 to 0,0 with SRCCOPY, ReleaseDC, SelectObject of the old object and DeleteDC; it ignores all results. The copies in modes 2 and 4 are not row loops but one rep movs of the whole memory picture (size 0x0146358c) into the locked surface (0x0041e3f0, 0x0041e476). Mode 2 then gets the target rectangle with GetClientRect, ClientToScreen and OffsetRect before the Blt.

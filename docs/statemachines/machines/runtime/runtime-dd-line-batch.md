@@ -48,18 +48,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No batch | begin |  | Batch open | A new batch starts: the counter is reset and the vertex buffer locked for writing. | `count = 0`<br>`warned = 0` |  | `dd_BeginLines.c:19` |
-| 1 | Batch open | begin |  | Batch open | A batch was started while another is still open. The message is reported, the queued lines are discarded and the buffer is locked again. | `count = 0`<br>`warned = 1` | `ReportClientMessage` | `dd_BeginLines.c:17` |
-| 2 | Batch full | begin |  | Batch open | Same misuse with a full batch: its lines are discarded. | `count = 0`<br>`warned = 1` | `ReportClientMessage` | `dd_BeginLines.c:17` |
-| 3 | No batch | line |  | Batch open | A line without a batch is reported but still written: the first vertex lands at index -1, in front of the buffer, and the counter ends at 1. The buffer is not locked in this case. | `count = 1`<br>`warned = 2` | `ReportClientMessage` | `d8_vesa.c:50` |
-| 4 | Batch open | line | `count + 2 >= 64` | Batch full | The line takes the last two vertex places. | `count += 2`<br>`warned = 0` |  | `d8_vesa.c:53` |
-| 5 | Batch open | line |  | Batch open | Start and end point are stored as two pre-transformed vertices (z 0, rhw 1) with the line colour. | `count += 2`<br>`warned = 0` |  | `d8_vesa.c:53` |
-| 6 | Batch full | line |  | Batch full | The batch limit of 32 lines is reached. The line is dropped and the message names the constant to raise. | `warned = 3` | `ReportClientMessage` | `d8_vesa.c:67` |
-| 7 | Batch open | end | `count > 0 && scene_ok` | No batch | The buffer is unlocked and all queued lines are drawn in one call as a line list with depth testing off. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:87` |
-| 8 | Batch open | end |  | No batch | Nothing to draw, or the device cannot begin a scene. The buffer is unlocked and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:91` |
-| 9 | Batch full | end | `scene_ok` | No batch | A full batch draws its 32 lines. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:87` |
-| 10 | Batch full | end |  | No batch | The device cannot begin a scene. The lines are lost and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:91` |
-| 11 | No batch | end |  | No batch | End without a batch is reported and nothing is drawn. | `drawn = 0`<br>`warned = 4` | `ReportClientMessage` | `d8_vesa.c:76` |
+| 0 | No batch | begin |  | Batch open | A new batch starts: the counter is reset and the vertex buffer locked for writing. | `count = 0`<br>`warned = 0` |  | `d8_vesa.c:909` |
+| 1 | Batch open | begin |  | Batch open | A batch was started while another is still open. The message is reported, the queued lines are discarded and the buffer is locked again. | `count = 0`<br>`warned = 1` | `ReportClientMessage` | `d8_vesa.c:907` |
+| 2 | Batch full | begin |  | Batch open | Same misuse with a full batch: its lines are discarded. | `count = 0`<br>`warned = 1` | `ReportClientMessage` | `d8_vesa.c:907` |
+| 3 | No batch | line |  | Batch open | A line without a batch is reported but still written: the first vertex lands at index -1, in front of the buffer, and the counter ends at 1. The buffer is not locked in this case. | `count = 1`<br>`warned = 2` | `ReportClientMessage` | `d8_vesa.c:919` |
+| 4 | Batch open | line | `count + 2 >= 64` | Batch full | The line takes the last two vertex places. | `count += 2`<br>`warned = 0` |  | `d8_vesa.c:922` |
+| 5 | Batch open | line |  | Batch open | Start and end point are stored as two pre-transformed vertices (z 0, rhw 1) with the line colour. | `count += 2`<br>`warned = 0` |  | `d8_vesa.c:922` |
+| 6 | Batch full | line |  | Batch full | The batch limit of 32 lines is reached. The line is dropped and the message names the constant to raise. | `warned = 3` | `ReportClientMessage` | `d8_vesa.c:936` |
+| 7 | Batch open | end | `count > 0 && scene_ok` | No batch | The buffer is unlocked and all queued lines are drawn in one call as a line list with depth testing off. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:956` |
+| 8 | Batch open | end |  | No batch | Nothing to draw, or the device cannot begin a scene. The buffer is unlocked and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:960` |
+| 9 | Batch full | end | `scene_ok` | No batch | A full batch draws its 32 lines. | `drawn = count / 2`<br>`count = -1`<br>`warned = 0` | `Unlock` `BeginScene` `SetVertexShader` `SetStreamSource` `SetRenderState` `DrawPrimitive` `EndScene` | `d8_vesa.c:956` |
+| 10 | Batch full | end |  | No batch | The device cannot begin a scene. The lines are lost and the batch closed. | `drawn = 0`<br>`count = -1`<br>`warned = 0` | `Unlock` | `d8_vesa.c:960` |
+| 11 | No batch | end |  | No batch | End without a batch is reported and nothing is drawn. | `drawn = 0`<br>`warned = 4` | `ReportClientMessage` | `d8_vesa.c:945` |
 
 ## Events
 
@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`dd_BeginLines.c`](../../../../src/Develop/Units/dd_vesa/dd_BeginLines.c) |
+| `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 | `dd_Line` | C source | RELOC | GOLDTL `0x0041b5f0` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 | `dd_EndLines` | C source | RELOC | GOLDTL `0x0041b700` | [`d8_vesa.c`](../../../../src/Develop/Units/d8_vesa/d8_vesa.c) |
 

@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | turn | `count == 0` | No candidates | Without candidate prototypes nothing is dealt. |  |  | `ahm_DealPlayerPrototypes.c:12` |
-| 1 | any state | turn | `draw_idx + 3 >= count` | List used up | Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes.c:16` |
-| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `ahm_DealPlayerPrototypes.c:17` |
-| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `ahm_alchemy_recipe_state.c:31` |
-| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot.c:11` |
-| 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `ahm_ClearDrawSlot.c:11` |
-| 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `ahm_DispatchAlchemistCommand.c:31` |
-| 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_alchemy_recipe_state.c:24` |
-| 8 | Candidates on offer | load |  | Candidates on offer | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `ahm_alchemy_recipe_state.c:24` |
+| 0 | any state | turn | `count == 0` | No candidates | Without candidate prototypes nothing is dealt. |  |  | `alchemistry_logic.c:287` |
+| 1 | any state | turn | `draw_idx + 3 >= count` | List used up | Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list. | `draw_idx += 3`<br>`offered = 3` |  | `alchemistry_logic.c:291` |
+| 2 | any state | turn |  | Candidates on offer | Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25. | `draw_idx += 3`<br>`offered = 3` |  | `alchemistry_logic.c:292` |
+| 3 | List used up | automatic |  | Candidates on offer | A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew. | `draw_idx = 0`<br>`reseeds++` | `timeGetTime` `srand` `ahm_ShufflePlayerPrototypes` `gm_RandomMod` | `alchemistry_logic.c:319` |
+| 4 | Candidates on offer | hire | `recipe_known && order_ok && offered > 1` | Candidates on offer | The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer. | `offered--` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `alchemistry_logic.c:1020` |
+| 5 | Candidates on offer | hire | `recipe_known && order_ok` | No candidates | The last candidate on offer is hired. | `offered = 0` | `cm_SendAllocAlchemist` `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `alchemistry_logic.c:1020` |
+| 6 | Candidates on offer | hire |  | Candidates on offer | The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays. |  |  | `alchemistry_logic.c:1107` |
+| 7 | No candidates | load |  | No candidates | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `alchemistry_logic.c:312` |
+| 8 | Candidates on offer | load |  | Candidates on offer | Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. |  | `srand` `ahm_ShufflePlayerPrototypes` | `alchemistry_logic.c:312` |
 
 ## Events
 
@@ -79,11 +79,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_DealPlayerPrototypes` | C source | RELOC | GOLDTL `0x004ec9e0` | [`ahm_DealPlayerPrototypes.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c) |
-| `ahm_ResetAlchemyState` | C source | RELOC | GOLDTL `0x004ecaa0` | [`ahm_alchemy_recipe_state.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c) |
-| `ahm_ShufflePlayerPrototypes` | C source | RELOC | GOLDTL `0x004ecb40` | [`ahm_alchemy_recipe_state.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c) |
-| `ahm_ClearDrawSlot` | C source | RELOC | GOLDTL `0x004ee080` | [`ahm_ClearDrawSlot.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c) |
-| `ahm_DispatchAlchemistCommand` | C source | RELOC | GOLDTL `0x004ee220` | [`ahm_DispatchAlchemistCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c) |
+| `ahm_DealPlayerPrototypes` | C source | RELOC | GOLDTL `0x004ec9e0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ResetAlchemyState` | C source | RELOC | GOLDTL `0x004ecaa0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ShufflePlayerPrototypes` | C source | RELOC | GOLDTL `0x004ecb40` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ClearDrawSlot` | C source | RELOC | GOLDTL `0x004ee080` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_DispatchAlchemistCommand` | C source | RELOC | GOLDTL `0x004ee220` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Notes
 

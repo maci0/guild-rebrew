@@ -130,7 +130,7 @@
         "favour = 0"
       ],
       "doc": "The player clicks the homage contact.",
-      "src": "d2_RunEhrerbietungDialog.c:183"
+      "src": "d2_RunEhrerbietungDialog.c:182"
     },
     {
       "from": "c-pre",
@@ -140,7 +140,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The building has no owner, so the action ends silently and the camera mode ends.",
-      "src": "d2_RunEhrerbietungDialog.c:183"
+      "src": "d2_RunEhrerbietungDialog.c:182"
     },
     {
       "from": "c-pre",
@@ -150,7 +150,7 @@
         "d2_ShowGreenMessageBox"
       ],
       "doc": "The player has paid homage already; a green message box says so. The camera mode is not ended on this path.",
-      "src": "d2_RunEhrerbietungDialog.c:187"
+      "src": "d2_RunEhrerbietungDialog.c:186"
     },
     {
       "from": "c-pre",
@@ -159,7 +159,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked to pick a person.",
-      "src": "d2_RunEhrerbietungDialog.c:198"
+      "src": "d2_RunEhrerbietungDialog.c:197"
     },
     {
       "from": "c-target",
@@ -169,7 +169,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player picked nobody to pay homage to, so the dialog does not open.",
-      "src": "d2_RunEhrerbietungDialog.c:199"
+      "src": "d2_RunEhrerbietungDialog.c:198"
     },
     {
       "from": "c-target",
@@ -180,7 +180,7 @@
         "d2_CreateButtonRow"
       ],
       "doc": "The player picked a person and now sets how many points to spend on the homage.",
-      "src": "d2_RunEhrerbietungDialog.c:203"
+      "src": "d2_RunEhrerbietungDialog.c:202"
     },
     {
       "from": "ask",
@@ -198,28 +198,28 @@
         "he_PostEntityMessage"
       ],
       "doc": "The player spends the points. The used flag is set and a player controlled target gets message 0x420e.",
-      "src": "d2_RunEhrerbietungDialog.c:223"
+      "src": "d2_RunEhrerbietungDialog.c:222"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-ok",
       "doc": "The player lacks the points; the dialog stays.",
-      "src": "d2_RunEhrerbietungDialog.c:223"
+      "src": "d2_RunEhrerbietungDialog.c:222"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunEhrerbietungDialog.c:253"
+      "src": "d2_RunEhrerbietungDialog.c:252"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunEhrerbietungDialog.c:218"
+      "src": "d2_RunEhrerbietungDialog.c:217"
     }
   ],
   "notes": [

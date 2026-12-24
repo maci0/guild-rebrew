@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9831-9834 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9822) the bit stays as requested. Only records with this bit run the decision part of the handler."
+      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. Only records with this bit run the decision part of the handler."
     },
     {
       "name": "building_found",

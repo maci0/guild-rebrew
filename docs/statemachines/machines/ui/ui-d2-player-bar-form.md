@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No player bar | init | `load_ok` | Player bar shown | A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected. | `info_visible = info_panel ? 0 : info_visible` | `d2_LoadForm` `d2_SetForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar.c:74` |
-| 1 | -1 No player bar | init |  | -1 No player bar | The form could not be loaded. The C body still writes control fields through the invalid id before this test. |  |  | `d2_InitPlayerBar.c:91` |
-| 2 | Player bar shown | init |  | Player bar shown | The bar already exists, so the call does nothing. |  |  | `d2_InitPlayerBar.c:71` |
+| 0 | -1 No player bar | init | `load_ok` | Player bar shown | A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected. | `info_visible = info_panel ? 0 : info_visible` | `d2_LoadForm` `d2_SetForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar.c:52` |
+| 1 | -1 No player bar | init |  | -1 No player bar | The form could not be loaded. The C body still writes control fields through the invalid id before this test. |  |  | `d2_InitPlayerBar.c:69` |
+| 2 | Player bar shown | init |  | Player bar shown | The bar already exists, so the call does nothing. |  |  | `d2_InitPlayerBar.c:49` |
 | 3 | Player bar shown | restore |  | -1 No player bar | The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog.c:18` |
 | 4 | -1 No player bar | restore |  | -1 No player bar | Restore without a bar still runs the same calls. d2_DestroyForm receives -1. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog.c:18` |
 
@@ -70,6 +70,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Both functions are RELOC in GOLDTL and GOLDDETL. d2_RestoreHudAfterDialog is also RELOC in GOLD (0x00525480). d2_InitPlayerBar has no GOLD row under that name; GOLD has the same body as d2_InitPlayerBar (0x00525260, RELOC, d2_OpenPlayerBar.c).
+- Both functions are RELOC in GOLDTL and GOLDDETL. d2_RestoreHudAfterDialog is also RELOC in GOLD (0x00525480). d2_InitPlayerBar has no GOLD row under that name; GOLD has the same body as d2_InitPlayerBar (0x00525260, RELOC, d2_InitPlayerBar.c).
 - d2_PlayerBarEntityFilterMode selects which workers of the building d2_UpdateBuildingWorkerSlots lists (GOLDTL 0x005299b7..0x00529a17, read natively). Mode 0 lists workers whose kind byte (entity +0x165) equals one of the two worker kinds of the building prototype (+0x22f, +0x230). Mode 1, passed by d2_ShowTrainingDialog and d2_RunWorkerTrainingDialog (GOLDTL 0x005c7a18), lists workers whose kind gm_MapEntityToCategorySlot maps to slot 10, 11 or 12 (kinds 19-20, 1-2, 15-16). Both modes skip workers whose byte +0x164 is set. d2_RunProduktionDialog passes mode 2 for buildings of prototype category 0x1e (GOLDTL 0x00594539); any mode other than 0 and 1 lists every worker of the building, with no kind or +0x164 test (0x005299e9). The other callers pass 0.
 - The slots are filled by other code after the form exists; that code is not covered by this machine.

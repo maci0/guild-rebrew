@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-walk-on-path-58.json`](../../data/characters
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body because the C body is SIZE_MISMATCH in every edition.
+Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-walk-on-path-58)
 

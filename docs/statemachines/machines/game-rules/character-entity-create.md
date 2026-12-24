@@ -100,11 +100,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLD `0x00507690` | [`gm_CreateCharacterEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c) |
+| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLD `0x00507690` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 
-- Read from Gold 0x00507690 (3872 bytes, C status SIZE_MISMATCH). The function has no GoldTL or GoldDETL address in the repository.
+- Read from Gold 0x00507690 (3872 bytes). The function has no GoldTL or GoldDETL address in the repository.
 - Verified in the listing: the two slot searches, the -1 returns at 0x0050770c and 0x0050835e, the kind 0x10 and 0x15/0x16 branches, both parent lookups at 0x00507b4d and 0x00507b60, the family id branches at 0x00508321..0x0050836a and the call to ahm_ResetEntityState at 0x00508524.
 - Read since the first pass: the building assignment (0x00507a58..0x00507aa4), the child path (0x00507b7c..0x0050806d: trait copy, 14 attribute mix with gm_RandomFloat01, parent and child links, favor rows in 0x7e5360, family copy at 0x00507e7b, surname copy, jump to 0x0050844d), the founder tail (0x005083c0..0x0050844d: +0x1c = 1000.0, +0x20 = 12.0, random surname from 0x95 entries) and the player_families increment at 0x005083ba. Still not compared instruction by instruction: the x87 constants of the attribute mix and of the founder rolls (0x00508072..0x00508321), and the meaning of field +0x54. +0xd is the title level (its name is text 0x114 + level, 0x11e + level for a woman) and +0x217 the action mask a computer player uses once a feud is open, copied to +0x218 (see ai-entity-feud).
 - Kind names follow the maintainer's reading of the native code (see entity-kind-lifecycle); 5, 6 and 7 as dynasties and 0x0f as dead also match their use in this function and in the privilege handlers.

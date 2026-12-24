@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fire button disabled | refresh | `ramp_zero && can_fire && stock_ok && !busy` | Fire button enabled | All four fire conditions hold: enable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:211` |
-| 1 | Fire button disabled | refresh |  | Fire button disabled | A fire condition fails: the button stays disabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:213` |
-| 2 | Fire button enabled | refresh | `!(ramp_zero && can_fire && stock_ok && !busy)` | Fire button disabled | A fire condition no longer holds: disable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:211` |
-| 3 | Fire button enabled | refresh |  | Fire button enabled | The conditions still hold: the button stays enabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:213` |
+| 0 | Fire button disabled | refresh | `ramp_zero && can_fire && stock_ok && !busy` | Fire button enabled | All four fire conditions hold: enable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:210` |
+| 1 | Fire button disabled | refresh |  | Fire button disabled | A fire condition fails: the button stays disabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:212` |
+| 2 | Fire button enabled | refresh | `!(ramp_zero && can_fire && stock_ok && !busy)` | Fire button disabled | A fire condition no longer holds: disable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:210` |
+| 3 | Fire button enabled | refresh |  | Fire button enabled | The conditions still hold: the button stays enabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:212` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `limit` | input | int | 0 | 0..2 | panel->f_dc from gm_GetArtilleryLimits: highest barrel mode the building allows: 2 when it holds object 0x265, 1 when it holds 0x263, else 0 (gm_GetArtilleryLimits, RELOC). |
 | `ramp_zero` | input | bool | 1 |  | panel->f_20 <= 0.01 (see ui-d2-kanone-shift-ramp). |
 | `can_fire` | input | bool | 1 |  | gm_CanFireCannonShot for the local player, the slider level, the percent slider and ammo + 1 returned nonzero. |
-| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:188), while gm_CanFireCannonShot gets the clamped level. |
+| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:187), while gm_CanFireCannonShot gets the clamped level. |
 | `busy` | input | bool | 0 |  | Mask 2 of the dword at res + 4. |
 | `ammo1_enabled` | output | bool | 0 |  | Second radio button (element f_cc) enabled. |
 | `ammo2_enabled` | output | bool | 0 |  | Third radio button (element f_d0) enabled. |

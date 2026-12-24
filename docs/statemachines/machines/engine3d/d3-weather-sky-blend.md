@@ -55,7 +55,7 @@ stateDiagram-v2
 | 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:102` |
 | 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:105` |
 | 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:166` |
-| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:164` |
+| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:169` |
 
 ## Events
 
@@ -92,6 +92,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Evidence is the C body, which is RELOC for Gold 0x005301d0. The same text is NEAR_MATCHING for GoldTL 0x00536bb0 and GOLDDETL 0x0051e570, so small differences there are possible.
+- Evidence is the C body, which is RELOC for Gold 0x005301d0. GoldTL 0x00536bb0 and GOLDDETL 0x0051e570 compile the same text.
 - Scroll speed f = sqrt(c*c + d*d) * (lim + 150) / 8: base layer 0.75 * f, weather layer f, cloud layer 1.5 * f.
 - The meaning of the two float tables gm_WeatherState.c and .d (wind components per hour) is inferred from their use as rain and snow drift.

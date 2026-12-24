@@ -141,7 +141,7 @@ stateDiagram-v2
 | `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
 | `gm_UpdateBuildingSubsidies` | C source | RELOC | GOLDTL `0x004fcc20` | [`gm_UpdateBuildingSubsidies.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSubsidies.c) |
 | `gm_UpdateBuildingGridStats` | C source | RELOC | GOLDTL `0x004fa750` | [`gm_UpdateBuildingGridStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingGridStats.c) |
-| `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`gm_UpdateAllTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c) |
+| `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines
 
@@ -152,18 +152,12 @@ stateDiagram-v2
 - [Round pass over the buildings of one owner](owner-building-round-pass.md): Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 - [Yearly town price update](town-season-price-update.md): gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- ai_SpawnRoundImmigrants.c:579 narrows the eligibility mask to one bit in the nonempty, no-vacancy path of the modulo-five case. GoldTL 0x00548589 exits the search without changing the mask, and 0x005485b6 tests the full mask for each class.
-
 ## Notes
 
 - Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.
 - gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.
-- gm_UpdateActiveEntities (NEAR_MATCHING, GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
-- gm_UpdateEconomyStats (NEAR_MATCHING, GoldTL 0x004fb390) was checked against native code; see city-population.
+- gm_UpdateActiveEntities (GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.
+- gm_UpdateEconomyStats (GoldTL 0x004fb390) was checked against native code; see city-population.
 - gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.
 - The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.
 - gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance.

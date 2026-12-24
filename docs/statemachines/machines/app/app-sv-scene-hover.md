@@ -57,7 +57,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `!cursor_busy && (!in_view \|\| kind == 0)` | Nothing hovered | The mouse left the scene or points at empty space, so the player sees the default cursor and no tooltip. | `cursor = 0` | `d3_FindSceneObjectAtScreenPoint` `d2_ClearAnimationSlot` | `0x0052fecd` |
-| 1 | any state | frame | `!cursor_busy && pick_on && kind == 1 && usable` | Objekt hovered | The item can be entered or used by the player. The tooltip adds the hint text g_14a552c and the cursor changes to the use shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530193` |
+| 1 | any state | frame | `!cursor_busy && pick_on && kind == 1 && usable` | Objekt hovered | The item can be entered or used by the player. The tooltip adds the hint text txt_TextEntries[0x83] and the cursor changes to the use shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530193` |
 | 2 | any state | frame | `!cursor_busy && pick_on && kind == 1` | Objekt hovered | An item the player can only look at or pick as a target; the cursor takes the item shape. | `cursor = 0x16` | `gm_GetEntityUiFlags` | `0x005301bd` |
 | 3 | any state | frame | `!cursor_busy && pick_on && kind == 2 && usable` | Gebaeude hovered | The hovered building is the selected one and may be entered, so the cursor shows the enter shape. | `cursor = 0x0b` | `gm_GetEntityUiFlags` | `0x00530214` |
 | 4 | any state | frame | `!cursor_busy && pick_on && kind == 2` | Gebaeude hovered | A building the player can select but not enter right now. | `cursor = 0` | `gm_GetEntityUiFlags` | `0x00530073` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GoldTL bytes at 0x52fde0 (SIZE_MISMATCH in all three client editions). The native control flow agrees with the C source.
+- Read from the GoldTL bytes at 0x52fde0. The native control flow agrees with the C source.
 - The pick tries object class mask 0x20 first and 0x40 second (d3_FindSceneObjectAtScreenPoint).
 - Inside a building a contact_gate_ object is matched by name against the building's fittings (gm_QueryEntities with class 6 inside, 2 when visiting); fitting type 0xfd is the fallback exit.
 - With picking switched off the function returns after the pick, so d2_HoveredSceneObject is updated but the typed hover pointers keep their old values. The simulator keeps the state in that case.

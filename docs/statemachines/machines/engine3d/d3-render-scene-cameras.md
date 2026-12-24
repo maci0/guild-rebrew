@@ -94,6 +94,6 @@ stateDiagram-v2
 
 ## Notes
 
-- C status NEAR_MATCHING; the branch structure and the jump table at 0x004446d8 were read from the GOLDTL bytes and agree with the C.
+- The branch structure and the jump table at 0x004446d8 were read from the GOLDTL bytes and agree with the C.
 - The formatted text is written to a stack buffer and not used further inside this function.
 - The quad view and the debug node selection belong to the built-in scene editor. No GOLD or GOLDDETL address is listed for this function in functions.tsv.

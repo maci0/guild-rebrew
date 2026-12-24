@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No connection | connect-none |  | No connection | Single player start: the connection state is reset and no socket is opened. | `closed_flag = 0` |  | `nt_ConnectTcp.c:85` |
-| 1 | No connection | connect-host | `connect_ok` | Connected | The server answered and the client is now part of the network session. | `socket_valid = 1`<br>`closed_flag = 0`<br>`wsa = 1` | `nt_ResetPacketStats` | `nt_ConnectTcp.c:156` |
-| 2 | No connection | connect-host |  | No connection | The server could not be reached. The game continues without a socket and the caller gets -1. | `closed_flag = 0`<br>`wsa = 0` |  | `nt_ConnectTcp.c:160` |
-| 3 | Connection closed | connect-none |  | Connection closed | A new single player start clears the lost mark. | `closed_flag = 0` |  | `nt_ConnectTcp.c:85` |
-| 4 | Connection closed | connect-host | `connect_ok` | Connected | A new session connects after an earlier one was lost. | `socket_valid = 1`<br>`closed_flag = 0`<br>`wsa = 1` | `nt_ResetPacketStats` | `nt_ConnectTcp.c:156` |
-| 5 | Connection closed | connect-host |  | Connection closed | The new connection attempt failed. The lost mark is cleared all the same. | `closed_flag = 0`<br>`wsa = 0` |  | `nt_ConnectTcp.c:160` |
+| 0 | No connection | connect-none |  | No connection | Single player start: the connection state is reset and no socket is opened. | `closed_flag = 0` |  | `net.c:713` |
+| 1 | No connection | connect-host | `connect_ok` | Connected | The server answered and the client is now part of the network session. | `socket_valid = 1`<br>`closed_flag = 0`<br>`wsa = 1` | `nt_ResetPacketStats` | `net.c:784` |
+| 2 | No connection | connect-host |  | No connection | The server could not be reached. The game continues without a socket and the caller gets -1. | `closed_flag = 0`<br>`wsa = 0` |  | `net.c:788` |
+| 3 | Connection closed | connect-none |  | Connection closed | A new single player start clears the lost mark. | `closed_flag = 0` |  | `net.c:713` |
+| 4 | Connection closed | connect-host | `connect_ok` | Connected | A new session connects after an earlier one was lost. | `socket_valid = 1`<br>`closed_flag = 0`<br>`wsa = 1` | `nt_ResetPacketStats` | `net.c:784` |
+| 5 | Connection closed | connect-host |  | Connection closed | The new connection attempt failed. The lost mark is cleared all the same. | `closed_flag = 0`<br>`wsa = 0` |  | `net.c:788` |
 | 6 | Connected | peer-closed |  | Connection closed | The server went away, so the client shuts its socket. | `socket_valid = 0`<br>`closed_flag = 1`<br>`wsa = 0` | `nt_CloseClientConnection` | `0x00421150` |
-| 7 | Connected | socket-error |  | Connection closed | The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at nt_FlushSend.c:33. | `socket_valid = 0`<br>`closed_flag = 1`<br>`wsa = 0` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
-| 8 | Connected | close |  | Connection closed | The game leaves the session on purpose: shutdown(2), closesocket, WSACleanup. | `socket_valid = 0`<br>`closed_flag = 1`<br>`wsa = 0` |  | `nt_CloseClientConnection.c:13` |
-| 9 | No connection | close |  | No connection | Without a socket only WSACleanup runs. | `wsa = 0` |  | `nt_CloseClientConnection.c:19` |
-| 10 | Connection closed | close |  | Connection closed | A second close only calls WSACleanup again. | `wsa = 0` |  | `nt_CloseClientConnection.c:19` |
+| 7 | Connected | socket-error |  | Connection closed | The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at net.c:932. | `socket_valid = 0`<br>`closed_flag = 1`<br>`wsa = 0` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
+| 8 | Connected | close |  | Connection closed | The game leaves the session on purpose: shutdown(2), closesocket, WSACleanup. | `socket_valid = 0`<br>`closed_flag = 1`<br>`wsa = 0` |  | `net.c:803` |
+| 9 | No connection | close |  | No connection | Without a socket only WSACleanup runs. | `wsa = 0` |  | `net.c:809` |
+| 10 | Connection closed | close |  | Connection closed | A second close only calls WSACleanup again. | `wsa = 0` |  | `net.c:809` |
 
 ## Events
 
@@ -67,7 +67,7 @@ stateDiagram-v2
 | `connect-host` | nt_ConnectTcp(host, port) | The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:274). |
 | `peer-closed` | recv returned 0 | The server closed the connection. |
 | `socket-error` | recv or send failed | A winsock error other than WSAEWOULDBLOCK. |
-| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime.c:148) and by the command layer. |
+| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime.c:147) and by the command layer. |
 
 ## Variables
 
@@ -82,10 +82,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`nt_ConnectTcp.c`](../../../../src/Develop/Units/net/nt_ConnectTcp.c) |
-| `nt_CloseClientConnection` | C source | RELOC | GOLDTL `0x00421050` | [`nt_CloseClientConnection.c`](../../../../src/Develop/Units/net/nt_CloseClientConnection.c) |
-| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
-| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`nt_FlushSend.c`](../../../../src/Develop/Units/net/nt_FlushSend.c) |
+| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_CloseClientConnection` | C source | RELOC | GOLDTL `0x00421050` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Sub-machines
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Notes
 
-- nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:79).
-- Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:82, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:21.
-- GOLD builds the connect function as nt_ConnectTcp (nt_ConnectTcp.c, 0x00424990, RELOC) and the receive function as nt_Recv. GOLDDETL nt_ConnectTcp (0x0041dc80, NEAR_MATCHING) and GOLD nt_ConnectTcp (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_LogWinsockError in GOLD) and only the trailing padding differs.
+- nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (net.c:707).
+- Readers of nt_ConnectionClosed outside this unit: command.c:3011, command.c:2486, command.c:2325, hst_ShowDueHistoryScroll.c:21.
+- GOLD builds the connect function as nt_ConnectTcp (nt_ConnectTcp.c, 0x00424990, RELOC) and the receive function as nt_Recv. GOLDDETL nt_ConnectTcp (0x0041dc80) and GOLD nt_ConnectTcp (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_LogWinsockError in GOLD) and only the trailing padding differs.
 - net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1).

@@ -123,7 +123,7 @@
         "d2_DrawPersonCard"
       ],
       "doc": "The player clicks a lover in the lover list.",
-      "src": "d2_RunGeliebteDetailDialog.c:71"
+      "src": "d2_RunGeliebteDetailDialog.c:70"
     },
     {
       "from": "shown",
@@ -131,14 +131,14 @@
       "event": "affair-gone",
       "guard": "!affair_exists",
       "doc": "The lover died or the affair ended elsewhere, so there is nothing to show.",
-      "src": "d2_RunGeliebteDetailDialog.c:152"
+      "src": "d2_RunGeliebteDetailDialog.c:151"
     },
     {
       "from": "shown",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGeliebteDetailDialog.c:152"
+      "src": "d2_RunGeliebteDetailDialog.c:151"
     },
     {
       "from": "shown",
@@ -149,7 +149,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player wants to end the affair.",
-      "src": "d2_RunGeliebteDetailDialog.c:101"
+      "src": "d2_RunGeliebteDetailDialog.c:100"
     },
     {
       "from": "c-end",
@@ -160,13 +160,13 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing.",
-      "src": "d2_RunGeliebteDetailDialog.c:109"
+      "src": "d2_RunGeliebteDetailDialog.c:108"
     },
     {
       "from": "c-end",
       "to": "shown",
       "doc": "The player answers no and keeps the lover. The card stays open.",
-      "src": "d2_RunGeliebteDetailDialog.c:108"
+      "src": "d2_RunGeliebteDetailDialog.c:107"
     },
     {
       "from": "shown",
@@ -178,7 +178,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54.",
-      "src": "d2_RunGeliebteDetailDialog.c:119"
+      "src": "d2_RunGeliebteDetailDialog.c:118"
     },
     {
       "from": "c-send",
@@ -190,13 +190,13 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33.",
-      "src": "d2_RunGeliebteDetailDialog.c:136"
+      "src": "d2_RunGeliebteDetailDialog.c:135"
     },
     {
       "from": "c-send",
       "to": "shown",
       "doc": "No target, no confirmation or too few action points.",
-      "src": "d2_RunGeliebteDetailDialog.c:128"
+      "src": "d2_RunGeliebteDetailDialog.c:127"
     }
   ],
   "notes": [

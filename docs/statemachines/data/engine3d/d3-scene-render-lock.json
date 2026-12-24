@@ -143,8 +143,8 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:529, :536).",
-      "src": "d3_sky.c:630"
+      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:531, :538).",
+      "src": "d3_sky.c:632"
     },
     {
       "from": "held",
@@ -154,7 +154,7 @@
         "sky_drawn = 0"
       ],
       "doc": "Nested deeper than one level: layers are advanced but not drawn.",
-      "src": "d3_sky.c:630"
+      "src": "d3_sky.c:632"
     },
     {
       "from": "free",
@@ -163,7 +163,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "src": "d3_sky.c:528",
+      "src": "d3_sky.c:530",
       "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
     },
     {

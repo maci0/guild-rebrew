@@ -188,7 +188,7 @@
       "to": "live",
       "event": "set-font",
       "doc": "The font is stored in the control and, for a window (0x40) or an input field (0x41), also in the window or field record it stands for.",
-      "src": "d2_SetElementFont.c:17"
+      "src": "d2_SetElementFont.c:27"
     },
     {
       "from": "live",

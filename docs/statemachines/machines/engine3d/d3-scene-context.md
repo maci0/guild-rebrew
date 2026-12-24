@@ -50,20 +50,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free slot | select | `!index_valid` | Free slot | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `GOLDTL.d3_SelectSceneContext.c:77` |
-| 1 | Initialized, parked | select | `!index_valid` | Initialized, parked | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `GOLDTL.d3_SelectSceneContext.c:77` |
-| 2 | Current context | select | `!index_valid` | Current context | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `GOLDTL.d3_SelectSceneContext.c:77` |
-| 3 | Free slot | select |  | Current context | The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot. | `ret = 1`<br>`switched = quiet ? switched : 1` | `d3_InitSceneLevel` | `GOLDTL.d3_SelectSceneContext.c:202` |
-| 4 | Initialized, parked | select |  | Current context | Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `GOLDTL.d3_SelectSceneContext.c:205` |
-| 5 | Current context | select |  | Current context | Selecting the current index does no work apart from the switched flag. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `GOLDTL.d3_SelectSceneContext.c:336` |
-| 6 | Current context | select-other |  | Initialized, parked | The outgoing context saves list heads, floor, sky, universe state flags, ambient and light vectors, lighting preset (0x2a0 bytes), fog palette (0x48 bytes) and the MegaCam position and rotation. Empty lists are stored as 0. |  |  | `GOLDTL.d3_SelectSceneContext.c:81` |
-| 7 | Initialized, parked | dispose | `index_valid && used` | Free slot | The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken. | `ret = 1` | `d3_SelectSceneContext` `d3_DisposeObject` `d3_FreeMeshObject` `d3_ReleaseRenderDeviceContext` `d3_FreeSkyDome` `m_FreeTracked` | `d3_DisposeSceneContext.c:54` |
-| 8 | Initialized, parked | dispose | `index_valid` | Initialized, parked | The slot saved an empty object list (+0x80 is 0), nothing is torn down. | `ret = 1` |  | `d3_DisposeSceneContext.c:54` |
-| 9 | Free slot | dispose | `index_valid` | Free slot | Disposing a slot that was never used does nothing and still reports success. | `ret = 1` |  | `d3_DisposeSceneContext.c:54` |
-| 10 | Current context | dispose | `index_valid` | Current context | Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags are reset, the four scene cameras are recreated and the slot bytes +0, +0x3d4 and +0x3d5 are zeroed. The slot stays current. | `ret = 1` | `d3_ClearSceneState` | `d3_DisposeSceneContext.c:83` |
-| 11 | Free slot | dispose |  | Free slot | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_DisposeSceneContext.c:52` |
-| 12 | Initialized, parked | dispose |  | Initialized, parked | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_DisposeSceneContext.c:52` |
-| 13 | Current context | dispose |  | Current context | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_DisposeSceneContext.c:52` |
+| 0 | Free slot | select | `!index_valid` | Free slot | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `d3_interface.c:442` |
+| 1 | Initialized, parked | select | `!index_valid` | Initialized, parked | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `d3_interface.c:442` |
+| 2 | Current context | select | `!index_valid` | Current context | An index of 64 or more is rejected; nothing changes and the caller gets 0. | `ret = 0` |  | `d3_interface.c:442` |
+| 3 | Free slot | select |  | Current context | The target has no object list, so d3_InitSceneLevel spawns its MegaCam and default lighting before the globals are loaded from the slot. | `ret = 1`<br>`switched = quiet ? switched : 1` | `d3_InitSceneLevel` | `d3_interface.c:567` |
+| 4 | Initialized, parked | select |  | Current context | Globals are loaded from the slot and d3_CurrentContextIndex and d3_ActiveScene are updated. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_interface.c:570` |
+| 5 | Current context | select |  | Current context | Selecting the current index does no work apart from the switched flag. | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_interface.c:701` |
+| 6 | Current context | select-other |  | Initialized, parked | The outgoing context saves list heads, floor, sky, universe state flags, ambient and light vectors, lighting preset (0x2a0 bytes), fog palette (0x48 bytes) and the MegaCam position and rotation. Empty lists are stored as 0. |  |  | `d3_interface.c:446` |
+| 7 | Initialized, parked | dispose | `index_valid && used` | Free slot | The slot is selected quietly, every object and mesh object is disposed, floor, sky and the +0x348 resource are freed, d3_UniverseStateFlags and d3_MegaCamera are zeroed and the previous context is selected again. The emptied lists are then saved as 0. The byte at +0 and the bytes +0x3d4 and +0x3d5 stay set, so d3_FindFreeSceneContext still reports the slot as taken. | `ret = 1` | `d3_SelectSceneContext` `d3_DisposeObject` `d3_FreeMeshObject` `d3_ReleaseRenderDeviceContext` `d3_FreeSkyDome` `m_FreeTracked` | `d3_interface.c:740` |
+| 8 | Initialized, parked | dispose | `index_valid` | Initialized, parked | The slot saved an empty object list (+0x80 is 0), nothing is torn down. | `ret = 1` |  | `d3_interface.c:740` |
+| 9 | Free slot | dispose | `index_valid` | Free slot | Disposing a slot that was never used does nothing and still reports success. | `ret = 1` |  | `d3_interface.c:740` |
+| 10 | Current context | dispose | `index_valid` | Current context | Disposing the current index clears the scene in place: all objects, floor and sky are freed, lighting, fog and universe flags are reset, the four scene cameras are recreated and the slot bytes +0, +0x3d4 and +0x3d5 are zeroed. The slot stays current. | `ret = 1` | `d3_ClearSceneState` | `d3_interface.c:769` |
+| 11 | Free slot | dispose |  | Free slot | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_interface.c:738` |
+| 12 | Initialized, parked | dispose |  | Initialized, parked | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_interface.c:738` |
+| 13 | Current context | dispose |  | Current context | An index outside 0..63 is rejected with result 0. | `ret = 0` |  | `d3_interface.c:738` |
 
 ## Events
 
@@ -87,11 +87,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`GOLDTL.d3_SelectSceneContext.c`](../../../../src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c) |
-| `d3_DisposeSceneContext` | C source | RELOC | GOLDTL `0x004437a0` | [`d3_DisposeSceneContext.c`](../../../../src/Develop/Units/d3/d3_DisposeSceneContext.c) |
+| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
+| `d3_DisposeSceneContext` | C source | RELOC | GOLDTL `0x004437a0` | [`d3_interface.c`](../../../../src/Develop/Units/d3/d3_interface.c) |
 | `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_ClearSceneState.c`](../../../../src/Develop/Units/d3/d3_ClearSceneState.c) |
 | `d3_InitSceneLevel` | C source | RELOC | GOLDTL `0x00443030` | [`d3_InitSceneLevel.c`](../../../../src/Develop/Units/d3/d3_InitSceneLevel.c) |
-| `d3_FindFreeSceneContext` | C source | EXACT | GOLDTL `0x00413160` | [`d3_FindFreeSceneContext.c`](../../../../src/Develop/Units/d3/d3_FindFreeSceneContext.c) |
+| `d3_FindFreeSceneContext` | C source | RELOC | GOLDTL `0x00413160` | [`d3_FindFreeSceneContext.c`](../../../../src/Develop/Units/d3/d3_FindFreeSceneContext.c) |
 
 ## Sub-machines
 
@@ -102,6 +102,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0, STUB in C) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
+- GOLD uses a 0x3e0 byte slot, GOLDTL and GOLDDETL 0x3dc. GOLD d3_DisposeSceneContext is the same code with d3_ClearSceneState, d3_FreeMeshObject, d3_DestroyFloor and d3_FreeSkyDome as callees. GOLD d3_SelectSceneContext (0x004478e0) was read natively. It has the same steps in the same order as GOLDTL: index check against 0x40 (0x004478e9), save of the outgoing slot (stride 0x3e0), d3_InitializeSceneLevel for an empty target (0x00447b6e), MegaCam restore through d3_SetNodePosition, d3_SetObjectRotation and d3_SetActiveCamera, supermap rebuild (d3sm_Rebuild, d3sm_CreateMap, d3_TraverseSceneObjects, d3sm_Destroy) and d3_SetFog (0x00447dde). GOLD adds two things: when the second argument is 0 and the buffer at 0x00fb9908 is in use it is freed with m_FreeTracked and its three globals zeroed (0x0044791e), and on every 16th switch with hardware rendering, a device and a free render lock it calls EvictManagedTextures (vtable +0x2c, 0x00447e27). Selecting the current index sets the switched flag only when the second argument is 0, as in GOLDTL.
 - The bytes at +0x3d4 and +0x3d5 that d3_FindFreeSceneContext tests are written by callers outside this slice part (for example the init_ scene loaders). Only their reset in d3_ClearSceneState is covered here.
 - d3_Shutdown walks all 64 slots and disposes their objects as well; it is listed with d3-engine-init.

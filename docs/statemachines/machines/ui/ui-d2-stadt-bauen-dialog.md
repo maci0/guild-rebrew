@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00599b00 is NEAR_MATCHING and the only edition with an address. The listing was read in full and agrees with the C body.
+- GOLDTL 0x00599b00 is the only edition with an address. The listing was read in full and agrees with the C body.
 - The category list is the fixed array 8, 9, 10, 1 ended by 0. A new button row starts when the prototype kind byte changes.
 - The scroll output is the sum of requested steps. The dialog calls d2_ScrollWindow(0, -0x46 or 0x46, window) (0x00599f25). d2_ScrollWindow (0x0046ed00, RELOC) clamps: an upward step is applied only while the vertical offset (+0x258 plus pending +0x260) is above 0 and replaces the pending distance with max(step, -offset); a downward step is applied only while offset + height is below the content limit (+0x254) and adds min(step, limit - height - offset). Other presses do nothing.

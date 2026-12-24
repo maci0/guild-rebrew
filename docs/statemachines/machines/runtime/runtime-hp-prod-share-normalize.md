@@ -46,14 +46,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Plan at rest | update | `!known_building` | Plan at rest | The building type makes no goods, so there is no plan to maintain. | `added = 0` |  | `hp_UpdateProdSetting.c:57` |
-| 1 | Plan at rest | update |  | Add missing goods | The list of goods for this building type is compared with the plan. | `added = min(missing_goods, 7 - goods)` | `hp_LookupProdEntry` | `hp_UpdateProdSetting.c:59` |
-| 2 | Add missing goods | automatic |  | Check the sum | Each new good starts with a share of 14 percent, one seventh of the whole. Goods beyond seven entries are left out. | `goods += added`<br>`total += added * 14` |  | `hp_UpdateProdSetting.c:73` |
-| 3 | Check the sum | automatic | `total == 100` | Plan at rest | The shares already add up and the plan stays as it is. |  |  | `hp_UpdateProdSetting.c:88` |
-| 4 | Check the sum | automatic | `goods == 0` | Plan at rest | The plan is empty, so there is no share to adjust. |  |  | `hp_UpdateProdSetting.c:99` |
-| 5 | Check the sum | automatic |  | Shift shares | The shares are above or below 100 percent. |  |  | `hp_UpdateProdSetting.c:91` |
-| 6 | Shift shares | pass | `total > 100` | Check the sum | Too much is planned: each good loses one percent until the sum fits. | `total -= min(goods, total - 100)` |  | `hp_UpdateProdSetting.c:103` |
-| 7 | Shift shares | pass |  | Check the sum | Too little is planned: each good gains one percent until the sum fits. | `total += min(goods, 100 - total)` |  | `hp_UpdateProdSetting.c:103` |
+| 0 | Plan at rest | update | `!known_building` | Plan at rest | The building type makes no goods, so there is no plan to maintain. | `added = 0` |  | `hp_UpdateProdSetting.c:61` |
+| 1 | Plan at rest | update |  | Add missing goods | The list of goods for this building type is compared with the plan. | `added = min(missing_goods, 7 - goods)` | `hp_LookupProdEntry` | `hp_UpdateProdSetting.c:63` |
+| 2 | Add missing goods | automatic |  | Check the sum | Each new good starts with a share of 14 percent, one seventh of the whole. Goods beyond seven entries are left out. | `goods += added`<br>`total += added * 14` |  | `hp_UpdateProdSetting.c:77` |
+| 3 | Check the sum | automatic | `total == 100` | Plan at rest | The shares already add up and the plan stays as it is. |  |  | `hp_UpdateProdSetting.c:92` |
+| 4 | Check the sum | automatic | `goods == 0` | Plan at rest | The plan is empty, so there is no share to adjust. |  |  | `hp_UpdateProdSetting.c:103` |
+| 5 | Check the sum | automatic |  | Shift shares | The shares are above or below 100 percent. |  |  | `hp_UpdateProdSetting.c:95` |
+| 6 | Shift shares | pass | `total > 100` | Check the sum | Too much is planned: each good loses one percent until the sum fits. | `total -= min(goods, total - 100)` |  | `hp_UpdateProdSetting.c:107` |
+| 7 | Shift shares | pass |  | Check the sum | Too little is planned: each good gains one percent until the sum fits. | `total += min(goods, 100 - total)` |  | `hp_UpdateProdSetting.c:107` |
 
 ## Events
 
@@ -76,13 +76,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/Units/m_alloc/hp_UpdateProdSetting.c) |
-| `hp_LookupProdEntry` | C source | RELOC | GOLDTL `0x005b1aa0` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/Units/m_alloc/hp_UpdateProdSetting.c) |
+| `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c) |
+| `hp_LookupProdEntry` | C source | RELOC | GOLDTL `0x005b1aa0` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c) |
 
 ## Notes
 
 - In the code the whole adjustment runs inside one call. The model uses one pass event per round over the plan.
-- A share never leaves the range 0 to 100 (hp_UpdateProdSetting.c:101). The model ignores that an entry at the limit is skipped in its round.
+- A share never leaves the range 0 to 100 (hp_UpdateProdSetting.c:105). The model ignores that an entry at the limit is skipped in its round.
 - The loop does not look at the is_locked byte of a plan entry.
 - Goods that the building type cannot make any more are not removed from the plan.
 - ls_FreeProdNodes in the same file frees the list of plans recursively and has no state of its own.

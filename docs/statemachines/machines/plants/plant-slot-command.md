@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | command | `entity` | Route by mode and owner | A plant command for an existing garden building arrives from the command queue. | `status = 0`<br>`ret = 0` |  | `plt_ExecutePlantSlotCommand.c:37` |
-| 1 | any state | command |  | Status 2 | The building whose garden the command names does not exist, so the command fails. | `status = 2`<br>`ret = 0` |  | `plt_ExecutePlantSlotCommand.c:114` |
-| 2 | Route by mode and owner | automatic | `mode != 0 && rec && rec_owner != -1` | Slot already owned | A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later. | `ret = 1` |  | `plt_ExecutePlantSlotCommand.c:57` |
-| 3 | Route by mode and owner | automatic | `mode == 0 && cmd_owner != -1` | Owner released or no match | A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards. | `status = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `plt_ExecutePlantSlotCommand.c:82` |
-| 4 | Route by mode and owner | automatic |  | Set slot | Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell. |  |  | `plt_ExecutePlantSlotCommand.c:87` |
-| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMapSlot` | `plt_ExecutePlantSlotCommand.c:104` |
-| 6 | Set slot | automatic |  | Status 2 | Cell not available for a known plant type, or the table is full. | `status = 2` |  | `plt_ExecutePlantSlotCommand.c:114` |
+| 0 | any state | command | `entity` | Route by mode and owner | A plant command for an existing garden building arrives from the command queue. | `status = 0`<br>`ret = 0` |  | `command.c:11096` |
+| 1 | any state | command |  | Status 2 | The building whose garden the command names does not exist, so the command fails. | `status = 2`<br>`ret = 0` |  | `command.c:11173` |
+| 2 | Route by mode and owner | automatic | `mode != 0 && rec && rec_owner != -1` | Slot already owned | A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later. | `ret = 1` |  | `command.c:11116` |
+| 3 | Route by mode and owner | automatic | `mode == 0 && cmd_owner != -1` | Owner released or no match | A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards. | `status = 1` | `d3_DestroyObject` `init_SetPflanzenMap` | `command.c:11141` |
+| 4 | Route by mode and owner | automatic |  | Set slot | Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell. |  |  | `command.c:11146` |
+| 5 | Set slot | automatic | `(!info \|\| mode != 0 \|\| zone_ok) && slot` | Status 1 | The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner. | `status = 1` | `plt_SetPlantMapSlot` | `command.c:11163` |
+| 6 | Set slot | automatic |  | Status 2 | Cell not available for a known plant type, or the table is full. | `status = 2` |  | `command.c:11173` |
 
 ## Events
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`plt_ExecutePlantSlotCommand.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c) |
+| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

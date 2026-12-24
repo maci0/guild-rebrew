@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 473 512" width="473" height="512" role="img" aria-labelledby="t d" data-machine="d3-lightning-flash" data-body="0 74 473 438">
-<title id="t">Lightning flash and thunder</title><desc id="d">During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.</desc>
+<title id="t">Lightning flash and thunder</title><desc id="d">During hours marked as stormy in the hourly table gm_HourlyWeatherSlots.samples.weather_variant_by_hour, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting, but only in a daylit scene context; the roll and the thunder run in every context, interiors included.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

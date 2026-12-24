@@ -63,10 +63,10 @@ stateDiagram-v2
 | 6 | Transient layer | set-blocked | `(tag & 1) != 0` | Blocked | A script marks a transient object as an obstacle. | `blocked = 1` |  | `ecmd_SetBlocked.c:21` |
 | 7 | Blocked | set-blocked | `(tag & 1) == 0 && layer != 0` | Transient layer | The obstacle mark is removed and the transient layer applies again. | `blocked = 0` |  | `ecmd_SetBlocked.c:21` |
 | 8 | Blocked | set-blocked | `(tag & 1) == 0 && layer == 0` | Layer 0 | The obstacle mark is removed from an object on layer 0. | `blocked = 0` |  | `ecmd_SetBlocked.c:21` |
-| 9 | Layer 0 | mark-building | `is_wall_proto` | Transient layer | Parts of a type 0x1f building go on both transient layers. | `layer = 3` |  | `d3_MarkGebaeudeGateFlagsCb.c:32` |
-| 10 | Layer 0 | mark-building | `!is_wall_proto && !tor_unmapped` | Transient layer | Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set). | `layer = 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:23` |
-| 11 | Transient layer | mark-building | `!tor_unmapped` | Transient layer | The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest. | `layer = is_wall_proto ? 3 : 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:23` |
-| 12 | Blocked | mark-building | `!tor_unmapped` | Blocked | The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap. | `layer = is_wall_proto ? 3 : 1` |  | `d3_MarkGebaeudeGateFlagsCb.c:23` |
+| 9 | Layer 0 | mark-building | `is_wall_proto` | Transient layer | Parts of a type 0x1f building go on both transient layers. | `layer = 3` |  | `d3_ClassifyBuildingSceneObject.c:44` |
+| 10 | Layer 0 | mark-building | `!is_wall_proto && !tor_unmapped` | Transient layer | Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set). | `layer = 1` |  | `d3_ClassifyBuildingSceneObject.c:13` |
+| 11 | Transient layer | mark-building | `!tor_unmapped` | Transient layer | The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest. | `layer = is_wall_proto ? 3 : 1` |  | `d3_ClassifyBuildingSceneObject.c:13` |
+| 12 | Blocked | mark-building | `!tor_unmapped` | Blocked | The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap. | `layer = is_wall_proto ? 3 : 1` |  | `d3_ClassifyBuildingSceneObject.c:13` |
 | 13 | Transient layer | project | `(layer & map_mask) != 0` | Transient layer | The object is skipped: this supermap ignores its layer. | returns `1` |  | `0x0045e22b` |
 | 14 | Transient layer | project | `(layer & map_mask) == 0` | Transient layer | This supermap does not mask the object's layer, so its faces are projected. |  |  | `0x0045e238` |
 | 15 | Layer 0 | project |  | Layer 0 | Layer 0 objects are always projected. |  |  | `0x0045e238` |
@@ -100,14 +100,14 @@ stateDiagram-v2
 | `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`ecmd_SetTransient.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c) |
 | `ecmd_SetBlocked` | C source | RELOC | GOLD `0x0040eef0` | [`ecmd_SetBlocked.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c) |
 | `d3_InitSceneObject` | C source | RELOC | GOLD `0x0043ce60` | [`d3_InitSceneObject.c`](../../../../src/Develop/Units/d3/d3_InitSceneObject.c) |
-| `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`d3_MarkGebaeudeGateFlagsCb.c`](../../../../src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c) |
+| `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`d3_ClassifyBuildingSceneObject.c`](../../../../src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c) |
 | `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
 | `d3_ProjectObjectToSupermap` | native disassembly | RELOC | GOLD `0x0045e200` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
 
 ## Notes
 
-- GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
+- GOLD only. The comment in d3_ClassifyBuildingSceneObject.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
 - Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
-- d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:212) grows the scene bounds only from objects with layer 0 or the blocked bit.
+- d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:215) grows the scene bounds only from objects with layer 0 or the blocked bit.
 - d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.

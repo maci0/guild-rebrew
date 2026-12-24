@@ -202,7 +202,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunPersonalbuchDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005b88b0` | [`d2_RunPersonalbuchDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c) |
+| `d2_RunPersonalbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b88b0` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
 
 ## Sub-machines
 
@@ -210,10 +210,10 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL status is SIZE_MISMATCH. All transitions were read from the GOLDTL listing 0x005b88b0 to 0x005b9979; the setup part 0x005b88b0 to 0x005b8d37 was only checked against the C body at the level of calls and loop bounds.
+- All transitions were read from the GOLDTL listing 0x005b88b0 to 0x005b9979; the setup part 0x005b88b0 to 0x005b8d37 was only checked against the C body at the level of calls and loop bounds.
 - Button handles are not invalidated when window 2 is cleared by another selection (only the fire handle is reset after firing). The states model the button that is currently displayed.
 - During a page turn (byte win+0x270) the bonus, manager row and hire handling is skipped (0x005b8da7); the fire check, the row refresh and the worker row handling still run.
 - gm_FindBuildingOwner (GOLDTL 0x0050dc90, RELOC) returns the first entity record of the 768 slots whose byte +0x164 is nonzero, whose dword +0x16c is this building and whose kind byte +2 is 1, 2, 6 or 7 (6 and 7 are the kinds of player characters). Byte +8 is the record's active/health byte (entity_record.h). The gauge row therefore shows such a person assigned to the workshop who is not the local player and is active; calling that person the manager follows the hire and fire texts and is an interpretation.
 - gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, and that creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed by the same path as a dead character.
 - GOLDDETL 0x0059b0b0 was read: its 1213 instructions equal GOLDTL after masking addresses (only trailing padding differs); the two label strings come from 0x1450b10 and 0x1450b34 as the C macros say.
-- d2_ShowPersonalbuch (GOLDTL 0x005b6300, 5499 bytes, SIZE_MISMATCH; the workshop book the ledger assigns to this machine) was compared with its C body: the order of the 152 native calls equals the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two d2_OpenJournalBook calls merged into one (form Buch\Personalbuch_1 or Buch\Personalbuch_1_Diebesgilde), the two io_FormatTextBuffer calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every immediate in the native body other than stack offsets and branch targets also occurs in the C.
+- d2_ShowPersonalbuch (GOLDTL 0x005b6300, 5499 bytes; the workshop book the ledger assigns to this machine) was compared with its C body: the order of the 152 native calls equals the C call order apart from argument evaluation order, the duplicated main_RunFrameLoop loop test, the two d2_OpenJournalBook calls merged into one (form Buch\Personalbuch_1 or Buch\Personalbuch_1_Diebesgilde), the two io_FormatTextBuffer calls for texts 0x1a28 and 0x1a29 merged into one, and inline memset/strcpy; every immediate in the native body other than stack offsets and branch targets also occurs in the C.

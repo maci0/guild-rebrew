@@ -52,8 +52,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Count arguments | automatic | `argc > 7` | Too many arguments | Lines with eight or more tokens are dropped without a message. |  |  | `evt_RunScriptLine.c:89` |
-| 1 | Count arguments | automatic |  | Check script and main | Zero tokens start main without arguments; one to seven pass the converted values on. |  | `evt_RunScript` `evt_CallScriptFunction` | `evt_RunScriptLine.c:64` |
+| 0 | Count arguments | automatic | `argc > 7` | Too many arguments | Lines with eight or more tokens are dropped without a message. |  |  | `evt_RunScriptLine.c:82` |
+| 1 | Count arguments | automatic |  | Check script and main | Zero tokens start main without arguments; one to seven pass the converted values on. |  | `evt_RunScript` `evt_CallScriptFunction` | `evt_RunScriptLine.c:57` |
 | 2 | Check script and main | automatic | `!parse_ok \|\| !has_main` | Not started | A broken script or one without main cannot start. | returns `0` | `evt_ParseScript` `evt_FindDefinition` `evt_LogScriptError` | `0x00428375` |
 | 3 | Check script and main | automatic | `argc > 0 && argc != main_argc` | Wrong parameter count | The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, which runs its exit function if it has one. | returns `0` | `evt_LogScriptError` `evt_RequestScriptExit` | `0x00428395` |
 | 4 | Check script and main | automatic |  | Started | Arguments are copied to the argument buffers by parameter type (1 integer, 2 byte, 6 string), main is entered, the running bit is set and Run script is logged. | `started = 1`<br>returns `1` | `evt_EnterFunction` | `0x00428457` |
@@ -77,12 +77,12 @@ stateDiagram-v2
 | `evt_CallScriptFunction` | native disassembly | RELOC | GOLDTL `0x00428340` | [`evt_CallScriptFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c) |
 | `evt_StartGfxScript` | C source | RELOC | GOLDTL `0x004e44b0` | [`evt_StartGfxScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_StartGfxScript.c) |
 | `ecmd_RunScriptInt` | C source | RELOC | GOLDTL `0x0040c4c0` | [`ecmd_RunScriptInt.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c) |
-| `evt_RunScriptLine` | C source | RELOC | GOLD `0x00429c40` | [`evt_RunScriptCommandLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c) |
-| `ecmd_RunScriptInt` | C source | RELOC | GOLD `0x0040b680` | [`ecmd_RunScriptWithArgument.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptWithArgument.c) |
+| `evt_RunScriptLine` | C source | RELOC | GOLD `0x00429c40` | [`evt_RunScriptLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c) |
+| `ecmd_RunScriptInt` | C source | RELOC | GOLD `0x0040b680` | [`ecmd_RunScriptInt.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c) |
 
 ## Notes
 
-- Native check of evt_CallScriptFunction (GOLDTL 0x00428340, SIZE_MISMATCH in C): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
+- Native check of evt_CallScriptFunction (GOLDTL 0x00428340): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.
 - evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.
 - The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).
 - GOLD uses the twins evt_RunScriptLine (same body) and ecmd_RunScriptInt (same body as ecmd_RunScriptInt). They were compared in C only.

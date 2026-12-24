@@ -71,27 +71,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `closed` | Connection closed: fail everything | The connection is lost. Every waiting request is answered with failure and the game leaves the running session. | `status = 2` | `cm_RecycleCommandQueueNode` `main_ExitToFrameHandler` | `cm_IsQueuedCommandComplete.c:82` |
-| 1 | Connection closed: fail everything | next |  | Idle | The queue is empty after the drain, so the walk does nothing. |  |  | `cm_IsQueuedCommandComplete.c:105` |
-| 2 | Idle | call | `nodes > 0` | Examine node | The game loop asks for the ready commands to be applied. |  |  | `cm_IsQueuedCommandComplete.c:106` |
-| 3 | Idle | call |  | Idle | No command is waiting, so nothing in the world changes. |  |  | `cm_IsQueuedCommandComplete.c:105` |
-| 4 | Examine node | automatic | `in_group \|\| type == 5` | Group handling | The command is the start of an all-or-nothing group, or such a group is still being collected. |  |  | `cm_IsQueuedCommandComplete.c:110` |
-| 5 | Examine node | automatic | `type == 7 \|\| !complete` | Left in queue | The command is an attachment piece or still waits for pieces. It stays where it is. |  |  | `cm_IsQueuedCommandComplete.c:127` |
-| 6 | Examine node | automatic |  | Unlinked and reassembled | The command may run. It leaves the queue and its attachment is put together. |  | `cm_ReassembleQueuedCommand` | `cm_IsQueuedCommandComplete.c:128` |
-| 7 | Unlinked and reassembled | automatic | `type >= 0x6a` | Id 0x6a or above, no handler | The packet names a command the game does not have (id 0x6a or above) and is thrown away. |  |  | `cm_IsQueuedCommandComplete.c:141` |
-| 8 | Unlinked and reassembled | automatic | `handle == -1` | Foreign command (handle -1) | Somebody else issued this command. |  |  | `cm_IsQueuedCommandComplete.c:143` |
-| 9 | Unlinked and reassembled | automatic |  | Own command: status preset to 2 | This client issued the command and is waiting for the answer. | `status = 2` |  | `cm_IsQueuedCommandComplete.c:147` |
-| 10 | Own command: status preset to 2 | automatic | `seq == last_requ + 1` | Dispatch by id | The command is the next one this client sent, in order. Nothing was lost on the way. | `last_requ = seq`<br>`lost = 0` |  | `cm_IsQueuedCommandComplete.c:153` |
-| 11 | Own command: status preset to 2 | automatic |  | Dispatch by id | Any other count. Two cases only format a log line and leave cm_LastRequCount alone: count equal to cm_LastSyncCount (cm_IsQueuedCommandComplete.c:155) and a sync packet, type 0x20 sub type 0xe (cm_IsQueuedCommandComplete.c:164). The simulator does not model those two. | `last_requ = seq`<br>`lost = 1` |  | `cm_IsQueuedCommandComplete.c:179` |
-| 12 | Foreign command (handle -1) | next |  | Dispatch by id | The handler is called without a result record. |  |  | `cm_IsQueuedCommandComplete.c:182` |
-| 13 | Dispatch by id | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `cm_IsQueuedCommandComplete.c:188` |
-| 14 | Dispatch by id | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `cm_IsQueuedCommandComplete.c:191` |
-| 15 | Group handling | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `cm_IsQueuedCommandComplete.c:188` |
-| 16 | Group handling | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `cm_IsQueuedCommandComplete.c:191` |
-| 17 | Left in queue | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `cm_IsQueuedCommandComplete.c:188` |
-| 18 | Left in queue | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `cm_IsQueuedCommandComplete.c:191` |
-| 19 | Id 0x6a or above, no handler | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `cm_IsQueuedCommandComplete.c:188` |
-| 20 | Id 0x6a or above, no handler | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `cm_IsQueuedCommandComplete.c:191` |
+| 0 | Idle | call | `closed` | Connection closed: fail everything | The connection is lost. Every waiting request is answered with failure and the game leaves the running session. | `status = 2` | `cm_RecycleCommandQueueNode` `main_ExitToFrameHandler` | `command.c:3011` |
+| 1 | Connection closed: fail everything | next |  | Idle | The queue is empty after the drain, so the walk does nothing. |  |  | `command.c:3034` |
+| 2 | Idle | call | `nodes > 0` | Examine node | The game loop asks for the ready commands to be applied. |  |  | `command.c:3035` |
+| 3 | Idle | call |  | Idle | No command is waiting, so nothing in the world changes. |  |  | `command.c:3034` |
+| 4 | Examine node | automatic | `in_group \|\| type == 5` | Group handling | The command is the start of an all-or-nothing group, or such a group is still being collected. |  |  | `command.c:3039` |
+| 5 | Examine node | automatic | `type == 7 \|\| !complete` | Left in queue | The command is an attachment piece or still waits for pieces. It stays where it is. |  |  | `command.c:3056` |
+| 6 | Examine node | automatic |  | Unlinked and reassembled | The command may run. It leaves the queue and its attachment is put together. |  | `cm_ReassembleQueuedCommand` | `command.c:3057` |
+| 7 | Unlinked and reassembled | automatic | `type >= 0x6a` | Id 0x6a or above, no handler | The packet names a command the game does not have (id 0x6a or above) and is thrown away. |  |  | `command.c:3070` |
+| 8 | Unlinked and reassembled | automatic | `handle == -1` | Foreign command (handle -1) | Somebody else issued this command. |  |  | `command.c:3072` |
+| 9 | Unlinked and reassembled | automatic |  | Own command: status preset to 2 | This client issued the command and is waiting for the answer. | `status = 2` |  | `command.c:3076` |
+| 10 | Own command: status preset to 2 | automatic | `seq == last_requ + 1` | Dispatch by id | The command is the next one this client sent, in order. Nothing was lost on the way. | `last_requ = seq`<br>`lost = 0` |  | `command.c:3082` |
+| 11 | Own command: status preset to 2 | automatic |  | Dispatch by id | Any other count. Two cases only format a log line and leave cm_LastRequCount alone: count equal to cm_LastSyncCount (command.c:3084) and a sync packet, type 0x20 sub type 0xe (command.c:3093). The simulator does not model those two. | `last_requ = seq`<br>`lost = 1` |  | `command.c:3108` |
+| 12 | Foreign command (handle -1) | next |  | Dispatch by id | The handler is called without a result record. |  |  | `command.c:3111` |
+| 13 | Dispatch by id | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `command.c:3117` |
+| 14 | Dispatch by id | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `command.c:3120` |
+| 15 | Group handling | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `command.c:3117` |
+| 16 | Group handling | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `command.c:3120` |
+| 17 | Left in queue | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `command.c:3117` |
+| 18 | Left in queue | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `command.c:3120` |
+| 19 | Id 0x6a or above, no handler | next | `nodes > 1` | Examine node | More commands are waiting in the queue. The walker looks at the next one. | `nodes--` |  | `command.c:3117` |
+| 20 | Id 0x6a or above, no handler | next |  | Idle | That was the last queued command. The pass is over. | `nodes = 0` |  | `command.c:3120` |
 
 ## Events
 
@@ -119,9 +119,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`cm_IsQueuedCommandComplete.c`](../../../../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c) |
-| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`cm_IsQueuedCommandComplete.c`](../../../../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c) |
-| `cm_RecycleCommandQueueNode` | C source | RELOC | GOLDTL `0x004c4aa0` | [`cm_RecycleCommandQueueNode.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RecycleCommandQueueNode.c) |
+| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_IsQueuedCommandComplete` | C source | RELOC | GOLDTL `0x004c41c0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RecycleCommandQueueNode` | C source | RELOC | GOLDTL `0x004c4aa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Sub-machines
 

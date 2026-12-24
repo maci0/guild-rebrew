@@ -18,7 +18,7 @@ The time between joining a network session and the start of the game: lobby requ
 stateDiagram-v2
     direction LR
     state "Lobby waiting" as s0
-    state "Client function at the" as s1
+    state "Incite hatred check" as s1
     state "Client lobby update dispatch" as s2
     state "Connection slot∶ from connect to game" as s3
     state "Ready and game start protocol" as s4
@@ -41,7 +41,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Lobby waiting |  | initial | The players of the session are listed and nobody has changed anything. |  |
-| Client function at the |  | normal | The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby. | [Client function at the lb_ExPlayerRecordBroadcast address](lb-client-hatred-reply-check.md) |
+| Incite hatred check |  | normal | Client handler of the privilege to incite hatred. It has nothing to do with the lobby. | [Incite hatred privilege check](lb-client-hatred-reply-check.md) |
 | Client lobby update dispatch |  | normal | Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw. | [Client lobby update dispatch (command 0x5f)](lb-client-lobby-update-dispatch.md) |
 | Connection slot: from connect to game |  | normal | Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. | [Connection slot: from connect to game start](lb-connection-lobby-state.md) |
 | Ready and game start protocol |  | normal | How a click on 'ready' travels: the client sends lobby request 1 with its id, the server validates and stores it and broadcasts the change, every client updates the player's row, and the server's lobby loop starts the game once all seats are taken and all players are ready. | [Ready and game start protocol](lb-ready-protocol.md) |
@@ -51,8 +51,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Lobby waiting | to-lb-client-hatred-reply-check |  | Client function at the | Client code calls the function at this address. |  |  |  |
-| 1 | Client function at the | done |  | Lobby waiting | Client function at the has finished its step and control returns to the caller. |  |  |  |
+| 0 | Lobby waiting | to-lb-client-hatred-reply-check |  | Incite hatred check | Client code calls the function at this address. |  |  |  |
+| 1 | Incite hatred check | done |  | Lobby waiting | Client function at the has finished its step and control returns to the caller. |  |  |  |
 | 2 | Lobby waiting | to-lb-client-lobby-update-dispatch |  | Client lobby update dispatch | An answer of the server reaches the client. |  |  |  |
 | 3 | Client lobby update dispatch | done |  | Lobby waiting | Client lobby update dispatch has finished its step and control returns to the caller. |  |  |  |
 | 4 | Lobby waiting | to-lb-connection-lobby-state |  | Connection slot: from connect to game | A player connects, joins or leaves. |  |  |  |
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `to-lb-client-hatred-reply-check` | Client function at the | Client code calls the function at this address: Client function at the lb_ExPlayerRecordBroadcast address. |
+| `to-lb-client-hatred-reply-check` | Incite hatred check | Client code asks the handler of the privilege to incite hatred. |
 | `to-lb-client-lobby-update-dispatch` | Client lobby update dispatch | An answer of the server reaches the client: Client lobby update dispatch (command 0x5f). |
 | `to-lb-connection-lobby-state` | Connection slot: from connect to game | A player connects, joins or leaves: Connection slot: from connect to game start. |
 | `to-lb-ready-protocol` | Ready and game start protocol | A player clicks ready: Ready and game start protocol. |
@@ -77,17 +77,17 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_ExPlayerRecordBroadcast` | C source | RELOC | GOLD `0x004f6f10` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
-| `d3_ApplyLobbySceneUpdate` | C source | RELOC | GOLDTL `0x004ce430` | [`d3_ApplyLobbySceneUpdate.c`](../../../../src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c) |
+| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`gm_HandleIncitingHatredPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c) |
+| `lb_ExLobbyClientCommand` | C source | RELOC | GOLDTL `0x004ce430` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `ServerMainThread` | C source | EXACT | SERVER `0x100093a0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
-| `lb_RequestToggleReady` | C source | RELOC | GOLDTL `0x004ce210` | [`lb_RequestToggleReady.c`](../../../../src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c) |
+| `lb_RequestToggleReady` | C source | RELOC | GOLDTL `0x004ce210` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 | `lb_ExLobbyServerCommand` | C source | EXACT | SERVER `0x10014db0` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 
 ## Sub-machines
 
-- [Client function at the lb_ExPlayerRecordBroadcast address](lb-client-hatred-reply-check.md): The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby. It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code. Its game role is not established.
 - [Client lobby update dispatch (command 0x5f)](lb-client-lobby-update-dispatch.md): Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw.
 - [Connection slot: from connect to game start](lb-connection-lobby-state.md): Each of the server's 8 connection slots carries a flag word that records how far a player has come: connected, introduced, in the lobby, joined, ready, in the game, or leaving. The lobby loop starts the game when the configured number of players is connected and all of them are ready.
+- [Incite hatred privilege check](lb-client-hatred-reply-check.md): Client handler of privilege 37 (generate hatred between 2 people). It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code.
 - [Ready and game start protocol](lb-ready-protocol.md): How a click on 'ready' travels: the client sends lobby request 1 with its id, the server validates and stores it and broadcasts the change, every client updates the player's row, and the server's lobby loop starts the game once all seats are taken and all players are ready.
 - [Server lobby request dispatch (command 0x5f)](lb-server-lobby-command-dispatch.md): While a connection is in the lobby, the server passes every packet of type 0x5f to lb_ExLobbyServerCommand. The dword at +0x10 selects one of seven lobby requests: player list, ready status, join, leave, record change, entry query and chat.
 

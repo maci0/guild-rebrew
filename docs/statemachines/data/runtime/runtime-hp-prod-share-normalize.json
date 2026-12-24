@@ -110,7 +110,7 @@
         "added = 0"
       ],
       "doc": "The building type makes no goods, so there is no plan to maintain.",
-      "src": "hp_UpdateProdSetting.c:57"
+      "src": "hp_UpdateProdSetting.c:61"
     },
     {
       "from": "idle",
@@ -123,7 +123,7 @@
         "hp_LookupProdEntry"
       ],
       "doc": "The list of goods for this building type is compared with the plan.",
-      "src": "hp_UpdateProdSetting.c:59"
+      "src": "hp_UpdateProdSetting.c:63"
     },
     {
       "from": "fill",
@@ -133,27 +133,27 @@
         "total += added * 14"
       ],
       "doc": "Each new good starts with a share of 14 percent, one seventh of the whole. Goods beyond seven entries are left out.",
-      "src": "hp_UpdateProdSetting.c:73"
+      "src": "hp_UpdateProdSetting.c:77"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "total == 100",
       "doc": "The shares already add up and the plan stays as it is.",
-      "src": "hp_UpdateProdSetting.c:88"
+      "src": "hp_UpdateProdSetting.c:92"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "goods == 0",
       "doc": "The plan is empty, so there is no share to adjust.",
-      "src": "hp_UpdateProdSetting.c:99"
+      "src": "hp_UpdateProdSetting.c:103"
     },
     {
       "from": "check",
       "to": "adjust",
       "doc": "The shares are above or below 100 percent.",
-      "src": "hp_UpdateProdSetting.c:91"
+      "src": "hp_UpdateProdSetting.c:95"
     },
     {
       "from": "adjust",
@@ -164,7 +164,7 @@
         "total -= min(goods, total - 100)"
       ],
       "doc": "Too much is planned: each good loses one percent until the sum fits.",
-      "src": "hp_UpdateProdSetting.c:103"
+      "src": "hp_UpdateProdSetting.c:107"
     },
     {
       "from": "adjust",
@@ -174,12 +174,12 @@
         "total += min(goods, 100 - total)"
       ],
       "doc": "Too little is planned: each good gains one percent until the sum fits.",
-      "src": "hp_UpdateProdSetting.c:103"
+      "src": "hp_UpdateProdSetting.c:107"
     }
   ],
   "notes": [
     "In the code the whole adjustment runs inside one call. The model uses one pass event per round over the plan.",
-    "A share never leaves the range 0 to 100 (hp_UpdateProdSetting.c:101). The model ignores that an entry at the limit is skipped in its round.",
+    "A share never leaves the range 0 to 100 (hp_UpdateProdSetting.c:105). The model ignores that an entry at the limit is skipped in its round.",
     "The loop does not look at the is_locked byte of a plan entry.",
     "Goods that the building type cannot make any more are not removed from the plan.",
     "ls_FreeProdNodes in the same file frees the list of plans recursively and has no state of its own."

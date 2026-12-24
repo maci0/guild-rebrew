@@ -87,11 +87,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_Tfopen` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
+| `vfs_Tfopen` | native disassembly | RELOC | GOLDTL `0x0042ff50` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 | `vfs_OpenStream` | C source | RELOC | GOLDTL `0x00430cb0` | [`vfs.c`](../../../../src/Develop/Units/vfs/vfs.c) |
 
 ## Notes
 
 - The letter switch is a jump table at 0x00430540 with the index bytes at 0x0043055c, applied to toupper of each character.
-- vfs_OpenStream knows only R, W, Z and N (vfs.c:3011). There Z and N also switch off the gzip header autodetection of read streams.
+- vfs_OpenStream knows only R, W, Z and N (vfs.c:2927). There Z and N also switch off the gzip header autodetection of read streams.
 - Fast chunk and net save code use "rb".

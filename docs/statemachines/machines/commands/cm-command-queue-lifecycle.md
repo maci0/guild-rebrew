@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not initialized | init |  | Pool linked, slots cleared | Program start prepares the command memory once. |  |  | `cm_InitCommandQueue.c:15` |
-| 1 | Not initialized | reset |  | Init packet queued | A session starts without the separate init call. Reset repeats the pool setup itself. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:56` |
-| 2 | Pool linked, slots cleared | reset |  | Init packet queued | A session starts: the client introduces itself to the server. |  | `cm_SendCommandQueueInit` | `cm_ResetCommandQueue.c:56` |
-| 3 | Init packet queued | wait |  | Waiting for type 3 reply | The scene setup asks for the server's answer and waits for it. |  | `cm_WaitForQueuedCommand` | `cm_RecvSceneInitPacket.c:16` |
-| 4 | Waiting for type 3 reply | automatic | `reply == 1` | Running | The server answered with the right magic number. The scene state is initialised from the reply and play can begin. |  | `d3_InitSceneState` `cm_RecycleCommandQueueNode` | `cm_RecvSceneInitPacket.c:23` |
-| 5 | Waiting for type 3 reply | automatic | `reply != 1` | Connection closed | No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:17 and :20). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too. |  | `nt_CloseClientConnection` | `cm_ResetCommandQueue.c:58` |
-| 6 | Running | reset |  | Init packet queued | A new session starts while one is running, for example when a new game is joined. |  |  | `cm_ResetCommandQueue.c:30` |
-| 7 | Connection closed | reset |  | Init packet queued | After a lost connection a new session starts from the introduction again. |  |  | `cm_ResetCommandQueue.c:30` |
-| 8 | Running | pool-exhausted | `online` | Connection closed | So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open. |  | `nt_CloseClientConnection` | `cm_EnqueueCommand.c:24` |
-| 9 | Running | pool-exhausted |  | Running | Without a server connection the received command is dropped: cm_EnqueueCommand returns 1 and nothing is closed, so that command never runs. |  |  | `cm_EnqueueCommand.c:26` |
+| 0 | Not initialized | init |  | Pool linked, slots cleared | Program start prepares the command memory once. |  |  | `command.c:2139` |
+| 1 | Not initialized | reset |  | Init packet queued | A session starts without the separate init call. Reset repeats the pool setup itself. |  | `cm_SendCommandQueueInit` | `command.c:2120` |
+| 2 | Pool linked, slots cleared | reset |  | Init packet queued | A session starts: the client introduces itself to the server. |  | `cm_SendCommandQueueInit` | `command.c:2120` |
+| 3 | Init packet queued | wait |  | Waiting for type 3 reply | The scene setup asks for the server's answer and waits for it. |  | `cm_WaitForQueuedCommand` | `command.c:2235` |
+| 4 | Waiting for type 3 reply | automatic | `reply == 1` | Running | The server answered with the right magic number. The scene state is initialised from the reply and play can begin. |  | `lb_InitLobby` `cm_RecycleCommandQueueNode` | `command.c:2242` |
+| 5 | Waiting for type 3 reply | automatic | `reply != 1` | Connection closed | No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (command.c:2236 and :2239). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too. |  | `nt_CloseClientConnection` | `command.c:2122` |
+| 6 | Running | reset |  | Init packet queued | A new session starts while one is running, for example when a new game is joined. |  |  | `command.c:2094` |
+| 7 | Connection closed | reset |  | Init packet queued | After a lost connection a new session starts from the introduction again. |  |  | `command.c:2094` |
+| 8 | Running | pool-exhausted | `online` | Connection closed | So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open. |  | `nt_CloseClientConnection` | `command.c:2935` |
+| 9 | Running | pool-exhausted |  | Running | Without a server connection the received command is dropped: cm_EnqueueCommand returns 1 and nothing is closed, so that command never runs. |  |  | `command.c:2937` |
 
 ## Events
 
@@ -83,15 +83,15 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_InitCommandQueue` | C source | RELOC | GOLDTL `0x004c3e30` | [`cm_InitCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c) |
-| `cm_ResetCommandQueue` | C source | RELOC | GOLDTL `0x004c3d50` | [`cm_ResetCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ResetCommandQueue.c) |
-| `cm_SendCommandQueueInit` | C source | RELOC | GOLDTL `0x004c3f70` | [`cm_SendCommandQueueInit.c`](../../../../src/Develop/DieGildeAddOn/command/cm_SendCommandQueueInit.c) |
-| `cm_RecvSceneInitPacket` | C source | RELOC | GOLDTL `0x004c3fa0` | [`cm_RecvSceneInitPacket.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RecvSceneInitPacket.c) |
-| `cm_WaitForQueuedCommand` | C source | RELOC | GOLDTL `0x004c49a0` | [`cm_WaitForQueuedCommand.c`](../../../../src/Develop/DieGildeAddOn/command/cm_WaitForQueuedCommand.c) |
-| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`cm_EnqueueCommand.c`](../../../../src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c) |
+| `cm_InitCommandQueue` | C source | RELOC | GOLDTL `0x004c3e30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ResetCommandQueue` | C source | RELOC | GOLDTL `0x004c3d50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_SendCommandQueueInit` | C source | RELOC | GOLDTL `0x004c3f70` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_RecvSceneInitPacket` | C source | RELOC | GOLDTL `0x004c3fa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_WaitForQueuedCommand` | C source | RELOC | GOLDTL `0x004c49a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (cm_ResetCommandQueue.c:30).
+- cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (command.c:2094).
 - cm_WaitForQueuedCommand only flushes and polls while it waits. It scans the execute queue for the first node of the wanted type and does not run handlers.
-- The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1325-1341).
+- The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1309-1325).

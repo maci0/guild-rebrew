@@ -220,7 +220,7 @@
       "actions": [
         "result = 0x20"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:80",
+      "src": "d2_ShowExpelWorkerDialog.c:79",
       "doc": "A computer controlled office holder lacks the action points this privilege costs, so nothing happens."
     },
     {
@@ -232,7 +232,7 @@
         "result = 0x60"
       ],
       "doc": "With kind 3 and the bit already set the code falls through to the kind 4 test, which fails.",
-      "src": "d2_ShowExpelWorkerDialog.c:83"
+      "src": "d2_ShowExpelWorkerDialog.c:82"
     },
     {
       "from": "entry",
@@ -251,7 +251,7 @@
         "cm_RequestKillSpieler"
       ],
       "doc": "A building owner of type 6 or 7 gets message 0x1ddf.",
-      "src": "d2_ShowExpelWorkerDialog.c:106"
+      "src": "d2_ShowExpelWorkerDialog.c:105"
     },
     {
       "from": "entry",
@@ -261,7 +261,7 @@
       "actions": [
         "result = 0x60"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:129",
+      "src": "d2_ShowExpelWorkerDialog.c:128",
       "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused."
     },
     {
@@ -272,7 +272,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:134",
+      "src": "d2_ShowExpelWorkerDialog.c:133",
       "doc": "The office holder already used this privilege (bit 0x80), so the player only gets a notice."
     },
     {
@@ -282,7 +282,7 @@
       "actions": [
         "result = 0x81"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:137",
+      "src": "d2_ShowExpelWorkerDialog.c:136",
       "doc": "The notice is closed and the privilege call ends."
     },
     {
@@ -292,7 +292,7 @@
       "calls": [
         "d2_RunCityScrollMapDialog"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:150",
+      "src": "d2_ShowExpelWorkerDialog.c:149",
       "doc": "The player may use the privilege and is first asked to pick the workshop on the town map."
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:151",
+      "src": "d2_ShowExpelWorkerDialog.c:150",
       "doc": "The player left the map without a valid building."
     },
     {
@@ -314,7 +314,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:159",
+      "src": "d2_ShowExpelWorkerDialog.c:158",
       "doc": "A workshop was picked; the confirmation scroll names its owner and the cost of 5 action points."
     },
     {
@@ -327,7 +327,7 @@
         "cm_RequestModifyHealth",
         "cm_RequestChangeBits"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:170",
+      "src": "d2_ShowExpelWorkerDialog.c:169",
       "doc": "The player confirms. Five action points are charged and the privilege is marked as used."
     },
     {
@@ -338,7 +338,7 @@
       "calls": [
         "cm_StepCommandQueue"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:173",
+      "src": "d2_ShowExpelWorkerDialog.c:172",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -349,7 +349,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:176",
+      "src": "d2_ShowExpelWorkerDialog.c:175",
       "doc": "The server accepted the order and the player gets the confirmation text."
     },
     {
@@ -368,7 +368,7 @@
         "cm_RequestKillSpieler",
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:203",
+      "src": "d2_ShowExpelWorkerDialog.c:202",
       "doc": "A random worker of the chosen workshop is removed from town and the workshop owner, if a player family, receives a letter about it."
     },
     {
@@ -383,7 +383,7 @@
         "d2_DestroyForm"
       ],
       "doc": "No worker found: the action points and the privilege are spent anyway.",
-      "src": "d2_ShowExpelWorkerDialog.c:206"
+      "src": "d2_ShowExpelWorkerDialog.c:205"
     },
     {
       "from": "open",
@@ -392,7 +392,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:210",
+      "src": "d2_ShowExpelWorkerDialog.c:209",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -402,7 +402,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowExpelWorkerDialog.c:214",
+      "src": "d2_ShowExpelWorkerDialog.c:213",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     }
   ],

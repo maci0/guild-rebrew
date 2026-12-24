@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_DistributeStartingWares` | C source | RELOC | GOLDTL `0x00511900` | [`cm_DistributeStartingWares.c`](../../../../src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c) |
+| `cm_DistributeStartingWares` | C source | RELOC | GOLDTL `0x00511900` | [`cm_DistributeStartingWares.c`](../../../../src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c) |
 
 ## Notes
 

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cleared | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `nt_packet_stats.c:24` |
-| 1 | Cleared | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:24` |
-| 2 | Counting | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `nt_packet_stats.c:24` |
-| 3 | Counting | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `nt_packet_stats.c:24` |
-| 4 | Counting | reset |  | Cleared | A new connection attempt or the start of a new round wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `nt_packet_stats.c:11` |
-| 5 | Cleared | reset |  | Cleared | The statistics are already empty, so nothing changes. |  |  | `nt_packet_stats.c:11` |
+| 0 | Cleared | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `net.c:617` |
+| 1 | Cleared | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `net.c:617` |
+| 2 | Counting | record-recv | `length > type && type < 0x6a` | Counting | A command from the server is added to its type's receive columns. | `recv_packets++`<br>`recv_bytes += length` |  | `net.c:617` |
+| 3 | Counting | record-send | `length > type && type < 0x6a` | Counting | A command to the server is added to its type's send columns. | `sent_packets++`<br>`sent_bytes += length` |  | `net.c:617` |
+| 4 | Counting | reset |  | Cleared | A new connection attempt or the start of a new round wipes the table and the four totals. | `recv_packets = 0`<br>`recv_bytes = 0`<br>`sent_packets = 0`<br>`sent_bytes = 0` |  | `net.c:604` |
+| 5 | Cleared | reset |  | Cleared | The statistics are already empty, so nothing changes. |  |  | `net.c:604` |
 
 ## Events
 
@@ -70,13 +70,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ResetPacketStats` | C source | RELOC | GOLDTL `0x00420b70` | [`nt_packet_stats.c`](../../../../src/Develop/Units/net/nt_packet_stats.c) |
-| `nt_RecordPacketStats` | C source | RELOC | GOLDTL `0x00420ba0` | [`nt_packet_stats.c`](../../../../src/Develop/Units/net/nt_packet_stats.c) |
-| `nt_FormatPacketStats` | C source | RELOC | GOLDTL `0x00420bf0` | [`nt_FormatPacketStats.c`](../../../../src/Develop/Units/net/nt_FormatPacketStats.c) |
+| `nt_ResetPacketStats` | C source | RELOC | GOLDTL `0x00420b70` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_RecordPacketStats` | C source | RELOC | GOLDTL `0x00420ba0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
+| `nt_FormatPacketStats` | C source | RELOC | GOLDTL `0x00420bf0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 
 ## Notes
 
-- The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv.c:37-38) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend.c:39). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.
+- The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (net.c:833-834) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (net.c:938). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.
 - The model shows one row. The real table has 106 rows, one per command type.
-- nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats.c:32).
+- nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (net.c:647).
 - nt_FormatPacketStats builds its lines with sprintf into a local buffer and does not pass them on in the client.

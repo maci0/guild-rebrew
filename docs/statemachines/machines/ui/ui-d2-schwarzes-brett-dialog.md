@@ -90,6 +90,6 @@ stateDiagram-v2
 
 ## Notes
 
-- SIZE_MISMATCH in GOLDDETL and GOLDTL, no GOLD row. All transitions were read from the GOLDTL listing and decompile of 0x005c1110 (890 bytes).
+- No GOLD row. All transitions were read from the GOLDTL listing and decompile of 0x005c1110 (890 bytes).
 - The row loop stops after 4 stored rows (byte offset 0x10 at 0x5c11e5). When 4 rows were filled the hide pass is skipped (0x5c12d7).
 - A right click is tested first and skips the button handling of that frame.

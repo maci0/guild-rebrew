@@ -60,16 +60,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Mark as dead | step | `!was_dead && is_client` | Drop crime records | A living person dies on a client. |  | `gm_CleanupPlayerActions` | `spiel.c:4112` |
-| 1 | Mark as dead | step |  | Drop belongings | On a server the death is recorded and offices are cleared. An already dead person skips this part. |  | `gm_InitEntityIfValid` | `spiel.c:4028` |
-| 2 | Drop crime records | step |  | Drop belongings | Cases against the dead are closed. |  | `he_NotifyStraftatExpired` | `spiel.c:4130` |
-| 3 | Drop belongings | step | `is_client` | Leave scene, home and work | The inventory is gone. The client continues with the visible world. |  | `gm_FreeObjectListRecursive` | `spiel.c:4155` |
-| 4 | Drop belongings | step | `!is_client` | Keep or erase | The dead person's belongings are gone. On the server nothing visible has to be removed. |  | `gm_FreeObjectListRecursive` | `spiel.c:4034` |
-| 5 | Leave scene, home and work | step |  | Keep or erase | The figure disappears from the town and the house has room for someone else. |  | `ch_DestroyCharacter` | `spiel.c:4156` |
-| 6 | Keep or erase | automatic | `mode == 0` | Dead, data kept | The dead person stays on record for the family tree. |  |  | `spiel.c:4200` |
-| 7 | Keep or erase | automatic |  | Forget in all families | The person is to be erased, together with every reference to him or her. |  |  | `spiel.c:4168` |
-| 8 | Forget in all families | step |  | Erase the slot | Relatives no longer point at the person. |  |  | `spiel.c:4172` |
-| 9 | Erase the slot | step |  | Slot free | The slot can hold a new person. | `erased = 1` |  | `spiel.c:4185` |
+| 0 | Mark as dead | step | `!was_dead && is_client` | Drop crime records | A living person dies on a client. |  | `gm_CleanupPlayerActions` | `spiel.c:6954` |
+| 1 | Mark as dead | step |  | Drop belongings | On a server the death is recorded and offices are cleared. An already dead person skips this part. |  | `gm_InitEntityIfValid` | `spiel.c:6872` |
+| 2 | Drop crime records | step |  | Drop belongings | Cases against the dead are closed. |  | `he_NotifyStraftatExpired` | `spiel.c:6972` |
+| 3 | Drop belongings | step | `is_client` | Leave scene, home and work | The inventory is gone. The client continues with the visible world. |  | `gm_FreeObjectListRecursive` | `spiel.c:6997` |
+| 4 | Drop belongings | step | `!is_client` | Keep or erase | The dead person's belongings are gone. On the server nothing visible has to be removed. |  | `gm_FreeObjectListRecursive` | `spiel.c:6878` |
+| 5 | Leave scene, home and work | step |  | Keep or erase | The figure disappears from the town and the house has room for someone else. |  | `ch_DestroyCharacter` | `spiel.c:6998` |
+| 6 | Keep or erase | automatic | `mode == 0` | Dead, data kept | The dead person stays on record for the family tree. |  |  | `spiel.c:7042` |
+| 7 | Keep or erase | automatic |  | Forget in all families | The person is to be erased, together with every reference to him or her. |  |  | `spiel.c:7010` |
+| 8 | Forget in all families | step |  | Erase the slot | Relatives no longer point at the person. |  |  | `spiel.c:7014` |
+| 9 | Erase the slot | step |  | Slot free | The slot can hold a new person. | `erased = 1` |  | `spiel.c:7027` |
 
 ## Events
 
@@ -95,5 +95,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Server body: spiel.c:4017..4011. Client body: spiel.c:4093..4144. GOLD compiles the server shaped body and has no row in functions.tsv.
+- Server body: spiel.c:6861..6919. Client body: spiel.c:6935..7043. GOLD compiles the server shaped body and has no row in functions.tsv.
 - The 'permanently' and 'holding data' messages are formatted into a local buffer and never output.

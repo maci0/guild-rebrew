@@ -87,12 +87,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneObjectAnimCallback` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00432480` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
+| `d3_UpdateSceneObjectAnimCallback` | native disassembly | RELOC | GOLDTL `0x00432480` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 
 ## Notes
 
-- Read from GoldTL 0x00432cc8 to 0x00433771 (second half of the callback, C status SIZE_MISMATCH).
+- Read from GoldTL 0x00432cc8 to 0x00433771 (second half of the callback).
 - The callback returns before this half when object+0x1d0 is null or bit 0x02 of state+0x34 is clear (0x00432cd8, 0x00432ce0).
 - Once per path, with bits 0x04 and 0x10 set, bit 0x01 clear and cur < count - 1, bit 0x20 of state+0x34 is set and the tangent fields of the last records are zeroed (0x0043310d to 0x004331ff). The exact record offsets written there were not re-derived from the native code.
 - Rotation is only written for objects whose kind at object+0x218 is below 5.

@@ -81,7 +81,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is NEAR_MATCHING in GOLD (0x00561480), GOLDTL (0x00569760) and GOLDDETL (0x0054f7a0), all 723 bytes. The machine was read from the GOLDTL disassembly; the C body agrees with it.
+- GOLD (0x00561480), GOLDTL (0x00569760) and GOLDDETL (0x0054f7a0) all have 723 bytes. The machine was read from the GOLDTL disassembly; the C body agrees with it.
 - The handler does not change +0x52 in state 0. he_InitAction0x3d copies gm_GameTime to +0x52 and +0xb4 (he_InitAction0x3d.c:10), so how often the holding branch repeats depends on the scheduler and on who changes victim byte +0x1b1; both are outside this function.
 - The writers of victim byte +0x1b1 (hostage counter) are not in this file. Kind 0x3e is handled by gm_HandleLoesegeld.
 - If held_level were above 4 the share is 0.1 (unsigned compare jb at 0x569939). If it matched none of the cases the share local would be uninitialised; that cannot happen for a nonzero byte.

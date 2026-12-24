@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-turn90-start.json`](../../data/characters/ch
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md)
 
-ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body because the C body is SIZE_MISMATCH.
+ch_StartTurn90Animation picks the turn clip from the sign of the requested angle, then creates a two key transform animation (+0x78) that rotates the character by the angle. Read from the native body.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-turn90-start)
 
@@ -77,4 +77,4 @@ stateDiagram-v2
 
 - Native evidence: GOLDTL 0x004092d0, 485 bytes, full disassembly read. The thresholds are the doubles 0.2 at 0x006628f0 and -0.2 at 0x006628e8, read from the image.
 - With a clip the second key's time is the last clip frame's time minus 30 and its rotation is the angle minus the rotation stored in that frame; without a clip the key time is 8 and the rotation is the angle.
-- The function exists as a separate symbol only in GOLDTL. ch_ExecuteTurn90 (action kind 7, NEAR_MATCHING) is outside this slice's candidate list.
+- The function exists as a separate symbol only in GOLDTL. ch_ExecuteTurn90 (action kind 7) is outside this slice's candidate list.

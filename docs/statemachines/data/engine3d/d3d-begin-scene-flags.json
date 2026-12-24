@@ -82,7 +82,7 @@
     {
       "id": "fog",
       "label": "Fog only",
-      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_sky.c:530)."
+      "doc": "Fog without depth testing. The sky dome pass uses it when fog is on: d3_UpdateAndRenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_sky.c:532)."
     },
     {
       "id": "fog-depth",

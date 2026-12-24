@@ -150,7 +150,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunRazzia` | C source | RELOC | GOLDTL `0x0054e390` | [`he_RunRazzia.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunRazzia.c) |
 | `he_StartRazzia` | C source | RELOC | GOLDTL `0x0054e2d0` | [`he_StartRazzia.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartRazzia.c) |
-| `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`cm_SendSetHE.c`](../../../../src/Develop/DieGildeAddOn/command/cm_SendSetHE.c) |
+| `cm_SendSetHE` | C source | RELOC | GOLDTL `0x004c5620` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `he_CancelInvalidBuildingAction` | C source | RELOC | GOLDTL `0x00546be0` | [`he_CancelInvalidBuildingAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c) |
 
 ## Sub-machines
@@ -159,7 +159,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:5904, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.
+- cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:10202, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.
 - Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).
 - On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.
 - States 4 and 5 are not guarded by the driver flag.

@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting to respawn | update |  | Glowing | A burned out particle is given a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; a brightness of 0 makes it die again on the next one. |  |  | `d3_UpdateParticleEmitter.c:60` |
-| 1 | Glowing | update | `bright` | Glowing | The particle still glows: it moves on and loses some brightness. |  |  | `d3_UpdateParticleEmitter.c:31` |
-| 2 | Glowing | update |  | Waiting to respawn | The brightness reached 0. The particle disappears for one frame before it is reseeded. |  |  | `d3_UpdateParticleEmitter.c:35` |
+| 0 | Waiting to respawn | update |  | Glowing | A burned out particle is given a new random position, velocity, colour and a brightness of 0 to 63 (rand() & 0x3f) so the effect never thins out. It is not moved in this call; a brightness of 0 makes it die again on the next one. |  |  | `d3_tools.c:1693` |
+| 1 | Glowing | update | `bright` | Glowing | The particle still glows: it moves on and loses some brightness. |  |  | `d3_tools.c:1664` |
+| 2 | Glowing | update |  | Waiting to respawn | The brightness reached 0. The particle disappears for one frame before it is reseeded. |  |  | `d3_tools.c:1668` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateParticleEmitter` | C source | RELOC | GOLDTL `0x00417570` | [`d3_UpdateParticleEmitter.c`](../../../../src/Develop/Units/d3/d3_UpdateParticleEmitter.c) |
+| `d3_UpdateParticleEmitter` | C source | RELOC | GOLDTL `0x00417570` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

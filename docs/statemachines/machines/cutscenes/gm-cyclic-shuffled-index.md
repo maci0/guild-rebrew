@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not filled | init |  | Pool ready | The first duel fills the table with a shuffle of 0..9 and resets the cursor. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:11` |
-| 1 | Pool ready | init |  | Pool ready | A new duel reshuffles the table and starts handing out values from the first entry. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:11` |
+| 0 | Not filled | init |  | Pool ready | The first duel fills the table with a shuffle of 0..9 and resets the cursor. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:13` |
+| 1 | Pool ready | init |  | Pool ready | A new duel reshuffles the table and starts handing out values from the first entry. | `count = 10`<br>`pos = 0` | `gm_GenerateShuffledIndices` | `cut_InitShufflePool.c:13` |
 | 2 | Pool ready | draw |  | Pool ready | The next shuffled value is taken and reduced to the requested range; after count draws the order repeats. | `slot = pos % count`<br>`pos++` |  | `gm_NextCyclicShuffledIndex.c:12` |
 
 ## Events
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cut_InitShufflePool` | C source | RELOC | GOLDTL `0x004dfef0` | [`cut_InitShufflePool.c`](../../../../src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c) |
 | `gm_NextCyclicShuffledIndex` | C source | RELOC | GOLDTL `0x004dff20` | [`gm_NextCyclicShuffledIndex.c`](../../../../src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c) |
-| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`gm_InitShuffledIndexPool.c`](../../../../src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c) |
+| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`cut_InitShufflePool.c`](../../../../src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c) |
 
 ## Notes
 

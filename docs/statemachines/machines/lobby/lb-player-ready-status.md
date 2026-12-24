@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Validate | A player says that he is ready, or no longer ready. |  |  | `lobbycommands.c:60` |
-| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:62` |
-| 2 | Validate | automatic | `!own_id` | Refused | A player tried to set somebody else's ready mark. Players may only change their own. | `reply = 2` |  | `lobbycommands.c:67` |
-| 3 | Validate | automatic | `value > 1` | Refused | The value is neither 'ready' nor 'not ready'. The server logs 'invalid client data'. | `reply = 2` |  | `lobbycommands.c:73` |
-| 4 | Validate | automatic |  | Stored and broadcast | A valid request. The mark is stored and sent to every connection that is active and in the lobby. | `ready = value`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:77` |
-| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:64` |
-| 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:98` |
+| 0 | Idle | request |  | Validate | A player says that he is ready, or no longer ready. |  |  | `lobbycommands.c:61` |
+| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:63` |
+| 2 | Validate | automatic | `!own_id` | Refused | A player tried to set somebody else's ready mark. Players may only change their own. | `reply = 2` |  | `lobbycommands.c:68` |
+| 3 | Validate | automatic | `value > 1` | Refused | The value is neither 'ready' nor 'not ready'. The server logs 'invalid client data'. | `reply = 2` |  | `lobbycommands.c:74` |
+| 4 | Validate | automatic |  | Stored and broadcast | A valid request. The mark is stored and sent to every connection that is active and in the lobby. | `ready = value`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:78` |
+| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:65` |
+| 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:99` |
 
 ## Events
 
@@ -78,5 +78,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lobbycommands.c:85-97).
+- The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lobbycommands.c:86-98).
 - The source comment above the function describes it as sending the lobby configuration. The body does not do that.

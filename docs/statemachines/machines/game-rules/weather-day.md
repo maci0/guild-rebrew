@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Rain weather | new-day |  | Roll the day | A new day begins after a day without snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:82` |
-| 1 | 1 Snow | new-day |  | Roll the day | A new day begins after a day of snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:82` |
-| 2 | 2 Snow with rain | new-day |  | Roll the day | A new day begins after a day of snow mixed with rain, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:82` |
-| 3 | Roll the day | automatic | `season == 3 && roll < chance / 2` | 2 Snow with rain | Winter, and the roll falls under half the weather chance of the town: snow mixed with rain. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:84` |
-| 4 | Roll the day | automatic | `season == 3` | 1 Snow | Winter otherwise: plain snow. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_DestroyRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:144` |
-| 5 | Roll the day | automatic |  | 0 Rain weather | Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_DestroySnowEffect` `d3_CreateRain` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:87` |
-| 6 | 0 Rain weather | reapply |  | 0 Rain weather | The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_CreateRain` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:159` |
-| 7 | 1 Snow | reapply |  | 1 Snow | The stored snow day is applied again. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:144` |
-| 8 | 2 Snow with rain | reapply |  | 2 Snow with rain | The stored mixed day is applied again. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:150` |
+| 0 | 0 Rain weather | new-day |  | Roll the day | A new day begins after a day without snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:98` |
+| 1 | 1 Snow | new-day |  | Roll the day | A new day begins after a day of snow, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:98` |
+| 2 | 2 Snow with rain | new-day |  | Roll the day | A new day begins after a day of snow mixed with rain, and its weather is rolled. |  |  | `gm_UpdateWeatherAndSky.c:98` |
+| 3 | Roll the day | automatic | `season == 3 && roll < chance / 2` | 2 Snow with rain | Winter, and the roll falls under half the weather chance of the town: snow mixed with rain. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:100` |
+| 4 | Roll the day | automatic | `season == 3` | 1 Snow | Winter otherwise: plain snow. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_DestroyRain` `d3_CreateSnowEffect` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:160` |
+| 5 | Roll the day | automatic |  | 0 Rain weather | Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_DestroySnowEffect` `d3_CreateRain` `gm_InitWeatherWave` | `gm_UpdateWeatherAndSky.c:103` |
+| 6 | 0 Rain weather | reapply |  | 0 Rain weather | The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt. | `rain_effect = 1`<br>`snow_effect = 0` | `d3_CreateRain` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:175` |
+| 7 | 1 Snow | reapply |  | 1 Snow | The stored snow day is applied again. | `rain_effect = 0`<br>`snow_effect = 1` | `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:160` |
+| 8 | 2 Snow with rain | reapply |  | 2 Snow with rain | The stored mixed day is applied again. | `rain_effect = 1`<br>`snow_effect = 1` | `d3_CreateRain` `d3_CreateSnowEffect` `d3_ApplySceneLightingPreset` `d3_UpdateDaylightPhase` | `gm_UpdateWeatherAndSky.c:166` |
 
 ## Events
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 - Hourly strength: each hour has the weather chance (in percent) to get rand(chance * 10); values above 700 become 999 or 1000, above 500 become 499 or 500, above 250 become 149 or 150, the rest 0. The effect objects are created with the maximum of the 24 values.
 - Every call also rebuilds the sky: layers Sky_Schoen_01, Sky_Schoen_02 and sky_dunkel_01, lightning timers cleared, daylight phase recomputed.
 - gm_InitWeatherWave fills a 24 hour table of wind like parameters (amplitude, frequency, shift) with ranges per season, and gm_UpdateWeatherWave reads the row of the current hour each frame into three particle globals. Both are table fills and reads without a state variable, so they are covered here.
-- The day change system message (cm_ExSysMessage case 0, command.c:6028-6034) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent.
+- The day change system message (cm_ExSysMessage case 0, command.c:10386-10390) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent.

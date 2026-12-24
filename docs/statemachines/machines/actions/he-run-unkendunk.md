@@ -72,6 +72,6 @@ stateDiagram-v2
 
 ## Notes
 
-- SIZE_MISMATCH in GOLDTL 0x00558220 and GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.
+- GOLDTL 0x00558220, GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.
 - Values below -2 and above 0 return without effect.
 - Allocated by he_AllocUnkendunk (he_RegisterEventHandlers.c:303), which is not covered by this machine.

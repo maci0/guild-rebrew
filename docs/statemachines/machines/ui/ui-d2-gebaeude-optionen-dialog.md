@@ -108,7 +108,7 @@ stateDiagram-v2
 | 12 | Option list | click-wohnsitz | `runs` | Option list | The player makes this house the Wohnsitz (residence). Offered for prototype kind 2 when it is not the residence already. |  | `cm_RequestSetWohnsitz` | `0x005c4624` |
 | 13 | Option list | click-demolish | `(owns \|\| runs) && mode != 2 && !locked && !net_lock && confirm` | Closed | After the question 0x17c7 is confirmed, message type 0x20 is sent for the building and the panel closes. The option is hidden while flags 0x18 are set; the text suggests giving the building up, the exact effect is not named in this function. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `cm_SendCopyEntityData` | `0x005c4717` |
 | 14 | Option list | click-demolish | `(owns \|\| runs) && mode != 2 && !locked && !net_lock` | Option list | The player answers no to the question. |  | `d2_ShowModalMessageBox` | `0x005c4695` |
-| 15 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && !can_build` | Option list | The player may not own this type of building; message g_14ab294. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c4759` |
+| 15 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && !can_build` | Option list | The player may not own this type of building; message txt_TextEntries[0x17dd]. |  | `gm_CanBuildBuildingType` `d2_ShowModalMessageBox` | `0x005c4759` |
 | 16 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock && cash_ok && confirm` | Option list | The player has more cash than the asking price and confirms question 0x17db, so the building is bought. |  | `gm_AccumulateTyped2` `d2_ShowModalMessageBox` `gm_BuyBuilding` | `0x005c47f6` |
 | 17 | Option list | click-buy | `!(owns \|\| runs) && mode != 3 && mode != 5 && sale_offer && !net_lock` | Option list | Too little cash or the player declined; nothing is bought. |  |  | `0x005c4799` |
 | 18 | Option list | click-return | `(owns \|\| runs) && mode == 2 && confirm` | Closed | The owner hands a category 2 building back to the town for half of the sum of fields +0x65 and +0x69 (question 0x17e3). |  | `d2_ShowModalMessageBox` `cm_RequestMoveCredits` `cm_SendSetGebBesitzer` `cm_RequestChangeAttribute` | `0x005c48d9` |
@@ -180,7 +180,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.
+- Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.
 - The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.

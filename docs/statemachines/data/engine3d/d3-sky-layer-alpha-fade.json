@@ -125,7 +125,7 @@
         "to_alpha = target",
         "progress = 0"
       ],
-      "src": "d3_sky.c:796",
+      "src": "d3_sky.c:798",
       "doc": "A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump."
     },
     {
@@ -138,7 +138,7 @@
         "progress = 100"
       ],
       "doc": "The target argument is ignored; both ends are set to the current alpha.",
-      "src": "d3_sky.c:811"
+      "src": "d3_sky.c:813"
     },
     {
       "from": "fading",
@@ -149,7 +149,7 @@
         "progress = 100",
         "alpha = to_alpha"
       ],
-      "src": "d3_sky.c:611",
+      "src": "d3_sky.c:613",
       "doc": "The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in."
     },
     {
@@ -160,7 +160,7 @@
         "progress = progress + rate",
         "alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)"
       ],
-      "src": "d3_sky.c:616",
+      "src": "d3_sky.c:618",
       "doc": "The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "alpha = to_alpha"
       ],
-      "src": "d3_sky.c:620",
+      "src": "d3_sky.c:622",
       "doc": "No fade is running: the layer keeps its opacity."
     }
   ],

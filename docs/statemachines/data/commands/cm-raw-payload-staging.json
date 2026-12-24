@@ -99,7 +99,7 @@
         "len = size + 2",
         "ok = 1"
       ],
-      "src": "command.c:3266",
+      "src": "command.c:3265",
       "doc": "Game code deposits data that is too long for one packet. It will be attached to the next command."
     },
     {
@@ -110,7 +110,7 @@
       "actions": [
         "ok = 0"
       ],
-      "src": "command.c:3264",
+      "src": "command.c:3263",
       "doc": "The data is larger than the buffer of 0x3fe bytes and is refused."
     },
     {
@@ -121,7 +121,7 @@
         "ok = 0"
       ],
       "doc": "A second payload is refused until the first one is flushed.",
-      "src": "command.c:3261"
+      "src": "command.c:3260"
     },
     {
       "from": "staged",

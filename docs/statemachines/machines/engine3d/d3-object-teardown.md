@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:247` |
+| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:306` |
 | 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_object.c:163` |
-| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:229` |
-| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:229` |
-| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:277` |
-| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:277` |
+| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:288` |
+| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:288` |
+| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:336` |
+| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:336` |
 
 ## Events
 
@@ -86,5 +86,5 @@ stateDiagram-v2
 - d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ReleaseObjectResources instead.
 - d3_CleanupObjectAuxSlots releases the four zusatz (extra) slots when zusatz_flag is set. It does not change the link state.
 - d3_DisposeObject (GoldTL 0x004398d0) is not covered by this machine.
-- The Gold only function d3_ClipVertexList in this file (GOLD 0x00439c90, status STUB, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.
+- The Gold only function d3_ClipVertexList in this file (GOLD 0x00439c90, 871 bytes) was scanned natively. Its only global accesses are the vertex counts 0x00633458 (input) and 0x00633454 (output); both callers, at 0x0043ad6e and 0x0043b1c7, store 3 into the input count before each call and read the output count afterwards. The clipped vertices go to one of two 0x200 byte buffers from 0x00fc4c60. No value persists between calls, so it is not modelled; its clipping arithmetic was not compared with the C.
 - The addresses in the file are annotated for GOLDDETL only. The GoldTL addresses come from functions.tsv.

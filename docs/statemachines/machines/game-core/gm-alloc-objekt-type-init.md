@@ -72,24 +72,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Common fields written | dispatch | `type == 0x12c` | 0x12c | The object is of type 0x12c and gets its empty selections and year stamp. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = year - 1` |  | `spiel.c:2309` |
-| 1 | Common fields written | dispatch | `type == 0x12d` | 0x12d | The object is of type 0x12d and gets its empty selections. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = -1` |  | `spiel.c:2315` |
-| 2 | Common fields written | dispatch | `type == 0xb8` | 0xb8 | The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown. | `f1c = 6` |  | `spiel.c:2321` |
-| 3 | Common fields written | dispatch | `type >= 0x134 && type <= 0x136` | 0x134..0x136 Karren (cart) | The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model. | `f1c = building_id`<br>`f24 = 0` | `gm_ResolveParentEntity` `gm_ResolveEntityById` `gm_AllocObjekt` | `spiel.c:2324` |
-| 4 | Common fields written | dispatch | `type == 0x15e \|\| type == 0x160` | 0x15e, 0x160 | The object is of type 0x15e or 0x160. | `f20 = 0xf` |  | `spiel.c:2468` |
-| 5 | Common fields written | dispatch | `type == 0x174 \|\| type == 0x176` | 0x174, 0x176 | The object is of type 0x174 or 0x176. | `f20 = 6` |  | `spiel.c:2472` |
-| 6 | Common fields written | dispatch | `type == 0x24b \|\| type == 0x256 \|\| type == 0x266` | 0x24b, 0x256, 0x266 | The object is of type 0x24b, 0x256 or 0x266. | `f1c = 0`<br>`f20 = 0` |  | `spiel.c:2476` |
-| 7 | Common fields written | dispatch |  | default | No special setup for this type. |  |  | `spiel.c:2482` |
-| 8 | 0x12c | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2314` |
-| 9 | 0x12d | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2320` |
-| 10 | 0xb8 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2323` |
-| 11 | 0x134..0x136 Karren (cart) | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2467` |
-| 12 | 0x15e, 0x160 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2471` |
-| 13 | 0x174, 0x176 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2475` |
-| 14 | 0x24b, 0x256, 0x266 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2481` |
-| 15 | default | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:2483` |
-| 16 | Kind fix-up | automatic | `kind == 0x17 \|\| kind == 0x20 \|\| kind == 0x25` | Return record | Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products. | `f1c = 0` |  | `spiel.c:2486` |
-| 17 | Kind fix-up | automatic |  | Return record | Other kinds keep what the switch set. |  |  | `spiel.c:2489` |
+| 0 | Common fields written | dispatch | `type == 0x12c` | 0x12c | The object is of type 0x12c and gets its empty selections and year stamp. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = year - 1` |  | `spiel.c:3621` |
+| 1 | Common fields written | dispatch | `type == 0x12d` | 0x12d | The object is of type 0x12d and gets its empty selections. | `f1c = -1`<br>`f20 = -1`<br>`f24 = -1`<br>`f28 = -1` |  | `spiel.c:3627` |
+| 2 | Common fields written | dispatch | `type == 0xb8` | 0xb8 | The object is of type 0xb8 and starts with the value 6 in its first data byte (+0x1c). The meaning is unknown. | `f1c = 6` |  | `spiel.c:3633` |
+| 3 | Common fields written | dispatch | `type >= 0x134 && type <= 0x136` | 0x134..0x136 Karren (cart) | The object is a cart (Karren). It is tied to its building and gets a load object and, on clients, a visible model. | `f1c = building_id`<br>`f24 = 0` | `gm_ResolveParentEntity` `gm_ResolveEntityById` `gm_AllocObjekt` | `spiel.c:3636` |
+| 4 | Common fields written | dispatch | `type == 0x15e \|\| type == 0x160` | 0x15e, 0x160 | The object is of type 0x15e or 0x160. | `f20 = 0xf` |  | `spiel.c:3780` |
+| 5 | Common fields written | dispatch | `type == 0x174 \|\| type == 0x176` | 0x174, 0x176 | The object is of type 0x174 or 0x176. | `f20 = 6` |  | `spiel.c:3784` |
+| 6 | Common fields written | dispatch | `type == 0x24b \|\| type == 0x256 \|\| type == 0x266` | 0x24b, 0x256, 0x266 | The object is of type 0x24b, 0x256 or 0x266. | `f1c = 0`<br>`f20 = 0` |  | `spiel.c:3788` |
+| 7 | Common fields written | dispatch |  | default | No special setup for this type. |  |  | `spiel.c:3794` |
+| 8 | 0x12c | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3626` |
+| 9 | 0x12d | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3632` |
+| 10 | 0xb8 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3635` |
+| 11 | 0x134..0x136 Karren (cart) | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3779` |
+| 12 | 0x15e, 0x160 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3783` |
+| 13 | 0x174, 0x176 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3787` |
+| 14 | 0x24b, 0x256, 0x266 | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3793` |
+| 15 | default | automatic |  | Kind fix-up | The case is finished and control leaves the switch. |  |  | `spiel.c:3795` |
+| 16 | Kind fix-up | automatic | `kind == 0x17 \|\| kind == 0x20 \|\| kind == 0x25` | Return record | Objects of kind 0x17, 0x20 and 0x25 always start with a zero first data field, overriding the switch. Kinds 0x17 and 0x25 are the ones the storage code counts as products. | `f1c = 0` |  | `spiel.c:3798` |
+| 17 | Kind fix-up | automatic |  | Return record | Other kinds keep what the switch set. |  |  | `spiel.c:3801` |
 
 ## Events
 

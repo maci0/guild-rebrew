@@ -79,7 +79,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `zero` | input | int | 0 |  | Third argument (request code). Must be 0. |
 | `target_found` | input | bool | 1 |  | ai_SelectRankedCandidates(mask 0xf00500, gm_RandomMod(0x19)+10) finds a target. |
-| `price` | input | int | 500 |  | (0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * g_664188 + 1). |
+| `price` | input | int | 500 |  | (0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * 0.33 + 1). |
 | `treasury` | input | int | 10000 |  | gm_GetSeasonTreasury(actor, active town). |
 | `active` | input | bool | 0 |  | An active action 0x18 of the actor exists. |
 | `ret` | output | int | 0 |  | Return value of ai_StartSpionage. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method. |

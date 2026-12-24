@@ -184,7 +184,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:10221",
+      "src": "command.c:10220",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -356,7 +356,7 @@
     }
   ],
   "notes": [
-    "On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:10221). The simulator shows that as no change.",
+    "On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:10220). The simulator shows that as no change.",
     "State 3 is entered by a direct write (he_RunBardeEvent.c:116), not by cm_SendSetHE, so each peer reaches it from its own clock.",
     "he_RunBardeEvent.c (GOLD 0x0054dcd0) now shares the GoldTL body.",
     "The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers."

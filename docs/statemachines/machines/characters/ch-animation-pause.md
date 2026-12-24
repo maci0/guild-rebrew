@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3_DeactivateObjectAnimation` | `ch_animation_camera.c:26` |
-| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_animation_camera.c:18` |
-| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_animation_camera.c:30` |
-| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3_SetObjectAnimationActive` | `ch_animation_camera.c:33` |
-| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_animation_camera.c:18` |
-| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_animation_camera.c:38` |
+| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3_DeactivateObjectAnimation` | `ch_animation_camera.c:27` |
+| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_animation_camera.c:19` |
+| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_animation_camera.c:31` |
+| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3_SetObjectAnimationActive` | `ch_animation_camera.c:34` |
+| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_animation_camera.c:19` |
+| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_animation_camera.c:39` |
 
 ## Events
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 ## Notes
 
 - ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. It is a lookup and not part of this machine.
-- GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_SetObjectAnimationPaused.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one.
+- GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_animation_camera.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one.

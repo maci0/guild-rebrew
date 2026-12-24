@@ -46,10 +46,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not loaded | load | `!driver_open` | Not loaded | Without a sound effect driver the caller gets the shared null bank and nothing is read. |  |  | `sb_LoadSampleBank.c:23` |
-| 1 | Not loaded | load | `driver_open && !file_ok` | Not loaded | The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown. |  | `fopen` `m_alloc` `m_FreeTracked` | `sb_LoadSampleBank.c:30` |
-| 2 | Not loaded | load | `driver_open && file_ok` | Loaded | The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once. | `refs = 1`<br>`loaded = preload ? sample_count : 0` | `fopen` `m_alloc` `sb_GetLastBank` `sb_LoadEntry` | `sb_LoadSampleBank.c:55` |
-| 3 | Loaded | load | `driver_open` | Loaded | A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again. | `refs++` | `sb_FindBankByPath` | `sb_LoadSampleBank.c:75` |
+| 0 | Not loaded | load | `!driver_open` | Not loaded | Without a sound effect driver the caller gets the shared null bank and nothing is read. |  |  | `sb_LoadSampleBank.c:25` |
+| 1 | Not loaded | load | `driver_open && !file_ok` | Not loaded | The file is missing or short, or the record cannot be allocated. The caller gets 0; a missing file only formats an error text that is never shown. |  | `fopen` `m_alloc` `m_FreeTracked` | `sb_LoadSampleBank.c:32` |
+| 2 | Not loaded | load | `driver_open && file_ok` | Loaded | The bank is appended to the end of the list with one reference. With preload every sample's sound data is read at once. | `refs = 1`<br>`loaded = preload ? sample_count : 0` | `fopen` `m_alloc` `sb_GetLastBank` `sb_LoadEntry` | `sb_LoadSampleBank.c:57` |
+| 3 | Loaded | load | `driver_open` | Loaded | A bank whose stored path contains the requested name is already loaded; it gains a reference and the file is not read again. | `refs++` | `sb_FindBankByPath` | `sb_LoadSampleBank.c:77` |
 | 4 | Not loaded | release | `driver_open` | Not loaded | The handle is not in the list; nothing happens. | `ret = 0` |  | `sb_FindVoiceBySample.c:161` |
 | 5 | Loaded | release | `!driver_open` | Loaded | Without a sound effect driver release does nothing and reports 1. | `ret = 1` |  | `sb_FindVoiceBySample.c:143` |
 | 6 | Loaded | release | `refs > 1` | Loaded | Another user still holds the bank, so only the reference count drops. | `refs--`<br>`ret = 0` |  | `sb_FindVoiceBySample.c:163` |
@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
-| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb_LoadSampleBankFromFile.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
 | `sb_ReleaseSampleBank` | C source | RELOC | GOLDTL `0x004230e0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
 | `snd_ReleaseAllSampleBanks` | C source | RELOC | GOLDTL `0x004232f0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
 | `sb_FindOldestUnusedSample` | C source | RELOC | GOLDTL `0x004227c0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |

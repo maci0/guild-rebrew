@@ -57,6 +57,11 @@
     "reason": "Holds the mouse snapshot queue; its reset function is also a step of app-io-input-frame-poll."
   },
   {
+    "file": "src/Develop/DieGildeAddOn/game/client_initial_state.c",
+    "verdict": "stateless",
+    "reason": "Start values of variables only, no function."
+  },
+  {
     "file": "src/Develop/DieGildeAddOn/game/game_float_constants.c",
     "verdict": "stateless",
     "reason": "Only constant data, no code: float tables (for example gm_CannonShotParameters, gm_InitialTraitRanges) and int tables (cm_GameSpeedTickMs, grave and field capacities, gm_TitleWealthThresholds)."

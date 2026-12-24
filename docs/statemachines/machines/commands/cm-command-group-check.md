@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No group open | packet | `type == 5` | Group open, members held | A group start arrives. From here on commands are held back. Server twin: server.c:1653. |  |  | `cm_IsQueuedCommandComplete.c:111` |
-| 1 | No group open | packet | `type != 5` | No group open | An ordinary command outside any group. It runs on its own. |  |  | `cm_IsQueuedCommandComplete.c:127` |
-| 2 | Group open, members held | packet | `type == 6` | Run member checks | The group end arrives, so the group is complete and can be judged. Server twin: server.c:1658. |  | `cm_CheckCommandGroup` | `cm_IsQueuedCommandComplete.c:116` |
-| 3 | Group open, members held | packet | `type != 6` | Group open, members held | One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1667. |  |  | `cm_IsQueuedCommandComplete.c:125` |
-| 4 | Run member checks | automatic | `check_failed` | Rejected | A member's precondition does not hold. | `head_mark = 2`<br>`member_mark = 2` |  | `command.c:1979` |
-| 5 | Run member checks | automatic |  | Accepted | Every command of the group may run, so the whole group is accepted. | `head_mark = 1`<br>`member_mark = 1` |  | `command.c:1969` |
-| 6 | Accepted | resume |  | No group open | The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1). |  |  | `cm_IsQueuedCommandComplete.c:122` |
-| 7 | Rejected | resume |  | No group open | Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1731). |  |  | `cm_IsQueuedCommandComplete.c:122` |
+| 0 | No group open | packet | `type == 5` | Group open, members held | A group start arrives. From here on commands are held back. Server twin: server.c:1638. |  |  | `command.c:3040` |
+| 1 | No group open | packet | `type != 5` | No group open | An ordinary command outside any group. It runs on its own. |  |  | `command.c:3056` |
+| 2 | Group open, members held | packet | `type == 6` | Run member checks | The group end arrives, so the group is complete and can be judged. Server twin: server.c:1643. |  | `cm_CheckCommandGroup` | `command.c:3045` |
+| 3 | Group open, members held | packet | `type != 6` | Group open, members held | One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1652. |  |  | `command.c:3054` |
+| 4 | Run member checks | automatic | `check_failed` | Rejected | A member's precondition does not hold. | `head_mark = 2`<br>`member_mark = 2` |  | `command.c:3174` |
+| 5 | Run member checks | automatic |  | Accepted | Every command of the group may run, so the whole group is accepted. | `head_mark = 1`<br>`member_mark = 1` |  | `command.c:3164` |
+| 6 | Accepted | resume |  | No group open | The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1). |  |  | `command.c:3051` |
+| 7 | Rejected | resume |  | No group open | Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1716). |  |  | `command.c:3051` |
 
 ## Events
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_CheckCommandGroup` | C source | RELOC | GOLDTL `0x004c4d30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`cm_IsQueuedCommandComplete.c`](../../../../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c) |
+| `cm_ExecCommand` | C source | RELOC | GOLDTL `0x004c4b00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ProcessCommandQueue` | C source | EXACT | SERVER `0x1000aac0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 
 ## Sub-machines

@@ -116,7 +116,7 @@
         "gm_CalcEntityFavor"
       ],
       "doc": "Three offers are rolled from the borrower's wealth (30, 45 or 60 percent by privilege) and half the lender's cash, at a quarter, half and full size, with 2 to 7 days and interest from the lender's rate; they are stored for later players.",
-      "src": "spiel.c:14535"
+      "src": "spiel.c:14529"
     },
     {
       "from": "none",
@@ -125,7 +125,7 @@
       "guard": "!any_slot_set && active_loans >= 9",
       "returns": "0",
       "doc": "The lender already runs nine credits and makes no offer.",
-      "src": "spiel.c:14493"
+      "src": "spiel.c:14487"
     },
     {
       "from": "open",
@@ -133,7 +133,7 @@
       "event": "player-asks",
       "returns": "3",
       "doc": "The stored offer is returned unchanged; when its principal is not below the lender's cash it is reported as -1 for this call only.",
-      "src": "spiel.c:14471"
+      "src": "spiel.c:14465"
     },
     {
       "from": "open",
@@ -155,7 +155,7 @@
       "event": "player-asks",
       "returns": "3",
       "doc": "A taken slot counts as a stored offer, so no new offers are rolled while any slot is set.",
-      "src": "spiel.c:14481"
+      "src": "spiel.c:14475"
     }
   ],
   "notes": [

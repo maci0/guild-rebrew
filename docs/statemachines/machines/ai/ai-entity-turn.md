@@ -65,15 +65,15 @@ stateDiagram-v2
 | 2 | Is this entity ours to run? | automatic |  | Flags 0x3000 clear? | This machine runs the entity. |  |  | `ai_UpdateEntityTurn.c:55` |
 | 3 | Flags 0x3000 clear? | automatic | `flags_3000` | Not this entity's turn | The entity is excluded from decisions. |  |  | `ai_UpdateEntityTurn.c:56` |
 | 4 | Flags 0x3000 clear? | automatic |  | Hire missing Meisters | Neither of the two bits that exclude a character from decisions is set, so it first looks whether one of its workshops lacks a Meister (workshop manager). |  |  | `ai_UpdateEntityTurn.c:58` |
-| 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_UpdateEntityTurn.c:90` |
-| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test. |  |  | `ai_UpdateEntityTurn.c:106` |
-| 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn.c:108` |
-| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn.c:109` |
-| 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:111` |
-| 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:111` |
-| 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:112` |
-| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:114` |
-| 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:117` |
+| 5 | Hire missing Meisters | automatic |  | Alive? | For each unmanned workshop a Meister is requested with the two prototype values at +0x230 and +0x223. The log line '%s stellt Meister fuer '%s' ein' (hires a Meister for) is formatted but not shown. | `hired = unmanned` | `gm_GetBuildingTypeCategory` `cm_RequestAssignWorker` | `ai_UpdateEntityTurn.c:91` |
+| 6 | Alive? | automatic | `health <= 0` | Not this entity's turn | The character is dead, so it feuds with nobody and plans no deed. Missing masters were still requested before this test. |  |  | `ai_UpdateEntityTurn.c:107` |
+| 7 | Alive? | automatic |  | Update feud target | The entity lives and reviews its feud. |  | `ai_UpdateEntityFeud` | `ai_UpdateEntityTurn.c:109` |
+| 8 | Update feud target | automatic |  | Select a method | With the feud target known the action candidates are rebuilt. |  | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn.c:110` |
+| 9 | Select a method | automatic | `busy != 0` | Not this entity's turn | The entity is busy with something, so no method is scored at all. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:112` |
+| 10 | Select a method | automatic | `picked == 0` | Not this entity's turn | No method is worth doing. The feud global is cleared. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:112` |
+| 11 | Select a method | automatic |  | Run it now? | The character has found a deed worth doing. The last test is whether it differs from the deed of the turn before. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:113` |
+| 12 | Run it now? | automatic | `method_changed \|\| repeatable` | Not this entity's turn | The method is executed and its desire effects are applied. The feud global is cleared afterwards. | `ran = 1` | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:115` |
+| 13 | Run it now? | automatic |  | Not this entity's turn | The same method as last turn and not repeatable: nothing runs. The feud global is cleared. |  |  | `ai_UpdateEntityTurn.c:118` |
 
 ## Events
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1815 568" width="1815" height="568" role="img" aria-labelledby="t d" data-machine="ob-bepflanzung-dialog" data-body="0 74 1815 494">
-<title id="t">Bepflanzung (planting) placement loop</title><desc id="d">ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body because the C body is NEAR_MATCHING.</desc>
+<title id="t">Bepflanzung (planting) placement loop</title><desc id="d">ob_HandleBepflanzung is the modal loop for planting on a building's plot (Bepflanzung = planting). It opens the plant bar, shows a preview object under the cursor, colors it red where planting is not allowed, sends a plant command on a left click and runs until the frame loop reports the dialog as closed. Verified against the native body.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

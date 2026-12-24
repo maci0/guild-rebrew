@@ -94,10 +94,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpionageDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005bf580` | [`d2_RunSpionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSpionageDialog.c) |
+| `d2_RunSpionageDialog` | native disassembly | RELOC | GOLDTL `0x005bf580` | [`d2_RunSpionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSpionageDialog.c) |
 
 ## Notes
 
-- GOLDTL and GOLDDETL are NEAR_MATCHING. The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.
+- The GOLDTL listing of 0x005bf580 was read in full and has the same control flow as the C body.
 - A confirm press without enough money falls through to the cancel button compare at 0x005bf987, which does not match. gm_CheckEntityStock (0x00526010, RELOC) shows text 0x75 "You do not have sufficient %w!" for the currency item (byte 0x773d75) before it returns 0.
 - The float constants 0.33, 1.0 and 0.005 are the single precision values at 0x664188, 0x6628a0 and 0x664138 in the GOLDTL image, loaded at 0x005bf7e3, 0x005bf7ec, 0x005bf813 and 0x005bf82a.

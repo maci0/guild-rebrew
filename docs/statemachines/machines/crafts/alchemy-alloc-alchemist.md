@@ -56,17 +56,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | exec |  | Check laboratory | A hire command reaches the server or the client's command executor. | `reused = 0`<br>`record_alloc = 0`<br>`ok = 0` |  | `alchemistry_logic.c:339` |
-| 1 | Check laboratory | automatic | `!building` | 0xffff Hire failed | The building id in the command matches nothing, for example because the building was destroyed meanwhile. |  |  | `alchemistry_logic.c:345` |
-| 2 | Check laboratory | automatic | `!is_lab` | 0xffff Hire failed | The building is not an alchemist laboratory. |  |  | `alchemistry_logic.c:358` |
-| 3 | Check laboratory | automatic |  | Find character entry | The laboratory is valid. A character entry is searched. |  |  | `alchemistry_logic.c:367` |
-| 4 | Find character entry | automatic | `free_entry` | Create character | An unused character entry is taken. |  |  | `alchemistry_logic.c:396` |
-| 5 | Find character entry | automatic | `dead_entry` | Create character | All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first. | `reused = 1` |  | `alchemistry_logic.c:393` |
-| 6 | Find character entry | automatic |  | 0xffff Hire failed | All 0x300 character entries hold living characters. The hire is refused. |  |  | `alchemistry_logic.c:383` |
-| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:591` |
-| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:587` |
-| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:629` |
-| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `alchemistry_logic.c:635` |
+| 0 | any state | exec |  | Check laboratory | A hire command reaches the server or the client's command executor. | `reused = 0`<br>`record_alloc = 0`<br>`ok = 0` |  | `alchemistry_logic.c:1177` |
+| 1 | Check laboratory | automatic | `!building` | 0xffff Hire failed | The building id in the command matches nothing, for example because the building was destroyed meanwhile. |  |  | `alchemistry_logic.c:1183` |
+| 2 | Check laboratory | automatic | `!is_lab` | 0xffff Hire failed | The building is not an alchemist laboratory. |  |  | `alchemistry_logic.c:1196` |
+| 3 | Check laboratory | automatic |  | Find character entry | The laboratory is valid. A character entry is searched. |  |  | `alchemistry_logic.c:1205` |
+| 4 | Find character entry | automatic | `free_entry` | Create character | An unused character entry is taken. |  |  | `alchemistry_logic.c:1234` |
+| 5 | Find character entry | automatic | `dead_entry` | Create character | All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first. | `reused = 1` |  | `alchemistry_logic.c:1231` |
+| 6 | Find character entry | automatic |  | 0xffff Hire failed | All 0x300 character entries hold living characters. The hire is refused. |  |  | `alchemistry_logic.c:1221` |
+| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:1429` |
+| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:1425` |
+| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1467` |
+| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `alchemistry_logic.c:1473` |
 
 ## Events
 
@@ -96,6 +96,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290 and GOLDDETL 0x004da6d0 are NEAR_MATCHING and SERVERDE 0x1000b0d0 is RELOC. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
+- Evidence is the C body that matches the SERVER build byte for byte (0x1000bdf0, EXACT). GOLDTL 0x004ee290, GOLDDETL 0x004da6d0, SERVERDE 0x1000b0d0. The client only blocks under #if !defined(REBREW_SERVER) were checked against client disassembly and match the C body: GOLDTL copies the name from the table at 0x14b5908 indexed by command field +0x18 to +0x30 and the second string from 0x14b596c indexed by +0x1c to +0x40 (0x004ee454..0x004ee480), then queries the building's object list for object 0x24b (A_Obj.dat Alchimistenkammer, "Alchemist's Chamber"), passes its id or -1 to init_SpawnBuildingCharacter and calls ch_AssignHeadIcon (0x004ee551..0x004ee58a). GOLDDETL 0x004da6d0 has the same blocks with tables 0x145a868 and 0x145a8cc (0x004da897, 0x004da8b1, 0x004da995..0x004da9ca).
 - The SERVERDE build returns 0xffff for a wrong building type without the log call.
 - The skill factor is ((essence3 / 252) + 1) * 0.5.

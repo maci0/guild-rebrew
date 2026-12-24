@@ -60,7 +60,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not running | enter |  | Type check | The player asks to change a character's profession. | `result = 0`<br>`cost = 0`<br>`close_requested = 0` |  | `d2_RunProfessionSelectDialog.c:94` |
-| 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog.c:217` |
+| 1 | Type check | automatic | `!type_is_6` | Rejected | The character is not of the required type, so no dialog appears. |  |  | `d2_RunProfessionSelectDialog.c:220` |
 | 2 | Type check | automatic |  | Dialog loop | The dialog appears with one button per profession slot. The tutorial is told that dialog 9 opened. |  | `d2_DispatchTutorialInput` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `gm_CheckStatLevel` `d2_AddElementToWindow` `d2_SetControlText` `d2_SetElementEnabled` | `d2_RunProfessionSelectDialog.c:97` |
 | 3 | Dialog loop | right-click |  | Dialog loop | The player backs out with the right mouse button. The profession stays as it is. | `close_requested = 1` |  | `d2_RunProfessionSelectDialog.c:157` |
 | 4 | Dialog loop | left-click | `busy` | Dialog loop | The player's character is in the middle of a profession change already, so the click is refused and a message names the current profession. Message box type 4 with text 0x15bd naming the current profession. |  | `he_StartHandlungSearch` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunProfessionSelectDialog.c:161` |

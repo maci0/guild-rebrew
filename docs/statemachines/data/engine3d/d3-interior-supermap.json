@@ -122,7 +122,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_interface.c:435"
+      "src": "d3_interface.c:684"
     },
     {
       "from": "present",
@@ -154,14 +154,14 @@
         "d3sm_CreateMap"
       ],
       "doc": "The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here.",
-      "src": "d3_LoadScene.c:456"
+      "src": "d3_LoadScene.c:455"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "scene-load",
       "doc": "The loaded scene has a floor and no map exists.",
-      "src": "d3_LoadScene.c:459"
+      "src": "d3_LoadScene.c:458"
     },
     {
       "from": "present",
@@ -172,7 +172,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "The loaded scene has no floor; the existing map is rebuilt.",
-      "src": "d3_LoadScene.c:453"
+      "src": "d3_LoadScene.c:452"
     },
     {
       "from": "present",
@@ -182,7 +182,7 @@
         "d3sm_Destroy"
       ],
       "doc": "The loaded scene has a floor, so the map is freed.",
-      "src": "d3_LoadScene.c:460"
+      "src": "d3_LoadScene.c:459"
     },
     {
       "from": "present",

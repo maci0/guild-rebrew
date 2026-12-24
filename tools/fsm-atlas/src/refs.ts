@@ -16,11 +16,16 @@ export type FileChange = Hunk[] & {
   renamedTo?: string;
   deleted?: boolean;
   ambiguous?: boolean;
-  // For a deleted file: where the function holding an old line is defined now.
-  relocate?: (line: number) => { file: string; line: number } | undefined;
+  // Where the definition holding an old line has that line now. `moved` is the line's
+  // place by the hunks, absent for a deleted file.
+  relocate?: (line: number, moved?: Moved) => { file: string; line: number } | undefined;
 };
 
+type Moved = { line: number; edited: boolean };
+
 const DEF = /^(?!(?:if|while|for|switch|return|typedef|struct|union|enum|else|do)\b)[A-Za-z_][\w\s*]*?\b(\w+)\s*\([^;]*$/;
+// First line of an initialized variable whose value starts there or on the next line.
+const TABLE = /^[A-Za-z_][\w\s*]*?(?:\(\s*\*\s*)?\b(\w+)\s*(?:\[[^\]]*\]\s*)*(?:\)\s*\([^;]*\)\s*)?=\s*\{?\s*$/;
 
 // Lines from `start` (1-based) through the first column-0 closing brace.
 function functionLines(text: string, start: number): string[] {
@@ -60,17 +65,50 @@ function matchInFunction(oldText: string, oldStart: number, newText: string, new
   return j === undefined ? undefined : { line: newStart + j, matched: match.size };
 }
 
-// Name and line of the function definition at or above `line` (1-based) of `text`.
+// Name and line of the function or table definition at or above `line` (1-based) of `text`.
 export function enclosingFunction(text: string, line: number): { name: string; line: number } | undefined {
   const lines = text.split("\n");
   for (let i = Math.min(line, lines.length) - 1; i >= 0; i--) {
-    const m = DEF.exec(lines[i]);
+    const m = TABLE.exec(lines[i]) ?? DEF.exec(lines[i]);
     if (m) return { name: m[1], line: i + 1 };
   }
   return undefined;
 }
 
 const base = (path: string): string => path.split("/").pop() as string;
+
+export type Home = { path: string; line: number };
+
+// Place of old `line` in the definition that holds it, wherever that is defined now.
+// Undefined when the hunks' own answer `moved` is right (the line is unchanged and
+// still in that definition) and when no definition of the name has the line. Of
+// several (edition variants) the one that shares most lines counts.
+export function followLine(
+  old: string,
+  line: number,
+  homesOf: (name: string) => Home[],
+  textAt: (path: string) => string,
+  moved?: Moved & { path: string },
+): { file: string; line: number } | undefined {
+  const def = enclosingFunction(old, line);
+  if (!def) return undefined;
+  if (moved && !moved.edited && enclosingFunction(textAt(moved.path), moved.line)?.name === def.name) return undefined;
+  const homes = homesOf(def.name);
+  if (homes.length > 8) return undefined;
+  let best: { file: string; line: number; matched: number } | undefined;
+  let tie = false;
+  for (const home of homes) {
+    const to = matchInFunction(old, def.line, textAt(home.path), home.line, line);
+    if (!to) continue;
+    // A line found unchanged in two variants is ambiguous only if both match equally.
+    if (best && to.matched === best.matched) tie = true;
+    if (!best || to.matched > best.matched) {
+      best = { file: base(home.path), ...to };
+      tie = false;
+    }
+  }
+  return best && !tie ? { file: best.file, line: best.line } : undefined;
+}
 
 // Hunks of `git diff -U0 -M`, keyed by the old file name. Added files are skipped:
 // no reference can point into them. A name shared by several changed files is
@@ -157,18 +195,18 @@ export function mergeRows(files: Map<string, Row[]>, folded: Map<string, string>
 }
 
 // New number of an old line. `edited` marks a line the diff replaced or removed.
-export function moveLine(hunks: Hunk[], line: number): { line: number; edited: boolean } {
+export function moveLine(hunks: Hunk[], line: number): Moved {
   let offset = 0;
   for (const h of hunks) {
     // A pure insertion is reported at the line it follows.
     const end = h.oldCount === 0 ? h.oldStart + 1 : h.oldStart + h.oldCount;
     if (line >= end) offset += h.newCount - h.oldCount;
-    else if (h.oldCount > 0 && line >= h.oldStart) return { line: h.newStart + Math.min(line - h.oldStart, Math.max(h.newCount - 1, 0)), edited: true };
+    else if (h.oldCount > 0 && line >= h.oldStart) return { line: Math.max(h.newStart + Math.min(line - h.oldStart, Math.max(h.newCount - 1, 0)), 1), edited: true };
   }
   return { line: line + offset, edited: false };
 }
 
-const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?)\d+(?![\w.%]))*)/g;
+const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?)\d+(?![\w%]|\.\w))*)/g;
 
 // Moves references to `changes`' new names and lines. A reference into a deleted
 // file is kept unchanged and reported.
@@ -192,11 +230,17 @@ export function moveRefs(text: string, changes: Map<string, FileChange>, edited:
       edited.push(`${file}:${lines} (the file was deleted)`);
       return all;
     }
-    return `${hunks.renamedTo ?? file}:${lines.replace(/\d+/g, (n) => {
-      const to = moveLine(hunks, Number(n));
-      if (to.edited) edited.push(`${file}:${n} -> ${to.line}`);
-      return String(to.line);
-    })}`;
+    const own = hunks.renamedTo ?? file;
+    const byHunk = [...lines.matchAll(/\d+/g)].map((n) => ({ from: n[0], file: own, ...moveLine(hunks, Number(n[0])) }));
+    const byName = byHunk.map((m) => {
+      const at = hunks.relocate?.(Number(m.from), m);
+      return at ? { from: m.from, ...at, edited: false } : m;
+    });
+    // One reference names one file: keep the hunks' lines when its lines went to several.
+    const to = byName.every((m) => m.file === byName[0].file) ? byName : byHunk;
+    for (const m of to) if (m.edited) edited.push(`${file}:${m.from} -> ${m.line}`);
+    let i = 0;
+    return `${to[0].file}:${lines.replace(/\d+/g, () => String(to[i++].line))}`;
   });
 }
 
@@ -229,31 +273,33 @@ export function updateRefs(from?: string): void {
   const folded = foldedPaths(metadata, inTree);
   for (const path of paths.keys()) folded.delete(path);
   const hostText = new Map<string, string>();
-  for (const [, change] of changes) {
-    if (!change.deleted || change.ambiguous || change.relocate || !change.path) continue;
-    const old = git("show", `${from_}:${change.path}`);
-    change.relocate = (line) => {
-      const fn = enclosingFunction(old, line);
-      if (!fn) return undefined;
-      const hits = git("grep", "-n", "-E", `^[A-Za-z_][[:alnum:]_ *]*\\b${fn.name}[[:space:]]*\\([^;]*$`, head, "--", SRC_ROOT)
-        .split("\n")
-        .filter(Boolean);
-      // Several definitions (edition variants): take the body that matches best.
-      let best: { file: string; line: number; matched: number } | undefined;
-      let tie = false;
-      for (const hit of hits.slice(0, 8)) {
+  const textAt = (path: string): string => {
+    if (!hostText.has(path)) hostText.set(path, git("show", `${head}:${path}`));
+    return hostText.get(path) ?? "";
+  };
+  const homes = new Map<string, Home[]>();
+  const homesOf = (name: string): Home[] => {
+    const known = homes.get(name);
+    if (known) return known;
+    const pattern = `^[A-Za-z_][[:alnum:]_ *]*(\\b${name}[[:space:]]*\\([^;]*|(\\(\\*)?\\b${name}\\b[^;]*=[[:space:]]*\\{?[[:space:]]*)$`;
+    const found = git("grep", "-n", "-E", pattern, head, "--", SRC_ROOT)
+      .split("\n")
+      .filter(Boolean)
+      .map((hit) => {
         const [, path, at] = hit.split(":");
-        if (!hostText.has(path)) hostText.set(path, git("show", `${head}:${path}`));
-        const to = matchInFunction(old, fn.line, hostText.get(path) ?? "", Number(at), line);
-        if (!to) continue;
-        // A line found unchanged in two variants is ambiguous only if both match equally.
-        if (best && to.matched === best.matched) tie = true;
-        if (!best || to.matched > best.matched) {
-          best = { file: base(path), ...to };
-          tie = false;
-        }
-      }
-      return best && !tie && hits.length <= 8 ? { file: best.file, line: best.line } : undefined;
+        return { path, line: Number(at) };
+      });
+    homes.set(name, found);
+    return found;
+  };
+  for (const [, change] of changes) {
+    if (change.ambiguous || !change.path) continue;
+    const { path } = change;
+    let old: string | undefined;
+    change.relocate = (line, moved) => {
+      old ??= git("show", `${from_}:${path}`);
+      const now = change.deleted ? undefined : (paths.get(path) ?? path);
+      return followLine(old, line, homesOf, textAt, now && moved ? { path: now, ...moved } : undefined);
     };
   }
   const files = readdirSync(ATLAS, { recursive: true })

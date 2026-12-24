@@ -80,7 +80,7 @@
         "down = down - dt * speed",
         "down = down < 0 ? down + 1000 : down"
       ],
-      "src": "ts_texture.c:1412",
+      "src": "ts_texture.c:1411",
       "doc": "A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles."
     },
     {
@@ -92,13 +92,13 @@
         "up = up + dt * speed",
         "down = down - dt * speed"
       ],
-      "src": "ts_texture.c:1409",
+      "src": "ts_texture.c:1408",
       "doc": "Time passed, so every moving texture is shifted a little further."
     }
   ],
   "notes": [
     "The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.",
     "With dt == 0 the function returns at line 17 and the tick is not rewritten.",
-    "Other writers: d3_InitTextures (ts_texture.c:492-535, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array."
+    "Other writers: d3_InitTextures (ts_texture.c:492-495, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array."
   ]
 }

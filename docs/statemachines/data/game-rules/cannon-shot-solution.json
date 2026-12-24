@@ -140,7 +140,7 @@
         "gm_LookupSlot170ByKey"
       ],
       "doc": "The building has no artillery record, so it cannot fire. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:78"
+      "src": "gm_ComputeCannonShot.c:69"
     },
     {
       "from": "*",
@@ -151,7 +151,7 @@
         "gm_GetCannonShotEndpoints"
       ],
       "doc": "The muzzle position or the target position cannot be determined. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:81"
+      "src": "gm_ComputeCannonShot.c:72"
     },
     {
       "from": "*",
@@ -163,7 +163,7 @@
         "gm_ComputeCannonShotStats"
       ],
       "doc": "The gunner has fewer action points (+0x194) than the randomly chosen cannon type needs. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:87"
+      "src": "gm_ComputeCannonShot.c:78"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "gm_SolveBallisticTrajectory"
       ],
       "doc": "No ballistic arc between -15 and +45 degrees reaches the target within the cannon's muzzle speed range. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:114"
+      "src": "gm_ComputeCannonShot.c:105"
     },
     {
       "from": "*",
@@ -188,7 +188,7 @@
         "gm_CalcArtilleryVolleyCost"
       ],
       "doc": "The volley needs more ammunition of the chosen kind than the building has in stock. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:119"
+      "src": "gm_ComputeCannonShot.c:110"
     },
     {
       "from": "*",
@@ -199,7 +199,7 @@
         "gm_CanFireCannonShot"
       ],
       "doc": "The gunner cannot pay for the shot. gm_CanFireCannonShot needs 2 to 6 action points (+0x194), depending on the cannon type, and enough money for the calculated price. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:122"
+      "src": "gm_ComputeCannonShot.c:113"
     },
     {
       "from": "*",
@@ -210,14 +210,14 @@
         "gm_SumQueryEntryValues"
       ],
       "doc": "The shot costs more than a quarter of the gunner's available money. Any older solution is discarded.",
-      "src": "gm_ComputeCannonShot.c:126"
+      "src": "gm_ComputeCannonShot.c:117"
     },
     {
       "from": "*",
       "to": "ready",
       "event": "compute",
       "doc": "A valid shot is found. Origin, velocity, direction, spread axis, damage, cost, power, ammunition kind and effect index are stored together with the gunner and building ids.",
-      "src": "gm_ComputeCannonShot.c:140"
+      "src": "gm_ComputeCannonShot.c:131"
     },
     {
       "from": "ready",

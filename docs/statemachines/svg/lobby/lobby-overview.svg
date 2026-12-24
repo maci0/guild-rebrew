@@ -98,9 +98,9 @@
 <text x="768" y="172" text-anchor="middle">Lobby waiting</text>
 </g>
 <g class="fa-state fa-sub" data-id="lb-client-hatred-reply-check" data-child="lb-client-hatred-reply-check">
-<rect x="141" y="47" width="221" height="62" rx="31"/>
-<text x="251.5" y="74" text-anchor="middle">Client function at the</text>
-<text class="fa-child" x="251.5" y="92" text-anchor="middle">▸ sub-machine</text>
+<rect x="165" y="47" width="197" height="62" rx="31"/>
+<text x="263.5" y="74" text-anchor="middle">Incite hatred check</text>
+<text class="fa-child" x="263.5" y="92" text-anchor="middle">▸ sub-machine</text>
 </g>
 <g class="fa-state fa-sub" data-id="lb-client-lobby-update-dispatch" data-child="lb-client-lobby-update-dispatch">
 <rect x="1160" y="107" width="268" height="62" rx="31"/>

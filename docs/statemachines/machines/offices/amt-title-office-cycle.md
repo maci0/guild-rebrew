@@ -46,15 +46,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No title selected | nominate | `year < 4 \|\| year % 4 == 0` | No title selected | No title in the first four years and in years divisible by 4. |  |  | `amt_NominateSpecialOfficeCandidates.c:51` |
-| 1 | No title selected | nominate | `!ruler_present` | Title selected, nominees flagged | The index is sent first (system message 0x14). Without a ruler nobody is nominated. | `sel = year % 4 - 1`<br>`title = 0x22 + year % 4`<br>`nominees = 0`<br>`appointed = 0` | `amt_SendSpecialOfficeSlot` `amt_GetOfficeOverlord` | `amt_NominateSpecialOfficeCandidates.c:65` |
-| 2 | No title selected | nominate |  | Title selected, nominees flagged | The four best scores get the nomination bit 0x4000, 0x8000 or 0x10000. Player characters get message 0x42b1. | `sel = year % 4 - 1`<br>`title = 0x22 + year % 4`<br>`nominees = min(eligible, 4)`<br>`appointed = 0` | `amt_SendSpecialOfficeSlot` `amt_ScoreOfficeCandidate` `cm_RequestChangeBits` `he_PostEntityMessage` | `amt_NominateSpecialOfficeCandidates.c:99` |
+| 0 | No title selected | nominate | `year < 4 \|\| year % 4 == 0` | No title selected | No title in the first four years and in years divisible by 4. |  |  | `amt_NominateSpecialOfficeCandidates.c:50` |
+| 1 | No title selected | nominate | `!ruler_present` | Title selected, nominees flagged | The index is sent first (system message 0x14). Without a ruler nobody is nominated. | `sel = year % 4 - 1`<br>`title = 0x22 + year % 4`<br>`nominees = 0`<br>`appointed = 0` | `amt_SendSpecialOfficeSlot` `amt_GetOfficeOverlord` | `amt_NominateSpecialOfficeCandidates.c:64` |
+| 2 | No title selected | nominate |  | Title selected, nominees flagged | The four best scores get the nomination bit 0x4000, 0x8000 or 0x10000. Player characters get message 0x42b1. | `sel = year % 4 - 1`<br>`title = 0x22 + year % 4`<br>`nominees = min(eligible, 4)`<br>`appointed = 0` | `amt_SendSpecialOfficeSlot` `amt_ScoreOfficeCandidate` `cm_RequestChangeBits` `he_PostEntityMessage` | `amt_NominateSpecialOfficeCandidates.c:98` |
 | 3 | Title selected, nominees flagged | vacate | `year >= 4 && year % 4 != 0 && title_holder_alive` | Old title holder removed | Status 1 system command without a character empties the title slot. amt_ApplyOfficeAssignment clears the title bit of the old holder. |  | `amt_SendOfficeCommand` | `amt_VacateSpecialOffice.c:27` |
 | 4 | Title selected, nominees flagged | vacate |  | Old title holder removed | The title slot is already empty or the year has no title, so nothing is removed. |  |  | `amt_VacateSpecialOffice.c:21` |
-| 5 | Old title holder removed | assign | `!ruler_present` | No title selected | No ruler: the nomination bit is cleared on every nominee and index -1 is sent. | `sel = -1`<br>`nominees = 0` | `cm_RequestChangeBits` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:129` |
-| 6 | Old title holder removed | assign | `nominees > 0` | No title selected | The nominee with the highest score gets the title by a status 1 system command. If he has type 5, 6 or 7, message 0xa5 goes to him and to every player. The apply step clears the nomination bit on all characters. | `sel = -1`<br>`nominees = 0`<br>`appointed = 1` | `amt_ScoreOfficeCandidate` `amt_SendOfficeCommand` `cm_SendCopyEntityData` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:146` |
-| 7 | Old title holder removed | assign |  | No title selected | Nobody was nominated, so the title stays vacant and the selection is reset. | `sel = -1` | `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:175` |
-| 8 | No title selected | assign |  | No title selected | Index 3 or above, read as unsigned, returns at once. This covers -1. |  |  | `amt_AssignSpecialOffices.c:102` |
+| 5 | Old title holder removed | assign | `!ruler_present` | No title selected | No ruler: the nomination bit is cleared on every nominee and index -1 is sent. | `sel = -1`<br>`nominees = 0` | `cm_RequestChangeBits` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:125` |
+| 6 | Old title holder removed | assign | `nominees > 0` | No title selected | The nominee with the highest score gets the title by a status 1 system command. If he has type 5, 6 or 7, message 0xa5 goes to him and to every player. The apply step clears the nomination bit on all characters. | `sel = -1`<br>`nominees = 0`<br>`appointed = 1` | `amt_ScoreOfficeCandidate` `amt_SendOfficeCommand` `cm_SendCopyEntityData` `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:142` |
+| 7 | Old title holder removed | assign |  | No title selected | Nobody was nominated, so the title stays vacant and the selection is reset. | `sel = -1` | `amt_SendSpecialOfficeSlot` | `amt_AssignSpecialOffices.c:171` |
+| 8 | No title selected | assign |  | No title selected | Index 3 or above, read as unsigned, returns at once. This covers -1. |  |  | `amt_AssignSpecialOffices.c:98` |
 | 9 | No title selected | vacate |  | No title selected | No title is selected this year, so the vacate step does nothing. |  |  | `amt_VacateSpecialOffice.c:21` |
 
 ## Events
@@ -71,7 +71,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `year` | input | int | 5 | 0..400 | First dword of gm_GameTime (year counter). |
 | `ruler_present` | input | bool | 1 |  | amt_GetOfficeOverlord found a holder: slot 0x27 for title 0x24, slot 0x26 for titles 0x23 and 0x25. |
-| `eligible` | input | int | 2 | 0..768 | Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7, whose nomination score is above 0. The top-four insertion starts from empty entries of score 0, so a candidate scoring 0 or less is never nominated (amt_NominateSpecialOfficeCandidates.c:76-80). |
+| `eligible` | input | int | 2 | 0..768 | Characters with the required bit, none of the bits 0x3e00, byte +0xd at least 7 and type 2 to 7, whose nomination score is above 0. The top-four insertion starts from empty entries of score 0, so a candidate scoring 0 or less is never nominated (amt_NominateSpecialOfficeCandidates.c:75-79). |
 | `title_holder_alive` | input | bool | 1 |  | The title slot has a holder record. |
 | `sel` | internal | int | -1 | -1..2 | amt_SelectedSpecialOfficeIdx. 0, 1, 2 select titles 0x23, 0x24, 0x25. |
 | `nominees` | internal | int | 0 | 0..4 | Characters carrying the nomination bit. |
@@ -94,9 +94,9 @@ stateDiagram-v2
 ## Notes
 
 - Tables read from the GoldTL data at 0x00664e0c: title by year modulo 4 is 0x23, 0x24, 0x25 for 1, 2, 3. Required bits are 0x40, 0x80, 0x100 (top city office of groups 4, 5, 6). The excluded mask is 0x3e00 for all three. Nomination bits are 0x4000, 0x8000, 0x10000.
-- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (command.c:6175) calls amt_SetSpecialOfficeIndex on every machine.
+- The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (command.c:10532) calls amt_SetSpecialOfficeIndex on every machine.
 - he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.
 - amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.
 - amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.
-- amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0) is 0 in the executable image, but every game sets it before use: gm_LoadHistoricalTable writes -1 (gm_historical_table.c:24, 0x004acbcc), gm_FreeHistoricalTable writes -1 (0x004acf56), and ls_LoadHighOfficeTargets reads the saved value or writes -1 on a read error (ls_LoadHighOfficeTargets.c:30-34, 0x004adc02 and 0x004adc2b). The model therefore starts with -1.
+- amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0) is 0 in the executable image, but every game sets it before use: gm_LoadHistoricalTable writes -1 (gm_historical_table.c:24, 0x004acbcc), gm_FreeHistoricalTable writes -1 (0x004acf56), and ls_LoadHighOfficeTargets reads the saved value or writes -1 on a read error (ls_LoadHighOfficeTargets.c:31-35, 0x004adc02 and 0x004adc2b). The model therefore starts with -1.
 - In the nominate step a missing ruler returns after the index was sent, so the index stays selected with no nominees until the assign step resets it.

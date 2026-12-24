@@ -73,7 +73,7 @@ stateDiagram-v2
 | `gm_HandleCannonAimInput` | C source | RELOC | GOLDTL `0x00536740` | [`gm_HandleCannonAimInput.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c) |
 | `gm_ComputeCannonShot` | C source | RELOC | GOLDTL `0x004a6210` | [`gm_ComputeCannonShot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c) |
 | `RunBidirectionalPathSearch` | C source | RELOC | GOLDTL `0x004214c0` | [`RunBidirectionalPathSearch.c`](../../../../src/Develop/DieGildeAddOn/game/RunBidirectionalPathSearch.c) |
-| `gm_UpdateTaskProgress` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d8d00` | [`gm_UpdateTaskProgress.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c) |
+| `gm_UpdateTaskProgress` | native disassembly | RELOC | GOLDTL `0x004d8d00` | [`gm_UpdateTaskProgress.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c) |
 
 ## Sub-machines
 

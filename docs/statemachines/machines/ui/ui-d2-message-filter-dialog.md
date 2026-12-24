@@ -45,7 +45,7 @@ stateDiagram-v2
 | 0 | Not running | enter |  | Dialog loop | The player opens the message filter from the options. | `applied = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_AddElementToWindow` `d2_SetControlText` `d2_IsPrivilegeMessageEnabled` | `d2_RunMessageFilterDialog.c:29` |
 | 1 | Dialog loop | right-click |  | Dialog loop | The player right clicks. The nine check boxes are saved as the new message filter. | `close_requested = 1`<br>`applied = 1` | `d2_ToggleMessageFilterFlag` | `d2_RunMessageFilterDialog.c:45` |
 | 2 | Dialog loop | key-escape |  | Dialog loop | The player presses Escape. The nine check boxes are saved as the new message filter. | `close_requested = 1`<br>`applied = 1` | `d2_ToggleMessageFilterFlag` | `d2_RunMessageFilterDialog.c:45` |
-| 3 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `d2_RunMessageFilterDialog.c:49` |
+| 3 | Dialog loop | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` | `d2_RunMessageFilterDialog.c:52` |
 | 4 | Dialog loop | frame |  | Dialog loop | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunMessageFilterDialog.c:44` |
 
 ## Events

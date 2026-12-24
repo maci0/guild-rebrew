@@ -46,11 +46,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewFadeIn.c:21` |
-| 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ResetDisplaySurface` `d2_DrawSpritesWithSurfaceRestore` `d2_FreeOverlaySprite` `d2_SetHudVisibility` `d2_CreateOverlaySprite` | `d2_RunTownViewFadeIn.c:25` |
-| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RunTownViewReturn.c:25` |
-| 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames. | `modal_count = 6` | `d2_ResetDisplaySurface` `d2_FreeOverlaySprite` | `d2_RunTownViewReturn.c:30` |
-| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ResetDisplaySurface` `d2_SetHudVisibility` `d2_ShowTownOverviewOverlay` `d2_MarkDialogFormControls` `d2_FreeOverlaySprite` `d2_CreateOverlaySprite` | `d2_RunTownViewReturn.c:37` |
+| 0 | World HUD shown | to-town |  | Fading to black (to town view) | The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_EnterMenuScreen.c:24` |
+| 1 | Fading to black (to town view) | fade-done |  | Options menu backdrop shown | The dirty rectangle is set to the whole screen. | `loop_flags = 0x24087`<br>`hud_visible = 0` | `d2_MarkDialogFormControls` `d2_ResetDisplaySurface` `d2_DrawSpritesWithSurfaceRestore` `d2_FreeOverlaySprite` `d2_SetHudVisibility` `d2_CreateOverlaySprite` | `d2_EnterMenuScreen.c:28` |
+| 2 | Options menu backdrop shown | to-hud |  | Fading to black (to world HUD) | The options menu loop has ended. The screen fades to black again. |  | `d2_CreateOverlaySprite` `main_RunFrameLoop` | `d2_RestoreHudAfterPause.c:29` |
+| 3 | Fading to black (to world HUD) | fade-done | `exit_game` | Game is exiting | The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames. | `modal_count = 6` | `d2_ResetDisplaySurface` `d2_FreeOverlaySprite` | `d2_RestoreHudAfterPause.c:33` |
+| 4 | Fading to black (to world HUD) | fade-done |  | World HUD shown | The dirty rectangle is set to the 3D viewport. | `hud_visible = 1` | `d2_ResetDisplaySurface` `d2_SetHudVisibility` `d2_ShowTownOverviewOverlay` `d2_MarkDialogFormControls` `d2_FreeOverlaySprite` `d2_CreateOverlaySprite` | `d2_RestoreHudAfterPause.c:39` |
 
 ## Events
 
@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c) |
-| `d2_RestoreHudAfterPause` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewReturn.c) |
+| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`d2_EnterMenuScreen.c`](../../../../src/Develop/Units/d2.v1/d2_EnterMenuScreen.c) |
+| `d2_RestoreHudAfterPause` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RestoreHudAfterPause.c`](../../../../src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c) |
 
 ## Notes
 

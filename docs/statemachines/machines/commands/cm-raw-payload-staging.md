@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | stage | `size <= 0x3fe` | Payload staged | Game code deposits data that is too long for one packet. It will be attached to the next command. | `len = size + 2`<br>`ok = 1` |  | `cm_StageRawPacketPayload.c:18` |
-| 1 | Empty | stage | `size > 0x3fe` | Empty | The data is larger than the buffer of 0x3fe bytes and is refused. | `ok = 0` |  | `cm_StageRawPacketPayload.c:16` |
-| 2 | Payload staged | stage |  | Payload staged | A second payload is refused until the first one is flushed. | `ok = 0` |  | `cm_StageRawPacketPayload.c:13` |
-| 3 | Payload staged | flush | `closed` | Payload staged | The connection is lost, so the attachment is not sent. It stays staged. | `fragments = 0` |  | `cm_FlushPendingDataPackets.c:35` |
-| 4 | Payload staged | flush |  | Empty | Each fragment takes the next command tick, carries 0x80 bytes and links to the next one through next_fragment_tick. The function returns the tick of the first fragment. | `fragments = (len + 0x7f) / 0x80`<br>`len = 0` |  | `cm_FlushPendingDataPackets.c:69` |
-| 5 | Empty | flush |  | Empty | No extra data is waiting, so the command goes out alone. | `fragments = 0` |  | `cm_FlushPendingDataPackets.c:32` |
+| 0 | Empty | stage | `size <= 0x3fe` | Payload staged | Game code deposits data that is too long for one packet. It will be attached to the next command. | `len = size + 2`<br>`ok = 1` |  | `command.c:3265` |
+| 1 | Empty | stage | `size > 0x3fe` | Empty | The data is larger than the buffer of 0x3fe bytes and is refused. | `ok = 0` |  | `command.c:3263` |
+| 2 | Payload staged | stage |  | Payload staged | A second payload is refused until the first one is flushed. | `ok = 0` |  | `command.c:3260` |
+| 3 | Payload staged | flush | `closed` | Payload staged | The connection is lost, so the attachment is not sent. It stays staged. | `fragments = 0` |  | `command.c:2326` |
+| 4 | Payload staged | flush |  | Empty | Each fragment takes the next command tick, carries 0x80 bytes and links to the next one through next_fragment_tick. The function returns the tick of the first fragment. | `fragments = (len + 0x7f) / 0x80`<br>`len = 0` |  | `command.c:2360` |
+| 5 | Empty | flush |  | Empty | No extra data is waiting, so the command goes out alone. | `fragments = 0` |  | `command.c:2323` |
 
 ## Events
 
@@ -68,9 +68,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_StageRawPacketPayload` | C source | RELOC | GOLDTL `0x004c4df0` | [`cm_StageRawPacketPayload.c`](../../../../src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c) |
-| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`cm_FlushPendingDataPackets.c`](../../../../src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c) |
+| `cm_StageRawPacketPayload` | C source | RELOC | GOLDTL `0x004c4df0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_FlushPendingDataPackets` | C source | RELOC | GOLDTL `0x004c4090` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Each fragment also gets its own status slot set to pending (cm_FlushPendingDataPackets.c:53).
+- Each fragment also gets its own status slot set to pending (command.c:2344).

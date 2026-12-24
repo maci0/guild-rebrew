@@ -70,14 +70,14 @@ stateDiagram-v2
 | 4 | What did he choose? | automatic | `choice == 3` | Dodging | He moves clumsily and gains nothing. |  |  | `cut_PlayDuelIntroMove.c:72` |
 | 5 | What did he choose? | automatic | `choice == 2 && success` | Taunting | The insult hits home and the opponent trembles with rage. | `taunted = 1` | `gm_GetEntitySkill` | `cut_PlayDuelIntroMove.c:102` |
 | 6 | What did he choose? | automatic | `choice == 2` | Taunting | The opponent only laughs. |  |  | `cut_PlayDuelIntroMove.c:109` |
-| 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_PlayDuelIntroMove.c:114` |
+| 7 | What did he choose? | automatic |  | Pause | He made no choice and stands still. |  |  | `cut_PlayDuelIntroMove.c:120` |
 | 8 | Aiming | shot |  | Hit or miss | He pulls the trigger. |  | `cut_ResolveDuelShot` | `cut_ResolveDuelShot.c:41` |
-| 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot.c:93` |
+| 9 | Hit or miss | automatic | `downs` | Pause | The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health. | `damage = success ? (opp_dodges ? 5 + roll / 2 : 15 + roll) : 0`<br>`finished = 1` | `gm_CheckDuelKnockout` | `cut_ResolveDuelShot.c:102` |
 | 10 | Hit or miss | automatic | `success` | Pause | The opponent is wounded and staggers. | `damage = opp_dodges ? 5 + roll / 2 : 15 + roll` | `gm_ApplyEntityHealthDelta` | `cut_ResolveDuelShot.c:89` |
 | 11 | Hit or miss | automatic |  | Pause | The bullet misses. |  | `ch_QueuePlayAnimation` | `cut_ResolveDuelShot.c:94` |
-| 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_PlayDuelIntroMove.c:114` |
-| 13 | Dodging | end |  | Pause | He stands still again. |  |  | `cut_PlayDuelIntroMove.c:114` |
-| 14 | Pause | end |  | Action finished | Four ticks later the next action may begin. |  |  | `cut_PlayDuelIntroMove.c:114` |
+| 12 | Taunting | end |  | Pause | The words have been said. |  |  | `cut_PlayDuelIntroMove.c:120` |
+| 13 | Dodging | end |  | Pause | He stands still again. |  |  | `cut_PlayDuelIntroMove.c:120` |
+| 14 | Pause | end |  | Action finished | Four ticks later the next action may begin. |  |  | `cut_PlayDuelIntroMove.c:120` |
 
 ## Events
 

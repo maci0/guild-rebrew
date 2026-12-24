@@ -59,16 +59,16 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Write owner field | step | `!has_slot` | Returned | With slot 0xffff, the function returns after writing +0x25. GoldTL leaves +0x27 untouched and has written 0xffff to +0x25. |  |  | `0x005059e1` |
-| 1 | Write owner field | step | `is_client` | Move production settings | Clients also keep the player's production settings list in step with ownership. |  |  | `spiel.c:3762` |
-| 2 | Write owner field | step | `!is_client` | Clear old slot's residence pointer | Servers have no production settings list. |  |  | `spiel.c:3595` |
-| 3 | Move production settings | step |  | Clear old slot's residence pointer | A building leaving the local player's hands drops out of the production overview, one coming in is added. |  | `hp_RemoveProdEntry` `hp_AddProdSetting` | `spiel.c:3770` |
-| 4 | Clear old slot's residence pointer | step | `is_residence` | Update residence pointer | The building is a residence, so it may become the owner's main residence. |  |  | `spiel.c:3774` |
-| 5 | Clear old slot's residence pointer | step | `!is_residence` | Release master figure | Workshops and other buildings do not affect the owner's residence. |  |  | `spiel.c:3783` |
-| 6 | Update residence pointer | step |  | Release master figure | The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one. | `best_set = !current_better` | `gm_UpdateResidenceOwnerDecor` | `spiel.c:3777` |
-| 7 | Release master figure | step |  | Re-own carts | The master who ran the building is released from duty when a player dynasty takes over. |  | `gm_FindBuildingOwner` `gm_FindEntityByOwner` | `spiel.c:3794` |
-| 8 | Re-own carts | step | `is_client` | Update pennant | Carts based at this building now belong to the new owner and are repainted in the owner's colour. |  | `d3_SelectSceneContext` `ch_EnsureCharacterMeshes` `SelectTextureSet` | `spiel.c:3821` |
-| 9 | Re-own carts | step | `!is_client` | Returned | Carts based at this building now belong to the new owner. |  |  | `spiel.c:3631` |
-| 10 | Update pennant | step |  | Returned | The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test. | `pennant = placed && slot_is_dynasty` | `d3_DestroyEntityWimpelNodes` `d3_CreateEntityFlagPennant` | `spiel.c:3822` |
+| 1 | Write owner field | step | `is_client` | Move production settings | Clients also keep the player's production settings list in step with ownership. |  |  | `spiel.c:6080` |
+| 2 | Write owner field | step | `!is_client` | Clear old slot's residence pointer | Servers have no production settings list. |  |  | `spiel.c:5874` |
+| 3 | Move production settings | step |  | Clear old slot's residence pointer | A building leaving the local player's hands drops out of the production overview, one coming in is added. |  | `hp_RemoveProdEntry` `hp_AddProdSetting` | `spiel.c:6088` |
+| 4 | Clear old slot's residence pointer | step | `is_residence` | Update residence pointer | The building is a residence, so it may become the owner's main residence. |  |  | `spiel.c:6092` |
+| 5 | Clear old slot's residence pointer | step | `!is_residence` | Release master figure | Workshops and other buildings do not affect the owner's residence. |  |  | `spiel.c:6101` |
+| 6 | Update residence pointer | step |  | Release master figure | The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one. | `best_set = !current_better` | `gm_UpdateResidenceOwnerDecor` | `spiel.c:6095` |
+| 7 | Release master figure | step |  | Re-own carts | The master who ran the building is released from duty when a player dynasty takes over. |  | `gm_FindBuildingOwner` `gm_FindEntityByOwner` | `spiel.c:6112` |
+| 8 | Re-own carts | step | `is_client` | Update pennant | Carts based at this building now belong to the new owner and are repainted in the owner's colour. |  | `d3_SelectSceneContext` `ch_EnsureCharacterMeshes` `SelectTextureSet` | `spiel.c:6139` |
+| 9 | Re-own carts | step | `!is_client` | Returned | Carts based at this building now belong to the new owner. |  |  | `spiel.c:5910` |
+| 10 | Update pennant | step |  | Returned | The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test. | `pennant = placed && slot_is_dynasty` | `d3_DestroyEntityWimpelNodes` `d3_CreateEntityFlagPennant` | `spiel.c:6140` |
 
 ## Events
 
@@ -96,12 +96,6 @@ stateDiagram-v2
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AssignBuildingOwner` | C source | RELOC | SERVER `0x10017b00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- spiel.c:3777 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff.
-
 ## Notes
 
-- Server body: spiel.c:3582..3571. Client body: spiel.c:3746..3772. The server has no production setting, texture or pennant step.
+- Server body: spiel.c:5861..5911. Client body: spiel.c:6064..6153. The server has no production setting, texture or pennant step.

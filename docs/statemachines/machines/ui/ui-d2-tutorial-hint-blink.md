@@ -68,6 +68,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the native body of d2_StepTutorialStateMachine (NEAR_MATCHING). The 0x238 constant is at the add in case 4.
+- Read from the native body of d2_StepTutorialStateMachine. The 0x238 constant is at the add in case 4.
 - The native order tests the hint delay first. When it has passed, the timer restarts whether or not a hint exists.
 - When lesson field +0x40 is 3, state 4 only dispatches tutorial input 0 and returns (0x0057e31f), so the hint timer is neither tested nor restarted in that lesson kind.

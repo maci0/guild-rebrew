@@ -167,8 +167,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | handle |  | Route by opcode | A random turn event arrives for one entity. |  |  | `gm_entity_turn_events.c:47` |
-| 1 | Returned | handle |  | Route by opcode | The next random turn event arrives. |  |  | `gm_entity_turn_events.c:47` |
+| 0 | Idle | handle |  | Route by opcode | A random turn event arrives for one entity. |  |  | `gm_entity_turn_events.c:48` |
+| 1 | Returned | handle |  | Route by opcode | The next random turn event arrives. |  |  | `gm_entity_turn_events.c:48` |
 | 2 | Route by opcode | automatic | `op == 0x1d` | 0x1d Iron bar on a worker's foot | Event 0x1d is handled by gm_HandleDrainWorkerHealthMsg. An accident or illness hits a worker in one of the entity's workshops. |  |  | `0x0068122c` |
 | 3 | 0x1d Iron bar on a worker's foot | automatic | `!entity_found` | Returned | The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone. | `ret = 1`<br>returns `1` |  | `gm_HandleDrainWorkerHealthMsg.c:40` |
 | 4 | 0x1d Iron bar on a worker's foot | automatic | `shielded` | Returned | The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball. | `ret = 0x400`<br>returns `0x400` |  | `gm_HandleDrainWorkerHealthMsg.c:43` |
@@ -254,7 +254,7 @@ stateDiagram-v2
 | 84 | 0x2a Tail wind | automatic | `!cond` | Returned | The event does not fit this entity and is declined with code 0x400. It only happens when a transport action (kind 0xf) with a cart of this entity is on the way and at least one end of the trip is of type 0x47, the type whose text argument is the name of another town. | `ret = 0x400`<br>returns `0x400` |  | `gm_PostRepairBuildingMessage.c:57` |
 | 85 | 0x2a Tail wind | automatic |  | Returned | The entity only receives a message (kind 0x5ef) that the transport arrives rand(3) + 2 hours early thanks to a tail wind. The handler changes nothing else, despite its name. | `ret = 0`<br>returns `0` | `he_PostEntityMessage` | `gm_PostRepairBuildingMessage.c:85` |
 | 86 | Route by opcode | automatic |  | Handler outside this machine | Any other event number is handled elsewhere in the same table. |  |  | `0x006811b8` |
-| 87 | Handler outside this machine | automatic |  | Returned | The other handler's answer is passed through unchanged. | `ret = other_ret` |  | `gm_entity_turn_events.c:47` |
+| 87 | Handler outside this machine | automatic |  | Returned | The other handler's answer is passed through unchanged. | `ret = other_ret` |  | `gm_entity_turn_events.c:48` |
 
 ## Events
 
@@ -305,7 +305,7 @@ stateDiagram-v2
 - All handlers format their text with id request.f4 + 0x12e7, where f4 is the event number. The message kind is 0x603 unless a transition names another. The event names in the state labels were read from the game's text data (keys _ZF_PERS_*, 0x12e7 + event number).
 - cm_RequestTransferCurrencyNoKill takes (destination, source, town, amount). The docs state the direction from that argument order. Several function names in the repository (DebitWealth, GrantBonus) read the other way round. In this range only handlers of harmful events test the protective object 0x290 (0x1d to 0x20, 0x22, 0x23, 0x25, 0x26, 0x29, 0x2b, 0x38); the handlers of good or neutral events (0x21, 0x24, 0x27, 0x2a, 0x2c, 0x31) do not, which fits this reading.
 - Where a handler has several decline tests they are folded into cond; the transition cites the first one.
-- Building categories come from gm_GetBuildingTypeCategory (spiel.c:3420), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).
+- Building categories come from gm_GetBuildingTypeCategory (spiel.c:5365), which maps the class byte (+0) of the building type prototype. With the names from the building prototype data and the game's text data: category 1 = production businesses (classes 8 Tinctury line, 0xe Boilery line, 0x12 Foundry line, 0x14 Bricklayer line, 0x15 Joiner line, 0x16 Tavern line, 0x1d Graveyard line, 0x1f Vagabonds' Camp line, 0x20 Sewing-Room line); category 2 = raw material sites (0xb Woodland Area, 0xc Quarry, 0xd Mine). Search filter 5 compares the class byte directly: class 7 is Church, Abbey, Cathedral and class 0x16 is Tavern, Public House, Inn. Object 0x290, the protective object, is named Crystal Ball (Kristallkugel, prototype kind 0); the Crystal Ball sold at the occult market stall is the separate object 0x29b (Kristallkugel_Objekt).
 - gm_DamageRandomBuilding has a separate Gold body in the same file (lines 18 to 110) with the same tests; line numbers cite the GoldTL body.
 - The file gm_HandleMsg24FineWorkshop.c holds the handler of opcode 0x25, and gm_HandleMsg2aSendAction31.c the handler of opcode 0x2b. The names carry the wrong opcode.
 - Opcode 0x1c and the remaining opcodes from 0x2d are in entity-turn-event-handlers-2d-44.

@@ -277,7 +277,7 @@
         "amt_ValidateOfficeApplication"
       ],
       "doc": "The application command reaches execution.",
-      "src": "command.c:13072"
+      "src": "command.c:13070"
     },
     {
       "from": "check",
