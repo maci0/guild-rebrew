@@ -479,7 +479,7 @@ Game functions cited as the source of a machine.
 | `ch_StartLoopingAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_StartMovement` | [Characters overview](machines/characters/characters-overview.md) | source | RELOC |
 | `ch_StartMovement` | [Start movement request (packet 0x35)](machines/characters/ch-start-movement-request.md) | source | RELOC |
-| `ch_StartTurn90Animation` | [Turn 90 start (direction choice)](machines/characters/ch-turn90-start.md) | native | SIZE_MISMATCH |
+| `ch_StartTurn90Animation` | [Turn 90 start (direction choice)](machines/characters/ch-turn90-start.md) | native | RELOC |
 | `ch_StartWalkAnimation` | [Animation slots and morph transitions](machines/characters/ch-ani-morph.md) | source | RELOC |
 | `ch_StartWalkAnimation` | [Walk on path action (kind 45)](machines/characters/ch-walk-on-path.md) | source | RELOC |
 | `ch_StepToTargetPosition` | [Characters overview](machines/characters/characters-overview.md) | source | RELOC |
@@ -1520,7 +1520,7 @@ Game functions cited as the source of a machine.
 | `d3_AdjustCameraHeight` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | RELOC |
 | `d3_AdjustCameraHeight` | [Camera height following the terrain](machines/engine3d/d3-camera-height-follow.md) | source | RELOC |
 | `d3_AdvanceMatSlot` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
-| `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | SIZE_MISMATCH |
+| `d3_AllocateTexturePalette` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | native | RELOC |
 | `d3_AllocRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | RELOC |
 | `d3_AnimateBuildStage` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | source | RELOC |
 | `d3_AnimateCameraToStoredTransform` | [Camera animation ownership](machines/engine3d/d3-camera-control.md) | source | RELOC |
@@ -1944,7 +1944,7 @@ Game functions cited as the source of a machine.
 | `dd_PresentDrawingBuffer` | [Present by display mode (GOLD)](machines/engine3d/dd-gold-present-dispatch.md) | native | SIZE_MISMATCH |
 | `dd_ReleaseDisplayResources` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `dd_ReleaseDisplayResources` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
-| `dd_RestoreAllSurfacesIfActive` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | EXACT |
+| `dd_RestoreAllSurfacesIfActive` | [Display mode teardown (Gold)](machines/engine3d/dd-display-mode-release.md) | source | RELOC |
 | `dd_SelectDeviceDialogProc` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `dd_SelectDeviceDialogProc` | [Display device selection dialog (Gold)](machines/engine3d/dd-select-device-dialog.md) | source | RELOC |
 | `dd_SelectDirectDrawDriver` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | source | RELOC |

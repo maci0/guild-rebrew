@@ -84,7 +84,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
-| `dd_RestoreAllSurfacesIfActive` | C source | EXACT | GOLD `0x0041bdd0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_RestoreAllSurfacesIfActive` | C source | RELOC | GOLD `0x0041bdd0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Notes
 

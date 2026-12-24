@@ -190,7 +190,7 @@
       "guard": "too_many",
       "returns": "0",
       "doc": "The pool is full and the early check fails, so the texture gets no palette.",
-      "src": "d3_LerpRangeInt.c:82"
+      "src": "d3_LerpRangeInt.c:79"
     },
     {
       "from": "full",
@@ -222,13 +222,13 @@
       "to": "full",
       "guard": "count == capacity",
       "doc": "The last entry of the bank was opened.",
-      "src": "d3_LerpRangeInt.c:131"
+      "src": "d3_LerpRangeInt.c:105"
     },
     {
       "from": "opened",
       "to": "partial",
       "doc": "Entries remain for later textures.",
-      "src": "d3_LerpRangeInt.c:131"
+      "src": "d3_LerpRangeInt.c:105"
     },
     {
       "from": "partial",
@@ -252,7 +252,7 @@
     }
   ],
   "notes": [
-    "The full check (d3_LerpRangeInt.c:80) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
+    "The full check (d3_LerpRangeInt.c:79) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
     "The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.",
     "d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.",
     "d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies."
