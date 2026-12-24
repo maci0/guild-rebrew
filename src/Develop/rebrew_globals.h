@@ -15,21 +15,19 @@
 /* ADDRESS: SERVER 0x10027078 */
 extern int g_log_level_table[3]; /* 0x10027078 */
 /* ADDRESS: SERVER 0x10027084 */
-extern char g_log_format_table[96]; /* 0x10027084, three 0x20-byte names */
+extern char g_log_format_table[3][32]; /* 0x10027084, three 0x20-byte names */
 #else
 /* ADDRESS: GOLDTL 0x00677918 */
 /* ADDRESS: GOLD 0x005f6d48 */
 extern int g_log_level_table[12]; /* 0x677918 */
 /* ADDRESS: GOLDTL 0x00677948 */
 /* ADDRESS: GOLD 0x005f6d78 */
-extern char g_log_format_table[384]; /* 0x677948, twelve 0x20-byte names */
+extern char g_log_format_table[12][32]; /* 0x677948, twelve 0x20-byte names */
 #endif
-extern char g_log_newline[2]; /* 0x100270E4 */
-#if defined(REBREW_SERVER)
-extern char g_log_default_name[13]; /* 0x100270E8 */
-#else
-extern char g_log_default_name[12]; /* 0x677acc */
-#endif
+/* ADDRESS: SERVER 0x10034610 */
+extern void (*err_PanicCallback)(void);
+/* ADDRESS: SERVER 0x10034614 */
+extern void* g_crash_callback;
 extern char g_crash_newline[3];              /* 0x10027314, "\r\n" literal */
 extern char g_crash_space[2];                /* 0x10027328, " " literal */
 extern char s_m_alloc_header[35];            /* 0x10028888, m_alloc.c path literal */
@@ -52,11 +50,11 @@ extern void* _FPinit;                               /* 0x100317D8, first init fn
  * unused one-byte view of _iob[0], not a separate allocation. */
 extern struct rterr_entry g_rterrlist[18]; /* 0x10033EF0, _NMSG_WRITE runtime-error table (0x1001fe31) */
 /* ADDRESS: SERVER 0x10034618 */
-extern unsigned int g_log_mode_flags; /* 0x10034618 */
-extern int m_TrackedSlotCapacity;     /* 0x10034624 */
-extern int m_AllocatedBytes;          /* 0x10034628 */
-extern int m_AllocatedBlockCount;     /* 0x1003462C */
-extern int m_PeakBytes;               /* 0x10034630 */
+extern unsigned int err_LogOutputFlags; /* 0x10034618 */
+extern int m_TrackedSlotCapacity;       /* 0x10034624 */
+extern int m_AllocatedBytes;            /* 0x10034628 */
+extern int m_AllocatedBlockCount;       /* 0x1003462C */
+extern int m_PeakBytes;                 /* 0x10034630 */
 
 extern int m_PeakBlockCount;         /* 0x10034634 */
 extern int m_ReportGroupsOnShutdown; /* 0x1003463C */
@@ -93,8 +91,8 @@ extern int srv_ListenSocket;                        /* 0x101DEAEC, listen socket
 extern unsigned char srv_ConnectionSlots[22566276]; /* 0x101DEB00, 9 slots, stride 0x264264, end 0x11764084 */
 /* ADDRESS: SERVER 0x11764088 */
 extern int srv_ListenPort;     /* 0x11764088 */
-extern char g_log_buffer[260]; /* 0x11766100, MAX_PATH; ends at g_log_file_handle 0x11766204 */
-extern int g_log_file_handle;  /* 0x11766204 */
+extern char err_LogPath[260];  /* 0x11766100, MAX_PATH; ends at err_OutputHandle 0x11766204 */
+extern void* err_OutputHandle; /* 0x11766204 */
 
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */

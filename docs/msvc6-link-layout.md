@@ -112,7 +112,9 @@ all four.
 | Variables set to 0 (also `0.0`, a null pointer, `{0}`), static or not | order of definition |
 | The literal `""` | behind both |
 
-`.bss` starts behind the last initialised byte, in object order. The C library's `.bss`
+`.bss` starts on the next multiple of 16 behind the last initialised byte, in object
+order. The file holds whole pages of `.data`, so the first `.bss` variables lie inside
+the raw data and a raw zero there is not an initial value. The C library's `.bss`
 follows ours.
 
 A static variable that only removed code mentions keeps its room, without a symbol.
@@ -128,13 +130,14 @@ of the symbol tables of all objects: the last object comes first. A variable sev
 files define stands with the first of them, with the largest size. An `extern`
 declaration in an earlier object has no effect on its place.
 
-| Client | End of the initialised data | First COMMON variable |
-|---|---|---|
-| GOLD, GOLDDE | `0x631000` | `0x6f3300` |
-| GOLDTL | `0x6b6000` | `0x7763a0` |
-| GOLDDETL | `0x65f000` | `0x71f4c0` |
+| Client | First `.bss` variable | End of the raw data | First COMMON variable |
+|---|---|---|---|
+| GOLD, GOLDDE | `0x630f50` | `0x631000` | `0x6f3300` |
+| GOLDTL | `0x6b5b20` | `0x6b6000` | `0x7763a0` |
+| GOLDDETL | `0x65ee40` | `0x65f000` | `0x71f4c0` |
 
-At these addresses the unit order turns round: below, the variables ascend through the
+The first `.bss` variable is `vfs_ConfigLineBuffer` of the first unit in all four. At the
+first COMMON variable the unit order turns round: below, the variables ascend through the
 units and end with the C library (`_errno` at `0x6f2fa4` in GOLD); above, they begin with
 the poker dialog, the last unit in `.text`.
 
