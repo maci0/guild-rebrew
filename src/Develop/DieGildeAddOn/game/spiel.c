@@ -285,11 +285,13 @@ int gm_CompareGameTime(char* a, char* b)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GameTimeMinutesBetween(char* a, char* b)
 {
 	return ((*(int*) b - *(int*) a) * 24 - *(unsigned short*) (a + 4) + *(unsigned short*) (b + 4)) * 60 -
 		   *(int*) (a + 6) + *(int*) (b + 6);
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 void gm_PackGameTime(int* src, char* dst)
@@ -303,6 +305,7 @@ void gm_PackGameTime(int* src, char* dst)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 void gm_UnpackGameTime(char* src, char* dst)
 {
 	*(int*) dst = *(short*) (src + 2) - 0x578;
@@ -310,6 +313,7 @@ void gm_UnpackGameTime(char* src, char* dst)
 	*(int*) (dst + 6) = *(signed char*) (src + 5);
 	*(int*) (dst + 0xa) = *(int*) (src + 6);
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 void gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int seconds)
@@ -321,10 +325,12 @@ void gm_AdvanceGameTime(void* clock, int unused, int hours, int minutes, int sec
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetPackedSeason(char* packed)
 {
 	return *(short*) (packed + 2) % 4;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetSeason(int* time)
@@ -1105,6 +1111,7 @@ int gm_Open(char* map_id)
 	return 0;
 }
 #include "spiel.h"
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x500c80, discarded): copies the game clock. The clock is the 14-byte block at
  * g_current_year, which gm_AllocGebaeude copies whole; the client keeps the same block at 0x7f4c00.
  * The client has it before gm_CompareGameTime; defined before gm_Open, any function changes gm_Open's
@@ -1113,6 +1120,7 @@ void gm_GetGameTime(struct blk14* out)
 {
 	*out = *(struct blk14*) &gm_CurrentYear;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x004ec9c0 */
 /* ADDRESS: SERVERDE 0x10014570 */
@@ -1703,6 +1711,7 @@ void gm_ObjectsAvailble(int season)
 
 /* Client-only item-category helpers (discarded; see gm_CompareGameTime). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetItemCategory(unsigned short* item)
 {
 	int kinds[16] = {1, 3, 4, 0xb, 0xd, 0xe, 0x12, 0x13, 0x15, 0x16, 0x1a, 0x1b, 0x1c, 0x1f, 0x21, 0};
@@ -1721,7 +1730,9 @@ int gm_GetItemCategory(unsigned short* item)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 1302, "gm_GetItemCategory(): item not found", 1);
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x501490, discarded): the item type whose name is name, or 0. The client calls the
  * case-insensitive compare by its old name, strcmpi. */
 int gm_FindItemTypeByName(char* name)
@@ -1737,6 +1748,7 @@ int gm_FindItemTypeByName(char* name)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 1319, "gm_FindItemTypeByName(): unknown item", 1);
 	return 0;
 }
+#endif
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_IsRawItem(int item)
 {
@@ -2095,6 +2107,7 @@ unsigned char _dpad_85ab88[8];
  * 0x5016f0 sits before gm_ObjectsAvailble in the client; placed there, its g_item_def_table reference
  * would become the TU's first and change gm_ObjectsAvailble's registers (as for TL 0x5013c0). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x502450, discarded): the season's production base of slot's item: 0 for kinds 0x17 and
  * 0x25; in season 0 the scale at the 0x10035410 block's first dword (the client's 0x773d4c, the same block
  * at the same offset as sim's scan cursor) times the slot's +8 float times 0.0025, rounded; else the
@@ -2118,7 +2131,9 @@ int gm_GetSlotBase(int season, int slot)
 	}
 	return (int) (*(int*) ((char*) &gm_MarketSlots - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from gm_MarketDefaults (fields
  * +0xc and +0x30), their base (gm_GetSlotBase, or gm_GetSlotProduction for kinds 0x17 and 0x25) and
  * their production value. */
@@ -2146,7 +2161,9 @@ void gm_RefreshSeasonSlots(int season)
 		*(int*) (cell + 0x24) = *(int*) (cell + 0x20);
 	}
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: production of slot b of player a's building slots, summed
  * over the items they hold (discarded). */
 int gm_GetSlotProduction(int player, int slot)
@@ -2176,6 +2193,7 @@ int gm_GetSlotProduction(int player, int slot)
 	}
 	return sum;
 }
+#endif
 
 /* Client-only (TL 0x5025a0, discarded): the price of season's slot: its item's production value times
  * the slot's +0x24/+0x20 ratio, scaled by +0x20 over the stock in the item's tavern (or the season's
@@ -2184,6 +2202,7 @@ int gm_GetSlotProduction(int player, int slot)
 /* The five season tables, 0x10 bytes before gm_MarketSlots (server catalog gm_SeasonalMarketTables at 0x1009b760). */
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90])((char*) &gm_MarketSlots - 0x10))
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 float gm_GetSlotPrice(int season, int slot)
 {
 	char* gm_FindTavernServing(int item);
@@ -2236,9 +2255,11 @@ float gm_GetSlotPrice(int season, int slot)
 	}
 	return (float) eval_ObjektPreis2Credits(id, 100);
 }
+#endif
 
 #undef gm_SEASON_TABLES
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x502780, discarded): gm_GetSlotPrice of the slot holding item id in season, or -1. */
 float gm_GetObjektPrice(int season, int id)
 {
@@ -2251,6 +2272,7 @@ float gm_GetObjektPrice(int season, int id)
 	}
 	return g_const_neg_1_0;
 }
+#endif
 
 /* Find the item in the market's 0x55 stock slots. */
 
@@ -2691,6 +2713,8 @@ query_tail:
 	return gm_NextEntityQueryMatch();
 }
 #endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: the item-list variant of gm_NextEntityQueryMatch.  It walks
  * fixed-size query records in array mode or follows their sibling links,
  * stacks child-list cursors, and applies the id, owner,
@@ -2838,6 +2862,7 @@ void* gm_NextQueryItemMatch(void)
 		}
 	}
 }
+#endif
 
 #if defined(REBREW_SERVER)
 /* Initializes the query state from a list of (type, value) vararg pairs.
@@ -3850,6 +3875,7 @@ char* gm_FindCityItemHolder(int who)
 
 /* Client-only tavern and owner lookups (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 char* gm_FindTavernServing(int item)
 {
 	char* list[8];
@@ -3875,6 +3901,7 @@ char* gm_FindTavernServing(int item)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 2513, "gm_FindTavernServing(): no tavern found", 1);
 	return 0;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x004ef1d0 */
 /* ADDRESS: GOLDDE 0x00501000 */
@@ -5157,6 +5184,7 @@ unsigned char* gm_FindNearestEligibleEntity(unsigned char* self, int kind)
 }
 #endif /* !REBREW_SERVER */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: nearest free building of `kind` to `self` (discarded). */
 unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 {
@@ -5194,6 +5222,7 @@ unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 	}
 	return found;
 }
+#endif
 
 /* Searches a specific entity table (type 0x67) for a matching
  * entry. Used for specialized entity lookups. */
@@ -5429,6 +5458,7 @@ int gm_IsWarehouse(unsigned char* e)
 
 /* Client-only building-type queries (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListTypesOfKind(int kind, int* out)
 {
 	int n;
@@ -5443,6 +5473,7 @@ int gm_ListTypesOfKind(int kind, int* out)
 	}
 	return n;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_IsWarehouse(unsigned char* building)
@@ -7234,6 +7265,7 @@ int gm_GetRangeStatId(int k, int b)
 
 /* Client-only office, profession and skill tables (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_EntityHasOffice(unsigned short slot, int n, ...)
 {
 	unsigned char* e;
@@ -7254,7 +7286,9 @@ int gm_EntityHasOffice(unsigned short slot, int n, ...)
 	}
 	return found;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_EntityHasProfession(unsigned short slot, int n, ...)
 {
 	unsigned char profession;
@@ -7276,7 +7310,9 @@ int gm_EntityHasProfession(unsigned short slot, int n, ...)
 	}
 	return found;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x506ee0, discarded): 1 when slot's kind byte (+0x164) equals one of the n ints that
  * follow. */
 int gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
@@ -7305,7 +7341,9 @@ int gm_SlotKindIsOneOf(unsigned short slot, int n, ...)
 	va_end(ap);
 	return r;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetGuildBuildingKind(int guild)
 {
 	switch (guild) {
@@ -7333,7 +7371,9 @@ int gm_GetGuildBuildingKind(int guild)
 	);
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetStatBuildingKind(int stat)
 {
 	int range;
@@ -7388,7 +7428,9 @@ int gm_GetStatBuildingKind(int stat)
 	);
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetRangeBuildingKind(int range)
 {
 	switch (range) {
@@ -7430,6 +7472,7 @@ int gm_GetRangeBuildingKind(int range)
 	);
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetItemGuild(int item)
@@ -7543,6 +7586,7 @@ int gm_CheckStatLevel(int entity_idx, int stat_id)
 
 /* Client-only building-kind and guild-hall helpers (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetKindStatRange(int kind)
 {
 	switch (kind) {
@@ -7581,6 +7625,7 @@ int gm_GetKindStatRange(int kind)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4123, "gm_GetKindStatRange(): range not found", 1);
 	return 0;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x5079f0, discarded): 1 when the guild has a guild hall. */
@@ -7592,6 +7637,7 @@ int gm_HasGuildHall(int guild)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 void gm_RingGuildHallBell(int guild)
 {
 	char* gm_GetGuildHall(int guild);
@@ -7605,6 +7651,7 @@ void gm_RingGuildHallBell(int guild)
 		gm_QueryEntities(*(int*) (hall + 0x5d), 2, 6, 0, 0x142);
 	}
 }
+#endif
 
 /* Maps an occupation code to its group.
  * Codes 0 and 82, and out-of-range codes, return zero. */
@@ -7731,6 +7778,7 @@ int gm_MapEntityStatRange(int stat_id)
 	}
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: the stat range of an item pair id (discarded). */
 int gm_MapItemPairRange(unsigned int item)
 {
@@ -7784,6 +7832,7 @@ int gm_MapItemPairRange(unsigned int item)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4326, "gm_MapItemPairRange(): pair not found", 1);
 	return 0;
 }
+#endif
 
 /* Returns the opposite stat index for paired stats.
  * E.g., maps strength to weakness, charisma to shyness.
@@ -8009,6 +8058,7 @@ float gm_GetEntityAge(int slot)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 {
 	int amt_GetRoleTemplate(int role, void* out);
@@ -8039,7 +8089,9 @@ int gm_GetOfficeRank(unsigned short slot, int skip_parent)
 	}
 	return gm_GetOfficeRank(*parent, 1);
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 {
 	int amt_GetRoleTemplate(int role, void* out);
@@ -8070,6 +8122,7 @@ int gm_GetCouncilRank(unsigned short slot, int skip_parent)
 	}
 	return gm_GetCouncilRank(*parent, 1);
 }
+#endif
 
 #pragma pack(push, 1)
 typedef struct {
@@ -8107,6 +8160,7 @@ void gm_GetEntityDate(char* entity, PACKED_TIME* out)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetBirthday(char* entity, unsigned char* out)
 {
 	void gm_PackGameTime(int* src, char* dst);
@@ -8129,7 +8183,9 @@ int gm_GetBirthday(char* entity, unsigned char* out)
 	*(short*) (out + 2) = *(short*) (packed + 2);
 	return 1;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CanMarry(char* subject, char* candidate)
 {
 	int sim_IsUnderage(int slot);
@@ -8181,6 +8237,7 @@ int gm_CanMarry(char* subject, char* candidate)
 	}
 	return 1;
 }
+#endif
 
 /* Resolves a flagged kind 5, 6 or 7 entity to a table entry.
  * The low four bits at offset 0x50 select a 172-byte record. */
@@ -9412,6 +9469,7 @@ int gm_UnitsToAmount(int units, unsigned char type)
 	return units * gm_ItemAmountPerTradeUnit[*(unsigned short*) &g_entity_slot_table[type * 189] - 61];
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_UnitsToAmountById(int units, int id)
 {
 
@@ -9419,7 +9477,9 @@ int gm_UnitsToAmountById(int units, int id)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5611, "gm_UnitsToAmountById(): enter", 1);
 	return units * gm_ItemAmountPerTradeUnit[id - 61];
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_AmountToUnitsById(int amount, int id)
 {
 
@@ -9427,6 +9487,7 @@ int gm_AmountToUnitsById(int amount, int id)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 5620, "gm_AmountToUnitsById(): enter", 1);
 	return amount / gm_ItemAmountPerTradeUnit[id - 61];
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x004f6830 */
 /* ADDRESS: GOLDDE 0x00508660 */
@@ -9466,6 +9527,7 @@ int gm_SumStoreCount(int store)
 	return total;
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 float gm_GetManufacturerRating(int item)
 {
 	extern char gm_ObjektNr2MinimalHersteller[];
@@ -9484,6 +9546,7 @@ float gm_GetManufacturerRating(int item)
 	def = g_item_def_table + item * 0x41;
 	return sum * *(int*) (def + 0x22) / (int) *(unsigned short*) (def + 0x36);
 }
+#endif
 #if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.eval_ObjektPreis2Credits.c), not this one */
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10017d80 */
@@ -9636,6 +9699,7 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 
 /* Client-only mood, store and building-level helpers (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 float gm_GetHappinessFactor(int slot)
 {
 	unsigned char* e;
@@ -9653,7 +9717,9 @@ float gm_GetHappinessFactor(int slot)
 	}
 	return (float) (v * (1.0 / 1008.0) + 1.0);
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50bc10, discarded): formats amount of item type in trade units as
  * "[-]1.234.567<0x11>", grouping thousands with dots. The client calls _itoa; itoa is its old name,
  * which OLDNAMES resolves after xtoa.obj loads for getqloc.obj. */
@@ -9722,7 +9788,9 @@ void gm_FormatPrice(int amount, unsigned char type, char* out)
 	}
 	sprintf(out, "0%c", 0x11);
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListBuildingStores(unsigned char* building, void** out)
 {
 	unsigned short* slot;
@@ -9742,7 +9810,9 @@ int gm_ListBuildingStores(unsigned char* building, void** out)
 	}
 	return n;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListProducts(unsigned char* building, int* out)
 {
 	unsigned char* type;
@@ -9766,7 +9836,9 @@ int gm_ListProducts(unsigned char* building, int* out)
 	}
 	return n;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 {
 	unsigned char* type;
@@ -9803,6 +9875,7 @@ int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 	}
 	return n;
 }
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetEntityMood(char* entity)
@@ -9811,6 +9884,7 @@ int gm_GetEntityMood(char* entity)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_ListGuildHouses(char* player, void** out)
 {
 	char* house;
@@ -9829,6 +9903,7 @@ int gm_ListGuildHouses(char* player, void** out)
 	}
 	return n;
 }
+#endif
 
 #if defined(REBREW_SERVERDE)
 #define lpGebaeudePROT g_entity_type_table
@@ -9836,6 +9911,7 @@ int gm_ListGuildHouses(char* player, void** out)
 #include "gm_HasLevelFor.c"
 #undef lpGebaeudePROT
 #elif defined(REBREW_LEGACY_SERVER_LAYOUT)
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetBuildingLevel(unsigned char* building)
 {
 	unsigned char* type;
@@ -9855,6 +9931,7 @@ int gm_GetBuildingLevel(unsigned char* building)
 	}
 	return type[0x247];
 }
+#endif
 
 int gm_HasLevelFor(unsigned char* building, unsigned char* other)
 {
@@ -9878,6 +9955,7 @@ int gm_HasLevelFor(unsigned char* building, unsigned char* other)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50c5d0, discarded): out[0] is a building's chain value (gm_WalkEntityChain of its
  * +0x27 link, capped at 2048000) times 0.07 for type kind 2 or 0.03 otherwise, at least 0; out[1] sums
  * the production value of each item in its market store (0x2a) times 0.3 of its count, at least 1. */
@@ -9923,7 +10001,9 @@ int gm_GetBuildingWorth(unsigned char* building, int* out)
 	out[1] = (int) sum;
 	return 0;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 {
 	unsigned char* type;
@@ -9944,7 +10024,9 @@ int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 	}
 	return sum;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_SumTypePoints(int type_index, int kind)
 {
 	unsigned char* type;
@@ -9960,7 +10042,9 @@ int gm_SumTypePoints(int type_index, int kind)
 	}
 	return sum;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_DaytimeMinutesBetween(char* from, char* to)
 {
 	int gm_CompareGameTime(char* a, char* b);
@@ -10010,11 +10094,13 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 	m = min(max(360.0f, m), 1380.0f);
 	return total - (int) m;
 }
+#endif
 
 /* Client-only: a building's stock (its market or tavern store, the items it
  * holds, their counts and capacities) for producers or consumers
  * (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetBuildingStock(char* building, void* stock, int producers)
 {
 	typedef struct {
@@ -10070,7 +10156,9 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 	out->store = store;
 	return 1;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 {
 	typedef struct {
@@ -10130,6 +10218,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 	out->store = store;
 	return 1;
 }
+#endif
 
 /* Sums production values across all buildings of a type.
  * Aggregates daily/weekly output for economic reporting. */
@@ -10389,6 +10478,7 @@ int gm_EntityQuerySum(int entity)
 	return sum;
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: the simulation record behind an entity reference (discarded). */
 short* gm_ResolveEntityRecord(short* entity)
 {
@@ -10405,6 +10495,7 @@ short* gm_ResolveEntityRecord(short* entity)
 	}
 	return entity;
 }
+#endif
 
 /* Resolves the id at input+0x0a to a static record or its dynamic link.
  * A missing record or link index 0xffff returns null. */
@@ -10568,6 +10659,7 @@ char* gm_FindEntityByOwner(int arg1)
 	return record;
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: the tax on a fortune at rate 1-3 (discarded). */
 int gm_CalcFortuneTax(int fortune, int rate)
 {
@@ -10595,7 +10687,9 @@ int gm_CalcFortuneTax(int fortune, int rate)
 	}
 	return (int) (tax + 0.5);
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50de80, discarded): a building's workshop store (0x1dd): its +0x1c capacity and per
  * item the count, the stored amount, the id and the summed production value. */
 int gm_GetWorkshopStock(char* building, void* stock)
@@ -10636,6 +10730,7 @@ int gm_GetWorkshopStock(char* building, void* stock)
 	out->store = store;
 	return 1;
 }
+#endif
 
 /* Finds an entity by its owner. Searches for an entity
  * whose owner field matches the given ID. */
@@ -10654,6 +10749,7 @@ int gm_GetMsgField(char* msg, char* pkt)
 	return *(int*) (pkt + 0xe);
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: a store's field for one item (discarded). */
 int gm_GetStoreItemField(char* store, int item)
 {
@@ -10672,6 +10768,7 @@ int gm_GetStoreItemField(char* store, int item)
 	}
 	return gm_GetMsgField(store, entry);
 }
+#endif
 
 /* Gets a message field from a command packet. Reads a
  * specific field from the packet's payload section. */
@@ -10960,6 +11057,7 @@ int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only: room left in a store for `item`, capped at `limit`
  * (discarded). */
 int gm_GetStoreRoom(char* store, int item, int limit)
@@ -10992,6 +11090,7 @@ int gm_GetStoreRoom(char* store, int item, int limit)
 	}
 	return cap < limit ? cap : limit;
 }
+#endif
 
 /* Byte-exact.  The scan is a plain index loop over the zero-terminated
  * list: msvc6 folds the first `list[i] != 0` test (list[0] is the
@@ -11120,6 +11219,7 @@ char* gm_GetGuildHall(int guild)
 }
 #endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetTypeGuild(int type_index, int* guild)
 {
 	int found;
@@ -11159,8 +11259,10 @@ int gm_GetTypeGuild(int type_index, int* guild)
 	}
 	return found;
 }
+#endif
 
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetWealthRank(int slot, int extra)
 {
 	unsigned char* e;
@@ -11188,6 +11290,7 @@ int gm_GetWealthRank(int slot, int extra)
 	return rank;
 }
 #endif
+#endif
 
 #if defined(REBREW_SERVER)
 #include "entity_record.h"
@@ -11209,6 +11312,7 @@ int gm_GetRelationship(int a, int b)
 	return (signed char) g_relationship_matrix_primary[a * 0x300 + b];
 }
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_HasNoGuildHouse(char* entity)
 {
 	unsigned char* e;
@@ -11227,6 +11331,7 @@ int gm_HasNoGuildHouse(char* entity)
 	}
 	return 1;
 }
+#endif
 
 /* ADDRESS: SERVERDE 0x10018690 */
 void gm_EntitySetField(void)
@@ -11255,6 +11360,7 @@ void gm_EntitySetField(void)
 
 /* Client-only building-upgrade counts (discarded). */
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CountHouseUpgradesA(char* house)
 {
 	int n;
@@ -11273,7 +11379,9 @@ int gm_CountHouseUpgradesA(char* house)
 	}
 	return n;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CountHouseUpgradesB(char* house)
 {
 	int n;
@@ -11295,7 +11403,9 @@ int gm_CountHouseUpgradesB(char* house)
 	}
 	return n;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CountHouseUpgradesC(char* house)
 {
 	int n;
@@ -11311,7 +11421,9 @@ int gm_CountHouseUpgradesC(char* house)
 	}
 	return n;
 }
+#endif
 
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CountHouseUpgradesD(char* house)
 {
 	int n;
@@ -11327,6 +11439,7 @@ int gm_CountHouseUpgradesD(char* house)
 	}
 	return n;
 }
+#endif
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_10029402[74];
 unsigned char _dpad_1002dcf4[84];
