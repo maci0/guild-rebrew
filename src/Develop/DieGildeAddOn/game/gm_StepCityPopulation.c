@@ -41,4 +41,3 @@ void gm_StepCityPopulation(void)
 		gm_LastCityPopTime = (*(Blob14*) &gm_GameTime);
 	}
 }
-unsigned char _dpad_99f590[80];

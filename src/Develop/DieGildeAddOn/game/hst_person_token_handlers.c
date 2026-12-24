@@ -1261,4 +1261,3 @@ int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 	}
 	return 1;
 }
-unsigned char _dpad_7f4c0c[148];

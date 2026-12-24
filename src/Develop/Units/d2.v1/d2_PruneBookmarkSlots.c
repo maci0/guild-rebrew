@@ -36,4 +36,3 @@ void d2_PruneBookmarkSlots(void)
 		}
 	}
 }
-unsigned char _dpad_779d00[16544];

@@ -205,4 +205,3 @@ void d3_UpdateTerrainSeasonTextures(void)
 		}
 	}
 }
-unsigned char _dpad_6b8300[376];

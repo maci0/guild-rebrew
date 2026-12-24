@@ -38,4 +38,3 @@ int tb_StartTimer(unsigned int delay, int oneshot)
 	srand(timeGetTime());
 	return 1;
 }
-unsigned char _dpad_1052bd0[120];

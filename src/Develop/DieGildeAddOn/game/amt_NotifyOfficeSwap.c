@@ -42,4 +42,3 @@ void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* 
 		);
 	}
 }
-unsigned char _dpad_774a80[2200];

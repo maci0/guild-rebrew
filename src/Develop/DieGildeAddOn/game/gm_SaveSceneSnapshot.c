@@ -29,9 +29,6 @@ int gm_SaveSceneSnapshot(int a)
 	return 1;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_869480[674836];
 #else
 /* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_8f9480[82080];
-unsigned char _dpad_90d524[2924];
 #endif

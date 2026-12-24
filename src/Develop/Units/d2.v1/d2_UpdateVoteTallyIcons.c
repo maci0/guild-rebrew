@@ -59,4 +59,3 @@ void d2_UpdateVoteTallyIcons(int a1, int reset, int row)
 		d2_VoteRow2Count++;
 	}
 }
-unsigned char _dpad_772ec4[84];

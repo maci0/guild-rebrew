@@ -158,4 +158,3 @@ void d3_UpdateCameraAtScreenEdges(void)
 	d3_AnimateObjectTransform(d3_ActiveCamera, cur, next, d3_CameraAnimDuration, 8);
 	d3_CameraEdgeScrollCooldown = 1;
 }
-unsigned char _dpad_6b8014[748];

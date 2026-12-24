@@ -227,13 +227,6 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_UpdateDaylightPhase(now);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_7e43a8[400];
-unsigned char _dpad_7e4540[364];
 #else
 /* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_7e43ac[92];
-unsigned char _dpad_7e440c[92];
-unsigned char _dpad_7e4474[92];
-unsigned char _dpad_7e44d4[92];
-unsigned char _dpad_7e4558[340];
 #endif

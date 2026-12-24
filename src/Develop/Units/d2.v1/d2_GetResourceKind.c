@@ -127,7 +127,3 @@ int d2_LoadResourceFile(char* path, char* name)
 	d2_ResourceCount = index;
 	return d2_Show(save, path);
 }
-unsigned char _dpad_770ae8[6680];
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_6b89e4[4];
-#endif

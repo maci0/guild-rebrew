@@ -438,7 +438,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	d2_DestroyForm(h);
 	POINT_VISIBILITY(ui_context[0], 1);
 }
-unsigned char _dpad_772908[1032];
 
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLD 0x004bf5b0 */

@@ -16,7 +16,3 @@ void d3_CopyOctreePalette(char* out_palette)
 		out_palette[i + 0x200] = *(d3_OctreePaletteBlue + i);
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_6b6008[256];
-unsigned char _dpad_6b6108[256];
-#endif

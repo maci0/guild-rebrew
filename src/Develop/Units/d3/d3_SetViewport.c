@@ -49,4 +49,3 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	d3_SetViewportAndProjection(d3_FrustumHalfFovY + d3_FrustumHalfFovY, w / h, w, h, x, y, znear, zfar);
 	d3_InvalidateSceneRenderCache(0);
 }
-unsigned char _dpad_10529c8[484];

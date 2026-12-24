@@ -124,8 +124,3 @@ int ls_LoadCrimeRecords(void* stream)
 	}
 	return 1;
 }
-#if defined(REBREW_GOLD)
-unsigned char _dpad_91f6e0[32];
-#elif defined(REBREW_GOLDDETL)
-unsigned char _dpad_94b8a0[32];
-#endif

@@ -56,5 +56,3 @@ void main_HandleHotkeyAction(void)
 		d2_ShowStatusBanner(txt_TextEntries[134]);
 	}
 }
-unsigned char _dpad_14cf902[78];
-unsigned char _dpad_14cf950[1744];

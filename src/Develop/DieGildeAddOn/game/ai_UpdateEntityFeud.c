@@ -179,4 +179,3 @@ zero:
 done:
 	return (AI_TURN_ENTITY*) other;
 }
-unsigned char _dpad_7747b4[76];

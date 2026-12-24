@@ -73,4 +73,3 @@ int ai_RunSelectedMethod(int entity_idx)
 	}
 	return 0;
 }
-unsigned char _dpad_77261c[672];

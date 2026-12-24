@@ -13,4 +13,3 @@ void d2_ClearRadioGroup(int i)
 {
 	memset((d2_RadioGroups + i * 140), 0, 0x8c);
 }
-unsigned char _dpad_10161d0[92656];

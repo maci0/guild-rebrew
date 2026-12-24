@@ -29,4 +29,3 @@ void io_ClearInputState(void)
 	io_PolledCursorState[10] = 0;
 	io_ActiveInputState[10] = 0;
 }
-unsigned char _dpad_14ce8c2[30];

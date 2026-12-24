@@ -58,4 +58,3 @@ void io_ClearInputButtonFlags(unsigned char mask)
 		}
 	}
 }
-unsigned char _dpad_14cf736[458];

@@ -120,5 +120,3 @@ int cut_UpdateCutscenes(void)
 	}
 	return 0;
 }
-unsigned char _dpad_9a9220[1088];
-unsigned char _dpad_9a9660[26500];

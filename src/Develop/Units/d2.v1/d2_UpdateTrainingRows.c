@@ -186,27 +186,8 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 	return built;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_7766a0[3584];
-unsigned char _dpad_7774a0[7360];
 #else
 /* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_7766b4[6];
-unsigned char _dpad_7766be[70];
-unsigned char _dpad_776710[912];
-unsigned char _dpad_776ae0[384];
-unsigned char _dpad_776c78[24];
-unsigned char _dpad_776c98[8];
-unsigned char _dpad_7770a0[1024];
-unsigned char _dpad_777520[1920];
-unsigned char _dpad_777ca8[88];
-unsigned char _dpad_777f00[3072];
-unsigned char _dpad_778b04[28];
-unsigned char _dpad_778b24[508];
-unsigned char _dpad_778d28[32];
-unsigned char _dpad_778d5c[68];
-unsigned char _dpad_778de0[840];
-unsigned char _dpad_779130[24];
-unsigned char _dpad_779150[16];
 #endif
 #else
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -383,26 +364,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 	return built;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_7766a0[3584];
-unsigned char _dpad_7774a0[7360];
 #else
 /* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_7766b4[6];
-unsigned char _dpad_7766be[70];
-unsigned char _dpad_776710[912];
-unsigned char _dpad_776ae0[384];
-unsigned char _dpad_776c78[24];
-unsigned char _dpad_776c98[8];
-unsigned char _dpad_7770a0[1024];
-unsigned char _dpad_777520[1920];
-unsigned char _dpad_777ca8[88];
-unsigned char _dpad_777f00[3072];
-unsigned char _dpad_778b04[28];
-unsigned char _dpad_778b24[508];
-unsigned char _dpad_778d28[32];
-unsigned char _dpad_778d5c[68];
-unsigned char _dpad_778de0[840];
-unsigned char _dpad_779130[24];
-unsigned char _dpad_779150[16];
 #endif
 #endif

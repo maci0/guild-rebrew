@@ -111,4 +111,3 @@ void gm_UpdateAmbientAnimals(void)
 	d3_SelectSceneContext(saved, 1);
 	gm_AmbientAnimalRetireCursor = (gm_AmbientAnimalRetireCursor + 1) % 32;
 }
-unsigned char _dpad_775318[4940];
