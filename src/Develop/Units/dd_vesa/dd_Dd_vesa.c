@@ -568,7 +568,7 @@ void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device)
 		device->info.perspective = (desc->tri.texture & 1) != 0;
 		device->info.linear = (desc->tri.filter & 2) != 0;
 		device->info.mipfilter = 1;
-		if (desc->tri.filter & 2) {
+		if (device->info.linear) {
 			if (desc->tri.filter & 0x20) {
 				device->info.mipfilter = 3;
 			}
