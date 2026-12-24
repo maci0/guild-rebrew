@@ -10,8 +10,8 @@ void cm_SendDecreaseGameSpeed(void)
 {
 	char buf[0x7c];
 
-	if (*(unsigned int*) cm_GameSpeedSetting > 0) {
-		*(int*) buf = *(unsigned int*) cm_GameSpeedSetting - 1;
+	if ((unsigned int) cm_GameSpeedIndex > 0) {
+		*(int*) buf = (unsigned int) cm_GameSpeedIndex - 1;
 		cm_RequestSysMessage(0x12, buf);
 	}
 }

@@ -165,7 +165,7 @@ extern char str_fmt_i[];
 extern char str_BLACK[];
 extern char str_building_upgrade[];
 extern char str_dollar_C[];
-extern char cm_GameSpeedSetting[];
+extern int cm_GameSpeedIndex;
 extern char str_sp_fmt_i[];
 extern char str_s_s[];
 extern char str_CZ_s[];
