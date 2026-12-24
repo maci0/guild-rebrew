@@ -5,8 +5,8 @@ extern int d2_HudClockRectSlot;
 extern int d2_HudTopBarWindowId;
 extern void* d2_GoldHudRightBarShape;
 extern char* d2_GoldUiDrawingSurface;
-extern int d3_GoldViewportLeft;
-extern int d3_GoldViewportTop;
+extern int d3_ViewportLeft_2;
+extern int d3_ViewportTop_2;
 extern int d3_ViewportRight_2;
 extern int d3_ViewportBottom_2;
 extern int d2_GoldDirtyMaxX;
@@ -62,10 +62,10 @@ void d2_InitHudPanels(int resource_id)
 		shp_GoldKeyColorGreen = 0;
 		shp_GoldKeyColorBlue = 0;
 		d2_GoldHudRightBarShape = shp_CreateShapeFromSurface(
-			d3_GoldViewportLeft,
-			d3_GoldViewportTop,
-			d3_ViewportRight_2 - d3_GoldViewportLeft + 1,
-			d3_ViewportBottom_2 - d3_GoldViewportTop,
+			d3_ViewportLeft_2,
+			d3_ViewportTop_2,
+			d3_ViewportRight_2 - d3_ViewportLeft_2 + 1,
+			d3_ViewportBottom_2 - d3_ViewportTop_2,
 			d2_GoldUiDrawingSurface,
 			0,
 			1
@@ -79,8 +79,8 @@ void d2_InitHudPanels(int resource_id)
 	}
 
 	d2_GoldDirtyMinX = d3_ViewportRight_2;
-	d2_GoldDirtyMaxX = d3_GoldViewportLeft;
-	d2_GoldDirtyMaxY = d3_GoldViewportTop;
+	d2_GoldDirtyMaxX = d3_ViewportLeft_2;
+	d2_GoldDirtyMaxY = d3_ViewportTop_2;
 
 	for (i = 0; i < 16; i++) {
 		surface_description[i] = 0;
