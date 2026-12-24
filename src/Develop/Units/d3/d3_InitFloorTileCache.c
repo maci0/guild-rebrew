@@ -7,13 +7,16 @@ extern unsigned char d3_FloorBlendWeights16[1024];
 extern unsigned char d3_FloorBlendWeights32[4096];
 extern unsigned char d3_FloorBlendWeights64[16384];
 extern unsigned char dd_CpuHasMmx;
-extern void* d3_BlitWeightedFloorRowsProc;
 extern void d3_BlitWeightedFloorRows16NoMMX(
 	char* output,
 	unsigned char* weights,
 	unsigned char** sources,
 	unsigned int size
 );
+
+/* ADDRESS: GOLD 0x005fb970 */
+/* ADDRESS: GOLDDE 0x005fb970 */
+void* d3_BlitWeightedFloorRowsProc = (void*) d3_BlitWeightedFloorRows16NoMMX;
 
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
