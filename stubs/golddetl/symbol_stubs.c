@@ -21,7 +21,6 @@ int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
 int cut_CmdEntryTable[1] = {0};
 int cut_ServerNextCutsceneId = 0;
-float flt_665ecc = 0;
 float flt_677684[1] = {0};
 float flt_677688 = 0;
 int g_1038580 = 0;
@@ -34,7 +33,6 @@ int g_14b546c = 0;
 int g_14b5470 = 0;
 int g_14b5674 = 0;
 int g_14b59e0 = 0;
-int g_664440[1] = {0};
 unsigned char g_city_records[1] = {0};
 double g_const_0_2 = 0;
 double g_const_half = 0;
@@ -95,7 +93,6 @@ char s_67d774[1] = "";
 char s_67d7a0[1] = "";
 char s_68b0d8[1] = "";
 char s_68b300[1] = "";
-char s_68be9c[1] = "";
 char s_68d580[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
@@ -109,9 +106,6 @@ char s_6a2430[1] = "";
 char s_6a2490[1] = "";
 char s_6a2498[1] = "";
 char s_6a24a8[1] = "";
-char s_6a6a40[1] = "";
-char s_6a6a60[1] = "";
-char s_6a6dc4[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
 char s_WSAECONNABORTED[1] = "";
 char s_WSAECONNRESET[1] = "";
@@ -215,6 +209,11 @@ void __cdecl d2_LoadingScreenTimerCallback(void)
 
 void __cdecl d2_NoopTargetPickerCallback(void)
 {
+}
+
+int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
+{
+	return 0;
 }
 
 int __cdecl d3_InflateObjectTree(int a)

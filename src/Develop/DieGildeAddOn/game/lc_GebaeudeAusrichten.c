@@ -86,16 +86,15 @@ void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void ReportMessage(char*);
 void io_ClearInputButtonFlags(char);
-#if defined(REBREW_GOLD)
-void io_ClearInputAxes(char);
-#define io_ClearInputButtonFlags io_ClearInputAxes
-#endif
 void UpdateSceneLighting(unsigned char);
 int gm_CalcBuildingCost(int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 char d3_GridPointToWorld(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int main_RunFrameLoop(int, int);
+#if defined(REBREW_GOLD)
+char d3_UpdateObjectLighting(char*);
+#endif
 
 #define ADDR_67F0C0 ((int) "%sgebaeude/*%s_%c.ogr")
 /* ADDRESS: GOLD 0x0058ffe0 */
@@ -116,7 +115,9 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float fObjektPos[3];
 	int iFlag48;
 	int iFlag44;
+#if !defined(REBREW_GOLD)
 	int iKennung2;
+#endif
 	float fVec[3];
 	char* pKontext;
 	float fAusrichtung[3];
@@ -144,10 +145,25 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	BUILDING_RECORD* pSuch;
 	int i;
 	int iFrei;
+#if defined(REBREW_GOLD)
+	char cTreffer;
+#endif
 	unsigned char cTyp;
 	unsigned char cFlag;
 
 	pAktuell = 0;
+#if defined(REBREW_GOLD)
+	pKontext = *(char**) (d3_ActiveScene + 0xb0);
+	iErgebnis = 0;
+	iRot = 0;
+	iAnzahl = 0;
+	iFlag48 = 1;
+	pCandidate = 0;
+	pPrev = 0;
+	fAbstand = 1.0e9f;
+	cTyp = ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].category;
+	iFlag44 = 1;
+#else
 	iFlag48 = 1;
 	pKontext = *(char**) (d3_ActiveScene + 0xb0);
 	iFlag44 = 1;
@@ -158,6 +174,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pPrev = 0;
 	cTyp = ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].category;
 	fAbstand = 1.0e9f;
+#endif
 	if (cTyp == 2) {
 		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
@@ -175,7 +192,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	memset(pListe, 0, sizeof(pListe));
 	memset(pObjekte, 0, sizeof(pObjekte));
-	strcpy(cName, "gb_");
+	*(int*) cName = *(int*) "gb_";
 	strcat(cName, ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].name);
 	_strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
@@ -377,8 +394,28 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					}
 				}
 				if (d3_UpdateCameraController() == 0) {
+#if defined(REBREW_GOLD)
+					int iKennung2;
+#endif
 					int iGitterZ;
 
+#if defined(REBREW_GOLD)
+					cTreffer = d3sm_RaycastScreenPoint(
+						(int) pKontext,
+						io_ActiveCursorX,
+						io_ActiveCursorY,
+						&iKennung2,
+						&iGitterZ
+					);
+					if (cTreffer != 0) {
+						cTreffer = d3_GridPointToWorld(pKontext, iKennung2, iGitterZ, fPos);
+					}
+					if (cTreffer != 0) {
+						d3_SetNodePosition(pAktuell, fPos);
+						d3_AlignObjectToTerrain(pAktuell, 1, 0);
+					}
+					d3_UpdateObjectLighting(pAktuell);
+#else
 					if (d3sm_RaycastScreenPoint(
 							(int) pKontext,
 							io_ActiveCursorX,
@@ -390,6 +427,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_SetNodePosition(pAktuell, fPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
 					}
+#endif
 					fVec[0] = *(float*) (pAktuell + 0x84);
 					fVec[1] = *(float*) (pAktuell + 0x88);
 					fVec[2] = *(float*) (pAktuell + 0x8c);

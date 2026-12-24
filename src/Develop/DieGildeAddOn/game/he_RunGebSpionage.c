@@ -184,6 +184,7 @@ void he_RunGebSpionage(char* action)
 			((HE_ACTION_RECORD*) action)->action_state = -1;
 			return;
 		}
+		h2 = (BUILDING_RECORD*) (gm_EntitySlotTable + ((char*) h2 - gm_EntitySlotTable));
 		r = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[h2->slot_index.u16];
 		q = (char*) gm_QueryEntities(h2->object_list_head.s32, 2, 6, 0, 0x2a);
 		i = gm_CalcPersonWealth(r->entity_index.u16);
@@ -210,7 +211,10 @@ void he_RunGebSpionage(char* action)
 		else if (k < 2) {
 			k = 2;
 		}
-		m.stamp = gm_GameTime;
+		*(int*) &m.stamp = *(int*) &gm_GameTime;
+		m.stamp.b = gm_GameTime.b;
+		m.stamp.c = gm_GameTimeSliceDword;
+		m.stamp.d = gm_GameTimeTailWord;
 		m.f0e = h2->entity_id.s32;
 		m.f16 = v;
 		m.f1a = gm_GetBuildingTechEffect((unsigned char*) h2, 7, 1);

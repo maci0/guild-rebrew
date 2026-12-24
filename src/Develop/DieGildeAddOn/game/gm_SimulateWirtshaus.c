@@ -35,17 +35,22 @@ void gm_SimulateWirtshaus(char* action)
 		char* p4;
 		char* p8;
 	} ent[16];
-	int v;
-	int x1;
-	int y1;
+	int pr[3];
+#define v pr[2]
+#define x1 pr[1]
+#define y1 pr[0]
 	int count;
-	char* dst;
+	int dst;
 	int idx;
 	int mx;
-	int w;
+	struct {
+		int a;
+		int b;
+	} we;
+#define w we.a
+#define end we.b
 	int i;
 	int k;
-	char* p;
 	OBJECT_INSTANCE* q;
 
 	if (((HE_ACTION_RECORD*) action)->action_state == -2) {
@@ -53,7 +58,7 @@ void gm_SimulateWirtshaus(char* action)
 		return;
 	}
 	count = sizeof(ent);
-	dst = (char*) ent;
+	dst = (int) ent;
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (dst);
@@ -93,27 +98,21 @@ void gm_SimulateWirtshaus(char* action)
 
 	i = 0;
 	ent[0].p0 = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, 0x16);
-	if (ent[0].p0 != 0) {
-		p = (char*) ent;
-		do {
-			if (i >= 0x10) {
-				break;
-			}
-			q = gm_QueryEntities(*(int*) (*(char**) p + 0x5d), 2, 0, 0x2a, 6);
-			if (q != 0) {
-				*(int*) (p + 4) = (int) gm_QueryEntities(q->children, 1, 0, 0x179);
-				*(int*) (p + 8) = (int) gm_QueryEntities(q->children, 1, 0, 0x17a);
-			}
-			i++;
-			p += 0xc;
-		} while ((*(int*) p = (int) gm_FindNextFilteredEntity()) != 0);
+	while (ent[i].p0 != 0 && i < 0x10) {
+		q = gm_QueryEntities(*(int*) (ent[i].p0 + 0x5d), 2, 0, 0x2a, 6);
+		if (q != 0) {
+			ent[i].p4 = (char*) gm_QueryEntities(q->children, 1, 0, 0x179);
+			ent[i].p8 = (char*) gm_QueryEntities(q->children, 1, 0, 0x17a);
+		}
+		i++;
+		ent[i].p0 = (unsigned char*) gm_FindNextFilteredEntity();
 	}
 	if (((HE_ACTION_RECORD*) action)->action_state != 0) {
 		return;
 	}
 	i = ((HE_ACTION_RECORD*) action)->f_ac.s32;
-	count = i + 0x180;
-	for (; i < count; i++) {
+	end = i + 0x180;
+	for (; i < end; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]), (int*) ent, &idx) !=
 			0) {
 			x1 = (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * 1.5);
@@ -237,8 +236,8 @@ void gm_SimulateWirtshaus(char* action)
 			}
 		}
 	}
-	((HE_ACTION_RECORD*) action)->f_ac.s32 = count;
-	if (count >= 0x300) {
+	((HE_ACTION_RECORD*) action)->f_ac.s32 = end;
+	if (end >= 0x300) {
 		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		((HE_ACTION_RECORD*) action)->f_b0 = 0;
 		((HE_ACTION_RECORD*) action)->f_52 = ((HE_ACTION_RECORD*) action)->f_52 + 1;

@@ -41,7 +41,6 @@ char ch_FindWalkableCell(
 #define target_world_point (pts + 4)
 #define candidate_world_point (pts + 8)
 	int row;
-	int row_end;
 	int col;
 	int column_end;
 	int column_half_span;
@@ -67,17 +66,22 @@ char ch_FindWalkableCell(
 		target_world_point[0] = target_position[0];
 		target_world_point[1] = target_position[1];
 		target_world_point[2] = target_position[2];
+		source_world_point[0] = source_position[0];
+		source_world_point[1] = source_position[1];
+		source_world_point[2] = source_position[2];
 	}
 	else {
 		d3_GridPointToWorld(supermap, center_x, center_y, target_world_point);
+		source_world_point[0] = source_position[0];
+		source_world_point[1] = source_position[1];
+		source_world_point[2] = source_position[2];
 	}
-	source_world_point[1] = source_position[1];
-	source_world_point[0] = source_position[0];
-	source_world_point[2] = source_position[2];
 	*out_grid_x = -1;
 	*out_grid_y = -1;
 
 	if ((search_flags & 1) || use_target_world_point) {
+		int row_end;
+
 		for (; radius < *(int*) (supermap + 0x20) && radius < max_radius; radius++) {
 			row_end =
 				(*(int*) (supermap + 0x20) - 1 < center_y + radius) ? *(int*) (supermap + 0x20) - 1 : center_y + radius;
@@ -114,6 +118,8 @@ char ch_FindWalkableCell(
 		}
 	}
 	else {
+		int row_end;
+
 		for (; radius < *(int*) (supermap + 0x20) && radius < max_radius; radius++) {
 			row_end =
 				(*(int*) (supermap + 0x20) - 1 < center_y + radius) ? *(int*) (supermap + 0x20) - 1 : center_y + radius;

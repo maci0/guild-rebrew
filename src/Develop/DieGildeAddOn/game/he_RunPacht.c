@@ -30,7 +30,7 @@ extern Pos_554b90 gm_GameTime;
 void he_FreeAction(char*);
 int gm_AccumulateTyped2(House_554b90*);
 void gm_AddTime(void*, int, int, int);
-void cm_EnqueueStagedPacket(void*);
+int cm_EnqueueStagedPacket(void*);
 int cm_SendSetHE(int, char*);
 int gm_StartFilteredEntitySearch(int, ...);
 void io_FormatTextBuffer(char*, int, ...);
@@ -49,6 +49,7 @@ void he_RunPacht(char* e)
 		int n;
 		int ids[8];
 	} L;
+	int n;
 	unsigned char msg[0x114];
 	int vals[8];
 	char buf[0x200];
@@ -93,24 +94,28 @@ void he_RunPacht(char* e)
 		memset(L.ids, 0xff, sizeof(L.ids));
 		memset(vals, 0, sizeof(vals));
 		memset(msg, 0, sizeof(msg));
-		L.n = 0;
+		n = 0;
+		memset(&L.n, 0, sizeof(L.n));
 		for (i = 0; i < 768; i++) {
 			h = &gm_EntitySlotTable[i];
 
-			if (!(L.n >= 8)) {
+			if (!(n >= 8)) {
 				if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 &&
 					gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
-					((int*) (msg + 0x34))[L.n] = h->handle;
-					L.n++;
+					((int*) (msg + 0x34))[n] = h->handle;
+					n++;
 				}
 			}
 			else {
 				break;
 			}
 		}
-		for (h = gm_EntitySlotTable; h < gm_EntitySlotTable + 768; h++) {
-			if (h->level > 0 && h->busy == 0 && (h->type == 5 || h->type == 3 || h->type == 4)) {
-				v = gm_AccumulateTyped2(h);
+		L.n = n;
+		for (i = 0; i < 768; i++) {
+			if (gm_EntitySlotTable[i].level > 0 && gm_EntitySlotTable[i].busy == 0 &&
+				(gm_EntitySlotTable[i].type == 5 || gm_EntitySlotTable[i].type == 3 ||
+				 gm_EntitySlotTable[i].type == 4)) {
+				v = gm_AccumulateTyped2(&gm_EntitySlotTable[i]);
 				if (v >= ((HE_ACTION_RECORD*) e)->f_b0) {
 					for (k = 0; k < 8; k++) {
 						if (L.ids[k] == -1) {
@@ -127,27 +132,28 @@ void he_RunPacht(char* e)
 							L.ids[m] = L.ids[m - 1];
 							vals[m] = vals[m - 1];
 						}
+						n = L.n;
 					}
 				put:
-					L.n = L.n;
+					L.ids[k] = gm_EntitySlotTable[i].handle;
 					vals[k] = v;
-					L.ids[k] = h->handle;
 				}
 			}
 		}
 		for (k = 0; k < 8; k++) {
-			if (L.n >= 8) {
+			if (n >= 8) {
 				break;
 			}
 			if (L.ids[k] != -1) {
-				((int*) (0x34 + msg))[L.n] = L.ids[k];
-				L.n++;
+				((int*) (0x34 + msg))[n] = L.ids[k];
+				n++;
 			}
 		}
-		if (L.n != 0) {
+		if (n != 0) {
 			msg[8] = 0xa;
-			*(volatile int*) (msg + 0x14) = -1;
 			msg[0x26] = 0x22;
+			*(volatile int*) (msg + 0x14) = -1;
+			msg[0x30] = (unsigned char) n;
 			{
 				*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
 			}

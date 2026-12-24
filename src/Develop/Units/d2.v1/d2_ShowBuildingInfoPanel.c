@@ -89,7 +89,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 	int pct;
 	register int kind;
 	unsigned char* t;
-	char r;
+	int r;
 
 	pct = gm_GetEntityMood(building);
 	if (d2_InfoPanelFormId == -1) {
@@ -135,8 +135,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 		else {
 			kind = gm_GetBuildingTypeCategory(*building);
 			t = (unsigned char*) &*(((BUILDING_PROTOTYPE*) lpGebaeudePROT) + (*building));
-			r = ((unsigned char (*)(int, unsigned char*, int, int))
-					 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, building, 0, 0);
+			r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot ||
 				*(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
 				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);

@@ -60,7 +60,6 @@ VAR _vfs_ArchiveExtensions, 0x5eba40
 VAR _d3_TriangleVertexNeighbors, 0x5eba80
 VAR _g_5ebaa0, 0x5ebaa0
 VAR _flt_1em7, 0x5ebb28
-VAR _flt_100_0, 0x5ebb40
 VAR _flt_20_0, 0x5ebb60
 VAR _d3_UnitAxisVectors, 0x5ebb74
 VAR _d3_BasisUpX, 0x5ebb94
@@ -145,6 +144,13 @@ VAR _g_5eee50, 0x5eee50
 VAR _g_5eee60, 0x5eee60
 VAR _IID_IDirect3D3, 0x5eeec0
 VAR _IID_IDirectDraw4, 0x5eeed0
+VAR _IID_IGraphBuilder, 0x5eeee0
+VAR _IID_IBasicVideo, 0x5eeef0
+VAR _IID_IVideoWindow, 0x5eef00
+VAR _IID_IBasicAudio, 0x5eef10
+VAR _IID_IMediaEventEx, 0x5eef20
+VAR _IID_IMediaControl, 0x5eef30
+VAR _CLSID_FilterGraph, 0x5eef40
 VAR _g_5f1084, 0x5f1084
 VAR _nt_BroadcastSocket, 0x5f10f8
 VAR _ch_LastUpdateTime, 0x5f1224
@@ -304,7 +310,6 @@ VAR _hst_CommandTagFourcc, 0x601ae5
 VAR _g_602548, 0x602548
 VAR _gm_EntityTurnEventHandlers, 0x602550
 VAR _ch_AmbientLivestockNames, 0x602668
-VAR _str_dummy_TUER, 0x602834
 VAR _s_6815c0, 0x602958
 VAR _s_6815c8, 0x602960
 VAR _s_681608, 0x6029a0
@@ -321,7 +326,6 @@ VAR _g_60bd6c, 0x60bd6c
 VAR _cm_LastObjectId, 0x60bd70
 VAR _cm_SessionQuitEntityId, 0x60bd74
 VAR _g_60c3c4, 0x60c494
-VAR _str_dummy_TRANSPORTER, 0x60c494
 VAR _g_60c4b0, 0x60c580
 VAR _cut_CombatDamageScale, 0x60cb38
 VAR _cut_CombatActive, 0x60cb3c
@@ -482,8 +486,6 @@ VAR _d3_ViewportBottom_2, 0x6248b8
 VAR _gm_BaseGameSpeedStep, 0x6248bc
 VAR _main_CitiesDataPath, 0x6248c0
 VAR _d2_HistoryMessageBoxForm, 0x624940
-VAR _str_scenes_ChooseCity_Europa_ed3, 0x624ad4
-VAR _str_scenes_ChooseCity_ed3, 0x624af4
 VAR _g_6250b4, 0x6250b4
 VAR _he_HandlungFilterKind, 0x625708
 VAR _he_HandlungFilterId, 0x62570c
@@ -816,6 +818,7 @@ VAR _g_6ed970, 0x6ed970
 VAR _d2_LastTextMinY, 0x6ed974
 VAR _g_6ed974, 0x6ed974
 VAR _d2_SuppressTextOutput, 0x6ed978
+VAR _d2_PlotRadius, 0x6ed97c
 VAR _d2_CurrentWindow, 0x6ed980
 VAR _g_6ed980, 0x6ed980
 VAR _d2_LoadFormDirectFlag, 0x6ed984
@@ -2179,7 +2182,6 @@ VAR _d3_ModelListHead, 0xfc2ffc
 VAR _g_fc2ffc, 0xfc2ffc
 VAR _d3_FogStart, 0xfc300c
 VAR _d3_FrustumPlaneSets, 0xfc3020
-VAR _g_fc3020, 0xfc3020
 VAR _d3_FrustumHalfFovX, 0xfc4a20
 VAR _d3_ModelListSentinel, 0xfc4a40
 VAR _g_fc4a40, 0xfc4a40
@@ -2241,9 +2243,14 @@ VAR _d3_ViewportCenterY, 0xfe7604
 VAR _g_fe7670, 0xfe7670
 VAR _g_fe7671, 0xfe7671
 VAR _g_fe798d, 0xfe798d
+VAR _d3d_CapsMinTextureWidth, 0xfe7990
+VAR _d3d_CapsMinTextureHeight, 0xfe7994
+VAR _d3d_CapsMaxTextureWidth, 0xfe7998
+VAR _d3d_CapsMaxTextureHeight, 0xfe799c
 VAR _g_fe79a0, 0xfe79a0
 VAR _d3d_UsedTexFormat, 0xfe79c0
 VAR _g_fe79c4, 0xfe79c4
+VAR _d3d_KeyedTextureFormat, 0xfe79ec
 VAR _g_fe79fc, 0xfe79fc
 VAR _g_fe7a00, 0xfe7a00
 VAR _g_fe7a04, 0xfe7a04
@@ -2368,6 +2375,9 @@ VAR _g_14ab0b8, 0x143ff58
 VAR _g_14400d8, 0x14400d8
 VAR _g_14ab248, 0x14400e8
 VAR _g_14ab294, 0x1440134
+VAR _g_14ab2d0, 0x1440170
+VAR _g_14ab2e0, 0x1440180
+VAR _g_14ab2e4, 0x1440184
 VAR _g_144019c, 0x144019c
 VAR _g_14401a0, 0x14401a0
 VAR _g_14ab314, 0x14401b4
@@ -2458,6 +2468,7 @@ VAR _g_14acb94, 0x1441a34
 VAR _g_14ad0c8, 0x1441f68
 VAR _g_14ad0cc, 0x1441f6c
 VAR _g_14ad0d0, 0x1441f70
+VAR _g_14ad0d4, 0x1441f74
 VAR _g_14ad0d8, 0x1441f78
 VAR _g_14ad0dc, 0x1441f7c
 VAR _g_14ad0e0, 0x1441f80
@@ -2505,6 +2516,7 @@ VAR _g_14ad660, 0x1442500
 VAR _dd_DialogCaption, 0x14483bc
 VAR _dd_StaticText68, 0x14483c0
 VAR _dd_StaticText69, 0x14483c4
+VAR _g_14b5280, 0x144a120
 VAR _g_14b5290, 0x144a130
 VAR _g_14b52c0, 0x144a160
 VAR _he_AssassinActionActiveMessage, 0x144a19c
@@ -2517,6 +2529,8 @@ VAR _g_144a270, 0x144a270
 VAR _g_14b53fc, 0x144a29c
 VAR _g_14b5400, 0x144a2a0
 VAR _g_14b5458, 0x144a2f8
+VAR _g_14b546c, 0x144a30c
+VAR _g_14b5470, 0x144a310
 VAR _g_14b5494, 0x144a334
 VAR _g_14b54c0, 0x144a360
 VAR _g_14b54c4, 0x144a364
@@ -2532,6 +2546,7 @@ VAR _g_14b55f0, 0x144a490
 VAR _g_14b55f8, 0x144a498
 VAR _g_14b5650, 0x144a4f0
 VAR _g_14b5654, 0x144a4f4
+VAR _g_14b5674, 0x144a514
 VAR _g_14b56f0, 0x144a590
 VAR _g_14b5730, 0x144a5d0
 VAR _g_14b5734, 0x144a5d4
@@ -2548,6 +2563,7 @@ VAR _g_14b5828, 0x144a6c8
 VAR _g_14b5874, 0x144a714
 VAR _g_14b58c4, 0x144a764
 VAR _g_14b59d0, 0x144a870
+VAR _g_14b59e0, 0x144a880
 VAR _g_14b59e4, 0x144a884
 VAR _g_14b5a08, 0x144a8a8
 VAR _g_14b5a14, 0x144a8b4

@@ -15,6 +15,7 @@ void msx_UpdateTracks(void)
 {
 	int track_index;
 	Chan_14cc460* track;
+	unsigned int target_volume;
 	int fade_duration;
 	unsigned int fade_volume;
 	unsigned int master_fade_elapsed;
@@ -72,8 +73,8 @@ void msx_UpdateTracks(void)
 					}
 				}
 				else {
-					track->current_volume = track->target_volume;
 					track->fade_mode = 0;
+					track->current_volume = track->target_volume;
 				}
 				msx_SetStreamVolume(track->handle, track->current_volume);
 			}
@@ -81,18 +82,19 @@ void msx_UpdateTracks(void)
 				if (track->position_ms < track->fade_start_ms) {
 					track->position_ms = track->fade_start_ms;
 				}
-				fade_duration = track->fade_start_volume * msx_TrackFadeDuration / track->target_volume;
+				target_volume = track->target_volume;
+				fade_duration = track->fade_start_volume * msx_TrackFadeDuration / target_volume;
 				fade_volume = 0;
 				if (fade_duration != 0 && fade_duration > track->position_ms - track->fade_start_ms) {
-					fade_volume = (track->fade_start_ms - track->position_ms + fade_duration) * track->target_volume /
-								  fade_duration;
+					fade_volume =
+						(track->fade_start_ms - track->position_ms + fade_duration) * target_volume / fade_duration;
 					track->current_volume = fade_volume;
 					if (fade_volume > 2) {
 						msx_SetStreamVolume(track->handle, fade_volume);
 					}
 					else {
-						track->current_volume = 0;
 						track->fade_mode = 0;
+						track->current_volume = 0;
 						msx_SetStreamVolume(track->handle, 0);
 						msx_CloseStream(track->handle);
 						track->handle = 0;
@@ -106,8 +108,8 @@ void msx_UpdateTracks(void)
 					}
 				}
 				else {
-					track->current_volume = fade_volume;
 					track->fade_mode = fade_volume;
+					track->current_volume = fade_volume;
 					msx_SetStreamVolume(track->handle, fade_volume);
 					msx_CloseStream(track->handle);
 					track->handle = 0;

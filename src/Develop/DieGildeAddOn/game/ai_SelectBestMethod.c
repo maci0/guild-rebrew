@@ -101,7 +101,6 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 unsigned short gm_RandomMod(int n);
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 
-static const float flt_0_22 = 0.22f;
 extern char* ai_FeudTargetEntity;
 
 int gm_GetSeasonTreasury(char*, char);
@@ -128,9 +127,8 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00499c10 */
 int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
 {
-	int vb;
 	int va;
-	int idx;
+	int vb;
 	AI_BEATUP_MSG msg0;
 	AI_BEATUP_MSG msg1;
 	int mask;
@@ -138,12 +136,14 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	int buf[0x88];
 	char* entry;
 	int r;
-	float v;
-	char kind;
+	float limit;
+	int (*sel)(int, int, int, void*, void*);
+
+	sel = ai_SelectBestMethod;
 
 	va = gm_GetSeasonTreasury(e, gm_ActiveTownIndex);
 	if (busy != 0) {
-		goto fail;
+		return 0;
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
@@ -151,79 +151,64 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
-	if (!((float) vb <= (float) va * flt_0_22)) {
-		goto fail;
+	if ((float) va * 0.22f < (float) vb) {
+		return 0;
 	}
-	kind = e[2];
-	if (*(int*) (e + 0x170) == 0) {
-		if (kind == 3) {
-			goto check_flag;
-		}
+	if (*(int*) (e + 0x170) == 0 && e[2] != 3) {
 		msg0.type = 5;
 		msg0.a = 4;
 		msg0.b = 1;
 		msg1.type = 0;
 		msg1.a = 0;
 		msg1.b = 0;
-	}
-	else {
-		if (kind == 3) {
-			goto check_flag;
+		r = sel(0x18, *(unsigned short*) e, 1, &msg0, &msg1);
+		if (r != 0) {
+			*out1 = msg0;
+			*out2 = msg1;
 		}
-		goto query;
-	check_flag:
+		return r;
+	}
+	if (e[2] == 3) {
 		if ((*(unsigned char*) (e + 0x1e8) & 2) == 0) {
 			return 0;
 		}
-		goto main_lbl;
-	query:
-		if (gm_QueryEntities(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0) {
-			msg0.type = 2;
-			msg0.a = 0x14;
-			msg0.b = 1;
-			msg0.value = flt_0_22;
-			msg1.type = 4;
-			msg1.b = 1;
-			msg1.a = *(int*) (*(char**) (e + 0x170) + 1);
-		}
-		else {
-			goto main_lbl;
-		}
 	}
-send:
-	r = ai_SelectBestMethod(0x18, *(unsigned short*) e, 1, &msg0, &msg1);
-	if (r == 0) {
-		goto ret_r;
+	else if (gm_QueryEntities(*(int*) (*(char**) (e + 0x170) + 0x5d), 2, 6, 0, 0x14) == 0) {
+		msg0.type = 2;
+		msg0.a = 0x14;
+		msg0.b = 1;
+		msg0.value = 0.22f;
+		msg1.type = 4;
+		msg1.a = *(int*) (*(char**) (e + 0x170) + 1);
+		msg1.b = 1;
+		r = sel(0x18, *(unsigned short*) e, 1, &msg0, &msg1);
+		if (r != 0) {
+			*out1 = msg0;
+			*out2 = msg1;
+		}
+		return r;
 	}
-	*out1 = msg0;
-	*out2 = msg1;
-	return r;
-fail:
-	return 0;
-main_lbl:
 	gm_GetLawEntry(0x15, &rec);
-	if (rec.value != 0) {
-		if (gm_RandomMod(3) == 0 && ai_FeudTargetEntity == 0) {
-			goto fail;
-		}
+	if (rec.value != 0 && gm_RandomMod(3) == 0 && ai_FeudTargetEntity == 0) {
+		return 0;
 	}
 	if (*(char*) out1 != 0) {
-		goto fail;
+		return 0;
 	}
-	mask = 0xf00500;
-	v = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
-	if (ai_SelectRankedCandidates(e, 1, &mask, 0, v, (unsigned short*) &idx) == 0) {
-		goto fail;
+	{
+		int idx;
+
+		mask = 0xf00500;
+		limit = (float) (gm_RandomMod(0x20) & 0xffff) + 32.0f;
+		if (ai_SelectRankedCandidates(e, 1, &mask, 0, limit, (unsigned short*) &idx) == 0) {
+			return 0;
+		}
+		entry = (char*) gm_EntitySlotTable + (idx & 0xffff) * sizeof(ENTITY_SLOT);
 	}
-	entry = (char*) gm_EntitySlotTable + (idx & 0xffff) * sizeof(ENTITY_SLOT);
 	if (*(int*) (entry + 0x194) < 2) {
-		goto fail;
+		return 0;
 	}
-	v = gm_CalcSkillDuelScore(e, entry, 3);
-	if (gm_RandomFloat01() + v >= 1.0f) {
-		goto he_checks;
-	}
-	if (1) {
+	if (!(gm_CalcSkillDuelScore(e, entry, 3) + gm_RandomFloat01() >= 1.0f)) {
 		msg0.type = 0x0e;
 		msg0.a = 3;
 		msg0.b = 1;
@@ -232,32 +217,21 @@ main_lbl:
 		msg1.a = 0;
 		msg1.b = 0;
 		r = ai_SelectBestMethod(0x18, *(unsigned short*) e, 0, &msg0, &msg1);
-		if (r == 0) {
-			goto ret_r;
+		if (r != 0) {
+			*out1 = msg0;
+			*out2 = msg1;
 		}
-		goto copy_out;
+		return r;
 	}
-he_checks:
-	if (he_HasNoActiveEvent04b(entry, e) == 0) {
-		goto fail;
+	if (he_HasNoActiveEvent04b(entry, e) != 0 && he_HasNoActiveAction0x2e(entry, e) != 0) {
+		out1->type = 7;
+		out1->a = *(int*) (entry + 4);
+		out1->value = (float) (rec.value * 2 + 1);
+		out1->pad3 = vb;
+		out1->b = 1;
+		return 0x18;
 	}
-	if (he_HasNoActiveAction0x2e(entry, e) != 0) {
-		goto he_success;
-	}
-	goto fail;
-he_success:
-	out1->type = 7;
-	out1->a = *(int*) (entry + 4);
-	out1->value = (rec.value * 2 + 1);
-	out1->pad3 = vb;
-	out1->b = 1;
-	return 0x18;
-copy_out:
-	*out1 = msg0;
-	*out2 = msg1;
-	return r;
-ret_r:
-	return r;
+	return 0;
 }
 
 typedef struct Blk24 {

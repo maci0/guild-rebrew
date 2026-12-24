@@ -184297,3 +184297,145 @@ type = "char[]"
 ["GOLDDETL.0x0062bc7c"]
 name = "s_68162c"
 type = "char[]"
+
+["GOLD.0x005eeee0"]
+name = "IID_IGraphBuilder"
+type = "int"
+size = 4
+
+["GOLD.0x005eeef0"]
+name = "IID_IBasicVideo"
+type = "int"
+size = 4
+
+["GOLD.0x005eef00"]
+name = "IID_IVideoWindow"
+type = "int"
+size = 4
+
+["GOLD.0x005eef10"]
+name = "IID_IBasicAudio"
+type = "int"
+size = 4
+
+["GOLD.0x005eef20"]
+name = "IID_IMediaEventEx"
+type = "int"
+size = 4
+
+["GOLD.0x005eef30"]
+name = "IID_IMediaControl"
+type = "int"
+size = 4
+
+["GOLD.0x005eef40"]
+name = "CLSID_FilterGraph"
+type = "int"
+size = 4
+
+["GOLD.0x006ed97c"]
+name = "d2_PlotRadius"
+type = "int"
+size = 4
+
+["GOLD.0x00fe7990"]
+name = "d3d_CapsMinTextureWidth"
+type = "unsigned int"
+size = 4
+
+["GOLD.0x00fe7994"]
+name = "d3d_CapsMinTextureHeight"
+type = "unsigned int"
+size = 4
+
+["GOLD.0x00fe7998"]
+name = "d3d_CapsMaxTextureWidth"
+type = "unsigned int"
+size = 4
+
+["GOLD.0x00fe799c"]
+name = "d3d_CapsMaxTextureHeight"
+type = "unsigned int"
+size = 4
+
+["GOLD.0x00fe79ec"]
+name = "d3d_KeyedTextureFormat"
+type = "int"
+size = 4
+
+["GOLD.0x01440170"]
+name = "g_14ab2d0"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x01440180"]
+name = "g_14ab2e0"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x01440184"]
+name = "g_14ab2e4"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x01441f74"]
+name = "g_14ad0d4"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x0144a120"]
+name = "g_14b5280"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x0144a30c"]
+name = "g_14b546c"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x0144a310"]
+name = "g_14b5470"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x0144a514"]
+name = "g_14b5674"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLD.0x0144a880"]
+name = "g_14b59e0"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLDTL.0x014ad0d4"]
+name = "g_14ad0d4"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4
+
+["GOLDTL.0x014b5280"]
+name = "g_14b5280"
+storage_kind = "alias"
+backing = "txt_TextEntries"
+type = "int"
+size = 4

@@ -6,6 +6,43 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
+/* DDPIXELFORMAT, 32 bytes */
+typedef struct SNOW_PIXEL_FORMAT {
+	unsigned int size;
+	unsigned int flags;
+	unsigned int four_cc;
+	unsigned int bit_count;
+	unsigned int red_mask;
+	unsigned int green_mask;
+	unsigned int blue_mask;
+	unsigned int alpha_mask;
+} SNOW_PIXEL_FORMAT;
+
+/* DDSURFACEDESC2, 124 bytes */
+typedef struct SNOW_SURFACE_DESC {
+	unsigned int size;
+	unsigned int flags;
+	unsigned int height;
+	unsigned int width;
+	int pitch;
+	unsigned int depth;
+	unsigned int mip_count;
+	unsigned int alpha_depth;
+	unsigned int reserved;
+	void* pixels;
+	unsigned int color_keys[8];
+	SNOW_PIXEL_FORMAT format;
+	unsigned int caps[4];
+	unsigned int texture_stage;
+} SNOW_SURFACE_DESC;
+
+/* Mip levels 1x1 to 256x256, one table per pixel format */
+SNOW_SURFACE_DESC d3_SnowMips8[9];
+SNOW_SURFACE_DESC d3_SnowDither[9];
+SNOW_SURFACE_DESC d3_SnowMips16[9];
+SNOW_SURFACE_DESC d3_SnowMips32[9];
+extern SNOW_PIXEL_FORMAT d3d_KeyedTextureFormat;
+
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE*, unsigned char);
 void* m_alloc(int, const char*);
 void m_FreeTracked(void*);
@@ -14,20 +51,18 @@ void m_FreeTracked(void*);
 /* ADDRESS: GOLDDE 0x00416980 */
 void d3_InitSnowMipMaps(void)
 {
-	unsigned int descriptor[31];
+	SNOW_SURFACE_DESC descriptor;
 	char palette[4096];
 	SCENE_RESOURCE* texture;
 	void* surface;
 	void* palette_object;
-	unsigned int* mip;
 	float* temporary;
-	float* current;
 	float* pixel;
 	float* above;
 	float* below;
-	char* q;
-	int n;
-	int size;
+	int level;
+	int width;
+	int height;
 	int area;
 	int i;
 	int pass;
@@ -47,28 +82,34 @@ void d3_InitSnowMipMaps(void)
 		d3_LoadTextureSurface(texture, 0);
 		surface = texture->com60;
 		if (surface == 0) {
-			goto release_texture;
+			d3_ReleaseTexture(texture);
+			texture = 0;
+			goto allocate_source;
 		}
-		q = (char*) descriptor;
-		n = sizeof(descriptor);
-#ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (q);
-			int fill_len_ = (int) (n);
+			char* q;
+			int n;
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+			n = sizeof(descriptor);
+			q = (char*) &descriptor;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (q);
+				int fill_len_ = (int) (n);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
-		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
+			/* Block fill: zero (or, for the value variant, fill with the low byte
 		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
 		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
 		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
 		 * it sees used. Asm because the original likely used an inline asm
 		 * fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 			mov edi, q           ; edi = destination
 			mov ebx, n           ; ebx = byte count
@@ -88,10 +129,12 @@ void d3_InitSnowMipMaps(void)
 		}
 		/* clang-format on */
 #endif
-		descriptor[0] = 124;
+		}
+		descriptor.size = 124;
 		surface = texture->com60;
-		d3d_LastResult =
-			((int(__stdcall*)(void*, void*, void*, int, void*))(*(int**) surface)[25])(surface, 0, descriptor, 0x11, 0);
+		d3d_LastResult = ((int(__stdcall*)(void*, void*, void*, int, void*))(
+			*(int**) surface
+		)[25])(surface, 0, &descriptor, 0x11, 0);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d3_tools\\d3_tools.c",
@@ -99,10 +142,12 @@ void d3_InitSnowMipMaps(void)
 				"snow_tex->surf->lpVtbl->Lock(snow_tex->surf, 0, &snow_ddsd, DDLOCK_WAIT|DDLOCK_READONLY, NULL)"
 			);
 			if (d3d_LastResult != 0) {
-				goto release_texture;
+				d3_ReleaseTexture(texture);
+				texture = 0;
+				goto allocate_source;
 			}
 		}
-		if (descriptor[19] & 0x20) {
+		if (descriptor.format.flags & 0x20) {
 			surface = texture->com60;
 			d3d_LastResult = ((int(__stdcall*)(void*, void**))(*(int**) surface)[20])(surface, &palette_object);
 			if (d3d_LastResult != 0) {
@@ -121,7 +166,9 @@ void d3_InitSnowMipMaps(void)
 							"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"
 						);
 					}
-					goto release_texture;
+					d3_ReleaseTexture(texture);
+					texture = 0;
+					goto allocate_source;
 				}
 			}
 			d3d_LastResult = ((int(__stdcall*)(void*, int, int, int, void*))(
@@ -137,110 +184,111 @@ void d3_InitSnowMipMaps(void)
 		}
 		goto source_ready;
 	}
-	goto allocate_source;
-release_texture:
-	d3_ReleaseTexture(texture);
-	texture = 0;
 allocate_source:
-	descriptor[0] = 124;
-	descriptor[3] = 256;
-	descriptor[2] = 256;
-	descriptor[18] = 32;
-	descriptor[19] = 32;
-	descriptor[20] = 0;
-	descriptor[21] = 0;
-	descriptor[22] = 0;
-	descriptor[23] = 0;
-	descriptor[24] = 0;
-	descriptor[25] = 0;
-	descriptor[4] = 256;
-	descriptor[9] = (unsigned int) m_alloc(65536, "d3t:snow_ddsd");
-	if (descriptor[9] == 0) {
+	descriptor.size = 124;
+	descriptor.width = 256;
+	descriptor.height = 256;
+	descriptor.format.size = 32;
+	descriptor.format.flags = 32;
+	descriptor.format.four_cc = 0;
+	descriptor.format.bit_count = 0;
+	descriptor.format.red_mask = 0;
+	descriptor.format.green_mask = 0;
+	descriptor.format.blue_mask = 0;
+	descriptor.format.alpha_mask = 0;
+	descriptor.pitch = 256;
+	descriptor.pixels = m_alloc(65536, "d3t:snow_ddsd");
+	if (descriptor.pixels == 0) {
 		return;
 	}
 source_ready:
-	((unsigned int*) 0x14665a0)[0] = 124;
-	((unsigned int*) 0x14665a0)[3] = 256;
-	((unsigned int*) 0x14665a0)[2] = 256;
-	((unsigned int*) 0x14665a0)[18] = 32;
-	((unsigned int*) 0x14665a0)[19] = 32;
-	((unsigned int*) 0x14665a0)[20] = 0;
-	((unsigned int*) 0x14665a0)[21] = 8;
-	((unsigned int*) 0x14665a0)[22] = 0;
-	((unsigned int*) 0x14665a0)[23] = 0;
-	((unsigned int*) 0x14665a0)[24] = 0;
-	((unsigned int*) 0x14665a0)[25] = 0;
-	((unsigned int*) 0x14665a0)[4] = 256;
-	((unsigned int*) 0x14665a0)[9] = (unsigned int) m_alloc(65536, "d3t:SnowMipMap8");
-	if (((unsigned int*) 0x14665a0)[9] == 0) {
+	d3_SnowMips8[8].size = 124;
+	d3_SnowMips8[8].width = 256;
+	d3_SnowMips8[8].height = 256;
+	d3_SnowMips8[8].format.size = 32;
+	d3_SnowMips8[8].format.flags = 32;
+	d3_SnowMips8[8].format.four_cc = 0;
+	d3_SnowMips8[8].format.bit_count = 8;
+	d3_SnowMips8[8].format.red_mask = 0;
+	d3_SnowMips8[8].format.green_mask = 0;
+	d3_SnowMips8[8].format.blue_mask = 0;
+	d3_SnowMips8[8].format.alpha_mask = 0;
+	d3_SnowMips8[8].pitch = 256;
+	d3_SnowMips8[8].pixels = m_alloc(65536, "d3t:SnowMipMap8");
+	if (d3_SnowMips8[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x14665a0, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x14661c0; (int) mip < 0x14665a0; n++, mip += 31) {
-		size = 1 << n;
-		mip[0] = 124;
-		mip[2] = size;
-		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x14665e8, 32);
-		mip[4] = size;
-		mip[9] = (unsigned int) m_alloc(size * size, "d3t:SnowMipMap8");
-		if (mip[9] == 0) {
+	d3_ConvertSurfaceFormat(&d3_SnowMips8[8], palette, &descriptor, palette);
+	for (level = 0; level < 8; level++) {
+		width = 1 << level;
+		height = 1 << level;
+		d3_SnowMips8[level].size = 124;
+		d3_SnowMips8[level].width = width;
+		d3_SnowMips8[level].height = height;
+		d3_SnowMips8[level].format = d3_SnowMips8[8].format;
+		d3_SnowMips8[level].pitch = d3_SnowMips8[level].width;
+		d3_SnowMips8[level].pixels = m_alloc(d3_SnowMips8[level].height * d3_SnowMips8[level].pitch, "d3t:SnowMipMap8");
+		if (d3_SnowMips8[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x14665a0);
+		d3_ScaleSurface(&d3_SnowMips8[level], &d3_SnowMips8[8]);
 	}
-	((unsigned int*) 0x1466e80)[0] = 124;
-	((unsigned int*) 0x1466e80)[3] = 256;
-	((unsigned int*) 0x1466e80)[2] = 256;
-	memcpy((unsigned int*) 0x1466e80 + 18, (void*) 0xfe79ec, 32);
-	((unsigned int*) 0x1466e80)[4] = 512;
-	((unsigned int*) 0x1466e80)[9] = (unsigned int) m_alloc(131072, "d3t:SnowMipMap16");
-	if (((unsigned int*) 0x1466e80)[9] == 0) {
+	d3_SnowMips16[8].size = 124;
+	d3_SnowMips16[8].width = 256;
+	d3_SnowMips16[8].height = 256;
+	d3_SnowMips16[8].format = d3d_KeyedTextureFormat;
+	d3_SnowMips16[8].pitch = 512;
+	d3_SnowMips16[8].pixels = m_alloc(131072, "d3t:SnowMipMap16");
+	if (d3_SnowMips16[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x1466e80, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x1466aa0; (int) mip < 0x1466e80; n++, mip += 31) {
-		size = 1 << n;
-		mip[0] = 124;
-		mip[2] = size;
-		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x1466ec8, 32);
-		mip[4] = size * 2;
-		mip[9] = (unsigned int) m_alloc(size * size * 2, "d3t:SnowMipMap16");
-		if (mip[9] == 0) {
+	d3_ConvertSurfaceFormat(&d3_SnowMips16[8], palette, &descriptor, palette);
+	for (level = 0; level < 8; level++) {
+		width = 1 << level;
+		height = 1 << level;
+		d3_SnowMips16[level].size = 124;
+		d3_SnowMips16[level].width = width;
+		d3_SnowMips16[level].height = height;
+		d3_SnowMips16[level].format = d3_SnowMips16[8].format;
+		d3_SnowMips16[level].pitch = d3_SnowMips16[level].width * 2;
+		d3_SnowMips16[level].pixels =
+			m_alloc(d3_SnowMips16[level].height * d3_SnowMips16[level].pitch, "d3t:SnowMipMap16");
+		if (d3_SnowMips16[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x1466e80);
+		d3_ScaleSurface(&d3_SnowMips16[level], &d3_SnowMips16[8]);
 	}
-	((unsigned int*) 0x14672e0)[2] = 256;
-	((unsigned int*) 0x14672e0)[3] = 256;
-	((unsigned int*) 0x14672e0)[0] = 124;
-	((unsigned int*) 0x14672e0)[18] = 32;
-	((unsigned int*) 0x14672e0)[19] = 64;
-	((unsigned int*) 0x14672e0)[20] = 0;
-	((unsigned int*) 0x14672e0)[21] = 32;
-	((unsigned int*) 0x14672e0)[22] = 0xff0000;
-	((unsigned int*) 0x14672e0)[23] = 0xff00;
-	((unsigned int*) 0x14672e0)[24] = 0xff;
-	((unsigned int*) 0x14672e0)[25] = 0;
-	((unsigned int*) 0x14672e0)[4] = 1024;
-	((unsigned int*) 0x14672e0)[9] = (unsigned int) m_alloc(262144, "d3t:SnowMipMap32");
-	if (((unsigned int*) 0x14672e0)[9] == 0) {
+	d3_SnowMips32[8].size = 124;
+	d3_SnowMips32[8].width = 256;
+	d3_SnowMips32[8].height = 256;
+	d3_SnowMips32[8].format.size = 32;
+	d3_SnowMips32[8].format.flags = 64;
+	d3_SnowMips32[8].format.four_cc = 0;
+	d3_SnowMips32[8].format.bit_count = 32;
+	d3_SnowMips32[8].format.red_mask = 0xff0000;
+	d3_SnowMips32[8].format.green_mask = 0xff00;
+	d3_SnowMips32[8].format.blue_mask = 0xff;
+	d3_SnowMips32[8].format.alpha_mask = 0;
+	d3_SnowMips32[8].pitch = 1024;
+	d3_SnowMips32[8].pixels = m_alloc(262144, "d3t:SnowMipMap32");
+	if (d3_SnowMips32[8].pixels == 0) {
 		return;
 	}
-	d3_ConvertSurfaceFormat((unsigned int*) 0x14672e0, palette, descriptor, palette);
-	for (n = 0, mip = (unsigned int*) 0x1466f00; (int) mip < 0x14672e0; n++, mip += 31) {
-		size = 1 << n;
-		mip[0] = 124;
-		mip[2] = size;
-		mip[3] = size;
-		memcpy(mip + 18, (void*) 0x1467328, 32);
-		mip[4] = size * 4;
-		mip[9] = (unsigned int) m_alloc(size * size * 4, "d3t:SnowMipMap32");
-		if (mip[9] == 0) {
+	d3_ConvertSurfaceFormat(&d3_SnowMips32[8], palette, &descriptor, palette);
+	for (level = 0; level < 8; level++) {
+		width = 1 << level;
+		height = 1 << level;
+		d3_SnowMips32[level].size = 124;
+		d3_SnowMips32[level].width = width;
+		d3_SnowMips32[level].height = height;
+		d3_SnowMips32[level].format = d3_SnowMips32[8].format;
+		d3_SnowMips32[level].pitch = d3_SnowMips32[level].width * 4;
+		d3_SnowMips32[level].pixels =
+			m_alloc(d3_SnowMips32[level].height * d3_SnowMips32[level].pitch, "d3t:SnowMipMap32");
+		if (d3_SnowMips32[level].pixels == 0) {
 			return;
 		}
-		d3_ScaleSurface(mip, (unsigned int*) 0x14672e0);
+		d3_ScaleSurface(&d3_SnowMips32[level], &d3_SnowMips32[8]);
 	}
 	if (texture != 0) {
 		surface = texture->com60;
@@ -255,33 +303,33 @@ source_ready:
 		d3_ReleaseTexture(texture);
 	}
 	else {
-		m_FreeTracked((void*) descriptor[9]);
-		descriptor[9] = 0;
+		m_FreeTracked(descriptor.pixels);
+		descriptor.pixels = 0;
 	}
 	temporary = m_alloc(262144, "d3t:SnowDitherTemp");
 	if (temporary == 0) {
 		return;
 	}
-	for (n = 0, mip = (unsigned int*) 0x1466640; (int) mip < 0x1466a9c; n++, mip += 31) {
-		size = 1 << n;
-		area = size * size;
+	for (level = 0; level < 9; level++) {
+		width = 1 << level;
+		height = 1 << level;
+		area = width * height;
 		for (i = 0; i < area; i++) {
 			temporary[i] = (rand() & 255);
 		}
-		for (pass = 4; pass != 0; pass--) {
-			current = temporary;
-			above = temporary - size;
-			below = temporary + size;
-			for (row = 0; row < size; row++) {
-				pixel = current;
-				for (column = 0; column < size; column++) {
+		for (pass = 0; pass < 4; pass++) {
+			for (row = 0; row < height; row++) {
+				for (column = 0; column < width; column++) {
+					above = &temporary[(row - 1) * width + column];
+					below = &temporary[(row + 1) * width + column];
+					pixel = &temporary[row * width + column];
 					sum = *pixel;
 					samples = 1;
 					if (column > 0) {
 						sum += pixel[-1];
-						samples = 2;
+						samples++;
 					}
-					if (column < size - 1) {
+					if (column < width - 1) {
 						sum += pixel[1];
 						samples++;
 					}
@@ -289,15 +337,12 @@ source_ready:
 						sum += *above;
 						samples++;
 					}
-					if (row < size - 1) {
+					if (row < height - 1) {
 						sum += *below;
 						samples++;
 					}
-					*pixel++ = (sum / samples);
-					above++;
-					below++;
+					*pixel = sum / samples;
 				}
-				current += size;
 			}
 		}
 		minimum = 1.0e35f;
@@ -314,30 +359,23 @@ source_ready:
 		scale = 255.0f / (maximum - minimum);
 		for (i = 0; i < area; i++) {
 			value = (negative_minimum + temporary[i]) * scale;
-			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
-			if (0.0f > value) {
-				value = 0.0f;
-			}
-			else if (!(value < 255.0f)) {
-				value = 255.0f;
-			}
-			else if (!(0.0f <= value)) {
-				value = 0.0f;
-			}
-			temporary[i] = value;
+			temporary[i] = __min(__max(0.0f, value), 255.0f);
 		}
-		mip[0] = 124;
-		mip[3] = size;
-		mip[2] = size;
-		mip[19] = 32;
-		mip[21] = 8;
-		mip[4] = size;
-		mip[9] = (unsigned int) m_alloc(size * size, "d3t:SnowDither");
-		if (mip[9] == 0) {
+		{
+			SNOW_SURFACE_DESC* desc = &d3_SnowDither[level];
+			desc->size = 124;
+			desc->width = width;
+			desc->height = height;
+		}
+		d3_SnowDither[level].format.flags = 32;
+		d3_SnowDither[level].format.bit_count = 8;
+		d3_SnowDither[level].pitch = width;
+		d3_SnowDither[level].pixels = m_alloc(width * width, "d3t:SnowDither");
+		if (d3_SnowDither[level].pixels == 0) {
 			return;
 		}
 		for (i = 0; i < area; i++) {
-			((unsigned char*) mip[9])[i] = temporary[i];
+			((unsigned char*) d3_SnowDither[level].pixels)[i] = temporary[i];
 		}
 	}
 	m_FreeTracked(temporary);

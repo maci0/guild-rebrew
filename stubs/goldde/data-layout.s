@@ -60,7 +60,6 @@ VAR _vfs_ArchiveExtensions, 0x5eba40
 VAR _d3_TriangleVertexNeighbors, 0x5eba80
 VAR _g_5ebaa0, 0x5ebaa0
 VAR _flt_1em7, 0x5ebb28
-VAR _flt_100_0, 0x5ebb40
 VAR _flt_20_0, 0x5ebb60
 VAR _d3_UnitAxisVectors, 0x5ebb74
 VAR _d3_BasisUpX, 0x5ebb94
@@ -304,7 +303,6 @@ VAR _hst_CommandTagFourcc, 0x601b05
 VAR _g_602548, 0x602568
 VAR _gm_EntityTurnEventHandlers, 0x602570
 VAR _ch_AmbientLivestockNames, 0x602688
-VAR _str_dummy_TUER, 0x602854
 VAR _s_6815c0, 0x602978
 VAR _s_6815c8, 0x602980
 VAR _s_681608, 0x6029c0
@@ -322,7 +320,6 @@ VAR _g_60bd6c, 0x60bd8c
 VAR _cm_LastObjectId, 0x60bd90
 VAR _cm_SessionQuitEntityId, 0x60bd94
 VAR _g_60c3c4, 0x60c4b4
-VAR _str_dummy_TRANSPORTER, 0x60c4b4
 VAR _g_60c4b0, 0x60c5a0
 VAR _cut_CombatDamageScale, 0x60cb58
 VAR _cut_CombatActive, 0x60cb5c
@@ -481,8 +478,6 @@ VAR _d3_ViewportBottom_2, 0x6248b0
 VAR _gm_BaseGameSpeedStep, 0x6248b4
 VAR _main_CitiesDataPath, 0x6248b8
 VAR _d2_HistoryMessageBoxForm, 0x624938
-VAR _str_scenes_ChooseCity_Europa_ed3, 0x624ad8
-VAR _str_scenes_ChooseCity_ed3, 0x624af8
 VAR _g_6250b4, 0x6250b8
 VAR _he_HandlungFilterKind, 0x625708
 VAR _he_HandlungFilterId, 0x62570c
@@ -2182,7 +2177,6 @@ VAR _d3_ModelListHead, 0xfc2ffc
 VAR _g_fc2ffc, 0xfc2ffc
 VAR _d3_FogStart, 0xfc300c
 VAR _d3_FrustumPlaneSets, 0xfc3020
-VAR _g_fc3020, 0xfc3020
 VAR _d3_FrustumHalfFovX, 0xfc4a20
 VAR _d3_ModelListSentinel, 0xfc4a40
 VAR _g_fc4a40, 0xfc4a40

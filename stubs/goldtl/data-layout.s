@@ -138,7 +138,6 @@ VAR _gm_ResidenceBuildingMaskLo, 0x666028
 VAR _g_5eed7c, 0x66602c
 VAR _gm_ResidenceBuildingMaskHi, 0x66602c
 VAR _hp_SpecialProdEntries, 0x666044
-VAR _flt_neg_2_5, 0x666108
 VAR _GUID_SysKeyboard, 0x66cc40
 VAR _GUID_SysMouse, 0x66cc50
 VAR _IID_IDirectInput8A, 0x66cdb0
@@ -314,7 +313,6 @@ VAR _hst_DueEventReadOffset, 0x67fcb4
 VAR _hst_CommandTagFourcc, 0x68074d
 VAR _gm_EntityTurnEventHandlers, 0x6811b8
 VAR _ch_AmbientLivestockNames, 0x6812d0
-VAR _str_dummy_TUER, 0x68149c
 VAR _s_6815c0, 0x6815c0
 VAR _s_6815c8, 0x6815c8
 VAR _s_681608, 0x681608
@@ -330,7 +328,6 @@ VAR _cm_LastBuildingId, 0x68a9d4
 VAR _g_68a9d4, 0x68a9d4
 VAR _cm_LastObjectId, 0x68a9d8
 VAR _cm_SessionQuitEntityId, 0x68a9dc
-VAR _str_dummy_TRANSPORTER, 0x68b0f4
 VAR _cut_CombatDamageScale, 0x68b798
 VAR _cut_CombatActive, 0x68b79c
 VAR _d2_CombatCommandFormId, 0x68b7a0
@@ -2336,6 +2333,7 @@ VAR _d2_PlayerInfoPartnerLabel, 0x14ad084
 VAR _g_14ad0c8, 0x14ad0c8
 VAR _g_14ad0cc, 0x14ad0cc
 VAR _g_14ad0d0, 0x14ad0d0
+VAR _g_14ad0d4, 0x14ad0d4
 VAR _g_14ad0d8, 0x14ad0d8
 VAR _g_14ad0dc, 0x14ad0dc
 VAR _g_14ad0e0, 0x14ad0e0
@@ -2381,6 +2379,7 @@ VAR _g_14ad474, 0x14ad474
 VAR _g_14ad590, 0x14ad590
 VAR _g_14ad660, 0x14ad660
 VAR _d2_WechselButton2Text, 0x14b5278
+VAR _g_14b5280, 0x14b5280
 VAR _g_14b5290, 0x14b5290
 VAR _g_14b52c0, 0x14b52c0
 VAR _he_AssassinActionActiveMessage, 0x14b52fc

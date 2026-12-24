@@ -57,7 +57,6 @@ int cm_GetCommandStatus(int);
 /* ADDRESS: GOLDDE 0x00547ba0 */
 void he_RunDuellCutscene(Order_54fd60* o)
 {
-	char msg[0x114];
 	Entity_54fd60* a;
 	Entity_54fd60* b;
 
@@ -74,21 +73,23 @@ void he_RunDuellCutscene(Order_54fd60* o)
 		b = gm_LookupEntityRecordById(o->target);
 		if (a != 0) {
 			if (b != 0) {
+				char msg[0x114];
 				memset(msg, 0, sizeof(msg));
-				((CM_CUTSCENE_PACKET_04*) msg)->actor_entity_id = a->id;
-				((CM_CUTSCENE_PACKET_04*) msg)->sender_entity_id =
-					*(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
-				((CM_CUTSCENE_PACKET_04*) msg)->game_time_hour = gm_GameTimeHour;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_18 = (*(int*) &gm_GameTime);
-				((CM_CUTSCENE_PACKET_04*) msg)->target_entity_id = b->id;
-				((CM_CUTSCENE_PACKET_04*) msg)->f_14 = -1;
-				msg[0x30] = 2;
-				msg[0x26] = 0xa2;
-				msg[8] = 4;
-				msg[0x7c] = 0;
-				((CM_CUTSCENE_PACKET_04*) msg)->game_time_slice_dword = gm_GameTimeSliceDword;
-				((CM_CUTSCENE_PACKET_04*) msg)->game_time_tail_word = gm_GameTimeTailWord;
-				gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
+#define PK ((CM_CUTSCENE_PACKET_04*) msg)
+#define A PK->actor_entity_id = a->id;
+#define S PK->sender_entity_id = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+#define T PK->target_entity_id = b->id;
+#define K msg[8] = 4;
+#define B msg[0x26] = 0xa2;
+#define M PK->f_14 = -1;
+#define E msg[0x30] = 2;
+#define Z msg[0x7c] = 0;
+#define V *(Stamp_54fd60*) (msg + 0x18) = (*(Stamp_54fd60*) &gm_GameTime);
+#define Y PK->f_18 = (*(int*) &gm_GameTime);
+#define H PK->game_time_hour = gm_GameTimeHour;
+#define L PK->game_time_slice_dword = gm_GameTimeSliceDword;
+#define W PK->game_time_tail_word = gm_GameTimeTailWord;
+				K B M E S A T Z V gm_AddTime((Stamp_54fd60*) (msg + 0x18), 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}
 			cm_RequestChangeBits(a->id, 0x1c8, 4, 0, 0x400);

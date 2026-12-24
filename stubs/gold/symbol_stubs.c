@@ -14,13 +14,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-const int CLSID_FilterGraph = 0;
-const int IID_IBasicAudio = 0;
-const int IID_IBasicVideo = 0;
-const int IID_IGraphBuilder = 0;
-const int IID_IMediaControl = 0;
-const int IID_IMediaEventEx = 0;
-const int IID_IVideoWindow = 0;
 int ai_TrackedGoodPlanCounts[1] = {0};
 char* ai_TrackedGoodPlanEntries = 0;
 int cm_NextActionChainId = 0;
@@ -28,30 +21,17 @@ int cm_NextCrimeId = 0;
 int cut_CmdEntryTable[1] = {0};
 int cut_DuelTurnPhase = 0;
 int cut_ServerNextCutsceneId = 0;
-int d2_PlotRadius = 0;
-float flt_665ecc = 0;
-float flt_neg_2_5 = 0;
 int g_146358c = 0;
 int g_1464fc0 = 0;
 char* g_14a5450[1] = {0};
 char* g_14a5ad8[1] = {0};
-int g_14ab2d0 = 0;
-int g_14ab2e0 = 0;
-int g_14ab2e4 = 0;
 int g_14ac5ec = 0;
-int g_14ad0d4 = 0;
-int g_14b5280 = 0;
-int g_14b546c = 0;
-int g_14b5470 = 0;
-int g_14b5674 = 0;
-int g_14b59e0 = 0;
 int* g_5eb1b0 = 0;
 int* g_5eb1bc = 0;
 int* g_5eb1c8 = 0;
 int* g_5eb1cc = 0;
 int g_631064 = 0;
 unsigned char g_631221 = 0;
-int g_664440[1] = {0};
 int g_92cac0 = 0;
 unsigned char g_city_records[1] = {0};
 double g_const_0_2 = 0;
@@ -113,7 +93,6 @@ char s_675504[1] = "";
 char s_67da58[1] = "";
 char s_68b0d8[1] = "";
 char s_68b300[1] = "";
-char s_68be9c[1] = "";
 char s_68d580[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
@@ -127,9 +106,6 @@ char s_6a2430[1] = "";
 char s_6a2490[1] = "";
 char s_6a2498[1] = "";
 char s_6a24a8[1] = "";
-char s_6a6a40[1] = "";
-char s_6a6a60[1] = "";
-char s_6a6dc4[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
 char s_WSAECONNABORTED[1] = "";
 char s_WSAECONNRESET[1] = "";
@@ -156,6 +132,11 @@ char s_WSANOTINITIALISED[1] = "";
 int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
+
+void __cdecl io_ClearInputButtonFlags(unsigned char mask)
+{
+	(void) mask;
+}
 
 #include "Develop/Units/m_alloc/group_node.h"
 
@@ -209,43 +190,9 @@ void __cdecl cm_InitCommandQueuePool(void)
 {
 }
 
-void __cdecl d2_OnLostRenderToSurface(void)
-{
-}
-
-void __cdecl d2_RebuildQuadVertexBuffer(void)
-{
-}
-
-int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
+int __cdecl d2_RunChooseMissionDialog(void)
 {
 	return 0;
-}
-
-void __cdecl d2_ResetRenderToSurface(void)
-{
-}
-
-void __cdecl d3_AcquireBackBuffer(void)
-{
-}
-
-void __cdecl d3_CreateRenderVertexBuffers(int a)
-{
-}
-
-short __cdecl d3_ReleaseBackBuffer(void)
-{
-	return 0;
-}
-
-int __cdecl d3_ReleaseRenderVertexBuffers(void)
-{
-	return 0;
-}
-
-void __cdecl d3_ResetDeviceObjects(void)
-{
 }
 
 void __cdecl d3_SetExteriorLightingDefaults(void)
@@ -254,11 +201,6 @@ void __cdecl d3_SetExteriorLightingDefaults(void)
 
 void __cdecl d3_SetInteriorLightingDefaults(void)
 {
-}
-
-int __cdecl d3_TestCooperativeLevel(void)
-{
-	return 0;
 }
 
 /* Comparison scaffold only. Placeholder storage and functions so one

@@ -21,11 +21,10 @@ void cm_AppendPacketFieldDelta(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 void d3snd_QueueSound(int, int, char*, int, int);
 int io_AppendText(char*, ...);
-
 /* ADDRESS: GOLDTL 0x00554f00 */
 /* ADDRESS: GOLDDETL 0x0053b2b0 */
-/* ADDRESS: GOLD 0x0054cea0 */
 /* ADDRESS: GOLDDE 0x0054cc50 */
+/* ADDRESS: GOLD 0x0054cea0 */
 void he_RunTitleGrantEvent(char* obj)
 {
 	ENTITY_RECORD_VIEW* p;
@@ -235,7 +234,11 @@ void he_RunTitleGrantEvent(char* obj)
 		if (he_ActivePromptActorId != *(int*) (h + 8) && d2_UiActionModalActive == 0) {
 			return;
 		}
+#if defined(REBREW_GOLD)
+		if (d2_DialogButtonAction == 0) {
+#else
 		if (d2_DialogButtonAction == 2) {
+#endif
 			d2_CloseActionPopup(obj);
 			he_FreeAction(obj);
 			return;

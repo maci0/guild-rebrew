@@ -1,34 +1,53 @@
-/* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
-#include <math.h>
-/* clang-format on */
-static const float flt_0_0254 = 0.0254f;
-static const float flt_9_81 = 9.81f;
-extern float flt_neg_2_5;
-extern float d3_UnitAxisVectors[3];
 
+#include <math.h>
+static const float flt_0_0254 = 0.0254f;
+static const float flt_2_5 = 2.5f;
+static const float flt_9_81 = 9.81f;
+static const float flt_neg_2_5 = -2.5f;
+extern float d3_UnitAxisVectors[3];
+extern float d3_BasisUpX;
+extern float d3_BasisUpY;
+extern float d3_BasisUpZ;
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLD 0x005dd250 */
 /* ADDRESS: GOLDDETL 0x005caff0 */
 /* ADDRESS: GOLDDE 0x005dd100 */
-int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h, void* i)
+int gm_SolveBallisticTrajectory(
+	float* origin,
+	float* target,
+	float* bounds,
+	float* angle,
+	float* bearing,
+	float* speed,
+	float* g,
+	float* h,
+	float* i
+)
 {
-	int result;
-	float *origin, *target, *bounds, *angle, *bearing, *speed, *velocity, *direction, *normal;
-	float vector[4], horizontal[4], distance, height, gravity, dt, da;
-	float current_speed, current_angle, sn, cs, apex, time, delta;
-	int sign, count;
-	origin = a;
-	target = b;
-	bounds = c;
-	angle = d;
-	direction = h;
-	speed = f;
+	float* velocity;
+	float* direction;
+	float vector[4];
+	float horizontal[4];
+	float distance;
+	float height;
+	float gravity;
+	float dt;
+	float da;
+	float current_speed;
+	float current_angle;
+	float sn;
+	float cs;
+	float apex;
+	float time;
+	float delta;
+	int sign;
+	int count;
+
 	velocity = g;
-	bearing = e;
-	normal = i;
+	direction = h;
 	gravity = flt_9_81;
-	dt = (bounds[1] - bounds[0]) * 0.5f;
+	dt = (float) ((float) (bounds[1] - bounds[0]) * 0.5f);
 	da = (bounds[3] - bounds[2]) * 0.5f;
 	sign = 0;
 	vector[0] = target[0] - origin[0];
@@ -63,7 +82,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 			time += (float) sqrt((apex - height) * (1.0f / gravity) * 2.0f);
 		}
 		delta = time * cs * current_speed - distance;
-		if (delta > 2.5f) {
+		if (delta > flt_2_5) {
 			if (current_speed > bounds[0]) {
 				current_speed -= dt;
 				dt *= 0.5f;
@@ -73,10 +92,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 				da *= 0.5f;
 			}
 			else {
-				{
-					result = -1;
-					goto done;
-				}
+				return -1;
 			}
 		}
 		else if (delta < flt_neg_2_5) {
@@ -89,10 +105,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 				dt *= 0.5f;
 			}
 			else {
-				{
-					result = -1;
-					goto done;
-				}
+				return -1;
 			}
 		}
 		else {
@@ -102,21 +115,13 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 			velocity[1] = cs * horizontal[1] - sn * horizontal[2];
 			velocity[2] = cs * horizontal[2] + sn * horizontal[1];
 			direction[0] = d3_BasisUpX;
-			direction[1] = d3_BasisUpY * cs - d3_BasisUpZ * sn;
-			direction[2] = d3_BasisUpZ * cs + d3_BasisUpY * sn;
-			normal[0] = direction[2] * velocity[1] - velocity[2] * direction[1];
-			normal[1] = velocity[2] * direction[0] - direction[2] * velocity[0];
-			normal[2] = velocity[0] * direction[1] - velocity[1] * direction[0];
-			{
-				result = 0;
-				goto done;
-			}
+			direction[1] = cs * d3_BasisUpY - sn * d3_BasisUpZ;
+			direction[2] = cs * d3_BasisUpZ + sn * d3_BasisUpY;
+			i[0] = direction[2] * velocity[1] - h[1] * velocity[2];
+			i[1] = velocity[2] * direction[0] - direction[2] * velocity[0];
+			i[2] = h[1] * velocity[0] - velocity[1] * direction[0];
+			return 0;
 		}
 	}
-	{
-		result = -1;
-		goto done;
-	}
-done:
-	return result;
+	return -1;
 }

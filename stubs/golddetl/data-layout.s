@@ -55,7 +55,6 @@ VAR _dbl_100_0, 0x615b38
 VAR _vfs_ArchiveExtensions, 0x615b40
 VAR _d3_TriangleVertexNeighbors, 0x615b7c
 VAR _flt_neg_4_0, 0x615ba8
-VAR _flt_100_0, 0x615bf8
 VAR _d3_UnitAxisVectors, 0x615c40
 VAR _d3_BasisUpX, 0x615c60
 VAR _d3_BasisUpY, 0x615c64
@@ -131,7 +130,6 @@ VAR _gm_ResidenceBuildingMaskHi, 0x618efc
 VAR _gm_ActionClassMaskLo, 0x618f00
 VAR _gm_ActionClassMaskHi, 0x618f04
 VAR _hp_SpecialProdEntries, 0x618f14
-VAR _flt_neg_2_5, 0x618f98
 VAR _IID_IDirectInput8A, 0x61cc50
 VAR _IID_IGraphBuilder, 0x61cc60
 VAR _IID_IBasicVideo, 0x61cc70
@@ -298,7 +296,6 @@ VAR _hst_DueEventEndOffset, 0x62a300
 VAR _hst_DueEventReadOffset, 0x62a304
 VAR _gm_EntityTurnEventHandlers, 0x62b808
 VAR _ch_AmbientLivestockNames, 0x62b920
-VAR _str_dummy_TUER, 0x62baec
 VAR _s_6815c0, 0x62bc10
 VAR _s_6815c8, 0x62bc18
 VAR _s_681608, 0x62bc58
@@ -313,7 +310,6 @@ VAR _cm_LastEntityId, 0x635020
 VAR _cm_LastBuildingId, 0x635024
 VAR _cm_LastObjectId, 0x635028
 VAR _cm_SessionQuitEntityId, 0x63502c
-VAR _str_dummy_TRANSPORTER, 0x635744
 VAR _cut_CombatDamageScale, 0x635de8
 VAR _cut_CombatActive, 0x635dec
 VAR _d2_CombatCommandFormId, 0x635df0

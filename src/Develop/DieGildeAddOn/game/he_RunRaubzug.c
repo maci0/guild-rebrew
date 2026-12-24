@@ -11,11 +11,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
-extern char s_6a6dc4[];
-extern char s_6a6a60[];
-extern char s_6a6a40[];
 
-extern char s_68be9c[];
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ObjektNameTable[];
@@ -41,7 +37,7 @@ void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, c
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 BUILDING_RECORD* gm_SetupEntityQuery(char*);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void gm_GetScaledEntitySkill(char*, int);
+int gm_GetScaledEntitySkill(char*, int);
 void gm_EvalEntityInventoryValue(char*, int*);
 float gm_GetSeasonPrice(int, unsigned char);
 int he_HasNoActiveAction0x62(char*);
@@ -56,32 +52,22 @@ int gm_GetMsgField(int, int*);
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDETL 0x00554e40 */
 /* ADDRESS: GOLDDE 0x00566830 */
+/* ADDRESS: GOLD 0x00566ad0 */
 void he_RunRaubzug(char* actionRecord)
 {
 	char nachricht_buf[0x400];
 	char namen_buf[0x100];
 	char text_buf[0x200];
-	char gestik_buf[3][0x40];
+	int i = 0;
+	int anfrage = 0;
+	int anzahl = 0;
+	char gestik_buf[3][0x40] = {"gestik/mit_faust_droh", "gestikg/herranwinken", "spezial/meckern"};
 	int anforderung[4];
-	int anzahl;
 	BUILDING_RECORD* rec1;
-	int anfrage;
 	int skript_hnd;
 	int zeile;
-	int wert;
 	int entity_id;
-	int i;
 	int treffer_zahl;
-
-	;
-	memcpy(gestik_buf[0], "gestik/mit_faust_droh", 0x16);
-	memset(gestik_buf[0] + 0x16, 0, 0x2a);
-	memcpy(gestik_buf[1], "gestikg/herranwinken", 0x15);
-	memset(gestik_buf[1] + 0x15, 0, 0x2b);
-	i = 0;
-	treffer_zahl = 0;
-	memcpy(gestik_buf[2], "spezial/meckern", 0x10);
-	memset(gestik_buf[2] + 0x10, 0, 0x30);
 
 	switch (((HE_ACTION_RECORD*) actionRecord)->action_state) {
 	case 0: {
@@ -104,7 +90,7 @@ void he_RunRaubzug(char* actionRecord)
 						-1,
 						0,
 						1,
-						s_6a6dc4
+						"Raubzug"
 					);
 				}
 			}
@@ -118,20 +104,25 @@ void he_RunRaubzug(char* actionRecord)
 		ENTITY_SLOT* raueber;
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
+		treffer_zahl = 1;
 		for (i = 0; i < 8; i++) {
 			if (*(int*) (actionRecord + 0x8c + i * 4) != -1) {
 				raueber = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + i * 4));
 				if (raueber != 0 && raueber->character_instance.s32 != 0 &&
 					gm_IsEntityAtBuilding((int) raueber, (int) rec1) == 0) {
-					*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
-					gm_AddTime(actionRecord + 0x52, 0, 4, 0);
-					return;
+					treffer_zahl = 0;
+					break;
 				}
 			}
 		}
+		if (treffer_zahl) {
+			*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
+			gm_AddTime(actionRecord + 0x52, 0, 0, 1);
+			((HE_ACTION_RECORD*) actionRecord)->action_state = 2;
+			return;
+		}
 		*(pos14_7f4c00*) (actionRecord + 0x52) = gm_GameTime;
-		gm_AddTime(actionRecord + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) actionRecord)->action_state = 2;
+		gm_AddTime(actionRecord + 0x52, 0, 4, 0);
 		return;
 	}
 	case 2: {
@@ -175,7 +166,7 @@ void he_RunRaubzug(char* actionRecord)
 						-1,
 						0,
 						0,
-						s_6a6dc4
+						"Raubzug"
 					);
 					cm_RequestPlayAnimation(
 						*(int*) (actionRecord + 0x8c + treffer_zahl * 4),
@@ -215,6 +206,7 @@ void he_RunRaubzug(char* actionRecord)
 	}
 	case 4: {
 		ENTITY_SLOT* raueber;
+		int wert;
 
 		anfrage = (int) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b8);
 		if (!anfrage) {
@@ -235,7 +227,14 @@ void he_RunRaubzug(char* actionRecord)
 			if (zeile != 0 && entity_id != 0) {
 				wert = gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226, gm_ActiveTownIndex);
 				io_FormatTextBuffer(text_buf, 0x19ea, rec1, wert, *(unsigned short*) zeile);
-				he_PostEntityMessage(*(int*) (entity_id + 4), *(int*) (entity_id + 4), text_buf, 1, 0x5f0, s_6a6a60);
+				he_PostEntityMessage(
+					*(int*) (entity_id + 4),
+					*(int*) (entity_id + 4),
+					text_buf,
+					1,
+					0x5f0,
+					"_NACHRICHTEN_HS_76"
+				);
 				io_FormatTextBuffer(text_buf, 0x19eb, rec1, wert);
 				he_PostEntityMessage(
 					*(int*) (zeile + 4),
@@ -282,7 +281,7 @@ void he_RunRaubzug(char* actionRecord)
 					*(int*) (anfrage + 2),
 					0,
 					0,
-					s_6a6a40
+					"Entdeckt"
 				);
 			}
 		}
@@ -291,6 +290,8 @@ void he_RunRaubzug(char* actionRecord)
 	}
 	case 5: {
 		ENTITY_SLOT* raueber;
+		int wert;
+		int ziel_abfrage;
 
 		rec1 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_ac.s32);
 		entity_id = (int) gm_LookupEntityRecordById(
@@ -304,10 +305,8 @@ void he_RunRaubzug(char* actionRecord)
 		zeile = ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[zeile]);
 		skript_hnd = (int) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) actionRecord)->f_b0);
 		if (skript_hnd != 0) {
-			anfrage = (int) gm_SetupEntityQuery((char*) skript_hnd);
-			wert = *(int*) (skript_hnd + 0x5d);
-			i = (int) gm_QueryEntities(wert, 2, 6, 0, 0x116);
-			anzahl = 0;
+			ziel_abfrage = (int) gm_SetupEntityQuery((char*) skript_hnd);
+			i = (int) gm_QueryEntities(*(int*) (skript_hnd + 0x5d), 2, 6, 0, 0x116);
 			for (treffer_zahl = 0; treffer_zahl < 8; treffer_zahl++) {
 				if (*(int*) (actionRecord + 0x8c + treffer_zahl * 4) != -1) {
 					raueber = gm_LookupEntityRecordById(*(int*) (actionRecord + 0x8c + treffer_zahl * 4));
@@ -316,10 +315,10 @@ void he_RunRaubzug(char* actionRecord)
 						ch_StartMovement(
 							*(int*) (actionRecord + 0x8c + treffer_zahl * 4),
 							*(int*) (skript_hnd + 1),
-							*(int*) (anfrage + 2),
+							*(int*) (ziel_abfrage + 2),
 							0,
 							0,
-							s_6a6dc4
+							"Raubzug"
 						);
 						anzahl++;
 						gm_GetScaledEntitySkill((char*) raueber, 2);
@@ -367,7 +366,7 @@ void he_RunRaubzug(char* actionRecord)
 						}
 						sprintf(
 							namen_buf,
-							s_68be9c,
+							"%i %s$A",
 							treffer_zahl,
 							*(int*) (*(unsigned short*) skript_hnd * 8 + (int) d2_ObjektNameTable)
 						);
@@ -429,8 +428,6 @@ void he_RunRaubzug(char* actionRecord)
 				0,
 				str_empty
 			);
-			he_FreeAction(actionRecord);
-			return;
 		}
 		goto tail;
 	search_action_target:
@@ -465,8 +462,6 @@ void he_RunRaubzug(char* actionRecord)
 				0,
 				0
 			);
-			he_FreeAction(actionRecord);
-			return;
 		}
 		goto tail;
 	}
@@ -490,11 +485,11 @@ void he_RunRaubzug(char* actionRecord)
 							*(int*) (anfrage + 2),
 							0,
 							0,
-							s_6a6dc4
+							"Raubzug"
 						);
 					}
 					else {
-						ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), -1, -1, 0, 0, s_6a6dc4);
+						ch_StartMovement(*(int*) (actionRecord + 0x8c + i * 4), -1, -1, 0, 0, "Raubzug");
 					};
 					((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, *(unsigned short*) raueber, 0);
 				}

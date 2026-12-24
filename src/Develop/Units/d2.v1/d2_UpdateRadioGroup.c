@@ -135,7 +135,12 @@ void d2_UpdateRadioGroup(int groupIndex)
 		alt = &((RADIO_CONTROL*) d2_Controls)[id];
 #if defined(REBREW_GOLD)
 		if (alt->kind == 9) {
-			d2_DialogButtonAction = ((unsigned int) ((signed char) alt->flags_1c0 & 0x10)) >> 4;
+			if ((char) alt->flags_1c0 & 0x10) {
+				d2_DialogButtonAction = 1;
+			}
+			else {
+				d2_DialogButtonAction = 0;
+			}
 		}
 #else
 		if (alt->kind == d2_CONTROL_TEXT_BUTTON) {
