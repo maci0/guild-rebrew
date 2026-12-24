@@ -31,7 +31,11 @@ int d2_CreateWindow(short, short, short, int, unsigned int);
 #else
 int d2_CreateWindow(int a, int b, int c, int d, int e);
 #endif
+#if defined(REBREW_GOLD)
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
+#else
+int d2_CreateChildWindow(int x, int y, int width, int height, int flags, int parent);
+#endif
 void d2_SetBackgroundTexture(char* name, int win);
 int d2_FindResourceByName(const char* name);
 #if defined(REBREW_GOLD)
@@ -357,369 +361,330 @@ int d2_LoadForm(short x, short y, char* name)
 	return slot;
 }
 #else
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x463d60: addresses read from its body (D18) */
-#define FORM_ADDR(tl, de) (de)
-#define ADDR_1038580 ((int) d2_Forms + 0x440)
-#else
-#define FORM_ADDR(tl, de) (tl)
-#define ADDR_1038580 ((int) &d2_Forms + 0x440)
-#endif
-extern char d2_Forms[];
-extern char d2_WindowElementIdView[];
+extern char d2_FormsPath[];
+
+/* One window of a form file. Both file versions start with the same members. */
+typedef struct FORM_FILE_WINDOW {
+	short x;
+	short y;
+	short width;
+	short height;
+	int flags;
+	short control_x[48];
+	short control_y[48];
+	short control_count;
+	int control_kind[48];
+	char control_name[48][64];
+	unsigned char control_param[48][4];
+	char caption[64];
+	char font[64];   /* 0xe90 */
+	int parent;      /* 0xed0, one based */
+	char image[64];  /* 0xed4 */
+	short margin[4]; /* 0xf14 */
+	unsigned char gauge_length[48];
+	char texture[64]; /* 0xf4c */
+	float alpha;      /* 0xf8c */
+	char border[64];  /* 0xf90 */
+	char unk_fd0[0x4c];
+} FORM_FILE_WINDOW; /* 0x101c */
+
+/* One window of a form file without a version number. */
+typedef struct FORM_FILE_WINDOW_V0 {
+	short x;
+	short y;
+	short width;
+	short height;
+	int flags;
+	char unk_00c[0xe84];
+	short font;      /* 0xe90 */
+	int parent;      /* 0xe94, one based */
+	int image;       /* 0xe98 */
+	short margin[4]; /* 0xe9c */
+	char unk_ea4[0x30];
+} FORM_FILE_WINDOW_V0; /* 0xed4 */
+
+typedef struct FORM_SLOT {
+	int index;
+	int windows[96];
+	int window_count; /* 0x184 */
+	char unk_188[8];
+	int used;         /* 0x190 */
+	int last_control; /* 0x194 */
+	int unk_198;
+	int unk_19c;
+	int unk_1a0;
+	char unk_1a4[0x90];
+	char name[0x88]; /* 0x234 */
+} FORM_SLOT;         /* 0x2bc */
+
+typedef struct FORM_WINDOW {
+	int index;
+	int x;
+	int y;
+	int width;
+	int height;
+	int flags; /* 0x14 */
+	int margin[4];
+	int* controls;
+	int control_count;
+	char unk_030[0xc];
+	char* caption; /* 0x3c */
+	char unk_040[0x210];
+	int caption_id; /* 0x250 */
+	char unk_254[0x28];
+	int frame; /* 0x27c */
+	char unk_280[8];
+	int border; /* 0x288 */
+	int font;   /* 0x28c */
+	char unk_290[0x108];
+	int image; /* 0x398 */
+	char unk_39c[8];
+	float alpha; /* 0x3a4 */
+	char unk_3a8[0x24];
+} FORM_WINDOW; /* 0x3cc */
+
+#define FORM_COUNT 48
+#define FORMS ((FORM_SLOT*) d2_Forms)
+#define WINDOWS ((FORM_WINDOW*) d2_Windows)
+#define CONTROLS ((D2_CONTROL_TL*) d2_Controls)
+#define FORM_FILE ((FORM_FILE_WINDOW*) d2_FormRecordsV2)
+#define FORM_FILE_V0 ((FORM_FILE_WINDOW_V0*) d2_FormRecordsV1)
+
 /* ADDRESS: GOLDTL 0x00470820 */
 /* ADDRESS: GOLDDETL 0x00463d60 */
-int d2_LoadForm(int posX, int posY, char* formName)
+int d2_LoadForm(int x, int y, char* name)
 {
-	char error_message_buffer[256];
-	char formPath[256];
-	char form_header[16];
-	int form_version;
-	int formCount;
-	int form_context_scan_address;
-	int* next_form_in_use_flag;
-	int* form_record_base;
-	int* window_id_slot_cursor;
-	int* current_form_record;
-	int current_window_id;
-	int form_slot_index;
-	int* form_v2_records_cursor;
-	int element_index;
-	int* legacy_form_records_cursor;
-	int current_window_record;
-	int parent_window_record;
-	int dialog_slot_stride;
-	int form_record_index;
-	int parent_window_id;
-	unsigned char auxiliary_data_first_byte;
-	int form_window_setting_4;
-	int input_icon_height;
-	int input_icon_width;
-	int record_version;
-	int form_window_setting_2;
-	int border_resource_id;
-	int created_control_id;
-	int button_text_index;
-	int text_button_byte_offset;
-	int caption_text_index;
-	int loaded_form_slot;
-	int form_stream_handle;
-	int form_slot_byte_offset;
-	int created_window_id;
-	int window_byte_offset;
-	int form_window_setting_1;
-	int font_resource_id;
-	int auxiliary_resource_id;
-	int form_window_setting_3;
-	int text_button_id;
-	int control_name_cursor;
-	int* caption_source_cursor;
-	int* control_position_cursor;
-	int* control_descriptor_cursor;
-	char* caption_destination;
-	char caption_character;
+	char message[256];
+	char path[256] = "";
+	char header[5];
+	void* file;
+	int version;
+	int count;
+	int slot;
+	int i;
+	int j;
+	int parent_id;
+	int number;
+	FORM_WINDOW* parent;
+	FORM_FILE_WINDOW* record;
+	FORM_FILE_WINDOW* current;
+	FORM_WINDOW* window;
+	int window_id;
+	int control;
+	int text;
+	unsigned char param;
+	int wide;
+	int high;
+	unsigned char* bytes;
 
-	formPath[0] = str_empty[0];
-	memset(formPath + 1, 0, 255);
-	strcpy(formPath, formName);
-	if (d2_LoadFormDirectFlag == 0) {
-		strcpy(formPath, s_67d268);
-		strcat(formPath, formName);
-		strcat(formPath, ".form");
+	strcpy(path, name);
+	if (!d2_LoadFormDirectFlag) {
+		strcpy(path, d2_FormsPath);
+		strcat(path, name);
+		strcat(path, ".form");
 	}
-	form_stream_handle = (int) vfs_Tfopen(formPath, (char*) "rb", (void*) vfs_RootDir);
-	if (!form_stream_handle) {
-		sprintf(error_message_buffer, s_67d774, formName);
+	file = vfs_Tfopen(path, "rb", (void*) vfs_RootDir);
+	if (!file) {
+		sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
 		return -1;
 	}
-	vfs_ReadData(form_header, 1, 4, (void*) form_stream_handle);
-	form_version = (signed char) form_header[3] - 0x30;
-	form_header[4] = 0;
-	if (form_version == 2) {
-		vfs_ReadData((char*) &formCount, 4, 1, (void*) form_stream_handle);
-		vfs_ReadData((char*) d2_FormRecordsV2, 0x101c, formCount, (void*) form_stream_handle);
+	vfs_ReadData(header, 1, 4, file);
+	header[4] = 0;
+	version = (signed char) header[3] - '0';
+	if (version == 2) {
+		vfs_ReadData(&count, 4, 1, file);
+		vfs_ReadData(d2_FormRecordsV2, sizeof(FORM_FILE_WINDOW), count, file);
 	}
 	else {
-		form_version = 0;
-		vfs_fseek((void*) form_stream_handle, 0, 0);
-		vfs_ReadData((char*) &formCount, 4, 1, (void*) form_stream_handle);
-		vfs_ReadData((char*) d2_FormRecordsV1, 0xed4, formCount, (void*) form_stream_handle);
+		version = 0;
+		vfs_fseek(file, 0, 0);
+		vfs_ReadData(&count, 4, 1, file);
+		vfs_ReadData(d2_FormRecordsV1, sizeof(FORM_FILE_WINDOW_V0), count, file);
 	}
-	CloseVfsStream((void*) form_stream_handle);
-	form_slot_index = 1;
-	if (g_1038580) {
-		form_context_scan_address = ADDR_1038580;
-		do {
-			if (form_context_scan_address >= (int) d2_Forms + 0x84c4) {
-				return -1;
-			}
-			next_form_in_use_flag = (int*) (form_context_scan_address + 700);
-			form_context_scan_address += 700;
-			form_slot_index++;
-		} while (*next_form_in_use_flag);
-		if (form_slot_index >= 0x30) {
+	CloseVfsStream(file);
+	i = 1;
+	while (FORMS[i].window_count) {
+		if (i >= FORM_COUNT) {
 			return -1;
 		}
+		i++;
 	}
-	form_slot_byte_offset = form_slot_index * 700;
-	form_record_index = 0;
-	*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x194), ((int) d2_Forms + 0x194))) =
-		d2_MaxAllocatedElementId - 1;
-	if (formCount > 0) {
-		legacy_form_records_cursor = (int*) d2_FormRecordsV1;
-		form_v2_records_cursor = (int*) ((char*) d2_FormRecordsV2 + 0xed0);
-		window_id_slot_cursor =
-			(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_FormPageWindows), ((int) d2_Forms + 0x4)));
-		dialog_slot_stride = form_slot_index * 0xaf;
-		do {
-			record_version = form_version;
-			form_record_base = (int*) ((char*) form_v2_records_cursor - 0xed0);
-			if (form_version) {
-				current_form_record = form_record_base;
-				if (form_version == 2) {
-					if (*form_v2_records_cursor) {
-						parent_window_id = *(int*) ((*form_v2_records_cursor + dialog_slot_stride) * 4 +
-													FORM_ADDR(((int) d2_Forms), (int) d2_Forms));
-						parent_window_record = parent_window_id * 0x3cc + ((int) d2_Windows);
-						created_window_id = d2_CreateChildWindow(
-							((short) *form_record_base - *(short*) (parent_window_record + 4)),
-							(*((short*) form_v2_records_cursor - 0x767) - *(short*) (parent_window_record + 8)),
-							form_v2_records_cursor[-0x3b3],
-							*((short*) form_v2_records_cursor - 0x765),
-							form_v2_records_cursor[-0x3b2],
-							parent_window_id
-						);
-						*window_id_slot_cursor = created_window_id;
-					}
-					else {
-						created_window_id = d2_CreateWindow(
-							(short) *form_record_base,
-							*((short*) form_v2_records_cursor - 0x767),
-							(short) form_v2_records_cursor[-0x3b3],
-							*((short*) form_v2_records_cursor - 0x765),
-							form_v2_records_cursor[-0x3b2]
-						);
-						*window_id_slot_cursor = created_window_id;
-					}
-					if ((char) form_v2_records_cursor[0x1f]) {
-						d2_SetBackgroundTexture((char*) &form_v2_records_cursor[0x1f], d2_CurrentWindowId);
-					}
-					window_byte_offset = d2_CurrentWindowId * 0x3cc;
-					if ((*(unsigned char*) (window_byte_offset + ((int) d2_Windows + 0x14)) & 1) &&
-						*(float*) ((char*) form_v2_records_cursor + 0xbc) == flt_0_0) {
-						*(unsigned int*) (window_byte_offset + ((int) d2_Windows + 0x3a4)) = 0x3f266666;
-					}
-					else {
-						*(int*) (window_byte_offset + ((int) d2_Windows + 0x3a4)) =
-							*(int*) ((char*) form_v2_records_cursor + 0xbc);
-					}
-				}
+	if (i >= FORM_COUNT) {
+		return -1;
+	}
+	slot = i;
+	FORMS[slot].last_control = d2_MaxAllocatedElementId - 1;
+	for (i = 0; i < count; i++) {
+		current = &FORM_FILE[i];
+		record = current;
+		if (version == 0) {
+			record = (FORM_FILE_WINDOW*) &FORM_FILE_V0[i];
+			current = record;
+			number = ((FORM_FILE_WINDOW_V0*) record)->parent;
+			if (((FORM_FILE_WINDOW_V0*) record)->parent) {
+				parent_id = FORMS[slot].windows[number - 1];
+				parent = &WINDOWS[parent_id];
+			}
+		}
+		if (version == 2) {
+			if (record->parent) {
+				parent_id = FORMS[slot].windows[record->parent - 1];
+				parent = &WINDOWS[parent_id];
+			}
+			if (record->parent) {
+				FORMS[slot].windows[i] = d2_CreateChildWindow(
+					(short) (record->x - parent->x),
+					(short) (record->y - parent->y),
+					record->width,
+					record->height,
+					record->flags,
+					parent_id
+				);
 			}
 			else {
-				current_form_record = legacy_form_records_cursor;
-				form_record_base = legacy_form_records_cursor;
-				if (legacy_form_records_cursor[0x3a5]) {
-					parent_window_id = *(int*) ((legacy_form_records_cursor[0x3a5] + dialog_slot_stride) * 4 +
-												FORM_ADDR(((int) d2_Forms), (int) d2_Forms));
-					parent_window_record = parent_window_id * 0x3cc + ((int) d2_Windows);
-					*window_id_slot_cursor = d2_CreateChildWindow(
-						((short) *legacy_form_records_cursor - *(short*) (parent_window_record + 4)),
-						(*((short*) legacy_form_records_cursor + 1) - *(short*) (parent_window_record + 8)),
-						*((short*) legacy_form_records_cursor + 2),
-						*((short*) legacy_form_records_cursor + 3),
-						legacy_form_records_cursor[2],
-						parent_window_id
-					);
-				}
-				else {
-					*window_id_slot_cursor = d2_CreateWindow(
-						*((short*) legacy_form_records_cursor),
-						*((short*) legacy_form_records_cursor + 1),
-						*((short*) legacy_form_records_cursor + 2),
-						*((short*) legacy_form_records_cursor + 3),
-						legacy_form_records_cursor[2]
-					);
-				}
+				FORMS[slot].windows[i] =
+					d2_CreateWindow(record->x, record->y, record->width, record->height, record->flags);
 			}
-			current_window_record = *window_id_slot_cursor * 0x3cc + ((int) d2_Windows);
-			if (record_version == 2) {
-				if (*((char*) form_record_base + 0xe90)) {
-					font_resource_id = d2_FindResourceByName((char*) form_record_base + 0xe90);
-				}
-				else {
-					font_resource_id = d2_FindResourceByName("_FONT");
-				}
-				*(unsigned int*) (current_window_record + 0x28c) = font_resource_id;
-				if (*((char*) form_record_base + 0xed4)) {
-					auxiliary_resource_id = d2_FindResourceByName((char*) form_record_base + 0xed4);
-					*(unsigned int*) (current_window_record + 0x398) = auxiliary_resource_id;
-					d2_AddRefcount(auxiliary_resource_id);
-				}
-				form_window_setting_1 = *(short*) ((char*) form_record_base + 0xf14);
-				form_window_setting_3 = *(short*) ((char*) form_record_base + 0xf18);
-				form_window_setting_4 = *(short*) ((char*) form_record_base + 0xf1a);
-				form_window_setting_2 = *(short*) ((char*) form_record_base + 0xf16);
-				*(int*) (current_window_record + 0x18) = form_window_setting_1;
-				*(int*) (current_window_record + 0x20) = form_window_setting_3;
-				*(int*) (current_window_record + 0x1c) = form_window_setting_2;
-				*(int*) (current_window_record + 0x24) = form_window_setting_4;
-				if (*(unsigned char*) (current_window_record + 0x14) & 4) {
-					border_resource_id = d2_FindResourceByName((char*) form_record_base + 0xf90);
-					*(int*) (current_window_record + 0x288) = border_resource_id;
-					if (border_resource_id == -1) {
-						*(unsigned int*) (current_window_record + 0x288) = d2_WinBorderResourceId;
-					}
-				}
+			if (record->texture[0]) {
+				d2_SetBackgroundTexture(record->texture, d2_CurrentWindowId);
 			}
-			element_index = 0;
-			*(&(
-				   (D2_CONTROL_TL*) d2_Controls
-			)[*(int*) (*window_id_slot_cursor * 0x3cc +
-					   FORM_ADDR(((int) d2_Windows + 0x27c), (int) d2_WindowElementIdView))]
-				   .value_050) = form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
-			current_window_id = *window_id_slot_cursor;
-			*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x184), ((int) d2_Forms + 0x184))) =
-				*(int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x184), ((int) d2_Forms + 0x184))) + 1;
-			if (*(short*) ((char*) current_form_record + 0xcc) > 0) {
-				control_position_cursor = (int*) ((char*) current_form_record + 0xc);
-				control_name_cursor = (int) ((char*) current_form_record + 0x190);
-				control_descriptor_cursor = (int*) ((char*) current_form_record + 0xd90);
-				do {
-					if (control_descriptor_cursor[-0x330] < 0x40) {
-						created_control_id = d2_AddElementToWindow(
-							(short) *control_position_cursor,
-							(short) control_position_cursor[0x18],
-							d2_FindResourceByName((char*) control_name_cursor),
-							current_window_id
-						);
-						if (*control_descriptor_cursor == 0x12) {
-							*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_058) = 1;
-							*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_05c) = 0;
-						}
-						if (*control_descriptor_cursor == 8) {
-							*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_058) = 0;
-							*(unsigned int*) (&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_05c) = 1;
-						}
-						*(&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_050) =
-							form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
-					}
-					if (control_descriptor_cursor[-0x330] == 0x43) {
-						if (strcmp((char*) control_name_cursor, str_empty) != 0) {
-							button_text_index = txt_FindEntryIndex((char*) control_name_cursor);
-							if (button_text_index != -1) {
-								/* Gold d2_gui.h declares short coordinates; this call passes ints. */
-								text_button_id = ((int (*)(int, int, int, int)) d2_ShowTxt)(
-									(short) *control_position_cursor,
-									(short) control_position_cursor[0x18],
-									*(int*) (button_text_index * 4 + ((int) txt_TextEntries)),
-									current_window_id
-								);
-								text_button_byte_offset = text_button_id * 0x2f4;
-								*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls + text_button_byte_offset))
-													   ->value_008) = txt_FindEntryIndex((char*) control_name_cursor);
-								*(&((D2_CONTROL_TL*) (d2_Controls + text_button_byte_offset))->value_050) =
-									form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
-							}
-						}
-					}
-					else if (control_descriptor_cursor[-0x330] == 0x41) {
-						auxiliary_data_first_byte = (unsigned char) *control_descriptor_cursor;
-						input_icon_width = *(unsigned char*) ((char*) control_descriptor_cursor + 1);
-						input_icon_height = *(unsigned char*) ((char*) control_descriptor_cursor + 2);
-						created_control_id = d2_AddWindowInputIcon(
-							(short) *control_position_cursor,
-							(short) control_position_cursor[0x18],
-							input_icon_width,
-							input_icon_height,
-							auxiliary_data_first_byte,
-							current_window_id
-						);
-						*(&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_050) =
-							form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
-					}
-					else if (control_descriptor_cursor[-0x330] == 0x45) {
-						auxiliary_data_first_byte = (unsigned char) *control_descriptor_cursor;
-						created_control_id = d2_AddWindowValueGauge(
-							(short) *control_position_cursor,
-							(short) control_position_cursor[0x18],
-							*(unsigned char*) ((char*) current_form_record + element_index + 0xf1c),
-							0,
-							100,
-							d2_FindResourceByName((char*) control_name_cursor),
-							auxiliary_data_first_byte,
-							current_window_id
-						);
-						*(&((D2_CONTROL_TL*) d2_Controls)[created_control_id].value_050) =
-							form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms);
-					}
-					control_descriptor_cursor++;
-					element_index++;
-					control_position_cursor = (int*) ((char*) control_position_cursor + 2);
-					control_name_cursor = (int) ((char*) control_name_cursor + 0x40);
-				} while (element_index < (short) current_form_record[0x33]);
-			}
-			if (*((char*) current_form_record + 0xe50)) {
-				caption_text_index = txt_FindEntryIndex((char*) current_form_record + 0xe50);
-				if (caption_text_index != -1) {
-					caption_source_cursor = (int*) *(char**) (caption_text_index * 4 + ((int) txt_TextEntries));
-					caption_destination = *(char**) (current_window_record + 0x3c);
-					do {
-						caption_character = *(char*) caption_source_cursor;
-						caption_source_cursor = (int*) ((char*) caption_source_cursor + 1);
-						*caption_destination = caption_character;
-						caption_destination++;
-					} while (caption_character);
-				}
-				*(int*) (current_window_record + 0x250) = caption_text_index;
+			if ((WINDOWS[d2_CurrentWindowId].flags & 1) && record->alpha == 0.0f) {
+				WINDOWS[d2_CurrentWindowId].alpha = 0.65f;
 			}
 			else {
-				*(unsigned int*) (current_window_record + 0x250) = 0xffffffff;
+				WINDOWS[d2_CurrentWindowId].alpha = record->alpha;
 			}
-			if (!form_version) {
-				*(int*) (current_window_record + 0x18) = *(short*) ((char*) current_form_record + 0xe9c);
-				*(int*) (current_window_record + 0x1c) = *(short*) ((char*) current_form_record + 0xe9e);
-				*(int*) (current_window_record + 0x20) = *(short*) ((char*) current_form_record + 0xea0);
-				*(int*) (current_window_record + 0x24) = *(short*) ((char*) current_form_record + 0xea2);
-				if (*(short*) ((char*) current_form_record + 0xe90)) {
-					font_resource_id = *(short*) ((char*) current_form_record + 0xe90);
-				}
-				else {
-					font_resource_id = d2_FindResourceByName("_FONT");
-				}
-				*(int*) (current_window_record + 0x28c) = font_resource_id;
-				if (current_form_record[0x3a6] > 0) {
-					*(int*) (current_window_record + 0x398) = current_form_record[0x3a6];
+		}
+		if (version == 0) {
+			if (number) {
+				FORMS[slot].windows[i] = d2_CreateChildWindow(
+					(short) (record->x - parent->x),
+					(short) (record->y - parent->y),
+					record->width,
+					record->height,
+					record->flags,
+					parent_id
+				);
+			}
+			else {
+				FORMS[slot].windows[i] =
+					d2_CreateWindow(record->x, record->y, record->width, record->height, record->flags);
+			}
+		}
+		window = &WINDOWS[FORMS[slot].windows[i]];
+		if (version == 2) {
+			if (current->font[0]) {
+				window->font = d2_FindResourceByName(current->font);
+			}
+			else {
+				window->font = d2_FindResourceByName("_FONT");
+			}
+			if (current->image[0]) {
+				window->image = d2_FindResourceByName(current->image);
+				d2_AddRefcount(window->image);
+			}
+			window->margin[0] = current->margin[0];
+			window->margin[1] = current->margin[1];
+			window->margin[2] = current->margin[2];
+			window->margin[3] = current->margin[3];
+			if (window->flags & 4) {
+				window->border = d2_FindResourceByName(current->border);
+				if (window->border == -1) {
+					window->border = d2_WinBorderResourceId;
 				}
 			}
-			form_record_index++;
-			window_id_slot_cursor++;
-			form_v2_records_cursor += 0x407;
-			legacy_form_records_cursor += 0x3b5;
-		} while (form_record_index < formCount);
+		}
+		CONTROLS[WINDOWS[FORMS[slot].windows[i]].frame].value_050 = (int) &FORMS[slot];
+		window_id = FORMS[slot].windows[i];
+		FORMS[slot].window_count++;
+		for (j = 0; j < current->control_count; j++) {
+			bytes = current->control_param[j];
+			if (current->control_kind[j] < 0x40) {
+				control = d2_AddElementToWindow(
+					current->control_x[j],
+					current->control_y[j],
+					d2_FindResourceByName(current->control_name[j]),
+					window_id
+				);
+				if (*(int*) bytes == 0x12) {
+					CONTROLS[control].value_058 = 1;
+					CONTROLS[control].value_05c = 0;
+				}
+				if (*(int*) bytes == 8) {
+					CONTROLS[control].value_058 = 0;
+					CONTROLS[control].value_05c = 1;
+				}
+				CONTROLS[control].value_050 = (int) &FORMS[slot];
+			}
+			if (current->control_kind[j] == 'C' && strcmp(current->control_name[j], str_empty) != 0) {
+				text = txt_FindEntryIndex(current->control_name[j]);
+				if (text != -1) {
+					control =
+						d2_ShowTxt(current->control_x[j], current->control_y[j], txt_TextEntries[text], window_id);
+					CONTROLS[control].value_008 = txt_FindEntryIndex(current->control_name[j]);
+					CONTROLS[control].value_050 = (int) &FORMS[slot];
+				}
+			}
+			else if (current->control_kind[j] == 'A') {
+				param = bytes[0];
+				wide = bytes[1];
+				high = bytes[2];
+				control = ((
+					int (*)(int, int, int, int, unsigned char, int)
+				) d2_AddWindowInputIcon)(current->control_x[j], current->control_y[j], wide, high, param, window_id);
+				CONTROLS[control].value_050 = (int) &FORMS[slot];
+			}
+			else if (current->control_kind[j] == 'E') {
+				param = bytes[0];
+				control = d2_AddWindowValueGauge(
+					current->control_x[j],
+					current->control_y[j],
+					current->gauge_length[j],
+					0,
+					100,
+					d2_FindResourceByName(current->control_name[j]),
+					param,
+					window_id
+				);
+				CONTROLS[control].value_050 = (int) &FORMS[slot];
+			}
+		}
+		if (current->caption[0]) {
+			text = txt_FindEntryIndex(current->caption);
+			if (text != -1) {
+				strcpy(window->caption, txt_TextEntries[text]);
+			}
+			window->caption_id = text;
+		}
+		else {
+			window->caption_id = -1;
+		}
+		if (version == 0) {
+			window->margin[0] = ((FORM_FILE_WINDOW_V0*) current)->margin[0];
+			window->margin[1] = ((FORM_FILE_WINDOW_V0*) current)->margin[1];
+			window->margin[2] = ((FORM_FILE_WINDOW_V0*) current)->margin[2];
+			window->margin[3] = ((FORM_FILE_WINDOW_V0*) current)->margin[3];
+			window->font = ((FORM_FILE_WINDOW_V0*) current)->font ? ((FORM_FILE_WINDOW_V0*) current)->font
+																  : d2_FindResourceByName("_FONT");
+			if (((FORM_FILE_WINDOW_V0*) current)->image > 0) {
+				window->image = ((FORM_FILE_WINDOW_V0*) current)->image;
+			}
+		}
 	}
-	loaded_form_slot = form_slot_index;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x190), ((int) d2_Forms + 0x190))) = 1;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x19c), ((int) d2_Forms + 0x19c))) = 1;
-	*(unsigned int*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x1a0), ((int) d2_Forms + 0x1a0))) = 1;
-	*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms)) = form_slot_index;
-	d2_CurrentFormIndex = form_slot_index;
+	FORMS[slot].used = 1;
+	FORMS[slot].unk_19c = 1;
+	FORMS[slot].unk_1a0 = 1;
+	FORMS[slot].index = slot;
+	d2_CurrentFormIndex = slot;
 	d2_LoadFormDirectFlag = 0;
-	strcpy(
-		(char*) ((form_slot_index * 700) + FORM_ADDR(((int) &d2_Forms + 0x234), ((int) d2_Forms + 0x234))),
-		formName
-	);
-	current_window_record =
-		*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_FormPageWindows), ((int) d2_Forms + 0x4))) * 0x3cc +
-		((int) d2_Windows);
-	if (posX || posY) {
-		d2_PositionControl(posX, posY, *(int*) (current_window_record + 0x27c));
+	strcpy(FORMS[slot].name, name);
+	window = &WINDOWS[FORMS[slot].windows[0]];
+	if (x || y) {
+		d2_PositionControl(x, y, window->frame);
 	}
-	if (*(int*) (current_window_record + 4) + *(int*) (current_window_record + 0xc) > d2_ViewportWidth) {
-		d2_PositionControl(
-			d2_ViewportWidth - *(int*) (current_window_record + 0xc),
-			*(int*) (current_window_record + 8),
-			*(int*) (current_window_record + 0x27c)
-		);
+	if (window->x + window->width > d2_ViewportWidth) {
+		d2_PositionControl(d2_ViewportWidth - window->width, window->y, window->frame);
 	}
-	return loaded_form_slot;
+	return slot;
 }
 #endif
