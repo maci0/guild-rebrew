@@ -21,6 +21,8 @@ void d2_SetSlotVisibility(int slot, int flag);
 
 /* ADDRESS: GOLDTL 0x004cfca0 */
 /* ADDRESS: GOLDDETL 0x004bd180 */
+/* ADDRESS: GOLD 0x004cee20 */
+/* ADDRESS: GOLDDE 0x004cee20 */
 void d2_UpdateFloatingStatTexts(void)
 {
 	int r[4];

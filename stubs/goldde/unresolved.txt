@@ -42,7 +42,7 @@ cm_ExUpgradeBuilding.c.obj : error LNK2001: unresolved external symbol _d3_Dayli
 d3_ResetWorldSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentSeason
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
-d3_ReleaseAndDetachSceneSlot.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
+d3_DetachEntitySceneSubtree.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
 d3_UpdateSoundSourcePan.c.obj : error LNK2001: unresolved external symbol _d3_UnitAxisVectors
 vfs_text.c.obj : error LNK2001: unresolved external symbol _vfs_RootDir
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d3_GroupsPath
@@ -1374,8 +1374,8 @@ msx_OverrideMusicTrack.c.obj : error LNK2001: unresolved external symbol _msx_Mu
 msx_SelectOutdoorTrack.c.obj : error LNK2001: unresolved external symbol _msx_LastOutdoorTrackName
 msx_SelectOutdoorTrack.c.obj : error LNK2001: unresolved external symbol _tp_msx_BackgroundTrack
 msx_SelectOutdoorTrack.c.obj : error LNK2001: unresolved external symbol _msx_OutdoorTrackLogBuf
-msx_SetAmbientVolumeImpl.c.obj : error LNK2001: unresolved external symbol _msx_AmbientVolume
-msx_SetAudioFadeDuration.c.obj : error LNK2001: unresolved external symbol _msx_TrackFadeDuration
+msx_SetAmbientVolume.c.obj : error LNK2001: unresolved external symbol _msx_AmbientVolume
+msx_SetFadeDuration.c.obj : error LNK2001: unresolved external symbol _msx_TrackFadeDuration
 msx_SetSampleData.c.obj : error LNK2001: unresolved external symbol _msx_SetNamedSampleFileFn
 msx_ShutdownDrivers.c.obj : error LNK2001: unresolved external symbol _msx_ThreadStopFlag
 msx_StartLocationTrack.c.obj : error LNK2001: unresolved external symbol _msx_LocationTrackLogBuf
@@ -1404,7 +1404,7 @@ sb_LoadBuildingVoiceBanks.c.obj : error LNK2001: unresolved external symbol _d3s
 sb_LoadBuildingVoiceBanks.c.obj : error LNK2001: unresolved external symbol _d3snd_WorkerClickNoiseBank
 sb_LoadBuildingVoiceBanks.c.obj : error LNK2001: unresolved external symbol _d3snd_ObjectClickSampleBank
 sb_LoadBuildingVoiceBanks.c.obj : error LNK2001: unresolved external symbol _d3snd_WorkerOrderSampleBank
-sb_LoadSampleBankFromFile.c.obj : error LNK2001: unresolved external symbol _sb_SampleBasePath
+sb_LoadSampleBank.c.obj : error LNK2001: unresolved external symbol _sb_SampleBasePath
 sb_UpdateVoices.c.obj : error LNK2001: unresolved external symbol _sb_StopAllFadeDuration
 sb_UpdateVoices.c.obj : error LNK2001: unresolved external symbol _sb_SampleFadeDuration
 sb_UpdateVoices.c.obj : error LNK2001: unresolved external symbol _sb_VoicesFadingOut

@@ -110,7 +110,7 @@ if(REBREW_BUILD_GOLD)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot before d3_GetSceneById.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
-    src/Develop/Units/d3/d3_GetSceneById.c)
+    src/Develop/Units/d3/d3_GetSceneEntry.c)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
@@ -246,6 +246,41 @@ if(REBREW_BUILD_GOLD)
   # former d3_ClearSoftwareViewport slot.
   rebrew_gold_source_before(src/Develop/Units/dd_vesa/dd_Dd_vesa.c
     src/Develop/Units/d3/d3_CloneObject.c)
+  # Gold copies folded into the T&L files; each keeps the former Gold slot.
+  rebrew_gold_source_before(src/Develop/Units/d3/d3snd_SetSourceVolume.c
+    src/Develop/Units/d3/d3_SetObjectGreyTint.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c
+    src/Develop/Units/d3/d3_ReleaseAnim.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCityScene.c
+    src/Develop/Units/d3/d3_LoadTexture.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneRain.c
+    src/Develop/Units/d3/d3_CreateSceneCameras.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectFackelObjects.c
+    src/Develop/DieGildeAddOn/game/d3_CollectTransporterDummies.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_BindAnimTrackNodes.c
+    src/Develop/Units/d3/d3_BlendLightSet.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c
+    src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c
+    src/Develop/Units/d2.v1/d2_ShowTutorialInlineForm.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c
+    src/Develop/Units/d2.v1/d2_SetForm.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c
+    src/Develop/Units/d2.v1/d2_DestroyElementWindow.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c
+    src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/sb_LoadSampleBank.c
+    src/Develop/Units/Msx/sb_PlayPrioritizedVoice.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/sb_StartVoice.c
+    src/Develop/Units/Msx/sb_IsSampleType2.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_ResumeSample.c
+    src/Develop/Units/Msx/msx_UpdateTracks.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
+    src/Develop/Units/d3/d3_SetViewportProjectionParams.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
+    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
+    src/Develop/Units/d3/d3_GetSceneEntry.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

@@ -13,6 +13,8 @@ void d3_ReleaseTerrainSurfaces(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00433780 */
+/* ADDRESS: GOLD 0x0043db30 */
+/* ADDRESS: GOLDDE 0x0043db30 */
 char d3_DeinitUniverse(int flags)
 {
 	char buf[0x100];
