@@ -293,7 +293,7 @@
       "calls": [
         "m_alloc"
       ],
-      "doc": "The strings are copied into the bank. A consistency check can report \"txt_OpenText():Zugriffsverletzung!\" (access violation) through ReportClientMessage at 0x0042cddc.",
+      "doc": "The strings are copied into the bank. A consistency check can report \"txt_OpenText():Zugriffsverletzung!\" (access violation) through ReportMessage at 0x0042cddc.",
       "src": "0x0042cd0a"
     },
     {

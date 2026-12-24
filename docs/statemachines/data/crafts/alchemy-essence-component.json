@@ -115,7 +115,7 @@
         "written = 9",
         "ret = 1"
       ],
-      "doc": "Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress.",
+      "doc": "Essence 1 is set. ahm_CalcRecipeProductivityBonus multiplies it with the recipe progress.",
       "src": "alchemistry_logic.c:1512"
     },
     {

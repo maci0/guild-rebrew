@@ -115,6 +115,6 @@
     }
   ],
   "notes": [
-    "GOLD has the same routine as d2_MoveElement (0x0046cd90, d2_PositionControl.c)."
+    "GOLD has the same routine as d2_PositionControl (0x0046cd90, d2_PositionControl.c)."
   ]
 }

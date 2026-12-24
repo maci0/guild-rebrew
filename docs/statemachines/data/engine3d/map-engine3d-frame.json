@@ -115,7 +115,8 @@
       "basis": "native"
     },
     {
-      "function": "GOLD 0x0043a7d0 (hardware face batches, no source file)",
+      "function": "d3_RenderSortedTrianglesHW",
+      "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c",
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "native"

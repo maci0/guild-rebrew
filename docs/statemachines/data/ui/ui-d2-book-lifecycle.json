@@ -17,7 +17,7 @@
     },
     {
       "function": "d3_CloseBookPagerDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
+      "file": "src/Develop/Units/d3/d3_CloseBookPagerDialog.c",
       "module": "GOLD",
       "va": "0x0052f560",
       "status": "RELOC",

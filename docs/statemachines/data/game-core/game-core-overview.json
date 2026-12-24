@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "gm_AddTime",
-      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00500bb0",
       "basis": "source"

@@ -238,7 +238,7 @@
       "event": "create",
       "guard": "!target_found",
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "he_FreeAction"
       ],
       "src": "he_AllocKillPlayer.c:26",

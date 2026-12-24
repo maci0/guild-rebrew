@@ -217,7 +217,7 @@
         "f30 = indoor_type ? 0x1388 : 0"
       ],
       "calls": [
-        "gm_ff_Objekt",
+        "gm_QueryEntities",
         "gm_NextEntityQueryMatch",
         "gm_SetupEntityQuery",
         "gm_CheckEntityType"

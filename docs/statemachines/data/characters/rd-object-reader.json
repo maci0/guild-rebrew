@@ -231,7 +231,7 @@
       "to": "unknown",
       "event": "next",
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "src": "rd_object.c:746",
       "doc": "The object kind is unknown. The game reports it and reads no kind data."

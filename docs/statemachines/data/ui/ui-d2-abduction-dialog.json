@@ -141,7 +141,7 @@
       ],
       "calls": [
         "gm_LookupEntityRecordById",
-        "ch_CreateCharacterAtUniverse",
+        "ch_SpawnEntityCharacter",
         "cm_RequestChrMoveToUniverse",
         "d2_ClearStatusTextSlots"
       ],

@@ -36,7 +36,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "ReportClientMessage(\"he_RunTransport: invalid type!\") was called."
+      "doc": "ReportMessage(\"he_RunTransport: invalid type!\") was called."
     }
   ],
   "events": [
@@ -145,7 +145,7 @@
         "error_reported = 1"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "src": "0x0055ebdc",
       "doc": "No routine exists for this kind of transport; the game reports an internal error."

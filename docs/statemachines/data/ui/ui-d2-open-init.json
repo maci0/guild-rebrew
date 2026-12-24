@@ -188,7 +188,7 @@
       "guard": "resource_count > 0x800",
       "calls": [
         "fclose",
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops.",
       "src": "d2_Open.c:350"

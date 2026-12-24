@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "d2_AssignElementFont",
+      "function": "d2_SetElementFont",
       "file": "src/Develop/Units/d2.v1/d2_SetElementFont.c",
       "module": "GOLD",
       "va": "0x004760a0",
@@ -81,7 +81,7 @@
     },
     {
       "id": "set-font",
-      "label": "d2_AssignElementFont(id, font)",
+      "label": "d2_SetElementFont(id, font)",
       "doc": "A screen changes the font of a text carrying control."
     },
     {

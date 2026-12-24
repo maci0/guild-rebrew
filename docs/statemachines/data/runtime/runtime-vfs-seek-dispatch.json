@@ -151,7 +151,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "A file being written cannot jump to another position. The message \"Seeking only supported in read-only files\" is reported.",
       "src": "vfs.c:2675"
@@ -311,7 +311,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Relative seek backward is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_CUR)\" is reported.",
       "src": "vfs.c:2658"
@@ -324,7 +324,7 @@
         "ret = -1"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Seeking from the end is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_END)\" is reported.",
       "src": "vfs.c:2662"

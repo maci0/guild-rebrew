@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "FindSlotEntryFiltered finds the local player's grave entry in this building."
+      "doc": "gv_FindSlotEntryFiltered finds the local player's grave entry in this building."
     },
     {
       "name": "form_ok",
@@ -87,7 +87,7 @@
       "to": "c-where",
       "event": "open",
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "doc": "The player clicks the grave object.",
       "src": "d2_RunGraveyardDialog.c:42"

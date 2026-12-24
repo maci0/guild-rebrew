@@ -133,7 +133,7 @@
     {
       "id": "d3-cached-model-refcount",
       "label": "Cached AGF model reference count",
-      "doc": "A model loaded by d3_LoadCachedModel is linked into d3_ModelList and gets d3_ReleaseAGFMesh as its release callback at +0x1ec.",
+      "doc": "A model loaded by d3_LoadCachedModel is linked into d3_ModelListSentinel and gets d3_ReleaseAGFMesh as its release callback at +0x1ec.",
       "machine": "d3-cached-model-refcount"
     },
     {

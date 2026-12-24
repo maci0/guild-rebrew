@@ -179,7 +179,7 @@
       "calls": [
         "d3_EnumerateDisplayAdapters",
         "d3_CreateGraphicsDevice",
-        "ReportClientMessage",
+        "ReportMessage",
         "d3_ClearDisplayAdapterList",
         "m_ShutdownAllocator",
         "ShutdownClientLogAndErrorHandler"
@@ -295,7 +295,7 @@
     "The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_CreateGameWindowAndDevice.c:289 to main_CreateGameWindowAndDevice.c:293), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.",
     "Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_CreateGameWindowAndDevice.c:296 to main_CreateGameWindowAndDevice.c:318).",
     "The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_CreateGameWindowAndDevice.c:322 to main_CreateGameWindowAndDevice.c:324).",
-    "GOLD uses DirectDraw and main_InitGraphicsAndUi (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.",
+    "GOLD uses DirectDraw and main_CreateGameWindowAndDevice (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.",
     "The file sits under Units/m_alloc by address. It is client start code."
   ]
 }

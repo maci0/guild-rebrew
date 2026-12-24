@@ -21,14 +21,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_WeatherState.snow (snow effect handle) is set."
+      "doc": "gm_HourlyWeatherSlots.snow_effect (snow effect handle) is set."
     },
     {
       "name": "rain",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_WeatherState.rain (rain effect handle) is set."
+      "doc": "gm_HourlyWeatherSlots.rain_effect (rain effect handle) is set."
     },
     {
       "name": "sky",

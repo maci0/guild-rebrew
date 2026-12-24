@@ -152,7 +152,7 @@
         "result = 0"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Reports \"MASTER: Function already registrated\".",
       "src": "main_RunFrameLoop.c:299"

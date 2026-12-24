@@ -9,7 +9,7 @@
   "sources": [
     {
       "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
-      "function": "d2_UpdateMarktplatzInteractions",
+      "function": "d2_HandleMarketSquareObjects",
       "module": "GOLD",
       "va": "0x0059a950",
       "basis": "source"
@@ -29,7 +29,7 @@
   "events": [
     {
       "id": "update",
-      "label": "d2_UpdateMarktplatzInteractions(building)",
+      "label": "d2_HandleMarketSquareObjects(building)",
       "doc": "One frame of the market square scene."
     }
   ],

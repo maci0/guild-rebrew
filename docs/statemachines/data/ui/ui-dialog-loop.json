@@ -220,7 +220,7 @@
         "ret = 0"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Message MASTER: Function already registrated.",
       "src": "main_RunFrameLoop.c:298"

@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "ReportClientMessage",
+      "function": "ReportMessage",
       "file": "src/Develop/Units/Error/Error.c",
       "module": "GOLDTL",
       "va": "0x0041d9e0",
@@ -123,7 +123,7 @@
     },
     {
       "id": "report-message",
-      "label": "ReportClientMessage(msg)",
+      "label": "ReportMessage(msg)",
       "doc": "Server name: ReportMessage."
     },
     {

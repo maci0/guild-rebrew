@@ -102,7 +102,7 @@
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
-      "function": "d2_UpdateMarktplatzInteractions",
+      "function": "d2_HandleMarketSquareObjects",
       "module": "GOLD",
       "va": "0x0059a950",
       "basis": "source"

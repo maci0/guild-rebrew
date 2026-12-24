@@ -240,6 +240,6 @@
   "notes": [
     "Callers in this file set use opcode 0 with a type id (market goods), 5 alone (timed objects in use), 7 with 4 and state 0x1d (graves), 4 with state 0x11 and 0 with 0xff.",
     "The flag meanings come from gm_NextEntityQueryMatch (spiel.c, GoldTL 0x00502850 RELOC), whose server names for the three bytes are gm_ObjectQueryScanArray, gm_ObjectQueryIncludeChildren and gm_ObjectQueryAllowUnfilteredMatch (same order as gm_QueryFilterFlag1, 2, 3 in rebrew-data.toml).",
-    "This is the T&L build of gm_ff_Objekt (server 0x10016460)."
+    "The server build is at 0x10016460; its log text names the function gm_ff_Objekt."
   ]
 }

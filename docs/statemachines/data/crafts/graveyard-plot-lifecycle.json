@@ -257,7 +257,7 @@
         "paid = cost"
       ],
       "calls": [
-        "FindSlotEntryFiltered",
+        "gv_FindSlotEntryFiltered",
         "gm_SubObjectNoKill",
         "gm_AddObjekt",
         "he_NotifyFriedhofEvent08"

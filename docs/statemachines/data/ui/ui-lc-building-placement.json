@@ -220,7 +220,7 @@
       "id": "model-error",
       "label": "Model missing",
       "kind": "final",
-      "doc": "No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportClientMessage and 0 is returned.",
+      "doc": "No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportMessage and 0 is returned.",
       "src": "0x00598b21"
     }
   ],
@@ -251,7 +251,7 @@
       "guard": "groups == 0",
       "calls": [
         "vfs_ResolvePath",
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7).",
       "src": "0x00598afd"
@@ -308,7 +308,7 @@
       "to": "model-error",
       "guard": "!load_ok",
       "calls": [
-        "ReportClientMessage",
+        "ReportMessage",
         "d3_DestroyObject"
       ],
       "doc": "The chosen variant model fails to load; the pennants are removed.",

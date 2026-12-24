@@ -100,7 +100,7 @@
     {
       "id": "closed",
       "label": "Closed",
-      "doc": "All four table pointers are null. gm_ff_Objekt, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state."
+      "doc": "All four table pointers are null. gm_QueryEntities, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state."
     },
     {
       "id": "opening",

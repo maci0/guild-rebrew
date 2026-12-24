@@ -24,6 +24,7 @@
     },
     {
       "function": "gm_AllocClientSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050a7e0",
       "basis": "native"
@@ -37,6 +38,7 @@
     },
     {
       "function": "gm_BeginPlayerTurn",
+      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
       "module": "GOLDTL",
       "va": "0x00540020",
       "basis": "native"

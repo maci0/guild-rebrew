@@ -25,7 +25,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
+      "file": "src/Develop/Units/d3/d3_ClearSelectionBox.c",
       "function": "d3_ClearSelectionBox",
       "module": "GOLD",
       "va": "0x0052ef00",

@@ -273,7 +273,7 @@
         "outcome = 2"
       ],
       "calls": [
-        "ReportClientMessage"
+        "ReportMessage"
       ],
       "doc": "Text: amt_calc_zuenfte(): could not find a free place...",
       "src": "aemter.c:4310"

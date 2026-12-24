@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry."
+      "doc": "gv_FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry."
     },
     {
       "name": "form_ok",
@@ -170,7 +170,7 @@
       ],
       "src": "0x0058eea5",
       "calls": [
-        "FindSlotEntryFiltered"
+        "gv_FindSlotEntryFiltered"
       ],
       "doc": "The game looks for the player's rented grave in this building."
     },
