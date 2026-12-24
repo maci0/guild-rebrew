@@ -7,3 +7,16 @@ impl = "void d2_WindowScrollChangedNoop(int index) { (void) index; }"
 
 [specials.am_RunBuergermeisterUpgrade]
 impl = "int am_RunBuergermeisterUpgrade(void) { return 0; }"
+
+# The linker folded these into equal functions. Native returns 0 from the first two and nothing from the others.
+[specials.ch_LeaveLowPolyUnchanged]
+impl = "int ch_LeaveLowPolyUnchanged(char* e) { (void) e; return 0; }"
+
+[specials.d2_NoopTargetPickerCallback]
+impl = "int d2_NoopTargetPickerCallback(void) { return 0; }"
+
+[specials.d3_InflateObjectTree]
+impl = "void d3_InflateObjectTree(int a) { (void) a; }"
+
+[specials.gm_RunRoundPostActionsNoop]
+impl = "void gm_RunRoundPostActionsNoop(void) {}"
