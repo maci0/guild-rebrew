@@ -542,7 +542,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearSelectionBox.c
     src/Develop/Units/d3/d3_ResetSelectionBox.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_texture_release.c
-    src/Develop/Units/d3/d3_ReleaseSceneResource.c)
+    src/Develop/Units/d3/d3_ReleaseSceneResourceData.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CalculateAnimNormals.c
     src/Develop/Units/d3/d3_GetModelRadius.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_AttachCachedModelParts.c
@@ -585,8 +585,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
     src/Develop/Units/d3/d3_SetViewport.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_SelectSceneContext.c
-    src/Develop/Units/d3/d3_SelectTavernCardTableCity.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
