@@ -113,15 +113,8 @@ __inline static void copy0(void* dst, void* src, int size)
 	(out)[1] = (a)[1] + (b)[1];                                                                                        \
 	(out)[2] = (a)[2] + (b)[2]
 
-__inline static float float_min(float a, float b)
-{
-	return a > b ? b : a;
-}
-
-__inline static float float_max(float a, float b)
-{
-	return a < b ? b : a;
-}
+#define MIN(a, b) ((a) > (b) ? (b) : (a))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 #define VEC_MADD(out, scale, v, base)                                                                                  \
 	(out)[0] = (scale) * (v)[0] + (base)[0];                                                                           \
@@ -207,8 +200,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	span = floor->span;
 	side = floor->side;
 	lights = floor->lights;
-	textures = floor->textures;
 	heights = floor->heights;
+	textures = floor->textures;
 	mask = floor->mask;
 	if (floor->unlit) {
 		d3_FloorAmbient[0] = 0.0f;
@@ -270,17 +263,14 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				VEC_SCALE(step_y, scale, d3_FloorAxisY);
 				vertex = chunk->vertices;
 				row_cell = (y0 * side + x0) & mask;
-				y = 0;
-				if (y < ny) {
-					y = 0;
-					do {
+				for (y = 0; y < ny; y++) {
+					{
 						position[0] = base[0];
 						position[1] = base[1];
 						position[2] = base[2];
 						cell = row_cell;
-						x = 0;
-						if (x < nx) {
-							do {
+						for (x = 0; x < nx; x++) {
+							{
 								height = (float) heights[cell];
 								VEC_SCALE(a, height, d3_FloorAxisZ);
 								vertex->x = position[0] + a[0];
@@ -290,13 +280,11 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								VEC_ADD(position, position, step_x);
 								cell = (cell + step) & mask;
 								vertex++;
-								x++;
-							} while (x < nx);
+							}
 						}
 						VEC_ADD(base, base, step_y);
 						row_cell = (row_cell + step * side) & mask;
-						y++;
-					} while (y < ny);
+					}
 				}
 				if (step > 0 && changed) {
 					chunk->face_count = 0;
@@ -745,8 +733,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 			if (floor->chunks[row][col].step == 0) {
 				continue;
 			}
-			d3_FrameMinDepth = float_min(floor->chunks[row][col].min_depth, d3_FrameMinDepth);
-			d3_FrameMaxDepth = float_max(floor->chunks[row][col].max_depth, d3_FrameMaxDepth);
+			d3_FrameMinDepth = MIN(floor->chunks[row][col].min_depth, d3_FrameMinDepth);
+			d3_FrameMaxDepth = MAX(floor->chunks[row][col].max_depth, d3_FrameMaxDepth);
 			clip_planes = &d3_FrustumPlaneSets[floor->chunks[row][col].clip_mask & 0x3f];
 			face_count = floor->chunks[row][col].face_count;
 			count = floor->chunks[row][col].vertex_count;
