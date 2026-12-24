@@ -92,23 +92,23 @@ void d3_ResetRenderStates(unsigned char* flags)
 	}
 	copy_size = 8;
 #ifdef NOASM
-    {
-    	char* copy_dst_ = (char*) (&d3_RenderQualityFlags);
-    	const char* copy_src_ = (const char*) (flags);
-    	int copy_len_ = (int) (copy_size);
+	{
+		char* copy_dst_ = (char*) (&d3_RenderQualityFlags);
+		const char* copy_src_ = (const char*) (flags);
+		int copy_len_ = (int) (copy_size);
 
-    	while (copy_len_-- > 0) {
-    		*copy_dst_++ = *copy_src_++;
-    	}
-    }
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
 #else
-    /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
      * destination boundary, then dwords, then the tail. Inputs: edi
      * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
      * the compiler saves the ebx, esi and edi it sees used. Asm because the
      * original likely used an inline asm copy macro, and no MSVC 6 memcpy
      * spelling emits this sequence (docs/handwritten-asm.md). */
-    /* clang-format off */
+	/* clang-format off */
     __asm {
         mov edi, offset d3_RenderQualityFlags ; edi = destination
         mov esi, flags                        ; esi = source
@@ -126,7 +126,7 @@ void d3_ResetRenderStates(unsigned char* flags)
         add ecx, ebx                          ; ecx = remaining bytes
         rep movsb                             ; copy one byte at a time
     }
-    /* clang-format on */
+	/* clang-format on */
 #endif
 }
 /* Layout scaffolding: shifts the next source object to its reference

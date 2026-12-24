@@ -26,8 +26,8 @@ typedef struct {
 } D3_INIT_CONFIG;
 /* SIZE 0x58 */
 
-#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 extern D3_INIT_CONFIG d3_InitConfig;
 extern char g_1042fc4;
