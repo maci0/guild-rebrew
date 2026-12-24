@@ -242,8 +242,8 @@
   ],
   "notes": [
     "The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (Dd_vesa.c:2131 to Dd_vesa.c:2139).",
-    "These functions exist only in the GOLD target. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.",
+    "Only GOLD and GOLDDE have rows for these functions. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.",
     "dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, Dd_vesa.c:2041) is summarized in the driver state and belongs to another slice.",
-    "dd_Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0), a fixed character to glyph index table without state."
+    "Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0), a fixed character to glyph index table without state."
   ]
 }
