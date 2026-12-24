@@ -129,6 +129,7 @@ through `IDirect3DDevice8`.
 | `d3_CloseBookPagerDialog` | T&L first restores the page textures in the materials of the book |
 | `d3_DestroySnowEffect` | Gold then renews colour keys, floor tiles and floor mipmaps |
 | `d3_InflateObjectTree` | empty in T&L |
+| `d3_Init` | Gold selects the driver and device, sets the display mode, allocates the polygon lists and fills the floor noise table; T&L finds the device ready and sets up light buffers, render states, the shadow texture format and the vertex buffer |
 | `d3_PrecacheAllSceneTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
 | `d3_ReleaseMeshSlotTextures` | T&L also releases two buffers and clears two members |
 | `d3_ResetSkyDomeNormals` | Gold also fills the screen vertices |

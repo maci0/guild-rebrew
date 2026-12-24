@@ -19,10 +19,41 @@ extern char d3_SceneObjectHeadSentinel;
 void d3_ClearSceneState(void);
 void d3_DisposeObject(void*);
 
+extern float d3_SceneFogStart;
+extern float d3_SceneFogEnd;
+extern char d3_SceneContextSwitched;
+extern int d3_DebugSelectedNode;
+extern int d3_ShadowSupermapDepth;
+extern int d3_InteriorSupermap;
+extern unsigned char d3_CurrentLightingPreset[672];
+extern unsigned char d3_ActiveFogPalette[72];
+extern VECTOR3 d3_SceneLightingVec;
+int d3_SceneFogMode = 4;
+int d3_SceneFogFlags = 15;
+void d3_ClearAuxSlotState(char*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_SetActiveCamera(char*);
+void d3_TraverseSceneObjects(char*, int, int, void*);
+void d3_SetFog(int, int, int);
+void d3sm_Destroy(void*);
+void d3sm_Rebuild(void*, int);
+
 #ifdef REBREW_GOLD
 extern int d3_SceneRenderLock;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
+extern unsigned char g_633450;
+extern int g_fb9900;
+extern int g_fb9904;
+extern int g_fb9908;
+extern int g_6334a0;
+extern float d3_SceneFogDistance;
+extern int g_fc2de0;
+extern int g_fc2dc8;
+extern int g_fc2dcc;
+extern int g_633414;
+extern unsigned int g_6339dc;
 void d3_FreeObjectLightNodes(void);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 void d3_DestroyFloor(char*);
@@ -31,82 +62,30 @@ void d3_InflateObject(char*);
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light);
 void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
 void d3_InitializeSceneLevel(char*);
-void d3_SetNodePosition(char*, float*);
-void d3_SetObjectRotation(char*, float*);
-void d3_SetActiveCamera(char*);
-void d3sm_Destroy(void*);
-void d3sm_Rebuild(void*, int);
 void* d3sm_CreateMap(int, int, int);
-void d3_ClearAuxSlotState(char*);
-void d3_TraverseSceneObjects(char*, int, int, void*);
-void d3_SetFog(int, int, int);
-#define I32(p) (*(int*) (p))
-#define U32(p) (*(unsigned int*) (p))
-#define U8(p) (*(unsigned char*) (p))
-#define F32(p) (*(float*) (p))
-
-extern char d3_DebugSelectedNode[];
-extern char d3_SceneContextSwitched[];
-extern char d3_SceneFogStart[];
-extern char d3_SceneFogEnd[];
-extern char d3_ShadowSupermapDepth[];
-extern unsigned char d3_CurrentLightingPreset[672];
-extern unsigned char d3_ActiveFogPalette[72];
-extern unsigned char g_633450;
-extern int g_fb9900;
-extern int g_fb9904;
-extern int g_fb9908;
-extern int g_fc52f0;
-extern int d3_SceneLightingVec;
-extern int g_633b20;
-extern int g_633b24;
-extern int g_6334a0;
-int d3_SceneFogMode = 4;
-int d3_SceneFogFlags = 15;
-extern float d3_SceneFogDistance;
-extern int d3_InteriorSupermap;
-extern int g_fc2de0;
-extern int g_fc2dc8;
-extern int g_fc2dcc;
-extern int g_633414;
-extern unsigned int g_6339dc;
+#define SCENE_FOG_COLOR g_6334a0
+#define d3_RenderedFaceCount g_fc2dcc
+#define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*) (ctx))
 #else
-extern float d3_SceneFogStart;
-extern float d3_SceneFogEnd;
-extern char d3_InteriorSupermap[];
-extern int d3_ShadowSupermapDepth;
-extern char d3_SceneContextSwitched;
-extern char d3_CurrentLightingPreset[672];
-extern Pal_1041d20 d3_ActiveFogPalette[6];
-extern int d3_DebugSelectedNode;
-int d3_SceneFogMode = 4;
-int d3_SceneFogFlags = 15;
-extern float d3_SceneLightingVec;
-extern float g_6b86c8;
-extern float g_6b86cc;
 void d3_ReleaseRenderDeviceContext(int);
 void d3_FreeSkyDome(int);
-void d3_ClearAuxSlotState();
 void d3_InitSceneLevel(void*);
-void d3_SetNodePosition(int, void*);
-void d3_SetObjectRotation(int, void*);
-void d3_SetActiveCamera(int);
-void d3sm_Rebuild(int, int);
-void d3_TraverseSceneObjects(int, int, int, int);
-void d3sm_Destroy(int);
-int d3_SetFog(int, int, int);
+#define SCENE_FOG_COLOR (*(int*) ((int) &d3_UniverseStateFlags + 4))
+
+#pragma optimize("y", off)
+#endif
 
 typedef struct {
 	char pad0[0x80];
 	char* f80;
 	char* f84;
 	int f88;
-	int f8c;
-	int f90;
-	int f94;
-	int f98;
-	int f9c;
-	int fa0;
+	float f8c;
+	float f90;
+	float f94;
+	float f98;
+	float f9c;
+	float fa0;
 	char* fa4;
 	char* fa8;
 	int fac;
@@ -128,12 +107,12 @@ typedef struct {
 	int f3d0;
 	char pad3d4[4];
 	int f3d8;
+#ifdef REBREW_GOLD
+	unsigned char f3dc;
+#endif
 } SceneCtx4432d0;
 
 #define CTX_TABLE ((SceneCtx4432d0*) d3_Universes)
-
-#pragma optimize("y", off)
-#endif
 
 /* ADDRESS: GOLD 0x004478e0 */
 /* ADDRESS: GOLDDE 0x004478e0 */
@@ -141,308 +120,18 @@ typedef struct {
 /* ADDRESS: GOLDDETL 0x0043b720 */
 char d3_SelectSceneContext(int index, char force)
 {
-#ifdef REBREW_GOLD
-	char* camera;
-
 	if (index >= 0x40) {
 		return 0;
 	}
 	if (index != d3_CurrentContextIndex) {
+#ifdef REBREW_GOLD
 		if (!force && g_fb9900 != 0 && g_fb9908 != 0) {
 			m_FreeTracked((void*) g_fb9908);
 			g_fb9908 = 0;
 			g_fb9900 = 0;
 			g_fb9904 = 0;
 		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x80) = g_fc52f0;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x84) = (int) d3_SceneRootSentinelTail;
-		if (I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x80) == (int) d3_SceneRootSentinel &&
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x84) == (int) d3_SceneRootSentinel) {
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x84) = 0;
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x80) = 0;
-		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = (int) d3_SceneRenderListHead;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = (int) d3_SceneRenderListTail;
-		if (I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) == ((int) d3_SceneRenderListTailSentinel) &&
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) == ((int) d3_SceneRenderListTailSentinel)) {
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = 0;
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = 0;
-		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xac) = d3_CurrentFloor;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xb8) = d3_ActiveSky;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d8) = d3_UniverseStateFlags;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xbc) = I32(&d3_SceneAmbientColor.x);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc0) = I32(&d3_SceneAmbientColor.y);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc4) = I32(&d3_SceneAmbientColor.z);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc8) = d3_SceneLightingVec;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xcc) = g_633b20;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd0) = g_633b24;
-		{
-			int copyBytes = 0x2a0;
-			char* copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x128;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (copyPtr);
-				const char* copy_src_ = (const char*) (d3_CurrentLightingPreset);
-				int copy_len_ = (int) (copyBytes);
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-         * destination boundary, then dwords, then the tail. Inputs: edi
-         * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-         * edi; the compiler saves the ebx, esi and edi it sees used. Asm
-         * because the original likely used an inline asm copy macro, and no
-         * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
-         * asm.md). */
-			/* clang-format off */
-        __asm {
-            mov edi, copyPtr      ; edi = destination
-            mov esi, offset d3_CurrentLightingPreset ; esi = source
-            mov ebx, copyBytes    ; ebx = byte count
-            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
-            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
-            sub ebx, ecx          ; bytes left after the head
-            jle short copy_tail_0 ; too short for the aligned path: do it all bytewise
-            rep movsb             ; copy one byte at a time
-            mov ecx, ebx          ; ecx = bytes after the head
-            and ebx, 3            ; ebx = tail bytes
-            shr ecx, 2            ; ecx = whole dwords
-            rep movsd             ; copy four bytes at a time
-        copy_tail_0:
-            add ecx, ebx          ; ecx = remaining bytes
-            rep movsb             ; copy one byte at a time
-        }
-		/* clang-format on */
 #endif
-		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd4) = g_6334a0;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd8) = I32(d3_SceneFogStart);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xdc) = I32(d3_SceneFogEnd);
-		{
-			char* copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xe0;
-			int copyBytes = 0x48;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (copyPtr);
-				const char* copy_src_ = (const char*) (d3_ActiveFogPalette);
-				int copy_len_ = (int) (copyBytes);
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-         * destination boundary, then dwords, then the tail. Inputs: edi
-         * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-         * edi; the compiler saves the ebx, esi and edi it sees used. Asm
-         * because the original likely used an inline asm copy macro, and no
-         * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
-         * asm.md). */
-			/* clang-format off */
-        __asm {
-            mov edi, copyPtr      ; edi = destination
-            mov esi, offset d3_ActiveFogPalette ; esi = source
-            mov ebx, copyBytes    ; ebx = byte count
-            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
-            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
-            sub ebx, ecx          ; bytes left after the head
-            jle short copy_tail_1 ; too short for the aligned path: do it all bytewise
-            rep movsb             ; copy one byte at a time
-            mov ecx, ebx          ; ecx = bytes after the head
-            and ebx, 3            ; ebx = tail bytes
-            shr ecx, 2            ; ecx = whole dwords
-            rep movsd             ; copy four bytes at a time
-        copy_tail_1:
-            add ecx, ebx          ; ecx = remaining bytes
-            rep movsb             ; copy one byte at a time
-        }
-		/* clang-format on */
-#endif
-		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3cc) = d3_SceneFogMode;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d0) = d3_SceneFogFlags;
-		U8(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3dc) = g_633450;
-		camera = (char*) d3_MegaCamera;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x88) = (int) camera;
-		if (camera != 0) {
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x8c) = I32(camera + 0x4c);
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x90) = I32(camera + 0x50);
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x94) = I32(camera + 0x54);
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x98) = I32(camera + 0x84);
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x9c) = I32(camera + 0x88);
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa0) = I32(camera + 0x8c);
-		}
-		if (I32(d3_Universes + index * 0x3e0 + 0x80) == 0) {
-			d3_InitializeSceneLevel(d3_Universes + index * 0x3e0);
-		}
-		g_fc52f0 = I32(d3_Universes + index * 0x3e0 + 0x80);
-		d3_SceneRootSentinelTail = (char*) I32(d3_Universes + index * 0x3e0 + 0x84);
-		d3_SceneRenderListHead = (char*) I32(d3_Universes + index * 0x3e0 + 0xa4);
-		d3_SceneRenderListTail = (char*) I32(d3_Universes + index * 0x3e0 + 0xa8);
-		d3_CurrentFloor = I32(d3_Universes + index * 0x3e0 + 0xac);
-		d3_ActiveSky = I32(d3_Universes + index * 0x3e0 + 0xb8);
-		d3_SceneFogMode = I32(d3_Universes + index * 0x3e0 + 0x3cc);
-		d3_SceneFogFlags = I32(d3_Universes + index * 0x3e0 + 0x3d0);
-		d3_UniverseStateFlags = I32(d3_Universes + index * 0x3e0 + 0x3d8);
-		I32(&d3_SceneAmbientColor.x) = I32(d3_Universes + index * 0x3e0 + 0xbc);
-		I32(&d3_SceneAmbientColor.y) = I32(d3_Universes + index * 0x3e0 + 0xc0);
-		I32(&d3_SceneAmbientColor.z) = I32(d3_Universes + index * 0x3e0 + 0xc4);
-		d3_SceneLightingVec = I32(d3_Universes + index * 0x3e0 + 0xc8);
-		d3_ActiveCamera = 0;
-		g_633b20 = I32(d3_Universes + index * 0x3e0 + 0xcc);
-		g_633b24 = I32(d3_Universes + index * 0x3e0 + 0xd0);
-		d3_SceneFogDistance =
-			d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
-		{
-			int copyBytes = 0x48;
-			char* copyPtr = d3_Universes + index * 0x3e0 + 0xe0;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (d3_ActiveFogPalette);
-				const char* copy_src_ = (const char*) (copyPtr);
-				int copy_len_ = (int) (copyBytes);
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-         * destination boundary, then dwords, then the tail. Inputs: edi
-         * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-         * edi; the compiler saves the ebx, esi and edi it sees used. Asm
-         * because the original likely used an inline asm copy macro, and no
-         * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
-         * asm.md). */
-			/* clang-format off */
-        __asm {
-            mov edi, offset d3_ActiveFogPalette ; edi = destination
-            mov esi, copyPtr      ; esi = source
-            mov ebx, copyBytes    ; ebx = byte count
-            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
-            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
-            sub ebx, ecx          ; bytes left after the head
-            jle short copy_tail_2 ; too short for the aligned path: do it all bytewise
-            rep movsb             ; copy one byte at a time
-            mov ecx, ebx          ; ecx = bytes after the head
-            and ebx, 3            ; ebx = tail bytes
-            shr ecx, 2            ; ecx = whole dwords
-            rep movsd             ; copy four bytes at a time
-        copy_tail_2:
-            add ecx, ebx          ; ecx = remaining bytes
-            rep movsb             ; copy one byte at a time
-        }
-		/* clang-format on */
-#endif
-		}
-		{
-			char* copyPtr = d3_Universes + index * 0x3e0 + 0x128;
-			int copyBytes = 0x2a0;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (d3_CurrentLightingPreset);
-				const char* copy_src_ = (const char*) (copyPtr);
-				int copy_len_ = (int) (copyBytes);
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-         * destination boundary, then dwords, then the tail. Inputs: edi
-         * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-         * edi; the compiler saves the ebx, esi and edi it sees used. Asm
-         * because the original likely used an inline asm copy macro, and no
-         * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
-         * asm.md). */
-			/* clang-format off */
-        __asm {
-            mov edi, offset d3_CurrentLightingPreset ; edi = destination
-            mov esi, copyPtr      ; esi = source
-            mov ebx, copyBytes    ; ebx = byte count
-            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
-            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
-            sub ebx, ecx          ; bytes left after the head
-            jle short copy_tail_3 ; too short for the aligned path: do it all bytewise
-            rep movsb             ; copy one byte at a time
-            mov ecx, ebx          ; ecx = bytes after the head
-            and ebx, 3            ; ebx = tail bytes
-            shr ecx, 2            ; ecx = whole dwords
-            rep movsd             ; copy four bytes at a time
-        copy_tail_3:
-            add ecx, ebx          ; ecx = remaining bytes
-            rep movsb             ; copy one byte at a time
-        }
-		/* clang-format on */
-#endif
-		}
-		d3_CurrentContextIndex = index;
-		d3_ActiveScene = (int) (d3_Universes + index * 0x3e0);
-		if (I32(d3_DebugSelectedNode) == d3_MegaCamera) {
-			I32(d3_DebugSelectedNode) = I32(d3_Universes + index * 0x3e0 + 0x88);
-		}
-		d3_MegaCamera = I32(d3_Universes + index * 0x3e0 + 0x88);
-		if (d3_MegaCamera != 0) {
-			d3_SetNodePosition((char*) d3_MegaCamera, (float*) (d3_Universes + index * 0x3e0 + 0x8c));
-			d3_SetObjectRotation((char*) d3_MegaCamera, (float*) (d3_Universes + index * 0x3e0 + 0x98));
-			d3_SetActiveCamera((char*) d3_MegaCamera);
-		}
-		if (force) {
-			goto done;
-		}
-		if (d3_CurrentFloor == 0) {
-			if (d3_InteriorSupermap != 0) {
-				d3sm_Rebuild((void*) d3_InteriorSupermap, 0);
-			}
-			else {
-				d3_InteriorSupermap = (int) d3sm_CreateMap(0, -I32(d3_ShadowSupermapDepth), 1);
-				d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
-			}
-		}
-		else if (d3_InteriorSupermap != 0) {
-			d3sm_Destroy((void*) d3_InteriorSupermap);
-			d3_InteriorSupermap = 0;
-		}
-		g_fc2dc8 = g_fc2de0;
-		g_fc2dcc = 0;
-		d3_SetFog(
-			I32(d3_Universes + index * 0x3e0 + 0xd8),
-			I32(d3_Universes + index * 0x3e0 + 0xdc),
-			I32(d3_Universes + index * 0x3e0 + 0xd4)
-		);
-	}
-	else if (force) {
-		goto done;
-	}
-	U8(d3_SceneContextSwitched) = 0;
-	if (g_633450 != 0) {
-		if (g_633414 != 0 && d3_SceneRenderLock <= 0) {
-			if ((g_6339dc++ & 0xf) == 0) {
-				d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) g_633414 + 0x2c))((void*) g_633414);
-				if (d3d_LastResult != 0) {
-					d3d_LogResultError(
-						"D:\\develop\\Units\\d3\\d3_interface.c",
-						0x2aa,
-						"d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)"
-					);
-				}
-			}
-		}
-	}
-	U8(d3_SceneContextSwitched) = 1;
-done:
-	return 1;
-#else
-	if (index >= 0x40) {
-		return 0;
-	}
-	if (index != d3_CurrentContextIndex) {
 		CTX_TABLE[d3_CurrentContextIndex].f80 = d3_ObjectListHead;
 		CTX_TABLE[d3_CurrentContextIndex].f84 = d3_SceneRootSentinelTail;
 		if (CTX_TABLE[d3_CurrentContextIndex].f80 == d3_SceneRootSentinel &&
@@ -463,12 +152,12 @@ done:
 		CTX_TABLE[d3_CurrentContextIndex].fbc = d3_SceneAmbientColor.x;
 		CTX_TABLE[d3_CurrentContextIndex].fc0 = d3_SceneAmbientColor.y;
 		CTX_TABLE[d3_CurrentContextIndex].fc4 = d3_SceneAmbientColor.z;
-		CTX_TABLE[d3_CurrentContextIndex].fc8 = d3_SceneLightingVec;
-		CTX_TABLE[d3_CurrentContextIndex].fcc = g_6b86c8;
-		CTX_TABLE[d3_CurrentContextIndex].fd0 = g_6b86cc;
+		CTX_TABLE[d3_CurrentContextIndex].fc8 = d3_SceneLightingVec.x;
+		CTX_TABLE[d3_CurrentContextIndex].fcc = d3_SceneLightingVec.y;
+		CTX_TABLE[d3_CurrentContextIndex].fd0 = d3_SceneLightingVec.z;
 		{
-			char* cp = CTX_TABLE[d3_CurrentContextIndex].f128;
 			int cn = 0x2a0;
+			char* cp = CTX_TABLE[d3_CurrentContextIndex].f128;
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (cp);
@@ -508,7 +197,7 @@ done:
 			/* clang-format on */
 #endif
 		}
-		CTX_TABLE[d3_CurrentContextIndex].fd4 = *(int*) ((int) &d3_UniverseStateFlags + 0x4);
+		CTX_TABLE[d3_CurrentContextIndex].fd4 = SCENE_FOG_COLOR;
 		CTX_TABLE[d3_CurrentContextIndex].fd8 = *(int*) &d3_SceneFogStart;
 		CTX_TABLE[d3_CurrentContextIndex].fdc = *(int*) &d3_SceneFogEnd;
 		{
@@ -555,14 +244,17 @@ done:
 		}
 		CTX_TABLE[d3_CurrentContextIndex].f3cc = d3_SceneFogMode;
 		CTX_TABLE[d3_CurrentContextIndex].f3d0 = d3_SceneFogFlags;
+#ifdef REBREW_GOLD
+		CTX_TABLE[d3_CurrentContextIndex].f3dc = g_633450;
+#endif
 		CTX_TABLE[d3_CurrentContextIndex].f88 = d3_MegaCamera;
 		if (d3_MegaCamera != 0) {
-			CTX_TABLE[d3_CurrentContextIndex].f8c = *(int*) (d3_MegaCamera + 0x4c);
-			CTX_TABLE[d3_CurrentContextIndex].f90 = *(int*) (d3_MegaCamera + 0x50);
-			CTX_TABLE[d3_CurrentContextIndex].f94 = *(int*) (d3_MegaCamera + 0x54);
-			CTX_TABLE[d3_CurrentContextIndex].f98 = *(int*) (d3_MegaCamera + 0x84);
-			CTX_TABLE[d3_CurrentContextIndex].f9c = *(int*) (d3_MegaCamera + 0x88);
-			CTX_TABLE[d3_CurrentContextIndex].fa0 = *(int*) (d3_MegaCamera + 0x8c);
+			CTX_TABLE[d3_CurrentContextIndex].f8c = *(float*) (d3_MegaCamera + 0x4c);
+			CTX_TABLE[d3_CurrentContextIndex].f90 = *(float*) (d3_MegaCamera + 0x50);
+			CTX_TABLE[d3_CurrentContextIndex].f94 = *(float*) (d3_MegaCamera + 0x54);
+			CTX_TABLE[d3_CurrentContextIndex].f98 = *(float*) (d3_MegaCamera + 0x84);
+			CTX_TABLE[d3_CurrentContextIndex].f9c = *(float*) (d3_MegaCamera + 0x88);
+			CTX_TABLE[d3_CurrentContextIndex].fa0 = *(float*) (d3_MegaCamera + 0x8c);
 		}
 		if (CTX_TABLE[index].f80 == 0) {
 			d3_InitSceneLevel(&CTX_TABLE[index]);
@@ -579,10 +271,14 @@ done:
 		d3_SceneAmbientColor.x = CTX_TABLE[index].fbc;
 		d3_SceneAmbientColor.y = CTX_TABLE[index].fc0;
 		d3_SceneAmbientColor.z = CTX_TABLE[index].fc4;
-		d3_SceneLightingVec = CTX_TABLE[index].fc8;
-		g_6b86c8 = CTX_TABLE[index].fcc;
+		d3_SceneLightingVec.x = CTX_TABLE[index].fc8;
 		d3_ActiveCamera = 0;
-		g_6b86cc = CTX_TABLE[index].fd0;
+		d3_SceneLightingVec.y = CTX_TABLE[index].fcc;
+		d3_SceneLightingVec.z = CTX_TABLE[index].fd0;
+#ifdef REBREW_GOLD
+		d3_SceneFogDistance =
+			d3_SceneAmbientColor.x * 0.3f + d3_SceneAmbientColor.y * 0.59f + d3_SceneAmbientColor.z * 0.11f;
+#endif
 		{
 			int cn = 0x48;
 			char* cp = CTX_TABLE[index].fe0;
@@ -674,35 +370,52 @@ done:
 		}
 		d3_MegaCamera = CTX_TABLE[index].f88;
 		if (d3_MegaCamera != 0) {
-			d3_SetNodePosition(d3_MegaCamera, &CTX_TABLE[index].f8c);
-			d3_SetObjectRotation(d3_MegaCamera, &CTX_TABLE[index].f98);
-			d3_SetActiveCamera(d3_MegaCamera);
+			d3_SetNodePosition((char*) d3_MegaCamera, &CTX_TABLE[index].f8c);
+			d3_SetObjectRotation((char*) d3_MegaCamera, &CTX_TABLE[index].f98);
+			d3_SetActiveCamera((char*) d3_MegaCamera);
 		}
 		if (force == 0) {
 			if (d3_CurrentFloor == 0) {
-				if (*(int*) &d3_InteriorSupermap != 0) {
-					d3sm_Rebuild(*(int*) &d3_InteriorSupermap, 0);
+				if (d3_InteriorSupermap != 0) {
+					d3sm_Rebuild((void*) d3_InteriorSupermap, 0);
 				}
 				else {
-					*(int*) &d3_InteriorSupermap = (int) d3sm_CreateMap(0, -*&d3_ShadowSupermapDepth, 1);
-					d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_ClearAuxSlotState);
+					d3_InteriorSupermap = (int) d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
+					d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
 				}
 			}
-			else if (*(int*) &d3_InteriorSupermap != 0) {
-				d3sm_Destroy(*(int*) &d3_InteriorSupermap);
-				*(int*) &d3_InteriorSupermap = 0;
+			else if (d3_InteriorSupermap != 0) {
+				d3sm_Destroy((void*) d3_InteriorSupermap);
+				d3_InteriorSupermap = 0;
 			}
+#ifdef REBREW_GOLD
+			g_fc2dc8 = g_fc2de0;
+#endif
 			d3_RenderedFaceCount = 0;
 			d3_SetFog(CTX_TABLE[index].fd8, CTX_TABLE[index].fdc, CTX_TABLE[index].fd4);
-			d3_SceneContextSwitched = 1;
 		}
-		return 1;
 	}
 	if (force == 0) {
+#ifdef REBREW_GOLD
+		d3_SceneContextSwitched = 0;
+		if (g_633450 != 0) {
+			if (g_633414 != 0 && d3_SceneRenderLock <= 0) {
+				if ((g_6339dc++ & 0xf) == 0) {
+					d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) g_633414 + 0x2c))((void*) g_633414);
+					if (d3d_LastResult != 0) {
+						d3d_LogResultError(
+							"D:\\develop\\Units\\d3\\d3_interface.c",
+							0x2aa,
+							"d3d_D3D->lpVtbl->EvictManagedTextures(d3d_D3D)"
+						);
+					}
+				}
+			}
+		}
+#endif
 		d3_SceneContextSwitched = 1;
 	}
 	return 1;
-#endif
 }
 #ifndef REBREW_GOLD
 #pragma optimize("", on)
@@ -849,7 +562,6 @@ typedef struct {
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx)                                                                      \
 	d3_VisitSceneObjects((char*) (s), (char*) (o), (mask), (char (*)(char*, void*))(fn), (ctx))
 #define d3_TransferObjectSceneCallback d3_RefreshObjectEffects
-#define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*) (ctx))
 #else
 void d3_VisitSceneObjects(D3_SCENE_CTX* scene, D3_SCENE_OBJ* node, int mask, void* callback, void* ctx);
 #endif
