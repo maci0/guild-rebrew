@@ -1,10 +1,5 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunBonusAmountDialog.c",
-    "verdict": "machine",
-    "machine": "ui-d2-bonus-amount-dialog"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-borrower-kredite-dialog"

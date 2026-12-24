@@ -5,16 +5,8 @@
  * the target object of each live task and hands it to the per-type progress
  * handler. One loop, eight-way dispatch on the task state.
  *
- * Status: the compiled body is exactly the native 4640 bytes; 616 of those
- * bytes match, and the rebrew verdict is STUB (equal length, below the
- * NEAR_MATCHING threshold). All eight dispatch bodies are transcribed in
- * native body order (5, 1, 2, 3, 6, 4, 7, 8) and the frame matches the native
- * 0x138. The reference stores -1 to aufgabe->timer as an immediate and keeps every
- * cm_RequestChTalkAction/cm_SendUpdateCutsceneEntitySlot (GOLDTL 0x004c67c0) call tail separate; here the state -1 test is
- * spelled ~aufgabe->type == 0, the two case-6 tails evaluate ent34(ziel_objekt) into anzahl
- * ahead of the call, and three argument sites spell ent34 out in place (the
- * case-4 aufgabe->c0c == 1 CompareVector argument and the two case-2 sites below),
- * so the compiler cannot share those tails either.
+ * The range check of state 2 tests weapon 0x174 last: the native code has that
+ * block behind the three ranged forms (GOLDTL 0x004d90f6).
  */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
@@ -38,9 +30,7 @@ unsigned int cut_RandMod(int);
 int gm_HasActiveSpecialObject(void*, int);
 char* gm_FindOrCreateEntitySlot(char*, char*);
 int cut_AssignTargetOrder(char*, char*, char*, int, int);
-char d3sm_3D2SuperMap(char*, float*, int*, int*, int*);
 int gm_FindBestBalancedTile(char*, int, int, int, unsigned int*, unsigned int*);
-char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
 int gm_EntitiesDifferByOwnerPtr(char*, char*);
 int cm_SendCutCommand51(int, void*);
@@ -70,10 +60,8 @@ typedef struct MsgRec {
 	int f[11];
 } MsgRec;
 
-static int ent34(char* entity_zeiger)
-{
-	return *(int*) (*(int*) (entity_zeiger + 0x184) + 0x34);
-}
+/* Scene object of an entity. */
+#define ENTITY_OBJECT(e) (*(int*) (*(int*) ((e) + 0x184) + 0x34))
 
 extern unsigned short* cut_CombatAttackerEntity;
 extern float cut_CombatDamageScale;
@@ -88,17 +76,15 @@ extern int gm_TaskProgressCounter;
 void gm_UpdateTaskProgress(char* kontext)
 {
 	char talk_buf_b[0x30];
-	char talk_buf_a[0x30];
-	char talk_buf_c[0x30];
 	char talk_buf_d[0x30];
-	int kampf_slot_oder_spalte;
-	int treffer_chance_oder_zeile;
+	char talk_buf_c[0x30];
+	char talk_buf_a[0x30];
 	int ziel_entity_oder_null;
 	int i;
 	MsgRec nachricht;
 	float welt_vec[4];
-	int kampf_kontext_oder_hoehe;
-	int angriff_bereit_oder_wurf;
+	float hoehe;
+	int bereit;
 	char* ziel;
 	char* szenen_basis;
 	WEAPON_SPEC* waffe;
@@ -107,7 +93,6 @@ void gm_UpdateTaskProgress(char* kontext)
 	char* ziel_objekt;
 	TaskRec* aufgabe;
 	char* entity_zeiger;
-	unsigned int flags_u;
 	int anzahl;
 
 	ziel_entity_oder_null = 0;
@@ -198,45 +183,44 @@ void gm_UpdateTaskProgress(char* kontext)
 						break;
 					}
 				}
-				angriff_bereit_oder_wurf = 1;
-				/* NOLINTNEXTLINE(misc-redundant-expression): native dual compare. */
-				if (waffe->f_0 != 0x174 && waffe->f_0 == 0x176) {
-					if (ziel) {
-						anzahl = *(int*) (*(int*) (ziel + 0x184) + 0x34);
-						if (gm_CalcEntityFlatDistance(ziel_objekt, anzahl) > waffe->f_c) {
-							angriff_bereit_oder_wurf = 0;
+				bereit = 1;
+				if (waffe->f_0 != 0x174) {
+					if (waffe->f_0 == 0x176) {
+						if (ziel) {
+							int objekt = ENTITY_OBJECT(ziel);
+
+							if (gm_CalcEntityFlatDistance(ziel_objekt, objekt) > waffe->f_c) {
+								bereit = 0;
+							}
+							if (!aufgabe->c0c && gm_CalcEntityFlatDistance(ziel_objekt, objekt) < waffe->f_c * 0.1) {
+								bereit = 0;
+							}
 						}
-						if (!aufgabe->c0c && gm_CalcEntityFlatDistance(ziel_objekt, anzahl) < (waffe->f_c * 0.1)) {
-							angriff_bereit_oder_wurf = 0;
-						}
-					}
-					else {
-						if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
-							angriff_bereit_oder_wurf = 0;
-						}
-						if (!aufgabe->c0c &&
-							gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) < waffe->f_c * 0.1) {
-							angriff_bereit_oder_wurf = 0;
-						}
-					}
-					goto after_dist;
-				}
-				else if (waffe->f_0 != 0x174) {
-					if (ziel) {
-						if (gm_CalcEntityFlatDistance(ziel_objekt, *(int*) (*(int*) (ziel + 0x184) + 0x34)) >
-							waffe->f_c) {
-							angriff_bereit_oder_wurf = 0;
+						else {
+							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
+								bereit = 0;
+							}
+							if (!aufgabe->c0c &&
+								gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) < waffe->f_c * 0.1) {
+								bereit = 0;
+							}
 						}
 					}
 					else {
-						if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
-							angriff_bereit_oder_wurf = 0;
+						if (ziel) {
+							if (gm_CalcEntityFlatDistance(ziel_objekt, ENTITY_OBJECT(ziel)) > waffe->f_c) {
+								bereit = 0;
+							}
+						}
+						else {
+							if (gm_GetEntityGridDistance(ziel_objekt, aufgabe->f14, aufgabe->f18) > waffe->f_c) {
+								bereit = 0;
+							}
 						}
 					}
-					goto after_dist;
 				}
 				else {
-					angriff_bereit_oder_wurf = 0;
+					bereit = 0;
 					if (!aufgabe->c1d && !aufgabe->c0c) {
 						if (gm_FindNearestWalkableTile(
 								aufgabe->f14,
@@ -246,94 +230,86 @@ void gm_UpdateTaskProgress(char* kontext)
 							)) {
 							aufgabe->f14 = begehbare_spalte;
 							aufgabe->f18 = begehbare_zeile;
-							cm_RequestChTalkAction(
-								(char*) *(int*) (*(int*) (ziel_objekt + 0x184) + 0x34),
-								aufgabe->f14,
-								aufgabe->f18,
-								0
-							);
+							cm_RequestChTalkAction((char*) ENTITY_OBJECT(ziel_objekt), aufgabe->f14, aufgabe->f18, 0);
 						}
 						aufgabe->c0c = 1;
 					}
 					else if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && aufgabe->c0c) {
 						d3_GridPointToWorld((int) szenen_basis, aufgabe->f14, aufgabe->f18, welt_vec);
-						angriff_bereit_oder_wurf =
-							CompareVector3WithinTolerance(
-								welt_vec,
-								(float*) ((*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34)) + 0x4c),
-								120.0f
-							) != 0;
+						bereit = CompareVector3WithinTolerance(
+									 welt_vec,
+									 (float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
+									 120.0f
+								 ) != 0;
 					}
 				}
-			after_dist:
-				if (angriff_bereit_oder_wurf != *((unsigned char*) aufgabe + 0x1d) ||
+				if (bereit != *((unsigned char*) aufgabe + 0x1d) ||
 					*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0) {
-					*((unsigned char*) aufgabe + 0x1d) = angriff_bereit_oder_wurf;
-					if (angriff_bereit_oder_wurf) {
+					*((unsigned char*) aufgabe + 0x1d) = bereit;
+					if (bereit) {
+						int treffer;
+
 						if (waffe->f_58 == 2) {
-							angriff_bereit_oder_wurf = 1;
+							treffer = 1;
 						}
 						else {
-							anzahl = *(int*) (ziel_objekt + 0x16c);
-							angriff_bereit_oder_wurf = gm_RandomMod(0xff) & 0xffff;
-							if (anzahl == *(int*) ((int) &cut_CombatAttackerEntity)) {
-								treffer_chance_oder_zeile =
-									(((double) *((unsigned char*) waffe + 4) * 0.01) *
-									 (double) *((unsigned char*) ziel_objekt + 0x83) *
-									 *(float*) ((int) &cut_CombatDamageScale));
+							int trupp = *(int*) (ziel_objekt + 0x16c);
+							int wurf = gm_RandomMod(0xff);
+							int chance;
+
+							if (trupp == (int) cut_CombatAttackerEntity) {
+								chance = ((waffe->f_4 * 0.01) * *((unsigned char*) ziel_objekt + 0x83)) *
+										 cut_CombatDamageScale;
 							}
 							else {
-								treffer_chance_oder_zeile =
-									(((double) *((unsigned char*) waffe + 4) * 0.01) *
-									 (double) *((unsigned char*) ziel_objekt + 0x83));
+								chance = (waffe->f_4 * 0.01) * *((unsigned char*) ziel_objekt + 0x83);
 							}
-							if (angriff_bereit_oder_wurf > 0xff - treffer_chance_oder_zeile) {
-								angriff_bereit_oder_wurf = 1;
+							if (wurf > 0xff - chance) {
+								treffer = 1;
 							}
 							else {
-								angriff_bereit_oder_wurf = 0;
-								aufgabe->f24 = 0;
-								goto after_prob;
+								treffer = 0;
 							}
 						}
-						{
-							flags_u = cut_RandMod(*((unsigned char*) waffe + 6) - *((unsigned char*) waffe + 5));
-							flags_u += *((unsigned char*) waffe + 5);
-							if (!(!ziel)) {
-								aufgabe->f24 = (((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32) * 0.01);
+						if (!treffer) {
+							aufgabe->f24 = 0;
+						}
+						else {
+							if (ziel) {
+								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) *
+											   ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01;
 							}
 							else {
-								aufgabe->f24 = ((double) flags_u * 9.0);
+								aufgabe->f24 = (cut_RandMod(waffe->f_6.u8 - waffe->f_5.u8) + waffe->f_5.u8) * 9.0;
 							}
 						}
-					after_prob:
-						aufgabe->f20 = angriff_bereit_oder_wurf;
-						if (angriff_bereit_oder_wurf && *(int*) (ziel_objekt + 0x16c) &&
+						aufgabe->f20 = treffer;
+						if (treffer && *(int*) (ziel_objekt + 0x16c) &&
 							gm_HasActiveSpecialObject((void*) *(int*) (ziel_objekt + 0x16c), 0x2b9)) {
-							aufgabe->f24 = (aufgabe->f24 * 1.25f);
+							aufgabe->f24 = aufgabe->f24 * 1.25f;
 						}
 						if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && waffe->f_58 == 0 && ziel) {
-							kampf_kontext_oder_hoehe = *(int*) ((int) &cut_ActiveBattleContext);
-							anzahl = *((unsigned char*) kampf_kontext_oder_hoehe + 0x30);
-							flags_u = 0;
-							entity_zeiger = 0;
-							for (; (int) flags_u < anzahl; flags_u++) {
-								if (*(int*) (kampf_kontext_oder_hoehe + 0x34 + flags_u * 4) != -1 &&
-									kontext != (char*) (((int) cut_ParticipantSlots) + flags_u * 0x35c)) {
-									entity_zeiger = (char*) (((int) cut_ParticipantSlots) + flags_u * 0x35c);
+							char* kampf = (char*) cut_ActiveBattleContext;
+							int anzahl = *((unsigned char*) kampf + 0x30);
+							char* gegner = 0;
+							char* platz;
+							int k;
+
+							for (k = 0; k < anzahl; k++) {
+								if (((int*) (kampf + 0x34))[k] != -1 && kontext != cut_ParticipantSlots + k * 0x35c) {
+									gegner = cut_ParticipantSlots + k * 0x35c;
 									break;
 								}
 							}
-							kampf_slot_oder_spalte = (int) gm_FindOrCreateEntitySlot(entity_zeiger, ziel);
-							if (*(int*) ((char*) kampf_slot_oder_spalte + 8) == -1 ||
-								cm_GetCommandStatus(*(int*) ((char*) kampf_slot_oder_spalte + 8))) {
-								*(int*) ((char*) kampf_slot_oder_spalte + 8) = -1;
-								if (*(int*) ((char*) kampf_slot_oder_spalte + 4) == 0) {
-									anzahl = (int) gm_FindEntityActiveItem(ziel);
-									if (anzahl && *(int*) (anzahl + 0x20) >= 1) {
+							platz = gm_FindOrCreateEntitySlot(gegner, ziel);
+							if (*(int*) (platz + 8) == -1 || cm_GetCommandStatus(*(int*) (platz + 8))) {
+								*(int*) (platz + 8) = -1;
+								if (*(int*) (platz + 4) == 0) {
+									char* gegenstand = (char*) gm_FindEntityActiveItem(ziel);
+
+									if (gegenstand && *(int*) (gegenstand + 0x20) > 0) {
 										cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
-										*(int*) ((char*) kampf_slot_oder_spalte + 8) =
-											cut_AssignTargetOrder(entity_zeiger, ziel, ziel_objekt, 0, 0);
+										*(int*) (platz + 8) = cut_AssignTargetOrder(gegner, ziel, ziel_objekt, 0, 0);
 									}
 								}
 							}
@@ -341,159 +317,136 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 				}
 				if (waffe->f_58 == 0) {
-					if (aufgabe->c1d) {
-						goto lvl3;
-					}
-					if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) != 0) {
-						goto tail1;
-					}
-					if (aufgabe->c1c) {
-						goto tail1;
-					}
-					if (!d3sm_3D2SuperMap(
-							szenen_basis,
-							(float*) (*(int*) (*(int*) (ziel + 0x184) + 0x34) + 0x4c),
-							&begehbare_spalte,
-							&begehbare_zeile,
-							&kampf_kontext_oder_hoehe
-						)) {
-						break;
-					}
-					aufgabe->f14 = begehbare_spalte;
-					aufgabe->f18 = begehbare_zeile;
-					sprintf(talk_buf_d, "cmb_%i", *(int*) (ziel_objekt + 4));
-					aufgabe->timer = cm_RequestChTalkAction(
-						talk_buf_d,
-						begehbare_spalte,
-						begehbare_zeile,
-						(char*) (*(int*) (*(int*) (ziel + 0x184) + 0x34))
-					);
-				}
-				else if (waffe->f_58 == 1 || waffe->f_0 == 0x176) {
-					if (aufgabe->c1d) {
-						goto lvl3;
-					}
-					if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) != 0) {
-						goto tail1;
-					}
-					if (aufgabe->c1c) {
-						goto tail1;
-					}
-					if (!d3sm_3D2SuperMap(
-							szenen_basis,
-							(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-							&kampf_slot_oder_spalte,
-							&treffer_chance_oder_zeile,
-							&kampf_kontext_oder_hoehe
-						)) {
-						break;
-					}
-					if (ziel) {
+					if (!aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && !aufgabe->c1c) {
 						if (!d3sm_3D2SuperMap(
-								szenen_basis,
-								(float*) ((*(int*) (((ENTITY_SLOT*) ziel)->character_instance.s32 + 0x34)) + 0x4c),
-								&aufgabe->f14,
-								&aufgabe->f18,
-								&kampf_kontext_oder_hoehe
+								(float*) szenen_basis,
+								(float*) (ENTITY_OBJECT(ziel) + 0x4c),
+								&begehbare_spalte,
+								&begehbare_zeile,
+								&hoehe
 							)) {
 							break;
 						}
+						aufgabe->f14 = begehbare_spalte;
+						aufgabe->f18 = begehbare_zeile;
+						sprintf(talk_buf_d, "cmb_%i", *(int*) (ziel_objekt + 4));
+						aufgabe->timer = cm_RequestChTalkAction(
+							talk_buf_d,
+							begehbare_spalte,
+							begehbare_zeile,
+							(char*) ENTITY_OBJECT(ziel)
+						);
+					}
+				}
+				else if (waffe->f_58 == 1 || waffe->f_0 == 0x176) {
+					if (!aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && !aufgabe->c1c) {
+						int spalte;
+						int zeile;
+
+						if (!d3sm_3D2SuperMap(
+								(float*) szenen_basis,
+								(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
+								&spalte,
+								&zeile,
+								&hoehe
+							)) {
+							break;
+						}
+						if (ziel) {
+							if (!d3sm_3D2SuperMap(
+									(float*) szenen_basis,
+									(float*) (ENTITY_OBJECT(ziel) + 0x4c),
+									&aufgabe->f14,
+									&aufgabe->f18,
+									&hoehe
+								)) {
+								break;
+							}
+						}
+						if (gm_FindBestBalancedTile(
+								ziel_objekt,
+								aufgabe->f14,
+								aufgabe->f18,
+								(waffe->f_c / *(float*) (szenen_basis + 0x10)) * 0.9,
+								(unsigned int*) &begehbare_spalte,
+								(unsigned int*) &begehbare_zeile
+							)) {
+							aufgabe->timer = cm_RequestChTalkAction(
+								(char*) ENTITY_OBJECT(ziel_objekt),
+								begehbare_spalte,
+								begehbare_zeile,
+								0
+							);
+						}
+					}
+				}
+				if (aufgabe->c1d && *(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0) {
+					if (waffe->f_58 == 2 && aufgabe->f20) {
+						cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
+						cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
+						nachricht.f[0] = *(int*) (ziel_objekt + 4);
+						nachricht.f[1] = 0;
+						if (!d3sm_3D2SuperMap(
+								(float*) szenen_basis,
+								(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
+								&d2_SharedTempX,
+								&d2_SharedTempY,
+								&hoehe
+							)) {
+							break;
+						}
+						if (gm_FindBestBalancedTile(
+								ziel_objekt,
+								d2_SharedTempX,
+								d2_SharedTempY,
+								0xc,
+								(unsigned int*) &begehbare_spalte,
+								(unsigned int*) &begehbare_zeile
+							)) {
+							aufgabe->timer = cm_RequestChTalkAction(
+								(char*) ENTITY_OBJECT(ziel_objekt),
+								begehbare_spalte,
+								begehbare_zeile,
+								0
+							);
+						}
+						aufgabe->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (kontext + 0x10), nachricht.f);
+					}
+					else {
+						cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
+						aufgabe->timer = cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
+					}
+				}
+				if ((waffe->f_0 == 0x16e || waffe->f_0 == 0x172) && aufgabe->f20) {
+					if (!d3sm_3D2SuperMap(
+							(float*) szenen_basis,
+							(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
+							&d2_SharedTempX,
+							&d2_SharedTempY,
+							&hoehe
+						)) {
+						break;
 					}
 					if (gm_FindBestBalancedTile(
 							ziel_objekt,
-							aufgabe->f14,
-							aufgabe->f18,
-							((waffe->f_c / *(float*) (szenen_basis + 0x10)) * 0.9),
-							&begehbare_spalte,
-							&begehbare_zeile
+							d2_SharedTempX,
+							d2_SharedTempY,
+							0xc,
+							(unsigned int*) &begehbare_spalte,
+							(unsigned int*) &begehbare_zeile
 						)) {
 						aufgabe->timer = cm_RequestChTalkAction(
-							(char*) *(int*) (*(int*) (ziel_objekt + 0x184) + 0x34),
+							(char*) ENTITY_OBJECT(ziel_objekt),
 							begehbare_spalte,
 							begehbare_zeile,
 							0
 						);
 					}
+					nachricht.f[0] = *(int*) (ziel_objekt + 4);
+					nachricht.f[1] = 0;
+					aufgabe->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (kontext + 0x10), nachricht.f);
 				}
-			tail1:
-				if (!aufgabe->c1d) {
-					goto tail1_body;
-				}
-			lvl3:
-				if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) != 0) {
-					goto tail1_body;
-				}
-				if (waffe->f_58 != 2 || !aufgabe->f20) {
-					goto tail2;
-				}
-				cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
-				cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
-				nachricht.f[0] = *(int*) (ziel_objekt + 4);
-				nachricht.f[1] = 0;
-				if (!d3sm_3D2SuperMap(
-						szenen_basis,
-						(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-						(int*) ((int) &d2_SharedTempX),
-						(int*) ((int) &d2_SharedTempY),
-						&kampf_kontext_oder_hoehe
-					)) {
-					break;
-				}
-				if (gm_FindBestBalancedTile(
-						ziel_objekt,
-						*(int*) ((int) &d2_SharedTempX),
-						*(int*) ((int) &d2_SharedTempY),
-						0xc,
-						(unsigned int*) &begehbare_spalte,
-						(unsigned int*) &begehbare_zeile
-					)) {
-					aufgabe->timer = cm_RequestChTalkAction(
-						(char*) *(int*) (*(int*) (ziel_objekt + 0x184) + 0x34),
-						begehbare_spalte,
-						begehbare_zeile,
-						0
-					);
-				}
-				aufgabe->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (kontext + 0x10), nachricht.f);
-				goto tail1_body;
-			tail2:
-				cm_RequestChangeBits(*(int*) (ziel_objekt + 4), 0x1c8, 4, 0x20000000, 0);
-				aufgabe->timer = cm_SendCutCommand55(ziel_objekt, 2, aufgabe);
-			tail1_body:
-				if (waffe->f_0 != 0x16e && waffe->f_0 != 0x172) {
-					break;
-				}
-				if (!aufgabe->f20) {
-					break;
-				}
-				if (!d3sm_3D2SuperMap(
-						szenen_basis,
-						(float*) (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x34) + 0x4c),
-						(int*) ((int) &d2_SharedTempX),
-						(int*) ((int) &d2_SharedTempY),
-						&kampf_kontext_oder_hoehe
-					)) {
-					break;
-				}
-				if (gm_FindBestBalancedTile(
-						ziel_objekt,
-						*(int*) ((int) &d2_SharedTempX),
-						*(int*) ((int) &d2_SharedTempY),
-						0xc,
-						(unsigned int*) &begehbare_spalte,
-						(unsigned int*) &begehbare_zeile
-					)) {
-					aufgabe->timer = cm_RequestChTalkAction(
-						(char*) *(int*) (*(int*) (ziel_objekt + 0x184) + 0x34),
-						begehbare_spalte,
-						begehbare_zeile,
-						0
-					);
-				}
-				nachricht.f[0] = *(int*) (ziel_objekt + 4);
-				nachricht.f[1] = 0;
-				aufgabe->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (kontext + 0x10), nachricht.f);
-				goto after2;
+				break;
 			case 3:
 				if (aufgabe->timer != 1 && !cm_GetCommandStatus(aufgabe->timer)) {
 					break;
@@ -593,11 +546,11 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 					d3_TransformPoint(entity_zeiger, (float*) (entity_zeiger + 0x4c), welt_vec);
 					if (!d3sm_3D2SuperMap(
-							szenen_basis,
+							(float*) szenen_basis,
 							welt_vec,
 							&begehbare_spalte,
 							&begehbare_zeile,
-							&kampf_kontext_oder_hoehe
+							&hoehe
 						)) {
 						break;
 					}

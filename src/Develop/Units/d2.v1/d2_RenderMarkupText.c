@@ -125,7 +125,6 @@ extern int d2_DefaultFontSpaceWidth;
 extern char* d2_CurrentFontBank;
 extern char* txt_TextEntries[];
 
-int d2_FindResourceByName(const char* name);
 int d2_SelectFont(int font);
 int d2_MeasureTextWidth(char* text, int font);
 void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
@@ -147,6 +146,39 @@ void d2_SetFieldTextId(int field, int text);
 /* Emits the runs collected so far; last is 0 for a wrapped line. */
 #define DRAW_RUNS(last)                                                                                                \
 	d2_RenderMarkupLine(d2_SharedTempX, d2_SharedTempY, surface, window, last, align, line_left, line_right)
+
+/* Stands above its caller: MSVC 6 keeps d2_SharedTempX in a register across the call only when it has seen this
+ * body. */
+#if defined(REBREW_GOLD)
+int d2_FindResourceByName(const char* name)
+{
+	char* row;
+	int i;
+
+	row = d2_FileObjTable;
+	i = 0;
+	while (i < 0x800) {
+		if (row[0] != 0 && strcmp(name, row) == 0) {
+			return i;
+		}
+		i++;
+		row += 0x54;
+	}
+	return -1;
+}
+#else
+int d2_FindResourceByName(const char* name)
+{
+	int i;
+
+	for (i = 0; i < 0x800; i++) {
+		if (d2_FileObjTable[i * 0x54] != 0 && strcmp(name, d2_FileObjTable + i * 0x54) == 0) {
+			return i;
+		}
+	}
+	return -1;
+}
+#endif
 
 /* Lays out a window's text: expands the '%' and '$' markup, wraps the words into the run buffer and draws each
  * line. The block fills are inline assembly because no MSVC 6 memset spelling emits their sequence
@@ -406,12 +438,11 @@ void d2_RenderMarkupText(int surface, int window)
 					buttons_seen = 1;
 					slot = win->images[image];
 					if (slot == -1) {
-						int x;
 						char caption[0x200];
 
-						x = d2_SharedTempX;
 						slot = d2_FindResourceByName(MARKUP_BUTTON_IMAGE);
-						slot = d2_AddWindowTextButton(x - win->x, d2_SharedTempY - win->y, slot, "", window);
+						slot =
+							d2_AddWindowTextButton(d2_SharedTempX - win->x, d2_SharedTempY - win->y, slot, "", window);
 						if (win->text[pos + 2] == '[') {
 							char* start;
 							char* end;

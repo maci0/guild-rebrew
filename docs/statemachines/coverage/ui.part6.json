@@ -538,11 +538,6 @@
     "reason": "GOLD helper that copies a frame sprite's size and four fixed margins into a window record. No condition depends on earlier calls."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c",
-    "verdict": "machine",
-    "machine": "ui-d2-worker-overlay-slot"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
     "verdict": "machine",
     "machine": "ui-surface-pixel-write",

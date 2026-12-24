@@ -1,48 +1,59 @@
 #include "Develop/Units/d3/d3_mesh.h"
 
+typedef struct D3_MESH_INTERFACE D3_MESH_INTERFACE;
+
+typedef struct {
+	void* methods[14];
+	long(__stdcall* LockVertexBuffer)(D3_MESH_INTERFACE* mesh, int flags, void** data); /* 0x38 */
+	long(__stdcall* UnlockVertexBuffer)(D3_MESH_INTERFACE* mesh);                       /* 0x3c */
+} D3_MESH_VERTEX_METHODS;
+
+struct D3_MESH_INTERFACE {
+	D3_MESH_VERTEX_METHODS* methods;
+};
+
+#define OBJECT_MESH(object) (*(D3_MESH**) ((object) + 0x318))
+
 void* d3_CreateObjectMesh(char* e);
 void d3_BlendMeshVertices(char* a0, int* a1, int a2, int* a3);
 
+/* Returns the mesh to draw: the blended copy when the object is morphed, else the original. */
 /* ADDRESS: GOLDTL 0x00436930 */
 /* ADDRESS: GOLDDETL 0x0042fe50 */
 void* d3_GetObjectMesh(char* sceneObject, int* out)
 {
-	char* mesh_layout;
-	char* blended_mesh;
-	void* r;
-	int buf;
+	D3_MESH* mesh;
+	D3_MESH_INTERFACE* result;
+	int vertices;
 
-	r = 0;
+	result = 0;
 	if (out != 0) {
 		*out = 0;
 	}
 	if (sceneObject == 0) {
 		goto done;
 	}
-	mesh_layout = *(char**) (sceneObject + 0x318);
-	if (mesh_layout == 0) {
+	mesh = OBJECT_MESH(sceneObject);
+	if (mesh == 0) {
 		goto done;
 	}
 	if (sceneObject[0x4a0] != 0) {
-		if (((D3_MESH*) mesh_layout)->originalMesh != 0 && (((D3_MESH*) mesh_layout)->flags & 2) != 0 &&
-			((D3_MESH*) mesh_layout)->blendedMesh == 0) {
-			((D3_MESH*) *(char**) (sceneObject + 0x318))->blendedMesh = d3_CreateObjectMesh(mesh_layout);
+		if (mesh->originalMesh != 0 && (mesh->flags & 2) != 0 && mesh->blendedMesh == 0) {
+			OBJECT_MESH(sceneObject)->blendedMesh = d3_CreateObjectMesh((char*) mesh);
 		}
 		if (sceneObject[0x4a0] != 0) {
-			mesh_layout = *(char**) (sceneObject + 0x318);
-			blended_mesh = (char*) ((D3_MESH*) mesh_layout)->blendedMesh;
-			if (blended_mesh != 0) {
-				if (((int(__stdcall*)(void*, int, void**)) *
-					 (void**) (*(int*) blended_mesh + 0x38))(blended_mesh, 0x2000, (void**) &buf) >= 0) {
-					d3_BlendMeshVertices(sceneObject, (int*) ((D3_MESH*) mesh_layout)->cellVertexCounts, buf, out);
-					((void(__stdcall*)(void*)) * (void**) (*(int*) blended_mesh + 0x3c))(blended_mesh);
+			if (OBJECT_MESH(sceneObject)->blendedMesh != 0) {
+				mesh = OBJECT_MESH(sceneObject);
+				result = (D3_MESH_INTERFACE*) mesh->blendedMesh;
+				if (result->methods->LockVertexBuffer(result, 0x2000, (void**) &vertices) >= 0) {
+					d3_BlendMeshVertices(sceneObject, (int*) mesh->cellVertexCounts, vertices, out);
+					result->methods->UnlockVertexBuffer(result);
 				}
-				r = blended_mesh;
 				goto done;
 			}
 		}
 	}
-	return ((D3_MESH*) *(char**) (sceneObject + 0x318))->originalMesh;
+	result = (D3_MESH_INTERFACE*) OBJECT_MESH(sceneObject)->originalMesh;
 done:
-	return r;
+	return result;
 }

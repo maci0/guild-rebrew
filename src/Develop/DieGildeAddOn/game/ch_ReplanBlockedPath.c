@@ -116,7 +116,7 @@ unsigned short FindPath();
 #define IS_WALKING(walk) ((walk) && (walk)->kind == '-' && (walk)->state == -1)
 
 /* Sets the walk distance factor from the way between two objects. */
-#define SET_DISTANCE(self, from, to)                                                                                   \
+#define SET_DISTANCE(who, from, to)                                                                                    \
 	{                                                                                                                  \
 		float dx = (from)->position[0] - (to)->position[0];                                                            \
 		float dy = (from)->position[1] - (to)->position[1];                                                            \
@@ -124,11 +124,11 @@ unsigned short FindPath();
 		float distance = sqrt(dx * dx + dy * dy + dz * dz);                                                            \
 		distance *= 0.01f;                                                                                             \
 		distance *= 0.5f;                                                                                              \
-		(self)->distance = distance;                                                                                   \
+		(who)->distance = distance;                                                                                    \
 		if (1.0f < distance) {                                                                                         \
 			distance = 1.0f;                                                                                           \
 		}                                                                                                              \
-		(self)->distance = distance;                                                                                   \
+		(who)->distance = distance;                                                                                    \
 	}
 
 /* Checks a walking character against the characters in its way and plans a new
@@ -140,7 +140,6 @@ unsigned short FindPath();
 int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 {
 	WALKER* self = (WALKER*) character;
-	WALKER** others = (WALKER**) blockers;
 	int blocked = 0;
 	WALK* walk;
 	WALK* other_walk;
@@ -154,7 +153,6 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	int x, y;
 	float height;
 	int i, j, k;
-	int end;
 	int reach;
 	int last;
 	int tail_count;
@@ -203,7 +201,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 			if (blocked & 1) {
 				break;
 			}
-			other = others[i];
+			other = ((WALKER*) blockers[i]);
 			other_walk = other->walk;
 			for (j = 0; j < 16; j++) {
 				if (self->blockers[j].walker == other && (self->blockers[j].flags & 1)) {
@@ -224,7 +222,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				else if (cells[j].flags & 1) {
 					if (cells[j].x == self_x && cells[j].y == self_y) {
 						blocked = 5;
-						break;
+						goto next_blocker;
 					}
 					if (cells[j].x == next_x && cells[j].y == next_y) {
 						if (IS_WALKING(other_walk)) {
@@ -232,12 +230,13 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 								if (self->blockers[k].walker == 0) {
 									break;
 								}
-								if (others[i]->blockers[k].walker == self && (others[i]->blockers[k].flags & 2)) {
+								if (((WALKER*) blockers[i])->blockers[k].walker == self &&
+									(((WALKER*) blockers[i])->blockers[k].flags & 2)) {
 									blocked = 1;
 									goto next_blocker;
 								}
 							}
-							SET_DISTANCE(self, self->object, others[i]->object);
+							SET_DISTANCE(self, self->object, ((WALKER*) blockers[i])->object);
 							blocked = 2;
 						}
 						else {
@@ -259,12 +258,13 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 								if (self->blockers[k].walker == 0) {
 									break;
 								}
-								if (others[i]->blockers[k].walker == self && (others[i]->blockers[k].flags & 2)) {
+								if (((WALKER*) blockers[i])->blockers[k].walker == self &&
+									(((WALKER*) blockers[i])->blockers[k].flags & 2)) {
 									blocked = 1;
 									goto next_cell;
 								}
 							}
-							SET_DISTANCE(self, self->object, *others[i]->linked);
+							SET_DISTANCE(self, self->object, *((WALKER*) blockers[i])->linked);
 							blocked = 2;
 						}
 						else {
@@ -285,31 +285,30 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	if (blocked) {
 		memset(self->blockers, 0, sizeof(self->blockers));
 		for (i = 0; i < blocker_count; i++) {
-			self->blockers[i].walker = others[i];
+			self->blockers[i].walker = ((WALKER*) blockers[i]);
 			self->blockers[i].flags = blocked;
 		}
 		if (blocked & 1) {
 			int goal_x, goal_y;
-			int free_x, free_y;
 			if (self->distance < 0.5) {
 				self->distance = 0.5f;
 			}
 
 			/* Block the next steps of the walking characters. */
 			for (i = 0; i < blocker_count; i++) {
-				other_walk = others[i]->walk;
+				other_walk = ((WALKER*) blockers[i])->walk;
 				if (other_walk && other_walk->kind == '-' && other_walk->points && other_walk->state == -1) {
 					reach = min(3, radius);
-					if (others[i]->linked) {
+					if (((WALKER*) blockers[i])->linked) {
 						j = max(1, other_walk->position - 2);
 					}
 					else {
 						j = max(1, other_walk->position);
 					}
-					for (end = j + 2; j < end && j < other_walk->count; j++) {
-						x = other_walk->points[j].x;
-						y = other_walk->points[j].y;
-						if (j == other_walk->count - 1) {
+					for (k = j; k < j + 2 && k < other_walk->count; k++) {
+						x = other_walk->points[k].x;
+						y = other_walk->points[k].y;
+						if (k == other_walk->count - 1) {
 							ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, reach);
 						}
 						else {
@@ -320,17 +319,18 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 			}
 			/* Clear the place of the walking characters, block that of the others. */
 			for (i = 0; i < blocker_count; i++) {
-				other_walk = others[i]->walk;
+				other_walk = ((WALKER*) blockers[i])->walk;
 				if (other_walk && other_walk->kind == '-' && other_walk->points && other_walk->state == -1) {
-					if (d3sm_3D2SuperMap(map, others[i]->object->position, &x, &y, &height)) {
+					if (d3sm_3D2SuperMap(map, ((WALKER*) blockers[i])->object->position, &x, &y, &height)) {
 						ch_MarkGridDiamond(x, y, scene, 0, radius);
 					}
-					if (others[i]->linked && d3sm_3D2SuperMap(map, (*others[i]->linked)->position, &x, &y, &height)) {
+					if (((WALKER*) blockers[i])->linked &&
+						d3sm_3D2SuperMap(map, (*((WALKER*) blockers[i])->linked)->position, &x, &y, &height)) {
 						ch_MarkGridDiamond(x, y, scene, 0, radius * 2);
 					}
 				}
 				else {
-					if (d3sm_3D2SuperMap(map, others[i]->object->position, &x, &y, &height)) {
+					if (d3sm_3D2SuperMap(map, ((WALKER*) blockers[i])->object->position, &x, &y, &height)) {
 						reach = min(9, radius);
 						if (other_walk && other_walk->state != -1) {
 							ch_MarkGridDiamond(x, y, scene, 0, reach);
@@ -339,7 +339,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, reach);
 						}
 					}
-					if (others[i]->linked && d3sm_3D2SuperMap(map, (*others[i]->linked)->position, &x, &y, &height)) {
+					if (((WALKER*) blockers[i])->linked &&
+						d3sm_3D2SuperMap(map, (*((WALKER*) blockers[i])->linked)->position, &x, &y, &height)) {
 						ch_MarkGridDiamond(x, y, scene, BLOCKED_CELL, radius * 2);
 					}
 				}
@@ -347,6 +348,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 
 			walk = self->walk;
 			if (d3sm_3D2SuperMap(map, walk->owner->object->position, &goal_x, &goal_y, &height)) {
+				int free_x, free_y;
+
 				last = min(walk->position + 16, walk->count - 1);
 				tail_count = 0;
 				for (j = last + 1; j < walk->count; j++) {

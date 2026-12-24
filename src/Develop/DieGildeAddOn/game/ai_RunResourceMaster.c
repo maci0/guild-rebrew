@@ -1,104 +1,102 @@
+/* AI: production pass of a Meister in a raw material building (type category 2). */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/goods_plan.h"
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-
-#include <string.h>
-/* g_100d0c0: 0x58-byte object records.  The four dwords at +4 select the
- * building instances; +0x54 carries the state flags. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/plant_info.h"
+#include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/client_types.h"
-#pragma pack(push, 1)
-#include "Develop/DieGildeAddOn/auxillary/plant.h"
-#include "production_goods.h"
 
-/* g_7f4ca0: 0x21c-byte map records. */
-typedef struct Ent {
-	unsigned short id; /* 0x000 */
-	unsigned char f2;  /* 0x002 */
-	char pad3[5];
-	unsigned char f8; /* 0x008 */
-	char pad9[0x15c];
-	unsigned char worker_role_id; /* 0x165 */
-	char pad166[6];
-	int f16c; /* 0x16c */
-	char pad170[0xc];
-	char* host; /* 0x17c */
-	char pad180[4];
-	int f184; /* 0x184 */
-	char pad188[0x94];
-} Ent;
+#include <string.h>
 
-/* g_868050: 0x24d-byte level records. */
-typedef struct Lvl {
-	unsigned char kind; /* 0x000 */
-	char pad1[0x246];
-	unsigned char level; /* 0x247 */
-	char pad248[5];
-} Lvl;
+/* Copy command sent to the server. */
+typedef struct {
+	int f_0;                /* +0x00 */
+	unsigned char type;     /* +0x04 */
+	char pad_5[3];          /* +0x05 */
+	int owner_entity_id;    /* +0x08 */
+	int building_entity_id; /* +0x0c */
+	int f_10;               /* +0x10 */
+	int f_14;               /* +0x14 */
+	char pad_18[0x10];      /* +0x18 */
+	int time_a;             /* +0x28 */
+	int time_b;             /* +0x2c */
+	int time_c;             /* +0x30 */
+	short time_d;           /* +0x34 */
+	unsigned char f_36;     /* +0x36 */
+	char pad_37[0x21];      /* +0x37 */
+	int f_58;               /* +0x58 */
+	int f_5c;               /* +0x5c */
+	int f_60;               /* +0x60 */
+	char pad_64[0x94];      /* +0x64 */
+} COPY_MESSAGE;             /* SIZE 0xf8 */
 
-/* lpObjektePROT: 0x41-byte item definitions. */
-typedef struct ItemDef {
-	unsigned char kind; /* 0x00 */
-	char pad1[0x25];
-	unsigned short f26; /* 0x26 */
-	char pad28[0xe];
-	unsigned short f36; /* 0x36 */
-	char pad38[9];
-} ItemDef;
+/* Start request handed to ai_DispatchMeisterAction. */
+typedef struct {
+	int kind;                     /* +0x00 */
+	ENTITY_SLOT* meister;         /* +0x04 */
+	PRODUCTION_GOODS_RECORD* rec; /* +0x08 */
+	OBJECT_INSTANCE* craft;       /* +0x0c */
+	OBJECT_INSTANCE* store;       /* +0x10 */
+	int jobs;                     /* +0x14: starts to spread the workers over */
+	int workers;                  /* +0x18: free workers */
+	int done;                     /* +0x1c */
+	int used;                     /* +0x20 */
+} MEISTER_REQUEST;                /* SIZE 0x24 */
 
-/* Scheduler state handed to ai_DispatchMeisterAction. */
-typedef struct Msg {
-	int kind;   /* 0x00 */
-	char* self; /* 0x04 */
-	char* rec;  /* 0x08 */
-	char* p0c;  /* 0x0c */
-	char* p10;  /* 0x10 */
-	int want;   /* 0x14 */
-	int avail;  /* 0x18 */
-	int sent;   /* 0x1c */
-	int total;  /* 0x20 */
-} Msg;
-#pragma pack(pop)
+/* The 0xb00-byte debug block behind ai_MeisterDebugState. */
+typedef struct {
+	char* owner;                           /* +0x000 */
+	char pad_4[0x10];                      /* +0x004 */
+	int helper_count;                      /* +0x014 */
+	int tracked_count;                     /* +0x018 */
+	int dispatched_count;                  /* +0x01c */
+	int entry_counts[8];                   /* +0x020 */
+	PRODUCTION_GOODS_RECORD tracked[4];    /* +0x040 */
+	PRODUCTION_GOODS_RECORD dispatched[4]; /* +0x1a0 */
+	GOODS_PLAN_ENTRY entries[32];          /* +0x300 */
+} MEISTER_DEBUG_BLOCK;
 
-extern Ent gm_EntitySlotTable[];
-extern unsigned char* lpGebaeudePROT;
-extern char* lpObjektePROT;
-extern char gm_EntityIdField[];
-extern char gm_GameTime[];
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
-extern int ai_ProductionGoodsCount;
-extern int ai_ResourceRequestCount;
+/* Building interior: a square tile map and eight named layers. */
+typedef struct {
+	int size;             /* +0x0000 */
+	char pad_4[0x10];     /* +0x0004 */
+	unsigned char* tiles; /* +0x0014 */
+#if defined(REBREW_GOLD)
+	char pad_18[0x1a4c]; /* +0x0018 */
+#else
+	char pad_18[0x7e0c]; /* +0x0018 */
+#endif
+	char layers[8][0x40]; /* +0x7e24, in the Gold clients +0x1a64 */
+} INTERIOR_SCENE;
+
+extern pos14_7f4c00 gm_GameTime;
 extern LightState ai_MeisterDebugState;
-extern int ai_MeisterHelperCount;
+extern char* lpObjektePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d3_Universes[];
+extern int* rd_SupermapSceneSource;
 
-char* gm_QueryEntities(int, int, int, ...);
-char* gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 char* he_StartHandlungSearch(int, int, int, int, int);
 void* gm_FindCityItemHolder(int);
-void ai_CollectBuildingGoodsPlan(char*, char*, char*);
-int ai_CanProduceGood(char*, int*, int);
-void ai_PlanGoodIngredients(char*, int*);
-void ai_ManageMeisterWorkers(char*);
-void ai_BuyStallGoods(char*);
-void gm_TryAutoUpgradeBuildingSlots(char*, char*, int);
-void ai_RequestAusbauUpgrade(char*, char*, int);
-void ai_CancelBlockedActions(char*, int);
-void ai_DispatchMeisterAction(int*);
-void ai_MeisterCollectTrans(char*);
-void ai_MeisterTrade(char*, char*);
-void ai_RequestProductionGoods(char*);
-void cm_SendCopyEntityData(char*);
+void ai_CollectBuildingGoodsPlan(ENTITY_SLOT*, OBJECT_INSTANCE*, OBJECT_INSTANCE*);
+int ai_CanProduceGood(ENTITY_SLOT*, PRODUCTION_GOODS_RECORD*, int);
+void ai_PlanGoodIngredients(ENTITY_SLOT*, PRODUCTION_GOODS_RECORD*);
+void ai_ManageMeisterWorkers(ENTITY_SLOT*);
+void ai_BuyStallGoods(ENTITY_SLOT*);
+void gm_TryAutoUpgradeBuildingSlots(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
+void ai_RequestAusbauUpgrade(OBJECT_INSTANCE*, ENTITY_SLOT*, int);
+void ai_CancelBlockedActions(ENTITY_SLOT*, int);
+void ai_DispatchMeisterAction(MEISTER_REQUEST*);
+void ai_MeisterCollectTrans(ENTITY_SLOT*);
+void ai_MeisterTrade(ENTITY_SLOT*, OBJECT_INSTANCE*);
+void ai_RequestProductionGoods(OBJECT_INSTANCE*);
+void cm_SendCopyEntityData(COPY_MESSAGE*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern char d3_Universes[];
-extern int ai_MeisterDebugProdCount;
-extern char ai_MeisterDebugProdRecords[];
-extern int* rd_SupermapSceneSource;
 int cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
@@ -107,489 +105,379 @@ int cm_SendChainRecordLookup(
 	char lookup_mode,
 	int action_serial
 );
-void* gm_eval_SlotVoll(char*, int, int);
+int gm_eval_SlotVoll(void*, int, int);
 int init_AllocateGebaeudeSceneSlot(char*);
 int hp_PickWeightedProdItem(int);
-int plt_CheckZoneAvailability(int, int, int, int);
-int gm_RandomMod(int);
-typedef struct Master47de Master47de;
+unsigned short gm_RandomMod(int);
+char* plt_FindPlantInfo(int);
+int plt_CheckZoneAvailability(int, unsigned int, unsigned int, int);
+
+#define PLANS ai_ProductionGoodsPlans
+#define REQUESTS ai_ResourceRequests
+#define PROT(id) (((OBJECT_PROTOTYPE*) lpObjektePROT)[id])
+#define ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
+#define HOME ((BUILDING_RECORD*) meister->home_building.p)
+#define HOME_CATEGORY (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[HOME->type.u8].category)
+#define MEISTER_DEBUG (*(MEISTER_DEBUG_BLOCK*) &ai_MeisterDebugState)
 
 #if defined(REBREW_GOLD)
-#define RESOURCE_SCENE_GRID ((int) d3_Universes + 0xac)
-#define RESOURCE_SCENE_STRIDE 0x3e0
-#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugProdCount)
-#define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
+#define INTERIOR(slot) (*(INTERIOR_SCENE**) (d3_Universes + 0xac + (slot) * 0x3e0))
 #elif defined(REBREW_GOLDDETL)
-#define RESOURCE_SCENE_GRID ((int) d3_Universes + 0xac)
-#define RESOURCE_SCENE_STRIDE 0x3dc
-#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugProdCount)
-#define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
+#define INTERIOR(slot) (*(INTERIOR_SCENE**) (d3_Universes + 0xac + (slot) * 0x3dc))
 #else
-#define RESOURCE_SCENE_GRID ((int) &rd_SupermapSceneSource)
-#define RESOURCE_SCENE_STRIDE 0x3dc
-#define RESOURCE_COPY_COUNT ((int) &ai_MeisterDebugState + 0x1c)
-#define RESOURCE_COPY_BUFFER ((int) &ai_MeisterDebugState + 0x1a0)
+#define INTERIOR(slot) (*(INTERIOR_SCENE**) ((char*) &rd_SupermapSceneSource + (slot) * 0x3dc))
 #endif
 
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDETL 0x0046e660 */
 /* ADDRESS: GOLDDE 0x004801f0 */
-void ai_RunResourceMaster(Master47de* master)
+void ai_RunResourceMaster(ENTITY_SLOT* meister)
 {
-	int k;
-	register char* prod_slot;
-	register char* craft_slot;
-	register ENTITY_SLOT* meister;
-	Msg st;
-	int* p2;
+	OBJECT_INSTANCE* prod;
+	OBJECT_INSTANCE* craft;
+	OBJECT_INSTANCE* store;
+	OBJECT_INSTANCE* item;
+	INTERIOR_SCENE* scene;
+	PLANT_INFO_VIEW* plant;
+	char* action;
+	void* holder;
+	MEISTER_REQUEST request;
+	int action_found;
+	int wanted;
+	int room;
+	int plant_map;
+	int layer;
+	int planted;
 	int i;
-	OBJECT_INSTANCE* store_slot;
-	int t;
-	int trade_action_found;
-	BUILDING_RECORD* h;
-	char* q;
 	int j;
-	int n;
-	int v;
+	int k;
 
-	meister = (ENTITY_SLOT*) master;
-	prod_slot = gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 2, 6, 0, 0xff);
-	if (prod_slot == 0) {
+	prod = gm_QueryEntities(HOME->object_list_head.s32, 2, 6, 0, 0xff);
+	if (prod == 0) {
 		return;
 	}
-	craft_slot = gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 2, 6, 0, 0x2a);
-	if (craft_slot == 0) {
+	craft = gm_QueryEntities(HOME->object_list_head.s32, 2, 6, 0, 0x2a);
+	if (craft == 0) {
 		return;
 	}
-	store_slot = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 1, 0, 0xfe);
-	if (store_slot == 0) {
+	store = gm_QueryEntities(HOME->object_list_head.s32, 1, 0, 0xfe);
+	if (store == 0) {
 		return;
 	}
-	ai_CollectBuildingGoodsPlan((char*) meister, prod_slot, craft_slot);
+	ai_CollectBuildingGoodsPlan(meister, prod, craft);
 
-	if (ai_ProductionGoodsCount > 0) {
-		p2 = &ai_ProductionGoodsPlans[0].building_indices[0];
-		for (n = ai_ProductionGoodsCount; n != 0; n--) {
-			q = (char*) p2;
-			for (i = 4; i != 0; i--) {
-				if (*(int*) q >= 0 && ai_ResourceRequests[*(int*) q].parent_index >= 0) {
-					ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].flags |= 4;
-					for (j = 0; j < ai_ResourceRequestCount; j++) {
-						if (ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].goods_id ==
-							ai_ResourceRequests[j].goods_id) {
-							ai_ResourceRequests[j].flags |= 4;
-						}
+	/* A planned good that is an ingredient of another one is not made for itself. */
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		for (j = 0; j < 4; j++) {
+			if (PLANS[i].building_indices[j] >= 0 && REQUESTS[PLANS[i].building_indices[j]].parent_index >= 0) {
+				PLANS[REQUESTS[PLANS[i].building_indices[j]].parent_index].flags |= 4;
+				for (k = 0; k < ai_ResourceRequestCount; k++) {
+					if (PLANS[REQUESTS[PLANS[i].building_indices[j]].parent_index].goods_id == REQUESTS[k].goods_id) {
+						REQUESTS[k].flags |= 4;
 					}
 				}
-				q += 4;
 			}
-			p2 += 0x16;
 		}
 	}
 
-	ai_ManageMeisterWorkers((char*) meister);
-	gm_TryAutoUpgradeBuildingSlots(craft_slot, (char*) meister, 0xa);
-	ai_RequestAusbauUpgrade(craft_slot, (char*) meister, 0x19);
-	ai_BuyStallGoods((char*) meister);
-	if ((meister->f_1c8.u8 & 0x10) == 0 &&
-		((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
-		q = gm_QueryEntities(((OBJECT_INSTANCE*) prod_slot)->children, 1, 4, 0x17);
-		if (q != 0) {
-			do {
-				if (*(int*) (q + 0xe) == 1) {
-					break;
-				}
-				q = gm_NextEntityQueryMatch();
-			} while (q != 0);
-			if (q == 0) {
-				meister->f_1c8.s32 |= 0x10;
-				goto done_m;
+	ai_ManageMeisterWorkers(meister);
+	gm_TryAutoUpgradeBuildingSlots(craft, meister, 10);
+	ai_RequestAusbauUpgrade(craft, meister, 0x19);
+	ai_BuyStallGoods(meister);
+
+	/* Once per round: ask for the setup of the first raw material entry of quantity 1.
+	 * item stays unset when this block is skipped, as in the native code: the test below
+	 * then reads its stack slot, which still holds prod (GOLDTL 0x0047f950). */
+	if ((meister->f_1c8.u8 & 0x10) == 0 && HOME_CATEGORY != 0xb) {
+		item = gm_QueryEntities(prod->children, 1, 4, 0x17);
+		while (item != 0) {
+			if (item->quantity == 1) {
+				break;
 			}
-			{
-				char m[0xf8];
-				memset(m, 0, sizeof(m));
-				h = (BUILDING_RECORD*) meister->home_building.p;
-				m[4] = 9;
-				((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_EntityIdField + h->slot_index.u16 * 0x21c);
-				((HE_MESSAGE_HEADER*) m)->f_c.s32 = h->entity_id.s32;
-				((HE_MESSAGE_HEADER*) m)->f_10 = 0;
-				((HE_MESSAGE_HEADER*) m)->f_14 = 0;
-				((HE_MESSAGE_HEADER*) m)->game_time = *(int*) &gm_GameTime;
-				((HE_MESSAGE_HEADER*) m)->game_time_hour.s32 = gm_GameTimeHour;
-				((HE_MESSAGE_HEADER*) m)->game_time_slice = gm_GameTimeSliceDword;
-				((HE_MESSAGE_HEADER*) m)->game_time_tail.s16 = gm_GameTimeTailWord;
-				m[0x36] = 1;
-				*(int*) (m + 0x58) = h->entity_id.s32;
-				*(int*) (m + 0x5c) = ((OBJECT_INSTANCE*) prod_slot)->entity_id.s32;
-				*(int*) (m + 0x60) = store_slot->entity_id.s32;
-				cm_SendCopyEntityData(m);
-			}
+			item = gm_NextEntityQueryMatch();
+		}
+		if (item != 0) {
+			COPY_MESSAGE message;
+
+			memset(&message, 0, sizeof(message));
+			message.type = 9;
+			message.owner_entity_id = ENTITIES[HOME->slot_index.u16].entity_id.s32;
+			message.building_entity_id = HOME->entity_id.s32;
+			message.f_10 = 0;
+			message.f_14 = 0;
+			message.time_a = gm_GameTime.a;
+			message.time_b = gm_GameTime.b;
+			message.time_c = gm_GameTime.c;
+			message.time_d = gm_GameTime.d;
+			message.f_36 = 1;
+			message.f_58 = HOME->entity_id.s32;
+			message.f_5c = prod->entity_id.s32;
+			message.f_60 = store->entity_id.s32;
+			cm_SendCopyEntityData(&message);
 		}
 		meister->f_1c8.s32 |= 0x10;
-	done_m:;
-	}
-	else {
-		q = prod_slot;
 	}
 
-	trade_action_found = 0;
-	{
-		char* trade_action;
-		trade_action = he_StartHandlungSearch(2, 0, 9, 3, *(int*) (meister->home_building.p + 1));
-		if (trade_action != 0) {
-			if (meister->f_17c.s32 != (int) trade_action) {
-				((void (*)(char*, int, int, int))
-					 he_AssignActionSlot)(meister->home_building.p, 0, meister->entity_index.u16, (int) trade_action);
-			}
-			trade_action_found = 1;
+	action_found = 0;
+	action = he_StartHandlungSearch(2, 0, 9, 3, HOME->entity_id.s32);
+	if (action != 0) {
+		if (meister->f_17c.p != action) {
+			he_AssignActionSlot(HOME, 0, meister->entity_index.u16, (unsigned char*) action);
 		}
+		action_found = 1;
 	}
-	h = (BUILDING_RECORD*) meister->home_building.p;
-	if (gm_EntitySlotTable[h->slot_index.u16].f2 == 6) {
-		v = hp_PickWeightedProdItem((int) h);
-		if (q != 0) {
-			i = 0;
-			q = (char*) &ai_ProductionGoodsPlans[0];
-			for (; q < (char*) &ai_ProductionGoodsPlans[0x20]; i++) {
-				if (*(int*) q == v) {
-					goto found;
+
+	if (ENTITIES[HOME->slot_index.u16].entity_state.u8 == 6) {
+		wanted = hp_PickWeightedProdItem((int) HOME);
+		if (item != 0) {
+			for (i = 0; i < 0x20; i++) {
+				if (PLANS[i].goods_id == wanted) {
+					if (craft->f_1c.u8[0] >= PLANS[i].min_1 && craft->f_1c.u8[1] >= PLANS[i].min_2 &&
+						PLANS[i].capacity >= PROT(PLANS[i].goods_id).value_036 &&
+						(holder = gm_FindCityItemHolder(PLANS[i].goods_id)) != 0) {
+						room = gm_eval_SlotVoll(holder, PLANS[i].goods_id, 1000000);
+						if (room >= PROT(PLANS[i].goods_id).value_036 + PLANS[i].stock) {
+							if (PROT(PLANS[i].goods_id).kind == 0x17) {
+								item = gm_QueryEntities(store->children, 1, 0, PLANS[i].goods_id);
+								if (item == 0 || item->quantity < PROT(PLANS[i].goods_id).value_036) {
+									break;
+								}
+							}
+							else if (!ai_CanProduceGood(meister, &PLANS[i], 1)) {
+								if (!ai_CanProduceGood(meister, &PLANS[i], 0)) {
+									break;
+								}
+								ai_PlanGoodIngredients(meister, &PLANS[i]);
+								goto planned;
+							}
+							PLANS[i].flags |= 8;
+							ai_PlanGoodIngredients(meister, &PLANS[i]);
+							goto planned;
+						}
+					}
+					break;
 				}
-				q += 0x58;
 			}
 		}
 	}
-	goto scan;
 
-found:
-	if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
-		goto scan;
-	}
-	v = ai_ProductionGoodsPlans[i].min_2;
-	if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < v) {
-		goto scan;
-	}
-	if (ai_ProductionGoodsPlans[i].capacity <
-		(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
-		goto scan;
-	}
-	v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
-	if (v == 0) {
-		goto scan;
-	}
-	t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-	if (t < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036 +
-				ai_ProductionGoodsPlans[i].stock) {
-		goto scan;
-	}
-	if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
-		q = gm_QueryEntities(store_slot->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
-		if (q == 0) {
-			goto scan;
-		}
-		if (*(int*) (q + 0xe) <
-			(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
-			goto scan;
-		}
-		v = ai_ProductionGoodsPlans[i].flags;
-		v |= 8;
-		ai_ProductionGoodsPlans[i].flags = v;
-	}
-	else if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
-		v = ai_ProductionGoodsPlans[i].flags;
-		v |= 8;
-		ai_ProductionGoodsPlans[i].flags = v;
-	}
-	else if (!ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 0)) {
-		goto scan;
-	}
-	ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-	goto planned;
-
-scan:
+	/* The first good that can be made at once. */
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		if (ai_ProductionGoodsPlans[i].flags & 4) {
+		if (PLANS[i].flags & 4) {
 			continue;
 		}
-		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
+		if (craft->f_1c.u8[0] < PLANS[i].min_1) {
 			continue;
 		}
-		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
+		if (craft->f_1c.u8[1] < PLANS[i].min_2) {
 			continue;
 		}
-		if (ai_ProductionGoodsPlans[i].capacity <
-			(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
+		if (PLANS[i].capacity < PROT(PLANS[i].goods_id).value_036) {
 			continue;
 		}
-		v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
-		if (v == 0) {
+		holder = gm_FindCityItemHolder(PLANS[i].goods_id);
+		if (holder == 0) {
 			continue;
 		}
-		t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-		v = (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036;
-		if (t < v + ai_ProductionGoodsPlans[i].stock) {
+		room = gm_eval_SlotVoll(holder, PLANS[i].goods_id, 1000000);
+		if (room < PROT(PLANS[i].goods_id).value_036 + PLANS[i].stock) {
 			continue;
 		}
-		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
-			q = gm_QueryEntities(store_slot->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
-			if (q == 0) {
+		if (PROT(PLANS[i].goods_id).kind == 0x17) {
+			item = gm_QueryEntities(store->children, 1, 0, PLANS[i].goods_id);
+			if (item == 0 || item->quantity < PROT(PLANS[i].goods_id).value_036) {
 				continue;
 			}
-			if (*(int*) (q + 0xe) <
-				(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
-				continue;
-			}
-			ai_ProductionGoodsPlans[i].flags |= 8;
-			ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-			goto after;
 		}
-		else if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 1)) {
-			ai_ProductionGoodsPlans[i].flags |= 8;
-			ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
-			goto after;
+		else if (!ai_CanProduceGood(meister, &PLANS[i], 1)) {
+			continue;
 		}
+		PLANS[i].flags |= 8;
+		ai_PlanGoodIngredients(meister, &PLANS[i]);
+		break;
 	}
 
-after:
+	/* Otherwise the first good that lacks ingredients. */
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		if (ai_ProductionGoodsPlans[i].flags & 8) {
+		if (PLANS[i].flags & 8) {
 			break;
 		}
-		if (ai_ProductionGoodsPlans[i].flags & 4) {
+		if (PLANS[i].flags & 4) {
 			continue;
 		}
-		if (ai_ProductionGoodsPlans[i].min_1 > (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0]) {
+		if (craft->f_1c.u8[0] < PLANS[i].min_1) {
 			continue;
 		}
-		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
+		if (craft->f_1c.u8[1] < PLANS[i].min_2) {
 			continue;
 		}
-		if (ai_ProductionGoodsPlans[i].capacity <
-			(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
+		if (PLANS[i].capacity < PROT(PLANS[i].goods_id).value_036) {
 			continue;
 		}
-		v = (int) gm_FindCityItemHolder(ai_ProductionGoodsPlans[i].goods_id);
-		if (v == 0) {
+		holder = gm_FindCityItemHolder(PLANS[i].goods_id);
+		if (holder == 0) {
 			continue;
 		}
-		t = (int) gm_eval_SlotVoll((char*) v, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
-		v = (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036;
-		if (t < v + ai_ProductionGoodsPlans[i].stock) {
+		room = gm_eval_SlotVoll(holder, PLANS[i].goods_id, 1000000);
+		if (room < PROT(PLANS[i].goods_id).value_036 + PLANS[i].stock) {
 			continue;
 		}
-		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
-			ai_ProductionGoodsPlans[i].flags |= 0x10;
+		if (PROT(PLANS[i].goods_id).kind == 0x17) {
+			PLANS[i].flags |= 0x10;
 			break;
 		}
-		if (ai_CanProduceGood((char*) meister, (int*) &ai_ProductionGoodsPlans[i], 0)) {
-			ai_PlanGoodIngredients((char*) meister, (int*) &ai_ProductionGoodsPlans[i]);
+		if (ai_CanProduceGood(meister, &PLANS[i], 0)) {
+			ai_PlanGoodIngredients(meister, &PLANS[i]);
 			break;
 		}
 	}
 
 planned:
-	p2 = &ai_ProductionGoodsPlans[0].flags;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		if ((*p2 & 8) != 0) {
-			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].kind == 0x17) {
-				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
-					0xb) {
-					*p2 |= 0x10;
+		if (PLANS[i].flags & 8) {
+			if (PROT(PLANS[i].goods_id).kind == 0x17) {
+				if (HOME_CATEGORY == 0xb) {
+					PLANS[i].flags |= 0x10;
 				}
 				else {
-					q = gm_QueryEntities(store_slot->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
-					if (q == 0 ||
-						*(int*) (q + 0xe) <
-							(int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
-						*p2 = (*p2 & ~8) | 0x10;
+					item = gm_QueryEntities(store->children, 1, 0, PLANS[i].goods_id);
+					if (item == 0 || item->quantity < PROT(PLANS[i].goods_id).value_036) {
+						PLANS[i].flags &= ~8;
+						PLANS[i].flags |= 0x10;
 					}
 				}
 			}
 			else {
-				q = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id]
-						.ingredient_amounts[0];
-				for (j = 0; j != 4; j++) {
-					if (ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]].stock <
-						(int) *(unsigned short*) q) {
-						*p2 &= ~8;
+				for (j = 0; j < 4; j++) {
+					if (REQUESTS[PLANS[i].building_indices[j]].stock < PROT(PLANS[i].goods_id).ingredient_amounts[j]) {
+						PLANS[i].flags &= ~8;
 					}
-					q += 2;
 				}
 			}
 		}
-		p2 += 0x16;
 	}
 
-	ai_CancelBlockedActions((char*) meister, 4);
-	ai_CancelBlockedActions((char*) meister, 8);
-	ai_CancelBlockedActions((char*) meister, 3);
+	ai_CancelBlockedActions(meister, 4);
+	ai_CancelBlockedActions(meister, 8);
+	ai_CancelBlockedActions(meister, 3);
 
-	st.avail = 0;
-	{
-		Ent* worker_entity;
-
-		v = meister->home_building.s32;
-		n = 0;
-		for (k = 0; k < 768; k++) {
-			worker_entity = &gm_EntitySlotTable[k];
-			if (worker_entity->f8 > 0 && worker_entity->id != 0xffff && worker_entity->f2 != 0xa &&
-				worker_entity->f16c == v && worker_entity->worker_role_id != 0 && worker_entity->f184 != 0 &&
-				*(int*) (worker_entity->f184 + 0x2c) == *(int*) ((char*) v + 1) &&
-				(worker_entity->host == 0 || *(unsigned char*) worker_entity->host != 0x28) &&
-				!(trade_action_found != 0 && (char*) meister == (char*) worker_entity)) {
-				((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) v, 0, worker_entity->id, 0);
-				n++;
-			}
+	request.workers = 0;
+	for (i = 0; i < 0x300; i++) {
+		if (ENTITIES[i].health.u8 > 0 && ENTITIES[i].entity_index.u16 != 0xffff && ENTITIES[i].entity_state.u8 != 0xa &&
+			ENTITIES[i].home_building.p == meister->home_building.p && ENTITIES[i].role_id.u8 != 0 &&
+			ENTITIES[i].character_instance.p != 0 &&
+			*(int*) (ENTITIES[i].character_instance.p + 0x2c) ==
+				((BUILDING_RECORD*) ENTITIES[i].home_building.p)->entity_id.s32 &&
+			(ENTITIES[i].f_17c.p == 0 || *(unsigned char*) ENTITIES[i].f_17c.p != 0x28) &&
+			(!action_found || meister != &ENTITIES[i])) {
+			he_AssignActionSlot(HOME, 0, ENTITIES[i].entity_index.u16, 0);
+			request.workers++;
 		}
 	}
-	st.avail = n;
-	if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32) {
-		ai_MeisterHelperCount = st.avail;
+	if (MEISTER_DEBUG.owner == meister->home_building.p) {
+		MEISTER_DEBUG.helper_count = request.workers;
 	}
-	st.want = 0;
-	{
-		int* plan_flags_cursor;
-
-		h = (BUILDING_RECORD*) lpGebaeudePROT;
-		plan_flags_cursor = &ai_ProductionGoodsPlans[0].flags;
-		for (n = ai_ProductionGoodsCount; n != 0; n--) {
-			if (*plan_flags_cursor & 8) {
-				st.want++;
-			}
-			if (*plan_flags_cursor & 0x10) {
-				if (((BUILDING_PROTOTYPE*) h)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
-					st.want++;
-				}
-			}
-			plan_flags_cursor = (int*) ((char*) plan_flags_cursor + 0x58);
+	request.jobs = 0;
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		if (PLANS[i].flags & 8) {
+			request.jobs++;
+		}
+		if ((PLANS[i].flags & 0x10) && HOME_CATEGORY != 0xb) {
+			request.jobs++;
 		}
 	}
-	if (st.want >= st.avail) {
-		st.want = st.avail;
+	if (request.jobs >= request.workers) {
+		request.jobs = request.workers;
 	}
-	if (st.avail == 0 || st.want == 0) {
-		ai_MeisterCollectTrans((char*) meister);
-		ai_MeisterTrade((char*) meister, craft_slot);
+	if (request.workers == 0 || request.jobs == 0) {
+		ai_MeisterCollectTrans(meister);
+		ai_MeisterTrade(meister, craft);
 		return;
 	}
+	request.meister = meister;
+	request.craft = craft;
+	request.store = store;
+	request.used = 0;
+	request.done = 0;
 
-	st.p10 = (char*) store_slot;
-	st.p0c = craft_slot;
-	st.self = (char*) meister;
-	st.total = 0;
-	st.sent = 0;
-	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
-		goto ltail;
-	}
-	if ((unsigned short) gm_GameTimeHour % 2 != 0) {
-		if ((meister->f_1b4.s32 & 0x20) != 0) {
-			goto ltail;
+	/* Category 0xb buildings plant a random crop once per odd hour. */
+	if (HOME_CATEGORY == 0xb) {
+		if ((unsigned short) gm_GameTime.b % 2 == 0) {
+			meister->f_1b4.s32 &= ~0x20;
 		}
-	}
-	else {
-		meister->f_1b4.s32 &= ~0x20;
-		goto ltail;
-	}
-	v = init_AllocateGebaeudeSceneSlot(meister->home_building.p);
-	p2 = *(char**) (RESOURCE_SCENE_GRID + v * RESOURCE_SCENE_STRIDE);
-	if (p2 == 0) {
-		return;
-	}
-	n = *(int*) (meister->home_building.p + 0x71);
-	{
-		int plantable_kind;
-		unsigned short random_plan_index;
-		char* plant_info;
-
-		for (i = 0; i < 8; i++) {
-			if (strstr((char*) p2 + 0x7e24 + i * 0x40, "PFLANZBAR") != 0) {
-				plantable_kind = i;
+		else if ((meister->f_1b4.s32 & 0x20) == 0) {
+			scene = INTERIOR(init_AllocateGebaeudeSceneSlot(meister->home_building.p));
+			if (scene == 0) {
+				return;
 			}
-		}
-		for (i = 0; i < ai_ProductionGoodsCount * 4; i++) {
-			random_plan_index = gm_RandomMod(ai_ProductionGoodsCount);
-			t = random_plan_index;
-			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[t].goods_id].kind == 0x17) {
-				break;
-			}
-		}
-		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[t].goods_id].kind != 0x17) {
-			goto lflag;
-		}
-		plant_info = plt_FindPlantInfo(ai_ProductionGoodsPlans[t].goods_id);
-		v = 0;
-		for (i = 0; v < 4 && i < *p2; i++) {
-			for (j = 0; v < 4 && j < *p2; j++) {
-				if ((int) *(unsigned char*) (*(int*) ((char*) p2 + 0x14) + i * *p2 + j) != plantable_kind) {
-					continue;
-				}
-				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) plant_info)->footprint_width.u8) == 0) {
-					continue;
-				}
-				cm_SendChainRecordLookup(
-					*(int*) (meister->home_building.p + 1),
-					j,
-					i,
-					((PLANT_INFO_VIEW*) plant_info)->id,
-					0,
-					-1
-				);
-				v++;
-			}
-		}
-	}
-lflag:
-	meister->f_1b4.s32 |= 0x20;
-
-ltail:
-	{
-		char* rec;
-
-		rec = (char*) &ai_ProductionGoodsPlans[0];
-		for (i = 0; i < ai_ProductionGoodsCount; i++) {
-			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 0x10) {
-				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
-					0xb) {
-					st.kind = 8;
-					st.rec = rec;
-					ai_DispatchMeisterAction((int*) &st);
+			plant_map = HOME->plant_map.s32;
+			for (i = 0; i < 8; i++) {
+				if (strstr(scene->layers[i], "PFLANZBAR")) {
+					layer = i;
 				}
 			}
-			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
-				st.rec = rec;
-				if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
-					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
-						0xb) {
-						st.kind = 3;
-					}
-					else {
-						st.kind = 0x28;
-						ai_DispatchMeisterAction((int*) &st);
-						if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
-							ai_MeisterDebugProdCount < 4) {
-							*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + ai_MeisterDebugProdCount * 0x58) =
-								*(PRODUCTION_GOODS_RECORD*) st.rec;
-							ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
+			for (i = 0; i < ai_ProductionGoodsCount * 4; i++) {
+				room = gm_RandomMod(ai_ProductionGoodsCount);
+				if (PROT(PLANS[room].goods_id).kind == 0x17) {
+					break;
+				}
+			}
+			if (PROT(PLANS[room].goods_id).kind == 0x17) {
+				plant = (PLANT_INFO_VIEW*) plt_FindPlantInfo(PLANS[room].goods_id);
+				planted = 0;
+				for (i = 0; planted < 4 && i < scene->size; i++) {
+					for (j = 0; planted < 4 && j < scene->size; j++) {
+						if (scene->tiles[i * scene->size + j] == layer &&
+							plt_CheckZoneAvailability(plant_map, j, i, plant->footprint_width.u8)) {
+							cm_SendChainRecordLookup(HOME->entity_id.s32, j, i, plant->id, 0, -1);
+							planted++;
 						}
-						goto next_rec;
+					}
+				}
+			}
+			meister->f_1b4.s32 |= 0x20;
+		}
+	}
+
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		if ((PLANS[i].flags & 0x10) && HOME_CATEGORY != 0xb) {
+			request.kind = 8;
+			request.rec = &PLANS[i];
+			ai_DispatchMeisterAction(&request);
+		}
+		if (PLANS[i].flags & 8) {
+			if (PROT(PLANS[i].goods_id).kind == 0x17) {
+				if (HOME_CATEGORY != 0xb) {
+					request.kind = 3;
+					request.rec = &PLANS[i];
+					ai_DispatchMeisterAction(&request);
+					if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
+						MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
+						MEISTER_DEBUG.dispatched_count++;
 					}
 				}
 				else {
-					st.kind = 4;
-				}
-				ai_DispatchMeisterAction((int*) &st);
-				if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 && ai_MeisterDebugProdCount < 4) {
-					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + ai_MeisterDebugProdCount * 0x58) =
-						*(PRODUCTION_GOODS_RECORD*) st.rec;
-					ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
+					request.kind = 0x28;
+					request.rec = &PLANS[i];
+					ai_DispatchMeisterAction(&request);
+					if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
+						MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
+						MEISTER_DEBUG.dispatched_count++;
+					}
 				}
 			}
-		next_rec:
-			rec += 0x58;
+			else {
+				request.kind = 4;
+				request.rec = &PLANS[i];
+				ai_DispatchMeisterAction(&request);
+				if (MEISTER_DEBUG.owner == meister->home_building.p && MEISTER_DEBUG.dispatched_count < 4) {
+					MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *request.rec;
+					MEISTER_DEBUG.dispatched_count++;
+				}
+			}
 		}
 	}
-
-	ai_RequestProductionGoods(craft_slot);
-	ai_MeisterCollectTrans((char*) meister);
-	ai_MeisterTrade((char*) meister, craft_slot);
-	return;
+	ai_RequestProductionGoods(craft);
+	ai_MeisterCollectTrans(meister);
+	ai_MeisterTrade(meister, craft);
 }

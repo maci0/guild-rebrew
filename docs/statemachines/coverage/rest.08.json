@@ -790,12 +790,6 @@
     "reason": "Debug window that rewrites, every frame, every entity's special objects in use with their counters, until a right click."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-personalbuch-dialog",
-    "reason": "Workshop Personalbuch book opened from the workshop menus: shows the manager gauge, wage and working time controls and up to twelve worker rows, refreshes them from the building's object slots every frame, and the row buttons send hire (6), hire manager (7), fire (0x31) or promote (0x32) commands or pay a bonus; on close it sends the wage and time values. Status SIZE_MISMATCH, native not compared beyond the source comment."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ShowPokerHandsDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-card-game-dialog",

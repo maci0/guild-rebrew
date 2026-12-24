@@ -76,6 +76,10 @@ int gm_GetMsgField(char*, char*);
 
 /* Finds a record other than the entity whose 0xac field matches the entity's,
  * flags that entity, then copies the current selection into it. */
+/* ADDRESS: GOLD 0x00561c40 */
+/* ADDRESS: GOLDDE 0x005619a0 */
+/* ADDRESS: GOLDDETL 0x0054ffb0 */
+/* ADDRESS: GOLDTL 0x00569f70 */
 void he_StartEinbruch(char* action)
 {
 	pos14_7f4c00* clockPtr;
@@ -102,6 +106,7 @@ void he_StartEinbruch(char* action)
 /* ADDRESS: GOLDTL 0x00569ff0 */
 /* ADDRESS: GOLDDETL 0x00550030 */
 /* ADDRESS: GOLDDE 0x00561a20 */
+/* ADDRESS: GOLD 0x00561cc0 */
 void he_RunEinbruch(char* aktions_rec)
 {
 	HE_ACTION_RECORD* aktion = (HE_ACTION_RECORD*) aktions_rec;
@@ -151,8 +156,8 @@ void he_RunEinbruch(char* aktions_rec)
 			aktion->action_state = -1;
 			return;
 		}
-		charakter_id_cursor = &aktion->first_actor_entity_id;
-		for (anzahl = 0; anzahl < 8; anzahl++, charakter_id_cursor++) {
+		for (anzahl = 0, charakter_id_cursor = &aktion->first_actor_entity_id; anzahl < 8;
+			 anzahl++, charakter_id_cursor++) {
 			if (*charakter_id_cursor != -1) {
 				einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
 				if (einbrecher != 0 && einbrecher->character_instance.s32 != 0) {
@@ -355,11 +360,11 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 			if (loot_container != 0) {
 				chance = loot_container->f_37 * 0.01;
-				if (0.001f > chance) {
-					chance = 0.001f;
-				}
 			}
 			else {
+				chance = 0.0f;
+			}
+			if (0.001f > chance) {
 				chance = 0.001f;
 			}
 			{
@@ -413,33 +418,35 @@ void he_RunEinbruch(char* aktions_rec)
 				if (versteck != 0) {
 					ware = gm_QueryEntities(truhe->children, 1, 5);
 					while (ware != 0) {
-						if (gm_RandomMod(0x64) > 0x32 && ware->type.u16 != 0x1c7 && ware->type.u16 != 0x1c4 &&
-							ware->type.u16 != 0x1c5 && ware->type.u16 != 0x1c6 && ware->type.u16 != 0x2af &&
-							ware->type.u16 != 0x2b0 && ware->type.u16 != 0x1c1 && ware->type.u16 != 0x1c2 &&
-							ware->type.u16 != 0x1c3) {
-							int menge;
+						int menge;
 
-							menge = gm_GetMsgField((char*) truhe, (char*) ware) * (einbrecher_zahl * 0.1);
-							if (menge < 1) {
-								menge = 1;
-							}
-							sprintf(
-								beute_zeile_buf,
-								"%i %s$A",
-								menge,
-								*(char**) (ware->type.u16 * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
-							);
-							strcat(beute_summe_buf, beute_zeile_buf);
-							cm_SendSellObjekt(
-								versteck->entity_id.s32,
-								truhe->entity_id.s32,
-								ware->type.u16,
-								menge,
-								gm_ActiveTownIndex,
-								0
-							);
-							beute = gm_GetSeasonPrice(ware->type.u16, gm_ActiveTownIndex) * menge + beute;
+						if (gm_RandomMod(0x64) <= 0x32 || ware->type.u16 == 0x1c7 || ware->type.u16 == 0x1c4 ||
+							ware->type.u16 == 0x1c5 || ware->type.u16 == 0x1c6 || ware->type.u16 == 0x2af ||
+							ware->type.u16 == 0x2b0 || ware->type.u16 == 0x1c1 || ware->type.u16 == 0x1c2 ||
+							ware->type.u16 == 0x1c3) {
+							ware = gm_NextEntityQueryMatch();
+							continue;
 						}
+						menge = gm_GetMsgField((char*) truhe, (char*) ware) * (einbrecher_zahl * 0.1);
+						if (menge < 1) {
+							menge = 1;
+						}
+						sprintf(
+							beute_zeile_buf,
+							"%i %s$A",
+							menge,
+							*(char**) (ware->type.u16 * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
+						);
+						strcat(beute_summe_buf, beute_zeile_buf);
+						cm_SendSellObjekt(
+							versteck->entity_id.s32,
+							truhe->entity_id.s32,
+							ware->type.u16,
+							menge,
+							gm_ActiveTownIndex,
+							0
+						);
+						beute = gm_GetSeasonPrice(ware->type.u16, gm_ActiveTownIndex) * menge + beute;
 						ware = gm_NextEntityQueryMatch();
 					}
 				}

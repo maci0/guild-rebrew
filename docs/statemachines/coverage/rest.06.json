@@ -827,12 +827,6 @@
     "reason": "Clears d2_TutorialPaused, one of the conditions that hold the tutorial step machine."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ClearGauge.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-book-action-gauge",
-    "reason": "Destroys the frame, bar and twelve slot elements of a gauge record and sets each id to -1."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c",
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",

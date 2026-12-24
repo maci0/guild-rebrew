@@ -26,6 +26,22 @@ typedef struct {
 } D2_RENDER_CLIP_RECT;
 /* SIZE 0x10 */
 
+#if !defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_capacity.h"
+#include "Develop/Units/d2.v1/d2_win_view_tl.h"
+
+/* Layout of D3DVIEWPORT8. */
+typedef struct {
+	int x;
+	int y;
+	int width;
+	int height;
+	float min_z;
+	float max_z;
+} D2_CLIENT_VIEWPORT;
+/* SIZE 0x18 */
+#endif
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern char* d2_CurrentFontBank;
@@ -519,47 +535,41 @@ void d2_RenderAllElements(void)
 /* ADDRESS: GOLDDETL 0x0045d900 */
 void d2_RenderAllElements(int clearAll)
 {
-	struct {
-		D2_RENDER_CLIP_RECT screen;
-		float uv[2];
-	} loc;
-	union {
-		D2_RENDER_CLIP_RECT clip[2];
-		char buf[40];
-	} u;
-	char* ent;
-	char* child;
-	char* e2;
-	char* font;
+	D2_CLIENT_VIEWPORT viewport;
+	D2_CONTROL_TL* e;
+	D2_CONTROL_TL* frame;
+	D2_WIN_VIEW_TL* win;
+	char* data;
 	int i;
 	int n;
-	int dx;
-	int dy;
+	int x;
+	int y;
 	int left;
 	int right;
 	int top;
 	int bottom;
-	int t;
+	int tx;
+	int ty;
+	int width;
 	int flags;
-	int v;
-	int y2;
+	int font;
+	int split;
 	int w2;
 	int h2;
-	float f;
 
 	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
 	d2_UpdateAnimations();
-	loc.screen.left = 0;
-	loc.screen.top = 0;
-	loc.screen.right = d2_ViewportWidth;
-	loc.screen.bottom = d2_ScreenHeight;
-	loc.uv[0] = 0.0f;
-	loc.uv[1] = 1.0f;
+	viewport.x = 0;
+	viewport.y = 0;
+	viewport.width = d2_ViewportWidth;
+	viewport.height = d2_ScreenHeight;
+	viewport.min_z = 0.0f;
+	viewport.max_z = 1.0f;
 	(*(void(__stdcall**)(void*, void*))((int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0xa0))(
 		d3_Direct3DDevice8,
-		&loc.screen
+		&viewport
 	);
 	if (clearAll) {
 		(*(void(__stdcall**)(void*, int, void*, int, int, float, int))((int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x90))(
@@ -573,26 +583,28 @@ void d2_RenderAllElements(int clearAll)
 		);
 	}
 	else {
+		D2_RENDER_CLIP_RECT borders[2];
+
 		n = 0;
 		if (g_1052be4 > 0) {
-			u.clip[0].left = 0;
-			u.clip[0].right = d2_ViewportWidth;
-			u.clip[0].top = 0;
-			u.clip[0].bottom = g_1052be4;
+			borders[0].left = 0;
+			borders[0].right = d2_ViewportWidth;
+			borders[0].top = 0;
+			borders[0].bottom = g_1052be4;
 			n = 1;
 		}
 		if (g_1052bec < d2_ScreenHeight - g_1052be4) {
-			u.clip[n].left = 0;
-			u.clip[n].right = d2_ViewportWidth;
-			u.clip[n].top = g_1052bec + g_1052be4;
-			u.clip[n].bottom = d2_ScreenHeight;
+			borders[n].left = 0;
+			borders[n].right = d2_ViewportWidth;
+			borders[n].top = g_1052bec + g_1052be4;
+			borders[n].bottom = d2_ScreenHeight;
 			n++;
 		}
 		if (n) {
 			(*(void(__stdcall**)(void*, int, void*, int, int, float, int))((int) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl + 0x90))(
 				d3_Direct3DDevice8,
 				n,
-				u.clip,
+				borders,
 				1,
 				0,
 				1.0f,
@@ -600,377 +612,286 @@ void d2_RenderAllElements(int clearAll)
 			);
 		}
 	}
-	if ((*(int*) &d2_BackdropSurface)) {
+	if (d2_BackdropSurface) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) (*(int*) &d2_BackdropSurface), 0);
+		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) d2_BackdropSurface, 0);
 	}
-	if (!*(char**) d2_ZOrderStack) {
-		goto draw_target_tooltip;
-	}
-	while (1) {
-		if (i >= 0x3fe) {
-			goto draw_target_tooltip;
-		}
-		ent = *(char**) ((char*) d2_ZOrderStack + i * 4);
-		dy = ((D2_CONTROL_TL*) ent)->y;
-		dx = ((D2_CONTROL_TL*) ent)->x;
-		if ((!((D2_CONTROL_TL*) ent)->value_050 || !*(int*) (((D2_CONTROL_TL*) ent)->value_050 + 0x198)) &&
-			((D2_CONTROL_TL*) ent)->value_004 && !((D2_CONTROL_TL*) ent)->value_048) {
-			right = ((D2_CONTROL_TL*) ent)->clip_right;
-			top = ((D2_CONTROL_TL*) ent)->clip_top;
-			child = *(char**) &((D2_CONTROL_TL*) ent)->parent;
-			left = ((D2_CONTROL_TL*) ent)->clip_left;
-			bottom = ((D2_CONTROL_TL*) ent)->clip_bottom;
-			if (child) {
-				do {
-					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
-					child = e2;
-					if ((*(D2_CONTROL_TL*) e2).clip_left > left) {
-						left = (*(D2_CONTROL_TL*) e2).clip_left;
-					}
-					if ((*(D2_CONTROL_TL*) e2).clip_top > top) {
-						top = (*(D2_CONTROL_TL*) e2).clip_top;
-					}
-					if ((*(D2_CONTROL_TL*) e2).clip_right < right) {
-						right = (*(D2_CONTROL_TL*) e2).clip_right;
-					}
-					if ((*(D2_CONTROL_TL*) e2).clip_bottom < bottom) {
-						bottom = (*(D2_CONTROL_TL*) e2).clip_bottom;
-					}
-				} while (child = *(char**) (&(*(D2_CONTROL_TL*) e2).parent));
+	for (; ((D2_CONTROL_TL**) d2_ZOrderStack)[i] && i < d2_ELEMENT_CAPACITY - 2; i++) {
+		e = ((D2_CONTROL_TL**) d2_ZOrderStack)[i];
+		x = e->x;
+		y = e->y;
+		if ((!e->value_050 || !*(int*) (e->value_050 + 0x198)) && e->value_004 && !e->value_048) {
+			left = e->clip_left;
+			right = e->clip_right;
+			top = e->clip_top;
+			bottom = e->clip_bottom;
+			/* Stays unset for an element without a parent; the text clip below tests it. */
+			for (win = (D2_WIN_VIEW_TL*) e->parent; win; win = (D2_WIN_VIEW_TL*) frame->parent) {
+				frame = &((D2_CONTROL_TL*) d2_Controls)[win->slot];
+				if (frame->clip_left > left) {
+					left = frame->clip_left;
+				}
+				if (frame->clip_right < right) {
+					right = frame->clip_right;
+				}
+				if (frame->clip_top > top) {
+					top = frame->clip_top;
+				}
+				if (frame->clip_bottom < bottom) {
+					bottom = frame->clip_bottom;
+				}
 			}
-			if (d2_TooltipTargetElement && (*(int*) &((D2_CONTROL_TL*) ent)->parent != d2_TooltipTargetElemId ||
-											!*(int*) (d2_TooltipTargetElement + 0x40))) {
+			if (d2_TooltipTargetElement &&
+				((int) e->parent != d2_TooltipTargetElemId || !*(int*) (d2_TooltipTargetElement + 0x40))) {
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 				d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
-				d2_TooltipTargetElemId = *(int*) &((D2_CONTROL_TL*) ent)->parent;
+				d2_TooltipTargetElemId = (int) e->parent;
 				d2_TooltipTargetElement = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
-			switch (((D2_CONTROL_TL*) ent)->kind) {
+			switch (e->kind) {
 			case 1:
-				if (((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id);
+				if (e->overlay_sprite_resource_id != -1) {
+					data = d2_GetResourceData(e->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_x + (*(int*) (ent + 0x10)),
-						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_y + (*(int*) (ent + 0x14)),
+						e->x + e->overlay_sprite_offset_x,
+						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
-						font,
+						data,
 						d2_ResourceOffset
 					);
 				}
-				if (((D2_CONTROL_TL*) ent)->flags_1d0 & 2) {
-					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent ||
-						((D2_CONTROL_TL*) ent)->value_038) {
-						if (!((D2_CONTROL_TL*) ent)->disabled) {
-							if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-								((D2_CONTROL_TL*) ent)->value_03c = 1;
-							}
-						}
-						else if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-							((D2_CONTROL_TL*) ent)->value_03c = 0;
+				if (e->flags_1d0 & 2) {
+					if ((&((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == e || e->value_038) && !e->disabled) {
+						if (e->flags_1d0 & 1) {
+							e->value_03c = 1;
 						}
 					}
-					else if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-						((D2_CONTROL_TL*) ent)->value_03c = 0;
+					else if (e->flags_1d0 & 1) {
+						e->value_03c = 0;
 					}
 				}
-				v = ((D2_CONTROL_TL*) ent)->value_080;
-				if (v != 0 && v != 1 && v != -1) {
-					f = d2_SpriteQuadScaleTable[v];
-					if (((D2_CONTROL_TL*) ent)->value_03c) {
-						d2_DrawScaledSpriteQuad(dx, dy, d2_ScreenSurface, ((D2_CONTROL_TL*) ent)->data, 0, f, 1);
+				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
+					float scale = d2_SpriteQuadScaleTable[e->value_080];
+
+					if (e->value_03c) {
+						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, 0, scale, 1);
 					}
 					else {
-						d2_DrawScaledSpriteQuad(dx, dy, d2_ScreenSurface, ((D2_CONTROL_TL*) ent)->data, 0, f, 0);
+						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, 0, scale, 0);
 					}
 				}
 				else {
-					if (!((D2_CONTROL_TL*) ent)->value_068) {
-						d2_DrawSpriteFromSet(dx, dy, d2_ScreenSurface, *(char**) &((D2_CONTROL_TL*) ent)->data, 0);
+					if (!e->value_068) {
+						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					if (((D2_CONTROL_TL*) ent)->value_03c) {
-						d2_DrawHighlightSprite(dx, dy, d2_ScreenSurface, *(char**) &((D2_CONTROL_TL*) ent)->data, 0);
+					if (e->value_03c) {
+						d2_DrawHighlightSprite(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					else if (((D2_CONTROL_TL*) ent)->value_068) {
-						d2_DrawSpriteFromSet(dx, dy, d2_ScreenSurface, *(char**) &((D2_CONTROL_TL*) ent)->data, 0);
+					else if (e->value_068) {
+						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, 0);
 					}
-					else if (((D2_CONTROL_TL*) ent)->value_060) {
-						d2_DrawDimmedSpriteFrame(dx, dy, d2_ScreenSurface, *(char**) &((D2_CONTROL_TL*) ent)->data, 0);
+					else if (e->value_060) {
+						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, e->data, 0);
 					}
 				}
 				break;
 			case 4:
-				d2_DrawAnimationSlot(((D2_CONTROL_TL*) ent)->value_088, d2_ScreenSurface);
+				d2_DrawAnimationSlot(e->value_088, d2_ScreenSurface);
 				break;
 			case 5:
 			case 8:
-				if (((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->overlay_sprite_resource_id);
+				if (e->overlay_sprite_resource_id != -1) {
+					data = d2_GetResourceData(e->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
-						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_x + (*(int*) (ent + 0x10)),
-						((D2_CONTROL_TL*) ent)->overlay_sprite_offset_y + (*(int*) (ent + 0x14)),
+						e->x + e->overlay_sprite_offset_x,
+						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
-						font,
+						data,
 						d2_ResourceOffset
 					);
 				}
-				if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) != ent &&
-					!((D2_CONTROL_TL*) ent)->value_038) {
-					if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-						((D2_CONTROL_TL*) ent)->value_03c = 0;
+				if (&((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] != e && !e->value_038) {
+					if (e->flags_1d0 & 1) {
+						e->value_03c = 0;
 					}
 				}
-				else if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-					((D2_CONTROL_TL*) ent)->value_03c = 1;
+				else if (e->flags_1d0 & 1) {
+					e->value_03c = 1;
 				}
-				v = ((D2_CONTROL_TL*) ent)->value_080;
-				if (v != 0 && v != 1 && v != -1) {
-					f = d2_SpriteQuadScaleTable[v];
-					if (((D2_CONTROL_TL*) ent)->value_03c) {
-						d2_DrawScaledSpriteQuad(
-							dx,
-							dy,
-							d2_ScreenSurface,
-							((D2_CONTROL_TL*) ent)->data,
-							((D2_CONTROL_TL*) ent)->value_088,
-							f,
-							1
-						);
+				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
+					float scale = d2_SpriteQuadScaleTable[e->value_080];
+
+					if (e->value_03c) {
+						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, e->value_088, scale, 1);
 					}
 					else {
-						d2_DrawScaledSpriteQuad(
-							dx,
-							dy,
-							d2_ScreenSurface,
-							((D2_CONTROL_TL*) ent)->data,
-							((D2_CONTROL_TL*) ent)->value_088,
-							f,
-							0
-						);
+						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, e->value_088, scale, 0);
 					}
-					goto draw_caption;
-				}
-				if (((D2_CONTROL_TL*) ent)->value_03c) {
-					d2_DrawHighlightSprite(
-						dx,
-						dy,
-						d2_ScreenSurface,
-						*(char**) &((D2_CONTROL_TL*) ent)->data,
-						((D2_CONTROL_TL*) ent)->value_088
-					);
-					goto draw_dimmed_progress_overlay;
-				}
-				else if (!(((D2_CONTROL_TL*) ent)->value_060)) {
-					d2_DrawSpriteFromSet(
-						dx,
-						dy,
-						d2_ScreenSurface,
-						*(char**) &((D2_CONTROL_TL*) ent)->data,
-						((D2_CONTROL_TL*) ent)->value_088
-					);
 				}
 				else {
-					if (((D2_CONTROL_TL*) ent)->value_1f4.real == flt_0_0) {
-						d2_DrawDimmedSpriteFrame(
-							dx,
-							dy,
-							d2_ScreenSurface,
-							*(char**) &((D2_CONTROL_TL*) ent)->data,
-							((D2_CONTROL_TL*) ent)->value_088
-						);
-						goto draw_dimmed_progress_overlay;
+					if (e->value_03c) {
+						d2_DrawHighlightSprite(x, y, d2_ScreenSurface, e->data, e->value_088);
+					}
+					else if (e->value_060 && e->value_1f4.real == 0.0f) {
+						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, e->data, e->value_088);
 					}
 					else {
-						d2_DrawSpriteFromSet(
-							dx,
-							dy,
-							d2_ScreenSurface,
-							*(char**) &((D2_CONTROL_TL*) ent)->data,
-							((D2_CONTROL_TL*) ent)->value_088
-						);
+						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data, e->value_088);
+					}
+					if (e->value_1f4.real != 0.0f) {
+						data = e->data;
+						split = (int) ((1.0f - e->value_1f4.real) * e->height) + y;
+						if (bottom < split) {
+							split = bottom;
+						}
+						d2_SetClipRect(left, top, right, split);
+						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, data, e->value_088);
+						d2_SetClipRect(left, top, right, bottom);
+						if (d2_CurrentElementId != e->value_000) {
+							char buf[64];
+
+							sprintf(buf, "%i%%", (int) ((e->value_1f4.real > 1.0 ? 1.0 : e->value_1f4.real) * 100.0));
+							d2_SelectFont(d2_DefaultFont + 1);
+							d2_DrawWordWrappedText(
+								e->x,
+								e->y + e->height - 0xf,
+								*(unsigned short*) (data + 6),
+								e->height,
+								d2_ScreenSurface,
+								buf,
+								0x28
+							);
+						}
 					}
 				}
-			draw_dimmed_progress_overlay:
-				if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {
-					y2 = (int) ((1.0f - ((D2_CONTROL_TL*) ent)->value_1f4.real) *
-								(float) ((D2_CONTROL_TL*) ent)->height) +
-						 dy;
-					if (bottom < y2) {
-						y2 = bottom;
+				if (e->payload.bytes[0]) {
+					if (e->font) {
+						d2_SelectFont(e->font);
 					}
-					d2_SetClipRect(left, top, right, y2);
-					d2_DrawDimmedSpriteFrame(
-						dx,
-						dy,
-						d2_ScreenSurface,
-						*(char**) &((D2_CONTROL_TL*) ent)->data,
-						((D2_CONTROL_TL*) ent)->value_088
-					);
-					d2_SetClipRect(left, top, right, bottom);
-					if (d2_CurrentElementId != ((D2_CONTROL_TL*) ent)->value_000) {
-						child = *(char**) &((D2_CONTROL_TL*) ent)->data;
-						f = ((D2_CONTROL_TL*) ent)->value_1f4.real > 1.0 ? 1.0 : ((D2_CONTROL_TL*) ent)->value_1f4.real;
-						sprintf(u.buf, "%i%%", (int) (f * 100.0));
-						d2_SelectFont(d2_DefaultFont + 1);
-						d2_DrawWordWrappedText(
-							dx,
-							dy + ((D2_CONTROL_TL*) ent)->height - 0xf,
-							*(unsigned short*) (child + 6),
-							((D2_CONTROL_TL*) ent)->height,
-							d2_ScreenSurface,
-							u.buf,
-							0x28
-						);
-					}
-				}
-			draw_caption:
-				if (ent[0x8c]) {
-					if (((D2_CONTROL_TL*) ent)->font) {
-						d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
-					}
-					if (e2) {
+					if (frame) {
 						d2_SetClipRect(left, top, right, bottom);
 					}
 					else {
-						d2_SetClipRect(0, 0, 0x320, 0x258);
+						d2_SetClipRect(0, 0, 800, 600);
 					}
 					flags = 0;
-					if (((D2_CONTROL_TL*) ent)->value_03c) {
+					if (e->value_03c) {
 						flags = 2;
 					}
-					else if (((D2_CONTROL_TL*) ent)->value_060) {
+					else if (e->value_060) {
 						flags = 1;
 					}
-					if (((D2_CONTROL_TL*) ent)->value_06c) {
+					if (e->value_06c) {
 						flags |= 8;
 					}
-					if (((D2_CONTROL_TL*) ent)->value_070) {
+					if (e->value_070) {
 						flags |= 0x10;
 					}
-					d2_GetElementResourceSize(((D2_CONTROL_TL*) ent)->value_000, &w2, &h2);
-					if (((D2_CONTROL_TL*) ent)->value_1dc != -1) {
-						t = dx + ((D2_CONTROL_TL*) ent)->value_1dc;
+					d2_GetElementResourceSize(e->value_000, &w2, &h2);
+					if (e->value_1dc != -1) {
+						tx = e->x + e->value_1dc;
+						width = e->width;
 					}
 					else {
-						t = w2 + dx + 6;
+						tx = e->x + w2 + 6;
+						width = e->width;
 					}
-					if (((D2_CONTROL_TL*) ent)->value_1e0 != -1) {
-						v = dy + ((D2_CONTROL_TL*) ent)->value_1e0;
+					if (e->value_1e0 != -1) {
+						ty = e->y + e->value_1e0;
 					}
 					else {
-						v = dy - 1;
+						ty = e->y - 1;
 					}
-					d2_DrawWordWrappedText(
-						t,
-						v,
-						((D2_CONTROL_TL*) ent)->width,
-						((D2_CONTROL_TL*) ent)->height,
-						d2_ScreenSurface,
-						ent + 0x8c,
-						flags
-					);
+					d2_DrawWordWrappedText(tx, ty, width, e->height, d2_ScreenSurface, (char*) e->payload.bytes, flags);
 				}
-				if (ent[0xcc]) {
-					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent &&
-						!tp_d2_SelectedControl && !(((D2_CONTROL_TL*) ent)->flags_1d0 & 0x40) &&
-						!((D2_CONTROL_TL*) ent)->disabled) {
-						d2_TooltipTargetElement = (int) ent;
-						d2_TooltipTargetElemId = *(int*) &((D2_CONTROL_TL*) ent)->parent;
+				if (e->payload.fields.value_0cc) {
+					if (&((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == e && !tp_d2_SelectedControl &&
+						!(e->flags_1d0 & 0x40) && !e->disabled) {
+						d2_TooltipTargetElement = (int) e;
+						d2_TooltipTargetElemId = (int) e->parent;
 					}
 				}
-				break;
-			case 9:
-				d2_DrawTextButton(((D2_CONTROL_TL*) ent)->value_000, d2_ScreenSurface);
 				break;
 			case 0x40:
-				if (((D2_CONTROL_TL*) ent)->mode <= 0) {
-					break;
+				if (e->mode > 0) {
+					d2_DrawWindow(e->value_088, d2_ScreenSurface);
 				}
-				d2_DrawWindow(((D2_CONTROL_TL*) ent)->value_088, d2_ScreenSurface);
 				break;
 			case 0x41:
-				d2_DrawField(((D2_CONTROL_TL*) ent)->value_088, d2_ScreenSurface);
+				d2_DrawField(e->value_088, d2_ScreenSurface);
 				break;
 			case 0x43:
-				if (((D2_CONTROL_TL*) ent)->mode <= 0) {
-					break;
-				}
-				if (((D2_CONTROL_TL*) ent)->value_078) {
-					break;
-				}
-				if (((D2_CONTROL_TL*) ent)->flags_1d0 & 2) {
-					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent ||
-						((D2_CONTROL_TL*) ent)->value_038) {
-						if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-							((D2_CONTROL_TL*) ent)->value_03c = 1;
+				if (e->mode > 0 && !e->value_078) {
+					if (e->flags_1d0 & 2) {
+						if (&((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] != e && !e->value_038) {
+							if (e->flags_1d0 & 1) {
+								e->value_03c = 0;
+							}
+						}
+						else if (e->flags_1d0 & 1) {
+							e->value_03c = 1;
 						}
 					}
-					else if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1) {
-						((D2_CONTROL_TL*) ent)->value_03c = 0;
+					if (e->mode == 2) {
+						e->mode = 1;
 					}
+					font = d2_CurrentFont;
+					d2_SelectFont(e->font);
+					flags = 0;
+					if (e->value_03c) {
+						flags = 2;
+					}
+					else if (e->value_060) {
+						flags = 1;
+					}
+					if (e->value_06c) {
+						flags |= 8;
+					}
+					if (e->value_070) {
+						flags |= 0x10;
+					}
+					if (e->value_054) {
+						flags |= 4;
+					}
+					d2_DrawWordWrappedText(
+						e->x,
+						e->y,
+						e->width,
+						e->height,
+						d2_ScreenSurface,
+						(char*) e->value_088,
+						flags
+					);
+					e->height = d2_LastTextHeight;
+					d2_SelectFont(font);
 				}
-				if (((D2_CONTROL_TL*) ent)->mode == 2) {
-					((D2_CONTROL_TL*) ent)->mode = 1;
-				}
-				t = d2_CurrentFont;
-				d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
-				flags = 0;
-				if (((D2_CONTROL_TL*) ent)->value_03c) {
-					flags = 2;
-				}
-				else if (((D2_CONTROL_TL*) ent)->value_060) {
-					flags = 1;
-				}
-				if (((D2_CONTROL_TL*) ent)->value_06c) {
-					flags |= 8;
-				}
-				if (((D2_CONTROL_TL*) ent)->value_070) {
-					flags |= 0x10;
-				}
-				if (((D2_CONTROL_TL*) ent)->value_054) {
-					flags |= 4;
-				}
-				d2_DrawWordWrappedText(
-					dx,
-					dy,
-					((D2_CONTROL_TL*) ent)->width,
-					((D2_CONTROL_TL*) ent)->height,
-					d2_ScreenSurface,
-					(char*) ((D2_CONTROL_TL*) ent)->value_088,
-					flags
-				);
-				((D2_CONTROL_TL*) ent)->height = d2_LastTextHeight;
-				d2_SelectFont(t);
 				break;
 			case 0x45:
-				if (*(int*) &((D2_CONTROL_TL*) ent)->parent) {
-					child = *(char**) &((D2_CONTROL_TL*) ent)->parent;
+				if (e->parent) {
 					d2_SetSurfaceClipRect(
-						((D2_CONTROL_TL*) ent)->clip_left,
-						((D2_CONTROL_TL*) ent)->clip_top,
-						*(int*) (child + 0xc),
-						*(int*) (child + 0x10),
+						e->clip_left,
+						e->clip_top,
+						((D2_WIN_VIEW_TL*) e->parent)->width,
+						((D2_WIN_VIEW_TL*) e->parent)->height,
 						(char*) d2_ScreenSurface
 					);
 				}
-				d2_DrawValueGauge(((D2_CONTROL_TL*) ent)->value_000, d2_ScreenSurface);
+				d2_DrawValueGauge(e->value_000, d2_ScreenSurface);
 				d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
 				break;
+			case 9:
+				d2_DrawTextButton(e->value_000, d2_ScreenSurface);
+				break;
 			case 0x47:
-				((D2_CONTROL_TL*) ent)->clip_top = top;
-				((D2_CONTROL_TL*) ent)->clip_bottom = bottom;
-				d2_DrawBitmapElement(((D2_CONTROL_TL*) ent)->value_000, d2_ScreenSurface);
+				e->clip_top = top;
+				e->clip_bottom = bottom;
+				d2_DrawBitmapElement(e->value_000, d2_ScreenSurface);
 				break;
 			}
 		}
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-		i++;
-		if (!*(char**) ((char*) d2_ZOrderStack + i * 4)) {
-			break;
-		}
 	}
-draw_target_tooltip:
 	if (d2_TooltipTargetElement) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
