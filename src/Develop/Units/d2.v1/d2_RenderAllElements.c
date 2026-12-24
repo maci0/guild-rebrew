@@ -27,6 +27,7 @@ typedef struct {
 /* SIZE 0x10 */
 
 #if !defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/Units/d2.v1/d2_win_view_tl.h"
 
 /* Layout of D3DVIEWPORT8. */
@@ -615,7 +616,7 @@ void d2_RenderAllElements(int clearAll)
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) d2_BackdropSurface, 0);
 	}
-	for (; ((D2_CONTROL_TL**) d2_ZOrderStack)[i] && i < 0x3fe; i++) {
+	for (; ((D2_CONTROL_TL**) d2_ZOrderStack)[i] && i < d2_ELEMENT_CAPACITY - 2; i++) {
 		e = ((D2_CONTROL_TL**) d2_ZOrderStack)[i];
 		x = e->x;
 		y = e->y;
