@@ -1,5 +1,5 @@
 #ifdef REBREW_GOLD
-extern unsigned int g_6f263c;
+extern unsigned int main_MessageFilterMask;
 
 /* ADDRESS: GOLD 0x00575900 */
 /* ADDRESS: GOLDDE 0x00575640 */
@@ -9,37 +9,37 @@ unsigned int d2_IsPrivilegeMessageEnabled(unsigned int id)
 
 	switch (id) {
 	case 0x605:
-		if (g_6f263c & 1) {
+		if (main_MessageFilterMask & 1) {
 			return 1;
 		}
 		break;
 	case 0x606:
-		if (g_6f263c & 2) {
+		if (main_MessageFilterMask & 2) {
 			return 1;
 		}
 		break;
 	case 0x607:
-		if (g_6f263c & 4) {
+		if (main_MessageFilterMask & 4) {
 			return 1;
 		}
 		break;
 	case 0x608:
-		if (g_6f263c & 8) {
+		if (main_MessageFilterMask & 8) {
 			return 1;
 		}
 		break;
 	case 0x609:
-		if (g_6f263c & 0x10) {
+		if (main_MessageFilterMask & 0x10) {
 			return 1;
 		}
 		break;
 	case 0x60a:
-		if (g_6f263c & 0x20) {
+		if (main_MessageFilterMask & 0x20) {
 			return 1;
 		}
 		break;
 	case 0x60b:
-		v = (signed char) g_6f263c;
+		v = (signed char) main_MessageFilterMask;
 		if (v & 0x40) {
 			return 1;
 		}
@@ -47,12 +47,12 @@ unsigned int d2_IsPrivilegeMessageEnabled(unsigned int id)
 			return 0;
 		}
 	case 0x60c:
-		if (g_6f263c & 0x80) {
+		if (main_MessageFilterMask & 0x80) {
 			return 1;
 		}
 		break;
 	case 0x60d:
-		if (g_6f263c & 0x100) {
+		if (main_MessageFilterMask & 0x100) {
 			return 1;
 		}
 		break;
@@ -60,7 +60,7 @@ unsigned int d2_IsPrivilegeMessageEnabled(unsigned int id)
 	return 0;
 }
 #else
-extern int g_7749f4;
+extern int main_MessageFilterMask;
 
 /* ADDRESS: GOLDDETL 0x00563c70 */
 /* ADDRESS: GOLDTL 0x0057de80 */
@@ -68,49 +68,49 @@ int d2_IsPrivilegeMessageEnabled(unsigned int message)
 {
 	switch (message) {
 	case 0x605:
-		if (*(signed char*) &g_7749f4 & 1) {
+		if (*(signed char*) &main_MessageFilterMask & 1) {
 			return 1;
 		}
 		break;
 	case 0x606:
-		if (*(signed char*) &g_7749f4 & 2) {
+		if (*(signed char*) &main_MessageFilterMask & 2) {
 			return 1;
 		}
 		break;
 	case 0x607:
-		if (*(signed char*) &g_7749f4 & 4) {
+		if (*(signed char*) &main_MessageFilterMask & 4) {
 			return 1;
 		}
 		break;
 	case 0x608:
-		if (*(signed char*) &g_7749f4 & 8) {
+		if (*(signed char*) &main_MessageFilterMask & 8) {
 			return 1;
 		}
 		break;
 	case 0x609:
-		if (*(signed char*) &g_7749f4 & 0x10) {
+		if (*(signed char*) &main_MessageFilterMask & 0x10) {
 			return 1;
 		}
 		break;
 	case 0x60a:
-		if (*(signed char*) &g_7749f4 & 0x20) {
+		if (*(signed char*) &main_MessageFilterMask & 0x20) {
 			return 1;
 		}
 		break;
 	case 0x60b:
-		if (*(signed char*) &g_7749f4 & 0x40) {
+		if (*(signed char*) &main_MessageFilterMask & 0x40) {
 			return 1;
 		}
 		else {
 			return 0;
 		}
 	case 0x60c:
-		if (*(unsigned char*) &g_7749f4 & 0x80) {
+		if (*(unsigned char*) &main_MessageFilterMask & 0x80) {
 			return 1;
 		}
 		break;
 	case 0x60d:
-		if (g_7749f4 & 0x100) {
+		if (main_MessageFilterMask & 0x100) {
 			return 1;
 		}
 		break;

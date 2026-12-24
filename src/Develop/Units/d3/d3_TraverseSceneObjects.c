@@ -16,11 +16,6 @@
 #define OBJECT_CHILD 0x200
 #define OBJECT_LIST_FLAGS 0x214
 #endif
-#ifdef REBREW_GOLD
-extern int g_fb9598;
-#define d3_SceneRenderListTail g_fb9598
-#define d3_SceneObjectSentinel d3_SceneRootSentinel
-#endif
 
 /* ADDRESS: GOLDTL 0x00437ac0 */
 /* ADDRESS: GOLDDETL 0x00430d10 */
@@ -57,7 +52,7 @@ char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (
 			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHead);
 			*(int*) (scene + 0xa8) = (*(int*) &d3_SceneRenderListTail);
 		}
-		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneObjectSentinel; n = *(char**) (n + OBJECT_NEXT)) {
+		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneRootSentinel; n = *(char**) (n + OBJECT_NEXT)) {
 			d3_TraverseSceneObjects(scene, n, flags, cb);
 		}
 	}

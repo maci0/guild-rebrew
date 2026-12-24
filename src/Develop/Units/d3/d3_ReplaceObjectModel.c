@@ -41,7 +41,7 @@ unsigned char d3_ReplaceObjectModel(int object, int name)
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_DisposeObject(char*);
-char* d3_NextVisibleSceneNode(char*);
+char* d3_GetNextSceneNode(char*);
 
 void d3_LoadModel(int, int);
 void d3_AttachCachedModelParts(char*, int, int);
@@ -62,7 +62,7 @@ char d3_ReplaceObjectModel(char* o, int model_name)
 	}
 	p = *(char**) (o + 0x1f4);
 	if (p != 0 && (p[0x214] & 1) == 0) {
-		n = d3_NextVisibleSceneNode(o);
+		n = d3_GetNextSceneNode(o);
 		d3_DisposeObject(p);
 		*(char**) (o + 0x1f4) = n;
 	}

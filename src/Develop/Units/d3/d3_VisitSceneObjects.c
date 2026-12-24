@@ -3,7 +3,7 @@
 extern char* d3_ObjectListHead;
 extern int d3_SceneRootSentinelTail;
 extern char* d3_SceneRenderListHead;
-extern int g_fb9598;
+extern int d3_SceneRenderListTail;
 extern int d3_SceneRootSentinel;
 
 char d3_MatchObjectTypeMask(int type, unsigned int flags);
@@ -46,7 +46,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*ca
 			*(int*) (scene + 0x80) = (int) d3_ObjectListHead;
 			*(int*) (scene + 0x84) = d3_SceneRootSentinelTail;
 			*(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
-			*(int*) (scene + 0xa8) = g_fb9598;
+			*(int*) (scene + 0xa8) = d3_SceneRenderListTail;
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != (char*) &d3_SceneRootSentinel; n = *(char**) (n + 0x1f0)) {
 			if (!d3_VisitSceneObjects(scene, n, flags, callback, context)) {
@@ -105,7 +105,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb
 			*(int*) (scene + 0xa4) = (*(int*) &d3_SceneRenderListHead);
 			*(int*) (scene + 0xa8) = (*(int*) &d3_SceneRenderListTail);
 		}
-		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneObjectSentinel; n = *(char**) (n + 0x1f4)) {
+		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneRootSentinel; n = *(char**) (n + 0x1f4)) {
 			if (!d3_VisitSceneObjects(scene, n, flags, cb, ctx)) {
 				return 0;
 			}

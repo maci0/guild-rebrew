@@ -80899,13 +80899,14 @@ kind = "FUNCTION"
 ["GOLD.0x0044e2e0"]
 size = 441
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-04T12:45:32+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c"
-name = "d3_LoadObjectAnimFromFile"
-symbol = "_d3_LoadObjectAnimFromFile"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:51+00:00"
+file = "src/Develop/Units/d3/d3_LoadObjectAnim.c"
+name = "d3_LoadObjectAnim"
+symbol = "_d3_LoadObjectAnim"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c"
 
 ["GOLD.0x0044e2e0".verification]
 source_hash = "bd3d458cad75bb9938eaa3c80a81648ac3fb4bef1902ad50da2a0ff1595d1819"
@@ -89387,12 +89388,13 @@ updated_by = "test"
 size = 119
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkEffect.c"
-name = "d3_UnlinkEffect"
-symbol = "_d3_UnlinkEffect"
+updated_at = "2026-12-24T20:50:51+00:00"
+file = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
+name = "d3_UnlinkFromRenderList"
+symbol = "_d3_UnlinkFromRenderList"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkEffect.c"
 
 ["GOLD.0x004556d0".verification]
 source_hash = "39c077175b954e0ddef60d699489b73c5a1128aca40d158721a61e05fa594a71"
@@ -277136,12 +277138,13 @@ kind = "FUNCTION"
 size = 30
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c"
-symbol = "_d2_SetTooltipPanelVisible"
+updated_at = "2026-12-24T20:50:51+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetEventLeisteVisibility.c"
+symbol = "_d2_SetEventLeisteVisibility"
 kind = "FUNCTION"
-name = "d2_SetTooltipPanelVisible"
+name = "d2_SetEventLeisteVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c"
 
 ["GOLD.0x0053dd30".verification]
 source_hash = "d8e9097da237cf6bb8114e109c2d977ca6fcf195bcd59a6e98e73b661d0c1c10"
@@ -405109,13 +405112,14 @@ measured_at = "2026-12-22T17:23:56+00:00"
 ["GOLDDE.0x0044e2e0"]
 size = 441
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c"
-name = "d3_LoadObjectAnimFromFile"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:59+00:00"
+file = "src/Develop/Units/d3/d3_LoadObjectAnim.c"
+name = "d3_LoadObjectAnim"
 kind = "FUNCTION"
-symbol = "_d3_LoadObjectAnimFromFile"
+symbol = "_d3_LoadObjectAnim"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c"
 
 ["GOLDDE.0x0044e2e0".verification]
 source_hash = "bd3d458cad75bb9938eaa3c80a81648ac3fb4bef1902ad50da2a0ff1595d1819"
@@ -408922,13 +408926,14 @@ measured_at = "2026-12-22T17:23:12+00:00"
 ["GOLDDE.0x004556e0"]
 size = 119
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkEffect.c"
-name = "d3_UnlinkEffect"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:59+00:00"
+file = "src/Develop/Units/d3/d3_UnlinkFromRenderList.c"
+name = "d3_UnlinkFromRenderList"
 kind = "FUNCTION"
-symbol = "_d3_UnlinkEffect"
+symbol = "_d3_UnlinkFromRenderList"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkEffect.c"
 
 ["GOLDDE.0x004556e0".verification]
 source_hash = "39c077175b954e0ddef60d699489b73c5a1128aca40d158721a61e05fa594a71"
@@ -493161,13 +493166,14 @@ measured_at = "2026-12-23T12:35:30+00:00"
 ["GOLDDE.0x0053dad0"]
 size = 30
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c"
-name = "d2_SetTooltipPanelVisible"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:50:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetEventLeisteVisibility.c"
+name = "d2_SetEventLeisteVisibility"
 kind = "FUNCTION"
-symbol = "_d2_SetTooltipPanelVisible"
+symbol = "_d2_SetEventLeisteVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c"
 
 ["GOLDDE.0x0053dad0".verification]
 source_hash = "1ddf347d8371b01819cf80edcaedeb18a8bfc92973248e8776b49f246e6e23ce"
@@ -559644,13 +559650,14 @@ measured_at = "2026-12-19T03:35:32+00:00"
 ["GOLDDETL.0x00430ae0"]
 size = 45
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
-name = "d3_NextVisibleSceneNode"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:51:15+00:00"
+file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+name = "d3_GetNextSceneNode"
 kind = "FUNCTION"
-symbol = "_d3_NextVisibleSceneNode"
+symbol = "_d3_GetNextSceneNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
 
 ["GOLDDETL.0x00430ae0".verification]
 source_hash = "8e0aa59f21dbbc9f0f21ee947195df2dfa15252ae93444147728774c282e7a19"
@@ -758749,12 +758756,13 @@ measured_at = "2026-12-12T00:55:22+00:00"
 size = 45
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
-symbol = "_d3_NextVisibleSceneNode"
+updated_at = "2026-12-24T20:51:07+00:00"
+file = "src/Develop/Units/d3/d3_GetNextSceneNode.c"
+symbol = "_d3_GetNextSceneNode"
 kind = "FUNCTION"
-name = "d3_NextVisibleSceneNode"
+name = "d3_GetNextSceneNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_NextVisibleSceneNode.c"
 
 ["GOLDTL.0x00437890".verification]
 source_hash = "8e0aa59f21dbbc9f0f21ee947195df2dfa15252ae93444147728774c282e7a19"

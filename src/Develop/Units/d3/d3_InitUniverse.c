@@ -4,7 +4,7 @@ extern int d3_CurrentContextIndex;
 extern int d3_ActiveScene;
 extern int d3_CurrentTick;
 extern int d3_CurrentFloor;
-extern int g_633df8;
+extern int d3_InteriorSupermap;
 
 int sprintf(char* buf, const char* fmt, ...);
 void d3_InitFloorGeometryBuffers(int a);
@@ -37,8 +37,8 @@ char d3_InitUniverse(int flags)
 
 	d3_UniverseStateFlags = ~flags & 3;
 
-	if (d3_UniverseStateFlags == 0 && g_633df8 != 0 && d3_CurrentFloor == 0) {
-		d3sm_Rebuild(g_633df8, 0);
+	if (d3_UniverseStateFlags == 0 && d3_InteriorSupermap != 0 && d3_CurrentFloor == 0) {
+		d3sm_Rebuild(d3_InteriorSupermap, 0);
 	}
 
 	return 1;

@@ -25,7 +25,7 @@ void d3_FreeMeshObject(char* object)
 		}
 	}
 	else {
-		d3_UnlinkEffect(object);
+		d3_UnlinkFromRenderList(object);
 	}
 	if (*(SCENE_RESOURCE**) (object + 0xd4) != 0) {
 		d3_ReleaseTexture(*(SCENE_RESOURCE**) (object + 0xd4));

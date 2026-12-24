@@ -8,7 +8,7 @@
 /* Luminance of d3_SceneAmbientColor. */
 extern float g_5fcc74;
 /* Scene lighting vector. */
-extern VECTOR3 g_633b1c;
+extern VECTOR3 d3_SceneLightingVec;
 /* Lighting slot last blended. */
 extern int g_5fbcfc;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
@@ -81,7 +81,7 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	c[0] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.x - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	c[1] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.y - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
 	c[2] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.z - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
-	light = &g_633b1c;
+	light = &d3_SceneLightingVec;
 	light->x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	light->y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
 	light->z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;

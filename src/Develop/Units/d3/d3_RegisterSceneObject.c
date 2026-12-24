@@ -38,7 +38,7 @@ void d3_RegisterSceneObject(char* o)
 	}
 	if (*(int*) (o + 0x218) != 0) {
 		*(char**) (o + 0x1f8) = d3_SceneRootSentinelTail;
-		*(char**) (o + 0x1f4) = d3_SceneObjectSentinel;
+		*(char**) (o + 0x1f4) = d3_SceneRootSentinel;
 		*(char**) (d3_SceneRootSentinelTail + 0x1f4) = o;
 		d3_SceneRootSentinelTail = o;
 		o[0x214] |= 3;

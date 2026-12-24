@@ -38,7 +38,6 @@ typedef struct {
 } Cfg;
 
 #if defined(REBREW_GOLD)
-#define d3_SceneLightingVec g_633b1c
 #define g_67a37c g_5fb5c0
 #define g_67a380 g_5fb5c4
 #define d3_ReleaseRenderDeviceContext d3_DestroyFloor
@@ -76,7 +75,7 @@ void d3_ClearSceneState(void)
 	char* d;
 	int n;
 
-	while ((*(void**) &d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
+	while ((*(void**) &d3_ObjectListHead) != &(*d3_SceneRootSentinel)) {
 		d3_DisposeObject((*(void**) &d3_ObjectListHead));
 	}
 	while (((void*) d3_SceneRenderListHead) != &(*d3_SceneRenderListTailSentinel)) {
@@ -94,7 +93,7 @@ void d3_ClearSceneState(void)
 		m_FreeTracked((void*) ((Cfg*) d3_ActiveScene)->x3c8);
 		((Cfg*) d3_ActiveScene)->x3c8 = 0;
 	}
-	(*(void**) &d3_ObjectListHead) = &(*d3_SceneObjectSentinel);
+	(*(void**) &d3_ObjectListHead) = &(*d3_SceneRootSentinel);
 	(*(void**) &d3_SceneRootSentinelTail) = &d3_SceneObjectHeadSentinel;
 	d3_SceneLightingVec.x = 0.0f;
 	d3_SceneLightingVec.y = 0.0f;

@@ -35,7 +35,7 @@ void d2_UpdateHudVisibility(int show)
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
-	d2_SetTooltipPanelVisible(show);
+	d2_SetEventLeisteVisibility(show);
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}

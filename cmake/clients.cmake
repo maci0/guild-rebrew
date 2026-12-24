@@ -367,7 +367,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadScene.c
     src/Develop/Units/d3/d3_LoadCityScene.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCachedModel.c
-    src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c)
+    src/Develop/Units/d3/d3_LoadObjectAnim.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetContextIndex.c
     src/Develop/Units/d3/d3_GetScenePresetCount.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeMeshObject.c

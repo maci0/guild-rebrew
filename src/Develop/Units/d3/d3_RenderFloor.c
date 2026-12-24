@@ -36,7 +36,7 @@ typedef struct FLOOR {
 	unsigned char render_flags : 6;
 } FLOOR;
 
-extern VECTOR3 g_633b1c;
+extern VECTOR3 d3_SceneLightingVec;
 extern float g_fc294c;
 
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
@@ -228,9 +228,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 		d3_FloorAmbient[0] = d3_SceneAmbientColor.x;
 		d3_FloorAmbient[1] = d3_SceneAmbientColor.y;
 		d3_FloorAmbient[2] = d3_SceneAmbientColor.z;
-		d3_FloorHighlight[0] = g_633b1c.x;
-		d3_FloorHighlight[1] = g_633b1c.y;
-		d3_FloorHighlight[2] = g_633b1c.z;
+		d3_FloorHighlight[0] = d3_SceneLightingVec.x;
+		d3_FloorHighlight[1] = d3_SceneLightingVec.y;
+		d3_FloorHighlight[2] = d3_SceneLightingVec.z;
 		d3_FloorLight[0] = floor->light[0];
 		d3_FloorLight[1] = floor->light[1];
 		d3_FloorLight[2] = floor->light[2];

@@ -14,7 +14,6 @@ extern char d3_AnimListSentinel[];
 #define SCENE_CONTEXT_START ((int) d3_Universes + 0x80)
 #define SCENE_CONTEXT_END ((int) &d3_Universes + 0xf880)
 #define SCENE_NODE_NEXT 0x1f0
-#define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_IncrementScenePass d3_ResetSceneState
 #define SCENE_CONTEXT_SIZE 0x3e0
 char d3_UpdateSceneObjectAnimCallback(char* object, void* ctx);
@@ -79,7 +78,7 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 			do {
 				if (i != d3_CurrentContextIndex) {
 					node = entry->node;
-					if (node != 0 && node != d3_SceneObjectSentinel) {
+					if (node != 0 && node != d3_SceneRootSentinel) {
 						do {
 							d3_VisitSceneObjects(
 								(char*) d3_ActiveScene,
@@ -89,7 +88,7 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 								(void*) (now | 0x80000000)
 							);
 							node = *(char**) (node + SCENE_NODE_NEXT);
-						} while (node != d3_SceneObjectSentinel);
+						} while (node != d3_SceneRootSentinel);
 					}
 				}
 				i++;
