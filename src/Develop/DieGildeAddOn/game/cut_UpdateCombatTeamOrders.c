@@ -5,90 +5,107 @@ extern unsigned short* cut_CombatDefenderEntity;
 extern void* cut_ActiveBattleContext;
 extern int d3_ActiveScene;
 
+/* SIZE 0x2c */
+typedef struct {
+	int id;
+	int kind;
+	int f8;
+	int fc;
+	int target;
+	int target_y;
+	char pad18[0x14];
+} COMBAT_ORDER;
+
+typedef struct {
+	char pad0[0x94];
+	COMBAT_ORDER orders[16];
+} COMBAT_TEAM;
+
 char* gm_LookupEntityRecordIn32SlotTable(int id);
-int* gm_FindOrCreateEntitySlot(char*, char*);
+COMBAT_ORDER* gm_FindOrCreateEntitySlot(COMBAT_TEAM*, char*);
 float gm_GetEntityHealthRatio(char*);
 int gm_RandomMod(int);
-int cut_FindCombatTarget(char*);
+char* cut_FindCombatTarget(char*);
 char* d3_FindNearestEscapeNode(char*);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x004d4430 */
-void cut_UpdateCombatTeamOrders(char* orders)
+void cut_UpdateCombatTeamOrders(COMBAT_TEAM* team)
 {
-	int* team;
-	int* p;
-	int* slot;
-	char* entity;
-	char* node;
-	int target;
-	int map;
 	int i;
 	int attack;
+	int* members;
+	char* unit;
+	char* target;
+	char* node;
+	COMBAT_ORDER* order;
+	int map;
 	int col;
 	int row;
 	float height;
 	float pos[4]; /* native frame has one more word than three floats */
-	char* volatile list;
 
 	if (cut_DuelTurnCounter < 1) {
 		return;
 	}
-	list = orders;
-	p = (int*) (list + 0x98);
-	for (i = 0; i < 16; i++, p += 11) {
+	for (i = 0; i < 16; i++) {
 		if (cut_DuelTurnCounter > 1) {
-			if (p[0] == 3 || p[0] == 4) {
+			if (team->orders[i].kind == 3 || team->orders[i].kind == 4) {
 				continue;
 			}
-			if (p[0] == 2) {
-				entity = gm_LookupEntityRecordIn32SlotTable(p[3]);
-				if (entity[8] != 0) {
-					continue;
+			if (team->orders[i].kind == 2) {
+				if (gm_LookupEntityRecordIn32SlotTable(team->orders[i].target)[8] == 0) {
+					team->orders[i].id = -1;
+					team->orders[i].kind = 0;
 				}
 			}
-		}
-		p[-1] = -1;
-		p[0] = 0;
-	}
-	if ((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) {
-		team = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
-	}
-	else {
-		team = (int*) ((char*) cut_ActiveBattleContext + 0x80);
-	}
-	for (i = 0; i < 16; i++) {
-		if (team[i] == -1) {
-			continue;
-		}
-		entity = gm_LookupEntityRecordIn32SlotTable(team[i]);
-		gm_FindOrCreateEntitySlot(list, entity);
-		if ((int) (gm_GetEntityHealthRatio(entity) * 100.0) < 20 && (unsigned short) gm_RandomMod(100) > 30) {
-			attack = 0;
+			else {
+				team->orders[i].id = -1;
+				team->orders[i].kind = 0;
+			}
 		}
 		else {
-			attack = 1;
+			team->orders[i].id = -1;
+			team->orders[i].kind = 0;
+		}
+	}
+
+	if (cut_ActivePlayerEntity == cut_CombatDefenderEntity) {
+		members = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
+	}
+	else {
+		members = (int*) ((char*) cut_ActiveBattleContext + 0x80);
+	}
+	for (i = 0; i < 16; i++) {
+		if (members[i] == -1) {
+			continue;
+		}
+		unit = gm_LookupEntityRecordIn32SlotTable(members[i]);
+		gm_FindOrCreateEntitySlot(team, unit);
+		attack = 1;
+		if ((int) (gm_GetEntityHealthRatio(unit) * 100.0) < 20 && (unsigned short) gm_RandomMod(100) > 30) {
+			attack = 0;
 		}
 		if (attack) {
-			target = cut_FindCombatTarget(entity);
+			target = cut_FindCombatTarget(unit);
 			if (target != 0) {
-				slot = gm_FindOrCreateEntitySlot(list, entity);
-				slot[0] = ((ENTITY_SLOT*) entity)->entity_id.s32;
-				slot[1] = 2;
-				slot[4] = *(int*) (target + 4);
+				order = gm_FindOrCreateEntitySlot(team, unit);
+				order->id = ((ENTITY_SLOT*) unit)->entity_id.s32;
+				order->kind = 2;
+				order->target = *(int*) (target + 4);
 			}
 		}
 		else {
 			map = *(int*) (d3_ActiveScene + 0xb0);
-			node = d3_FindNearestEscapeNode(entity);
+			node = d3_FindNearestEscapeNode(unit);
 			d3_TransformPoint(node, node + 0x4c, pos);
 			if (d3sm_3D2SuperMap(map, pos, &col, &row, &height) == 0) {
-				slot = gm_FindOrCreateEntitySlot(list, entity);
-				slot[0] = ((ENTITY_SLOT*) entity)->entity_id.s32;
-				slot[1] = 3;
-				slot[4] = col;
-				slot[5] = row;
+				order = gm_FindOrCreateEntitySlot(team, unit);
+				order->id = ((ENTITY_SLOT*) unit)->entity_id.s32;
+				order->kind = 3;
+				order->target = col;
+				order->target_y = row;
 			}
 		}
 	}
