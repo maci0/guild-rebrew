@@ -1918,17 +1918,21 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_set_law_body.h"
 #include "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
+#include "Develop/DieGildeAddOn/command/cutscene_action_ids.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 #include "Develop/DieGildeAddOn/game/cutscene_record.h"
@@ -1944,6 +1948,7 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/net/nt_connection.h"
@@ -2049,6 +2054,13 @@ void gm_UpdateCityEconomyStats(void*);
 void gm_UpdateResidenceOwnerDecor(unsigned char*);
 extern char lb_QuickChatBuffer[];
 void ch_AssignHeadIcon(unsigned short*);
+int* gm_FindOrCreateEntitySlot(char*, char*);
+void he_NotifyPlotSlotPurchase(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
+void gm_HandleAllianceCommand(int a, int b, int c, int d);
+void cut_SyncEntityTransform(ENTITY_SLOT*, float*, float*, int);
+void cut_CancelActorActions(void*);
+int gm_DispatchDisasterCommand(void*);
+int cm_ChkCutsceneReady();
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -13238,6 +13250,87 @@ int cm_ExAllocCharacter(int cmd, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+struct ALLOC_CHAR_RECORD {
+	char pad0[2];
+	char kind;
+	char pad3;
+	int id;
+	char pad8[0x164];
+	int owner;
+	char pad170[0xac];
+};
+/* ADDRESS: GOLD 0x004cba10 */
+/* ADDRESS: GOLDTL 0x004cc590 */
+/* ADDRESS: GOLDDETL 0x004b9d70 */
+/* ADDRESS: GOLDDE 0x004cba10 */
+int cm_ExAllocCharacter(unsigned char* request, char* response)
+{
+	BUILDING_RECORD* e;
+	OBJECT_INSTANCE* r;
+	int id;
+
+	if (nt_ClientSocket != -1) {
+		gm_NextEntityId = *(int*) (request + 0x10);
+	}
+	else {
+		*(int*) (request + 0x22) = timeGetTime();
+	}
+	if (response != 0) {
+		response[0] = 2;
+		response[1] = 1;
+		*(int*) (response + 6) = 0;
+	}
+	srv_SeedRandom(*(int*) (request + 0x22));
+	if (*(int*) (request + 0x17) == -1) {
+		e = 0;
+	}
+	else {
+		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId((char*) request, *(int*) (request + 0x17));
+		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (request + 0x17));
+		if (e == 0) {
+			return 1;
+		}
+	}
+	id = gm_AllocClientSpieler(request[0x14], -1, -1, 0x14, 0, request[0x1f], request[0x20], 0);
+	if (id == 0xffff) {
+		return 1;
+	}
+	if (*(int*) (request + 0x1b) != -1 && (r = (OBJECT_INSTANCE*) gm_FindRecordById(*(int*) (request + 0x1b))) != 0) {
+		init_SpawnBuildingCharacter(
+			(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+			e->entity_id.s32,
+			r->entity_id.s32,
+			0,
+			0
+		);
+	}
+	else {
+		init_SpawnBuildingCharacter(
+			(*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id),
+			e->entity_id.s32,
+			-1,
+			0,
+			0
+		);
+	}
+	(*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].ptr_16c) = 0;
+	(*(char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_type) = 0xd;
+	if (request[0x21] != 0) {
+		gm_AllocObjekt((*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id), request[0x21], 1);
+		ch_UpdateHeldObjectAttachment((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]);
+	}
+	cm_LastEntityId = (*&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].entity_id);
+	if (response != 0) {
+		response[0] = 1;
+		response[1] = 1;
+		*(struct ALLOC_CHAR_RECORD**) (response + 6) =
+			((struct ALLOC_CHAR_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]);
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: removes a transporter entity. Resolves
  * entity by ID and deallocates it from the game world. */
 
@@ -13523,6 +13616,596 @@ done:
 #undef CREATE_GEB_DATA_ROOT
 }
 
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004cbff0 */
+/* ADDRESS: GOLDTL 0x004ccb70 */
+/* ADDRESS: GOLDDETL 0x004ba350 */
+/* ADDRESS: GOLDDE 0x004cbff0 */
+int cm_ExStopEntityScript(char* request, char* response)
+{
+	ENTITY_SLOT* entity;
+	char* q;
+	int v;
+
+	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (request + 0x10));
+	if (entity == 0) {
+		return 1;
+	}
+	q = entity->character_instance.p;
+	if (q != 0) {
+		v = *(int*) (q + 0x28);
+		if (v != -1) {
+			evt_RequestScriptExit(evt_FindScriptById(v));
+		}
+	}
+	if (response != 0) {
+		response[0] = 1;
+		response[1] = 0;
+		*(int*) (response + 6) = 0;
+	}
+	return 0;
+}
+
+/* No subsystem header declares these yet; kept TU-local. Definitions:
+ * ch_FindCharacterByName (ch_character_lookup.c), d3_GetContextIndex
+ * (d3_GetContextIndex.c), ch_CreateAction (ch_CreateAction.c, variadic). */
+/* ADDRESS: GOLDDETL 0x004ba3b0 */
+/* ADDRESS: GOLDDE 0x004cc050 */
+int cm_ExCreateCutsceneCharAction(char* x, char* out)
+{
+	char* a;
+	char* b;
+	char* o;
+
+	b = 0;
+	a = (char*) ch_FindCharacterByName(x + 0x10);
+	if (a == 0) {
+		return 1;
+	}
+	if (x[0x10] != 0) {
+		b = (char*) ch_FindCharacterByName(x + 0x30);
+	}
+	if (out != 0) {
+		o = ch_CreateAction(
+			a,
+			0x2d,
+			*(int*) (x + 0x28),
+			*(int*) (x + 0x2c),
+			d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->f_88)
+		);
+		((CH_ACTION_RECORD*) o)->f_160 |= 2;
+		if (b != 0) {
+			strcpy(o + 0x114, x + 0x30);
+			((CH_ACTION_RECORD*) o)->f_160 |= 8;
+		}
+		out[0] = 1;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+		return 0;
+	}
+	ch_CreateAction(
+		a,
+		0x3a,
+		*(int*) (x + 0x28),
+		*(int*) (x + 0x2c),
+		d3_GetContextIndex(((CH_CHARACTER_RECORD*) a)->f_88)
+	);
+	return 0;
+}
+
+/* Sub-record at CH_CHARACTER_RECORD.f_128; only +0xf0/+0xf4 evidenced here. */
+#pragma pack(push, 1)
+typedef struct CH_SUB_RECORD_VIEW {
+	unsigned char pad_0[0xf0];
+	int count_f0;
+	char* entries_f4;
+} CH_SUB_RECORD_VIEW;
+#pragma pack(pop)
+/* ADDRESS: GOLD 0x004cc110 */
+/* ADDRESS: GOLDTL 0x004ccc90 */
+/* ADDRESS: GOLDDETL 0x004ba470 */
+/* ADDRESS: GOLDDE 0x004cc110 */
+int cm_ExUpdateCharacterSubRecord(char* x, char* out)
+{
+	char* a;
+	CH_SUB_RECORD_VIEW* c;
+	int i;
+	int k;
+
+	a = (char*) ch_FindCharacterByName(x + 0x10);
+	if (a == 0) {
+		return 1;
+	}
+	c = (CH_SUB_RECORD_VIEW*) ((CH_CHARACTER_RECORD*) a)->f_128.p;
+	if (c == 0 || ((char*) c)[9] != 0x3a) {
+		return 2;
+	}
+	i = 0;
+	if (c->entries_f4 != 0) {
+		c->count_f0 = *(int*) (x + 0x2c);
+		for (k = *(int*) (x + 0x28); i < 2 && k < c->count_f0; i++, k++) {
+			c->entries_f4[k * 2] = x[0x30 + i * 2];
+			c->entries_f4[k * 2 + 1] = x[0x31 + i * 2];
+		}
+	}
+	if (out != 0) {
+		out[0] = 1;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004cc1b0 */
+/* ADDRESS: GOLDTL 0x004ccd30 */
+/* ADDRESS: GOLDDETL 0x004ba510 */
+/* ADDRESS: GOLDDE 0x004cc1b0 */
+int cm_ExUpdateCutsceneEntitySlot(char* x, char* out)
+{
+	int i;
+	char* e;
+	int* d;
+	char* rec;
+	int* src;
+
+	if (*(int*) (x + 0x40) != *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c + 0x208)) {
+		return 1;
+	}
+	for (i = 0; i < 16; i++) {
+		if (*(int*) (cut_ParticipantSlots + i * 0x35c + 0x10) == *(int*) (x + 0x10)) {
+			rec = cut_ParticipantSlots + i * 0x35c;
+			src = (int*) (x + 0x14);
+			e = (char*) gm_LookupEntityRecordIn32SlotTable(*src);
+			if (e == 0) {
+				e = (char*) gm_LookupEntityRecordById(*src);
+				if (e == 0) {
+					break;
+				}
+			}
+			d = gm_FindOrCreateEntitySlot(rec, e);
+			memcpy(d, src, 0x2c);
+			if (d[1] == 0) {
+				d[0] = -1;
+			}
+			break;
+		}
+	}
+	if (out != 0) {
+		out[0] = 1;
+		out[1] = 8;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDDETL 0x004ba5d0 */
+/* ADDRESS: GOLD 0x004cc270 */
+/* ADDRESS: GOLDTL 0x004ccdf0 */
+/* ADDRESS: GOLDDE 0x004cc270 */
+int cm_ExSendCutCommand51(char* x, char* out)
+{
+	int i;
+	int* d;
+
+	if (*(int*) (x + 0x40) != *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c + 0x208)) {
+		return 1;
+	}
+	for (i = 0; i < 16; i++) {
+		if (*(int*) (cut_ParticipantSlots + i * 0x35c + 0x10) == *(int*) (x + 0x10)) {
+			d = gm_FindOrCreateEntitySlot(
+				cut_ParticipantSlots + i * 0x35c,
+				(char*) gm_LookupEntityRecordIn32SlotTable(*(int*) (x + 0x14))
+			);
+			if (d[1] == *(int*) (x + 0x18) && (d[1] != 2 || d[4] == *(int*) (x + 0x24))) {
+				memcpy(d, x + 0x14, 0x2c);
+			}
+			break;
+		}
+	}
+	if (out != 0) {
+		out[0] = 1;
+		out[1] = 8;
+		*(int*) (out + 6) = 0;
+	}
+	return 0;
+}
+
+#pragma pack(pop)
+/* ADDRESS: GOLD 0x004cc330 */
+/* ADDRESS: GOLDTL 0x004cceb0 */
+/* ADDRESS: GOLDDETL 0x004ba690 */
+/* ADDRESS: GOLDDE 0x004cc330 */
+int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
+{
+	char* target_entity;
+
+	target_entity = (char*) gm_LookupEntityRecordIn32SlotTable(request->entity_id);
+	if (target_entity != 0) {
+		d3_ScheduleActionTimer(target_entity, request->amount, 0);
+		((ENTITY_SLOT*) target_entity)->f_24 -= request->amount;
+		target_entity[8] = request->flag;
+	}
+	if (output != 0) {
+		((CM_COMMAND_REPLY*) output)->code = 1;
+		((CM_COMMAND_REPLY*) output)->subcode = 8;
+		((CM_COMMAND_REPLY*) output)->result = 0;
+	}
+	return 0;
+}
+
+typedef struct {
+	char pad[0x10];
+	int action;
+	int character_id;
+	int building_id;
+} CM_JOIN_LEAVE_ELECTION_CMD;
+typedef struct {
+	char pad[0x10];
+	int action;
+	int buyer_id;
+	int building_id;
+	int good_id;
+	int amount;
+} CM_ELECTION_TRADE_CMD;
+/* definition takes unused 5th param; native caller pushes 4 */
+/* ADDRESS: GOLD 0x004cc390 */
+/* ADDRESS: GOLDTL 0x004ccf10 */
+/* ADDRESS: GOLDDETL 0x004ba6f0 */
+/* ADDRESS: GOLDDE 0x004cc390 */
+int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
+{
+	void* entity;
+	BUILDING_RECORD* site;
+	char* rec;
+	int target;
+	int i;
+
+	if (result != (char*) 0x0) {
+		*result = '\x02';
+		result[1] = '\0';
+		*(int*) (result + 6) = 0;
+	}
+
+	if (cmd->action == 0x636c6572) {
+		entity = (void*) gm_StartFilteredEntitySearch(1, 1, cmd->building_id);
+		if (entity == (void*) 0x0) {
+			return 1;
+		}
+		entity = gm_QueryEntities(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
+		if (entity == (void*) 0x0) {
+			return 1;
+		}
+		if ((*(int*) &gm_GameTime) - *(int*) ((char*) entity + 0x28) > 1) {
+			*(int*) ((char*) entity + 0x1c) = -1;
+			*(int*) ((char*) entity + 0x20) = -1;
+			*(int*) ((char*) entity + 0x24) = -1;
+			*(int*) ((char*) entity + 0x28) = (*(int*) &gm_GameTime) - 1;
+		}
+		else {
+			return 1;
+		}
+	}
+	else if (cmd->action == 0x62757920) {
+		rec = (char*) gm_LookupEntityRecordById(cmd->buyer_id);
+		if (rec == 0) {
+			return 1;
+		}
+
+		site = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, cmd->building_id);
+		if (site == 0) {
+			return 1;
+		}
+		entity = gm_QueryEntities(site->object_list_head.s32, 2, 6, 0, 0x12c);
+		if (entity == (void*) 0x0) {
+			return 1;
+		}
+
+		target = cmd->good_id;
+		for (i = 0; i < 3; i++) {
+			if (*(int*) ((char*) entity + 0x1c + i * 4) == target) {
+				break;
+			}
+		}
+		if (i >= 3) {
+			return 1;
+		}
+		*(int*) ((char*) entity + 0x1c + i * 4) = -1;
+		if (gm_LocalPlayerSlot == site->slot_index.u16) {
+			he_NotifyPlotSlotPurchase(
+				(ENTITY_SLOT*) rec,
+				(ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+				(int) site,
+				cmd->amount
+			);
+		}
+	}
+
+	if (result != (char*) 0x0) {
+		*result = '\x01';
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004cc510 */
+/* ADDRESS: GOLDTL 0x004cd090 */
+/* ADDRESS: GOLDDETL 0x004ba870 */
+/* ADDRESS: GOLDDE 0x004cc510 */
+int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
+{
+	int h;
+	int p;
+	int i;
+	int* q;
+
+	if (out != 0) {
+		out[0] = 2;
+		out[1] = 0;
+		*(int*) (out + 6) = 0;
+	}
+	if (s->action == 0x6a6f696e) {
+		h = (int) gm_StartFilteredEntitySearch(1, 1, s->building_id);
+		if (h == 0) {
+			return 1;
+		}
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
+		if (p == 0) {
+			return 1;
+		}
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (p + 0x1c + i * 4) == s->character_id) {
+				return 1;
+			}
+		}
+		for (i = 0; i < 4; i++) {
+			if (*(int*) (p + 0x1c + i * 4) == -1) {
+				break;
+			}
+		}
+		if (i >= 4) {
+			return 1;
+		}
+		if (out != 0) {
+			out[0] = 1;
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
+		}
+		*(int*) (p + 0x1c + i * 4) = s->character_id;
+		return 0;
+	}
+	if (s->action == 0x6c656176) {
+		h = (int) gm_StartFilteredEntitySearch(1, 1, s->building_id);
+		if (h == 0) {
+			return 1;
+		}
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
+		if (p == 0) {
+			return 1;
+		}
+		for (i = 0, q = (int*) (p + 0x1c); i < 4; i++, q++) {
+			if (*q == s->character_id) {
+				break;
+			}
+		}
+		if (i >= 4) {
+			return 1;
+		}
+		if (out != 0) {
+			out[0] = 1;
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
+		}
+		*(int*) (p + 0x1c + i * 4) = -1;
+		return 0;
+	}
+	if (s->action == 0x636c6572) {
+		char* e;
+
+		h = (int) gm_StartFilteredEntitySearch(1, 1, s->building_id);
+		if (h == 0) {
+			return 1;
+		}
+		if (((BUILDING_RECORD*) h)->slot_index.u16 != 0xffff) {
+			e = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((BUILDING_RECORD*) h)->slot_index.u16]);
+			if (e != 0 && e != gm_CityEntity && e[8] != 0 && ((ENTITY_SLOT*) e)->entity_state.u8 != 0xf) {
+				return 1;
+			}
+		}
+		p = (int) gm_QueryEntities(((BUILDING_RECORD*) h)->object_list_head.s32, 2, 6, 0, 0x12d);
+		if (p == 0) {
+			return 1;
+		}
+		if (out != 0) {
+			out[0] = 1;
+			gm_HandleAllianceCommand(s->action, h, p, s->character_id);
+		}
+		q = (int*) (p + 0x1c);
+		for (i = 4; i != 0; i--) {
+			if (*q == s->character_id) {
+				*q = -1;
+			}
+			q++;
+		}
+		return 0;
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDDETL 0x004baa80 */
+/* ADDRESS: GOLDDE 0x004cc720 */
+void cut_SyncEntityTransform(ENTITY_SLOT* entity, float* pos, float* rot, int state)
+{
+	if (entity != 0 && entity->character_instance.p != 0) {
+		if (CompareVector3WithinTolerance(
+				(float*) (*(char**) (entity->character_instance.p + 0x34) + 0x4c),
+				pos,
+				8.0f
+			) == 0) {
+			d3_SetNodePosition((int) *(char**) (entity->character_instance.p + 0x34), pos);
+		}
+		if (CompareVector3WithinTolerance(
+				(float*) (*(char**) (entity->character_instance.p + 0x34) + 0x84),
+				rot,
+				8.0f
+			) == 0) {
+			d3_SetObjectRotation((int) *(char**) (entity->character_instance.p + 0x34), rot);
+		}
+		entity->f_24 = state;
+	}
+}
+
+/* ADDRESS: GOLD 0x004cc7b0 */
+/* ADDRESS: GOLDTL 0x004cd330 */
+/* ADDRESS: GOLDDETL 0x004bab10 */
+/* ADDRESS: GOLDDE 0x004cc7b0 */
+int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
+{
+	char* e;
+
+	if (cut_ActiveCutscene == 0 || *cut_ActiveCutscene != *(int*) (command + 0x10)) {
+		return 1;
+	}
+	e = (char*) gm_LookupEntityRecordIn32SlotTable(*(int*) (command + 0x35));
+	switch (command[0x14]) {
+	case cm_CUT_START_COMBAT_ATTACK:
+		if (e[8] != 0) {
+			cut_SyncEntityTransform(
+				(ENTITY_SLOT*) e,
+				(float*) (command + 0x15),
+				(float*) (command + 0x25),
+				*(int*) (command + 0x31)
+			);
+			cut_StartCombatAttack((int*) (command + 0x35));
+		}
+		break;
+	case cm_CUT_CANCEL_ENTITY_ACTION_QUEUE:
+		if (e[8] != 0) {
+			cut_SyncEntityTransform(
+				(ENTITY_SLOT*) e,
+				(float*) (command + 0x15),
+				(float*) (command + 0x25),
+				*(int*) (command + 0x31)
+			);
+			gm_CancelEntityActionQueue((int*) (command + 0x35));
+		}
+		break;
+	case cm_CUT_QUEUE_HIDE_CHARACTER:
+		if (e[8] != 0) {
+			cut_QueueHideCharacter((int*) (command + 0x35));
+		}
+		break;
+	case cm_CUT_START_GROUND_COLLECT_ACTION:
+		if (e[8] != 0) {
+			gm_StartGroundCollectAction((int*) (command + 0x35));
+		}
+		break;
+	case cm_CUT_START_GROUND_PICKUP_ANIMATION:
+		if (e[8] != 0) {
+			gm_StartGroundPickupAnimation((int*) (command + 0x35));
+		}
+		break;
+	case cm_CUT_CANCEL_ACTOR_ACTIONS:
+		cut_CancelActorActions((int*) (command + 0x35));
+		break;
+	case cm_CUT_UPDATE_CONQUER_FLAG:
+		if (e[8] != 0) {
+			cut_SyncEntityTransform(
+				(ENTITY_SLOT*) e,
+				(float*) (command + 0x15),
+				(float*) (command + 0x25),
+				*(int*) (command + 0x31)
+			);
+			d3_UpdateConquerFlag((int*) (command + 0x35));
+		}
+		break;
+	}
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 8;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
+
+#pragma pack(pop)
+/* ADDRESS: GOLD 0x004cc8e0 */
+/* ADDRESS: GOLDTL 0x004cd460 */
+/* ADDRESS: GOLDDETL 0x004bac40 */
+/* ADDRESS: GOLDDE 0x004cc8e0 */
+int cm_ExDisasterCommand(void* command, char* result)
+{
+	if (result != 0) {
+		((CM_COMMAND_REPLY*) result)->code = 2;
+		((CM_COMMAND_REPLY*) result)->subcode = 0;
+		((CM_COMMAND_REPLY*) result)->result = 0;
+	}
+	if (gm_DispatchDisasterCommand(((char*) command + 0x10)) == 0) {
+		return 1;
+	}
+	if (result != 0) {
+		((CM_COMMAND_REPLY*) result)->code = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004cc920 */
+/* ADDRESS: GOLDTL 0x004cd4a0 */
+/* ADDRESS: GOLDDETL 0x004bac80 */
+/* ADDRESS: GOLDDE 0x004cc920 */
+int cm_ExDestroyEntityCharacter(char* packet, char* reply)
+{
+	ENTITY_SLOT* entity_slot;
+
+	if (reply != 0) {
+		reply[0] = 2;
+		reply[1] = 0;
+		*(int*) (reply + 6) = 0;
+	}
+	entity_slot = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (packet + 0x10));
+	if (entity_slot != 0 && entity_slot->character_instance.p != 0) {
+		ch_DestroyCharacter(entity_slot->character_instance.p);
+		entity_slot->character_instance.p = 0;
+		if (reply != 0) {
+			reply[0] = 1;
+		}
+		return 0;
+	}
+	return 1;
+}
+
+/* Releases the record behind the command's 0x10 field: clears the back-pointer
+ * 0x20c of every entity named in the 0x34 count table, then tears the record
+ * down and reports success into the result packet. */
+/* ADDRESS: GOLDTL 0x004cd500 */
+/* ADDRESS: GOLDDETL 0x004bace0 */
+/* ADDRESS: GOLDDE 0x004cc980 */
+int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
+{
+	unsigned char* cutscene;
+	int participant_id;
+	ENTITY_SLOT* participant;
+	int participant_index;
+
+	cutscene = (void*) cut_FindCutsceneById(*(int*) ((char*) command + 0x10));
+	if (cutscene == 0) {
+		return 1;
+	}
+	for (participant_index = 0; participant_index < (int) cutscene[0x30]; participant_index++) {
+		participant_id = *(int*) (cutscene + 0x34 + participant_index * 4);
+		if (participant_id != -1) {
+			participant = (ENTITY_SLOT*) gm_LookupEntityRecordById(participant_id);
+			if (participant != 0 && participant->cutscene_id == *(int*) cutscene) {
+				participant->cutscene_id = -1;
+			}
+		}
+	}
+	cut_FreeCutscene(*(int*) ((char*) command + 0x10));
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
 #endif
 
 /*
@@ -13859,6 +14542,47 @@ int cm_ExCutsceneReady(int cmd, char* result)
 	return 0;
 }
 #endif
+
+#if !defined(REBREW_SERVER)
+/* Rejects an already attached command; else links the record to up to 16 entities. */
+/* ADDRESS: GOLD 0x004cca10 */
+/* ADDRESS: GOLDTL 0x004cd590 */
+/* ADDRESS: GOLDDETL 0x004bad70 */
+/* ADDRESS: GOLDDE 0x004cca10 */
+int cm_ExCutsceneReady(int* a, unsigned char* result)
+{
+	CUTSCENE_RECORD* rec;
+	ENTITY_SLOT* e;
+	int i;
+
+	if ((void*) cm_ChkCutsceneReady((char*) a) != 0) {
+		if (result != 0) {
+			result[0] = 2;
+		}
+		return 1;
+	}
+	if (result != 0) {
+		result[0] = 2;
+	}
+	rec = cut_FindCutsceneById(*(int*) ((char*) a + 0x10));
+	if (rec != 0) {
+		rec->f_28 = 1;
+	}
+	for (i = 0; i < 16; i++) {
+		e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) ((char*) a + 0x14 + i * 4));
+		if (e != 0) {
+			e->cutscene_id = *(int*) ((char*) a + 0x10);
+		}
+	}
+	if (result != 0) {
+		result[0] = 1;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: modifies an entity's health value.
  * Looks up entity by ID at cmd+0x10 and applies the health
  * delta from the command payload. */
@@ -13880,6 +14604,36 @@ int cm_ExModifyHealth(int cmd)
 		health = 0x32;
 	}
 	*(uint*) (entity + 0x194) = health;
+	return 0;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) < (b) ? (b) : (a))
+/* ADDRESS: GOLD 0x004ccaa0 */
+/* ADDRESS: GOLDTL 0x004cd620 */
+/* ADDRESS: GOLDDETL 0x004bae00 */
+/* ADDRESS: GOLDDE 0x004ccaa0 */
+int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
+{
+	ENTITY_SLOT* entity_slot;
+	int candidate_health;
+
+	entity_slot = (ENTITY_SLOT*) gm_LookupEntityRecordById(cmd->entity_id);
+	if (result != 0) {
+		result[0] = 2;
+		result[1] = 0;
+		*(int*) (result + 6) = 0;
+	}
+	if (entity_slot == 0) {
+		return 1;
+	}
+	candidate_health = cmd->health_delta + entity_slot->f_194.s32;
+	entity_slot->f_194.s32 = MIN(MAX(candidate_health, 0), 0x32);
+	if (result != 0) {
+		result[0] = 1;
+	}
 	return 0;
 }
 #endif
