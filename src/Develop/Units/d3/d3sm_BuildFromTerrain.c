@@ -15,8 +15,8 @@ typedef struct SM_ENTRY {
 
 #define FLOOR ((D3_FLOOR_TL*) floor)
 #define MAP ((D3SM_MAP_RECORD*) map)
-#define HEIGHT(x, y) (MAP->f_28.up[(y) * count + (x)])
-#define ENTRY(x, y) (((SM_ENTRY*) MAP->f_24.vp)[(y) * count + (x)])
+#define HEIGHT(record, x, y) ((record)->f_28.up[(y) * count + (x)])
+#define ENTRY(record, x, y) (((SM_ENTRY*) (record)->f_24.vp)[(y) * count + (x)])
 
 /* ADDRESS: GOLDTL 0x0045a3a0 */
 /* ADDRESS: GOLDDETL 0x0044f460 */
@@ -27,6 +27,7 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 	unsigned int count;
 	unsigned int step;
 	unsigned int half;
+	unsigned int mask;
 	unsigned int size;
 	unsigned int n;
 	unsigned int x;
@@ -45,6 +46,8 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 	ratio = flt_1_0 / MAP->f_14;
 	step = count / width;
 	if (step == 0) {
+		D3SM_MAP_RECORD* target = MAP;
+
 		/* Several floor cells per entry: mean height, most frequent material. */
 		size = width / count;
 		for (y = 0; y < count; y++) {
@@ -57,7 +60,7 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 									  ratio);
 					}
 				}
-				HEIGHT(x, y) = sum / (size * size);
+				HEIGHT(target, x, y) = sum / (size * size);
 				{
 					int block_count = sizeof(hits);
 					void* block_dst = hits;
@@ -115,10 +118,10 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 					}
 				}
 				if (material != -1) {
-					ENTRY(x, y).material = material;
+					ENTRY(target, x, y).material = material;
 				}
 				else {
-					ENTRY(x, y).material = 0;
+					ENTRY(target, x, y).material = 0;
 				}
 			}
 		}
@@ -128,29 +131,30 @@ void d3sm_BuildFromTerrain(int* floor, int* map)
 	/* One floor cell every step entries; the gaps are halved until filled. */
 	for (y = 0; y < width; y++) {
 		for (x = 0; x < width; x++) {
-			HEIGHT(x * step, y * step) = (int) ((FLOOR->heightMap.up[y * width + x] * FLOOR->cellZAxisY.f32 +
-												 FLOOR->floorOriginY.f32 - MAP->f_4) *
-												ratio);
-			ENTRY(x * step, y * step).material = d3sm_GetCellMaterial(x, y, floor);
+			HEIGHT(MAP, x * step, y * step) = (int) ((FLOOR->heightMap.up[y * width + x] * FLOOR->cellZAxisY.f32 +
+													  FLOOR->floorOriginY.f32 - MAP->f_4) *
+													 ratio);
+			ENTRY(MAP, x * step, y * step).material = d3sm_GetCellMaterial(x, y, floor);
 		}
 	}
 	for (; step > 1; step >>= 1) {
 		half = step >> 1;
 		n = count / step;
+		mask = count - 1;
 		for (y = 0; y < n; y++) {
 			for (x = 0; x < n; x++) {
-#define NEXT(i) (((i) + 1) * step & (count - 1))
-				average = (int) (HEIGHT(x * step, y * step) + HEIGHT(NEXT(x), y * step) + HEIGHT(x * step, NEXT(y)) +
-								 HEIGHT(NEXT(x), NEXT(y))) /
+#define NEXT(i) (((i) + 1) * step & mask)
+				average = (int) (HEIGHT(MAP, x * step, y * step) + HEIGHT(MAP, NEXT(x), y * step) +
+								 HEIGHT(MAP, x * step, NEXT(y)) + HEIGHT(MAP, NEXT(x), NEXT(y))) /
 						  4;
-				HEIGHT(x * step + half, y * step) =
-					(average + 2 * (HEIGHT(x * step, y * step) + HEIGHT(NEXT(x), y * step))) / 5;
-				HEIGHT(x * step, y * step + half) =
-					(average + 2 * (HEIGHT(x * step, y * step) + HEIGHT(x * step, NEXT(y)))) / 5;
-				HEIGHT(x * step + half, y * step + half) = average;
-				ENTRY(x * step + half, y * step).material = ENTRY(x * step, y * step).material;
-				ENTRY(x * step, y * step + half).material = ENTRY(x * step, y * step).material;
-				ENTRY(x * step + half, y * step + half).material = ENTRY(x * step, y * step).material;
+				HEIGHT(MAP, x * step + half, y * step) =
+					(average + 2 * (HEIGHT(MAP, x * step, y * step) + HEIGHT(MAP, NEXT(x), y * step))) / 5;
+				HEIGHT(MAP, x * step, y * step + half) =
+					(average + 2 * (HEIGHT(MAP, x * step, y * step) + HEIGHT(MAP, x * step, NEXT(y)))) / 5;
+				HEIGHT(MAP, x * step + half, y * step + half) = average;
+				ENTRY(MAP, x * step + half, y * step).material = ENTRY(MAP, x * step, y * step).material;
+				ENTRY(MAP, x * step, y * step + half).material = ENTRY(MAP, x * step, y * step).material;
+				ENTRY(MAP, x * step + half, y * step + half).material = ENTRY(MAP, x * step, y * step).material;
 #undef NEXT
 			}
 		}
