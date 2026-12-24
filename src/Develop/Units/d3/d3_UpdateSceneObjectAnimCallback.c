@@ -2,867 +2,701 @@
  * Scene walk callback: advances the building animation clocks and the walk
  * state of one object.
  *
- * The millisecond stamp drives both halves. Half one walks the building
- * extension (stride 0x4a4, three 0x7c slots each) and advances the animation
- * clock of every live objekt_slot; half two walks the path state at o+0x1d0. Both
- * halves carry the fraction of the clock into the whole-unit counter, clamp
- * the frame cursor through d3_StepAnimFrame, and finish by pushing the frame
- * position and rotation into the object.
+ * The millisecond stamp drives both halves. Half one walks the animation slots
+ * of the drawing parts; half two walks the keyframe path at o+0x1d0. Both
+ * carry the fraction of the clock into the whole-unit counter, move the frame
+ * cursor through d3_StepAnimFrame, and finish by pushing the frame position
+ * and rotation into the object.
  */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_anim.h"
+#include "Develop/Units/d3/d3_animation_options.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
 
-/* Native record strides: the walk frame is 0x58 bytes, the building frame
- * 0xc0. Indexing through these types is what turns the multiplies into the
- * lea chains MSVC emits for array subscripts. */
-#include "Develop/Units/d3/d3_anim.h"
-typedef struct WalkRec {
-	char b[0x58];
-} WalkRec;
+/* Inferred names. One tracked point of a building frame. */
+typedef struct ANIM_TRACK {
+	float unbekannt_00[3]; /* 0x00 */
+	float position[3];     /* 0x0c */
+} ANIM_TRACK;
 
-typedef struct BldFrm {
-	char b[0xc0];
-} BldFrm;
+/* SIZE 0xc0 */
+typedef struct ANIM_FRAME {
+	int unbekannt_00;        /* 0x00 */
+	int duration;            /* 0x04 */
+	char unbekannt_08[0x40]; /* 0x08 */
+	ANIM_TRACK tracks[5];    /* 0x48 */
+} ANIM_FRAME;
 
-typedef struct ClampBlk {
-	int a;
-	int b;
-	int c;
-} ClampBlk;
+/* SIZE 0x7c */
+typedef struct ANIM_SLOT {
+	int frame;                    /* 0x00 */
+	int next_frame;               /* 0x04 */
+	int time;                     /* 0x08 */
+	int start_frame;              /* 0x0c */
+	int unbekannt_10;             /* 0x10 */
+	int grab_frame;               /* 0x14 */
+	int release_frame;            /* 0x18 */
+	int track;                    /* 0x1c */
+	float node_position[4];       /* 0x20 */
+	char* node;                   /* 0x30 */
+	unsigned int fade_start;      /* 0x34 */
+	unsigned int fade_end;        /* 0x38 */
+	unsigned int update_interval; /* 0x3c */
+	float weight;                 /* 0x40 */
+	float weight_from;            /* 0x44 */
+	float weight_to;              /* 0x48 */
+	float target[4];              /* 0x4c */
+	float target_radius;          /* 0x5c */
+	float speed;                  /* 0x60 */
+	float time_rest;              /* 0x64 */
+	D3_ANIM* anim;                /* 0x68 */
+	D3_ANIMATION_OPTIONS options; /* 0x6c */
+	int unbekannt_78;             /* 0x78 */
+} ANIM_SLOT;
 
-typedef struct Frame {
-	unsigned char pad_00[3]; /* 0x00 */
-	signed char sb;          /* 0x03 */
-	float f14;               /* 0x04 */
-	float f18;               /* 0x08 */
-	int i0c;                 /* 0x0c */
-	float neg[3];            /* 0x10 */
-	int i1c;                 /* 0x1c */
-	int i20;                 /* 0x20 */
-	int i24;                 /* 0x24 */
-	int i28;                 /* 0x28 */
-	int i2c;                 /* 0x2c */
-	int i30;                 /* 0x30 */
-	int i34;                 /* 0x34 */
-	int i38;                 /* 0x38 */
-	int i3c;                 /* 0x3c */
-	int i40;                 /* 0x40 */
-	float tan[3];            /* 0x44 */
-	int i50;                 /* 0x50 */
-	int i54;                 /* 0x54 */
-	int i58;                 /* 0x58 */
-	int i5c;                 /* 0x5c */
-	int i60;                 /* 0x60 */
-	int i64;                 /* 0x64 */
-	int i68;                 /* 0x68 */
-	int i6c;                 /* 0x6c */
-	float vec[3];            /* 0x70 */
-	int i7c;                 /* 0x7c */
-	int i80;                 /* 0x80 */
-	int i84;                 /* 0x84 */
-	int i88;                 /* 0x88 */
-	int i8c;                 /* 0x8c */
-	float out[3];            /* 0x90 */
-	int i9c;                 /* 0x9c */
-	float tA0;               /* 0xa0 */
-} Frame;
+/* SIZE 0x58 */
+typedef struct WALK_KEY {
+	int duration;          /* 0x00 */
+	float position[4];     /* 0x04 */
+	float rotation[3];     /* 0x14 */
+	float position_in[4];  /* 0x20 */
+	float position_out[4]; /* 0x30 */
+	float rotation_in[3];  /* 0x40 */
+	float rotation_out[3]; /* 0x4c */
+} WALK_KEY;
 
-int d3_StepAnimFrame(ClampBlk flags, int v, int lo, int hi, int max);
+/* SIZE 0x44 */
+typedef struct WALK_STATE {
+	int count;                    /* 0x00 */
+	int frame;                    /* 0x04 */
+	int next_frame;               /* 0x08 */
+	int time;                     /* 0x0c */
+	unsigned int update_interval; /* 0x10 */
+	float position[3];            /* 0x14 */
+	float rotation[3];            /* 0x20 */
+	D3_ANIMATION_OPTIONS options; /* 0x2c */
+	float speed;                  /* 0x38 */
+	float time_rest;              /* 0x3c */
+	WALK_KEY* keys;               /* 0x40 */
+} WALK_STATE;
+
+/* options.layer */
+#define OPT_PINGPONG 1
+#define OPT_REVERSE 2
+#define OPT_SPLINE 4
+#define OPT_KEEP 8
+#define OPT_STOP 0x10
+#define OPT_DONE 0x20
+
+/* Byte 8 of the options. */
+#define OPT_STATUS(p) (*(unsigned char*) ((char*) &(p)->options + 8))
+#define ST_ACTIVE 2
+#define ST_TARGET 4
+#define ST_REACHED 8
+#define ST_FIRST_PASS 0x10
+#define ST_ENDS_CLEARED 0x20
+#define ST_ATTACHED 0x40
+
+/* The two axis bits of the options as a signed field. */
+#define OPT_AXES(p) ((*(int*) ((char*) &(p)->options + 4) << 30) >> 30)
+
+#define OBJ_DATA(o) (*(char**) ((o) + 0x1ec))
+#define OBJ_WALK(o) (*(WALK_STATE**) ((o) + 0x1d0))
+#define OBJ_TICK(o) (*(unsigned int*) ((o) + 0x40))
+#define OBJ_KIND(o) (*(int*) ((o) + 0x218))
+#define PART_COUNT(data) (*(unsigned char*) ((data) + 0x163c))
+#define FRAMES(anim) ((ANIM_FRAME*) (anim)->frame_data)
+
+int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 void d3_InvalidateSubTreeFlags(char*, int);
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
 void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
-void d3_UpdateObjectAnimPose(char*);
 void d3_FreeObjectAnimation(char*);
-
-/* Native frame slots, addressed through the aggregate. */
-#define now (*(unsigned int*) ((char*) fs + 0x58))
-#define delta (*(int*) ((char*) fs + 0x20))
-#define i (*(int*) ((char*) fs + 0x5c))
-#define j (*(int*) ((char*) fs + 0x54))
-#define boff (*(int*) ((char*) fs + 0x3c))
-#define hi (*(int*) ((char*) fs + 0x08))
-#define lo (*(int*) ((char*) fs + 0x50))
-#define max (*(int*) ((char*) fs + 0x2c))
-#define bit (*(int*) ((char*) fs + 0x60))
-#define off (*(int*) ((char*) fs + 0x64))
-#define r (*(int*) ((char*) fs + 0x68))
-#define ext (*(char**) ((char*) fs + 0x7c))
-#define frames (*(char**) ((char*) fs + 0x84))
-#define sfr (*(char**) ((char*) fs + 0x8c))
-#define bld (*(char**) ((char*) fs + 0x1c))
-#define cnt (*(int*) ((char*) fs + 0x24))
-#define n (*(int*) ((char*) fs + 0x28))
-#define saved (*(int*) ((char*) fs + 0x34))
-#define g (*(float*) ((char*) fs + 0x6c))
-#define t (*(float*) ((char*) fs + 0xa0))
-
-#define SI(p) (*(int*) (p))
-#define SF(p) (*(float*) (p))
-#define SB(p) (*(unsigned char*) (p))
-#define SP(p) (*(char**) (p))
-#define QI(p, n) (*(int*) ((char*) (p) + (n)))
-#define WR(e) ((char*) ((WalkRec*) (sfr) + (e)))
-#define BF(e) ((char*) ((BldFrm*) (frames) + (e)))
-
-/* Key frame of the walk state whose index is stored at offset n. */
-#define KEY_AT(n) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + (n)) * 0x58)
 
 /* ADDRESS: GOLDTL 0x00432480 */
 /* ADDRESS: GOLDDETL 0x0042ba40 */
 char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 {
-	Frame frame;
-	Frame* fs;
-	char* objekt_slot;
-	char* anim_zustand;
-	char* nd;
-	unsigned char flags;
-	unsigned char sbit;
-	int old;
-	int cur;
-	int prev;
-	int saved2;
-	int boff2;
-	int i2;
+	unsigned int now;
+	unsigned int delta;
+	int max;
+	int last;
+	unsigned char keep_textures;
+	char completed;
+	float vec[4];
+	float current;
+	float next;
+	int i;
+	int j;
+	WALK_STATE* walk;
 
-	char* frames2;
-	char* sfr2;
-	int cnt2;
-	int tick;
-	int hi_v;
-	float f;
-	char* owner;
-
-	fs = &frame;
-	old = *(int*) (o + 0x40);
 	now = (unsigned int) ctx & 0x7fffffff;
-	delta = (int) now - old;
-	*(int*) (o + 0x40) = (int) now;
+	delta = now - OBJ_TICK(o);
+	OBJ_TICK(o) = now;
 	if (delta == 0) {
 		return 1;
 	}
-	if (*(char**) (o + 0x1ec) != 0) {
-		sbit = (unsigned char) ((unsigned int) ctx >> 31);
-		if (!(sbit & 1) && *(int*) (o + 0x1cc) != 0 && !(*(unsigned char*) (*(char**) (o + 0x1ec) + 0x163d) & 0x40) &&
-			*(int*) (o + 0x218) == 4) {
+	if (OBJ_DATA(o) != 0) {
+		keep_textures = (unsigned char) ((unsigned int) ctx >> 31);
+		if (!(keep_textures & 1) && *(int*) (o + 0x1cc) != 0 && !(OBJ_DATA(o)[0x163d] & 0x40) && OBJ_KIND(o) == 4) {
 			d3_UpdateAnimatedTextures(o, now);
 		}
-		i = 0;
-		if (*(unsigned char*) (*(char**) (o + 0x1ec) + 0x163c) > 0) {
-			boff = 0;
-		bldloop:
-			if (*(unsigned char*) (*(char**) (o + 0x1ec) + boff + 0x594) != 0) {
-				j = 0;
-			slotloop:
-				objekt_slot = *(char**) (o + 0x1ec) + boff + j + 0x41c;
-				owner = *(char**) (objekt_slot + 0x68);
-				if (owner == 0 || ((*(unsigned char*) (objekt_slot + 0x74) & 2) <= 0)) {
-					goto slotnext;
-				}
-				flags = *(unsigned char*) (objekt_slot + 0x6d);
-				*(int*) ((char*) fs + 0x50) = ((D3_ANIM*) owner)->first_frame;
-				if (flags & 0x10) {
-					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->frame_count - 1;
-					if (*(unsigned char*) (owner + 0x169) == 0) {
-						*(int*) (objekt_slot + 0xc) = 0;
-					}
-				}
-				else {
-					*(int*) ((char*) fs + 0x08) = ((D3_ANIM*) owner)->last_frame;
-				}
-				hi_v = *(int*) ((char*) fs + 0x08);
-				*(int*) ((char*) fs + 0x2c) = ((D3_ANIM*) owner)->frame_count;
-				*(unsigned char*) (objekt_slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->last_used_tick = d3_CurrentTick;
-				d3_InvalidateSubTreeFlags(o, 1);
+		for (i = 0; i < PART_COUNT(OBJ_DATA(o)); i++) {
+			if (OBJ_DATA(o)[i * 0x4a4 + 0x594] != 0) {
+				for (j = 0; j < 3; j++) {
+					ANIM_SLOT* slot;
+					D3_ANIM* anim;
+					unsigned char status;
+					int lo;
+					int hi;
+					int time;
 
-				prev = *(int*) (objekt_slot + 0x34);
-				cur = *(int*) (objekt_slot + 0x38);
-				fs->sb = 0;
-				if (prev != cur) {
-					if ((unsigned int) cur <= now) {
-						*(int*) (objekt_slot + 0x38) = 0;
-						*(int*) (objekt_slot + 0x34) = 0;
-						f = *(float*) (objekt_slot + 0x48);
-						*(float*) (objekt_slot + 0x40) = f;
-						if (f == 0.0) {
-							fs->sb = 1;
-						}
-					}
-					else {
-						*(float*) (objekt_slot + 0x40) =
-							*(float*) (objekt_slot + 0x44) +
-							(*(float*) (objekt_slot + 0x48) - *(float*) (objekt_slot + 0x44)) *
-								((double) (now - prev) / (cur - prev));
-					}
-				}
-
-				flags = *(unsigned char*) (objekt_slot + 0x74);
-				sbit = flags;
-				f = (float) ((sbit >> 1) & 1) * *(float*) (objekt_slot + 0x60) * (float) delta +
-					*(float*) (objekt_slot + 0x64);
-				if (*(unsigned char*) (objekt_slot + 0x6d) & 2) {
-					*(int*) (objekt_slot + 8) -= (int) f;
-				}
-				else {
-					*(int*) (objekt_slot + 8) += (int) f;
-				}
-				*(float*) (objekt_slot + 0x64) = f - (float) (int) f;
-
-			adv:
-				tick = *(int*) (objekt_slot + 8);
-				flags = *(unsigned char*) (objekt_slot + 0x6d);
-				if (flags & 2) {
-					if (*(int*) (objekt_slot + 8) >= 0) {
-						goto geom;
-					}
-					if (*(int*) (objekt_slot + 4) <= *(int*) ((char*) fs + 0x50)) {
-						goto revstep;
-					}
-					*(int*) (objekt_slot) = *(int*) (objekt_slot) -1;
-					*(int*) (objekt_slot + 4) = d3_StepAnimFrame(
-						*(ClampBlk*) (objekt_slot + 0x6c),
-						*(int*) (objekt_slot),
-						*(int*) ((char*) fs + 0x50),
-						*(int*) ((char*) fs + 0x08),
-						*(int*) ((char*) fs + 0x2c)
-					);
-					frames2 = ((D3_ANIM*) owner)->frame_data;
-					*(int*) (objekt_slot + 8) =
-						*(int*) ((char*) ((BldFrm*) frames2 + *(int*) (objekt_slot + 4)) + 4) + tick;
-					goto geom;
-				revstep:
-					*(unsigned char*) (objekt_slot + 0x74) = (sbit & ~0x10);
-					if (flags & 1) {
-						*(int*) (objekt_slot) = *(int*) ((char*) fs + 0x50);
-						*(int*) (objekt_slot + 8) = -tick;
-						flags &= ~2;
-						*(unsigned char*) (objekt_slot + 0x6d) = flags;
-						*(int*) (objekt_slot + 4) = d3_StepAnimFrame(
-							*(ClampBlk*) (objekt_slot + 0x6c),
-							*(int*) ((char*) fs + 0x50),
-							*(int*) ((char*) fs + 0x50),
-							*(int*) ((char*) fs + 0x08),
-							*(int*) ((char*) fs + 0x2c)
-						);
-						if ((unsigned char) *(unsigned char*) (objekt_slot + 0x6c) > 0) {
-							*(unsigned char*) (objekt_slot + 0x6c) = (*(unsigned char*) (objekt_slot + 0x6c) - 1);
-							if (*(unsigned char*) (objekt_slot + 0x6c) == 1) {
-								*(unsigned char*) (objekt_slot + 0x6d) = flags | 0x10;
-							}
-						}
-						goto geom;
-					}
-					if ((unsigned char) *(unsigned char*) (objekt_slot + 0x6c) > 0) {
-						*(unsigned char*) (objekt_slot + 0x6c) = (*(unsigned char*) (objekt_slot + 0x6c) - 1);
-						if (*(unsigned char*) (objekt_slot + 0x6c) == 1) {
-							*(unsigned char*) (objekt_slot + 0x6d) = flags | 0x10;
-						}
-					}
-					*(int*) (objekt_slot) = *(int*) ((char*) fs + 0x08);
-					frames2 = ((D3_ANIM*) owner)->frame_data;
-					*(int*) (objekt_slot + 8) = *(int*) ((char*) ((BldFrm*) frames2 + hi_v) + 4) + tick;
-					goto clamp1;
-				}
-
-				frames2 = ((D3_ANIM*) owner)->frame_data;
-				prev = *(int*) (objekt_slot);
-				if (*(int*) (objekt_slot + 8) < *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4)) {
-					goto geom;
-				}
-				cur = prev + 1;
-				if (hi_v <= cur) {
-					goto fwdcheck;
-				}
-				*(int*) (objekt_slot + 8) -= *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4);
-				*(int*) (objekt_slot) = cur;
-				goto clamp1;
-			fwdcheck:
-				if (flags & 0x10) {
-					*(int*) (objekt_slot + 8) = *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4) - 1;
-					fs->i38 = hi_v;
-					fs->sb = 1;
-				}
-				else if (flags & 1) {
-					*(unsigned char*) (objekt_slot + 0x6d) = ((flags & ~2) ^ 2);
-					*(int*) (objekt_slot) = *(int*) (objekt_slot + 4);
-					*(int*) (objekt_slot + 8) =
-						*(int*) ((char*) ((BldFrm*) frames2 + prev) + 4) - ((sbit >> 1) & 1) - 1;
-					if ((unsigned char) *(unsigned char*) (objekt_slot + 0x6c) > 0) {
-						*(unsigned char*) (objekt_slot + 0x6c) = (*(unsigned char*) (objekt_slot + 0x6c) - 1);
-						if (*(unsigned char*) (objekt_slot + 0x6c) == 1) {
-							*(unsigned char*) (objekt_slot + 0x6d) |= 0x10;
-						}
-					}
-				}
-				else {
-					*(unsigned char*) (objekt_slot + 0x74) = (sbit & ~0x10);
-					if ((unsigned char) *(unsigned char*) (objekt_slot + 0x6c) > 0) {
-						*(unsigned char*) (objekt_slot + 0x6c) = (*(unsigned char*) (objekt_slot + 0x6c) - 1);
-						if (*(unsigned char*) (objekt_slot + 0x6c) == 1) {
-							*(unsigned char*) (objekt_slot + 0x6d) |= 0x10;
-						}
-					}
-					*(int*) (objekt_slot + 8) -= *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4);
-					*(int*) (objekt_slot) = *(int*) ((char*) fs + 0x50);
-					if (*(unsigned char*) (owner + 0x169) == 0) {
-						d3_ApplyAnimDelta(
-							o,
-							objekt_slot,
-							*(int*) (objekt_slot + 0xc),
-							*(int*) ((char*) fs + 0x08),
-							(*(int*) (objekt_slot + 0x70) << 30) >> 30
-						);
-					}
-				}
-			clamp1:
-				*(int*) (objekt_slot + 4) = d3_StepAnimFrame(
-					*(ClampBlk*) (objekt_slot + 0x6c),
-					*(int*) (objekt_slot),
-					*(int*) ((char*) fs + 0x50),
-					*(int*) ((char*) fs + 0x08),
-					*(int*) ((char*) fs + 0x2c)
-				);
-
-			geom:
-				sbit = *(unsigned char*) (objekt_slot + 0x74);
-				flags = sbit;
-				if (flags & 4) {
-					frames2 = ((D3_ANIM*) owner)->frame_data;
-					cur = *(int*) (objekt_slot);
-					saved = *(int*) ((char*) ((BldFrm*) frames2 + cur) + 4);
-					prev = saved / 2;
-					if (*(int*) (objekt_slot + 8) >= 0 && *(int*) (objekt_slot + 8) < saved) {
-						prev = *(int*) (objekt_slot + 8);
-					}
-					d3_EvalAnimSlotPosition(o, objekt_slot, cur, prev, fs->out);
-					if (fabs(fs->out[0] - *(float*) (objekt_slot + 0x4c)) < *(float*) (objekt_slot + 0x5c) &&
-						fabs(fs->out[2] - *(float*) (objekt_slot + 0x54)) < *(float*) (objekt_slot + 0x5c)) {
-						*(unsigned char*) (objekt_slot + 0x74) |= 8;
-						*(int*) (objekt_slot + 8) = prev;
-						fs->sb = 1;
-					}
-				}
-				if (fs->sb) {
-					goto post;
-				}
-				saved2 = *(int*) (objekt_slot + 8);
-				if (saved2 < 0) {
-					goto adv;
-				}
-				frames2 = ((D3_ANIM*) owner)->frame_data;
-				prev = *(int*) (objekt_slot);
-				if (saved2 >= *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4)) {
-					if (!(*(unsigned char*) (objekt_slot + 0x6d) & 2)) {
-						goto adv;
-					}
-				}
-				prev = *(int*) (objekt_slot + 4);
-				if (saved2 < *(int*) ((char*) ((BldFrm*) frames2 + prev) + 4)) {
-					goto post;
-				}
-				if (*(unsigned char*) (objekt_slot + 0x6d) & 2) {
-					goto adv;
-				}
-
-			post:
-				if (*(unsigned char*) (owner + 0x169) != 0) {
-					d3_AccumulateAnimDelta(
-						o,
-						objekt_slot,
-						*(int*) (objekt_slot + 8),
-						*(int*) (objekt_slot),
-						(*(int*) (objekt_slot + 0x70) << 30) >> 30
-					);
-				}
-				saved2 = *(int*) (objekt_slot + 0x14);
-				boff2 = *(int*) (objekt_slot + 0x18);
-				i2 = *(int*) (objekt_slot + 0x1c);
-				nd = *(char**) (objekt_slot + 0x30);
-				if (saved2 != -1 && boff2 != -1 && i2 != -1 && nd != 0) {
-					cur = *(int*) (objekt_slot);
-					flags = *(unsigned char*) (objekt_slot + 0x74);
-					if (cur >= saved2) {
-						if (cur >= boff2) {
-							if (flags & 0x40) {
-								*(unsigned char*) (objekt_slot + 0x74) = flags & ~0x40;
-								*(int*) (objekt_slot + 0x30) = 0;
-								*(int*) (objekt_slot + 0x1c) = -1;
-								*(int*) (objekt_slot + 0x18) = -1;
-								*(int*) (objekt_slot + 0x14) = -1;
+					slot = (ANIM_SLOT*) (OBJ_DATA(o) + i * 0x4a4 + 0x41c) + j;
+					anim = slot->anim;
+					if (anim != 0 && (OPT_STATUS(slot) & ST_ACTIVE) > 0) {
+						lo = anim->first_frame;
+						if (slot->options.layer & OPT_STOP) {
+							hi = anim->frame_count - 1;
+							if (anim->loop == 0) {
+								slot->start_frame = 0;
 							}
 						}
 						else {
-							if (!(flags & 0x40)) {
-								*(unsigned char*) (objekt_slot + 0x74) |= 0x40;
-								*(int*) (objekt_slot + 0x24) = *(int*) (nd + 0x50);
-								*(int*) (objekt_slot + 0x28) = *(int*) (nd + 0x54);
-								*(int*) (objekt_slot + 0x20) = *(int*) (nd + 0x4c);
+							hi = anim->last_frame;
+						}
+						max = anim->frame_count;
+						slot->options.layer &= ~OPT_DONE;
+						anim->last_used_tick = d3_CurrentTick;
+						d3_InvalidateSubTreeFlags(o, 1);
+
+						completed = 0;
+						if (slot->fade_start != slot->fade_end) {
+							if (slot->fade_end <= now) {
+								slot->fade_start = slot->fade_end = 0;
+								slot->weight = slot->weight_to;
+								if (slot->weight == 0.0) {
+									completed = 1;
+								}
 							}
-							frames2 = ((D3_ANIM*) owner)->frame_data;
-							prev = *(int*) (objekt_slot + 4);
-							d3_LerpVec3(
-								(float*) (frames2 + cur * 0xc0 + i2 * 0x18 + 0x54),
-								(float*) (frames2 + prev * 0xc0 + i2 * 0x18 + 0x54),
-								(float) *(int*) (objekt_slot + 8) / (float) *(int*) (frames2 + cur * 0xc0 + 4),
-								fs->vec
-							);
-							saved2 = *(int*) (objekt_slot + 0x14);
-							i2 = *(int*) (objekt_slot + 0x1c);
-							frames2 = ((D3_ANIM*) owner)->frame_data;
-							fs->tan[0] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x54) - fs->vec[0];
-							fs->tan[1] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x58) - fs->vec[1];
-							fs->tan[2] = (*(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x5c)) - fs->vec[2];
-							d3_TransformDirection(o, fs->tan, fs->vec);
-							f = fs->vec[2] * *(float*) (nd + 0x1ac) + fs->vec[1] * *(float*) (nd + 0x19c) +
-								fs->vec[0] * *(float*) (nd + 0x18c);
-							fs->vec[1] = fs->vec[2] * *(float*) (nd + 0x1b0) + fs->vec[1] * *(float*) (nd + 0x1a0) +
-										 fs->vec[0] * *(float*) (nd + 0x190);
-							fs->vec[2] = fs->vec[2] * *(float*) (nd + 0x1b4) + fs->vec[1] * *(float*) (nd + 0x1a4) +
-										 fs->vec[0] * *(float*) (nd + 0x194);
-							fs->vec[0] = f + *(float*) (objekt_slot + 0x20);
-							fs->vec[1] += *(float*) (objekt_slot + 0x24);
-							fs->vec[2] += *(float*) (objekt_slot + 0x28);
-							d3_SetNodePosition(nd, fs->vec);
+							else {
+								slot->weight = slot->weight_from + (slot->weight_to - slot->weight_from) *
+																	   ((float) (now - slot->fade_start) /
+																		(float) (slot->fade_end - slot->fade_start));
+							}
+						}
+
+						status = OPT_STATUS(slot);
+						slot->time_rest = (float) ((status >> 1) & 1) * slot->speed * (float) delta + slot->time_rest;
+						if (slot->options.layer & OPT_REVERSE) {
+							slot->time -= (int) slot->time_rest;
+						}
+						else {
+							slot->time += (int) slot->time_rest;
+						}
+						slot->time_rest -= (float) (int) slot->time_rest;
+
+						do {
+							if (slot->options.layer & OPT_REVERSE) {
+								if (slot->time < 0) {
+									if (slot->next_frame <= lo) {
+										status &= ~ST_FIRST_PASS;
+										OPT_STATUS(slot) = status;
+										if (slot->options.layer & OPT_PINGPONG) {
+											slot->time = -slot->time;
+											slot->options.layer &= ~OPT_REVERSE;
+											slot->frame = lo;
+											slot->next_frame = d3_StepAnimFrame(slot->options, lo, lo, hi, max);
+											if (slot->options.mode > 0) {
+												slot->options.mode--;
+												if (slot->options.mode == 1) {
+													slot->options.layer |= OPT_STOP;
+												}
+											}
+										}
+										else {
+											if (slot->options.mode > 0) {
+												slot->options.mode--;
+												if (slot->options.mode == 1) {
+													slot->options.layer |= OPT_STOP;
+												}
+											}
+											slot->frame = hi;
+											slot->time += FRAMES(anim)[hi].duration;
+											slot->next_frame =
+												d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+										}
+									}
+									else {
+										slot->frame--;
+										slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+										slot->time += FRAMES(anim)[slot->next_frame].duration;
+									}
+								}
+							}
+							else if (slot->time >= FRAMES(anim)[slot->frame].duration) {
+								if (slot->frame + 1 >= hi) {
+									if (slot->options.layer & OPT_STOP) {
+										slot->time = FRAMES(anim)[slot->frame].duration - 1;
+										completed = 1;
+										last = hi;
+									}
+									else if (slot->options.layer & OPT_PINGPONG) {
+										slot->options.layer |= OPT_REVERSE;
+										slot->time = FRAMES(anim)[slot->frame].duration - ((status >> 1) & 1) - 1;
+										slot->frame = slot->next_frame;
+										if (slot->options.mode > 0) {
+											slot->options.mode--;
+											if (slot->options.mode == 1) {
+												slot->options.layer |= OPT_STOP;
+											}
+										}
+									}
+									else {
+										status &= ~ST_FIRST_PASS;
+										OPT_STATUS(slot) = status;
+										if (slot->options.mode > 0) {
+											slot->options.mode--;
+											if (slot->options.mode == 1) {
+												slot->options.layer |= OPT_STOP;
+											}
+										}
+										slot->time -= FRAMES(anim)[slot->frame].duration;
+										slot->frame = lo;
+										if (anim->loop == 0) {
+											d3_ApplyAnimDelta(o, (char*) slot, slot->start_frame, hi, OPT_AXES(slot));
+										}
+									}
+								}
+								else {
+									slot->time -= FRAMES(anim)[slot->frame].duration;
+									slot->frame++;
+								}
+								slot->next_frame = d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
+							}
+
+							status = OPT_STATUS(slot);
+							if (status & ST_TARGET) {
+								float position[4];
+
+								time = FRAMES(anim)[slot->frame].duration / 2;
+								if (slot->time >= 0 && slot->time < FRAMES(anim)[slot->frame].duration) {
+									time = slot->time;
+								}
+								d3_EvalAnimSlotPosition(o, (char*) slot, slot->frame, time, position);
+								if (fabs(position[0] - slot->target[0]) < slot->target_radius &&
+									fabs(position[2] - slot->target[2]) < slot->target_radius) {
+									slot->time = time;
+									OPT_STATUS(slot) |= ST_REACHED;
+									completed = 1;
+								}
+							}
+						} while (!completed && (slot->time < 0 ||
+												(slot->time >= FRAMES(anim)[slot->frame].duration &&
+												 !(slot->options.layer & OPT_REVERSE)) ||
+												(slot->time >= FRAMES(anim)[slot->next_frame].duration &&
+												 (slot->options.layer & OPT_REVERSE))));
+
+						if (anim->loop != 0) {
+							d3_AccumulateAnimDelta(o, (char*) slot, slot->time, slot->frame, OPT_AXES(slot));
+						}
+						if (slot->grab_frame != -1 && slot->release_frame != -1 && slot->track != -1 &&
+							slot->node != 0 && slot->frame >= slot->grab_frame) {
+							char* node;
+							float offset[4];
+
+							node = slot->node;
+							if (slot->frame >= slot->release_frame) {
+								if (OPT_STATUS(slot) & ST_ATTACHED) {
+									OPT_STATUS(slot) &= ~ST_ATTACHED;
+									slot->node = 0;
+									slot->grab_frame = slot->release_frame = slot->track = -1;
+								}
+							}
+							else {
+								float point[4];
+								float world[4];
+								float grab[4];
+
+								if (!(OPT_STATUS(slot) & ST_ATTACHED)) {
+									OPT_STATUS(slot) |= ST_ATTACHED;
+									slot->node_position[0] = *(float*) (node + 0x4c);
+									slot->node_position[1] = *(float*) (node + 0x50);
+									slot->node_position[2] = *(float*) (node + 0x54);
+								}
+								d3_LerpVec3(
+									FRAMES(anim)[slot->frame].tracks[slot->track].position,
+									FRAMES(anim)[slot->next_frame].tracks[slot->track].position,
+									(float) slot->time / (float) FRAMES(anim)[slot->frame].duration,
+									point
+								);
+								grab[0] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[0];
+								grab[1] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[1];
+								grab[2] = FRAMES(anim)[slot->grab_frame].tracks[slot->track].position[2];
+								offset[0] = grab[0] - point[0];
+								offset[1] = grab[1] - point[1];
+								offset[2] = grab[2] - point[2];
+								d3_TransformDirection(o, offset, world);
+								offset[0] = world[0] * *(float*) (node + 0x18c) + world[1] * *(float*) (node + 0x19c) +
+											world[2] * *(float*) (node + 0x1ac);
+								offset[1] = world[0] * *(float*) (node + 0x190) + world[1] * *(float*) (node + 0x1a0) +
+											world[2] * *(float*) (node + 0x1b0);
+								offset[2] = world[0] * *(float*) (node + 0x194) + world[1] * *(float*) (node + 0x1a4) +
+											world[2] * *(float*) (node + 0x1b4);
+								offset[0] += slot->node_position[0];
+								offset[1] += slot->node_position[1];
+								offset[2] += slot->node_position[2];
+								d3_SetNodePosition(node, offset);
+							}
+						}
+						if (completed) {
+							OPT_STATUS(slot) &= ~ST_ACTIVE;
+							if (!(slot->options.layer & OPT_KEEP)) {
+								if (anim->loop == 0) {
+									d3_ApplyAnimDelta(o, (char*) slot, slot->start_frame, last, OPT_AXES(slot));
+								}
+								d3_RemoveObjectAnimation(OBJ_DATA(o) + i * 0x4a4 + 0xf4, (char*) anim);
+							}
+							else {
+								slot->options.layer |= OPT_DONE;
+							}
 						}
 					}
 				}
-
-				if (fs->sb) {
-					*(unsigned char*) (objekt_slot + 0x74) &= ~2;
-					if (!(*(unsigned char*) (objekt_slot + 0x6d) & 8)) {
-						if (*(unsigned char*) (owner + 0x169) == 0) {
-							d3_ApplyAnimDelta(
-								o,
-								objekt_slot,
-								*(int*) (objekt_slot + 0xc),
-								fs->i38,
-								(*(int*) (objekt_slot + 0x70) << 30) >> 30
-							);
-						}
-						d3_RemoveObjectAnimation(*(char**) (o + 0x1ec) + boff + 0xf4, owner);
-					}
-					else {
-						*(unsigned char*) (objekt_slot + 0x6d) |= 0x20;
-					}
-				}
-
-			slotnext:
-				j += 0x7c;
-				if (0x174 > j) {
-					goto slotloop;
-				}
-			}
-			i++;
-			boff += 0x4a4;
-			if (i < *(unsigned char*) (*(char**) (o + 0x1ec) + 0x163c)) {
-				goto bldloop;
 			}
 		}
 	}
 
-	d3_UpdateObjectAnimPose(o);
-	anim_zustand = *(char**) (o + 0x1d0);
-	if (anim_zustand == 0) {
-		return 1;
-	}
-	if (!(*(unsigned char*) (anim_zustand + 0x34) & 2)) {
-		return 1;
-	}
-	cnt2 = *(int*) (anim_zustand);
-	sfr2 = *(char**) (anim_zustand + 0x40);
-	flags = *(unsigned char*) (anim_zustand + 0x2d) & ~0x20;
-	*(unsigned char*) (anim_zustand + 0x2d) = flags;
-	sbit = (flags >> 1) & 1;
-	if (sbit) {
-		cur = *(int*) (anim_zustand + 8);
-		fs->f18 = (float) *(int*) (anim_zustand + 0xc) / (float) *(int*) (sfr2 + cur * 0x58);
-		fs->f14 = 1.0f - fs->f18;
-	}
-	else {
-		cur = *(int*) (anim_zustand + 4);
-		fs->f14 = (float) *(int*) (anim_zustand + 0xc) / (float) *(int*) (sfr2 + cur * 0x58);
-		fs->f18 = 1.0f - fs->f14;
-	}
+	d3_UpdateObjectAnimPose((int) o);
+	walk = OBJ_WALK(o);
+	if (walk != 0 && (OPT_STATUS(walk) & ST_ACTIVE)) {
+		unsigned char reverse;
+		int next_frame;
 
-	if (*(unsigned char*) (anim_zustand + 0x2d) & 4) {
-		if (sbit) {
-			fs->neg[0] = -*(float*) (KEY_AT(8) + 0x20);
-			fs->neg[1] = -*(float*) (KEY_AT(8) + 0x24);
-			fs->tan[0] = -*(float*) (KEY_AT(8) + 0x30);
-			fs->neg[2] = -*(float*) (KEY_AT(8) + 0x28);
-			fs->tan[2] = -*(float*) (KEY_AT(8) + 0x38);
-			fs->tan[1] = -*(float*) (KEY_AT(8) + 0x34);
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 4),
-				*(float*) (KEY_AT(8) + 4),
-				fs->tan[0],
-				fs->neg[0],
-				fs->f14
-			);
-			fs->vec[0] = f;
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 8),
-				*(float*) (KEY_AT(8) + 8),
-				fs->tan[1],
-				fs->neg[1],
-				fs->f14
-			);
-			fs->vec[1] = f;
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 0xc),
-				*(float*) (KEY_AT(8) + 0xc),
-				fs->tan[2],
-				fs->neg[2],
-				fs->f14
-			);
-			fs->vec[2] = f;
-			fs->vec[0] += *(float*) (anim_zustand + 0x14);
-			fs->vec[1] += *(float*) (anim_zustand + 0x18);
-			fs->vec[2] += *(float*) (anim_zustand + 0x1c);
-			d3_SetNodePosition(o, fs->vec);
-			if (*(int*) (o + 0x218) < 5) {
-				fs->neg[0] = -*(float*) (KEY_AT(8) + 0x40);
-				fs->neg[1] = -*(float*) (KEY_AT(8) + 0x44);
-				fs->tan[0] = -*(float*) (KEY_AT(8) + 0x4c);
-				fs->neg[2] = -*(float*) (KEY_AT(8) + 0x48);
-				fs->tan[2] = -*(float*) (KEY_AT(8) + 0x54);
-				fs->tan[1] = -*(float*) (KEY_AT(8) + 0x50);
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x14),
-					*(float*) (KEY_AT(8) + 0x14),
-					fs->tan[0],
-					fs->neg[0],
-					fs->f14
+		max = walk->count;
+		reverse = walk->options.layer & ~OPT_DONE;
+		walk->options.layer = reverse;
+		reverse = (reverse >> 1) & 1;
+		if (reverse) {
+			next = (float) walk->time / (float) walk->keys[walk->next_frame].duration;
+			current = 1.0f - next;
+		}
+		else {
+			current = (float) walk->time / (float) walk->keys[walk->frame].duration;
+			next = 1.0f - current;
+		}
+
+		if (walk->options.layer & OPT_SPLINE) {
+			if (reverse) {
+				float in[4];
+				float out[4];
+
+				in[0] = -walk->keys[walk->next_frame].position_in[0];
+				in[1] = -walk->keys[walk->next_frame].position_in[1];
+				in[2] = -walk->keys[walk->next_frame].position_in[2];
+				out[0] = -walk->keys[walk->next_frame].position_out[0];
+				out[1] = -walk->keys[walk->next_frame].position_out[1];
+				out[2] = -walk->keys[walk->next_frame].position_out[2];
+				out[0] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[0],
+					walk->keys[walk->next_frame].position[0],
+					out[0],
+					in[0],
+					current
 				);
-				fs->vec[0] = f;
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x18),
-					*(float*) (KEY_AT(8) + 0x18),
-					fs->tan[1],
-					fs->neg[1],
-					fs->f14
+				out[1] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[1],
+					walk->keys[walk->next_frame].position[1],
+					out[1],
+					in[1],
+					current
 				);
-				fs->vec[1] = f;
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x1c),
-					*(float*) (KEY_AT(8) + 0x1c),
-					fs->tan[2],
-					fs->neg[2],
-					fs->f14
+				out[2] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[2],
+					walk->keys[walk->next_frame].position[2],
+					out[2],
+					in[2],
+					current
 				);
-				fs->vec[2] = f;
-				fs->vec[0] += *(float*) (anim_zustand + 0x20);
-				fs->vec[1] += *(float*) (anim_zustand + 0x24);
-				fs->vec[2] += *(float*) (anim_zustand + 0x28);
-				d3_SetObjectRotation(o, fs->vec);
+				out[0] += walk->position[0];
+				out[1] += walk->position[1];
+				out[2] += walk->position[2];
+				d3_SetNodePosition(o, out);
+				if (OBJ_KIND(o) < 5) {
+					in[0] = -walk->keys[walk->next_frame].rotation_in[0];
+					in[1] = -walk->keys[walk->next_frame].rotation_in[1];
+					in[2] = -walk->keys[walk->next_frame].rotation_in[2];
+					out[0] = -walk->keys[walk->next_frame].rotation_out[0];
+					out[1] = -walk->keys[walk->next_frame].rotation_out[1];
+					out[2] = -walk->keys[walk->next_frame].rotation_out[2];
+					out[0] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[0],
+						walk->keys[walk->next_frame].rotation[0],
+						out[0],
+						in[0],
+						current
+					);
+					out[1] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[1],
+						walk->keys[walk->next_frame].rotation[1],
+						out[1],
+						in[1],
+						current
+					);
+					out[2] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[2],
+						walk->keys[walk->next_frame].rotation[2],
+						out[2],
+						in[2],
+						current
+					);
+					out[0] += walk->rotation[0];
+					out[1] += walk->rotation[1];
+					out[2] += walk->rotation[2];
+					d3_SetObjectRotation(o, out);
+				}
+			}
+			else {
+				vec[0] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[0],
+					walk->keys[walk->next_frame].position[0],
+					walk->keys[walk->frame].position_in[0],
+					walk->keys[walk->frame].position_out[0],
+					current
+				);
+				vec[1] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[1],
+					walk->keys[walk->next_frame].position[1],
+					walk->keys[walk->frame].position_in[1],
+					walk->keys[walk->frame].position_out[1],
+					current
+				);
+				vec[2] = d3_EvalHermiteSpline(
+					walk->keys[walk->frame].position[2],
+					walk->keys[walk->next_frame].position[2],
+					walk->keys[walk->frame].position_in[2],
+					walk->keys[walk->frame].position_out[2],
+					current
+				);
+				vec[0] += walk->position[0];
+				vec[1] += walk->position[1];
+				vec[2] += walk->position[2];
+				d3_SetNodePosition(o, vec);
+				if (OBJ_KIND(o) < 5) {
+					vec[0] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[0],
+						walk->keys[walk->next_frame].rotation[0],
+						walk->keys[walk->frame].rotation_in[0],
+						walk->keys[walk->frame].rotation_out[0],
+						current
+					);
+					vec[1] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[1],
+						walk->keys[walk->next_frame].rotation[1],
+						walk->keys[walk->frame].rotation_in[1],
+						walk->keys[walk->frame].rotation_out[1],
+						current
+					);
+					vec[2] = d3_EvalHermiteSpline(
+						walk->keys[walk->frame].rotation[2],
+						walk->keys[walk->next_frame].rotation[2],
+						walk->keys[walk->frame].rotation_in[2],
+						walk->keys[walk->frame].rotation_out[2],
+						current
+					);
+					vec[0] += walk->rotation[0];
+					vec[1] += walk->rotation[1];
+					vec[2] += walk->rotation[2];
+					d3_SetObjectRotation(o, vec);
+				}
 			}
 		}
 		else {
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 4),
-				*(float*) (KEY_AT(8) + 4),
-				*(float*) (KEY_AT(4) + 0x20),
-				*(float*) (KEY_AT(4) + 0x30),
-				fs->f14
-			);
-			fs->vec[0] = f;
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 8),
-				*(float*) (KEY_AT(8) + 8),
-				*(float*) (KEY_AT(4) + 0x24),
-				*(float*) (KEY_AT(4) + 0x34),
-				fs->f14
-			);
-			fs->vec[1] = f;
-			f = d3_EvalHermiteSpline(
-				*(float*) (KEY_AT(4) + 0xc),
-				*(float*) (KEY_AT(8) + 0xc),
-				*(float*) (KEY_AT(4) + 0x28),
-				*(float*) (KEY_AT(4) + 0x38),
-				fs->f14
-			);
-			fs->vec[2] = f;
-			fs->vec[0] += *(float*) (anim_zustand + 0x14);
-			fs->vec[1] += *(float*) (anim_zustand + 0x18);
-			fs->vec[2] += *(float*) (anim_zustand + 0x1c);
-			d3_SetNodePosition(o, fs->vec);
-			if (*(int*) (o + 0x218) < 5) {
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x14),
-					*(float*) (KEY_AT(8) + 0x14),
-					*(float*) (KEY_AT(4) + 0x40),
-					*(float*) (KEY_AT(4) + 0x4c),
-					fs->f14
-				);
-				fs->vec[0] = f;
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x18),
-					*(float*) (KEY_AT(8) + 0x18),
-					*(float*) (KEY_AT(4) + 0x44),
-					*(float*) (KEY_AT(4) + 0x50),
-					fs->f14
-				);
-				fs->vec[1] = f;
-				f = d3_EvalHermiteSpline(
-					*(float*) (KEY_AT(4) + 0x1c),
-					*(float*) (KEY_AT(8) + 0x1c),
-					*(float*) (KEY_AT(4) + 0x48),
-					*(float*) (KEY_AT(4) + 0x54),
-					fs->f14
-				);
-				fs->vec[2] = f;
-				fs->vec[0] += *(float*) (anim_zustand + 0x20);
-				fs->vec[1] += *(float*) (anim_zustand + 0x24);
-				fs->vec[2] += *(float*) (anim_zustand + 0x28);
-				d3_SetObjectRotation(o, fs->vec);
+			float part[4];
+
+			vec[0] = walk->keys[walk->frame].position[0] * next;
+			vec[1] = walk->keys[walk->frame].position[1] * next;
+			vec[2] = walk->keys[walk->frame].position[2] * next;
+			part[0] = walk->keys[walk->next_frame].position[0] * current;
+			part[1] = walk->keys[walk->next_frame].position[1] * current;
+			part[2] = walk->keys[walk->next_frame].position[2] * current;
+			vec[0] += part[0];
+			vec[1] += part[1];
+			vec[2] += part[2];
+			if (!CompareVector3WithinTolerance(vec, (float*) d3_ZeroVec4, 0.0f)) {
+				vec[0] += walk->position[0];
+				vec[1] += walk->position[1];
+				vec[2] += walk->position[2];
+				d3_SetNodePosition(o, vec);
+			}
+			if (OBJ_KIND(o) < 5) {
+				vec[0] = walk->keys[walk->frame].rotation[0] * next;
+				vec[1] = walk->keys[walk->frame].rotation[1] * next;
+				vec[2] = walk->keys[walk->frame].rotation[2] * next;
+				part[0] = walk->keys[walk->next_frame].rotation[0] * current;
+				part[1] = walk->keys[walk->next_frame].rotation[1] * current;
+				part[2] = walk->keys[walk->next_frame].rotation[2] * current;
+				vec[0] += part[0];
+				vec[1] += part[1];
+				vec[2] += part[2];
+				vec[0] += walk->rotation[0];
+				vec[1] += walk->rotation[1];
+				vec[2] += walk->rotation[2];
+				d3_SetObjectRotation(o, vec);
 			}
 		}
-		flags = *(unsigned char*) (anim_zustand + 0x2d);
-	}
-	else {
-		fs->vec[0] = *(float*) (KEY_AT(4) + 4) * fs->f18;
-		fs->vec[1] = *(float*) (KEY_AT(4) + 8) * fs->f18;
-		fs->vec[2] = *(float*) (KEY_AT(4) + 0xc) * fs->f18;
-		fs->vec[0] += *(float*) (KEY_AT(8) + 4) * fs->f14;
-		fs->vec[1] += *(float*) (KEY_AT(8) + 8) * fs->f14;
-		fs->vec[2] += *(float*) (KEY_AT(8) + 0xc) * fs->f14;
-		if (CompareVector3WithinTolerance(fs->vec, (float*) d3_ZeroVec4, 0.0f) == 0) {
-			fs->vec[0] += *(float*) (anim_zustand + 0x14);
-			fs->vec[1] += *(float*) (anim_zustand + 0x18);
-			fs->vec[2] = fs->vec[2] + *(float*) (anim_zustand + 0x1c);
-			d3_SetNodePosition(o, fs->vec);
-		}
-		if (*(int*) (o + 0x218) < 5) {
-			fs->vec[0] = *(float*) (KEY_AT(4) + 0x14) * fs->f18;
-			fs->vec[1] = *(float*) (KEY_AT(4) + 0x18) * fs->f18;
-			fs->vec[2] = *(float*) (KEY_AT(4) + 0x1c) * fs->f18;
-			fs->vec[0] += *(float*) (KEY_AT(8) + 0x14) * fs->f14;
-			fs->vec[1] += *(float*) (KEY_AT(8) + 0x18) * fs->f14;
-			fs->vec[2] += *(float*) (KEY_AT(8) + 0x1c) * fs->f14;
-			fs->vec[0] += *(float*) (anim_zustand + 0x20);
-			fs->vec[1] += *(float*) (anim_zustand + 0x24);
-			fs->vec[2] += *(float*) (anim_zustand + 0x28);
-			d3_SetObjectRotation(o, fs->vec);
+
+		completed = 0;
+		if ((walk->options.layer & OPT_SPLINE) && (walk->options.layer & OPT_STOP) &&
+			!(walk->options.layer & OPT_PINGPONG) && !(OPT_STATUS(walk) & ST_ENDS_CLEARED) &&
+			walk->frame < walk->count - 1) {
+			OPT_STATUS(walk) |= ST_ENDS_CLEARED;
+			walk->keys[walk->count - 1].position_in[0] = 0;
+			walk->keys[walk->count - 1].position_in[1] = 0;
+			walk->keys[walk->count - 1].position_in[2] = 0;
+			walk->keys[walk->count - 2].position_out[0] = 0;
+			walk->keys[walk->count - 2].position_out[1] = 0;
+			walk->keys[walk->count - 2].position_out[2] = 0;
+			walk->keys[walk->count - 1].rotation_in[0] = 0;
+			walk->keys[walk->count - 1].rotation_in[1] = 0;
+			walk->keys[walk->count - 1].rotation_in[2] = 0;
+			walk->keys[walk->count - 2].rotation_out[0] = 0;
+			walk->keys[walk->count - 2].rotation_out[1] = 0;
+			walk->keys[walk->count - 2].rotation_out[2] = 0;
 		}
 
-		flags = *(unsigned char*) (anim_zustand + 0x2d);
-	}
-	fs->sb = 0;
-	if ((flags & 4) && (flags & 0x10) && !(flags & 1) && !(*(unsigned char*) (anim_zustand + 0x34) & 0x20)) {
-		cur = *(int*) (anim_zustand);
-		if (*(int*) (anim_zustand + 4) < cur - 1) {
-			*(unsigned char*) (anim_zustand + 0x34) |= 0x20;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x38) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x34) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x30) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x80) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x7c) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x78) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x18) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x14) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x10) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x64) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x60) = 0;
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand) * 0x58 - 0x5c) = 0;
+		walk->time_rest = (float) ((OPT_STATUS(walk) >> 1) & 1) * walk->speed * (float) delta + walk->time_rest;
+		if (walk->options.layer & OPT_REVERSE) {
+			walk->time -= (int) walk->time_rest;
 		}
-	}
+		else {
+			walk->time += (int) walk->time_rest;
+		}
+		walk->time_rest -= (float) (int) walk->time_rest;
 
-	flags = *(unsigned char*) (anim_zustand + 0x34);
-	f = (float) ((flags >> 1) & 1) * *(float*) (anim_zustand + 0x38) * (float) delta + *(float*) (anim_zustand + 0x3c);
-	if (*(unsigned char*) (anim_zustand + 0x2d) & 2) {
-		*(int*) (anim_zustand + 0xc) -= (int) f;
-	}
-	else {
-		*(int*) (anim_zustand + 0xc) += (int) f;
-	}
-	*(float*) (anim_zustand + 0x3c) = f - (float) (int) f;
-
-adv2:
-	flags = *(unsigned char*) (anim_zustand + 0x2d);
-	if (flags & 2) {
-		if (*(int*) (anim_zustand + 0xc) >= 0) {
-			goto chk2;
-		}
-		if (*(int*) (anim_zustand + 8) > 0) {
-			goto back2;
-		}
-		if (flags & 0x10) {
-			*(int*) (anim_zustand + 4) = 0;
-			*(int*) (anim_zustand + 0xc) = 0;
-			fs->sb = 1;
-			goto cl2;
-		}
-		if (flags & 1) {
-			*(int*) (anim_zustand + 0xc) = -*(int*) (anim_zustand + 0xc);
-			flags &= ~2;
-			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-			*(int*) (anim_zustand + 4) = 0;
-			*(unsigned char*) (anim_zustand + 0x2d) = flags;
-			goto dec2c;
-		}
-		prev = cnt2 - 1;
-		*(int*) (anim_zustand + 4) = prev;
-		*(int*) (anim_zustand + 0xc) =
-			*(int*) (anim_zustand + 0xc) + *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58);
-		*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-		goto dec2c;
-	back2:
-		prev = *(int*) (anim_zustand + 4) - 1;
-		if (prev == 0 && (flags & 0x10)) {
-			fs->sb = 1;
-			*(int*) (anim_zustand + 4) = 0;
-			*(int*) (anim_zustand + 0xc) = 0;
-			goto cl2;
-		}
-		*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-		*(int*) (anim_zustand + 0xc) = *(int*) (anim_zustand + 0xc) +
-									   *(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58);
-		*(int*) (anim_zustand + 4) = prev;
-		goto cl2;
-	dec2c:
-		if ((unsigned char) *(unsigned char*) (anim_zustand + 0x2c) > 0) {
-			*(unsigned char*) (anim_zustand + 0x2c) = (*(unsigned char*) (anim_zustand + 0x2c) - 1);
-			if (*(unsigned char*) (anim_zustand + 0x2c) == 1) {
-				flags |= 0x10;
-				*(unsigned char*) (anim_zustand + 0x2d) = flags;
+		do {
+			if (walk->options.layer & OPT_REVERSE) {
+				if (walk->time >= 0) {
+					continue;
+				}
+				next_frame = walk->next_frame;
+				if (next_frame <= 0) {
+					if (walk->options.layer & OPT_STOP) {
+						walk->frame = 0;
+						walk->time = 0;
+						completed = 1;
+					}
+					else if (walk->options.layer & OPT_PINGPONG) {
+						walk->time = -walk->time;
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+						walk->options.layer &= ~OPT_REVERSE;
+						walk->frame = 0;
+						if (walk->options.mode > 0) {
+							walk->options.mode--;
+							if (walk->options.mode == 1) {
+								walk->options.layer |= OPT_STOP;
+							}
+						}
+					}
+					else {
+						walk->frame = max - 1;
+						walk->time += walk->keys[walk->frame].duration;
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+						if (walk->options.mode > 0) {
+							walk->options.mode--;
+							if (walk->options.mode == 1) {
+								walk->options.layer |= OPT_STOP;
+							}
+						}
+					}
+				}
+				else if (walk->frame - 1 == 0 && (walk->options.layer & OPT_STOP)) {
+					completed = 1;
+					walk->frame = 0;
+					walk->time = 0;
+				}
+				else {
+					OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+					walk->time += walk->keys[next_frame].duration;
+					walk->frame--;
+				}
+				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
 			}
-		}
-	cl2:
-		*(int*) (anim_zustand + 8) =
-			d3_StepAnimFrame(*(ClampBlk*) (anim_zustand + 0x2c), *(int*) (anim_zustand + 4), 0, cnt2 - 1, cnt2);
-		goto place2;
-	}
-
-	cur = *(int*) (anim_zustand + 4);
-	prev = *(int*) (anim_zustand + 0xc);
-	if (prev < *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58)) {
-		goto chk2;
-	}
-	if (cur + 1 < cnt2 - 1) {
-		goto fwd2;
-	}
-	if (!(flags & 1)) {
-		goto fwd2;
-	}
-	*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
-	*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-	*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
-								   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
-	goto cl2b;
-fwd2:
-	if (cur < cnt2 - 1) {
-		if (!(cur + 1 < cnt2 - 1)) {
-			if (!(flags & 0x10)) {
-				goto prune;
+			else {
+				if (walk->time < walk->keys[walk->frame].duration) {
+					continue;
+				}
+				if (walk->frame + 1 >= max - 1 && (walk->options.layer & OPT_PINGPONG)) {
+					walk->options.layer |= OPT_REVERSE;
+					walk->time = walk->keys[walk->frame].duration - ((OPT_STATUS(walk) >> 1) & 1) - 1;
+					walk->frame = walk->next_frame;
+				}
+				else if (
+					walk->frame < max - 1 && (walk->frame + 1 < max - 1 || !(walk->options.layer & OPT_STOP) ||
+											  (walk->options.layer & OPT_PINGPONG))
+				) {
+					if ((OPT_STATUS(walk) & ST_FIRST_PASS) && !(walk->options.layer & (OPT_STOP | OPT_PINGPONG)) &&
+						(walk->options.layer & OPT_SPLINE)) {
+						d3_ComputeSplineTangents(&walk->keys[walk->count - 1], &walk->keys[0], &walk->keys[1]);
+						OPT_STATUS(walk) &= ~ST_FIRST_PASS;
+					}
+					walk->time -= walk->keys[walk->frame].duration;
+					walk->frame++;
+				}
+				else if (walk->options.layer & OPT_STOP) {
+					if (walk->options.layer & OPT_PINGPONG) {
+					turn:
+						walk->options.layer |= OPT_REVERSE;
+						walk->time = walk->keys[walk->frame].duration - ((OPT_STATUS(walk) >> 1) & 1) - 1;
+						walk->frame = walk->next_frame;
+					}
+					else {
+						completed = 1;
+						walk->frame = walk->count - 1;
+						walk->time = walk->keys[walk->frame].duration - 1;
+					}
+				}
+				else if (walk->options.layer & OPT_PINGPONG) {
+					goto turn;
+				}
+				else {
+					walk->time -= walk->keys[walk->frame].duration;
+					walk->frame = 0;
+					if (walk->options.mode > 0) {
+						walk->options.mode--;
+						if (walk->options.mode == 1) {
+							walk->options.layer |= OPT_STOP;
+						}
+					}
+				}
+				walk->next_frame = d3_StepAnimFrame(walk->options, walk->frame, 0, max - 1, max);
 			}
-			if (!(flags & 1)) {
-				goto reset;
+			if (completed) {
+				vec[0] = walk->keys[walk->next_frame].position[0] + walk->position[0];
+				vec[1] = walk->keys[walk->next_frame].position[1] + walk->position[1];
+				vec[2] = walk->keys[walk->next_frame].position[2] + walk->position[2];
+				d3_SetNodePosition(o, vec);
+				vec[0] = walk->keys[walk->next_frame].rotation[0] + walk->rotation[0];
+				vec[1] = walk->keys[walk->next_frame].rotation[1] + walk->rotation[1];
+				vec[2] = walk->keys[walk->next_frame].rotation[2] + walk->rotation[2];
+				d3_SetObjectRotation(o, vec);
+				if (!(walk->options.layer & OPT_KEEP)) {
+					d3_FreeObjectAnimation(o);
+				}
+				else {
+					OPT_STATUS(walk) &= ~ST_ACTIVE;
+					walk->options.layer |= OPT_DONE;
+				}
+				return 1;
 			}
-		}
-	prune:
-		if ((*(unsigned char*) (anim_zustand + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(
-				*(char**) (anim_zustand + 0x40) + (*(int*) (anim_zustand) -1) * 0x58,
-				*(char**) (anim_zustand + 0x40),
-				*(char**) (anim_zustand + 0x40) + 0x58
-			);
-			*(unsigned char*) (anim_zustand + 0x34) &= ~0x10;
-		}
-		prev = *(int*) (anim_zustand + 4);
-		*(int*) (anim_zustand + 0xc) =
-			*(int*) (anim_zustand + 0xc) - *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58);
-		*(int*) (anim_zustand + 4) = prev + 1;
-		goto cl2b;
-	}
-
-reset:
-	if (flags & 0x10) {
-		if (flags & 1) {
-			*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
-			*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-			*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
-										   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
-			goto cl2b;
-		}
-		fs->sb = 1;
-		*(int*) (anim_zustand + 4) = *(int*) (anim_zustand) -1;
-		*(int*) (anim_zustand + 0xc) =
-			*(int*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 4) * 0x58) - 1;
-		goto cl2b;
-	}
-	if (flags & 1) {
-		*(unsigned char*) (anim_zustand + 0x2d) = (flags | 2);
-		*(int*) (anim_zustand + 4) = *(int*) (anim_zustand + 8);
-		*(int*) (anim_zustand + 0xc) = *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58) -
-									   ((*(unsigned char*) (anim_zustand + 0x34) >> 1) & 1) - 1;
-		goto cl2b;
-	}
-	*(int*) (anim_zustand + 0xc) = prev - *(int*) (*(char**) (anim_zustand + 0x40) + cur * 0x58);
-	*(int*) (anim_zustand + 4) = 0;
-	if ((unsigned char) *(unsigned char*) (anim_zustand + 0x2c) > 0) {
-		*(unsigned char*) (anim_zustand + 0x2c) = (*(unsigned char*) (anim_zustand + 0x2c) - 1);
-		if (*(unsigned char*) (anim_zustand + 0x2c) == 1) {
-			flags |= 0x10;
-			*(unsigned char*) (anim_zustand + 0x2d) = flags;
-		}
-	}
-
-cl2b:
-	*(int*) (anim_zustand + 8) =
-		d3_StepAnimFrame(*(ClampBlk*) (anim_zustand + 0x2c), *(int*) (anim_zustand + 4), 0, cnt2 - 1, cnt2);
-	goto place2;
-
-place2:
-	if (fs->sb) {
-		fs->vec[0] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 4) +
-					 *(float*) (anim_zustand + 0x14);
-		fs->vec[1] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 8) +
-					 *(float*) (anim_zustand + 0x18);
-		fs->vec[2] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 0xc) +
-					 *(float*) (anim_zustand + 0x1c);
-		d3_SetNodePosition(o, fs->vec);
-		fs->vec[0] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 0x14) +
-					 *(float*) (anim_zustand + 0x20);
-		fs->vec[1] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 0x18) +
-					 *(float*) (anim_zustand + 0x24);
-		fs->vec[2] = *(float*) (*(char**) (anim_zustand + 0x40) + *(int*) (anim_zustand + 8) * 0x58 + 0x1c) +
-					 *(float*) (anim_zustand + 0x28);
-		d3_SetObjectRotation(o, fs->vec);
-		if (*(unsigned char*) (anim_zustand + 0x2d) & 8) {
-			*(unsigned char*) (anim_zustand + 0x34) &= ~2;
-			*(unsigned short*) (anim_zustand + 0x2c) |= 0x2000;
-			return 1;
-		}
-		d3_FreeObjectAnimation(o);
-		return 1;
-	}
-
-chk2:
-	if (*(int*) (anim_zustand + 0xc) < 0) {
-		flags = *(unsigned char*) (anim_zustand + 0x2d);
-		goto adv2;
-	}
-	prev = *(int*) (anim_zustand + 4);
-	if (*(int*) (anim_zustand + 0xc) >= *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58)) {
-		if (!(*(unsigned char*) (anim_zustand + 0x2d) & 2)) {
-			flags = *(unsigned char*) (anim_zustand + 0x2d);
-			goto adv2;
-		}
-	}
-	prev = *(int*) (anim_zustand + 8);
-	if (*(int*) (anim_zustand + 0xc) < *(int*) (*(char**) (anim_zustand + 0x40) + prev * 0x58)) {
-		return 1;
-	}
-	if (*(unsigned char*) (anim_zustand + 0x2d) & 2) {
-		flags = *(unsigned char*) (anim_zustand + 0x2d);
-		goto adv2;
+		} while (walk->time < 0 ||
+				 (walk->time >= walk->keys[walk->frame].duration && !(walk->options.layer & OPT_REVERSE)) ||
+				 (walk->time >= walk->keys[walk->next_frame].duration && (walk->options.layer & OPT_REVERSE)));
 	}
 	return 1;
 }
