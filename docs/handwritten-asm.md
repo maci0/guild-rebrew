@@ -165,6 +165,19 @@ assembler parser, used by clang-tidy, has no `$`).
   tutorials, not from the binary) and d3_FillHeightSpan. The edge functions
   match in every edition from one source.
 
+## d3_FillFlatTriangleRows
+
+- Gold 0x45a730 and GoldDE 0x45a740. The T&L clients do not have it.
+- Native: each span fill stores its first pixel address to the stack slot of
+  the parameter and loads it into edi, then loads `d3_RasterRowWidth` again
+  into ecx, which already holds it, and `d3_ShadowRasterColor` into eax. The
+  8-bit branch runs `rep stosb` (0x45a790) and the 16-bit branch a lone
+  `rep stosw` (0x45a826). MSVC 6 compiles the C loops to `rep stosd` with a
+  tail.
+- Reconstruction: one `__asm` block per branch.
+- Status: 61.5 graded similarity (plain C) to RELOC 318/318 on both targets.
+- NOASM: compiles; plain C loops, does not match.
+
 ## dd_InitDisplayMode
 
 GOLD and GOLDDE 0x41d2e0 read the MMX bit of CPUID function 1 through
