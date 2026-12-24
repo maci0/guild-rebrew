@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_RenderSky",
+      "function": "d3_UpdateAndRenderSky",
       "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
@@ -125,7 +125,7 @@
         "to_alpha = target",
         "progress = 0"
       ],
-      "src": "d3_SetSkyLayerTransition.c:14",
+      "src": "d3_sky.c:796",
       "doc": "A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump."
     },
     {
@@ -138,7 +138,7 @@
         "progress = 100"
       ],
       "doc": "The target argument is ignored; both ends are set to the current alpha.",
-      "src": "d3_SetSkyLayerTransition.c:20"
+      "src": "d3_sky.c:802"
     },
     {
       "from": "fading",
@@ -149,7 +149,7 @@
         "progress = 100",
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky.c:84",
+      "src": "d3_sky.c:611",
       "doc": "The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in."
     },
     {
@@ -160,7 +160,7 @@
         "progress = progress + rate",
         "alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)"
       ],
-      "src": "d3_UpdateAndRenderSky.c:89",
+      "src": "d3_sky.c:616",
       "doc": "The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing."
     },
     {
@@ -170,13 +170,13 @@
       "actions": [
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky.c:93",
+      "src": "d3_sky.c:620",
       "doc": "No fade is running: the layer keeps its opacity."
     }
   ],
   "notes": [
     "The same frame step also scrolls the layer: U offset at +4 advances by the scroll rate at +8 times elapsed ticks, modulo 1.",
-    "GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see the struct in d3_RenderSky.c.",
+    "GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see SKY_LAYER in d3_sky.c.",
     "d3_UpdateDaylightPhase reads the current alpha of d3_CloudSkyLayer as the cloud cover factor."
   ]
 }

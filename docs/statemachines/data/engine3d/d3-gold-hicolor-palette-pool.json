@@ -5,7 +5,7 @@
   "parent": "d3-texture-bank-reload",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextureStorage sets the capacity; d3_ReleaseAllRenderTextures frees all entries.",
+  "summary": "GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextures sets the capacity; d3_ReleaseAllRenderTextures frees all entries.",
   "stateVar": "d3_HiColorTextureCount (0xfb91b0) against d3_HiColorTextureCapacity (0xfb9078)",
   "sources": [
     {
@@ -25,7 +25,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_InitTextureStorage",
+      "function": "d3_InitTextures",
       "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLD",
       "va": "0x0045fa70",
@@ -55,7 +55,7 @@
       "type": "int",
       "init": 4,
       "min": 0,
-      "doc": "Palette entries the bank can hold, the hicol argument of d3_InitTextureStorage."
+      "doc": "Palette entries the bank can hold, the hicol argument of d3_InitTextures."
     },
     {
       "name": "fits_existing",
@@ -75,7 +75,7 @@
   "events": [
     {
       "id": "init",
-      "label": "d3_InitTextureStorage(hicol)",
+      "label": "d3_InitTextures(hicol)",
       "doc": "Texture storage is set up; the palette bank is allocated with capacity entries and the count reset."
     },
     {
@@ -238,7 +238,7 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures.c:30"
+      "src": "ts_texture.c:697"
     },
     {
       "from": "full",
@@ -248,7 +248,7 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures.c:30"
+      "src": "ts_texture.c:697"
     }
   ],
   "notes": [

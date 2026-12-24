@@ -5,8 +5,8 @@
   "parent": "d3-graphics-options-apply",
   "subsystem": "engine3d",
   "kind": "fsm",
-  "summary": "d3_LODMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.",
-  "stateVar": "d3_LODMode",
+  "summary": "d3_ModelDetailMode selects which model variants the loaders use. It is set from the registry string 'd3io_LODMode' when the engine config is read and from the LOD option when graphics options are applied.",
+  "stateVar": "d3_ModelDetailMode",
   "sources": [
     {
       "file": "src/Develop/Units/d3/d3_ReadRegistryConfig.c",
@@ -53,7 +53,7 @@
       "role": "internal",
       "type": "int",
       "init": 2,
-      "doc": "Current d3_LODMode value."
+      "doc": "Current d3_ModelDetailMode value."
     },
     {
       "name": "reloads",

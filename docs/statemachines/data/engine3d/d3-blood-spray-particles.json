@@ -98,7 +98,7 @@
       ],
       "returns": "1",
       "doc": "Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared.",
-      "src": "d3_UpdateBloodSprayParticles.c:84"
+      "src": "d3_tools.c:1785"
     },
     {
       "from": "spraying",

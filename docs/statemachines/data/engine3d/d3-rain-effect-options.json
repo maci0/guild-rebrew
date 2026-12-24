@@ -141,12 +141,12 @@
       "to": "idle",
       "guard": "op == 2",
       "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c.",
-      "src": "d3_SetRainEffectOptions.c:65"
+      "src": "d3_tools.c:372"
     },
     {
       "from": "route",
       "to": "grow",
-      "src": "d3_SetRainEffectOptions.c:75",
+      "src": "d3_tools.c:382",
       "doc": "The entry changes the number of rain drops."
     },
     {
@@ -174,7 +174,7 @@
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_SetRainEffectOptions.c:100",
+      "src": "d3_tools.c:407",
       "doc": "The requested number fits into the existing list."
     },
     {

@@ -9,7 +9,7 @@
   "stateVar": "srv_ConnectionSlots[slot] + 0x264200 / +0x264204 / +0x264208",
   "sources": [
     {
-      "function": "gm_GetFieldByType",
+      "function": "cm_ResolveSpecialEntityId",
       "module": "SERVER",
       "va": "0x1000ca90",
       "basis": "source",

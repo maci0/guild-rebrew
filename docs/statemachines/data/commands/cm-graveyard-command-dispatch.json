@@ -373,7 +373,7 @@
   ],
   "notes": [
     "The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.",
-    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (command.c:14871-14876). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:15084-15086).",
+    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (command.c:14871-14876). Server: writes gm_NextEntityId to +0x27 and rand() to +0x2b (command.c:15084-15086).",
     "All four clients have cm_DispatchGraveyardCommand in slot 0x60 with the same code and the same seven callees (command.c:14861): GOLD and GOLDDE 0x004cce10, GOLDTL 0x004cd990, GOLDDETL 0x004bb170.",
     "The graveyard callees themselves belong to another slice."
   ]

@@ -202,7 +202,7 @@
       ],
       "calls": [
         "lc_GetBauplatzPrefix",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "src": "0x004bd5ef",
       "doc": "The name prefix of the building plot is unknown, so no path is built."
@@ -218,7 +218,7 @@
       "calls": [
         "d3_VisitSceneObjects",
         "rd_GetBKSize",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "src": "0x004bd685",
       "doc": "The plot object or its size was not found in the scene, so no path is built."
@@ -246,7 +246,7 @@
       ],
       "calls": [
         "ai_FindPathFromNearestWalkable",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "src": "0x004bd74a",
       "doc": "No path leads from the first corner to the streets, so the building stays unconnected."
@@ -271,7 +271,7 @@
       ],
       "calls": [
         "ai_FindPathFromNearestWalkable",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "src": "0x004bda50",
       "doc": "No path leads from the second corner to the streets, so the building stays unconnected."
@@ -306,7 +306,7 @@
         "d3_TransformPoint",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "src": "0x004bda50",
       "doc": "The door of the building cannot be reached from the path, so nothing is painted."
@@ -320,7 +320,7 @@
         "d3_FindSceneObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "One texture cell per path cell is set to the EINFACHER_WEG slot.",
       "src": "0x004bda6c"
@@ -333,7 +333,7 @@
         "d3_FindSceneObject",
         "d3sm_3D2SuperMap",
         "ai_FindPathFromNearestWalkable",
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "On a narrow map each path cell paints its 3 by 3 neighborhood.",
       "src": "0x004bda6c"

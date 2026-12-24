@@ -49,7 +49,7 @@
       "role": "input",
       "type": "int",
       "init": 65626,
-      "doc": "Save version from the header (hdr[0], also ls_SaveVersion)."
+      "doc": "Save version from the header (hdr[0], also ls_FileVersion)."
     },
     {
       "name": "has_scene",
@@ -406,7 +406,7 @@
     "Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
     "The return value of ls_LoadSavegameHeader is not checked (loadsave.c:6359). gm_CityEntity is cleared before it (loadsave.c:6358) and stays 0 when the header check fails.",
     "The wait loop has no timeout. If the host never completes the transfer the client stays in it.",
-    "The reads at ls_WaitAndLoadNetSave.c:85 to loadsave.c:6386 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
+    "The reads at loadsave.c:6380 to loadsave.c:6386 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
     "The state is the person kind byte +0x02: 5 is a computer dynasty, 6 the local human player, 7 another human player (see entity-kind-lifecycle). Which record is made kind 6 again after the load was not traced here.",
     "GOLD 0x00520bb0 and GOLDDETL 0x0050ee10 are built from the same source text (status RELOC in all three targets)."
   ]

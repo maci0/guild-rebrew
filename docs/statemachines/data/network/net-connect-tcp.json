@@ -185,7 +185,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "A server name was given and the network start up begins.",
-      "src": "nt_ConnectTcp.c:88"
+      "src": "net.c:716"
     },
     {
       "from": "socket",
@@ -197,7 +197,7 @@
         "socket"
       ],
       "doc": "A TCP socket exists and gets its options next.",
-      "src": "nt_ConnectTcp.c:90"
+      "src": "net.c:718"
     },
     {
       "from": "socket",
@@ -222,7 +222,7 @@
         "ioctlsocket"
       ],
       "doc": "All five settings were accepted.",
-      "src": "nt_ConnectTcp.c:95"
+      "src": "net.c:723"
     },
     {
       "from": "options",
@@ -250,7 +250,7 @@
         "htons"
       ],
       "doc": "The server address is known.",
-      "src": "nt_ConnectTcp.c:115"
+      "src": "net.c:743"
     },
     {
       "from": "resolve",

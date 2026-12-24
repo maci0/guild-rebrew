@@ -131,7 +131,7 @@
         "alpha = alpha - fade"
       ],
       "doc": "The chip hits the ground and bounces back up, losing most of its speed. y is clamped to the floor, vx *= 0.71, vy *= -0.34, vz *= 0.69.",
-      "src": "d3_UpdateRockDebrisParticles.c:131"
+      "src": "d3_tools.c:2188"
     },
     {
       "from": "flying",

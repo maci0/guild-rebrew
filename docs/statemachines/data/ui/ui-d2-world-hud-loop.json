@@ -56,7 +56,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_EnteredBuildingObjekt is not null."
+      "doc": "d2_EnteredBuilding.objekt is not null."
     },
     {
       "name": "insidePending",

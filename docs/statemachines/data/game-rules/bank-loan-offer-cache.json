@@ -125,7 +125,7 @@
       "guard": "!any_slot_set && active_loans >= 9",
       "returns": "0",
       "doc": "The lender already runs nine credits and makes no offer.",
-      "src": "gm_GenerateLoanOffers.c:120"
+      "src": "spiel.c:14493"
     },
     {
       "from": "open",

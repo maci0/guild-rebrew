@@ -92,7 +92,7 @@
         "bytesWritten = 0"
       ],
       "doc": "Null surface or outside the clip rectangle.",
-      "src": "d2_WriteSurfacePixel.c:75"
+      "src": "GFX.c:1896"
     },
     {
       "from": "ready",

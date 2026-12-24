@@ -157,7 +157,7 @@
       "actions": [
         "limit = max(limit, value * 2500)"
       ],
-      "src": "d3_SetSnowEffectOptions.c:125",
+      "src": "d3_tools.c:1005",
       "doc": "The entry raises a limit value. It never lowers it. What the limit bounds is unknown."
     },
     {
@@ -186,7 +186,7 @@
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
-      "src": "d3_SetSnowEffectOptions.c:83"
+      "src": "d3_tools.c:963"
     },
     {
       "from": "grow",
