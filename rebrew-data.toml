@@ -187751,3 +187751,19 @@ updated_by = "data"
 updated_at = "2026-12-24T07:59:00+00:00"
 storage_kind = "alias"
 backing = "cut_TrialVoteRecordsInteriorSpan"
+
+["GOLD.0x00fc50c8"]
+type = "unsigned char *"
+name = "d3_RadixDestination"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T10:58:17+00:00"
+
+["GOLDDE.0x00fc50c8"]
+type = "unsigned char *"
+name = "d3_RadixDestination"
+size = 4
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T10:58:40+00:00"

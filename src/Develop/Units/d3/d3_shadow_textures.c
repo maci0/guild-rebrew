@@ -164,49 +164,37 @@ void d3_InitShadowSystem(
 	int gridParam
 )
 {
-	unsigned int maxSize_local = maxSize;
-	unsigned int cells;
-
-	if (maxSize_local >= *(unsigned int*) ((char*) d3d_UsedCard + 0x318)) {
-		maxSize_local = *(unsigned int*) ((char*) d3d_UsedCard + 0x318);
-	}
-	d3_ShadowMaxTextureSize = maxSize_local;
+	d3_ShadowMaxTextureSize =
+		maxSize < *(unsigned int*) (d3d_UsedCard + 0x318) ? maxSize : *(unsigned int*) (d3d_UsedCard + 0x318);
 	d3_ShadowTextureSize = minSize;
-	if (minSize >= maxSize_local) {
-		d3_ShadowTextureSize = maxSize_local;
+	if (d3_ShadowTextureSize >= d3_ShadowMaxTextureSize) {
+		d3_ShadowTextureSize = d3_ShadowMaxTextureSize;
 	}
 	d3s_ShadowGridSize = gridSize;
-	{
-		cells = gridSize * gridSize;
-		d3s_ShadowCellCount = cells;
-	}
+	d3s_ShadowCellCount = d3s_ShadowGridSize * d3s_ShadowGridSize;
 	d3_ShadowSupermapDepth = gridParam;
-	d3s_BuildingPolyBuffer = m_alloc((cells * 48), ((int) "d3s:BuildingPolyBuffer(Shadow)"));
+	d3s_BuildingPolyBuffer = m_alloc(d3s_ShadowCellCount * 48, (int) "d3s:BuildingPolyBuffer(Shadow)");
 	d3s_BuildingPolyCount = 0;
-	*(void**) ((char*) d3s_ShadowDecalVectorB + 0x18) =
-		m_alloc(((d3s_ShadowCellCount >> 4) * 600), ((int) "d3s:BuildingPointBuffer(Shadow)"));
-	*(unsigned char*) ((char*) d3_FlaggedObjects + 0x10) = 1;
-	d3_ShadowMapEnabled = 1;
+	g_fb9258 = m_alloc((d3s_ShadowCellCount >> 4) * 600, (int) "d3s:BuildingPointBuffer(Shadow)");
 	d3s_BuildingPointCount = 0;
-	*(float*) &d3_RasterHeightParam = 0.0f;
-	*(float*) ((char*) &d3_RasterHeightParam + 0x4) = 1.0f;
-	*(float*) ((char*) &d3_RasterHeightParam + 0x8) = 1.0f;
-	*(float*) ((char*) &d3_RasterHeightParam + 0x10) = 0.0f;
-	*(float*) ((char*) &d3_RasterHeightParam + 0xc) = 1.0f;
-	*(float*) d3s_ShadowDecalVectorB = 1.0f;
-	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x8) = 1.0f;
-	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x4) = 1.0f;
-	*(float*) ((char*) &d3_RasterHeightParam + 0x14) = 0.0f;
-	*(float*) ((char*) d3s_ShadowDecalVectorB + 0xc) = 0.0f;
-	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x10) = 0.0f;
-	*(float*) ((char*) d3s_ShadowDecalVectorB + 0x14) = 0.0f;
+	g_fb91f0 = 1;
+	d3_ShadowMapEnabled = 1;
+	((float*) &d3_RasterHeightParam)[0] = 0.0f;
+	((float*) &d3_RasterHeightParam)[1] = 1.0f;
+	((float*) &d3_RasterHeightParam)[2] = 1.0f;
+	((float*) &d3_RasterHeightParam)[3] = 1.0f;
+	((float*) &d3_RasterHeightParam)[4] = 0.0f;
+	((float*) &d3_RasterHeightParam)[5] = 0.0f;
+	d3s_ShadowDecalVectorB[0] = 1.0f;
+	d3s_ShadowDecalVectorB[1] = 1.0f;
+	d3s_ShadowDecalVectorB[2] = 1.0f;
+	d3s_ShadowDecalVectorB[3] = 0.0f;
+	d3s_ShadowDecalVectorB[4] = 0.0f;
+	d3s_ShadowDecalVectorB[5] = 0.0f;
 	d3_ShadowFormatFlag = flag;
 	d3s_CreateCache(cacheCount, cacheAge);
-	*(int*) d3_FlaggedObjects = 0;
 	d3_FlaggedObjectCount = 0;
-	*(int*) ((char*) d3_FlaggedObjects + 0x4) = 0;
-	*(int*) ((char*) d3_FlaggedObjects + 0x8) = 0;
-	*(int*) ((char*) d3_FlaggedObjects + 0xc) = 0;
+	memset(d3_FlaggedObjects, 0, 4 * sizeof(d3_FlaggedObjects[0]));
 }
 
 void m_FreeTracked(void*);

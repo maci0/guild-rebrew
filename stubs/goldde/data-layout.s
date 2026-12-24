@@ -2131,6 +2131,7 @@ VAR _d3_FrustumHalfFovY, 0xfc4c4c
 VAR _d3_ClipVertexLists, 0xfc4c60
 VAR _d3_DefaultEffectMaterial, 0xfc5060
 VAR _d3_FrustumPlanes, 0xfc5068
+VAR _d3_RadixDestination, 0xfc50c8
 VAR _d3_RasterVertexX, 0xfc50d0
 VAR _d3_RasterVertexY, 0xfc50e0
 VAR _d3_SceneObjectHeadSentinel, 0xfc5100

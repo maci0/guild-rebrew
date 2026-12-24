@@ -178,6 +178,25 @@ its NOASM body returns 1.
 - Native: two block-fill preludes at the top of the body (above).
 - Status: RELOC before and after. NOASM: byte loops, compiles.
 
+## d3_RadixSortRenderEntries
+
+- Gold and GoldDE 0x43b300.
+- Native: `lea ebx,[0xfc29c0]` at 0x43b381, `inc dword ptr [ebx]` while
+  counting, `lea ebx,[eax*4+table]` and `dec dword ptr [ebx]` while placing,
+  and four block-fill preludes (0x43b33a, 0x43b3f0, 0x43b4b3, 0x43b569).
+- Reconstruction: four passes, each a fill, a count loop, a prefix sum and
+  a placing loop.
+- Status: 40 % before, RELOC after. NOASM: C loops.
+
+## d3_BlitWeightedFloorRows16
+
+- Gold and GoldDE 0x43ed70.
+- Native: 35 MMX instructions, no `emms`; `push ebp` inside an ebp frame, then
+  ebp serves as weight pointer and column counter.
+- Reconstruction: one block for the whole body. `align 16` gives the padding in
+  front of both pixel loops.
+- Status: 18 % before, RELOC after. NOASM: the earlier C.
+
 ## int 3 checks
 
 - 31 blocks in 18 files (pointer and slot validators such as
