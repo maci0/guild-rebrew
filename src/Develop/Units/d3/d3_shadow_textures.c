@@ -1,4 +1,5 @@
 #ifdef REBREW_GOLD
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/dd_vesa/dd_device.h"
 #endif
 #include <math.h>
@@ -224,202 +225,6 @@ void d3_ShutdownShadowSystem(void)
 	}
 }
 
-/* ADDRESS: GOLDDE 0x0045af50 */
-char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMesh, int tex, unsigned int color)
-{
-	float ox, oy, oz, sx, sy, sz;
-	float du, dv;
-	unsigned int hmapBase, mapWidth, blockSize;
-	int bx0, bx1, by1;
-	int bx, by, byNext;
-	int yStart, yEnd, xStart, xEnd;
-	unsigned int ustep;
-	unsigned char stepByte;
-	char built;
-	float curV, curU, curZ, curX, nextV, fStep;
-	double dstep;
-	int rowPtr;
-	int* face;
-	float* pos;
-	float* uvOut;
-	int vertBase, vertCur;
-	unsigned int y, x;
-	unsigned int rows, cols;
-	unsigned int flagsBase, flagsRow;
-	int rowStride, vRow0, vRow1, cVert0, cVert1;
-	int col;
-	float u0;
-
-	sx = ((float*) map)[0x28];
-	sy = ((float*) map)[0x31];
-	oz = ((float*) map)[0x26];
-	ox = ((float*) map)[0x24];
-	oy = ((float*) map)[0x25];
-
-	hmapBase = map[4];
-	sz = ((float*) map)[0x2e];
-	mapWidth = map[0];
-	blockSize = map[1];
-	col = mapWidth;
-	by1 = bounds[3] / (int) blockSize;
-	built = 0;
-	bx1 = bounds[1] / (int) blockSize;
-	bx0 = bounds[0] / (int) blockSize;
-	curV = uv[2];
-	yStart = bounds[2];
-	by = yStart / (int) blockSize;
-	byNext = by + 1;
-	while (by <= by1) {
-		if (by == by1) {
-			yEnd = bounds[3];
-		}
-		else {
-			yEnd = byNext * (int) blockSize;
-		}
-		curU = uv[0];
-		xStart = bounds[0];
-		for (bx = bx0; bx <= bx1; bx++) {
-			if (by >= 0 && by < 8 && bx >= 0 && bx < 8) {
-				stepByte = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
-				ustep = stepByte;
-				if ((((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e]) != 0) {
-					built = 1;
-					col = (int) (mapWidth / ustep);
-					flagsBase = map[(ustep >> 1) + 9];
-					dstep = (double) ustep;
-					du = (float) (dstep * (double) uv[1]);
-					dv = (float) (dstep * (double) uv[3]);
-
-					if (bx == bx1) {
-						xEnd = bounds[1];
-					}
-					else {
-						xEnd = (bx + 1) * (int) blockSize;
-					}
-					fStep = sx * (float) dstep;
-					face = (int*) (outMesh[1] + outMesh[3] * 0x28);
-					pos = (float*) (*(int*) ((char*) d3s_ShadowDecalVectorB + 0x18) + d3s_BuildingPointCount * 0x18);
-					vertBase = outMesh[2] * 0x50 + outMesh[0];
-					uvOut = (float*) (*(int*) &d3s_BuildingPolyBuffer + d3s_BuildingPolyCount * 0x18);
-					oy += 1.0f;
-					curZ = (float) yStart * sz + oz;
-					if (yStart <= yEnd) {
-						rowPtr = yStart * (int) mapWidth + (int) hmapBase;
-						vertCur = vertBase;
-						y = yStart;
-						do {
-							curX = (float) xStart * sx + ox;
-							x = xStart;
-							if ((int) x <= xEnd) {
-								do {
-									vertCur += 0x50;
-									pos[0] = curX;
-									pos[1] = (float) (*(unsigned char*) (rowPtr + (int) x)) * sy + oy;
-									pos[2] = curZ;
-									*(unsigned int*) (vertCur - 0xc) = color;
-									*(float**) (vertCur - 8) = pos;
-									pos += 6;
-									(d3s_BuildingPointCount)++;
-									curX += fStep;
-									outMesh[2]++;
-									x += ustep;
-								} while ((int) x <= xEnd);
-							}
-							rowPtr += (int) (ustep * mapWidth);
-							curZ += (float) ustep * sz;
-							y += ustep;
-						} while ((int) y <= yEnd);
-					}
-					rows = (unsigned int) (yEnd - yStart) / ustep;
-					cols = (unsigned int) (xEnd - xStart) / ustep;
-					flagsRow = ((unsigned int) xStart / ustep) + flagsBase +
-							   ((unsigned int) yStart / ustep) * (unsigned int) col;
-					if ((int) rows > 0) {
-						vRow0 = vertBase + 0x50;
-						rowStride = ((cols * 5 + 5) * 0x10);
-						vRow1 = vertBase + rowStride;
-						curZ = curV;
-						do {
-							*(&nextV) = curZ;
-							nextV += dv;
-							cVert0 = vRow0;
-							cVert1 = vRow1;
-							curX = curU;
-							col = 0;
-							if ((int) cols > 0) {
-								do {
-									u0 = curX;
-									face[2] = cVert1;
-									if (*(unsigned char*) (flagsRow + (unsigned int) col) & 0x80) {
-										face[1] = cVert0;
-										uvOut[3] = curZ;
-										curX = u0 + du;
-										face[11] = cVert1 + 0x50;
-										face[10] = cVert0;
-										face[12] = cVert1;
-										uvOut[10] = u0;
-										uvOut[6] = curX;
-										uvOut[9] = nextV;
-									}
-									else {
-										face[1] = cVert1 + 0x50;
-										uvOut[3] = nextV;
-										face[10] = cVert0 - 0x50;
-										face[11] = cVert0;
-										face[12] = cVert1 + 0x50;
-										uvOut[9] = curZ;
-										curX = u0 + du;
-										uvOut[10] = curX;
-										uvOut[6] = u0;
-									}
-									((unsigned char*) face)[0x4e] &= 0xfd;
-									((unsigned char*) face)[0x26] &= 0xfd;
-									face[14] = (int) &uvOut[6];
-									*(float*) &face[16] = -1.0f;
-									*(float*) &face[6] = -1.0f;
-									face[0] = cVert0 - 0x50;
-									face[4] = (int) uvOut;
-									face[15] = tex;
-									face[5] = tex;
-									uvOut[1] = curZ;
-									face += 20;
-									uvOut[2] = curX;
-									uvOut[0] = u0;
-									uvOut[4] = u0;
-									uvOut[5] = nextV;
-									cVert1 += 0x50;
-									uvOut[7] = curZ;
-									cVert0 += 0x50;
-									uvOut[8] = curX;
-									uvOut[11] = nextV;
-									uvOut += 12;
-									d3s_BuildingPolyCount += 2;
-									outMesh[3] += 2;
-									col++;
-								} while (col < (int) cols);
-							}
-							curZ = nextV;
-							flagsRow += (unsigned int) mapWidth / ustep;
-							vRow1 += rowStride;
-							vRow0 += rowStride;
-							rows--;
-						} while (rows != 0);
-					}
-				}
-			}
-			blockSize = map[1];
-			curU += (double) ((bx + 1) * (int) blockSize - xStart) * (double) uv[1];
-			xStart = ((xStart + (int) blockSize) / (int) blockSize) * (int) blockSize;
-		}
-		blockSize = map[1];
-		curV += (double) (byNext * (int) blockSize - yStart) * (double) uv[3];
-		yStart = ((yStart + (int) blockSize) / (int) blockSize) * (int) blockSize;
-		by++;
-		byNext++;
-	}
-	return built;
-}
-
 /* records of the shadow mesh: one point per grid corner, one uv triple per triangle */
 typedef struct ShadowDecalPos {
 	float x;
@@ -465,6 +270,188 @@ typedef struct ShadowDecalUv {
 	float v;
 	float dv;
 } ShadowDecalUv;
+
+/* origin of the floor grid (+0x90), which the record does not declare */
+#define FLOOR_ORIGIN(floor) ((float*) &(floor)->pad_30[0x60])
+
+/* bounds is x0, x1, z0, z1; samples each floor chunk in it at the chunk's current step.
+   Bit 7 of the subdivision map picks the diagonal of a cell. */
+/* ADDRESS: GOLDDE 0x0045af50 */
+char d3_BuildShadowLodMesh(
+	D3_FLOOR_GOLD* floor,
+	int* bounds,
+	ShadowDecalUv* uv,
+	ShadowDecalMesh* mesh,
+	int tex,
+	unsigned int color
+)
+{
+	float origin[4];
+	float start[4];
+	ShadowDecalUv cell;
+	float sx;
+	float sy;
+	float sz;
+	float dx;
+	float dz;
+	float px;
+	float u;
+	float v;
+	float u0;
+	float v0;
+	float h;
+	unsigned int width;
+	unsigned char* heights;
+	unsigned char* flags;
+	unsigned int step;
+	unsigned int rowCells;
+	int bx;
+	int bz;
+	int bx0;
+	int bx1;
+	int bz1;
+	int xStart;
+	int xEnd;
+	int zStart;
+	int zEnd;
+	int x;
+	int z;
+	int rows;
+	int cols;
+	int rowVerts;
+	char built;
+	ShadowDecalVert* verts;
+	ShadowDecalVert* vert;
+	ShadowDecalFace* face;
+	ShadowDecalPos* pos;
+	ShadowDecalFaceUv* faceUv;
+
+	origin[0] = FLOOR_ORIGIN(floor)[0];
+	origin[1] = FLOOR_ORIGIN(floor)[1];
+	origin[2] = FLOOR_ORIGIN(floor)[2];
+	sx = floor->horizontalCellSize.f32;
+	sy = floor->heightUnitScale.f32;
+	sz = floor->negativeCellStep;
+	heights = floor->heightMap.up;
+	width = floor->heightGridSide.u32;
+	built = 0;
+	bz1 = bounds[3] / floor->floorCellSpan.s32;
+	bx1 = bounds[1] / floor->floorCellSpan.s32;
+	bx0 = bounds[0] / floor->floorCellSpan.s32;
+	v = uv->v;
+	zStart = bounds[2];
+	for (bz = zStart / floor->floorCellSpan.s32; bz <= bz1; bz++) {
+		if (bz == bz1) {
+			zEnd = bounds[3];
+		}
+		else {
+			zEnd = (bz + 1) * floor->floorCellSpan.s32;
+		}
+		u = uv->u;
+		xStart = bounds[0];
+		for (bx = bx0; bx <= bx1; bx++) {
+			if (bz >= 0 && bz < 8 && bx >= 0 && bx < 8 && floor->chunks[bz][bx].step > 0) {
+				step = floor->chunks[bz][bx].step;
+				rowCells = width / step;
+				built = 1;
+				flags = ((unsigned char**) &floor->fullResolutionSubdivision)[step >> 1];
+				cell.du = (float) step * uv->du;
+				cell.dv = (float) step * uv->dv;
+				dx = (float) step * sx;
+				dz = (float) step * sz;
+				if (bx == bx1) {
+					xEnd = bounds[1];
+				}
+				else {
+					xEnd = (bx + 1) * floor->floorCellSpan.s32;
+				}
+				face = &mesh->faces[mesh->faceCount];
+				vert = &mesh->verts[mesh->vertCount];
+				pos = &((ShadowDecalPos*) g_fb9258)[d3s_BuildingPointCount];
+				verts = vert;
+				faceUv = &((ShadowDecalFaceUv*) d3s_BuildingPolyBuffer)[d3s_BuildingPolyCount];
+				start[0] = (float) xStart * sx + origin[0];
+				start[1] = origin[1] + 1.0f;
+				start[2] = (float) zStart * sz + origin[2];
+				for (z = zStart; z <= zEnd; z += step) {
+					px = start[0];
+					for (x = xStart; x <= xEnd; x += step) {
+						h = (float) heights[z * width + x];
+						pos->x = px;
+						pos->y = h * sy + start[1];
+						pos->z = start[2];
+						vert->color1 = color;
+						vert->pos = pos;
+						vert++;
+						pos++;
+						d3s_BuildingPointCount++;
+						mesh->vertCount++;
+						px += dx;
+					}
+					start[2] += dz;
+				}
+				rows = (zEnd - zStart) / step;
+				cols = (xEnd - xStart) / step;
+				flags = &flags[zStart / step * rowCells + xStart / step];
+				rowVerts = cols + 1;
+				v0 = v;
+				for (z = 0; z < rows; z++) {
+					u0 = u;
+					for (x = 0; x < cols; x++) {
+						if (flags[x] & 0x80) {
+							face[0].v[1] = &verts[z * rowVerts + x + 1];
+							face[0].v[2] = &verts[(z + 1) * rowVerts + x];
+							faceUv[0].corner[1].v = v0;
+							face[1].v[0] = &verts[z * rowVerts + x + 1];
+							face[1].v[1] = &verts[(z + 1) * rowVerts + x + 1];
+							face[1].v[2] = &verts[(z + 1) * rowVerts + x];
+							faceUv[1].corner[0].u = u0 + cell.du;
+							faceUv[1].corner[2].u = u0;
+							faceUv[1].corner[1].v = v0 + cell.dv;
+						}
+						else {
+							face[0].v[1] = &verts[(z + 1) * rowVerts + x + 1];
+							face[0].v[2] = &verts[(z + 1) * rowVerts + x];
+							faceUv[0].corner[1].v = v0 + cell.dv;
+							face[1].v[0] = &verts[z * rowVerts + x];
+							face[1].v[1] = &verts[z * rowVerts + x + 1];
+							face[1].v[2] = &verts[(z + 1) * rowVerts + x + 1];
+							faceUv[1].corner[1].v = v0;
+							faceUv[1].corner[0].u = u0;
+							faceUv[1].corner[2].u = u0 + cell.du;
+						}
+						face[0].steep = face[1].steep = 0;
+						face[0].v[0] = &verts[z * rowVerts + x];
+						face[0].uv = &faceUv[0];
+						face[1].uv = &faceUv[1];
+						face[0].f18 = face[1].f18 = -1.0f;
+						face[0].tex = face[1].tex = tex;
+						faceUv[0].corner[0].u = u0;
+						faceUv[0].corner[0].v = v0;
+						faceUv[0].corner[1].u = u0 + cell.du;
+						faceUv[0].corner[2].u = u0;
+						faceUv[0].corner[2].v = v0 + cell.dv;
+						faceUv[1].corner[0].v = v0;
+						faceUv[1].corner[1].u = u0 + cell.du;
+						faceUv[1].corner[2].v = v0 + cell.dv;
+						face += 2;
+						faceUv += 2;
+						d3s_BuildingPolyCount += 2;
+						mesh->faceCount += 2;
+						u0 += cell.du;
+					}
+					v0 += cell.dv;
+					flags += rowCells;
+				}
+			}
+			u += (float) ((bx + 1) * floor->floorCellSpan.s32 - xStart) * uv->du;
+			xStart = (xStart + floor->floorCellSpan.s32) / floor->floorCellSpan.s32 * floor->floorCellSpan.s32;
+		}
+		v += (float) ((bz + 1) * floor->floorCellSpan.s32 - zStart) * uv->dv;
+		zStart = (zStart + floor->floorCellSpan.s32) / floor->floorCellSpan.s32 * floor->floorCellSpan.s32;
+	}
+	return built;
+}
 
 /* bounds is x0, x1, z0, z1; every grid corner in it becomes a point, every cell two triangles */
 /* ADDRESS: GOLDDE 0x0045b510 */
@@ -581,7 +568,7 @@ char d3_BuildShadowGridMesh(
 
 /* ADDRESS: GOLD 0x0045b8c0 */
 /* ADDRESS: GOLDDE 0x0045b8d0 */
-char d3_SubmitShadowDecal(int* decal, void* lodMap)
+char d3_SubmitShadowDecal(int* decal, D3_FLOOR_GOLD* floor)
 {
 	typedef struct ShadowDecal {
 		int tex;
@@ -681,11 +668,10 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 					rect[1] = x1;
 					rect[2] = z0;
 					rect[3] = z1;
-					if (lodMap != 0) {
-						lod = ((int*) lodMap)[1];
+					if (floor != 0) {
+						lod = floor->floorCellSpan.s32;
 						if (mesh->vertCount + (w / lod + 1) * h + (h / lod + 1) * w + vertNeed < vertMax) {
-							ok =
-								d3_BuildShadowLodMesh(lodMap, rect, (float*) &uv, (int*) mesh, tex, *(unsigned int*) c);
+							ok = d3_BuildShadowLodMesh(floor, rect, &uv, mesh, tex, *(unsigned int*) c);
 						}
 					}
 					else {
