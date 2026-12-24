@@ -677,7 +677,7 @@ table_struct_types = []
 producer_functions = [
     "gv_FindSlotEntryFiltered",
     "gv_GetSlotEntry",
-    "gv_FindWorkerSlot",
+    "gv_LookupWorkerSlot",
 ]
 
 [records.gv_slot_entry.field_records]
