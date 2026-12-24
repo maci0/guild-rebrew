@@ -76,7 +76,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];
-	unsigned short type;
+	unsigned int type;
 	BuildingProto5043d0* rec;
 	BuildingProto5043d0* prototypes;
 	BUILDING_RECORD* geb;
@@ -99,12 +99,12 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		return 0;
 	}
 	type = geb_type;
-	rec = &prototypes[type];
-	geb->type.c = (unsigned char) type;
+	rec = &prototypes[(unsigned char) type];
+	geb->type.c = geb_type;
 	{
 		char buf[0x100];
 
-		sprintf(buf, s_699858, gm_NextEntityId, type);
+		sprintf(buf, s_699858, gm_NextEntityId, (unsigned char) type);
 		geb->entity_id.s32 = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
 		geb->owner_slot_index.u16 = owner;
@@ -173,17 +173,17 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #endif
 		}
 		n = 0;
-		if (*BUILDING_NAMES[type].alias[0] != 0) {
-			strcpy(((char*) geb) + 5, BUILDING_NAMES[type].name);
+		if (*BUILDING_NAMES[(unsigned char) type].alias[0] != 0) {
+			strcpy(((char*) geb) + 5, BUILDING_NAMES[(unsigned char) type].name);
 		}
 		else {
 			geb->name_first_byte.c = str_empty;
 		}
 		for (i = 0; i < 12; i++) {
-			if (*BUILDING_NAMES[type].alias[i] == 0) {
+			if (*BUILDING_NAMES[(unsigned char) type].alias[i] == 0) {
 				continue;
 			}
-			strcpy(tmp, BUILDING_NAMES[type].alias[i]);
+			strcpy(tmp, BUILDING_NAMES[(unsigned char) type].alias[i]);
 			for (j = 0; j < 0x100; j++) {
 				if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
 					break;
@@ -254,7 +254,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	if (gm_CheckEntityType((char*) geb) != 0) {
 		geb->f_30 = 0x1388;
 	}
-	switch (type) {
+	switch ((unsigned char) type) {
 	case 4:
 	case 5:
 	case 6:
