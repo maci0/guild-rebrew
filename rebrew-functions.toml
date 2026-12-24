@@ -1376219,11 +1376219,11 @@ source_hash = "4269b34338b6f075f46b74c9eba1b0da4b467273977e3cfeeb929ca118bc8da8"
 evidence = "The German GildeGold.exe body at 0x004b1a20 equals Gold 0x004b1a20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b1a6a, 0x4b1aa7, 0x4b1ad6. The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDTL]
-source_hash = "67984458070c7a6f7c9e909f774f19131ea8020722898ab6e2be35a2e57cb5a4"
+source_hash = "20d1c8314711e99c887a0f29dad3ed82b114f48eb9772de722cc74491c56d86f"
 evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDDE]
-source_hash = "67984458070c7a6f7c9e909f774f19131ea8020722898ab6e2be35a2e57cb5a4"
+source_hash = "20d1c8314711e99c887a0f29dad3ed82b114f48eb9772de722cc74491c56d86f"
 evidence = "The German GildeGold.exe body at 0x004b21c0 equals Gold 0x004b21c0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2226. The reviewed GOLDTL evidence for this definition applies. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseCommandline_1st_Pass.GOLD]
@@ -1376570,11 +1376570,11 @@ source_hash = "d96d01ff5d653e5cd810eac042e2dee20087eb6f5ca344257e86f7929734072e"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
-source_hash = "e2b00a0766ccac643ff06a6abf5e0a81b236f7edf8ce23a73c935a29aa1db60b"
+source_hash = "e1090f77ecc58189bcd15a01a038eecf2496633af7b5cec725f48df8c8be18c8"
 evidence = "Gold 0x004b2ce0 compares RELOC 490/490 with this body; its native fill core at 0x004b2d24-0x004b2d32 is the rep stosb / rep stosd / rep stosb alignment-split memset that this __asm block reproduces The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLDDE]
-source_hash = "e2b00a0766ccac643ff06a6abf5e0a81b236f7edf8ce23a73c935a29aa1db60b"
+source_hash = "e1090f77ecc58189bcd15a01a038eecf2496633af7b5cec725f48df8c8be18c8"
 evidence = "The German GildeGold.exe body at 0x004b2ce0 equals Gold 0x004b2ce0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2d1a. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c".hst_HandleRndHandelsherr.GOLD]
