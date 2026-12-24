@@ -38,6 +38,31 @@ float d3d_ViewportFarClip = -1.0f;
 /* Set while a scene writes depth; blending then turns depth writes off. */
 unsigned char d3d_BlendDisablesZWrite = 1;
 
+/* Inferred inline helpers of d3d_SelectTexturePixelFormat. */
+__inline static int d3d_BitsDistance(unsigned int bits, unsigned int wanted)
+{
+	int difference = bits - wanted;
+
+	return abs(difference);
+}
+
+__inline static unsigned int d3d_SumMasks(unsigned int red, unsigned int green, unsigned int blue)
+{
+	return red + green + blue;
+}
+
+__inline static void d3d_CountMaskBits(unsigned int mask, unsigned char* count)
+{
+	int i;
+
+	for (i = 0; i < 32; i++) {
+		if (mask & 1) {
+			(*count)++;
+		}
+		mask >>= 1;
+	}
+}
+
 /* Inferred name: native Direct3D pixel-format enumeration callback (RET 8). */
 /* ADDRESS: GOLD 0x004359f0 */
 /* ADDRESS: GOLDDE 0x004359f0 */
@@ -47,8 +72,6 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 	unsigned char redBits = 0;
 	unsigned char greenBits = 0;
 	unsigned char blueBits = 0;
-	unsigned int mask;
-	int i;
 
 	if (!selection->fourcc_found && (format->flags & 4) && selection->fourcc != 0 &&
 		format->fourcc == selection->fourcc) {
@@ -107,10 +130,11 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 	}
 	if (!selection->fourcc_found &&
 		(selection->format.bits == 0 ||
-		 (bits >= selection->bits && abs(selection->format.bits - selection->bits) > abs(bits - selection->bits)) ||
+		 (bits >= selection->bits &&
+		  d3d_BitsDistance(bits, selection->bits) < d3d_BitsDistance(selection->format.bits, selection->bits)) ||
 		 (bits == selection->format.bits &&
-		  format->red_mask + format->green_mask + format->blue_mask >
-			  selection->format.red_mask + selection->format.green_mask + selection->format.blue_mask))) {
+		  d3d_SumMasks(format->red_mask, format->green_mask, format->blue_mask) >
+			  d3d_SumMasks(selection->format.red_mask, selection->format.green_mask, selection->format.blue_mask)))) {
 		{
 			int bytes = sizeof *format;
 			char* dst = (char*) &selection->format;
@@ -153,34 +177,18 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 #endif
 		}
 	}
-	mask = format->red_mask;
-	for (i = 32; i != 0; --i) {
-		if (mask & 1) {
-			++redBits;
-		}
-		mask >>= 1;
-	}
-	mask = format->green_mask;
-	for (i = 32; i != 0; --i) {
-		if (mask & 1) {
-			++greenBits;
-		}
-		mask >>= 1;
-	}
-	mask = format->blue_mask;
-	for (i = 32; i != 0; --i) {
-		if (mask & 1) {
-			++blueBits;
-		}
-		mask >>= 1;
-	}
+	d3d_CountMaskBits(format->red_mask, &redBits);
+	d3d_CountMaskBits(format->green_mask, &greenBits);
+	d3d_CountMaskBits(format->blue_mask, &blueBits);
 	if (selection->alpha_format.bits == 0 ||
-		(bits >= selection->alpha_bits &&
-		 abs(bits - selection->alpha_bits) < abs(selection->alpha_format.bits - selection->alpha_bits)) ||
+		(bits >= selection->alpha_bits && d3d_BitsDistance(bits, selection->alpha_bits) <
+											  d3d_BitsDistance(selection->alpha_format.bits, selection->alpha_bits)) ||
 		(bits == selection->alpha_format.bits &&
-		 format->red_mask + format->green_mask + format->blue_mask > selection->alpha_format.red_mask +
-																		 selection->alpha_format.green_mask +
-																		 selection->alpha_format.blue_mask &&
+		 d3d_SumMasks(format->red_mask, format->green_mask, format->blue_mask) > d3d_SumMasks(
+																					 selection->alpha_format.red_mask,
+																					 selection->alpha_format.green_mask,
+																					 selection->alpha_format.blue_mask
+																				 ) &&
 		 !d3d_UsedTexFormat.alpha_matches_screen)) {
 		if (redBits == dd_RedBits && greenBits == dd_GreenBits && blueBits == dd_BlueBits) {
 			d3d_UsedTexFormat.alpha_matches_screen = 1;
