@@ -480,7 +480,15 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 #if defined(REBREW_GOLD)
 						if (slot_expired && !removed) {
-							morph_frame = (char*) &FRAMES(slot->anim)[slot->frame];
+							ANIM_FRAME* frames;
+
+							/* The second test is inferred: it leaves no instruction, but native's
+							 * registers need it. */
+							frames = 0;
+							if (slot_expired) {
+								frames = FRAMES(slot->anim);
+							}
+							morph_frame = (char*) &frames[slot->frame];
 						}
 #endif
 					}
