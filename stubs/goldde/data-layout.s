@@ -105,16 +105,6 @@ VAR _d3_OctreeTablesInitialized, 0x63235c
 VAR _d3_OctreeHeap, 0x632360
 VAR _d3_OctreeAuxBuffer, 0x632364
 VAR _tp_VideoListHead, 0x6323a4
-VAR _msx_PerfCounterFreq, 0x6323a8
-VAR _msx_TrackLogBuffer, 0x6323b0
-VAR _msx_VolumeLogBuffer, 0x6324b0
-VAR _msx_MasterFadeStartTime, 0x6325b0
-VAR _msx_LastThreadUpdateTick, 0x6325b4
-VAR _msx_LastReportedDelayPeak, 0x6325bc
-VAR _msx_ThreadStopFlag, 0x6325c0
-VAR _msx_TrackDriver, 0x6325c4
-VAR _msx_AmbientDriver, 0x6325c8
-VAR _msx_Tracks, 0x6325d0
 VAR _ch_PathUseForwardSearch, 0x633184
 VAR _sb_MaxSampleMemory, 0x633190
 VAR _MemUsed, 0x633194
@@ -1700,9 +1690,6 @@ VAR _g_1460ab8, 0x1460ab8
 VAR _ch_PathGoalNode, 0x1460abc
 VAR _ch_PathMeetNode, 0x1460abe
 VAR _ch_PathHeuristicScale, 0x1460ac0
-VAR _msx_TrackPath, 0x14611a0
-VAR _msx_NullTrack, 0x14612a0
-VAR _msx_TrackLock, 0x14613e0
 VAR _main_MovieWindowClassAtom, 0x14613f8
 VAR _main_NextVideoId, 0x14613fc
 VAR _g_1463568, 0x1463568

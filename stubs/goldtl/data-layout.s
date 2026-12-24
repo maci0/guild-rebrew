@@ -101,16 +101,6 @@ VAR _gm_ScriptSeason, 0x6b6f58
 VAR _gm_ScriptDisaster, 0x6b6f5c
 VAR _gm_ScriptDaytime, 0x6b6f60
 VAR _tp_VideoListHead, 0x6b6f84
-VAR _msx_PerfCounterFreq, 0x6b6f88
-VAR _msx_TrackLogBuffer, 0x6b6f90
-VAR _msx_VolumeLogBuffer, 0x6b7090
-VAR _msx_MasterFadeStartTime, 0x6b7190
-VAR _msx_LastThreadUpdateTick, 0x6b7194
-VAR _msx_LastReportedDelayPeak, 0x6b719c
-VAR _msx_ThreadStopFlag, 0x6b71a0
-VAR _msx_TrackDriver, 0x6b71a4
-VAR _msx_AmbientDriver, 0x6b71a8
-VAR _msx_Tracks, 0x6b71b0
 VAR _ch_PathUseForwardSearch, 0x6b7d64
 VAR _sbs_BankManager, 0x6b7d68
 VAR _sbs_BankCount, 0x6b7d6c
@@ -1566,9 +1556,6 @@ VAR _g_14cbc78, 0x14cbc78
 VAR _ch_PathGoalNode, 0x14cbc7c
 VAR _ch_PathMeetNode, 0x14cbc7e
 VAR _ch_PathHeuristicScale, 0x14cbc80
-VAR _msx_TrackPath, 0x14cc360
-VAR _msx_NullTrack, 0x14cc460
-VAR _msx_TrackLock, 0x14cc5a0
 VAR _main_MovieWindowClassAtom, 0x14cc5b8
 VAR _main_NextVideoId, 0x14cc5bc
 VAR _d3_LastReleaseRefCount, 0x14ce728

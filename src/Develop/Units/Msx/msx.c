@@ -8,6 +8,30 @@
 
 extern volatile int gm_GameTicks;
 
+/* Fade of the master volume: the last scale, start, target (-1: none), duration in ms. */
+float msx_MasterFadeScale = 1.0f;
+float msx_MasterFadeStart = -1.0f;
+float msx_MasterFadeTarget = -1.0f;
+unsigned int msx_MasterFadeDuration = 5000;
+int msx_MasterVolume = 127;
+int msx_AmbientVolume = 127;
+int msx_TrackFadeDuration = 10000;
+
+__int64 msx_PerfCounterFreq = 0;
+char msx_TrackLogBuffer[256] = {0};
+char msx_VolumeLogBuffer[256] = {0};
+int msx_MasterFadeStartTime = 0;
+MSX_COUNTER msx_LastThreadUpdateTick = {0};
+int msx_LastReportedDelayPeak = 0;
+int msx_ThreadStopFlag = 0;
+int msx_TrackDriver = 0;
+int msx_AmbientDriver = 0;
+Chan_14cc460 msx_Tracks[10] = {0};
+
+char msx_TrackPath[256];
+Chan_14cc460 msx_NullTrack;
+CRITICAL_SECTION msx_CritSec;
+
 void msx_CloseAllStreams(void);
 #if defined(REBREW_GOLD)
 int __stdcall AIL_get_timer_highest_delay(void);
@@ -28,15 +52,15 @@ void msx_RunTrackThread(void* arg)
 		if (!QueryPerformanceCounter(&counter)) {
 			msx_ShutdownDrivers();
 		}
-		else if (counter.QuadPart - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20) {
-			msx_LastThreadUpdateTick = counter.QuadPart;
-			EnterCriticalSection(&msx_TrackLock);
+		else if (counter.QuadPart - msx_LastThreadUpdateTick.QuadPart > msx_PerfCounterFreq / 20) {
+			msx_LastThreadUpdateTick.QuadPart = counter.QuadPart;
+			EnterCriticalSection(&msx_CritSec);
 			msx_UpdateTracks();
-			LeaveCriticalSection(&msx_TrackLock);
+			LeaveCriticalSection(&msx_CritSec);
 		}
 		Sleep(0x17);
 	}
-	DeleteCriticalSection(&msx_TrackLock);
+	DeleteCriticalSection(&msx_CritSec);
 }
 
 /* ADDRESS: GOLD 0x00423830 */
@@ -48,7 +72,7 @@ int msx_InitDrivers(int channels, int bits_per_sample, int sample_rate)
 	DWORD thread_id;
 
 	memset(((char*) &msx_NullTrack), 0, sizeof(char[0x128]));
-	InitializeCriticalSection(&msx_TrackLock);
+	InitializeCriticalSection(&msx_CritSec);
 	if (msx_OpenDigOutput(&msx_TrackDriver, channels, bits_per_sample, sample_rate) != 0 ||
 		msx_OpenDigOutput(&msx_AmbientDriver, channels, bits_per_sample, sample_rate) != 0) {
 		return -1;
@@ -84,22 +108,20 @@ void msx_ShutdownDrivers(void)
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0041fbd0 */
 void SetTrackVolume(const char* name, int volume)
 {
 	Chan_14cc460* p;
 
 	if (msx_TrackDriver != 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		p = FindTrackByName(name);
 		if (p != 0) {
 			msx_SetTrackVolume(p, volume);
 		}
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x0041cc20 */
 /* ADDRESS: GOLD 0x00423930 */
@@ -108,7 +130,7 @@ void SetTrackVolume(const char* name, int volume)
 void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 {
 	if (msx_TrackDriver != 0 && track != 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		track->target_volume = volume;
 		if (track->fade_mode == 0 && track->active != 0) {
 			track->current_volume = volume;
@@ -116,7 +138,7 @@ void msx_SetTrackVolume(Chan_14cc460* track, int volume)
 				msx_SetStreamVolume(track->handle, volume);
 			}
 		}
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 }
 
@@ -135,9 +157,9 @@ void SetMasterVolume(int vol)
 	else if (msx_MasterFadeScale > 1.0f) {
 		msx_MasterFadeScale = 1.0f;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	msx_SetMasterVolume((int*) msx_TrackDriver, (int) (vol * msx_MasterFadeScale));
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 	msx_MasterVolume = vol;
 	sprintf(msx_VolumeLogBuffer, "Fademodifier is %f, Mastervolume is %d", msx_MasterFadeScale, vol);
 }
@@ -149,10 +171,10 @@ void SetMasterVolume(int vol)
 void msx_SetAmbientVolume(void* ambientVolume)
 {
 	if (msx_AmbientDriver != 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		msx_SetMasterVolume((int*) msx_AmbientDriver, (int) ambientVolume);
 		msx_AmbientVolume = (int) ambientVolume;
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 }
 
@@ -167,17 +189,17 @@ Chan_14cc460* msx_StartTrack(const char* name, int restart)
 	if (msx_TrackDriver == 0) {
 		return &msx_NullTrack;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	track = FindTrackByName(name);
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 	if (track == 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		track = FindFreeTrack();
 		if (track != 0) {
 			memset(track, 0, sizeof(Chan_14cc460));
 			strcpy(track->name, name);
 		}
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 	track->is_ambient = 0;
 	if (msx_StartTrackInternal(track, restart) == -1) {
@@ -198,7 +220,7 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 	if (((int*) msx_TrackDriver) == 0 || ((int*) msx_AmbientDriver) == 0) {
 		return 0;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	if (msx_LastReportedDelayPeak != 0) {
 		sprintf(msx_TrackLogBuffer, "Reporting last delaypeak: %d", msx_GetTimerHighestDelay());
 	}
@@ -216,7 +238,7 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 				open_result = msx_OpenStream(((int*) msx_TrackDriver), (int) path, &track->handle) == -1;
 			}
 			if (open_result != 0) {
-				LeaveCriticalSection(&msx_TrackLock);
+				LeaveCriticalSection(&msx_CritSec);
 				return -1;
 			}
 		}
@@ -269,26 +291,24 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 	else if (track->fade_mode == 2) {
 		msx_StartTrackFade(track, 1);
 	}
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 	return 0;
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004200d0 */
 void StopTrackByName(const char* name, int fade)
 {
 	Chan_14cc460* track;
 
 	if (msx_TrackDriver != 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		track = FindTrackByName(name);
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 		if (track != 0) {
 			msx_StopTrack(track, fade);
 		}
 	}
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x0041d0e0 */
 /* ADDRESS: GOLD 0x00423df0 */
@@ -297,7 +317,7 @@ void StopTrackByName(const char* name, int fade)
 void msx_StopTrack(Chan_14cc460* track, int fade)
 {
 	if (msx_TrackDriver != 0) {
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		if (track->active != 0) {
 			if (fade != 0) {
 				msx_StartTrackFade(track, 2);
@@ -309,11 +329,10 @@ void msx_StopTrack(Chan_14cc460* track, int fade)
 				track->active = 0;
 			}
 		}
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 }
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* Guarded MSX channel lookup under the global lock: returns 1 when the handle
  * is idle (state 4), and also 1 when the subsystem is not initialised.
  * Native function spans 0x004201a0..0x004201f4 (85 bytes); inventory rows
@@ -326,18 +345,17 @@ int msx_IsStreamIdle(void* track)
 	if (msx_TrackDriver == 0) {
 		return 1;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	stream_handle = ((Chan_14cc460*) track)->handle;
 	if (stream_handle != 0) {
 		if (msx_GetStreamStatus(stream_handle) == 4) {
-			LeaveCriticalSection(&msx_TrackLock);
+			LeaveCriticalSection(&msx_CritSec);
 			return 1;
 		}
 	}
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 	return 0;
 }
-#endif
 
 /* ADDRESS: GOLDTL 0x00420200 */
 /* ADDRESS: GOLDDETL 0x0041d160 */
@@ -490,18 +508,18 @@ void FadeMasterVolume(float targetScale, int duration)
 	if (msx_TrackDriver == 0 || targetScale < 0.0f || targetScale > 1.0f) {
 		return;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	if (duration == 0) {
 		msx_MasterFadeScale = targetScale;
 		SetMasterVolume(msx_MasterVolume);
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 		return;
 	}
 	msx_MasterFadeDuration = duration;
 	msx_MasterFadeTarget = targetScale;
 	msx_MasterFadeStart = msx_MasterFadeScale;
 	msx_MasterFadeStartTime = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 }
 
 /* ADDRESS: GOLDDETL 0x0041d540 */
@@ -599,7 +617,7 @@ Chan_14cc460* msx_StartAmbientTrack(const char* name, int volume)
 	if (msx_AmbientDriver == 0) {
 		return &msx_NullTrack;
 	}
-	EnterCriticalSection(&msx_TrackLock);
+	EnterCriticalSection(&msx_CritSec);
 	track = FindTrackByName(name);
 	if (track == 0) {
 		track = FindFreeTrack();
@@ -616,11 +634,11 @@ Chan_14cc460* msx_StartAmbientTrack(const char* name, int volume)
 		}
 		if (msx_StartTrackInternal(track, 1) == 0) {
 			msx_SetTrackVolume(track, volume);
-			LeaveCriticalSection(&msx_TrackLock);
+			LeaveCriticalSection(&msx_CritSec);
 			return track;
 		}
 	}
-	LeaveCriticalSection(&msx_TrackLock);
+	LeaveCriticalSection(&msx_CritSec);
 	return 0;
 }
 
@@ -634,8 +652,8 @@ void msx_StopAmbientTrack(Chan_14cc460* track)
 		if (track->is_ambient == 0) {
 			_assert("hTrack->bAmbient", "D:\\develop\\units\\Msx\\msx.c", 0x2e5);
 		}
-		EnterCriticalSection(&msx_TrackLock);
+		EnterCriticalSection(&msx_CritSec);
 		msx_StopTrack(track, 0);
-		LeaveCriticalSection(&msx_TrackLock);
+		LeaveCriticalSection(&msx_CritSec);
 	}
 }

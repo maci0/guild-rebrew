@@ -22,7 +22,7 @@ extern Chan_14cc460 msx_NullTrack;
 extern char msx_TrackPath[];
 extern int msx_TrackDriver;
 extern int msx_AmbientDriver;
-extern CRITICAL_SECTION msx_TrackLock;
+extern CRITICAL_SECTION msx_CritSec;
 
 int msx_GetStreamMsPosition(int streamHandle, int* outMsPos);
 int msx_PauseStream(int handle, int mode);
@@ -166,7 +166,13 @@ extern int msx_LastMusicSeason;
 extern char msx_LastOutdoorTrackName[];
 extern int msx_LastReportedDelayPeak;
 extern char* msx_LastSelectedBuilding;
-extern __int64 msx_LastThreadUpdateTick;
+/* An 8-byte counter on a 4-byte boundary: all four clients place msx_LastThreadUpdateTick so, which neither
+ * __int64 nor LARGE_INTEGER gives with the default packing. The original type is not known. */
+#pragma pack(push, 4)
+typedef struct {
+	__int64 QuadPart;
+} MSX_COUNTER;
+#pragma pack(pop)
 extern char* msx_LastVisitedBuilding;
 extern char msx_LocationTrackLogBuf[];
 extern float msx_MusicFrequency;
