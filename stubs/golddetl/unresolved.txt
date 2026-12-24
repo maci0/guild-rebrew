@@ -475,11 +475,6 @@ gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _d3snd_Rain
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _gm_BookSceneModelId
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _gm_RoundSkipPromptFlag
 gm_InitGameSession.c.obj : error LNK2001: unresolved external symbol _d2_GroundplanDirtyFlag
-gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _g_776484
-gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _g_7764e4
-gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _g_776424
-gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _g_7763c4
-gm_InitWeatherWave.c.obj : error LNK2001: unresolved external symbol _gm_WeatherWave
 gm_IsNpcEntityState.c.obj : error LNK2001: unresolved external symbol _main_PlayerTurnIndex
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_85a0a0
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_7f4ca0
@@ -828,14 +823,6 @@ ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_N
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionFlags
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_SavedPlayerFirstName
 d2_RunPlayerEditorDialog.c.obj : error LNK2001: unresolved external symbol _nt_PublishedSessionSlot
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_77658c
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_77652c
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_7764cc
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_77646c
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_77640c
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_7763ac
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_7763a8
-ls_LoadWeatherState.c.obj : error LNK2001: unresolved external symbol _g_7763a4
 server.c.obj : error LNK2001: unresolved external symbol _s_Unknown_winsock_error_u
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAECONNRESET
 server.c.obj : error LNK2001: unresolved external symbol _s_WSAETIMEDOUT
