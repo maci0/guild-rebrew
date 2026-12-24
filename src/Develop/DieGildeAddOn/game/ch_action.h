@@ -57,8 +57,8 @@ int ch_ConvertGridPointToCharacterGrid(
 	int grid_y,
 	int grid_z,
 	int grid_context,
-	int out_grid_x,
-	int out_grid_y
+	int* out_grid_x,
+	int* out_grid_y
 );
 int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out);
 int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z);

@@ -15464,12 +15464,13 @@ measured_at = "2026-12-12T00:56:26+00:00"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
+updated_at = "2026-12-24T17:28:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_WorldToGridCoordinates"
 symbol = "_ch_WorldToGridCoordinates"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
 
 ["GOLD.0x004076e0".verification]
 source_hash = "e1f3ecb57db8677742022183b9e42adf8b951273e6aae24450f303537b2d4977"
@@ -15562,12 +15563,13 @@ kind = "FUNCTION"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
+updated_at = "2026-12-24T17:29:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 symbol = "_ch_ConvertGridPointToCharacterGrid"
 kind = "FUNCTION"
 name = "ch_ConvertGridPointToCharacterGrid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
 
 ["GOLD.0x00407740".verification]
 source_hash = "0139dc735c1ca433f440468e2accc90f1213ca08dd0ffa1dd6a0d522907aa313"
@@ -15594,13 +15596,14 @@ measured_at = "2026-12-12T00:56:26+00:00"
 ["GOLD.0x00407790"]
 size = 534
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:10:08+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_CollectCharacterOccupiedCells"
 symbol = "_ch_CollectCharacterOccupiedCells"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
 
 ["GOLD.0x00407790".verification]
 source_hash = "22fd921f7e0a17ef4f32af56b56902ca18d2f904084925f58ff3f6799581b9a6"
@@ -376620,13 +376623,14 @@ measured_at = "2026-12-21T08:26:18+00:00"
 ["GOLDDE.0x004076e0"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:28:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_WorldToGridCoordinates"
 kind = "FUNCTION"
 symbol = "_ch_WorldToGridCoordinates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
 
 ["GOLDDE.0x004076e0".verification]
 source_hash = "280ea908f1c38c90eeb86103dd7e2a50f8e9066adec6225ec7838bf22f771213"
@@ -376653,13 +376657,14 @@ measured_at = "2026-12-21T08:26:18+00:00"
 ["GOLDDE.0x00407740"]
 size = 78
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_ConvertGridPointToCharacterGrid"
 kind = "FUNCTION"
 symbol = "_ch_ConvertGridPointToCharacterGrid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
 
 ["GOLDDE.0x00407740".verification]
 source_hash = "6dbc2e2ea2ffc0eb8131d63471c67935ecf82b9246cff76e53f8bea15acdb7eb"
@@ -376686,13 +376691,14 @@ measured_at = "2026-12-21T08:26:18+00:00"
 ["GOLDDE.0x00407790"]
 size = 534
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_CollectCharacterOccupiedCells"
 kind = "FUNCTION"
 symbol = "_ch_CollectCharacterOccupiedCells"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
 
 ["GOLDDE.0x00407790".verification]
 source_hash = "bf785a018ab9bc8343dcc9e5634f4c31600122c6853e971f8c1b73030d927df1"
@@ -537036,13 +537042,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x00407410"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:28:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_WorldToGridCoordinates"
 kind = "FUNCTION"
 symbol = "_ch_WorldToGridCoordinates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
 
 ["GOLDDETL.0x00407410".verification]
 source_hash = "e1f3ecb57db8677742022183b9e42adf8b951273e6aae24450f303537b2d4977"
@@ -537069,13 +537076,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x00407470"]
 size = 78
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_ConvertGridPointToCharacterGrid"
 kind = "FUNCTION"
 symbol = "_ch_ConvertGridPointToCharacterGrid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
 
 ["GOLDDETL.0x00407470".verification]
 source_hash = "0139dc735c1ca433f440468e2accc90f1213ca08dd0ffa1dd6a0d522907aa313"
@@ -537102,13 +537110,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x004074c0"]
 size = 534
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:41:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 name = "ch_CollectCharacterOccupiedCells"
 kind = "FUNCTION"
 symbol = "_ch_CollectCharacterOccupiedCells"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
 
 ["GOLDDETL.0x004074c0".verification]
 source_hash = "22fd921f7e0a17ef4f32af56b56902ca18d2f904084925f58ff3f6799581b9a6"
@@ -720436,12 +720445,13 @@ updated_by = "test"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
+updated_at = "2026-12-24T17:28:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 symbol = "_ch_WorldToGridCoordinates"
 kind = "FUNCTION"
 name = "ch_WorldToGridCoordinates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_WorldToGridCoordinates.c"
 
 ["GOLDTL.0x00408270".verification]
 source_hash = "e1f3ecb57db8677742022183b9e42adf8b951273e6aae24450f303537b2d4977"
@@ -720469,12 +720479,13 @@ measured_at = "2026-12-12T00:55:21+00:00"
 size = 78
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
+updated_at = "2026-12-24T17:29:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 symbol = "_ch_ConvertGridPointToCharacterGrid"
 kind = "FUNCTION"
 name = "ch_ConvertGridPointToCharacterGrid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c"
 
 ["GOLDTL.0x004082d0".verification]
 source_hash = "0139dc735c1ca433f440468e2accc90f1213ca08dd0ffa1dd6a0d522907aa313"
@@ -720525,13 +720536,14 @@ updated_by = "verify"
 ["GOLDTL.0x00408320"]
 size = 534
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:47:35+00:00"
-file = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:29:09+00:00"
+file = "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c"
 symbol = "_ch_CollectCharacterOccupiedCells"
 name = "ch_CollectCharacterOccupiedCells"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectCharacterOccupiedCells.c"
 
 ["GOLDTL.0x00408320".verification]
 source_hash = "22fd921f7e0a17ef4f32af56b56902ca18d2f904084925f58ff3f6799581b9a6"

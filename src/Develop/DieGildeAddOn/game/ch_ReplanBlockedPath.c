@@ -105,12 +105,11 @@ extern char* d3_CurrentFloor;
 int d3_GetContextIndex(char*);
 int d3sm_GetObjectSuperMap();
 char d3sm_3D2SuperMap();
-char d3_GridPointToWorld();
+char d3_GridPointToWorld(int, int, int, float*);
 int ch_CopyMapBounds();
 int ch_RestoreGridRegion();
 int ch_MarkGridDiamond();
 int ch_DownsamplePath();
-int ch_CollectCharacterOccupiedCells();
 unsigned short FindPath();
 
 #define IS_WALKING(walk) ((walk) && (walk)->kind == '-' && (walk)->state == -1)
@@ -130,6 +129,172 @@ unsigned short FindPath();
 		}                                                                                                              \
 		(who)->distance = distance;                                                                                    \
 	}
+
+/* The next three functions stand above ch_ReplanBlockedPath as in the native address order. MSVC 6 reads their
+ * bodies: the grid cells ch_ReplanBlockedPath passes to them by address do not count as escaped. */
+/* ADDRESS: GOLDTL 0x00408270 */
+/* ADDRESS: GOLDDETL 0x00407410 */
+/* ADDRESS: GOLDDE 0x004076e0 */
+int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z)
+{
+	float position_delta[4];
+	float inverse_cell_size;
+
+	position_delta[0] = world_position[0] - grid_origin[0];
+	position_delta[2] = world_position[2] - grid_origin[2];
+	inverse_cell_size = 1.0f / grid_origin[4];
+	position_delta[0] = inverse_cell_size * position_delta[0];
+	position_delta[2] = inverse_cell_size * position_delta[2];
+	*out_grid_x = (position_delta[0] + 0.5);
+	*out_grid_z = (position_delta[2] + 0.5);
+	return 1;
+}
+
+/* ADDRESS: GOLDDETL 0x00407470 */
+/* ADDRESS: GOLDDE 0x00407740 */
+int ch_ConvertGridPointToCharacterGrid(
+	int grid_x,
+	int grid_y,
+	int grid_z,
+	int grid_context,
+	int* out_grid_x,
+	int* out_grid_y
+)
+{
+	float vector[4];
+
+	if (d3_GridPointToWorld(grid_x, grid_y, grid_z, vector)) {
+		ch_WorldToGridCoordinates((float*) grid_context, vector, out_grid_x, out_grid_y);
+		return 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x00408320 */
+/* ADDRESS: GOLDDETL 0x004074c0 */
+/* ADDRESS: GOLD 0x00407790 */
+/* ADDRESS: GOLDDE 0x00407790 */
+int ch_CollectCharacterOccupiedCells(int scene_supermap, char* character, int* cell_write_cursor)
+{
+	int* cell_y_cursor;
+	int* first_cell;
+	int* linked_object_slot;
+	char* movement_task;
+	unsigned char* path_point;
+	int path_point_index;
+	int path_point_end_index;
+	int cell_flags;
+	int character_grid_x;
+	int character_grid_y;
+
+	first_cell = cell_write_cursor;
+	linked_object_slot = *(int**) (character + 0x124);
+	movement_task = *(char**) (character + 0x128);
+	if (linked_object_slot != 0) {
+		ch_WorldToGridCoordinates(
+			(float*) ch_PathGridMap,
+			(float*) ((char*) (*linked_object_slot) + 0x4c),
+			cell_write_cursor,
+			cell_write_cursor + 1
+		);
+		cell_write_cursor[2] = 8;
+		cell_write_cursor += 3;
+	}
+	ch_WorldToGridCoordinates(
+		(float*) ch_PathGridMap,
+		(float*) (*(char**) (character + 0x34) + 0x4c),
+		&character_grid_x,
+		&character_grid_y
+	);
+	cell_write_cursor[0] = character_grid_x;
+	cell_write_cursor[1] = character_grid_y;
+	cell_write_cursor[2] = 1;
+	cell_write_cursor += 3;
+	if (movement_task != 0 && movement_task[9] == '-' && *(int*) (movement_task + 0xf4) != 0 &&
+		*(int*) (movement_task + 0x154) == -1) {
+		path_point_index = *(int*) (movement_task + 0xf8);
+		if (*(int**) (character + 0x124) != 0) {
+			path_point_end_index = 2;
+		}
+		else {
+			path_point_end_index = 1;
+		}
+		path_point_end_index = path_point_index + path_point_end_index;
+		while (path_point_index < path_point_end_index && path_point_index < *(int*) (movement_task + 0xf0)) {
+			path_point = (unsigned char*) (*(int*) (movement_task + 0xf4) + path_point_index * 2);
+			ch_ConvertGridPointToCharacterGrid(
+				scene_supermap,
+				path_point[0],
+				path_point[1],
+				(int) ch_PathGridMap,
+				cell_write_cursor,
+				cell_write_cursor + 1
+			);
+			cell_write_cursor[2] = 2;
+			cell_write_cursor += 3;
+			path_point_index++;
+		}
+	}
+	cell_write_cursor[2] = 0;
+	if (first_cell[2] != 0) {
+		cell_y_cursor = first_cell + 1;
+		do {
+			cell_flags = cell_y_cursor[1];
+			if (cell_flags & 4) {
+				break;
+			}
+			if (cell_y_cursor[4] == 0) {
+				break;
+			}
+			if (cell_y_cursor[4] & 4) {
+				break;
+			}
+			if (cell_y_cursor[2] > cell_y_cursor[-1] && cell_y_cursor[3] < cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] + 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] - 1;
+				cell_write_cursor += 3;
+			}
+			else if (cell_y_cursor[2] > cell_y_cursor[-1] && cell_y_cursor[3] > cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] + 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] + 1;
+				cell_write_cursor += 3;
+			}
+			else if (cell_y_cursor[2] < cell_y_cursor[-1] && cell_y_cursor[3] > cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] - 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] + 1;
+				cell_write_cursor += 3;
+			}
+			else if (cell_y_cursor[2] < cell_y_cursor[-1] && cell_y_cursor[3] < cell_y_cursor[0]) {
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1] - 1;
+				cell_write_cursor[1] = cell_y_cursor[0];
+				cell_write_cursor += 3;
+				cell_write_cursor[2] = cell_y_cursor[1] | 4;
+				cell_write_cursor[0] = cell_y_cursor[-1];
+				cell_write_cursor[1] = cell_y_cursor[0] - 1;
+				cell_write_cursor += 3;
+			}
+			cell_y_cursor += 3;
+		} while (cell_y_cursor[1] != 0);
+	}
+	cell_write_cursor[2] = 0;
+	return 1;
+}
 
 /* Checks a walking character against the characters in its way and plans a new
  * path around them when it is blocked. Returns the number of new points, 0
@@ -183,14 +348,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 		int self_x, self_y;
 
 		point = &walk->points[position];
-		ch_ConvertGridPointToCharacterGrid(
-			(int) map,
-			point->x,
-			point->y,
-			(int) ch_PathGridMap,
-			(int) &next_x,
-			(int) &next_y
-		);
+		ch_ConvertGridPointToCharacterGrid((int) map, point->x, point->y, (int) ch_PathGridMap, &next_x, &next_y);
 		grid = ch_PathGridMap;
 		if (self->linked) {
 			ch_WorldToGridCoordinates(grid, (*self->linked)->position, &linked_x, &linked_y);
@@ -208,7 +366,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 					break;
 				}
 			}
-			ch_CollectCharacterOccupiedCells(map, other, cells);
+			ch_CollectCharacterOccupiedCells((int) map, (char*) other, (int*) cells);
 			for (j = 0; j < 32; j++) {
 				if (cells[j].flags == 0) {
 					break;
@@ -218,8 +376,9 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						blocked = 1;
 						break;
 					}
+					continue;
 				}
-				else if (cells[j].flags & 1) {
+				if (cells[j].flags & 1) {
 					if (cells[j].x == self_x && cells[j].y == self_y) {
 						blocked = 5;
 						goto next_blocker;
@@ -244,11 +403,12 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 						}
 						break;
 					}
-					if (!IS_WALKING(other_walk)) {
-						if (cells[j].x == linked_x && cells[j].y == linked_y) {
-							blocked = 1;
-							break;
-						}
+					if (IS_WALKING(other_walk)) {
+						continue;
+					}
+					if (cells[j].x == linked_x && cells[j].y == linked_y) {
+						blocked = 1;
+						break;
 					}
 				}
 				else if (cells[j].flags & 8) {
@@ -359,6 +519,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				}
 				x = walk->points[last].x;
 				y = walk->points[last].y;
+				/* From here on blocked holds the factor of the search range, as in the native code. */
 				if (self->universe == d3_Universes || d3_CurrentFloor) {
 					blocked = 5;
 				}
@@ -425,7 +586,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				walk->segment = -1;
 				x = walk->points[walk->count - 1].x;
 				y = walk->points[walk->count - 1].y;
-				d3_GridPointToWorld(map, x, y, walk->segment_end);
+				d3_GridPointToWorld((int) map, x, y, walk->segment_end);
 				walk->segment_end[0] = ch_WalkPathWorldOffset[0] + walk->segment_end[0];
 				walk->segment_end[1] = ch_WalkPathWorldOffset[1] + walk->segment_end[1];
 				walk->segment_end[2] = ch_WalkPathWorldOffset[2] + walk->segment_end[2];
