@@ -221,9 +221,9 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 					}
 				}
 				else {
-					preis_faktor = eval_ObjektPreis2Credits(TOWN_STOCK[i].object_id, 100) /
-								   gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex);
-					if (preis_faktor < flt_1_0 && gm_RandomFloat01() * flt_1_25 + 0.25 >= preis_faktor) {
+					if ((preis_faktor = eval_ObjektPreis2Credits(TOWN_STOCK[i].object_id, 100) /
+										gm_GetSeasonPrice(TOWN_STOCK[i].object_id, gm_ActiveTownIndex)) < flt_1_0 &&
+						gm_RandomFloat01() * flt_1_25 + 0.25 >= preis_faktor) {
 						TOWN_STOCK[i].sell_quantity = TOWN_STOCK[i].available_quantity;
 						if ((char*) besitzer == ai_CurrentMeisterBuilding) {
 							sprintf(
@@ -335,8 +335,8 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 	}
 
 	/* 0x05ac: every cart of the building */
-	for (objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16); objekt_b;
-		 objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch()) {
+	objekt_b = gm_QueryEntities(HOME->object_list_head.s32, 3, 6, 4, 0x1d, 3, HOME->slot_index.u16);
+	while (objekt_b) {
 		if (objekt_b->f_1c.s32 == HOME->entity_id.s32) {
 			if (objekt_b->f_12.u8 < 0x21) {
 				/* 0x0602-0x06b5: repair the cart */
@@ -355,6 +355,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				*(int*) ((char*) &m + 0x84) = 0;
 				m.f5c = 0x64 - objekt_b->f_12.u8;
 				cm_SendCopyEntityData((int) &m);
+				objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				continue;
 			}
 
@@ -847,6 +848,7 @@ int ai_MeisterTrade(ENTITY_SLOT* besitzer, OBJECT_INSTANCE* anfrage)
 				;
 			}
 		}
+		objekt_b = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 	}
 	return 1;
 }
