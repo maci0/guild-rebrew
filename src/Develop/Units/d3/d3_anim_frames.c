@@ -10,11 +10,10 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void d3_CalculateAnimNormals(char* anim, char* mesh);
-int d3_CreateObjectMesh(char* e);
-void d3_UpdateObjectAnimPose(int obj);
-void d3_InvalidateSubTreeFlags(int node, int clearBit);
-void d3_FreeObjectAnimation(char* object);
+void d3_CalculateAnimNormals(char*, char*);
+int d3_CreateObjectMesh(char*);
+void d3_InvalidateSubTreeFlags(int, int);
+void d3_FreeObjectAnimation(char*);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
@@ -169,6 +168,15 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame);
 void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
 #endif
 
+/* Second argument of the scene walk: clock in milliseconds, top bit set = leave the textures alone. */
+/* SIZE 0x4 */
+typedef struct SCENE_CLOCK {
+	unsigned int time : 31;
+	unsigned int keep_textures : 1;
+} SCENE_CLOCK;
+
+#define CLOCK(ctx) (*(SCENE_CLOCK*) &(ctx))
+
 /*
  * Scene walk callback: advances the building animation clocks and the walk
  * state of one object. Gold also refreshes its lighting when an update is
@@ -206,10 +214,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	int j;
 	WALK_STATE* walk;
 
-	now = (unsigned int) ctx & 0x7fffffff;
-#if defined(REBREW_GOLD)
-	keep_textures = ((unsigned int) ctx >> 31) & 1;
-#endif
+	now = CLOCK(ctx).time;
+	keep_textures = CLOCK(ctx).keep_textures;
 	delta = now - OBJ_TICK(o);
 	OBJ_TICK(o) = now;
 	if (delta == 0) {
@@ -221,12 +227,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	morph_frame = 0;
 #endif
 	if (OBJ_DATA(o) != 0) {
-#if !defined(REBREW_GOLD)
-		keep_textures = (unsigned char) ((unsigned int) ctx >> 31);
-		if (!(keep_textures & 1) && *(int*) (o + 0x1cc) != 0 && !(PART_FLAGS(OBJ_DATA(o)) & 0x40) && OBJ_KIND(o) == 4) {
-#else
 		if (!keep_textures && *(int*) (o + 0x1cc) != 0 && !(PART_FLAGS(OBJ_DATA(o)) & 0x40) && OBJ_KIND(o) == 4) {
-#endif
 			d3_UpdateAnimatedTextures(o, now);
 		}
 		for (i = 0; i < PART_COUNT(OBJ_DATA(o)); i++) {
@@ -298,12 +299,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 										if (slot->options.layer & OPT_PINGPONG) {
 											/* Both arms are equal in the native code. The test is inferred: it
 											 * leaves no instruction, but native's registers need it. */
-#if defined(REBREW_GOLD)
-											if (lo < hi) /* NOLINT(bugprone-branch-clone) */
-#else
-											if (slot->options.layer & OPT_STOP) /* NOLINT(bugprone-branch-clone) */
-#endif
-											{
+											if (lo < hi) { /* NOLINT(bugprone-branch-clone) */
 												status &= ~ST_FIRST_PASS;
 												OPT_STATUS(slot) = status;
 												slot->time = -slot->time;
