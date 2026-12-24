@@ -23,6 +23,9 @@ extern unsigned int ls_ID2Ptr(void);
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
 
+#if !defined(REBREW_SERVER)
+int d2_PackColorForPixelFormat(char a, char b, char c);
+#endif
 extern int gm_ActiveCharacterCount;
 
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
@@ -141,11 +144,566 @@ void InitNewDynastyEntity(int a, void* unused, unsigned short word_arg, void* en
 	*(char*) ((char*) entity + 2) = 3;
 }
 
-/* Client-only savegame writers (TL 0x51ebc0, 0x51f170, 0x520860; discarded). Each writes what the
- * matching loader reads back: the object table, the 16 dynamic entities and the two relationship
- * matrices. The client saves through vfs_fwrite, whose unsigned result 0 means failure. */
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
-int ls_SaveObjects(void* file)
+extern unsigned char* lpGebaeudeINST;
+extern int cut_NextCutsceneId;
+extern int gm_DynastySequenceCounter;
+extern int g_6f1bcc;
+int ls_SaveFiguresAndAnimQueue(void* stream);
+int ls_SaveMarketsAndSeasons(void* stream);
+int ls_SaveAvatarStatesThunk(void* stream);
+int ls_SaveMissionJobs(void* stream);
+int ls_SaveCameraBookmarks(void* stream);
+int ls_SaveProdSettings(void* stream);
+
+/* Each failing step is written as if/else nesting, not a flat run of `if (x == 0) {cleanup; return 0;}`:
+ * flat checks let MSVC6 merge the identical CloseVfsStream/ls_RebindSavedSceneRefs tails into one shared block,
+ * while the original keeps one inline cleanup per check. The last check carries the success tail in its else. */
+/* ADDRESS: GOLDTL 0x0051e080 */
+/* ADDRESS: GOLD 0x005190e0 */
+/* ADDRESS: GOLDDETL 0x00507350 */
+/* ADDRESS: GOLDDE 0x005190b0 */
+int ls_SaveGame(char* name, char* slot, int flags)
+{
+	void* stream;
+
+	stream = vfs_Tfopen(name, "wb", vfs_RootDir);
+	if (stream == 0) {
+		return 0;
+	}
+	strcpy(ls_CurrentSaveTitle, slot);
+	ls_PrepareSavedSceneRefs();
+	if (ls_WriteSaveHeader(stream, flags) == 0) {
+		goto failure;
+	}
+	vfs_fwrite((void*) &gm_NextEntityId, 4, 1, stream);
+	vfs_fwrite((void*) &he_NextEventSerial, 4, 1, stream);
+	vfs_fwrite((void*) &gm_GameTime, 0xe, 1, stream);
+	vfs_fwrite((void*) &gm_ActiveTownIndex, 1, 1, stream);
+	vfs_fwrite(gm_CityEntity + 4, 4, 1, stream);
+	vfs_fwrite((void*) &gm_DynastySequenceCounter, 4, 1, stream);
+	vfs_fwrite((void*) &gm_CurrentHumanFamilyCount, 4, 1, stream);
+	vfs_fwrite((void*) &gm_ActiveCharacterCount, 4, 1, stream);
+	vfs_fwrite((void*) &g_6f1bcc, 4, 1, stream);
+	vfs_fwrite((void*) &ai_NextTurnEntityIndex, 0x18, 1, stream);
+	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);
+	vfs_fwrite((void*) &cm_LastCrimeId, 4, 1, stream);
+	if (ls_fio_SaveObjekteINST(stream) == 0) {
+		CloseVfsStream(stream);
+		ls_RebindSavedSceneRefs();
+		return 0;
+	}
+	else {
+		if (ls_WriteBuildingEntityState(stream) == 0) {
+			CloseVfsStream(stream);
+			ls_RebindSavedSceneRefs();
+			return 0;
+		}
+		else {
+			if (ls_SaveDynamicEntities(stream) == 0) {
+				CloseVfsStream(stream);
+				ls_RebindSavedSceneRefs();
+				return 0;
+			}
+			else {
+				if (ls_SaveEntities(stream) == 0) {
+					CloseVfsStream(stream);
+					ls_RebindSavedSceneRefs();
+					return 0;
+				}
+				else {
+					if (ls_SaveMarketsAndSeasons(stream) == 0) {
+						CloseVfsStream(stream);
+						ls_RebindSavedSceneRefs();
+						return 0;
+					}
+					else {
+						if (amt_fio_SaveAemter(stream) == 0) {
+							CloseVfsStream(stream);
+							ls_RebindSavedSceneRefs();
+							return 0;
+						}
+						else {
+							if (gm_SaveSceneSnapshot((int) stream) == 0) {
+								CloseVfsStream(stream);
+								ls_RebindSavedSceneRefs();
+								return 0;
+							}
+							if (!(flags & 2)) {
+								if (ls_SaveCrimeRecords((int) stream) == 0) {
+									CloseVfsStream(stream);
+									ls_RebindSavedSceneRefs();
+									return 0;
+								}
+								else {
+									if (ls_SaveRelationMatrices((int) stream) == 0) {
+										CloseVfsStream(stream);
+										ls_RebindSavedSceneRefs();
+										return 0;
+									}
+									else {
+										if (ls_SaveCityStatsAndCrimeGrid(stream) == 0) {
+											CloseVfsStream(stream);
+											ls_RebindSavedSceneRefs();
+											return 0;
+										}
+										else {
+											if (ls_SaveAvatarStatesThunk(stream) == 0) {
+												CloseVfsStream(stream);
+												ls_RebindSavedSceneRefs();
+												return 0;
+											}
+											else {
+												if (he_SaveEvents(stream) == 0) {
+													CloseVfsStream(stream);
+													ls_RebindSavedSceneRefs();
+													return 0;
+												}
+												else {
+													if (ls_SaveCutscenes((int) stream) == 0) {
+														CloseVfsStream(stream);
+														ls_RebindSavedSceneRefs();
+														return 0;
+													}
+													else {
+														if (ls_SaveHistoryState(stream) == 0) {
+															CloseVfsStream(stream);
+															ls_RebindSavedSceneRefs();
+															return 0;
+														}
+														else {
+															if (ls_SaveNodePools(stream) == 0) {
+																CloseVfsStream(stream);
+																ls_RebindSavedSceneRefs();
+																return 0;
+															}
+															else {
+																if (ls_SaveWeatherAndSlots((int) stream) == 0) {
+																	CloseVfsStream(stream);
+																	ls_RebindSavedSceneRefs();
+																	return 0;
+																}
+																else {
+																	if (ls_SaveFiguresAndAnimQueue(stream) == 0) {
+																		CloseVfsStream(stream);
+																		ls_RebindSavedSceneRefs();
+																		return 0;
+																	}
+																	else {
+																		if (ls_SaveMissionJobs(stream) == 0) {
+																			CloseVfsStream(stream);
+																			ls_RebindSavedSceneRefs();
+																			return 0;
+																		}
+																		else {
+																			if (ls_SaveCameraBookmarks(stream) == 0) {
+																				CloseVfsStream(stream);
+																				ls_RebindSavedSceneRefs();
+																				return 0;
+																			}
+																			else {
+																				if (ls_SaveProdSettings(stream) == 0) {
+																					CloseVfsStream(stream);
+																					ls_RebindSavedSceneRefs();
+																					return 0;
+																				}
+																				else {
+																					if (ls_SaveAlchemyDrawSlots(
+																							stream
+																						) == 0) {
+																						CloseVfsStream(stream);
+																						ls_RebindSavedSceneRefs();
+																						return 0;
+																					}
+																					else {
+																						if (ls_SaveHighOfficeTargets(
+																								stream
+																							) == 0) {
+																							CloseVfsStream(stream);
+																							ls_RebindSavedSceneRefs();
+																							return 0;
+																						}
+																						else {
+																							if (ls_SaveRoutes(stream) ==
+																								0) {
+																								CloseVfsStream(stream);
+																								ls_RebindSavedSceneRefs();
+																								return 0;
+																							}
+																							else {
+																								CloseVfsStream(stream);
+																								ls_RebindSavedSceneRefs();
+																								return 1;
+																							}
+																						}
+																					}
+																				}
+																			}
+																		}
+																	}
+																}
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+							CloseVfsStream(stream);
+							ls_RebindSavedSceneRefs();
+							return 1;
+						}
+					}
+				}
+			}
+		}
+	}
+failure:
+	CloseVfsStream(stream);
+	ls_RebindSavedSceneRefs();
+	return 0;
+}
+
+extern unsigned char gm_PlayerCount;
+extern char ls_SaveSlotIndex;
+extern char ls_NetSavePeerChecksums[];
+void gfx_UnpackPixelRgb(unsigned int, char*, char*, char*);
+int gm_CalcPersonWealth(unsigned short);
+int gm_AmountToUnits(int, unsigned char);
+
+/* ADDRESS: GOLDTL 0x0051e490 */
+/* ADDRESS: GOLD 0x005194f0 */
+/* ADDRESS: GOLDDETL 0x00507760 */
+/* ADDRESS: GOLDDE 0x005194c0 */
+int ls_WriteSaveHeader(void* f, int a1)
+{
+	char b0;
+	char b1;
+	char b2;
+	char b3;
+	int negOne;
+	int amount;
+	int count;
+	char* buf;
+	int version;
+	char hdr[16] = "SCENARIO";
+	char header[0xfc];
+	char* base;
+	char* q;
+	char* p;
+	char* s;
+	int i;
+	int j;
+	int no_id;
+
+	b1 = 0;
+	b3 = 0;
+	b0 = 0;
+	b2 = 0;
+	no_id = -1;
+	negOne = no_id;
+	i = 0;
+	buf = m_alloc(0xe100, "ls:tmp");
+	version = 0x1005a;
+	ls_FileVersion = 0x1005a;
+	if (vfs_fwrite(&version, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(&a1, 1, 1, f) <= 0) {
+		goto fail;
+	}
+
+	base = gm_TownTable + gm_ActiveTownIndex * 0x2f4;
+	p = header + 5;
+	q = base;
+	do {
+		*p = *q;
+		p++;
+	} while (*q++ != 0);
+	*(int*) (header + 0x28) = *(int*) (base + 0x40);
+	*(int*) (header + 0x2c) = *(int*) (base + 0x44);
+	header[0x30] = base[0x48];
+	header[0x31] = gm_PlayerCount;
+
+	if (vfs_fwrite(header + 5, 0x20, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(header + 0x28, 8, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(header + 0x30, 1, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(header + 0x31, 1, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(&gm_GameTime, 0xe, 1, f) <= 0) {
+		goto fail;
+	}
+
+	if (gm_LocalPlayerSlot != 0xffff) {
+		if (vfs_fwrite(gm_EntitySlotTable + 0x30 + gm_LocalPlayerSlot * 0x21c, 0x10, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0x40 + gm_LocalPlayerSlot * 0x21c, 0x10, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0xc + gm_LocalPlayerSlot * 0x21c, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0x54 + gm_LocalPlayerSlot * 0x21c, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0x164 + gm_LocalPlayerSlot * 0x21c, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0x166 + gm_LocalPlayerSlot * 0x21c, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0xd + gm_LocalPlayerSlot * 0x21c, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		amount = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
+		if (vfs_fwrite(&amount, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(gm_EntitySlotTable + 0x9 + gm_LocalPlayerSlot * 0x21c, 1, 1, f) <= 0) {
+		fail:
+			return 0;
+		}
+	}
+	else {
+		if (vfs_fwrite(hdr, 0x10, 1, f) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b1, 1, 1, f) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b3, 1, 1, f) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b0, 1, 1, f) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&amount, 4, 1, f) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&b2, 1, 1, f) <= 0) {
+			return 0;
+		}
+	}
+
+	if (vfs_fwrite(&ls_SaveSlotIndex, 1, 1, f) <= 0) {
+		return 0;
+	}
+
+	if (d2_VisitedBuilding != 0) {
+		negOne = *(int*) (d2_VisitedBuilding + 1);
+	}
+	else if (d2_InteriorBuilding != 0) {
+		negOne = *(int*) (d2_InteriorBuilding + 1);
+	}
+	else {
+		negOne = no_id;
+	}
+	vfs_fwrite(&negOne, 4, 1, f);
+
+	if (sv_SelectedBuilding != 0) {
+		negOne = *(int*) (sv_SelectedBuilding + 2);
+	}
+	else {
+		negOne = no_id;
+	}
+	vfs_fwrite(&negOne, 4, 1, f);
+
+	q = ls_NetSavePeerChecksums + 4;
+	while ((int) q < (int) (ls_NetSavePeerChecksums + 0x44)) {
+		vfs_fwrite(q, 4, 1, f);
+		q += 8;
+	}
+
+	count = 0x78;
+	do {
+		p = buf + i * 3 + 1;
+		j = 0xa0;
+		do {
+			gfx_UnpackPixelRgb(ls_SavePreviewPixels[i], p - 1, p, p + 1);
+			i++;
+			p += 3;
+			j--;
+		} while (j != 0);
+		count--;
+	} while (count != 0);
+
+	if (vfs_fwrite(buf, 0xe100, 1, f) <= 0) {
+		return 0;
+	}
+	if (buf != 0) {
+		m_FreeTracked(buf);
+	}
+	vfs_fwrite(&gm_DifficultyLevel, 4, 1, f);
+	vfs_fwrite(ls_CurrentSaveTitle, 0x60, 1, f);
+	return 1;
+}
+
+#if defined(REBREW_GOLD)
+#define SCENE_OBJECT_ENTITY_ID 0x200
+#define SCENE_OBJECT_STATE_FLAGS 0x213
+#define SCENE_OBJECT_ACTIVE 4
+#else
+#define SCENE_OBJECT_ENTITY_ID 0x204
+#define SCENE_OBJECT_STATE_FLAGS 0x217
+#define SCENE_OBJECT_ACTIVE 1
+#endif
+
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+
+void d3_SelectSceneContext(int, int);
+
+/* The scene objects and the command results name their records by id while the
+ * savegame is written. */
+/* ADDRESS: GOLDTL 0x0051e9d0 */
+/* ADDRESS: GOLD 0x00519a30 */
+/* ADDRESS: GOLDDETL 0x00507ca0 */
+/* ADDRESS: GOLDDE 0x00519a00 */
+void ls_PrepareSavedSceneRefs(void)
+{
+	int savedContextIndex;
+	int buildingIndex;
+	int referenceIndex;
+
+	savedContextIndex = d3_CurrentContextIndex;
+	d3_SelectSceneContext(0, 1);
+	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
+		if (((char*) lpGebaeudeINST)[buildingIndex * 0xa9] != 0 &&
+			*(char**) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 0x61) + SCENE_OBJECT_ENTITY_ID) =
+				*(int*) (((char*) lpGebaeudeINST) + buildingIndex * 0xa9 + 1);
+		}
+	}
+	d3_SelectSceneContext(savedContextIndex, 1);
+	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
+		if (cm_CommandStatusQueue[referenceIndex].result != 0) {
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 1) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					*(int*) (cm_CommandStatusQueue[referenceIndex].result + 4);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 3) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					*(int*) (cm_CommandStatusQueue[referenceIndex].result + 2);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 2) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					*(int*) (cm_CommandStatusQueue[referenceIndex].result + 1);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 9) {
+				cm_CommandStatusQueue[referenceIndex].result = *(int*) cm_CommandStatusQueue[referenceIndex].result;
+			}
+		}
+	}
+}
+
+int gm_FindRecordById(int);
+int gm_SearchTable67(int);
+int cut_FindCutsceneById(int);
+
+/* Turns the ids back into pointers after the savegame was written. */
+/* ADDRESS: GOLDTL 0x0051ea70 */
+/* ADDRESS: GOLD 0x00519ad0 */
+/* ADDRESS: GOLDDETL 0x00507d40 */
+/* ADDRESS: GOLDDE 0x00519aa0 */
+void ls_RebindSavedSceneRefs(void)
+{
+	int savedContextIndex;
+	int buildingIndex;
+	int referenceIndex;
+	char* buildingRecord;
+
+	savedContextIndex = d3_CurrentContextIndex;
+	d3_SelectSceneContext(0, 1);
+	for (buildingIndex = 0; buildingIndex < 0x100; buildingIndex++) {
+		buildingRecord = ((char*) lpGebaeudeINST) + buildingIndex * 0xa9;
+		if (*buildingRecord != 0 && ((BUILDING_RECORD*) buildingRecord)->scene_object.p != 0) {
+			*(char**) (((BUILDING_RECORD*) buildingRecord)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = buildingRecord;
+		}
+	}
+	d3_SelectSceneContext(savedContextIndex, 1);
+	for (referenceIndex = 0; referenceIndex < 0x8000; referenceIndex++) {
+		if (cm_CommandStatusQueue[referenceIndex].result != 0) {
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 1) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					gm_LookupEntityRecordById(cm_CommandStatusQueue[referenceIndex].result);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 3) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					gm_FindRecordById(cm_CommandStatusQueue[referenceIndex].result);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 2) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					gm_SearchTable67(cm_CommandStatusQueue[referenceIndex].result);
+			}
+			if (cm_CommandStatusQueue[referenceIndex].f1 == 9) {
+				cm_CommandStatusQueue[referenceIndex].result =
+					cut_FindCutsceneById(cm_CommandStatusQueue[referenceIndex].result);
+			}
+		}
+	}
+}
+
+#if defined(REBREW_GOLD)
+#define SAVE_SCENE d3_WriteSceneFile
+#else
+#define SAVE_SCENE d3_SaveScene
+#endif
+void SAVE_SCENE(int, int);
+
+/* ADDRESS: GOLDTL 0x0051eb20 */
+/* ADDRESS: GOLD 0x00519b80 */
+/* ADDRESS: GOLDDETL 0x00507df0 */
+/* ADDRESS: GOLDDE 0x00519b50 */
+int gm_SaveSceneSnapshot(int a)
+{
+	int save;
+	int i;
+	char* e;
+
+	save = d3_CurrentContextIndex;
+	d3_SelectSceneContext(0, 1);
+	for (i = 0; i < 0x100; i++) {
+		if (((char*) lpGebaeudeINST)[i * 0xa9] != 0 && *(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) (((char*) lpGebaeudeINST) + i * 0xa9 + 0x61) + SCENE_OBJECT_ENTITY_ID) =
+				*(int*) (((char*) lpGebaeudeINST) + i * 0xa9 + 1);
+		}
+	}
+	SAVE_SCENE(0, a);
+	for (i = 0; i < 0x100; i++) {
+		e = ((char*) lpGebaeudeINST) + i * 0xa9;
+		if (*e != 0 && ((BUILDING_RECORD*) e)->scene_object.p != 0) {
+			*(char**) (((BUILDING_RECORD*) e)->scene_object.p + SCENE_OBJECT_ENTITY_ID) = e;
+		}
+	}
+	d3_SelectSceneContext(save, 1);
+	return 1;
+}
+#endif
+
+/* Savegame writers. Each writes what the matching loader reads back. The server
+ * compiles the ones below but never calls them, so /OPT:REF discards them.
+ * vfs_fwrite returns an unsigned count; 0 means failure. */
+
+/* ADDRESS: GOLDTL 0x0051ebc0 */
+/* ADDRESS: GOLD 0x00519c20 */
+/* ADDRESS: GOLDDETL 0x00507e90 */
+/* ADDRESS: GOLDDE 0x00519bf0 */
+int ls_fio_SaveObjekteINST(void* file)
 {
 	int count;
 	int i;
@@ -193,10 +751,14 @@ int ls_SaveObjects(void* file)
 	return 1;
 }
 
-/* Client-only (TL 0x51ecf0, discarded): writes the building table that ls_LoadBuildingEntityState
- * reads back, the plant map, graveyard and alchemist records of special buildings, then the
- * building-site boxes. The client reallocates the box buffer to its own size before writing it. */
-int ls_SaveBuildingEntityState(void* file)
+/* Writes the building table that the building loaders read back, the plant map,
+ * graveyard and alchemist records of special buildings, then the building-site
+ * boxes. Reallocates the box buffer to its own size before writing it. */
+/* ADDRESS: GOLDTL 0x0051ecf0 */
+/* ADDRESS: GOLD 0x00519d50 */
+/* ADDRESS: GOLDDETL 0x00507fc0 */
+/* ADDRESS: GOLDDE 0x00519d20 */
+int ls_WriteBuildingEntityState(char* file)
 {
 	extern int ahm_fio_SaveAhmInfo(void* file, char* obj);
 	int count;
@@ -343,7 +905,10 @@ int ls_SaveBuildingEntityState(void* file)
 	return 1;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: GOLDTL 0x0051f170 */
+/* ADDRESS: GOLD 0x0051a1d0 */
+/* ADDRESS: GOLDDETL 0x00508440 */
+/* ADDRESS: GOLDDE 0x0051a1a0 */
 int ls_SaveDynamicEntities(void* f)
 {
 	int i;
@@ -441,7 +1006,6 @@ int ls_SaveDynamicEntities(void* f)
 	}
 	return 1;
 }
-#endif
 
 /* Client-only (TL 0x51f480, discarded): writes the player slots that ls_LoadEntities reads back, after
  * the slot count and the ids of the records the header pointers name (-1 for none). Two fields follow
@@ -449,9 +1013,6 @@ int ls_SaveDynamicEntities(void* f)
  * the server reads that field into a local because it has no such variable; and the client writes the
  * fields at slot + 0x54 and + 0x18c less 0x59a and 0x639, which its loader adds back and the server's
  * loader does not. */
-#if !defined(REBREW_SERVER)
-extern unsigned short gm_LocalPlayerSlot;
-#endif
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDETL 0x00508750 */
@@ -814,12 +1375,24 @@ int ls_SaveEntities(void* s)
 }
 
 #if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
-
 typedef char slot_size_must_be_404[(sizeof(CH_QUEUE_SLOT) == 0x194) ? 1 : -1];
+
+/* ADDRESS: GOLDTL 0x0051fd00 */
+/* ADDRESS: GOLD 0x0051ad60 */
+/* ADDRESS: GOLDDETL 0x00508fd0 */
+/* ADDRESS: GOLDDE 0x0051ad30 */
+unsigned int ch_GetQueueEntryIndex(unsigned int action)
+{
+	unsigned int idx;
+
+	if (action != 0) {
+		idx = (action - (unsigned int) ch_ActionQueuePool) / 0x194u;
+	}
+	else {
+		idx = 0xffffffffu;
+	}
+	return idx;
+}
 
 /* ADDRESS: GOLDTL 0x0051fd30 */
 /* ADDRESS: GOLD 0x0051ad90 */
@@ -835,8 +1408,286 @@ CH_QUEUE_SLOT* ch_GetQueueEntryByIndex(int index)
 
 #endif
 
-#if defined(REBREW_SERVERDE)
-#include "../../Units/vfs/vfs_WriteFigure.c"
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+/* SIZE 0x3d6 */
+typedef struct {
+	char pad0[0x3d5];
+	unsigned char hidden;
+} Model;
+
+/* SIZE 0x219 */
+typedef struct {
+	char pad0[0x4c];
+	char position[0x10];
+	char pad5c[0x28];
+	char rotation[0xc];
+	char pad90[0x188];
+	unsigned char state;
+} Body;
+
+/* SIZE 0x6c */
+typedef struct Link {
+	char pad0[0x68];
+	char* name;
+} Link;
+
+/* SIZE 0x228 */
+typedef struct {
+	int id;
+	char pad4[4];
+	char name[0x20];
+	char pad28[4];
+	int scene_building_id;
+	int scene_object_entity_id;
+	Body* body;
+	char position[0x10];
+	char rotation[0xc];
+	char pad54[0x10];
+	char* title;
+	char pad68[8];
+	Link* home;
+	Link* work;
+	char pad78[0x10];
+	Model* model;
+	unsigned short flags;
+	char pad8e[0x9e];
+	int linked_entity_id;
+	char character_resource_component[0x40];
+	char character_resource_prefix[0x30];
+	char pad1a0[8];
+	char body_attachment_name[0x40];
+	char looping_animation_name[0x40];
+} Figure;
+
+/* ADDRESS: GOLDTL 0x0051fd50 */
+/* ADDRESS: GOLD 0x0051adb0 */
+/* ADDRESS: GOLDDETL 0x00509020 */
+/* ADDRESS: GOLDDE 0x0051ad80 */
+int vfs_WriteFigure(Figure* figure, int linked_entity_id, void* stream)
+{
+	float fallback[7];
+
+	if (vfs_fwrite(figure, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(figure->name, 0x20, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&figure->scene_building_id, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&figure->scene_object_entity_id, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&figure->flags, 2, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(figure->character_resource_prefix, 0x30, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(figure->character_resource_component, 0x40, 1, stream) <= 0) {
+		return 0;
+	}
+	if (figure->model != 0 && figure->model->hidden == 0) {
+		if (vfs_fwrite(figure->body->position, 0x10, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(figure->body->rotation, 0xc, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	else {
+		fallback[0] = 0.0f;
+		fallback[1] = 0.0f;
+		fallback[2] = 0.0f;
+		fallback[3] = 0.0f;
+		fallback[4] = 0.0f;
+		fallback[5] = 0.0f;
+		fallback[6] = 0.0f;
+		if (vfs_fwrite(fallback, 0x10, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(fallback + 3, 0xc, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	if (vfs_fwrite(&figure->body->state, 1, 1, stream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&linked_entity_id, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	if (figure->title != 0) {
+		if (vfs_fwrite(figure->title, 0x40, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	else {
+		char empty[0x40] = "";
+
+		if (vfs_fwrite(empty, 0x40, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	if (figure->work != 0 && figure->work != figure->home && figure->work->name != 0) {
+		if (vfs_fwrite(figure->work->name, 1, 0x40, stream) != 0x40) {
+			return 0;
+		}
+	}
+	else {
+		char none[0x40] = "";
+
+		if (vfs_fwrite(none, 1, 0x40, stream) != 0x40) {
+			return 0;
+		}
+	}
+	return 1;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+extern unsigned short* lpObjekteINST;
+#endif
+int m_is_tracked(void* object);
+
+/* Entity field that holds the figure of an entity. */
+#define ENTITY_FIGURE ((int) gm_EntitySlotTable + 0x184)
+
+/* ADDRESS: GOLDTL 0x0051ffc0 */
+/* ADDRESS: GOLD 0x0051b020 */
+/* ADDRESS: GOLDDETL 0x00509290 */
+/* ADDRESS: GOLDDE 0x0051aff0 */
+int ls_SaveFiguresAndAnimQueue(void* handle)
+{
+	CH_QUEUE_SLOT rec;
+	int count;
+	char flag;
+	char* src;
+	char* object;
+	int i;
+	int n;
+	int idx;
+
+	count = 0;
+	for (i = 0; i < 0x300; i++) {
+		if (*(int*) (ENTITY_FIGURE + i * 0x21c) != 0) {
+			count++;
+		}
+	}
+	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
+		return 0;
+	}
+	for (i = ENTITY_FIGURE; i < ENTITY_FIGURE + 0x300 * 0x21c; i += 0x21c) {
+		n = *(int*) i;
+		if (n != 0 && !vfs_WriteFigure((Figure*) n, *(int*) (i - 0x180), handle)) {
+			return 0;
+		}
+	}
+	count = 0;
+	for (i = 0; i < 0x5008; i++) {
+		idx = *(unsigned short*) ((char*) lpObjekteINST + i * 0x43);
+		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx])) == 0x1d) {
+			count += 1;
+		}
+	}
+	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 0x5008; i++) {
+		src = (char*) lpObjekteINST + i * 0x43;
+		idx = *(unsigned short*) src;
+		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx])) == 0x1d) {
+			n = *(int*) (src + 0x3b);
+			if (vfs_WriteFigure((Figure*) n, *(int*) (src + 2), handle) == 0) {
+				return 0;
+			}
+		}
+	}
+	for (i = 0; i < 0x7d0; i++) {
+		src = ch_ActionQueuePool + i * 0x194;
+		if (src[9] != 0) {
+			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
+			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
+			*(int*) (src + 0x28) = ch_GetQueueEntryIndex(*(int*) (src + 0x28));
+		}
+		else {
+			memset(src, 0, 0x194);
+		}
+	}
+	for (i = 0; i < 0x7d0; i++) {
+		flag = 0;
+		memset(&rec, 0, 0x194);
+		src = ch_ActionQueuePool + i * 0x194;
+		idx = *(int*) (src + 0x14);
+		if (idx >= 0 && idx < 0x300) {
+			object = *(char**) ((char*) ch_CharacterSlots + idx * 4);
+			if (!m_is_tracked(object)) {
+#ifdef NOASM
+				{
+					__declspec(dllimport) void __stdcall DebugBreak(void);
+
+					DebugBreak();
+				}
+#else
+				/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+				 * because MSVC 6 has no breakpoint intrinsic. */
+				/* clang-format off */
+				__asm {
+					int 3 ; breakpoint trap
+				}
+				/* clang-format on */
+#endif
+			}
+			if (object != 0 && *(int*) (*(char**) (object + 0x34) + SCENE_OBJECT_ENTITY_ID) != 0) {
+				flag = src[9];
+				memcpy(&rec, src, 0x194);
+				if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
+					return 0;
+				}
+			}
+			else if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0xc, 4, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x14, 4, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x30, 0x20, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x50, 0x20, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0xf0, 0xa0, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x190, 1, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x24, 4, 1, handle) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((char*) &rec + 0x28, 4, 1, handle) <= 0) {
+				return 0;
+			}
+		}
+	}
+	for (i = 0; i < 0x7d0; i++) {
+		src = ch_ActionQueuePool + i * 0x194;
+		if (src[9] != 0) {
+			*(int*) (src + 0x14) = *(int*) ((char*) ch_CharacterSlots + *(int*) (src + 0x14) * 4);
+			*(int*) (src + 0x24) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
+			*(int*) (src + 0x28) = (int) ch_GetQueueEntryByIndex(*(int*) (src + 0x28));
+		}
+	}
+	return 1;
+}
 #endif
 
 /* Client-only (TL 0x520310, discarded): writes the five town tables and four city records that
@@ -1105,20 +1956,15 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 }
 
 #if !defined(REBREW_SERVER)
-extern unsigned char* lpGebaeudeINST;
-extern int cut_NextCutsceneId;
 extern char* cm_LoadBuf;
-extern int gm_DynastySequenceCounter;
 extern pos14_7f4c00 gm_SyncGameTime;
 int d3_LoadSceneAndTerrain(void* stream);
 void d3_RebuildWorldScene(void);
-extern int g_6f1bcc;
 extern int g_76f920;
 extern unsigned char g_76f924;
 extern char g_76f9bc[];
 void d3_ClearAllSceneContexts(void);
 unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream);
-void d3_SelectSceneContext(int, int);
 void d3_RefreshBuildingPennants(void);
 void d3_ResetWorldSceneState(void);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
@@ -1324,10 +2170,6 @@ int ls_LoadSavegame(char* savegamePath)
 #include "save_header_tail.h"
 
 #include <stdlib.h>
-#if !defined(REBREW_SERVER)
-static char s_ls_tmp_1002d4fc[] = "ls:tmp";
-int d2_PackColorForPixelFormat(char a, char b, char c);
-#endif
 
 /* ADDRESS: GOLD 0x0051cf10 */
 /* ADDRESS: GOLDTL 0x00521eb0 */
@@ -1350,7 +2192,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	int y;
 
 	n = 0;
-	buf = m_alloc(0xe100, s_ls_tmp_1002d4fc);
+	buf = m_alloc(0xe100, "ls:tmp");
 #endif
 	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
 		return 0;
@@ -1617,16 +2459,6 @@ int ls_LoadExistingEntities(void* stream_ctx)
 }
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#define SCENE_OBJECT_ENTITY_ID 0x200
-#define SCENE_OBJECT_STATE_FLAGS 0x213
-#define SCENE_OBJECT_ACTIVE 4
-#else
-#define SCENE_OBJECT_ENTITY_ID 0x204
-#define SCENE_OBJECT_STATE_FLAGS 0x217
-#define SCENE_OBJECT_ACTIVE 1
-#endif
-
 /* Visitor callback: binds a scene object to the buildings with its entity id. */
 /* ADDRESS: GOLDTL 0x005224b0 */
 /* ADDRESS: GOLD 0x0051d520 */
@@ -2361,10 +3193,6 @@ int ls_LoadDynamicEntities(void* file)
 	return 1;
 }
 
-#if !defined(REBREW_SERVER)
-#include "Develop/DieGildeAddOn/game/game_player.h"
-#endif
-
 /* ADDRESS: GOLD 0x0051dea0 */
 /* ADDRESS: GOLDTL 0x00522e30 */
 /* ADDRESS: GOLDDETL 0x0050c100 */
@@ -2685,27 +3513,6 @@ int ls_LoadEntities(void* stream_ctx)
 }
 
 #if !defined(REBREW_SERVER)
-/* SIZE 0x228 */
-typedef struct {
-	char pad0[8];
-	char name[0x20];
-	char pad28[4];
-	int scene_building_id;
-	int scene_object_entity_id;
-	char pad34[4];
-	char position[0x10];
-	char rotation[0xc];
-	char pad54[0x38];
-	unsigned short flags;
-	char pad8e[0x9e];
-	int linked_entity_id;
-	char character_resource_component[0x40];
-	char character_resource_prefix[0x30];
-	char pad1a0[8];
-	char body_attachment_name[0x40];
-	char looping_animation_name[0x40];
-} Figure;
-
 Figure* ch_AllocateCharacterSlot(int);
 
 /* ADDRESS: GOLDTL 0x00523710 */
@@ -4227,7 +5034,6 @@ int ls_LoadHistoryState(void* file)
 
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
@@ -4556,18 +5362,10 @@ typedef struct {
 	int f184;
 	char pad188[0x21c - 0x188];
 } Ent525670;
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-int gm_FindRecordById(int);
 int he_StartHandlungSearch(int, int, int);
-int gm_SearchTable67(int);
-int cut_FindCutsceneById(int);
 void d3_UpdateBuildStageMeshes(char*);
 extern char he_EventDispatchHandlers[];
-#if defined(REBREW_GOLD)
-extern char* lpObjektePROT;
-extern unsigned short* lpObjekteINST;
-#endif
 
 /* Relink the world state after a savegame was loaded: the ids stored in the
  * entity, object, action, deal and command tables are turned back into
