@@ -123,7 +123,6 @@ void he_RunEinbruch(char* aktions_rec)
 	char* zeiger_c;
 	float zufalls_float;
 	int anzahl;
-	int zustand_c0;
 	ENTITY_SLOT* einbrecher;
 	SEARCH patrol_search;
 	char nachricht_buf[0x200];
@@ -442,8 +441,8 @@ void he_RunEinbruch(char* aktions_rec)
 			memset(beute_summe_buf + 1, 0, 0x3ff);
 			durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
 			zeiger_q = (char*) gm_QueryEntities(durchsuchtes_gebaeude->object_list_head.s32, 2, 6, 0, 0x2a);
-			gm_EvalEntityInventoryValue((char*) durchsuchtes_gebaeude, &zustand_c0);
-			erfolg_flag = zustand_c0;
+			gm_EvalEntityInventoryValue((char*) durchsuchtes_gebaeude, (int*) &patrol_search);
+			erfolg_flag = *(int*) &patrol_search;
 			menge = gm_RandomMod(0x32) & 0xffff;
 			erfolg_flag = ((float) menge * 0.001f + 1.0) * (float) erfolg_flag;
 			menge = gm_GetBuildingTechEffect(zeiger_b, 1, 1);
