@@ -589,8 +589,8 @@ void d2_RenderAllElements(int clearAll)
 		n = 0;
 		if (g_1052be4 > 0) {
 			u.clip[0].left = 0;
-			u.clip[0].top = 0;
 			u.clip[0].right = d2_ViewportWidth;
+			u.clip[0].top = 0;
 			u.clip[0].bottom = g_1052be4;
 			n = 1;
 		}

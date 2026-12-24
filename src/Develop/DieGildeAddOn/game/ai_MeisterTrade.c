@@ -221,7 +221,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 			continue;
 		}
 		qty = produzent->object_id;
-		if (produzent->qty28 <= gm_GetStorageSlotCapacity(anfrage, qty) / 3) {
+		if (produzent->qty28 <= gm_GetStorageSlotCapacity(anfrage, produzent->object_id) / 3) {
 			continue;
 		}
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *(((ENTITY_SLOT*) besitzer)->home_building.p)]
@@ -311,10 +311,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 					continue;
 				}
 				preis = (int) gm_GetSeasonPrice(stadt_lager->object_id, gm_ActiveTownIndex);
-				j = 0x7d00 / preis;
-				if (j < 1) {
-					j = 1;
-				}
+				j = 0x7d00 / preis < 1 ? 1 : 0x7d00 / preis;
 				stadt_lager->sell_quantity = j < stadt_lager->available_quantity ? j : stadt_lager->available_quantity;
 				zwischen += preis * j;
 				if (besitzer == ai_CurrentMeisterBuilding) {
@@ -338,10 +335,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 					gm_GetStorageSlotCapacity(anfrage, stadt_lager->object_id) * 3 / 4) {
 					continue;
 				}
-				zwischen = stadt_lager->available_quantity / 4;
-				if (zwischen < 5) {
-					zwischen = 5;
-				}
+				zwischen = stadt_lager->available_quantity / 4 < 5 ? 5 : stadt_lager->available_quantity / 4;
 				stadt_lager->sell_quantity = zwischen;
 				if (stadt_lager->available_quantity < zwischen) {
 					stadt_lager->sell_quantity = stadt_lager->available_quantity;
