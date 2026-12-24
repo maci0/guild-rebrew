@@ -220,21 +220,21 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 				room_mode = 1;
 			}
 			if ((comp & 0x8000) != 0) {
-				switch (proto->kind) {
-				/* NOLINTNEXTLINE(bugprone-branch-clone): one body per case gives room_mode its native register. */
-				case 2:
-					room_mode = 1;
-					gm_AllocRaum((char*) geb, comp & 0x7fff);
-					break;
-				case 6:
-					room_mode = 1;
-					gm_AllocRaum((char*) geb, comp & 0x7fff);
-					break;
-				default:
-					if (room_mode == 0) {
-						gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
+				/* One arm per kind: the compiler merges the two equal arms. */
+				if (proto->kind != 2) {
+					if (proto->kind != 6) {
+						if (room_mode == 0) {
+							gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
+						}
 					}
-					break;
+					else {
+						room_mode = 1;
+						gm_AllocRaum((char*) geb, comp & 0x7fff);
+					}
+				}
+				else {
+					room_mode = 1;
+					gm_AllocRaum((char*) geb, comp & 0x7fff);
 				}
 			}
 		}
