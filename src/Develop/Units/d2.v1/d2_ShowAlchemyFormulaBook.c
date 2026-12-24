@@ -12,6 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/vfs/txt_text_entries.h"
 /* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
@@ -31,10 +32,6 @@ typedef struct {
 
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int g_14b546c;
-extern int g_14b5470;
-extern int g_14b59e0;
-
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/client_types.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
@@ -137,7 +134,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		return;
 	}
 	d2_SetForm(ids[0], 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, two, 2, g_14b546c, g_14b5470);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, two, 2, (int) txt_TextEntries[16467], (int) txt_TextEntries[16468]);
 	ids[2] = two[0];
 	ids[3] = two[1];
 	d2_SetForm(ids[0], 2);
@@ -251,7 +248,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 						he_SendEvent096(e, (int*) records, i);
 					}
 					else {
-						d2_ShowModalMessageBox(g_14b59e0, 0);
+						d2_ShowModalMessageBox((int) txt_TextEntries[16816], 0);
 					}
 				}
 			}

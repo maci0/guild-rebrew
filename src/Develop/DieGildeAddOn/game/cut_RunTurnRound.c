@@ -44,13 +44,11 @@ extern int cut_ClockDeadline;            /* 0x00772f34 */
 extern int cut_ClockExpired;             /* 0x00772f38 */
 extern int cut_SkipMode;                 /* 0x00772f3c */
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern int g_14ac5ec; /* 0x014ac5ec */
 
 extern char cut_ParticipantSlots[];   /* 0x009b0e20 */
 extern cmd_entry cut_CmdEntryTable[]; /* 0x009b0844 */
 
 extern char s_68d580[]; /* "cut_type:%i" */
-extern char s_68b300[]; /* 0x0068b300 */
 
 int cut_GetRandSeed(void);
 void cut_ResetEventSlots(unsigned char*);
@@ -130,7 +128,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 			d2_SetForm(*(int*) (cutscene + 0x2c), 0);
 			io_AppendText((char*) ((int) ((char*) rec + 0x14)));
-			io_AppendText((char*) ((int) s_68b300));
+			io_AppendText("$A");
 		}
 	}
 	else if (gm_ClientModeFlags & 4) {
@@ -193,7 +191,7 @@ void cut_RunTurnRound(unsigned char* cutscene, int id)
 			}
 			while (cut_AreAllPlayersDone(cutscene) == 0) {
 				d2_AppendPendingPlayerNames(cutscene);
-				d2_ShowStatusBanner(g_14ac5ec);
+				d2_ShowStatusBanner((int) txt_TextEntries[7347]);
 				main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 			}
 		}

@@ -18,7 +18,6 @@ extern char* lpGebaeudeINST;
 extern int lpObjektePROT;
 extern char str_empty;
 extern char s_699858[];
-extern char s_69983c[];
 extern char s_69982c[];
 extern char s_699820[];
 
@@ -199,7 +198,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		else {
 			char msg[0x200];
 
-			sprintf(msg, s_69983c, tmp);
+			sprintf(msg, "Building name too long: %s", tmp);
 		}
 	}
 	if (n != 0) {

@@ -10,9 +10,6 @@ __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(
 );
 
 extern unsigned char d3_GfxDetails;
-extern unsigned char d3_OptTextureScale;
-extern unsigned char d3_OptLodHandling;
-extern unsigned char d3_OptShadowDetail;
 extern unsigned char d3_OptFloorMipmapping;
 extern unsigned char d3_OptCameraLimits;
 extern char d3_TerrainDetailSetting;
