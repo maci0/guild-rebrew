@@ -155,12 +155,14 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	int k;
 	int n;
 	int idx;
+	/* Not i and j: sharing those changes the compiled operand order. */
+	int m;
+	int p;
+	int next;
 	float ca;
 	float sa;
 	float cb;
 	float sb;
-	float u;
-	float v;
 #ifndef REBREW_GOLD
 	char ok;
 #endif
@@ -286,33 +288,37 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		cb = cos(-1.5707963705062866);
 		sa = sin(3.1415927410125732);
 		ca = cos(3.1415927410125732);
-		for (i = 0; i < obj->anzahl_punkte; i++) {
+		for (m = 0; m < obj->anzahl_punkte; m++) {
 			float p[4];
 			BGF_VEC rot;
 
-			p[0] = hdr.poi[i].pos[0];
-			p[1] = cb * hdr.poi[i].pos[1] - sb * hdr.poi[i].pos[2];
-			p[2] = cb * hdr.poi[i].pos[2] + sb * hdr.poi[i].pos[1];
+			p[0] = hdr.poi[m].pos[0];
+			p[1] = cb * hdr.poi[m].pos[1] - sb * hdr.poi[m].pos[2];
+			p[2] = cb * hdr.poi[m].pos[2] + sb * hdr.poi[m].pos[1];
 			rot.x = p[2] * sa + p[0] * ca;
 			rot.y = p[1];
 			rot.z = p[2] * ca - p[0] * sa;
 			rot.x = rot.x * -1.0f;
-			obj->punkte[i].pos[0] = (float) (rot.x * ca) + rot.z * sa;
-			obj->punkte[i].pos[1] = rot.y;
-			obj->punkte[i].pos[2] = rot.z * ca - rot.x * sa;
+			obj->punkte[m].pos[0] = (float) (rot.x * ca) + rot.z * sa;
+			obj->punkte[m].pos[1] = rot.y;
+			obj->punkte[m].pos[2] = rot.z * ca - rot.x * sa;
 		}
 
 		if (hdr.anzahl_tex > 0) {
+			int first;
+
 			/* Point polygons with equal materials at the first of them. */
 			seen = m_alloc(hdr.anzahl_tex, "d3_io:RemoveDoubleMaterials");
-			for (j = 0; j < hdr.anzahl_tex; j++) {
-				if (seen[j] == 0) {
-					seen[j] = 1;
-					for (i = j + 1; i < hdr.anzahl_tex; i++) {
-						if (memcmp(&hdr.tex[j], &hdr.tex[i], sizeof(BGF_TEX)) == 0) {
-							for (n = 0; n < hdr.anzahl_pol; n++) {
-								if (hdr.pol[n].material == i) {
-									hdr.pol[n].material = j;
+			for (first = 0; first < hdr.anzahl_tex; first++) {
+				if (seen[first] == 0) {
+					seen[first] = 1;
+					for (i = first + 1; i < hdr.anzahl_tex; i++) {
+						int poly;
+
+						if (memcmp(&hdr.tex[first], &hdr.tex[i], sizeof(BGF_TEX)) == 0) {
+							for (poly = 0; poly < hdr.anzahl_pol; poly++) {
+								if (hdr.pol[poly].material == i) {
+									hdr.pol[poly].material = first;
 								}
 							}
 							seen[i] = 1;
@@ -325,24 +331,26 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			/* Drop materials no polygon refers to. */
 			seen = m_alloc(hdr.anzahl_tex, "d3_io:RemoveUnusedMaterials");
 			k = hdr.anzahl_tex;
-			for (i = 0; i < hdr.anzahl_pol; i++) {
-				if (hdr.pol[i].material >= 0) {
-					seen[hdr.pol[i].material] = 1;
+			for (m = 0; m < hdr.anzahl_pol; m++) {
+				if (hdr.pol[m].material >= 0) {
+					seen[hdr.pol[m].material] = 1;
 				}
 			}
-			for (i = 0; i < k;) {
-				if (seen[i] == 0) {
-					for (n = 0; n < hdr.anzahl_pol; n++) {
-						if (hdr.pol[n].material > i) {
-							hdr.pol[n].material--;
+			for (m = 0; m < k;) {
+				if (seen[m] == 0) {
+					int poly;
+
+					for (poly = 0; poly < hdr.anzahl_pol; poly++) {
+						if (hdr.pol[poly].material > m) {
+							hdr.pol[poly].material--;
 						}
 					}
 					k--;
-					memmove(&hdr.tex[i], &hdr.tex[i + 1], (k - i) * sizeof(BGF_TEX));
-					memmove(&seen[i], &seen[i + 1], k - i);
+					memmove(&hdr.tex[m], &hdr.tex[m + 1], (k - m) * sizeof(BGF_TEX));
+					memmove(&seen[m], &seen[m + 1], k - m);
 				}
 				else {
-					i++;
+					m++;
 				}
 			}
 			hdr.anzahl_tex = k;
@@ -444,22 +452,22 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 #undef block_src
 #undef block_dst
 		}
-		j = 0;
-		for (i = 0; i < obj->anzahl_polys; i++) {
-			k = hdr.pol[i].material;
+		next = 0;
+		for (p = 0; p < obj->anzahl_polys; p++) {
+			k = hdr.pol[p].material;
 			if (k <= -1 || seen[k] != 0) {
 				continue;
 			}
 			seen[k] = 1;
 			for (n = 0; n < obj->anzahl_polys; n++) {
 				if (hdr.pol[n].material == k) {
-					obj->polys[n].material = j;
+					obj->polys[n].material = next;
 				}
 			}
 			{
 				int block_count = sizeof(BGF_TEX);
 				void* block_src = &snapshot[k];
-				void* block_dst = &hdr.tex[j];
+				void* block_dst = &hdr.tex[next];
 
 #ifdef NOASM
 				{
@@ -499,18 +507,22 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	/* clang-format on */
 #endif
 			}
-			j++;
+			next++;
 		}
 		m_FreeTracked(snapshot);
 		m_FreeTracked(seen);
 
 		/* Scale, rotate and move the texture coordinates. */
 		for (i = 0; i < obj->anzahl_polys; i++) {
+			int corner;
+
 			k = obj->polys[i].material;
 			if (k < 0) {
 				continue;
 			}
-			for (n = 0; n < 3; n++) {
+			for (corner = 0; corner < 3; corner++) {
+				float u;
+				float v;
 				float c;
 				float s;
 				float w;
@@ -519,17 +531,17 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 				float tu;
 				float tv;
 
-				tu = obj->polys[i].uv[n][0];
+				tu = obj->polys[i].uv[corner][0];
 				u = tu * hdr.tex[k].u_scale + 0.5f - hdr.tex[k].u_scale * 0.5f;
-				tv = obj->polys[i].uv[n][1];
+				tv = obj->polys[i].uv[corner][1];
 				v = tv * hdr.tex[k].v_scale + 0.5f - hdr.tex[k].v_scale * 0.5f;
 				c = cos(hdr.tex[k].uv_rotation);
 				s = sin(hdr.tex[k].uv_rotation);
-				obj->polys[i].uv[n][0] = c * u - s * v + hdr.tex[k].u_offset;
+				obj->polys[i].uv[corner][0] = c * u - s * v + hdr.tex[k].u_offset;
 				w = hdr.tex[k].uv_rotation + 3.1415927f;
 				c2 = cos(w);
 				s2 = sin(w);
-				obj->polys[i].uv[n][1] = c2 * v + s2 * u + hdr.tex[k].v_offset;
+				obj->polys[i].uv[corner][1] = c2 * v + s2 * u + hdr.tex[k].v_offset;
 			}
 		}
 
@@ -543,15 +555,15 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 			obj->anzahl_texnamen = hdr.anzahl_tex;
 			obj->tex_stride = 1;
 			obj->texnamen = m_alloc(obj->anzahl_texnamen * 0x40, "d3_io:LoadAGF(texset)");
-			for (i = 0; i < hdr.anzahl_tex; i++) {
-				if (hdr.tex[i].preferred_name[0] != 0) {
-					strcpy(obj->texnamen[i], hdr.tex[i].preferred_name);
+			for (p = 0; p < hdr.anzahl_tex; p++) {
+				if (hdr.tex[p].preferred_name[0] != 0) {
+					strcpy(obj->texnamen[p], hdr.tex[p].preferred_name);
 				}
-				else if (hdr.tex[i].primary_name[0] != 0) {
-					strcpy(obj->texnamen[i], hdr.tex[i].primary_name);
+				else if (hdr.tex[p].primary_name[0] != 0) {
+					strcpy(obj->texnamen[p], hdr.tex[p].primary_name);
 				}
-				else if (hdr.tex[i].fallback_name[0] != 0) {
-					strcpy(obj->texnamen[i], hdr.tex[i].fallback_name);
+				else if (hdr.tex[p].fallback_name[0] != 0) {
+					strcpy(obj->texnamen[p], hdr.tex[p].fallback_name);
 				}
 			}
 		}
