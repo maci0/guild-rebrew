@@ -628,10 +628,7 @@ int io_AppendText(char* format_selector, ...)
 							break;
 						}
 					}
-					if (k >= txt_EntryCount) {
-						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
-					}
-					else {
+					if (k < txt_EntryCount) {
 						article = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
 						if (article != 0) {
 							memmove(
@@ -641,7 +638,9 @@ int io_AppendText(char* format_selector, ...)
 							);
 							memcpy(text + text_index - 1, article, strlen(article));
 						}
+						break;
 					}
+					ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
 				}
 				break;
 			case 'D':
