@@ -6864,6 +6864,20 @@
     "name": "fcn.0043e680"
   },
   {
+    "va": 4449968,
+    "size": 6,
+    "name": "fcn.0043e6b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-24T20:59:36.654051+00:00"
+      }
+    ]
+  },
+  {
     "va": 4449984,
     "size": 80,
     "name": "fcn.0043e6c0"
@@ -17517,6 +17531,20 @@
     "va": 4959120,
     "size": 288,
     "name": "fcn.004bab90"
+  },
+  {
+    "va": 4959408,
+    "size": 6,
+    "name": "fcn.004bacb0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "mov eax, imm32; ret. Referenced from gm_EntityTurnEventHandlers and d3e_EventHandlerResolver",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-24T20:59:36.654051+00:00"
+      }
+    ]
   },
   {
     "va": 4959424,

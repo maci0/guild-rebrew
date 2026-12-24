@@ -1377180,3 +1377180,57 @@ purpose = "Historical span declarations, excluded from current builds; extern on
 
 [source.files."src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c".GOLDTL]
 purpose = "retired mis-bound claim: native at 0x513d40 is a name/registration function (group-152 evidence)"
+
+["GOLDDETL.0x004a7c70"]
+file = "src/Develop/DieGildeAddOn/game/gm_HandleMsgReturnUnsupported.c"
+name = "gm_HandleMsgReturnUnsupported"
+kind = "FUNCTION"
+symbol = "_gm_HandleMsgReturnUnsupported"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:03+00:00"
+
+["GOLD.0x004bacb0"]
+file = "src/Develop/DieGildeAddOn/game/gm_HandleMsgReturnUnsupported.c"
+name = "gm_HandleMsgReturnUnsupported"
+kind = "FUNCTION"
+symbol = "_gm_HandleMsgReturnUnsupported"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:10+00:00"
+
+["GOLDDE.0x004b9810"]
+file = "src/Develop/DieGildeAddOn/game/gm_HandleMsgReturnUnsupported.c"
+name = "gm_HandleMsgReturnUnsupported"
+kind = "FUNCTION"
+symbol = "_gm_HandleMsgReturnUnsupported"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:17+00:00"
+
+["GOLDDETL.0x004342a0"]
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+name = "d3_GetEventNoneHandler"
+kind = "FUNCTION"
+symbol = "_d3_GetEventNoneHandler"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:03+00:00"
+
+["GOLD.0x0043e6b0"]
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+name = "d3_GetEventNoneHandler"
+kind = "FUNCTION"
+symbol = "_d3_GetEventNoneHandler"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:10+00:00"
+
+["GOLDDE.0x0043e6b0"]
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+name = "d3_GetEventNoneHandler"
+kind = "FUNCTION"
+symbol = "_d3_GetEventNoneHandler"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-24T21:00:17+00:00"

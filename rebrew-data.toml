@@ -1979,14 +1979,14 @@ built_va = "0x5bf59c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00611238"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
 name = "gm_LawEntries"
 kind = "GLOBAL"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+size = 1044
 
 ["GOLD.0x00611238".verification]
 status = "DISPLACED"
@@ -2015,14 +2015,14 @@ built_va = "0x5e3740"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00611748"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 name = "gm_PrivilegeHandlers"
 kind = "GLOBAL"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+size = 232
 
 ["GOLD.0x00611748".verification]
 status = "DISPLACED"
@@ -69188,13 +69188,14 @@ built_va = "0x6205fc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005fb920"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLD.0x005fb920".verification]
 status = "DISPLACED"
@@ -70234,13 +70235,13 @@ built_va = "0x1cef579"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00602550"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLD.0x00602550".verification]
 status = "DISPLACED"
@@ -74492,9 +74493,9 @@ type = "pagefn[5]"
 name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLD.0x006291a0".verification]
 status = "DISPLACED"
@@ -77970,9 +77971,9 @@ type = "TabRec_5ccca0[8]"
 name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLD.0x0062d148".verification]
 status = "DISPLACED"
@@ -89119,12 +89120,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067a590"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDTL.0x0067a59c"]
 type = "char[30]"
@@ -89207,12 +89210,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067b800"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDTL.0x0067b854"]
 type = "char[26]"
@@ -89880,12 +89884,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDTL.0x006811b8"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDTL.0x006812d0"]
 type = "char[8][32]"
@@ -92334,7 +92339,8 @@ name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDTL.0x006a8204"]
 type = "char *[]"
@@ -94230,7 +94236,8 @@ name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDTL.0x006ac9a4"]
 type = "char[15]"
@@ -101747,12 +101754,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00625170"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDDETL.0x0062517c"]
 type = "char[30]"
@@ -101819,12 +101828,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006260b8"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDDETL.0x0062610c"]
 type = "char[26]"
@@ -102483,12 +102493,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x0062b808"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDDETL.0x0062b920"]
 type = "char[8][32]"
@@ -104913,7 +104924,8 @@ name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDETL.0x006525c4"]
 type = "char[14]"
@@ -106641,7 +106653,8 @@ name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDDETL.0x006564ec"]
 type = "char[15]"
@@ -145285,11 +145298,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005fb920"]
 name = "d3e_EventHandlerResolver"
-type = "void *"
+type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDDE.0x005fb92c"]
 name = "str_d3e_RegisterEvent_eventtable"
@@ -146787,11 +146802,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00602570"]
 name = "gm_EntityTurnEventHandlers"
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDDE.0x00602688"]
 name = "ch_AmbientLivestockNames"
@@ -148045,11 +148061,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00611258"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
 
 ["GOLDDE.0x0061166c"]
 name = "str_Hm_das_ist_doch_nicht_verboten"
@@ -148078,11 +148096,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00611768"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
 ["GOLDDE.0x00611850"]
 name = "str_Z_s_N"
@@ -150667,7 +150687,8 @@ type = "pagefn[5]"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDE.0x00629304"]
 name = "str_tutorial_main"
@@ -152523,7 +152544,8 @@ type = "TabRec_5ccca0[8]"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDDE.0x0062d1ec"]
 name = "str_1N5"
@@ -163822,7 +163844,8 @@ type = "void*"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLD.0x005fbcfc"]
 name = "g_5fbcfc"
@@ -163879,6 +163902,10 @@ type = "char[]"
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
 
 ["GOLD.0x0061a64c"]
 name = "gm_FilterBuildingType"
@@ -169950,16 +169977,28 @@ type = "char[]"
 
 ["GOLDTL.0x0068ff68"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
 
 ["GOLDTL.0x0068ff80"]
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
 
 ["GOLDTL.0x00690478"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
 
 ["GOLDTL.0x006995bc"]
 name = "g_6995bc"
@@ -174827,7 +174866,8 @@ type = "void*"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLDDE.0x005fbcfc"]
 name = "g_5fbcfc"
@@ -174884,6 +174924,10 @@ type = "char[]"
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
 
 ["GOLDDE.0x0061a66c"]
 name = "gm_FilterBuildingType"
@@ -180901,16 +180945,28 @@ type = "char[]"
 
 ["GOLDDETL.0x0063a4e8"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
 
 ["GOLDDETL.0x0063a500"]
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
 
 ["GOLDDETL.0x0063a9f8"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
 
 ["GOLDDETL.0x006406f8"]
 name = "plt_PairTable"
@@ -185903,12 +185959,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:12+00:00"
 
 ["GOLDTL.0x00680798"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:12+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDTL.0x006a2938"]
 type = "float[56]"
@@ -186365,20 +186422,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:31+00:00"
 
 ["GOLD.0x005fc890"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLD.0x00601b30"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLD.0x00631148"]
 type = "char[52]"
@@ -186897,12 +186956,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:16+00:00"
 
 ["GOLDDETL.0x0062ade8"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:16+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDDETL.0x0064ce70"]
 type = "float[56]"
@@ -187278,20 +187338,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:34+00:00"
 
 ["GOLDDE.0x005fc890"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDDE.0x00601b50"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDDE.0x00623be0"]
 type = "float[56]"
@@ -188109,3 +188171,163 @@ file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
 updated_at = "2026-12-24T12:01:52+00:00"
 section = ".data"
+
+["GOLDTL.0x0067b668"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
+
+["GOLDTL.0x0067b728"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
+
+["GOLDTL.0x0067b74c"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
+
+["GOLDTL.0x0067b788"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
+
+["GOLDTL.0x0067b7d0"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
+
+["GOLDDETL.0x00625f20"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
+
+["GOLDDETL.0x00625fe0"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
+
+["GOLDDETL.0x00626004"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
+
+["GOLDDETL.0x00626040"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
+
+["GOLDDETL.0x00626088"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
+
+["GOLD.0x005fc6f8"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+
+["GOLD.0x005fc7b8"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+
+["GOLD.0x005fc7dc"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+
+["GOLD.0x005fc818"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+
+["GOLD.0x005fc860"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+
+["GOLDDE.0x005fc6f8"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
+
+["GOLDDE.0x005fc7b8"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
+
+["GOLDDE.0x005fc7dc"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
+
+["GOLDDE.0x005fc818"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
+
+["GOLDDE.0x005fc860"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
