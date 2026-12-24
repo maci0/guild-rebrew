@@ -230,8 +230,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c
     src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c
-    src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c)
   # Gold Dd_vesa functions left Units/d3 fragments; keep the merged TU at the
   # former d3_ClearSoftwareViewport slot.
   rebrew_gold_source_before(src/Develop/Units/dd_vesa/Dd_vesa.c
