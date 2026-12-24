@@ -1818,54 +1818,6 @@ void srv_FormatStatDumpBegin(void)
 #endif
 }
 
-#if !defined(REBREW_SERVER)
-char srv_EntityKindNames[10][24] = {
-	"DUMMY_NPC",
-	"MEISTER_NPC",
-	"POLITICIAN_NPC",
-	"AI_NPC",
-	"NPC",
-	"PLAYER",
-	"REMOTE_PLAYER",
-	"RELATIVE_PLAYER",
-	"USED_PLAYER",
-	"INVISIBLE_NPC",
-};
-
-/* Name and unit inferred from the adjacent client statistic formatters. */
-/* ADDRESS: GOLDDETL 0x004d3ab0 */
-/* ADDRESS: GOLDDE 0x004e58e0 */
-void srv_FormatStatIdentity(unsigned char* entity, char* out)
-{
-	char* name;
-
-	if (entity[2] >= 10) {
-		name = srv_EntityKindNames[10];
-	}
-	else {
-		name = srv_EntityKindNames[entity[2]];
-	}
-	sprintf(
-		out,
-		"%i\t%i\t%i\t%s\t%s\t%i\t%s\t%i\t%s\t%s\t%s\t%s\t",
-		gm_CurrentYear,
-		*(int*) (entity + 4),
-		*(unsigned short*) entity,
-		name,
-		entity + 0x30,
-		entity[8],
-		txt_TextEntries[1161 + entity[9]],
-		*(unsigned short*) (entity + 0xa),
-		txt_TextEntries[1158 + entity[0xc]],
-		txt_TextEntries[276 + entity[0xd]],
-		txt_TextEntries[304 + entity[0x164]],
-		txt_TextEntries[525 + entity[0x165]]
-	);
-}
-#endif
-
-/* ADDRESS: GOLDDETL 0x004d3b50 */
-/* ADDRESS: GOLDDE 0x004e5980 */
 void srv_FormatStatAttributes(char* entity, char* out)
 {
 	unsigned int f;
@@ -1901,8 +1853,6 @@ void srv_FormatStatAttributes(char* entity, char* out)
 	);
 }
 
-/* ADDRESS: GOLDDETL 0x004d3c10 */
-/* ADDRESS: GOLDDE 0x004e5a40 */
 void srv_FormatStatSkills(unsigned char* entity, char* out)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -1912,27 +1862,8 @@ void srv_FormatStatSkills(unsigned char* entity, char* out)
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t", entity[0x80], entity[0x81], entity[0x82], entity[0x83], entity[0x84]);
 }
 
-#if !defined(REBREW_SERVER)
-/* Name and unit inferred from the adjacent client statistic formatters. */
-/* ADDRESS: GOLDDETL 0x004d3c60 */
-/* ADDRESS: GOLDDE 0x004e5a90 */
-void srv_FormatStatAemter(unsigned char* entity, char* out)
-{
-	sprintf(
-		out,
-		"%s\t%s\t%s\t%s\t",
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x166]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x167]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x168]],
-		txt_TextEntries[TXT_OFFICE_NAMES + entity[0x169]]
-	);
-}
-#endif
-
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 /* Name and unit inferred from the adjacent client statistic formatters. */
-/* ADDRESS: GOLDDETL 0x004d3cc0 */
-/* ADDRESS: GOLDDE 0x004e5af0 */
 void srv_FormatStatTreasury(unsigned short* entity, char* out)
 {
 	int gm_AccumulateTyped2(char* entity);
@@ -1949,50 +1880,6 @@ void srv_FormatStatTreasury(unsigned short* entity, char* out)
 		gm_AccumulateTyped2((char*) entity),
 		gm_CalcPersonWealth(*entity)
 	);
-}
-#endif
-
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLDDETL 0x004d3d20 */
-/* ADDRESS: GOLDDE 0x004e5b50 */
-void srv_FormatStatFamily(char* x, char* out)
-{
-	char buf[0x100];
-	int* p;
-	char* e;
-	int i;
-
-	p = (int*) (x + 0x5c);
-	for (i = 0; i < 8; i++, p++) {
-		e = gm_LookupEntityRecordById(*p);
-		if (e != 0) {
-			sprintf(buf, "%i\t%s", *(int*) (e + 4), e + 0x30);
-		}
-		else {
-			sprintf(buf, "%i\t%s", -1, txt_TextEntries[1165]);
-		}
-		strcat(out, buf);
-	}
-}
-#endif
-
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLDDETL 0x004d3dc0 */
-/* ADDRESS: GOLDDE 0x004e5bf0 */
-void srv_FormatStatEntity(unsigned short* e)
-{
-	char buf[0x1fb8];
-
-	if (e == 0 || *e == 0xffff) {
-		return;
-	}
-	memset(buf, 0, sizeof(buf));
-	srv_FormatStatIdentity((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatAttributes((char*) e, buf + strlen(buf));
-	srv_FormatStatSkills((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatAemter((unsigned char*) e, buf + strlen(buf));
-	srv_FormatStatTreasury(e, buf + strlen(buf));
-	srv_FormatStatFamily((char*) e, buf + strlen(buf));
 }
 #endif
 
