@@ -10,6 +10,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
 
+extern char main_GfxPath[260];
 extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x00517250 */
@@ -32,7 +33,7 @@ int gm_LoadCityIniData(char* name, int idx)
 		memset((void*) &gm_TownTable, 0, 0xbd0);
 	}
 	p = (unsigned char*) (((int) &gm_TownTable) + idx * 0x2f4);
-	sprintf(datei, "%s%s/%s.ini", "\\project\\gfx\\", "gamedata/cities", name);
+	sprintf(datei, "%s%s/%s.ini", main_GfxPath, main_CitiesDataPath, name);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Stadtname", "Unknown", buf, 0x100, datei);
 	strcpy(p, buf);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenPosition", "0,0", buf, 0x100, datei);

@@ -8,6 +8,7 @@ extern char d3_ActiveScene[];
 
 extern int d3snd_FootstepSampleBank;
 extern int ch_RenderSceneId;
+extern char ch_StepSampleName[];
 extern int ch_FootstepVoicesThisFrame;
 
 /* Surface name pools referenced by the reference body. */
@@ -70,7 +71,7 @@ void ch_PlayFootstepSound(char* obj, int surface)
 			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) name);
 		}
 		else {
-			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) "normal_s");
+			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) ch_StepSampleName);
 		}
 		if (r != 0) {
 			d3snd_PlayObjectSound(r, *(void**) (e + 0x34), 0x28, 500.0f);
