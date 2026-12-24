@@ -201,6 +201,8 @@ EXPECTED = {
     },
     "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {
         "ls_CaptureSavePreview": [
+            ("GOLD", "0x005d72b0"),
+            ("GOLDDE", "0x005d7160"),
             ("GOLDTL", "0x005e3d20"),
             ("GOLDDETL", "0x005c5270"),
         ]
