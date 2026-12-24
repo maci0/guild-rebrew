@@ -256,9 +256,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					continue;
 				}
 				half = step >> 1;
-				scale = (float) (col * span);
+				scale = (float) x0;
 				VEC_SCALE(a, scale, d3_FloorAxisX);
-				scale = (float) (row * span);
+				scale = (float) y0;
 				VEC_SCALE(b, scale, d3_FloorAxisY);
 				VEC_ADD(a, a, b);
 				VEC_ADD(base, d3_FloorOrigin, a);
@@ -372,7 +372,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					if (col < 7 && floor->chunks[row][col + 1].step > 0 && floor->chunks[row][col + 1].step < step) {
 						VEC_SCALE(a, (float) (x0 + span), d3_FloorAxisX);
 						VEC_ADD(a, a, d3_FloorOrigin);
-						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
+						VEC_SCALE(b, (float) (y0 + (step >> 1)), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
 						scale = (float) step;
 						VEC_SCALE(step_y, scale, d3_FloorAxisY);
