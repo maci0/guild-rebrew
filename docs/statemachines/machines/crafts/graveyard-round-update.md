@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
-| `gv_SendSpawnEntities` | C source | RELOC | GOLDTL `0x004f2e80` | [`gv_SendSpawnEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c) |
+| `gv_SendSpawnEntities` | C source | RELOC | GOLDTL `0x004f2e80` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
 | `he_NotifyContractDefault` | C source | RELOC | GOLDTL `0x005b2c60` | [`he_NotifyContractDefault.c`](../../../../src/Develop/DieGildeAddOn/game/he_NotifyContractDefault.c) |
 
 ## Sub-machines
@@ -98,5 +98,5 @@ stateDiagram-v2
 
 ## Notes
 
-- gv_UpdateGraveyardPlots is NEAR_MATCHING, so the flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.
+- The flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.
 - Entity state is the person kind byte +0x02: 6 is the local human player and 7 another human player (see entity-kind-lifecycle).

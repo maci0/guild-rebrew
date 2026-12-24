@@ -96,7 +96,7 @@ stateDiagram-v2
 | `hasInterior` | input | bool | 1 |  | gm_CheckEntityType(building) != 0. |
 | `warehouse` | input | bool | 0 |  | gm_IsWarehouse(building) != 0. |
 | `tutorialOk` | input | bool | 1 |  | d2_DispatchTutorialEvent returns 1 (event 0x1b for interiors, 0x19 for visits). |
-| `haveObjekt` | input | bool | 1 |  | d2_EnteredBuildingObjekt is not null. |
+| `haveObjekt` | input | bool | 1 |  | d2_EnteredBuilding.objekt is not null. |
 | `insidePending` | internal | bool | 0 |  | d2_InsideBuildingActive. |
 | `inHud` | output | bool | 0 |  | gm_InWorldHud and d3snd_AmbientEnabled. |
 

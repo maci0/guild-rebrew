@@ -55,10 +55,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_StartAction0x1b.c:87` |
-| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_StartAction0x1b.c:83` |
+| 0 | Record allocated | create | `!building_found \|\| !sellable` | Record freed | The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened. |  | `he_FreeAction` | `he_StartGebVerkaufen.c:87` |
+| 1 | Record allocated | create |  | 0 Offer open | Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner. | `tries = 0`<br>`for_sale_bit = 1` | `gm_AddTime` `gm_RandomMod` `cm_RequestChangeBits` `he_MessageBoxQuickjump` `gm_SumContainerCredits` `cm_RequestMoveCredits` | `he_StartGebVerkaufen.c:83` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x1b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | any state | abort |  | -1 Cancelled or sold | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5922` |
+| 3 | any state | abort |  | -1 Cancelled or sold | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:10220` |
 | 4 | 0 Offer open | tick | `host && !cmd_done` | 0 Offer open | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction.c:72` |
 | 5 | -1 Cancelled or sold | tick | `host && !cmd_done` | -1 Cancelled or sold | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction.c:72` |
 | 6 | -2 Owner invalid | tick | `host && !cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBuildingOfferAction.c:72` |
@@ -97,10 +97,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunBuildingOfferAction` | C source | RELOC | GOLDTL `0x005635b0` | [`he_RunBuildingOfferAction.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBuildingOfferAction.c) |
-| `he_StartGebVerkaufen` | C source | RELOC | GOLDTL `0x005633e0` | [`he_StartAction0x1b.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartAction0x1b.c) |
+| `he_StartGebVerkaufen` | C source | RELOC | GOLDTL `0x005633e0` | [`he_StartGebVerkaufen.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartGebVerkaufen.c) |
 
 ## Notes
 
 - The first two dispatches (tries 0 and 1) never roll.
 - The request of kind 0x6e is handled by he_StartInitBetrieb and he_RunInitBetrieb (another part of this slice). What that action does with the building is not covered here.
-- The create handler lives in he_StartAction0x1b.c under the name he_StartGebVerkaufen.
+- The create handler lives in he_StartGebVerkaufen.c under the name he_StartGebVerkaufen.

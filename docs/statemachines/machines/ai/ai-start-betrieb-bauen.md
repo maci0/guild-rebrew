@@ -155,7 +155,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen.c agrees with it except for the home test listed under findings.
+- Transitions were read from the GOLDTL disassembly at 0x00498670; ai_StartBetriebBauen.c agrees with it.
 - The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).
 - The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category) (gm_hire_wages.c, GOLDTL 0x00507910, RELOC), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Guild slot 7 is building category 7, which in A_Geb.dat holds only the church buildings: types 20 Kirche "Church", 21 Dom "Abbey" and 22 Kathedrale "Cathedral" (Text_D_Gebaeude.res 0x5a6, 0x5b4, 0x5c2). A church is not enlarged in place: its next type is built as a new building.
 - The run callback of method 0x13 is outside this slice part.

@@ -52,7 +52,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Idle |  | initial | The server is waiting for the next lobby request from this player. |  |
-| 0 player list | `0` | normal | A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:30-40). A sender that has not joined or is in the game gets a refusal. |  |
+| 0 player list | `0` | normal | A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:31-41). A sender that has not joined or is in the game gets a refusal. |  |
 | 1 ready status | `1` | normal | A player ticks or clears its 'ready' box. | [Ready request handling](lb-player-ready-status.md) |
 | 2 player has joined | `2` | normal | A newly connected player enters the lobby with its name and chosen colour slot. | [Join request handling](lb-player-has-joined.md) |
 | 3 leave lobby | `3` | normal | A player leaves the lobby. If it is the host, the session ends for everybody. | [Leave request handling](lb-leave-lobby.md) |
@@ -65,28 +65,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request | `sub == 0` | 0 player list | A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:30-40). A sender that has not joined or is in the game gets a refusal. |  |  | `lobbycommands.c:532` |
-| 1 | 0 player list | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:532` |
-| 2 | Idle | request | `sub == 1` | 1 ready status | A player ticks or clears its 'ready' box. |  |  | `lobbycommands.c:534` |
-| 3 | 1 ready status | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:534` |
-| 4 | Idle | request | `sub == 2` | 2 player has joined | A newly connected player enters the lobby with its name and chosen colour slot. |  |  | `lobbycommands.c:536` |
-| 5 | 2 player has joined | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:536` |
-| 6 | Idle | request | `sub == 3` | 3 leave lobby | A player leaves the lobby. If it is the host, the session ends for everybody. |  |  | `lobbycommands.c:538` |
-| 7 | 3 leave lobby | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:538` |
-| 8 | Idle | request | `sub == 4` | 4 player record | A player changes its own lobby entry, for example its colour slot or name. |  |  | `lobbycommands.c:540` |
-| 9 | 4 player record | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:540` |
-| 10 | Idle | request | `sub == 5` | 5 entity sync | A client asks for the current lobby entry of one player. |  |  | `lobbycommands.c:542` |
-| 11 | 5 entity sync | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:542` |
-| 12 | Idle | request | `sub == 6` | 6 chat or routed message | A player sends a chat line, either to everybody or as a whisper to one player. |  |  | `lobbycommands.c:544` |
-| 13 | 6 chat or routed message | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:544` |
-| 14 | Idle | request | `sub > 6` | Unknown sub command | A lobby packet with an unknown request type, from a newer or broken client. |  |  | `lobbycommands.c:546` |
-| 15 | Unknown sub command | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:546` |
+| 0 | Idle | request | `sub == 0` | 0 player list | A client asks who is in the lobby. The server answers that client alone with the ids of all connected lobby players (lobbycommands.c:31-41). A sender that has not joined or is in the game gets a refusal. |  |  | `lobbycommands.c:478` |
+| 1 | 0 player list | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:478` |
+| 2 | Idle | request | `sub == 1` | 1 ready status | A player ticks or clears its 'ready' box. |  |  | `lobbycommands.c:480` |
+| 3 | 1 ready status | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:480` |
+| 4 | Idle | request | `sub == 2` | 2 player has joined | A newly connected player enters the lobby with its name and chosen colour slot. |  |  | `lobbycommands.c:482` |
+| 5 | 2 player has joined | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:482` |
+| 6 | Idle | request | `sub == 3` | 3 leave lobby | A player leaves the lobby. If it is the host, the session ends for everybody. |  |  | `lobbycommands.c:484` |
+| 7 | 3 leave lobby | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:484` |
+| 8 | Idle | request | `sub == 4` | 4 player record | A player changes its own lobby entry, for example its colour slot or name. |  |  | `lobbycommands.c:486` |
+| 9 | 4 player record | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:486` |
+| 10 | Idle | request | `sub == 5` | 5 entity sync | A client asks for the current lobby entry of one player. |  |  | `lobbycommands.c:488` |
+| 11 | 5 entity sync | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:488` |
+| 12 | Idle | request | `sub == 6` | 6 chat or routed message | A player sends a chat line, either to everybody or as a whisper to one player. |  |  | `lobbycommands.c:490` |
+| 13 | 6 chat or routed message | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:490` |
+| 14 | Idle | request | `sub > 6` | Unknown sub command | A lobby packet with an unknown request type, from a newer or broken client. |  |  | `lobbycommands.c:492` |
+| 15 | Unknown sub command | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:492` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request` | 0x5f packet from a lobby connection | srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1355). |
+| `request` | 0x5f packet from a lobby connection | srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1339). |
 | `return` | handler returns | The handler has sent its answers. |
 
 ## Variables
@@ -114,7 +114,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1352-1355). A return of -1 means a send failed and ends srv_LoadBuf with -1.
-- Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:526-529, not in SERVERDE).
-- Clients receive the answers as command 0x5f and apply them in d3_ApplyLobbySceneUpdate, see lb-client-lobby-update-dispatch.
+- The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1336-1339). A return of -1 means a send failed and ends srv_LoadBuf with -1.
+- Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:472-475, not in SERVERDE).
+- Clients receive the answers as command 0x5f and apply them in lb_ExLobbyClientCommand, see lb-client-lobby-update-dispatch.
 - During the game the server's command table maps 0x5f to a no-op, so lobby requests have no effect after the start.

@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `has_entity` | input | bool | 1 |  | record +0x65 is not -1 and the entity record exists. |
 | `needs_actor` | input | bool | 0 |  | The entity has no character object and its kind is not 6 or 7. |
-| `menu_flag` | input | bool | 1 |  | g_6f231c & 0x200: the abduct and ransom texts are registered. |
+| `menu_flag` | input | bool | 1 |  | d2_SelectedEntityUiFlags & 0x200: the abduct and ransom texts are registered. |
 | `rescue_offered` | input | bool | 0 |  | The entity is the local player and its byte +0x1b1 is above 0. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested as seen by this loop. |
 | `created` | internal | bool | 0 |  | A temporary character was created at dummy_EINGANG_ZELLE. |
@@ -95,4 +95,4 @@ stateDiagram-v2
 
 - The function exists only in GOLD (0x005a5d10, RELOC).
 - The body never writes d2_DialogCloseRequested. The loop ends when a sub dialog or the frame loop requests the close.
-- The status texts are registered on the scene objects named by the GOLD strings g_62c1c4 "contact_ENTFUEHREN" (abduct), g_62c1b0 "contact_LOESEGELD" (ransom) and g_62c19c "contact_AUSBRECHEN" (break out), read from Europa1400Gold.exe.
+- The status texts are registered on the scene objects named by the GOLD strings "contact_ENTFUEHREN" (abduct), "contact_LOESEGELD" (ransom) and "contact_AUSBRECHEN" (break out), read from Europa1400Gold.exe.

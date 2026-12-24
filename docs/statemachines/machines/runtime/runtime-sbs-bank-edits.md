@@ -107,6 +107,6 @@ stateDiagram-v2
 
 ## Notes
 
-- sbs_FreeSampleBank (SIZE_MISMATCH) and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.
-- sbs_LoadSampleBanks (SIZE_MISMATCH) was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.
+- sbs_FreeSampleBank and sbs_UnloadSoundBanks raise the counter while sbs_DestroySB frees records, before it sets the counter to 0; the net effect is 0.
+- sbs_LoadSampleBanks was read from GOLDTL 0x00424de0: it returns -1 at once when sbs_BankManager is set (0x00424df9), opens the file, allocates the root record and parses it. It never reads or writes sbs_BankCount (0x006b7d6c). Its parse failure paths after the root allocation were not modelled. Nothing in src/Develop calls it.
 - The edit event merges the success paths of several edit functions; each of them returns -1 without raising the counter when the named set or sample is missing.

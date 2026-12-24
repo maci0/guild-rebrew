@@ -54,20 +54,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc |  | Being created | The first slot with id 0xffff is taken for the new person. | `count++`<br>`alive = 100` |  | `spiel.c:5874` |
-| 1 | Dead, data kept | alloc |  | Being created | No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again. | `alive = 100` |  | `spiel.c:5880` |
-| 2 | Being created | automatic | `family_overflow` | Alive | A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code. | `ret = 0xffff` |  | `spiel.c:6218` |
-| 3 | Being created | automatic |  | Alive | The person is complete and the caller gets the slot index. | `ret = 1` |  | `spiel.c:6466` |
-| 4 | Alive | kill | `mode == 0` | Dead, data kept | The person dies. Offices are cleared, the year of death is stored, belongings are dropped, and the record stays for the family tree. | `alive = 0` | `gm_InitEntityIfValid` `gm_FreeObjectListRecursive` | `spiel.c:4028` |
-| 5 | Alive | kill | `mode != 0` | Free | The person is deleted outright. Every other slot forgets it as parent, spouse or child. | `alive = 0`<br>`count--` | `gm_FreeObjectListRecursive` | `spiel.c:4035` |
-| 6 | Dead, data kept | kill | `mode != 0` | Free | A dead person's record is finally erased. | `count--` |  | `spiel.c:4035` |
-| 7 | Dead, data kept | kill |  | Dead, data kept | Killing a dead person again with mode 0 only drops belongings once more. |  |  | `spiel.c:4034` |
-| 8 | Free | kill |  | Free | Killing an empty slot leaves it free by its id 0xffff. Its role byte is not 0xf, so the death step runs and sets it to 0xf; with mode 1 or 2 the slot is then wiped again, with mode 0 it keeps role 0xf. The population counter is not touched because the id is already 0xffff. |  |  | `spiel.c:4036` |
-| 9 | Alive | swap-identity |  | Handing over identity | This slot belongs to the heir. The dying head's record is moved in here with role 9. |  |  | `spiel.c:5765` |
-| 10 | Handing over identity | automatic |  | Dead, data kept | The old head, now in the heir's former slot, is killed with its data kept. | `alive = 0` | `gm_KillSpieler` | `spiel.c:5828` |
-| 11 | Alive | kill-all |  | Free | Opening a world removes everybody and resets the dynasty counters. | `alive = 0`<br>`count = 0` |  | `spiel.c:4213` |
-| 12 | Dead, data kept | kill-all |  | Free | Opening a world removes the dead as well. | `count = 0` |  | `spiel.c:4213` |
-| 13 | Free | kill-all |  | Free | Empty slots are rewritten as empty and the population counter is zeroed. | `count = 0` |  | `spiel.c:4223` |
+| 0 | Free | alloc |  | Being created | The first slot with id 0xffff is taken for the new person. | `count++`<br>`alive = 100` |  | `spiel.c:10917` |
+| 1 | Dead, data kept | alloc |  | Being created | No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again. | `alive = 100` |  | `spiel.c:10923` |
+| 2 | Being created | automatic | `family_overflow` | Alive | A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code. | `ret = 0xffff` |  | `spiel.c:11253` |
+| 3 | Being created | automatic |  | Alive | The person is complete and the caller gets the slot index. | `ret = 1` |  | `spiel.c:11501` |
+| 4 | Alive | kill | `mode == 0` | Dead, data kept | The person dies. Offices are cleared, the year of death is stored, belongings are dropped, and the record stays for the family tree. | `alive = 0` | `gm_InitEntityIfValid` `gm_FreeObjectListRecursive` | `spiel.c:6872` |
+| 5 | Alive | kill | `mode != 0` | Free | The person is deleted outright. Every other slot forgets it as parent, spouse or child. | `alive = 0`<br>`count--` | `gm_FreeObjectListRecursive` | `spiel.c:6879` |
+| 6 | Dead, data kept | kill | `mode != 0` | Free | A dead person's record is finally erased. | `count--` |  | `spiel.c:6879` |
+| 7 | Dead, data kept | kill |  | Dead, data kept | Killing a dead person again with mode 0 only drops belongings once more. |  |  | `spiel.c:6878` |
+| 8 | Free | kill |  | Free | Killing an empty slot leaves it free by its id 0xffff. Its role byte is not 0xf, so the death step runs and sets it to 0xf; with mode 1 or 2 the slot is then wiped again, with mode 0 it keeps role 0xf. The population counter is not touched because the id is already 0xffff. |  |  | `spiel.c:6880` |
+| 9 | Alive | swap-identity |  | Handing over identity | This slot belongs to the heir. The dying head's record is moved in here with role 9. |  |  | `spiel.c:10807` |
+| 10 | Handing over identity | automatic |  | Dead, data kept | The old head, now in the heir's former slot, is killed with its data kept. | `alive = 0` | `gm_KillSpieler` | `spiel.c:10870` |
+| 11 | Alive | kill-all |  | Free | Opening a world removes everybody and resets the dynasty counters. | `alive = 0`<br>`count = 0` |  | `spiel.c:7055` |
+| 12 | Dead, data kept | kill-all |  | Free | Opening a world removes the dead as well. | `count = 0` |  | `spiel.c:7055` |
+| 13 | Free | kill-all |  | Free | Empty slots are rewritten as empty and the population counter is zeroed. | `count = 0` |  | `spiel.c:7065` |
 
 ## Events
 
@@ -93,7 +93,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_AllocSpieler` | C source | EXACT | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` | [`gm_AllocClientSpieler.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c) |
+| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillSpieler` | C source | RELOC | SERVER `0x10017fb0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillAllSpieler` | C source | RELOC | GOLDTL `0x00506cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
@@ -112,4 +112,4 @@ stateDiagram-v2
 
 - Role byte values seen in this file: 5, 6 and 7 are dynasty members that own a dynasty record (6 is the role the client treats as the local player for production settings, 7 is paired with it in ownership tests), 9 is the temporary role during the identity swap, 0xf is dead, 0x10, 0x15 and 0x16 are creation requests that are rewritten during allocation. Names for the remaining values are not visible here.
 - gm_KillSpieler mode 1 differs from mode 2 only by a formatted log line that is never printed in the shipped code. Mode 0 keeps the record.
-- The clients allocate through gm_AllocClientSpieler (SIZE_MISMATCH). Its GOLDTL bytes show the same slot search, reuse of role 0xf slots and counter handling (0x0050a7f5..0x0050a89c).
+- The clients allocate through gm_AllocClientSpieler. Its GOLDTL bytes show the same slot search, reuse of role 0xf slots and counter handling (0x0050a7f5..0x0050a89c).

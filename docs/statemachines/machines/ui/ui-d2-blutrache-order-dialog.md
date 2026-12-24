@@ -66,7 +66,7 @@ stateDiagram-v2
 | `selected_count` | input | int | 1 | 0..4 | Entity slots with the selected byte at +0x188 set, capped at 4. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set. |
 | `sent` | output | bool | 0 |  | cm_SendCopyEntityData was called with packet type 0xa1. |
-| `msgbox` | output | bool | 0 |  | Message box g_14b5ac8 (no character selected) was shown. |
+| `msgbox` | output | bool | 0 |  | Message box txt_TextEntries[0x41ea] (no character selected) was shown. |
 
 ## Sources
 

@@ -61,7 +61,7 @@ stateDiagram-v2
 | 10 | Key dispatch | automatic | `scancode == 19` | Waiting for key | Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected. |  | `d2_RunTradeRouteEditor` `gm_QueryEntities` | `gm_DispatchDebugSubsystemKeys.c:38` |
 | 11 | Key dispatch | automatic | `scancode == 20` | Waiting for key | Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance. |  | `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugSubsystemKeys.c:77` |
 | 12 | Key dispatch | automatic | `scancode == 21 && net_host` | Waiting for key | In a network game key Y sends system message 0x11 with a 31 dword record whose first dword is -1 and the rest 0. Its effect on the host was not read. |  | `cm_RequestSysMessage` | `gm_DispatchDebugSubsystemKeys.c:85` |
-| 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys.c:106` |
+| 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys.c:113` |
 
 ## Events
 
@@ -93,5 +93,5 @@ stateDiagram-v2
 
 ## Notes
 
-- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:51, 111); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
+- All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:50, 110); that dialog is probably unused, since nothing outside it refers to 0x005b5290.
 - Key letters are the US layout names of the scancodes.

@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Validate | A player has changed his own lobby entry, for example the colour. |  |  | `lobbycommands.c:310` |
-| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:312` |
-| 2 | Validate | automatic | `!own_id` | Refused | A player tried to change somebody else's entry. | `reply = 2` |  | `lobbycommands.c:320` |
-| 3 | Validate | automatic | `slot_taken` | Slot change dropped | The wanted slot is in use by another lobby player (search at lobbycommands.c:336-351). | `slot_kept = 1` |  | `lobbycommands.c:348` |
-| 4 | Validate | automatic |  | Stored and broadcast | The wanted slot is free or unchanged. | `slot_kept = 0`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:354` |
-| 5 | Slot change dropped | return |  | Stored and broadcast | The record with the old slot is stored and announced. The sender sees its colour jump back. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:354` |
-| 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:373` |
-| 7 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:317` |
+| 0 | Idle | request |  | Validate | A player has changed his own lobby entry, for example the colour. |  |  | `lobbycommands.c:304` |
+| 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:306` |
+| 2 | Validate | automatic | `!own_id` | Refused | A player tried to change somebody else's entry. | `reply = 2` |  | `lobbycommands.c:314` |
+| 3 | Validate | automatic | `slot_taken` | Slot change dropped | The wanted slot is in use by another lobby player (search at lobbycommands.c:330-345). | `slot_kept = 1` |  | `lobbycommands.c:342` |
+| 4 | Validate | automatic |  | Stored and broadcast | The wanted slot is free or unchanged. | `slot_kept = 0`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:348` |
+| 5 | Slot change dropped | return |  | Stored and broadcast | The record with the old slot is stored and announced. The sender sees its colour jump back. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:348` |
+| 6 | Stored and broadcast | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:367` |
+| 7 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:311` |
 
 ## Events
 
@@ -78,10 +78,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_ExPlayerRecordBroadcast` | C source | RELOC | SERVER `0x10014af0` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `lb_ExPlayerRecordBroadcast` | C source | EXACT | SERVER `0x10014af0` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
 
 ## Notes
 
-- The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:353-354), so a record change cannot set or clear ready.
+- The ready value of the stored record is copied back from the old record before the memcpy (lobbycommands.c:347-348), so a record change cannot set or clear ready.
 - The 'keep-slot' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through.
-- The file also holds a client function with the same name, see lb-client-hatred-reply-check.
+- In the clients the handler of the incite hatred privilege carried the same name until 2026-12-25, see lb-client-hatred-reply-check.

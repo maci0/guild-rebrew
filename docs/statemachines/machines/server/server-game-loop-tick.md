@@ -67,25 +67,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for all players | pass | `shutdown` | Returned | The host game asked the server to stop, and the thread ends. |  |  | `server.c:657` |
-| 1 | Clock running | pass | `shutdown` | Returned | The host game asked the server to stop, and the thread ends. |  |  | `server.c:657` |
-| 2 | Waiting for all players | pass |  | Held sync commands | A new pass starts while the clock is stopped. |  |  | `server.c:666` |
-| 3 | Clock running | pass |  | Held sync commands | A new pass starts while the clock runs. |  |  | `server.c:666` |
-| 4 | Held sync commands | automatic | `any_sync_held && !all_sync_held` | Tick due? | Only some clients have reached the sync point, so the clock is held until the rest arrive. | `hold = 1` |  | `server.c:682` |
-| 5 | Held sync commands | automatic | `any_sync_held && !put_ok` | cleanup_and_exit | A held sync command could not be returned to its client. |  |  | `server.c:695` |
-| 6 | Held sync commands | automatic | `any_sync_held` | Tick due? | Log "Usefull Sync". Flag 0x40 is cleared and the command stored at slot + 0x264154 is queued back to its own slot. | `hold = 0`<br>`forwards++`<br>`any_sync_held = 0`<br>`all_sync_held = 0` | `srv_PutConnSCommand` | `server.c:692` |
-| 7 | Held sync commands | automatic |  | Tick due? | No client waits at a sync point. | `hold = 0` |  | `server.c:676` |
-| 8 | Tick due? | automatic | `!synced && hold` | Network and commands | The clock stays stopped while some clients still wait at a sync point. |  |  | `server.c:704` |
-| 9 | Tick due? | automatic | `!synced && !all_ready` | Network and commands | The clock stays stopped until every client reported ready for the round. |  |  | `server.c:717` |
-| 10 | Tick due? | automatic | `!synced` | Advance clock | Flag 0x20 is cleared on every connected slot. | `synced = 1`<br>`all_ready = 0`<br>`next_tick = now` |  | `server.c:721` |
-| 11 | Tick due? | automatic | `hold \|\| next_tick > now` | Network and commands | It is not yet time for the next game minute, or clients wait at a sync point. |  |  | `server.c:730` |
-| 12 | Tick due? | automatic |  | Advance clock | The tick interval has passed and one game minute goes by. |  |  | `server.c:734` |
-| 13 | Advance clock | automatic | `!put_ok` | cleanup_and_exit | The new clock time could not be queued to a client. |  |  | `server.c:754` |
-| 14 | Advance clock | automatic | `hour >= 0x17` | Network and commands | Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6. | `synced = 0`<br>`year++`<br>`next_tick += tick_ms` | `srv_PutConnSCommand` `sim_SetSyncParams` | `server.c:761` |
-| 15 | Advance clock | automatic |  | Network and commands | A normal minute within the day. The next tick is scheduled. | `next_tick += tick_ms` |  | `server.c:791` |
-| 16 | Network and commands | automatic | `io_fail` | cleanup_and_exit | Network transfer or command execution failed. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:794` |
-| 17 | Network and commands | automatic | `synced` | Clock running | The pass ends with the clock running. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:814` |
-| 18 | Network and commands | automatic |  | Waiting for all players | The pass ends with the clock stopped until all clients are ready. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:814` |
+| 0 | Waiting for all players | pass | `shutdown` | Returned | The host game asked the server to stop, and the thread ends. |  |  | `server.c:640` |
+| 1 | Clock running | pass | `shutdown` | Returned | The host game asked the server to stop, and the thread ends. |  |  | `server.c:640` |
+| 2 | Waiting for all players | pass |  | Held sync commands | A new pass starts while the clock is stopped. |  |  | `server.c:649` |
+| 3 | Clock running | pass |  | Held sync commands | A new pass starts while the clock runs. |  |  | `server.c:649` |
+| 4 | Held sync commands | automatic | `any_sync_held && !all_sync_held` | Tick due? | Only some clients have reached the sync point, so the clock is held until the rest arrive. | `hold = 1` |  | `server.c:665` |
+| 5 | Held sync commands | automatic | `any_sync_held && !put_ok` | cleanup_and_exit | A held sync command could not be returned to its client. |  |  | `server.c:678` |
+| 6 | Held sync commands | automatic | `any_sync_held` | Tick due? | Log "Usefull Sync". Flag 0x40 is cleared and the command stored at slot + 0x264154 is queued back to its own slot. | `hold = 0`<br>`forwards++`<br>`any_sync_held = 0`<br>`all_sync_held = 0` | `srv_PutConnSCommand` | `server.c:675` |
+| 7 | Held sync commands | automatic |  | Tick due? | No client waits at a sync point. | `hold = 0` |  | `server.c:659` |
+| 8 | Tick due? | automatic | `!synced && hold` | Network and commands | The clock stays stopped while some clients still wait at a sync point. |  |  | `server.c:687` |
+| 9 | Tick due? | automatic | `!synced && !all_ready` | Network and commands | The clock stays stopped until every client reported ready for the round. |  |  | `server.c:700` |
+| 10 | Tick due? | automatic | `!synced` | Advance clock | Flag 0x20 is cleared on every connected slot. | `synced = 1`<br>`all_ready = 0`<br>`next_tick = now` |  | `server.c:704` |
+| 11 | Tick due? | automatic | `hold \|\| next_tick > now` | Network and commands | It is not yet time for the next game minute, or clients wait at a sync point. |  |  | `server.c:713` |
+| 12 | Tick due? | automatic |  | Advance clock | The tick interval has passed and one game minute goes by. |  |  | `server.c:717` |
+| 13 | Advance clock | automatic | `!put_ok` | cleanup_and_exit | The new clock time could not be queued to a client. |  |  | `server.c:737` |
+| 14 | Advance clock | automatic | `hour >= 0x17` | Network and commands | Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6. | `synced = 0`<br>`year++`<br>`next_tick += tick_ms` | `srv_PutConnSCommand` `sim_SetSyncParams` | `server.c:744` |
+| 15 | Advance clock | automatic |  | Network and commands | A normal minute within the day. The next tick is scheduled. | `next_tick += tick_ms` |  | `server.c:774` |
+| 16 | Network and commands | automatic | `io_fail` | cleanup_and_exit | Network transfer or command execution failed. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:777` |
+| 17 | Network and commands | automatic | `synced` | Clock running | The pass ends with the clock running. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:797` |
+| 18 | Network and commands | automatic |  | Waiting for all players | The pass ends with the clock stopped until all clients are ready. |  | `srv_LoadBuf` `ProcessSendData` `cm_ProcessCommandQueue` | `server.c:797` |
 
 ## Events
 
@@ -124,8 +124,8 @@ stateDiagram-v2
 
 ## Notes
 
-- Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (command.c:5942, command.c:5946).
+- Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (command.c:10300, command.c:10304).
 - The tick time comparison is unsigned in the code. The simulator compares signed 32 bit values.
 - After a round end srv_AllPlayersSynced is 0 again, so the next round starts only when every slot sent system message 1 again.
-- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (command.c:6031). See ls-net-sync-flags in the loadsave slice.
+- The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (command.c:10398). See ls-net-sync-flags in the loadsave slice.
 - SERVERDE sleeps 15 ms per pass.

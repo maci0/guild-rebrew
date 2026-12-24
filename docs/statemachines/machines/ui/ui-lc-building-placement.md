@@ -68,12 +68,12 @@ stateDiagram-v2
 | Collect sites |  | choice | Unused construction sites of the building's kind are collected; each gets a waving pennant tinted 0xc0a080 and the one nearest to the camera is remembered. |  |
 | Load ghost |  | choice | Scene lighting is refreshed, mouse buttons are cleared, the key scancode is set to 0x32 and a randomly chosen variant is loaded as the ghost at the position of the last pennant site, aligned to the terrain and tinted by whether a site is near. |  |
 | City scroll map |  | choice | d2_RunCityScrollMapDialog shows the town map with the pennant sites. On the first frame it always opens because the scancode was preset to 0x32. |  |
-| Placing ghost |  | normal | The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at g_14ab2e4 and is red. On the first pass it also gets transparency key 0xdd. |  |
+| Placing ghost |  | normal | The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at txt_TextEntries[0x17f1] and is red. On the first pass it also gets transparency key 0xdd. |  |
 | Cost confirmation |  | choice | A message box shows the building name, its cost for the local player and a prototype value at +0x243; closing is requested either way. |  |
 | Closing |  | choice | main_RunFrameLoop has returned 0. The ghost and the pennants are destroyed on both paths; with a result the ghost goes after the variant path is copied (0x00599318). |  |
 | Site chosen |  | final | Returns the site object; name_aus holds the variant path picked at the start. |  |
 | Cancelled |  | final | Returns 0 without building. Covers the refused duplicate warning, a missing site prefix, a refused cost and closing the map or right-clicking. |  |
-| No free site |  | final | No unused construction site exists for this building; the message box text at g_14ab2e0 is shown and 0 is returned. |  |
+| No free site |  | final | No unused construction site exists for this building; the message box text at txt_TextEntries[0x17f0] is shown and 0 is returned. |  |
 | Model missing |  | final | No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportClientMessage and 0 is returned. |  |
 
 ## Transitions
@@ -93,7 +93,7 @@ stateDiagram-v2
 | 10 | City scroll map | automatic | `!map_pick && first_map` | Closing | Closing the map the first time without a pick ends placement after this frame. | `first_map = 0`<br>`close_req = 1`<br>`result = 0` | `d2_RunCityScrollMapDialog` | `0x00598f57` |
 | 11 | City scroll map | automatic | `!map_pick && !first_map` | Placing ghost | Closing a later map leaves the ghost where it was. |  | `d2_RunCityScrollMapDialog` | `0x00598f61` |
 | 12 | Placing ghost | frame | `near_site` | Placing ghost | The ghost is on or next to a free site: it snaps to the site, takes the site's rotation and is green. | `colour = 1` | `d3_FindNearestSceneObject` `d3_TransformPoint` `d3_SetNodePosition` `d3_ComputeObjectYawToTarget` `d3_SetObjectRotation` `d2_ShowStatusBanner` `d3_SetSubtreeColor` `d3_UpdateCameraController` `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_AlignObjectToTerrain` `d3_BuildEulerRotationMatrix` `main_RunFrameLoop` | `0x00598f85` |
-| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at g_14ab2e4. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3_SetSubtreeColor` `d3_UpdateCameraController` `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_SetNodePosition` `d3_AlignObjectToTerrain` `d3_BuildEulerRotationMatrix` `main_RunFrameLoop` | `0x00598ff5` |
+| 13 | Placing ghost | frame | `!near_site` | Placing ghost | No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1]. | `colour = 2` | `d3_FindNearestSceneObject` `d2_ShowStatusBanner` `d3_SetSubtreeColor` `d3_UpdateCameraController` `d3sm_RaycastScreenPoint` `d3_GridPointToWorld` `d3_SetNodePosition` `d3_AlignObjectToTerrain` `d3_BuildEulerRotationMatrix` `main_RunFrameLoop` | `0x00598ff5` |
 | 14 | Placing ghost | map-button |  | City scroll map | The player opens the city scroll map to jump to another site. |  |  | `0x00598ee5` |
 | 15 | Placing ghost | right-release |  | Closing | Right click gives up placement. | `close_req = 1`<br>`result = 0` |  | `0x0059902d` |
 | 16 | Placing ghost | left-click | `near_site` | Cost confirmation | The player clicks while the ghost sits on a site and is asked to pay the cost. |  | `gm_CalcBuildingCost` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00599194` |
@@ -138,7 +138,7 @@ stateDiagram-v2
 
 ## Notes
 
-- lc_GebaeudeAusrichten is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the flow was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.
+- The flow of lc_GebaeudeAusrichten was read from GOLDTL 0x005988b0 to 0x0059934d. GOLDDETL 0x0057e060 was disassembled too: its 789 instructions equal the GOLDTL ones after masking addresses (only trailing padding differs), and the same strings are pushed.
 - The variant returned in name_aus is drawn once before the loop (frame slot 0x28, 0x00598b47), while the ghost model is drawn separately (0x00598d7d), so the model shown during placement can differ from the one returned.
 - The ghost load block runs only once: the reload flag (frame slot 0x58) is cleared at 0x00598ee1 and never set again, so its destroy-and-reload branch for an existing ghost is unreachable.
 - Right release, a refused cost and a first map close all only set d2_DialogCloseRequested; the rest of the frame still runs before main_RunFrameLoop (handler 0x005988b0, flags 0x657c7) returns 0.

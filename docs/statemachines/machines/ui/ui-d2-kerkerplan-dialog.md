@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL and GOLDDETL are NEAR_MATCHING, GOLD is SIZE_MISMATCH. The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
+- The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.
 - GOLD 0x005a3b90 was read and has the same flow: gm_QueryEntities(list, 1, 0, 0xba) at 0x005a3ba3, form "locations\kerker\kerkerplan" (0x62bffc) at 0x005a3bb5, texts 0x19ad, 0x19ae per entry and 0x19af when none, slot walk 0x770b80..0x7d5f80 in steps of 0x21c (0x005a3be6..0x005a3c1d), loop flags 0x677c7, then d3_EndCameraAndUiMode and d2_DestroyForm (the GOLD name of the form destroy call, 0x005a3c5f).

@@ -47,7 +47,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
 | May open? |  | choice | The owner must be free to act and the building needs a weapon store. |  |
-| Not opened |  | final | The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message g_14aba98 says that no store exists. |  |
+| Not opened |  | final | The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message txt_TextEntries[0x19de] says that no store exists. |  |
 | Nothing selected |  | normal | Store grid and worker rows are shown and redrawn every frame. No tick is pending. |  |
 | Selection pending |  | normal | At least one item or gear slot is ticked. The next click on a worker or into the list acts on it. |  |
 | Closed |  | final | The form is destroyed and the camera mode ends. |  |
@@ -57,13 +57,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not open | open |  | May open? | The owner opens the equipment view of a building. |  | `d2_CheckOwnerBlocked` `gm_QueryEntities` | `d2_RunEquipmentDialog.c:81` |
-| 1 | May open? | automatic | `owner_blocked \|\| !has_store` | Not opened | The owner is blocked, or there is no store and message g_14aba98 says so. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:90` |
+| 1 | May open? | automatic | `owner_blocked \|\| !has_store` | Not opened | The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:90` |
 | 2 | May open? | automatic |  | Nothing selected | The dialog opens with header text 0x19db. |  | `d2_LoadForm` `d2_ResetTrainingRows` `d2_ResetBuildingUiSlots` `d2_CreateWindowScrollbar` | `d2_RunEquipmentDialog.c:94` |
 | 3 | Nothing selected | mark-item |  | Selection pending | The player ticks a weapon in the store or a gear slot of a worker. The next click decides who gets it or where it goes. |  | `d2_SyncProduktionSlotGrid` `d2_UpdateTrainingRows` | `d2_RunEquipmentDialog.c:124` |
 | 4 | Selection pending | mark-item |  | Selection pending | The player ticks something else as well. |  | `d2_UpdateTrainingRows` | `d2_RunEquipmentDialog.c:221` |
-| 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message g_14aba94. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:168` |
-| 6 | Selection pending | click-worker | `worker_armed` | Selection pending | The worker already carries a weapon; message g_14aba9c. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:141` |
-| 7 | Selection pending | click-worker | `!fits_worker` | Selection pending | This kind of worker may not carry the item; message g_14abaa0. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:164` |
+| 5 | Selection pending | click-worker | `!item_is_weapon` | Selection pending | The ticked item is not a weapon; message txt_TextEntries[0x19dd]. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:168` |
+| 6 | Selection pending | click-worker | `worker_armed` | Selection pending | The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:141` |
+| 7 | Selection pending | click-worker | `!fits_worker` | Selection pending | This kind of worker may not carry the item; message txt_TextEntries[0x19e0]. |  | `d2_ShowModalMessageBox` | `d2_RunEquipmentDialog.c:164` |
 | 8 | Selection pending | click-worker |  | Selection pending | One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered. | `handed_out++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `d2_SetElementValue` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `d2_RunEquipmentDialog.c:147` |
 | 9 | Selection pending | click-take-back |  | Selection pending | Every ticked gear slot of every worker goes back to the store. | `taken_back++` | `cm_BeginCommandSync` `cm_SendSellObjekt` `cm_EndCommandSync` `ch_UpdateHeldObjectAttachment` | `d2_RunEquipmentDialog.c:222` |
 | 10 | Selection pending | right-click |  | Nothing selected | The first right click only clears all ticks. |  | `CountDisplayCounters` `ResetDisplayCounters` `d2_SetElementValue` | `d2_RunEquipmentDialog.c:270` |

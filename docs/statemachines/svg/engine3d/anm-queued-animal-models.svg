@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 563 470" width="563" height="470" role="img" aria-labelledby="t d" data-machine="anm-queued-animal-models" data-body="0 74 563 396">
-<title id="t">Queued animal models</title><desc id="d">Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.</desc>
+<title id="t">Queued animal models</title><desc id="d">Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

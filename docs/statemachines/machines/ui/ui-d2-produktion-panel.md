@@ -77,7 +77,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body is SIZE_MISMATCH on GOLDTL and GOLDDETL. All transitions were read from the GOLDTL bytes.
+- All transitions were read from the GOLDTL bytes.
 - Teardown writes -1 to the fields +0x2c, +0x30, +0x34, +0x38, +0x3c to +0x48 and +0x4c of each remaining entry whose window id is not negative (0x005952ef to 0x00595312).
 - Each ingredient image gets overlay 0x74f (not in stock), 0x74e (too little) or 0x74d (enough). The product badge is 0x750 plus the worst ingredient status.
 - The building is d2_VisitedBuilding when set, otherwise d2_InteriorBuilding (0x00594de6). The function never uses its fourth argument: the listing 0x00594de0 to 0x00595328 reads only the stack slots of arguments one to three.

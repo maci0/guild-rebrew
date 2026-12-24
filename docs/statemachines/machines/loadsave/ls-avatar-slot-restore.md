@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_LoadAvatarStates` | C source | RELOC | GOLDTL `0x004ef0d0` | [`ls_LoadAvatarStates.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c) |
+| `ls_LoadAvatarStates` | C source | RELOC | GOLDTL `0x004ef0d0` | [`ls_LoadAvatarStates.c`](../../../../src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c) |
 
 ## Notes
 

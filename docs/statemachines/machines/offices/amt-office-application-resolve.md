@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The C body is SIZE_MISMATCH. All transitions were read from GoldTL 0x004e99e0 to 0x004e9eda. The C body agrees with the native control flow.
+- All transitions were read from GoldTL 0x004e99e0 to 0x004e9eda. The C body agrees with the native control flow.
 - The slot list is the snapshot taken by the caller. A seat vacated in pass 1 still has status 2 in the snapshot and is not filled in pass 2 of the same call.
 - Each pass ends early once its counter reaches 0. In pass 2 the counter is only lowered for status 3 slots with a nonzero applicant count (0x004e9c9e to 0x004e9caf), so the early exit only triggers when every vacant seat had applicants.
 - Every command is followed by a loop on cm_GetCommandStatus and cm_StepCommandQueue unless amt_SendOfficeCommand returned -1.

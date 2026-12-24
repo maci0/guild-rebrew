@@ -134,6 +134,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD status is NEAR_MATCHING; GOLDTL and GOLDDETL match the C body used here.
+- The C body is the evidence used here.
 - The range test at line 65 (guild_type < 0x1e && guild_type > 0x21) can never be true, so any other office code falls into the 0x1a category branch.
 - On the donation path reached from the repair branch the d field of order1 is 1; from the furnishing branch it is also 1 (flag).

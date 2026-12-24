@@ -66,6 +66,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x005b5290 is NEAR_MATCHING. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.
+- GOLDTL 0x005b5290. The loop flags 0x277c7, the modulo 8 test at 0x005b5302, the cell type compares and the counter increment at 0x005b5460 were read from the native code and agree with the C.
 - The meaning of the cell types is not named in the code.
 - d2_ShowSupermap (0x005b5290) is referenced only from inside itself (its own address passed to main_RunFrameLoop at 0x005b52c4 and 0x005b547c); no other call, jump or data reference exists in GoldTL, so the dialog is probably unused in the shipped game.

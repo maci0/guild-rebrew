@@ -80,6 +80,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL 0x00448b10 (SIZE_MISMATCH). Only GOLDTL has an address for this function.
+- Read from GOLDTL 0x00448b10. Only GOLDTL has an address for this function.
 - The key letters are the standard PC set 1 scancodes; the game does not name them.
 - Callers: d3_UpdateFreeCameraInput (call at 0x004495cf) and d3_HandleDebugObjectInput (call at 0x00449a77). Neither of those two (0x00449130, 0x00449630) has a call reference or a stored pointer anywhere in the GOLDTL image, so the shipped game never reaches these hotkeys.

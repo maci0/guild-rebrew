@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Expanding | update | `elapsed < duration` | Expanding | The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added. | `ret = 1`<br>returns `1` |  | `d3_UpdateExplosionParticles.c:49` |
-| 1 | Expanding | update |  | Burned out | The current tick has reached start time plus duration, which ends the explosion. | `ret = 0`<br>returns `0` |  | `d3_UpdateExplosionParticles.c:60` |
+| 0 | Expanding | update | `elapsed < duration` | Expanding | The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added. | `ret = 1`<br>returns `1` |  | `d3_tools.c:1872` |
+| 1 | Expanding | update |  | Burned out | The current tick has reached start time plus duration, which ends the explosion. | `ret = 0`<br>returns `0` |  | `d3_tools.c:1882` |
 
 ## Events
 
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateExplosionParticles` | C source | RELOC | GOLDTL `0x00417bf0` | [`d3_UpdateExplosionParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateExplosionParticles.c) |
+| `d3_UpdateExplosionParticles` | C source | RELOC | GOLDTL `0x00417bf0` | [`d3_tools.c`](../../../../src/Develop/Units/d3_tools/d3_tools.c) |
 
 ## Notes
 

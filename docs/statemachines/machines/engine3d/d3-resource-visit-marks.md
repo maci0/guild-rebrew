@@ -69,10 +69,10 @@ stateDiagram-v2
 | `d3_GetAnimMemorySize` | C source | RELOC | GOLDTL `0x00459cd0` | [`d3_GetAnimMemorySize.c`](../../../../src/Develop/Units/d3/d3_GetAnimMemorySize.c) |
 | `d3_PrecacheObjectTextures` | C source | EXACT | GOLDTL `0x00443270` | [`d3_PrecacheObjectTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheObjectTextures.c) |
 | `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLDTL `0x00443230` | [`d3_PrecacheAllSceneTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c) |
-| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLD `0x00447860` | [`d3_PrecacheSceneTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheSceneTextures.c) |
+| `d3_PrecacheAllSceneTextures` | C source | RELOC | GOLD `0x00447860` | [`d3_PrecacheAllSceneTextures.c`](../../../../src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c) |
 
 ## Notes
 
-- TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures (line 25) both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (d3_PrecacheSceneTextures.c:18, d3_PrecacheObjectTextures.c:12).
+- TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures (line 25) both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (d3_PrecacheAllSceneTextures.c:19, d3_PrecacheObjectTextures.c:12).
 - d3_GetTextureMemorySize also marks the alias target of an alias slot (lines 26 to 33) and returns the record size sizeof(D3_TEXTURE_TL), not the pixel data size.
 - d3_GetSceneMemorySize clears all marks unless keep is passed (line 20) and walks objects with mask flags | 0x114.

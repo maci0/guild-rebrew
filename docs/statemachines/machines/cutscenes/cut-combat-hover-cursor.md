@@ -90,4 +90,4 @@ stateDiagram-v2
 
 - Weapon names are from the object prototype data (A_Obj.dat, English name text id * 2 + 0x9a8, read from the game's text data).
 - Line 144 would show the weapon pointer over own men with the right shift key, but line 88 counts no selected fighter while the key is held, so that case cannot occur.
-- The GOLDDETL build of this function is NEAR_MATCHING; the GOLDTL build used here matches.
+- The GOLDTL build of this function was used here.

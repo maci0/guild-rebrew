@@ -4,7 +4,7 @@ Generated from [`data/engine3d/anm-queued-animal-models.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through gv_SpawnIfPending, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.
+Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue, which keeps them in the model cache, and later released again through d3_ReleaseModelIfUsed, which calls d3_ReleaseAGFMesh. The queue count only grows. In GOLDTL none of the three functions is reached from outside this file.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/anm-queued-animal-models)
 
@@ -43,7 +43,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | queue |  | Models waiting | One model is acquired by name and appended at the current count. | `count += 1` | `d3_AcquireModel` | `anm_animal_queue.c:14` |
-| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to gv_SpawnIfPending, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0. |  | `gv_SpawnIfPending` `d3_ReleaseAGFMesh` | `anm_animal_queue.c:25` |
+| 1 | Models waiting | spawn |  | Handed over | Every non-null entry is passed to d3_ReleaseModelIfUsed, which drops one model reference (d3_ReleaseAGFMesh, freeing the model at 0) when the count at +0x1e0 is above 0, and the entry is then set to 0. |  | `d3_ReleaseModelIfUsed` `d3_ReleaseAGFMesh` | `anm_animal_queue.c:25` |
 | 2 | Nothing queued | spawn |  | Nothing queued | With a count of 0 the loop does nothing. |  |  | `anm_animal_queue.c:23` |
 | 3 | Handed over | spawn |  | Handed over | The loop walks the zeroed entries and passes nothing on. |  |  | `anm_animal_queue.c:23` |
 | 4 | any state | queue-defaults |  | Models waiting | Earlier entries are released first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein). | `count += 7` | `anm_SpawnQueuedAnimals` `anm_QueueAnimalModel` | `anm_animal_queue.c:37` |
@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |
-| `anm_SpawnQueuedAnimals` | C source | RELOC | GOLDTL `0x004bcae0` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |
-| `anm_QueueDefaultAnimalModels` | C source | RELOC | GOLDTL `0x004bcb20` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |
+| `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
+| `anm_SpawnQueuedAnimals` | C source | RELOC | GOLDTL `0x004bcae0` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
+| `anm_QueueDefaultAnimalModels` | C source | RELOC | GOLDTL `0x004bcb20` | [`anm_animal_queue.c`](../../../../src/Develop/DieGildeAddOn/game/anm_animal_queue.c) |
 
 ## Notes
 

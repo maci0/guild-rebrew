@@ -52,17 +52,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No query | query | `tables_loaded` | Reading filters | A new query starts: max id 0x7fff, any owner, any type, any state, no flags. | `flag1 = 0`<br>`flag2 = 0`<br>`active = 1` |  | `gm_QueryEntities.c:43` |
-| 1 | No query | query |  | No result | The object tables are not loaded yet. Nothing is changed and null is returned. |  |  | `gm_QueryEntities.c:29` |
-| 2 | Query running | query | `tables_loaded` | Reading filters | A new query replaces the running one. Queries do not nest: there is one global cursor. | `flag1 = 0`<br>`flag2 = 0` |  | `gm_QueryEntities.c:43` |
-| 3 | No result | query | `tables_loaded` | Reading filters | The game looks for an object again after a search without result. All filters are reset. | `flag1 = 0`<br>`flag2 = 0`<br>`active = 1` |  | `gm_QueryEntities.c:43` |
-| 4 | Reading filters | arg | `args_left > 0 && op == 7` | Reading filters | Opcode 7: search all object instances instead of one container. | `flag1 = 1`<br>`args_left--` |  | `gm_QueryEntities.c:78` |
-| 5 | Reading filters | arg | `args_left > 0 && op == 6` | Reading filters | Opcode 6: the search also descends into the contents of each object it visits (list at +0x14). | `flag2 = 1`<br>`args_left--` |  | `gm_QueryEntities.c:75` |
-| 6 | Reading filters | arg | `args_left > 0` | Reading filters | Opcodes 0, 1, 3 and 4 take a value (type id, owner, type word, state); 5 makes objects match by default so that only the set filters can reject them; 2 does nothing. | `args_left--` |  | `gm_QueryEntities.c:53` |
-| 7 | Reading filters | arg |  | Pick the list | It is now known what kind of object is wanted. All filter arguments are read, and the list to search is chosen next. |  |  | `gm_QueryEntities.c:85` |
-| 8 | Pick the list | automatic | `flag1 && flag2` | No result | Flags 1 and 2 together are invalid, since the array scan cannot descend into contents. This build returns null silently where the server build logs a message; gm_QueryActive stays 1 and the cursor keeps its old value. |  |  | `gm_QueryEntities.c:89` |
-| 9 | Pick the list | automatic | `flag1 \|\| has_list` | Query running | The cursor is set to the list (the global instance table for flag 1) and gm_NextEntityQueryMatch fetches the first match, which may be null when nothing matches. | `active = 0` | `gm_NextEntityQueryMatch` | `gm_QueryEntities.c:102` |
-| 10 | Pick the list | automatic |  | No result | Nothing can be found, because the caller named no container to search in. gm_QueryActive stays 1. |  |  | `gm_QueryEntities.c:97` |
+| 0 | No query | query | `tables_loaded` | Reading filters | A new query starts: max id 0x7fff, any owner, any type, any state, no flags. | `flag1 = 0`<br>`flag2 = 0`<br>`active = 1` |  | `spiel.c:2970` |
+| 1 | No query | query |  | No result | The object tables are not loaded yet. Nothing is changed and null is returned. |  |  | `spiel.c:2956` |
+| 2 | Query running | query | `tables_loaded` | Reading filters | A new query replaces the running one. Queries do not nest: there is one global cursor. | `flag1 = 0`<br>`flag2 = 0` |  | `spiel.c:2970` |
+| 3 | No result | query | `tables_loaded` | Reading filters | The game looks for an object again after a search without result. All filters are reset. | `flag1 = 0`<br>`flag2 = 0`<br>`active = 1` |  | `spiel.c:2970` |
+| 4 | Reading filters | arg | `args_left > 0 && op == 7` | Reading filters | Opcode 7: search all object instances instead of one container. | `flag1 = 1`<br>`args_left--` |  | `spiel.c:3005` |
+| 5 | Reading filters | arg | `args_left > 0 && op == 6` | Reading filters | Opcode 6: the search also descends into the contents of each object it visits (list at +0x14). | `flag2 = 1`<br>`args_left--` |  | `spiel.c:3002` |
+| 6 | Reading filters | arg | `args_left > 0` | Reading filters | Opcodes 0, 1, 3 and 4 take a value (type id, owner, type word, state); 5 makes objects match by default so that only the set filters can reject them; 2 does nothing. | `args_left--` |  | `spiel.c:2980` |
+| 7 | Reading filters | arg |  | Pick the list | It is now known what kind of object is wanted. All filter arguments are read, and the list to search is chosen next. |  |  | `spiel.c:3012` |
+| 8 | Pick the list | automatic | `flag1 && flag2` | No result | Flags 1 and 2 together are invalid, since the array scan cannot descend into contents. This build returns null silently where the server build logs a message; gm_QueryActive stays 1 and the cursor keeps its old value. |  |  | `spiel.c:3016` |
+| 9 | Pick the list | automatic | `flag1 \|\| has_list` | Query running | The cursor is set to the list (the global instance table for flag 1) and gm_NextEntityQueryMatch fetches the first match, which may be null when nothing matches. | `active = 0` | `gm_NextEntityQueryMatch` | `spiel.c:3029` |
+| 10 | Pick the list | automatic |  | No result | Nothing can be found, because the caller named no container to search in. gm_QueryActive stays 1. |  |  | `spiel.c:3024` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`gm_QueryEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_QueryEntities.c) |
+| `gm_QueryEntities` | C source | RELOC | GOLDTL `0x00502cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

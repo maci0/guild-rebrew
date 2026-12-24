@@ -47,12 +47,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Awaiting the day | start | `exists == 0` | Over | The condemned person died before the day came. |  |  | `cut_PlayHinrichtung.c:60` |
-| 1 | Awaiting the day | start |  | Place of execution | The crowd gathers. In one of three cases it rains. |  | `cut_StartSceneCutscene` `evt_StartGfxScript` `d3_CreateSceneRain` | `cut_PlayHinrichtung.c:68` |
-| 2 | Place of execution | step | `is_host` | Execution | The host takes all health from the condemned person and the method is shown. | `alive = 0`<br>`wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `gm_ApplyEntityHealthDelta` `evt_StartGfxScript` | `cut_PlayHinrichtung.c:115` |
-| 3 | Place of execution | step |  | Execution | Other machines only show the scene. | `wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `evt_StartGfxScript` | `cut_PlayHinrichtung.c:117` |
-| 4 | Execution | step |  | End of the scene | The player has seen enough. |  | `cut_FadeToBlack` | `cut_PlayHinrichtung.c:133` |
-| 5 | End of the scene | step |  | Over | Music and weather return to normal. |  | `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_PlayHinrichtung.c:140` |
+| 0 | Awaiting the day | start | `exists == 0` | Over | The condemned person died before the day came. |  |  | `cut_PlayHinrichtung.c:58` |
+| 1 | Awaiting the day | start |  | Place of execution | The crowd gathers. In one of three cases it rains. |  | `cut_StartSceneCutscene` `evt_StartGfxScript` `d3_CreateSceneRain` | `cut_PlayHinrichtung.c:66` |
+| 2 | Place of execution | step | `is_host` | Execution | The host takes all health from the condemned person and the method is shown. | `alive = 0`<br>`wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `gm_ApplyEntityHealthDelta` `evt_StartGfxScript` | `cut_PlayHinrichtung.c:113` |
+| 3 | Place of execution | step |  | Execution | Other machines only show the scene. | `wait_ms = method == 0 ? 14000 : method == 3 ? 15000 : method == 4 ? 10000 : 12000` | `evt_StartGfxScript` | `cut_PlayHinrichtung.c:115` |
+| 4 | Execution | step |  | End of the scene | The player has seen enough. |  | `cut_FadeToBlack` | `cut_PlayHinrichtung.c:131` |
+| 5 | End of the scene | step |  | Over | Music and weather return to normal. |  | `cut_CleanupCutscene` `msx_RestoreMusicIfAllowed` | `cut_PlayHinrichtung.c:138` |
 
 ## Events
 

@@ -107,10 +107,10 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GoldTL bytes at 0x5305d0 (SIZE_MISMATCH in all three client editions). The native control flow agrees with the C source.
+- Read from the GoldTL bytes at 0x5305d0. The native control flow agrees with the C source.
 - One click can combine several reactions in the code (for example camera flight plus building focus); the dispatcher shows the main one per target.
 - sv_ClearObjectSelection clears d2_SelectedPerson, the selected flag of all 0x300 entity slots and sv_SelectedPersonCount.
 - The purpose of sv_SelectionGuardFlag is not visible in this function.
 - Every handled click on a scene object stores the hovered Gebaeude and the hovered Objekt (either may be null) into the two selection globals at 0x7e2aa0 and 0x7e2a9c, so clicking something else drops the previous building or item selection.
 - With addresses masked, GoldDETL 0x518f50 is instruction for instruction equal to GoldTL. Gold 0x52aea0 is equal except for the flag test of the camera flight: Gold tests bit 1 of +0x211 (0x0052b0fb) where GoldTL tests bit 0x40 of +0x214 (0x0053082b).
-- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuildingEntity, d2_EnteredBuildingObjekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.
+- The building-entry path (d2_InsideBuildingActive with d2_EnteredBuilding.entity, d2_EnteredBuilding.objekt and its name) looks up the entrance object by name with d3_FindSceneObject(0, 0x60, 0, name) and clears the flag.

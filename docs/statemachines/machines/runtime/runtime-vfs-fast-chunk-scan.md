@@ -77,9 +77,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `vfs_OpenFastChunk` | C source | RELOC | GOLDTL `0x0044f190` | [`vfs_OpenFastChunk.c`](../../../../src/Develop/Units/vfs/vfs_OpenFastChunk.c) |
-| `vfs_SeekFastChunkOffset` | C source | RELOC | GOLDTL `0x0044f010` | [`vfs_SeekFastChunkOffset.c`](../../../../src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c) |
-| `vfs_ReadStreamToken` | C source | RELOC | GOLDTL `0x0044d770` | [`vfs_ReadStreamToken.c`](../../../../src/Develop/Units/vfs/vfs_ReadStreamToken.c) |
+| `vfs_OpenFastChunk` | C source | RELOC | GOLDTL `0x0044f190` | [`vfs_OpenFastChunk.c`](../../../../src/Develop/Units/d3/vfs_OpenFastChunk.c) |
+| `vfs_SeekFastChunkOffset` | C source | RELOC | GOLDTL `0x0044f010` | [`vfs_SeekFastChunkOffset.c`](../../../../src/Develop/Units/d3/vfs_SeekFastChunkOffset.c) |
+| `vfs_ReadStreamToken` | C source | RELOC | GOLDTL `0x0044d770` | [`vfs_ReadStreamToken.c`](../../../../src/Develop/Units/d3/vfs_ReadStreamToken.c) |
 
 ## Notes
 

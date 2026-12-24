@@ -44,7 +44,7 @@ stateDiagram-v2
 | Not running |  | initial | The function has not been called yet, so nothing of this dialog is on screen. |  |
 | Slot list loop |  | normal | The player sees the list of save slots and can pick one to save into. Frame mask is the saved main_LoopFlags. Header text 0x1c58, scrollbar on window 1, rows filled by d2_PopulateSaveSlotList. |  |
 | Editing slot name |  | normal | The player types the name of the save directly in the chosen row. The slot row is hidden and d2_EditSlotTextInput runs at the row position. |  |
-| Overwrite question |  | normal | The chosen slot already holds a save, so the game asks whether to replace it. Message box with text g_14ac64c and flags 0x101. |  |
+| Overwrite question |  | normal | The chosen slot already holds a save, so the game asks whether to replace it. Message box with text txt_TextEntries[0x1ccb] and flags 0x101. |  |
 | Closed |  | final | The save screen is gone. The function always returns 0, whether or not a save was written. d2_DestroyForm, returns 0. |  |
 
 ## Transitions
@@ -59,7 +59,7 @@ stateDiagram-v2
 | 5 | Editing slot name | name-entered |  | Slot list loop | The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `d2_OpenMessageBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:162` |
 | 6 | Overwrite question | overwrite-yes |  | Slot list loop | The player accepted the overwrite: a wait box appears, the old save is replaced, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `d2_OpenMessageBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:162` |
 | 7 | Overwrite question | overwrite-no |  | Slot list loop | The player kept the old save. The row is shown again and the list stays open. |  | `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:170` |
-| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSaveGameDialog.c:169` |
+| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSaveGameDialog.c:174` |
 | 9 | Slot list loop | frame |  | Slot list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSaveGameDialog.c:133` |
 
 ## Events

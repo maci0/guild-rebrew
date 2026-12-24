@@ -151,7 +151,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No command line | parse | `!label_ok` | No command line | Command lines are switched off, or the label is missing or too long, so the entry has no effects. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:285` |
+| 0 | No command line | parse | `!label_ok` | No command line | Command lines are switched off, or the label is missing or too long, so the entry has no effects. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:290` |
 | 1 | No command line | parse | `group_given && !group_ok` | No command line | The line refers to a person group that does not exist or was never filled, so none of its commands run. | returns `0` |  | `hst_ParseCommandline_1st_Pass.c:297` |
 | 2 | No command line | parse |  | Reading words | The group is found (or none is needed) and the commands are read. |  |  | `hst_ParseCommandline_1st_Pass.c:297` |
 | 3 | Reading words | word |  | Find the command | A complete word is looked up in the command table. |  |  | `hst_ParseCommandline_1st_Pass.c:297` |
@@ -251,7 +251,7 @@ stateDiagram-v2
 | `hst_CmdAmtstraegerInventarPlus` | C source | RELOC | GOLDTL `0x004b0a90` | [`hst_CmdAmtstraegerInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c) |
 | `hst_HandleGesetz` | C source | RELOC | GOLDTL `0x004b0b30` | [`hst_HandleGesetz.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c) |
 | `hst_HandleGesetzRel` | C source | RELOC | GOLDTL `0x004b0c90` | [`hst_HandleGesetzRel.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c) |
-| `cm_ParseChurchDebugArgument` | C source | RELOC | GOLDTL `0x004b0e80` | [`cm_ParseChurchDebugArgument.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c) |
+| `cm_ParseChurchDebugArgument` | C source | RELOC | GOLDTL `0x004b0e80` | [`cm_ParseChurchDebugArgument.c`](../../../../src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c) |
 | `hst_HandleAufruhr` | C source | RELOC | GOLDTL `0x004b1110` | [`hst_HandleAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleAufruhr.c) |
 | `hst_HandleGildensitzeBrach` | C source | RELOC | GOLDTL `0x004b11a0` | [`hst_HandleGildensitzeBrach.c`](../../../../src/Develop/DieGildeAddOn/game/hst_HandleGildensitzeBrach.c) |
 | `hst_AdjustMarketCategoryPrices` | C source | RELOC | GOLDTL `0x004b1320` | [`hst_AdjustMarketCategoryPrices.c`](../../../../src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c) |

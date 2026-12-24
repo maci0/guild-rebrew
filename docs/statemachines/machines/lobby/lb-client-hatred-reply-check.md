@@ -1,10 +1,10 @@
-# Client function at the lb_ExPlayerRecordBroadcast address
+# Incite hatred privilege check
 
 Generated from [`data/lobby/lb-client-hatred-reply-check.json`](../../data/lobby/lb-client-hatred-reply-check.json). Do not edit.
 
 [Atlas](../../README.md) / [lobby](README.md) / [All systems of the game](../app/game-systems.md) / [Multiplayer lobby overview](lobby-overview.md)
 
-The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby. It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code. Its game role is not established.
+Client handler of privilege 37 (generate hatred between 2 people). It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/lb-client-hatred-reply-check)
 
@@ -14,7 +14,7 @@ The client builds contain a function that the source lists under the name lb_ExP
 
 Reviewed: a second reader compared every transition with the code.
 
-![Client function at the lb_ExPlayerRecordBroadcast address](../../svg/lobby/lb-client-hatred-reply-check.svg)
+![Incite hatred privilege check](../../svg/lobby/lb-client-hatred-reply-check.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `(mode == 1 \|\| mode == 3) && !kind24` | Returns 1 | The character's byte +0x166 is not 0x18. What that byte means is unknown. | `ret = 1` |  | `lobbycommands.c:390` |
-| 1 | Idle | call | `(mode == 1 \|\| mode == 3) && flag200` | Returns 9 | The character has flag 0x200. Meaning unknown. | `ret = 9` |  | `lobbycommands.c:393` |
-| 2 | Idle | call | `mode == 1 \|\| mode == 3` | Returns 2 | The checks pass. Only mode 3 opens the dialog (lobbycommands.c:395-397). | `ret = 2` | `d2_ShowIncitingHatredDialog` | `lobbycommands.c:398` |
-| 3 | Idle | call | `(mode == 2 \|\| mode == 4) && flag100 && has_other && kind24` | Returns 0xa | The second character exists and passes the same byte test. Only mode 4 opens the dialog; mode 2 may format a text instead (lobbycommands.c:412-415). | `ret = 0xa` | `d2_ShowIncitingHatredDialog` | `lobbycommands.c:410` |
-| 4 | Idle | call |  | Returns 1 | Any other case, including an unknown mode. | `ret = 1` |  | `lobbycommands.c:418` |
-| 5 | Returns 1 | return |  | Idle | The caller gets the default answer 1; its game meaning is unknown. |  |  | `lobbycommands.c:420` |
-| 6 | Returns 9 | return |  | Idle | The caller gets the answer 9 for a character with flag 0x200; its game meaning is unknown. |  |  | `lobbycommands.c:393` |
-| 7 | Returns 2 | return |  | Idle | The caller gets the answer 2: modes 1 and 3 passed the checks. |  |  | `lobbycommands.c:398` |
-| 8 | Returns 0xa | return |  | Idle | The caller gets the answer 0xa: modes 2 and 4 passed the checks. |  |  | `lobbycommands.c:415` |
+| 0 | Idle | call | `(mode == 1 \|\| mode == 3) && !kind24` | Returns 1 | The character's byte +0x166 is not 0x18. What that byte means is unknown. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege.c:22` |
+| 1 | Idle | call | `(mode == 1 \|\| mode == 3) && flag200` | Returns 9 | The character has flag 0x200. Meaning unknown. | `ret = 9` |  | `gm_HandleIncitingHatredPrivilege.c:25` |
+| 2 | Idle | call | `mode == 1 \|\| mode == 3` | Returns 2 | The checks pass. Only mode 3 opens the dialog (gm_HandleIncitingHatredPrivilege.c:27-29). | `ret = 2` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege.c:30` |
+| 3 | Idle | call | `(mode == 2 \|\| mode == 4) && flag100 && has_other && kind24` | Returns 0xa | The second character exists and passes the same byte test. Only mode 4 opens the dialog; mode 2 may format a text instead (gm_HandleIncitingHatredPrivilege.c:44-47). | `ret = 0xa` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege.c:42` |
+| 4 | Idle | call |  | Returns 1 | Any other case, including an unknown mode. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege.c:50` |
+| 5 | Returns 1 | return |  | Idle | The caller gets the default answer 1; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege.c:52` |
+| 6 | Returns 9 | return |  | Idle | The caller gets the answer 9 for a character with flag 0x200; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege.c:25` |
+| 7 | Returns 2 | return |  | Idle | The caller gets the answer 2: modes 1 and 3 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege.c:30` |
+| 8 | Returns 0xa | return |  | Idle | The caller gets the answer 0xa: modes 2 and 4 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege.c:47` |
 
 ## Events
 
@@ -82,11 +82,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lb_ExPlayerRecordBroadcast` | C source | RELOC | GOLD `0x004f6f10` | [`lobbycommands.c`](../../../../src/Develop/DieGildeAddOn/command/lobbycommands.c) |
+| `gm_HandleIncitingHatredPrivilege` | C source | RELOC | GOLD `0x004f6f10` | [`gm_HandleIncitingHatredPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c) |
 
 ## Notes
 
-- Addresses: GOLD 0x004f6f10, GOLDTL 0x004f9300, GOLDDETL 0x004e50e0, all RELOC. The name comes from the server function compiled from the same source position (lobbycommands.c:375-421, the #else branch) and is misleading.
-- When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (lobbycommands.c:386-388 and 412-414). It is the privilege's list entry "Generate hatred between 2 people" (key _PA_UNIQUE_HASS_ERZEUGEN_LISTE), read from the game's text data, so the field holds the menu label of the privilege.
-- Unverified: the caller, the meaning of the modes, of byte +0x166 == 0x18, of flags 0x100 and 0x200 and of the return codes. The machine records the branch structure only.
-- The machine sits in the lobby slice because its source file is a lobby candidate. It likely belongs to the actions slice.
+- Addresses: GOLD 0x004f6f10, GOLDTL 0x004f9300, GOLDDETL 0x004e50e0, all RELOC. The privilege table calls it from slot 0x25, see privilege-dispatch.
+- When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (gm_HandleIncitingHatredPrivilege.c:18-20 and 44-46). It is the privilege's list entry "Generate hatred between 2 people" (key _PA_UNIQUE_HASS_ERZEUGEN_LISTE), read from the game's text data, so the field holds the menu label of the privilege.
+- Unverified: the meaning of the modes, of byte +0x166 == 0x18, of flags 0x100 and 0x200 and of the return codes. The machine records the branch structure only.
+- The machine sits in the lobby slice because the function was filed in lobbycommands.c under the name of a server function until 2026-12-25.

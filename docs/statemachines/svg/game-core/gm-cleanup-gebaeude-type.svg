@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1705 417" width="1705" height="417" role="img" aria-labelledby="t d" data-machine="gm-cleanup-gebaeude-type" data-body="0 74 1705 343">
-<title id="t">gm_CleanupBuildingEntity type dispatcher</title><desc id="d">Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.</desc>
+<title id="t">gm_FreeGebaeude type dispatcher</title><desc id="d">Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="1705" height="417" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · game-core · 8 states · 11 transitions</text>
-<text class="fa-title" x="24" y="53">gm_CleanupBuildingEntity type dispatcher</text>
+<text class="fa-title" x="24" y="53">gm_FreeGebaeude type dispatcher</text>
 <line class="fa-rule" x1="24" y1="66" x2="836.5" y2="66"/><line class="fa-rule" x1="868.5" y1="66" x2="1681" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="852.5" cy="66.0" r="7"/><circle cx="852.5" cy="66.0" r="2.4"/><line x1="859.5" y1="66.0" x2="862.5" y2="66.0"/><line x1="857.4" y1="70.9" x2="859.6" y2="73.1"/><line x1="852.5" y1="73.0" x2="852.5" y2="76.0"/><line x1="847.6" y1="70.9" x2="845.4" y2="73.1"/><line x1="845.5" y1="66.0" x2="842.5" y2="66.0"/><line x1="847.6" y1="61.1" x2="845.4" y2="58.9"/><line x1="852.5" y1="59.0" x2="852.5" y2="56.0"/><line x1="857.4" y1="61.1" x2="859.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

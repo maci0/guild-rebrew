@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- main_InitGraphicsAndUi is SIZE_MISMATCH. The branch layout above was read from the native GOLD code. The chosen index is stored back at 0x00531de6.
+- The branch layout above was read from the native GOLD code. The chosen index is stored back at 0x00531de6.
 - The rest of main_InitGraphicsAndUi (window sizing, driver start, d2_Open) was compared with the C only at the level of the call order and is not modeled here. The GOLDTL counterpart of that part is runtime-display-setup.
 - The function lives in Units/vfs/main_ShutdownClientSubsystems.c because of its address.

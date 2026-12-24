@@ -98,18 +98,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for evaluation | evaluate | `eligible` | Pick pass by building | The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set. | `ctx_want = 0`<br>`ctx_avail = 0`<br>`dispatch_ran = 0`<br>`trade_ran = 0` |  | `ai_EvaluateMeister.c:76` |
-| 1 | Waiting for evaluation | evaluate |  | Waiting for evaluation | The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled. |  |  | `ai_EvaluateMeister.c:83` |
-| 2 | Pick pass by building | automatic | `building_kind == 0` | Find the building's stores | A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction. |  | `ai_PlanMasterProduction` | `ai_EvaluateMeister.c:116` |
-| 3 | Pick pass by building | automatic | `building_kind == 1` | Find the building's stores | A raw material building (type category 2) is planned by ai_RunResourceMaster. |  | `ai_RunResourceMaster` | `ai_EvaluateMeister.c:126` |
-| 4 | Pick pass by building | automatic | `building_kind == 2` | Weapon and armor requests | Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading. |  | `ai_CalcMeisterWache` `ai_CalcMeisterDiebe` `ai_CalcMeisterRaeuber` | `ai_EvaluateMeister.c:131` |
-| 5 | Pick pass by building | automatic | `building_kind == 5` | Pass for categories 0xe, 8, 0x20 | The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20. |  | `ai_StartMeisterProduction` | `ai_EvaluateMeister.c:113` |
-| 6 | Pick pass by building | automatic | `building_kind == 6` | Pass for category 0x1f | The building is a workshop of category 0x1f. |  | `ai_RunWorkshopMaster` | `ai_EvaluateMeister.c:119` |
-| 7 | Pick pass by building | automatic | `building_kind == 4` | Ordinary workshop pass | Any other workshop of type category 1 or 4. |  | `ai_UpdateMeisterBuilding` | `ai_EvaluateMeister.c:122` |
-| 8 | Pick pass by building | automatic |  | Waiting for evaluation | Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none. |  | `ai_CalcMeisterBank` `ai_CalcMeisterLager` | `ai_EvaluateMeister.c:139` |
-| 9 | Ordinary workshop pass | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister.c:122` |
-| 10 | Pass for categories 0xe, 8, 0x20 | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister.c:113` |
-| 11 | Pass for category 0x1f | step |  | Waiting for evaluation | The building's pass is complete. |  |  | `ai_EvaluateMeister.c:119` |
+| 0 | Waiting for evaluation | evaluate | `eligible` | Pick pass by building | The master starts to plan the work of his building. ai_EvaluateMeister accepts him because it is past 06:30, gm_CanEvaluateMaster agrees and bit 0 (value 1) of his flag word +0x1b4 is set. | `ctx_want = 0`<br>`ctx_avail = 0`<br>`dispatch_ran = 0`<br>`trade_ran = 0` |  | `ai_EvaluateMeister.c:75` |
+| 1 | Waiting for evaluation | evaluate |  | Waiting for evaluation | The Meister is not evaluated this tick: too early in the day, not allowed, or not AI controlled. |  |  | `ai_EvaluateMeister.c:82` |
+| 2 | Pick pass by building | automatic | `building_kind == 0` | Find the building's stores | A graveyard (category 0x1d, among building type categories 1 and 4) is planned by ai_PlanMasterProduction. |  | `ai_PlanMasterProduction` | `ai_EvaluateMeister.c:115` |
+| 3 | Pick pass by building | automatic | `building_kind == 1` | Find the building's stores | A raw material building (type category 2) is planned by ai_RunResourceMaster. |  | `ai_RunResourceMaster` | `ai_EvaluateMeister.c:125` |
+| 4 | Pick pass by building | automatic | `building_kind == 2` | Weapon and armor requests | Guard house (category 0x13), thieves (4) and robbers (0x10) run their own ai_CalcMeister function, which calls ai_CollectGoodsResources before trading. |  | `ai_CalcMeisterWache` `ai_CalcMeisterDiebe` `ai_CalcMeisterRaeuber` | `ai_EvaluateMeister.c:130` |
+| 5 | Pick pass by building | automatic | `building_kind == 5` | Pass for categories 0xe, 8, 0x20 | The building is a workshop (type category 1 or 4) of category 0xe, 8 or 0x20. |  | `ai_StartMeisterProduction` | `ai_EvaluateMeister.c:112` |
+| 6 | Pick pass by building | automatic | `building_kind == 6` | Pass for category 0x1f | The building is a workshop of category 0x1f. |  | `ai_RunWorkshopMaster` | `ai_EvaluateMeister.c:118` |
+| 7 | Pick pass by building | automatic | `building_kind == 4` | Ordinary workshop pass | Any other workshop of type category 1 or 4. |  | `ai_UpdateMeisterBuilding` | `ai_EvaluateMeister.c:121` |
+| 8 | Pick pass by building | automatic |  | Waiting for evaluation | Banks (category 5) and warehouses (9) have their own master routines and do not produce; other buildings have none. |  | `ai_CalcMeisterBank` `ai_CalcMeisterLager` | `ai_EvaluateMeister.c:138` |
+| 9 | Ordinary workshop pass | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister.c:121` |
+| 10 | Pass for categories 0xe, 8, 0x20 | step |  | Waiting for evaluation | The workshop's pass is complete. |  |  | `ai_EvaluateMeister.c:112` |
+| 11 | Pass for category 0x1f | step |  | Waiting for evaluation | The building's pass is complete. |  |  | `ai_EvaluateMeister.c:118` |
 | 12 | Find the building's stores | automatic | `stores_found && building_kind == 0` | Build goods plan table | The graveyard has a production list (query type 0xff) and a craft store (0x2a), so the plan table is built. |  | `gm_QueryEntities` `ai_CollectBuildingGoodsPlan` | `0x004834e3` |
 | 13 | Find the building's stores | automatic | `stores_found` | Build goods plan table | The raw material building has its production list, craft store and third store (query type 0xfe), so the plan table is built. |  | `gm_QueryEntities` `ai_CollectBuildingGoodsPlan` | `0x0047f73e` |
 | 14 | Find the building's stores | automatic |  | Waiting for evaluation | A store record is missing. The function returns without planning or trading. |  |  | `0x004834b3` |
@@ -160,7 +160,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_EvaluateMeister` | C source | RELOC | GOLDTL `0x0047de50` | [`ai_EvaluateMeister.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c) |
 | `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_PlanMasterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c) |
-| `ai_RunResourceMaster` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0047f6b0` | [`ai_RunResourceMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c) |
+| `ai_RunResourceMaster` | native disassembly | RELOC | GOLDTL `0x0047f6b0` | [`ai_RunResourceMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c) |
 | `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_CollectBuildingGoodsPlan.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c) |
 | `ai_PlanGoodIngredients` | native disassembly | RELOC | GOLDTL `0x004868d0` | [`ai_PlanGoodIngredients.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c) |
 | `ai_CollectGoodsResources` | C source | RELOC | GOLDTL `0x00485650` | [`ai_CollectGoodsResources.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c) |
@@ -186,7 +186,7 @@ stateDiagram-v2
 - Actions dispatched: graveyard pass 4 and 0x8c. Resource pass 8, 3, 4 and 0x28. Kinds 0x14 and 0x15 are not dispatched by the five functions covered here. ai_CollectBuildingGoodsPlan only counts running actions of kinds 0x14, 0x15 and 0x8c.
 - Action context passed to ai_DispatchMeisterAction, nine ints: [0] action kind, [1] Meister entity, [2] goods plan row, [3] craft store record, [4] 0 in the graveyard pass and the third store record in the resource pass, [5] task count clamped to the worker count, [6] free worker count, [7] and [8] counters started at 0 for the dispatcher.
 - ai_DispatchMeisterAction is documented as machine ai-meister-action-dispatch. The dispatch state links to it.
-- ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients are SIZE_MISMATCH. Their control flow was read from GOLDTL native code and agrees with the C source except for one jump in ai_RunResourceMaster (see ai-run-resource-master).
+- The control flow of ai_PlanMasterProduction, ai_RunResourceMaster and ai_PlanGoodIngredients was read from GOLDTL native code and agrees with the C source.
 - The trade state links to ai-meister-trade. ai_CancelBlockedActions is listed in calls only.
 - The resource pass can leave without trading when the scene record of a category 0xb building is missing (0x00480024). The top machine does not model that exit, ai-run-resource-master does.
 - ai_CollectBuildingGoodsPlan is also called by ai_StartMeisterProduction, ai_RunWorkshopMaster and ai_UpdateMeisterBuilding (C call sites, not covered here).

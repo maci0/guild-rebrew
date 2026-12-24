@@ -117,11 +117,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
-| `gv_SendSetGraveOwner` | C source | RELOC | GOLDTL `0x004f2a10` | [`gv_SendSetGraveOwner.c`](../../../../src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c) |
-| `gv_SendExtendProductionTime` | C source | RELOC | GOLDTL `0x004f2810` | [`gv_SendExtendProductionTime.c`](../../../../src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c) |
+| `gv_SendSetGraveOwner` | C source | RELOC | GOLDTL `0x004f2a10` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
+| `gv_SendExtendProductionTime` | C source | RELOC | GOLDTL `0x004f2810` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
 
 ## Notes
 
-- Read from GOLDTL 0x004f3ef0 (NEAR_MATCHING C). The native branch order equals the C body.
+- Read from GOLDTL 0x004f3ef0. The native branch order equals the C body.
 - The unit of the paid-until word and of the duration 10 is the unit of gm_GameTime (game rounds, inferred).
 - gv_SendExtendProductionTime and gv_RequestUpdateProductionProgress have production names, but here they act on grave plots: the handlers are gv_ExtendProductionTime and gv_UpdateGraveCondition in friedhof_logic.c.

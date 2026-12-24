@@ -95,6 +95,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
+- Reversed from the native GOLDTL code; src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.
 - The per frame test does not clear flags set at setup except in the closed case, so the states describe the usual combinations, not every reachable one. The export state is left by the generic frame transitions.
 - The meanings given to the frame fields v3c, v40 and v4c are inferred from how the transfer code uses them.

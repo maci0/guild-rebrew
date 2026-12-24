@@ -122,10 +122,10 @@ stateDiagram-v2
 | `d3_UpdateDaylightPhase` | C source | RELOC | GOLDTL `0x0052a960` | [`d3_UpdateDaylightPhase.c`](../../../../src/Develop/Units/d3/d3_UpdateDaylightPhase.c) |
 | `GOLD 0x00451f00 (flicker and apply, no source file)` | native disassembly | UNKNOWN | GOLD `0x00451f00` |  |
 | `d3_SelectFloorChunkLod` | C source | RELOC | GOLDTL `0x0043bc30` | [`d3_SelectFloorChunkLod.c`](../../../../src/Develop/Units/d3/d3_SelectFloorChunkLod.c) |
-| `d3_BuildFloorTileTextures` | native disassembly | SIZE_MISMATCH | GOLD `0x00446180` | [`d3_BuildFloorTileTextures.c`](../../../../src/Develop/Units/d3/d3_BuildFloorTileTextures.c) |
+| `d3_BuildFloorTileTextures` | native disassembly | RELOC | GOLD `0x00446180` | [`d3_BuildFloorTileTextures.c`](../../../../src/Develop/Units/d3/d3_BuildFloorTileTextures.c) |
 | `d3_UpdateWeatherAndSkyBlend` | C source | RELOC | GOLD `0x005301d0` | [`d3_UpdateWeatherAndSkyBlend.c`](../../../../src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c) |
 | `d3sm_GetSceneSuperMap` | C source | RELOC | GOLDTL `0x004026f0` | [`d3sm_supermaps.c`](../../../../src/Develop/Units/d3/d3sm_supermaps.c) |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_UpdateAndRenderSky.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderSky.c) |
+| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 | `d3_UpdateSunRays` | native disassembly | RELOC | GOLDTL `0x00418860` | [`d3_UpdateSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateSunRays.c) |
 | `d3_UpdateSceneDetailLevel` | C source | RELOC | GOLDTL `0x00516de0` | [`d3_UpdateSceneDetailLevel.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c) |
 | `d3sm_GetCellMaterial` | C source | RELOC | GOLDTL `0x0045a2e0` | [`d3sm_GetCellMaterial.c`](../../../../src/Develop/Units/d3/d3sm_GetCellMaterial.c) |

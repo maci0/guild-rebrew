@@ -34,7 +34,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Not open |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
-| Gauges shown |  | normal | Header text 0x42c5. Gauge labels are g_14b5e38 plus the letters A, B, C and so on. |  |
+| Gauges shown |  | normal | Header text 0x42c5. Gauge labels are txt_TextEntries[0x42c6] plus the letters A, B, C and so on. |  |
 | Values stored |  | final | The gauge positions are kept as the opponents' starting bonus. |  |
 
 ## Transitions
@@ -72,4 +72,4 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - There is no cancel path: every exit stores the values (lines 98 to 100).
-- GOLD has status SIZE_MISMATCH and uses accept action 0; this machine follows the GoldTL and GoldDETL body (RELOC).
+- GOLD uses accept action 0; this machine follows the GoldTL and GoldDETL body.

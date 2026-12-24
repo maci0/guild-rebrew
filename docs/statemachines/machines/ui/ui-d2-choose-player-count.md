@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog not shown | open |  | Waiting for the player | The dialog opens. A stored count below 2 is raised to 2 and shown as the start value. | `player_count = max(player_count, 2)`<br>`result = 0` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetElementValue` `d2_SetForm` `io_AppendText` | `d2_ChoosePlayerCount.c:48` |
-| 1 | Waiting for the player | frame | `action == 2` | Close requested | The player accepts. The chosen number is stored and the dialog is hidden. | `player_count = spin_value`<br>`result = 1` | `d2_GetControlValue` `d2_SetFormVisibility` | `d2_ChoosePlayerCount.c:70` |
-| 2 | Waiting for the player | frame | `action == 1 \|\| right_click` | Close requested | The player cancels with the button or a right click. |  |  | `d2_ChoosePlayerCount.c:67` |
-| 3 | Waiting for the player | frame |  | Waiting for the player | The player has not decided yet, so the dialog stays open. |  |  | `d2_ChoosePlayerCount.c:62` |
-| 4 | Close requested | frame |  | Close requested | A late frame after the close request repeats the same checks. The model keeps the request. |  |  | `d2_ChoosePlayerCount.c:62` |
-| 5 | Close requested | loop-end |  | Dialog destroyed | The dialog disappears and the caller goes on with the number in gm_PlayerCount. |  | `d2_DestroyForm` | `d2_ChoosePlayerCount.c:76` |
-| 6 | Waiting for the player | loop-end |  | Dialog destroyed | The loop was ended from outside, for example by a jump to an outer handler. |  | `d2_DestroyForm` | `d2_ChoosePlayerCount.c:76` |
+| 0 | Dialog not shown | open |  | Waiting for the player | The dialog opens. A stored count below 2 is raised to 2 and shown as the start value. | `player_count = max(player_count, 2)`<br>`result = 0` | `d2_LoadForm` `d2_GetWindowListItem` `d2_SetElementValue` `d2_SetForm` `io_AppendText` | `d2_ChoosePlayerCount.c:46` |
+| 1 | Waiting for the player | frame | `action == 2` | Close requested | The player accepts. The chosen number is stored and the dialog is hidden. | `player_count = spin_value`<br>`result = 1` | `d2_GetControlValue` `d2_SetFormVisibility` | `d2_ChoosePlayerCount.c:68` |
+| 2 | Waiting for the player | frame | `action == 1 \|\| right_click` | Close requested | The player cancels with the button or a right click. |  |  | `d2_ChoosePlayerCount.c:65` |
+| 3 | Waiting for the player | frame |  | Waiting for the player | The player has not decided yet, so the dialog stays open. |  |  | `d2_ChoosePlayerCount.c:60` |
+| 4 | Close requested | frame |  | Close requested | A late frame after the close request repeats the same checks. The model keeps the request. |  |  | `d2_ChoosePlayerCount.c:60` |
+| 5 | Close requested | loop-end |  | Dialog destroyed | The dialog disappears and the caller goes on with the number in gm_PlayerCount. |  | `d2_DestroyForm` | `d2_ChoosePlayerCount.c:74` |
+| 6 | Waiting for the player | loop-end |  | Dialog destroyed | The loop was ended from outside, for example by a jump to an outer handler. |  | `d2_DestroyForm` | `d2_ChoosePlayerCount.c:74` |
 
 ## Events
 

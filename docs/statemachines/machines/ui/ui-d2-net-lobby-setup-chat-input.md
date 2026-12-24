@@ -42,9 +42,9 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 Not typing | control-selected |  | 1 Typing | The player clicks into the chat line and starts typing. |  |  | `0x00592b5b` |
 | 1 | 0 Not typing | key-enter |  | 1 Typing | The player presses Enter to start a chat line; the chat control gets the keyboard focus. |  | `d2_SelectControl` | `0x00592b6a` |
-| 2 | 1 Typing | control-deselected | `text_len != 0` | 0 Not typing | The player clicks away from the chat line. The typed text is sent to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `cm_SendChatMessage` | `0x00592bd5` |
+| 2 | 1 Typing | control-deselected | `text_len != 0` | 0 Not typing | The player clicks away from the chat line. The typed text is sent to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `lb_SendChatMessage` | `0x00592bd5` |
 | 3 | 1 Typing | control-deselected |  | 0 Not typing | The player clicks away from an empty chat line; nothing is sent. |  | `d2_GetControlValue` `d2_SetElementValue` | `0x00592ba7` |
-| 4 | 1 Typing | key-enter | `text_len != 0` | 0 Not typing | The player presses Enter to send the line to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `cm_SendChatMessage` | `0x00592bd5` |
+| 4 | 1 Typing | key-enter | `text_len != 0` | 0 Not typing | The player presses Enter to send the line to the chosen player, or to everyone when nobody is chosen. | `sent_to = target != -1 ? target : 0` | `d2_GetControlValue` `d2_SetElementValue` `lb_SendChatMessage` | `0x00592bd5` |
 | 5 | 1 Typing | key-enter |  | 0 Not typing | The player presses Enter on an empty chat line; nothing is sent. |  | `d2_GetControlValue` `d2_SetElementValue` | `0x00592ba7` |
 
 ## Events
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `text_len` | input | int | 5 | 0..71 | Length of the text in the chat control. |
 | `target` | input | int | -1 | -1..8 | d2_NetLobbySelectedPlayerId (0x779c40). |
-| `sent_to` | output | int | -2 | 0 = everyone, -2 = nothing sent | First argument of the last cm_SendChatMessage call. |
+| `sent_to` | output | int | -2 | 0 = everyone, -2 = nothing sent | First argument of the last lb_SendChatMessage call. |
 
 ## Sources
 

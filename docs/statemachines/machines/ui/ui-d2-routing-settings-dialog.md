@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `mode33` | internal | bool | 0 |  | Byte p+0x33: whether the route is active. Selects the mode text 0x42ec + value and the toggle button label g_14b5ed8[value]. The dialog only sends the inverted value. The record changes when the command is applied. |
+| `mode33` | internal | bool | 0 |  | Byte p+0x33: whether the route is active. Selects the mode text 0x42ec + value and the toggle button label txt_TextEntries[0x42ee + value]. The dialog only sends the inverted value. The record changes when the command is applied. |
 | `gauge_changed` | input | bool | 0 |  | d2_GetControlValue(list) differs from the route frequency byte p+0x31 (0 to 4) when the loop ends. |
 | `close_requested` | internal | int | 0 | 0..2 | d2_DialogCloseRequested. main_RunFrameLoop treats it as the number of nested frame loops to end, one per call. The clear button writes 2. |
 | `route_cleared` | output | bool | 0 |  | The route point list was freed and rebuilt with one point. |
@@ -90,4 +90,4 @@ stateDiagram-v2
 
 - The loop is a while loop: main_RunFrameLoop runs before the first input check.
 - GOLD includes d2_gold_gauge_calls.h for the gauge helpers. The control flow in the source is the same for GOLD, GOLDDETL and GOLDTL, all RELOC.
-- Byte p+0x31 of the cart is the route's frequency, 0 to 4, and p+0x33 tells whether the route is active. The labels come from g_14b5eb4 to g_14b5ec4 and g_14b5ed8.
+- Byte p+0x31 of the cart is the route's frequency, 0 to 4, and p+0x33 tells whether the route is active. The labels come from txt_TextEntries[0x42e5] to [0x42e9] and [0x42ee] on.

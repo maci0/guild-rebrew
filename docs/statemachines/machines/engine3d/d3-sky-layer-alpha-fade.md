@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start |  | Fading | A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump. | `from_alpha = alpha`<br>`to_alpha = target`<br>`progress = 0` |  | `d3_SetSkyLayerTransition.c:14` |
-| 1 | any state | snap |  | Steady | The target argument is ignored; both ends are set to the current alpha. | `from_alpha = alpha`<br>`to_alpha = alpha`<br>`progress = 100` |  | `d3_SetSkyLayerTransition.c:20` |
-| 2 | Fading | frame | `progress + rate > 100` | Steady | The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in. | `progress = 100`<br>`alpha = to_alpha` |  | `d3_UpdateAndRenderSky.c:84` |
-| 3 | Fading | frame |  | Fading | The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing. | `progress = progress + rate`<br>`alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)` |  | `d3_UpdateAndRenderSky.c:89` |
-| 4 | Steady | frame |  | Steady | No fade is running: the layer keeps its opacity. | `alpha = to_alpha` |  | `d3_UpdateAndRenderSky.c:93` |
+| 0 | any state | start |  | Fading | A new fade begins from whatever opacity the layer shows right now, so a fade interrupted halfway does not jump. | `from_alpha = alpha`<br>`to_alpha = target`<br>`progress = 0` |  | `d3_sky.c:798` |
+| 1 | any state | snap |  | Steady | The target argument is ignored; both ends are set to the current alpha. | `from_alpha = alpha`<br>`to_alpha = alpha`<br>`progress = 100` |  | `d3_sky.c:813` |
+| 2 | Fading | frame | `progress + rate > 100` | Steady | The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in. | `progress = 100`<br>`alpha = to_alpha` |  | `d3_sky.c:613` |
+| 3 | Fading | frame |  | Fading | The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing. | `progress = progress + rate`<br>`alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)` |  | `d3_sky.c:618` |
+| 4 | Steady | frame |  | Steady | No fade is running: the layer keeps its opacity. | `alpha = to_alpha` |  | `d3_sky.c:622` |
 
 ## Events
 
@@ -69,12 +69,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_UpdateAndRenderSky.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderSky.c) |
-| `d3_RenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_RenderSky.c`](../../../../src/Develop/Units/d3/d3_RenderSky.c) |
-| `d3_SetSkyLayerTransition` | C source | RELOC | GOLDTL `0x00459980` | [`d3_SetSkyLayerTransition.c`](../../../../src/Develop/Units/d3/d3_SetSkyLayerTransition.c) |
+| `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_UpdateAndRenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
+| `d3_SetSkyLayerTransition` | C source | RELOC | GOLDTL `0x00459980` | [`d3_sky.c`](../../../../src/Develop/Units/d3/d3_sky.c) |
 
 ## Notes
 
 - The same frame step also scrolls the layer: U offset at +4 advances by the scroll rate at +8 times elapsed ticks, modulo 1.
-- GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see the struct in d3_RenderSky.c.
+- GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see SKY_LAYER in d3_sky.c.
 - d3_UpdateDaylightPhase reads the current alpha of d3_CloudSkyLayer as the cloud cover factor.

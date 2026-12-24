@@ -135,15 +135,9 @@ stateDiagram-v2
 | `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 | `main_RundenBeginn` | C source | RELOC | GOLDTL `0x0053fc80` | [`main_RundenBeginn.c`](../../../../src/Develop/DieGildeAddOn/game/main_RundenBeginn.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- main_RunGameLoop.c:698-701 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
-
 ## Notes
 
-- Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH) between 0x544048 and 0x5446e9.
+- Read from the GoldTL bytes of main_RunGameLoop between 0x544048 and 0x5446e9.
 - The loop that advances the clock to hour 0x17 has no bound in the code other than the hour field of the local time copy.
 - gm_AddTime takes (time, hours, minutes, seconds): 0x1e is 30 minutes per step and 0x18 is 24 hours.
 - main_RundenBeginn skips entities that are not locally simulated in a network game, and kind 7 slots in any network game.

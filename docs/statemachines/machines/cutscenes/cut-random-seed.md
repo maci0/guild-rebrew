@@ -41,8 +41,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Startup value | seed |  | Seeded | The first cutscene sets its fixed starting seed. | `seed = new_seed` |  | `cut_SetRandSeed.c:10` |
-| 1 | any state | seed |  | same state | The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers. | `seed = new_seed` |  | `cut_SetRandSeed.c:10` |
+| 0 | Startup value | seed |  | Seeded | The first cutscene sets its fixed starting seed. | `seed = new_seed` |  | `cut_SetRandSeed.c:13` |
+| 1 | any state | seed |  | same state | The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers. | `seed = new_seed` |  | `cut_SetRandSeed.c:13` |
 | 2 | any state | rand-mod | `n == 0` | same state | A draw over an empty range returns 0 and leaves the seed alone. | `result = 0` |  | `cut_RandMod.c:13` |
 | 3 | any state | rand-mod |  | same state | The seed advances one step and the caller gets a number below n taken from its high half. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff`<br>`result = raw15 % n` |  | `cut_RandMod.c:16` |
 | 4 | any state | rand-float |  | same state | The seed advances one step and the caller gets raw15 / 32767 as a fraction. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff` |  | `cut_RandFloat.c:14` |
@@ -75,10 +75,10 @@ stateDiagram-v2
 | `cut_RandMod` | C source | RELOC | GOLDTL `0x004e6cb0` | [`cut_RandMod.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandMod.c) |
 | `cut_RandFloat` | C source | RELOC | GOLDTL `0x004e6d20` | [`cut_RandFloat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandFloat.c) |
 | `cut_GetRandSeed` | C source | RELOC | GOLDTL `0x004e6c80` | [`cut_GetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c) |
-| `cut_SetRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cut_SetCutsceneRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c) |
+| `cut_SetRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cut_SetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetRandSeed.c) |
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene.c:304 (from cutscene record +0x78); cut_RunTurnRound.c:257 and cut_RunCombatCutscene.c:165 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene.c:304 (from cutscene record +0x78); cut_RunTurnRound.c:267 and cut_RunCombatCutscene.c:154 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed.

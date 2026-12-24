@@ -77,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from the GOLDTL bytes of d2_UpdateSelectedControl (RELOC C) and of d2_HandleTextInput (0x00474300, SIZE_MISMATCH). d2_UpdateSelectedControl does not move the caret while the user types; d2_HandleTextInput does, in its common tail (0x004743df to 0x00474419), and destroys or recreates it on Enter and Tab.
+- Read from the GOLDTL bytes of d2_UpdateSelectedControl (RELOC C) and of d2_HandleTextInput (0x00474300). d2_UpdateSelectedControl does not move the caret while the user types; d2_HandleTextInput does, in its common tail (0x004743df to 0x00474419), and destroys or recreates it on Enter and Tab.
 - GOLD uses the Y offset global 0x5febac and the image global 0x5fe758 instead of the constants 7 and d2_ExtraSymbolsResourceId + 8 (C text only).

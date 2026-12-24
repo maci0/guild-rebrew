@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-title-grant-event.json`](../../data/actions
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code because the C body is SIZE_MISMATCH. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
+Runs action kind 105 on the client of the receiving house only. Announces a new title or citizenship of character f_b0 in a popup with speech (and a fanfare when the character is the player's own), applies the title byte once if the character is the player's own, and frees the record when the player confirms. Read from native code. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-title-grant-event)
 
@@ -107,6 +107,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 are SIZE_MISMATCH (1335 bytes). The control flow of the GoldTL bytes was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent.c. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared against the C body by string references only.
+- GOLDTL 0x00554f00 and GOLDDETL 0x0053b2b0 have 1335 bytes. The control flow of the GoldTL bytes was read in full for the gates, the cancel path, state 1 and the state 0 popup and state write; it agrees with he_RunTitleGrantEvent.c. The sound selection inside state 0 (0x005550a6 to 0x005553f2) was compared against the C body by string references only.
 - In state 0 an existing popup (slot pointer set) is reused instead of created.
 - The create handler he_InitAction0x69 is not covered by this machine.

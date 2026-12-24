@@ -113,11 +113,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `io_AppendText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00519190` | [`io_AppendText.c`](../../../../src/Develop/DieGildeAddOn/game/io_AppendText.c) |
+| `io_AppendText` | native disassembly | RELOC | GOLDTL `0x00519190` | [`io_AppendText.c`](../../../../src/Develop/DieGildeAddOn/game/io_AppendText.c) |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
 | `init_LoadGebaeudeScene` | C source | RELOC | GOLDTL `0x005110d0` | [`init_LoadGebaeudeScene.c`](../../../../src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c) |
 | `main_WindowProc` | C source | RELOC | GOLDTL `0x00538250` | [`main_WindowProc.c`](../../../../src/Develop/DieGildeAddOn/game/main_WindowProc.c) |
-| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
+| `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`io_input_state.c`](../../../../src/Develop/DieGildeAddOn/game/io_input_state.c) |
 | `io_FormatEntityNameMarkup` | C source | RELOC | GOLDTL `0x005186c0` | [`io_FormatEntityNameMarkup.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c) |
 | `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`io_OpenRegistryKey.c`](../../../../src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c) |
 | `io_FormatTextBuffer` | native disassembly | RELOC | GOLDTL `0x0051af00` | [`io_FormatTextBuffer.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c) |

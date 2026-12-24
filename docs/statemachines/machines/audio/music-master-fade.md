@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Steady | fade | `!driver` | Steady | Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way. |  |  | `FadeMasterVolume.c:14` |
-| 1 | Fading | fade | `!driver` | Fading | A fade request without an open music driver is ignored while an earlier fade keeps running. |  |  | `FadeMasterVolume.c:14` |
-| 2 | Steady | fade | `duration == 0` | Steady | A request with duration 0 changes the overall music loudness at once, with no ramp. | `scale = req` | `SetMasterVolume` | `FadeMasterVolume.c:18` |
-| 3 | Fading | fade | `duration == 0` | Fading | The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update. | `scale = req` | `SetMasterVolume` | `FadeMasterVolume.c:18` |
-| 4 | any state | fade |  | Fading | A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth. | `target = req`<br>`start = scale`<br>`dur = duration` |  | `FadeMasterVolume.c:24` |
+| 0 | Steady | fade | `!driver` | Steady | Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way. |  |  | `msx.c:491` |
+| 1 | Fading | fade | `!driver` | Fading | A fade request without an open music driver is ignored while an earlier fade keeps running. |  |  | `msx.c:491` |
+| 2 | Steady | fade | `duration == 0` | Steady | A request with duration 0 changes the overall music loudness at once, with no ramp. | `scale = req` | `SetMasterVolume` | `msx.c:495` |
+| 3 | Fading | fade | `duration == 0` | Fading | The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update. | `scale = req` | `SetMasterVolume` | `msx.c:495` |
+| 4 | any state | fade |  | Fading | A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth. | `target = req`<br>`start = scale`<br>`dur = duration` |  | `msx.c:501` |
 | 5 | Fading | tick | `elapsed < dur` | Fading | The ramp is running: the overall music loudness moves a little closer to the requested value. | `scale = start + (target - start) * elapsed / dur` | `SetMasterVolume` | `0x004204c6` |
 | 6 | Fading | tick |  | Steady | The ramp time is over. The loudness is set exactly to the requested value and the fade ends. | `scale = target`<br>`target = -1` | `SetMasterVolume` | `0x004204fc` |
 
@@ -74,14 +74,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`FadeMasterVolume.c`](../../../../src/Develop/Units/Msx/FadeMasterVolume.c) |
-| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
-| `SetMasterVolume` | C source | RELOC | GOLDTL `0x0041fc80` | [`SetMasterVolume.c`](../../../../src/Develop/Units/Msx/SetMasterVolume.c) |
-| `msx_FadeMasterVolumeIfTrackActive` | C source | RELOC | GOLDTL `0x004c2d90` | [`msx_FadeMasterVolumeIfTrackActive.c`](../../../../src/Develop/Units/Msx/msx_FadeMasterVolumeIfTrackActive.c) |
+| `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `SetMasterVolume` | C source | RELOC | GOLDTL `0x0041fc80` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
+| `msx_FadeMasterVolumeIfTrackActive` | C source | RELOC | GOLDTL `0x004c2d90` | [`msx_FadeMasterVolumeIfTrackActive.c`](../../../../src/Develop/DieGildeAddOn/game/msx_FadeMasterVolumeIfTrackActive.c) |
 
 ## Notes
 
-- The tick transitions come from GOLDTL 0x00420491 to 0x00420519 because msx_UpdateTracks is SIZE_MISMATCH. The tick does nothing when msx_TrackDriver is 0.
+- The tick transitions come from msx_UpdateTracks, GOLDTL 0x00420491 to 0x00420519. The tick does nothing when msx_TrackDriver is 0.
 - SetMasterVolume clamps msx_MasterFadeScale to 0.0 and 1.0 and sends vol * scale to the track driver. The ambient driver is not scaled.
 - msx_FadeMasterVolumeIfTrackActive forwards to FadeMasterVolume only when tp_msx_CurrentTrack is not null.
 - Time is gm_GameTicks * 13, the same millisecond clock the voice code uses.

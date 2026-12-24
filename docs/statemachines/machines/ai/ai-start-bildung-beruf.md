@@ -117,7 +117,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf.c agrees with it.
+- Transitions were read from the GOLDTL disassembly at 0x00495fe0; ai_StartBildungBeruf.c agrees with it.
 - The missing-item request of this callback uses parent id 5; the missing-home request uses parent id 4.
 - The point pool is the actor's action points at +0x194.
 - The initial best and second indices are random (gm_RandomMod(5) twice), which matters only when the profession record has fewer than two nonzero weights.

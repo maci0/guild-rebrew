@@ -72,32 +72,32 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Validate source | A trade or hand-over command arrives. | `reason = 0` |  | `command.c:3965` |
-| 1 | Validate source | automatic | `!has_src` | Validate target | There is no giver: the wares come from nowhere, as when goods are granted. |  |  | `command.c:4057` |
-| 2 | Validate source | automatic | `!src_found` | Rejected, returns 1 | The seller does not exist, so there is no trade. | `reason = 1`<br>`ret = 1` |  | `command.c:3981` |
-| 3 | Validate source | automatic | `!src_owner` | Rejected, returns 1 | The ware to sell belongs to nobody. | `reason = 2`<br>`ret = 1` |  | `command.c:4008` |
-| 4 | Validate source | automatic | `!obj_found` | Rejected, returns 1 | The giver does not have this ware. | `reason = 3`<br>`ret = 1` |  | `command.c:4025` |
-| 5 | Validate source | automatic | `!enough` | Rejected, returns 1 | The giver has fewer than asked for. Also command.c:4039 for storage sources, which count through gm_GetMsgField. | `reason = 4`<br>`ret = 1` |  | `command.c:4051` |
-| 6 | Validate source | automatic |  | Validate target | The seller exists and has enough of the ware. Now the buyer is checked. |  | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_GetMsgField` `gm_QueryEntitySum` | `command.c:4057` |
-| 7 | Validate target | automatic | `!has_dst` | Sale limit and capacity | There is no receiver: the wares are simply removed, as when goods are consumed. |  |  | `command.c:4129` |
-| 8 | Validate target | automatic | `!dst_found` | Rejected, returns 1 | The receiver does not exist. | `reason = 5`<br>`ret = 1` |  | `command.c:4073` |
-| 9 | Validate target | automatic | `!storage_room` | Rejected, returns 1 | The receiver's Lager (storage) is full. | `reason = 6`<br>`ret = 1` |  | `command.c:4099` |
-| 10 | Validate target | automatic | `!dst_credits` | Rejected, returns 1 | The receiver cannot afford the price. | `reason = 7`<br>`ret = 1` |  | `command.c:4125` |
-| 11 | Validate target | automatic |  | Sale limit and capacity | The receiver's side is fine. |  | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_eval_SlotVoll` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_QueryEntitySum` | `command.c:4129` |
-| 12 | Sale limit and capacity | automatic | `!limit_ok` | Rejected, returns 1 | The storage would sell more than its Verkaufslimit (sale limit) allows. | `reason = 8`<br>`ret = 1` |  | `command.c:4147` |
-| 13 | Sale limit and capacity | automatic | `!inv_room` | Rejected, returns 1 | The receiving character cannot carry any of this ware. | `reason = 9`<br>`ret = 1` | `gm_CheckInventoryCapacity` | `command.c:4164` |
-| 14 | Sale limit and capacity | automatic |  | Take from source | All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (command.c:4162), so he may receive and pay for fewer pieces than requested. |  | `gm_ResolveParentEntity` `gm_GetMsgField` `compute_size` `gm_CheckInventoryCapacity` `gm_FindSlotById` | `command.c:4182` |
-| 15 | Take from source | automatic | `!has_src` | Give to target | Nothing to take, there is no giver. |  |  | `command.c:4231` |
-| 16 | Take from source | automatic | `src_emptied && room_kind && !src_is_geb` | Rejected, returns 1 | The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops. | `reason = 10`<br>`ret = 1` |  | `command.c:4198` |
-| 17 | Take from source | automatic |  | Give to target | The giver's stock is reduced and the proceeds are credited. |  | `gm_RemoveObjectWrapper` `gm_RemoveObjectByType` `gm_AddObjekt` | `command.c:4205` |
-| 18 | Give to target | automatic | `!has_dst` | Done, status 1 | Nothing to give, there is no receiver. | `ret = 0` |  | `command.c:4308` |
-| 19 | Give to target | automatic | `dst_has_obj` | Done, status 1 | The receiver already has a stack of this ware, which grows. | `ret = 0` | `gm_SubObjekt` | `command.c:4232` |
-| 20 | Give to target | automatic | `room_kind && !dst_is_geb` | Rejected, returns 1 | A room-bound item cannot go to a receiver that is not a building. | `reason = 12`<br>`ret = 1` |  | `command.c:4257` |
-| 21 | Give to target | automatic | `room_kind && !alloc_ok` | Rejected, returns 1 | The room for the item could not be created. | `reason = 11`<br>`ret = 1` |  | `command.c:4247` |
-| 22 | Give to target | automatic | `!alloc_ok` | Rejected, returns 1 | The new stack could not be created. | `reason = 13`<br>`ret = 1` |  | `command.c:4270` |
-| 23 | Give to target | automatic |  | Done, status 1 | The receiver gets a new stack and pays. | `ret = 0` | `gm_AllocRaum` `gm_AllocObjekt` `gm_SubObjekt` | `command.c:4286` |
-| 24 | Done, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:4316` |
-| 25 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:3981` |
+| 0 | Idle | exec |  | Validate source | A trade or hand-over command arrives. | `reason = 0` |  | `command.c:7645` |
+| 1 | Validate source | automatic | `!has_src` | Validate target | There is no giver: the wares come from nowhere, as when goods are granted. |  |  | `command.c:7737` |
+| 2 | Validate source | automatic | `!src_found` | Rejected, returns 1 | The seller does not exist, so there is no trade. | `reason = 1`<br>`ret = 1` |  | `command.c:7661` |
+| 3 | Validate source | automatic | `!src_owner` | Rejected, returns 1 | The ware to sell belongs to nobody. | `reason = 2`<br>`ret = 1` |  | `command.c:7688` |
+| 4 | Validate source | automatic | `!obj_found` | Rejected, returns 1 | The giver does not have this ware. | `reason = 3`<br>`ret = 1` |  | `command.c:7705` |
+| 5 | Validate source | automatic | `!enough` | Rejected, returns 1 | The giver has fewer than asked for. Also command.c:7719 for storage sources, which count through gm_GetMsgField. | `reason = 4`<br>`ret = 1` |  | `command.c:7731` |
+| 6 | Validate source | automatic |  | Validate target | The seller exists and has enough of the ware. Now the buyer is checked. |  | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_GetMsgField` `gm_QueryEntitySum` | `command.c:7737` |
+| 7 | Validate target | automatic | `!has_dst` | Sale limit and capacity | There is no receiver: the wares are simply removed, as when goods are consumed. |  |  | `command.c:7809` |
+| 8 | Validate target | automatic | `!dst_found` | Rejected, returns 1 | The receiver does not exist. | `reason = 5`<br>`ret = 1` |  | `command.c:7753` |
+| 9 | Validate target | automatic | `!storage_room` | Rejected, returns 1 | The receiver's Lager (storage) is full. | `reason = 6`<br>`ret = 1` |  | `command.c:7779` |
+| 10 | Validate target | automatic | `!dst_credits` | Rejected, returns 1 | The receiver cannot afford the price. | `reason = 7`<br>`ret = 1` |  | `command.c:7805` |
+| 11 | Validate target | automatic |  | Sale limit and capacity | The receiver's side is fine. |  | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` `gm_eval_SlotVoll` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_QueryEntitySum` | `command.c:7809` |
+| 12 | Sale limit and capacity | automatic | `!limit_ok` | Rejected, returns 1 | The storage would sell more than its Verkaufslimit (sale limit) allows. | `reason = 8`<br>`ret = 1` |  | `command.c:7827` |
+| 13 | Sale limit and capacity | automatic | `!inv_room` | Rejected, returns 1 | The receiving character cannot carry any of this ware. | `reason = 9`<br>`ret = 1` | `gm_CheckInventoryCapacity` | `command.c:7844` |
+| 14 | Sale limit and capacity | automatic |  | Take from source | All checks passed. From here on the world changes. For a character target the amount was cut to what fits in his inventory (command.c:7842), so he may receive and pay for fewer pieces than requested. |  | `gm_ResolveParentEntity` `gm_GetMsgField` `compute_size` `gm_CheckInventoryCapacity` `gm_FindSlotById` | `command.c:7862` |
+| 15 | Take from source | automatic | `!has_src` | Give to target | Nothing to take, there is no giver. |  |  | `command.c:7911` |
+| 16 | Take from source | automatic | `src_emptied && room_kind && !src_is_geb` | Rejected, returns 1 | The last piece of a room-bound item left a giver that is not a building. This is an inconsistent state and the command stops. | `reason = 10`<br>`ret = 1` |  | `command.c:7878` |
+| 17 | Take from source | automatic |  | Give to target | The giver's stock is reduced and the proceeds are credited. |  | `gm_RemoveObjectWrapper` `gm_RemoveObjectByType` `gm_AddObjekt` | `command.c:7885` |
+| 18 | Give to target | automatic | `!has_dst` | Done, status 1 | Nothing to give, there is no receiver. | `ret = 0` |  | `command.c:7988` |
+| 19 | Give to target | automatic | `dst_has_obj` | Done, status 1 | The receiver already has a stack of this ware, which grows. | `ret = 0` | `gm_SubObjekt` | `command.c:7912` |
+| 20 | Give to target | automatic | `room_kind && !dst_is_geb` | Rejected, returns 1 | A room-bound item cannot go to a receiver that is not a building. | `reason = 12`<br>`ret = 1` |  | `command.c:7937` |
+| 21 | Give to target | automatic | `room_kind && !alloc_ok` | Rejected, returns 1 | The room for the item could not be created. | `reason = 11`<br>`ret = 1` |  | `command.c:7927` |
+| 22 | Give to target | automatic | `!alloc_ok` | Rejected, returns 1 | The new stack could not be created. | `reason = 13`<br>`ret = 1` |  | `command.c:7950` |
+| 23 | Give to target | automatic |  | Done, status 1 | The receiver gets a new stack and pays. | `ret = 0` | `gm_AllocRaum` `gm_AllocObjekt` `gm_SubObjekt` | `command.c:7966` |
+| 24 | Done, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7996` |
+| 25 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7661` |
 
 ## Events
 
@@ -139,9 +139,9 @@ stateDiagram-v2
 
 ## Notes
 
-- The transitions follow the server body, which is EXACT in SERVER. The client twin (command.c:4317-4670) is NEAR_MATCHING in GOLDTL, GOLD and GOLDDETL. Its GOLDTL body (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:4647-4662). Register level details of the client twin were not compared.
-- With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (command.c:4205-4207), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.
+- The transitions follow the server body, which is EXACT in SERVER. The GOLDTL body of the client twin (0x004c7c50) was compared with the C by call sequence, log strings, the storage type tests (0x2a, 0x1db, 0x1dc, 0x116, 0x1dd at 0x004c7d1c and 0x004c7ee7) and the statistics fields, and agrees apart from block order: the same tests as the server without log calls, plus, for the local seller from a storage of type 0x2a or 0x116, a status banner with text 0x7c and the voice line RollenKurz_s_01 (0x004c83ae to 0x004c8424, command.c:8327-8331). Register level details of the client twin were not compared.
+- With a price, the seller is credited through gm_AddObjekt on source_owner_entity + 2 without a null test (command.c:7885-7887), although a building source with no owner (+0x27 = 0xffff) leaves that pointer 0.
 - Rejections 10 to 13 happen after the source was already decremented or credited. The command is not atomic at that point.
-- Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:4129-4148) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:4606-4619). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.
-- The group check cm_ChkSellObjekt (command.c:2802) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.
+- Storage types are object prototypes 0x2a, 0x1db, 0x1dc, 0x116 and 0x1dd. For a source in a storage (command.c:7809-7828) the sale is rejected when stock - reserve < amount, compared unsigned. Stock is the object's count at +0xe, minus 1 for storage types 0x2a, 0x116, 0x1db and 0x1dc (gm_GetMsgField). Reserve is (slot capacity * object field +0x1c) >> 2, so +0x1c holds the kept share in quarters of a slot; it is only tested when nonzero. Slot capacity comes from compute_size (GOLDTL gm_GetStorageSlotCapacity 0x0050dfd0, EXACT) on the storage's level at +0xe: (level + 2) * 5 for type 0x1dd, 80 for level 3, otherwise level * 20. A new stack of item category 0x17 or 0x25 that a human puts into storage 0x2a or 0x116 gets +0x1c = 4, a full slot kept (client body, command.c:7952-7960). A reserve above the stock makes the difference wrap to a large unsigned value, so the test then passes.
+- The group check cm_ChkSellObjekt (command.c:6044) repeats the source, storage and credit tests so that a group fails before any member runs. Client check: cm_ChkClientSellObjekt.c.
 - Sales into or out of the market types 0x1db and 0x1dc update separate statistics; those lines were not modelled.

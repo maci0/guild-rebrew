@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record unused | create |  | Claim record and resources | Some dialog or HUD part asks for a new window. A running counter of created windows is advanced. | `open_counter = open_counter >= 0x60 ? 1 : open_counter + 1` |  | `d2_CreateWindow.c:101` |
-| 1 | Claim record and resources | automatic | `!slot_free` | Record unused | All 96 window records are taken. The caller gets -1 and no window appears. | `ret = -1` |  | `d2_CreateWindow.c:111` |
+| 0 | Record unused | create |  | Claim record and resources | Some dialog or HUD part asks for a new window. A running counter of created windows is advanced. | `open_counter = open_counter >= 0x60 ? 1 : open_counter + 1` |  | `d2_CreateWindow.c:252` |
+| 1 | Claim record and resources | automatic | `!slot_free` | Record unused | All 96 window records are taken. The caller gets -1 and no window appears. | `ret = -1` |  | `d2_CreateWindow.c:262` |
 | 2 | Claim record and resources | automatic | `(flags & 0x11000) && !surface_ok` | Record unused | A background, overlay or effect surface could not be created. The call gives up and returns 0; the record keeps the fields already written but is not marked used. | `ret = 0` | `d2_CreateSurface` | `0x0046ea58` |
 | 3 | Claim record and resources | automatic |  | Window in use | The record is filled, a kind 0x40 control is allocated for it, child storage is reserved and optional icons (flag 8, flag 0x20) and text storage (flag 0x10) are added. The window becomes the current window and the return value is its record index (the control id is kept in record +0x27c). | `ret = 1` | `d2_AllocateElement` `m_alloc` `d2_AddElementToWindow` | `0x0046eb0d` |
-| 4 | Window in use | close |  | Record unused | The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:48 calls d2_DestroyWindow; GOLD d2_DestroyGuiElement.c:76 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow.c:33` |
+| 4 | Window in use | close |  | Record unused | The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:200 calls d2_DestroyWindow; GOLD d2_DestroyElement.c:77 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow.c:33` |
 | 5 | Record unused | close |  | Record unused | Closing a window that is not in use does nothing and reports 0. | `ret = 0` |  | `d2_CloseWindow.c:37` |
 | 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows.c:14` |
 | 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows.c:13` |
@@ -78,7 +78,7 @@ stateDiagram-v2
 | `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
 | `d2_CloseWindow` | C source | RELOC | GOLDTL `0x0046f280` | [`d2_CloseWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CloseWindow.c) |
 | `d2_CloseAllWindows` | C source | RELOC | GOLDTL `0x0046f490` | [`d2_CloseAllWindows.c`](../../../../src/Develop/Units/d2.v1/d2_CloseAllWindows.c) |
-| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
+| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyElement.c) |
 
 ## Sub-machines
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_CreateWindow is NEAR_MATCHING in GOLDTL and GOLDDETL. The call order (three d2_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
+- The call order in d2_CreateWindow (three d2_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
 - Flags seen in the body: 1 translucent (alpha 0.65, plus overlay surface with 0x1000), 4 border resource, 8 icon at the top left, 0x10 text storage, 0x20 two scroll icons at the right edge, 0x200 scrolling content, 0x1000 own background surface, 0x10000 effect surface.
 - Small owners that only close their window and reset the stored id to -1: d2_CloseInventoryPanel (d2_CloseWindow), d2_CloseExpelWorkersWindow (GOLD, through d2_DestroyForm) and d2_CloseAllEntityStatusPopups (32 ids, d2_CloseWindow).
 - d2_CreateWindow returns the window table index, not the control id: eax is the slot index saved at 0x0046e98b and returned at 0x0046ece6, also stored in d2_CurrentWindowId (0x772514). The window's control id is kept in record +0x27c. d2_CloseWindow takes the same index, so callers need no conversion.

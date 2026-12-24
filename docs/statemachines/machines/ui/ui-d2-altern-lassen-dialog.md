@@ -91,6 +91,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Read from GOLDTL native code (status NEAR_MATCHING). The whole function was read and matches the C control flow.
+- Read from GOLDTL native code. The whole function was read and matches the C control flow.
 - The target picker state links to ui-d2-target-picker, which is shared by several callers and keeps its own parent.
 - When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974), but the confirmation text 0x40a7 is still shown and the dialog closes.

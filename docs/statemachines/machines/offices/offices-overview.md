@@ -151,7 +151,7 @@ stateDiagram-v2
 | `amt_ProcessOfficeElections` | C source | RELOC | GOLDTL `0x004e9ee0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `gm_CheckZunftPreismanipulation` | C source | EXACT | GOLDTL `0x004eb220` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SpawnHistoricalOfficeHolders` | C source | RELOC | GOLDTL `0x004ad1c0` | [`amt_SpawnHistoricalOfficeHolders.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c) |
-| `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`amt_ApplyForOffice.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c) |
+| `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | RELOC | GOLDTL `0x004e8360` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SendOfficeCommand` | C source | RELOC | GOLDTL `0x004e8240` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_HandleOfficeSupport` | C source | RELOC | GOLDTL `0x005dac90` | [`amt_HandleOfficeSupport.c`](../../../../src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c) |

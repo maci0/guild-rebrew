@@ -72,6 +72,6 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Status NEAR_MATCHING in GoldTL and GoldDETL. The transitions were read from GoldTL 0x005a4960 and agree with the C body.
+- The transitions were read from GoldTL 0x005a4960 and agree with the C body.
 - Nothing sets the refresh flag again after the first frame, so the list is never rebuilt while the dialog is open.
 - If the first main_RunFrameLoop call already returns 0 (0x005a4a12), the form is destroyed without any row being built; the machine does not model that exit.

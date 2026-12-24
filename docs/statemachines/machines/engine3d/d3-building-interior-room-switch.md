@@ -59,7 +59,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `clicked_room` | input | bool | 0 |  | sv_SelectedObjekt is an object of kind 6 or 2 and the player's UI flags for it contain 0x4000 (may enter). |
-| `pending` | input | bool | 0 |  | d2_InsideBuildingActive and d2_EnteredBuildingObjekt are set for this building. |
+| `pending` | input | bool | 0 |  | d2_InsideBuildingActive and d2_EnteredBuilding.objekt are set for this building. |
 | `pending_is_current` | input | bool | 0 |  | The pending object is the room already shown. |
 | `item_selected` | input | bool | 0 |  | sv_SelectedInteriorItem is set and no person is selected. |
 | `switches` | output | int | 0 |  | Room changes carried out. |

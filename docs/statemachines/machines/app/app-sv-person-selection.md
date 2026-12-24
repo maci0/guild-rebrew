@@ -99,12 +99,6 @@ stateDiagram-v2
 | `sv_HandleObjects` | native disassembly | RELOC | GOLDTL `0x005305d0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
 | `sv_ClearObjectSelection` | C source | RELOC | GOLDTL `0x005305a0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
 
-## Findings
-
-Native code differs from the recovered C source here.
-
-- sv_UpdateObjectSelection.c:152 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people.
-
 ## Notes
 
 - Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).

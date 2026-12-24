@@ -47,17 +47,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Empty | learn | `!capacity` | 0 Empty | The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent. |  |  | `ahm_UnlockSlotRecipe.c:33` |
-| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:711` |
-| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_RefreshLocalMarketStock` | `alchemistry_logic.c:710` |
-| 3 | Recipe in research | set-progress | `new_pct >= 100` | Recipe fully researched | Research finished: the recipe reaches full progress. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:10` |
-| 4 | Recipe in research | set-progress |  | Recipe in research | Research advanced. The new fraction replaces the old one. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:10` |
-| 5 | Recipe fully researched | set-progress | `new_pct < 100` | Recipe in research | The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:10` |
-| 6 | Recipe fully researched | set-progress |  | Recipe fully researched | Full progress is written again. Nothing changes for the player. | `progress = new_pct` |  | `ahm_SetMatchingSlotValue.c:10` |
-| 7 | Recipe in research | forget |  | 0 Empty | The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:748` |
-| 8 | Recipe fully researched | forget |  | 0 Empty | A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:748` |
-| 9 | Recipe in research | fire |  | 0 Empty | The alchemist is dismissed and takes the unfinished recipe along. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_HandleFireCommand.c:31` |
-| 10 | Recipe fully researched | fire |  | 0 Empty | The alchemist is dismissed and the laboratory loses the finished recipe. | `progress = 0` | `gm_RemoveObjectByType` | `ahm_HandleFireCommand.c:31` |
+| 0 | 0 Empty | learn | `!capacity` | 0 Empty | The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent. |  |  | `alchemistry_logic.c:1541` |
+| 1 | 0 Empty | learn | `start_pct >= 100` | Recipe fully researched | A recipe is learned that needs no research. It is added to the laboratory's product list at once. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1601` |
+| 2 | 0 Empty | learn |  | Recipe in research | The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed. | `progress = start_pct` | `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:1600` |
+| 3 | Recipe in research | set-progress | `new_pct >= 100` | Recipe fully researched | Research finished: the recipe reaches full progress. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
+| 4 | Recipe in research | set-progress |  | Recipe in research | Research advanced. The new fraction replaces the old one. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
+| 5 | Recipe fully researched | set-progress | `new_pct < 100` | Recipe in research | The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
+| 6 | Recipe fully researched | set-progress |  | Recipe fully researched | Full progress is written again. Nothing changes for the player. | `progress = new_pct` |  | `alchemistry_logic.c:1705` |
+| 7 | Recipe in research | forget |  | 0 Empty | The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1658` |
+| 8 | Recipe fully researched | forget |  | 0 Empty | A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1658` |
+| 9 | Recipe in research | fire |  | 0 Empty | The alchemist is dismissed and takes the unfinished recipe along. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1784` |
+| 10 | Recipe fully researched | fire |  | 0 Empty | The alchemist is dismissed and the laboratory loses the finished recipe. | `progress = 0` | `gm_RemoveObjectByType` | `alchemistry_logic.c:1784` |
 
 ## Events
 
@@ -83,16 +83,16 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ahm_AllocateEntitySlot` | C source | RELOC | GOLDTL `0x004ee8c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_SlotClearMatch` | C source | RELOC | GOLDTL `0x004ee9c0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`ahm_SetMatchingSlotValue.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c) |
-| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`ahm_HandleFireCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c) |
-| `ahm_CalcResearchStep` | C source | RELOC | GOLDTL `0x004ecd50` | [`ahm_CalcResearchStep.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c) |
-| `ahm_HasRecipeSlotCapacity` | C source | RELOC | GOLDTL `0x004ec9a0` | [`ahm_HasRecipeSlotCapacity.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c) |
-| `ahm_UnlockSlotRecipe` | C source | RELOC | GOLDTL `0x004ee830` | [`ahm_UnlockSlotRecipe.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c) |
-| `ahm_RequestSetMatchingSlotValue` | C source | RELOC | GOLDTL `0x004eea30` | [`ahm_RequestSetMatchingSlotValue.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c) |
+| `ahm_SetMatchingSlotValue` | C source | EXACT | GOLDTL `0x004eeb10` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_CalcResearchStep` | C source | RELOC | GOLDTL `0x004ecd50` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_HasRecipeSlotCapacity` | C source | RELOC | GOLDTL `0x004ec9a0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_UnlockSlotRecipe` | C source | RELOC | GOLDTL `0x004ee830` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_RequestSetMatchingSlotValue` | C source | RELOC | GOLDTL `0x004eea30` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 
 ## Notes
 
 - Research time: ahm_CalcResearchDuration gives 14400 plus (1 - recipe prototype +4) * 14400, so 14400 to 28800 for a prototype value from 1 down to 0, then reduced by up to half through essence 0 (constants 1.0, -14400.0 and 0.5 at 0x6628a0, 0x665280, 0x6628cc). ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.
 - The unit of the 14400 base is not stated in the code.
 - The percent variables stand for floats. The game stores 0.0 to 1.0.
-- The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken. The SERVER twin of ahm_AllocateEntitySlot (alchemistry_logic.c:672) calls gm_ObjectsAvailble where the client calls gm_RefreshLocalMarketStock.
+- The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken.

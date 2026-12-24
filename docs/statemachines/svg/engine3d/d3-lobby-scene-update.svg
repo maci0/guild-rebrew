@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 673 654" width="673" height="654" role="img" aria-labelledby="t d" data-machine="d3-lobby-scene-update" data-body="0 74 673 580">
-<title id="t">Lobby scene table updates</title><desc id="d">Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.</desc>
+<title id="t">Lobby scene table updates</title><desc id="d">Multiplayer lobby state: lb_ExLobbyClientCommand applies one network record to the lobby tables (player id table, 0x57 byte player records, chat log) and marks them dirty for redraw. lb_InitLobby clears the tables.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

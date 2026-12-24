@@ -68,7 +68,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `in_world` | input | bool | 0 |  | gm_InWorldHud is nonzero, so loading replaces a running game. |
-| `confirm_yes` | input | bool | 1 |  | d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) returned nonzero. |
+| `confirm_yes` | input | bool | 1 |  | d2_ConfirmTextIdMessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero. |
 | `close_requested` | internal | bool | 0 |  | d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set. |
 | `result` | output | int | 0 |  | Return value. 1 when a save was chosen. |
 

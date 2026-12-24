@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.
-- d2_RenderHoverTooltips is SIZE_MISMATCH; all of GOLDTL 0x00532650 was read and agrees with the C.
+- All of d2_RenderHoverTooltips (GOLDTL 0x00532650) was read and agrees with the C.
 - If every label was set in the current tick, the new line is dropped (line 55).

@@ -91,12 +91,12 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `slot_found` | input | bool | 1 |  | FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry. |
-| `form_ok` | input | bool | 1 |  | d2_CreateRentAGraveDialog(dlg, g_14b5650) returned nonzero. |
+| `form_ok` | input | bool | 1 |  | d2_CreateRentAGraveDialog(dlg, txt_TextEntries[0x40cc]) returned nonzero. |
 | `kind` | input | int | 1 | 0 = none, 1 = evidence seance, 2 = item seance, 3 = treasure seance | result.kind written by d2_OpenSeanceDialog. |
 | `cost` | input | int | 4 | 0..8 | result.cost, the action point price of the ritual. |
 | `ap_paid` | output | int | 0 |  | Action points charged: the amount passed negated to gm_ModifyHealth. |
 | `bit_requested` | output | bool | 0 |  | cm_RequestChangeBits(entity, 0x1cc, 4, 0x800000, 0) was sent. |
-| `msgbox` | output | bool | 0 |  | The message box with text g_14b5674 was shown because no grave slot exists. |
+| `msgbox` | output | bool | 0 |  | The message box with text txt_TextEntries[0x40d5] was shown because no grave slot exists. |
 
 ## Sources
 
@@ -114,6 +114,6 @@ stateDiagram-v2
 
 ## Notes
 
-- NEAR_MATCHING in GOLD, GOLDDETL and GOLDTL. All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.
+- All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.
 - d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.
 - Callers: d2_RunFriedhofSeanceMenu and, in GOLD only, d2_RunFriedhofSeanceMenu.

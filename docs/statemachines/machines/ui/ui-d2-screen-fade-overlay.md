@@ -47,8 +47,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No overlay | start | `!slot_free` | No overlay | All 32 slots are taken, so the screen changes without a fade and the caller gets a null pointer. | returns `0` |  | `d2_StartScreenFade.c:41` |
-| 1 | No overlay | start |  | Fading | The overlay is created with its texture (often BLACK) and starts to fade. | `finished = 0` | `m_alloc` `d3_LoadTextureWithDefaultTint` | `d2_StartScreenFade.c:44` |
+| 0 | No overlay | start | `!slot_free` | No overlay | All 32 slots are taken, so the screen changes without a fade and the caller gets a null pointer. | returns `0` |  | `d2_StartScreenFade.c:49` |
+| 1 | No overlay | start |  | Fading | The overlay is created with its texture (often BLACK) and starts to fade. | `finished = 0` | `m_alloc` `d3_LoadTextureWithDefaultTint` | `d2_StartScreenFade.c:52` |
 | 2 | Fading | draw | `time_up && (flags & 3)` | Fade finished | The overlay reached its end value. Waiting screens now see that they may continue. | `finished = 1` | `d2_DrawTexturedQuad` | `d2_screen_fades.c:56` |
 | 3 | Fading | draw |  | Fading | The next step of the fade is drawn. A long frame advances the fade by at most 3 ticks so it never jumps. |  | `d2_DrawTexturedQuad` | `d2_screen_fades.c:43` |
 | 4 | Fade finished | draw | `flags & 8` | No overlay | A self removing fade is drawn once more and then freed. | `finished = 0` | `d2_DrawTexturedQuad` `d2_ReleaseOverlaySprite` | `d2_screen_fades.c:52` |
@@ -56,8 +56,8 @@ stateDiagram-v2
 | 6 | Fading | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade is dropped without playing to its end. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
 | 7 | Fade finished | sweep | `flags & 8` | No overlay | Nothing is drawn now, so a self removing fade that just ended is removed. | `finished = 0` | `d2_ReleaseOverlaySprite` | `d2_SweepFadeOverlays.c:17` |
 | 8 | Fading | sweep |  | Fade finished | Nothing is drawn now, so the fade counts as finished at once and no waiting screen hangs. | `finished = 1` |  | `d2_SweepFadeOverlays.c:22` |
-| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:14` |
-| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:14` |
+| 9 | Fading | release |  | No overlay | The owner removes the overlay before it finished and the picture behind it is visible. |  | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:37` |
+| 10 | Fade finished | release |  | No overlay | The owner has swapped the view and removes the cover, so the new picture is visible. | `finished = 0` | `d3_SafeReleaseSceneResource` `m_FreeTracked` | `d2_ReleaseOverlaySprite.c:37` |
 
 ## Events
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 | `d2_SweepFadeOverlays` | C source | RELOC | GOLDTL `0x00473320` | [`d2_SweepFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c) |
 | `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2_ReleaseOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c) |
 | `d2_TickFadeOverlays` | C source | RELOC | GOLD `0x00472a50` | [`d2_TickFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_TickFadeOverlays.c) |
-| `d2_CreateOverlaySprite` | C source | UNKNOWN | GOLD `0x004767c0` | [`d2_CreateOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c) |
+| `d2_CreateOverlaySprite` | C source | UNKNOWN | GOLD `0x004767c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
 
 ## Notes
 

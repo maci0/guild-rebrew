@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `stage == -1 && has_site` | Not started | Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden. |  | `d3_VisitSceneObjects` `d3_RemoveSubTreeFromCellTree` `d3_SetSubtreeVisible` | `d3_UpdateBuildStageMeshes.c:89` |
-| 1 | any state | update | `stage > total` | Site removed | The building is finished: the finished model is made visible and the construction site object is destroyed. |  | `gm_SearchTable67` `d3_SetSubtreeVisible` `d3_DestroyObject` | `d3_UpdateBuildStageMeshes.c:180` |
-| 2 | any state | update | `stage == total` | All stages shown | The last stage is reached but the hand-over has not happened yet; nothing changes on screen. |  |  | `d3_UpdateBuildStageMeshes.c:96` |
-| 3 | any state | update | `!has_site` | same state | No construction site object exists for this action, so there is nothing to show. |  |  | `d3_UpdateBuildStageMeshes.c:96` |
-| 4 | any state | update |  | Under construction | Each part is shown or hidden by the numbers at the end of its name: one number means visible from that stage on, two numbers mean visible only between them. | `updates++` | `d3_VisitSceneObjects` `d3_SetSubtreeVisible` | `d3_UpdateBuildStageMeshes.c:153` |
+| 0 | any state | update | `stage == -1 && has_site` | Not started | Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden. |  | `d3_VisitSceneObjects` `d3_RemoveSubTreeFromCellTree` `d3_SetSubtreeVisible` | `d3_UpdateBuildStageMeshes.c:86` |
+| 1 | any state | update | `stage > total` | Site removed | The building is finished: the finished model is made visible and the construction site object is destroyed. |  | `gm_SearchTable67` `d3_SetSubtreeVisible` `d3_DestroyObject` | `d3_UpdateBuildStageMeshes.c:171` |
+| 2 | any state | update | `stage == total` | All stages shown | The last stage is reached but the hand-over has not happened yet; nothing changes on screen. |  |  | `d3_UpdateBuildStageMeshes.c:93` |
+| 3 | any state | update | `!has_site` | same state | No construction site object exists for this action, so there is nothing to show. |  |  | `d3_UpdateBuildStageMeshes.c:93` |
+| 4 | any state | update |  | Under construction | Each part is shown or hidden by the numbers at the end of its name: one number means visible from that stage on, two numbers mean visible only between them. | `updates++` | `d3_VisitSceneObjects` `d3_SetSubtreeVisible` | `d3_UpdateBuildStageMeshes.c:144` |
 
 ## Events
 

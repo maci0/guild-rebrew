@@ -93,8 +93,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`ls_LoadNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c) |
 | `ls_LoadNetworkSaveHeader` | C source | RELOC | GOLDTL `0x00539600` | [`ls_LoadNetworkSaveHeader.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkSaveHeader.c) |
-| `ls_LoadSavegame` | C source | RELOC | GOLDTL `0x00521920` | [`ls_LoadSavegame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c) |
-| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c) |
+| `ls_LoadSavegame` | C source | RELOC | GOLDTL `0x00521920` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
+| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 | `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`ls_SaveNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c) |
 | `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
 | `srv_RecvGame` | C source | EXACT | SERVER `0x10014260` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |

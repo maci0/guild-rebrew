@@ -49,17 +49,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunSceneChecker.c:61` |
-| 1 | Dialog loop | btn-dummies |  | Dialog loop | Shows diagnostics for the scene's dummy and map data. | `opened = 1` | `d2_ShowSmapDiagnostics` | `d2_RunSceneChecker.c:76` |
-| 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `d2_ShowScriptMemory` | `d2_RunSceneChecker.c:79` |
-| 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `d2_ShowMemoryStats` | `d2_RunSceneChecker.c:82` |
-| 4 | Dialog loop | btn-market |  | Dialog loop | Shows the storage (Lager) inventory debug view. | `opened = 4` | `d2_ShowLagerInventoryDebug` | `d2_RunSceneChecker.c:85` |
-| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs. The same holds for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker.c:88` |
-| 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `d2_RunSceneChecker.c:93` |
-| 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker.c:98` |
-| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker.c:152` |
-| 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSceneChecker.c:156` |
-| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker.c:105` |
+| 0 | Not running | enter |  | Dialog loop | The debug window is built with its seven buttons. | `frame_no = 0`<br>`opened = 0`<br>`redraws = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `d2_RunSceneChecker.c:60` |
+| 1 | Dialog loop | btn-dummies |  | Dialog loop | Shows diagnostics for the scene's dummy and map data. | `opened = 1` | `d2_ShowSmapDiagnostics` | `d2_RunSceneChecker.c:75` |
+| 2 | Dialog loop | btn-script |  | Dialog loop | Shows how much memory the scripts use. | `opened = 2` | `d2_ShowScriptMemory` | `d2_RunSceneChecker.c:78` |
+| 3 | Dialog loop | btn-memory |  | Dialog loop | Shows general memory statistics. | `opened = 3` | `d2_ShowMemoryStats` | `d2_RunSceneChecker.c:81` |
+| 4 | Dialog loop | btn-market |  | Dialog loop | Shows the storage (Lager) inventory debug view. | `opened = 4` | `d2_ShowLagerInventoryDebug` | `d2_RunSceneChecker.c:84` |
+| 5 | Dialog loop | btn-theatre |  | Dialog loop | Lets the developer pick and play a cutscene. The form is hidden while the sub view runs. The same holds for the potions and player buttons. | `opened = 5` | `d2_SetFormVisibility` `d2_RunTheatreCutscenePicker` | `d2_RunSceneChecker.c:87` |
+| 6 | Dialog loop | btn-potions |  | Dialog loop | Shows object counts per player. | `opened = 6` | `d2_SetFormVisibility` `d2_ShowPlayerObjektCounts` | `d2_RunSceneChecker.c:92` |
+| 7 | Dialog loop | btn-player |  | Dialog loop | Shows what the characters are currently doing. | `opened = 7` | `d2_SetFormVisibility` `d2_ShowCharacterActionDebug` | `d2_RunSceneChecker.c:97` |
+| 8 | Dialog loop | right-click |  | Dialog loop | The developer dismisses the tool with the right mouse button. | `close_requested = 1` |  | `d2_RunSceneChecker.c:151` |
+| 9 | Dialog loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSceneChecker.c:155` |
+| 10 | Dialog loop | frame |  | Dialog loop | The tool stays open. Every 128th frame the scene map picture is redrawn, with one colour family per group of cell types; what each cell type number stands for is not named in this function. | `redraws += has_map && frame_no % 128 == 0`<br>`frame_no++` | `d2_Plot` | `d2_RunSceneChecker.c:104` |
 
 ## Events
 

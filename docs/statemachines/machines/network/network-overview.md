@@ -70,7 +70,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`nt_ConnectTcp.c`](../../../../src/Develop/Units/net/nt_ConnectTcp.c) |
+| `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`net.c`](../../../../src/Develop/Units/net/net.c) |
 | `nt_InitBroadcastSocket` | C source | RELOC | GOLDTL `0x00402220` | [`nt_InitBroadcastSocket.c`](../../../../src/Develop/Units/net/nt_InitBroadcastSocket.c) |
 | `nt_ListenForServerAnnouncements` | C source | RELOC | GOLDTL `0x00402370` | [`nt_ListenForServerAnnouncements.c`](../../../../src/Develop/Units/net/nt_ListenForServerAnnouncements.c) |
 | `srv_LoadBuf` | C source | EXACT | SERVER `0x1000a570` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |

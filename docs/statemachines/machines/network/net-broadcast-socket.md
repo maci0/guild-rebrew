@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `nt_InitBroadcastSocket.c:41` |
-| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `nt_InitBroadcastSocket.c:42` |
-| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `nt_InitBroadcastSocket.c:37` |
+| 0 | No socket | init | `socket_ok` | Socket open | The hosting client prepares to announce game data on the local network. |  | `WSAStartup` `socket` `setsockopt` `bind` | `nt_InitBroadcastSocket.c:43` |
+| 1 | No socket | init |  | No socket | No socket could be created. The system error text is fetched and dropped. |  | `GetLastError` `FormatMessageA` | `nt_InitBroadcastSocket.c:44` |
+| 2 | Socket open | init |  | Socket open | The socket already exists, so a second call changes nothing. |  |  | `nt_InitBroadcastSocket.c:39` |
 | 3 | Socket open | send |  | Socket open | One record goes out to every machine on the local network. | `datagrams++` |  | `nt_SendBroadcast.c:28` |
 | 4 | No socket | send |  | No socket | Without a socket the record is silently dropped. |  |  | `nt_SendBroadcast.c:17` |
 | 5 | Socket open | close |  | No socket | The game shuts down and releases the socket. |  |  | `nt_CloseBroadcastSocket.c:13` |
@@ -55,7 +55,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop.c:271). |
 | `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:64). |
-| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime.c:147). |
+| `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime.c:146). |
 
 ## Variables
 

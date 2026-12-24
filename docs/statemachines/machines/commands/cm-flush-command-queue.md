@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | flush | `pending == 0` | Idle | The player has issued nothing since the last step. | `ret = 0` |  | `cm_client_request_packets.c:40` |
-| 1 | Idle | flush | `!online` | Offline: loop back to execute queue | There are requests and no server connection. |  |  | `cm_client_request_packets.c:42` |
-| 2 | Idle | flush |  | Online: hand packets to the send buffer | There are requests and a server connection. |  |  | `cm_client_request_packets.c:54` |
-| 3 | Offline: loop back to execute queue | automatic | `pending == 0` | Idle | All requests have been looped back. | `ret = 0` |  | `cm_client_request_packets.c:49` |
-| 4 | Offline: loop back to execute queue | automatic | `!free_nodes` | No free command node, returns 1 | Command memory ran out in the middle of the loop. | `ret = 1` |  | `cm_client_request_packets.c:45` |
-| 5 | Offline: loop back to execute queue | automatic |  | Offline: loop back to execute queue | One request is copied into the execute queue as if the server had approved it. | `pending--` | `cm_EnqueueCommand` | `cm_client_request_packets.c:47` |
-| 6 | Online: hand packets to the send buffer | automatic | `pending == 0` | Idle | All requests have been handed to the network. | `ret = 0` |  | `cm_client_request_packets.c:67` |
-| 7 | Online: hand packets to the send buffer | automatic | `send_busy` | Send buffer busy, returns 0 | The previous packet has not fully left. Sending more would overwrite it. | `ret = 0` | `nt_FlushSend` | `cm_client_request_packets.c:58` |
-| 8 | Online: hand packets to the send buffer | automatic |  | Online: hand packets to the send buffer | The next request becomes the packet in transmission. | `pending--` | `nt_FlushSend` | `cm_client_request_packets.c:61` |
-| 9 | Send buffer busy, returns 0 | return |  | Idle | The caller continues. The unsent requests keep their order. |  |  | `cm_client_request_packets.c:58` |
-| 10 | No free command node, returns 1 | return |  | Idle | The caller is told that the queue is full. |  |  | `cm_client_request_packets.c:53` |
+| 0 | Idle | flush | `pending == 0` | Idle | The player has issued nothing since the last step. | `ret = 0` |  | `command.c:2272` |
+| 1 | Idle | flush | `!online` | Offline: loop back to execute queue | There are requests and no server connection. |  |  | `command.c:2274` |
+| 2 | Idle | flush |  | Online: hand packets to the send buffer | There are requests and a server connection. |  |  | `command.c:2286` |
+| 3 | Offline: loop back to execute queue | automatic | `pending == 0` | Idle | All requests have been looped back. | `ret = 0` |  | `command.c:2281` |
+| 4 | Offline: loop back to execute queue | automatic | `!free_nodes` | No free command node, returns 1 | Command memory ran out in the middle of the loop. | `ret = 1` |  | `command.c:2277` |
+| 5 | Offline: loop back to execute queue | automatic |  | Offline: loop back to execute queue | One request is copied into the execute queue as if the server had approved it. | `pending--` | `cm_EnqueueCommand` | `command.c:2279` |
+| 6 | Online: hand packets to the send buffer | automatic | `pending == 0` | Idle | All requests have been handed to the network. | `ret = 0` |  | `command.c:2299` |
+| 7 | Online: hand packets to the send buffer | automatic | `send_busy` | Send buffer busy, returns 0 | The previous packet has not fully left. Sending more would overwrite it. | `ret = 0` | `nt_FlushSend` | `command.c:2290` |
+| 8 | Online: hand packets to the send buffer | automatic |  | Online: hand packets to the send buffer | The next request becomes the packet in transmission. | `pending--` | `nt_FlushSend` | `command.c:2293` |
+| 9 | Send buffer busy, returns 0 | return |  | Idle | The caller continues. The unsent requests keep their order. |  |  | `command.c:2290` |
+| 10 | No free command node, returns 1 | return |  | Idle | The caller is told that the queue is full. |  |  | `command.c:2285` |
 
 ## Events
 
@@ -84,8 +84,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`cm_client_request_packets.c`](../../../../src/Develop/DieGildeAddOn/command/cm_client_request_packets.c) |
-| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`cm_EnqueueCommand.c`](../../../../src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c) |
+| `cm_FlushCommandQueue` | C source | RELOC | GOLDTL `0x004c3ff0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_EnqueueCommand` | C source | RELOC | GOLDTL `0x004c49f0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

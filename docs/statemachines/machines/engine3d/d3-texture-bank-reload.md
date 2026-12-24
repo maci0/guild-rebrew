@@ -43,19 +43,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bank in use | reload | `slots > 0` | Reloading surfaces | There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadSceneTextureSurfaces.c:39` |
-| 1 | Bank in use | reload |  | Bank in use | No texture qualifies for a reload: the call ends at once. | `reset_state = 0` |  | `d3_ReloadSceneTextureSurfaces.c:50` |
-| 2 | Bank cleared | reload | `slots > 0` | Reloading surfaces | Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadSceneTextureSurfaces.c:39` |
-| 3 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `d3_ReloadSceneTextureSurfaces.c:50` |
-| 4 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:43` |
-| 5 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurfaceTl` | `d3_ReloadSceneTextureSurfaces.c:50` |
+| 0 | Bank in use | reload | `slots > 0` | Reloading surfaces | There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `ts_texture.c:1900` |
+| 1 | Bank in use | reload |  | Bank in use | No texture qualifies for a reload: the call ends at once. | `reset_state = 0` |  | `ts_texture.c:1911` |
+| 2 | Bank cleared | reload | `slots > 0` | Reloading surfaces | Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `ts_texture.c:1900` |
+| 3 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `ts_texture.c:1911` |
+| 4 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurface` | `ts_texture.c:1904` |
+| 5 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurface` | `ts_texture.c:1911` |
 | 6 | Bank in use | shutdown |  | Bank cleared | Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down. | `reset_state = 0` | `d3_ReleaseTexture` | `0x0045c1c8` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reload` | d3_ReloadSceneTextureSurfaces(cb) / d3_ReloadAllTextures(selector, cb) | A scene load or a changed graphics option requires all texture surfaces to be created again. |
+| `reload` | d3_ReloadAllTextures(cb), GOLD (selector, cb) | A scene load or a changed graphics option requires all texture surfaces to be created again. |
 | `next` | Next slot | One slot has been reloaded; the loading screen progress callback is told. |
 | `shutdown` | d3_ShutdownTextures() | The engine shuts down or the scene is torn down, and all textures are released. |
 
@@ -73,14 +73,14 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_ReloadSceneTextureSurfaces` | C source | RELOC | GOLDTL `0x0045cfa0` | [`d3_ReloadSceneTextureSurfaces.c`](../../../../src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c) |
-| `d3_ReloadAllTextures` | C source | RELOC | GOLD `0x00461080` | [`d3_ReloadAllTextures.c`](../../../../src/Develop/Units/d3/d3_ReloadAllTextures.c) |
-| `d3_ShutdownTextures` | C source | RELOC | GOLDTL `0x0045c110` | [`d3_ShutdownTextures.c`](../../../../src/Develop/Units/d3/d3_ShutdownTextures.c) |
+| `d3_ReloadAllTextures` | C source | RELOC | GOLDTL `0x0045cfa0` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ReloadAllTextures` | C source | RELOC | GOLD `0x00461080` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
+| `d3_ShutdownTextures` | C source | RELOC | GOLDTL `0x0045c110` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Sub-machines
 
-- [GOLD hicolor palette pool](d3-gold-hicolor-palette-pool.md): GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextureStorage sets the capacity; d3_ReleaseAllRenderTextures frees all entries.
-- [GOLD render surface cache](d3-gold-surface-cache.md): GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextureStorage and emptied by d3_ReleaseAllRenderTextures.
+- [GOLD hicolor palette pool](d3-gold-hicolor-palette-pool.md): GOLD only. Software mode 8-bit textures share 256-color palettes. Each pool entry (0x308 bytes in d3_HiColorTextureBank) holds a 0x8200-byte shade table, the RGB list and a free color count starting at 256. d3_AllocateTexturePalette puts a texture's colors into the first entry with room for the colors it does not already have, opens a new entry when none fits, and fails when the pool is full. d3_InitTextures sets the capacity; d3_ReleaseAllRenderTextures frees all entries.
+- [GOLD render surface cache](d3-gold-surface-cache.md): GOLD only. A pool of 20-byte slots keeps the Direct3D surfaces of released * render textures (floor tiles) so a new texture of the same width and format can take them instead of creating new ones. Released surfaces are stored in the first free slot, or in place of the oldest slot when the pool is full; a request takes a matching slot or creates a new surface. The pool is created by d3_InitTextures and emptied by d3_ReleaseAllRenderTextures.
 
 ## Notes
 

@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-replan-blocked-path.json`](../../data/charac
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md) / [Character action dispatch](ch-action-queue.md) / [Walk on path action (kind 45)](ch-walk-on-path.md) / [Waypoint advance (ch_UpdateWalkOnPath)](ch-walk-waypoint-advance.md)
 
-ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body (SIZE_MISMATCH in every edition).
+ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-replan-blocked-path)
 
@@ -101,9 +101,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ReplanBlockedPath` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00408540` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
-| `ch_ReplanBlockedPath` | native disassembly | SIZE_MISMATCH | GOLD `0x004079b0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
-| `ch_ReplanBlockedPath` | native disassembly | SIZE_MISMATCH | GOLDDETL `0x004076e0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDTL `0x00408540` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLD `0x004079b0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
+| `ch_ReplanBlockedPath` | native disassembly | RELOC | GOLDDETL `0x004076e0` | [`ch_ReplanBlockedPath.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c) |
 
 ## Notes
 

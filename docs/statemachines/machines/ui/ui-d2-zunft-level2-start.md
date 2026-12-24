@@ -35,7 +35,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not started |  | initial | No picker is open. |  |
 | Permission check |  | choice | The guild rule is evaluated. |  |
-| City map picker |  | normal | The city map shows buildings owned by someone else (request kind 6, any size) whose category is in mask 0x007d4190 plus extra word 1; the title is the text at g_14aac9c. | [City scroll map dialog](ui-d2-city-scroll-map-dialog.md) |
+| City map picker |  | normal | The city map shows buildings owned by someone else (request kind 6, any size) whose category is in mask 0x007d4190 plus extra word 1; the title is the text at txt_TextEntries[0x165f]. | [City scroll map dialog](ui-d2-city-scroll-map-dialog.md) |
 
 ## Transitions
 

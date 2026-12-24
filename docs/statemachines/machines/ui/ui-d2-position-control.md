@@ -52,11 +52,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl.c:105` |
-| 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl.c:106` |
-| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl.c:110` |
-| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl.c:129` |
-| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl.c:133` |
+| 0 | At rest | move |  | Position and clip set | The control gets its new position and its clip rectangle is recomputed from its kind and its parent rectangle. |  |  | `d2_PositionControl.c:68` |
+| 1 | Position and clip set | automatic | `kind == 4` | Animation follows | The control shows an animation, so the animation slot is told where to draw. |  |  | `d2_PositionControl.c:69` |
+| 2 | Position and clip set | automatic | `kind == 0x40` | Window and children moved | The control is a window frame. All controls inside it keep their place relative to the frame. |  | `d2_PositionControl` | `d2_PositionControl.c:73` |
+| 3 | Position and clip set | automatic | `kind == 0x41` | Input field follows | The control is an edit field. Its field record is moved so text entry and drawing agree. |  |  | `d2_PositionControl.c:94` |
+| 4 | Position and clip set | automatic |  | Only the control moved | A simple control such as a picture or label. Nothing else needs to move. |  |  | `d2_PositionControl.c:98` |
 
 ## Events
 
@@ -78,4 +78,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD has the same routine as d2_MoveElement (0x0046cd90, d2_MoveElement.c).
+- GOLD has the same routine as d2_MoveElement (0x0046cd90, d2_PositionControl.c).

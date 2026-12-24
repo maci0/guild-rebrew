@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows.c:353` |
-| 1 | Row shown | refresh | `!listed` | 0 Free | Portrait, row element and window are destroyed. The row was already counted for this call. | `rows = 1` | `d2_DestroyElement` | `d2_UpdateTrainingRows.c:268` |
-| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_AppendText` `d2_DrawSegmentedBar` `gm_QueryEntities` `gm_GetEntityHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_NextEntityQueryMatch` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:297` |
+| 0 | 0 Free | refresh | `listed` | Row shown | Created in the second loop, after the row count for this call was taken. | `rows = 0` | `d2_SetForm` `d2_AddElementToWindow` `d2_CreateChildWindow` `d2_SetElementFont` `io_AppendText` `gm_MapEntityToCategorySlot` | `d2_UpdateTrainingRows.c:330` |
+| 1 | Row shown | refresh | `!listed` | 0 Free | Portrait, row element and window are destroyed. The row was already counted for this call. | `rows = 1` | `d2_DestroyElement` | `d2_UpdateTrainingRows.c:245` |
+| 2 | Row shown | refresh |  | Row shown | Refresh the name, health and bars and sync the item buttons. | `rows = 1` | `io_AppendText` `d2_DrawSegmentedBar` `gm_QueryEntities` `gm_GetEntityHealthRatio` `d2_DestroyElement` `d2_SetForm` `d2_AddWindowField` `d2_GetControlValue` `d2_SetElementValue` `gm_NextEntityQueryMatch` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:274` |
 | 3 | Row shown | reset |  | 0 Free | All rows are cleared without destroying elements. | `rows = 0` |  | `d2_ResetTrainingRows.c:18` |
-| 4 | 0 Free | refresh |  | 0 Free | A free row is skipped by the refresh. | `rows = 0` |  | `d2_UpdateTrainingRows.c:257` |
+| 4 | 0 Free | refresh |  | 0 Free | A free row is skipped by the refresh. | `rows = 0` |  | `d2_UpdateTrainingRows.c:234` |
 
 ## Events
 

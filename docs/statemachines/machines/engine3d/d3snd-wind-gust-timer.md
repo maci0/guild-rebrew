@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayVoice` | `d3snd_UpdateRainSoundTier.c:387` |
-| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `d3snd_UpdateRainSoundTier.c:386` |
-| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `d3snd_UpdateRainSoundTier.c:383` |
+| 0 | any state | tick | `elapsed + dt + scaled >= interval && roll` | Gust played | A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one. | `elapsed = 0`<br>`gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)` | `rand` `sb_PlayVoice` | `d3snd_UpdateRainSoundTier.c:400` |
+| 1 | any state | tick | `elapsed + dt + scaled >= interval` | Waiting | The timer ran out but the roll failed, so it stays quiet and the wait starts again. | `elapsed = 0` | `rand` | `d3snd_UpdateRainSoundTier.c:399` |
+| 2 | any state | tick |  | Waiting | It is not yet time for a gust; the wait goes on. | `elapsed = elapsed + dt` |  | `d3snd_UpdateRainSoundTier.c:396` |
 
 ## Events
 
@@ -53,7 +53,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `dt` | input | int | 100 | 0.. | Time added per tick, in the unit gm_GameTicks * 13. |
-| `interval` | input | int | 5000 | 0.. | Season entry of the interval table (int after d3snd_WindSoundVol, stride 3 words). |
+| `interval` | input | int | 5000 | 0.. | Member interval of the season's entry in d3snd_WindSeasons. |
 | `scaled` | input | int | 0 | 0.. | Rain drop count * 8. It is added to the elapsed time, so rain shortens the wait. |
 | `roll` | input | bool | 1 |  | probability[season] + rand() / 32767 > 1. |
 | `rnd` | input | int | 0 | 0.. | Random number from rand() that picks which gust sample is heard. |
@@ -64,9 +64,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c) |
+| `d3snd_UpdateRainSoundTier` | C source | RELOC | GOLDTL `0x004c0cd0` | [`d3snd_UpdateRainSoundTier.c`](../../../../src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c) |
 
 ## Notes
 
-- Volume = volume[season] * 127. Probability, volume and interval are three consecutive words per season around the symbol d3snd_WindSoundVol.
+- Volume = volume[season] * 127. d3snd_WindSeasons holds probability, volume and interval of each of the four seasons.
 - The three sample names are 50 byte slots in d3snd_WindNames. Boehe is the German word for gust.

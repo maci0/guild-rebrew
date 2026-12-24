@@ -41,7 +41,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | change | `!valid` | same state | Missing objects or an unloaded mesh are ignored. |  |  | `d3_ChangeObjectTransparency.c:96` |
 | 1 | any state | change | `alpha >= 0xff && !colorKey` | Opaque | Full alpha without a color key restores opacity: the flag is cleared, the style reset to 0xff, and every texture slot (both halves of the table at b+0x31c) gets its original texture back while the clone is released (lines 100-108). GOLD also deduplicates textures across mesh parts and recolors vertices with d3_ApplyMaterialVertexColors (lines 33-57). |  | `d3_DetachAndReleaseTexture` `d3_ReleaseTexture` `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:100` |
-| 2 | Opaque | change |  | Transparent | The first translucent request sets the flag and replaces every texture with a color keyed clone, then stores the style (lines 113-120). |  | `d3_CloneTextureWithColorKey` `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:113` |
+| 2 | Opaque | change |  | Transparent | The first translucent request sets the flag and replaces every texture with a color keyed clone, then stores the style (lines 113-120). |  | `d3_CloneTextureIfOpaque` `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:113` |
 | 3 | Transparent | change |  | Transparent | Further translucent requests, such as each step of a fade, only store the new style; the clones are kept. |  | `d3_ApplyMaterialVertexColors` | `d3_ChangeObjectTransparency.c:121` |
 
 ## Events
@@ -64,7 +64,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLD `0x0043d430` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
-| `d3_DetachAndReleaseTexture` | C source | RELOC | GOLDTL `0x0045d320` | [`d3_DetachAndReleaseTexture.c`](../../../../src/Develop/Units/d3/d3_DetachAndReleaseTexture.c) |
+| `d3_DetachAndReleaseTexture` | C source | RELOC | GOLDTL `0x0045d320` | [`ts_texture.c`](../../../../src/Develop/Units/d3/ts_texture.c) |
 
 ## Notes
 

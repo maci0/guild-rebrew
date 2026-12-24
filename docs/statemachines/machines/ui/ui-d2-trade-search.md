@@ -49,14 +49,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Owner check | The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two. | `good_count = level >= 2 ? 3 : 2` |  | `d2_OpenTradeSearch.c:81` |
-| 1 | Owner check | automatic | `owner_blocked` | Closed | The owner is blocked from giving orders in this building, so no dialog appears. |  |  | `d2_OpenTradeSearch.c:101` |
-| 2 | Owner check | automatic |  | Dialog open | The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected. |  | `d2_LoadForm` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` | `d2_OpenTradeSearch.c:123` |
-| 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_OpenTradeSearch.c:236` |
-| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_OpenTradeSearch.c:249` |
-| 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_OpenTradeSearch.c:240` |
-| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTradeSearch.c:255` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_OpenTradeSearch.c:153` |
+| 0 | Not running | enter |  | Owner check | The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two. | `good_count = level >= 2 ? 3 : 2` |  | `d2_RunRohstoffsuchenDialog.c:95` |
+| 1 | Owner check | automatic | `owner_blocked` | Closed | The owner is blocked from giving orders in this building, so no dialog appears. |  |  | `d2_RunRohstoffsuchenDialog.c:115` |
+| 2 | Owner check | automatic |  | Dialog open | The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected. |  | `d2_LoadForm` `d2_InitPlayerBar` `d2_ResetBuildingUiSlots` `d2_AddElementToWindow` | `d2_RunRohstoffsuchenDialog.c:137` |
+| 3 | Dialog open | pick-good | `workers_selected != 0` | Wait for the command | The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it. | `sent = 1` | `cm_SendCopyEntityData` | `d2_RunRohstoffsuchenDialog.c:250` |
+| 4 | Dialog open | pick-good |  | Dialog open | The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog.c:263` |
+| 5 | Wait for the command | command-done |  | Dialog open | The server processed the search order. The worker selection is cleared and the dialog takes input again. |  | `sv_ClearObjectSelection` | `d2_RunRohstoffsuchenDialog.c:254` |
+| 6 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunRohstoffsuchenDialog.c:269` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog is removed, the worker selection is cleared and the normal HUD and camera come back. |  | `sv_ClearObjectSelection` `d2_RestoreHudAfterDialog` `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunRohstoffsuchenDialog.c:167` |
 
 ## Events
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRohstoffsuchenDialog` | C source | RELOC | GOLD `0x00585030` | [`d2_OpenTradeSearch.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTradeSearch.c) |
+| `d2_RunRohstoffsuchenDialog` | C source | RELOC | GOLD `0x00585030` | [`d2_RunRohstoffsuchenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c) |
 
 ## Notes
 

@@ -66,13 +66,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `RegisterStatusText` | C source | RELOC | GOLDTL `0x005338d0` | [`RegisterStatusText.c`](../../../../src/Develop/Units/d2.v1/RegisterStatusText.c) |
+| `RegisterStatusText` | C source | RELOC | GOLDTL `0x005338d0` | [`RegisterStatusText.c`](../../../../src/Develop/DieGildeAddOn/game/RegisterStatusText.c) |
 | `d2_ClearStatusTextSlots` | C source | RELOC | GOLDTL `0x005338a0` | [`d2_ClearStatusTextSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c) |
-| `d3_ClearSceneObjectCache` | C source | EXACT | GOLDTL `0x00533880` | [`d3_ClearSceneObjectCache.c`](../../../../src/Develop/Units/d3/d3_ClearSceneObjectCache.c) |
+| `d3_ClearSceneObjectCache` | C source | RELOC | GOLDTL `0x00533880` | [`d3_ClearSceneObjectCache.c`](../../../../src/Develop/Units/d3/d3_ClearSceneObjectCache.c) |
 | `d2_DrawBuildingUpgradeLabels` | C source | RELOC | GOLDTL `0x00532900` | [`d2_DrawBuildingUpgradeLabels.c`](../../../../src/Develop/Units/d2.v1/d2_DrawBuildingUpgradeLabels.c) |
 
 ## Notes
 
 - RegisterStatusText's local struct names the field at +0x44 arg and the one at +0x48 path. sv_UpdateSceneHover copies +0x48 into d2_HoverTextBuffer and +0x44 into d2_CursorStateId, so they are the hover text and the cursor shape.
 - d2_DrawBuildingUpgradeLabels draws the slot text only when the object field +0x1cc is nonzero or +0x218 is zero and the object has a screen rectangle; the GOLD build also marks the text rectangle dirty. The meaning of those two object fields is not established.
-- sv_UpdateSceneHover is SIZE_MISMATCH; its loop over the 32 slots was read from C only.
+- The loop of sv_UpdateSceneHover over the 32 slots was read from C only.
