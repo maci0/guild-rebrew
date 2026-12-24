@@ -288,3 +288,5 @@ GOLD 0x0046d3c0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to 
 GOLDDE 0x0046d3d0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to STUB; graded similarity rises from 66.94 to 97.62, same cause as GOLD.
 GOLD 0x00515990 Matching edit 2026-12-25: io_AppendText SIZE_MISMATCH to STUB; graded similarity rises from 92.35 to 95.81. The size now equals the native size, where the label counts equal byte positions and one shifted instruction moves the rest.
 GOLDDE 0x00515960 Matching edit 2026-12-25: io_AppendText SIZE_MISMATCH to STUB; graded similarity rises from 91.76 to 95.16, same cause as GOLD.
+GOLD 0x005deaf3 Provider correction 2026-12-25: _initterm loses SIZE_MISMATCH; the row is a stock library member (LIBC crt0dat.obj), the verdict came from a retired C copy.
+GOLD 0x005e3a71 Provider correction 2026-12-25: _un_inc loses SIZE_MISMATCH; the row is a stock library member (LIBC input.obj), the verdict came from a retired C copy.
