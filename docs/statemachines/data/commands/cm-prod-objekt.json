@@ -162,7 +162,7 @@
       "actions": [
         "kind = 0"
       ],
-      "src": "command.c:8431",
+      "src": "command.c:8430",
       "doc": "A workshop finishes a production cycle and asks for the goods."
     },
     {
@@ -173,7 +173,7 @@
         "ret = 1"
       ],
       "doc": "The storage does not exist. Log: \"cm_ExProdObjekt() Invalid 'lager_id'\".",
-      "src": "command.c:8441"
+      "src": "command.c:8440"
     },
     {
       "from": "resolve",
@@ -182,7 +182,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:8450",
+      "src": "command.c:8449",
       "doc": "The target is not a production storage."
     },
     {
@@ -192,7 +192,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:8460",
+      "src": "command.c:8459",
       "doc": "The storage belongs to nobody, so nothing is produced there."
     },
     {
@@ -209,7 +209,7 @@
         "gm_GetMsgField",
         "gm_eval_SlotVoll"
       ],
-      "src": "command.c:8467",
+      "src": "command.c:8466",
       "doc": "The storage and owner are valid. A material missing from the storage makes the count 0."
     },
     {
@@ -221,12 +221,12 @@
         "ret = 1"
       ],
       "doc": "Raw materials or space allow not even one unit. Log: 'Nicht genuegend Rohstoffe' (not enough raw materials).",
-      "src": "command.c:8503"
+      "src": "command.c:8502"
     },
     {
       "from": "limit",
       "to": "consume",
-      "src": "command.c:8507",
+      "src": "command.c:8506",
       "doc": "At least one unit can be made."
     },
     {
@@ -238,7 +238,7 @@
         "ret = 1"
       ],
       "doc": "A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished). The first pass already set the count to 0 for a missing material, so this is reached only when the recipe names the same prototype twice and an earlier slot used it up and removed it. The materials of earlier slots stay consumed.",
-      "src": "command.c:8520"
+      "src": "command.c:8519"
     },
     {
       "from": "consume",
@@ -248,7 +248,7 @@
         "gm_FindSlotById",
         "gm_RemoveObjectByType"
       ],
-      "src": "command.c:8532",
+      "src": "command.c:8531",
       "doc": "The raw materials are used up and the finished goods can be stored."
     },
     {
@@ -259,7 +259,7 @@
         "kind = 6",
         "ret = 1"
       ],
-      "src": "command.c:8547",
+      "src": "command.c:8546",
       "doc": "The product could not be created although the materials are already used up."
     },
     {
@@ -277,26 +277,26 @@
         "gm_FindSlotById",
         "gm_GetEntityTableEntry"
       ],
-      "src": "command.c:8570",
+      "src": "command.c:8569",
       "doc": "The product is added and valued for the statistics."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "command.c:8574",
+      "src": "command.c:8573",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:8441",
+      "src": "command.c:8440",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8462-8489).",
+    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8461-8488).",
     "An allocation failure happens after the materials were consumed.",
     "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
   ]

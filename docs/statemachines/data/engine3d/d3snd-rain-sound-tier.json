@@ -119,7 +119,7 @@
       "to": "classify",
       "event": "update",
       "doc": "The rain sound is re-evaluated for the current weather and camera height.",
-      "src": "d3snd_UpdateRainSoundTier.c:54"
+      "src": "d3snd_UpdateRainSoundTier.c:67"
     },
     {
       "from": "classify",
@@ -136,7 +136,7 @@
         "sb_StopVoice"
       ],
       "doc": "No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too.",
-      "src": "d3snd_UpdateRainSoundTier.c:408"
+      "src": "d3snd_UpdateRainSoundTier.c:421"
     },
     {
       "from": "classify",
@@ -152,7 +152,7 @@
         "sb_StopVoice"
       ],
       "doc": "It stopped raining, so all rain voices are stopped.",
-      "src": "d3snd_UpdateRainSoundTier.c:353"
+      "src": "d3snd_UpdateRainSoundTier.c:366"
     },
     {
       "from": "classify",
@@ -170,7 +170,7 @@
         "sb_StopVoice"
       ],
       "doc": "Downpour. Near volume = (2600 - height) * 88.9 / 2600, far volume = height * 88.9 / 2600, so the far loop takes over as the camera rises. A drip voice started here repeats every 1000 ms. An already running one keeps its interval.",
-      "src": "d3snd_UpdateRainSoundTier.c:65"
+      "src": "d3snd_UpdateRainSoundTier.c:78"
     },
     {
       "from": "classify",
@@ -188,7 +188,7 @@
         "sb_StopVoice"
       ],
       "doc": "Strong rain: the medium rain sounds give way to the heavy ones as more drops fall. Heavy share = count - 499, medium share = 500 minus that, both divided by 1300000 with the height factor. A new drip voice repeats every 2600 ms, a running one is set to 2000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:116"
+      "src": "d3snd_UpdateRainSoundTier.c:129"
     },
     {
       "from": "classify",
@@ -206,7 +206,7 @@
         "sb_StopVoice"
       ],
       "doc": "Moderate rain: the light rain sounds give way to the medium ones as more drops fall. Medium share = count - 149, light share = 350 minus that, divided by 910000 with the height factor. Drips repeat every 3000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:202"
+      "src": "d3snd_UpdateRainSoundTier.c:215"
     },
     {
       "from": "classify",
@@ -223,7 +223,7 @@
         "sb_StopVoice"
       ],
       "doc": "Drizzle. Volume grows with the drop count (divided by 387400 with the height factor). Drips repeat every 4000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:295"
+      "src": "d3snd_UpdateRainSoundTier.c:308"
     }
   ],
   "notes": [

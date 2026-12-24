@@ -21,7 +21,7 @@
       "role": "internal",
       "type": "bool",
       "init": 1,
-      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_tools.c:1847) and the burst clears it."
+      "doc": "Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_tools.c:1848) and the burst clears it."
     },
     {
       "name": "all_dead",
@@ -84,7 +84,7 @@
       ],
       "returns": "0",
       "doc": "The last drop fell out of view and nobody asked for more: the spray is over.",
-      "src": "d3_tools.c:1781"
+      "src": "d3_tools.c:1782"
     },
     {
       "from": "spraying",
@@ -98,7 +98,7 @@
       ],
       "returns": "1",
       "doc": "Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared.",
-      "src": "d3_tools.c:1785"
+      "src": "d3_tools.c:1786"
     },
     {
       "from": "spraying",
@@ -109,7 +109,7 @@
       ],
       "returns": "1",
       "doc": "Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending.",
-      "src": "d3_tools.c:1813"
+      "src": "d3_tools.c:1814"
     }
   ],
   "notes": [

@@ -136,7 +136,7 @@
         "elapsed = length"
       ],
       "doc": "The flash length has passed. The next daylight update unfreezes the lighting.",
-      "src": "d3_UpdateDaylightPhase.c:94"
+      "src": "d3_UpdateDaylightPhase.c:107"
     },
     {
       "from": "flash",
@@ -146,14 +146,14 @@
         "elapsed++"
       ],
       "doc": "The flash still lights up the sky and the town.",
-      "src": "d3_UpdateDaylightPhase.c:94"
+      "src": "d3_UpdateDaylightPhase.c:107"
     },
     {
       "from": "dark",
       "to": "dark",
       "event": "tick",
       "doc": "No flash is running, so time passing changes nothing.",
-      "src": "d3_UpdateDaylightPhase.c:94"
+      "src": "d3_UpdateDaylightPhase.c:107"
     },
     {
       "from": "dark",
@@ -177,7 +177,7 @@
         "length = 0"
       ],
       "doc": "New weather is set up and any flash is cancelled.",
-      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:132"
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:150"
     }
   ],
   "notes": [

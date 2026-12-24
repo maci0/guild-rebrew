@@ -307,7 +307,7 @@
         "d2_IsPrivilegeMessageEnabled"
       ],
       "doc": "The create command itself refuses the request and nothing is created: on a networked client a flag 1 request whose owner is missing or has entity_state 7, or is not entity_state 6 while the command came from the network; or a message box request (type 0x11) for which d2_IsPrivilegeMessageEnabled returns nonzero.",
-      "src": "command.c:9827"
+      "src": "command.c:9826"
     },
     {
       "from": "free",
@@ -487,7 +487,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves).",
-      "src": "command.c:10221"
+      "src": "command.c:10220"
     },
     {
       "from": "scheduled",
@@ -500,7 +500,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step.",
-      "src": "command.c:10221"
+      "src": "command.c:10220"
     },
     {
       "from": "cancelled",
@@ -511,7 +511,7 @@
         "action_state = mode"
       ],
       "doc": "A later SetHE with a normal mode overwrites the cancel value. Nothing in cm_ExSetHE prevents this.",
-      "src": "command.c:10221"
+      "src": "command.c:10220"
     },
     {
       "from": "cancelled",
@@ -521,7 +521,7 @@
         "action_state = mode"
       ],
       "doc": "Another cancel mode arrives for an already cancelled record. Only the stored value changes.",
-      "src": "command.c:10221"
+      "src": "command.c:10220"
     },
     {
       "from": "scheduled",
@@ -567,7 +567,7 @@
   ],
   "notes": [
     "Handlers are registered per kind by he_RegisterHandler(kind, create, run) from he_InitEventSystem and the he_Register*Handlers functions; kinds run from 0 to 0xa6.",
-    "Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (command.c:9831), so flag 2 marks the driving peer and flag 4 a follower copy.",
+    "Most run handlers start with the same three checks, modelled in the child machines: free the record when action_state is -1 or -2; return while cm_GetCommandStatus(pending_command_id) is 0 (the last SetHE has not come back yet); skip the deciding work when record flag 4 is set. cm_ExCreateEvent turns request flag 2 into flag 4 when the command did not originate locally (command.c:9830), so flag 2 marks the driving peer and flag 4 a follower copy.",
     "cm_SendSetHE(mode, record) only queues packet 0x1d; the state changes when cm_ExSetHE runs. Some handlers also write action_state directly.",
     "he_RunDueActions also calls he_CreateEventGfxInfo for every live timed record before the due test; see action-event-gfx-marker.",
     "The state 'scheduled' links to action-queued-dispatch, the pass for records in the active list. The timed pass and the round pass have the same shape and are covered by the transitions here.",

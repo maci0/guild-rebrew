@@ -146,7 +146,7 @@
         "status = 0",
         "ret = 0"
       ],
-      "src": "command.c:11098",
+      "src": "command.c:11096",
       "doc": "A plant command for an existing garden building arrives from the command queue."
     },
     {
@@ -158,7 +158,7 @@
         "ret = 0"
       ],
       "doc": "The building whose garden the command names does not exist, so the command fails.",
-      "src": "command.c:11175"
+      "src": "command.c:11173"
     },
     {
       "from": "route",
@@ -167,7 +167,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:11118",
+      "src": "command.c:11116",
       "doc": "A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later."
     },
     {
@@ -182,12 +182,12 @@
         "init_SetPflanzenMap"
       ],
       "doc": "A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards.",
-      "src": "command.c:11143"
+      "src": "command.c:11141"
     },
     {
       "from": "route",
       "to": "create",
-      "src": "command.c:11148",
+      "src": "command.c:11146",
       "doc": "Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell."
     },
     {
@@ -201,7 +201,7 @@
         "plt_SetPlantMapSlot"
       ],
       "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
-      "src": "command.c:11165"
+      "src": "command.c:11163"
     },
     {
       "from": "create",
@@ -210,7 +210,7 @@
         "status = 2"
       ],
       "doc": "Cell not available for a known plant type, or the table is full.",
-      "src": "command.c:11175"
+      "src": "command.c:11173"
     }
   ],
   "notes": [

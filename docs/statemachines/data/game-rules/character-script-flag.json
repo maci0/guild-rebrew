@@ -270,7 +270,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten.",
-      "src": "command.c:12742"
+      "src": "command.c:12740"
     },
     {
       "from": "*",
@@ -280,7 +280,7 @@
         "flag = 0"
       ],
       "doc": "The building's stored settings say the master stays out of the business.",
-      "src": "command.c:12742"
+      "src": "command.c:12740"
     },
     {
       "from": "*",
@@ -339,7 +339,7 @@
         "flag = 0"
       ],
       "doc": "When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared.",
-      "src": "spiel.c:6112"
+      "src": "spiel.c:6105"
     },
     {
       "from": "clear",

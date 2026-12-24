@@ -285,7 +285,7 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5143"
+      "src": "command.c:5142"
     },
     {
       "from": "c00",
@@ -314,7 +314,7 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5144"
+      "src": "command.c:5143"
     },
     {
       "from": "c01",
@@ -343,7 +343,7 @@
         "cm_RejectCommand"
       ],
       "doc": "The server reports failure for this packet, so it goes back to its sender only and no other player sees it.",
-      "src": "command.c:5145"
+      "src": "command.c:5144"
     },
     {
       "from": "c02",
@@ -372,7 +372,7 @@
         "cm_ChkCommandType"
       ],
       "doc": "cm_ChkCommandType returns 1 for type 0x03 and logs \"Invalid Commandtype in Execution\". The server then sends the packet back to its sender only, as type 0x02, instead of relaying it.",
-      "src": "command.c:5146"
+      "src": "command.c:5145"
     },
     {
       "from": "c03",
@@ -401,7 +401,7 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5147"
+      "src": "command.c:5146"
     },
     {
       "from": "c04",
@@ -430,7 +430,7 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5148"
+      "src": "command.c:5147"
     },
     {
       "from": "c05",
@@ -459,7 +459,7 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5149"
+      "src": "command.c:5148"
     },
     {
       "from": "c06",
@@ -488,7 +488,7 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5150"
+      "src": "command.c:5149"
     },
     {
       "from": "c07",
@@ -517,7 +517,7 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5151"
+      "src": "command.c:5150"
     },
     {
       "from": "c08",
@@ -546,7 +546,7 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5152"
+      "src": "command.c:5151"
     },
     {
       "from": "c09",
@@ -575,7 +575,7 @@
         "cm_ExAllocRaum"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocRaum), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Raum (room) or Gebaeude (building) record. The new id is remembered so later commands of the same batch can refer to it as -3.",
-      "src": "command.c:5153"
+      "src": "command.c:5152"
     },
     {
       "from": "c0a",
@@ -604,7 +604,7 @@
         "cm_ExAllocSpieler"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Spieler record, the game's word for any person: dynasty member, worker or townsman. The new id is remembered as -2.",
-      "src": "command.c:5154"
+      "src": "command.c:5153"
     },
     {
       "from": "c0b",
@@ -633,7 +633,7 @@
         "cm_ExAllocClientSpieler"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocClientSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates the Spieler record of a connected human player's own character.",
-      "src": "command.c:5155"
+      "src": "command.c:5154"
     },
     {
       "from": "c0c",
@@ -666,7 +666,7 @@
         "gm_ChangePlayerIdentityImpl"
       ],
       "doc": "The server applies the change to its own copy of the world with gm_ChangePlayerIdentityImpl. The handler returns success even when that fails (it only logs \"cm_ExChangePlayerIdentity() failed\"), so the packet is always relayed.",
-      "src": "command.c:5156"
+      "src": "command.c:5155"
     },
     {
       "from": "c0d",
@@ -695,7 +695,7 @@
         "cm_ExFree"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a building (gm_FreeGebaeude) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
-      "src": "command.c:5157"
+      "src": "command.c:5156"
     },
     {
       "from": "c0e",
@@ -724,7 +724,7 @@
         "cm_ExMoveCredits"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExMoveCredits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
-      "src": "command.c:5158"
+      "src": "command.c:5157"
     },
     {
       "from": "c0f",
@@ -753,7 +753,7 @@
         "cm_ExTransferCurrencyNoKill"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExTransferCurrencyNoKill), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money like 0x0f but subtracts with gm_SubObjectNoKill, which keeps the payer's money record alive when it reaches zero.",
-      "src": "command.c:5159"
+      "src": "command.c:5158"
     },
     {
       "from": "c10",
@@ -782,7 +782,7 @@
         "cm_ExSellObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSellObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Sells or hands over wares: moves a number of items from one owner to another and pays the price the other way.",
-      "src": "command.c:5160"
+      "src": "command.c:5159"
     },
     {
       "from": "c11",
@@ -811,7 +811,7 @@
         "cm_ExProdObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExProdObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs one production step in a workshop storage: consumes raw materials and adds the product.",
-      "src": "command.c:5161"
+      "src": "command.c:5160"
     },
     {
       "from": "c12",
@@ -840,7 +840,7 @@
         "cm_ExMoveObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExMoveObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an item from one storage or inventory slot to another.",
-      "src": "command.c:5162"
+      "src": "command.c:5161"
     },
     {
       "from": "c13",
@@ -869,7 +869,7 @@
         "cm_ExClearLagerslot"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExClearLagerslot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Empties one Lagerslot (storage slot).",
-      "src": "command.c:5163"
+      "src": "command.c:5162"
     },
     {
       "from": "c14",
@@ -898,7 +898,7 @@
         "cm_ExAllocObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an Objekt (item or ware) in an owner's possession. The new id is remembered as -4.",
-      "src": "command.c:5164"
+      "src": "command.c:5163"
     },
     {
       "from": "c15",
@@ -927,7 +927,7 @@
         "cm_ExChangeAttribute"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds signed amounts to numeric fields of a person, building or object, for example skill points or a marriage link.",
-      "src": "command.c:5165"
+      "src": "command.c:5164"
     },
     {
       "from": "c16",
@@ -956,7 +956,7 @@
         "cm_ExSetAttribute"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSetAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Overwrites numeric fields of a person, building or object with given values.",
-      "src": "command.c:5166"
+      "src": "command.c:5165"
     },
     {
       "from": "c17",
@@ -985,7 +985,7 @@
         "cm_ExChangeDesire"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeDesire), filling in ids or random seeds where clients must agree, and relays it only if that worked. Raises or lowers a character's desires (needs that drive AI behaviour), clamped to 0..1000.",
-      "src": "command.c:5167"
+      "src": "command.c:5166"
     },
     {
       "from": "c18",
@@ -1014,7 +1014,7 @@
         "cm_ExChangeBits"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeBits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Clears and sets flag bits of a record, for example the 'has a lover' flag of a person.",
-      "src": "command.c:5168"
+      "src": "command.c:5167"
     },
     {
       "from": "c19",
@@ -1043,7 +1043,7 @@
         "cm_ExChangeFloat"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeFloat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds an amount to a floating point field of a record.",
-      "src": "command.c:5169"
+      "src": "command.c:5168"
     },
     {
       "from": "c1a",
@@ -1072,7 +1072,7 @@
         "cm_ExCopyEntityData"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExCopyEntityData), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values.",
-      "src": "command.c:5170"
+      "src": "command.c:5169"
     },
     {
       "from": "c1b",
@@ -1101,7 +1101,7 @@
         "cm_ExSetHE"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSetHE), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it.",
-      "src": "command.c:5171"
+      "src": "command.c:5170"
     },
     {
       "from": "c1c",
@@ -1130,7 +1130,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5172"
+      "src": "command.c:5171"
     },
     {
       "from": "c1d",
@@ -1159,7 +1159,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5173"
+      "src": "command.c:5172"
     },
     {
       "from": "c1e",
@@ -1189,7 +1189,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5174"
+      "src": "command.c:5173"
     },
     {
       "from": "c1f",

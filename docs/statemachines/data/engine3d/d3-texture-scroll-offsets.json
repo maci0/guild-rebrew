@@ -80,7 +80,7 @@
         "down = down - dt * speed",
         "down = down < 0 ? down + 1000 : down"
       ],
-      "src": "ts_texture.c:1412",
+      "src": "ts_texture.c:1411",
       "doc": "A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles."
     },
     {
@@ -92,7 +92,7 @@
         "up = up + dt * speed",
         "down = down - dt * speed"
       ],
-      "src": "ts_texture.c:1409",
+      "src": "ts_texture.c:1408",
       "doc": "Time passed, so every moving texture is shifted a little further."
     }
   ],

@@ -154,6 +154,11 @@
     "reason": "Only defines three globals of the trade route editor (list head, radio slot count, radio group id); no code."
   },
   {
+    "file": "src/Develop/Units/d2.v1/d2_initial_state.c",
+    "verdict": "stateless",
+    "reason": "Start values of variables only, no function."
+  },
+  {
     "file": "src/Develop/Units/d2.v1/d2_scroll_perga.c",
     "verdict": "part-of",
     "machine": "ui-d2-scroll-perga",
@@ -993,6 +998,11 @@
     "file": "src/Develop/Units/d3/d3_CreateSceneModelObject.c",
     "verdict": "machine",
     "machine": "d3-spawn-model-object"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_initial_state.c",
+    "verdict": "stateless",
+    "reason": "Start values of variables only, no function."
   },
   {
     "file": "src/Develop/Units/d3/d3_CreateSceneRain.c",

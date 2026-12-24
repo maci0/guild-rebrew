@@ -100,7 +100,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the tavern guest room and the tavern track starts quietly.",
-      "src": "gm_UpdateAmbientAudio.c:317"
+      "src": "gm_UpdateAmbientAudio.c:369"
     },
     {
       "from": "off",
@@ -114,7 +114,7 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters the scriptorium room and its track starts.",
-      "src": "gm_UpdateAmbientAudio.c:332"
+      "src": "gm_UpdateAmbientAudio.c:384"
     },
     {
       "from": "off",
@@ -128,14 +128,14 @@
         "msx_StartAmbientTrack"
       ],
       "doc": "The player enters a working workshop and the craft noise starts.",
-      "src": "gm_UpdateAmbientAudio.c:344"
+      "src": "gm_UpdateAmbientAudio.c:396"
     },
     {
       "from": "off",
       "to": "off",
       "event": "frame",
       "doc": "Outdoors, in a room without ambience, or in an idle workshop.",
-      "src": "gm_UpdateAmbientAudio.c:356"
+      "src": "gm_UpdateAmbientAudio.c:408"
     },
     {
       "from": "playing",
@@ -149,7 +149,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "The player left the room: the track stops.",
-      "src": "gm_UpdateAmbientAudio.c:359"
+      "src": "gm_UpdateAmbientAudio.c:411"
     },
     {
       "from": "playing",
@@ -163,7 +163,7 @@
         "msx_StopAmbientTrack"
       ],
       "doc": "Work in the workshop stopped, so the craft noise stops too.",
-      "src": "gm_UpdateAmbientAudio.c:348"
+      "src": "gm_UpdateAmbientAudio.c:400"
     },
     {
       "from": "playing",
@@ -177,7 +177,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "A fuller tavern is louder: 9 volume steps per guest.",
-      "src": "gm_UpdateAmbientAudio.c:320"
+      "src": "gm_UpdateAmbientAudio.c:372"
     },
     {
       "from": "playing",
@@ -190,7 +190,7 @@
         "msx_SetTrackVolume"
       ],
       "doc": "Scriptorium and workshops: 6 volume steps per person.",
-      "src": "gm_UpdateAmbientAudio.c:352"
+      "src": "gm_UpdateAmbientAudio.c:404"
     }
   ],
   "notes": [

@@ -220,7 +220,7 @@
         "ret = 0"
       ],
       "doc": "An alchemy command arrives from the command queue (sent by cm_RequestAhmCommand).",
-      "src": "command.c:15222"
+      "src": "command.c:15220"
     },
     {
       "from": "check",
@@ -230,7 +230,7 @@
         "ret = -1"
       ],
       "doc": "No character has the id given in the command.",
-      "src": "command.c:15228"
+      "src": "command.c:15226"
     },
     {
       "from": "check",
@@ -240,13 +240,13 @@
         "ret = -2"
       ],
       "doc": "The command is refused because there is no alchemy laboratory to act on. ahm_CheckFlag is false: the character is no alchemist or the laboratory has no record.",
-      "src": "command.c:15231"
+      "src": "command.c:15229"
     },
     {
       "from": "check",
       "to": "route",
       "doc": "The alchemist is valid. The command is routed by its tag.",
-      "src": "command.c:15234"
+      "src": "command.c:15232"
     },
     {
       "from": "route",
@@ -256,7 +256,7 @@
         "ahm_SetMatchingSlotValue"
       ],
       "doc": "The tag reads ahm_SET_MATCHING_SLOT_VALUE (0x61535263).",
-      "src": "command.c:15235"
+      "src": "command.c:15233"
     },
     {
       "from": "h-set-value",
@@ -266,7 +266,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -276,7 +276,7 @@
         "ahm_ApplyColorComponent"
       ],
       "doc": "The tag reads ahm_APPLY_COLOR_COMPONENT (0x61437353).",
-      "src": "command.c:15238"
+      "src": "command.c:15236"
     },
     {
       "from": "h-essence",
@@ -286,7 +286,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -296,7 +296,7 @@
         "ahm_HandleFireCommand"
       ],
       "doc": "The tag reads ahm_FIRE (0x46697245).",
-      "src": "command.c:15241"
+      "src": "command.c:15239"
     },
     {
       "from": "h-fire",
@@ -306,7 +306,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -316,7 +316,7 @@
         "ahm_AccumulateClampedValue"
       ],
       "doc": "The tag reads ahm_ACCUMULATE_CLAMPED_VALUE (0x61536d53).",
-      "src": "command.c:15244"
+      "src": "command.c:15242"
     },
     {
       "from": "h-skill",
@@ -326,7 +326,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -336,7 +336,7 @@
         "ahm_SlotClearMatch"
       ],
       "doc": "The tag reads ahm_SLOT_CLEAR_MATCH (0x61736452).",
-      "src": "command.c:15247"
+      "src": "command.c:15245"
     },
     {
       "from": "h-forget",
@@ -346,7 +346,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -356,7 +356,7 @@
         "ahm_AllocateEntitySlot"
       ],
       "doc": "The tag reads ahm_ALLOCATE_ENTITY_SLOT (0x61616452).",
-      "src": "command.c:15250"
+      "src": "command.c:15248"
     },
     {
       "from": "h-learn",
@@ -366,7 +366,7 @@
         "ret = 0"
       ],
       "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
-      "src": "command.c:15258"
+      "src": "command.c:15256"
     },
     {
       "from": "route",
@@ -375,7 +375,7 @@
         "ret = -3"
       ],
       "doc": "The four character tag is none of the six alchemy commands, so nothing is done.",
-      "src": "command.c:15254"
+      "src": "command.c:15252"
     }
   ],
   "notes": [

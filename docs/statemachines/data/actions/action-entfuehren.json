@@ -192,7 +192,7 @@
         "gm_StartFilteredEntitySearch",
         "gm_SetupEntityQuery"
       ],
-      "src": "he_RunEntfuehren.c:94"
+      "src": "he_RunEntfuehren.c:92"
     },
     {
       "from": "s0",
@@ -207,7 +207,7 @@
         "ch_StartMovement",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:123"
+      "src": "he_RunEntfuehren.c:121"
     },
     {
       "from": "s1",
@@ -220,7 +220,7 @@
       "calls": [
         "gm_SearchTable67"
       ],
-      "src": "he_RunEntfuehren.c:128",
+      "src": "he_RunEntfuehren.c:126",
       "doc": "The staging building disappeared while the henchmen were walking, so the kidnapping is aborted."
     },
     {
@@ -233,7 +233,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:149"
+      "src": "he_RunEntfuehren.c:147"
     },
     {
       "from": "s1",
@@ -245,7 +245,7 @@
         "gm_IsEntityAtBuilding",
         "gm_AddTime"
       ],
-      "src": "he_RunEntfuehren.c:145"
+      "src": "he_RunEntfuehren.c:143"
     },
     {
       "from": "s2",
@@ -255,7 +255,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:311",
+      "src": "he_RunEntfuehren.c:309",
       "doc": "The victim, the acting dynasty or the hideout building no longer exists, so the kidnapping is aborted."
     },
     {
@@ -266,7 +266,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:159",
+      "src": "he_RunEntfuehren.c:157",
       "doc": "The victim is already held as a hostage, so the kidnapping is aborted before the henchmen move."
     },
     {
@@ -286,7 +286,7 @@
         "gm_HasActiveSpecialObject",
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEntfuehren.c:194"
+      "src": "he_RunEntfuehren.c:192"
     },
     {
       "from": "s2",
@@ -296,7 +296,7 @@
       "actions": [
         "result = 3"
       ],
-      "src": "he_RunEntfuehren.c:199",
+      "src": "he_RunEntfuehren.c:197",
       "doc": "The roll succeeded but the hideout already holds a hostage, so the kidnapping is aborted without a message."
     },
     {
@@ -320,7 +320,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:249"
+      "src": "he_RunEntfuehren.c:247"
     },
     {
       "from": "s2",
@@ -338,7 +338,7 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:267"
+      "src": "he_RunEntfuehren.c:265"
     },
     {
       "from": "cancelled",
@@ -350,8 +350,8 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunEntfuehren.c:344",
-      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren.c:326-339). The record is released."
+      "src": "he_RunEntfuehren.c:342",
+      "doc": "Abort cleanup: every henchman still found drops what it does. If the staging building (+0xb0) still exists they walk back to it and lose their link to this action (he_AssignActionSlot); if it is gone neither happens (he_RunEntfuehren.c:324-337). The record is released."
     },
     {
       "from": "s0",
@@ -361,7 +361,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off before the henchmen leave. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren.c:313"
+      "src": "he_RunEntfuehren.c:311"
     },
     {
       "from": "s1",
@@ -371,7 +371,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off while the henchmen gather. Other code writes -1 or -2; the next call sends them back and releases them.",
-      "src": "he_RunEntfuehren.c:313"
+      "src": "he_RunEntfuehren.c:311"
     },
     {
       "from": "s2",
@@ -381,7 +381,7 @@
         "result = 3"
       ],
       "doc": "The kidnapping is called off just before the attempt, so the victim stays free. Other code writes -1 or -2.",
-      "src": "he_RunEntfuehren.c:313"
+      "src": "he_RunEntfuehren.c:311"
     }
   ],
   "notes": [

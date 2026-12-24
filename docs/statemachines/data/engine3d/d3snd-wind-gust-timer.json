@@ -31,7 +31,7 @@
       "type": "int",
       "init": 5000,
       "min": 0,
-      "doc": "Season entry of the interval table (int after d3snd_WindSoundVol, stride 3 words)."
+      "doc": "Member interval of the season's entry in d3snd_WindSeasons."
     },
     {
       "name": "scaled",
@@ -112,7 +112,7 @@
         "sb_PlayVoice"
       ],
       "doc": "A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
-      "src": "d3snd_UpdateRainSoundTier.c:387"
+      "src": "d3snd_UpdateRainSoundTier.c:400"
     },
     {
       "from": "*",
@@ -126,7 +126,7 @@
         "rand"
       ],
       "doc": "The timer ran out but the roll failed, so it stays quiet and the wait starts again.",
-      "src": "d3snd_UpdateRainSoundTier.c:386"
+      "src": "d3snd_UpdateRainSoundTier.c:399"
     },
     {
       "from": "*",
@@ -136,11 +136,11 @@
         "elapsed = elapsed + dt"
       ],
       "doc": "It is not yet time for a gust; the wait goes on.",
-      "src": "d3snd_UpdateRainSoundTier.c:383"
+      "src": "d3snd_UpdateRainSoundTier.c:396"
     }
   ],
   "notes": [
-    "Volume = volume[season] * 127. Probability, volume and interval are three consecutive words per season around the symbol d3snd_WindSoundVol.",
+    "Volume = volume[season] * 127. d3snd_WindSeasons holds probability, volume and interval of each of the four seasons.",
     "The three sample names are 50 byte slots in d3snd_WindNames. Boehe is the German word for gust."
   ]
 }

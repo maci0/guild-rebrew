@@ -153,7 +153,7 @@
         "cm_DispatchProduction"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_DispatchProduction), filling in ids or random seeds where clients must agree, and relays it only if that worked. Graveyard sub command: bury someone, rent a grave plot, extend, set holder, activate a section, update condition.",
-      "src": "command.c:5239"
+      "src": "command.c:5238"
     },
     {
       "from": "c60",
@@ -182,7 +182,7 @@
         "cm_DispatchMoveSlot"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_DispatchMoveSlot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an entry between graveyard slots through gv_MoveSlotEntry.",
-      "src": "command.c:5240"
+      "src": "command.c:5239"
     },
     {
       "from": "c61",
@@ -211,7 +211,7 @@
         "cm_ExAllocGraveyardWorker"
       ],
       "doc": "The server applies the command, fills in the id and random seed, then relays it when its handler reports success. The handler only recognizes 0xffff as failure.",
-      "src": "command.c:5241"
+      "src": "command.c:5240"
     },
     {
       "from": "c62",
@@ -240,7 +240,7 @@
         "cm_ExAllocAlchemist"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocAlchemist), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an alchemist.",
-      "src": "command.c:5242"
+      "src": "command.c:5241"
     },
     {
       "from": "c63",
@@ -269,7 +269,7 @@
         "cm_ExSimSpecialAction"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSimSpecialAction), filling in ids or random seeds where clients must agree, and relays it only if that worked. Alchemist sub command selected by a four character code.",
-      "src": "command.c:5243"
+      "src": "command.c:5242"
     },
     {
       "from": "c64",
@@ -298,7 +298,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5244"
+      "src": "command.c:5243"
     },
     {
       "from": "c65",
@@ -327,7 +327,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5245"
+      "src": "command.c:5244"
     },
     {
       "from": "c66",
@@ -356,7 +356,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5246"
+      "src": "command.c:5245"
     },
     {
       "from": "c67",
@@ -385,7 +385,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5247"
+      "src": "command.c:5246"
     },
     {
       "from": "c68",
@@ -414,7 +414,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:5248"
+      "src": "command.c:5247"
     },
     {
       "from": "c69",

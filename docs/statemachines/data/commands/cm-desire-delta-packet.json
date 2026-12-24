@@ -130,11 +130,11 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "command.c:3608",
+      "src": "command.c:3607",
       "doc": "The collected changes of the character's desires are sent as one command."
     }
   ],
   "notes": [
-    "The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:9479-9485)."
+    "The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:9478-9484)."
   ]
 }

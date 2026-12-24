@@ -192,14 +192,14 @@
         "he_NotifyCrimeRecorded"
       ],
       "doc": "The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender.",
-      "src": "command.c:10682"
+      "src": "command.c:10680"
     },
     {
       "from": "free",
       "to": "free",
       "event": "add",
       "doc": "All 512 records are in use, so the crime is not recorded.",
-      "src": "command.c:10677"
+      "src": "command.c:10675"
     },
     {
       "from": "active",

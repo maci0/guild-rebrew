@@ -126,7 +126,7 @@
         "found = 0"
       ],
       "doc": "A character wants to walk somewhere in town and needs a route.",
-      "src": "RunBidirectionalPathSearch.c:64"
+      "src": "RunBidirectionalPathSearch.c:62"
     },
     {
       "from": "path-found",
@@ -137,7 +137,7 @@
         "found = 0"
       ],
       "doc": "The next route is requested.",
-      "src": "RunBidirectionalPathSearch.c:64"
+      "src": "RunBidirectionalPathSearch.c:62"
     },
     {
       "from": "no-path",
@@ -148,7 +148,7 @@
         "found = 0"
       ],
       "doc": "The next route is requested.",
-      "src": "RunBidirectionalPathSearch.c:64"
+      "src": "RunBidirectionalPathSearch.c:62"
     },
     {
       "from": "setup",
@@ -158,14 +158,14 @@
         "found = 1"
       ],
       "doc": "The character already stands on the destination cell.",
-      "src": "RunBidirectionalPathSearch.c:93"
+      "src": "RunBidirectionalPathSearch.c:91"
     },
     {
       "from": "setup",
       "to": "no-path",
       "guard": "blocked",
       "doc": "This kind of mover cannot enter the start or goal terrain, so no search is made.",
-      "src": "RunBidirectionalPathSearch.c:109"
+      "src": "RunBidirectionalPathSearch.c:107"
     },
     {
       "from": "setup",
@@ -174,7 +174,7 @@
         "ExpandPathNode"
       ],
       "doc": "The first node is expanded from the start side (forward flag 4, reverse flag 8).",
-      "src": "RunBidirectionalPathSearch.c:121"
+      "src": "RunBidirectionalPathSearch.c:119"
     },
     {
       "from": "forward",
@@ -182,7 +182,7 @@
       "event": "expanded",
       "guard": "result == 0",
       "doc": "The start side has no reachable node left. Line 147 is the same test inside the loop.",
-      "src": "RunBidirectionalPathSearch.c:123"
+      "src": "RunBidirectionalPathSearch.c:121"
     },
     {
       "from": "forward",
@@ -196,7 +196,7 @@
         "ReversePathLinks"
       ],
       "doc": "The start side reached the goal cell itself. The parent links are turned around so they lead from start to goal.",
-      "src": "RunBidirectionalPathSearch.c:128"
+      "src": "RunBidirectionalPathSearch.c:126"
     },
     {
       "from": "forward",
@@ -210,7 +210,7 @@
         "ReversePathLinks"
       ],
       "doc": "The start side stepped on a node the goal side had already visited. The two half routes are joined at the meeting node.",
-      "src": "RunBidirectionalPathSearch.c:133"
+      "src": "RunBidirectionalPathSearch.c:131"
     },
     {
       "from": "forward",
@@ -221,7 +221,7 @@
         "ExpandPathNode"
       ],
       "doc": "Nothing decisive yet. It is the goal side's turn (forward flag 8, reverse flag 4).",
-      "src": "RunBidirectionalPathSearch.c:138"
+      "src": "RunBidirectionalPathSearch.c:136"
     },
     {
       "from": "backward",
@@ -229,7 +229,7 @@
       "event": "expanded",
       "guard": "result == 0",
       "doc": "The goal side has no reachable node left.",
-      "src": "RunBidirectionalPathSearch.c:140"
+      "src": "RunBidirectionalPathSearch.c:138"
     },
     {
       "from": "backward",
@@ -240,7 +240,7 @@
         "found = 1"
       ],
       "doc": "The goal side reached the start cell. Its links already point from start to goal.",
-      "src": "RunBidirectionalPathSearch.c:143"
+      "src": "RunBidirectionalPathSearch.c:141"
     },
     {
       "from": "backward",
@@ -254,7 +254,7 @@
         "ReversePathLinks"
       ],
       "doc": "The goal side stepped on a node the start side had visited. The start half is reversed and joined to the goal half.",
-      "src": "RunBidirectionalPathSearch.c:148"
+      "src": "RunBidirectionalPathSearch.c:146"
     },
     {
       "from": "backward",
@@ -268,7 +268,7 @@
         "ExpandPathNode"
       ],
       "doc": "One full round is done. The start side expands again.",
-      "src": "RunBidirectionalPathSearch.c:154"
+      "src": "RunBidirectionalPathSearch.c:152"
     }
   ],
   "notes": [

@@ -133,14 +133,14 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_tools.c:960",
+      "src": "d3_tools.c:959",
       "doc": "The next change to the snow is read from the option list."
     },
     {
       "from": "route",
       "to": "grow",
       "guard": "op == 0 || op == 1",
-      "src": "d3_tools.c:960",
+      "src": "d3_tools.c:959",
       "doc": "The entry changes the number of flakes."
     },
     {
@@ -148,7 +148,7 @@
       "to": "idle",
       "guard": "op == 2",
       "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c.",
-      "src": "d3_tools.c:997"
+      "src": "d3_tools.c:996"
     },
     {
       "from": "route",
@@ -157,20 +157,20 @@
       "actions": [
         "limit = max(limit, value * 2500)"
       ],
-      "src": "d3_tools.c:1005",
+      "src": "d3_tools.c:1004",
       "doc": "The entry raises a limit value. It never lowers it. What the limit bounds is unknown."
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Unknown opcodes are ignored. Any other opcode consumes no operand.",
-      "src": "d3_tools.c:1012"
+      "src": "d3_tools.c:1011"
     },
     {
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_tools.c:967",
+      "src": "d3_tools.c:966",
       "doc": "More flakes are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -186,12 +186,12 @@
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
-      "src": "d3_tools.c:965"
+      "src": "d3_tools.c:964"
     },
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_tools.c:989",
+      "src": "d3_tools.c:988",
       "doc": "The requested number fits into the existing list."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_tools.c:990",
+      "src": "d3_tools.c:989",
       "doc": "The snowfall switches to the new number of flakes immediately."
     },
     {
@@ -212,13 +212,13 @@
         "count_to = value"
       ],
       "doc": "The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand.",
-      "src": "d3_tools.c:991"
+      "src": "d3_tools.c:990"
     }
   ],
   "notes": [
     "GOLD.d3_SetSnowEffectOptions.c is the same body with an int* first parameter.",
     "The GoldTL and Gold bodies were used.",
     "The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.",
-    "Callers: d3_UpdateWeatherAndSkyBlend.c:58 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:154-155 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0."
+    "Callers: d3_UpdateWeatherAndSkyBlend.c:58 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:172-173 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0."
   ]
 }

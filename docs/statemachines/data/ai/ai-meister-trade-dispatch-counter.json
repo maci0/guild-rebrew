@@ -159,7 +159,7 @@
         "skip = 0"
       ],
       "doc": "Reset before the loop that calls ai_EvaluateMeister for every used entity slot. Both run only while ai_TickEnabled is nonzero; otherwise the count keeps its value.",
-      "src": "command.c:10262"
+      "src": "command.c:10261"
     },
     {
       "from": "zero",

@@ -247,7 +247,7 @@
     }
   ],
   "notes": [
-    "Read from GOLDTL native code. Branches and calls of the whole function were read and match the C control flow. The transfer amount is max(level, 1) * 32000 in native code too: edi is 1 from 0x005e5c3c, 0x005e5d37 picks the larger of level and 1, then three lea x*5 and shl 8 multiply by 125 * 256 = 32000 (d2_RunBlutracheDialog.c:150).",
+    "Read from GOLDTL native code. Branches and calls of the whole function were read and match the C control flow. The transfer amount is max(level, 1) * 32000 in native code too: edi is 1 from 0x005e5c3c, 0x005e5d37 picks the larger of level and 1, then three lea x*5 and shl 8 multiply by 125 * 256 = 32000 (d2_RunBlutracheDialog.c:149).",
     "The sound name is built from the string WAHRSAGERIN_FLUCH with the level.",
     "The target picker state links to ui-d2-target-picker, which keeps its own parent."
   ]
