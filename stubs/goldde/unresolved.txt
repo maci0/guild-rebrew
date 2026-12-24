@@ -670,7 +670,6 @@ gm_CreateCharacterEntity.c.obj : error LNK2001: unresolved external symbol _gm_D
 gm_DealFifthCard.c.obj : error LNK2001: unresolved external symbol _g_1007ce8
 gm_EquipDuelist.c.obj : error LNK2001: unresolved external symbol _gm_DuelistEquippedItems
 he_RunDunkleEcke.c.obj : error LNK2001: unresolved external symbol _ai_SlotSearchStepTable
-gm_FindLawByKindAndSub.c.obj : error LNK2001: unresolved external symbol _gm_LawEntries
 d3_ReleaseLightSlot.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowers
 d2_SyncWareProduktionSlotGrid.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonPressed
 gm_GenerateLoanOffers.c.obj : error LNK2001: unresolved external symbol _g_7f4ca2
@@ -1211,7 +1210,6 @@ ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6fa
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_7585e4
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f2620
 ls_LoadActionsAndEvents.c.obj : error LNK2001: unresolved external symbol _g_6f261c
-ls_LoadCrimeRecords.c.obj : error LNK2001: unresolved external symbol _g_68ff80
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionMapOrSpeed
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_NetSessionStartYear
 ls_LoadNetworkSaveHeader.c.obj : error LNK2001: unresolved external symbol _lb_SavedPlayerLastName
