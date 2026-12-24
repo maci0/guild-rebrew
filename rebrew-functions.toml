@@ -257045,12 +257045,13 @@ measured_at = "2026-12-24T20:27:37+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_CopyTrailingDigits"
 kind = "FUNCTION"
 name = "io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLD.0x00514390".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -257078,13 +257079,13 @@ measured_at = "2026-12-24T20:27:37+00:00"
 size = 2752
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 symbol = "_gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 similarity = 97.822623
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLD.0x00514400".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -257189,13 +257190,14 @@ updated_by = "test"
 ["GOLD.0x00514ec0"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:22:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 symbol = "_io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 similarity = 98.199152
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLD.0x00514ec0".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -257295,13 +257297,14 @@ updated_by = "test"
 size = 7527
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x00519190. io_Text-family GUI text expansion and append. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.793176 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "verify"
-updated_at = "2026-12-24T21:43:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 98.056344
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLD.0x00515990".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -257406,13 +257409,14 @@ updated_by = "verify"
 size = 6455
 status = "RELOC"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-24T04:45:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:12+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
 similarity = 98.037216
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLD.0x00517700".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -485103,13 +485107,14 @@ measured_at = "2026-12-24T20:29:35+00:00"
 ["GOLDDE.0x00514360"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_CopyTrailingDigits"
 kind = "FUNCTION"
 symbol = "_io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDDE.0x00514360".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -485137,13 +485142,13 @@ measured_at = "2026-12-24T20:29:35+00:00"
 size = 2752
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 symbol = "_gm_FormatEntityTitleAndName"
 similarity = 98.24
-moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityName.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDDE.0x005143d0".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -485176,13 +485181,14 @@ updated_by = "test"
 ["GOLDDE.0x00514e90"]
 size = 2756
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 symbol = "_io_FormatEntityNameMarkup"
 similarity = 97.991543
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDDE.0x00514e90".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -485209,13 +485215,14 @@ measured_at = "2026-12-24T22:16:25+00:00"
 ["GOLDDE.0x00515960"]
 size = 7527
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-24T21:44:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 kind = "FUNCTION"
 symbol = "_io_AppendText"
 similarity = 97.365602
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLDDE.0x00515960".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -485253,13 +485260,14 @@ updated_by = "verify"
 ["GOLDDE.0x005176d0"]
 size = 6455
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 kind = "FUNCTION"
 symbol = "_io_FormatTextBuffer"
 similarity = 98.087222
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLDDE.0x005176d0".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -647889,13 +647897,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00502600"]
 size = 109
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_CopyTrailingDigits"
 kind = "FUNCTION"
 symbol = "_io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDDETL.0x00502600".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -647922,13 +647931,14 @@ measured_at = "2026-12-24T20:29:55+00:00"
 ["GOLDDETL.0x00502670"]
 size = 2752
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:19:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 symbol = "_gm_FormatEntityTitleAndName"
 similarity = 98.344901
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDDETL.0x00502670".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -647961,13 +647971,14 @@ updated_by = "test"
 ["GOLDDETL.0x00503130"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T02:43:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 symbol = "_io_FormatEntityNameMarkup"
 similarity = 98.407643
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDDETL.0x00503130".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -648006,13 +648017,14 @@ updated_by = "test"
 ["GOLDDETL.0x00503c00"]
 size = 7527
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:08:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_AppendText"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 97.727272
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 [["GOLDDETL.0x00503c00".binding_history]]
 action = "retire"
@@ -648078,13 +648090,14 @@ updated_by = "test"
 ["GOLDDETL.0x00505970"]
 size = 6455
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:46:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 name = "io_FormatTextBuffer"
 kind = "FUNCTION"
 symbol = "_io_FormatTextBuffer"
 similarity = 97.962302
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 [["GOLDDETL.0x00505970".status_history]]
 old_status = "MISSING_SIZE"
@@ -893757,12 +893770,13 @@ measured_at = "2026-12-24T20:27:55+00:00"
 size = 109
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_CopyTrailingDigits"
 kind = "FUNCTION"
 name = "io_CopyTrailingDigits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_CopyTrailingDigits.c"
 
 ["GOLDTL.0x00517b90".verification]
 source_hash = "50925a2175ea465542748e6c490abe75e73ff8663e0457bd09b61ef1a1f7ae63"
@@ -893789,13 +893803,14 @@ measured_at = "2026-12-24T20:27:55+00:00"
 ["GOLDTL.0x00517c00"]
 size = 2752
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T02:05:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_gm_FormatEntityTitleAndName"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
 similarity = 98.397435
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDTL.0x00517c00".verification]
 source_hash = "c19726be09ba660359c4bd2e0328758ef6f3dd1d3a44c9276a69ade663b4d18c"
@@ -893834,13 +893849,14 @@ updated_by = "test"
 ["GOLDTL.0x005186c0"]
 size = 2756
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T02:43:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_FormatEntityNameMarkup"
 name = "io_FormatEntityNameMarkup"
 kind = "FUNCTION"
 similarity = 98.355437
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c"
 
 ["GOLDTL.0x005186c0".verification]
 source_hash = "f061a060f7cd71aa98f08243c75d6453d747e6da3fddaa5c91aeddd4c24839f7"
@@ -893886,13 +893902,14 @@ updated_by = "test"
 size = 7527
 status = "RELOC"
 note = "Goal63 native mapping. io_Text-family GUI text expansion and append. Resolves a text ID or literal, expands percent/dollar/brace markup in a 0x17d0-scale temporary buffer, appends to the selected text-box storage and schedules redraw. Exact original identifier is not unique from the repeated io_Text diagnostics. Evidence: 0x519ce3 -> io_Text(): too many icons before redraw!. retain fcn_00519190; role mapping only. Gold counterpart GOLD.0x00515990, supported by native/Kuna role comparison and diagnostic/resource anchors; structural score 99.793176 is supporting evidence, not bound-operand proof. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T18:07:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "io_AppendText"
-file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 97.445803
+moved_from = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 
 ["GOLDTL.0x00519190".verification]
 source_hash = "bdb7dac68545de80a1fa305a84a39c1c9dafc35b1518f6f2e284b1ad723e591d"
@@ -893961,13 +893978,14 @@ updated_by = "test"
 size = 6455
 status = "RELOC"
 note = "Goal72 io_Text-family output-buffer grammar expansion. Shared native diagnostic establishes family, not a unique overload identity; retain existing address name. Full6282 code bytes plus2 alignment,88-byte jump table and83-byte selector are retained. Existing933 source calls discard return; source contracts remain open. Complete native pair/effect/caller evidence .scratch/goal72/credit-deps/native-pairs.json, caller-matrix.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-24T05:09:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "io_FormatTextBuffer"
-file = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_io_FormatTextBuffer"
 kind = "FUNCTION"
 similarity = 98.012232
+moved_from = "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c"
 
 ["GOLDTL.0x0051af00".verification]
 source_hash = "ac94b79d92b6a06ba43b430b6d40d41c5ba0ae2ded61cc03f38882d223271480"
@@ -894019,13 +894037,14 @@ updated_by = "test"
 size = 6043
 status = "RELOC"
 note = "Goal63 native mapping. io_Text-family player-name/template text append. Uses the same localized markup grammar and GUI append/redraw state, plus Spielername and a local XXXXXXXXX template/packed record. Native caller/prototype remain unestablished; Kuna loses the input register/stack relationship. No Gold counterpart was established. Evidence: 0x51d2a3 -> io_Text(): too many icons before redraw!. retain fcn_0051c840; role mapping only. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T17:30:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:06+00:00"
 name = "d2_AppendPlaceholderMarkup"
-file = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 symbol = "_d2_AppendPlaceholderMarkup"
 kind = "FUNCTION"
 similarity = 97.541421
+moved_from = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
 
 ["GOLDTL.0x0051c840".verification]
 source_hash = "e4f5ac7f62550cee69333900ec2b753eeec75969624f791eac67d7026560035f"

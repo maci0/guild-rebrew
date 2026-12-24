@@ -175,6 +175,7 @@ function(rebrew_client_path_order sources)
       "DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c|Units/Msx/sb_LoadLocalizedSampleBankIfAllowed.c"
       "DieGildeAddOn/game/sb_LoadSampleBankIfAllowed.c|Units/Msx/sb_LoadSampleBankIfAllowed.c"
       "DieGildeAddOn/game/sound_control.c|Units/sound/sound_control.c"
+      "DieGildeAddOn/game/text_format.c|DieGildeAddOn/game/io_CopyTrailingDigits.c"
       "DieGildeAddOn/game/txt_ResetHistoryTextBanks.c|Units/vfs/txt_ResetHistoryTextBanks.c"
       "DieGildeAddOn/game/vfs_ListFilesByExtension.c|Units/vfs/vfs_ListFilesByExtension.c"
       "DieGildeAddOn/init/ini.c|DieGildeAddOn/game/io_ParseCsvIntList.c"
