@@ -56,7 +56,7 @@ extern int main_ExitGameLoopFlag;
 extern int main_PendingGfxApply;
 extern int main_QuitRequested;
 extern char d2_SelectedPlayerName[];
-extern char d2_MenuPlayerSetup[];
+extern char d2_MenuPlayerSetup[140];
 extern int main_LoopFlags;
 extern int main_MenuSaveToolMode;
 extern int d2_DirtyMaxY;

@@ -20,7 +20,7 @@ void d2_RunGeliebteHud(int building)
 	while (status != 0) {
 		value = RegisterStatusText("contact_GELIEBTE", (int) txt_TextEntries[6734], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == value) {
-			d2_ShowGeliebteDialog(building);
+			d2_ShowGeliebteDialog((char*) building);
 		}
 		status = main_RunFrameLoop((void*) d2_RunGeliebteHud, (const char*) 0x67fff);
 	}

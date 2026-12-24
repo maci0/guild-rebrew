@@ -17,7 +17,7 @@ void d2_RunFriedhofSeanceMenu(int a)
 	while (main_RunFrameLoop(d2_RunFriedhofSeanceMenu, 0x67fff)) {
 		v = RegisterStatusText("contact_SEANCE", (int) txt_TextEntries[16745], 0x16);
 		if (*(int*) &sv_ClickedObjekt != 0 && *(int*) &sv_ClickedObjekt == v) {
-			d2_RunSeanceAction(a);
+			d2_RunSeanceAction((char*) a);
 		}
 	}
 }

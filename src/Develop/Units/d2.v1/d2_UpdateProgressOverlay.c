@@ -60,7 +60,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(x, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, 0);
 		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
+		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
 		if (d2_ProgressOverlayGaugeId == -1) {
 			d2_ProgressOverlayStepCounter++;
 			return;
@@ -68,7 +68,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	}
 	if (phase == 0 || d2_ProgressOverlayStepCounter % 10 == 0) {
 		back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, back, 0, 0, (void*) d2_ScreenSurface);
+		d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) back, 0, 0, (int) d2_ScreenSurface);
 	}
 	if (phase == 0) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max);
@@ -86,7 +86,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 				d2_RefreshTownView(1, 0);
 				d2_UnlockSurface((void*) d2_ScreenSurface);
 				back = *(D2_PROGRESS_SURF**) &d2_GoldUiDrawingSurface;
-				d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
+				d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (int) d2_ScreenSurface, 0, 0, (int) back);
 			}
 			d2_SceneOverlayModalCount = 1;
 		}

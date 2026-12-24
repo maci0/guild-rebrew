@@ -40,7 +40,7 @@ void d2_RunFriedhofActions(int arg)
 	transportAction = 0;
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunFriedhofActions, 0x67fff) != 0) {
-		d3_TriggerFriedhofChatScript(arg);
+		((void (*)(int)) d3_TriggerFriedhofChatScript)(arg);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
 			ageAction = RegisterStatusText("contact_ALTERN_LASSEN", (int) txt_TextEntries[16544], 0x2f);
 			hauntAction = RegisterStatusText("contact_HEIMSUCHUNG", (int) txt_TextEntries[16532], 0x29);
@@ -57,22 +57,22 @@ void d2_RunFriedhofActions(int arg)
 			if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
 				he_DispatchEntityInteractReturn(arg);
 				if (sv_ClickedObjekt == ageAction) {
-					d2_RunAlternLassenDialog(arg);
+					d2_RunAlternLassenDialog((const unsigned char*) arg);
 				}
 				else if (sv_ClickedObjekt == hauntAction) {
-					d2_ShowHauntingDialog(arg);
+					d2_ShowHauntingDialog((char*) arg);
 				}
 				else if (sv_ClickedObjekt == ingredientAction) {
-					d2_RunRohstoffsuchenDialog(arg);
+					d2_RunRohstoffsuchenDialog((unsigned char*) arg);
 				}
 				else if (sv_ClickedObjekt == graveCareAction) {
 					d2_StartGrabpflege(arg);
 				}
 				else if (sv_ClickedObjekt == createHelperAction) {
-					d2_OpenFriedhofGehilfenDialog(arg);
+					d2_OpenFriedhofGehilfenDialog((char*) arg);
 				}
 				else if (sv_ClickedObjekt == insuranceAction) {
-					d2_RunDeathPactDialog(arg);
+					d2_RunDeathPactDialog((char*) arg);
 				}
 				else if (sv_ClickedObjekt == burialPlanAction) {
 					d2_RunLiegeplanDialog(arg);
@@ -82,30 +82,30 @@ void d2_RunFriedhofActions(int arg)
 				}
 			}
 			if ((d2_SelectedEntityUiFlags & 0x80) != 0 && sv_ClickedObjekt == rentGraveAction) {
-				d2_RunGraveyardDialog(arg);
+				d2_RunGraveyardDialog((unsigned char*) arg);
 			}
 		}
 		else if (gm_AllEntitiesControllable != 0) {
 			if ((*(unsigned char*) &io_LastKeyScancode) == 0x1e) {
-				d2_RunAlternLassenDialog(arg);
+				d2_RunAlternLassenDialog((const unsigned char*) arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x2f) {
-				d2_RunDeathPactDialog(arg);
+				d2_RunDeathPactDialog((char*) arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x22) {
 				d2_OpenFriedhofFogDialog(arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x23) {
-				d2_ShowHauntingDialog(arg);
+				d2_ShowHauntingDialog((char*) arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x19) {
 				d2_StartGrabpflege(arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x16) {
-				d2_RunGraveyardDialog(arg);
+				d2_RunGraveyardDialog((unsigned char*) arg);
 			}
 			else if ((*(unsigned char*) &io_LastKeyScancode) == 0x11) {
-				d2_OpenFriedhofGehilfenDialog(arg);
+				d2_OpenFriedhofGehilfenDialog((char*) arg);
 			}
 		}
 		d3_UpdateBuildingInteriorState();

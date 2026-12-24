@@ -26,7 +26,7 @@ void d2_RunWachstubeRegenMenu(int building)
 			}
 			if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == a || sv_ClickedObjekt == b) {
-					d2_RunWorkerTrainingDialog(building);
+					d2_RunWorkerTrainingDialog((unsigned char*) building);
 				}
 			}
 		} while (main_RunFrameLoop((void*) d2_RunWachstubeRegenMenu, 0x67fff) != 0);

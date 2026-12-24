@@ -49,7 +49,7 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 		p = ahm_GetWorkshopOwner(a);
 		if (p == 0) {
 			d2_DialogCloseRequested = 1;
-			main_RunFrameLoop(d2_ConfirmFireAlchemist, 0x20007);
+			main_RunFrameLoop((int (*)(char*)) d2_ConfirmFireAlchemist, 0x20007);
 			d2_DestroyForm(h);
 			return 0;
 		}
@@ -67,7 +67,7 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(d2_ConfirmFireAlchemist, 0x677c7) != 0);
+	} while (main_RunFrameLoop((int (*)(char*)) d2_ConfirmFireAlchemist, 0x677c7) != 0);
 	d2_DestroyForm(h);
 	return result;
 }

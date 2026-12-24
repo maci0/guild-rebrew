@@ -20,6 +20,6 @@ char d3_LoadCityScene(const char* name)
 	if (!d3_LoadScene(path, 0, 0)) {
 		return 0;
 	}
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, d3_InitBuildingSceneAnimRates);
+	d3_TraverseSceneObjects(d3_ActiveScene, 0, 6, (void (*)(void)) d3_InitBuildingSceneAnimRates);
 	return 1;
 }

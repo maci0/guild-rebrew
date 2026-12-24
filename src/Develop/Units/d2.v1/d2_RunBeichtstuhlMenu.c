@@ -22,7 +22,7 @@ void d2_RunBeichtstuhlMenu(int building)
 			x = RegisterStatusText("contact_BEICHTE", (int) txt_TextEntries[6526], 0x16);
 		}
 		if (sv_ClickedObjekt != 0 && !(d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt == x) {
-			d2_OpenBeichteDialog(building);
+			d2_OpenBeichteDialog((unsigned char*) building);
 		}
 	}
 }

@@ -464,7 +464,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
 			}
-			d2_SetControlText(handles[i], text);
+			d2_SetControlText(handles[i], (int) text);
 		}
 		if (d2_DialogButtonAction != -1) {
 			sel = -1;

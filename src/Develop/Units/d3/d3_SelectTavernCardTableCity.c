@@ -57,7 +57,7 @@ void d3_SelectTavernCardTableCity(void)
 						for (city = gm_StartFilteredEntitySearch(1, 0, 0x47); city != 0;
 							 city = gm_FindNextFilteredEntity()) {
 							if (((BUILDING_RECORD*) city)->f_65.s32 == i + 1) {
-								d2_ShowCityTradeInfoDialog(city, 1);
+								((void (*)(char*, int)) d2_ShowCityTradeInfoDialog)(city, 1);
 								break;
 							}
 						}

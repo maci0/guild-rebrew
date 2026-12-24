@@ -1,6 +1,5 @@
 #include <string.h>
 
-int _strnicmp(char*, char*, int);
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 

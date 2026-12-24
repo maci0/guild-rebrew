@@ -35,7 +35,6 @@ void d2_ShowBuildingStatsDetail(int);
 void d2_ScrollWindow(int, int, int);
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, char);
-void cm_BeginPacketFieldDelta(int, int);
 void cm_AppendPacketFieldDelta(int, int, unsigned short, int*);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
@@ -193,14 +192,14 @@ void d2_OpenPlayerStats(void)
 							gm_ActiveTownIndex
 						);
 						obj = d2_MeisterListeRows[i].entity;
-						cm_BeginPacketFieldDelta(obj, *(int*) (obj + 1));
+						cm_BeginPacketFieldDelta((char*) obj, *(int*) (obj + 1));
 						delta = *(unsigned short*) &d2_MeisterListeRows[i].entity -
 								*(unsigned short*) &cm_PacketDeltaBase + 0x39;
 						cm_AppendPacketFieldDelta(4, 1, delta, &n);
 						cm_RequestChangeAttribute();
 						t2 = gm_FindBuildingOwner(d2_MeisterListeRows[i].entity);
 						n = n - *(int*) (d2_MeisterListeRows[i].entity + 0x39);
-						cm_BeginPacketFieldDelta(t2, ((ENTITY_SLOT*) t2)->entity_id.s32);
+						cm_BeginPacketFieldDelta((char*) t2, ((ENTITY_SLOT*) t2)->entity_id.s32);
 						cm_AppendPacketFieldValue(4, 1, (t2 - *(int*) &cm_PacketDeltaBase) + 0x1b8, &n);
 						cm_RequestChangeAttribute();
 						d2_MeisterListeRows[i].amount = d2_GetControlValue(d2_MeisterListeRows[i].control);

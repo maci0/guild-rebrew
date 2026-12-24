@@ -95,7 +95,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		return 0x10;
 	}
 	if (mode == 1) {
-		return d2_RunWerbungSelectDialog((char*) entity, request);
+		return ((int (*)(char*, int*)) d2_RunWerbungSelectDialog)((char*) entity, request);
 	}
 	h = d2_LoadForm(0, 0, "privillegien\\werbung2");
 	d2_CenterDialogWindows(h);

@@ -149,7 +149,7 @@ int d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2c
 				o->role = role[i];
 				o->task = t->serial;
 				d2_BuildPersonStatusDesc(o);
-				o->value = gm_MatchesTargetFilter(*who, *o->house, kind, 0);
+				o->value = gm_MatchesTargetFilter(*who, *o->house, (unsigned char*) kind, 0);
 				k++;
 				o++;
 			}

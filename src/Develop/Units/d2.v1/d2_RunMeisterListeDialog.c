@@ -108,7 +108,7 @@ int d2_RunMeisterListeDialog(void)
 				d2_MeisterListeRows[n].e = e;
 				n++;
 			}
-			e = gm_FindNextFilteredEntity();
+			e = (unsigned char*) gm_FindNextFilteredEntity();
 		} while (e != 0);
 	}
 	if (n == 0) {

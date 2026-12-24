@@ -15,7 +15,7 @@ int d3_BuildSceneQuadtree(int, int, int, int);
 /* ADDRESS: GOLDDE 0x005116b0 */
 void d3_RebuildSceneQuadtreeAndLighting(void)
 {
-	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ReparentFackelLights);
+	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void (*)(void)) d3_ReparentFackelLights);
 	if (d3_SceneCellTree) {
 		d3_FreeQuadtreeNode(d3_SceneCellTree);
 		d3_SceneCellTree = d3_BuildSceneQuadtree(0, 0x40, 8, 7);

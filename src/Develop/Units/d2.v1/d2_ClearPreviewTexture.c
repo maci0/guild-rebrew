@@ -18,7 +18,7 @@ void d2_ClearPreviewTexture(void)
 	*&d2_CityMapPreviewSurface = 0;
 #else
 	if (*&d2_CityMapPreviewSurface != 0) {
-		d2_ReleaseSurfaceGroup((void*) *&d2_CityMapPreviewSurface, 0);
+		((void (*)(void*, int)) d2_ReleaseSurfaceGroup)((void*) *&d2_CityMapPreviewSurface, 0);
 		*&d2_CityMapPreviewSurface = 0;
 	}
 #endif

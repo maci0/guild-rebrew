@@ -44,7 +44,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern Seq* d2_TutorialState;
-extern volatile unsigned int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564670 */
 /* ADDRESS: GOLDDE 0x00576040 */

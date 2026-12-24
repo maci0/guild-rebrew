@@ -12,7 +12,7 @@ extern char* d2_CurrentWindow;
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
-void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_ReleaseOverlaySprite(void*);
 void d2_SetBackdropResource(int);
 int d2_CreateWindow(int, int, int, int, int);
 int io_AppendText(char*, ...);

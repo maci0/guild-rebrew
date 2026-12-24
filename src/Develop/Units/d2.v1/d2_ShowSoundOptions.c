@@ -21,7 +21,7 @@ int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD
 void d2_SetValueGaugeLabel(int, int);
-void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 #endif
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);

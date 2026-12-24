@@ -99,6 +99,6 @@ int d2_FinishHistoryMissionDialog(int flags)
 		}
 	}
 	if (r == 0xff) {
-		main_ExitToGameLoop(flags);
+		main_ExitToGameLoop((void*) flags);
 	}
 }

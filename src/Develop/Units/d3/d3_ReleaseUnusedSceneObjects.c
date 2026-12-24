@@ -12,7 +12,7 @@ void d3_ReleaseUnusedSceneObjects(void)
 	n = d3_CollectUnusedSceneObjects(0, ids);
 	for (i = 0; i < n; i++) {
 		if (ids[i] != 0) {
-			lc_UpdateBuildingVegetation(ids[i]);
+			lc_UpdateBuildingVegetation((char*) ids[i]);
 		}
 	}
 }

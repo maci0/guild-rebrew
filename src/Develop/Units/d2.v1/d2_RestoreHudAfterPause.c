@@ -64,7 +64,7 @@ typedef struct {
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
-void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_ReleaseOverlaySprite(void*);
 
 /* ADDRESS: GOLDDETL 0x005c5190 */
 void d2_RestoreHudAfterPause(void)

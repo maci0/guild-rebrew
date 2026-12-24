@@ -25,7 +25,7 @@ void d2_RunMineInteriorHud(int a)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_ShowProductionDialog(a);
+				d2_ShowProductionDialog((char*) a);
 			}
 			else if (sv_ClickedObjekt == y) {
 				d2_RunProductionTradeDialog(a);

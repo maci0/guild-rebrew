@@ -32,7 +32,6 @@ typedef struct D2_CONTROL_TL {
 #endif
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_ShowTxt(int, int, char*, int);
 void d2_SetElementFont(int, int);
 void io_FormatTextBuffer(char*, char*, ...);
 int gm_GetSeasonTreasury(char*, unsigned char);

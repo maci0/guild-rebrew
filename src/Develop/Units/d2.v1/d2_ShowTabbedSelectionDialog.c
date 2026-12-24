@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/vfs/txt_text_ids.h"
 extern unsigned int d2_SelectionDialogActiveTab;
-#include "Develop/Units/d2.v1/client_dialog_state.h"
-extern volatile unsigned int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* Private layout views inferred from native accesses; they allocate no
@@ -181,7 +180,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 				else {
 					d2_SelectionDialogTabs[d2_SelectionDialogActiveTab].present(h, 2, -1, n, rows);
 				}
-				d2_UpdateMatchAttitudeBars(cur, d2_SelectionDialogTabs[d2_SelectionDialogActiveTab].count, rows);
+				d2_UpdateMatchAttitudeBars((int) cur, d2_SelectionDialogTabs[d2_SelectionDialogActiveTab].count, rows);
 			}
 			else {
 				d2_ClearAndScrollSubform(h, 2, 3);
@@ -215,7 +214,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 			}
 		}
 		else if (state == 4) {
-			d2_UpdateMatchAttitudeBars(cur, d2_SelectionDialogTabs[d2_SelectionDialogActiveTab].count, rows);
+			d2_UpdateMatchAttitudeBars((int) cur, d2_SelectionDialogTabs[d2_SelectionDialogActiveTab].count, rows);
 		}
 		else if (state == 2) {
 			time0 = 0;
@@ -284,7 +283,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 				}
 			}
 		}
-		else if (time0 <= gm_GameTicks && D2_TAB_WIN_IDLE(win)) {
+		else if (time0 <= (unsigned int) gm_GameTicks && D2_TAB_WIN_IDLE(win)) {
 			state = 3;
 			time0 = gm_GameTicks + 0xd8;
 		}

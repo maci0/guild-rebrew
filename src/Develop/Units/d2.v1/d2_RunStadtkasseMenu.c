@@ -27,7 +27,7 @@ void d2_RunStadtkasseMenu(int building)
 			x = 0;
 		}
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
-			d2_ShowGildenkasseDialog(building);
+			d2_ShowGildenkasseDialog((char*) building);
 		}
 	}
 }

@@ -19,7 +19,7 @@ void d2_RunFortuneTellerHud(int a)
 	while (main_RunFrameLoop(d2_RunFortuneTellerHud, 0x67fff) != 0) {
 		x = RegisterStatusText("contact_FLUCH_WIRKEN", (int) txt_TextEntries[16832], 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
-			d2_RunBlutracheDialog(a);
+			d2_RunBlutracheDialog((char*) a);
 		}
 	}
 }

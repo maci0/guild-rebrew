@@ -40,7 +40,7 @@ void d3_ReparentFackelLights(int x)
 		for (o = *(char**) (l.a[i] + OFF_LIST_NEXT); o != 0; o = next) {
 			next = *(char**) (o + OFF_OBJ_NEXT);
 			if (*(int*) (o + 0x218) >= 5 && strstr(o, "rLicht") != 0) {
-				d3_ReparentObject(o, x);
+				d3_ReparentObject((struct Ent*) o, (struct Ent*) x);
 			}
 		}
 		d3_DestroyObject((D3_OBJECT*) (l.a[i]));

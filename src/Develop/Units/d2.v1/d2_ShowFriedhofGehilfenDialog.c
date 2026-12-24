@@ -80,7 +80,7 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					h = gv_SendAllocGraveyardWorker(a1, *request->x0, request->x8, request->x10, 0x1c);
+					h = gv_SendAllocGraveyardWorker((char*) a1, *request->x0, request->x8, request->x10, 0x1c);
 					while (h != -1 && (status = cm_GetCommandStatus(h)) == 0) {
 						main_RunFrameLoop((void*) status, 0x20007);
 					}

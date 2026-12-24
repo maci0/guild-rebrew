@@ -52,7 +52,7 @@ void d2_RunZollamtMenu(char* building)
 					d2_SelectPatrolTarget(building);
 				}
 				else if (sv_ClickedObjekt == e) {
-					d2_StartZollkasseTargetSelect(building);
+					d2_StartZollkasseTargetSelect((int) building);
 				}
 				else if (sv_ClickedObjekt == d) {
 					d2_OpenMeisterbriefDialog(building);

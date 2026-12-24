@@ -15,7 +15,7 @@ void d2_FocusTutorialBuilding0x0a(int step)
 	if (step == 1) {
 		entry = gm_StartFilteredEntitySearch(1, 5, 0xa);
 		if (entry != 0) {
-			d2_EnterBuildingObjekt(entry, -1, (int) &str_empty);
+			d2_EnterBuildingObjekt(entry, -1, (char*) &str_empty);
 		}
 	}
 }

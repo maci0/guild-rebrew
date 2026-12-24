@@ -18,7 +18,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 extern char* txt_TextEntries[];
 #ifndef REBREW_GOLD
 void d2_SetValueGaugeLabel(int, char*);
-void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 #endif
 int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void (*)(int), int);

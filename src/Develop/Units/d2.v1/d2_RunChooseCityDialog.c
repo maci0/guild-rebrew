@@ -512,7 +512,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 					d3_SetObjectVisible(cities[i], 1);
 				}
 			}
-			prev = sel;
+			prev = (int) sel;
 		}
 		if (d2_DialogButtonAction == CITY_ACCEPT_ACTION) {
 			if (d2_CurrentElementId == info_id) {

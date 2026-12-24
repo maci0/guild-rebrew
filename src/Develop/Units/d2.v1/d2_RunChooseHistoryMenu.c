@@ -137,7 +137,7 @@ int d2_RunChooseHistoryMenu(void)
 				if (r == 1) {
 					d2_SuppressOverlay = r;
 					d2_HistoryMessageBoxForm = d2_OpenMessageBox((int) txt_TextEntries[6905], 0);
-					if (d2_RunParentProfessionSelection(0) == 0) {
+					if (((int (*)(int)) d2_RunParentProfessionSelection)(0) == 0) {
 						d3_SelectSceneContext(0, 0);
 						retry_selection = 1;
 					}

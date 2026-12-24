@@ -44,7 +44,7 @@ void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 				d2_RunSpyCabinetDialog(entityId);
 			}
 			else if (sv_ClickedObjekt == k2) {
-				d2_ShowCabinetSpyDialog(entityId);
+				d2_ShowCabinetSpyDialog((char*) entityId);
 			}
 			else if (sv_ClickedObjekt == k3) {
 				d2_RunSchleichendeLaehmungDialog(entityId);

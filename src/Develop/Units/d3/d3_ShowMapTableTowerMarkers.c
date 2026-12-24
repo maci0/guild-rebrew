@@ -13,7 +13,6 @@ static const float flt_inv_750 = 0.0013333333f;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 char* d3_CreateSceneModelObject(int, float*, char*, char*);
 void d3_ApplyObjectAnimation(char*, char*, int);
 int main_RunFrameLoop(void*, int);

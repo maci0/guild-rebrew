@@ -16,12 +16,10 @@ extern signed char gm_SelectedMissionIndex;
 
 int gm_LookupMissionSpec(int);
 char* d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(char*);
 void d2_SetForm(char*, int);
 void d2_RunMissionBriefingDialog(int, int);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(int, int);
-void d2_DestroyForm(char*);
 void d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */
@@ -40,7 +38,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 	tab = (unsigned short*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 	tag = gm_LookupMissionSpec(gm_MissionJobs);
 	obj = d2_LoadForm(0, 0, "special\\mission");
-	d2_CenterDialogWindows(obj);
+	d2_CenterDialogWindows((int) obj);
 	d2_SetForm(obj, 0);
 	v = (flags & 0xfffffff6) | 0x100;
 	d2_RunMissionBriefingDialog(tag, v);
@@ -61,7 +59,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 			break;
 		}
 	}
-	d2_DestroyForm(obj);
+	d2_DestroyForm((int) obj);
 	if (r == 1) {
 		d2_ShowMissionSpecDialog(gm_MissionJobs, v);
 		return;
@@ -71,7 +69,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 		return;
 	}
 	if (r == 3) {
-		main_ExitToGameLoop(v);
+		main_ExitToGameLoop((void*) v);
 		return;
 	}
 }

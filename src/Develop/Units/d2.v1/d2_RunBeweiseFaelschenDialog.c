@@ -64,7 +64,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #else
-void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3);
+void d2_SetValueGaugeStepLabels(int slot, int labelCount, ...);
 #endif
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);

@@ -79,10 +79,10 @@ void d2_OpenMeisterbriefDialog(unsigned char* obj)
 		d2_RunProdSettingsDialog((int) obj, x);
 		break;
 	case 0x40:
-		d2_ShowMeisterbriefDialog(obj);
+		((void (*)(unsigned char*)) d2_ShowMeisterbriefDialog)(obj);
 		break;
 	case 0x50:
-		d2_ShowMeisterbriefPendingDialog(obj);
+		((void (*)(unsigned char*)) d2_ShowMeisterbriefPendingDialog)(obj);
 		break;
 	}
 	d3_EndCameraAndUiMode();

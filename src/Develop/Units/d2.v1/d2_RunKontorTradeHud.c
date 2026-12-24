@@ -24,10 +24,10 @@ void d2_RunKontorTradeHud(int a)
 		d3_UpdateBuildingInteriorState();
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_OpenShopTradePanel(a);
+				d2_OpenShopTradePanel((void*) a);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_OpenLagerTradeMode2(a);
+				d2_OpenLagerTradeMode2((void*) a);
 			}
 		}
 	}

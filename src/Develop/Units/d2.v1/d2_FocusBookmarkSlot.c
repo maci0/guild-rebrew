@@ -31,10 +31,10 @@ void d2_FocusBookmarkSlot(void)
 					x = gm_SearchTable67(main_CameraBookmarks[i].b);
 					r = gm_FindRecordById(main_CameraBookmarks[i].c);
 					if (r != 0) {
-						d2_EnterBuildingObjekt(x, r->entity_id.s32, str_empty);
+						d2_EnterBuildingObjekt((char*) x, r->entity_id.s32, str_empty);
 						return;
 					}
-					d2_EnterBuildingObjekt(x, -1, str_empty);
+					d2_EnterBuildingObjekt((char*) x, -1, str_empty);
 					return;
 				}
 			}

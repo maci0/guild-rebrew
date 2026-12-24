@@ -134,7 +134,7 @@ void d2_RunTransportDialog(char* b)
 		}
 		slot->alpha = d;
 		d2_SyncProduktionSlotGrid(b, grp);
-		d2_DrawProduktionSlotGrid(h, 1, 0, b, grp);
+		d2_DrawProduktionSlotGrid(h, 1, 0, (int) b, (short*) grp);
 		if (d2_DialogButtonAction == 2) {
 			if (d2_CurrentElementId == a) {
 				sel = 1;

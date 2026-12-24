@@ -26,7 +26,6 @@ void d2_CenterDialogWindows(int);
 void d2_DestroyForm(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-void d2_SetBackgroundTexture(const char* name, int win);
 char* gm_QueryEntities(int, ...);
 char* gm_FindSlotById(int, int);
 unsigned short* gm_NextEntityQueryMatch(void);

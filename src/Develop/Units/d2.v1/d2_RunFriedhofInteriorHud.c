@@ -24,7 +24,7 @@ void d2_RunFriedhofInteriorHud(int a)
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
-				d2_RunFriedhofUpgradeWorkerDialog(a);
+				d2_RunFriedhofUpgradeWorkerDialog((char*) a);
 			}
 			else if (sv_ClickedObjekt == y) {
 				d2_OpenFriedhofFogDialog(a);

@@ -3,7 +3,6 @@
 #include <string.h>
 
 extern int d2_ProdSettingsFocusMode;
-extern char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -92,7 +91,7 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 		has_production_settings = 0;
 	}
 	else {
-		hp_SyncProdSetting(building);
+		hp_SyncProdSetting((char*) building);
 	}
 	dialog_form_id = d2_LoadForm(0, 0, "berufe\\_meisterbrief_2");
 	d2_SetForm(dialog_form_id, 0);
@@ -309,7 +308,7 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 								&production_config.flags
 							);
 							cm_RequestChangeAttribute();
-							cm_BeginPacketFieldDelta(building, *(unsigned int*) ((char*) building + 1));
+							cm_BeginPacketFieldDelta((void*) building, *(unsigned int*) ((char*) building + 1));
 							cm_AppendPacketFieldDelta(
 								4,
 								1,
@@ -341,7 +340,7 @@ void d2_RunProdSettingsDialog(int building, unsigned short* actor)
 				budget_value = d2_GetControlValue(budget_gauge_id);
 			}
 			budget_value = gm_ConvertUnitsToAmount(budget_value, gm_ActiveTownIndex);
-			cm_BeginPacketFieldDelta(building, *(unsigned int*) ((char*) building + 1));
+			cm_BeginPacketFieldDelta((void*) building, *(unsigned int*) ((char*) building + 1));
 			cm_AppendPacketFieldDelta(4, 1, (int) ((char*) building + 0x39 - cm_PacketDeltaBase), &budget_value);
 			cm_RequestChangeAttribute();
 			button_ids_and_value_scratch[0] = budget_value - *(int*) ((char*) building + 0x39);

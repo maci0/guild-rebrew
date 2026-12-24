@@ -40,7 +40,7 @@ void d2_RunRazziaWacheMenu(int building)
 			}
 			if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 				if (sv_ClickedObjekt == a) {
-					d2_ShowLagerOptions(building, *(int*) (sv_SelectedBuilding + 0x14));
+					d2_ShowLagerOptions((unsigned char*) building, *(int*) (sv_SelectedBuilding + 0x14));
 				}
 				else if (sv_ClickedObjekt == b) {
 					d2_RunEquipmentDialog(building);
@@ -49,10 +49,10 @@ void d2_RunRazziaWacheMenu(int building)
 					d2_OpenRazziaDialog(building);
 				}
 				else if (sv_ClickedObjekt == d) {
-					d2_StartThievesGuildSpyPicker(building);
+					d2_StartThievesGuildSpyPicker((unsigned char*) building);
 				}
 				else if (sv_ClickedObjekt == e) {
-					d2_RunDiebesgildeInfoDialog(building);
+					d2_RunDiebesgildeInfoDialog((char*) building);
 				}
 				else if (sv_ClickedObjekt == f) {
 					d2_OpenTransportPanel(building);

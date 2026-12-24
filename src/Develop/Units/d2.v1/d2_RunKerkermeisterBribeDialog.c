@@ -8,8 +8,6 @@ int d2_ShowModalMessageBox(char*, int);
 void* he_StartHandlungSearch(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void* d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(void*);
-void d2_DestroyForm(void*);
 void d2_SetForm(void*, int);
 int d2_GetWindowListItem(void*, int, int);
 void d2_SetOverlayAnimation(int, int);
@@ -83,7 +81,7 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 		return;
 	}
 	dlg = d2_LoadForm(0, 0, "locations\\kerker\\kerker_bestechen");
-	d2_CenterDialogWindows(dlg);
+	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 1);
 	id = io_AppendText(0x19b1, gm_ActiveTownIndex, gm_ActiveTownIndex, *(unsigned short*) obj);
 	ctl1 = d2_GetWindowListItem(dlg, 1, id);
@@ -116,6 +114,6 @@ void d2_RunKerkermeisterBribeDialog(char* building)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_RunKerkermeisterBribeDialog, 0x677c7) != 0);
-	d2_DestroyForm(dlg);
+	d2_DestroyForm((int) dlg);
 	d3_EndCameraAndUiMode();
 }

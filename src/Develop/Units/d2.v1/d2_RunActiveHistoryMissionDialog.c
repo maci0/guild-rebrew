@@ -122,7 +122,7 @@ void d2_RunActiveHistoryMissionDialog(int mode)
 		d2_ShowMissionSpecDialog(*obj, flags);
 	}
 	else if (arena_done) {
-		main_ExitToGameLoop(flags);
+		main_ExitToGameLoop((void*) flags);
 	}
 	if (d2_HistoryMissionVoiceBank != 0) {
 		sb_ReleaseSampleBank(d2_HistoryMissionVoiceBank);

@@ -17,9 +17,6 @@ void d2_DestroyForm(int);
 char* gm_LookupEntityRecordById(int);
 int d2_GetWindowListItem(int, int, int);
 
-void d2_PromptDuellAcceptDialog(void);
-void d2_PromptDuellChoiceDialog(void);
-
 #if defined(REBREW_GOLD)
 #define DUELL_WIN_WIDTH() (*(short*) (d2_CurrentWindow + 8))
 #define DUELL_ACCEPT_ACTION 0
@@ -78,10 +75,10 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	x = gm_LookupEntityRecordById(event[13]);
 	y = gm_LookupEntityRecordById(event[14]);
 	if (((ENTITY_SLOT*) x)->entity_id.s32 == ((int*) cut_ActivePlayerEntity)[1]) {
-		who = y;
+		who = (ENTITY_SLOT*) y;
 	}
 	else {
-		who = x;
+		who = (ENTITY_SLOT*) x;
 	}
 	h = d2_LoadForm(0, 0, "cutscenes\\duell");
 	d2_CenterForm(h, 3);
@@ -127,9 +124,9 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 void d2_RunDuellPromptDialog(void)
 {
 	if (cut_DuelTurnCounter == 0) {
-		d2_PromptDuellAcceptDialog();
+		((void (*)(void)) d2_PromptDuellAcceptDialog)();
 	}
 	else {
-		d2_PromptDuellChoiceDialog();
+		((void (*)(void)) d2_PromptDuellChoiceDialog)();
 	}
 }

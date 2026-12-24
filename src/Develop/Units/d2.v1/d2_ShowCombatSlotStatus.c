@@ -5,7 +5,6 @@ extern char* d3_ActiveScene;
 CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int, char*);
 char* gm_GetEquippedCombatGear(char*);
 ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
-char d3sm_3D2SuperMap(int, int, void*, void*, void*);
 #include "Develop/Units/d3/d3_object.h"
 void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowStatusBanner(char*);
@@ -37,8 +36,8 @@ void d2_ShowCombatSlotStatus(int slotId, char* entity)
 	case 2:
 		opponent = gm_LookupEntityRecordIn32SlotTable(rec->f_10);
 		sceneObj = *(int*) (opponent->character_instance.s32 + 0x34);
-		if (d3sm_3D2SuperMap(top, sceneObj + 0x4c, &col, &row, &height)) {
-			d3_SetObjectColorRgb(sceneObj, 0xff, 0, 0);
+		if (d3sm_3D2SuperMap((float*) top, (float*) (sceneObj + 0x4c), &col, &row, (float*) &height)) {
+			d3_SetObjectColorRgb((char*) sceneObj, 0xff, 0, 0);
 		}
 		{
 			char* oppGear = gm_GetEquippedCombatGear((char*) opponent);

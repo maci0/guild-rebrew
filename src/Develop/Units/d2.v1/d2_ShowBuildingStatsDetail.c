@@ -42,7 +42,7 @@ void d2_ShowBuildingStatsDetail(unsigned char* a)
 	io_AppendText("$[%1G$]", a);
 	d2_SetForm(dlg, 1);
 	gm_GetBuildingTypeCategory(a[0]);
-	gm_CalcBuildingRoundBalance(a, gm_LocalPlayerSlot, st);
+	gm_CalcBuildingRoundBalance(a, gm_LocalPlayerSlot, (char*) st);
 	io_AppendText((char*) (0xa3), gm_GetEntityMood(a));
 	if (st[0] != 0) {
 		io_AppendText((char*) (0xa4), st[0]);

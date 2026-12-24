@@ -43,9 +43,9 @@ void d2_UpdateCombatFrame(char* rec)
 	d2_UpdateCombatUnitHud();
 	cut_UpdateCombatHoverTarget();
 	d2_SelectClickedCombatWorker();
-	cut_UpdateCombatSelectionBox(rec);
+	cut_UpdateCombatSelectionBox((int) rec);
 	cut_UpdateCombatEffects();
-	d2_UpdateEntityOverlays(rec);
+	d2_UpdateEntityOverlays((int) rec);
 	cut_UpdateActiveBombs();
 	d3_UpdateMineExplosions();
 	if (cut_ClockExpired != 0 || cut_CombatCancelledEntity != 0) {
