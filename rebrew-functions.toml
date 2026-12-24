@@ -1369994,19 +1369994,19 @@ source_hash = "267a99812d3fa8d717aa345759e1eda05fbb5c475da3d0939739e1967a67fccf"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43b33a, 0x43b3f0, 0x43b4b3, 0x43b569, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorLightMask.c".d3_UpdateFloorLighting.GOLD]
-source_hash = "08f0a51cc1d8631243a10fccbec7391a45df0c5f5264e1ff48633df2e1992371"
+source_hash = "32a7d19ba0825ca9c3c81264c339c8b2c7ffd678476bf76a7c60b1205a02f34c"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4418a8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorLightMask.c".d3_UpdateFloorLighting.GOLDDE]
-source_hash = "08f0a51cc1d8631243a10fccbec7391a45df0c5f5264e1ff48633df2e1992371"
+source_hash = "32a7d19ba0825ca9c3c81264c339c8b2c7ffd678476bf76a7c60b1205a02f34c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4418a8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".d3_LoadFloorPatchFromSpec.GOLD]
-source_hash = "d94ff9b4e2034338fd4c3fcef256bc2b6774987317bd69222c93d52a80d5f242"
+source_hash = "962b50830064666571123e1f61309c1dffdcde2775c8720adb8af1b0c1d0d721"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".d3_LoadFloorPatchFromSpec.GOLDDE]
-source_hash = "d94ff9b4e2034338fd4c3fcef256bc2b6774987317bd69222c93d52a80d5f242"
+source_hash = "962b50830064666571123e1f61309c1dffdcde2775c8720adb8af1b0c1d0d721"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDriversCallback.GOLD]
