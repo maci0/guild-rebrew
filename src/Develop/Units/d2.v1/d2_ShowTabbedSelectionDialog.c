@@ -21,11 +21,12 @@ typedef struct {
 	int bild;
 	unsigned int count;
 	int element;
-	int (*create)(void*, int, void*, void*);
-	void (*present)(int, int, int, int, void*);
+	/* Both functions read their arguments through views of their own. */
+	int (*create)();
+	int (*present)();
 } TabRec_5ccca0;
 
-extern TabRec_5ccca0 d2_SelectionDialogTabs[];
+extern TabRec_5ccca0 d2_SelectionDialogTabs[8];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
@@ -295,3 +296,51 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 	d2_DestroyForm(h);
 	return result;
 }
+
+int d2_CollectDynastyCandidates(void*, unsigned int, void*, int);
+int d2_LayoutDynastyCandidateList(int, int, int, unsigned int, void*);
+int d2_CollectHighFavorEntities(char*, int, char*, int);
+int d2_LayoutFavorCandidateList(int, int, int, unsigned int, void*);
+unsigned int d2_CollectHostilePersonList(char*, int, char*, unsigned char*);
+int d2_CollectAction6fCandidates(unsigned short*, unsigned int, void*, int);
+int d2_LayoutGeliebteCandidateList(int, int, int, unsigned int, void*);
+int d2_CollectAction2cCandidates(unsigned short*, unsigned int, void*, int);
+int d2_CollectDuelOrPruegelCandidates(int*, unsigned, int*, int);
+unsigned int d2_CollectOfficePeers(char*, unsigned int, void*, void*);
+int d2_CollectPromotionPeers(char*, unsigned int, char*, int);
+int d2_LayoutOfficeCandidateList(int, int, int, unsigned int, void*);
+#if !defined(REBREW_GOLD)
+int d2_LayoutDialogItemGrid(int, int, int, unsigned int, void*);
+int d2_LayoutTrialCandidateList(int, int, int, unsigned int, void*);
+int d2_LayoutDuelOrPruegelCandidates(int, int, int, unsigned int, void*);
+int d2_LayoutOfficePeerList(int, int, int, unsigned int, void*);
+#endif
+#if defined(REBREW_GOLD)
+int d2_LayoutAlternatePersonCandidates(int, int, int, unsigned int, void*);
+int d2_PopulateSubformListA(int, int, int, unsigned int, int*);
+int d2_PopulateSubformListB(int, int, int, unsigned int, int);
+int d2_LayoutScrolledItemDialog(int, int, int, unsigned int, void*);
+#endif
+
+/* ADDRESS: GOLDTL 0x006ac8a8 */
+/* ADDRESS: GOLDDETL 0x00656400 */
+/* ADDRESS: GOLD 0x0062d148 */
+/* ADDRESS: GOLDDE 0x0062d148 */
+TabRec_5ccca0 d2_SelectionDialogTabs[8] = {
+	{0, 0, -1, d2_CollectDynastyCandidates, d2_LayoutDynastyCandidateList},
+	{1, 0, -1, d2_CollectHighFavorEntities, d2_LayoutFavorCandidateList},
+#if defined(REBREW_GOLD)
+	{2, 0, -1, (int (*)()) d2_CollectHostilePersonList, d2_LayoutGeliebteCandidateList},
+	{3, 0, -1, d2_CollectAction6fCandidates, d2_LayoutAlternatePersonCandidates},
+	{4, 0, -1, d2_CollectAction2cCandidates, d2_PopulateSubformListA},
+	{5, 0, -1, d2_CollectDuelOrPruegelCandidates, d2_PopulateSubformListB},
+	{6, 0, -1, (int (*)()) d2_CollectOfficePeers, d2_LayoutScrolledItemDialog},
+#else
+	{2, 0, -1, (int (*)()) d2_CollectHostilePersonList, d2_LayoutDialogItemGrid},
+	{3, 0, -1, d2_CollectAction6fCandidates, d2_LayoutGeliebteCandidateList},
+	{4, 0, -1, d2_CollectAction2cCandidates, d2_LayoutTrialCandidateList},
+	{5, 0, -1, d2_CollectDuelOrPruegelCandidates, d2_LayoutDuelOrPruegelCandidates},
+	{6, 0, -1, (int (*)()) d2_CollectOfficePeers, d2_LayoutOfficePeerList},
+#endif
+	{7, 0, -1, d2_CollectPromotionPeers, d2_LayoutOfficeCandidateList},
+};

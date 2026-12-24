@@ -377,7 +377,6 @@ VAR _d2_BuildMenuSelectedCategory, 0x62af98
 VAR _g_62c170, 0x62c170
 VAR _d2_CityScrollMapDragEnabled, 0x62c26c
 VAR _flt_5_33, 0x62c270
-VAR _d2_SelectionDialogTabs, 0x62d148
 VAR _main_ScreenWidth, 0x62d7d0
 VAR _main_ScreenHeight, 0x62d7d4
 VAR _d2_CardGameFormId, 0x62dda0

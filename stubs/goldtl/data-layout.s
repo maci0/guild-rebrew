@@ -389,7 +389,6 @@ VAR _lc_BauplatzPrefixes, 0x6a9bf8
 VAR _d2_BuildMenuSelectedCategory, 0x6aa0a8
 VAR _d2_CityScrollMapDragEnabled, 0x6ab3dc
 VAR _flt_5_33, 0x6ab3e0
-VAR _d2_SelectionDialogTabs, 0x6ac8a8
 VAR _main_ScreenWidth, 0x6acf80
 VAR _main_ScreenHeight, 0x6acf84
 VAR _d2_CardGameFormId, 0x6ad568
