@@ -12,7 +12,6 @@ extern char* g_fb98f4;
 extern char g_fb9280[];
 extern int g_6338c4;
 extern char* g_633738;
-extern void* g_633dd4;
 extern int d3_ActiveScene;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
@@ -25,6 +24,7 @@ extern void* g_fc2de0;
 extern void* g_fe75c0;
 extern void* g_fba940;
 #ifdef REBREW_GOLD
+extern void* d3_ActiveSky;
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d3_SelectSceneContext(int, int);
@@ -74,10 +74,10 @@ void d3_Shutdown(void)
 				d3_DestroyFloor(temp);
 				g_633738 = 0;
 			}
-			temp = g_633dd4;
+			temp = d3_ActiveSky;
 			if (temp != 0) {
 				d3_FreeSkyDome(temp);
-				g_633dd4 = 0;
+				d3_ActiveSky = 0;
 			}
 			temp = *(char**) (d3_ActiveScene + 0x3c8);
 			if (temp != 0) {
@@ -99,10 +99,10 @@ void d3_Shutdown(void)
 		d3_DestroyFloor(temp);
 		g_633738 = 0;
 	}
-	temp = g_633dd4;
+	temp = d3_ActiveSky;
 	if (temp != 0) {
 		d3_FreeSkyDome(temp);
-		g_633dd4 = 0;
+		d3_ActiveSky = 0;
 	}
 	d3_DestroyAllEffects();
 	temp = *(char**) (d3_ActiveScene + 0x3c8);

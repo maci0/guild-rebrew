@@ -283,7 +283,6 @@ d2_SelectClickedCombatWorker.c.obj : error LNK2001: unresolved external symbol _
 gm_UpdateTaskProgress.c.obj : error LNK2001: unresolved external symbol _cut_ActiveBattleContext
 gm_UpdateTaskProgress.c.obj : error LNK2001: unresolved external symbol _cut_CombatCancelledEntity
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _g_1043378
-d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _g_9b4bc4
 d3_UpdateConquerFlag.c.obj : error LNK2001: unresolved external symbol _d3_CombatFlagObjects
 d3_SpawnCombatFlagObjects.c.obj : error LNK2001: unresolved external symbol _cut_CombatUnitCount
@@ -1309,7 +1308,6 @@ d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_Selec
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxStartY
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxEndX
 d3_BeginSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxStartX
-d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
 d3_RenderFloorCellWater.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
 d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_BuildOctreeHistogram.c.obj : error LNK2001: unresolved external symbol _d3_OctreeHeapSize
@@ -1355,20 +1353,6 @@ d3_interface.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_6b86cc
 d3_interface.c.obj : error LNK2001: unresolved external symbol _g_6b86c8
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
-d3_FinalizeStockObjectMesh.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureRootDir
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_ResolvedTexturePathBuf
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollLastTick
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_NextTextureId
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollVOffsets
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollUOffsets
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureCount
-ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040504
-ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040584
-ts_texture.c.obj : error LNK2001: unresolved external symbol _g_10404c4
-ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040544
-ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureReloadResetState
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyDome
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyLayer
 d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect

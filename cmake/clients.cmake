@@ -726,6 +726,12 @@ endif()
 
 if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
+  # d3_d3d.c calls these for every client. The reference link removed them (/OPT:REF),
+  # so no GOLDDETL row selects their files.
+  list(APPEND GOLDDETL_SOURCES
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_ReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_TryReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_WriteRegistryDword.c")
   rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)

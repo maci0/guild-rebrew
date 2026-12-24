@@ -1,5 +1,7 @@
 
-char* strtok(char*, char*);
+const char str_space[] = " ";
+const char str_dquote[] = "\"";
+char* strtok(char*, const char*);
 char* strrchr(char*, int);
 void d3_ValidateTextureDimensions(char*, int);
 
@@ -13,7 +15,7 @@ void d3_ParseMatBaseMap(int unused, int* o)
 	char c;
 	char* q;
 
-	s = strtok(0, "\"");
+	s = strtok(0, str_dquote);
 	p = strrchr(s, '.');
 	if (p != 0) {
 		*p = 0;

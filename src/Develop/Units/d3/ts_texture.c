@@ -100,17 +100,39 @@ typedef struct D3_TEXTURE {
 } D3_TEXTURE;
 /* SIZE 0x80 (Gold), 0x70 (T&L) */
 
-extern D3_TEXTURE* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
-extern unsigned int d3_TextureCount;
-extern int d3_TextureRootDir;
-extern int d3_NextTextureId;
-extern int d3_DefaultMipLevels;
-extern int d3_TextureReloadResetState;
-extern unsigned int d3_TextureScrollLastTick;
-extern const float d3_TextureScrollSpeeds[15];
-extern const unsigned int d3_TextureFramePeriods[10];
-extern char d3_ResolvedTexturePathBuf[];
+int d3_DefaultMipLevels = 8;
+static const float d3_TextureScrollSpeeds[15] = {
+	0.000033333334f,
+	0.00006666667f,
+	0.000100000005f,
+	0.00013333333f,
+	0.00016666668f,
+	0.00023333333f,
+	0.00029999999f,
+	0.00004f,
+	0.000050000002f,
+	0.00063333334f,
+	0.00080000004f,
+	0.0009666667f,
+	0.0011666667f,
+	0.0014f,
+	0.0016666666f
+};
+/* Milliseconds a frame lasts, by animation rate minus one. */
+const unsigned int d3_TextureFramePeriods[10] = {15, 13, 11, 9, 8, 7, 5, 3, 2, 1};
+static char d3_ResolvedTexturePathBuf[256];
+static int d3_TextureReloadResetState = 0;
+int d3_TextureUnused = 0; /* 4 bytes no code names */
+
+D3_TEXTURE* d3_TextureBank;
+unsigned int d3_TextureBankCount;
+float d3_TextureScrollUOffsets[32];
+float d3_TextureScrollVOffsets[32];
+int d3_NextTextureId;
+unsigned int d3_TextureCount;
+unsigned int d3_TextureScrollLastTick;
+int d3_TextureRootDir;
+
 extern volatile int gm_GameTicks;
 
 int vfs_ResolvePath(int path, int root, int a3, int a4);
@@ -146,9 +168,13 @@ typedef struct SURFACE_CACHE_SLOT {
 } SURFACE_CACHE_SLOT;
 /* SIZE 0x14 */
 
-extern unsigned int g_fb9080;
-extern unsigned int g_fb907c;
-extern SURFACE_CACHE_SLOT* g_633f08;
+SURFACE_CACHE_SLOT* g_633f08 = 0;
+unsigned int d3_HiColorTextureCapacity;
+unsigned int g_fb907c;
+unsigned int g_fb9080;
+D3_PALETTE* d3_HiColorTextureBank;
+unsigned int d3_HiColorTextureCount;
+int g_fb91b4;
 #define SURFACE_CACHE_CAPACITY g_fb9080
 #define SURFACE_CACHE_USED g_fb907c
 #define SURFACE_CACHE_SLOTS g_633f08
@@ -156,19 +182,6 @@ extern SURFACE_CACHE_SLOT* g_633f08;
 extern unsigned char g_633450;          /* hardware rendering */
 extern unsigned char d3_TextureMipSkip; /* mip levels to skip */
 extern unsigned int d3_CurrentTick;
-extern unsigned int d3_HiColorTextureCapacity;
-extern unsigned int d3_HiColorTextureCount;
-extern D3_PALETTE* d3_HiColorTextureBank;
-extern D3_PALETTE* d3_Palettes;
-extern unsigned int d3_PaletteCapacity;
-extern unsigned int d3_PaletteCount;
-extern int g_fb91b4;
-extern int g_fb91b8;
-extern int g_fb91a8;
-extern int g_fb91a0;
-extern int g_fb90a0[32];
-extern int g_fb9120[32];
-extern int g_fb91ac;
 extern int g_6333cc;
 
 unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
@@ -394,8 +407,6 @@ void d3_AcquireCachedSurface(D3_TEXTURE* texture, unsigned int paletteCount, uns
 extern unsigned long d3_LastReleaseRefCount;
 #define RELEASE_INTERFACE(object) d3_LastReleaseRefCount = (object)->vtbl->Release(object)
 
-extern float d3_TextureScrollUOffsets[32];
-extern float d3_TextureScrollVOffsets[32];
 extern unsigned char d3_TextureMipSkip;
 
 int d3_CreateDeviceTexture(
@@ -460,11 +471,11 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 
 	d3_TextureBankCount = textures;
 	zero = 0;
-	g_fb91b8 = zero;
+	d3_TextureRootDir = zero;
 	d3_HiColorTextureCapacity = hicol;
 	d3_DefaultMipLevels = flags;
 	d3_HiColorTextureCount = zero;
-	g_fb91a8 = zero;
+	d3_TextureCount = zero;
 	d3_TextureBank = m_alloc(textures * sizeof(D3_TEXTURE), "d3_ts:InitTextures(tex)");
 	if (hicol > zero) {
 		d3_HiColorTextureBank = m_alloc(hicol * sizeof(D3_PALETTE), "d3_ts:InitTextures(hicol)");
@@ -472,10 +483,10 @@ void d3_InitTextures(int textures, int hicol, int flags, int mode)
 	else {
 		d3_HiColorTextureBank = (D3_PALETTE*) zero;
 	}
-	memset(g_fb90a0, 0, sizeof(g_fb90a0));
-	g_fb91a0 = zero;
-	memset(g_fb9120, 0, sizeof(g_fb9120));
-	g_fb91ac = g_6333cc;
+	memset(d3_TextureScrollUOffsets, 0, sizeof(d3_TextureScrollUOffsets));
+	d3_NextTextureId = zero;
+	memset(d3_TextureScrollVOffsets, 0, sizeof(d3_TextureScrollVOffsets));
+	d3_TextureScrollLastTick = g_6333cc;
 	d3_InitSurfaceCache(mode);
 }
 
@@ -773,34 +784,36 @@ unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int color
 	D3_PALETTE* entry;
 
 	entry = 0;
-	if (d3_PaletteCount > 0) {
-		if (colorCount > d3_Palettes[d3_PaletteCount].free && d3_PaletteCount == d3_PaletteCapacity) {
+	if (d3_HiColorTextureCount > 0) {
+		if (colorCount > d3_HiColorTextureBank[d3_HiColorTextureCount].free &&
+			d3_HiColorTextureCount == d3_HiColorTextureCapacity) {
 			return 0;
 		}
-		for (i = 0; i < d3_PaletteCount; i++) {
+		for (i = 0; i < d3_HiColorTextureCount; i++) {
 			matches = 0;
 			for (c = 0; c < colorCount; c++) {
-				for (j = 0; j < 256 - d3_Palettes[i].free; j++) {
-					if (d3_Palettes[i].rgb[j][0] == colors[c * 3] && d3_Palettes[i].rgb[j][1] == colors[c * 3 + 1] &&
-						d3_Palettes[i].rgb[j][2] == colors[c * 3 + 2]) {
+				for (j = 0; j < 256 - d3_HiColorTextureBank[i].free; j++) {
+					if (d3_HiColorTextureBank[i].rgb[j][0] == colors[c * 3] &&
+						d3_HiColorTextureBank[i].rgb[j][1] == colors[c * 3 + 1] &&
+						d3_HiColorTextureBank[i].rgb[j][2] == colors[c * 3 + 2]) {
 						matches++;
 					}
 				}
 			}
-			if (colorCount - matches <= d3_Palettes[i].free) {
-				entry = &d3_Palettes[i];
+			if (colorCount - matches <= d3_HiColorTextureBank[i].free) {
+				entry = &d3_HiColorTextureBank[i];
 				break;
 			}
 		}
 	}
 	if (entry == 0) {
-		d3_Palettes[d3_PaletteCount].shades = m_alloc(0x8200, "d3_ts:HiColTab");
-		d3_Palettes[d3_PaletteCount].free = 256;
-		entry = &d3_Palettes[d3_PaletteCount];
+		d3_HiColorTextureBank[d3_HiColorTextureCount].shades = m_alloc(0x8200, "d3_ts:HiColTab");
+		d3_HiColorTextureBank[d3_HiColorTextureCount].free = 256;
+		entry = &d3_HiColorTextureBank[d3_HiColorTextureCount];
 		if (colorCount < 256) {
 			d3_AddPaletteColor(0, 0, 0, entry);
 		}
-		d3_PaletteCount++;
+		d3_HiColorTextureCount++;
 	}
 	for (c = 0; c < colorCount; c++) {
 		remap[c] = d3_AddPaletteColor(colors[c * 3], colors[c * 3 + 1], colors[c * 3 + 2], entry);
@@ -878,7 +891,7 @@ void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 	unsigned int i;
 	unsigned int compactCount;
 
-	if (d3_PaletteCapacity == 0) {
+	if (d3_HiColorTextureCapacity == 0) {
 		return;
 	}
 	texture = tex;
@@ -1386,11 +1399,6 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 	return 1;
 }
 
-extern float g_1040544[15];
-extern float g_10404c4[15];
-extern float g_1040584[15];
-extern float g_1040504[15];
-
 /* ADDRESS: GOLDTL 0x0045ccf0 */
 /* ADDRESS: GOLDDETL 0x00451ca0 */
 /* ADDRESS: GOLDDE 0x00460cb0 */
@@ -1407,24 +1415,24 @@ void d3_UpdateTextureScrollOffsets(unsigned int now)
 	d3_TextureScrollLastTick = now;
 	for (i = 0; i < 15; i++) {
 		d = dt * d3_TextureScrollSpeeds[i];
-		g_1040544[i] += d;
-		if (g_1040544[i] > 1.0f) {
-			g_1040544[i] -= 1.0f;
+		d3_TextureScrollVOffsets[i + 1] += d;
+		if (d3_TextureScrollVOffsets[i + 1] > 1.0f) {
+			d3_TextureScrollVOffsets[i + 1] -= 1.0f;
 		}
-		g_10404c4[i] += d;
-		if (g_10404c4[i] > 1.0f) {
-			g_10404c4[i] -= 1.0f;
+		d3_TextureScrollUOffsets[i + 1] += d;
+		if (d3_TextureScrollUOffsets[i + 1] > 1.0f) {
+			d3_TextureScrollUOffsets[i + 1] -= 1.0f;
 		}
 	}
 	for (i = 0; i < 15; i++) {
 		d = dt * d3_TextureScrollSpeeds[i];
-		g_1040584[i] -= d;
-		if (g_1040584[i] < 0.0f) {
-			g_1040584[i] += 1.0f;
+		d3_TextureScrollVOffsets[i + 17] -= d;
+		if (d3_TextureScrollVOffsets[i + 17] < 0.0f) {
+			d3_TextureScrollVOffsets[i + 17] += 1.0f;
 		}
-		g_1040504[i] -= d;
-		if (g_1040504[i] < 0.0f) {
-			g_1040504[i] += 1.0f;
+		d3_TextureScrollUOffsets[i + 17] -= d;
+		if (d3_TextureScrollUOffsets[i + 17] < 0.0f) {
+			d3_TextureScrollUOffsets[i + 17] += 1.0f;
 		}
 	}
 }
