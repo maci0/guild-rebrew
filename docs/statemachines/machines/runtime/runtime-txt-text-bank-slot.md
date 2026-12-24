@@ -90,4 +90,4 @@ stateDiagram-v2
 - txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).
 - txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.
 - txt_ReloadTextFile always uses the "german" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses "german".
-- txt_TextEntries (txt_text_entries.c) is the shared id to string pointer table that the slots fill.
+- txt_TextEntries is the shared id to string pointer table that the slots fill.

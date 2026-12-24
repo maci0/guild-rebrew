@@ -47,9 +47,9 @@ stateDiagram-v2
 | 1 | Volley in flight | update | `at_rest >= 3 && light_bit` | Slot free | The volley is over and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). When all three entries were already idle at the start of the update the call runs twice (d3_UpdateCannonProjectiles:43,116). | `as_attacker = 0`<br>`volleys++` | `d3_ReleaseLightSlot` | `d3_UpdateCannonProjectiles:114` |
 | 2 | Volley in flight | update | `at_rest >= 3` | No volley | All three balls have landed or were never fired, so the volley is over and masks 1 and 2 are cleared. | `as_attacker = 0`<br>`volleys++` |  | `d3_UpdateCannonProjectiles:114` |
 | 3 | Volley in flight | update |  | Volley in flight | Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator. A ball that lands (state 2) loses its model, goes to gm_ApplyCannonImpact and the slot callback and counts as at rest. A ball that ends in state 3 loses its model and fires the callback with no impact; it counts as at rest only from the next update. |  | `d3_StepBallisticProjectile` `d3_StepProjectileHeun` `d3_CreateSceneModelObject` `d3_SetNodePosition` `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles:36` |
-| 4 | No volley | update | `light_bit` | Slot free | No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). |  | `d3_ReleaseLightSlot` | `src/Develop/Units/d3/d3_ReleaseLightSlot.c:32` |
+| 4 | No volley | update | `light_bit` | Slot free | No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). |  | `d3_ReleaseLightSlot` | `d3_ReleaseLightSlot:18` |
 | 5 | No volley | update |  | No volley | Nothing to do for this slot besides the reload values. |  |  | `d3_UpdateCannonProjectiles:30` |
-| 6 | Slot free | acquire |  | No volley | A cannon claims the free slot; its id is stored and the flags stay 0. |  | `d3_AcquireSlot170` | `src/Develop/Units/d3/d3_AcquireSlot170.c:31` |
+| 6 | Slot free | acquire |  | No volley | A cannon claims the free slot; its id is stored and the flags stay 0. |  | `d3_AcquireSlot170` | `d3_AcquireSlot170:21` |
 
 ## Events
 

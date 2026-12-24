@@ -48,7 +48,7 @@ stateDiagram-v2
 | 3 | No flash | tick |  | No flash | No flash is running, so time passing changes nothing. |  |  | `d3_UpdateDaylightPhase:46` |
 | 4 | No flash | frame |  | No flash | Calm hour or no luck on the roll: no strike this frame. |  |  | `d3_UpdateLightningAndThunder:9` |
 | 5 | Flash | frame |  | Flash | No new strike; the running flash continues. |  |  | `d3_UpdateLightningAndThunder:9` |
-| 6 | any state | reset |  | No flash | New weather is set up and any flash is cancelled. | `length = 0` |  | `src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:150` |
+| 6 | any state | reset |  | No flash | New weather is set up and any flash is cancelled. | `length = 0` |  | `gm_UpdateWeatherAndSky:68` |
 
 ## Events
 

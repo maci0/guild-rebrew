@@ -83,4 +83,4 @@ stateDiagram-v2
 
 - d3_UpdateSnowFlakes was read from GoldTL 0x00416540. Loop bounds, the three wrap loops and the single call were checked. The float factors were re-read from the GOLDTL constant pool and match the C text: 0.0025 camera move scale (0x00662a70, used at 0x0041667f to 0x00416697), 1.9 rotation scale (0x006629b8, at 0x004165ab and 0x004165fa) and 13.5 streak length (0x00662a90, at 0x004169e4).
 - The effect is destroyed not covered by this machine.
-- The three functions share the record type D3_SNOW in d3_tools.c (0x94 bytes) with the flake list pointer at +0x38.
+- The three functions share the record type D3_SNOW (0x94 bytes) with the flake list pointer at +0x38.

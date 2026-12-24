@@ -73,4 +73,4 @@ stateDiagram-v2
 ## Notes
 
 - Kerker is German for dungeon or jail. The dialog itself (d2_RunKerkerplanDialog) belongs to the UI code.
-- This function lives in lc_location.c, which is why it is filed with this slice.
+- The function belongs to the locations (lc), which is why it is filed with this slice.

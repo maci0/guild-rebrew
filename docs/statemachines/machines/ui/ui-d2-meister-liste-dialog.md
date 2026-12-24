@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by d2_InitMeisterListeDialog.c and d2_OpenPlayerStats, which are not covered by this machine.
+- Despite the Run name this function has no frame loop. d2_MeisterListeRows is also referenced by GOLD.d2_RunMeisterListeDialog and d2_OpenPlayerStats, which are not covered by this machine.
 - Only GOLDTL and GOLDDETL addresses exist for this function.

@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `query` | gm_FindRichestEntity(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:49), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_bard_poem.c. |
+| `query` | gm_FindRichestEntity(&id, &value) | Called at the start of a player turn (gm_BeginPlayerTurn:49), by the sermon collection (gm_ApplyPredigtCollection:25), by gm_RefreshEntityChainStats and by gm_CalcBardPoemCost. |
 
 ## Variables
 

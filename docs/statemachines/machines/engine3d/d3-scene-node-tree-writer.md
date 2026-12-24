@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Kinds 5 to 8 are treated as lights elsewhere in the engine (d3_scene_slot_scan.c reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.
+- Kinds 5 to 8 are treated as lights elsewhere in the engine (d3_CheckObjectHasActiveSlot reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.
 - wr_object (GOLD 0x0044a2c0, RELOC) was compared field by field with the TL writer (both RELOC). Same kinds, same record lengths, same order of vectors, the seven sub records and the child, sibling and event table tail. The differences are bit positions and two constants: GOLD keys the save flag on bit 1 of +0x211 instead of bit 7 of the flags, and the extra vector pair on bit 0 of +0x211 instead of bit 6. In the model record TL writes the bytes (flags bit 5, 1, ...) and an int 0 where GOLD writes (flags bit 7, flags bit 5, ...) and the int at +0x214. In the light record TL writes a constant 1 where GOLD writes flags bit 5, and reads the two ints from data+0x198 and +0x19c where GOLD reads +0x19c and +0x1a0.
 - has_child and has_next are shown as variables for the reader. They only decide the two link bytes and the recursion, not the state path.
 - GOLDDETL 0x0043dfa0 shares the C text.

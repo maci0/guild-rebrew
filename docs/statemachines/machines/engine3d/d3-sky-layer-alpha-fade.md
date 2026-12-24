@@ -76,5 +76,5 @@ stateDiagram-v2
 ## Notes
 
 - The same frame step also scrolls the layer: U offset at +4 advances by the scroll rate at +8 times elapsed ticks, modulo 1.
-- GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see SKY_LAYER in d3_sky.c.
+- GOLD stores the same fields three or four bytes lower (start 0x24, target 0x25, alpha 0x26, flags 0x22); see SKY_LAYER.
 - d3_UpdateDaylightPhase reads the current alpha of d3_CloudSkyLayer as the cloud cover factor.

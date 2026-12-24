@@ -56,9 +56,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No character | create |  | Character exists | A new character starts with idle animations allowed and all other bits clear. | `noise_enabled = 1` | `ch_CreateMesh` | `character_c/ch_CreateMesh.c:144` |
+| 0 | No character | create |  | Character exists | A new character starts with idle animations allowed and all other bits clear. | `noise_enabled = 1` | `ch_CreateMesh` | `ch_CreateMesh:89` |
 | 1 | Character exists | separation-push |  | Character exists | The character has a push away from a neighbor waiting to be applied. | `pending_pos = 1` | `ch_ApplyCharacterSeparation` | `0x00402f62` |
-| 2 | Character exists | separation-applied |  | Character exists | The push was applied, so nothing is waiting any more. | `pending_pos = 0` |  | `character_c/ch_UpdatePendingPositions.c:97` |
+| 2 | Character exists | separation-applied |  | Character exists | The push was applied, so nothing is waiting any more. | `pending_pos = 0` |  | `ch_UpdatePendingPositions:28` |
 | 3 | Character exists | anim-event-start |  | Character exists | The character belongs to an animation event until its clip ends. | `anim_event = 1` |  | `ch_RunAnimationEvent:10` |
 | 4 | Character exists | sit-down-done |  | Character exists | Flag 0x2 is cleared on the next line; fire anim-event-end as well. | `sitting = 1` |  | `ch_RunAnimationEvent:32` |
 | 5 | Character exists | anim-event-end |  | Character exists | The animation event released the character. | `anim_event = 0` |  | `ch_RunAnimationEvent:33` |
@@ -72,7 +72,7 @@ stateDiagram-v2
 | 13 | Character exists | show |  | Character exists | The character is drawn again. | `hidden = 0` |  | `ch_SetVisible:15` |
 | 14 | Character exists | fade-start |  | Character exists | Also ch_UpdateFade:36, which clears flag 0x4000 in the same statement. | `fading = 1` |  | `ch_StartFade:28` |
 | 15 | Character exists | fade-end |  | Character exists | The character is now fully visible or fully gone. The fade is over and its bit is cleared, also in ch_UpdateFade:66. | `fading = 0` |  | `ch_UpdateFades:37` |
-| 16 | Character exists | lowpoly-attach-fail |  | Character exists | The simple model gets no walk clip for the rest of this character's life. | `lowpoly_failed = 1` |  | `character_c/ch_Updatelowpoly.c:353` |
+| 16 | Character exists | lowpoly-attach-fail |  | Character exists | The simple model gets no walk clip for the rest of this character's life. | `lowpoly_failed = 1` |  | `ch_Updatelowpoly:103` |
 | 17 | Character exists | noise-attach |  | Character exists | The character plays its idle animation. | `noise_attached = 1` |  | `ch_Update:77` |
 | 18 | Character exists | noise-detach |  | Character exists | The idle animation made room for an action. | `noise_attached = 0` |  | `ch_Update:42` |
 | 19 | Character exists | noise-disable |  | Character exists | The character will not get idle animations any more. | `noise_enabled = 0` |  | `ch_Update:80` |

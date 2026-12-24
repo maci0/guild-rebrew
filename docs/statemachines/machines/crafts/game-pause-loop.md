@@ -68,4 +68,4 @@ stateDiagram-v2
 
 - gm_InWorldHud is set to 1 on exit whatever its value was before the pause.
 - Loop flag 0x2000 probably enables keyboard handling in main_RunFrameLoop (an inference, not checked); 0x100000 suppresses picking with the mouse.
-- This function lives in lc_location.c, which is why it is filed with this slice.
+- The function stood in one file with d2_RunKerkerplanHotspot, which is why it is filed with this slice.
