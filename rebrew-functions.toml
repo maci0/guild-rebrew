@@ -1375136,6 +1375136,46 @@ evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2
 [source.definitions."src/Develop/Units/d3/ts_texture.c".d3_ShutdownTextures.GOLDTL]
 source_hash = "5fc588c8ce4e57bfaa8ad8d65efd88e6afbce1ed3ce30062544b4b60f066da98"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45c165, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.SERVER]
+source_hash = "a1ff0d2996faeed8c937de6d72d1d8e406495155a91400df01b2cc80ef7f670f"
+evidence = "The native SERVER body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x10017611, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/spiel.c".gm_AllocGebaeude.SERVERDE]
+source_hash = "a1ff0d2996faeed8c937de6d72d1d8e406495155a91400df01b2cc80ef7f670f"
+evidence = "The native SERVERDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x10015d3d, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c".d2_OpenFriedhofFogDialog.GOLD]
+source_hash = "331b546e42483fca49f0e323e0c6b87713ce56c6e260eac28b3c9bb46aaaf678"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5856bf, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c".d2_OpenFriedhofFogDialog.GOLDDE]
+source_hash = "331b546e42483fca49f0e323e0c6b87713ce56c6e260eac28b3c9bb46aaaf678"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5853ff, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c".d2_OpenFriedhofFogDialog.GOLDDETL]
+source_hash = "331b546e42483fca49f0e323e0c6b87713ce56c6e260eac28b3c9bb46aaaf678"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x57391f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c".d2_OpenFriedhofFogDialog.GOLDTL]
+source_hash = "331b546e42483fca49f0e323e0c6b87713ce56c6e260eac28b3c9bb46aaaf678"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58dc5f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLD]
+source_hash = "ee8f48908a2114baa34d4c9ecb3cce56e3832b5dd1f8a32ac1e9c352a7b4a8eb"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x58a209, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDDE]
+source_hash = "ee8f48908a2114baa34d4c9ecb3cce56e3832b5dd1f8a32ac1e9c352a7b4a8eb"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x589f39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDDETL]
+source_hash = "ee8f48908a2114baa34d4c9ecb3cce56e3832b5dd1f8a32ac1e9c352a7b4a8eb"
+evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c".d2_RunNetLobbySetup.GOLDTL]
+source_hash = "ee8f48908a2114baa34d4c9ecb3cce56e3832b5dd1f8a32ac1e9c352a7b4a8eb"
+evidence = "The native GOLDTL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x592719, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
