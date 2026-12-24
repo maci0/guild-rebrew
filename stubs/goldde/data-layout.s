@@ -164,7 +164,6 @@ VAR _d3_FlInfoChunkTable, 0x5fc890
 VAR _d3_MaxGeometryUpdateVerts, 0x5fcc6c
 VAR _d3_MaxLightingUpdateVerts, 0x5fcc70
 VAR _d3_SceneFogDistance, 0x5fcc74
-VAR _d3_SceneAmbientColor, 0x5fcc78
 VAR _d3_TerrainSurfaceNames, 0x5fcfa0
 VAR _d3_DefaultMipLevels, 0x5fd0b0
 VAR _d2_FormsPath, 0x5fe608

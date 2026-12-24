@@ -43,10 +43,8 @@ typedef struct {
 #define g_67a380 g_5fb5c4
 #define d3_ReleaseRenderDeviceContext d3_DestroyFloor
 extern float d3_SceneFogDistance;
-extern VECTOR3 d3_SceneAmbientColor;
-#else
-VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
 #endif
+VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern char* d3_MegaCamera;
