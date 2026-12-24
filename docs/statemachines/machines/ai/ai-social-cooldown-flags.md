@@ -45,7 +45,7 @@ stateDiagram-v2
 | 1 | any state | denounce-done |  | Marked by an earlier deed | The character is remembered as a denouncer. | `bits \|= 0x200` | `cm_RequestChangeBits` | `ai_RunAnschwaerzen.c:11` |
 | 2 | any state | bribe-done |  | Marked by an earlier deed | The character is remembered as a briber. | `bits \|= 0x400` | `cm_RequestChangeBits` | `ai_RunBestechung.c:53` |
 | 3 | any state | plan-pamphlet |  | same state | A recent pamphleteer goes on only when the roll is 0 (1 in 4). | `allowed = (bits & 0x100) == 0 \|\| roll4 == 0` | `gm_RandomMod` | `ai_StartPamphlete.c:36` |
-| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_SelectBestMethod.c:285` |
+| 4 | any state | plan-denounce |  | same state | A denouncer tries again only when the roll is 0 (1 in 8). | `allowed = (bits & 0x200) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_SelectBestMethod.c:259` |
 | 5 | any state | plan-bribe |  | same state | A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead. | `allowed = no_home \|\| (bits & 0x400) == 0 \|\| roll8 == 0` | `gm_RandomMod` | `ai_StartBestechung.c:50` |
 
 ## Events

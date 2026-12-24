@@ -63,9 +63,9 @@ stateDiagram-v2
 | 1 | any state | stop | `!ail_up` | same state | With the sound library down, stopping fails with -1. | `ret = -1` |  | `msx_StopSample.c:19` |
 | 2 | any state | resume | `!ail_up` | same state | With the sound library down, resuming fails with -1. | `ret = -1` |  | `msx_ResumeSample.c:20` |
 | 3 | any state | end | `!ail_up` | same state | With the sound library down, ending fails with -1. | `ret = -1` |  | `msx_EndSample.c:22` |
-| 4 | any state | release | `!ail_up` | same state | With the sound library down, the handle is not released and -1 is returned. | `ret = -1` |  | `msx_ReleaseSampleHandle.c:24` |
-| 5 | Not allocated | allocate | `ail_up && alloc_ok` | Allocated, not playing | A playback handle is reserved and registered with its driver. | `ret = 0` | `AIL_allocate_sample_handle` | `msx_sample_handles.c:65` |
-| 6 | Not allocated | allocate |  | Not allocated | No handle could be reserved: library down, table full or the sound library has none left. | `ret = -1` |  | `msx_sample_handles.c:69` |
+| 4 | any state | release | `!ail_up` | same state | With the sound library down, the handle is not released and -1 is returned. | `ret = -1` |  | `msx_ReleaseSampleHandle.c:23` |
+| 5 | Not allocated | allocate | `ail_up && alloc_ok` | Allocated, not playing | A playback handle is reserved and registered with its driver. | `ret = 0` | `AIL_allocate_sample_handle` | `msx_sample_handles.c:64` |
+| 6 | Not allocated | allocate |  | Not allocated | No handle could be reserved: library down, table full or the sound library has none left. | `ret = -1` |  | `msx_sample_handles.c:68` |
 | 7 | Allocated, not playing | start | `ail_up` | Playing (status 4) | The sample starts playing from its beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample.c:15` |
 | 8 | Playing (status 4) | start | `ail_up` | Playing (status 4) | The sound is asked for again while it plays, so it starts over from the beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample.c:15` |
 | 9 | Stopped, can resume | start | `ail_up` | Playing (status 4) | A paused sample is started again from its beginning. | `ret = 0` | `AIL_start_sample` | `msx_StartSample.c:15` |
@@ -74,9 +74,9 @@ stateDiagram-v2
 | 12 | Playing (status 4) | end | `ail_up` | Allocated, not playing | The sample is cut off. The handle stays reserved for the next sound. | `ret = 0` | `AIL_end_sample` | `msx_EndSample.c:15` |
 | 13 | Stopped, can resume | end | `ail_up` | Allocated, not playing | A paused sample is discarded. The handle stays reserved. | `ret = 0` | `AIL_end_sample` | `msx_EndSample.c:15` |
 | 14 | Playing (status 4) | sample-done |  | Allocated, not playing | AIL behaviour, not game code. The game sees it as a status other than 4. |  |  | `sb_UpdateVoices.c:43` |
-| 15 | Allocated, not playing | release | `ail_up` | Not allocated | The unused handle is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:21` |
-| 16 | Playing (status 4) | release | `ail_up` | Not allocated | The handle is given back while its sample plays. The sound stops. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:21` |
-| 17 | Stopped, can resume | release | `ail_up` | Not allocated | The handle of a paused sample is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:21` |
+| 15 | Allocated, not playing | release | `ail_up` | Not allocated | The unused handle is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |
+| 16 | Playing (status 4) | release | `ail_up` | Not allocated | The handle is given back while its sample plays. The sound stops. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |
+| 17 | Stopped, can resume | release | `ail_up` | Not allocated | The handle of a paused sample is given back. | `ret = 0` | `AIL_release_sample_handle` | `msx_ReleaseSampleHandle.c:20` |
 | 18 | Not allocated | start |  | Not allocated | Starting a handle the game does not know fails with -1. | `ret = -1` |  | `msx_StartSample.c:18` |
 | 19 | Not allocated | end |  | Not allocated | Ending a handle the game does not know fails with -1. | `ret = -1` |  | `msx_EndSample.c:18` |
 

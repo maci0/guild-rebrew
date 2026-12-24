@@ -180,7 +180,7 @@
         "gs_AddBeweis"
       ],
       "doc": "Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:25).",
-      "src": "command.c:6301"
+      "src": "command.c:6302"
     },
     {
       "from": "open",
@@ -314,8 +314,8 @@
     "cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:12-14).",
     "gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:200 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.",
     "cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.",
-    "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:6288-6292).",
-    "When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:6294-6295, command.c:6365); the crime id counter has already advanced.",
+    "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:6289-6293).",
+    "When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:6295-6296, command.c:6366); the crime id counter has already advanced.",
     "Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:45-59).",
     "Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices."
   ]

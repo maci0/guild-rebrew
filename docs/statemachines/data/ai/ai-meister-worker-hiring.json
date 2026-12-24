@@ -151,7 +151,7 @@
         "hired = 0"
       ],
       "doc": "Not a staffing hour: the latch is released for the next one.",
-      "src": "ai_ManageMeisterWorkers.c:73"
+      "src": "ai_ManageMeisterWorkers.c:62"
     },
     {
       "from": "checked",
@@ -163,7 +163,7 @@
         "hired = 0"
       ],
       "doc": "Already handled in this hour.",
-      "src": "ai_ManageMeisterWorkers.c:78"
+      "src": "ai_ManageMeisterWorkers.c:67"
     },
     {
       "from": "armed",
@@ -176,7 +176,7 @@
         "hired = 0"
       ],
       "doc": "A human owner who has not let the master manage the staff is left alone.",
-      "src": "ai_ManageMeisterWorkers.c:82"
+      "src": "ai_ManageMeisterWorkers.c:71"
     },
     {
       "from": "armed",
@@ -192,7 +192,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "Experienced workers are promoted. The house is full, so nobody is hired.",
-      "src": "ai_ManageMeisterWorkers.c:144"
+      "src": "ai_ManageMeisterWorkers.c:133"
     },
     {
       "from": "armed",
@@ -209,7 +209,7 @@
         "gm_RandomMod"
       ],
       "doc": "The workshop already has staff and the master holds back: the budget is frozen this round, the wage is not affordable, or the random test says skip. The fewer workers there are, the more often the master skips hiring on the random test.",
-      "src": "ai_ManageMeisterWorkers.c:150"
+      "src": "ai_ManageMeisterWorkers.c:139"
     },
     {
       "from": "armed",
@@ -222,7 +222,7 @@
         "hired = 0"
       ],
       "doc": "A hiring action is already open; no second one is posted.",
-      "src": "ai_ManageMeisterWorkers.c:161"
+      "src": "ai_ManageMeisterWorkers.c:150"
     },
     {
       "from": "armed",
@@ -238,7 +238,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The master posts a job offer for one worker of the workshop's role and books the wage against its budget.",
-      "src": "ai_ManageMeisterWorkers.c:164"
+      "src": "ai_ManageMeisterWorkers.c:153"
     }
   ],
   "notes": [

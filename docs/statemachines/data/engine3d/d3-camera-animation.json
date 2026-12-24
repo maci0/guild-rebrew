@@ -135,7 +135,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A timed move to a target pose begins. Mask 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced.",
-      "src": "d3_StartCameraAnimation.c:68"
+      "src": "d3_StartCameraAnimation.c:67"
     },
     {
       "from": "animating",
@@ -148,7 +148,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A new move replaces the one that was playing.",
-      "src": "d3_StartCameraAnimation.c:68"
+      "src": "d3_StartCameraAnimation.c:67"
     },
     {
       "from": "idle",

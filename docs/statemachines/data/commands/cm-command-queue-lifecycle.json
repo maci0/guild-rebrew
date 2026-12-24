@@ -224,6 +224,6 @@
   "notes": [
     "cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (cm_ResetCommandQueue.c:30).",
     "cm_WaitForQueuedCommand only flushes and polls while it waits. It scans the execute queue for the first node of the wanted type and does not run handlers.",
-    "The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1323-1339)."
+    "The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1325-1341)."
   ]
 }

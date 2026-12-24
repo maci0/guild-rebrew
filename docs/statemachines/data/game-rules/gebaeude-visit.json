@@ -140,7 +140,7 @@
       "to": "check",
       "event": "visit",
       "doc": "The player tries to enter a building.",
-      "src": "gm_RunGebaeudeVisit.c:97"
+      "src": "gm_RunGebaeudeVisit.c:99"
     },
     {
       "from": "check",
@@ -151,7 +151,7 @@
       ],
       "returns": "0",
       "doc": "Entry is refused and the player stays in the city.",
-      "src": "gm_RunGebaeudeVisit.c:111"
+      "src": "gm_RunGebaeudeVisit.c:113"
     },
     {
       "from": "check",
@@ -169,7 +169,7 @@
         "sb_LoadBuildingVoiceBanks"
       ],
       "doc": "The requested room type is stored in building +0x29, the camera position is saved, selections are cleared (and d2_VisitedBuilding when the room argument is 0) and a door sound plays: one voice for an own building, another for a foreign business.",
-      "src": "gm_RunGebaeudeVisit.c:133"
+      "src": "gm_RunGebaeudeVisit.c:135"
     },
     {
       "from": "loop",
@@ -180,7 +180,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The room's scene context byte is 0xfe, so the menu starts without any scene setup; d2_VisitedBuilding keeps whatever value it had.",
-      "src": "gm_RunGebaeudeVisit.c:148"
+      "src": "gm_RunGebaeudeVisit.c:150"
     },
     {
       "from": "loop",
@@ -201,13 +201,13 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The room becomes current: its object scene is loaded only when the context byte is 0xff or the per context flag at VISIT_FLAGS is set, otherwise the loaded scene is reused. The universe is rebuilt for the room's context, d2_VisitedBuilding is set, the camera is placed, and in a foreign building of category 1 or 8 the visitor camera spot is used when it is defined. Then the menu starts.",
-      "src": "gm_RunGebaeudeVisit.c:149"
+      "src": "gm_RunGebaeudeVisit.c:151"
     },
     {
       "from": "loop",
       "to": "tick",
       "doc": "No room of the wanted type exists; the loop idles for a frame.",
-      "src": "gm_RunGebaeudeVisit.c:146"
+      "src": "gm_RunGebaeudeVisit.c:148"
     },
     {
       "from": "room",
@@ -223,7 +223,7 @@
         "d3_DeinitUniverse"
       ],
       "doc": "The player chose to leave: room scripts are stopped, the scene is cleaned up and the dialog loop is asked to close.",
-      "src": "gm_RunGebaeudeVisit.c:375"
+      "src": "gm_RunGebaeudeVisit.c:377"
     },
     {
       "from": "room",
@@ -235,7 +235,7 @@
         "d3_CleanupBuildingScene"
       ],
       "doc": "The player went to another room: gm_ChangeBuildingRoom stored the new room type in building +0x29, closed the menu and played the RaumWechseln sound; then room scripts are stopped and the scene is cleaned up.",
-      "src": "gm_RunGebaeudeVisit.c:372"
+      "src": "gm_RunGebaeudeVisit.c:374"
     },
     {
       "from": "tick",
@@ -243,7 +243,7 @@
       "event": "frame",
       "guard": "loop_alive",
       "doc": "The visit continues with the next room.",
-      "src": "gm_RunGebaeudeVisit.c:379"
+      "src": "gm_RunGebaeudeVisit.c:381"
     },
     {
       "from": "tick",
@@ -262,7 +262,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The visit ends: the city scene and the saved camera are restored and the leaving sound plays.",
-      "src": "gm_RunGebaeudeVisit.c:398"
+      "src": "gm_RunGebaeudeVisit.c:400"
     }
   ],
   "notes": [

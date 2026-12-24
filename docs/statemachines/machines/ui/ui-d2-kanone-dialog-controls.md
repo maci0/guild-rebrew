@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fire button disabled | refresh | `ramp_zero && can_fire && stock_ok && !busy` | Fire button enabled | All four fire conditions hold: enable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:214` |
-| 1 | Fire button disabled | refresh |  | Fire button disabled | A fire condition fails: the button stays disabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:216` |
-| 2 | Fire button enabled | refresh | `!(ramp_zero && can_fire && stock_ok && !busy)` | Fire button disabled | A fire condition no longer holds: disable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:214` |
-| 3 | Fire button enabled | refresh |  | Fire button enabled | The conditions still hold: the button stays enabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:216` |
+| 0 | Fire button disabled | refresh | `ramp_zero && can_fire && stock_ok && !busy` | Fire button enabled | All four fire conditions hold: enable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:211` |
+| 1 | Fire button disabled | refresh |  | Fire button disabled | A fire condition fails: the button stays disabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:213` |
+| 2 | Fire button enabled | refresh | `!(ramp_zero && can_fire && stock_ok && !busy)` | Fire button disabled | A fire condition no longer holds: disable the fire button. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:211` |
+| 3 | Fire button enabled | refresh |  | Fire button enabled | The conditions still hold: the button stays enabled. Radio and abort flags are refreshed. | `ammo1_enabled = limit >= 1`<br>`ammo2_enabled = limit >= 2`<br>`abort_enabled = !busy`<br>`checked = ammo` | `d2_SetElementEnabled` | `d2_UpdateKanoneDialog.c:213` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | `limit` | input | int | 0 | 0..2 | panel->f_dc from gm_GetArtilleryLimits: highest barrel mode the building allows: 2 when it holds object 0x265, 1 when it holds 0x263, else 0 (gm_GetArtilleryLimits, RELOC). |
 | `ramp_zero` | input | bool | 1 |  | panel->f_20 <= 0.01 (see ui-d2-kanone-shift-ramp). |
 | `can_fire` | input | bool | 1 |  | gm_CanFireCannonShot for the local player, the slider level, the percent slider and ammo + 1 returned nonzero. |
-| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:191), while gm_CanFireCannonShot gets the clamped level. |
+| `stock_ok` | input | bool | 1 |  | Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1). The cost uses the slider level read before it is clamped to f_e0 (d2_UpdateKanoneDialog.c:188), while gm_CanFireCannonShot gets the clamped level. |
 | `busy` | input | bool | 0 |  | Mask 2 of the dword at res + 4. |
 | `ammo1_enabled` | output | bool | 0 |  | Second radio button (element f_cc) enabled. |
 | `ammo2_enabled` | output | bool | 0 |  | Third radio button (element f_d0) enabled. |
@@ -76,4 +76,4 @@ stateDiagram-v2
 - The level slider (element f_b0) is clamped to f_e0 from gm_GetArtilleryLimits (lines 195 to 199).
 - The refresh also fills three gauges (weather strength, d2_CalcKanoneProgress, the mode's charge value at a2+8+4*mode, also tested against the shot cost for the fire button) and saves the slider level, percent, barrel mode and the three fields +0x10, +0x14, +0x18 to the globals g_9a9214, g_9a9218, g_9a921c, g_9a9208, g_9a920c, g_9a9210 (lines 265 to 270).
 - The barrel switch itself (f_a0 writes) is in d2_SwitchKanoneMode and d2_RunKanoneUI and is not modelled here.
-- The radio buttons choose the cannon model, not ammunition: d2_SwitchKanoneMode (d2_SwitchKanoneMode.c:65-68, native 0x005888ce and 0x005888ea) hides the three scene objects at state+0x8c, +0x90 and +0x94, named KANONE_ROHR_Aa, KANONE_DOPPEL_ROHR_Aa and KANONE_DREIFACH_ROHR_Aa (created at d2_RunKanoneUI.c:258-262 from GOLDTL strings 0x006a945c, 0x006a9444, 0x006a942c), and shows the selected one, sliding the cannon out and back in around the swap.
+- The radio buttons choose the cannon model, not ammunition: d2_SwitchKanoneMode (d2_SwitchKanoneMode.c:65-68, native 0x005888ce and 0x005888ea) hides the three scene objects at state+0x8c, +0x90 and +0x94, named KANONE_ROHR_Aa, KANONE_DOPPEL_ROHR_Aa and KANONE_DREIFACH_ROHR_Aa (created at d2_RunKanoneUI.c:260-264 from GOLDTL strings 0x006a945c, 0x006a9444, 0x006a942c), and shows the selected one, sliding the cannon out and back in around the swap.

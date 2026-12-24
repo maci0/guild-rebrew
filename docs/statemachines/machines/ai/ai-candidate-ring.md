@@ -65,8 +65,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_BuildActionCandidates` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004a3530` | [`ai_BuildActionCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c) |
+| `ai_BuildActionCandidates` | native disassembly | RELOC | GOLDTL `0x004a3530` | [`ai_BuildActionCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c) |
 
 ## Notes
 
-- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match ai_BuildActionCandidates.c:360-372. Table values read from the GOLDTL image at 0x00664418.
+- The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (from g_664440, the last of 11 entries, down to the first entry below the count) and the divisibility test were checked in the disassembly (0x004a4002-0x004a4087) and match ai_BuildActionCandidates.c:342-372. Table values read from the GOLDTL image at 0x00664418.

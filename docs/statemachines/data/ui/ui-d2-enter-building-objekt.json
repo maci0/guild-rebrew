@@ -290,7 +290,7 @@
         "d2_EnterGebaeudeInterior",
         "gm_RunGebaeudeVisit"
       ],
-      "doc": "The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior.c:85, gm_RunGebaeudeVisit.c:112). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState.c:54).",
+      "doc": "The HUD loop enters the interior (plain building type) or runs the visit (other non-warehouse). Neither callee clears the flag after a successful entry; they clear it only when gm_CanEnterGebaeude refuses (d2_EnterGebaeudeInterior.c:86, gm_RunGebaeudeVisit.c:114). Inside, the interior loops call d3_UpdateBuildingInteriorState, which moves to the requested room and clears the flag once the main room 0xfd is the requested one (d3_UpdateBuildingInteriorState.c:54).",
       "src": "d2_RunWorldHudLoop.c:209"
     },
     {

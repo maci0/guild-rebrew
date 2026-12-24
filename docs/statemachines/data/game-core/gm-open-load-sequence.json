@@ -128,7 +128,7 @@
       "to": "alloc-geb-prot",
       "event": "step",
       "doc": "Every town's market starts with the default product list and prices.",
-      "src": "spiel.c:891"
+      "src": "spiel.c:898"
     },
     {
       "from": "alloc-geb-prot",
@@ -139,7 +139,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the building prototypes is available.",
-      "src": "spiel.c:920"
+      "src": "spiel.c:927"
     },
     {
       "from": "alloc-geb-prot",
@@ -150,7 +150,7 @@
         "ret = -1"
       ],
       "doc": "Logs 'Memory could not be allocated!'.",
-      "src": "spiel.c:923"
+      "src": "spiel.c:930"
     },
     {
       "from": "alloc-geb-inst",
@@ -161,7 +161,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the 256 building instances is available.",
-      "src": "spiel.c:925"
+      "src": "spiel.c:932"
     },
     {
       "from": "alloc-geb-inst",
@@ -172,7 +172,7 @@
         "ret = -2"
       ],
       "doc": "The building instance table could not be allocated.",
-      "src": "spiel.c:928"
+      "src": "spiel.c:935"
     },
     {
       "from": "load-geb",
@@ -180,7 +180,7 @@
       "event": "step",
       "guard": "file_ok",
       "doc": "fread of 0x58 records of 0x24d bytes from <map_id>A_Geb.dat.",
-      "src": "spiel.c:941"
+      "src": "spiel.c:948"
     },
     {
       "from": "load-geb",
@@ -191,7 +191,7 @@
         "ret = -3"
       ],
       "doc": "The map's building data file is missing. The log says the Gebaeude data could not be loaded.",
-      "src": "spiel.c:939"
+      "src": "spiel.c:946"
     },
     {
       "from": "alloc-obj-prot",
@@ -202,7 +202,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the object prototypes is available.",
-      "src": "spiel.c:943"
+      "src": "spiel.c:950"
     },
     {
       "from": "alloc-obj-prot",
@@ -213,7 +213,7 @@
         "ret = -4"
       ],
       "doc": "The object prototype table could not be allocated.",
-      "src": "spiel.c:945"
+      "src": "spiel.c:952"
     },
     {
       "from": "alloc-obj-inst",
@@ -224,7 +224,7 @@
         "m_alloc"
       ],
       "doc": "Memory for the object instances is available.",
-      "src": "spiel.c:947"
+      "src": "spiel.c:954"
     },
     {
       "from": "alloc-obj-inst",
@@ -235,7 +235,7 @@
         "ret = -5"
       ],
       "doc": "The object instance table could not be allocated.",
-      "src": "spiel.c:949"
+      "src": "spiel.c:956"
     },
     {
       "from": "load-obj",
@@ -243,7 +243,7 @@
       "event": "step",
       "guard": "file_ok",
       "doc": "fread of 0x2dc records of 0x41 bytes from <map_id>A_Obj.dat.",
-      "src": "spiel.c:963"
+      "src": "spiel.c:970"
     },
     {
       "from": "load-obj",
@@ -254,7 +254,7 @@
         "ret = -6"
       ],
       "doc": "The map's object data file is missing. The log says the Objekt data could not be loaded.",
-      "src": "spiel.c:961"
+      "src": "spiel.c:968"
     },
     {
       "from": "init-hersteller",
@@ -264,7 +264,7 @@
         "gm_InitObjektHersteller"
       ],
       "doc": "For every good the game now knows the simplest workshop that can make it, which prices use later.",
-      "src": "spiel.c:969"
+      "src": "spiel.c:976"
     },
     {
       "from": "kill-all-spieler",
@@ -274,14 +274,14 @@
         "gm_KillAllSpieler"
       ],
       "doc": "No characters are left from a previous game.",
-      "src": "spiel.c:971"
+      "src": "spiel.c:978"
     },
     {
       "from": "fix-room-counts",
       "to": "seed-rng",
       "event": "step",
       "doc": "Each building prototype's room count now includes its automatically created rooms.",
-      "src": "spiel.c:1001"
+      "src": "spiel.c:1008"
     },
     {
       "from": "seed-rng",
@@ -294,7 +294,7 @@
         "srv_SeedRandomWithTime"
       ],
       "doc": "All game data is loaded and a world can be created.",
-      "src": "spiel.c:1029"
+      "src": "spiel.c:1036"
     }
   ],
   "notes": [

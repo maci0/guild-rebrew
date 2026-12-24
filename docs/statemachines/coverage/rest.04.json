@@ -645,11 +645,6 @@
     "reason": "Scores in percent how many of a building's production chain components it actually holds."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SelectAvailableResidence.c",
-    "verdict": "stateless",
-    "reason": "GOLD only: picks the nearest or least filled kind 1 residence with free room, else a random kind 0x16 building."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c",
     "verdict": "machine",
     "machine": "gm-portrait-scratch-ring",

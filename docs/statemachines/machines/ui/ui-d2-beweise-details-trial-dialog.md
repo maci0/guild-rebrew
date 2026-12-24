@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The player clicked a person in the evidence overview. |  |  | `d2_RunBeweiseDetailsTrialDialog.c:175` |
-| 1 | Prechecks | automatic | `!subject_valid` | Returned | The person has no dynasty slot, so there is nobody to accuse. Nothing is shown. | `ret = 0` |  | `d2_RunBeweiseDetailsTrialDialog.c:175` |
-| 2 | Prechecks | automatic | `evidence_count < 1` | Returned | The actor holds no evidence against this person. The caller is told there is no case. | `ret = 0x60` |  | `d2_RunBeweiseDetailsTrialDialog.c:179` |
-| 3 | Prechecks | automatic | `immune` | Evidence list open | The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button. | `trial_enabled = 0` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` | `d2_RunBeweiseDetailsTrialDialog.c:211` |
-| 4 | Prechecks | automatic |  | Evidence list open | The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court. | `trial_enabled = has_usable` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` `d2_GetWindowListItem` `d2_SetElementEnabled` | `d2_RunBeweiseDetailsTrialDialog.c:215` |
-| 5 | Evidence list open | accuse | `trial_enabled` | Evidence list open | The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog. | `started = 1`<br>`close_requested = 3` | `gs_StartCourtTrial` | `d2_RunBeweiseDetailsTrialDialog.c:226` |
-| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog.c:222` |
-| 7 | Evidence list open | automatic | `close_requested != 0` | Returned | The evidence list is removed from the screen. |  | `d2_DestroyForm` | `d2_RunBeweiseDetailsTrialDialog.c:231` |
+| 0 | Not running | enter |  | Prechecks | The player clicked a person in the evidence overview. |  |  | `d2_RunBeweiseDetailsTrialDialog.c:174` |
+| 1 | Prechecks | automatic | `!subject_valid` | Returned | The person has no dynasty slot, so there is nobody to accuse. Nothing is shown. | `ret = 0` |  | `d2_RunBeweiseDetailsTrialDialog.c:174` |
+| 2 | Prechecks | automatic | `evidence_count < 1` | Returned | The actor holds no evidence against this person. The caller is told there is no case. | `ret = 0x60` |  | `d2_RunBeweiseDetailsTrialDialog.c:178` |
+| 3 | Prechecks | automatic | `immune` | Evidence list open | The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button. | `trial_enabled = 0` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` | `d2_RunBeweiseDetailsTrialDialog.c:216` |
+| 4 | Prechecks | automatic |  | Evidence list open | The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court. | `trial_enabled = has_usable` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` `d2_GetWindowListItem` `d2_SetElementEnabled` | `d2_RunBeweiseDetailsTrialDialog.c:220` |
+| 5 | Evidence list open | accuse | `trial_enabled` | Evidence list open | The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog. | `started = 1`<br>`close_requested = 3` | `gs_StartCourtTrial` | `d2_RunBeweiseDetailsTrialDialog.c:231` |
+| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog.c:227` |
+| 7 | Evidence list open | automatic | `close_requested != 0` | Returned | The evidence list is removed from the screen. |  | `d2_DestroyForm` | `d2_RunBeweiseDetailsTrialDialog.c:236` |
 
 ## Events
 
@@ -86,6 +86,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog.c:69-125) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (line 110), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.
+- d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog.c:69-131) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (line 110), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.
 - GOLD body: 0x005cdce0, lines 39-116 of the same file, with d2_CenterDialogWindows and d2_DestroyForm.
 - The accuse guard models the disabled element. The C code itself only compares the element id.

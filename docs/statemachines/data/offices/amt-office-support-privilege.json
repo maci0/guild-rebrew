@@ -129,7 +129,7 @@
       "to": "gate",
       "event": "invoke",
       "doc": "The privilege handler starts for one character.",
-      "src": "amt_HandleOfficeSupport.c:48"
+      "src": "amt_HandleOfficeSupport.c:47"
     },
     {
       "from": "gate",
@@ -140,7 +140,7 @@
       ],
       "returns": "0x20",
       "doc": "An AI character already used the privilege.",
-      "src": "amt_HandleOfficeSupport.c:50"
+      "src": "amt_HandleOfficeSupport.c:49"
     },
     {
       "from": "gate",
@@ -151,7 +151,7 @@
       ],
       "returns": "0x60",
       "doc": "The AI's chosen target is gone or holds no city office.",
-      "src": "amt_HandleOfficeSupport.c:54"
+      "src": "amt_HandleOfficeSupport.c:53"
     },
     {
       "from": "gate",
@@ -166,7 +166,7 @@
       ],
       "returns": "0x10",
       "doc": "The AI character backs its target at once.",
-      "src": "amt_HandleOfficeSupport.c:59"
+      "src": "amt_HandleOfficeSupport.c:58"
     },
     {
       "from": "gate",
@@ -180,7 +180,7 @@
       ],
       "returns": "0x81",
       "doc": "The player is told in a message box that the privilege was already used.",
-      "src": "amt_HandleOfficeSupport.c:66"
+      "src": "amt_HandleOfficeSupport.c:65"
     },
     {
       "from": "gate",
@@ -189,7 +189,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked to pick the office holder to support.",
-      "src": "amt_HandleOfficeSupport.c:71"
+      "src": "amt_HandleOfficeSupport.c:70"
     },
     {
       "from": "picker",
@@ -200,7 +200,7 @@
       ],
       "returns": "2",
       "doc": "No target was picked, so nothing happens.",
-      "src": "amt_HandleOfficeSupport.c:73"
+      "src": "amt_HandleOfficeSupport.c:72"
     },
     {
       "from": "picker",
@@ -213,7 +213,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation dialog opens for the picked character.",
-      "src": "amt_HandleOfficeSupport.c:75"
+      "src": "amt_HandleOfficeSupport.c:74"
     },
     {
       "from": "dialog",
@@ -229,7 +229,7 @@
       ],
       "returns": "0x91",
       "doc": "The player confirms and the support takes effect.",
-      "src": "amt_HandleOfficeSupport.c:86"
+      "src": "amt_HandleOfficeSupport.c:85"
     },
     {
       "from": "dialog",
@@ -243,7 +243,7 @@
       ],
       "returns": "2",
       "doc": "The player cancels with the second entry or the right mouse button.",
-      "src": "amt_HandleOfficeSupport.c:91"
+      "src": "amt_HandleOfficeSupport.c:90"
     }
   ],
   "notes": [

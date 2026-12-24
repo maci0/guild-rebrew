@@ -172,7 +172,7 @@
         "f = 0"
       ],
       "doc": "Also d3_DisposeSceneContext.c:75.",
-      "src": "d3_ClearSceneState.c:154"
+      "src": "d3_ClearSceneState.c:171"
     },
     {
       "from": "route",

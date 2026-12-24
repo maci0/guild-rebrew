@@ -150,7 +150,7 @@
       "to": "rejected",
       "event": "call",
       "guard": "!valid",
-      "src": "d2_RunTaufeDialog.c:85",
+      "src": "d2_RunTaufeDialog.c:84",
       "doc": "The church has no valid owner."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_RunTaufeDialog.c:91",
+      "src": "d2_RunTaufeDialog.c:90",
       "doc": "It is the player's own church, so the offer is to switch the whole family to the other confession."
     },
     {
@@ -178,7 +178,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunTaufeDialog.c:157",
+      "src": "d2_RunTaufeDialog.c:156",
       "doc": "The player already has the confession of this church."
     },
     {
@@ -191,14 +191,14 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_RunTaufeDialog.c:162",
+      "src": "d2_RunTaufeDialog.c:161",
       "doc": "The church belongs to someone of the other confession, so the offer is to convert to it."
     },
     {
       "from": "msg-same",
       "to": "rejected",
       "event": "ok",
-      "src": "d2_RunTaufeDialog.c:160",
+      "src": "d2_RunTaufeDialog.c:159",
       "doc": "The player closes the notice."
     },
     {
@@ -217,7 +217,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The price is paid to nobody (transfer target -1). Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7.",
-      "src": "d2_RunTaufeDialog.c:116"
+      "src": "d2_RunTaufeDialog.c:115"
     },
     {
       "from": "open-other",
@@ -235,7 +235,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The price goes to the owner. An owner of type 6 or 7 gets message 0x1974.",
-      "src": "d2_RunTaufeDialog.c:185"
+      "src": "d2_RunTaufeDialog.c:184"
     },
     {
       "from": "open-own",
@@ -245,7 +245,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunTaufeDialog.c:146",
+      "src": "d2_RunTaufeDialog.c:145",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -256,7 +256,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunTaufeDialog.c:203",
+      "src": "d2_RunTaufeDialog.c:202",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -267,7 +267,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunTaufeDialog.c:107",
+      "src": "d2_RunTaufeDialog.c:106",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -278,7 +278,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunTaufeDialog.c:176",
+      "src": "d2_RunTaufeDialog.c:175",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -289,7 +289,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunTaufeDialog.c:142",
+      "src": "d2_RunTaufeDialog.c:141",
       "doc": "The player closes the confirmation and leaves the church dialog."
     }
   ],

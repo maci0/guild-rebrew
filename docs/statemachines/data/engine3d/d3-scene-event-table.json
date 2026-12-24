@@ -181,13 +181,13 @@
         "m_FreeTracked"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
-      "src": "d3_ClearScene.c:47"
+      "src": "d3_ClearSceneState.c:94"
     }
   ],
   "notes": [
     "d3_SetObjectEvent (+0x1d4) and d3e_RegisterSceneEvent (+0x3c8) have identical logic; the src lines refer to the scene version.",
     "The loaders d3e_ReadSceneEvents and d3_ReadObjectEvents read a count and then name/value string pairs; d3_WriteEventTable writes the count of set slots followed by d3_FindEventName(i) and the stored name for each.",
-    "Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit.c:181, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit.c:364) and in cut_CleanupCutscene.c:43, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts.c:77.",
+    "Slot 4 (+0x210) is fired on entering a building view in gm_RunGebaeudeVisit.c:183, slot 5 (+0x294) when the visit ends (gm_RunGebaeudeVisit.c:366) and in cut_CleanupCutscene.c:43, slot 6 (+0x318) every 500 ticks in d3_UpdateBuildingSceneScripts.c:77.",
     "d3e_EventHandlerResolver is set to evt_GetLoadAndRunGfxScriptFunc in main_OpenEngine.",
     "The object table is freed in d3_DisposeObject, see d3-object-dispose."
   ]

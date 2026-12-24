@@ -105,7 +105,7 @@
         "ret = -1"
       ],
       "doc": "No building was named, so there is nothing to remove.",
-      "src": "spiel.c:2964"
+      "src": "spiel.c:2971"
     },
     {
       "from": "entry",
@@ -116,7 +116,7 @@
         "ret = -2"
       ],
       "doc": "The building was already removed; its record is free.",
-      "src": "spiel.c:2967"
+      "src": "spiel.c:2974"
     },
     {
       "from": "entry",
@@ -127,7 +127,7 @@
         "m_FreeTracked"
       ],
       "doc": "A prototype 0x1e building gives back its plant map.",
-      "src": "spiel.c:2971"
+      "src": "spiel.c:2978"
     },
     {
       "from": "entry",
@@ -138,7 +138,7 @@
         "gv_Free3Fields"
       ],
       "doc": "A graveyard gives back its grave field data.",
-      "src": "spiel.c:2978"
+      "src": "spiel.c:2985"
     },
     {
       "from": "entry",
@@ -149,38 +149,38 @@
         "m_FreeTracked"
       ],
       "doc": "A prototype 0x4b to 0x4d building gives back its alchemist data block.",
-      "src": "spiel.c:2983"
+      "src": "spiel.c:2990"
     },
     {
       "from": "entry",
       "to": "unlink",
       "event": "dispatch",
       "doc": "Other buildings own no extra heap data.",
-      "src": "spiel.c:2988"
+      "src": "spiel.c:2995"
     },
     {
       "from": "c-1e",
       "to": "unlink",
       "doc": "The plant map is gone, continue with the common part.",
-      "src": "spiel.c:2977"
+      "src": "spiel.c:2984"
     },
     {
       "from": "c-48",
       "to": "clear-f65",
       "doc": "The graves of the removed graveyard are released.",
-      "src": "spiel.c:2982"
+      "src": "spiel.c:2989"
     },
     {
       "from": "c-4b",
       "to": "clear-f65",
       "doc": "The laboratory record of the removed building is released.",
-      "src": "spiel.c:2987"
+      "src": "spiel.c:2994"
     },
     {
       "from": "clear-f65",
       "to": "unlink",
       "doc": "Continue with the common part.",
-      "src": "spiel.c:2991"
+      "src": "spiel.c:2998"
     },
     {
       "from": "unlink",
@@ -192,7 +192,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "No character lives or works here any more, everything stored in the building is discarded and the record is marked free.",
-      "src": "spiel.c:2993"
+      "src": "spiel.c:3000"
     }
   ],
   "notes": [

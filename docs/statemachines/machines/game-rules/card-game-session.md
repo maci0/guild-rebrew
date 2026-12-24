@@ -94,7 +94,7 @@ stateDiagram-v2
 | `gm_CollectCardGameAnte` | C source | RELOC | GOLDTL `0x004a8770` | [`gm_card_game_settlement.c`](../../../../src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c) |
 | `gm_SettleCardGameRound` | C source | RELOC | GOLDTL `0x004a87b0` | [`gm_card_game_settlement.c`](../../../../src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c) |
 | `gm_StepCardGameRound` | C source | RELOC | GOLDTL `0x004a6f50` | [`gm_StepCardGameRound.c`](../../../../src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c) |
-| `gm_ResolveCardGameWinner` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004a82b0` | [`gm_ResolveCardGameWinner.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c) |
+| `gm_ResolveCardGameWinner` | native disassembly | RELOC | GOLDTL `0x004a82b0` | [`gm_ResolveCardGameWinner.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c) |
 
 ## Sub-machines
 

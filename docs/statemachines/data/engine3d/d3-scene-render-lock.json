@@ -143,7 +143,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:82, :89).",
+      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:83, :90).",
       "src": "d3_UpdateAndRenderSky.c:103"
     },
     {
@@ -163,7 +163,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "src": "d3_RenderSky.c:81",
+      "src": "d3_RenderSky.c:82",
       "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
     },
     {

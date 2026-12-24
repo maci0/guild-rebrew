@@ -141,14 +141,14 @@
         "d2_RunRohstoffsuchenDialog"
       ],
       "doc": "The player clicked contact_ZUTATEN_SUCHEN_ZIGEUNER (search ingredients) while it is offered, so the game opens d2_RunRohstoffsuchenDialog on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:58"
+      "src": "d2_RunZigeunerInteriorHud.c:56"
     },
     {
       "from": "in-zutaten",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:58"
+      "src": "d2_RunZigeunerInteriorHud.c:56"
     },
     {
       "from": "idle",
@@ -162,14 +162,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:61"
+      "src": "d2_RunZigeunerInteriorHud.c:59"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:61"
+      "src": "d2_RunZigeunerInteriorHud.c:59"
     },
     {
       "from": "idle",
@@ -183,14 +183,14 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION_ZIGEUNER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:64"
+      "src": "d2_RunZigeunerInteriorHud.c:62"
     },
     {
       "from": "in-prod",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:64"
+      "src": "d2_RunZigeunerInteriorHud.c:62"
     },
     {
       "from": "idle",
@@ -204,14 +204,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:67"
+      "src": "d2_RunZigeunerInteriorHud.c:65"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:67"
+      "src": "d2_RunZigeunerInteriorHud.c:65"
     },
     {
       "from": "idle",
@@ -225,14 +225,14 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked contact_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:70"
+      "src": "d2_RunZigeunerInteriorHud.c:68"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:70"
+      "src": "d2_RunZigeunerInteriorHud.c:68"
     },
     {
       "from": "idle",
@@ -246,14 +246,14 @@
         "d2_OpenBlutracheDialog"
       ],
       "doc": "The player clicked contact_BETTELN (begging) while it is offered, so the game opens d2_OpenBlutracheDialog on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:73"
+      "src": "d2_RunZigeunerInteriorHud.c:71"
     },
     {
       "from": "in-betteln",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:73"
+      "src": "d2_RunZigeunerInteriorHud.c:71"
     },
     {
       "from": "idle",
@@ -267,21 +267,21 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked contact_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
-      "src": "d2_RunZigeunerInteriorHud.c:77"
+      "src": "d2_RunZigeunerInteriorHud.c:75"
     },
     {
       "from": "in-personal",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZigeunerInteriorHud.c:77"
+      "src": "d2_RunZigeunerInteriorHud.c:75"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZigeunerInteriorHud.c:43"
+      "src": "d2_RunZigeunerInteriorHud.c:41"
     }
   ],
   "notes": [

@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `OpenMovieWindow` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041e680` | [`OpenMovieWindow.c`](../../../../src/Develop/Units/d2.v1/OpenMovieWindow.c) |
+| `OpenMovieWindow` | native disassembly | RELOC | GOLDTL `0x0041e680` | [`OpenMovieWindow.c`](../../../../src/Develop/Units/d2.v1/OpenMovieWindow.c) |
 | `OpenVideo` | native disassembly | RELOC | GOLDTL `0x0041ec50` | [`OpenVideo.c`](../../../../src/Develop/Units/d2.v1/OpenVideo.c) |
 | `PlayVideo` | C source | RELOC | GOLDTL `0x0041f350` | [`PlayVideo.c`](../../../../src/Develop/Units/d2.v1/PlayVideo.c) |
 | `PauseVideo` | C source | RELOC | GOLDTL `0x0041f460` | [`PauseVideo.c`](../../../../src/Develop/Units/d2.v1/PauseVideo.c) |

@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!hovered \|\| !is_plant` | No plant under the mouse | The mouse is not over a plant of this building. |  |  | `d2_HandleErnten.c:53` |
-| 1 | any state | frame | `workers_selected && (grown \|\| cheat_all) && click` | Harvest ordered | The player clicks a harvestable plant with workers selected. One message per selected worker is sent. | `orders++` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_HandleErnten.c:61` |
-| 2 | any state | frame | `grown` | Tooltip with the plant name | The mouse rests on a grown plant. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:91` |
-| 3 | any state | frame |  | Tooltip: not ready | The mouse rests on a plant that is still growing. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:95` |
+| 0 | any state | frame | `!hovered \|\| !is_plant` | No plant under the mouse | The mouse is not over a plant of this building. |  |  | `d2_HandleErnten.c:51` |
+| 1 | any state | frame | `workers_selected && (grown \|\| cheat_all) && click` | Harvest ordered | The player clicks a harvestable plant with workers selected. One message per selected worker is sent. | `orders++` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_HandleErnten.c:59` |
+| 2 | any state | frame | `grown` | Tooltip with the plant name | The mouse rests on a grown plant. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:89` |
+| 3 | any state | frame |  | Tooltip: not ready | The mouse rests on a plant that is still growing. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:97` |
 
 ## Events
 

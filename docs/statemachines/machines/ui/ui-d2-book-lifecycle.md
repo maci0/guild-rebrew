@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenBook.c:32` |
-| 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `d2_OpenBook.c:34` |
-| 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:40` |
-| 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:69` |
-| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetGroupVisibility` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenBook.c:90` |
-| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:127` |
+| 0 | No book | open |  | Build the book | The game reserves the book record and looks for the book model by name. |  | `m_alloc` `d3_FindSceneObjectByName` | `d2_OpenBook.c:33` |
+| 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `d2_OpenBook.c:35` |
+| 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:41` |
+| 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:70` |
+| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetGroupVisibility` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenBook.c:91` |
+| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:128` |
 
 ## Events
 

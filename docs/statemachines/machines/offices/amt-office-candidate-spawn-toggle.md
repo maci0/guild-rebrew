@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 2 Not seeded | spawn | `rnd == 0` | 1 | The first candidate of the session gets a random 0 and the next one will get 1. | `passed = 0` |  | `aemter.c:2862` |
-| 1 | 2 Not seeded | spawn |  | 0 | The first candidate of the session gets a random 1 and the next one will get 0. | `passed = 1` |  | `aemter.c:2862` |
-| 2 | 0 | spawn |  | 1 | This candidate gets 0 and the value flips for the next one. | `passed = 0` |  | `aemter.c:2878` |
-| 3 | 1 | spawn |  | 0 | This candidate gets 1 and the value flips for the next one. | `passed = 1` |  | `aemter.c:2878` |
+| 0 | 2 Not seeded | spawn | `rnd == 0` | 1 | The first candidate of the session gets a random 0 and the next one will get 1. | `passed = 0` |  | `aemter.c:2752` |
+| 1 | 2 Not seeded | spawn |  | 0 | The first candidate of the session gets a random 1 and the next one will get 0. | `passed = 1` |  | `aemter.c:2752` |
+| 2 | 0 | spawn |  | 1 | This candidate gets 0 and the value flips for the next one. | `passed = 0` |  | `aemter.c:2768` |
+| 3 | 1 | spawn |  | 0 | This candidate gets 1 and the value flips for the next one. | `passed = 1` |  | `aemter.c:2768` |
 
 ## Events
 
@@ -66,6 +66,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (spiel.c:6062-6066, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.
+- The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (spiel.c:6058-6062, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.
 - The value is not saved. It restarts at 2 with each program start.
 - When amt_GetRankLimits fails the function returns before touching the value.

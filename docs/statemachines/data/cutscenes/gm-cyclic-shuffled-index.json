@@ -119,7 +119,7 @@
         "slot = pos % count",
         "pos++"
       ],
-      "src": "gm_NextCyclicShuffledIndex.c:27",
+      "src": "gm_NextCyclicShuffledIndex.c:12",
       "doc": "The next shuffled value is taken and reduced to the requested range; after count draws the order repeats."
     }
   ],

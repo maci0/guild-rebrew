@@ -169,7 +169,7 @@
         "applied = 0"
       ],
       "doc": "Every vacant office has enough applicants, so nobody is spawned today.",
-      "src": "aemter.c:2758"
+      "src": "aemter.c:2648"
     },
     {
       "from": "idle",
@@ -180,7 +180,7 @@
         "applied = 0"
       ],
       "doc": "The offices are searched from the start role downward and one that needs applicants was found.",
-      "src": "aemter.c:2764"
+      "src": "aemter.c:2654"
     },
     {
       "from": "found",
@@ -190,14 +190,14 @@
         "amt_GetRankLimits"
       ],
       "doc": "A candidate fitting the office level is requested.",
-      "src": "aemter.c:2858"
+      "src": "aemter.c:2748"
     },
     {
       "from": "limits",
       "to": "done",
       "guard": "level < 1 || level > 9",
       "doc": "The office level has no candidate profile, so the spawn returns -1.",
-      "src": "aemter.c:2859"
+      "src": "aemter.c:2749"
     },
     {
       "from": "limits",
@@ -212,21 +212,21 @@
         "cm_RequestAllocSpieler"
       ],
       "doc": "The candidate gets a random age inside the level's range (16 to 20, 20 to 24, 24 to 28 or 28 to 32), a random profession of one of 12 classes at a rank inside the level's range, and the alternating last argument.",
-      "src": "aemter.c:2867"
+      "src": "aemter.c:2757"
     },
     {
       "from": "requested",
       "to": "applying",
       "event": "created",
       "doc": "The candidate exists and is prepared for the application.",
-      "src": "aemter.c:2898"
+      "src": "aemter.c:2788"
     },
     {
       "from": "applying",
       "to": "done",
       "guard": "!is_candidate_type",
       "doc": "Only characters of type 0x13 may buy an application.",
-      "src": "aemter.c:2899"
+      "src": "aemter.c:2789"
     },
     {
       "from": "applying",
@@ -240,15 +240,15 @@
         "amt_ApplyForOffice"
       ],
       "doc": "The candidate is credited a random sum, paid by nobody (source -1), a random value in attribute byte 0xd, his type is set to 3, his highest office byte takes the role, and he applies for the office. The sum is the level's lower money bound plus at most 32767 (27136 for levels 7 to 9), so the upper bound is never reached.",
-      "src": "aemter.c:2917"
+      "src": "aemter.c:2807"
     }
   ],
   "notes": [
     "amt_GetRankLimits is a pure table keyed by office level: levels 1 and 2 give age 16 to 20, money 0x9c400 to 0x138800, attribute 3 to 4, rank 2 to 3. Levels 3 and 4: 20 to 24, 0x138800 to 0x1d4c00, 4 to 5, 3 to 4. Level 5: 24 to 28, 0x1d4c00 to 0x271000, 5 to 6, 3 to 4. Level 6: 24 to 28, 0x222e00 to 0x30d400, 6 to 7, 3 to 5. Levels 7 to 9: 28 to 32, 0x30d400 to 0x493e00, 7 to 8, 5 to 6. Other levels return 0.",
-    "The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount) in amt_PurchaseOfficeApplication (GoldTL 0x004e97f0, RELOC). The first argument is the receiver: cm_ExTransferCurrencyNoKill (command.c:3837) subtracts from the field at +0x14 (second argument) and calls gm_AddObjekt for +0x10 (first argument). The candidate therefore receives the sum from nobody; it is a grant, not a fee, despite the function name. The variable fee_lo keeps its name; it is the lower bound of that sum (cost_lo in the source).",
+    "The money transfer is cm_RequestTransferCurrencyNoKill(candidate, -1, town, amount) in amt_PurchaseOfficeApplication (GoldTL 0x004e97f0, RELOC). The first argument is the receiver: cm_ExTransferCurrencyNoKill (command.c:3838) subtracts from the field at +0x14 (second argument) and calls gm_AddObjekt for +0x10 (first argument). The candidate therefore receives the sum from nobody; it is a grant, not a fee, despite the function name. The variable fee_lo keeps its name; it is the lower bound of that sum (cost_lo in the source).",
     "he_RunDailyCouncilEvent (actions slice) owns the timing: it runs daily at hour 17, spawns the first candidate always and a second with gm_RandomMod(3) nonzero, then waits for both spawn commands.",
     "In Gold the application call goes to amt_ApplyForOffice.",
-    "The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2729), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.",
-    "The money roll is gm_RandomMod(cost_hi - cost_lo + 1) (aemter.c:2909). gm_RandomMod takes an unsigned short and returns rand() % n (zufall.c:20), so the range 0x9c401 (levels 1 to 5), 0xea601 (level 6) or 0x186a01 (levels 7 to 9) is cut to 16 bits (0xc401, 0xa601, 0x6a01) and the result is at most 32767, or 27136 for levels 7 to 9. The candidate gets cost_lo plus that, far below cost_hi."
+    "The source has a server-only twin of the search, amt_FindVacantRoleBelow (aemter.c:2619), without an address. Neither server.dll nor the German server.dll contains it: the clamp sequence of the client copy (cmp esi, 0x1b; jl; mov esi, 0x1b at GoldTL 0x004e9543) and the state test cmp byte [esp+0x14], 3 occur in neither binary. No transition here cites it.",
+    "The money roll is gm_RandomMod(cost_hi - cost_lo + 1) (aemter.c:2799). gm_RandomMod takes an unsigned short and returns rand() % n (zufall.c:26), so the range 0x9c401 (levels 1 to 5), 0xea601 (level 6) or 0x186a01 (levels 7 to 9) is cut to 16 bits (0xc401, 0xa601, 0x6a01) and the result is at most 32767, or 27136 for levels 7 to 9. The candidate gets cost_lo plus that, far below cost_hi."
   ]
 }

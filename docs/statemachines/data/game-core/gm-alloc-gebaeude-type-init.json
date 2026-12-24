@@ -192,7 +192,7 @@
         "f65 = owner_valid ? owner_id : -1"
       ],
       "doc": "Prototypes 4 to 7 remember when they were founded and for whom: the current game time and the owner's entity id.",
-      "src": "spiel.c:3268"
+      "src": "spiel.c:3275"
     },
     {
       "from": "entry",
@@ -203,7 +203,7 @@
         "f65 = -1"
       ],
       "doc": "Prototypes 0xb to 0xd start with an empty assignment.",
-      "src": "spiel.c:3328"
+      "src": "spiel.c:3335"
     },
     {
       "from": "entry",
@@ -216,7 +216,7 @@
         "f6d = 5"
       ],
       "doc": "Prototypes 0xe to 0x10 get their three start values.",
-      "src": "spiel.c:3333"
+      "src": "spiel.c:3340"
     },
     {
       "from": "entry",
@@ -227,7 +227,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "Prototypes 0x14 to 0x16 get an extra object 0x1b5 with all its selections empty.",
-      "src": "spiel.c:3280"
+      "src": "spiel.c:3287"
     },
     {
       "from": "entry",
@@ -238,7 +238,7 @@
         "m_alloc"
       ],
       "doc": "Prototype 0x1e gets a plant map of 64 plots, each without an owner and with value 0.",
-      "src": "spiel.c:3300"
+      "src": "spiel.c:3307"
     },
     {
       "from": "entry",
@@ -250,7 +250,7 @@
         "f49 = 0x3f4ccccd"
       ],
       "doc": "Prototypes 0x1f and 0x20 start with the lowered price multiplier.",
-      "src": "spiel.c:3315"
+      "src": "spiel.c:3322"
     },
     {
       "from": "entry",
@@ -263,7 +263,7 @@
         "f6d = 0"
       ],
       "doc": "Prototypes 0x35 to 0x37 start with cleared type data; its use is unknown. +0x69 and +0x6b are written as two words.",
-      "src": "spiel.c:3320"
+      "src": "spiel.c:3327"
     },
     {
       "from": "entry",
@@ -274,7 +274,7 @@
         "f30 = 0x13880"
       ],
       "doc": "Prototype 0x47 gets its large start value.",
-      "src": "spiel.c:3297"
+      "src": "spiel.c:3304"
     },
     {
       "from": "entry",
@@ -286,7 +286,7 @@
         "gv_SpawnEntities"
       ],
       "doc": "Graveyard prototypes get their grave field, and up to three free graves are filled with invented dead people at once. gv_SpawnEntities does it on the servers, gm_AssignBuildingResidents on the clients.",
-      "src": "spiel.c:3340"
+      "src": "spiel.c:3347"
     },
     {
       "from": "entry",
@@ -297,14 +297,14 @@
         "m_alloc"
       ],
       "doc": "Prototypes 0x4b to 0x4d get an AHM_INFO block, the alchemist workshop data, marked as empty.",
-      "src": "spiel.c:3346"
+      "src": "spiel.c:3353"
     },
     {
       "from": "entry",
       "to": "c-default",
       "event": "dispatch",
       "doc": "Nothing kind specific to do.",
-      "src": "spiel.c:3353"
+      "src": "spiel.c:3360"
     },
     {
       "from": "c-1e",
@@ -314,67 +314,67 @@
         "f49 = 0x3f4ccccd"
       ],
       "doc": "The building with the plant map also gets the start values of prototypes 0x1f and 0x20, because the case falls through.",
-      "src": "spiel.c:3314"
+      "src": "spiel.c:3321"
     },
     {
       "from": "c-04",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3279"
+      "src": "spiel.c:3286"
     },
     {
       "from": "c-0b",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3332"
+      "src": "spiel.c:3339"
     },
     {
       "from": "c-0e",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3339"
+      "src": "spiel.c:3346"
     },
     {
       "from": "c-14",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3296"
+      "src": "spiel.c:3303"
     },
     {
       "from": "c-1f",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3319"
+      "src": "spiel.c:3326"
     },
     {
       "from": "c-35",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3327"
+      "src": "spiel.c:3334"
     },
     {
       "from": "c-47",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3299"
+      "src": "spiel.c:3306"
     },
     {
       "from": "c-48",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3345"
+      "src": "spiel.c:3352"
     },
     {
       "from": "c-4b",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3352"
+      "src": "spiel.c:3359"
     },
     {
       "from": "c-default",
       "to": "post",
       "doc": "The case is finished and control leaves the switch.",
-      "src": "spiel.c:3353"
+      "src": "spiel.c:3360"
     },
     {
       "from": "post",
@@ -384,13 +384,13 @@
         "f29 = 0x10e"
       ],
       "doc": "Prototype 0x26 always uses object 0x10e as its interior object, whatever the component walk found.",
-      "src": "spiel.c:3354"
+      "src": "spiel.c:3361"
     },
     {
       "from": "post",
       "to": "done",
       "doc": "The building is not prototype 0x26, so the interior object found earlier stays.",
-      "src": "spiel.c:3357"
+      "src": "spiel.c:3364"
     }
   ],
   "notes": [

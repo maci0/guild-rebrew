@@ -47,10 +47,10 @@ stateDiagram-v2
 | 0 | 0 applicants | accept |  | 1 to 3 applicants | The first applicant is counted. The seat now takes part in the next election. | `n++` |  | `0x004e8185` |
 | 1 | 1 to 3 applicants | accept | `n == 3` | 4 applicants | The fourth applicant is counted and the seat stops taking applications. | `n++` |  | `0x004e8185` |
 | 2 | 1 to 3 applicants | accept |  | 1 to 3 applicants | Another applicant is counted and the seat stays open for more. | `n++` |  | `0x004e8185` |
-| 3 | 4 applicants | applicant-gone |  | 1 to 3 applicants | A full seat loses one applicant and can take applications again. | `n--` |  | `aemter.c:1522` |
-| 4 | 1 to 3 applicants | applicant-gone | `n == 1` | 0 applicants | When the cause is an appointment to the twin seat the slot status also changes from 3 to 4. | `n--` |  | `aemter.c:1522` |
-| 5 | 1 to 3 applicants | applicant-gone |  | 1 to 3 applicants | One of several applicants leaves and the others remain. | `n--` |  | `aemter.c:1522` |
-| 6 | any state | reset |  | 0 applicants | Status 3 command, holder release, or the holder moving to another office. | `n = 0` |  | `aemter.c:1159` |
+| 3 | 4 applicants | applicant-gone |  | 1 to 3 applicants | A full seat loses one applicant and can take applications again. | `n--` |  | `aemter.c:1475` |
+| 4 | 1 to 3 applicants | applicant-gone | `n == 1` | 0 applicants | When the cause is an appointment to the twin seat the slot status also changes from 3 to 4. | `n--` |  | `aemter.c:1475` |
+| 5 | 1 to 3 applicants | applicant-gone |  | 1 to 3 applicants | One of several applicants leaves and the others remain. | `n--` |  | `aemter.c:1475` |
+| 6 | any state | reset |  | 0 applicants | Status 3 command, holder release, or the holder moving to another office. | `n = 0` |  | `aemter.c:1157` |
 
 ## Events
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.
-- The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1098).
-- The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5147); that writer is not modelled.
+- The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1096).
+- The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5037); that writer is not modelled.

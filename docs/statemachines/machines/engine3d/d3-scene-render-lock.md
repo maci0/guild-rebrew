@@ -50,9 +50,9 @@ stateDiagram-v2
 | 0 | Free | scene-begin |  | Held | A negative value is clamped to 0 first (0x0043ad2f). | `lock = 1` |  | `0x0043ad71` |
 | 1 | Held | scene-begin |  | Held | Rejected: the call returns without drawing. |  |  | `0x0043ad44` |
 | 2 | Held | scene-end |  | Lock value? | The frame is finished, so the pass gives back its one level of the lock. | `lock = lock - 1` |  | `0x0043b159` |
-| 3 | Held | sky | `lock <= 1` | Held | GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:82, :89). | `sky_drawn = 1` |  | `d3_UpdateAndRenderSky.c:103` |
+| 3 | Held | sky | `lock <= 1` | Held | GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:83, :90). | `sky_drawn = 1` |  | `d3_UpdateAndRenderSky.c:103` |
 | 4 | Held | sky |  | Held | Nested deeper than one level: layers are advanced but not drawn. | `sky_drawn = 0` |  | `d3_UpdateAndRenderSky.c:103` |
-| 5 | Free | sky |  | Free | GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself. | `sky_drawn = 1` |  | `d3_RenderSky.c:81` |
+| 5 | Free | sky |  | Free | GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself. | `sky_drawn = 1` |  | `d3_RenderSky.c:82` |
 | 6 | Free | relight-begin |  | Held | GOLD relighting outside a frame: the object holds the lock so no scene pass reads half written vertex colours. | `lock = lock + 1` |  | `0x004532bf` |
 | 7 | Held | relight-begin |  | Held | GOLD relighting nested inside another holder: the counter goes one level deeper. | `lock = lock + 1` |  | `0x004532bf` |
 | 8 | Held | relight-end |  | Lock value? | Relighting of one object is finished and its level is released. | `lock = lock - 1` |  | `0x00453552` |

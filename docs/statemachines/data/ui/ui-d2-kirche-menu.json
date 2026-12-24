@@ -132,7 +132,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKircheMenu.c:31",
+      "src": "d2_RunKircheMenu.c:28",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -146,7 +146,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKircheMenu.c:50",
+      "src": "d2_RunKircheMenu.c:47",
       "calls": [
         "d2_RunChurchSermonDialog"
       ],
@@ -160,7 +160,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKircheMenu.c:53",
+      "src": "d2_RunKircheMenu.c:50",
       "calls": [
         "d2_RunTaufeDialog"
       ],
@@ -174,7 +174,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu.c:58",
+      "src": "d2_RunKircheMenu.c:55",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -188,7 +188,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunKircheMenu.c:61",
+      "src": "d2_RunKircheMenu.c:58",
       "calls": [
         "d2_RunKircheSpendenDialog"
       ],
@@ -202,7 +202,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKircheMenu.c:69",
+      "src": "d2_RunKircheMenu.c:66",
       "calls": [
         "d2_OpenBeichteDialog"
       ],
@@ -212,7 +212,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKircheMenu.c:32",
+      "src": "d2_RunKircheMenu.c:29",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ],

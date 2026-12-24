@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:321) or the Personalbuch (d2_ShowPersonalbuch.c:489). |  |  | `d2_PromptSoeldnerAmountDialog.c:62` |
-| 1 | Stock check | automatic | `!stock_ok` | Returned | The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned. | `ret = 0` | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_PromptSoeldnerAmountDialog.c:62` |
-| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog.c:65` |
-| 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog.c:82` |
-| 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:76` |
-| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:86` |
-| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog.c:89` |
+| 0 | Not running | enter |  | Stock check | The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:317) or the Personalbuch (d2_ShowPersonalbuch.c:479). |  |  | `d2_PromptSoeldnerAmountDialog.c:61` |
+| 1 | Stock check | automatic | `!stock_ok` | Returned | The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned. | `ret = 0` | `gm_CheckEntityStock` `gm_QueryEntitySum` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_PromptSoeldnerAmountDialog.c:61` |
+| 2 | Stock check | automatic |  | Prompt open | The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32. |  | `gm_CheckEntityStock` `d2_LoadForm` `io_AppendText` `d2_GetWindowListItem` `gm_AccumulateTyped2` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_PromptSoeldnerAmountDialog.c:64` |
+| 3 | Prompt open | accept |  | Prompt open | The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book. | `ret = amount`<br>`close_requested = 1` | `d2_ShowModalMessageBox` `d2_GetControlValue` | `d2_PromptSoeldnerAmountDialog.c:81` |
+| 4 | Prompt open | cancel |  | Prompt open | The player presses cancel or Escape. Nothing is spent and 0 is returned. | `ret = 0`<br>`close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:75` |
+| 5 | Prompt open | right-click |  | Prompt open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_PromptSoeldnerAmountDialog.c:85` |
+| 6 | Prompt open | automatic | `close_requested` | Returned | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_PromptSoeldnerAmountDialog.c:88` |
 
 ## Events
 

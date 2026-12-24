@@ -95,7 +95,7 @@
         "ret = 0"
       ],
       "doc": "The surface description size is set to 124 bytes and Lock is called.",
-      "src": "dd_Dd_vesa.c:1162"
+      "src": "dd_Dd_vesa.c:1194"
     },
     {
       "from": "trying",
@@ -105,7 +105,7 @@
         "ret = 1"
       ],
       "doc": "The lock succeeded. Pixel depth in bits and bytes, the pitch in bytes and the pitch divided by a global unit are stored for the pixel routines.",
-      "src": "dd_Dd_vesa.c:1171"
+      "src": "dd_Dd_vesa.c:1203"
     },
     {
       "from": "trying",
@@ -116,26 +116,26 @@
         "retries++"
       ],
       "doc": "The surface memory was lost and could be restored, so the lock is asked for again.",
-      "src": "dd_Dd_vesa.c:1168"
+      "src": "dd_Dd_vesa.c:1200"
     },
     {
       "from": "trying",
       "to": "failed",
       "event": "lock-lost",
       "doc": "The surface was lost and cannot be restored yet, for example because the game is still in the background.",
-      "src": "dd_Dd_vesa.c:1169"
+      "src": "dd_Dd_vesa.c:1201"
     },
     {
       "from": "trying",
       "to": "failed",
       "event": "lock-error",
       "doc": "Any other error ends the attempt at once.",
-      "src": "dd_Dd_vesa.c:1169"
+      "src": "dd_Dd_vesa.c:1201"
     }
   ],
   "notes": [
     "The loop has no retry limit. It ends when Lock succeeds, when Restore fails or when Lock fails for another reason.",
-    "Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_Dd_vesa.c:1164, dd_Dd_vesa.c:1168).",
-    "The function exists only in the GOLD target. It is called by the software viewport clear and the surface lock (dd_Dd_vesa.c:1427, dd_Dd_vesa.c:1242)."
+    "Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_Dd_vesa.c:1196, dd_Dd_vesa.c:1200).",
+    "The function exists only in the GOLD target. It is called by the software viewport clear and the surface lock (dd_Dd_vesa.c:1459, dd_Dd_vesa.c:1274)."
   ]
 }

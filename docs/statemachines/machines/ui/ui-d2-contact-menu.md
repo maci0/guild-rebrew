@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunContactMenu.c:15` |
-| 1 | Menu loop | click-blutrache | `ui_flags & 0x200` | d2_RunZigeunerBlutracheDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunZigeunerBlutracheDialog` | `d2_RunContactMenu.c:23` |
-| 2 | Menu loop | click-ehrerbietung | `ui_flags & 0x200` | d2_RunEhrerbietungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunEhrerbietungDialog` | `d2_RunContactMenu.c:26` |
-| 3 | d2_RunZigeunerBlutracheDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunContactMenu.c:16` |
-| 4 | d2_RunEhrerbietungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunContactMenu.c:16` |
-| 5 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunContactMenu.c:16` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunContactMenu.c:16` |
+| 1 | Menu loop | click-blutrache | `ui_flags & 0x200` | d2_RunZigeunerBlutracheDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunZigeunerBlutracheDialog` | `d2_RunContactMenu.c:24` |
+| 2 | Menu loop | click-ehrerbietung | `ui_flags & 0x200` | d2_RunEhrerbietungDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunEhrerbietungDialog` | `d2_RunContactMenu.c:27` |
+| 3 | d2_RunZigeunerBlutracheDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunContactMenu.c:17` |
+| 4 | d2_RunEhrerbietungDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunContactMenu.c:17` |
+| 5 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunContactMenu.c:17` |
 
 ## Events
 

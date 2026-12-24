@@ -179,7 +179,7 @@
         "pending = 0"
       ],
       "doc": "Dialog setup clears all 16 slots and sets their element ids to -1.",
-      "src": "d2_ResetBuildingUiSlots.c:82"
+      "src": "d2_ResetBuildingUiSlots.c:81"
     }
   ],
   "notes": [

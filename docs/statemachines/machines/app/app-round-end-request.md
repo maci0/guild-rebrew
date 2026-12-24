@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_RunGameLoop. | `clock_paused = 1` | `tb_SetCallbackPaused` `d2_RunMessageBox` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:712` |
-| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `main_RunFrameLoop.c:628` |
-| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `main_RunFrameLoop.c:625` |
-| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `main_RunFrameLoop.c:724` |
+| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_RunGameLoop. | `clock_paused = 1` | `tb_SetCallbackPaused` `d2_RunMessageBox` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:710` |
+| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `main_RunFrameLoop.c:626` |
+| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `main_RunFrameLoop.c:623` |
+| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `main_RunFrameLoop.c:722` |
 | 4 | Requested | world-hud-start |  | Not requested | A new round of play begins, so the old end request is forgotten. ai_SysMessageRoundFlag and main_RoundEndRequested are zeroed just before d2_RunWorldHudLoop. | `clock_paused = 0`<br>`close_world_hud = 0` |  | `0x00544403` |
 
 ## Events

@@ -56,17 +56,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | exec |  | Check laboratory | A hire command reaches the server or the client's command executor. | `reused = 0`<br>`record_alloc = 0`<br>`ok = 0` |  | `alchemistry_logic.c:333` |
-| 1 | Check laboratory | automatic | `!building` | 0xffff Hire failed | The building id in the command matches nothing, for example because the building was destroyed meanwhile. |  |  | `alchemistry_logic.c:339` |
-| 2 | Check laboratory | automatic | `!is_lab` | 0xffff Hire failed | The building is not an alchemist laboratory. |  |  | `alchemistry_logic.c:352` |
-| 3 | Check laboratory | automatic |  | Find character entry | The laboratory is valid. A character entry is searched. |  |  | `alchemistry_logic.c:361` |
-| 4 | Find character entry | automatic | `free_entry` | Create character | An unused character entry is taken. |  |  | `alchemistry_logic.c:390` |
-| 5 | Find character entry | automatic | `dead_entry` | Create character | All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first. | `reused = 1` |  | `alchemistry_logic.c:387` |
-| 6 | Find character entry | automatic |  | 0xffff Hire failed | All 0x300 character entries hold living characters. The hire is refused. |  |  | `alchemistry_logic.c:377` |
-| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:585` |
-| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:581` |
-| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:623` |
-| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `alchemistry_logic.c:629` |
+| 0 | any state | exec |  | Check laboratory | A hire command reaches the server or the client's command executor. | `reused = 0`<br>`record_alloc = 0`<br>`ok = 0` |  | `alchemistry_logic.c:339` |
+| 1 | Check laboratory | automatic | `!building` | 0xffff Hire failed | The building id in the command matches nothing, for example because the building was destroyed meanwhile. |  |  | `alchemistry_logic.c:345` |
+| 2 | Check laboratory | automatic | `!is_lab` | 0xffff Hire failed | The building is not an alchemist laboratory. |  |  | `alchemistry_logic.c:358` |
+| 3 | Check laboratory | automatic |  | Find character entry | The laboratory is valid. A character entry is searched. |  |  | `alchemistry_logic.c:367` |
+| 4 | Find character entry | automatic | `free_entry` | Create character | An unused character entry is taken. |  |  | `alchemistry_logic.c:396` |
+| 5 | Find character entry | automatic | `dead_entry` | Create character | All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first. | `reused = 1` |  | `alchemistry_logic.c:393` |
+| 6 | Find character entry | automatic |  | 0xffff Hire failed | All 0x300 character entries hold living characters. The hire is refused. |  |  | `alchemistry_logic.c:383` |
+| 7 | Create character | automatic | `has_record` | Reset laboratory record | The laboratory already had a record from an earlier alchemist. It is cleared and reused. |  | `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:591` |
+| 8 | Create character | automatic |  | Reset laboratory record | The laboratory never had an alchemist. A record is allocated for it. | `record_alloc = 1` | `m_alloc` `gm_RandomMod` `gm_RandomQuadratic` | `alchemistry_logic.c:587` |
+| 9 | Reset laboratory record | automatic | `store` | Alchemist hired | Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added. | `ok = 1` | `gm_RemoveObjectByType` `gm_AddObjekt` `gm_ObjectsAvailble` | `alchemistry_logic.c:629` |
+| 10 | Reset laboratory record | automatic |  | Alchemist hired | The building has no product store, so only the record is set up. | `ok = 1` | `gm_ObjectsAvailble` | `alchemistry_logic.c:635` |
 
 ## Events
 

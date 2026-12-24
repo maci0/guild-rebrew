@@ -146,41 +146,41 @@
         "gm_RandomFloat01"
       ],
       "doc": "The success roll is made first, before the request is checked.",
-      "src": "aemter.c:4792"
+      "src": "aemter.c:4682"
     },
     {
       "from": "route",
       "to": "dismiss",
       "guard": "office == 0x1e",
       "doc": "The actor is master of guild office 0x1e.",
-      "src": "aemter.c:4795"
+      "src": "aemter.c:4685"
     },
     {
       "from": "route",
       "to": "discord",
       "guard": "office == 0x1f || office == 0x21",
       "doc": "The actor is master of guild office 0x1f or 0x21.",
-      "src": "aemter.c:4856"
+      "src": "aemter.c:4746"
     },
     {
       "from": "route",
       "to": "favour",
       "guard": "office == 0x20",
       "doc": "The actor is master of guild office 0x20.",
-      "src": "aemter.c:4857"
+      "src": "aemter.c:4747"
     },
     {
       "from": "route",
       "to": "refused",
       "doc": "The actor holds no guild master office, so he has no intrigue.",
-      "src": "aemter.c:4858"
+      "src": "aemter.c:4748"
     },
     {
       "from": "dismiss",
       "to": "refused",
       "guard": "target_kind != 1 || !target_valid",
       "doc": "The dismissal needs a living office holder other than the actor as target.",
-      "src": "aemter.c:4796"
+      "src": "aemter.c:4686"
     },
     {
       "from": "dismiss",
@@ -199,7 +199,7 @@
       ],
       "returns": "1",
       "doc": "A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680.",
-      "src": "aemter.c:4813"
+      "src": "aemter.c:4703"
     },
     {
       "from": "dismiss",
@@ -215,14 +215,14 @@
       ],
       "returns": "-1",
       "doc": "The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681.",
-      "src": "aemter.c:4835"
+      "src": "aemter.c:4725"
     },
     {
       "from": "favour",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "aemter.c:4860"
+      "src": "aemter.c:4750"
     },
     {
       "from": "favour",
@@ -243,7 +243,7 @@
       ],
       "returns": "1",
       "doc": "The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678.",
-      "src": "aemter.c:4868"
+      "src": "aemter.c:4758"
     },
     {
       "from": "favour",
@@ -259,14 +259,14 @@
       ],
       "returns": "-1",
       "doc": "Nothing changes in the group. Players get text 0x167b, the acting player 0x1679.",
-      "src": "aemter.c:4895"
+      "src": "aemter.c:4785"
     },
     {
       "from": "discord",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "aemter.c:4910"
+      "src": "aemter.c:4800"
     },
     {
       "from": "discord",
@@ -287,7 +287,7 @@
       ],
       "returns": "1",
       "doc": "For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e.",
-      "src": "aemter.c:4918"
+      "src": "aemter.c:4808"
     },
     {
       "from": "discord",
@@ -304,12 +304,12 @@
       ],
       "returns": "-1",
       "doc": "The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f.",
-      "src": "aemter.c:4960"
+      "src": "aemter.c:4850"
     }
   ],
   "notes": [
     "amt_HandleOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.",
-    "The council office selects the dialog (d2_RunHighOfficePrivilegeDialog.c:51 to 61): 0x1e opens dismissal, 0x1f and 0x21 open discord, 0x20 opens favour. The names dismissal, favour and discord used in this machine describe the code effect.",
+    "The council office selects the dialog (d2_RunHighOfficePrivilegeDialog.c:48 to 61): 0x1e opens dismissal, 0x1f and 0x21 open discord, 0x20 opens favour. The names dismissal, favour and discord used in this machine describe the code effect.",
     "Every accepted attempt costs 8 action points and sets bit 0x10000000 at +0x1c8 before the outcome is reported.",
     "The group name in the texts is text id 0x1663 + group number.",
     "The dismissal uses a status 4 command, so the seat is closed until the next daily synchronisation and cannot be applied for on the same day."

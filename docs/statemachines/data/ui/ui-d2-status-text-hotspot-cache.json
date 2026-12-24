@@ -146,7 +146,7 @@
       "from": "bound",
       "to": "empty",
       "event": "clear-cache",
-      "src": "d3_ClearSceneObjectCache.c:26",
+      "src": "d3_ClearSceneObjectCache.c:23",
       "doc": "The slot is emptied together with the scene; the object's pick mask is not reset."
     }
   ],

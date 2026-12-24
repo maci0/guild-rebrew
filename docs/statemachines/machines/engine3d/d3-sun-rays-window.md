@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `town && clearing && lucky && !rays` | Clearing hour remembered | The weather is clearing and the roll succeeded: the player sees sun rays appear over the town. | `rays = 1` | `CreateSonnenstrahlen` | `d3_UpdateLightningAndThunder.c:44` |
-| 1 | any state | frame | `town && clearing` | Clearing hour remembered | The weather is clearing but no rays were created this frame (roll failed or they exist already). The hour is remembered anyway. |  |  | `d3_UpdateLightningAndThunder.c:46` |
-| 2 | Clearing hour remembered | frame | `town && later` | No window | An hour has passed since the clearing and the window is closed. When a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; the object stays and is faded by d3_UpdateSunRays (see d3-sun-rays-fade), so rays stays set here. |  | `StopSonnenstrahlen` | `d3_UpdateLightningAndThunder.c:51` |
-| 3 | Clearing hour remembered | frame |  | Clearing hour remembered | Still inside the window, or the player is looking at another scene: nothing changes. |  |  | `d3_UpdateLightningAndThunder.c:48` |
-| 4 | No window | frame |  | No window | No clearing weather, or not on the town map. |  |  | `d3_UpdateLightningAndThunder.c:39` |
+| 0 | any state | frame | `town && clearing && lucky && !rays` | Clearing hour remembered | The weather is clearing and the roll succeeded: the player sees sun rays appear over the town. | `rays = 1` | `CreateSonnenstrahlen` | `d3_UpdateLightningAndThunder.c:43` |
+| 1 | any state | frame | `town && clearing` | Clearing hour remembered | The weather is clearing but no rays were created this frame (roll failed or they exist already). The hour is remembered anyway. |  |  | `d3_UpdateLightningAndThunder.c:45` |
+| 2 | Clearing hour remembered | frame | `town && later` | No window | An hour has passed since the clearing and the window is closed. When a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; the object stays and is faded by d3_UpdateSunRays (see d3-sun-rays-fade), so rays stays set here. |  | `StopSonnenstrahlen` | `d3_UpdateLightningAndThunder.c:50` |
+| 3 | Clearing hour remembered | frame |  | Clearing hour remembered | Still inside the window, or the player is looking at another scene: nothing changes. |  |  | `d3_UpdateLightningAndThunder.c:47` |
+| 4 | No window | frame |  | No window | No clearing weather, or not on the town map. |  |  | `d3_UpdateLightningAndThunder.c:38` |
 
 ## Events
 

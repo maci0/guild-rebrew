@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | update |  | Rain count | The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:67` |
-| 1 | Rain count | automatic | `!rain` | Sky present | There is no rain effect in this scene. |  |  | `d3_UpdateWeatherAndSkyBlend.c:71` |
-| 2 | Rain count | automatic | `snow && (slot_cur & 1)` | Sky present | Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet). | `rain_count = slot_cur / 5` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:74` |
-| 3 | Rain count | automatic | `snow` | Sky present | Snow season with an even weather value: it only snows, rain is faded to nothing. | `rain_count = 0` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:77` |
-| 4 | Rain count | automatic |  | Sky present | No snow effect: the weather value of the hour becomes the rain strength. | `rain_count = slot_cur` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:81` |
-| 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:113` |
-| 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:116` |
-| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:177` |
-| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:175` |
+| 0 | Idle | update |  | Rain count | The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:56` |
+| 1 | Rain count | automatic | `!rain` | Sky present | There is no rain effect in this scene. |  |  | `d3_UpdateWeatherAndSkyBlend.c:60` |
+| 2 | Rain count | automatic | `snow && (slot_cur & 1)` | Sky present | Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet). | `rain_count = slot_cur / 5` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:63` |
+| 3 | Rain count | automatic | `snow` | Sky present | Snow season with an even weather value: it only snows, rain is faded to nothing. | `rain_count = 0` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:66` |
+| 4 | Rain count | automatic |  | Sky present | No snow effect: the weather value of the hour becomes the rain strength. | `rain_count = slot_cur` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:70` |
+| 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:102` |
+| 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:105` |
+| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:166` |
+| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:164` |
 
 ## Events
 

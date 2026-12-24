@@ -146,7 +146,7 @@ stateDiagram-v2
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 12 | Idle | exec-client | `sub == 6` | 6 store byte 0x6a375c | A one byte setting is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c9713` |
 | 13 | 6 store byte 0x6a375c | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (server.c:421). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
+| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (server.c:423). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
 | 15 | 7 store dword 0x14cbcb4 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 16 | Idle | exec-client | `sub == 8 && !mission_active && entity_ok` | 8 begin mission entity | A mission begins for one character. Only one mission can be active. | `status = 1` | `gm_LookupEntityRecordById` | `0x004c971e` |
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
@@ -178,11 +178,11 @@ stateDiagram-v2
 | 43 | Idle | exec-client | `sub > 20` | Sub type above 20 | A sub type this version does not know. It is accepted and ignored. | `status = 1` |  | `0x004c9589` |
 | 44 | Refused, status 2 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 45 | Sub type above 20 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 46 | Idle | exec-server | `sub == 1` | 1 no client action | The server notes that this player sent message 1. What flag 0x20 is used for was not traced. Sets connection flag 0x20. |  |  | `command.c:5941` |
-| 47 | Idle | exec-server | `sub == 0xe` | 14 sync marker, no client action | The server notes that this player is in sync. Sets connection flag 0x40. |  |  | `command.c:5945` |
-| 48 | Idle | exec-server | `sub == 0x12` | 18 game speed | The server adopts the new game speed as well, so its own tick length matches. Clamps the index to 4 and sets cm_SimulationTickIntervalMs and cm_GameSpeedIndex. |  |  | `command.c:5949` |
-| 49 | Idle | exec-server |  | Server: no action for this sub type | Any other sub type passes through the server untouched. |  |  | `command.c:5957` |
-| 50 | Server: no action for this sub type | return |  | Idle | The message is handled. The queue walker continues. |  |  | `command.c:5957` |
+| 46 | Idle | exec-server | `sub == 1` | 1 no client action | The server notes that this player sent message 1. What flag 0x20 is used for was not traced. Sets connection flag 0x20. |  |  | `command.c:5942` |
+| 47 | Idle | exec-server | `sub == 0xe` | 14 sync marker, no client action | The server notes that this player is in sync. Sets connection flag 0x40. |  |  | `command.c:5946` |
+| 48 | Idle | exec-server | `sub == 0x12` | 18 game speed | The server adopts the new game speed as well, so its own tick length matches. Clamps the index to 4 and sets cm_SimulationTickIntervalMs and cm_GameSpeedIndex. |  |  | `command.c:5950` |
+| 49 | Idle | exec-server |  | Server: no action for this sub type | Any other sub type passes through the server untouched. |  |  | `command.c:5958` |
+| 50 | Server: no action for this sub type | return |  | Idle | The message is handled. The queue walker continues. |  |  | `command.c:5958` |
 
 ## Events
 

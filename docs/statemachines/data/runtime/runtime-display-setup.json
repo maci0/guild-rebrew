@@ -167,7 +167,7 @@
         "main_PumpWindowMessages"
       ],
       "doc": "The player's saved settings are read and the window takes the configured resolution.",
-      "src": "main_CreateGameWindowAndDevice.c:266"
+      "src": "main_CreateGameWindowAndDevice.c:271"
     },
     {
       "from": "window-placed",
@@ -185,7 +185,7 @@
         "ShutdownClientLogAndErrorHandler"
       ],
       "doc": "No Direct3D 8.1 device can be created, for example on a machine without a suitable graphics card. The failure text is reported and the base services are shut down at once.",
-      "src": "main_CreateGameWindowAndDevice.c:316"
+      "src": "main_CreateGameWindowAndDevice.c:321"
     },
     {
       "from": "window-placed",
@@ -196,7 +196,7 @@
         "d3_ClearDisplayAdapterList"
       ],
       "doc": "A device exists for the wanted mode and the adapter list is no longer needed.",
-      "src": "main_CreateGameWindowAndDevice.c:322"
+      "src": "main_CreateGameWindowAndDevice.c:327"
     },
     {
       "from": "device",
@@ -206,7 +206,7 @@
         "d3_Init"
       ],
       "doc": "The 3D engine cannot start on the device. The function returns 0 without tearing anything down.",
-      "src": "main_CreateGameWindowAndDevice.c:324"
+      "src": "main_CreateGameWindowAndDevice.c:329"
     },
     {
       "from": "device",
@@ -217,7 +217,7 @@
         "ShowCursor"
       ],
       "doc": "The engine is up. ShowCursor(0) is repeated until the Windows cursor is hidden, because the game draws its own.",
-      "src": "main_CreateGameWindowAndDevice.c:326"
+      "src": "main_CreateGameWindowAndDevice.c:331"
     },
     {
       "from": "engine",
@@ -234,7 +234,7 @@
         "io_SetMouseSensitivity"
       ],
       "doc": "Full screen on Windows 9x with an active screen saver: the saver is switched off so it cannot interrupt the game, then the mouse is taken.",
-      "src": "main_CreateGameWindowAndDevice.c:333"
+      "src": "main_CreateGameWindowAndDevice.c:338"
     },
     {
       "from": "engine",
@@ -248,7 +248,7 @@
         "io_SetMouseSensitivity"
       ],
       "doc": "Full screen: the mouse is opened with mode value 1 and sensitivity 0x50.",
-      "src": "main_CreateGameWindowAndDevice.c:336"
+      "src": "main_CreateGameWindowAndDevice.c:341"
     },
     {
       "from": "engine",
@@ -260,7 +260,7 @@
         "io_InitDirectInputMouse"
       ],
       "doc": "Windowed: the mouse is opened with mode value 6, so other windows keep working.",
-      "src": "main_CreateGameWindowAndDevice.c:340"
+      "src": "main_CreateGameWindowAndDevice.c:345"
     },
     {
       "from": "input",
@@ -272,7 +272,7 @@
         "d2_Open"
       ],
       "doc": "The interface graphics cannot be opened. The function returns 0.",
-      "src": "main_CreateGameWindowAndDevice.c:352"
+      "src": "main_CreateGameWindowAndDevice.c:357"
     },
     {
       "from": "input",
@@ -288,13 +288,13 @@
         "main_PumpWindowMessages"
       ],
       "doc": "The interface is open for the language folder named in the INI file. Mouse limits are the viewport width minus 8 and the screen height.",
-      "src": "main_CreateGameWindowAndDevice.c:354"
+      "src": "main_CreateGameWindowAndDevice.c:359"
     }
   ],
   "notes": [
-    "The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_CreateGameWindowAndDevice.c:284 to main_CreateGameWindowAndDevice.c:288), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.",
-    "Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_CreateGameWindowAndDevice.c:291 to main_CreateGameWindowAndDevice.c:313).",
-    "The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_CreateGameWindowAndDevice.c:317 to main_CreateGameWindowAndDevice.c:319).",
+    "The parameter is named topmost in the C source. A nonzero value selects HWND_TOP and 0 selects HWND_TOPMOST (main_CreateGameWindowAndDevice.c:289 to main_CreateGameWindowAndDevice.c:293), and `topmost == 1` is the windowed argument of the device calls, so this document calls it windowed.",
+    "Device settings filled before creation: 16 bit format value 0x10, texture format DXT1 (0x31545844), texture divider from the INI file, LOD mode 2 (main_CreateGameWindowAndDevice.c:296 to main_CreateGameWindowAndDevice.c:318).",
+    "The device failure path shuts down the allocator and the error handler but not the VFS or the timer (main_CreateGameWindowAndDevice.c:322 to main_CreateGameWindowAndDevice.c:324).",
     "GOLD uses DirectDraw and main_InitGraphicsAndUi (0x00531cb0) for this step. Its resolution choice is the machine runtime-gold-resolution-fallback.",
     "The file sits under Units/m_alloc by address. It is client start code."
   ]

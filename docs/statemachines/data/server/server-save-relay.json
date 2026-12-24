@@ -104,13 +104,13 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The client is told how large the world file is that it will receive. Command 8: byte 3 = 0xff, dword 4 = 0xffffffff, dword 0xc = 0, dword 0x10 = total_size.",
-      "src": "server.c:497"
+      "src": "server.c:499"
     },
     {
       "from": "announce",
       "to": "failed",
       "event": "pass",
-      "src": "server.c:504",
+      "src": "server.c:506",
       "doc": "The size message could not be queued to the client."
     },
     {
@@ -126,7 +126,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:532",
+      "src": "server.c:534",
       "doc": "The last chunk is queued and the client has the whole savegame."
     },
     {
@@ -142,7 +142,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "Command 9 with 0x80 bytes from buffer + offset at packet offset 0x10.",
-      "src": "server.c:520"
+      "src": "server.c:522"
     },
     {
       "from": "streaming",
@@ -153,34 +153,34 @@
         "flag4 = 0"
       ],
       "doc": "The put failed but the offset already covers total_size. Only possible when total_size is 0.",
-      "src": "server.c:532"
+      "src": "server.c:534"
     },
     {
       "from": "streaming",
       "to": "streaming",
       "event": "pass",
       "doc": "Log \"Error is not critical!\". The same chunk is sent again on the next pass.",
-      "src": "server.c:523"
+      "src": "server.c:525"
     },
     {
       "from": "announce",
       "to": "failed",
       "event": "io-fail",
-      "src": "server.c:544",
+      "src": "server.c:546",
       "doc": "A connection failed during the relay."
     },
     {
       "from": "streaming",
       "to": "failed",
       "event": "io-fail",
-      "src": "server.c:544",
+      "src": "server.c:546",
       "doc": "A connection failed during the relay."
     }
   ],
   "notes": [
     "The loop does not test srv_ShutdownRequested.",
     "One chunk per slot is queued per pass, and each pass sleeps 30 ms (see server-transfer-sleep-throttle for SERVERDE).",
-    "When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (server.c:568).",
+    "When g_host_flags & 4 is set the whole loop is skipped and flag 4 is cleared on every slot (server.c:570).",
     "The comparison with total_size is unsigned in the code."
   ]
 }

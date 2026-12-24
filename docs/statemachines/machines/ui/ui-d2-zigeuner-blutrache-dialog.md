@@ -58,18 +58,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry check | call | `usedFlag` | Green message box: already used | The player already ordered a blood feud that has not been cleared yet. |  | `d2_ShowGreenMessageBox` | `d2_RunZigeunerBlutracheDialog.c:110` |
-| 1 | Green message box: already used | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZigeunerBlutracheDialog.c:112` |
-| 2 | Entry check | call |  | Form Locations\zigeuner\blutrache open | The dialog opens with empty person cards. | `refresh = 1` | `d2_LoadForm` `d2_CreateButtonRow` | `d2_RunZigeunerBlutracheDialog.c:114` |
-| 3 | Form Locations\zigeuner\blutrache open | frame | `refresh` | Form Locations\zigeuner\blutrache open | Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2. | `refresh = 0` | `gm_CountBuildingExtensions` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `amt_GetRoleLevel` `d2_SetElementEnabled` | `d2_RunZigeunerBlutracheDialog.c:139` |
-| 4 | Form Locations\zigeuner\blutrache open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:181` |
-| 5 | Form Locations\zigeuner\blutrache open | btn-start | `victim && helpers > 0 && blockerOk` | Message 0x41b9 | For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc. | `started = 1` | `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_ShowZigeunerGroupMessage` `d2_ShowModalMessageBox` | `d2_RunZigeunerBlutracheDialog.c:185` |
-| 6 | Message 0x41b9 | ok |  | Form destroyed | The player closes the confirmation and leaves the camp dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:222` |
-| 7 | Form Locations\zigeuner\blutrache open | btn-cancel |  | Form destroyed | The player cancels, so no Blutrache (blood feud) is started. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:225` |
-| 8 | Form Locations\zigeuner\blutrache open | card0 |  | In d2_OpenTargetPicker | The player clicks the victim card to choose who the feud is aimed at. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog.c:230` |
-| 9 | Form Locations\zigeuner\blutrache open | card-helper | `slots > 1` | In d2_OpenTargetPicker | The player clicks a helper card to choose someone to turn against the victim. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog.c:230` |
-| 10 | In d2_OpenTargetPicker | returned |  | Form Locations\zigeuner\blutrache open | The chosen person (or nobody) is put on the card and the cost is recalculated. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog.c:245` |
-| 11 | Form Locations\zigeuner\blutrache open | ticks140 |  | Form Locations\zigeuner\blutrache open | Cards whose person slot was freed or reused (id differs from the cached id) are emptied first. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog.c:253` |
+| 0 | Entry check | call | `usedFlag` | Green message box: already used | The player already ordered a blood feud that has not been cleared yet. |  | `d2_ShowGreenMessageBox` | `d2_RunZigeunerBlutracheDialog.c:103` |
+| 1 | Green message box: already used | ok |  | Returned without a form | The player closes the notice. |  |  | `d2_RunZigeunerBlutracheDialog.c:105` |
+| 2 | Entry check | call |  | Form Locations\zigeuner\blutrache open | The dialog opens with empty person cards. | `refresh = 1` | `d2_LoadForm` `d2_CreateButtonRow` | `d2_RunZigeunerBlutracheDialog.c:107` |
+| 3 | Form Locations\zigeuner\blutrache open | frame | `refresh` | Form Locations\zigeuner\blutrache open | Cards at index >= slots are emptied. Cost is the sum over helper cards of role level / 3 + 2. | `refresh = 0` | `gm_CountBuildingExtensions` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` `amt_GetRoleLevel` `d2_SetElementEnabled` | `d2_RunZigeunerBlutracheDialog.c:132` |
+| 4 | Form Locations\zigeuner\blutrache open | rmb |  | Form destroyed | The player right clicks to leave. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:174` |
+| 5 | Form Locations\zigeuner\blutrache open | btn-start | `victim && helpers > 0 && blockerOk` | Message 0x41b9 | For each helper a relation change of -(50 + 50 * duel score) toward the victim is requested. Sets bit 8 in player field 0x1cc. | `started = 1` | `cm_RequestCopyEntityData` `gm_ModifyHealth` `cm_RequestChangeBits` `he_ShowZigeunerGroupMessage` `d2_ShowModalMessageBox` | `d2_RunZigeunerBlutracheDialog.c:178` |
+| 6 | Message 0x41b9 | ok |  | Form destroyed | The player closes the confirmation and leaves the camp dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:215` |
+| 7 | Form Locations\zigeuner\blutrache open | btn-cancel |  | Form destroyed | The player cancels, so no Blutrache (blood feud) is started. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunZigeunerBlutracheDialog.c:218` |
+| 8 | Form Locations\zigeuner\blutrache open | card0 |  | In d2_OpenTargetPicker | The player clicks the victim card to choose who the feud is aimed at. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog.c:223` |
+| 9 | Form Locations\zigeuner\blutrache open | card-helper | `slots > 1` | In d2_OpenTargetPicker | The player clicks a helper card to choose someone to turn against the victim. |  | `d2_OpenTargetPicker` | `d2_RunZigeunerBlutracheDialog.c:223` |
+| 10 | In d2_OpenTargetPicker | returned |  | Form Locations\zigeuner\blutrache open | The chosen person (or nobody) is put on the card and the cost is recalculated. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog.c:238` |
+| 11 | Form Locations\zigeuner\blutrache open | ticks140 |  | Form Locations\zigeuner\blutrache open | Cards whose person slot was freed or reused (id differs from the cached id) are emptied first. | `refresh = 1` |  | `d2_RunZigeunerBlutracheDialog.c:246` |
 
 ## Events
 

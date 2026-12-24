@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `ai_UpdateMeisterBuilding` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0047e270` | [`ai_UpdateMeisterBuilding.c`](../../../../src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c) |
 | `ai_StartMeisterProduction` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0047ebc0` | [`ai_StartMeisterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c) |
-| `ai_RunWorkshopMaster` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00483f20` | [`ai_RunWorkshopMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c) |
+| `ai_RunWorkshopMaster` | native disassembly | RELOC | GOLDTL `0x00483f20` | [`ai_RunWorkshopMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c) |
 
 ## Notes
 

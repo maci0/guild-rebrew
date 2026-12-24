@@ -51,18 +51,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Player flag check | The player asks for a seance at the Friedhof (graveyard). |  |  | `d2_OpenSeanceDialog.c:64` |
-| 1 | Player flag check | automatic | `flag8` | Closed | The player's flag mask 8 is set. A green message box explains that no seance is possible and nothing is chosen. |  | `d2_ShowGreenMessageBox` | `d2_OpenSeanceDialog.c:75` |
-| 2 | Player flag check | automatic |  | Dialog open | The seance is possible. The price list appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenSeanceDialog.c:79` |
-| 3 | Dialog open | pick-4 | `blocker_ok` | Dialog open | The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes. | `kind = 1`<br>`cost = 4`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:101` |
-| 4 | Dialog open | pick-6 | `blocker_ok` | Dialog open | The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes. | `kind = 2`<br>`cost = 6`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:104` |
-| 5 | Dialog open | pick-8 | `blocker_ok` | Dialog open | The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes. | `kind = 3`<br>`cost = 8`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:107` |
-| 6 | Dialog open | pick-4 |  | Dialog open | The player has fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:113` |
-| 7 | Dialog open | pick-6 |  | Dialog open | The player has fewer than 6 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:113` |
-| 8 | Dialog open | pick-8 |  | Dialog open | The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:113` |
-| 9 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog.c:97` |
-| 10 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog.c:93` |
-| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog.c:121` |
+| 0 | Not running | enter |  | Player flag check | The player asks for a seance at the Friedhof (graveyard). |  |  | `d2_OpenSeanceDialog.c:63` |
+| 1 | Player flag check | automatic | `flag8` | Closed | The player's flag mask 8 is set. A green message box explains that no seance is possible and nothing is chosen. |  | `d2_ShowGreenMessageBox` | `d2_OpenSeanceDialog.c:74` |
+| 2 | Player flag check | automatic |  | Dialog open | The seance is possible. The price list appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenSeanceDialog.c:78` |
+| 3 | Dialog open | pick-4 | `blocker_ok` | Dialog open | The player picks the cheapest seance and has the 4 action points. Level 1 is recorded for the caller and the dialog closes. | `kind = 1`<br>`cost = 4`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:100` |
+| 4 | Dialog open | pick-6 | `blocker_ok` | Dialog open | The player picks the middle seance and has the 6 action points. Level 2 is recorded for the caller and the dialog closes. | `kind = 2`<br>`cost = 6`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:103` |
+| 5 | Dialog open | pick-8 | `blocker_ok` | Dialog open | The player picks the most expensive seance and has the 8 action points. Level 3 is recorded for the caller and the dialog closes. | `kind = 3`<br>`cost = 8`<br>`result = 1`<br>`close_requested = 1` | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:106` |
+| 6 | Dialog open | pick-4 |  | Dialog open | The player has fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:112` |
+| 7 | Dialog open | pick-6 |  | Dialog open | The player has fewer than 6 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:112` |
+| 8 | Dialog open | pick-8 |  | Dialog open | The player has fewer than 8 action points. d2_CheckActionBlocker shows message 0x74, nothing is recorded and the dialog stays open. |  | `d2_CheckActionBlocker` | `d2_OpenSeanceDialog.c:112` |
+| 9 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog.c:96` |
+| 10 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenSeanceDialog.c:92` |
+| 11 | Dialog open | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenSeanceDialog.c:120` |
 
 ## Events
 

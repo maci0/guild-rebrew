@@ -49,17 +49,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | invoke |  | Player or computer | A character uses the Verhoer (interrogation) privilege. |  |  | `gm_HandleVerhoerMode2.c:52` |
-| 1 | Player or computer | automatic | `!is_player && (already_busy \|\| !ai_has_points)` | Not running | Computer actor that is already busy or has fewer than 4 action points: it cannot interrogate. | `ret = 0x20` |  | `gm_HandleVerhoerMode2.c:53` |
-| 2 | Player or computer | automatic | `!is_player && !ai_target_ok` | Not running | Computer actor without a usable target: the holder of the office (office +0x214) has no record or its byte +0x166 is 0. | `ret = 0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:60` |
-| 3 | Player or computer | automatic | `!is_player` | Not running | Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent at once against the holder of the office. | `ret = 0x10` | `amt_SendAction0x45` `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:66` |
-| 4 | Player or computer | automatic | `already_busy` | Not running | The player already has such an action pending. A message box says so. | `ret = 0x81` | `d2_ShowModalMessageBox` | `gm_HandleVerhoerMode2.c:72` |
-| 5 | Player or computer | automatic |  | Office list open | The office list opens for the player. |  | `d2_RunOfficeListDialog` | `gm_HandleVerhoerMode2.c:78` |
-| 6 | Office list open | target-cancelled |  | Not running | The player chose nobody to interrogate, so the privilege is not used. | `ret = 2` |  | `gm_HandleVerhoerMode2.c:80` |
-| 7 | Office list open | target-picked |  | Confirm dialog | The confirm dialog is loaded for the chosen person. |  | `d2_LoadForm` `io_AppendText` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_GetWindowListItem` | `gm_HandleVerhoerMode2.c:82` |
-| 8 | Confirm dialog | ok | `allowed` | Not running | The interrogation is sent to the server and the client waits until the command is processed. | `ret = 0x91` | `d2_CheckActionBlocker` `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:93` |
-| 9 | Confirm dialog | ok |  | Confirm dialog | The action blocker refused (it shows its own message). The dialog stays open. |  | `d2_CheckActionBlocker` | `gm_HandleVerhoerMode2.c:92` |
-| 10 | Confirm dialog | cancel |  | Not running | The player backs out of the interrogation. | `ret = 2` | `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:100` |
+| 0 | Not running | invoke |  | Player or computer | A character uses the Verhoer (interrogation) privilege. |  |  | `gm_HandleVerhoerMode2.c:51` |
+| 1 | Player or computer | automatic | `!is_player && (already_busy \|\| !ai_has_points)` | Not running | Computer actor that is already busy or has fewer than 4 action points: it cannot interrogate. | `ret = 0x20` |  | `gm_HandleVerhoerMode2.c:52` |
+| 2 | Player or computer | automatic | `!is_player && !ai_target_ok` | Not running | Computer actor without a usable target: the holder of the office (office +0x214) has no record or its byte +0x166 is 0. | `ret = 0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:59` |
+| 3 | Player or computer | automatic | `!is_player` | Not running | Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent at once against the holder of the office. | `ret = 0x10` | `amt_SendAction0x45` `gm_LookupEntityRecordById` | `gm_HandleVerhoerMode2.c:65` |
+| 4 | Player or computer | automatic | `already_busy` | Not running | The player already has such an action pending. A message box says so. | `ret = 0x81` | `d2_ShowModalMessageBox` | `gm_HandleVerhoerMode2.c:71` |
+| 5 | Player or computer | automatic |  | Office list open | The office list opens for the player. |  | `d2_RunOfficeListDialog` | `gm_HandleVerhoerMode2.c:77` |
+| 6 | Office list open | target-cancelled |  | Not running | The player chose nobody to interrogate, so the privilege is not used. | `ret = 2` |  | `gm_HandleVerhoerMode2.c:79` |
+| 7 | Office list open | target-picked |  | Confirm dialog | The confirm dialog is loaded for the chosen person. |  | `d2_LoadForm` `io_AppendText` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` `d2_SetForm` `d2_GetWindowListItem` | `gm_HandleVerhoerMode2.c:81` |
+| 8 | Confirm dialog | ok | `allowed` | Not running | The interrogation is sent to the server and the client waits until the command is processed. | `ret = 0x91` | `d2_CheckActionBlocker` `amt_SendAction0x45` `cm_GetCommandStatus` `cm_StepCommandQueue` `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:92` |
+| 9 | Confirm dialog | ok |  | Confirm dialog | The action blocker refused (it shows its own message). The dialog stays open. |  | `d2_CheckActionBlocker` | `gm_HandleVerhoerMode2.c:91` |
+| 10 | Confirm dialog | cancel |  | Not running | The player backs out of the interrogation. | `ret = 2` | `d2_DestroyForm` | `gm_HandleVerhoerMode2.c:99` |
 
 ## Events
 
@@ -90,6 +90,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Status bits as their readers use them: gm_HandleVerhoerMode2Privilege ORs the code into its answer (2 or 10). d2_ShowPrivilegien (GOLDTL 0x005d4a20, RELOC) tests bit 0x80 after a player privilege call and then rebuilds the list (d2_ShowPrivilegien.c:256), so 0x81 and 0x91 refresh it while a cancel (2) does not. The AI callers treat any of bits 0x60 as failure (ai_DispatchPrivilege.c:67, ai_ExecuteAmtAction.c:87): 0x20 for an actor that cannot act, 0x60 for a missing target. No reader of bits 0x10 or 1 was found in the sources that call gm_CheckPrivilege.
+- Status bits as their readers use them: gm_HandleVerhoerMode2Privilege ORs the code into its answer (2 or 10). d2_ShowPrivilegien (GOLDTL 0x005d4a20, RELOC) tests bit 0x80 after a player privilege call and then rebuilds the list (d2_ShowPrivilegien.c:258), so 0x81 and 0x91 refresh it while a cancel (2) does not. The AI callers treat any of bits 0x60 as failure (ai_DispatchPrivilege.c:67, ai_ExecuteAmtAction.c:87): 0x20 for an actor that cannot act, 0x60 for a missing target. No reader of bits 0x10 or 1 was found in the sources that call gm_CheckPrivilege.
 - ui-d2-verhoer-dialog documents the sibling d2_OpenVerhoerDialog with office group 4.
 - Field +0x194 holds the action points; he_StartDuellChallenge takes 4 of them when the mode is not 0.

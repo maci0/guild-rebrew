@@ -38,7 +38,7 @@
     {
       "id": "mark",
       "label": "d2_MarkDialogFormControls(1)",
-      "doc": "Called from dialog_5e3b.c:50, d2_UpdateProgressOverlay.c:107 and d2_RunTownViewFadeIn.c:30."
+      "doc": "Called from dialog_5e3b.c:49, d2_UpdateProgressOverlay.c:107 and d2_RunTownViewFadeIn.c:30."
     },
     {
       "id": "restore",

@@ -57,10 +57,10 @@ stateDiagram-v2
 | 4 | Owner check and routing | automatic | `action == 2 && is_town_watch` | City map picker | Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:42` |
 | 5 | Owner check and routing | automatic | `action == 2` | City map picker | Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog. |  | `d2_InitPlayerBar` `io_FormatTextBuffer` `d2_RunCityScrollMapDialog` `d2_ShowThievesGuildSpyDialog` | `d2_StartThievesGuildSpyPicker.c:46` |
 | 6 | Owner check and routing | automatic | `action == 3` | City map picker | Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` `d2_SelectBetriebsPruefungTarget` | `d2_StartZollkasseTargetSelect.c:34` |
-| 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege.c:22` |
+| 7 | Owner check and routing | automatic | `action == 4` | Graveyard picker | Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege. |  | `d2_RunGraveyardPickerDialog` `d2_ConfirmGrabpflege` | `d2_StartGrabpflege.c:23` |
 | 8 | Owner check and routing | automatic |  | No picker | Unknown action value: nothing opens. |  |  | `d2_StartEinbruchTargetSelect.c:34` |
 | 9 | City map picker | picker-closed |  | No picker | The HUD is restored and the object selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_StartEinbruchTargetSelect.c:49` |
-| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `d3_EndCameraAndUiMode` | `d2_StartGrabpflege.c:29` |
+| 10 | Graveyard picker | picker-closed |  | No picker | Camera and UI mode are ended. |  | `d3_EndCameraAndUiMode` | `d2_StartGrabpflege.c:30` |
 
 ## Events
 

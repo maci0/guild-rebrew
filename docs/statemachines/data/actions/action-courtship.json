@@ -50,7 +50,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:39-42 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:30) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:40-43 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:31) the bit stays as requested. he_StartCourtship only sets the action up when it is set."
     },
     {
       "name": "actors_ok",
@@ -574,7 +574,7 @@
       "to": "s2",
       "event": "set-he",
       "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
-      "src": "command.c:5920"
+      "src": "command.c:5921"
     }
   ],
   "notes": [

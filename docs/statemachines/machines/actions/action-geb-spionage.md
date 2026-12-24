@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunGebSpionage` | native disassembly | NEAR_MATCHING | GOLDTL `0x0056aef0` | [`he_RunGebSpionage.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c) |
+| `he_RunGebSpionage` | native disassembly | RELOC | GOLDTL `0x0056aef0` | [`he_RunGebSpionage.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c) |
 | `he_InitGebSpionage` | C source | RELOC | GOLDTL `0x0056aeb0` | [`he_InitGebSpionage.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitGebSpionage.c) |
 
 ## Notes

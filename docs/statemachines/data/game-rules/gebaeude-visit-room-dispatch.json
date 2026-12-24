@@ -98,7 +98,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player stands in a room; the tutorial is told (hook 0x19) and the menu is chosen.",
-      "src": "gm_RunGebaeudeVisit.c:217"
+      "src": "gm_RunGebaeudeVisit.c:219"
     },
     {
       "from": "closed",
@@ -108,21 +108,21 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player enters the next room.",
-      "src": "gm_RunGebaeudeVisit.c:217"
+      "src": "gm_RunGebaeudeVisit.c:219"
     },
     {
       "from": "route",
       "to": "low",
       "guard": "room < 0x100 && known_low",
       "doc": "A special room with a type below 0x100 gets its own menu.",
-      "src": "gm_RunGebaeudeVisit.c:219"
+      "src": "gm_RunGebaeudeVisit.c:221"
     },
     {
       "from": "route",
       "to": "high",
       "guard": "room >= 0x100 && known_high",
       "doc": "A special room with a type from 0x100 gets its own menu.",
-      "src": "gm_RunGebaeudeVisit.c:295"
+      "src": "gm_RunGebaeudeVisit.c:297"
     },
     {
       "from": "route",
@@ -131,7 +131,7 @@
         "d2_RunDefaultBuildingInterior"
       ],
       "doc": "Every other room uses the default interior.",
-      "src": "gm_RunGebaeudeVisit.c:347"
+      "src": "gm_RunGebaeudeVisit.c:349"
     },
     {
       "from": "low",
@@ -141,7 +141,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a).",
-      "src": "gm_RunGebaeudeVisit.c:350"
+      "src": "gm_RunGebaeudeVisit.c:352"
     },
     {
       "from": "high",
@@ -151,7 +151,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player is done in this room, because its menu has closed. The tutorial is told (hook 0x1a).",
-      "src": "gm_RunGebaeudeVisit.c:350"
+      "src": "gm_RunGebaeudeVisit.c:352"
     },
     {
       "from": "default",
@@ -161,7 +161,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player left the plain room.",
-      "src": "gm_RunGebaeudeVisit.c:350"
+      "src": "gm_RunGebaeudeVisit.c:352"
     }
   ],
   "notes": [

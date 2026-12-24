@@ -68,22 +68,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 1 | Menu loop | click-transport | `(ui_flags & 0x200) != 0` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunHolzfaellerInteriorHud.c:54` |
-| 2 | Menu loop | click-lager | `(ui_flags & 0x200) != 0` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunHolzfaellerInteriorHud.c:57` |
-| 3 | Menu loop | click-holz | `(ui_flags & 0x200) != 0` | d2_RunMetalProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunMetalProduktionDialog` | `d2_RunHolzfaellerInteriorHud.c:60` |
-| 4 | Menu loop | click-gelage | `(ui_flags & 0x200) != 0` | d2_RunGelageDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunGelageDialog` | `d2_RunHolzfaellerInteriorHud.c:63` |
-| 5 | Menu loop | click-zielscheibe | `(ui_flags & 0x200) != 0` | d2_RunWorkerTrainingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunWorkerTrainingDialog` | `d2_RunHolzfaellerInteriorHud.c:67` |
-| 6 | Menu loop | click-strohpuppe | `(ui_flags & 0x200) != 0` | d2_RunWorkerTrainingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunWorkerTrainingDialog` | `d2_RunHolzfaellerInteriorHud.c:70` |
-| 7 | Menu loop | click-planting |  | ob_HandleBepflanzung | The player presses the planting button. |  | `ob_HandleBepflanzung` | `d2_RunHolzfaellerInteriorHud.c:74` |
-| 8 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 9 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 10 | d2_RunMetalProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 11 | d2_RunGelageDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 12 | d2_RunWorkerTrainingDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 13 | d2_RunWorkerTrainingDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 14 | ob_HandleBepflanzung | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
-| 15 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunHolzfaellerInteriorHud.c:41` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 1 | Menu loop | click-transport | `(ui_flags & 0x200) != 0` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunHolzfaellerInteriorHud.c:53` |
+| 2 | Menu loop | click-lager | `(ui_flags & 0x200) != 0` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunHolzfaellerInteriorHud.c:56` |
+| 3 | Menu loop | click-holz | `(ui_flags & 0x200) != 0` | d2_RunMetalProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunMetalProduktionDialog` | `d2_RunHolzfaellerInteriorHud.c:59` |
+| 4 | Menu loop | click-gelage | `(ui_flags & 0x200) != 0` | d2_RunGelageDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunGelageDialog` | `d2_RunHolzfaellerInteriorHud.c:62` |
+| 5 | Menu loop | click-zielscheibe | `(ui_flags & 0x200) != 0` | d2_RunWorkerTrainingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunWorkerTrainingDialog` | `d2_RunHolzfaellerInteriorHud.c:66` |
+| 6 | Menu loop | click-strohpuppe | `(ui_flags & 0x200) != 0` | d2_RunWorkerTrainingDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunWorkerTrainingDialog` | `d2_RunHolzfaellerInteriorHud.c:69` |
+| 7 | Menu loop | click-planting |  | ob_HandleBepflanzung | The player presses the planting button. |  | `ob_HandleBepflanzung` | `d2_RunHolzfaellerInteriorHud.c:73` |
+| 8 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 9 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 10 | d2_RunMetalProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 11 | d2_RunGelageDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 12 | d2_RunWorkerTrainingDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 13 | d2_RunWorkerTrainingDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 14 | ob_HandleBepflanzung | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
+| 15 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunHolzfaellerInteriorHud.c:40` |
 
 ## Events
 

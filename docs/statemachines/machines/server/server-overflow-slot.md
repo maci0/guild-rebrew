@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | accept |  | Connected | A client connects while the game is full and is parked in the spare slot. |  |  | `server.c:1044` |
-| 1 | Connected | poll | `recv_fail` | Free | The surplus client has gone by itself or its connection broke. srv_ReceivePacketHeader already closed the slot. srv_LoadBuf returns 0 on this path. |  |  | `server.c:1443` |
-| 2 | Connected | poll | `packet_complete` | Free | The surplus client sent a packet, gets a refusal and is disconnected. | `refusals++` | `srv_PutConnSCommand` `cm_ClosePlayerConnection` | `server.c:1447` |
-| 3 | Connected | poll |  | Connected | The surplus client has not sent a full packet yet. |  |  | `server.c:1442` |
+| 0 | Free | accept |  | Connected | A client connects while the game is full and is parked in the spare slot. |  |  | `server.c:1046` |
+| 1 | Connected | poll | `recv_fail` | Free | The surplus client has gone by itself or its connection broke. srv_ReceivePacketHeader already closed the slot. srv_LoadBuf returns 0 on this path. |  |  | `server.c:1445` |
+| 2 | Connected | poll | `packet_complete` | Free | The surplus client sent a packet, gets a refusal and is disconnected. | `refusals++` | `srv_PutConnSCommand` `cm_ClosePlayerConnection` | `server.c:1449` |
+| 3 | Connected | poll |  | Connected | The surplus client has not sent a full packet yet. |  |  | `server.c:1444` |
 
 ## Events
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (server.c:1512). The client never receives the reply. srv_PutConnSCommand (server.c:1552, SERVER 0x1000a9a0, EXACT) only links the command into the slot's outgoing list at +0x2641f4; sending happens in srv_SendPlayerData, which only ProcessSendData calls (0x1000a86e, 0x1000a8b2). cm_ClosePlayerConnection (server.c:1450, 0x1000a2e0, EXACT) shuts down and closes the socket right after, so the peer sees the connection close without the reply.
-- The loop at server.c:1442 repeats while flag 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline.
+- The type 2 reply is queued with srv_PutConnSCommand and the slot is closed in the next statement, before ProcessSendData could send it. ProcessSendData also visits only the 8 player slots (server.c:1514). The client never receives the reply. srv_PutConnSCommand (server.c:1554, SERVER 0x1000a9a0, EXACT) only links the command into the slot's outgoing list at +0x2641f4; sending happens in srv_SendPlayerData, which only ProcessSendData calls (0x1000a86e, 0x1000a8b2). cm_ClosePlayerConnection (server.c:1452, 0x1000a2e0, EXACT) shuts down and closes the socket right after, so the peer sees the connection close without the reply.
+- The loop at server.c:1444 repeats while flag 1 is set and the packet is not complete, so it spins inside srv_LoadBuf as long as the overflow connection is open and silent. srv_ReceivePacketHeader returns 0 without data in that case, which keeps the loop running until data, an error or the 300000 ms deadline.

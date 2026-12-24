@@ -183,7 +183,7 @@
         "io_PopQueuedInputState"
       ],
       "doc": "A new frame begins and fixes the mouse state it will work with.",
-      "src": "main_RunFrameLoop.c:245"
+      "src": "main_RunFrameLoop.c:243"
     },
     {
       "from": "pop-snapshot",
@@ -193,14 +193,14 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found.",
-      "src": "client_state.c:79"
+      "src": "client_state.c:87"
     },
     {
       "from": "keyboard",
       "to": "frame-body",
       "event": "step",
       "doc": "Input for this frame is complete.",
-      "src": "main_RunFrameLoop.c:246"
+      "src": "main_RunFrameLoop.c:244"
     },
     {
       "from": "frame-body",
@@ -210,7 +210,7 @@
         "io_PollMouseInput"
       ],
       "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
-      "src": "main_RunFrameLoop.c:594"
+      "src": "main_RunFrameLoop.c:592"
     },
     {
       "from": "mouse-events",
@@ -221,7 +221,7 @@
         "frames++"
       ],
       "doc": "Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update.",
-      "src": "io_PollMouseInput.c:454"
+      "src": "io_PollMouseInput.c:449"
     },
     {
       "from": "mouse-events",
@@ -233,14 +233,14 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot.",
-      "src": "io_PollMouseInput.c:467"
+      "src": "io_PollMouseInput.c:462"
     },
     {
       "from": "mouse-events",
       "to": "clamp",
       "event": "step",
       "doc": "All mouse events since the last frame have been applied; the device buffer is empty.",
-      "src": "io_PollMouseInput.c:549"
+      "src": "io_PollMouseInput.c:544"
     },
     {
       "from": "clamp",
@@ -255,7 +255,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Relative mode: the movement of the Windows cursor is added to the game cursor and the Windows cursor is put back where the game cursor was.",
-      "src": "io_PollMouseInput.c:565"
+      "src": "io_PollMouseInput.c:560"
     },
     {
       "from": "clamp",
@@ -268,7 +268,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "Absolute mode: the game cursor takes the clamped Windows cursor position.",
-      "src": "io_PollMouseInput.c:575"
+      "src": "io_PollMouseInput.c:570"
     },
     {
       "from": "clamp",
@@ -278,7 +278,7 @@
         "io_UpdateMouseClickState"
       ],
       "doc": "The Windows cursor is not followed: the cursor keeps the clamped DirectInput position.",
-      "src": "io_PollMouseInput.c:578"
+      "src": "io_PollMouseInput.c:573"
     },
     {
       "from": "click-state",
@@ -288,7 +288,7 @@
         "frames++"
       ],
       "doc": "The poll is finished. In main_RunFrameLoop the menu mouse position d2_MouseX/Y is then copied from the polled state when the Windows cursor is used.",
-      "src": "main_RunFrameLoop.c:595"
+      "src": "main_RunFrameLoop.c:593"
     },
     {
       "from": "idle",
@@ -299,7 +299,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue.",
-      "src": "client_state.c:30"
+      "src": "client_state.c:50"
     },
     {
       "from": "idle",

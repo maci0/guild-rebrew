@@ -218,7 +218,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunBrauenMenu` | C source | RELOC | GOLDTL `0x005a2f70` | [`d2_RunBrauenMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunBrauenMenu.c) |
-| `d2_UpdateBuildingWorkerSlots` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00529890` | [`d2_UpdateBuildingWorkerSlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c) |
+| `d2_UpdateBuildingWorkerSlots` | native disassembly | RELOC | GOLDTL `0x00529890` | [`d2_UpdateBuildingWorkerSlots.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c) |
 | `d2_HandleErnten` | C source | RELOC | GOLDTL `0x005c5990` | [`d2_HandleErnten.c`](../../../../src/Develop/Units/d2.v1/d2_HandleErnten.c) |
 | `d2_RunFriedhofActions` | C source | RELOC | GOLDTL `0x0058f0a0` | [`d2_RunFriedhofActions.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofActions.c) |
 | `d2_RunFriedhofInteriorHud` | C source | RELOC | GOLDTL `0x00590330` | [`d2_RunFriedhofInteriorHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofInteriorHud.c) |

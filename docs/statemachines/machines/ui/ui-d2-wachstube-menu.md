@@ -53,15 +53,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunWachstubeMenu.c:44` |
-| 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:44` |
-| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenTransportPanel` | `d2_RunWachstubeMenu.c:47` |
-| 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:47` |
-| 4 | Frame loop: hotspots registered | click-ausruesten | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 3` | `d2_RunEquipmentDialog` | `d2_RunWachstubeMenu.c:50` |
-| 5 | In d2_RunEquipmentDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:50` |
-| 6 | Frame loop: hotspots registered | click-regen | `(uiFlags & 0x200) != 0` | In d2_RunWorkerTrainingDialog | The player clicked contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 4` | `d2_RunWorkerTrainingDialog` | `d2_RunWachstubeMenu.c:53` |
-| 7 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:53` |
-| 8 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWachstubeMenu.c:33` |
+| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `d2_ShowLagerOptions` | `d2_RunWachstubeMenu.c:43` |
+| 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:43` |
+| 2 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 2` | `d2_OpenTransportPanel` | `d2_RunWachstubeMenu.c:46` |
+| 3 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:46` |
+| 4 | Frame loop: hotspots registered | click-ausruesten | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked contact_AUSRUESTEN (equip) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 3` | `d2_RunEquipmentDialog` | `d2_RunWachstubeMenu.c:49` |
+| 5 | In d2_RunEquipmentDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:49` |
+| 6 | Frame loop: hotspots registered | click-regen | `(uiFlags & 0x200) != 0` | In d2_RunWorkerTrainingDialog | The player clicked contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view. | `opened = 4` | `d2_RunWorkerTrainingDialog` | `d2_RunWachstubeMenu.c:52` |
+| 7 | In d2_RunWorkerTrainingDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWachstubeMenu.c:52` |
+| 8 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWachstubeMenu.c:32` |
 
 ## Events
 

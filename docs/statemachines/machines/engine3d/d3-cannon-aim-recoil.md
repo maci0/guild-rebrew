@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateCannonAimCamera` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00587a50` | [`d3_UpdateCannonAimCamera.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonAimCamera.c) |
+| `d3_UpdateCannonAimCamera` | native disassembly | RELOC | GOLDTL `0x00587a50` | [`d3_UpdateCannonAimCamera.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonAimCamera.c) |
 | `d3_UpdateCannonAimMatrices` | C source | RELOC | GOLDTL `0x00587f40` | [`d3_UpdateCannonAimMatrices.c`](../../../../src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c) |
 
 ## Notes

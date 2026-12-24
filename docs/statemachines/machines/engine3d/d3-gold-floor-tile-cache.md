@@ -56,8 +56,8 @@ stateDiagram-v2
 | 5 | All entries hold textures | request |  | All entries hold textures | Every entry was used in this tick, so no texture is returned for the tile. | returns `0` |  | `d3_AcquireFloorTileTexture.c:96` |
 | 6 | Entry filled | automatic | `filled >= capacity` | All entries hold textures | The last empty entry was filled. |  |  | `d3_AcquireFloorTextureCacheSlot.c:19` |
 | 7 | Entry filled | automatic |  | Empty entries left | Empty entries remain. |  |  | `d3_AcquireFloorTextureCacheSlot.c:19` |
-| 8 | Empty entries left | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3_InvalidateFloorChunks` | `d3_ResetFloorTileCache.c:17` |
-| 9 | All entries hold textures | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3_InvalidateFloorChunks` | `d3_ResetFloorTileCache.c:17` |
+| 8 | Empty entries left | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3_InvalidateFloorChunks` | `d3_ResetFloorTileCache.c:18` |
+| 9 | All entries hold textures | reset |  | Empty entries left | Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again. | `filled = 0` | `d3_ReleaseTexture` `d3_InvalidateFloorChunks` | `d3_ResetFloorTileCache.c:18` |
 
 ## Events
 

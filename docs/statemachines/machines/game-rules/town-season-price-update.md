@@ -111,9 +111,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateTownSeasonPrices` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005020e0` | [`gm_UpdateTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c) |
+| `gm_UpdateTownSeasonPrices` | native disassembly | RELOC | GOLDTL `0x005020e0` | [`gm_UpdateTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c) |
 | `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`gm_UpdateAllTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c) |
-| `gm_UpdateMarketStockSlots` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005017a0` | [`gm_UpdateMarketStockSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c) |
+| `gm_UpdateMarketStockSlots` | native disassembly | RELOC | GOLDTL `0x005017a0` | [`gm_UpdateMarketStockSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c) |
 
 ## Notes
 

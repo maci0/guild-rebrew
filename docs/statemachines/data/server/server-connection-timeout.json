@@ -107,7 +107,7 @@
       "actions": [
         "deadline = now + 0x493e0"
       ],
-      "src": "server.c:1076",
+      "src": "server.c:1078",
       "doc": "A new client starts with a fresh five minute allowance."
     },
     {
@@ -117,7 +117,7 @@
       "actions": [
         "deadline = now + 0x493e0"
       ],
-      "src": "server.c:1214",
+      "src": "server.c:1216",
       "doc": "A complete or partial packet body from the client restarts the allowance. Header bytes alone do not."
     },
     {
@@ -127,7 +127,7 @@
       "actions": [
         "deadline = now + 0x493e0"
       ],
-      "src": "server.c:1265",
+      "src": "server.c:1267",
       "doc": "Data accepted by the client's socket restarts the allowance."
     },
     {
@@ -141,14 +141,14 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:1163",
+      "src": "server.c:1165",
       "doc": "The client has closed its connection and the deadline has passed, so its slot is dropped."
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "recv-zero",
-      "src": "server.c:1163",
+      "src": "server.c:1165",
       "doc": "The client closed its connection, but the slot is kept until the deadline passes."
     },
     {
@@ -162,19 +162,19 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:1249",
+      "src": "server.c:1251",
       "doc": "Nothing could be sent for more than five minutes and the client is dropped."
     },
     {
       "from": "armed",
       "to": "armed",
       "event": "send-zero",
-      "src": "server.c:1247",
+      "src": "server.c:1249",
       "doc": "Nothing could be sent, but the allowance has not run out."
     }
   ],
   "notes": [
     "The comparisons are unsigned in the code. The simulator compares signed 32 bit values.",
-    "A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, server.c:922), so an idle but open connection never reaches the timeout path."
+    "A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, server.c:924), so an idle but open connection never reaches the timeout path."
   ]
 }

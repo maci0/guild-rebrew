@@ -285,7 +285,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2124"
+      "src": "command.c:2125"
     },
     {
       "from": "c40",
@@ -314,7 +314,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2125"
+      "src": "command.c:2126"
     },
     {
       "from": "c41",
@@ -343,7 +343,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2126"
+      "src": "command.c:2127"
     },
     {
       "from": "c42",
@@ -372,7 +372,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2127"
+      "src": "command.c:2128"
     },
     {
       "from": "c43",
@@ -401,7 +401,7 @@
         "cm_ExAssignOffice"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAssignOffice), filling in ids or random seeds where clients must agree, and relays it only if that worked. Puts a character into an Amt (public office).",
-      "src": "command.c:2128"
+      "src": "command.c:2129"
     },
     {
       "from": "c44",
@@ -430,7 +430,7 @@
         "cm_ExExecuteOffice"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExExecuteOffice), filling in ids or random seeds where clients must agree, and relays it only if that worked. Uses the power of an office the character holds.",
-      "src": "command.c:2129"
+      "src": "command.c:2130"
     },
     {
       "from": "c45",
@@ -459,7 +459,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2130"
+      "src": "command.c:2131"
     },
     {
       "from": "c46",
@@ -488,7 +488,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2131"
+      "src": "command.c:2132"
     },
     {
       "from": "c47",
@@ -517,7 +517,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2132"
+      "src": "command.c:2133"
     },
     {
       "from": "c48",
@@ -546,7 +546,7 @@
         "cm_ExAllocCharacter"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocCharacter), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a non player character record. The new id is remembered as -2.",
-      "src": "command.c:2133"
+      "src": "command.c:2134"
     },
     {
       "from": "c49",
@@ -575,7 +575,7 @@
         "cm_ExKillTransporter"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExKillTransporter), filling in ids or random seeds where clients must agree, and relays it only if that worked. Removes a Transporter (cart) from the game.",
-      "src": "command.c:2134"
+      "src": "command.c:2135"
     },
     {
       "from": "c4a",
@@ -604,7 +604,7 @@
         "cm_ExCondWrite"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ExCondWrite only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2135"
+      "src": "command.c:2136"
     },
     {
       "from": "c4b",
@@ -633,7 +633,7 @@
         "cm_ExCreateGeb"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExCreateGeb), filling in ids or random seeds where clients must agree, and relays it only if that worked. Builds a new Gebaeude (building) on the map. The server numbers it.",
-      "src": "command.c:2136"
+      "src": "command.c:2137"
     },
     {
       "from": "c4c",
@@ -662,7 +662,7 @@
         "cm_ExCondWrite"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ExCondWrite only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2137"
+      "src": "command.c:2138"
     },
     {
       "from": "c4d",
@@ -691,7 +691,7 @@
         "cm_ExCondWrite"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ExCondWrite only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2138"
+      "src": "command.c:2139"
     },
     {
       "from": "c4e",
@@ -720,7 +720,7 @@
         "cm_ExCondWrite"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ExCondWrite only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2139"
+      "src": "command.c:2140"
     },
     {
       "from": "c4f",
@@ -749,7 +749,7 @@
         "cm_InitDefaultResponse"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_InitDefaultResponse only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2140"
+      "src": "command.c:2141"
     },
     {
       "from": "c50",
@@ -778,7 +778,7 @@
         "cm_InitDefaultResponse"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_InitDefaultResponse only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2141"
+      "src": "command.c:2142"
     },
     {
       "from": "c51",
@@ -807,7 +807,7 @@
         "cm_InitDefaultResponse"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_InitDefaultResponse only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2142"
+      "src": "command.c:2143"
     },
     {
       "from": "c52",
@@ -836,7 +836,7 @@
         "cm_ExElectionOrTrade"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExElectionOrTrade), filling in ids or random seeds where clients must agree, and relays it only if that worked. Clears or buys out slots of a building's object 0x12c. What that object is in game terms was not traced.",
-      "src": "command.c:2143"
+      "src": "command.c:2144"
     },
     {
       "from": "c53",
@@ -865,7 +865,7 @@
         "cm_ExJoinLeaveElection"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExJoinLeaveElection), filling in ids or random seeds where clients must agree, and relays it only if that worked. Enters or withdraws a candidate in an office election.",
-      "src": "command.c:2144"
+      "src": "command.c:2145"
     },
     {
       "from": "c54",
@@ -894,7 +894,7 @@
         "cm_InitDefaultResponse"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_InitDefaultResponse only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2145"
+      "src": "command.c:2146"
     },
     {
       "from": "c55",
@@ -923,7 +923,7 @@
         "cm_ExCondWrite2"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ExCondWrite2 only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2146"
+      "src": "command.c:2147"
     },
     {
       "from": "c56",
@@ -952,7 +952,7 @@
         "cm_ChkEntityLookup"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ChkEntityLookup), filling in ids or random seeds where clients must agree, and relays it only if that worked. Removes the visible character of a person from the scene.",
-      "src": "command.c:2147"
+      "src": "command.c:2148"
     },
     {
       "from": "c57",
@@ -981,7 +981,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2148"
+      "src": "command.c:2149"
     },
     {
       "from": "c58",
@@ -1010,7 +1010,7 @@
         "cm_ExCutsceneReady"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExCutsceneReady), filling in ids or random seeds where clients must agree, and relays it only if that worked. Reserves characters for a cutscene so no second cutscene can take them.",
-      "src": "command.c:2149"
+      "src": "command.c:2150"
     },
     {
       "from": "c59",
@@ -1039,7 +1039,7 @@
         "cm_ExModifyHealth"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExModifyHealth), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes a character's action points (+0x194); the word Health in the name is wrong.",
-      "src": "command.c:2150"
+      "src": "command.c:2151"
     },
     {
       "from": "c5a",
@@ -1068,7 +1068,7 @@
         "cm_ExModifyStamina"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStamina), filling in ids or random seeds where clients must agree, and relays it only if that worked. Both handlers add a delta to the character's byte +0x1b1 (kept within 0..255) and call amt_ReleaseEntityOffices with the flag at +0x18. The client also leaves the world HUD when the character is the local player and the byte is above 0. The names (stamina, block) disagree; the game meaning of the byte is unsettled.",
-      "src": "command.c:2151"
+      "src": "command.c:2152"
     },
     {
       "from": "c5b",
@@ -1097,7 +1097,7 @@
         "cm_ExSimCommand"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSimCommand), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs an office holder swap: the server calls amt_SwapOfficeHolders and the client amt_SwapOfficeOccupants with the payload at +0x10 (meaning taken from those names). A failed swap returns 1.",
-      "src": "command.c:2152"
+      "src": "command.c:2153"
     },
     {
       "from": "c5c",
@@ -1126,7 +1126,7 @@
         "cm_ExModifyStat"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExModifyStat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes one of a character's five stat bytes (+0x80 + index 0..4) by a delta, kept within 0..252, on server and client alike. The client handler name says level, the body changes the stat byte.",
-      "src": "command.c:2153"
+      "src": "command.c:2154"
     },
     {
       "from": "c5d",
@@ -1155,7 +1155,7 @@
         "cm_ExAllocWarEvent"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocWarEvent), filling in ids or random seeds where clients must agree, and relays it only if that worked. Files a spy report: creates or updates the object 0xca that records how well the spies' home building knows a spied building (see cm-war-event-upsert).",
-      "src": "command.c:2154"
+      "src": "command.c:2155"
     },
     {
       "from": "c5e",
@@ -1184,7 +1184,7 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2155"
+      "src": "command.c:2156"
     },
     {
       "from": "c5f",

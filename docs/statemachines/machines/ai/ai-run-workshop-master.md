@@ -131,7 +131,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunWorkshopMaster` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00483f20` | [`ai_RunWorkshopMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c) |
+| `ai_RunWorkshopMaster` | native disassembly | RELOC | GOLDTL `0x00483f20` | [`ai_RunWorkshopMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c) |
 
 ## Notes
 
@@ -140,5 +140,5 @@ stateDiagram-v2
 - ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.
 - The owner wish search covers all 0x20 table rows. The scans visit ai_ProductionGoodsCount entries of a shuffle of all 32 slot indices (0x004842e6..0x00484319, loop bound 0x0048447b), so they may test stale rows beyond the current table and skip current ones. ai_CollectBuildingGoodsPlan writes only rows below the count (ai_CollectBuildingGoodsPlan.c:73).
 - The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.
-- Action 0x8c is handled in ai_DispatchMeisterAction.c:197.
+- Action 0x8c is handled in ai_DispatchMeisterAction.c:205.
 - The hour latch works as in ai-meister-building-update-hour-latch.

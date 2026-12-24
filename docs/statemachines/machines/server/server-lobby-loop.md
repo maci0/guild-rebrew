@@ -67,19 +67,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Loop top | pass | `shutdown` | Left by shutdown flag | The host game asked for a stop, so the lobby wait is cut short. |  |  | `server.c:305` |
-| 1 | Loop top | pass |  | Count and accept | The server counts the players present and lets one more client in. |  | `srv_AcceptConnections` | `server.c:308` |
-| 2 | Count and accept | automatic | `connected == max_players && all_ready` | Announce due? | The table is full and everyone ticked ready, so the lobby can close. | `phase_complete = 1` |  | `server.c:319` |
-| 3 | Count and accept | automatic |  | Announce due? | Players are still missing or not ready. | `phase_complete = 0` |  | `server.c:324` |
-| 4 | Announce due? | automatic | `elapsed_ms > 3000 \|\| phase_complete` | srv_LoadBuf, ProcessSendData | The session record is broadcast so that searching clients see the game and its player count. | `announces++`<br>`elapsed_ms = 0` | `SendBroadcastPacket` | `server.c:339` |
-| 5 | Announce due? | automatic |  | srv_LoadBuf, ProcessSendData | No broadcast is due in this pass. |  |  | `server.c:339` |
-| 6 | srv_LoadBuf, ProcessSendData | automatic | `io_fail` | Datatransfer failed | A client connection failed, which ends the server. |  | `srv_LoadBuf` `ProcessSendData` | `server.c:345` |
-| 7 | srv_LoadBuf, ProcessSendData | automatic |  | Slots with 0x1000 | Lobby traffic was handled without errors. |  | `srv_LoadBuf` `ProcessSendData` | `server.c:365` |
-| 8 | Slots with 0x1000 | automatic | `leave_flag && leaver_is_host` | Host ended session | The host left, so the session ends for everybody. |  |  | `server.c:368` |
-| 9 | Slots with 0x1000 | automatic | `leave_flag` | Sleep | A normal player left and its seat is freed. | `closed_slots++`<br>`leave_flag = 0` | `cm_ClosePlayerConnection` | `server.c:377` |
-| 10 | Slots with 0x1000 | automatic |  | Sleep | Nobody wants to leave the lobby. |  |  | `server.c:380` |
-| 11 | Sleep | automatic | `phase_complete` | All players ready | The lobby is complete and the server moves on to starting the game. |  |  | `server.c:304` |
-| 12 | Sleep | automatic |  | Loop top | The server rests briefly before the next poll. |  |  | `server.c:382` |
+| 0 | Loop top | pass | `shutdown` | Left by shutdown flag | The host game asked for a stop, so the lobby wait is cut short. |  |  | `server.c:307` |
+| 1 | Loop top | pass |  | Count and accept | The server counts the players present and lets one more client in. |  | `srv_AcceptConnections` | `server.c:310` |
+| 2 | Count and accept | automatic | `connected == max_players && all_ready` | Announce due? | The table is full and everyone ticked ready, so the lobby can close. | `phase_complete = 1` |  | `server.c:321` |
+| 3 | Count and accept | automatic |  | Announce due? | Players are still missing or not ready. | `phase_complete = 0` |  | `server.c:326` |
+| 4 | Announce due? | automatic | `elapsed_ms > 3000 \|\| phase_complete` | srv_LoadBuf, ProcessSendData | The session record is broadcast so that searching clients see the game and its player count. | `announces++`<br>`elapsed_ms = 0` | `SendBroadcastPacket` | `server.c:341` |
+| 5 | Announce due? | automatic |  | srv_LoadBuf, ProcessSendData | No broadcast is due in this pass. |  |  | `server.c:341` |
+| 6 | srv_LoadBuf, ProcessSendData | automatic | `io_fail` | Datatransfer failed | A client connection failed, which ends the server. |  | `srv_LoadBuf` `ProcessSendData` | `server.c:347` |
+| 7 | srv_LoadBuf, ProcessSendData | automatic |  | Slots with 0x1000 | Lobby traffic was handled without errors. |  | `srv_LoadBuf` `ProcessSendData` | `server.c:367` |
+| 8 | Slots with 0x1000 | automatic | `leave_flag && leaver_is_host` | Host ended session | The host left, so the session ends for everybody. |  |  | `server.c:370` |
+| 9 | Slots with 0x1000 | automatic | `leave_flag` | Sleep | A normal player left and its seat is freed. | `closed_slots++`<br>`leave_flag = 0` | `cm_ClosePlayerConnection` | `server.c:379` |
+| 10 | Slots with 0x1000 | automatic |  | Sleep | Nobody wants to leave the lobby. |  |  | `server.c:382` |
+| 11 | Sleep | automatic | `phase_complete` | All players ready | The lobby is complete and the server moves on to starting the game. |  |  | `server.c:306` |
+| 12 | Sleep | automatic |  | Loop top | The server rests briefly before the next poll. |  |  | `server.c:384` |
 
 ## Events
 
@@ -116,6 +116,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The comparison at server.c:319 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.
+- The comparison at server.c:321 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.
 - The leave check and the sleep still run in the pass that sets phase_complete.
-- The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, server.c:1069), so the host test comes first and nobody else is closed when the host leaves.
+- The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, server.c:1071), so the host test comes first and nobody else is closed when the host leaves.

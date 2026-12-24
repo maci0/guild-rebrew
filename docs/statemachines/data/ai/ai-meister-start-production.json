@@ -468,7 +468,7 @@
       "calls": [
         "ai_DispatchMeisterAction"
       ],
-      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:95-100 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder.",
+      "doc": "A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:96-101 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder.",
       "src": "0x0047f29c"
     },
     {
@@ -488,7 +488,7 @@
     "ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.",
     "The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.",
     "The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.",
-    "Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:94 and :147.",
+    "Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:95 and :147.",
     "The hour latch works as in ai-meister-building-update-hour-latch."
   ]
 }

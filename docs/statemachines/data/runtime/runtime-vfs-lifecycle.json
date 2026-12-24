@@ -131,7 +131,7 @@
         "getcwd"
       ],
       "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
-      "src": "vfs.c:3171"
+      "src": "vfs.c:3175"
     },
     {
       "from": "scanning",
@@ -141,7 +141,7 @@
         "ret = 1"
       ],
       "doc": "The data folder was found and indexed. The game can now load its files.",
-      "src": "vfs.c:3179"
+      "src": "vfs.c:3183"
     },
     {
       "from": "scanning",
@@ -150,7 +150,7 @@
         "ret = 0"
       ],
       "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
-      "src": "vfs.c:3179"
+      "src": "vfs.c:3183"
     },
     {
       "from": "mounted",

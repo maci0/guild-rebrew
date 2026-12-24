@@ -133,7 +133,7 @@
         "CloseVfsStream",
         "d2_PositionControl"
       ],
-      "src": "d2_LoadForm.c:684",
+      "src": "d2_LoadForm.c:687",
       "doc": "The file (version 2 with 0x101c byte records, or the older 0xed4 byte layout) is read, one window per record is created and counted, the slot is marked used, d2_CurrentFormIndex is set to it and the form is moved back inside the viewport when it sticks out on the right."
     },
     {
@@ -155,7 +155,7 @@
       "to": "free",
       "event": "load",
       "guard": "!file_ok",
-      "src": "d2_LoadForm.c:417",
+      "src": "d2_LoadForm.c:418",
       "doc": "The file is missing: an error text is formatted into a local buffer and -1 is returned. The direct flag stays as it was."
     },
     {
@@ -163,7 +163,7 @@
       "to": "free",
       "event": "load",
       "guard": "file_ok && !slot_free",
-      "src": "d2_LoadForm.c:446",
+      "src": "d2_LoadForm.c:447",
       "doc": "All slots up to 0x2f have windows: -1 is returned after the file was already read into the record buffer."
     },
     {

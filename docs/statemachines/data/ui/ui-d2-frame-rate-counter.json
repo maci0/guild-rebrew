@@ -74,7 +74,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:994",
+      "src": "d2_RenderAllElements.c:1004",
       "doc": "One more frame was drawn."
     },
     {
@@ -85,7 +85,7 @@
         "last = count",
         "count = 0"
       ],
-      "src": "d2_FrameTimerCallback.c:8",
+      "src": "d2_FrameTimerCallback.c:9",
       "doc": "The first period's count is published and the counter restarts."
     },
     {
@@ -95,7 +95,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:994",
+      "src": "d2_RenderAllElements.c:1004",
       "doc": "One more frame was drawn."
     },
     {
@@ -106,7 +106,7 @@
         "last = count",
         "count = 0"
       ],
-      "src": "d2_FrameTimerCallback.c:8",
+      "src": "d2_FrameTimerCallback.c:9",
       "doc": "The period's count is published and the counter restarts."
     }
   ],

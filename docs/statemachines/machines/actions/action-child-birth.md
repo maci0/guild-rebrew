@@ -57,7 +57,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Trying to conceive | A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0. | `gestation = 0` |  | `he_InitAction0x5d.c:7` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5921` |
+| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5922` |
 | 3 | any state | tick | `!couple_ok` | Record freed | Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `0x00551413` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `0x00551435` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The cancelled cycle brings no more children, but its record stays while both spouses live. The handler returns without freeing. |  |  | `0x00551446` |
@@ -65,7 +65,7 @@ stateDiagram-v2
 | 7 | 0 Trying to conceive | tick | `conceive_roll` | 1 Pregnant | The wife becomes pregnant. action_state = 1, day field of the due time (+0x52) += 1, +0xac = 0. | `gestation = 0` | `gm_RandomFloat01` | `0x005515fd` |
 | 8 | 0 Trying to conceive | tick |  | 0 Trying to conceive | No pregnancy this time, but the chance grows for the next try. +0xac += f * 0.1. The due time is not changed. |  | `gm_RandomFloat01` | `0x0055161a` |
 | 9 | 1 Pregnant | tick | `gestation < 3` | 1 Pregnant | The pregnancy goes on for another day. +0xac += 1.0 and day field of the due time += 1. | `gestation++` |  | `0x00551559` |
-| 10 | 1 Pregnant | tick |  | 0 Trying to conceive | The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth.c:80-84). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1. | `gestation = 0`<br>`births++` | `cm_EnqueueStagedPacket` `cm_RequestAllocSpieler` `gm_RandomMod` | `0x0055152f` |
+| 10 | 1 Pregnant | tick |  | 0 Trying to conceive | The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth.c:65-69). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1. | `gestation = 0`<br>`births++` | `cm_EnqueueStagedPacket` `cm_RequestAllocSpieler` `gm_RandomMod` | `0x0055152f` |
 
 ## Events
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | NEAR_MATCHING | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
+| `he_RunChildBirth` | native disassembly | RELOC | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
 | `he_InitAction0x5d` | C source | EXACT | GOLDTL `0x005513c0` | [`he_InitAction0x5d.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x5d.c) |
 
 ## Sub-machines

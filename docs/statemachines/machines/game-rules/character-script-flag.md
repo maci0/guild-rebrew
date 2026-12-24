@@ -49,20 +49,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | alloc | `is_master` | Bit 0 set | A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte. | `flag = 1` | `ahm_ResetEntityState` | `alchemistry_logic.c:104` |
+| 0 | any state | alloc | `is_master` | Bit 0 set | A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte. | `flag = 1` | `ahm_ResetEntityState` | `alchemistry_logic.c:110` |
 | 1 | any state | alloc |  | Bit 0 clear | Any other new character starts with the bit clear. | `flag = 0` |  | `0x0050b660` |
 | 2 | any state | employ | `stored_active` | Bit 0 set | The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten. | `flag = 1` | `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:137` |
 | 3 | any state | employ |  | Bit 0 clear | The building's stored settings say the master stays out of the business. | `flag = 0` |  | `cm_ClientExEmployWorker.c:137` |
-| 4 | any state | box-on |  | Bit 0 set | The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:269` |
-| 5 | any state | box-off |  | Bit 0 clear | The player takes the business back from the master. | `flag = 0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:285` |
+| 4 | any state | box-on |  | Bit 0 set | The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:275` |
+| 5 | any state | box-off |  | Bit 0 clear | The player takes the business back from the master. | `flag = 0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_InitProdSettingControls` | `d2_RunProdSettingsDialog.c:291` |
 | 6 | Bit 0 clear | city-tick | `city_building && is_master` | Bit 0 set | A master of a city owned building of class 0xb, 0xc or 0xd is always made to run it: the word with bit 0 set is sent as an attribute change. A city building without a master gets one requested instead. | `flag = 1` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` | `0x0054249e` |
-| 7 | Bit 0 set | owner-change | `player_takes_building` | Bit 0 clear | When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared. | `flag = 0` |  | `spiel.c:3789` |
+| 7 | Bit 0 set | owner-change | `player_takes_building` | Bit 0 clear | When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared. | `flag = 0` |  | `spiel.c:3796` |
 | 8 | Bit 0 clear | a93-idle | `!is_master && job_ok && roll > 75` | Bit 0 set | A Friedhof worker on one of the jobs 4, 0x8c or 0x8d starts idling. The threshold rises with the building's tech effect 0x15, so better equipped buildings idle less. | `flag = 1`<br>`script_exits++` | `he_SetEntityScriptFlag` | `0x0057b457` |
 | 9 | Bit 0 set | a93-resume | `!is_master && job_ok && (roll > 75 \|\| master_active)` | Bit 0 clear | An idling worker who is not the building's master goes back to work one time in four, or always when the building has an active master and the worker has a job record. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` | `0x0057b5da` |
 | 10 | Bit 0 set | shift-hour | `!is_master && roll > 75` | Bit 0 clear | At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` | `gm_UpdateWorkerArrival.c:52` |
 | 11 | Bit 0 set | thrash | `!is_owner_guard` | Bit 0 clear | The player thrashes the idling assistant: the flag is cleared, a copy-entity request with code -5 goes out and the FRIEDHOF schlag gfx script is attached to him. | `flag = 0`<br>`script_exits++` | `he_SetEntityScriptFlag` `cm_RequestCopyEntityData` `ch_AttachEntityGfxScript` | `he_DispatchEntityInteractReturn.c:17` |
 | 12 | Bit 0 set | thrash | `is_owner_guard` | Bit 0 set | In GOLDTL and GOLD the clear is refused for a character that owns its own building: he_SetEntityScriptFlag returns before it requests the script exit, so the thrash script still plays but the flag stays. |  | `he_SetEntityScriptFlag` | `he_SetEntityScriptFlag.c:15` |
-| 13 | any state | load |  | same state | The saved word block replaces the current one; the bit keeps its saved value. |  |  | `loadsave.c:2260` |
+| 13 | any state | load |  | same state | The saved word block replaces the current one; the bit keeps its saved value. |  |  | `loadsave.c:2252` |
 
 ## Events
 
@@ -106,7 +106,7 @@ stateDiagram-v2
 | `d2_RunProdSettingsDialog` | C source | RELOC | GOLDTL `0x005ceef0` | [`d2_RunProdSettingsDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c) |
 | `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` |  |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `he_RunAction0x93` | native disassembly | NEAR_MATCHING | GOLDTL `0x0057b390` |  |
+| `he_RunAction0x93` | native disassembly | RELOC | GOLDTL `0x0057b390` |  |
 | `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |
 | `he_DispatchEntityInteractReturn` | C source | RELOC | GOLDTL `0x0058f020` | [`he_DispatchEntityInteractReturn.c`](../../../../src/Develop/DieGildeAddOn/game/he_DispatchEntityInteractReturn.c) |
 | `ls_LoadEntities` | C source | RELOC | GOLDTL `0x00522e30` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |

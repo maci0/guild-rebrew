@@ -834,12 +834,6 @@
     "reason": "GOLD counterpart of d3_ClearAuxSlotState: zeroes the coordinates of each used aux slot."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearScene.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-context",
-    "reason": "GOLD (status STUB, native call order checked at 0x004473f0): disposes all objects and effects, destroys floor and sky, resets lights and lighting presets to defaults and recreates the scene cameras."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ClearSceneDirtyFlag.c",
     "verdict": "stateless",
     "reason": "Zeroes the int at 0x9baa04; no other source file reads or writes that address."

@@ -103,7 +103,7 @@
       "event": "frame",
       "guard": "!hovered || !is_plant",
       "doc": "The mouse is not over a plant of this building.",
-      "src": "d2_HandleErnten.c:53"
+      "src": "d2_HandleErnten.c:51"
     },
     {
       "from": "*",
@@ -118,7 +118,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The player clicks a harvestable plant with workers selected. One message per selected worker is sent.",
-      "src": "d2_HandleErnten.c:61"
+      "src": "d2_HandleErnten.c:59"
     },
     {
       "from": "*",
@@ -129,7 +129,7 @@
         "d2_SetMouseTooltip"
       ],
       "doc": "The mouse rests on a grown plant.",
-      "src": "d2_HandleErnten.c:91"
+      "src": "d2_HandleErnten.c:89"
     },
     {
       "from": "*",
@@ -139,7 +139,7 @@
         "d2_SetMouseTooltip"
       ],
       "doc": "The mouse rests on a plant that is still growing.",
-      "src": "d2_HandleErnten.c:95"
+      "src": "d2_HandleErnten.c:97"
     }
   ],
   "notes": [

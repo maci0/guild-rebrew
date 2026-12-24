@@ -141,7 +141,7 @@
         "result = 1"
       ],
       "doc": "The loop that is already on top asks for another frame and may go on.",
-      "src": "main_RunFrameLoop.c:290"
+      "src": "main_RunFrameLoop.c:288"
     },
     {
       "from": "running",
@@ -155,7 +155,7 @@
         "ReportClientMessage"
       ],
       "doc": "Reports \"MASTER: Function already registrated\".",
-      "src": "main_RunFrameLoop.c:301"
+      "src": "main_RunFrameLoop.c:299"
     },
     {
       "from": "running",
@@ -166,7 +166,7 @@
         "result = 1"
       ],
       "doc": "A dialog or other modal loop opens on top of the current one.",
-      "src": "main_RunFrameLoop.c:307"
+      "src": "main_RunFrameLoop.c:305"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "result = 1"
       ],
       "doc": "A fade or loading loop without handler runs a frame; it is never closed through the stack.",
-      "src": "main_RunFrameLoop.c:321"
+      "src": "main_RunFrameLoop.c:319"
     },
     {
       "from": "*",
@@ -187,7 +187,7 @@
         "result = 1"
       ],
       "doc": "A handler-less frame never pops.",
-      "src": "main_RunFrameLoop.c:321"
+      "src": "main_RunFrameLoop.c:319"
     },
     {
       "from": "running",
@@ -284,7 +284,7 @@
         "close_req = 1"
       ],
       "doc": "The top loop is asked to end, for example a dialog after its button was pressed.",
-      "src": "main_RunFrameLoop.c:726"
+      "src": "main_RunFrameLoop.c:724"
     },
     {
       "from": "unwinding",
@@ -294,7 +294,7 @@
         "close_req = 1"
       ],
       "doc": "Another close request arrives while unwinding; the pending count becomes 1.",
-      "src": "main_RunFrameLoop.c:726"
+      "src": "main_RunFrameLoop.c:724"
     },
     {
       "from": "unwinding",
@@ -306,7 +306,7 @@
         "result = 0"
       ],
       "doc": "The stack slot is zeroed before the depth drops.",
-      "src": "main_RunFrameLoop.c:311"
+      "src": "main_RunFrameLoop.c:309"
     },
     {
       "from": "unwinding",
@@ -316,20 +316,20 @@
         "result = 0"
       ],
       "doc": "A new handler is refused while a close is pending and nothing is popped.",
-      "src": "main_RunFrameLoop.c:293"
+      "src": "main_RunFrameLoop.c:291"
     },
     {
       "from": "popped",
       "to": "running",
       "guard": "close_req == 0",
       "doc": "All requested loops are closed; the loop now on top continues normally.",
-      "src": "main_RunFrameLoop.c:312"
+      "src": "main_RunFrameLoop.c:310"
     },
     {
       "from": "popped",
       "to": "unwinding",
       "doc": "More loops must close; the next one ends on its next frame.",
-      "src": "main_RunFrameLoop.c:312"
+      "src": "main_RunFrameLoop.c:310"
     }
   ],
   "notes": [

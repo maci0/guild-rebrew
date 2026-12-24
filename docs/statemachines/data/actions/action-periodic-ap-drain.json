@@ -103,7 +103,7 @@
         "gm_AddTime"
       ],
       "doc": "The character loses f_ac action points and the next day follows: due time = now + 24 hours.",
-      "src": "he_RunPeriodicApDrain.c:28"
+      "src": "he_RunPeriodicApDrain.c:33"
     },
     {
       "from": "cancelled",

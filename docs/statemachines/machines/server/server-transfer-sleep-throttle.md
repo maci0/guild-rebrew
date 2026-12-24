@@ -44,8 +44,8 @@ stateDiagram-v2
 | 1 | Pass with sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `server.c:136` |
 | 2 | Pass without sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `server.c:136` |
 | 3 | Pass without sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `server.c:136` |
-| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:485` |
-| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:485` |
+| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:487` |
+| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:487` |
 
 ## Events
 

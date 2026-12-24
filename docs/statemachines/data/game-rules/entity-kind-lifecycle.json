@@ -485,7 +485,7 @@
         "cut_FreeCutscene"
       ],
       "doc": "A local human player (kind 6) died without an heir while another kind 6 record still lives: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed. A dead kind 7 slot is not changed here.",
-      "src": "gm_ResetDynastySlot.c:101"
+      "src": "gm_ResetDynastySlot.c:102"
     },
     {
       "from": "player",
@@ -496,14 +496,14 @@
         "game_over = 1"
       ],
       "doc": "No living human player is left, so the game ends.",
-      "src": "gm_ResetDynastySlot.c:79"
+      "src": "gm_ResetDynastySlot.c:80"
     },
     {
       "from": "player",
       "to": "player",
       "event": "dynasty-lost",
       "doc": "The slot is alive or is of kind 7; nothing changes.",
-      "src": "gm_ResetDynastySlot.c:82"
+      "src": "gm_ResetDynastySlot.c:83"
     }
   ],
   "notes": [

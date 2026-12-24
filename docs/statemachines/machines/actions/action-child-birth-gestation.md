@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunChildBirth` | native disassembly | NEAR_MATCHING | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
+| `he_RunChildBirth` | native disassembly | RELOC | GOLDTL `0x005513d0` | [`he_RunChildBirth.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunChildBirth.c) |
 
 ## Notes
 

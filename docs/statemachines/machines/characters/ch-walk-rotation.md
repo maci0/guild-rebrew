@@ -51,9 +51,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath.c:181). |  |  | `ch_UpdateWalkOnPath.c:220` |
-| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_UpdateWalkOnPath.c:220` |
-| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_UpdateWalkOnPath.c:220` |
+| 0 | any state | new-waypoint | `yaw_mrad < 0` | Turning, yaw negative (+0x108 < 0) | Also the exact end retarget, which stores -1.0 (ch_UpdateWalkOnPath.c:178). |  |  | `ch_UpdateWalkOnPath.c:217` |
+| 1 | any state | new-waypoint | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The new waypoint lies on the positive side of the character's heading. |  |  | `ch_UpdateWalkOnPath.c:217` |
+| 2 | any state | new-waypoint |  | Straight (+0x108 == 0) | The new waypoint lies straight ahead. |  |  | `ch_UpdateWalkOnPath.c:217` |
 | 3 | Turning, yaw negative (+0x108 < 0) | rotate | `abs(yaw_mrad) <= 40` | Straight (+0x108 == 0) | The remaining angle is small enough to snap the character onto the waypoint heading. |  | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation.c:35` |
 | 4 | Turning, yaw negative (+0x108 < 0) | rotate | `clamped` | Straight (+0x108 == 0) | The turn step of this frame covers the rest of the angle, so the turn ends. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation.c:68` |
 | 5 | Turning, yaw negative (+0x108 < 0) | rotate | `yaw_mrad > 0` | Turning, yaw positive (+0x108 > 0) | The fresh yaw overwrites +0x108, sign included. | `slow_ramp = abs(yaw_mrad) > 2094` | `d3_SetObjectEulerRotation` | `ch_WalkOnPathRotation.c:32` |

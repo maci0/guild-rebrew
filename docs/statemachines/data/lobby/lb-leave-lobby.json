@@ -168,7 +168,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby loop closes the guest's connection.",
-      "src": "server.c:377"
+      "src": "server.c:379"
     },
     {
       "from": "announced",
@@ -176,7 +176,7 @@
       "event": "loop",
       "guard": "is_host",
       "doc": "The lobby loop sees that the host asked to leave and ends the whole session.",
-      "src": "server.c:372"
+      "src": "server.c:374"
     }
   ],
   "notes": [

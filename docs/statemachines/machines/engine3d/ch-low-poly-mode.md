@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 2 Stand-ins on (option 0) | `2` | normal | Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:279); the exact visual difference was not read. |  |
+| 2 Stand-ins on (option 0) | `2` | normal | Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:280); the exact visual difference was not read. |  |
 | 1 Stand-ins on (option 1) | `1` | normal | Every character has a low poly stand-in, in the variant ch_Updatelowpoly selects for value 1. |  |
 | 0 Stand-ins off (option 2) | `0` | initial | Characters are always drawn with their full model; ch_CreateMesh and ch_Updatelowpoly skip the low poly path. |  |
 

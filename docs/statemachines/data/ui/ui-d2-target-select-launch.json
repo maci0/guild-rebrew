@@ -205,7 +205,7 @@
         "d2_ConfirmGrabpflege"
       ],
       "doc": "Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege.",
-      "src": "d2_StartGrabpflege.c:22"
+      "src": "d2_StartGrabpflege.c:23"
     },
     {
       "from": "check",
@@ -232,7 +232,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Camera and UI mode are ended.",
-      "src": "d2_StartGrabpflege.c:29"
+      "src": "d2_StartGrabpflege.c:30"
     }
   ],
   "notes": [

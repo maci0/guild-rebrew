@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player enters the main hall of the Rathaus (town hall). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRathausMenu.c:22` |
-| 1 | Menu loop | key-14 | `cheat` | Menu loop | Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics. | `opened = 4` | `d2_ShowTaxStatistics` | `d2_RunRathausMenu.c:43` |
-| 2 | Menu loop | click-geb-kaufen | `tut_200` | Menu loop | Opens the list of buildings the town has for sale. | `opened = 1` | `d2_OpenRathausGebInfo` | `d2_RunRathausMenu.c:47` |
-| 3 | Menu loop | click-tagesordnung | `tut_400` | Menu loop | Opens the agenda of the next council session. | `opened = 2` | `d2_OpenTagesordnungDialog` | `d2_RunRathausMenu.c:50` |
-| 4 | Menu loop | click-amt-info | `tut_800` | Menu loop | Opens the menu that shows the town offices and their candidates. | `opened = 3` | `d2_RunAmtCandidatesMenu` | `d2_RunRathausMenu.c:53` |
-| 5 | Menu loop | loop-end |  | Closed | The player leaves the town hall. |  |  | `d2_RunRathausMenu.c:23` |
+| 0 | Not running | enter |  | Menu loop | The player enters the main hall of the Rathaus (town hall). | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunRathausMenu.c:20` |
+| 1 | Menu loop | key-14 | `cheat` | Menu loop | Developer shortcut: with the all entities controllable cheat on, the key with scancode 0x14 opens the tax statistics. | `opened = 4` | `d2_ShowTaxStatistics` | `d2_RunRathausMenu.c:41` |
+| 2 | Menu loop | click-geb-kaufen | `tut_200` | Menu loop | Opens the list of buildings the town has for sale. | `opened = 1` | `d2_OpenRathausGebInfo` | `d2_RunRathausMenu.c:45` |
+| 3 | Menu loop | click-tagesordnung | `tut_400` | Menu loop | Opens the agenda of the next council session. | `opened = 2` | `d2_OpenTagesordnungDialog` | `d2_RunRathausMenu.c:48` |
+| 4 | Menu loop | click-amt-info | `tut_800` | Menu loop | Opens the menu that shows the town offices and their candidates. | `opened = 3` | `d2_RunAmtCandidatesMenu` | `d2_RunRathausMenu.c:51` |
+| 5 | Menu loop | loop-end |  | Closed | The player leaves the town hall. |  |  | `d2_RunRathausMenu.c:21` |
 
 ## Events
 

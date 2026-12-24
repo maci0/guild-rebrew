@@ -130,7 +130,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been read and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:25"
+      "src": "io_CloseRegistryKey.c:10"
     },
     {
       "from": "open-write",
@@ -140,7 +140,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been stored and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:25"
+      "src": "io_CloseRegistryKey.c:10"
     }
   ],
   "notes": [

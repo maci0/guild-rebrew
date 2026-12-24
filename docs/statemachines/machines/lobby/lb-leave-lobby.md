@@ -54,8 +54,8 @@ stateDiagram-v2
 | 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:271` |
 | 2 | Validate | automatic |  | Marked and announced | The leave is accepted. The broadcast names the leaver and says whether the host is gone (lobbycommands.c:277-292). | `host_left = is_host`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:275` |
 | 3 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:273` |
-| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `server.c:377` |
-| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `server.c:372` |
+| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `server.c:379` |
+| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `server.c:374` |
 
 ## Events
 

@@ -141,7 +141,7 @@
         "gm_GetElapsedMinutes",
         "d2_SetElementValue"
       ],
-      "src": "d2_ShowBlutracheDialog.c:165",
+      "src": "d2_ShowBlutracheDialog.c:164",
       "doc": "On opening, the action is already under way, so the player only sees its progress."
     },
     {
@@ -157,7 +157,7 @@
         "gm_GetElapsedMinutes",
         "d2_SetElementValue"
       ],
-      "src": "d2_ShowBlutracheDialog.c:162",
+      "src": "d2_ShowBlutracheDialog.c:161",
       "doc": "On opening, the action is booked but has not begun; the player sees the planned time."
     },
     {
@@ -173,7 +173,7 @@
         "d2_GetControlValue",
         "io_AppendText"
       ],
-      "src": "d2_ShowBlutracheDialog.c:169",
+      "src": "d2_ShowBlutracheDialog.c:168",
       "doc": "On opening, nothing is booked, so the player can pick an option with the slider."
     },
     {
@@ -187,7 +187,7 @@
       "calls": [
         "he_HasActiveAction0xa0"
       ],
-      "src": "d2_ShowBlutracheDialog.c:165",
+      "src": "d2_ShowBlutracheDialog.c:164",
       "doc": "The booked action has begun since the last refresh."
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "he_HasActiveAction0xa0"
       ],
-      "src": "d2_ShowBlutracheDialog.c:162",
+      "src": "d2_ShowBlutracheDialog.c:161",
       "doc": "An action was booked since the last refresh, so the choice is locked."
     },
     {
@@ -216,7 +216,7 @@
         "d2_GetControlValue",
         "io_AppendText"
       ],
-      "src": "d2_ShowBlutracheDialog.c:169",
+      "src": "d2_ShowBlutracheDialog.c:168",
       "doc": "The player moved the slider; the text shows the newly selected option and its action point cost."
     },
     {
@@ -227,7 +227,7 @@
       "actions": [
         "textId = 0x41f9"
       ],
-      "src": "d2_ShowBlutracheDialog.c:165",
+      "src": "d2_ShowBlutracheDialog.c:164",
       "doc": "The booked action has now begun."
     },
     {
@@ -240,7 +240,7 @@
         "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3",
         "textId = 0x41f5"
       ],
-      "src": "d2_ShowBlutracheDialog.c:169",
+      "src": "d2_ShowBlutracheDialog.c:168",
       "doc": "The booked action is gone, so a new choice is possible."
     },
     {
@@ -253,7 +253,7 @@
         "cost = slider < 4 ? 2 : slider >= 7 ? 4 : 3",
         "textId = 0x41f5"
       ],
-      "src": "d2_ShowBlutracheDialog.c:169",
+      "src": "d2_ShowBlutracheDialog.c:168",
       "doc": "The action has finished, so a new choice is possible."
     },
     {
@@ -272,7 +272,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player books the play. Charges cost action points and sends command 0xa0 with flag 2, the building id and the option index.",
-      "src": "d2_ShowBlutracheDialog.c:189"
+      "src": "d2_ShowBlutracheDialog.c:188"
     },
     {
       "from": "choose",
@@ -282,7 +282,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_ShowBlutracheDialog.c:202",
+      "src": "d2_ShowBlutracheDialog.c:201",
       "doc": "The player cancels with the second button."
     },
     {
@@ -293,7 +293,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_ShowBlutracheDialog.c:184",
+      "src": "d2_ShowBlutracheDialog.c:183",
       "doc": "The player right clicks to leave the dialog."
     }
   ],

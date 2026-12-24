@@ -142,7 +142,7 @@
       "to": "load-next",
       "event": "pump",
       "guard": "queued > 0",
-      "src": "server.c:1486",
+      "src": "server.c:1488",
       "doc": "A queued command is ready and the buffer is free."
     },
     {
@@ -152,14 +152,14 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1236",
+      "src": "server.c:1238",
       "doc": "There is nothing to tell this player at the moment."
     },
     {
       "from": "sending",
       "to": "send-try",
       "event": "pump",
-      "src": "server.c:1481",
+      "src": "server.c:1483",
       "doc": "The rest of a partly sent command is tried again."
     },
     {
@@ -173,7 +173,7 @@
         "list_unlink_relink",
         "srv_SendPlayerData"
       ],
-      "src": "server.c:1494",
+      "src": "server.c:1496",
       "doc": "The next command is copied into the send buffer."
     },
     {
@@ -187,7 +187,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "Log \"Connection timed out.\".",
-      "src": "server.c:1249"
+      "src": "server.c:1251"
     },
     {
       "from": "send-try",
@@ -196,7 +196,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1247",
+      "src": "server.c:1249",
       "doc": "The socket took nothing and the client still has time."
     },
     {
@@ -206,7 +206,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1256",
+      "src": "server.c:1258",
       "doc": "The socket is full right now."
     },
     {
@@ -220,7 +220,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "No winsock error text is logged on this path.",
-      "src": "server.c:1259"
+      "src": "server.c:1261"
     },
     {
       "from": "send-try",
@@ -230,7 +230,7 @@
         "tx = 0",
         "sent_packets++"
       ],
-      "src": "server.c:1266",
+      "src": "server.c:1268",
       "doc": "The whole command is on its way to the player."
     },
     {
@@ -240,14 +240,14 @@
         "tx += n",
         "ret = 0"
       ],
-      "src": "server.c:1263",
+      "src": "server.c:1265",
       "doc": "Only part of the command went out."
     },
     {
       "from": "sent",
       "to": "load-next",
       "guard": "queued > 0",
-      "src": "server.c:1486",
+      "src": "server.c:1488",
       "doc": "More commands wait, so the next one follows at once."
     },
     {
@@ -256,7 +256,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1487",
+      "src": "server.c:1489",
       "doc": "The player has been sent everything that was waiting."
     }
   ],
@@ -264,6 +264,6 @@
     "The send buffer is at conn + 0xb1. The length is the word at offset 1 of the command, written by srv_PutConnSCommand from ahm_GetCommandPayloadSize.",
     "A partial send leaves flag 0x100 clear. Queued commands then wait for the next pump.",
     "A return of -1 ends the server thread in every phase.",
-    "SERVERDE iterates the slots by index and passes the saved node pointer to list_unlink_relink (server.c:1491)."
+    "SERVERDE iterates the slots by index and passes the saved node pointer to list_unlink_relink (server.c:1493)."
   ]
 }

@@ -257,7 +257,7 @@
         "AIL_digital_handle_release"
       ],
       "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
-      "src": "msx_ReleaseDigitalHandle.c:17"
+      "src": "msx_ReleaseDigitalHandle.c:16"
     },
     {
       "from": "suspended",

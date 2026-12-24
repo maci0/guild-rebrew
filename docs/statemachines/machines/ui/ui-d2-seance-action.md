@@ -102,7 +102,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSeanceAction` | native disassembly | NEAR_MATCHING | GOLDTL `0x0058ee70` | [`d2_RunSeanceAction.c`](../../../../src/Develop/Units/d2.v1/d2_RunSeanceAction.c) |
+| `d2_RunSeanceAction` | native disassembly | RELOC | GOLDTL `0x0058ee70` | [`d2_RunSeanceAction.c`](../../../../src/Develop/Units/d2.v1/d2_RunSeanceAction.c) |
 
 ## Sub-machines
 

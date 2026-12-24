@@ -119,7 +119,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunRathausMenu.c:22",
+      "src": "d2_RunRathausMenu.c:20",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -133,7 +133,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunRathausMenu.c:43",
+      "src": "d2_RunRathausMenu.c:41",
       "calls": [
         "d2_ShowTaxStatistics"
       ],
@@ -147,7 +147,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRathausMenu.c:47",
+      "src": "d2_RunRathausMenu.c:45",
       "calls": [
         "d2_OpenRathausGebInfo"
       ],
@@ -161,7 +161,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRathausMenu.c:50",
+      "src": "d2_RunRathausMenu.c:48",
       "calls": [
         "d2_OpenTagesordnungDialog"
       ],
@@ -175,7 +175,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunRathausMenu.c:53",
+      "src": "d2_RunRathausMenu.c:51",
       "calls": [
         "d2_RunAmtCandidatesMenu"
       ],
@@ -185,7 +185,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRathausMenu.c:23",
+      "src": "d2_RunRathausMenu.c:21",
       "doc": "The player leaves the town hall."
     }
   ]

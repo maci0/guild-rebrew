@@ -154,20 +154,20 @@
       "to": "route",
       "event": "enter",
       "doc": "A character uses the interrogation privilege of its office.",
-      "src": "d2_OpenVerhoerDialog.c:52"
+      "src": "d2_OpenVerhoerDialog.c:51"
     },
     {
       "from": "route",
       "to": "ai",
       "guard": "!is_player",
       "doc": "The character is not the human player, so the decision is made without any UI.",
-      "src": "d2_OpenVerhoerDialog.c:52"
+      "src": "d2_OpenVerhoerDialog.c:51"
     },
     {
       "from": "route",
       "to": "player-check",
       "doc": "The character is the human player, so the dialog path is taken.",
-      "src": "d2_OpenVerhoerDialog.c:69"
+      "src": "d2_OpenVerhoerDialog.c:68"
     },
     {
       "from": "ai",
@@ -177,7 +177,7 @@
         "ret = 0x20"
       ],
       "doc": "The computer character already has an interrogation or blackmail running (flag 0x100), so the request is refused.",
-      "src": "d2_OpenVerhoerDialog.c:53"
+      "src": "d2_OpenVerhoerDialog.c:52"
     },
     {
       "from": "ai",
@@ -187,7 +187,7 @@
         "ret = 0x20"
       ],
       "doc": "The computer character has fewer than the 4 action points the interrogation costs, so the request is refused.",
-      "src": "d2_OpenVerhoerDialog.c:56"
+      "src": "d2_OpenVerhoerDialog.c:55"
     },
     {
       "from": "ai",
@@ -200,7 +200,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The requested target does not exist or is not a valid person. The caller is told there is no target.",
-      "src": "d2_OpenVerhoerDialog.c:59"
+      "src": "d2_OpenVerhoerDialog.c:58"
     },
     {
       "from": "ai",
@@ -212,7 +212,7 @@
         "amt_SendAction0x45"
       ],
       "doc": "All checks pass. The computer character's interrogation order is sent.",
-      "src": "d2_OpenVerhoerDialog.c:66"
+      "src": "d2_OpenVerhoerDialog.c:65"
     },
     {
       "from": "player-check",
@@ -225,7 +225,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already has an interrogation or blackmail running. A message box says so and the handler reports that it is blocked.",
-      "src": "d2_OpenVerhoerDialog.c:71"
+      "src": "d2_OpenVerhoerDialog.c:70"
     },
     {
       "from": "player-check",
@@ -234,7 +234,7 @@
         "d2_RunOfficeListDialog"
       ],
       "doc": "The player may use the privilege. The office list opens so a target can be picked.",
-      "src": "d2_OpenVerhoerDialog.c:78"
+      "src": "d2_OpenVerhoerDialog.c:77"
     },
     {
       "from": "pick",
@@ -244,7 +244,7 @@
         "ret = 2"
       ],
       "doc": "The player left the office list without picking anyone. Nothing is ordered.",
-      "src": "d2_OpenVerhoerDialog.c:79"
+      "src": "d2_OpenVerhoerDialog.c:78"
     },
     {
       "from": "pick",
@@ -257,7 +257,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player picked a target. The confirm scroll appears.",
-      "src": "d2_OpenVerhoerDialog.c:82"
+      "src": "d2_OpenVerhoerDialog.c:81"
     },
     {
       "from": "open",
@@ -274,7 +274,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player presses OK and has the 4 action points. The interrogation order is sent and the game waits until the server has processed it.",
-      "src": "d2_OpenVerhoerDialog.c:92"
+      "src": "d2_OpenVerhoerDialog.c:91"
     },
     {
       "from": "open",
@@ -284,7 +284,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player presses OK with fewer than 4 action points. d2_CheckActionBlocker shows message 0x74, nothing is sent and the dialog stays open.",
-      "src": "d2_OpenVerhoerDialog.c:92"
+      "src": "d2_OpenVerhoerDialog.c:91"
     },
     {
       "from": "open",
@@ -294,7 +294,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenVerhoerDialog.c:100"
+      "src": "d2_OpenVerhoerDialog.c:99"
     },
     {
       "from": "open",
@@ -304,7 +304,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenVerhoerDialog.c:104"
+      "src": "d2_OpenVerhoerDialog.c:103"
     },
     {
       "from": "open",
@@ -314,7 +314,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenVerhoerDialog.c:107"
+      "src": "d2_OpenVerhoerDialog.c:106"
     }
   ]
 }

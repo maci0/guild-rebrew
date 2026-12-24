@@ -208,7 +208,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "menu",
@@ -219,7 +219,7 @@
         "d2_RunAlternLassenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:66"
+      "src": "d2_RunFriedhofActions.c:60"
     },
     {
       "from": "menu",
@@ -230,7 +230,7 @@
         "d2_ShowHauntingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:69"
+      "src": "d2_RunFriedhofActions.c:63"
     },
     {
       "from": "menu",
@@ -241,7 +241,7 @@
         "d2_RunRohstoffsuchenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:72"
+      "src": "d2_RunFriedhofActions.c:66"
     },
     {
       "from": "menu",
@@ -252,7 +252,7 @@
         "d2_StartGrabpflege"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:75"
+      "src": "d2_RunFriedhofActions.c:69"
     },
     {
       "from": "menu",
@@ -263,7 +263,7 @@
         "d2_OpenFriedhofGehilfenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:78"
+      "src": "d2_RunFriedhofActions.c:72"
     },
     {
       "from": "menu",
@@ -274,7 +274,7 @@
         "d2_RunDeathPactDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:81"
+      "src": "d2_RunFriedhofActions.c:75"
     },
     {
       "from": "menu",
@@ -285,7 +285,7 @@
         "d2_RunLiegeplanDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:84"
+      "src": "d2_RunFriedhofActions.c:78"
     },
     {
       "from": "menu",
@@ -296,7 +296,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:87"
+      "src": "d2_RunFriedhofActions.c:81"
     },
     {
       "from": "menu",
@@ -307,7 +307,7 @@
         "d2_RunGraveyardDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofActions.c:91"
+      "src": "d2_RunFriedhofActions.c:85"
     },
     {
       "from": "menu",
@@ -318,7 +318,7 @@
         "d2_RunAlternLassenDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:96"
+      "src": "d2_RunFriedhofActions.c:90"
     },
     {
       "from": "menu",
@@ -329,7 +329,7 @@
         "d2_RunDeathPactDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:99"
+      "src": "d2_RunFriedhofActions.c:93"
     },
     {
       "from": "menu",
@@ -340,7 +340,7 @@
         "d2_OpenFriedhofFogDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:102"
+      "src": "d2_RunFriedhofActions.c:96"
     },
     {
       "from": "menu",
@@ -351,7 +351,7 @@
         "d2_ShowHauntingDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:105"
+      "src": "d2_RunFriedhofActions.c:99"
     },
     {
       "from": "menu",
@@ -362,7 +362,7 @@
         "d2_StartGrabpflege"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:108"
+      "src": "d2_RunFriedhofActions.c:102"
     },
     {
       "from": "menu",
@@ -373,7 +373,7 @@
         "d2_RunGraveyardDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:111"
+      "src": "d2_RunFriedhofActions.c:105"
     },
     {
       "from": "menu",
@@ -384,84 +384,84 @@
         "d2_OpenFriedhofGehilfenDialog"
       ],
       "doc": "In debug control mode this key opens the dialog without a click.",
-      "src": "d2_RunFriedhofActions.c:114"
+      "src": "d2_RunFriedhofActions.c:108"
     },
     {
       "from": "in-altern",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-heimsuchung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-zutaten",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-graeber",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-gehilfen",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-versicherung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-liegeplan",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-transport",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-grab-mieten",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "in-fog",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFriedhofActions.c:49"
+      "src": "d2_RunFriedhofActions.c:42"
     }
   ],
   "notes": [

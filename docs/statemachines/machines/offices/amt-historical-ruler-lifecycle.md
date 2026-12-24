@@ -53,7 +53,7 @@ stateDiagram-v2
 | 4 | Ruler in office | retire-check |  | Ruler in office | The current ruler's end year is still ahead, so he stays in office. |  |  | `amt_RetireExpiredRulers.c:51` |
 | 5 | Ruler in office | ruler-killed |  | Slot empty | A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached. |  | `amt_ClearEntityOffices` | `spiel.c:4115` |
 | 6 | Removal sent | ruler-killed |  | Slot empty | The requested kill of the retired ruler clears his slot as well. |  | `amt_ClearEntityOffices` | `spiel.c:4115` |
-| 7 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `aemter.c:1155` |
+| 7 | Removal sent | command-applied |  | Slot empty | The ruler slot is empty again and the next historical ruler can be spawned. |  |  | `aemter.c:1153` |
 
 ## Events
 

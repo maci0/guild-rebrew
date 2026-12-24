@@ -150,14 +150,14 @@
       "to": "check",
       "event": "enter",
       "doc": "The player opens the statistics panel from the HUD.",
-      "src": "d2_OpenPlayerStats.c:91"
+      "src": "d2_OpenPlayerStats.c:95"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "!tutorial_allows",
       "doc": "The tutorial does not allow the statistics panel right now, so the request is ignored.",
-      "src": "d2_OpenPlayerStats.c:91"
+      "src": "d2_OpenPlayerStats.c:95"
     },
     {
       "from": "check",
@@ -174,27 +174,27 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The panel is allowed. The tutorial is told, the frame and the three sub pages are built and the saved tab is preselected. Without a masters list form the masters button is disabled.",
-      "src": "d2_OpenPlayerStats.c:94"
+      "src": "d2_OpenPlayerStats.c:98"
     },
     {
       "from": "restore",
       "to": "tab0",
       "guard": "saved_tab == 0",
       "doc": "Last time the player left the panel on the money tab, so it is shown first.",
-      "src": "d2_OpenPlayerStats.c:116"
+      "src": "d2_OpenPlayerStats.c:120"
     },
     {
       "from": "restore",
       "to": "tab1",
       "guard": "saved_tab == 1",
       "doc": "Last time the player left the panel on the buildings tab, so it is shown first.",
-      "src": "d2_OpenPlayerStats.c:116"
+      "src": "d2_OpenPlayerStats.c:120"
     },
     {
       "from": "restore",
       "to": "tab2",
       "doc": "Last time the player left the panel on the masters tab, so it is shown first.",
-      "src": "d2_OpenPlayerStats.c:116"
+      "src": "d2_OpenPlayerStats.c:120"
     },
     {
       "from": "tab1",
@@ -204,7 +204,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the money tab. The buildings list is hidden and the money page appears.",
-      "src": "d2_OpenPlayerStats.c:125"
+      "src": "d2_OpenPlayerStats.c:129"
     },
     {
       "from": "tab2",
@@ -214,7 +214,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the money tab. The masters list is hidden and the money page appears.",
-      "src": "d2_OpenPlayerStats.c:125"
+      "src": "d2_OpenPlayerStats.c:129"
     },
     {
       "from": "tab0",
@@ -224,7 +224,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the buildings tab. The money page is hidden and the buildings list appears.",
-      "src": "d2_OpenPlayerStats.c:130"
+      "src": "d2_OpenPlayerStats.c:134"
     },
     {
       "from": "tab2",
@@ -234,7 +234,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the buildings tab. The masters list is hidden and the buildings list appears.",
-      "src": "d2_OpenPlayerStats.c:130"
+      "src": "d2_OpenPlayerStats.c:134"
     },
     {
       "from": "tab0",
@@ -245,7 +245,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the masters tab. The money page is hidden and the masters list with wage gauges appears.",
-      "src": "d2_OpenPlayerStats.c:135"
+      "src": "d2_OpenPlayerStats.c:139"
     },
     {
       "from": "tab1",
@@ -256,7 +256,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks the masters tab. The buildings list is hidden and the masters list with wage gauges appears.",
-      "src": "d2_OpenPlayerStats.c:135"
+      "src": "d2_OpenPlayerStats.c:139"
     },
     {
       "from": "tab1",
@@ -267,7 +267,7 @@
         "d2_ShowBuildingStatsDetail"
       ],
       "doc": "The player clicks a building row. The panel is hidden and the detail statistics of that building open on top.",
-      "src": "d2_OpenPlayerStats.c:150"
+      "src": "d2_OpenPlayerStats.c:154"
     },
     {
       "from": "detail",
@@ -277,7 +277,7 @@
         "d2_SetGroupVisibility"
       ],
       "doc": "The player closed the building detail view. The statistics panel becomes visible again on the buildings tab.",
-      "src": "d2_OpenPlayerStats.c:163"
+      "src": "d2_OpenPlayerStats.c:167"
     },
     {
       "from": "tab2",
@@ -287,7 +287,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The player presses the scrollbar down arrow. The masters list moves one step down.",
-      "src": "d2_OpenPlayerStats.c:173"
+      "src": "d2_OpenPlayerStats.c:177"
     },
     {
       "from": "tab2",
@@ -297,7 +297,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The player presses the scrollbar up arrow. The masters list moves one step up.",
-      "src": "d2_OpenPlayerStats.c:177"
+      "src": "d2_OpenPlayerStats.c:181"
     },
     {
       "from": "tab0",
@@ -307,7 +307,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats.c:121"
+      "src": "d2_OpenPlayerStats.c:125"
     },
     {
       "from": "tab1",
@@ -317,7 +317,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats.c:121"
+      "src": "d2_OpenPlayerStats.c:125"
     },
     {
       "from": "tab2",
@@ -327,7 +327,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenPlayerStats.c:121"
+      "src": "d2_OpenPlayerStats.c:125"
     },
     {
       "from": "tab0",
@@ -343,7 +343,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the money tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats.c:205"
+      "src": "d2_OpenPlayerStats.c:211"
     },
     {
       "from": "tab1",
@@ -359,7 +359,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the buildings tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats.c:205"
+      "src": "d2_OpenPlayerStats.c:211"
     },
     {
       "from": "tab2",
@@ -375,7 +375,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The panel closes while the masters tab is shown. That tab is remembered for the next opening and the tutorial is told.",
-      "src": "d2_OpenPlayerStats.c:205"
+      "src": "d2_OpenPlayerStats.c:211"
     }
   ],
   "notes": [

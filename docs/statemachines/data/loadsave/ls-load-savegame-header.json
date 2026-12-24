@@ -118,7 +118,7 @@
         "m_alloc"
       ],
       "doc": "The file is empty or unreadable.",
-      "src": "loadsave.c:1421"
+      "src": "loadsave.c:1413"
     },
     {
       "from": "version",
@@ -128,7 +128,7 @@
         "m_alloc"
       ],
       "doc": "The format version is known.",
-      "src": "loadsave.c:1424"
+      "src": "loadsave.c:1416"
     },
     {
       "from": "basic",
@@ -139,7 +139,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the basic fields.",
-      "src": "loadsave.c:1425"
+      "src": "loadsave.c:1417"
     },
     {
       "from": "basic",
@@ -147,7 +147,7 @@
       "event": "step",
       "guard": "version >= 0x10028",
       "doc": "The file is new enough to hold session fields and a preview.",
-      "src": "loadsave.c:1442"
+      "src": "loadsave.c:1434"
     },
     {
       "from": "basic",
@@ -157,7 +157,7 @@
         "m_FreeTracked"
       ],
       "doc": "A very old file has neither session fields nor a preview.",
-      "src": "loadsave.c:1510"
+      "src": "loadsave.c:1502"
     },
     {
       "from": "extended",
@@ -168,14 +168,14 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the session fields.",
-      "src": "loadsave.c:1443"
+      "src": "loadsave.c:1435"
     },
     {
       "from": "extended",
       "to": "preview",
       "event": "step",
       "doc": "The session fields are read.",
-      "src": "loadsave.c:1497"
+      "src": "loadsave.c:1489"
     },
     {
       "from": "preview",
@@ -186,7 +186,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the preview picture.",
-      "src": "loadsave.c:1497"
+      "src": "loadsave.c:1489"
     },
     {
       "from": "preview",
@@ -197,7 +197,7 @@
         "m_FreeTracked"
       ],
       "doc": "The preview is stored in ls_SavePreviewPixels (client only).",
-      "src": "loadsave.c:1510"
+      "src": "loadsave.c:1502"
     },
     {
       "from": "tail",
@@ -208,7 +208,7 @@
         "ret = 0"
       ],
       "doc": "The game no longer reads this format.",
-      "src": "loadsave.c:1513"
+      "src": "loadsave.c:1505"
     },
     {
       "from": "tail",
@@ -219,7 +219,7 @@
         "ret = 0"
       ],
       "doc": "The file ends inside the tail fields.",
-      "src": "loadsave.c:1517"
+      "src": "loadsave.c:1509"
     },
     {
       "from": "tail",
@@ -229,12 +229,12 @@
         "ret = 1"
       ],
       "doc": "Everything about the savegame is known: version, title, options and preview picture.",
-      "src": "loadsave.c:1533"
+      "src": "loadsave.c:1525"
     }
   ],
   "notes": [
     "Field meanings named here come from users of the header: ls_LoadNetworkSaveHeader reads +0x31 as player count, +0x40 and +0x50 as first and last name, +0x60, +0x63, +0x64 and +0x6c as session settings. The flag byte at +4 is tested with 2 and 4 by srv_RecvGame, ls_WaitAndLoadNetSave and ServerMainThread. Other fields are not named.",
-    "Every early return 0 before loadsave.c:1510 leaves the 0xe100 byte scratch buffer allocated.",
-    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (loadsave.c:1406). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
+    "Every early return 0 before loadsave.c:1502 leaves the 0xe100 byte scratch buffer allocated.",
+    "The server build allocates with the tag \"ls:tmp\" and has no pixel conversion (loadsave.c:1398). SERVERDE 0x100111a0, GOLD 0x0051cf10 and GOLDDETL 0x0050b180 build the same function."
   ]
 }

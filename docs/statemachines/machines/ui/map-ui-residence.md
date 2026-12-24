@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBuildingUpgradeDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005c30e0` | [`d2_RunBuildingUpgradeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c) |
+| `d2_RunBuildingUpgradeDialog` | native disassembly | RELOC | GOLDTL `0x005c30e0` | [`d2_RunBuildingUpgradeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c) |
 | `d2_RunCharacterActionsHud` | C source | RELOC | GOLDTL `0x005a07c0` | [`d2_RunCharacterActionsHud.c`](../../../../src/Develop/Units/d2.v1/d2_RunCharacterActionsHud.c) |
 | `d2_RunDomizilKabinettMenu` | C source | RELOC | GOLDTL `0x0058af00` | [`d2_RunDomizilKabinettMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunDomizilKabinettMenu.c) |
 | `d2_RunDomizilKanoneMenu` | C source | RELOC | GOLDTL `0x0058ae60` | [`d2_RunDomizilKanoneMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunDomizilKanoneMenu.c) |

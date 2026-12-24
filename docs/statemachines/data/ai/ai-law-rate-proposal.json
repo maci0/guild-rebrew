@@ -96,7 +96,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:69, 72, 77).",
+      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:68, 71, 76).",
       "min": 0,
       "max": 2
     },
@@ -229,7 +229,7 @@
       ],
       "returns": "0",
       "doc": "Law 10 is not touched before year 10 or while none of the four building types exists.",
-      "src": "ai_EvaluateLaw0x0a.c:36"
+      "src": "ai_EvaluateLaw0x0a.c:35"
     },
     {
       "from": "*",
@@ -249,7 +249,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well above the target.",
-      "src": "ai_EvaluateLaw0x0a.c:71"
+      "src": "ai_EvaluateLaw0x0a.c:70"
     },
     {
       "from": "*",
@@ -267,7 +267,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well below the target.",
-      "src": "ai_EvaluateLaw0x0a.c:76"
+      "src": "ai_EvaluateLaw0x0a.c:75"
     },
     {
       "from": "*",
@@ -278,7 +278,7 @@
       ],
       "returns": "0",
       "doc": "Law 10 is within 3 of the target.",
-      "src": "ai_EvaluateLaw0x0a.c:83"
+      "src": "ai_EvaluateLaw0x0a.c:82"
     }
   ],
   "notes": [

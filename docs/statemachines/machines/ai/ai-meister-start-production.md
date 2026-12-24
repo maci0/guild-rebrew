@@ -96,7 +96,7 @@ stateDiagram-v2
 | 17 | Ingredients really in store? | automatic |  | Workers and tasks? | The marks stand as they are. |  |  | `0x0047f29c` |
 | 18 | Workers and tasks? | automatic | `workers == 0 \|\| (marked == 0 && other_rows == 0)` | Trade pass | No free worker or no task: nothing is dispatched and only the trade pass runs. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
 | 19 | Workers and tasks? | automatic |  | Hand out tasks | There are workers and tasks. The clamped task count and the worker count go into the request that ai_DispatchMeisterAction receives. |  | `ai_CancelBlockedActions` `he_AssignActionSlot` | `0x0047f29c` |
-| 20 | Hand out tasks | automatic |  | Trade pass | A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:95-100 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder. | `dispatched = marked + other_rows` | `ai_DispatchMeisterAction` | `0x0047f29c` |
+| 20 | Hand out tasks | automatic |  | Trade pass | A row with flag 0x10 is dispatched as action kind 0x14 when it carries 0x20, as 0x15 when it carries 0x200, and not at all when it carries neither, even if it is marked 8. A row marked 8 without 0x10 is dispatched as production (action kind 4). For kinds 0x14 and 0x15 ai_DispatchMeisterAction.c:96-101 (SIZE_MISMATCH, not checked against native) gives each task workers / tasks of the free workers, the first task also the remainder. | `dispatched = marked + other_rows` | `ai_DispatchMeisterAction` | `0x0047f29c` |
 | 21 | Trade pass | automatic |  | Not in a pass | The pass ends with the trade pass and returns to ai_EvaluateMeister. |  | `ai_MeisterCollectTrans` `ai_MeisterTrade` | `0x0047f29c` |
 
 ## Events
@@ -140,5 +140,5 @@ stateDiagram-v2
 - ai_PlanGoodIngredients can mark further rows with flag 8 (locally made ingredients), so more than one production task can be dispatched. The simulation tracks one chosen row.
 - The owner wish search covers all 0x20 table rows, the scans only ai_ProductionGoodsCount rows.
 - The parent machine ai-master-production and the linked machines ai-collect-building-goods-plan and ai-meister-trade were written by the other part of this slice.
-- Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:94 and :147.
+- Actions 0x14 (HE_KRAEUTER_SAMMELN, gather herbs) and 0x15 (HE_GETIER_FANGEN, catch animals) are handled in ai_DispatchMeisterAction.c:95 and :147.
 - The hour latch works as in ai-meister-building-update-hour-latch.

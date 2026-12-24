@@ -105,14 +105,14 @@
       "to": "check",
       "event": "plot",
       "doc": "Drawing code asks for a point in the current window.",
-      "src": "d2_Plot.c:79"
+      "src": "d2_Plot.c:80"
     },
     {
       "from": "check",
       "to": "skipped",
       "guard": "!window_active",
       "doc": "The current window is not in use, so the point is dropped.",
-      "src": "d2_Plot.c:81"
+      "src": "d2_Plot.c:82"
     },
     {
       "from": "check",
@@ -122,14 +122,14 @@
         "ReportClientMessage"
       ],
       "doc": "The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported.",
-      "src": "d2_Plot.c:84"
+      "src": "d2_Plot.c:85"
     },
     {
       "from": "check",
       "to": "skipped",
       "guard": "!in_bounds",
       "doc": "The brush would cross the window edge, so the point is dropped to avoid writing outside the surface.",
-      "src": "d2_Plot.c:89"
+      "src": "d2_Plot.c:90"
     },
     {
       "from": "check",
@@ -138,7 +138,7 @@
         "d2_LockSurface"
       ],
       "doc": "The point is valid. The window surface is locked for writing.",
-      "src": "d2_Plot.c:91"
+      "src": "d2_Plot.c:92"
     },
     {
       "from": "brush",
@@ -152,7 +152,7 @@
         "d2_UnlockSurface"
       ],
       "doc": "Thin brush: exactly the one pixel is colored.",
-      "src": "d2_Plot.c:94"
+      "src": "d2_Plot.c:95"
     },
     {
       "from": "brush",
@@ -166,7 +166,7 @@
         "d2_UnlockSurface"
       ],
       "doc": "Medium brush: the pixel and its four direct neighbors are colored.",
-      "src": "d2_Plot.c:97"
+      "src": "d2_Plot.c:98"
     },
     {
       "from": "brush",
@@ -180,7 +180,7 @@
         "d2_UnlockSurface"
       ],
       "doc": "Thick brush: a diamond two pixels wide around the point is colored.",
-      "src": "d2_Plot.c:104"
+      "src": "d2_Plot.c:105"
     },
     {
       "from": "brush",
@@ -189,12 +189,12 @@
         "d2_UnlockSurface"
       ],
       "doc": "Any other radius draws nothing. The surface is only locked and unlocked.",
-      "src": "d2_Plot.c:119"
+      "src": "d2_Plot.c:120"
     }
   ],
   "notes": [
     "Line numbers are for the GOLDTL body (lines 76-121).",
-    "d2_PlotRadius is set by other code. This function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts.c:69-154).",
+    "d2_PlotRadius is set by other code. This function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts.c:71-156).",
     "The result of d2_LockSurface is not checked; the pixels are written even when the lock fails."
   ]
 }

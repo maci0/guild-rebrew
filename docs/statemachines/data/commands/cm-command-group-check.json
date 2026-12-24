@@ -112,7 +112,7 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type == 5",
-      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1651.",
+      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1653.",
       "src": "cm_IsQueuedCommandComplete.c:111"
     },
     {
@@ -131,7 +131,7 @@
       "calls": [
         "cm_CheckCommandGroup"
       ],
-      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1656.",
+      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1658.",
       "src": "cm_IsQueuedCommandComplete.c:116"
     },
     {
@@ -139,7 +139,7 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type != 6",
-      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1665.",
+      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1667.",
       "src": "cm_IsQueuedCommandComplete.c:125"
     },
     {
@@ -150,7 +150,7 @@
         "head_mark = 2",
         "member_mark = 2"
       ],
-      "src": "command.c:1978",
+      "src": "command.c:1979",
       "doc": "A member's precondition does not hold."
     },
     {
@@ -160,7 +160,7 @@
         "head_mark = 1",
         "member_mark = 1"
       ],
-      "src": "command.c:1968",
+      "src": "command.c:1969",
       "doc": "Every command of the group may run, so the whole group is accepted."
     },
     {
@@ -174,7 +174,7 @@
       "from": "rejected",
       "to": "no-group",
       "event": "resume",
-      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1729).",
+      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1731).",
       "src": "cm_IsQueuedCommandComplete.c:122"
     }
   ],

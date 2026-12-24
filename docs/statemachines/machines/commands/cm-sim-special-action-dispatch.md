@@ -69,24 +69,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec | `!entity_ok` | Unknown entity, returns -1 | The target character is unknown. | `ret = -1` | `gm_LookupEntityRecordById` | `command.c:8165` |
-| 1 | Idle | exec | `!flag_ok` | ahm_CheckFlag failed, returns -2 | The target character fails the alchemist test. | `ret = -2` | `gm_LookupEntityRecordById` `ahm_CheckFlag` | `command.c:8168` |
-| 2 | Idle | exec | `action == 0x61535263` | 'aSRc' ahm_SearchAndSet | A recipe the alchemist knows gets a new research progress. Code 'aSRc' calls ahm_SearchAndSet. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_SearchAndSet` | `command.c:8173` |
-| 3 | 'aSRc' ahm_SearchAndSet | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8175` |
-| 4 | Idle | exec | `action == 0x61536d53` | 'aSmS' ahm_ClampFloatValue | The alchemist's skill goes up or down by a signed amount and stays between 0.0 and 1.0. Code 'aSmS' calls ahm_ClampFloatValue. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_ClampFloatValue` | `command.c:8176` |
-| 5 | 'aSmS' ahm_ClampFloatValue | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8178` |
-| 6 | Idle | exec | `action == 0x46697245` | 'FirE' ahm_FireEntityAndCleanup | The alchemist is dismissed: the recipes and the laboratory record are cleared and the character is deleted. Code 'FirE' calls ahm_FireEntityAndCleanup. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_FireEntityAndCleanup` | `command.c:8179` |
-| 7 | 'FirE' ahm_FireEntityAndCleanup | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8181` |
-| 8 | Idle | exec | `action == 0x61437353` | 'aCsS' ahm_ApplyColorComponent | One of the four essence values of the laboratory is set. Code 'aCsS' calls ahm_ApplyColorComponent. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_ApplyColorComponent` | `command.c:8182` |
-| 9 | 'aCsS' ahm_ApplyColorComponent | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8184` |
-| 10 | Idle | exec | `action == 0x61616452` | 'aadR' ahm_AllocateEntitySlot | The alchemist learns a new recipe, stored in the first free of six entries. Code 'aadR' calls ahm_AllocateEntitySlot. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_AllocateEntitySlot` | `command.c:8185` |
-| 11 | 'aadR' ahm_AllocateEntitySlot | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8187` |
-| 12 | Idle | exec | `action == 0x61736452` | 'asdR' ahm_SlotClearMatch | The laboratory loses one recipe. Code 'asdR' calls ahm_SlotClearMatch. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_SlotClearMatch` | `command.c:8188` |
-| 13 | 'asdR' ahm_SlotClearMatch | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8190` |
-| 14 | Idle | exec |  | Unknown action, returns -3 | The four character code names no known alchemist action, so nothing is done. | `ret = -3` |  | `command.c:8192` |
-| 15 | Unknown action, returns -3 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8192` |
-| 16 | Unknown entity, returns -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8165` |
-| 17 | ahm_CheckFlag failed, returns -2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8168` |
+| 0 | Idle | exec | `!entity_ok` | Unknown entity, returns -1 | The target character is unknown. | `ret = -1` | `gm_LookupEntityRecordById` | `command.c:8171` |
+| 1 | Idle | exec | `!flag_ok` | ahm_CheckFlag failed, returns -2 | The target character fails the alchemist test. | `ret = -2` | `gm_LookupEntityRecordById` `ahm_CheckFlag` | `command.c:8174` |
+| 2 | Idle | exec | `action == 0x61535263` | 'aSRc' ahm_SearchAndSet | A recipe the alchemist knows gets a new research progress. Code 'aSRc' calls ahm_SearchAndSet. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_SearchAndSet` | `command.c:8179` |
+| 3 | 'aSRc' ahm_SearchAndSet | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8181` |
+| 4 | Idle | exec | `action == 0x61536d53` | 'aSmS' ahm_ClampFloatValue | The alchemist's skill goes up or down by a signed amount and stays between 0.0 and 1.0. Code 'aSmS' calls ahm_ClampFloatValue. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_ClampFloatValue` | `command.c:8182` |
+| 5 | 'aSmS' ahm_ClampFloatValue | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8184` |
+| 6 | Idle | exec | `action == 0x46697245` | 'FirE' ahm_FireEntityAndCleanup | The alchemist is dismissed: the recipes and the laboratory record are cleared and the character is deleted. Code 'FirE' calls ahm_FireEntityAndCleanup. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_FireEntityAndCleanup` | `command.c:8185` |
+| 7 | 'FirE' ahm_FireEntityAndCleanup | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8187` |
+| 8 | Idle | exec | `action == 0x61437353` | 'aCsS' ahm_ApplyColorComponent | One of the four essence values of the laboratory is set. Code 'aCsS' calls ahm_ApplyColorComponent. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_ApplyColorComponent` | `command.c:8188` |
+| 9 | 'aCsS' ahm_ApplyColorComponent | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8190` |
+| 10 | Idle | exec | `action == 0x61616452` | 'aadR' ahm_AllocateEntitySlot | The alchemist learns a new recipe, stored in the first free of six entries. Code 'aadR' calls ahm_AllocateEntitySlot. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_AllocateEntitySlot` | `command.c:8191` |
+| 11 | 'aadR' ahm_AllocateEntitySlot | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8193` |
+| 12 | Idle | exec | `action == 0x61736452` | 'asdR' ahm_SlotClearMatch | The laboratory loses one recipe. Code 'asdR' calls ahm_SlotClearMatch. | `ret = 0` | `gm_LookupEntityRecordById` `ahm_CheckFlag` `ahm_SlotClearMatch` | `command.c:8194` |
+| 13 | 'asdR' ahm_SlotClearMatch | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8196` |
+| 14 | Idle | exec |  | Unknown action, returns -3 | The four character code names no known alchemist action, so nothing is done. | `ret = -3` |  | `command.c:8198` |
+| 15 | Unknown action, returns -3 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8198` |
+| 16 | Unknown entity, returns -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8171` |
+| 17 | ahm_CheckFlag failed, returns -2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:8174` |
 
 ## Events
 
@@ -114,5 +114,5 @@ stateDiagram-v2
 
 - Codes are shown as the characters of the 32 bit constant from high byte to low byte.
 - All callees receive the packet tail at +0x10 and the pointer at +0x65 of the record's building (record + 0x16c). Three also get the building itself.
-- Client slot 0x64 is ahm_DispatchCommand (GOLDTL 0x004cdb90), which lives in the game directory and has its own machine, alchemy-command-dispatch. command.c also holds a client build of cm_ExSimSpecialAction (command.c:8196) that adds a status 2 preset; it has no address in the client inventories.
+- Client slot 0x64 is ahm_DispatchCommand (GOLDTL 0x004cdb90), which lives in the game directory and has its own machine, alchemy-command-dispatch. command.c also holds a client build of cm_ExSimSpecialAction (command.c:8202) that adds a status 2 preset; it has no address in the client inventories.
 - The meanings were read from the function bodies in alchemistry_logic.c. The callee names are inherited labels and partly mislead: ahm_ApplyColorComponent sets an essence value and ahm_AllocateEntitySlot adds a recipe.

@@ -54,7 +54,7 @@
       "event": "update",
       "guard": "clicked != 0",
       "doc": "The hover texts of the market objects are registered, then a clicked object is examined.",
-      "src": "d2_UpdateMarktplatzInteractions.c:46",
+      "src": "d2_UpdateMarktplatzInteractions.c:37",
       "calls": [
         "RegisterStatusText"
       ]
@@ -67,7 +67,7 @@
         "RegisterStatusText"
       ],
       "doc": "The hover texts are registered. Nothing was clicked this frame.",
-      "src": "d2_UpdateMarktplatzInteractions.c:32"
+      "src": "d2_UpdateMarktplatzInteractions.c:23"
     },
     {
       "from": "pick",
@@ -77,7 +77,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the carpenter and smith stall (ob_MARKTSTAND_TISCHLER_SCHMIEDE): its trade panel opens with stall type 0x92.",
-      "src": "d2_UpdateMarktplatzInteractions.c:49"
+      "src": "d2_UpdateMarktplatzInteractions.c:40"
     },
     {
       "from": "pick",
@@ -87,7 +87,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stonemason and innkeeper stall (ob_MARKTSTAND_STEINMETZ_WIRT): its trade panel opens with stall type 0x93.",
-      "src": "d2_UpdateMarktplatzInteractions.c:52"
+      "src": "d2_UpdateMarktplatzInteractions.c:43"
     },
     {
       "from": "pick",
@@ -97,7 +97,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the perfume and herbs stall (ob_MARKTSTAND_PARFUM_KRAEUTER): its trade panel opens with stall type 0x94.",
-      "src": "d2_UpdateMarktplatzInteractions.c:55"
+      "src": "d2_UpdateMarktplatzInteractions.c:46"
     },
     {
       "from": "pick",
@@ -107,7 +107,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the raw materials stall (ob_MARKTSTAND_ROHSTOFFE): its trade panel opens with stall type 0x95.",
-      "src": "d2_UpdateMarktplatzInteractions.c:58"
+      "src": "d2_UpdateMarktplatzInteractions.c:49"
     },
     {
       "from": "pick",
@@ -117,7 +117,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the importer stall (ob_MARKTSTAND_IMPORTEUR): its trade panel opens with stall type 0x96.",
-      "src": "d2_UpdateMarktplatzInteractions.c:61"
+      "src": "d2_UpdateMarktplatzInteractions.c:52"
     },
     {
       "from": "pick",
@@ -127,7 +127,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the church goods stall (ob_MARKTSTAND_KIRCHE): its trade panel opens with stall type 0x97.",
-      "src": "d2_UpdateMarktplatzInteractions.c:64"
+      "src": "d2_UpdateMarktplatzInteractions.c:55"
     },
     {
       "from": "pick",
@@ -137,7 +137,7 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the occult goods stall (ob_MARKTSTAND_OKKULT): its trade panel opens with stall type 0x2db.",
-      "src": "d2_UpdateMarktplatzInteractions.c:67"
+      "src": "d2_UpdateMarktplatzInteractions.c:58"
     },
     {
       "from": "pick",
@@ -147,7 +147,7 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The player clicked the Schwarzes Brett (notice board), by its object name ob_SCHWARZES_BRETT or contact_ob_SCHWARZES_BRETT: the notice board dialog opens.",
-      "src": "d2_UpdateMarktplatzInteractions.c:71"
+      "src": "d2_UpdateMarktplatzInteractions.c:62"
     },
     {
       "from": "pick",
@@ -157,7 +157,7 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stand): the bard's poem dialog opens.",
-      "src": "d2_UpdateMarktplatzInteractions.c:76"
+      "src": "d2_UpdateMarktplatzInteractions.c:67"
     },
     {
       "from": "pick",
@@ -167,17 +167,17 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "Nuernberg only: one of three market spot contacts was clicked. If the spot has a linked building, its raw materials panel (0x95) opens.",
-      "src": "d2_UpdateMarktplatzInteractions.c:79"
+      "src": "d2_UpdateMarktplatzInteractions.c:70"
     },
     {
       "from": "pick",
       "to": "idle",
       "doc": "Any other object is ignored here.",
-      "src": "d2_UpdateMarktplatzInteractions.c:85"
+      "src": "d2_UpdateMarktplatzInteractions.c:76"
     }
   ],
   "notes": [
-    "functions.tsv lists this file for GOLD only. The GOLDTL and GOLDDETL twin is d2_HandleMarketSquareObjects (GOLDTL 0x005a3b30, RELOC, d2_HandleMarketSquareObjects.c:22) with the same logic and the Nuernberg spot fields at +0x1fc and +0x204 instead of +0x1f8 and +0x200; machine ui-d2-market-square-objects models that twin.",
+    "functions.tsv lists this file for GOLD only. The GOLDTL and GOLDDETL twin is d2_HandleMarketSquareObjects (GOLDTL 0x005a3b30, RELOC, d2_HandleMarketSquareObjects.c:13) with the same logic and the Nuernberg spot fields at +0x1fc and +0x204 instead of +0x1f8 and +0x200; machine ui-d2-market-square-objects models that twin.",
     "The three contact_MARKTFLECKEN objects are registered only when the active town is named Nuernberg.",
     "The clicked variable stands for the string compares against sv_ClickedObjekt."
   ]

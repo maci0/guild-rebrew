@@ -113,7 +113,7 @@
         "d3d_LogResultError"
       ],
       "doc": "The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged.",
-      "src": "dd_Dd_vesa.c:308"
+      "src": "dd_Dd_vesa.c:340"
     },
     {
       "from": "mode-3",
@@ -124,7 +124,7 @@
         "m_FreeTracked"
       ],
       "doc": "Releasing again is harmless: every pointer is tested before use.",
-      "src": "dd_Dd_vesa.c:317"
+      "src": "dd_Dd_vesa.c:349"
     },
     {
       "from": "mode-2",
@@ -138,7 +138,7 @@
         "m_FreeTracked"
       ],
       "doc": "The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed.",
-      "src": "dd_Dd_vesa.c:312"
+      "src": "dd_Dd_vesa.c:344"
     },
     {
       "from": "mode-1",
@@ -149,7 +149,7 @@
         "m_FreeTracked"
       ],
       "doc": "Releasing again is harmless: every pointer is tested before use.",
-      "src": "dd_Dd_vesa.c:348"
+      "src": "dd_Dd_vesa.c:380"
     },
     {
       "from": "mode-0",
@@ -159,7 +159,7 @@
         "DeleteObject"
       ],
       "doc": "The GDI object at 0x14650e0 is deleted.",
-      "src": "dd_Dd_vesa.c:379"
+      "src": "dd_Dd_vesa.c:411"
     },
     {
       "from": "*",

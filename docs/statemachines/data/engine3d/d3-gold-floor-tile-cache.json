@@ -212,7 +212,7 @@
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache.c:17"
+      "src": "d3_ResetFloorTileCache.c:18"
     },
     {
       "from": "full",
@@ -226,7 +226,7 @@
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache.c:17"
+      "src": "d3_ResetFloorTileCache.c:18"
     }
   ],
   "notes": [

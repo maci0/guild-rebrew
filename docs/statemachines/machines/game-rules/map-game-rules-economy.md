@@ -106,7 +106,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_TryAutoUpgradeBuildingSlots` | C source | RELOC | GOLDTL `0x00487970` | [`gm_TryAutoUpgradeBuildingSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c) |
-| `gm_UpdateMarketStockSlots` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005017a0` | [`gm_UpdateMarketStockSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c) |
+| `gm_UpdateMarketStockSlots` | native disassembly | RELOC | GOLDTL `0x005017a0` | [`gm_UpdateMarketStockSlots.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c) |
 | `gm_RunGebaeudeVisit` | C source | RELOC | GOLDTL `0x005a76b0` | [`gm_RunGebaeudeVisit.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c) |
 | `gm_GenerateLoanOffers` | C source | RELOC | GOLDTL `0x0050d6d0` | [`gm_GenerateLoanOffers.c`](../../../../src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c) |
 | `eval_ObjektPreis2Credits` | C source | RELOC | GOLDTL `0x0050b980` | [`eval_ObjektPreis2Credits.c`](../../../../src/Develop/DieGildeAddOn/game/eval_ObjektPreis2Credits.c) |

@@ -97,14 +97,14 @@
         "d2_RunGildenkasseDialog"
       ],
       "doc": "The player clicked ob_ZUNFTKASSE (guild cash box) while it is offered, so the game opens d2_RunGildenkasseDialog on top of the room view.",
-      "src": "d2_RunZunftMenu.c:48"
+      "src": "d2_RunZunftMenu.c:47"
     },
     {
       "from": "in-kasse",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZunftMenu.c:48"
+      "src": "d2_RunZunftMenu.c:47"
     },
     {
       "from": "idle",
@@ -118,21 +118,21 @@
         "d2_RunHighOfficePrivilegeDialog"
       ],
       "doc": "The player clicked contact_ZUNFTLEVEL3 while it is offered, so the game opens d2_RunHighOfficePrivilegeDialog on top of the room view.",
-      "src": "d2_RunZunftMenu.c:51"
+      "src": "d2_RunZunftMenu.c:50"
     },
     {
       "from": "in-level3",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZunftMenu.c:51"
+      "src": "d2_RunZunftMenu.c:50"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZunftMenu.c:39"
+      "src": "d2_RunZunftMenu.c:38"
     }
   ],
   "notes": [

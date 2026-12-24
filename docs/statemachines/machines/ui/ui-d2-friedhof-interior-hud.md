@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofInteriorHud.c:21` |
-| 1 | Menu loop | click-gehilfen-verbessern | `ui_flags & 0x200` | d2_RunFriedhofUpgradeWorkerDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunFriedhofUpgradeWorkerDialog` | `d2_RunFriedhofInteriorHud.c:28` |
-| 2 | Menu loop | click-nebel | `ui_flags & 0x200` | d2_OpenFriedhofFogDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenFriedhofFogDialog` | `d2_RunFriedhofInteriorHud.c:31` |
-| 3 | d2_RunFriedhofUpgradeWorkerDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofInteriorHud.c:21` |
-| 4 | d2_OpenFriedhofFogDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofInteriorHud.c:21` |
-| 5 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofInteriorHud.c:21` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofInteriorHud.c:20` |
+| 1 | Menu loop | click-gehilfen-verbessern | `ui_flags & 0x200` | d2_RunFriedhofUpgradeWorkerDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunFriedhofUpgradeWorkerDialog` | `d2_RunFriedhofInteriorHud.c:27` |
+| 2 | Menu loop | click-nebel | `ui_flags & 0x200` | d2_OpenFriedhofFogDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenFriedhofFogDialog` | `d2_RunFriedhofInteriorHud.c:30` |
+| 3 | d2_RunFriedhofUpgradeWorkerDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofInteriorHud.c:20` |
+| 4 | d2_OpenFriedhofFogDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofInteriorHud.c:20` |
+| 5 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofInteriorHud.c:20` |
 
 ## Events
 

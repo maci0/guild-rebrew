@@ -123,7 +123,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:39",
+      "src": "d2_RunSchmiedeInteriorHud.c:38",
       "calls": [
         "d2_DispatchTutorialInput",
         "d2_ClearStatusTextSlots"
@@ -138,7 +138,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:57",
+      "src": "d2_RunSchmiedeInteriorHud.c:56",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -152,7 +152,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:60",
+      "src": "d2_RunSchmiedeInteriorHud.c:59",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -166,7 +166,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:63",
+      "src": "d2_RunSchmiedeInteriorHud.c:62",
       "calls": [
         "d2_RunMetalProduktionDialog"
       ],
@@ -180,7 +180,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:66",
+      "src": "d2_RunSchmiedeInteriorHud.c:65",
       "calls": [
         "d2_RunGelageDialog"
       ],
@@ -194,7 +194,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:69",
+      "src": "d2_RunSchmiedeInteriorHud.c:68",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -208,7 +208,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchmiedeInteriorHud.c:69",
+      "src": "d2_RunSchmiedeInteriorHud.c:68",
       "calls": [
         "d2_RunWorkerTrainingDialog"
       ],
@@ -218,7 +218,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchmiedeInteriorHud.c:73",
+      "src": "d2_RunSchmiedeInteriorHud.c:72",
       "calls": [
         "d2_DispatchTutorialInput"
       ],

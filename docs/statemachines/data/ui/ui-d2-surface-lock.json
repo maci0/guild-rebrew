@@ -101,7 +101,7 @@
         "ret = 0"
       ],
       "doc": "The surface does not exist or was never created. The caller must not draw.",
-      "src": "d2_LockSurface.c:121"
+      "src": "d2_LockSurface.c:122"
     },
     {
       "from": "unlocked",
@@ -112,7 +112,7 @@
         "ret = 1"
       ],
       "doc": "A texture backed surface is locked and its pixel pointer and size are stored.",
-      "src": "d2_LockSurface.c:127"
+      "src": "d2_LockSurface.c:128"
     },
     {
       "from": "unlocked",
@@ -123,7 +123,7 @@
         "ret = 0"
       ],
       "doc": "The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw.",
-      "src": "d2_LockSurface.c:134"
+      "src": "d2_LockSurface.c:135"
     },
     {
       "from": "unlocked",
@@ -133,7 +133,7 @@
         "ret = 1"
       ],
       "doc": "A plain surface is locked, or the surface has no device object at all and is only marked ready.",
-      "src": "d2_LockSurface.c:140"
+      "src": "d2_LockSurface.c:141"
     },
     {
       "from": "locked",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "doc": "The open test comes before the ready test, so a locked surface whose open field was cleared also refuses the call.",
-      "src": "d2_LockSurface.c:120"
+      "src": "d2_LockSurface.c:121"
     },
     {
       "from": "locked",
@@ -154,7 +154,7 @@
         "ret = 1"
       ],
       "doc": "The surface is already locked. The call succeeds without locking twice, so one unlock is enough.",
-      "src": "d2_LockSurface.c:124"
+      "src": "d2_LockSurface.c:125"
     },
     {
       "from": "locked",
@@ -178,6 +178,6 @@
     }
   ],
   "notes": [
-    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (d2_LockSurface.c:78-111, GOLD RELOC)."
+    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (d2_LockSurface.c:79-112, GOLD RELOC)."
   ]
 }

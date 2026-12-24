@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-stueck | `(uiFlags & 0x200) != 0` | In d2_ShowBlutracheDialog | The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_ShowBlutracheDialog` | `d2_RunTheaterInteriorHud.c:27` |
-| 1 | In d2_ShowBlutracheDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:27` |
-| 2 | Frame loop: hotspots registered | click-karten |  | In d2_RunCardGameDialog | The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunCardGameDialog` | `d2_RunTheaterInteriorHud.c:30` |
-| 3 | In d2_RunCardGameDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:30` |
-| 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTheaterInteriorHud.c:20` |
+| 0 | Frame loop: hotspots registered | click-stueck | `(uiFlags & 0x200) != 0` | In d2_ShowBlutracheDialog | The player clicked contact_THEATERSTUECK (stage play) while it is offered, so the game opens d2_ShowBlutracheDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_ShowBlutracheDialog` | `d2_RunTheaterInteriorHud.c:26` |
+| 1 | In d2_ShowBlutracheDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:26` |
+| 2 | Frame loop: hotspots registered | click-karten |  | In d2_RunCardGameDialog | The player clicked contact_KARTENSPIEL (card game) while it is offered, so the game opens d2_RunCardGameDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunCardGameDialog` | `d2_RunTheaterInteriorHud.c:29` |
+| 3 | In d2_RunCardGameDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTheaterInteriorHud.c:29` |
+| 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTheaterInteriorHud.c:19` |
 
 ## Events
 

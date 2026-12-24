@@ -60,17 +60,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry | dispatch | `is_null` | Rejected | No building was named, so there is nothing to remove. | `ret = -1` |  | `spiel.c:2964` |
-| 1 | Entry | dispatch | `type == 0` | Rejected | The building was already removed; its record is free. | `ret = -2` |  | `spiel.c:2967` |
-| 2 | Entry | dispatch | `type == 0x1e` | 0x1e free PlantMap | A prototype 0x1e building gives back its plant map. |  | `m_FreeTracked` | `spiel.c:2971` |
-| 3 | Entry | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a free graveyard data | A graveyard gives back its grave field data. |  | `gv_Free3Fields` | `spiel.c:2978` |
-| 4 | Entry | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d free AHM_INFO | A prototype 0x4b to 0x4d building gives back its alchemist data block. |  | `m_FreeTracked` | `spiel.c:2983` |
-| 5 | Entry | dispatch |  | Unlink from slots and free objects | Other buildings own no extra heap data. |  |  | `spiel.c:2988` |
-| 6 | 0x1e free PlantMap | automatic |  | Unlink from slots and free objects | The plant map is gone, continue with the common part. |  |  | `spiel.c:2977` |
-| 7 | 0x48..0x4a free graveyard data | automatic |  | Clear +0x65 | The graves of the removed graveyard are released. |  |  | `spiel.c:2982` |
-| 8 | 0x4b..0x4d free AHM_INFO | automatic |  | Clear +0x65 | The laboratory record of the removed building is released. |  |  | `spiel.c:2987` |
-| 9 | Clear +0x65 | automatic |  | Unlink from slots and free objects | Continue with the common part. |  |  | `spiel.c:2991` |
-| 10 | Unlink from slots and free objects | automatic |  | Record free | No character lives or works here any more, everything stored in the building is discarded and the record is marked free. | `ret = 0` | `gm_FreeObjectListRecursive` | `spiel.c:2993` |
+| 0 | Entry | dispatch | `is_null` | Rejected | No building was named, so there is nothing to remove. | `ret = -1` |  | `spiel.c:2971` |
+| 1 | Entry | dispatch | `type == 0` | Rejected | The building was already removed; its record is free. | `ret = -2` |  | `spiel.c:2974` |
+| 2 | Entry | dispatch | `type == 0x1e` | 0x1e free PlantMap | A prototype 0x1e building gives back its plant map. |  | `m_FreeTracked` | `spiel.c:2978` |
+| 3 | Entry | dispatch | `type >= 0x48 && type <= 0x4a` | 0x48..0x4a free graveyard data | A graveyard gives back its grave field data. |  | `gv_Free3Fields` | `spiel.c:2985` |
+| 4 | Entry | dispatch | `type >= 0x4b && type <= 0x4d` | 0x4b..0x4d free AHM_INFO | A prototype 0x4b to 0x4d building gives back its alchemist data block. |  | `m_FreeTracked` | `spiel.c:2990` |
+| 5 | Entry | dispatch |  | Unlink from slots and free objects | Other buildings own no extra heap data. |  |  | `spiel.c:2995` |
+| 6 | 0x1e free PlantMap | automatic |  | Unlink from slots and free objects | The plant map is gone, continue with the common part. |  |  | `spiel.c:2984` |
+| 7 | 0x48..0x4a free graveyard data | automatic |  | Clear +0x65 | The graves of the removed graveyard are released. |  |  | `spiel.c:2989` |
+| 8 | 0x4b..0x4d free AHM_INFO | automatic |  | Clear +0x65 | The laboratory record of the removed building is released. |  |  | `spiel.c:2994` |
+| 9 | Clear +0x65 | automatic |  | Unlink from slots and free objects | Continue with the common part. |  |  | `spiel.c:2998` |
+| 10 | Unlink from slots and free objects | automatic |  | Record free | No character lives or works here any more, everything stored in the building is discarded and the record is marked free. | `ret = 0` | `gm_FreeObjectListRecursive` | `spiel.c:3000` |
 
 ## Events
 

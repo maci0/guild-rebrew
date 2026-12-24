@@ -88,28 +88,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Thread and runtime | step |  | Open game files | The server thread raises its priority and starts logging and memory management. |  | `SetThreadPriority` `InitializeLogAndErrorHandler` `m_init` | `server.c:833` |
-| 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `gm_Open` | `server.c:839` |
-| 2 | Open game files | step |  | Game files missing | The game data directory is missing, so the server has no world rules and opens no socket. |  |  | `server.c:840` |
-| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `server.c:844` |
-| 4 | Reset 8 slots | step |  | WSAStartup(0x101) | All player seats are marked free. |  |  | `server.c:876` |
-| 5 | WSAStartup(0x101) | step | `socket_ok` | SO_REUSEADDR | The network library is up and a TCP socket exists. |  | `WSAStartup` `socket` | `server.c:885` |
-| 6 | WSAStartup(0x101) | step |  | Socket setup failed | Windows gave no socket, so the server cannot accept players. | `listen_socket = -1` | `WSACleanup` | `server.c:888` |
-| 7 | SO_REUSEADDR | step | `reuse_ok` | Option 0xFFFFFF7F | The port can be used again right after a restart; that option was accepted. |  |  | `server.c:894` |
-| 8 | SO_REUSEADDR | step |  | shutdown and closesocket | The option was refused, so the socket is abandoned. |  |  | `server.c:895` |
-| 9 | Option 0xFFFFFF7F | step | `linger_ok` | Option 0x1002 = 0x20000 | Closing will not wait for unsent data; that option was accepted. |  |  | `server.c:900` |
-| 10 | Option 0xFFFFFF7F | step |  | shutdown and closesocket | The option was refused, so the socket is abandoned. |  |  | `server.c:901` |
-| 11 | Option 0x1002 = 0x20000 | step | `opt1002_ok` | Option 0x1001 = 0x20000 | The 128 KB receive buffer was accepted. |  |  | `server.c:906` |
-| 12 | Option 0x1002 = 0x20000 | step |  | shutdown and closesocket | The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF. |  |  | `server.c:908` |
-| 13 | Option 0x1001 = 0x20000 | step | `opt1001_ok` | FIONBIO | The 128 KB send buffer was accepted. |  |  | `server.c:914` |
-| 14 | Option 0x1001 = 0x20000 | step |  | shutdown and closesocket | The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF. |  |  | `server.c:916` |
-| 15 | FIONBIO | step | `nonblock_ok` | bind | The socket no longer blocks. |  |  | `server.c:922` |
-| 16 | FIONBIO | step |  | shutdown and closesocket | Non blocking mode was refused, so the socket is abandoned. |  |  | `server.c:923` |
-| 17 | bind | step | `bind_ok` | listen backlog 5 | The port is reserved for the server. |  |  | `server.c:930` |
-| 18 | bind | step |  | shutdown and closesocket | The port could not be reserved, for example because another program uses it. |  |  | `server.c:931` |
-| 19 | listen backlog 5 | step | `listen_ok` | Listening | The server is open and players can connect. | `listen_socket = 1` |  | `server.c:935` |
-| 20 | listen backlog 5 | step |  | shutdown and closesocket | Listening failed, so the socket is abandoned. |  |  | `server.c:936` |
-| 21 | shutdown and closesocket | step |  | Socket setup failed | The half built socket is closed and the server stays without a listen socket. | `listen_socket = -1` | `shutdown` `closesocket` `WSACleanup` | `server.c:942` |
+| 0 | Thread and runtime | step |  | Open game files | The server thread raises its priority and starts logging and memory management. |  | `SetThreadPriority` `InitializeLogAndErrorHandler` `m_init` | `server.c:835` |
+| 1 | Open game files | step | `gm_open_ok` | Reset world | The game data directory was found. |  | `gm_Open` | `server.c:841` |
+| 2 | Open game files | step |  | Game files missing | The game data directory is missing, so the server has no world rules and opens no socket. |  |  | `server.c:842` |
+| 3 | Reset world | step |  | Reset 8 slots | Old players are removed and the table of public offices (g_office_slots) is rebuilt. Despite its name, srv_InitBuildingTypeTable fills the office table. |  | `gm_KillAllSpieler` `srv_InitBuildingTypeTable` | `server.c:846` |
+| 4 | Reset 8 slots | step |  | WSAStartup(0x101) | All player seats are marked free. |  |  | `server.c:878` |
+| 5 | WSAStartup(0x101) | step | `socket_ok` | SO_REUSEADDR | The network library is up and a TCP socket exists. |  | `WSAStartup` `socket` | `server.c:887` |
+| 6 | WSAStartup(0x101) | step |  | Socket setup failed | Windows gave no socket, so the server cannot accept players. | `listen_socket = -1` | `WSACleanup` | `server.c:890` |
+| 7 | SO_REUSEADDR | step | `reuse_ok` | Option 0xFFFFFF7F | The port can be used again right after a restart; that option was accepted. |  |  | `server.c:896` |
+| 8 | SO_REUSEADDR | step |  | shutdown and closesocket | The option was refused, so the socket is abandoned. |  |  | `server.c:897` |
+| 9 | Option 0xFFFFFF7F | step | `linger_ok` | Option 0x1002 = 0x20000 | Closing will not wait for unsent data; that option was accepted. |  |  | `server.c:902` |
+| 10 | Option 0xFFFFFF7F | step |  | shutdown and closesocket | The option was refused, so the socket is abandoned. |  |  | `server.c:903` |
+| 11 | Option 0x1002 = 0x20000 | step | `opt1002_ok` | Option 0x1001 = 0x20000 | The 128 KB receive buffer was accepted. |  |  | `server.c:908` |
+| 12 | Option 0x1002 = 0x20000 | step |  | shutdown and closesocket | The 128 KB receive buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_RCVBUF. |  |  | `server.c:910` |
+| 13 | Option 0x1001 = 0x20000 | step | `opt1001_ok` | FIONBIO | The 128 KB send buffer was accepted. |  |  | `server.c:916` |
+| 14 | Option 0x1001 = 0x20000 | step |  | shutdown and closesocket | The 128 KB send buffer was refused, so the server gives up this socket. Logs s_Cant_set_SO_SNDBUF. |  |  | `server.c:918` |
+| 15 | FIONBIO | step | `nonblock_ok` | bind | The socket no longer blocks. |  |  | `server.c:924` |
+| 16 | FIONBIO | step |  | shutdown and closesocket | Non blocking mode was refused, so the socket is abandoned. |  |  | `server.c:925` |
+| 17 | bind | step | `bind_ok` | listen backlog 5 | The port is reserved for the server. |  |  | `server.c:932` |
+| 18 | bind | step |  | shutdown and closesocket | The port could not be reserved, for example because another program uses it. |  |  | `server.c:933` |
+| 19 | listen backlog 5 | step | `listen_ok` | Listening | The server is open and players can connect. | `listen_socket = 1` |  | `server.c:937` |
+| 20 | listen backlog 5 | step |  | shutdown and closesocket | Listening failed, so the socket is abandoned. |  |  | `server.c:938` |
+| 21 | shutdown and closesocket | step |  | Socket setup failed | The half built socket is closed and the server stays without a listen socket. | `listen_socket = -1` | `shutdown` `closesocket` `WSACleanup` | `server.c:944` |
 
 ## Events
 
@@ -142,4 +142,4 @@ stateDiagram-v2
 ## Notes
 
 - srv_Init is declared int but has no return statement. ServerMainThread does not read a result.
-- The source comments at server.c:904 and server.c:912 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001.
+- The source comments at server.c:906 and server.c:914 call option 0x1002 SO_SNDBUF and 0x1001 SO_RCVBUF. The log strings on the two failure paths say RCVBUF for 0x1002 and SNDBUF for 0x1001.

@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player walks up to the altar and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKircheAltarMenu.c:16` |
-| 1 | Menu loop | click-top5 |  | Menu loop | The player clicks the top 5 hotspot and the church ranking list is shown. | `opened = 1` | `d2_ShowKircheTop5` | `d2_RunKircheAltarMenu.c:22` |
-| 2 | Menu loop | click-ablass |  | Menu loop | The player clicks the Ablass hotspot and the indulgence dialog opens. | `opened = 2` | `d2_RunAblassDialog` | `d2_RunKircheAltarMenu.c:25` |
-| 3 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKircheAltarMenu.c:17` |
+| 0 | Not running | enter |  | Menu loop | The player walks up to the altar and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunKircheAltarMenu.c:15` |
+| 1 | Menu loop | click-top5 |  | Menu loop | The player clicks the top 5 hotspot and the church ranking list is shown. | `opened = 1` | `d2_ShowKircheTop5` | `d2_RunKircheAltarMenu.c:21` |
+| 2 | Menu loop | click-ablass |  | Menu loop | The player clicks the Ablass hotspot and the indulgence dialog opens. | `opened = 2` | `d2_RunAblassDialog` | `d2_RunKircheAltarMenu.c:24` |
+| 3 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunKircheAltarMenu.c:16` |
 
 ## Events
 

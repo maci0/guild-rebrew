@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `authority` | input | bool | 1 |  | flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:39-42 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:30) the bit stays as requested. Peers without the bit only free the record. |
+| `authority` | input | bool | 1 |  | flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:40-43 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:31) the bit stays as requested. Peers without the bit only free the record. |
 | `actor_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the blackmailer. |
 | `target_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the victim. |
 | `actor_marked` | input | bool | 0 |  | The blackmailer already has bit 0x100 in entity field +0x1c8 at creation (another kind 0x45 action of his is running). |

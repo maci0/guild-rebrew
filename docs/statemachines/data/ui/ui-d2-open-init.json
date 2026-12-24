@@ -156,14 +156,14 @@
         "d2_InitQuadVertexBuffer"
       ],
       "doc": "The engine starts the UI layer. Tables are allocated and cleared and the largest usable texture size is taken from the 3D device.",
-      "src": "d2_Open.c:287"
+      "src": "d2_Open.c:286"
     },
     {
       "from": "tables",
       "to": "failed",
       "guard": "resource_file_open",
       "doc": "The resource file handle is still set from an earlier start, so a second start is refused.",
-      "src": "d2_Open.c:323"
+      "src": "d2_Open.c:322"
     },
     {
       "from": "tables",
@@ -173,14 +173,14 @@
         "fopen"
       ],
       "doc": "The path of the resource index is built from the project name and remembered together with its directory.",
-      "src": "d2_Open.c:342"
+      "src": "d2_Open.c:341"
     },
     {
       "from": "index",
       "to": "failed",
       "guard": "!index_opened",
       "doc": "The resource index file cannot be opened. An error text is formatted and start-up stops.",
-      "src": "d2_Open.c:345"
+      "src": "d2_Open.c:344"
     },
     {
       "from": "index",
@@ -191,7 +191,7 @@
         "ReportClientMessage"
       ],
       "doc": "The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops.",
-      "src": "d2_Open.c:351"
+      "src": "d2_Open.c:350"
     },
     {
       "from": "index",
@@ -201,7 +201,7 @@
         "fclose"
       ],
       "doc": "All index entries are read into the resource table.",
-      "src": "d2_Open.c:354"
+      "src": "d2_Open.c:353"
     },
     {
       "from": "exclude",
@@ -214,7 +214,7 @@
         "d2_Show"
       ],
       "doc": "The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown).",
-      "src": "d2_Open.c:409"
+      "src": "d2_Open.c:408"
     },
     {
       "from": "tier",
@@ -224,7 +224,7 @@
         "tier = 0"
       ],
       "doc": "The game runs at 800x600, so the smallest UI art is used.",
-      "src": "d2_Open.c:418"
+      "src": "d2_Open.c:417"
     },
     {
       "from": "tier",
@@ -234,7 +234,7 @@
         "tier = 1"
       ],
       "doc": "The game runs at 1024x768, so the middle UI art is used.",
-      "src": "d2_Open.c:421"
+      "src": "d2_Open.c:420"
     },
     {
       "from": "tier",
@@ -244,27 +244,27 @@
         "tier = 2"
       ],
       "doc": "The game runs at 1152x864, so the largest UI art is used.",
-      "src": "d2_Open.c:424"
+      "src": "d2_Open.c:423"
     },
     {
       "from": "tier",
       "to": "surfaces",
       "doc": "Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800).",
-      "src": "d2_Open.c:426"
+      "src": "d2_Open.c:425"
     },
     {
       "from": "surfaces",
       "to": "failed",
       "guard": "!screen_surface_ok",
       "doc": "The screen sized surface cannot be created, usually for lack of video memory. Start-up stops.",
-      "src": "d2_Open.c:446"
+      "src": "d2_Open.c:445"
     },
     {
       "from": "surfaces",
       "to": "failed",
       "guard": "!white_surface_ok",
       "doc": "The white helper surface cannot be created. Start-up stops.",
-      "src": "d2_Open.c:461"
+      "src": "d2_Open.c:460"
     },
     {
       "from": "surfaces",
@@ -280,7 +280,7 @@
         "d2_FindResourceByName"
       ],
       "doc": "Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved.",
-      "src": "d2_Open.c:485"
+      "src": "d2_Open.c:484"
     }
   ],
   "notes": [

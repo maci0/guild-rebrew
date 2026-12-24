@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateParticleSystem` | native disassembly | NEAR_MATCHING | GOLDTL `0x00416d50` | [`d3_UpdateParticleSystem.c`](../../../../src/Develop/Units/d3/d3_UpdateParticleSystem.c) |
+| `d3_UpdateParticleSystem` | native disassembly | RELOC | GOLDTL `0x00416d50` | [`d3_UpdateParticleSystem.c`](../../../../src/Develop/Units/d3/d3_UpdateParticleSystem.c) |
 
 ## Notes
 

@@ -286,7 +286,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The file cannot be opened. Nothing was changed yet.",
-      "src": "ls_LoadSavegame.c:84"
+      "src": "ls_LoadSavegame.c:83"
     },
     {
       "from": "idle",
@@ -298,7 +298,7 @@
         "d3_ClearAllSceneContexts"
       ],
       "doc": "The running world is thrown away to make room for the saved one.",
-      "src": "ls_LoadSavegame.c:87"
+      "src": "ls_LoadSavegame.c:86"
     },
     {
       "from": "header",
@@ -313,7 +313,7 @@
         "CloseVfsStream"
       ],
       "doc": "The header is damaged or from a version below 0x10025.",
-      "src": "ls_LoadSavegame.c:93"
+      "src": "ls_LoadSavegame.c:92"
     },
     {
       "from": "header",
@@ -323,7 +323,7 @@
         "ls_LoadSavegameHeader"
       ],
       "doc": "The savegame's header was read, so its version can be checked.",
-      "src": "ls_LoadSavegame.c:97"
+      "src": "ls_LoadSavegame.c:96"
     },
     {
       "from": "version-check",
@@ -336,13 +336,13 @@
         "CloseVfsStream"
       ],
       "doc": "The file comes from a newer or a too old game version.",
-      "src": "ls_LoadSavegame.c:97"
+      "src": "ls_LoadSavegame.c:96"
     },
     {
       "from": "version-check",
       "to": "counters",
       "doc": "This version of the game can load the file.",
-      "src": "ls_LoadSavegame.c:101"
+      "src": "ls_LoadSavegame.c:100"
     },
     {
       "from": "counters",
@@ -357,7 +357,7 @@
         "CloseVfsStream"
       ],
       "doc": "One of the first eight counter fields could not be read.",
-      "src": "ls_LoadSavegame.c:105"
+      "src": "ls_LoadSavegame.c:104"
     },
     {
       "from": "counters",
@@ -367,7 +367,7 @@
         "ls_ReadVfsDataChecked"
       ],
       "doc": "Counters and clock are set. The cutscene id counter exists from version 0x10030, the crime id counter from 0x1003d (default 1000000).",
-      "src": "ls_LoadSavegame.c:108"
+      "src": "ls_LoadSavegame.c:107"
     },
     {
       "from": "objects",
@@ -382,7 +382,7 @@
         "CloseVfsStream"
       ],
       "doc": "The items cannot be read, so the game does not load. ls_LoadExistingEntities failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:129"
+      "src": "ls_LoadSavegame.c:128"
     },
     {
       "from": "objects",
@@ -392,7 +392,7 @@
         "ls_LoadExistingEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:128"
+      "src": "ls_LoadSavegame.c:127"
     },
     {
       "from": "buildings",
@@ -407,7 +407,7 @@
         "CloseVfsStream"
       ],
       "doc": "The buildings cannot be read, so the game does not load. ls_LoadClientBuildingEntityState failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:133"
+      "src": "ls_LoadSavegame.c:132"
     },
     {
       "from": "buildings",
@@ -417,7 +417,7 @@
         "ls_LoadClientBuildingEntityState"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:132"
+      "src": "ls_LoadSavegame.c:131"
     },
     {
       "from": "dynasties",
@@ -432,7 +432,7 @@
         "CloseVfsStream"
       ],
       "doc": "The dynasties cannot be read, so the game does not load. ls_LoadDynamicEntities failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:137"
+      "src": "ls_LoadSavegame.c:136"
     },
     {
       "from": "dynasties",
@@ -442,7 +442,7 @@
         "ls_LoadDynamicEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:136"
+      "src": "ls_LoadSavegame.c:135"
     },
     {
       "from": "characters",
@@ -457,7 +457,7 @@
         "CloseVfsStream"
       ],
       "doc": "The characters cannot be read, so the game does not load. ls_LoadEntities failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:141"
+      "src": "ls_LoadSavegame.c:140"
     },
     {
       "from": "characters",
@@ -467,7 +467,7 @@
         "ls_LoadEntities"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:140"
+      "src": "ls_LoadSavegame.c:139"
     },
     {
       "from": "towns",
@@ -482,7 +482,7 @@
         "CloseVfsStream"
       ],
       "doc": "The town and its markets cannot be read, so the game does not load. ls_LoadTownData failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:145"
+      "src": "ls_LoadSavegame.c:144"
     },
     {
       "from": "towns",
@@ -492,7 +492,7 @@
         "ls_LoadTownData"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:144"
+      "src": "ls_LoadSavegame.c:143"
     },
     {
       "from": "aemter-new",
@@ -500,7 +500,7 @@
       "event": "step",
       "guard": "version < 0x10045",
       "doc": "The file is older than version 0x10045 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:148"
+      "src": "ls_LoadSavegame.c:147"
     },
     {
       "from": "aemter-new",
@@ -515,7 +515,7 @@
         "CloseVfsStream"
       ],
       "doc": "The Aemter (public offices) of a newer save cannot be read, so the game does not load. amt_fio_LoadAemter failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:149"
+      "src": "ls_LoadSavegame.c:148"
     },
     {
       "from": "aemter-new",
@@ -525,7 +525,7 @@
         "amt_fio_LoadAemter"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:148"
+      "src": "ls_LoadSavegame.c:147"
     },
     {
       "from": "scene",
@@ -540,7 +540,7 @@
         "CloseVfsStream"
       ],
       "doc": "d3_LoadSceneAndTerrain could not read its block. The file is closed and the load fails.",
-      "src": "ls_LoadSavegame.c:153"
+      "src": "ls_LoadSavegame.c:152"
     },
     {
       "from": "scene",
@@ -550,7 +550,7 @@
         "d3_LoadSceneAndTerrain"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:152"
+      "src": "ls_LoadSavegame.c:151"
     },
     {
       "from": "net-check",
@@ -564,7 +564,7 @@
         "gm_RebuildLoadedReferences"
       ],
       "doc": "The references of the short save could not be rebuilt.",
-      "src": "ls_LoadSavegame.c:160"
+      "src": "ls_LoadSavegame.c:159"
     },
     {
       "from": "net-check",
@@ -578,13 +578,13 @@
         "gm_RebuildLoadedReferences"
       ],
       "doc": "A server save ends here: the file is closed and saved ids are turned back into pointers.",
-      "src": "ls_LoadSavegame.c:156"
+      "src": "ls_LoadSavegame.c:155"
     },
     {
       "from": "net-check",
       "to": "aemter-old",
       "doc": "A full save continues with the client only blocks.",
-      "src": "ls_LoadSavegame.c:166"
+      "src": "ls_LoadSavegame.c:165"
     },
     {
       "from": "aemter-old",
@@ -592,7 +592,7 @@
       "event": "step",
       "guard": "version >= 0x10045",
       "doc": "The file has version 0x10045 or newer and stores this block elsewhere.",
-      "src": "ls_LoadSavegame.c:166"
+      "src": "ls_LoadSavegame.c:165"
     },
     {
       "from": "aemter-old",
@@ -607,7 +607,7 @@
         "CloseVfsStream"
       ],
       "doc": "The Aemter (public offices) of an older save cannot be read, so the game does not load. amt_fio_LoadAemter failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:167"
+      "src": "ls_LoadSavegame.c:166"
     },
     {
       "from": "aemter-old",
@@ -617,7 +617,7 @@
         "amt_fio_LoadAemter"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:166"
+      "src": "ls_LoadSavegame.c:165"
     },
     {
       "from": "crimes",
@@ -632,7 +632,7 @@
         "CloseVfsStream"
       ],
       "doc": "The known crimes cannot be read, or the block's own version dword is not 0x1d, so the game does not load. ls_LoadCrimeRecords failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:171"
+      "src": "ls_LoadSavegame.c:170"
     },
     {
       "from": "crimes",
@@ -642,7 +642,7 @@
         "ls_LoadCrimeRecords"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:170"
+      "src": "ls_LoadSavegame.c:169"
     },
     {
       "from": "matrices",
@@ -650,7 +650,7 @@
       "event": "step",
       "guard": "version < 0x10016",
       "doc": "The file is older than version 0x10016 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:174"
+      "src": "ls_LoadSavegame.c:173"
     },
     {
       "from": "matrices",
@@ -665,7 +665,7 @@
         "CloseVfsStream"
       ],
       "doc": "The relationships between the characters cannot be read, so the game does not load. ls_LoadGameMatrices failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:175"
+      "src": "ls_LoadSavegame.c:174"
     },
     {
       "from": "matrices",
@@ -675,7 +675,7 @@
         "ls_LoadGameMatrices"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:174"
+      "src": "ls_LoadSavegame.c:173"
     },
     {
       "from": "stats",
@@ -690,7 +690,7 @@
         "CloseVfsStream"
       ],
       "doc": "The city statistics and the crime map cannot be read, so the game does not load. ls_LoadStatsAndCrimeGrid failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:179"
+      "src": "ls_LoadSavegame.c:178"
     },
     {
       "from": "stats",
@@ -700,7 +700,7 @@
         "ls_LoadStatsAndCrimeGrid"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:178"
+      "src": "ls_LoadSavegame.c:177"
     },
     {
       "from": "avatars",
@@ -708,7 +708,7 @@
       "event": "step",
       "guard": "version < 0x1002a",
       "doc": "The file is older than version 0x1002a and does not contain this block.",
-      "src": "ls_LoadSavegame.c:182"
+      "src": "ls_LoadSavegame.c:181"
     },
     {
       "from": "avatars",
@@ -723,7 +723,7 @@
         "CloseVfsStream"
       ],
       "doc": "Which preset characters are in use cannot be read, so the game does not load. ls_ReloadAvatarStatesWrapper failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:183"
+      "src": "ls_LoadSavegame.c:182"
     },
     {
       "from": "avatars",
@@ -733,7 +733,7 @@
         "ls_ReloadAvatarStatesWrapper"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:182"
+      "src": "ls_LoadSavegame.c:181"
     },
     {
       "from": "events",
@@ -748,7 +748,7 @@
         "CloseVfsStream"
       ],
       "doc": "The pending actions and events cannot be read, so the game does not load. ls_LoadActionsAndEvents failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:187"
+      "src": "ls_LoadSavegame.c:186"
     },
     {
       "from": "events",
@@ -758,7 +758,7 @@
         "ls_LoadActionsAndEvents"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:186"
+      "src": "ls_LoadSavegame.c:185"
     },
     {
       "from": "cutscenes",
@@ -773,7 +773,7 @@
         "CloseVfsStream"
       ],
       "doc": "The running and queued cutscenes cannot be read, so the game does not load. ls_LoadCutscenes failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:191"
+      "src": "ls_LoadSavegame.c:190"
     },
     {
       "from": "cutscenes",
@@ -783,7 +783,7 @@
         "ls_LoadCutscenes"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:190"
+      "src": "ls_LoadSavegame.c:189"
     },
     {
       "from": "history",
@@ -798,7 +798,7 @@
         "CloseVfsStream"
       ],
       "doc": "The town chronicle cannot be read, so the game does not load. ls_LoadHistoryState failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:195"
+      "src": "ls_LoadSavegame.c:194"
     },
     {
       "from": "history",
@@ -808,7 +808,7 @@
         "ls_LoadHistoryState"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:194"
+      "src": "ls_LoadSavegame.c:193"
     },
     {
       "from": "command-queue",
@@ -824,7 +824,7 @@
         "gm_RebuildLoadedReferences"
       ],
       "doc": "The command queue could not be read. The file is closed and gm_RebuildLoadedReferences still runs before the load fails.",
-      "src": "ls_LoadSavegame.c:199"
+      "src": "ls_LoadSavegame.c:198"
     },
     {
       "from": "command-queue",
@@ -834,7 +834,7 @@
         "ls_LoadCommandQueue"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:198"
+      "src": "ls_LoadSavegame.c:197"
     },
     {
       "from": "weather",
@@ -842,7 +842,7 @@
       "event": "step",
       "guard": "version < 0x1002e",
       "doc": "The file is older than version 0x1002e and does not contain this block.",
-      "src": "ls_LoadSavegame.c:203"
+      "src": "ls_LoadSavegame.c:202"
     },
     {
       "from": "weather",
@@ -857,7 +857,7 @@
         "CloseVfsStream"
       ],
       "doc": "The weather and the cannon towers cannot be read, so the game does not load. ls_LoadTabAndWeatherState failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:204"
+      "src": "ls_LoadSavegame.c:203"
     },
     {
       "from": "weather",
@@ -867,7 +867,7 @@
         "ls_LoadTabAndWeatherState"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:203"
+      "src": "ls_LoadSavegame.c:202"
     },
     {
       "from": "rebuild",
@@ -882,7 +882,7 @@
         "CloseVfsStream"
       ],
       "doc": "A saved id points to nothing, so the world cannot be linked.",
-      "src": "ls_LoadSavegame.c:207"
+      "src": "ls_LoadSavegame.c:206"
     },
     {
       "from": "rebuild",
@@ -895,7 +895,7 @@
         "d3_RebuildSceneQuadtree"
       ],
       "doc": "The world is linked and the town scene is built.",
-      "src": "ls_LoadSavegame.c:211"
+      "src": "ls_LoadSavegame.c:210"
     },
     {
       "from": "figures",
@@ -911,7 +911,7 @@
         "m_FreeTracked"
       ],
       "doc": "The walking figures cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadCharacter failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:215"
+      "src": "ls_LoadSavegame.c:214"
     },
     {
       "from": "figures",
@@ -921,7 +921,7 @@
         "ls_LoadCharacter"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:214"
+      "src": "ls_LoadSavegame.c:213"
     },
     {
       "from": "missions",
@@ -937,7 +937,7 @@
         "m_FreeTracked"
       ],
       "doc": "The mission goals cannot be read, so the game does not load, although the scene was already rebuilt. ls_LoadMissionJobs failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:223"
+      "src": "ls_LoadSavegame.c:222"
     },
     {
       "from": "missions",
@@ -947,7 +947,7 @@
         "ls_LoadMissionJobs"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:222"
+      "src": "ls_LoadSavegame.c:221"
     },
     {
       "from": "camera",
@@ -955,7 +955,7 @@
       "event": "step",
       "guard": "version < 0x10029",
       "doc": "The file is older than version 0x10029 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:228"
+      "src": "ls_LoadSavegame.c:227"
     },
     {
       "from": "camera",
@@ -971,7 +971,7 @@
         "m_FreeTracked"
       ],
       "doc": "The stored camera positions cannot be read, and even that stops the loading. ls_LoadCameraBookmarks failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:229"
+      "src": "ls_LoadSavegame.c:228"
     },
     {
       "from": "camera",
@@ -981,7 +981,7 @@
         "ls_LoadCameraBookmarks"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:228"
+      "src": "ls_LoadSavegame.c:227"
     },
     {
       "from": "production",
@@ -989,7 +989,7 @@
       "event": "step",
       "guard": "version < 0x10047",
       "doc": "The file is older than version 0x10047 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:234"
+      "src": "ls_LoadSavegame.c:233"
     },
     {
       "from": "production",
@@ -1005,7 +1005,7 @@
         "m_FreeTracked"
       ],
       "doc": "The production orders of the workshops cannot be read, so the game does not load. ls_LoadProdSettings failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:235"
+      "src": "ls_LoadSavegame.c:234"
     },
     {
       "from": "production",
@@ -1015,7 +1015,7 @@
         "ls_LoadProdSettings"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:234"
+      "src": "ls_LoadSavegame.c:233"
     },
     {
       "from": "alchemy",
@@ -1023,7 +1023,7 @@
       "event": "step",
       "guard": "version < 0x10049",
       "doc": "The file is older than version 0x10049 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:240"
+      "src": "ls_LoadSavegame.c:239"
     },
     {
       "from": "alchemy",
@@ -1039,7 +1039,7 @@
         "m_FreeTracked"
       ],
       "doc": "The alchemy slots cannot be read, so the game does not load. ls_LoadAlchemyDrawSlots failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:241"
+      "src": "ls_LoadSavegame.c:240"
     },
     {
       "from": "alchemy",
@@ -1049,7 +1049,7 @@
         "ls_LoadAlchemyDrawSlots"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:240"
+      "src": "ls_LoadSavegame.c:239"
     },
     {
       "from": "high-office",
@@ -1057,7 +1057,7 @@
       "event": "step",
       "guard": "version < 0x10052",
       "doc": "The file is older than version 0x10052 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:246"
+      "src": "ls_LoadSavegame.c:245"
     },
     {
       "from": "high-office",
@@ -1073,7 +1073,7 @@
         "m_FreeTracked"
       ],
       "doc": "The targets of the highest offices cannot be read, so the game does not load. ls_LoadHighOfficeTargets failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:247"
+      "src": "ls_LoadSavegame.c:246"
     },
     {
       "from": "high-office",
@@ -1083,7 +1083,7 @@
         "ls_LoadHighOfficeTargets"
       ],
       "doc": "The block was read and the next one follows.",
-      "src": "ls_LoadSavegame.c:246"
+      "src": "ls_LoadSavegame.c:245"
     },
     {
       "from": "routes",
@@ -1091,7 +1091,7 @@
       "event": "step",
       "guard": "version < 0x10053",
       "doc": "The file is older than version 0x10053 and does not contain this block.",
-      "src": "ls_LoadSavegame.c:252",
+      "src": "ls_LoadSavegame.c:251",
       "actions": [
         "ret = 1"
       ],
@@ -1117,7 +1117,7 @@
         "m_FreeTracked"
       ],
       "doc": "The trade routes, the last block, cannot be read, so the game does not load. ls_LoadRoutePoints failed and the file is closed.",
-      "src": "ls_LoadSavegame.c:253"
+      "src": "ls_LoadSavegame.c:252"
     },
     {
       "from": "routes",
@@ -1132,7 +1132,7 @@
         "d3_UpdateSceneDetailLevel"
       ],
       "doc": "The last block was read. The file is closed and the world is shown.",
-      "src": "ls_LoadSavegame.c:252",
+      "src": "ls_LoadSavegame.c:251",
       "actions": [
         "ret = 1"
       ]
@@ -1141,7 +1141,7 @@
   "notes": [
     "The source of ls_LoadSavegame uses address named globals. g_623658 is read as the save format version in every gate, g_76f920 is the header buffer and g_76f924 its flag byte. ls_WaitAndLoadNetSave uses ls_SaveVersion in the same gates.",
     "The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents (SIZE_MISMATCH), ls_LoadCommandQueue (NEAR_MATCHING) and ls_LoadRenderSlots (SIZE_MISMATCH, reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.",
-    "On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadSavegame.c:157, ls_LoadSavegame.c:161).",
+    "On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadSavegame.c:156, ls_LoadSavegame.c:160).",
     "ls_LoadNetworkGame calls this function with a second argument 5 through a cast (ls_LoadNetworkGame.c:55). The function takes one parameter.",
     "GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC."
   ]

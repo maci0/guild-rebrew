@@ -57,17 +57,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x200) != 0` | In d2_ShowPersonalbuch | The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 1` | `d2_ShowPersonalbuch` | `d2_RunZollamtMenu.c:48` |
-| 1 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:48` |
-| 2 | Frame loop: hotspots registered | click-a | `(uiFlags & 0x200) != 0` | In d2_ShowProductionSelection | The player clicked hotspot at string 0x6ab3a0 while it is offered, so the game opens d2_ShowProductionSelection on top of the room view. | `opened = 2` | `d2_ShowProductionSelection` | `d2_RunZollamtMenu.c:51` |
-| 3 | In d2_ShowProductionSelection | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:51` |
-| 4 | Frame loop: hotspots registered | click-b | `(uiFlags & 0x200) != 0` | In d2_SelectPatrolTarget | The player clicked hotspot at string 0x6ab394 while it is offered, so the game opens d2_SelectPatrolTarget on top of the room view. | `opened = 3` | `d2_SelectPatrolTarget` | `d2_RunZollamtMenu.c:54` |
-| 5 | In d2_SelectPatrolTarget | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:54` |
-| 6 | Frame loop: hotspots registered | click-kasse | `(uiFlags & 0x200) != 0 && hasKasse` | In d2_StartZollkasseTargetSelect | The player clicked Zollkasse (customs cash box) while it is offered, so the game opens d2_StartZollkasseTargetSelect on top of the room view. | `opened = 4` | `d2_StartZollkasseTargetSelect` | `d2_RunZollamtMenu.c:57` |
-| 7 | In d2_StartZollkasseTargetSelect | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:57` |
-| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0` | In d2_OpenMeisterbriefDialog | The player clicked master certificate (string 0x6a9924) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunZollamtMenu.c:60` |
-| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:60` |
-| 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZollamtMenu.c:32` |
+| 0 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x200) != 0` | In d2_ShowPersonalbuch | The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 1` | `d2_ShowPersonalbuch` | `d2_RunZollamtMenu.c:46` |
+| 1 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:46` |
+| 2 | Frame loop: hotspots registered | click-a | `(uiFlags & 0x200) != 0` | In d2_ShowProductionSelection | The player clicked hotspot at string 0x6ab3a0 while it is offered, so the game opens d2_ShowProductionSelection on top of the room view. | `opened = 2` | `d2_ShowProductionSelection` | `d2_RunZollamtMenu.c:49` |
+| 3 | In d2_ShowProductionSelection | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:49` |
+| 4 | Frame loop: hotspots registered | click-b | `(uiFlags & 0x200) != 0` | In d2_SelectPatrolTarget | The player clicked hotspot at string 0x6ab394 while it is offered, so the game opens d2_SelectPatrolTarget on top of the room view. | `opened = 3` | `d2_SelectPatrolTarget` | `d2_RunZollamtMenu.c:52` |
+| 5 | In d2_SelectPatrolTarget | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:52` |
+| 6 | Frame loop: hotspots registered | click-kasse | `(uiFlags & 0x200) != 0 && hasKasse` | In d2_StartZollkasseTargetSelect | The player clicked Zollkasse (customs cash box) while it is offered, so the game opens d2_StartZollkasseTargetSelect on top of the room view. | `opened = 4` | `d2_StartZollkasseTargetSelect` | `d2_RunZollamtMenu.c:55` |
+| 7 | In d2_StartZollkasseTargetSelect | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:55` |
+| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0` | In d2_OpenMeisterbriefDialog | The player clicked master certificate (string 0x6a9924) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunZollamtMenu.c:58` |
+| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZollamtMenu.c:58` |
+| 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZollamtMenu.c:30` |
 
 ## Events
 

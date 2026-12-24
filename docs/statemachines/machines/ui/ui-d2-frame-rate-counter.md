@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | First period | frame |  | First period | One more frame was drawn. | `count++` |  | `d2_RenderAllElements.c:994` |
-| 1 | First period | tick |  | Counting frames | The first period's count is published and the counter restarts. | `last = count`<br>`count = 0` |  | `d2_FrameTimerCallback.c:8` |
-| 2 | Counting frames | frame |  | Counting frames | One more frame was drawn. | `count++` |  | `d2_RenderAllElements.c:994` |
-| 3 | Counting frames | tick |  | Counting frames | The period's count is published and the counter restarts. | `last = count`<br>`count = 0` |  | `d2_FrameTimerCallback.c:8` |
+| 0 | First period | frame |  | First period | One more frame was drawn. | `count++` |  | `d2_RenderAllElements.c:1004` |
+| 1 | First period | tick |  | Counting frames | The first period's count is published and the counter restarts. | `last = count`<br>`count = 0` |  | `d2_FrameTimerCallback.c:9` |
+| 2 | Counting frames | frame |  | Counting frames | One more frame was drawn. | `count++` |  | `d2_RenderAllElements.c:1004` |
+| 3 | Counting frames | tick |  | Counting frames | The period's count is published and the counter restarts. | `last = count`<br>`count = 0` |  | `d2_FrameTimerCallback.c:9` |
 
 ## Events
 

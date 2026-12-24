@@ -203,7 +203,7 @@
         "gm_RandomMod"
       ],
       "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
-      "src": "ai_SelectBestMethod.c:285"
+      "src": "ai_SelectBestMethod.c:259"
     },
     {
       "from": "*",

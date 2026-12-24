@@ -91,7 +91,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunContactMenu.c:15"
+      "src": "d2_RunContactMenu.c:16"
     },
     {
       "from": "menu",
@@ -102,7 +102,7 @@
         "d2_RunZigeunerBlutracheDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunContactMenu.c:23"
+      "src": "d2_RunContactMenu.c:24"
     },
     {
       "from": "menu",
@@ -113,28 +113,28 @@
         "d2_RunEhrerbietungDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunContactMenu.c:26"
+      "src": "d2_RunContactMenu.c:27"
     },
     {
       "from": "in-blutrache",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunContactMenu.c:16"
+      "src": "d2_RunContactMenu.c:17"
     },
     {
       "from": "in-ehrerbietung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunContactMenu.c:16"
+      "src": "d2_RunContactMenu.c:17"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunContactMenu.c:16"
+      "src": "d2_RunContactMenu.c:17"
     }
   ],
   "notes": [

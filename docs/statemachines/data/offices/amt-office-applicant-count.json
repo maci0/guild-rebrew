@@ -145,7 +145,7 @@
         "n--"
       ],
       "doc": "A full seat loses one applicant and can take applications again.",
-      "src": "aemter.c:1522"
+      "src": "aemter.c:1475"
     },
     {
       "from": "some",
@@ -156,7 +156,7 @@
         "n--"
       ],
       "doc": "When the cause is an appointment to the twin seat the slot status also changes from 3 to 4.",
-      "src": "aemter.c:1522"
+      "src": "aemter.c:1475"
     },
     {
       "from": "some",
@@ -166,7 +166,7 @@
         "n--"
       ],
       "doc": "One of several applicants leaves and the others remain.",
-      "src": "aemter.c:1522"
+      "src": "aemter.c:1475"
     },
     {
       "from": "*",
@@ -176,12 +176,12 @@
         "n = 0"
       ],
       "doc": "Status 3 command, holder release, or the holder moving to another office.",
-      "src": "aemter.c:1159"
+      "src": "aemter.c:1157"
     }
   ],
   "notes": [
     "The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.",
-    "The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1098).",
-    "The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5147); that writer is not modelled."
+    "The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1096).",
+    "The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5037); that writer is not modelled."
   ]
 }

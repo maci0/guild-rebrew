@@ -141,7 +141,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "menu",
@@ -152,7 +152,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:54"
+      "src": "d2_RunHolzfaellerInteriorHud.c:53"
     },
     {
       "from": "menu",
@@ -163,7 +163,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:57"
+      "src": "d2_RunHolzfaellerInteriorHud.c:56"
     },
     {
       "from": "menu",
@@ -174,7 +174,7 @@
         "d2_RunMetalProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:60"
+      "src": "d2_RunHolzfaellerInteriorHud.c:59"
     },
     {
       "from": "menu",
@@ -185,7 +185,7 @@
         "d2_RunGelageDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:63"
+      "src": "d2_RunHolzfaellerInteriorHud.c:62"
     },
     {
       "from": "menu",
@@ -196,7 +196,7 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:67"
+      "src": "d2_RunHolzfaellerInteriorHud.c:66"
     },
     {
       "from": "menu",
@@ -207,7 +207,7 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:70"
+      "src": "d2_RunHolzfaellerInteriorHud.c:69"
     },
     {
       "from": "menu",
@@ -217,63 +217,63 @@
         "ob_HandleBepflanzung"
       ],
       "doc": "The player presses the planting button.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:74"
+      "src": "d2_RunHolzfaellerInteriorHud.c:73"
     },
     {
       "from": "in-transport",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-lager",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-holz",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-gelage",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-zielscheibe",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-strohpuppe",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "in-planting",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunHolzfaellerInteriorHud.c:41"
+      "src": "d2_RunHolzfaellerInteriorHud.c:40"
     }
   ],
   "notes": [

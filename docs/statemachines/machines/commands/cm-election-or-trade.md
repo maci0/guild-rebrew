@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec | `code == 0 && found && years > 1` | 'cler': three slots set to -1 | A clear is requested and more than one game year has passed since the last one. | `ret = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `command.c:7545` |
-| 1 | Idle | exec | `code == 0` | Rejected, returns 1, status 2 | A clear is requested too early, or the object is missing. | `ret = 1` |  | `command.c:7551` |
-| 2 | Idle | exec | `code == 1 && buyer_ok && found && slot_match` | 'buy ': matching slot set to -1 | A buy is requested for an id that is listed. | `ret = 0` | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `command.c:7577` |
-| 3 | Idle | exec | `code == 1` | Rejected, returns 1, status 2 | A buy is requested but the buyer, the object or the entry is missing. | `ret = 1` |  | `command.c:7575` |
-| 4 | Idle | exec |  | Other code: nothing changed, status 1 | The code is neither clear nor buy. | `ret = 0` |  | `command.c:7580` |
-| 5 | 'cler': three slots set to -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7583` |
-| 6 | 'buy ': matching slot set to -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7583` |
-| 7 | Other code: nothing changed, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7583` |
-| 8 | Rejected, returns 1, status 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7551` |
+| 0 | Idle | exec | `code == 0 && found && years > 1` | 'cler': three slots set to -1 | A clear is requested and more than one game year has passed since the last one. | `ret = 0` | `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `command.c:7546` |
+| 1 | Idle | exec | `code == 0` | Rejected, returns 1, status 2 | A clear is requested too early, or the object is missing. | `ret = 1` |  | `command.c:7552` |
+| 2 | Idle | exec | `code == 1 && buyer_ok && found && slot_match` | 'buy ': matching slot set to -1 | A buy is requested for an id that is listed. | `ret = 0` | `gm_LookupEntityRecordById` `gm_StartFilteredEntitySearch` `gm_ff_Objekt` | `command.c:7578` |
+| 3 | Idle | exec | `code == 1` | Rejected, returns 1, status 2 | A buy is requested but the buyer, the object or the entry is missing. | `ret = 1` |  | `command.c:7576` |
+| 4 | Idle | exec |  | Other code: nothing changed, status 1 | The code is neither clear nor buy. | `ret = 0` |  | `command.c:7581` |
+| 5 | 'cler': three slots set to -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7584` |
+| 6 | 'buy ': matching slot set to -1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7584` |
+| 7 | Other code: nothing changed, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7584` |
+| 8 | Rejected, returns 1, status 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:7552` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The group check cm_ChkElectionOrTrade (command.c:3148) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (command.c:3158) and the handler as byte offset 0x28 (command.c:7544); both are the same field.
+- The group check cm_ChkElectionOrTrade (command.c:3149) rejects 'cler' when years <= 1, rejects 'buy ' when no slot matches, and rejects every other code. It reads the year as ushort pointer + 0x14 (command.c:3159) and the handler as byte offset 0x28 (command.c:7545); both are the same field.
 - The check queries prototype 300 and the handler 0x12c, the same number.
 - The names 'election' and 'trade' are inherited and do not fit. Object 0x12c is the evidence offer of a Dunkle Ecke: he_ClearDunkleEcke (GOLDTL 0x005475c0, RELOC) walks the buildings of type 0x16, finds object 0x120 and its child 0x12c and sends 'cler' (log text clear dunkle ecke); d2_ShowDunkleEcke (0x005a2970, RELOC, log text buy dunkle ecke) and ai_RequestBuyGood (0x004ab3e0, RELOC) send 'buy ' together with cm_RequestLinkEvidence and the payment to the owner.
 - Client handler cm_ClientExElectionOrTrade (cm_election_trade_commands.c:39, GOLDTL 0x004ccf10, RELOC) has the same tests and writes, with two differences: it measures the year with the first word of gm_GameTime instead of gm_CurrentYear, and after a 'buy ' on the machine of the dark corner's owner it posts message 0x20bc (buyer, building, price) through he_NotifyPlotSlotPurchase.

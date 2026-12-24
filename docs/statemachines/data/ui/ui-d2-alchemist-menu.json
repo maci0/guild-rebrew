@@ -151,7 +151,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The player enters the alchemist building. The status texts are cleared and the clickable room objects are registered.",
-      "src": "d2_RunAlchemistMenu.c:42"
+      "src": "d2_RunAlchemistMenu.c:38"
     },
     {
       "from": "menu",
@@ -165,7 +165,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks the transport hotspot. The transport panel for moving goods opens.",
-      "src": "d2_RunAlchemistMenu.c:58"
+      "src": "d2_RunAlchemistMenu.c:54"
     },
     {
       "from": "menu",
@@ -179,7 +179,7 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks the Lager (storage) hotspot. The storage options open.",
-      "src": "d2_RunAlchemistMenu.c:61"
+      "src": "d2_RunAlchemistMenu.c:57"
     },
     {
       "from": "menu",
@@ -193,7 +193,7 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The player clicks the production spot while the room's cabinet is occupied. The Domizil cabinet dialog opens instead of the production dialog.",
-      "src": "d2_RunAlchemistMenu.c:64"
+      "src": "d2_RunAlchemistMenu.c:60"
     },
     {
       "from": "menu",
@@ -207,7 +207,7 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The player clicks the recipe book while the room's cabinet is occupied. The Domizil cabinet dialog opens instead of the book.",
-      "src": "d2_RunAlchemistMenu.c:64"
+      "src": "d2_RunAlchemistMenu.c:60"
     },
     {
       "from": "menu",
@@ -221,7 +221,7 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The player clicks the alchemist contract while the room's cabinet is occupied. The Domizil cabinet dialog opens instead.",
-      "src": "d2_RunAlchemistMenu.c:64"
+      "src": "d2_RunAlchemistMenu.c:60"
     },
     {
       "from": "menu",
@@ -235,7 +235,7 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The player clicks the contract hotspot while the room's cabinet is occupied. The Domizil cabinet dialog opens instead.",
-      "src": "d2_RunAlchemistMenu.c:64"
+      "src": "d2_RunAlchemistMenu.c:60"
     },
     {
       "from": "menu",
@@ -250,7 +250,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player clicks the production spot while the alchemist is busy with another task. A message box names the task and production stays closed.",
-      "src": "d2_RunAlchemistMenu.c:69"
+      "src": "d2_RunAlchemistMenu.c:65"
     },
     {
       "from": "menu",
@@ -265,7 +265,7 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicks the production spot and the alchemist is free. The production dialog opens.",
-      "src": "d2_RunAlchemistMenu.c:73"
+      "src": "d2_RunAlchemistMenu.c:69"
     },
     {
       "from": "menu",
@@ -279,7 +279,7 @@
         "d2_ShowAlchemyFormulaBook"
       ],
       "doc": "The player clicks the Rezeptbuch (recipe book). The alchemy formula book opens.",
-      "src": "d2_RunAlchemistMenu.c:76"
+      "src": "d2_RunAlchemistMenu.c:72"
     },
     {
       "from": "menu",
@@ -293,7 +293,7 @@
         "d2_RunAlchemistryWorkshopDialog"
       ],
       "doc": "The player clicks the Alchimistenvertrag (alchemist contract). The dialog with the hired alchemist's skills opens.",
-      "src": "d2_RunAlchemistMenu.c:79"
+      "src": "d2_RunAlchemistMenu.c:75"
     },
     {
       "from": "menu",
@@ -307,7 +307,7 @@
         "d2_RunAlchemyDialog"
       ],
       "doc": "The player clicks the contract hotspot. The alchemy recipe order dialog opens.",
-      "src": "d2_RunAlchemistMenu.c:82"
+      "src": "d2_RunAlchemistMenu.c:78"
     },
     {
       "from": "menu",
@@ -317,19 +317,19 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks in the room to leave the building view.",
-      "src": "d2_RunAlchemistMenu.c:44"
+      "src": "d2_RunAlchemistMenu.c:40"
     },
     {
       "from": "menu",
       "to": "closed",
       "guard": "close_requested",
       "doc": "The room loop ends and the player is back outside the alchemist building.",
-      "src": "d2_RunAlchemistMenu.c:43"
+      "src": "d2_RunAlchemistMenu.c:39"
     }
   ],
   "notes": [
     "The hotspot handles are locals that keep their value from earlier frames. A hotspot registered once can still match after its UI flag was cleared. The guards model the registration frame only.",
-    "d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:17-27) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit. The click test has no nonzero check: when ob_TEICH is not in the scene, RegisterStatusText returns 0, so a frame without any click (sv_ClickedObjekt 0) also opens d2_RunHandelSuchenDialog.",
+    "d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:15-25) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit. The click test has no nonzero check: when ob_TEICH is not in the scene, RegisterStatusText returns 0, so a frame without any click (sv_ClickedObjekt 0) also opens d2_RunHandelSuchenDialog.",
     "With the cabinet occupied (room +0x1c), a click on any object other than the transport and Lager hotspots opens the Domizil cabinet dialog, also on objects this menu did not register (line 63)."
   ]
 }

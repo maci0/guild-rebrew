@@ -5,7 +5,7 @@
   "parent": "app-frame-hotkeys",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:621; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
+  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:619; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/main_RunAdvanceGameDialog.c",
@@ -158,7 +158,7 @@
         "close_req = 1"
       ],
       "doc": "Only in the world HUD, outside buildings, without flag 0x10000.",
-      "src": "main_RunFrameLoop.c:335"
+      "src": "main_RunFrameLoop.c:333"
     },
     {
       "from": "closing",

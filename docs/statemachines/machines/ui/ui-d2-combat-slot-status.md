@@ -79,4 +79,4 @@ stateDiagram-v2
 
 ## Notes
 
-- This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder.c:96 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder.c:75 to 111 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder.c:49 (escape), 4 from cut_AssignConquerTarget.c:45 (conquer object), 7 from cut_AssignGuardOrder.c:46 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0.
+- This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder.c:96 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder.c:73 to 111 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder.c:49 (escape), 4 from cut_AssignConquerTarget.c:45 (conquer object), 7 from cut_AssignGuardOrder.c:46 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0.

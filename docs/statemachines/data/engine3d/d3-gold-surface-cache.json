@@ -150,7 +150,7 @@
         "used = 0"
       ],
       "doc": "The slot array is allocated with 20 bytes per slot and all slots empty.",
-      "src": "d3_InitSurfaceCache.c:28"
+      "src": "d3_InitSurfaceCache.c:29"
     },
     {
       "from": "off",
@@ -160,7 +160,7 @@
         "used = 0"
       ],
       "doc": "A capacity of 0 leaves the slot pointer at 0, so nothing is cached.",
-      "src": "d3_InitSurfaceCache.c:31"
+      "src": "d3_InitSurfaceCache.c:32"
     },
     {
       "from": "off",
@@ -253,13 +253,13 @@
       "to": "full",
       "guard": "used == capacity",
       "doc": "The last empty slot was filled.",
-      "src": "d3_InitSurfaceCache.c:129"
+      "src": "d3_InitSurfaceCache.c:130"
     },
     {
       "from": "after-change",
       "to": "open",
       "doc": "Empty slots remain.",
-      "src": "d3_InitSurfaceCache.c:129"
+      "src": "d3_InitSurfaceCache.c:130"
     },
     {
       "from": "open",
@@ -269,7 +269,7 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "d3_InitSurfaceCache.c:51"
+      "src": "d3_InitSurfaceCache.c:52"
     },
     {
       "from": "full",
@@ -279,7 +279,7 @@
         "used = 0"
       ],
       "doc": "Every filled slot releases its two interfaces, the slot array is freed and capacity and count are reset.",
-      "src": "d3_InitSurfaceCache.c:51"
+      "src": "d3_InitSurfaceCache.c:52"
     }
   ],
   "notes": [

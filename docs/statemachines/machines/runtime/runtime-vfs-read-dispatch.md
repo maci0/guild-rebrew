@@ -46,17 +46,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | read | `!stream_ok` | Idle | No file was given, so nothing can be read (null stream). | `ret = -1`<br>`backend = 0` |  | `vfs.c:2265` |
-| 1 | Idle | read | `(mode & 1) == 0` | Idle | The stream was opened for writing and cannot be read. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2269` |
-| 2 | Idle | read | `!has_source && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2274` |
-| 3 | Idle | read | `total == 0 \|\| ((mode & 0x28) == 0x20 && avail == 0)` | Idle | Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data. | `ret = 0`<br>`backend = 0` |  | `vfs.c:2287` |
-| 4 | Idle | read | `!buf_ok` | Idle | A null destination is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2291` |
-| 5 | Idle | read |  | Select back end | The request is in order; next the kind of file decides how it is read. | `probed = 0` |  | `vfs.c:2294` |
-| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced. | `backend = 1`<br>`ret = total` | `inflate` | `vfs.c:2298` |
-| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied out of the buffer, at most as many as are left. | `backend = 2`<br>`ret = min(total, avail)` |  | `vfs.c:2303` |
-| 8 | Select back end | automatic | `mode & 0x10` | Idle | Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text "vfs: gz-compressed file ... in zip found!" is formatted when it matches. The first-read bit is cleared. | `backend = 3`<br>`ret = total`<br>`probed = (mode & 4) != 0` | `unzReadCurrentFile` | `vfs.c:2355` |
-| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs.c:2372` |
-| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs.c:2375` |
+| 0 | Idle | read | `!stream_ok` | Idle | No file was given, so nothing can be read (null stream). | `ret = -1`<br>`backend = 0` |  | `vfs.c:2277` |
+| 1 | Idle | read | `(mode & 1) == 0` | Idle | The stream was opened for writing and cannot be read. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2281` |
+| 2 | Idle | read | `!has_source && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2286` |
+| 3 | Idle | read | `total == 0 \|\| ((mode & 0x28) == 0x20 && avail == 0)` | Idle | Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data. | `ret = 0`<br>`backend = 0` |  | `vfs.c:2299` |
+| 4 | Idle | read | `!buf_ok` | Idle | A null destination is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2303` |
+| 5 | Idle | read |  | Select back end | The request is in order; next the kind of file decides how it is read. | `probed = 0` |  | `vfs.c:2306` |
+| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced. | `backend = 1`<br>`ret = total` | `inflate` | `vfs.c:2310` |
+| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied out of the buffer, at most as many as are left. | `backend = 2`<br>`ret = min(total, avail)` |  | `vfs.c:2315` |
+| 8 | Select back end | automatic | `mode & 0x10` | Idle | Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text "vfs: gz-compressed file ... in zip found!" is formatted when it matches. The first-read bit is cleared. | `backend = 3`<br>`ret = total`<br>`probed = (mode & 4) != 0` | `unzReadCurrentFile` | `vfs.c:2367` |
+| 9 | Select back end | automatic | `mode & 8` | Idle | A file on disk is read and unpacked by the gzip layer. | `backend = 4`<br>`ret = total` | `gzread` | `vfs.c:2384` |
+| 10 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fread. | `backend = 5`<br>`ret = total` | `fread` | `vfs.c:2387` |
 
 ## Events
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 ## Notes
 
 - The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.
-- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2283).
+- For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2295).

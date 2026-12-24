@@ -112,7 +112,7 @@
         "sb_PlayVoice"
       ],
       "doc": "A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
-      "src": "d3snd_UpdateRainSoundTier.c:386"
+      "src": "d3snd_UpdateRainSoundTier.c:387"
     },
     {
       "from": "*",
@@ -126,7 +126,7 @@
         "rand"
       ],
       "doc": "The timer ran out but the roll failed, so it stays quiet and the wait starts again.",
-      "src": "d3snd_UpdateRainSoundTier.c:385"
+      "src": "d3snd_UpdateRainSoundTier.c:386"
     },
     {
       "from": "*",
@@ -136,7 +136,7 @@
         "elapsed = elapsed + dt"
       ],
       "doc": "It is not yet time for a gust; the wait goes on.",
-      "src": "d3snd_UpdateRainSoundTier.c:382"
+      "src": "d3snd_UpdateRainSoundTier.c:383"
     }
   ],
   "notes": [

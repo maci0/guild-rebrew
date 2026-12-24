@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_ShowPersonalbuch",
-      "file": "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c",
+      "file": "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c",
       "module": "GOLD",
       "va": "0x005aacd0",
       "status": "SIZE_MISMATCH",

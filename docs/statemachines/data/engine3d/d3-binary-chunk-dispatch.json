@@ -154,7 +154,7 @@
     }
   ],
   "notes": [
-    "The handler roles for token 0x28 come from the table bytes embedded in d3_ClearSceneState.c:163-190, which pair 0x28 with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).",
+    "The handler roles for token 0x28 come from the table bytes embedded in d3_ClearSceneState.c:180-207, which pair 0x28 with 0x0044d8d0 (d3_AdvanceMatSlot) and 0x0044df20 (d3_FinalizeBinMeshSection).",
     "The value 0x27 doubles as the end token and as the not-found result of FindTableEntryIndex.",
     "The caller must raise d3_BinaryChunkDepth before the outermost call; that code is not covered by this machine."
   ]

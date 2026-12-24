@@ -136,7 +136,7 @@
         "d2_SetElementValue",
         "d2_GetControlValue"
       ],
-      "src": "d2_RunTradeRouteEditor.c:224",
+      "src": "d2_RunTradeRouteEditor.c:225",
       "doc": "Remove is disabled while the route has at most one stop. A slot whose widget id is -1 and whose ware is set gets its widgets with the stored quantity, at least 1."
     },
     {
@@ -147,7 +147,7 @@
       "actions": [
         "write_back = 1"
       ],
-      "src": "d2_RunTradeRouteEditor.c:221",
+      "src": "d2_RunTradeRouteEditor.c:222",
       "doc": "Close button or right click."
     },
     {
@@ -158,7 +158,7 @@
       "calls": [
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:295",
+      "src": "d2_RunTradeRouteEditor.c:296",
       "doc": "An upper slot icon was clicked."
     },
     {
@@ -169,7 +169,7 @@
         "d2_DestroyElementTriple",
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:304",
+      "src": "d2_RunTradeRouteEditor.c:305",
       "doc": "The new ware is stored and the slot's three widgets are destroyed, so the next frame recreates them for the new ware."
     },
     {
@@ -179,7 +179,7 @@
       "calls": [
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:303",
+      "src": "d2_RunTradeRouteEditor.c:304",
       "doc": "The same ware was picked; the slot is left as it was."
     },
     {
@@ -190,7 +190,7 @@
       "calls": [
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:294",
+      "src": "d2_RunTradeRouteEditor.c:295",
       "doc": "A lower slot icon was clicked."
     },
     {
@@ -199,7 +199,7 @@
       "calls": [
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:309",
+      "src": "d2_RunTradeRouteEditor.c:310",
       "doc": "The chosen ware is stored in the lower slot. The slot widgets are not destroyed, so a slot that already had widgets keeps them for the old ware until the dialog is reopened."
     },
     {
@@ -219,7 +219,7 @@
         "d2_AddRoutePointMarker",
         "d2_SelectRadioGroup"
       ],
-      "src": "d2_RunTradeRouteEditor.c:314",
+      "src": "d2_RunTradeRouteEditor.c:315",
       "doc": "The stop's radio slot is cleared, the list head moves on when the stop was the head, the node is freed, all radio slots are cleared and the markers are rebuilt for the remaining stops; the first one is selected."
     },
     {
@@ -232,7 +232,7 @@
         "d2_DestroyForm",
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:343",
+      "src": "d2_RunTradeRouteEditor.c:344",
       "doc": "Every slot with widgets copies its slider value into the stop's quantity, then the form is destroyed."
     },
     {
@@ -243,12 +243,12 @@
         "d2_DestroyForm",
         "d2_SetGroupVisibility"
       ],
-      "src": "d2_RunTradeRouteEditor.c:355",
+      "src": "d2_RunTradeRouteEditor.c:356",
       "doc": "The freed stop is not written to because route_point is 0 after the marker rebuild loop."
     }
   ],
   "notes": [
-    "The dialog returns at once without a form when the stop's target table or owner record is not found (d2_RunTradeRouteEditor.c:159).",
+    "The dialog returns at once without a form when the stop's target table or owner record is not found (d2_RunTradeRouteEditor.c:160).",
     "The number of slot icons (1, 2 or 3) follows the owner record type minus 0x134.",
     "Native check of GOLDTL 0x4bf1b0 (NEAR_MATCHING): the call sequence matches the C, including d2_DestroyElementTriple only on the upper slot path (0x4bf737) and no destroy after d2_RunChooseRoutingGoodDialog (0x4bf74c)."
   ]

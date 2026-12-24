@@ -103,14 +103,14 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The owners of category 7 buildings are collected as candidates.",
-      "src": "aemter.c:3877"
+      "src": "aemter.c:3767"
     },
     {
       "from": "gate",
       "to": "done",
       "guard": "total < 3 || candidates == 0",
       "doc": "Fewer than three such buildings or no fitting owner: the seat is left as it is.",
-      "src": "aemter.c:3893"
+      "src": "aemter.c:3783"
     },
     {
       "from": "gate",
@@ -119,7 +119,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "Enough candidates exist. Their wealth is compared.",
-      "src": "aemter.c:3911"
+      "src": "aemter.c:3801"
     },
     {
       "from": "pick",
@@ -134,7 +134,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "A richer candidate replaces the holder. Players are told who lost and who got the seat.",
-      "src": "aemter.c:3920"
+      "src": "aemter.c:3810"
     },
     {
       "from": "pick",
@@ -148,13 +148,13 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest candidate takes it. Players are told.",
-      "src": "aemter.c:3925"
+      "src": "aemter.c:3815"
     },
     {
       "from": "pick",
       "to": "done",
       "doc": "The current holder is still the richest, so nothing changes.",
-      "src": "aemter.c:3918"
+      "src": "aemter.c:3808"
     }
   ],
   "notes": [

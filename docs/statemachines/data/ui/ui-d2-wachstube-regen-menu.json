@@ -81,21 +81,21 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked either hotspot while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunWachstubeRegenMenu.c:28"
+      "src": "d2_RunWachstubeRegenMenu.c:29"
     },
     {
       "from": "in-any",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachstubeRegenMenu.c:28"
+      "src": "d2_RunWachstubeRegenMenu.c:29"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWachstubeRegenMenu.c:31"
+      "src": "d2_RunWachstubeRegenMenu.c:32"
     }
   ],
   "notes": [

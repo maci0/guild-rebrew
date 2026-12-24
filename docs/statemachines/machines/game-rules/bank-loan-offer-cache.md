@@ -44,14 +44,14 @@ stateDiagram-v2
 | 0 | No offer | player-asks | `!any_slot_set && active_loans < 9` | Offer open | Three offers are rolled from the borrower's wealth (30, 45 or 60 percent by privilege) and half the lender's cash, at a quarter, half and full size, with 2 to 7 days and interest from the lender's rate; they are stored for later players. | `principal = rolled_principal` | `gm_QueryEntitySum` `cm_RequestMoveCredits` `he_GetActiveKrediteByLender` `gm_CalcPersonWealth` `gm_CheckPrivilege` `gm_RandomMod` `gm_CalcEntityFavor` | `gm_GenerateLoanOffers.c:164` |
 | 1 | No offer | player-asks | `!any_slot_set && active_loans >= 9` | No offer | The lender already runs nine credits and makes no offer. | returns `0` |  | `gm_GenerateLoanOffers.c:120` |
 | 2 | Offer open | player-asks |  | Offer open | The stored offer is returned unchanged; when its principal is not below the lender's cash it is reported as -1 for this call only. | returns `3` |  | `gm_GenerateLoanOffers.c:98` |
-| 3 | Offer open | take-offer |  | Offer taken | The player borrows the offered sum; the slot is marked taken in the local building record. | `principal = -1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` | `d2_ChooseNewLoan.c:262` |
+| 3 | Offer open | take-offer |  | Offer taken | The player borrows the offered sum; the slot is marked taken in the local building record. | `principal = -1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` | `d2_ChooseNewLoan.c:261` |
 | 4 | Offer taken | player-asks |  | Offer taken | A taken slot counts as a stored offer, so no new offers are rolled while any slot is set. | returns `3` |  | `gm_GenerateLoanOffers.c:108` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `player-asks` | gm_GenerateLoanOffers(bank, player, 3, out) | A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan.c:197). |
+| `player-asks` | gm_GenerateLoanOffers(bank, player, 3, out) | A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan.c:196). |
 | `take-offer` | Player takes the offer | The player picks this offer in the dialog, the principal is paid out and the credit command is sent. |
 
 ## Variables

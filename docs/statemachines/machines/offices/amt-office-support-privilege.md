@@ -57,16 +57,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | invoke |  | Who acts | The privilege handler starts for one character. |  |  | `amt_HandleOfficeSupport.c:48` |
-| 1 | Who acts | automatic | `!is_local_player && used` | Not available | An AI character already used the privilege. | `ret = 0x20`<br>returns `0x20` |  | `amt_HandleOfficeSupport.c:50` |
-| 2 | Who acts | automatic | `!is_local_player && !ai_target_holds_office` | Not available | The AI's chosen target is gone or holds no city office. | `ret = 0x60`<br>returns `0x60` |  | `amt_HandleOfficeSupport.c:54` |
-| 3 | Who acts | automatic | `!is_local_player` | Support given | The AI character backs its target at once. | `ret = 0x10`<br>`used = 1`<br>returns `0x10` | `amt_ApplyOfficeSupportEffect` | `amt_HandleOfficeSupport.c:59` |
-| 4 | Who acts | automatic | `used` | Not available | The player is told in a message box that the privilege was already used. | `ret = 0x81`<br>returns `0x81` | `d2_ShowModalMessageBox` | `amt_HandleOfficeSupport.c:66` |
-| 5 | Who acts | automatic |  | Target picker open | The player is asked to pick the office holder to support. |  | `d2_OpenTargetPicker` | `amt_HandleOfficeSupport.c:71` |
-| 6 | Target picker open | cancel-picker |  | Cancelled | No target was picked, so nothing happens. | `ret = 2`<br>returns `2` |  | `amt_HandleOfficeSupport.c:73` |
-| 7 | Target picker open | pick-target |  | Confirmation dialog open | The confirmation dialog opens for the picked character. |  | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `amt_HandleOfficeSupport.c:75` |
-| 8 | Confirmation dialog open | confirm |  | Support given | The player confirms and the support takes effect. | `ret = 0x91`<br>`used = 1`<br>returns `0x91` | `amt_ApplyOfficeSupportEffect` `d2_DestroyForm` | `amt_HandleOfficeSupport.c:86` |
-| 9 | Confirmation dialog open | cancel |  | Cancelled | The player cancels with the second entry or the right mouse button. | `ret = 2`<br>returns `2` | `d2_DestroyForm` | `amt_HandleOfficeSupport.c:91` |
+| 0 | Idle | invoke |  | Who acts | The privilege handler starts for one character. |  |  | `amt_HandleOfficeSupport.c:47` |
+| 1 | Who acts | automatic | `!is_local_player && used` | Not available | An AI character already used the privilege. | `ret = 0x20`<br>returns `0x20` |  | `amt_HandleOfficeSupport.c:49` |
+| 2 | Who acts | automatic | `!is_local_player && !ai_target_holds_office` | Not available | The AI's chosen target is gone or holds no city office. | `ret = 0x60`<br>returns `0x60` |  | `amt_HandleOfficeSupport.c:53` |
+| 3 | Who acts | automatic | `!is_local_player` | Support given | The AI character backs its target at once. | `ret = 0x10`<br>`used = 1`<br>returns `0x10` | `amt_ApplyOfficeSupportEffect` | `amt_HandleOfficeSupport.c:58` |
+| 4 | Who acts | automatic | `used` | Not available | The player is told in a message box that the privilege was already used. | `ret = 0x81`<br>returns `0x81` | `d2_ShowModalMessageBox` | `amt_HandleOfficeSupport.c:65` |
+| 5 | Who acts | automatic |  | Target picker open | The player is asked to pick the office holder to support. |  | `d2_OpenTargetPicker` | `amt_HandleOfficeSupport.c:70` |
+| 6 | Target picker open | cancel-picker |  | Cancelled | No target was picked, so nothing happens. | `ret = 2`<br>returns `2` |  | `amt_HandleOfficeSupport.c:72` |
+| 7 | Target picker open | pick-target |  | Confirmation dialog open | The confirmation dialog opens for the picked character. |  | `d2_LoadForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` | `amt_HandleOfficeSupport.c:74` |
+| 8 | Confirmation dialog open | confirm |  | Support given | The player confirms and the support takes effect. | `ret = 0x91`<br>`used = 1`<br>returns `0x91` | `amt_ApplyOfficeSupportEffect` `d2_DestroyForm` | `amt_HandleOfficeSupport.c:85` |
+| 9 | Confirmation dialog open | cancel |  | Cancelled | The player cancels with the second entry or the right mouse button. | `ret = 2`<br>returns `2` | `d2_DestroyForm` | `amt_HandleOfficeSupport.c:90` |
 
 ## Events
 

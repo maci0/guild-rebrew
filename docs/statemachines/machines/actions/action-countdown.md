@@ -54,7 +54,7 @@ stateDiagram-v2
 | 4 | 0 Counting | tick | `remaining <= 0` | Record freed | All repeats are used up, so the action ends. |  | `he_FreeAction` | `he_RunCountdownAction.c:15` |
 | 5 | 0 Counting | tick | `replica` | 0 Counting | Replica waits for the driver. |  |  | `he_RunCountdownAction.c:18` |
 | 6 | 0 Counting | tick |  | 0 Counting | One day is counted off and the next follows in 24 hours. due = now + 24 hours, pending_command_id = cm_SendSetHE(0). | `remaining--`<br>`broadcasts++` | `gm_AddTime` `cm_SendSetHE` | `he_RunCountdownAction.c:22` |
-| 7 | 0 Counting | sync | `replica && remaining > 0` | 0 Counting | The broadcast payload carries the driver's decremented counter. | `remaining--` |  | `command.c:5921` |
+| 7 | 0 Counting | sync | `replica && remaining > 0` | 0 Counting | The broadcast payload carries the driver's decremented counter. | `remaining--` |  | `command.c:5922` |
 
 ## Events
 
@@ -82,6 +82,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach.c:32-56). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (aemter.c:4225, aemter.c:4225), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (aemter.c:4225).
+- The counter is the number of days the guild seats lie fallow. The only creator is hst_HandleGildensitzeBrach (history command GILDENSITZE_BRACH with a '-' argument, RELOC): it removes the holders of the four Zunft offices 0x1e to 0x21 and requests a kind 0x80 record owned by the town with +0xac = 4, due today at 8:00 (hst_HandleGildensitzeBrach.c:32-56). The readers only test whether such a record exists: the office reconcile pass skips amt_calc_zuenfte for the four guild kinds while it lives (aemter.c:4115, aemter.c:4115), while amt_CheckZunftTaxLaw runs amt_calc_zuenfte for them and returns 0 when such a record exists (aemter.c:4115).
 - The handler does not test pending_command_id.
 - GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each).

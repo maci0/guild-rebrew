@@ -111,7 +111,7 @@
     }
   ],
   "notes": [
-    "The same bit is set by ai_CalcMeisterBank.c:179, ai_MeisterCollectTrans.c:185, 218 and 274, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:49, ai_MeisterCollectTrans.c:157, 189 and 246, ai_RequestAusbauUpgrade.c:27 and gm_TryAutoUpgradeBuildingSlots.c:61. ai_ManageMeisterWorkers.c:151 and ai_TryHireWorker.c:56 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
+    "The same bit is set by ai_CalcMeisterBank.c:179, ai_MeisterCollectTrans.c:185, 218 and 274, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:49, ai_MeisterCollectTrans.c:157, 189 and 246, ai_RequestAusbauUpgrade.c:27 and gm_TryAutoUpgradeBuildingSlots.c:61. ai_ManageMeisterWorkers.c:140 and ai_TryHireWorker.c:56 also test it, so once it is set the Meister hires no further workers this round. Those functions are not sources of this machine.",
     "gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round."
   ]
 }

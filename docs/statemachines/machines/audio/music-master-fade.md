@@ -75,7 +75,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`FadeMasterVolume.c`](../../../../src/Develop/Units/Msx/FadeMasterVolume.c) |
-| `msx_UpdateTracks` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
+| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
 | `SetMasterVolume` | C source | RELOC | GOLDTL `0x0041fc80` | [`SetMasterVolume.c`](../../../../src/Develop/Units/Msx/SetMasterVolume.c) |
 | `msx_FadeMasterVolumeIfTrackActive` | C source | RELOC | GOLDTL `0x004c2d90` | [`msx_FadeMasterVolumeIfTrackActive.c`](../../../../src/Develop/Units/Msx/msx_FadeMasterVolumeIfTrackActive.c) |
 

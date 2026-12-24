@@ -796,12 +796,6 @@
     "reason": "Case-insensitive comparator of a key with a directory entry name for sorted lookups; native GOLD 0x0042ee50 is a bare thunk without the C body's null and empty checks."
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_InsertDirectoryFile.c",
-    "verdict": "part-of",
-    "machine": "runtime-vfs-file-entry-override",
-    "reason": "GOLD AddFile: inserts a name into a loaded directory's sorted table or pending list, or on a collision keeps the newer, earlier-archive or written copy; the rule was checked in native 0x0042f1db."
-  },
-  {
     "file": "src/Develop/Units/vfs/vfs_ListFilesByExtension.c",
     "verdict": "stateless",
     "reason": "Lists the files of a directory node whose extension matches, returning names without extension and full paths."

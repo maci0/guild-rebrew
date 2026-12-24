@@ -135,7 +135,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream.c:26",
+      "src": "msx_CloseStream.c:25",
       "doc": "With the sound library down, closing fails with -1 and the stream stays in the table."
     },
     {
@@ -146,7 +146,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_OpenStream.c:34",
+      "src": "msx_OpenStream.c:32",
       "doc": "The library is down, the driver is unknown or its stream table is full. No stream is opened."
     },
     {
@@ -161,7 +161,7 @@
         "AIL_open_stream",
         "AIL_last_error"
       ],
-      "src": "msx_OpenStream.c:29",
+      "src": "msx_OpenStream.c:27",
       "doc": "The sound library could not open the file (missing or unsupported). No stream is opened."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "AIL_open_stream"
       ],
-      "src": "msx_OpenStream.c:26",
+      "src": "msx_OpenStream.c:24",
       "doc": "The file is open for streaming and registered with its driver."
     },
     {
@@ -228,7 +228,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream.c:22",
+      "src": "msx_CloseStream.c:21",
       "doc": "The stream is closed before it was started and its table slot is freed."
     },
     {
@@ -243,7 +243,7 @@
       "calls": [
         "AIL_close_stream"
       ],
-      "src": "msx_CloseStream.c:22",
+      "src": "msx_CloseStream.c:21",
       "doc": "The stream is closed and its table slot is freed. The music or ambient sound stops."
     },
     {
@@ -253,7 +253,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_CloseStream.c:26",
+      "src": "msx_CloseStream.c:25",
       "doc": "Closing a handle the game does not know fails with -1."
     }
   ],

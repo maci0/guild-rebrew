@@ -128,7 +128,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseHistoryDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0053dc20` | [`d2_RunChooseHistoryDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c) |
+| `d2_RunChooseHistoryDialog` | native disassembly | RELOC | GOLDTL `0x0053dc20` | [`d2_RunChooseHistoryDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c) |
 
 ## Sub-machines
 

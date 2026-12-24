@@ -90,4 +90,4 @@ stateDiagram-v2
 - The handler has no case for -1 or -2; a cancelled tutorial record is not freed here.
 - d2_StepTutorialStateMachine is a UI state machine outside this slice.
 - The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0055af40 as RELOC.
-- Registered in he_RegisterEventHandlers.c:344.
+- Registered in he_RegisterEventHandlers.c:342.

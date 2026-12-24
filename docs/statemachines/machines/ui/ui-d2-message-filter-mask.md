@@ -45,7 +45,7 @@ stateDiagram-v2
 | 1 | Write one bit | automatic | `id >= 0x605 && id <= 0x60d` | Mask at rest | The id is one of the nine known types: its bit is set when the box is ticked and cleared otherwise. | `mask = on ? (mask \| (1 << (id - 0x605))) : (mask & ~(1 << (id - 0x605)))` |  | `d2_ToggleMessageFilterFlag.c:8` |
 | 2 | Write one bit | automatic |  | Mask at rest | The id is none of the nine message types that can be filtered, so no setting changes. |  |  | `d2_ToggleMessageFilterFlag.c:80` |
 | 3 | Mask at rest | test |  | Mask at rest | The bit of the id is reported. Ids outside the range report 0. | `ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0` |  | `d2_IsPrivilegeMessageEnabled.c:7` |
-| 4 | Mask at rest | load |  | Mask at rest | The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry. | `mask = ini_value` |  | `main_LoadMessageFilterMask.c:30` |
+| 4 | Mask at rest | load |  | Mask at rest | The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry. | `mask = ini_value` |  | `main_LoadMessageFilterMask.c:14` |
 | 5 | Mask at rest | set-mask |  | Mask at rest | A raw group of bits is set or cleared without the id mapping. | `mask = on ? (mask \| bits) : (mask & ~bits)` |  | `io_SetMessageFilterMask.c:5` |
 | 6 | Mask at rest | test-mask |  | Mask at rest | The masked bits are returned (the model keeps only whether any is set). | `ret = (mask & bits) != 0` |  | `io_TestMessageFilterMask.c:5` |
 

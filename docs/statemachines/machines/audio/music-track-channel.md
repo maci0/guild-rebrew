@@ -117,7 +117,7 @@ stateDiagram-v2
 | `msx_StartTrackFade` | C source | RELOC | GOLDTL `0x00420700` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_StartAmbientTrack` | C source | RELOC | GOLDTL `0x00420780` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `msx_StopAmbientTrack` | C source | RELOC | GOLDTL `0x00420840` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
-| `msx_UpdateTracks` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
+| `msx_UpdateTracks` | native disassembly | RELOC | GOLDTL `0x00420210` | [`msx_UpdateTracks.c`](../../../../src/Develop/Units/Msx/msx_UpdateTracks.c) |
 
 ## Sub-machines
 

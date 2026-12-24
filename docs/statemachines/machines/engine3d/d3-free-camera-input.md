@@ -69,7 +69,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_UpdateFreeCameraInput` | native disassembly | RELOC | GOLDTL `0x00449130` | [`d3_UpdateFreeCameraInput.c`](../../../../src/Develop/Units/d3/d3_UpdateFreeCameraInput.c) |
-| `d3_StepObjectBasisTransform` | C source | SIZE_MISMATCH | GOLDTL `0x00448cc0` | [`d3_StepObjectBasisTransform.c`](../../../../src/Develop/Units/d3/d3_StepObjectBasisTransform.c) |
+| `d3_StepObjectBasisTransform` | C source | RELOC | GOLDTL `0x00448cc0` | [`d3_StepObjectBasisTransform.c`](../../../../src/Develop/Units/d3/d3_StepObjectBasisTransform.c) |
 
 ## Notes
 

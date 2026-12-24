@@ -135,14 +135,14 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "server.c:1018",
+      "src": "server.c:1020",
       "doc": "Without a listen socket the server cannot take players, so the call gives up at once."
     },
     {
       "from": "idle",
       "to": "find-slot",
       "event": "call",
-      "src": "server.c:1022",
+      "src": "server.c:1024",
       "doc": "The search for a free player seat starts."
     },
     {
@@ -152,13 +152,13 @@
       "actions": [
         "slot = free_index"
       ],
-      "src": "server.c:1034",
+      "src": "server.c:1036",
       "doc": "A free seat exists and the new player will get it."
     },
     {
       "from": "find-slot",
       "to": "overflow",
-      "src": "server.c:1040",
+      "src": "server.c:1042",
       "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away.",
       "calls": [
         "LogMessageInternal"
@@ -171,7 +171,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "server.c:1041",
+      "src": "server.c:1043",
       "doc": "The spare slot is still busy with an earlier refused client, so this client must wait."
     },
     {
@@ -180,7 +180,7 @@
       "actions": [
         "slot = 8"
       ],
-      "src": "server.c:1044",
+      "src": "server.c:1046",
       "doc": "The spare slot is free and takes the client so that it can be answered and dropped."
     },
     {
@@ -191,7 +191,7 @@
         "ret = -1",
         "slot = -1"
       ],
-      "src": "server.c:1049",
+      "src": "server.c:1051",
       "doc": "No client was waiting to connect."
     },
     {
@@ -201,7 +201,7 @@
         "accept",
         "setsockopt"
       ],
-      "src": "server.c:1053",
+      "src": "server.c:1055",
       "doc": "A client connected and its socket buffers are sized."
     },
     {
@@ -213,7 +213,7 @@
         "ret = 1"
       ],
       "doc": "Slot index 0 becomes the host.",
-      "src": "server.c:1070",
+      "src": "server.c:1072",
       "calls": [
         "GetTickCount",
         "sprintf",
@@ -227,7 +227,7 @@
         "flags = 0x2103",
         "ret = 1"
       ],
-      "src": "server.c:1065",
+      "src": "server.c:1067",
       "doc": "A normal player seat is prepared and waits for the client's hello.",
       "calls": [
         "GetTickCount",
