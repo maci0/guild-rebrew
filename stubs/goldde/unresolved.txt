@@ -2036,7 +2036,7 @@ d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _g_fb
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _g_6333cc
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _g_fb9074
 d3_interface.c.obj : error LNK2001: unresolved external symbol _d3d_UsedCard
-d3_RenderSnowLines.c.obj : error LNK2001: unresolved external symbol _d3d_Device
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3d_Device
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyDome
 d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_CutsceneSkyLayer
 d3_DispatchBinaryChunks.c.obj : error LNK2001: unresolved external symbol _d3_BinaryChunkDepth
@@ -2061,7 +2061,11 @@ d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _g_fc7b60
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_fc2de0
 d3_FlushRenderQueues.c.obj : error LNK2001: unresolved external symbol _d3_SoftwareVertexCount
 d3_FreeOctreeNodes.c.obj : error LNK2001: unresolved external symbol _d3_OctreeAuxBuffer
-d3_UpdateRain.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
+d3_FreeSlotBufferTables.c.obj : error LNK2001: unresolved external symbol _d3t_SnowMipMaps
+d3_FreeSlotBufferTables.c.obj : error LNK2001: unresolved external symbol _d3t_SnowMipMaps32
+d3_FreeSlotBufferTables.c.obj : error LNK2001: unresolved external symbol _d3t_SnowMipMaps16
+d3_FreeSlotBufferTables.c.obj : error LNK2001: unresolved external symbol _d3t_SnowMipMaps8
+d3_tools.c.obj : error LNK2001: unresolved external symbol _d3_ViewportRect
 d3_GetSceneState.c.obj : error LNK2001: unresolved external symbol _d3_LobbySceneState
 d3_GetShadowPlaneHeight.c.obj : error LNK2001: unresolved external symbol _d3_TerrainLayerSurfaceTypes
 d3_GetShadowPlaneHeight.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowsDrawn
@@ -2143,8 +2147,7 @@ d3_RebuildFloorTextureLayer.c.obj : error LNK2001: unresolved external symbol _g
 d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _d3_FogEnabled
 d3_InitUniverse.c.obj : error LNK2001: unresolved external symbol _g_633df8
 ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureRootDir
-d3_DestroySnowEffect.c.obj : error LNK2001: unresolved external symbol _g_fe79c4
-d3_DestroySnowEffect.c.obj : error LNK2001: unresolved external symbol _g_5f35ec
+d3_tools.c.obj : error LNK2001: unresolved external symbol _g_5f35ec
 ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureReloadResetState
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_6334a0
 d3_RenderDefaultFrame.c.obj : error LNK2001: unresolved external symbol _g_631222

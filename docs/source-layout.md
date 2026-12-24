@@ -46,6 +46,8 @@ order. The clients' units so far:
 
 | File | GOLD | GOLDTL | Limits |
 | --- | --- | --- | --- |
+| `Units/d3_tools/d3_tools.c` | 0x413b30 to 0x417142 | 0x415310 to 0x418637 | from the one-byte `d3_InflateObjectTree` to the sun rays and vertex buffers |
+| `Units/Msx/msx.c` | 0x423770 to 0x424502 | 0x41fa10 to 0x420892 | from the video list to `net.c` |
 | `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
 | `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |
 | `Units/d3/d3_interface.c`, `Units/d3/d3_sky.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
@@ -162,7 +164,7 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
-| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
+| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
 

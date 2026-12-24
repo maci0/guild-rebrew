@@ -187,10 +187,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/amt_GetOfficeScore.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
     src/Develop/Units/d3/UpdateSceneLighting.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c
-    src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c
-    src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c)
   # d2 GOLD cluster, later slots first, ending at PlayVideo.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c
     src/Develop/Units/d2.v1/PlayVideo.c)
@@ -466,10 +462,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ReplaceObjectModel.c
     src/Develop/Units/d3/d3_RestoreItemStates.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_DestroySnowEffect.c
-    src/Develop/Units/d3/d3_ReplaceObjectModel.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_InitUniverse.c
-    src/Develop/Units/d3_tools/d3_DestroySnowEffect.c)
+    src/Develop/Units/d3/d3_ReplaceObjectModel.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetLabelText.c
     src/Develop/Units/d2.v1/d2_ShowTutorialOptionsDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c
@@ -539,7 +533,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_QuantizeImagePixels.c
     src/Develop/Units/d3/d3_InitGateNodeFlags.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleEmitter.c
-    src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c)
+    src/Develop/Units/d3/d3_CreateFlightAnimation.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BlendSceneLightingPreset.c
     src/Develop/Units/d3/d3_BlendObjectMorphVertices.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateWindow.c

@@ -51,10 +51,12 @@ EXPECTED = {
             ("GOLDDETL", "0x00418000"),
         ]
     },
-    "Units/d3_tools/d3_SetSnowEffectOptions.c": {
+    "Units/d3_tools/d3_tools.c": {
         "d3_SetSnowEffectOptions": [
+            ("GOLD", "0x00414c60"),
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),
+            ("GOLDDE", "0x00414c60"),
         ]
     },
     "Units/d3/d3e_RegisterSceneEvent.c": {
@@ -365,7 +367,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     # define those library symbols or cast raw library-band addresses.
     expectations = {
         "Units/d3/d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
-        "Units/d3_tools/d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
+        "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
         "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
         "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
@@ -380,7 +382,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         text = (DEVELOP / name).read_text(encoding="latin-1")
         assert include in text, name
         assert call in text, name
-    snow = (DEVELOP / "Units/d3_tools/d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
+    snow = (DEVELOP / "Units/d3_tools/d3_tools.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in snow
     assert "memcpy(" in snow
     dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")
