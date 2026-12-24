@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { enclosingFunction, foldedPaths, git, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
+import { enclosingFunction, followLine, foldedPaths, git, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
 
 const changes = parseDiff(
   [
@@ -110,6 +110,34 @@ test("a line rewritten in the moved function is not relocated", () => {
   const newText = ["int f(int a)", "{", "\treturn a * 2;", "}"].join("\n");
   expect(mapInFunction(oldText, 1, newText, 1, 3)).toBeUndefined();
   expect(mapInFunction(oldText, 1, newText, 1, 2)).toBe(2);
+});
+
+test("a line stays with its function or table when that moves inside a file", () => {
+  const table = ["int (*tab[2])(int x) = {", "\tf,", "\tg,", "};"];
+  const f = ["int f(int a)", "{", "\treturn a;", "}"];
+  const g = ["int g(int a)", "{", "\tif (a)", "\t\treturn a;", "\treturn 1;", "}"];
+  const old = [...f, ...g, ...table].join("\n");
+  const now = [...table, ...g, ...f].join("\n");
+  const homes: Record<string, number> = { tab: 1, g: 5, f: 11 };
+  const follow = (line: number, to: number, edited: boolean) =>
+    followLine(old, line, (name) => (name in homes ? [{ path: "s/h.c", line: homes[name] }] : []), () => now, { path: "s/h.c", line: to, edited });
+  expect(enclosingFunction(old, 12)).toEqual({ name: "tab", line: 11 });
+  // Unchanged text that the diff paired with another function, a replaced line, a table row.
+  expect(follow(3, 8, false)).toEqual({ file: "h.c", line: 13 });
+  expect(follow(9, 9, true)).toEqual({ file: "h.c", line: 9 });
+  expect(follow(13, 1, true)).toEqual({ file: "h.c", line: 3 });
+  // The hunks' answer lies in the same function: nothing to correct.
+  expect(follow(9, 9, false)).toBeUndefined();
+});
+
+test("a line whose statement is gone keeps the hunks' place and is reported", () => {
+  const hunks = parseDiff(["diff --git a/x/h.c b/x/h.c", "@@ -3 +3 @@"].join("\n"));
+  const change = hunks.get("h.c");
+  if (!change) throw new Error("missing");
+  change.relocate = (line) => (line === 9 ? { file: "k.c", line: 40 } : undefined);
+  const edited: string[] = [];
+  expect(moveRefs("h.c:3, h.c:9 and h.c:3-9", hunks, edited)).toBe("h.c:3, k.c:40 and h.c:3-9");
+  expect(edited).toEqual(["h.c:3 -> 3", "h.c:3 -> 3"]);
 });
 
 test("a function that is gone from the tree has no hits, other git errors stop", () => {
