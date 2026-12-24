@@ -26561,11 +26561,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "d2_QuickChatLastTick"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ex_handlers.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:31:15+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ex_handlers.c"
 
 ["GOLDTL.0x006a2c1c".verification]
 status = "DISPLACED"
