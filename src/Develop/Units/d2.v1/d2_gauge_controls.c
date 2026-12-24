@@ -1854,12 +1854,8 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				auswahl = i;
 				person = meister.entity_record;
 				if (person == 0 && meister.row_state != 2) {
-					lohn = (int) gm_GetHireWage(
-						(unsigned char*) &ENTITY(*(unsigned short*) (gebaeude + 0x27)),
-						((unsigned char*) gebaeude)[0],
-						0,
-						-1
-					);
+					zeiger = (char*) &ENTITY(*(unsigned short*) (gebaeude + 0x27));
+					lohn = (int) gm_GetHireWage((unsigned char*) zeiger, ((unsigned char*) gebaeude)[0], 0, -1);
 					d2_SetForm(meister.window_id, 2);
 					handle_d = d2_GetWindowListItem(
 						meister.window_id,
@@ -1877,7 +1873,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 					);
 				}
 			}
-			if (d2_DialogButtonAction != -1 && handle_d == d2_CurrentElementId && besitzer == 0) {
+			if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_d && besitzer == 0) {
 				zeiger = he_StartHandlungSearch(2, 0, 7, 3, *(int*) (gebaeude + 1));
 				while (zeiger != 0) {
 					if (zeiger[0xac] == 0) {
@@ -1912,7 +1908,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 			}
 		}
 	hire_done:
-		if (d2_DialogButtonAction != -1 && handle_f == d2_CurrentElementId && meister.entity_record != 0) {
+		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == handle_f && meister.entity_record != 0) {
 			if (d2_ShowModalMessageBox(txt_TextEntries[TXT_FIRE_WORKER_CONFIRM], 1) != 0) {
 				for (j = 0; j < 3; j++) {
 					d2_SetForm(fenster[0x8a + j], 2);
