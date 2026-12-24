@@ -31,6 +31,7 @@ from csource import CLIENTS, DEFINES, TARGETS, Item, Signature, squeeze  # noqa:
 UNITS = "docs/placement/units.tsv"
 ROWS = "rebrew-functions.toml"
 SIGNATURES = "tools/placement/signatures.tsv"
+BASE = "src/Develop/"
 
 
 @dataclass
@@ -561,7 +562,11 @@ class Merger:
         self.domain = options.domain
         self.files = list(dict.fromkeys(f.path for f in functions))
         self.rank = {(f.path, f.name): i for i, f in enumerate(functions)}
-        self.rows = {(f.path, f.name): frozenset(f.addresses) for f in functions}
+        self.serves = {  # the servers that compile each file
+            p: frozenset(t for (q, _), f in ROWS_ALL.items() if q == p for t in f.addresses)
+            - CLIENTS
+            for p in self.files
+        }
         self.known = Known()
         self.headers: list[Item] = []
         self.removed: dict[str, frozenset[str]] = {}  # header macros that hold for some files only
@@ -587,7 +592,10 @@ class Merger:
         # the definitions of the unit are the first word about its own functions
         for path, content in items.items():
             for item in content:
-                if item.kind == "func" and (path, item.name) in self.rank:
+                if item.kind == "func" and (
+                    (path, item.name) in self.rank
+                    or (path == BASE + self.unit and self.stays(path, item.name))
+                ):
                     self.define(item)
         for path, content in items.items():
             for item in content:
@@ -601,9 +609,10 @@ class Merger:
         for path, content in items.items():
             self.file(path, content, items)
         self.forward(items)
-        for key, targets in self.rows.items():
-            if lost := targets - self.written[key]:
-                self.report.add("LOST", key[1], f"no body for {' '.join(sorted(lost))}: {key[0]}")
+        for function in self.functions:
+            if lost := set(function.addresses) - self.written[function.path, function.name]:
+                text = f"no body for {' '.join(sorted(lost))}: {function.path}"
+                self.report.add("LOST", function.name, text)
         return self.write()
 
     def forward(self, items: dict[str, list[Item]]) -> None:
@@ -644,7 +653,7 @@ class Merger:
                     self.report.add("INCLUDE", name, f"not found from {path}")
                 if found:
                     name = '"%s"' % found.removeprefix("src/")
-                    if found == "src/Develop/" + self.unit:
+                    if found == BASE + self.unit:
                         continue
                     if found.endswith(".c"):
                         self.report.add("INCLUDE", name, f"{path} includes a C file")
@@ -801,6 +810,7 @@ class Merger:
 
         optimize: list[str] = []
         pending: list[Item] = []
+        last = 0
         for item in content:
             here = item.targets & self.domain
             if item in scoped or (
@@ -863,19 +873,26 @@ class Merger:
                     optimize.append(item.text)
             elif item.kind == "func":
                 rank = self.rank.get((path, item.name))
-                if rank is None:
-                    if self.stays(path, item.name):
+                if rank is None and self.stays(path, item.name):
+                    if path != BASE + self.unit:
                         self.report.add("RANGE", item.name, f"stays in {path}: outside the unit")
                         pending.clear()
                         continue
+                    # the unit replaces this file, so the function keeps its place behind its neighbour
+                    self.report.add("GUEST", item.name, "outside the unit, kept in its file")
+                    rank = last
+                if rank is None:
                     held = [on for t, on in self.helpers[item.name] if t == squeeze(item.text)]
                     if not held or not frozenset().union(*held) >= here:
                         self.helpers[item.name].append((squeeze(item.text), here))
                         pending.append(item)
                     continue
-                targets = self.rows[path, item.name] & here
-                if self.options.unused and not self.rows[path, item.name] & {"GOLD", "GOLDDE"}:
-                    targets = here
+                last = rank
+                rows = frozenset(ROWS_ALL[path, item.name].addresses)
+                # a server compiles its whole file, also the functions it has no row for
+                targets = here & (rows | self.serves[path])
+                if self.options.unused and not rows & {"GOLD", "GOLDDE"}:
+                    targets = here & (CLIENTS | self.serves[path])
                 self.written[path, item.name] |= targets
                 text = rewrite(item, local, self.report)
                 head, tail = around(text)
@@ -1107,6 +1124,10 @@ def main() -> int:
     SETTLED.update(load_settled())
     functions = select(ROWS_ALL, ranges, report)
     domain = frozenset().union(*(f.addresses for f in functions))
+    # a server that compiles the present file of this name also compiles the unit
+    domain |= {
+        t for (p, _), f in ROWS_ALL.items() if p == BASE + options.unit for t in f.addresses
+    } - CLIENTS
     if options.command == "plan":
         for function in functions:
             places = " ".join(f"{t}:{a:x}" for t, a in sorted(function.addresses.items()))
@@ -1134,7 +1155,7 @@ def main() -> int:
         return 0
     else:
         text = Merger(options.unit, functions, Options(domain, options.unused), report).run()
-        target = options.out or "src/Develop/" + options.unit
+        target = options.out or BASE + options.unit
         os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
