@@ -401,7 +401,6 @@ VAR _ai_TickEnabled, 0x624570
 VAR _gm_PopulationTickEnabled, 0x624574
 VAR _he_ActionsTickEnabled, 0x624578
 VAR _g_624584, 0x62457c
-VAR _gm_SelectedMissionIndex, 0x624580
 VAR _g_6a3444, 0x624584
 VAR _main_GfxPath, 0x624588
 VAR _main_MoviePath, 0x624798
