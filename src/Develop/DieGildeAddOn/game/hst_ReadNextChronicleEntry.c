@@ -14,7 +14,7 @@ int hst_ParseTextPasses(char*, int, int);
 int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2)
 {
 	int pos;
-	int result;
+	int result = 0;
 	int diff;
 	int slot[4];
 	unsigned char active;
@@ -25,11 +25,7 @@ int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2)
 		if (active != 0 && hst_ParseDate(pos, 3, slot, a0)) {
 			diff = gm_GameTime.a - slot[0];
 			if (diff == 1) {
-				pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, a2);
 				result = 1;
-				if (pos == 0) {
-					result = 5;
-				}
 			}
 			else if (diff <= 1) {
 				result = 2;
@@ -37,6 +33,12 @@ int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2)
 			}
 			else {
 				result = 0;
+			}
+			if (diff == 1) {
+				pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, a2);
+				if (pos == 0) {
+					result = 5;
+				}
 			}
 			if (result == 1 && *outputText == 0) {
 				result = 6;

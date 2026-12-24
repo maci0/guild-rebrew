@@ -279,13 +279,14 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						floor->cells[i - 1][cell_col].waterCellEnabled = 1;
 					}
 					if (x % floor->floorCellSpan == 0 && x > 0) {
-						cell[-1].waterCellEnabled = 1;
+						floor->cells[i][cell_col - 1].waterCellEnabled = 1;
 					}
 					if (x % floor->floorCellSpan == 0 && x > 0 && y % floor->floorCellSpan == 0 && y > 0) {
 						floor->cells[i - 1][cell_col - 1].waterCellEnabled = 1;
 					}
 					water_mask[pos] = 0xff;
-					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide] = 0xff;
+					index = y * floor->heightGridSide + ((x - 1) & floor->gridWrapMask);
+					water_mask[index] = 0xff;
 					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide] = 0xff;
 					water_mask
 						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide + ((x - 1) & floor->gridWrapMask)] =
@@ -399,7 +400,8 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide + x] > 0 &&
 						floor->waterHeightMap.up[y * floor->heightGridSide + x + 1] > 0 &&
 						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide + x + 1] > 0) {
-						regions[y * floor->heightGridSide + x] = 0xfe;
+						pos = y * floor->heightGridSide + x;
+						regions[pos] = 0xfe;
 					}
 				}
 			}

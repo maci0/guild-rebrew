@@ -168,6 +168,7 @@ VAR _main_IniLanguage, 0x5f8ad0
 VAR _vfs_GzipMagic1f, 0x5f9004
 VAR _vfs_GzipMagic8b, 0x5f9008
 VAR _d3_AnimCacheBudget, 0x5f927c
+VAR _d3d_BlendDisablesZWrite, 0x5f9448
 VAR _g_5f9448, 0x5f9448
 VAR _g_5fb5b0, 0x5fb5b0
 VAR _d3_DefaultRenderStateFlags, 0x5fb5b4
@@ -639,12 +640,16 @@ VAR _d3d_VertexBuffer, 0x633410
 VAR _g_633414, 0x633414
 VAR _d3d_Device, 0x633418
 VAR _g_633418, 0x633418
+VAR _d3d_Viewport, 0x63341c
 VAR _g_63341c, 0x63341c
+VAR _d3d_ZBuffer, 0x633420
 VAR _g_633420, 0x633420
 VAR _d3_TextureMipSkip, 0x63342c
 VAR _g_63342c, 0x63342c
 VAR _d3_WBufferEnabled, 0x63342d
+VAR _d3d_balpha, 0x63342e
 VAR _g_63342e, 0x63342e
+VAR _d3d_AlternateBlend, 0x633432
 VAR _g_633432, 0x633432
 VAR _d3_EditorModeEnabled, 0x633438
 VAR _d3_CurrentTick, 0x63343c
