@@ -94821,13 +94821,14 @@ kind = "FUNCTION"
 ["GOLD.0x0045ce50"]
 size = 457
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T09:05:49+00:00"
-file = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RenderSkyLayer"
 symbol = "_d3_RenderSkyLayer"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
 
 ["GOLD.0x0045ce50".verification]
 source_hash = "d6eb12694851754e49e43da30e6b9fd316964b83e69521f6a9c78d394950a62c"
@@ -94926,13 +94927,14 @@ updated_by = "test"
 ["GOLD.0x0045d020"]
 size = 1217
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:02:35+00:00"
-file = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RebuildSkyDomeMesh"
 symbol = "_d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
 
 ["GOLD.0x0045d020".verification]
 source_hash = "abccf7302e5db7003608361d0b311370c7a68c9b5f4d3ae72ff701101dda12af"
@@ -95031,13 +95033,14 @@ updated_by = "test"
 ["GOLD.0x0045d4f0"]
 size = 392
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:29:19+00:00"
-file = "src/Develop/Units/d3/d3_RenderSky.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RenderSky"
 symbol = "_d3_RenderSky"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSky.c"
 
 ["GOLD.0x0045d4f0".verification]
 source_hash = "91ccaf08e1133c79830b05bd59cf4d5392e723c94f3f9315b0e416212e78f550"
@@ -95149,13 +95152,13 @@ updated_by = "test"
 size = 358
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_ResetSkyDomeNormals"
 symbol = "_d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 
 ["GOLD.0x0045d680".verification]
 source_hash = "877f375ded876379614821e8f5e3f9f280a383b2c2f4753ef0e919d0c60019fb"
@@ -95261,13 +95264,13 @@ updated_by = "test"
 size = 124
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:03+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_RemoveSkyLayer"
 kind = "FUNCTION"
 name = "d3_RemoveSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 
 ["GOLD.0x0045d7f0".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -95295,13 +95298,13 @@ measured_at = "2026-12-23T11:04:19+00:00"
 size = 218
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:03+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSkyLayer"
 symbol = "_d3_CreateSkyLayer"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 
 ["GOLD.0x0045d870".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -95413,12 +95416,13 @@ kind = "FUNCTION"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_SetSkyLayerScrollSpeed"
 kind = "FUNCTION"
 name = "d3_SetSkyLayerScrollSpeed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLD.0x0045d950".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -95446,13 +95450,13 @@ measured_at = "2026-12-22T17:23:27+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:03+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTransition"
 symbol = "_d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 
 ["GOLD.0x0045d990".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -95563,13 +95567,13 @@ kind = "FUNCTION"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTexture"
 symbol = "_d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 
 ["GOLD.0x0045d9e0".verification]
 source_hash = "396628c8deca990bed8ef75579a662c3d53cf53fed3694973960ec7426b3bdec"
@@ -95662,13 +95666,13 @@ kind = "FUNCTION"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_CreateSky.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSky"
 symbol = "_d3_CreateSky"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSky.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSky.c"
 
 ["GOLD.0x0045da20".verification]
 source_hash = "53e8e2c0ce1bee1e8c43d807bf05bd93043594af535c12580110a29b7c27d92d"
@@ -95761,13 +95765,13 @@ kind = "FUNCTION"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:05+00:00"
-file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_FreeSkyDome"
 symbol = "_d3_FreeSkyDome"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroySky.c"
+moved_from = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 
 ["GOLD.0x0045da90".verification]
 source_hash = "9200c9bf684ee310b6d137b46b77ce19b393184fe6110816df601e68a9a1c943"
@@ -95865,13 +95869,14 @@ updated_by = "test"
 ["GOLD.0x0045dad0"]
 size = 53
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:20:17+00:00"
-file = "src/Develop/Units/d3/InitColorTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:23+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "InitColorTable"
 symbol = "_InitColorTable"
 kind = "FUNCTION"
 similarity = 77.777777
+moved_from = "src/Develop/Units/d3/InitColorTable.c"
 
 ["GOLD.0x0045dad0".verification]
 source_hash = "215f11153debce12d826bbda65b282b3878b428faaf75f7ea7ba0c4d68a7f675"
@@ -95970,12 +95975,13 @@ kind = "FUNCTION"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_DestroyActiveSky.c"
+updated_at = "2026-12-24T19:47:31+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_DestroyActiveSky"
 kind = "FUNCTION"
 name = "d3_DestroyActiveSky"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroyActiveSky.c"
 
 ["GOLD.0x0045db10".verification]
 source_hash = "b28b413d571d1ec08ddac97db288a0a4efd57c3a37c64d3e396d296173213b3c"
@@ -411081,13 +411087,14 @@ measured_at = "2026-12-22T17:22:42+00:00"
 ["GOLDDE.0x0045ce60"]
 size = 457
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RenderSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_RenderSkyLayer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
 
 ["GOLDDE.0x0045ce60".verification]
 source_hash = "d6eb12694851754e49e43da30e6b9fd316964b83e69521f6a9c78d394950a62c"
@@ -411114,13 +411121,14 @@ measured_at = "2026-12-24T16:52:09+00:00"
 ["GOLDDE.0x0045d030"]
 size = 1217
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:04:33+00:00"
-file = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
 symbol = "_d3_RebuildSkyDomeMesh"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
 
 ["GOLDDE.0x0045d030".verification]
 source_hash = "abccf7302e5db7003608361d0b311370c7a68c9b5f4d3ae72ff701101dda12af"
@@ -411153,13 +411161,14 @@ updated_by = "test"
 ["GOLDDE.0x0045d500"]
 size = 392
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:29:26+00:00"
-file = "src/Develop/Units/d3/d3_RenderSky.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RenderSky"
 kind = "FUNCTION"
 symbol = "_d3_RenderSky"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSky.c"
 
 ["GOLDDE.0x0045d500".verification]
 source_hash = "91ccaf08e1133c79830b05bd59cf4d5392e723c94f3f9315b0e416212e78f550"
@@ -411199,13 +411208,13 @@ updated_by = "test"
 size = 358
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 symbol = "_d3_ResetSkyDomeNormals"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 
 ["GOLDDE.0x0045d690".verification]
 source_hash = "877f375ded876379614821e8f5e3f9f280a383b2c2f4753ef0e919d0c60019fb"
@@ -411239,13 +411248,13 @@ updated_by = "test"
 size = 124
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:09+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RemoveSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_RemoveSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 
 ["GOLDDE.0x0045d800".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -411273,13 +411282,13 @@ measured_at = "2026-12-23T11:04:41+00:00"
 size = 218
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:09+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_CreateSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 
 ["GOLDDE.0x0045d880".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -411312,13 +411321,14 @@ updated_by = "test"
 ["GOLDDE.0x0045d960"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerScrollSpeed"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerScrollSpeed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLDDE.0x0045d960".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -411346,13 +411356,13 @@ measured_at = "2026-12-22T17:23:47+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:37:09+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTransition"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 
 ["GOLDDE.0x0045d9a0".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -411380,13 +411390,13 @@ measured_at = "2026-12-22T17:23:47+00:00"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTexture"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 
 ["GOLDDE.0x0045d9f0".verification]
 source_hash = "396628c8deca990bed8ef75579a662c3d53cf53fed3694973960ec7426b3bdec"
@@ -411414,13 +411424,13 @@ measured_at = "2026-12-22T17:24:20+00:00"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_CreateSky.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSky"
 kind = "FUNCTION"
 symbol = "_d3_CreateSky"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSky.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSky.c"
 
 ["GOLDDE.0x0045da30".verification]
 source_hash = "53e8e2c0ce1bee1e8c43d807bf05bd93043594af535c12580110a29b7c27d92d"
@@ -411448,13 +411458,13 @@ measured_at = "2026-12-22T22:06:28+00:00"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:15:11+00:00"
-file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_FreeSkyDome"
 kind = "FUNCTION"
 symbol = "_d3_FreeSkyDome"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_DestroySky.c"
+moved_from = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 
 ["GOLDDE.0x0045daa0".verification]
 source_hash = "9200c9bf684ee310b6d137b46b77ce19b393184fe6110816df601e68a9a1c943"
@@ -411481,13 +411491,14 @@ measured_at = "2026-12-22T22:06:34+00:00"
 ["GOLDDE.0x0045dae0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/InitColorTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:23+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "InitColorTable"
 kind = "FUNCTION"
 symbol = "_InitColorTable"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/InitColorTable.c"
 
 ["GOLDDE.0x0045dae0".verification]
 source_hash = "fd38f437bfc7a2e0902ae6fd3479da741ca4d42a18c36669567ec876dfe95f58"
@@ -411514,13 +411525,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045db20"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DestroyActiveSky.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:39+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_DestroyActiveSky"
 kind = "FUNCTION"
 symbol = "_d3_DestroyActiveSky"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroyActiveSky.c"
 
 ["GOLDDE.0x0045db20".verification]
 source_hash = "b28b413d571d1ec08ddac97db288a0a4efd57c3a37c64d3e396d296173213b3c"
@@ -570499,13 +570511,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0044e5c0"]
 size = 580
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:52:22+00:00"
-file = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RenderSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_RenderSkyLayer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
 
 ["GOLDDETL.0x0044e5c0".verification]
 source_hash = "d6eb12694851754e49e43da30e6b9fd316964b83e69521f6a9c78d394950a62c"
@@ -570537,13 +570550,14 @@ updated_by = "test"
 ["GOLDDETL.0x0044e810"]
 size = 1246
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:47:05+00:00"
-file = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
 symbol = "_d3_RebuildSkyDomeMesh"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
 
 ["GOLDDETL.0x0044e810".verification]
 source_hash = "abccf7302e5db7003608361d0b311370c7a68c9b5f4d3ae72ff701101dda12af"
@@ -570576,13 +570590,14 @@ updated_by = "test"
 ["GOLDDETL.0x0044ecf0"]
 size = 467
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAndRenderSky.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_UpdateAndRenderSky"
 kind = "FUNCTION"
 symbol = "_d3_UpdateAndRenderSky"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderSky.c"
 
 ["GOLDDETL.0x0044ecf0".verification]
 source_hash = "894600f10e8700f0774bf1b3e9fe415d2776da95dbbbcbd7b8ab1ee2c7e926f0"
@@ -570609,13 +570624,14 @@ measured_at = "2026-12-19T07:58:52+00:00"
 ["GOLDDETL.0x0044eed0"]
 size = 212
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 symbol = "_d3_ResetSkyDomeNormals"
 similarity = 93.939393
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 
 ["GOLDDETL.0x0044eed0".verification]
 source_hash = "c39c3680018fa6254dbcf567601b8598e474ce8bd40cb1e6164f32dc32d9a6cc"
@@ -570643,13 +570659,13 @@ measured_at = "2026-12-12T00:57:36+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_RemoveSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_RemoveSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_RemoveSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 
 ["GOLDDETL.0x0044efb0".verification]
 source_hash = "09a04204f7e729f119dee549f88f920d0eba1594cc4f91cd7b48bc89eee73802"
@@ -570677,13 +570693,13 @@ measured_at = "2026-12-22T22:06:56+00:00"
 size = 207
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_CreateSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 
 ["GOLDDETL.0x0044f030".verification]
 source_hash = "d8358e6b9a0c66c75e6d1cdc3bb48947cac264ca3f50df327ac3e1a04ccd43a0"
@@ -570716,13 +570732,14 @@ updated_by = "test"
 ["GOLDDETL.0x0044f100"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerScrollSpeed"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerScrollSpeed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLDDETL.0x0044f100".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -570749,13 +570766,14 @@ measured_at = "2026-12-22T17:24:02+00:00"
 ["GOLDDETL.0x0044f140"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTransition"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 
 ["GOLDDETL.0x0044f140".verification]
 source_hash = "e9da68fee4e91d138bb18eaafe631ba35b80cd79b12131634925625924723eb1"
@@ -570783,12 +570801,13 @@ measured_at = "2026-12-12T00:57:36+00:00"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:52:36+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 
 ["GOLDDETL.0x0044f190".verification]
 source_hash = "8f3dbb19ad7ca387dfdfad7fcaf409cfd3438bf69799c08fa744325241705d11"
@@ -570815,13 +570834,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0044f1d0"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyDomeBuffers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSkyDomeBuffers"
 kind = "FUNCTION"
 symbol = "_d3_CreateSkyDomeBuffers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSkyDomeBuffers.c"
 
 ["GOLDDETL.0x0044f1d0".verification]
 source_hash = "313b71131b983a889ed929279b2d3214d7e8c9c66e3bf9f76c4b647fbbefbef2"
@@ -570848,13 +570868,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0044f250"]
 size = 66
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:39:51+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_ReleaseSkyDomeBuffers"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseSkyDomeBuffers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c"
 
 ["GOLDDETL.0x0044f250".verification]
 source_hash = "21d05fe1ede4f2ae227d58b82e432ea479fded102e24b72890932b9b8680186e"
@@ -570894,13 +570915,13 @@ updated_by = "test"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_CreateSky.c"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_CreateSky"
 kind = "FUNCTION"
 symbol = "_d3_CreateSky"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSky.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSky.c"
 
 ["GOLDDETL.0x0044f2a0".verification]
 source_hash = "53e8e2c0ce1bee1e8c43d807bf05bd93043594af535c12580110a29b7c27d92d"
@@ -570928,13 +570949,13 @@ measured_at = "2026-12-22T22:06:44+00:00"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_FreeSkyDome"
 kind = "FUNCTION"
 symbol = "_d3_FreeSkyDome"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeSkyDome.c"
+moved_from = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 
 ["GOLDDETL.0x0044f300".verification]
 source_hash = "b9d92a3e742f454065f903ac4a6a05dad94f1c1da980c8e69db1a9da14772360"
@@ -570961,13 +570982,14 @@ measured_at = "2026-12-22T22:06:19+00:00"
 ["GOLDDETL.0x0044f340"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/InitColorTable.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:23+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "InitColorTable"
 kind = "FUNCTION"
 symbol = "_InitColorTable"
 similarity = 77.777777
+moved_from = "src/Develop/Units/d3/InitColorTable.c"
 
 ["GOLDDETL.0x0044f340".verification]
 source_hash = "215f11153debce12d826bbda65b282b3878b428faaf75f7ea7ba0c4d68a7f675"
@@ -570994,13 +571016,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x0044f380"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d3/d3_DestroySkySystem.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:47+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 name = "d3_DestroySkySystem"
 kind = "FUNCTION"
 symbol = "_d3_DestroySkySystem"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySkySystem.c"
 
 ["GOLDDETL.0x0044f380".verification]
 source_hash = "1de028054f9fdc6f26c7ea7a0951a8fee0d8ead76dedae26a460bc4076e82bb4"
@@ -782409,13 +782432,14 @@ measured_at = "2026-12-12T00:55:23+00:00"
 ["GOLDTL.0x00458e00"]
 size = 580
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:51:44+00:00"
-file = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_RenderSkyLayer"
 name = "d3_RenderSkyLayer"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RenderSkyLayer.c"
 
 ["GOLDTL.0x00458e00".verification]
 source_hash = "d6eb12694851754e49e43da30e6b9fd316964b83e69521f6a9c78d394950a62c"
@@ -782453,13 +782477,14 @@ updated_by = "test"
 ["GOLDTL.0x00459050"]
 size = 1246
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:56:37+00:00"
-file = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_RebuildSkyDomeMesh"
 name = "d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
 
 ["GOLDTL.0x00459050".verification]
 source_hash = "abccf7302e5db7003608361d0b311370c7a68c9b5f4d3ae72ff701101dda12af"
@@ -782499,12 +782524,13 @@ updated_by = "test"
 size = 467
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_UpdateAndRenderSky.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_UpdateAndRenderSky"
 name = "d3_UpdateAndRenderSky"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UpdateAndRenderSky.c"
 
 ["GOLDTL.0x00459530".verification]
 source_hash = "894600f10e8700f0774bf1b3e9fe415d2776da95dbbbcbd7b8ab1ee2c7e926f0"
@@ -782556,12 +782582,13 @@ updated_by = "test"
 size = 212
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 name = "d3_ResetSkyDomeNormals"
 similarity = 93.939393
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 
 ["GOLDTL.0x00459710".verification]
 source_hash = "c39c3680018fa6254dbcf567601b8598e474ce8bd40cb1e6164f32dc32d9a6cc"
@@ -782589,13 +782616,13 @@ measured_at = "2026-12-12T00:55:23+00:00"
 size = 118
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_RemoveSkyLayer"
 kind = "FUNCTION"
 name = "d3_RemoveSkyLayer"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_RemoveSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 
 ["GOLDTL.0x004597f0".verification]
 source_hash = "09a04204f7e729f119dee549f88f920d0eba1594cc4f91cd7b48bc89eee73802"
@@ -782623,13 +782650,13 @@ measured_at = "2026-12-22T22:06:35+00:00"
 size = 207
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_CreateSkyLayer"
 name = "d3_CreateSkyLayer"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSkyLayer.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 
 ["GOLDTL.0x00459870".verification]
 source_hash = "d8358e6b9a0c66c75e6d1cdc3bb48947cac264ca3f50df327ac3e1a04ccd43a0"
@@ -782675,12 +782702,13 @@ updated_by = "test"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_SetSkyLayerScrollSpeed"
 kind = "FUNCTION"
 name = "d3_SetSkyLayerScrollSpeed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLDTL.0x00459940".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -782708,12 +782736,13 @@ measured_at = "2026-12-22T17:23:07+00:00"
 size = 79
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_SetSkyLayerTransition"
 name = "d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 
 ["GOLDTL.0x00459980".verification]
 source_hash = "e9da68fee4e91d138bb18eaafe631ba35b80cd79b12131634925625924723eb1"
@@ -782753,12 +782782,13 @@ updated_by = "test"
 size = 51
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:52:36+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 name = "d3_SetSkyLayerTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 
 ["GOLDTL.0x004599d0".verification]
 source_hash = "8f3dbb19ad7ca387dfdfad7fcaf409cfd3438bf69799c08fa744325241705d11"
@@ -782786,12 +782816,13 @@ measured_at = "2026-12-12T00:55:23+00:00"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateSkyDomeBuffers.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_CreateSkyDomeBuffers"
 kind = "FUNCTION"
 name = "d3_CreateSkyDomeBuffers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSkyDomeBuffers.c"
 
 ["GOLDTL.0x00459a10".verification]
 source_hash = "313b71131b983a889ed929279b2d3214d7e8c9c66e3bf9f76c4b647fbbefbef2"
@@ -782818,13 +782849,14 @@ measured_at = "2026-12-12T00:55:23+00:00"
 ["GOLDTL.0x00459a90"]
 size = 66
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:39:41+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_ReleaseSkyDomeBuffers"
 kind = "FUNCTION"
 name = "d3_ReleaseSkyDomeBuffers"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSkyDomeBuffers.c"
 
 ["GOLDTL.0x00459a90".verification]
 source_hash = "21d05fe1ede4f2ae227d58b82e432ea479fded102e24b72890932b9b8680186e"
@@ -782858,13 +782890,13 @@ updated_by = "test"
 size = 91
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_CreateSky.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_CreateSky"
 kind = "FUNCTION"
 name = "d3_CreateSky"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CreateSky.c"
+moved_from = "src/Develop/Units/d3/d3_CreateSky.c"
 
 ["GOLDTL.0x00459ae0".verification]
 source_hash = "53e8e2c0ce1bee1e8c43d807bf05bd93043594af535c12580110a29b7c27d92d"
@@ -782892,13 +782924,13 @@ measured_at = "2026-12-22T22:05:48+00:00"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
-file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_FreeSkyDome"
 kind = "FUNCTION"
 name = "d3_FreeSkyDome"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_FreeSkyDome.c"
+moved_from = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 
 ["GOLDTL.0x00459b40".verification]
 source_hash = "b9d92a3e742f454065f903ac4a6a05dad94f1c1da980c8e69db1a9da14772360"
@@ -782938,12 +782970,13 @@ updated_by = "verify"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T12:58:45+00:00"
-file = "src/Develop/Units/d3/InitColorTable.c"
+updated_at = "2026-12-24T19:47:23+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_InitColorTable"
 kind = "FUNCTION"
 name = "InitColorTable"
 similarity = 77.777777
+moved_from = "src/Develop/Units/d3/InitColorTable.c"
 
 ["GOLDTL.0x00459b80".verification]
 source_hash = "215f11153debce12d826bbda65b282b3878b428faaf75f7ea7ba0c4d68a7f675"
@@ -782971,12 +783004,13 @@ measured_at = "2026-12-12T00:55:23+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_DestroySkySystem.c"
+updated_at = "2026-12-24T19:47:53+00:00"
+file = "src/Develop/Units/d3/d3_sky.c"
 symbol = "_d3_DestroySkySystem"
 kind = "FUNCTION"
 name = "d3_DestroySkySystem"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySkySystem.c"
 
 ["GOLDTL.0x00459bc0".verification]
 source_hash = "1de028054f9fdc6f26c7ea7a0951a8fee0d8ead76dedae26a460bc4076e82bb4"

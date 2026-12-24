@@ -1986,7 +1986,7 @@ d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ClipVertices
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_InitConfig
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_HardwareAvailable
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_EditorModeEnabled
-InitColorTable.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
+d3_sky.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingColors
 UpdateSceneLighting.c.obj : error LNK2001: unresolved external symbol _d3_LightingUpdatePending
 d3_sine_table.c.obj : error LNK2001: unresolved external symbol _LightingUpdateCount
 d3_UpdateObjectLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
@@ -2196,9 +2196,6 @@ d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogStart
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogStartSquared
 d3_RebuildFloorTextureLayer.c.obj : error LNK2001: unresolved external symbol _g_fc294c
 d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _d3_FogEnabled
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _g_fc2970
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _g_fc2980
-d3_RebuildSkyDomeMesh.c.obj : error LNK2001: unresolved external symbol _g_fc2990
 d3_InitUniverse.c.obj : error LNK2001: unresolved external symbol _g_633df8
 d3_ReleaseAllRenderTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureRootDir
 d3_DestroySnowEffect.c.obj : error LNK2001: unresolved external symbol _g_fe79c4
@@ -2232,8 +2229,6 @@ d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_FrameUpdatedObjectCount
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_633b08
 d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _d3_InvViewportZFar
-d3_RenderSkyLayer.c.obj : error LNK2001: unresolved external symbol _g_14661a4
-d3_RenderSkyLayer.c.obj : error LNK2001: unresolved external symbol _g_633418
 d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _d3_ClippedTriangleCount
 d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _d3_ClipOutputCount
 d3_RenderSortedTrianglesHW.c.obj : error LNK2001: unresolved external symbol _d3_ClipInputCount
