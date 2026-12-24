@@ -201,12 +201,12 @@ export function moveLine(hunks: Hunk[], line: number): Moved {
     // A pure insertion is reported at the line it follows.
     const end = h.oldCount === 0 ? h.oldStart + 1 : h.oldStart + h.oldCount;
     if (line >= end) offset += h.newCount - h.oldCount;
-    else if (h.oldCount > 0 && line >= h.oldStart) return { line: h.newStart + Math.min(line - h.oldStart, Math.max(h.newCount - 1, 0)), edited: true };
+    else if (h.oldCount > 0 && line >= h.oldStart) return { line: Math.max(h.newStart + Math.min(line - h.oldStart, Math.max(h.newCount - 1, 0)), 1), edited: true };
   }
   return { line: line + offset, edited: false };
 }
 
-const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?)\d+(?![\w.%]))*)/g;
+const REF = /(?<![\w.])((?:[A-Z]+\.)?\w+\.c):(\d+(?:(?:-|\.\.|, ?:?| and :?)\d+(?![\w%]|\.\w))*)/g;
 
 // Moves references to `changes`' new names and lines. A reference into a deleted
 // file is kept unchanged and reported.

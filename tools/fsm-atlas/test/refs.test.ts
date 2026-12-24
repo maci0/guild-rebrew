@@ -45,9 +45,14 @@ test("a reference to an edited line is kept inside the new text and reported", (
   expect(edited).toEqual(["foo.c:11 -> 12"]);
 });
 
+test("a reference into a deleted head of a file keeps a line number", () => {
+  expect(moveLine([{ oldStart: 1, oldCount: 4, newStart: 0, newCount: 0 }], 3)).toEqual({ line: 1, edited: true });
+});
+
 test("ranges and lists move, other editions and addresses do not", () => {
   expect(moveRefs("foo.c:6-9, 13 (0x00401234)", changes)).toBe("foo.c:8-11, 13 (0x00401234)");
   expect(moveRefs("GOLD.foo.c:6", changes)).toBe("GOLD.foo.c:6");
+  expect(moveRefs("see foo.c:6..9. Then foo.c:6, 13.5 s", changes)).toBe("see foo.c:8..11. Then foo.c:8, 13.5 s");
 });
 
 test("a reference into a deleted file is kept and reported", () => {
