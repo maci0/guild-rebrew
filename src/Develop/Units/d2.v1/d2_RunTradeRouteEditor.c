@@ -3,10 +3,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/gold_client_globals.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
+#include <stdio.h>
 #include <string.h>
 extern int* d2_RouteMapBackup;
 extern int d2_RadioGroupItems[1];
@@ -30,6 +33,11 @@ void d2_BuildCityScrollMap(void*);
 int d2_InitLandkarteDialog(void*);
 void d2_UpdateCityScrollMap(void*);
 void d2_DestroyMapDialog(int*);
+int gm_GetStorageSlotCapacity(int, int);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
+int d2_AddWindowField(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int d2_CreateRadioGroup(int n, ...);
 
 #include "Develop/Units/vfs/txt_text_ids.h"
 #define ADDR_14B5E84 ((int) &txt_TextEntries[TXT_TRADE_ROUTE_DEFAULT_NAME])
@@ -41,6 +49,27 @@ void d2_DestroyMapDialog(int*);
 #else
 #define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
+/* Unlink a node from the chain at 0x38 and 0x3c and free it; returns 1. */
+/* ADDRESS: GOLD 0x004bd9b0 */
+/* ADDRESS: GOLDTL 0x004be250 */
+/* ADDRESS: GOLDDETL 0x004abdd0 */
+/* ADDRESS: GOLDDE 0x004bd9b0 */
+int m_UnlinkAndFreeNode(char* a)
+{
+	char* p;
+	char* q;
+	p = *(char**) (a + 0x38);
+	if (p != 0) {
+		*(char**) (p + 0x3c) = *(char**) (a + 0x3c);
+	}
+	q = *(char**) (a + 0x3c);
+	if (q != 0) {
+		*(char**) (q + 0x38) = *(char**) (a + 0x38);
+	}
+	m_FreeTracked(a);
+	return 1;
+}
+
 /* ADDRESS: GOLD 0x004bdaa0 */
 /* ADDRESS: GOLDTL 0x004be340 */
 /* ADDRESS: GOLDDETL 0x004abec0 */
@@ -56,6 +85,87 @@ int rt_CountRoutePoints(char* head)
 		count++;
 	}
 	return count;
+}
+
+/* ADDRESS: GOLDTL 0x004be380 */
+/* ADDRESS: GOLDDETL 0x004abf00 */
+/* ADDRESS: GOLDDE 0x004bdae0 */
+void d2_BuildRadioGroupFromSlots(void)
+{
+	int i;
+
+	for (i = 0; i < 8; i++) {
+		if (d2_RadioSlots[i].id != -1) {
+			if (d2_RouteRadioGroupId == -1) {
+				d2_RouteRadioGroupId = d2_CreateRadioGroup(1, d2_RadioSlots[i].id);
+			}
+			else {
+				d2_AddToRadioGroup(d2_RouteRadioGroupId, d2_RadioSlots[i].id);
+			}
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004bf000 */
+/* ADDRESS: GOLDDETL 0x004acb80 */
+/* ADDRESS: GOLDDE 0x004be790 */
+int d2_CreateRouteWareSlot(unsigned short* a1, int a2, int a3, int col, int x, int y, int layer, int* out)
+{
+	int tbl[3][3] = {{0x51, 0, 0}, {0x30, 0x71, 0}, {0x11, 0x52, 0x93}};
+	int k;
+	int r;
+	int id;
+	int px;
+	int py;
+
+	k = gm_GetStorageSlotCapacity(a2, a3);
+	px = tbl[*a1 - 0x134][col] + x + 0x6e;
+	py = y + 0x22;
+	r = d2_AddWindowValueGauge(px - 8, py - 5, 0x2f, 0, k, 0x6a, 0x2d, layer);
+	id = d2_AddWindowField(px, py, a3 + 0xdf, 0x8a, layer);
+	d2_SetElementFont(id, 0x54);
+	out[0] = -1;
+	out[1] = id;
+	out[2] = r;
+#if defined(REBREW_GOLD)
+	((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0 = 0x22;
+	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1cc = 4;
+	((D2_CONTROL_GOLD*) d2_Controls)[id].value_1d0 = 0xf;
+	sprintf(
+		((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
+#else
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)) = 0x22;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1dc)) = 4;
+	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].value_1e0)) = 0xf;
+	sprintf(
+		((char*) &((D2_CONTROL_TL*) d2_Controls)[id] + 0x0cc),
+		"%s",
+		((char**) &txt_TextEntries[TXT_OBJEKT_NAMES])[a3 * 2]
+	);
+#endif
+	return id;
+}
+
+/* ADDRESS: GOLDTL 0x004bf150 */
+/* ADDRESS: GOLDDETL 0x004accd0 */
+/* ADDRESS: GOLDDE 0x004be8e0 */
+void d2_DestroyElementTriple(int* p)
+{
+	if (p[0] != -1) {
+		d2_DestroyElement(p[0]);
+	}
+	if (p[1] != -1) {
+		d2_DestroyElement(p[1]);
+	}
+	if (p[2] != -1) {
+		d2_DestroyElement(p[2]);
+	}
+	p[0] = -1;
+	p[1] = -1;
+	p[2] = -1;
 }
 
 /* ADDRESS: GOLD 0x004be930 */
@@ -97,12 +207,7 @@ int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 char* gm_QueryEntities(int, int, int, ...);
-int gm_GetStorageSlotCapacity(int, int);
 void d2_SetElementValue(int, ...);
-int d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
-void d2_DestroyElementTriple(int*);
-int m_UnlinkAndFreeNode(char*);
-void d2_BuildRadioGroupFromSlots(void);
 int d2_RunChooseRoutingGoodDialog(char*, int);
 unsigned int d2_ShowRoutingChooseGoodDialog(char*, int, unsigned int);
 unsigned int d2_ChooseRoutingGood(char*, int, unsigned int);
@@ -136,7 +241,6 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 	int nodeA[3][3];
 	int nodeB[3][3];
 	int ids[8];
-	int currentId;
 	int* selected_ware_id;
 	int* node;
 	char* rec;
@@ -276,16 +380,15 @@ void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 			}
 			if (d2_DialogButtonAction != -1) {
 				kind = 0;
-				currentId = d2_CurrentElementId;
 				for (i = 0; i < 3; i++) {
-					if (icons[i] != -1 && icons[i] == currentId) {
+					if (icons[i] != -1 && icons[i] == d2_CurrentElementId) {
 						selected_ware_id = &route_point->upper_ware_slots.slots[i].ware_id;
 						node = &nodeA[i][0];
 						kind = 1;
 					}
 				}
 				for (i = 0; i < 3; i++) {
-					if (labels[i] != -1 && labels[i] == currentId) {
+					if (labels[i] != -1 && labels[i] == d2_CurrentElementId) {
 						selected_ware_id = &route_point->lower_ware_slots.slots[i].ware_id;
 						node = &nodeB[i][0];
 						kind = 2;
