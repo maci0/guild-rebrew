@@ -102,6 +102,7 @@ void d2_RenderAllElements(void)
 	int top;
 	int bottom;
 	int bx;
+	int width;
 	int by;
 	int tx;
 	int ty;
@@ -111,10 +112,11 @@ void d2_RenderAllElements(void)
 	int w2;
 	int h2;
 
+	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
 	d2_UpdateAnimations();
-	for (i = 0; d2_ZOrderStack[i] && i < 0x2fe; i++) {
+	for (; d2_ZOrderStack[i] && i < 0x2fe; i++) {
 		e = (D2_CONTROL_VIEW_GOLD*) d2_ZOrderStack[i];
 		x = e->x;
 		y = e->y;
@@ -132,19 +134,19 @@ void d2_RenderAllElements(void)
 					bx = ((SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 6))->f_6.u16;
 				}
 				/* Stays unset for an element without a parent; the text clip below tests it. */
+				if (left <= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_left + bx) {
+					left = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_left + bx;
+				}
+				if (right >= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_right - bx) {
+					right = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_right - bx;
+				}
+				if (top <= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_top + by) {
+					top = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_top + by;
+				}
+				if (bottom >= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_bottom - by) {
+					bottom = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_bottom - by;
+				}
 				frame = &((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id];
-				if (left <= frame->clip_left + bx) {
-					left = frame->clip_left + bx;
-				}
-				if (right >= frame->clip_right - bx) {
-					right = frame->clip_right - bx;
-				}
-				if (top <= frame->clip_top + by) {
-					top = frame->clip_top + by;
-				}
-				if (bottom >= frame->clip_bottom - by) {
-					bottom = frame->clip_bottom - by;
-				}
 			}
 			if (d2_TooltipTargetElement &&
 				(e->parent.s32 != d2_TooltipTargetElemId || !*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
@@ -157,11 +159,12 @@ void d2_RenderAllElements(void)
 			switch (e->kind) {
 			case 1:
 				if (e->overlay_sprite_resource_id != -1) {
+					data = d2_GetResourceData(e->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
 						e->x + e->overlay_sprite_offset_x,
 						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
-						d2_GetResourceData(e->overlay_sprite_resource_id),
+						data,
 						*(unsigned char*) &d2_ResourceOffset
 					);
 				}
@@ -229,11 +232,12 @@ void d2_RenderAllElements(void)
 			case 5:
 			case 8:
 				if (e->overlay_sprite_resource_id != -1) {
+					data = d2_GetResourceData(e->overlay_sprite_resource_id);
 					d2_DrawSpriteFromSet(
 						e->x + e->overlay_sprite_offset_x,
 						e->y + e->overlay_sprite_offset_y,
 						d2_ScreenSurface,
-						d2_GetResourceData(e->overlay_sprite_resource_id),
+						data,
 						*(unsigned char*) &d2_ResourceOffset
 					);
 				}
@@ -346,9 +350,11 @@ void d2_RenderAllElements(void)
 					d2_QueryElementResourceSize(e->id, &w2, &h2);
 					if (e->f_1cc != -1) {
 						tx = e->x + e->f_1cc;
+						width = e->width;
 					}
 					else {
 						tx = e->x + w2 + 6;
+						width = e->width;
 					}
 					if (e->f_1d0 != -1) {
 						ty = e->y + e->f_1d0;
@@ -356,7 +362,7 @@ void d2_RenderAllElements(void)
 					else {
 						ty = e->y - 1;
 					}
-					d2_DrawWordWrappedText(tx, ty, e->width, e->height, d2_ScreenSurface, &e->f_7c.c, flags);
+					d2_DrawWordWrappedText(tx, ty, width, e->height, d2_ScreenSurface, &e->f_7c.c, flags);
 				}
 				if (e->f_bc) {
 					if (&((D2_CONTROL_VIEW_GOLD*) d2_Controls)[d2_CurrentElementId] == e && !tp_d2_SelectedControl &&
