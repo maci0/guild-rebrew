@@ -17,10 +17,26 @@
 #define gm_CharacterStatScale 252.0f
 #endif
 extern char* txt_TextEntries[];
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
+#if !defined(REBREW_SERVER)
+#include <stdio.h>
+#include <stdlib.h>
+#include <windows.h>
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+#include "Develop/Units/vfs/vfs.h"
+#endif
 /* clang-format on */
 
 extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
+#if defined(REBREW_SERVER)
 int gm_RandomMod(int range);
+#else
+unsigned short gm_RandomMod(unsigned short n);
+#endif
 void gm_AddObjekt(int p1, int p2, int p3);
 int gm_LookupEntityRecordById(int);
 void gm_KillSpieler(unsigned int index, int param);
@@ -47,6 +63,49 @@ extern unsigned char ahm_AvatarTable[];
 #endif
 
 int* gm_LookupWeaponSpec(int);
+
+#if !defined(REBREW_SERVER)
+extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
+extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
+__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
+extern char s_6b5c60[];
+void ahm_ShufflePlayerPrototypes(void);
+int ahm_FindObjektByObName(char* name);
+int gm_FindObjektPrototypeByName(char* name);
+char* ahm_GetWorkshopOwner(char* building);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+
+/* SIZE 0x24 */
+typedef struct {
+	int unk_00;
+	int unk_04;
+	int building_id;
+	ALCHEMY_PLAYER_PROTOTYPE player_prototype;
+	int screen_y;
+	int screen_x;
+	int score_bonus_attr1_bits;
+} AHM_ALLOC_ALCHEMIST_MSG;
+
+int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
+
+/* SIZE 0x18 */
+typedef struct {
+	int tag;
+	int entity_id;
+	int arg;
+	int unk_0c;
+	union {
+		int s32;
+		float f32;
+	} value;
+	int unk_14;
+} AHM_COMMAND_MSG;
+
+int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
+#endif
+int ahm_CountActiveSlots(char* entity);
 
 /* SIZE 0x8 */
 typedef struct {
@@ -144,11 +203,15 @@ int ahm_CheckFlag(void* a)
 /* Preserve subsequent client diagnostic line numbers. */
 #line 140
 
-/* Client-only recipe helpers (the Gold T&L client's alchemistry order).  No
- * server function calls them, so /OPT:REF discards them; their absolute fixups
- * still count toward LINK's .reloc reservation. */
+/* Recipe helpers.  No server function calls them, so /OPT:REF discards them in
+ * the servers; their absolute fixups still count toward LINK's .reloc
+ * reservation. */
 
-float ahm_GetRecipeQuality(char* entity, int which)
+/* ADDRESS: GOLDTL 0x004ec8a0 */
+/* ADDRESS: GOLD 0x004eab20 */
+/* ADDRESS: GOLDDETL 0x004d8cf0 */
+/* ADDRESS: GOLDDE 0x004eab20 */
+float ahm_GetEssenceValue(char* entity, int which)
 {
 	if (ahm_CheckFlag(entity)) {
 		if (which == 0) {
@@ -167,12 +230,14 @@ float ahm_GetRecipeQuality(char* entity, int which)
 	return g_const_neg_1_0;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: GOLDTL 0x004ec950 */
+/* ADDRESS: GOLD 0x004eabd0 */
+/* ADDRESS: GOLDDETL 0x004d8da0 */
+/* ADDRESS: GOLDDE 0x004eabd0 */
 int* ahm_FindRecipeSlot(char* entity, int key)
 {
 	return ahm_FindRecipeSlotImpl(entity, key);
 }
-#endif
 
 /* ADDRESS: GOLDTL 0x004ec960 */
 /* ADDRESS: GOLDDETL 0x004d8db0 */
@@ -192,67 +257,210 @@ int* ahm_FindRecipeSlotImpl(char* entity, int key)
 		}
 	}
 	return 0;
-} /* Preserve subsequent diagnostic line numbers. */
-int ahm_HasFreeRecipeSeat(char* entity)
+}
+
+/* ADDRESS: GOLDTL 0x004ec9a0 */
+/* ADDRESS: GOLD 0x004eac20 */
+/* ADDRESS: GOLDDETL 0x004d8df0 */
+/* ADDRESS: GOLDDE 0x004eac20 */
+int ahm_HasRecipeSlotCapacity(char* entity)
 {
-	int ahm_CountActiveSlots(char* entity);
 	int used;
 
 	if (ahm_CheckFlag(entity) == 0) {
 		return 0;
 	}
 	used = ahm_CountActiveSlots(entity);
-	return (int) (ahm_GetRecipeQuality(entity, 2) * 6.0f) > used;
+	return (int) (ahm_GetEssenceValue(entity, 2) * 6.0f) > used;
 }
 
-int ahm_GetBrewTime(char* entity, char* recipe)
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004ec9e0 */
+/* ADDRESS: GOLD 0x004eac60 */
+/* ADDRESS: GOLDDETL 0x004d8e30 */
+/* ADDRESS: GOLDDE 0x004eac60 */
+void ahm_DealPlayerPrototypes(void)
+{
+	int i;
+
+	if (ahm_PlayerPrototypeCount == 0) {
+		return;
+	}
+	for (i = 0; i < 3; i++) {
+		ahm_DrawSlots[i].player_prototype = ahm_PlayerPrototypes[ahm_PlayerPrototypeDrawIdx % ahm_PlayerPrototypeCount];
+		ahm_PlayerPrototypeDrawIdx++;
+		ahm_DrawSlots[i].is_active = 1;
+		ahm_DrawSlots[i].screen_x = ahm_DrawSlotXCursor;
+		ahm_DrawSlots[i].screen_y = ahm_DrawSlotYCursor;
+		ahm_DrawSlotXCursor = (ahm_DrawSlotXStep + ahm_DrawSlotXCursor) % 25;
+		ahm_DrawSlotYCursor = (ahm_DrawSlotYStep + ahm_DrawSlotYCursor) % 25;
+	}
+	if (ahm_PlayerPrototypeDrawIdx >= ahm_PlayerPrototypeCount) {
+		ahm_ResetAlchemyState(1);
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004ecaa0 */
+/* ADDRESS: GOLD 0x004ead20 */
+/* ADDRESS: GOLDDETL 0x004d8ef0 */
+/* ADDRESS: GOLDDE 0x004ead20 */
+void ahm_ResetAlchemyState(int reseed)
+{
+	if (reseed) {
+		*(unsigned short*) &ahm_AlchemyRngSeed = (timeGetTime() % 0x7fff + 1);
+	}
+	srand((unsigned short) ahm_AlchemyRngSeed);
+	ahm_ShufflePlayerPrototypes();
+	if (reseed) {
+		ahm_DrawSlotYCursor = gm_RandomMod(0x19);
+		ahm_DrawSlotYStep = ahm_DrawStepCandidates[gm_RandomMod(8)];
+		ahm_DrawSlotXCursor = gm_RandomMod(0x19);
+		ahm_DrawSlotXStep = ahm_DrawStepCandidates[gm_RandomMod(8)];
+		ahm_PlayerPrototypeDrawIdx = 0;
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004ecb40 */
+/* ADDRESS: GOLD 0x004eadc0 */
+/* ADDRESS: GOLDDETL 0x004d8f90 */
+/* ADDRESS: GOLDDE 0x004eadc0 */
+void ahm_ShufflePlayerPrototypes(void)
+{
+	int n;
+	int i;
+	int a;
+	int b;
+	ALCHEMY_PLAYER_PROTOTYPE tmp;
+
+	n = ahm_PlayerPrototypeCount * 2;
+	for (i = 0; i < n; i++) {
+		a = gm_RandomMod(ahm_PlayerPrototypeCount);
+		b = gm_RandomMod(ahm_PlayerPrototypeCount);
+		if (a != b) {
+			tmp = ahm_PlayerPrototypes[a];
+			ahm_PlayerPrototypes[a] = ahm_PlayerPrototypes[b];
+			ahm_PlayerPrototypes[b] = tmp;
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004ecbe0 */
+/* ADDRESS: GOLD 0x004eae60 */
+/* ADDRESS: GOLDDETL 0x004d9030 */
+/* ADDRESS: GOLDDE 0x004eae60 */
+ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int recipe_object_id)
+{
+	int prototype_index;
+
+	for (prototype_index = 0; prototype_index < ahm_RecipePrototypeCount; prototype_index++) {
+		if (ahm_RecipePrototypes[prototype_index].recipe_object_id == recipe_object_id) {
+			return &ahm_RecipePrototypes[prototype_index];
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004ecc20 */
+/* ADDRESS: GOLD 0x004eaea0 */
+/* ADDRESS: GOLDDETL 0x004d9070 */
+/* ADDRESS: GOLDDE 0x004eaea0 */
+ALCHEMY_RECIPE_PROTOTYPE* ahm_PickRandomUnknownRecipe(char* player)
+{
+	int step;
+	int idx;
+	int n;
+
+	if (ahm_HasRecipeSlotCapacity(player)) {
+		step = gm_RandomMod(ahm_RecipePrototypeCount) + 1;
+		while (step % ahm_RecipePrototypeCount == 0) {
+			step++;
+		}
+		idx = gm_RandomMod(ahm_RecipePrototypeCount);
+		n = ahm_RecipePrototypeCount;
+		while (n != 0) {
+			if (!ahm_FindRecipeSlot(player, ahm_RecipePrototypes[idx].recipe_object_id)) {
+				return &ahm_RecipePrototypes[idx];
+			}
+			n--;
+			idx = (idx + step) % ahm_RecipePrototypeCount;
+		}
+	}
+	return 0;
+}
+#endif
+
+/* ADDRESS: GOLDTL 0x004eccd0 */
+/* ADDRESS: GOLD 0x004eaf50 */
+/* ADDRESS: GOLDDETL 0x004d9120 */
+/* ADDRESS: GOLDDE 0x004eaf50 */
+int ahm_CalcResearchDuration(char* entity, char* recipe)
 {
 	int t;
 
 	t = 0x3840 - (int) ((1.0f - *(float*) (recipe + 4)) * -14400.0f);
-	return t - (int) (ahm_GetRecipeQuality(entity, 0) * t * 0.5f);
+	return t - (int) (ahm_GetEssenceValue(entity, 0) * t * 0.5f);
 }
 
-int ahm_GetBrewTimeTenth(char* entity, char* recipe)
+/* ADDRESS: GOLDTL 0x004ecd20 */
+/* ADDRESS: GOLD 0x004eafa0 */
+/* ADDRESS: GOLDDETL 0x004d9170 */
+/* ADDRESS: GOLDDE 0x004eafa0 */
+int ahm_CalcUnlockDuration(char* entity, char* recipe)
 {
-	return (int) (ahm_GetBrewTime(entity, recipe) * 0.1f);
+	return (int) (ahm_CalcResearchDuration(entity, recipe) * 0.1f);
 }
 
-float ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
+/* ADDRESS: GOLDTL 0x004ecd50 */
+/* ADDRESS: GOLD 0x004eafd0 */
+/* ADDRESS: GOLDDETL 0x004d91a0 */
+/* ADDRESS: GOLDDE 0x004eafd0 */
+float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* maxDuration)
 {
-	float quality;
-	float* slot;
-	int n;
-	int m;
+	float x;
+	int* obj;
+	int requested;
+	int adjusted;
+	int amount;
 
-	quality = ahm_GetRecipeQuality(entity, 2);
-	slot = (float*) ahm_FindRecipeSlot(entity, *recipe_key);
-	if (slot == 0) {
+	x = ahm_GetEssenceValue(actor, 2);
+	obj = ahm_FindRecipeSlot(actor, recipe->recipe_object_id);
+	if (obj == 0) {
 		return g_const_0_0;
 	}
-	if (!(slot[1] < 1.0f)) {
+	if (*((float*) obj + 1) >= 1.0f) {
 		return g_const_0_0;
 	}
-	if (*cap <= 0) {
+	requested = *maxDuration;
+	if (requested <= 0) {
 		return g_const_0_0;
 	}
-	n = (int) (ahm_GetBrewTime(entity, (char*) recipe_key) * (1.0f - quality * 0.5f) * (1.0f - slot[1]));
-	if (n <= 0) {
+	adjusted =
+		((float) ahm_CalcResearchDuration(actor, (char*) recipe) * (1.0f - x * 0.5f) * (1.0f - *((float*) obj + 1)));
+	if (adjusted <= 0) {
 		return g_const_0_0;
 	}
-	m = *cap < n ? *cap : n;
-	*cap = m;
-	return (float) m / n * (1.0f - slot[1]);
+	if (requested < adjusted) {
+		amount = requested;
+	}
+	else {
+		amount = adjusted;
+	}
+	*maxDuration = amount;
+	return ((float) amount / (float) adjusted) * (1.0f - *((float*) obj + 1));
 }
 
-float ahm_GetQualityShare(char* entity, int which, int* cap)
+/* ADDRESS: GOLDTL 0x004ece30 */
+/* ADDRESS: GOLD 0x004eb0b0 */
+/* ADDRESS: GOLDDETL 0x004d9280 */
+/* ADDRESS: GOLDDE 0x004eb0b0 */
+float ahm_ConsumeEssenceCapacity(char* entity, int which, int* cap)
 {
 	float q;
 	float d;
 	int n;
 	int m;
 
-	q = ahm_GetRecipeQuality(entity, which);
+	q = ahm_GetEssenceValue(entity, which);
 	if (q < g_const_0_0 || q >= 1.0f) {
 		return g_const_0_0;
 	}
@@ -263,7 +471,11 @@ float ahm_GetQualityShare(char* entity, int which, int* cap)
 	return d * ((float) m / n);
 }
 
-float ahm_GetRecipeBonus(char* entity, int key)
+/* ADDRESS: GOLDTL 0x004eceb0 */
+/* ADDRESS: GOLD 0x004eb130 */
+/* ADDRESS: GOLDDETL 0x004d9300 */
+/* ADDRESS: GOLDDE 0x004eb130 */
+float ahm_CalcRecipeProductivityBonus(char* entity, int key)
 {
 	float* slot;
 
@@ -274,8 +486,634 @@ float ahm_GetRecipeBonus(char* entity, int key)
 	if (slot == 0) {
 		return 1.0f;
 	}
-	return ahm_GetRecipeQuality(entity, 1) * slot[1] + 1.0f;
+	return ahm_GetEssenceValue(entity, 1) * slot[1] + 1.0f;
 }
+
+#if !defined(REBREW_SERVER)
+#define MINV(a, b) ((a) < (b) ? (a) : (b))
+#define MAXV(a, b) ((a) > (b) ? (a) : (b))
+
+/* Finds the first linked object of kind 4, 149, 150 or 151 and reports its
+ * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */
+/* ADDRESS: GOLDTL 0x004ecf00 */
+/* ADDRESS: GOLD 0x004eb180 */
+/* ADDRESS: GOLDDETL 0x004d9350 */
+/* ADDRESS: GOLDDE 0x004eb180 */
+int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
+{
+	HE_ACTION_RECORD* p;
+
+	for (p = he_StartHandlungSearch(1, 3, *(int*) (e + 1)); p != 0; p = he_fn_Handlung()) {
+		switch (p->kind.u8) {
+		case 149:
+			*frac = ((float) p->f_b8 - p->f_b4.s32) / p->f_b8;
+			*frac = MAXV(MINV(1.0f, *frac), 0.0f);
+			return 1;
+		case 150:
+			*frac = ((float) p->f_bc - p->f_b8) / p->f_bc;
+			*frac = MAXV(MINV(1.0f, *frac), 0.0f);
+			*owner = p->f_b0;
+			return 2;
+		case 151:
+			*frac = ((float) p->f_bc - p->f_b8) / p->f_bc;
+			*frac = MAXV(MINV(1.0f, *frac), 0.0f);
+			*owner = p->f_b0;
+			return 3;
+		case 4:
+			if (want_idle == 0) {
+				return 0;
+			}
+			*frac = 0.0f;
+			*owner = 0;
+			return 4;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004ed190 */
+/* ADDRESS: GOLD 0x004eb410 */
+/* ADDRESS: GOLDDETL 0x004d95e0 */
+/* ADDRESS: GOLDDE 0x004eb410 */
+void he_CancelErforschenActions(char* object)
+{
+	HE_ACTION_RECORD* p;
+
+	for (p = he_StartHandlungSearch(1, 3, *(int*) (object + 1)); p != 0; p = he_fn_Handlung()) {
+		if (p->kind.u8 >= 0x95 && p->kind.u8 <= 0x97) {
+			*(pos14_7f4c00*) &p->f_52 = gm_GameTime;
+			cm_SendSetHE(-2, (unsigned char*) p);
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004ed200 */
+/* ADDRESS: GOLD 0x004eb480 */
+/* ADDRESS: GOLDDETL 0x004d9650 */
+/* ADDRESS: GOLDDE 0x004eb480 */
+int ahm_ReloadAlchemyPrototypes(int loadFromIni)
+{
+	if (loadFromIni != 0) {
+		if (ahm_LoadAlchemyDataIni() != 0) {
+			ahm_ResetAlchemyState(1);
+			return ahm_fio_SaveAlchemyData();
+		}
+		return 0;
+	}
+	if (ahm_LoadAlchemyData() != 0) {
+		ahm_ResetAlchemyState(1);
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004ed240 */
+/* ADDRESS: GOLD 0x004eb4c0 */
+/* ADDRESS: GOLDDETL 0x004d9690 */
+/* ADDRESS: GOLDDE 0x004eb4c0 */
+int ahm_LoadAlchemyDataIni(void)
+{
+	char path[0x104];
+	char app[0x100];
+	char out[0x100];
+	char* p;
+
+	int i;
+	int v;
+	double f;
+
+	GetModuleFileNameA((HMODULE) main_Instance, path, 0x104);
+	p = strrchr(path, 0x5c);
+	p[1] = 0;
+	strcat(path, "alchemy_data.ini");
+	GetPrivateProfileStringA("MAIN_PLAYER_SPECS", "NUM_OF_PLAYER_PROTOTYPES", s_6b5c60, out, 0x100, path);
+	ahm_PlayerPrototypeCount = atoi(out);
+	if (ahm_PlayerPrototypeCount <= 0) {
+		goto drop_first;
+	}
+	if (ahm_PlayerPrototypes) {
+		m_FreeTracked(ahm_PlayerPrototypes);
+		ahm_PlayerPrototypes = 0;
+	}
+	ahm_PlayerPrototypes = m_alloc(ahm_PlayerPrototypeCount * 0xc, "ahm_AllocPlayerPrototypes");
+	if (ahm_PlayerPrototypes == 0) {
+		goto drop_second;
+	}
+
+	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
+		sprintf(app, "PLR_%li", i);
+		GetPrivateProfileStringA(app, "ATTR0", "42", out, 0x100, path);
+		v = atoi(out);
+		v = v <= 0 ? 0 : v;
+		ahm_PlayerPrototypes[i].essence_0 = (v >= 0xfc ? 0xfc : v);
+		GetPrivateProfileStringA(app, "ATTR1", "42", out, 0x100, path);
+		v = atoi(out);
+		v = v <= 0 ? 0 : v;
+		ahm_PlayerPrototypes[i].essence_1 = (v >= 0xfc ? 0xfc : v);
+		GetPrivateProfileStringA(app, "ATTR2", "42", out, 0x100, path);
+		v = atoi(out);
+		v = v <= 0 ? 0 : v;
+		ahm_PlayerPrototypes[i].essence_2 = (v >= 0xfc ? 0xfc : v);
+		GetPrivateProfileStringA(app, "ATTR3", "42", out, 0x100, path);
+		v = atoi(out);
+		v = v <= 0 ? 0 : v;
+		ahm_PlayerPrototypes[i].essence_3 = (v >= 0xfc ? 0xfc : v);
+		GetPrivateProfileStringA(app, "ATTR4", "20", out, 0x100, path);
+		v = atoi(out);
+		v = min(max(v, 0x12), 0x1e);
+
+		ahm_PlayerPrototypes[i].alchemist_kind = v;
+		GetPrivateProfileStringA(app, "ATTR5", "ob_NULL", out, 0x100, path);
+		ahm_PlayerPrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
+	}
+
+	GetPrivateProfileStringA("MAIN_RECIPES_SPECS", "NUM_OF_RECIPES_PROTOTYPES", s_6b5c60, out, 0x100, path);
+	ahm_RecipePrototypeCount = atoi(out);
+	if (ahm_RecipePrototypeCount <= 0) {
+		goto drop_first;
+	}
+	if (ahm_RecipePrototypes) {
+		m_FreeTracked(ahm_RecipePrototypes);
+		ahm_RecipePrototypes = 0;
+	}
+	ahm_RecipePrototypes = m_alloc(ahm_RecipePrototypeCount * 0xc, "ahm_AllocRecipePrototypes");
+	if (ahm_RecipePrototypes == 0) {
+		goto drop_first;
+	}
+
+	i = 0;
+	if (ahm_RecipePrototypeCount > 0) {
+		do {
+			sprintf(app, "RCP_%li", i);
+			GetPrivateProfileStringA(app, "ATTR0", "50", out, 0x100, path);
+			f = min(max(atof(out) * 0.01, 0.0), 1.0);
+			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr0_bits = f;
+			GetPrivateProfileStringA(app, "ATTR1", "25", out, 0x100, path);
+			f = min(max(atof(out) * 0.01, 0.0), 1.0);
+			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr1_bits = f;
+			GetPrivateProfileStringA(app, "RCPID", "ob_NULL", out, 0x100, path);
+			ahm_RecipePrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
+
+		} while (++i < ahm_RecipePrototypeCount);
+	}
+	return 1;
+drop_first:
+	if (ahm_PlayerPrototypes) {
+		m_FreeTracked(ahm_PlayerPrototypes);
+		ahm_PlayerPrototypes = 0;
+	}
+drop_second:
+	if (ahm_RecipePrototypes) {
+		m_FreeTracked(ahm_RecipePrototypes);
+		ahm_RecipePrototypes = 0;
+	}
+	ahm_RecipePrototypeCount = 0;
+	ahm_PlayerPrototypeCount = 0;
+	return 0;
+}
+
+/* Loads the alchemy card deck tables. The file starts with a magic dword,
+ * then the prototype row count and rows, then the recipe row count and
+ * rows. Any short read frees both tables again. */
+/* ADDRESS: GOLDTL 0x004ed800 */
+/* ADDRESS: GOLD 0x004eba80 */
+/* ADDRESS: GOLDDETL 0x004d9c50 */
+/* ADDRESS: GOLDDE 0x004eba80 */
+int ahm_LoadAlchemyData(void)
+{
+	void* f;
+	unsigned int magic;
+	int i;
+	int off;
+
+	f = vfs_Tfopen("/gamedata/ai/alchemy.dfn", "rb", vfs_RootDir);
+	if (f == 0) {
+		goto done;
+	}
+	if (vfs_ReadData((char*) &magic, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	if (magic != 0x61486d52) {
+		goto fail;
+	}
+	if (vfs_ReadData((char*) &ahm_PlayerPrototypeCount, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	if (ahm_PlayerPrototypeCount < 1 || ahm_PlayerPrototypeCount > 100) {
+		goto fail;
+	}
+	if (ahm_PlayerPrototypes != 0) {
+		m_FreeTracked(ahm_PlayerPrototypes);
+		ahm_PlayerPrototypes = 0;
+	}
+	ahm_PlayerPrototypes =
+		(ALCHEMY_PLAYER_PROTOTYPE*) m_alloc(ahm_PlayerPrototypeCount * 12, "ahm_AllocPlayerPrototypes");
+	if (ahm_PlayerPrototypes == 0) {
+		goto fail;
+	}
+	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
+		off = i * 12;
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 1, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 2, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 3, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 4, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_PlayerPrototypes + off + 8, 4, 1, f) <= 0) {
+			goto fail;
+		}
+	}
+	if (vfs_ReadData((char*) &ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	if (ahm_RecipePrototypeCount < 1 || ahm_RecipePrototypeCount > 100) {
+		goto fail;
+	}
+	if (ahm_RecipePrototypes != 0) {
+		m_FreeTracked(ahm_RecipePrototypes);
+		ahm_RecipePrototypes = 0;
+	}
+	ahm_RecipePrototypes =
+		(ALCHEMY_RECIPE_PROTOTYPE*) m_alloc(ahm_RecipePrototypeCount * 12, "ahm_AllocRecipePrototypes");
+	if (ahm_RecipePrototypes == 0) {
+		goto fail;
+	}
+	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
+		off = i * 12;
+		if (vfs_ReadData((char*) ahm_RecipePrototypes + off, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_RecipePrototypes + off + 4, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_ReadData((char*) ahm_RecipePrototypes + off + 8, 4, 1, f) <= 0) {
+			goto fail;
+		}
+	}
+	CloseVfsStream(f);
+	return 1;
+
+fail:
+	CloseVfsStream(f);
+done:
+	if (ahm_PlayerPrototypes != 0) {
+		m_FreeTracked(ahm_PlayerPrototypes);
+		ahm_PlayerPrototypes = 0;
+	}
+	if (ahm_RecipePrototypes != 0) {
+		m_FreeTracked(ahm_RecipePrototypes);
+		ahm_RecipePrototypes = 0;
+	}
+	ahm_RecipePrototypeCount = 0;
+	ahm_PlayerPrototypeCount = 0;
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004edae0 */
+/* ADDRESS: GOLD 0x004ebd60 */
+/* ADDRESS: GOLDDETL 0x004d9f30 */
+/* ADDRESS: GOLDDE 0x004ebd60 */
+int ahm_fio_SaveAlchemyData(void)
+{
+	void* f;
+	unsigned int magic;
+	int i;
+
+	magic = 0x61486d52;
+	f = vfs_Tfopen("/gamedata/ai/alchemy.dfn", "wb", vfs_RootDir);
+	if (f == 0) {
+		goto no_file;
+	}
+	if (vfs_fwrite((char*) &magic, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	if (vfs_fwrite(&ahm_PlayerPrototypeCount, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
+
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_0, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_1, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_2, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].essence_3, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].alchemist_kind, 1, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_PlayerPrototypes[i].recipe_object_id, 4, 1, f) <= 0) {
+			goto fail;
+		}
+	}
+	if (vfs_fwrite(&ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
+		goto fail;
+	}
+	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
+
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].recipe_object_id, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].score_bonus_attr0_bits, 4, 1, f) <= 0) {
+			goto fail;
+		}
+		if (vfs_fwrite(&ahm_RecipePrototypes[i].score_bonus_attr1_bits, 4, 1, f) <= 0) {
+			goto fail;
+		}
+	}
+	CloseVfsStream(f);
+	return 1;
+fail:
+	CloseVfsStream(f);
+no_file:
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004edcd0 */
+/* ADDRESS: GOLD 0x004ebf50 */
+/* ADDRESS: GOLDDETL 0x004da120 */
+/* ADDRESS: GOLDDE 0x004ebf50 */
+int ahm_FindObjektByObName(char* name)
+{
+	name += 3;
+	return gm_FindObjektPrototypeByName(name);
+}
+
+/* ADDRESS: GOLDTL 0x004edce0 */
+/* ADDRESS: GOLD 0x004ebf60 */
+/* ADDRESS: GOLDDETL 0x004da130 */
+/* ADDRESS: GOLDDE 0x004ebf60 */
+void ahm_FreeAlchemyPrototypes(void)
+{
+	if (ahm_PlayerPrototypes != 0) {
+		m_FreeTracked(ahm_PlayerPrototypes);
+		ahm_PlayerPrototypes = 0;
+	}
+	if (ahm_RecipePrototypes != 0) {
+		m_FreeTracked(ahm_RecipePrototypes);
+		ahm_RecipePrototypes = 0;
+	}
+	ahm_RecipePrototypeCount = 0;
+	ahm_PlayerPrototypeCount = 0;
+}
+
+/* ADDRESS: GOLDTL 0x004edd30 */
+/* ADDRESS: GOLD 0x004ebfb0 */
+/* ADDRESS: GOLDDETL 0x004da180 */
+/* ADDRESS: GOLDDE 0x004ebfb0 */
+int ls_SaveAlchemyDrawSlots(void* file)
+{
+	int i;
+
+	if (vfs_fwrite(&ahm_DrawSlotYCursor, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&ahm_DrawSlotYStep, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&ahm_DrawSlotXCursor, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&ahm_DrawSlotXStep, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&ahm_PlayerPrototypeDrawIdx, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&ahm_AlchemyRngSeed, 2, 1, file) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 3; i++) {
+		if (vfs_fwrite(&ahm_DrawSlots[i].is_active, 4, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].screen_y, 4, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].screen_x, 4, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.essence_0, 1, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.essence_1, 1, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.essence_2, 1, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.essence_3, 1, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.alchemist_kind, 1, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&ahm_DrawSlots[i].player_prototype.recipe_object_id, 4, 1, file) <= 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004edec0 */
+/* ADDRESS: GOLD 0x004ec140 */
+/* ADDRESS: GOLDDETL 0x004da310 */
+/* ADDRESS: GOLDDE 0x004ec140 */
+int ls_LoadAlchemyDrawSlots(void* file)
+{
+	int drawSlotIndex;
+
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYCursor, 4, 1, file)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYStep, 4, 1, file)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXCursor, 4, 1, file)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXStep, 4, 1, file)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&ahm_PlayerPrototypeDrawIdx, 4, 1, file)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&ahm_AlchemyRngSeed, 2, 1, file)) {
+		return 0;
+	}
+	for (drawSlotIndex = 0; drawSlotIndex < 3; drawSlotIndex++) {
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].is_active, 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_y, 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].screen_x, 4, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_0, 1, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_1, 1, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_2, 1, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.essence_3, 1, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.alchemist_kind, 1, 1, file)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[drawSlotIndex].player_prototype.recipe_object_id, 4, 1, file)) {
+			return 0;
+		}
+	}
+	ahm_ResetAlchemyState(0);
+	return 1;
+}
+
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x004ee050 */
+int ahm_GetDrawSlotCount(void)
+{
+	return 3;
+}
+#endif
+
+/* ADDRESS: GOLDTL 0x004ee060 */
+/* ADDRESS: GOLD 0x004ec2d0 */
+/* ADDRESS: GOLDDETL 0x004da4a0 */
+/* ADDRESS: GOLDDE 0x004ec2d0 */
+ALCHEMY_DRAW_SLOT* ahm_GetDrawSlot(int i)
+{
+	if (i < 0 || i >= 3) {
+		return 0;
+	}
+	return &ahm_DrawSlots[i];
+}
+
+/* ADDRESS: GOLDTL 0x004ee080 */
+/* ADDRESS: GOLD 0x004ec2f0 */
+/* ADDRESS: GOLDDETL 0x004da4c0 */
+/* ADDRESS: GOLDDE 0x004ec2f0 */
+void ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot)
+{
+	int i;
+
+	for (i = 0; i < 3; i++) {
+		if (&ahm_DrawSlots[i] == slot) {
+			ahm_DrawSlots[i].is_active = 0;
+			return;
+		}
+	}
+}
+
+/* ADDRESS: GOLDTL 0x004ee0b0 */
+/* ADDRESS: GOLD 0x004ec320 */
+/* ADDRESS: GOLDDETL 0x004da4f0 */
+/* ADDRESS: GOLDDE 0x004ec320 */
+int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* draw_slot)
+{
+	ALCHEMY_RECIPE_PROTOTYPE* recipe_prototype;
+	float essence_square_sum;
+	float normalized_essence;
+	float recipe_bonus_score;
+
+	recipe_bonus_score = 0.0f;
+	recipe_prototype = ahm_FindRecipePrototypeByKey(draw_slot->player_prototype.recipe_object_id);
+	normalized_essence = (float) (unsigned char) draw_slot->player_prototype.essence_0 * 0.003968254f;
+	essence_square_sum = normalized_essence * normalized_essence;
+	normalized_essence = (float) (unsigned char) draw_slot->player_prototype.essence_1 * 0.003968254f;
+	essence_square_sum = essence_square_sum + normalized_essence * normalized_essence;
+	normalized_essence = (float) (unsigned char) draw_slot->player_prototype.essence_2 * 0.003968254f;
+	essence_square_sum = essence_square_sum + normalized_essence * normalized_essence;
+	normalized_essence = (float) (unsigned char) draw_slot->player_prototype.essence_3 * 0.003968254f;
+	essence_square_sum = essence_square_sum + normalized_essence * normalized_essence;
+	if (recipe_prototype != 0) {
+		recipe_bonus_score =
+			*(float*) &recipe_prototype->score_bonus_attr1_bits + *(float*) &recipe_prototype->score_bonus_attr0_bits;
+	}
+	recipe_bonus_score = recipe_bonus_score * 500.0f;
+	return (int) (recipe_bonus_score + essence_square_sum * 500.0f) << 5;
+}
+
+/* ADDRESS: GOLDTL 0x004ee160 */
+/* ADDRESS: GOLD 0x004ec3d0 */
+/* ADDRESS: GOLDDETL 0x004da5a0 */
+/* ADDRESS: GOLDDE 0x004ec3d0 */
+int ahm_CalcWorkshopOutputScore(char* building)
+{
+	char* workshop_owner;
+	char* workshop_state;
+	ALCHEMY_RECIPE_PROTOTYPE* recipe_prototype;
+	float essence_square_sum;
+	float recipe_bonus_sum;
+	float normalized_essence_value;
+	int slot_index;
+
+	essence_square_sum = 0;
+	recipe_bonus_sum = 0;
+	workshop_owner = ahm_GetWorkshopOwner(building);
+	if (workshop_owner == 0) {
+		return -1;
+	}
+	workshop_state = *(char**) (building + 0x65);
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 0);
+	essence_square_sum = normalized_essence_value * normalized_essence_value;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 1);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 2);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	normalized_essence_value = ahm_GetEssenceValue(workshop_owner, 3);
+	essence_square_sum = normalized_essence_value * normalized_essence_value + essence_square_sum;
+	for (slot_index = 0; slot_index < 6; slot_index++) {
+		recipe_prototype = ahm_FindRecipePrototypeByKey(*(int*) (workshop_state + 0xc + slot_index * 8));
+		if (recipe_prototype != 0) {
+			recipe_bonus_sum += *(float*) &recipe_prototype->score_bonus_attr0_bits +
+								*(float*) (workshop_state + 0x10 + slot_index * 8);
+		}
+	}
+	recipe_bonus_sum *= 500.0f;
+	essence_square_sum *= 500.0f;
+	return (int) (recipe_bonus_sum + essence_square_sum) << 5;
+}
+
+/* ADDRESS: GOLDTL 0x004ee220 */
+/* ADDRESS: GOLD 0x004ec490 */
+/* ADDRESS: GOLDDETL 0x004da660 */
+/* ADDRESS: GOLDDE 0x004ec490 */
+int ahm_DispatchAlchemistCommand(char* building, ALCHEMY_DRAW_SLOT* order)
+{
+	AHM_ALLOC_ALCHEMIST_MSG m;
+	ALCHEMY_RECIPE_PROTOTYPE* recipe;
+
+	recipe = ahm_FindRecipePrototypeByKey(order->player_prototype.recipe_object_id);
+	if (recipe == 0) {
+		return -1;
+	}
+	m.building_id = *(int*) (building + 1);
+	m.player_prototype = order->player_prototype;
+	m.screen_y = order->screen_y;
+	m.screen_x = order->screen_x;
+	m.score_bonus_attr1_bits = recipe->score_bonus_attr1_bits;
+	return cm_SendAllocAlchemist(&m);
+}
+#endif
 
 /* Preserve the native compiler declaration order. */
 /* clang-format off */
@@ -635,6 +1473,29 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	return *(unsigned short*) slot;
 }
 
+#if !defined(REBREW_SERVER)
+/* The clamp is the min/max macro expansion: its compare order lays out the
+ * 0.0f and 1.0f arms as in the reference. */
+/* ADDRESS: GOLDTL 0x004ee6d0 */
+/* ADDRESS: GOLD 0x004ec940 */
+/* ADDRESS: GOLDDETL 0x004dab10 */
+/* ADDRESS: GOLDDE 0x004ec940 */
+int ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_APPLY_COLOR_COMPONENT;
+	m.entity_id = obj->entity_id.s32;
+	m.arg = arg;
+	m.value.f32 = MINV(MAXV(factor, 0.0f), 1.0f);
+	return cm_RequestAhmCommand(&m);
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
 /* ADDRESS: GOLDDE 0x004eca00 */
@@ -662,6 +1523,35 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
 		return 0;
 	}
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004ee830 */
+/* ADDRESS: GOLD 0x004ecaa0 */
+/* ADDRESS: GOLDDETL 0x004dac70 */
+/* ADDRESS: GOLDDE 0x004ecaa0 */
+int ahm_UnlockSlotRecipe(char* p, int id)
+{
+	AHM_COMMAND_MSG m;
+	ALCHEMY_RECIPE_PROTOTYPE* recipe;
+
+	if (!ahm_CheckFlag(p)) {
+		return -1;
+	}
+	if (!ahm_HasRecipeSlotCapacity(p)) {
+		return -1;
+	}
+	recipe = ahm_FindRecipePrototypeByKey(id);
+	if (recipe == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_ALLOCATE_ENTITY_SLOT;
+	m.entity_id = ((ENTITY_SLOT*) p)->entity_id.s32;
+	m.arg = recipe->recipe_object_id;
+	m.value.s32 = recipe->score_bonus_attr1_bits;
+	return cm_RequestAhmCommand(&m);
+}
+#endif
 
 /* Allocates an entity slot in the alchemy system. Finds a
  * free slot in the entity table and initializes it with the
@@ -718,6 +1608,26 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 	}
 	return 0;
 }
+
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x004ee950 */
+int ahm_RequestSlotClearMatch(char* entity, int recipeId)
+{
+	AHM_COMMAND_MSG m;
+
+	if (!ahm_CheckFlag(entity)) {
+		return -1;
+	}
+	if (!ahm_FindRecipeSlot(entity, recipeId)) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_SLOT_CLEAR_MATCH;
+	m.entity_id = *(int*) (entity + 4);
+	m.arg = recipeId;
+	return cm_RequestAhmCommand(&m);
+}
+#endif
 #endif
 
 /* ADDRESS: GOLDDETL 0x004dad90 */
@@ -749,6 +1659,144 @@ found:
 	*(int*) (target + i * 8 + 0x10) = 0;
 	return 1;
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004eea30 */
+/* ADDRESS: GOLD 0x004ecc30 */
+/* ADDRESS: GOLDDETL 0x004dae00 */
+/* ADDRESS: GOLDDE 0x004ecc30 */
+int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
+{
+	AHM_COMMAND_MSG m;
+	int positive;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	if (ahm_FindRecipeSlot((char*) obj, id) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
+	m.entity_id = obj->entity_id.s32;
+	m.arg = id;
+	if ((positive = fraction > 0.0f) && fraction < 1.0f) {
+		m.value.f32 = fraction;
+	}
+	else if (!positive) {
+		m.value.f32 = 0.0f;
+	}
+	else {
+		m.value.f32 = 1.0f;
+	}
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eeb10 */
+/* ADDRESS: GOLD 0x004ecd10 */
+/* ADDRESS: GOLDDETL 0x004daee0 */
+/* ADDRESS: GOLDDE 0x004ecd10 */
+int ahm_SetMatchingSlotValue(int* incoming_value, char* matching_slots)
+{
+	int slot_index;
+
+	for (slot_index = 0; slot_index < 6; slot_index++) {
+		if (*(int*) (matching_slots + 0xc + slot_index * 8) == incoming_value[2]) {
+			*(int*) (matching_slots + 0x10 + slot_index * 8) = incoming_value[4];
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004eeb50 */
+/* ADDRESS: GOLD 0x004ecd50 */
+/* ADDRESS: GOLDDETL 0x004daf20 */
+/* ADDRESS: GOLDDE 0x004ecd50 */
+int ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(object) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_ACCUMULATE_CLAMPED_VALUE;
+	m.entity_id = object->entity_id.s32;
+	m.value.s32 = value;
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eebb0 */
+/* ADDRESS: GOLD 0x004ecdb0 */
+/* ADDRESS: GOLDDETL 0x004daf80 */
+/* ADDRESS: GOLDDE 0x004ecdb0 */
+int ahm_AccumulateClampedValue(void* a, void* b)
+{
+	float clamped_sum;
+
+	clamped_sum = *(float*) ((char*) a + 0x10) + *(float*) ((char*) b + 4);
+	clamped_sum = (clamped_sum > 0.0f ? clamped_sum : 0.0f) < 1.0f ? (clamped_sum > 0.0f ? clamped_sum : 0.0f) : 1.0f;
+	*(float*) ((char*) b + 4) = clamped_sum;
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004eec10 */
+/* ADDRESS: GOLD 0x004ece10 */
+/* ADDRESS: GOLDDETL 0x004dafe0 */
+/* ADDRESS: GOLDDE 0x004ece10 */
+int ahm_SendFireCommand(char* obj)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_FIRE;
+	m.entity_id = *(int*) (obj + 4);
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eec60 */
+/* ADDRESS: GOLD 0x004ece60 */
+/* ADDRESS: GOLDDETL 0x004db030 */
+/* ADDRESS: GOLDDE 0x004ece60 */
+int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
+{
+	ENTITY_SLOT* entity;
+	unsigned short* query;
+	unsigned int* slot;
+	int count;
+
+	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*ids);
+	if (entity != 0) {
+		query = gm_QueryEntities(((BUILDING_RECORD*) parent)->object_list_head.s32, 2, 6, 0, 0xff);
+		entity->current_building.s32 = 0;
+		entity->home_building.s32 = 0;
+		slot = (unsigned int*) (ids + 3);
+		count = 6;
+		do {
+			if (*slot != 0) {
+				if (query != 0) {
+					gm_RemoveObjectByType((int*) ((char*) query + 0x14), *slot);
+				}
+				slot[0] = 0;
+				slot[1] = 0;
+			}
+			slot += 2;
+			count--;
+		} while (count != 0);
+		memset(ids, 0, 0xf * 4);
+		gm_KillSpieler(entity->entity_index.u16, 1);
+		return 1;
+	}
+	return 0;
+}
+#endif
+
+/* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the
+ * client links drop them; the clients run the three bodies above. */
 
 /* Searches for a value and sets it in the target. Used for
  * alchemy recipe ingredient matching and assignment. */
@@ -858,7 +1906,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 /* Allocates and initializes the alchemy info structure for
  * a building. Sets up recipe slots and ingredient storage. */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER) /* the client body has no log calls */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo
  * sets up, or an empty record with id -1. */
 int ahm_fio_SaveAhmInfo(void* file, char* obj)
@@ -953,6 +2001,51 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 				"ahm_fio_SaveAhmInfo(): Can't save slot value",
 				1
 			);
+			return 0;
+		}
+	}
+	return 1;
+}
+#else
+/* ADDRESS: GOLDTL 0x004eed10 */
+/* ADDRESS: GOLD 0x004ecf10 */
+/* ADDRESS: GOLDDETL 0x004db0e0 */
+/* ADDRESS: GOLDDE 0x004ecf10 */
+int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj)
+{
+	char buf[0x3c];
+	char* data;
+	int i;
+
+	data = obj->f_65.p;
+	memset(buf, 0, 0x3c);
+	*(int*) buf = -1;
+	if (data == 0) {
+		data = buf;
+	}
+	if (vfs_fwrite(data, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 4, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 8, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 9, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 0xa, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 0xb, 1, 1, file) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 6; i++) {
+		if (vfs_fwrite(data + 0xc + i * 8, 4, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(data + 0x10 + i * 8, 4, 1, file) <= 0) {
 			return 0;
 		}
 	}

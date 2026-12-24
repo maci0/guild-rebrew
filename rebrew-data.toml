@@ -3133,16 +3133,16 @@ built_va = "0x61f7a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f0de0"]
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DrawSlots"
 kind = "GLOBAL"
 type = "ALCHEMY_DRAW_SLOT[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:55+00:00"
 size = 72
 note = "Three 0x18-byte draw records; linked placeholder is 12 bytes and native owner is unresolved."
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLD.0x006f0de0".verification]
 status = "DISPLACED"
@@ -7657,16 +7657,16 @@ built_va = "0x87fe18"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772f90"]
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DrawSlots"
 kind = "GLOBAL"
 type = "ALCHEMY_DRAW_SLOT[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-05T20:17:17+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:55+00:00"
 size = 72
 note = "Three 0x18-byte draw records; linked placeholder is 12 bytes and native owner is unresolved."
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLDTL.0x00772f90".verification]
 status = "DISPLACED"
@@ -26729,11 +26729,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ALCHEMY_PLAYER_PROTOTYPE *"
 name = "ahm_PlayerPrototypes"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 note = "Type conflict canonicalized: majority .c declaration 'Draw772 *' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:45+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLDTL.0x00772fdc".verification]
 status = "DISPLACED"
@@ -26747,11 +26748,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ALCHEMY_RECIPE_PROTOTYPE *"
 name = "ahm_RecipePrototypes"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec772fe4 *' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDTL.0x00772fe4".verification]
 status = "DISPLACED"
