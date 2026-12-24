@@ -23,6 +23,7 @@ int CheckGameDisc(void);
 /* ADDRESS: GOLDTL 0x006abb08 */
 /* ADDRESS: GOLD 0x0062c420 */
 /* ADDRESS: GOLDDETL 0x006556d8 */
+/* ADDRESS: GOLDDE 0x0062c420 */
 Offer gm_SpecialObjectOffers[66] = {
 	/* Item ID, reuse delay, crime kind, AI weight, entity flags, effect, text ID, level. */
 	{0x0155, 4320, -1, 2.0f, 0x00000000, 0, 0x101a, 1},
@@ -96,4 +97,5 @@ Offer gm_SpecialObjectOffers[66] = {
 /* ADDRESS: GOLDTL 0x006ac240 */
 /* ADDRESS: GOLD 0x0062cb58 */
 /* ADDRESS: GOLDDETL 0x00655e10 */
+/* ADDRESS: GOLDDE 0x0062cb58 */
 int gm_SpecialObjectOfferCount = sizeof(gm_SpecialObjectOffers) / sizeof(gm_SpecialObjectOffers[0]);
