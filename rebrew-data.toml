@@ -163368,10 +163368,10 @@ updated_at = "2026-12-23T17:40:03+00:00"
 
 ["GOLD.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x0063373c"]
 type = "unsigned char"
@@ -163461,10 +163461,10 @@ updated_at = "2026-12-23T17:40:31+00:00"
 
 ["GOLDDE.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x0063373c"]
 type = "unsigned char"
@@ -164220,16 +164220,20 @@ updated_at = "2026-12-23T22:52:44+00:00"
 ["GOLD.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -164248,9 +164252,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00633f08"]
 name = "g_633f08"
@@ -166493,11 +166499,13 @@ type = "int"
 size = 4
 
 ["GOLD.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00fb95a0"]
 name = "g_fb95a0"
@@ -171786,8 +171794,10 @@ type = "void *"
 size = 4
 
 ["GOLDTL.0x01040960"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01040c78"]
 name = "g_1040c78"
@@ -171804,8 +171814,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01042340"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01042574"]
 name = "d3_ViewportTop"
@@ -175200,16 +175212,20 @@ updated_at = "2026-12-23T22:53:48+00:00"
 ["GOLDDE.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -175228,9 +175244,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00633f08"]
 name = "g_633f08"
@@ -177465,11 +177483,13 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00fb95a0"]
 name = "g_fb95a0"
@@ -182858,8 +182878,10 @@ type = "void *"
 size = 4
 
 ["GOLDDETL.0x00fe5da0"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe60b8"]
 name = "g_1040c78"
@@ -182876,8 +182898,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe7640"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe7874"]
 name = "d3_ViewportTop"
