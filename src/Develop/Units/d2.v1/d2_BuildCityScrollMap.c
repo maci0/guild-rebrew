@@ -165,7 +165,6 @@ void d2_BuildCityScrollMap(char* town)
 	ScrollSlot* slot;
 	ScrollSlot tmp;
 	unsigned char* ent;
-	unsigned char* list;
 	unsigned char* next;
 	char* obj;
 	char* p;
@@ -285,10 +284,8 @@ void d2_BuildCityScrollMap(char* town)
 			bld_y = bld_y + -(CITY_HEIGHT(CITY_SLOTS[i].handle) / 2);
 			CITY_SLOTS[i].x = bld_x;
 			CITY_SLOTS[i].y = bld_y;
-#if defined(REBREW_GOLD)
 			bld_x = CITY_SLOTS[i].x;
 			bld_y = CITY_SLOTS[i].y;
-#endif
 			CITY_POSITION(CITY_X + bld_x, CITY_Y + bld_y, CITY_SLOTS[i].handle);
 			if (*CITY_SLOTS[i].ent == 'G') {
 				p = (*(int*) (CITY_SLOTS[i].ent + 0x65) * 0x2f4 + CITY_TOWNS);
@@ -323,52 +320,45 @@ void d2_BuildCityScrollMap(char* town)
 
 	g_cur_dir = g_town_dir(town);
 	win = CITY_WINDOW(g_cur_dir);
-	i = 0;
 	g_cur_building = win;
-	if (g_town_count(town) > 0) {
-		slot = (ScrollSlot*) (town + 0xdc);
-		do {
-			bld_x = slot->fx;
-			bld_y = slot->fy;
-			if (slot->handle == -1) {
-				slot->handle = d2_AddElementToWindow(bld_x, bld_y, (unsigned char) *slot->ent + 0x47f, g_cur_dir);
-				CITY_VISIBLE(slot->handle) = 1;
-				CITY_FIRST(slot->handle) = -1;
-				CITY_SECOND(slot->handle) = -1;
-				CITY_FLAGS(slot->handle) = 0x43;
-				CITY_MODE(slot->handle) = 0x56;
-				if (*slot->ent == 'G') {
-					p = (*(int*) (slot->ent + 0x65) * 0x2f4 + CITY_TOWNS);
-					next = (unsigned char*) CITY_TEXT(slot->handle);
-					do {
-						copied = *p++;
-						*next++ = copied;
-					} while (copied != 0);
-				}
-				else {
-					CITY_FORMAT((int) slot->ent, (int) CITY_TEXT(slot->handle));
-				}
-				bld_x = bld_x + -(CITY_WIDTH(slot->handle) / 2);
-				bld_y = bld_y + -(CITY_HEIGHT(slot->handle) / 2);
-				slot->x = bld_x;
-				slot->y = bld_y;
-#if defined(REBREW_GOLD)
-				bld_x = slot->x;
-				bld_y = slot->y;
-#endif
-				CITY_POSITION(CITY_X + bld_x, CITY_Y + bld_y, slot->handle);
-				if (!gm_IsActionAllowedForEntity(
-						(unsigned short*) ((char*) CITY_ENTITY(gm_LocalPlayerSlot)),
-						(int*) (town + 0xc),
-						(unsigned char*) slot->ent
-					)) {
-					CITY_VISIBLE(slot->handle) = 0;
-					CITY_FLAGS(slot->handle) = 0;
-				}
+	for (i = 0; i < g_town_count(town); i++) {
+		bld_x = CITY_SLOTS[i].fx;
+		bld_y = CITY_SLOTS[i].fy;
+		if (CITY_SLOTS[i].handle == -1) {
+			CITY_SLOTS[i].handle =
+				d2_AddElementToWindow(bld_x, bld_y, (unsigned char) *CITY_SLOTS[i].ent + 0x47f, g_cur_dir);
+			CITY_VISIBLE(CITY_SLOTS[i].handle) = 1;
+			CITY_FIRST(CITY_SLOTS[i].handle) = -1;
+			CITY_SECOND(CITY_SLOTS[i].handle) = -1;
+			CITY_FLAGS(CITY_SLOTS[i].handle) = 0x43;
+			CITY_MODE(CITY_SLOTS[i].handle) = 0x56;
+			if (*CITY_SLOTS[i].ent == 'G') {
+				p = (*(int*) (CITY_SLOTS[i].ent + 0x65) * 0x2f4 + CITY_TOWNS);
+				next = (unsigned char*) CITY_TEXT(CITY_SLOTS[i].handle);
+				do {
+					copied = *p++;
+					*next++ = copied;
+				} while (copied != 0);
 			}
-			i++;
-			slot++;
-		} while (i < g_town_count(town));
+			else {
+				CITY_FORMAT((int) CITY_SLOTS[i].ent, (int) CITY_TEXT(CITY_SLOTS[i].handle));
+			}
+			bld_x = bld_x + -(CITY_WIDTH(CITY_SLOTS[i].handle) / 2);
+			bld_y = bld_y + -(CITY_HEIGHT(CITY_SLOTS[i].handle) / 2);
+			CITY_SLOTS[i].x = bld_x;
+			CITY_SLOTS[i].y = bld_y;
+			bld_x = CITY_SLOTS[i].x;
+			bld_y = CITY_SLOTS[i].y;
+			CITY_POSITION(CITY_X + bld_x, CITY_Y + bld_y, CITY_SLOTS[i].handle);
+			if (!gm_IsActionAllowedForEntity(
+					(unsigned short*) ((char*) CITY_ENTITY(gm_LocalPlayerSlot)),
+					(int*) (town + 0xc),
+					(unsigned char*) CITY_SLOTS[i].ent
+				)) {
+				CITY_VISIBLE(CITY_SLOTS[i].handle) = 0;
+				CITY_FLAGS(CITY_SLOTS[i].handle) = 0;
+			}
+		}
 	}
 
 	for (i = 0; i < g_town_count(town); i++) {
@@ -417,9 +407,13 @@ void d2_BuildCityScrollMap(char* town)
 	if (g_town_flags(town) & 8) {
 		g_cur_dir = g_town_dir(town);
 		tab = (int*) (town + 0x24dc);
-		list = (unsigned char*) CITY_OBJECTS;
+#if defined(REBREW_GOLD)
 		for (i = 0; i < 0x100; i++) {
-			obj = (char*) *(int*) ((char*) CITY_OBJECTS + i * 4);
+			obj = ((char**) CITY_OBJECTS)[i];
+#else
+		for (count = 0; count < 0x400; count += 4) {
+			obj = *(char**) (CITY_OBJECTS + count);
+#endif
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
 				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
