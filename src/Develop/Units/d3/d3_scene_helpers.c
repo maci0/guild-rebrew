@@ -6,6 +6,8 @@
 #include <string.h>
 /* clang-format on */
 
+extern const char str_space[];
+
 typedef int (*D3_EVENT_HANDLER_FN)(char*, int, char*);
 
 #ifdef REBREW_GOLD
@@ -29,7 +31,7 @@ void d3_InitAGIPointBuffer(int unused, char* s)
 {
 	int n;
 
-	n = atoi(strtok(0, " "));
+	n = atoi(strtok(0, str_space));
 	*(int*) (s + 0x24) = n;
 	if (n > 0 && *(void**) (s + 0x30) == 0) {
 		*(int*) (s + 0x28) = 0;

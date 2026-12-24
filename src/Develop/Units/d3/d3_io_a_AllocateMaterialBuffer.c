@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
+
+extern const char str_space[];
 char str_d3_io_a_AGIMaterialBuffer[] = "d3_io_a:AGIMaterialBuffer";
 
 char* strtok(char* s, const char* delim);
@@ -15,7 +17,7 @@ void d3_io_a_AllocateMaterialBuffer(int unused, char* s)
 {
 	int n;
 
-	n = atoi(strtok(0, " "));
+	n = atoi(strtok(0, str_space));
 	*(int*) (s + 0xc) = n;
 	*(int*) (s + 8) = 0;
 	if (n > 0) {

@@ -2,6 +2,8 @@
 #include <string.h>
 /* clang-format on */
 
+extern const char str_dquote[];
+
 typedef struct {
 	char pad00[0x80];
 	char name[0x40];
@@ -28,7 +30,7 @@ void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 	char* tok;
 	char* dot;
 
-	tok = strtok(0, "\"");
+	tok = strtok(0, str_dquote);
 	dot = strrchr(tok, '.');
 	if (dot != 0) {
 		*dot = 0;

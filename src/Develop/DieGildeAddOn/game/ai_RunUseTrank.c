@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* special_object_slot;
@@ -9,8 +10,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float am_MethodEffectValues[];
-extern float g_1009a64[8];
+extern AM_METHOD am_Methods[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
@@ -36,17 +36,21 @@ int ai_RunUseTrank(char* entity, int* args, int* ctx)
 		r.callback_arg1 = ctx[2];
 		if (gm_UseSpecialObject(entity, &r) == 1) {
 			if (r.effect_direction == 1) {
-				g_1009a64[0] = am_MethodEffectValues[ctx[4] * 37 + 0] * d[3];
-				g_1009a64[2] = am_MethodEffectValues[ctx[4] * 37 + 2] * d[3];
-				g_1009a64[4] = am_MethodEffectValues[ctx[4] * 37 + 4] * d[3];
-				g_1009a64[6] = am_MethodEffectValues[ctx[4] * 37 + 6] * d[3];
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[0].value = am_Methods[ctx[4]].effects[0].value * d[3];
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[1].value = am_Methods[ctx[4]].effects[1].value * d[3];
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[2].value = am_Methods[ctx[4]].effects[2].value * d[3];
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[3].value = am_Methods[ctx[4]].effects[3].value * d[3];
 				return 0x24;
 			}
 			if (r.effect_direction == -1) {
-				g_1009a64[0] = -(am_MethodEffectValues[ctx[4] * 37 + 0] * d[3] * 0.5f);
-				g_1009a64[2] = -(am_MethodEffectValues[ctx[4] * 37 + 2] * d[3] * 0.5f);
-				g_1009a64[4] = -(am_MethodEffectValues[ctx[4] * 37 + 4] * d[3] * 0.5f);
-				g_1009a64[6] = -(am_MethodEffectValues[ctx[4] * 37 + 6] * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[0].value =
+					-(am_Methods[ctx[4]].effects[0].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[1].value =
+					-(am_Methods[ctx[4]].effects[1].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[2].value =
+					-(am_Methods[ctx[4]].effects[2].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_TRANK].saved_effects[3].value =
+					-(am_Methods[ctx[4]].effects[3].value * d[3] * 0.5f);
 			}
 			return 0x24;
 		}

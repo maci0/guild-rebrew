@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* special_object_slot;
@@ -8,8 +10,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float g_10097f4;
-extern float g_1009814;
+extern AM_METHOD am_Methods[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
@@ -35,11 +36,13 @@ int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 		req.callback_arg1 = -1;
 		if (gm_UseSpecialObject(entity, &req) == 1) {
 			if (req.effect_direction == 1) {
-				g_1009814 = g_10097f4 * itemProto[3];
+				am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].effects[0].value * itemProto[3];
 				return 0x20;
 			}
 			if (req.effect_direction == -1) {
-				g_1009814 = -(g_10097f4 * itemProto[3] * 0.5f);
+				am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].saved_effects[0].value =
+					-(am_Methods[am_METHOD_USE_OBJECT_DYNASTIE].effects[0].value * itemProto[3] * 0.5f);
 			}
 			return 0x20;
 		}

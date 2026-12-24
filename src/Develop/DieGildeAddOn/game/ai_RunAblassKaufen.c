@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 /* Command handler for the entity selection dialog: reacts to the show (0x12)
  * and hide (0x0f) command of the dialog record and drives the GUI helpers. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
@@ -9,12 +10,7 @@
 #pragma intrinsic(log10)
 
 extern char gm_ActiveTownIndex;
-extern float g_1009b6c;
-extern float g_1009b74;
-extern float g_1009b7c;
-extern float g_1009b8c;
-extern float g_1009b94;
-extern float g_1009b9c;
+extern AM_METHOD am_Methods[];
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
@@ -70,9 +66,12 @@ int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 			computedAmount,
 			*(int*) (purchaseReq + 0x10)
 		);
-		g_1009b8c = g_1009b6c * *(float*) (purchaseReq + 0x14);
-		g_1009b94 = g_1009b74 * *(float*) (purchaseReq + 0x14);
-		g_1009b9c = g_1009b7c * *(float*) (purchaseReq + 0x14);
+		am_Methods[am_METHOD_ABLASS_KAUFEN].saved_effects[0].value =
+			am_Methods[am_METHOD_ABLASS_KAUFEN].effects[0].value * *(float*) (purchaseReq + 0x14);
+		am_Methods[am_METHOD_ABLASS_KAUFEN].saved_effects[1].value =
+			am_Methods[am_METHOD_ABLASS_KAUFEN].effects[1].value * *(float*) (purchaseReq + 0x14);
+		am_Methods[am_METHOD_ABLASS_KAUFEN].saved_effects[2].value =
+			am_Methods[am_METHOD_ABLASS_KAUFEN].effects[2].value * *(float*) (purchaseReq + 0x14);
 		return 0x26;
 	}
 	if (cmd == 0x0f && itemMatch != 0) {

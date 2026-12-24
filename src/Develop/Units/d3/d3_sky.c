@@ -104,11 +104,12 @@ typedef struct SKY_DOME {
 /* SIZE 0xacc (Gold), 0x390 (T&L) */
 
 extern volatile int gm_GameTicks;
-extern int d3_ActiveSky;
+int d3_ActiveSky = 0;
+int d3_SceneLightingColors[6];
+
 extern char* d3_ActiveCamera;
 extern int d3_SceneRenderLock;
 extern int d3_ViewportRect[4];
-extern int d3_SceneLightingColors[];
 extern const float d3_UnitAxisVectors[3];
 extern float d3_FrustumCornerRays[];
 void d3_LerpVec3(float* start, float* end, float t, float* out);

@@ -157,7 +157,7 @@ extern char io_UpKeyDown;
 extern char io_LeftKeyDown;
 extern char io_RightKeyDown;
 extern char io_DownKeyDown;
-extern char str_space[];
+extern const char str_space[];
 extern char str_rb[];
 extern char str_fmt_s[];
 extern char str_wb[];

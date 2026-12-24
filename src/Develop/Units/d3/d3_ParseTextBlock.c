@@ -3,6 +3,8 @@
 #include <string.h>
 /* clang-format on */
 
+extern const char str_space[];
+
 typedef void (*Handler)(void*, int);
 
 /* SIZE 0xc */
@@ -37,7 +39,7 @@ void d3_ParseTextBlock(void* stream, Entry* tbl, int count, int user)
 		}
 		strcpy(line, p);
 		strcpy(tmp, p);
-		tok = strtok(tmp, " ");
+		tok = strtok(tmp, str_space);
 		k = d3_LookupParserToken(tok, tbl, count);
 		if (k != -1) {
 			if (tbl[k].fn != 0 && tbl[k].sub == 0) {

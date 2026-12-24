@@ -106,16 +106,10 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
-  # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
-  # keep it at the former slot.
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
-    src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
   # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
   rebrew_gold_source_before(src/Develop/Units/net/net.c
     src/Develop/Units/net/nt_SendBroadcast.c)
@@ -156,8 +150,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c
     src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c
-    src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c
     src/Develop/Units/d2.v1/d2_CreateRadioGroup.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c
@@ -462,7 +454,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c
     src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyGraphicsOptions.c
-    src/Develop/Units/d2.v1/d2_ShowSceneSelection.c)
+    src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_InflateObjectTree.c
     src/Develop/Units/d3/d3_InheritSceneNodeData.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c
@@ -728,6 +720,12 @@ endif()
 
 if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
+  # d3_d3d.c calls these for every client. The reference link removed them (/OPT:REF),
+  # so no GOLDDETL row selects their files.
+  list(APPEND GOLDDETL_SOURCES
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_ReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_TryReadRegistryDword.c"
+    "${PROJECT_SOURCE_DIR}/src/Develop/DieGildeAddOn/game/io_WriteRegistryDword.c")
   rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
