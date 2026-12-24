@@ -295,10 +295,24 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							if (slot->options.layer & OPT_REVERSE) {
 								if (slot->time < 0) {
 									if (slot->next_frame <= lo) {
-										status &= ~ST_FIRST_PASS;
-										OPT_STATUS(slot) = status;
 										if (slot->options.layer & OPT_PINGPONG) {
-											slot->time = -slot->time;
+											/* Both arms are equal in the native code. The test is inferred: it
+											 * leaves no instruction, but native's registers need it. */
+#if defined(REBREW_GOLD)
+											if (lo < hi) /* NOLINT(bugprone-branch-clone) */
+#else
+											if (slot->options.layer & OPT_STOP) /* NOLINT(bugprone-branch-clone) */
+#endif
+											{
+												status &= ~ST_FIRST_PASS;
+												OPT_STATUS(slot) = status;
+												slot->time = -slot->time;
+											}
+											else {
+												status &= ~ST_FIRST_PASS;
+												OPT_STATUS(slot) = status;
+												slot->time = -slot->time;
+											}
 											slot->options.layer &= ~OPT_REVERSE;
 											slot->frame = lo;
 											slot->next_frame = d3_StepAnimFrame(slot->options, lo, lo, hi, max);
@@ -310,6 +324,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 											}
 										}
 										else {
+											status &= ~ST_FIRST_PASS;
+											OPT_STATUS(slot) = status;
 											if (slot->options.mode > 0) {
 												slot->options.mode--;
 												if (slot->options.mode == 1) {
@@ -317,7 +333,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 												}
 											}
 											slot->frame = hi;
-											slot->time += FRAMES(anim)[hi].duration;
+											slot->time += FRAMES(anim)[slot->frame].duration;
 											slot->next_frame =
 												d3_StepAnimFrame(slot->options, slot->frame, lo, hi, max);
 										}
@@ -848,7 +864,6 @@ void d3_FreeObjectAnimation(char* object)
 void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 {
 	int i;
-	int j;
 
 	if (walk == 0) {
 		return;
@@ -884,16 +899,16 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 		}
 	}
 	else {
-		for (j = 0; j < walk->count; j++) {
-			if ((OPT_STATUS(walk) & 1) != 0 && j < walk->count - 1) {
+		for (i = 0; i < walk->count; i++) {
+			if ((OPT_STATUS(walk) & 1) != 0 && i < walk->count - 1) {
 				d3_WrapEulerAnglesPi(
-					walk->keys[j + 1].rotation,
-					walk->keys[j].rotation,
-					walk->keys[j + 1].rotation,
-					walk->keys[j].rotation
+					walk->keys[i + 1].rotation,
+					walk->keys[i].rotation,
+					walk->keys[i + 1].rotation,
+					walk->keys[i].rotation
 				);
 			}
-			if (j == 0) {
+			if (i == 0) {
 				walk->keys[0].position_in[0] = 0;
 				walk->keys[0].position_in[1] = 0;
 				walk->keys[0].position_in[2] = 0;
@@ -901,36 +916,36 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 				walk->keys[0].rotation_in[1] = 0;
 				walk->keys[0].rotation_in[2] = 0;
 			}
-			else if (j < walk->count - 1) {
-				if (j == walk->count - 2) {
+			else if (i < walk->count - 1) {
+				if (i == walk->count - 2) {
 					if ((walk->options.layer & OPT_STOP) || (walk->options.layer & OPT_PINGPONG)) {
-						walk->keys[j].position_out[0] = 0;
-						walk->keys[j].position_out[1] = 0;
-						walk->keys[j].position_out[2] = 0;
-						walk->keys[j].rotation_out[0] = 0;
-						walk->keys[j].rotation_out[1] = 0;
-						walk->keys[j].rotation_out[2] = 0;
+						walk->keys[i].position_out[0] = 0;
+						walk->keys[i].position_out[1] = 0;
+						walk->keys[i].position_out[2] = 0;
+						walk->keys[i].rotation_out[0] = 0;
+						walk->keys[i].rotation_out[1] = 0;
+						walk->keys[i].rotation_out[2] = 0;
 					}
 				}
-				d3_ComputeSplineTangents(&walk->keys[j - 1], &walk->keys[j], &walk->keys[j + 1]);
+				d3_ComputeSplineTangents(&walk->keys[i - 1], &walk->keys[i], &walk->keys[i + 1]);
 			}
 			else {
 				if ((walk->options.layer & OPT_STOP) == 0 && (walk->options.layer & OPT_PINGPONG) == 0) {
-					d3_ComputeSplineTangents(&walk->keys[j - 1], &walk->keys[j], &walk->keys[0]);
+					d3_ComputeSplineTangents(&walk->keys[i - 1], &walk->keys[i], &walk->keys[0]);
 				}
 				else {
-					walk->keys[j].position_in[0] = 0;
-					walk->keys[j].position_in[1] = 0;
-					walk->keys[j].position_in[2] = 0;
-					walk->keys[j].position_out[0] = 0;
-					walk->keys[j].position_out[1] = 0;
-					walk->keys[j].position_out[2] = 0;
-					walk->keys[j].rotation_in[0] = 0;
-					walk->keys[j].rotation_in[1] = 0;
-					walk->keys[j].rotation_in[2] = 0;
-					walk->keys[j].rotation_out[0] = 0;
-					walk->keys[j].rotation_out[1] = 0;
-					walk->keys[j].rotation_out[2] = 0;
+					walk->keys[i].position_in[0] = 0;
+					walk->keys[i].position_in[1] = 0;
+					walk->keys[i].position_in[2] = 0;
+					walk->keys[i].position_out[0] = 0;
+					walk->keys[i].position_out[1] = 0;
+					walk->keys[i].position_out[2] = 0;
+					walk->keys[i].rotation_in[0] = 0;
+					walk->keys[i].rotation_in[1] = 0;
+					walk->keys[i].rotation_in[2] = 0;
+					walk->keys[i].rotation_out[0] = 0;
+					walk->keys[i].rotation_out[1] = 0;
+					walk->keys[i].rotation_out[2] = 0;
 				}
 			}
 		}
@@ -951,28 +966,28 @@ void d3_BuildAnimSplineTangents(WALK_STATE* walk)
 /* ADDRESS: GOLDDE 0x00433d70 */
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
-	int* animation;
-	int* frame_data;
+	WALK_STATE* animation;
+	WALK_KEY* frame_data;
 	int last_frame;
 	int i;
 	int copy_count;
 
 	animation = 0;
-	if (*(int*) (object + 0x1d0) != 0) {
+	if (OBJ_WALK(object) != 0) {
 		d3_FreeObjectAnimation(object);
 	}
 	if (D3_OBJECT_TAKES_ANIMATION(object)) {
-		animation = (int*) m_alloc(0x44, "d3_int:CreateObjAnim");
-		animation[0] = frameCount;
-		*(D3_ANIMATION_OPTIONS*) (animation + 0xb) = flags;
-		animation[4] = 100;
-		*(unsigned char*) ((char*) animation + 0x2d) = *(unsigned char*) ((char*) animation + 0x2d) & 0xdf;
-		*(unsigned char*) ((char*) animation + 0x34) = *(unsigned char*) ((char*) animation + 0x34) & 0xdf | 0x10;
-		animation[0xe] = 0x3f800000;
-		animation[0xf] = 0;
-		frame_data = (int*) m_alloc(frameCount * 0x58, "d3_int:CrObjAnimFrameData");
-		animation[0x10] = (int) frame_data;
-		copy_count = *animation * 0x58;
+		animation = (WALK_STATE*) m_alloc(sizeof(WALK_STATE), "d3_int:CreateObjAnim");
+		animation->count = frameCount;
+		animation->options = flags;
+		animation->update_interval = 100;
+		animation->options.layer &= ~OPT_DONE;
+		OPT_STATUS(animation) = OPT_STATUS(animation) & ~ST_ENDS_CLEARED | ST_FIRST_PASS;
+		animation->speed = 1.0f;
+		animation->time_rest = 0;
+		frame_data = (WALK_KEY*) m_alloc(frameCount * sizeof(WALK_KEY), "d3_int:CrObjAnimFrameData");
+		animation->keys = frame_data;
+		copy_count = animation->count * sizeof(WALK_KEY);
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (frame_data);
@@ -1011,33 +1026,32 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 		}
 		/* clang-format on */
 #endif
-		*(int*) (animation[0x10] - 0x58 + *animation * 0x58) = *(int*) (animation[0x10] + *animation * 0x58 - 0xb0);
-		for (i = 0; i < *animation; i++) {
-			*(int*) (animation[0x10] + i * 0x58) *= 3;
+		animation->keys[animation->count - 1].duration = animation->keys[animation->count - 2].duration;
+		for (i = 0; i < animation->count; i++) {
+			animation->keys[i].duration *= 3;
 		}
-		animation[5] = *(int*) (object + 0x4c);
-		animation[6] = *(int*) (object + 0x50);
-		animation[7] = *(int*) (object + 0x54);
-		animation[8] = *(int*) (object + 0x84);
-		animation[9] = *(int*) (object + 0x88);
-		animation[10] = *(int*) (object + 0x8c);
-		if ((*(unsigned char*) ((char*) animation + 0x2d) & 2) == 0) {
-			animation[1] = 0;
-			animation[3] = 0;
-			animation[2] = 1;
+		animation->position[0] = *(float*) (object + 0x4c);
+		animation->position[1] = *(float*) (object + 0x50);
+		animation->position[2] = *(float*) (object + 0x54);
+		animation->rotation[0] = *(float*) (object + 0x84);
+		animation->rotation[1] = *(float*) (object + 0x88);
+		animation->rotation[2] = *(float*) (object + 0x8c);
+		if ((animation->options.layer & OPT_REVERSE) == 0) {
+			animation->frame = 0;
+			animation->time = 0;
+			animation->next_frame = 1;
 		}
 		else {
-			last_frame = *animation - 1;
-			animation[1] = last_frame;
-			animation[3] = *(int*) (animation[0x10] + last_frame * 0x58) - 1;
-			animation[2] =
-				d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), last_frame, 0, last_frame, last_frame);
+			last_frame = animation->count - 1;
+			animation->frame = last_frame;
+			animation->time = animation->keys[last_frame].duration - 1;
+			animation->next_frame = d3_StepAnimFrame(animation->options, last_frame, 0, last_frame, last_frame);
 		}
-		d3_BuildAnimSplineTangents((WALK_STATE*) animation);
+		d3_BuildAnimSplineTangents(animation);
 	}
-	*(int**) (object + 0x1d0) = animation;
-	*(int*) (object + 0x40) = gm_GameTicks;
-	return animation;
+	OBJ_WALK(object) = animation;
+	OBJ_TICK(object) = gm_GameTicks;
+	return (int*) animation;
 }
 
 #if defined(REBREW_GOLD)
