@@ -179,7 +179,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c
     src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c)
   rebrew_gold_source_before(src/Develop/Units/d3/UpdateSceneLighting.c
-    src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c)
+    src/Develop/DieGildeAddOn/game/amt_GetOfficeScore.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
     src/Develop/Units/d3/UpdateSceneLighting.c)
   rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c
