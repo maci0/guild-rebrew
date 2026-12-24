@@ -6,11 +6,9 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 /* Luminance of d3_SceneAmbientColor. */
-extern float d3_SceneFogDistance;
 /* Scene lighting vector. */
 extern VECTOR3 g_633b1c;
 /* Lighting slot last blended. */
-extern int g_5fbcfc;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 typedef struct {
 	unsigned char c0;

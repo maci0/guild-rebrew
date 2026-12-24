@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern int he_GraveSlotTextIds[];
+extern const int he_GraveSlotTextIds[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */

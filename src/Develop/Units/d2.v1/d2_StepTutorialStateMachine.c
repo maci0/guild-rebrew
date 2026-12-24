@@ -3,7 +3,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"

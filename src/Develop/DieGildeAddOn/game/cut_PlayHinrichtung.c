@@ -6,9 +6,7 @@
 #include "Develop/DieGildeAddOn/game/head_set.h"
 /* clang-format on */
 
-extern char g_6238b0[];
-extern char g_6239e0[];
-extern char g_623ac8[];
+#include "Develop/DieGildeAddOn/game/sky_presets.h"
 extern char str_empty[1];
 
 struct CHARACTER_PORTRAIT_SPEC;
@@ -69,13 +67,13 @@ void cut_PlayHinrichtung(int eventRecord)
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
 	if (mode == 1) {
-		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) g_623ac8));
+		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) gm_DarkSkyPresets));
 	}
 	else if (mode == 2) {
-		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) g_6239e0));
+		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) gm_CloudySkyPresets));
 	}
 	else {
-		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + (int) g_6238b0));
+		d3_InitSkyLayer((char*) (cut_RandMod(4) * 0x4c + (int) gm_FineSkyPresets));
 	}
 	msx_StartMusicIfAllowed("cd2\\ArmerDelinquent.mp3");
 	if (mode == 1) {

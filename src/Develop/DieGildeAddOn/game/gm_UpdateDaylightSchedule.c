@@ -1,16 +1,24 @@
-extern int gm_DaylightScheduleTable[][6];
+extern const int gm_DaylightScheduleTable[][6];
 
 #pragma pack(1)
 /* SIZE 0xa */
 struct hm_6a2900 {
+	int pad;
 	char h;
 	char m;
 	int v;
-	int pad;
 };
 #pragma pack()
 
-extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
+/* Start of the six phases of a day; the year's season replaces them. */
+struct hm_6a2900 gm_DaylightPhaseSchedule[6] = {
+	{0, 4, 0, 14400},
+	{0, 6, 0, 21600},
+	{0, 12, 0, 43200},
+	{0, 16, 0, 57600},
+	{0, 18, 0, 64800},
+	{0, 19, 0, 68400},
+};
 
 int gm_GetSeason(int);
 

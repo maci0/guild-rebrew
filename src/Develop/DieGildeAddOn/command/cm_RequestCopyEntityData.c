@@ -7,7 +7,6 @@
 #define ai_DifficultyRate g_alchemy_half
 #define ai_DifficultyFactor g_alchemy_one
 #else
-extern float ai_DifficultyRate;
 #endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"

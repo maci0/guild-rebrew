@@ -1,5 +1,5 @@
 extern volatile int gm_GameTicks;
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 /* ADDRESS: GOLD 0x00576be0 */
 /* ADDRESS: GOLDTL 0x0057f180 */

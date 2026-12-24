@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_MegaCamera;
 #include "Develop/client_types.h"
-extern float d3_SceneFogDistance;
 extern int d3_SceneBackgroundColor;
 extern VECTOR3 g_633b1c;
 extern void* vfs_RootDir;

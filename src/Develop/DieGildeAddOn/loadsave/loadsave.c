@@ -2833,6 +2833,7 @@ unsigned int ls_ID2Ptr(void)
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 /* Canonical definition lives in game/spiel_c/gm_NextEntityQueryMatch.c. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10014260 */
 /* ADDRESS: SERVERDE 0x10012f20 */
 int srv_RecvGame(void)
@@ -3022,5 +3023,6 @@ int srv_RecvGame(void)
 	CloseVfsStream(file_handle);
 	return 1;
 }
+#endif
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 #endif

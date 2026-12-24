@@ -29,7 +29,11 @@ typedef struct {
 	char rest[0x14];
 } HP_PROD_LOOKUP_ENTRY;
 
-extern HP_PROD_LOOKUP_ENTRY hp_SpecialProdEntries[];
+const GM_RECIPE_ENTRY hp_SpecialProdEntries[3] = {
+	{31, {461, 462, 463}},
+	{32, {464, 465, 466, 467}},
+	{30, {458, 459, 460}},
+};
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char*);
@@ -117,8 +121,8 @@ HP_PROD_LOOKUP_ENTRY* hp_LookupProdEntry(char* c)
 
 	if (*c == 0x20 || *c == 0x1e || *c == 0x1f) {
 		for (i = 0; i < 3; i++) {
-			if (hp_SpecialProdEntries[i].key == *c) {
-				return &hp_SpecialProdEntries[i];
+			if (((HP_PROD_LOOKUP_ENTRY*) hp_SpecialProdEntries)[i].key == *c) {
+				return &((HP_PROD_LOOKUP_ENTRY*) hp_SpecialProdEntries)[i];
 			}
 		}
 	}

@@ -1,4 +1,16 @@
-extern char gm_ValidDiceStages[];
+/* Dice value and stage that go together. */
+const int gm_ValidDiceStageTable[9][2] = {
+	{0, 1},
+	{1, 2},
+	{1, 3},
+	{1, 4},
+	{2, 2},
+	{2, 3},
+	{2, 4},
+	{3, 3},
+	{3, 4},
+};
+#define gm_ValidDiceStages (&gm_ValidDiceStageTable[0][1])
 
 /* ADDRESS: GOLD 0x00493380 */
 /* ADDRESS: GOLDTL 0x00492950 */

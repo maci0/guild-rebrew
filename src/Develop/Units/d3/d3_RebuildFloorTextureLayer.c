@@ -6,7 +6,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
 extern char str_empty[];
-extern const char d3_FloorMipmapPrefixes[3][11];
 extern unsigned char d3_FloorRenderModeFlags;
 extern float d3_FogInvRange;
 extern float d3_FogStart;

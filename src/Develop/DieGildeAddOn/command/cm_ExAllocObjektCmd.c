@@ -23,7 +23,7 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	if (object == 0) {
 		return 1;
 	}
-	*(int*) cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
+	cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
 	memcpy(object + 0x1c, packet + 0x16, 0x1f);
 	if (response != 0) {
 		*response = 1;

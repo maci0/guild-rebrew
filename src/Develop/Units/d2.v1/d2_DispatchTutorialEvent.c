@@ -15,7 +15,7 @@ struct host_57eba0 {
 	struct cb_57eba0* cb;
 };
 
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 /* ADDRESS: GOLDTL 0x0057eba0 */
 /* ADDRESS: GOLDDETL 0x00564970 */

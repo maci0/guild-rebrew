@@ -33,7 +33,7 @@ void d2_OpenPaymentTargetPicker(void)
 	memset(&req, 0, sizeof(req));
 	req.size = 0x40400;
 	req.kind = 6;
-	req.d = gm_TargetPersonFilter;
+	req.d = ((int*) &gm_TargetPersonTypeMask)[1];
 	req.c = 0;
 	io_FormatTextBuffer(text, 0x174f);
 	d2_OpenTargetPicker(&req, text, 0, (void*) d2_RunPaymentTargetDialog);

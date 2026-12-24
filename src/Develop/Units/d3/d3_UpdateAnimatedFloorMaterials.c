@@ -4,14 +4,12 @@
 #include <math.h>
 
 extern char* d3_TextureBank;
-extern int d3_TextureFramePeriodByRate[];
 
 #if !defined(REBREW_GOLD)
 int d3_FindTextureVariant(int, int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define d3_TextureFramePeriodByRate ((unsigned int*) ((char*) d3_TextureScrollSpeeds + 0x38))
 #define d3_FindTextureVariant(index, frame) ((int) d3_FindTextureVariant((index), (char) (frame)))
 #define FLOOR_TEXTURE_FRAME_COUNT 0x70
 #define FLOOR_TEXTURE_FRAME_RATE 0x72
@@ -54,7 +52,7 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int m
 				((D3_FLOOR_MATERIAL*) material)->active_texture = d3_FindTextureVariant(
 					FLOOR_TEXTURE_INDEX((int) (base_texture - d3_TextureBank)),
 					(animation_time /
-					 d3_TextureFramePeriodByRate[FLOOR_RATE_FLAGS(base_texture) & FLOOR_ANIMATION_RATE_MASK]) %
+					 d3_TextureFramePeriods[(FLOOR_RATE_FLAGS(base_texture) & FLOOR_ANIMATION_RATE_MASK) - 1]) %
 						FLOOR_FRAME_COUNT(base_texture)
 				);
 			}

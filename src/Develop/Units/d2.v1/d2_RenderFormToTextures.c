@@ -10,7 +10,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char s_67d7a0[];
 
 void ReportMessage(char* text);
 void d2_ClearOwnerDirtyRects(char* base);
@@ -44,7 +43,6 @@ void d2_DrawAnimationSlot(int idx, int surf);
 #define FORM_UPPER_TEXTURE(form) ((form) + 0x1ac)
 #define FORM_LOWER_TEXTURE(form) ((form) + 0x1ec)
 
-extern unsigned char g_5fe71c;
 extern int d2_CurrentFont;
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
@@ -328,7 +326,7 @@ void d2_RenderFormToTextures(int k)
 		ybase = page * -256;
 		surf = ((char**) (base + 0x1a4))[page];
 		if ((*(unsigned char*) surf & 0x10) == 0) {
-			ReportMessage(s_67d7a0);
+			ReportMessage("Invalid form surface flags nicht da.... blah");
 			return;
 		}
 		texture = ((char**) (base + 0x1ac))[page];

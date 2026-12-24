@@ -42,7 +42,8 @@ extern int d2_CurrentWindowId, io_RightButtonReleased;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
+extern int d2_DialogButtonAction, d2_CurrentElementId;
 extern volatile unsigned int gm_GameTicks;
 #ifndef REBREW_GOLD
 extern char *d2_FileObjTable, *d2_Controls;
@@ -228,8 +229,8 @@ void d2_RunZigeunerBlutracheDialog(void* arg)
 								request.excluded[n++] = items[j].entity ? *(unsigned short*) items[j].entity : 0xffff;
 							}
 						}
-						request.field8 = gm_TargetPersonTypeMask;
-						request.fieldc = gm_TargetPersonFilter;
+						request.field8 = *(int*) &gm_TargetPersonTypeMask;
+						request.fieldc = ((int*) &gm_TargetPersonTypeMask)[1];
 						request.field14 = 2;
 						request.enabled = 1;
 						request.size = 0x400;

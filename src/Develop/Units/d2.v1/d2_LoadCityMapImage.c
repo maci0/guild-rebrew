@@ -8,7 +8,8 @@
 /* TU-local externs: no subsystem header declares these yet. */
 extern int d2_CityMapPreviewSurface;
 extern char d2_ResourceBaseDir[];
-extern float flt_5_33;
+/* Screen units per map unit; the wide maps use 7.5. */
+float d2_CityMapScale = 5.33f;
 
 int d2_LoadBmp24Surface(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
@@ -53,7 +54,7 @@ void d2_LoadCityMapImage(void)
 			d2_CityMapWidth = img->w;
 			d2_CityMapHeight = img->h;
 		}
-		flt_5_33 = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
+		d2_CityMapScale = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
 		d2_UnlockSurface((void*) d2_CityMapPreviewSurface);
 		d2_ReleaseSurface(img);
 	}
@@ -71,9 +72,9 @@ void d2_LoadCityMapImage(void)
 		d2_CityMapPreviewSurface = d2_CreateTiledSurface(0, 0, img[1], img[2], img, 0x100);
 		d2_CityMapWidth = img[1];
 		d2_CityMapHeight = img[2];
-		flt_5_33 = 7.5f;
+		d2_CityMapScale = 7.5f;
 		if (d2_CityMapWidth < 0x780) {
-			flt_5_33 = 5.33f;
+			d2_CityMapScale = 5.33f;
 		}
 		d2_ReleaseSurface(img);
 	}

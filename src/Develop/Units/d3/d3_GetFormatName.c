@@ -5,7 +5,7 @@ typedef struct {
 	int c;
 } T41b1c0;
 
-extern T41b1c0 d3_FormatNameTable[];
+extern const T41b1c0 d3_FormatNameTable[];
 
 /* ADDRESS: GOLDDETL 0x00418f00 */
 T41b1c0* d3_GetFormatName(int index)

@@ -54,7 +54,7 @@ int cm_ExUpdateWarEvent(char* input, char* response)
 	if (q == 0) {
 		return 1;
 	}
-	(*(int*) cm_LastObjectId) = q->entity_id.s32;
+	cm_LastObjectId = q->entity_id.s32;
 found:
 	*(CM_WAR_EVENT_STAMP*) (((char*) q) + 0x1c) = *(CM_WAR_EVENT_STAMP*) (input + 0x18);
 	*(int*) (((char*) q) + 0x2a) = *(int*) (input + 0x26);

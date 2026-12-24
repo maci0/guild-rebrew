@@ -8,6 +8,8 @@ extern void* gm_NextEntityQueryMatch(void);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
+static const float flt_100_0 = 100.0f;
+
 /* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
  * queried chain that repeat with the same type, scaled by g_662cf8. */
 /* ADDRESS: GOLDTL 0x0050bff0 */

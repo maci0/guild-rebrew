@@ -5,8 +5,8 @@
 typedef struct {
 	int key;
 	int mult;
-	int b;
-	int c;
+	float b;
+	float c;
 } GM_TORTURE_MULTIPLIER;
 
 #endif

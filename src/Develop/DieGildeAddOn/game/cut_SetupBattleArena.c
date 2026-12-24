@@ -74,7 +74,6 @@ extern Slot4cf450 cut_BombThrowSlots[32];
 extern int cut_BootMarkerModel;
 extern float cut_BattleArenaScale;
 extern float d3_CameraPanSpeedScale;
-extern float cut_CombatDamageScale;
 void cut_ClearBuildingPickMask(void);
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0

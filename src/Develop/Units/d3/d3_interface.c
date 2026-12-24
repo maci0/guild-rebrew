@@ -62,8 +62,8 @@ extern int g_633b1c;
 extern int g_633b20;
 extern int g_633b24;
 extern int g_6334a0;
-int g_5fb5c0 = 4;
-int g_5fb5c4 = 15;
+int d3_SceneFogMode = 4;
+int d3_SceneFogFlags = 15;
 extern float d3_SceneFogDistance;
 extern int g_633df8;
 extern int g_fc2de0;
@@ -198,8 +198,8 @@ char d3_SelectSceneContext(int index, char force)
 		/* clang-format on */
 #endif
 		}
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3cc) = g_5fb5c0;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d0) = g_5fb5c4;
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3cc) = d3_SceneFogMode;
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d0) = d3_SceneFogFlags;
 		U8(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3dc) = g_633450;
 		camera = (char*) d3_MegaCamera;
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x88) = (int) camera;
@@ -220,8 +220,8 @@ char d3_SelectSceneContext(int index, char force)
 		g_fb9598 = I32(d3_Universes + index * 0x3e0 + 0xa8);
 		d3_CurrentFloor = I32(d3_Universes + index * 0x3e0 + 0xac);
 		d3_ActiveSky = I32(d3_Universes + index * 0x3e0 + 0xb8);
-		g_5fb5c0 = I32(d3_Universes + index * 0x3e0 + 0x3cc);
-		g_5fb5c4 = I32(d3_Universes + index * 0x3e0 + 0x3d0);
+		d3_SceneFogMode = I32(d3_Universes + index * 0x3e0 + 0x3cc);
+		d3_SceneFogFlags = I32(d3_Universes + index * 0x3e0 + 0x3d0);
 		d3_UniverseStateFlags = I32(d3_Universes + index * 0x3e0 + 0x3d8);
 		I32(&d3_SceneAmbientColor.x) = I32(d3_Universes + index * 0x3e0 + 0xbc);
 		I32(&d3_SceneAmbientColor.y) = I32(d3_Universes + index * 0x3e0 + 0xc0);
@@ -382,8 +382,8 @@ extern char d3_SceneContextSwitched;
 extern char d3_CurrentLightingPreset[672];
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern int d3_DebugSelectedNode;
-extern int g_67a37c;
-extern int g_67a380;
+int d3_SceneFogMode = 4;
+int d3_SceneFogFlags = 15;
 extern float d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
@@ -554,8 +554,8 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 			/* clang-format on */
 #endif
 		}
-		CTX_TABLE[d3_CurrentContextIndex].f3cc = g_67a37c;
-		CTX_TABLE[d3_CurrentContextIndex].f3d0 = g_67a380;
+		CTX_TABLE[d3_CurrentContextIndex].f3cc = d3_SceneFogMode;
+		CTX_TABLE[d3_CurrentContextIndex].f3d0 = d3_SceneFogFlags;
 		CTX_TABLE[d3_CurrentContextIndex].f88 = d3_MegaCamera;
 		if (d3_MegaCamera != 0) {
 			CTX_TABLE[d3_CurrentContextIndex].f8c = *(int*) (d3_MegaCamera + 0x4c);
@@ -574,8 +574,8 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 		d3_SceneRenderListTail = CTX_TABLE[contextIndex].fa8;
 		d3_CurrentFloor = CTX_TABLE[contextIndex].fac;
 		d3_ActiveSky = CTX_TABLE[contextIndex].fb8;
-		g_67a37c = CTX_TABLE[contextIndex].f3cc;
-		g_67a380 = CTX_TABLE[contextIndex].f3d0;
+		d3_SceneFogMode = CTX_TABLE[contextIndex].f3cc;
+		d3_SceneFogFlags = CTX_TABLE[contextIndex].f3d0;
 		d3_UniverseStateFlags = CTX_TABLE[contextIndex].f3d8;
 		d3_SceneAmbientColor.x = CTX_TABLE[contextIndex].fbc;
 		d3_SceneAmbientColor.y = CTX_TABLE[contextIndex].fc0;

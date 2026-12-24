@@ -45,7 +45,7 @@ int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
-		req.d = gm_TargetPersonFilter;
+		req.d = ((int*) &gm_TargetPersonTypeMask)[1];
 		r = d2_OpenTargetPicker(&req, text, 0, 0);
 	}
 	else {

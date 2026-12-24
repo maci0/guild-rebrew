@@ -1,6 +1,6 @@
 extern int d2_CompletedTutorialFlags[5];
 extern char str_dollar_C[];
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_SetFormVisibility(int, int);

@@ -57,7 +57,6 @@ extern int d2_GoldUiDrawingSurface;
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 extern int d2_LastTextHeight;
-extern unsigned char g_5fe71c;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char c);

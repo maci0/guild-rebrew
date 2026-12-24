@@ -131,7 +131,7 @@ int ls_LoadCommandQueue(void* queueStream)
 	if (!ls_ReadVfsDataChecked(&cm_LastBuildingId, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (ls_ReadVfsDataChecked(cm_LastObjectId, 4, 1, queueStream)) {
+	if (ls_ReadVfsDataChecked(&cm_LastObjectId, 4, 1, queueStream)) {
 		return 1;
 	}
 	return 0;

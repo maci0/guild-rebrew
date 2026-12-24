@@ -14,38 +14,22 @@
 /* Global variable stubs */
 #include <time.h>
 
-int GUID_Key = 0;
-int GUID_XAxis = 0;
-int GUID_YAxis = 0;
-int GUID_ZAxis = 0;
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
-int cut_ServerNextCutsceneId = 0;
 int g_1038580 = 0;
 unsigned char g_city_records[1] = {0};
-double g_const_0_2 = 0;
-double g_const_half = 0;
 char g_gap_10035410[28] = {0};
 int g_recv_game_buffer = 0;
 int g_save_info[2] = {0};
 char g_saved_dynasty_field[1] = {0};
-float gm_ChildBaselineDecayWeight = 0;
 int gm_DefaultBuildingItems[1] = {0};
-char gm_DynastyInitialAttributeBase[1] = {0};
 char gm_EntitySlotKind[2] = {0};
-double gm_InitialAttributeScale = 0;
-double gm_InitialExtraTraitBias = 0;
-double gm_InitialExtraTraitScale = 0;
-const float gm_InitialPietyMinimum = 0;
 unsigned char gm_InitialStatProfiles[780] = {0};
-const float gm_InitialTraitRanges[1] = {0};
-double gm_InitialTraitThirdComponentBase = 0;
 int gm_ItemAmountPerTradeUnit[16] = {0};
 char gm_ManufacturerPrototypeByType[1] = {0};
 unsigned int gm_MarketSeedDst = 0;
 unsigned int gm_MarketSeedSrc = 0;
 char gm_ObjektNr2MinimalHersteller[1] = {0};
-float gv_WorkerStatSeedStep = 0;
 char ls_SaveSessionState[1] = {0};
 int plt_NextDynamicMapEntryId = 0;
 unsigned char srv_ConnectionSlots[22566276] = {0};
@@ -54,19 +38,6 @@ int srv_MaxPlayers = 0;
 unsigned int srv_OverflowConnectionFlags = 0;
 
 /* String literal globals */
-char s_67d7a0[1] = "";
-char s_68d580[1] = "";
-char s_699760[1] = "";
-char s_699770[1] = "";
-char s_699784[1] = "";
-char s_699820[1] = "";
-char s_69982c[1] = "";
-char s_699858[1] = "";
-char s_6a23e0[1] = "";
-char s_6a2430[1] = "";
-char s_6a2490[1] = "";
-char s_6a2498[1] = "";
-char s_6a24a8[1] = "";
 char s_Unknown_winsock_error_u[1] = "";
 char s_WSAECONNABORTED[1] = "";
 char s_WSAECONNRESET[1] = "";
@@ -90,25 +61,9 @@ int ch_MorphFrameValue = -1;
 
 const float flt_1_2 = 1.2f;
 
-float flt_677684[] = {0};
-
-float flt_677688 = 0;
-
 const float flt_inches_per_meter = 39.370079f;
 
 const float flt_neg_1_0 = -1.0f;
-
-unsigned char gm_FilterBuildingCategory = 255;
-
-int gm_FilterBuildingId = -1;
-
-short gm_FilterBuildingSlot = 32767;
-
-unsigned char gm_FilterBuildingType = 255;
-
-short gm_FilterOwnerSlot = 32767;
-
-int int_67769c[] = {0};
 
 #include "Develop/Units/m_alloc/group_node.h"
 

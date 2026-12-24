@@ -39,14 +39,12 @@ extern int g_9364dc;
 extern char* d2_Controls;
 extern int* g_6f267c;
 extern int g_6f5e2c;
-extern char str_dollar_C[], g_62aab4[];
+extern char str_dollar_C[];
 extern unsigned char g_6f5e30;
 extern unsigned char g_6f5e2b;
 extern unsigned char g_6f5e31;
 extern char g_6f5e32[];
 extern char g_6f5e42[];
-extern char g_62359c[];
-extern char g_62aaac[];
 extern int g_6f5e80[8];
 extern SceneEntry* g_6f5e78;
 
@@ -103,7 +101,7 @@ void d2_ShowSceneSelectionInfo(void)
 	x = ((WindowElement*) d2_Controls)[element].width + 15;
 
 	value = g_6f5e30 == 0 ? txt_TextEntries[277] : txt_TextEntries[287];
-	sprintf(text, g_62359c, value, g_6f5e32, g_6f5e42);
+	sprintf(text, "%s %s %s", value, g_6f5e32, g_6f5e42);
 	element = d2_ShowTxt(x, 10, text, d2_CurrentWindowId);
 	y = 10;
 	lineHeight = ((WindowElement*) d2_Controls)[element].height + 2;
@@ -116,9 +114,9 @@ void d2_ShowSceneSelectionInfo(void)
 		value = txt_TextEntries[304 + g_6f5e2b];
 	}
 
-	sprintf(text, g_62aaac, txt_TextEntries[17032], value);
+	sprintf(text, "%s: %s", txt_TextEntries[17032], value);
 	d2_ShowTxt(x, y, text, d2_CurrentWindowId);
-	sprintf(text, g_62aaac, txt_TextEntries[17033], txt_TextEntries[1158 + g_6f5e31]);
+	sprintf(text, "%s: %s", txt_TextEntries[17033], txt_TextEntries[1158 + g_6f5e31]);
 	y += lineHeight;
 	d2_ShowTxt(x, y, text, d2_CurrentWindowId);
 }
@@ -142,7 +140,7 @@ void d2_ShowScenePlayerList(void)
 		if (player != 0) {
 			index = d2_AddElementToWindow(5, y, player->icon + 0x59a, d2_CurrentWindowId);
 			label = player->flag == 0 ? txt_TextEntries[277] : txt_TextEntries[287];
-			sprintf(text, g_62aab4, label, player->first, player->second);
+			sprintf(text, "%s %s %s ", label, player->first, player->second);
 			if (player->suffix != 0) {
 				strcat(text, txt_TextEntries[17037]);
 			}

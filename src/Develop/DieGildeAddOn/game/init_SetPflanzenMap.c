@@ -5,10 +5,6 @@
 #include <stdio.h>
 #include <string.h>
 extern int d3_CurrentFloor;
-extern char s_681608[];
-extern char s_68162c[];
-extern char s_6815c0[];
-extern char s_6815c8[];
 extern char s_7e1ae0[];
 
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
@@ -49,23 +45,23 @@ void init_SetPflanzenMap(char* slot, int mode)
 		if (growth_stage < 1) {
 			growth_stage = 1;
 		}
-		sprintf(model_path, s_68162c, s_7e1ae0, info + 2, growth_stage);
+		sprintf(model_path, "%svegetation/*pfl_%s_0%i.ogr", s_7e1ae0, info + 2, growth_stage);
 	}
 	else {
 		growth_stage = *(signed char*) (slot + 0xd) / (unsigned char) info[0x43];
 		if (growth_stage < 1) {
 			growth_stage = 1;
 		}
-		sprintf(model_path, s_681608, s_7e1ae0, info + 2, growth_stage);
+		sprintf(model_path, "%svegetation/*pfl_%s_0%i_FALL.ogr", s_7e1ae0, info + 2, growth_stage);
 	}
 	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
 	if (obj == NULL) {
-		sprintf(text_buffer, s_6815c8, model_path);
+		sprintf(text_buffer, "init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...", model_path);
 		ReportMessage(text_buffer);
 		return;
 	}
 	*(char**) (slot + 0x14) = obj;
-	sprintf(text_buffer, s_6815c0, *(int*) slot);
+	sprintf(text_buffer, "_ID%i", *(int*) slot);
 	strcat(obj, text_buffer);
 	((D3_OBJECT*) obj)->pick_mask = 1;
 	mat = (char*) *(int*) ADDR_6B8300;

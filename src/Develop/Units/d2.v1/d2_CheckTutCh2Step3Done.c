@@ -1,4 +1,4 @@
-extern char d2_TutorialState[];
+extern const char d2_TutorialState[];
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x00576b90 */

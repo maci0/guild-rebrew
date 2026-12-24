@@ -12,7 +12,7 @@ extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/preset_character.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/rebrew_types.h"
-extern const float gm_CharacterSkillRanges[17][28];
+extern const float gm_InitialTraitRanges[17][28];
 extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
@@ -89,7 +89,7 @@ typedef struct {
 #define S(p) ((CLIENT_SPIELER*) (p))
 
 /* Native Gold views; none allocate additional storage. */
-#define CHARACTER_SKILL_RANGES ((int) gm_CharacterSkillRanges)
+#define CHARACTER_SKILL_RANGES ((int) gm_InitialTraitRanges)
 #define CHARACTER_CLASS_DEFAULT_KIND ((char*) gm_CharacterStatRecords + 5)
 #define CHARACTER_ENTITIES gm_EntitySlotTable
 #define CHARACTER_RELATIONS gm_EntityRelationMatrix

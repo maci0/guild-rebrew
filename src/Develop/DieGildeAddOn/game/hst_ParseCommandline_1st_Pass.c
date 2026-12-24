@@ -403,7 +403,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 		strcpy(label, (char*) textRef);
 	}
 
-	if (*(int*) (label + 1) != *(int*) "_SET" && *(int*) (label + 1) != hst_CommandTagFourcc) {
+	if (*(int*) (label + 1) != *(int*) "_SET" && *(int*) (label + 1) != *(int*) "_USE") {
 		p = label;
 	}
 	else {
@@ -433,7 +433,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 		if (c == ' ') {
 			if (inToken) {
 				len = 8;
-				if (*(int*) (buf + 1) == hst_CommandTagFourcc) {
+				if (*(int*) (buf + 1) == *(int*) "_USE") {
 					len = atoi(buf);
 					start = buf + 8;
 				}
@@ -467,7 +467,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 
 	if (inToken) {
 		textRef = 8;
-		if (*(int*) (buf + 1) == hst_CommandTagFourcc) {
+		if (*(int*) (buf + 1) == *(int*) "_USE") {
 			textRef = atoi(buf);
 			start = buf + 8;
 		}

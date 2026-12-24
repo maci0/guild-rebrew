@@ -14,14 +14,6 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 #include <string.h>
 extern int vfs_RootDir;
-extern char s_6a24a8[];
-extern char s_6a2498[];
-extern char s_6a2490[];
-extern char s_6a2430[];
-extern char s_6a23e0[];
-extern char s_699760[];
-extern char s_699770[];
-extern char s_699784[];
 
 extern char* ls_ReadCharacterRecord(void*);
 extern char* gm_LookupEntityRecordById(int);
@@ -139,10 +131,10 @@ int ls_LoadCharacter(void* stream)
 			}
 			d3_SelectSceneContext(v, 1);
 			sprintf(name, "%s_%s", rec + 0x170, rec + 0x130);
-			if (strstr(name, s_6a24a8) != 0) {
-				sprintf(name, s_6a2498, rec + 0x130);
+			if (strstr(name, "hozfaeller") != 0) {
+				sprintf(name, "holzfaeller_%s", rec + 0x130);
 			}
-			sprintf(path, s_6a2490, name);
+			sprintf(path, "*%s.bgf", name);
 			_strupr(path);
 			if (vfs_ResolvePath(path, (void*) vfs_RootDir, (void*) vfs_RootDir, text) == 0) {
 				p = *(char**) (rec + 0x12c);
@@ -190,13 +182,16 @@ int ls_LoadCharacter(void* stream)
 					sprintf(*(char**) (rec + 0x34), "sp_%i", *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
 					if (*(unsigned short*) u == 0x134) {
-						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699784);
+						found =
+							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_klein");
 					}
 					else if (*(unsigned short*) u == 0x135) {
-						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699770);
+						found =
+							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_mittel");
 					}
 					else if (*(unsigned short*) u == 0x136) {
-						found = (unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, s_699760);
+						found =
+							(unsigned short*) d3_CreateSceneModelObject(0, rec + 0x38, rec + 0x48, "ob_KARREN_GROSS");
 					}
 					else {
 						found = 0;
@@ -293,7 +288,12 @@ int ls_LoadCharacter(void* stream)
 						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 					}
 					else {
-						sprintf(text, s_6a2430, *((unsigned char*) u + 9));
+						sprintf(
+							text,
+							"ls_LoadCharacter(): invalid stockptr for action-type:%i (character perhaps created by "
+							"script!)",
+							*((unsigned char*) u + 9)
+						);
 						*((char*) u + 9) = 0;
 					}
 				}
@@ -326,7 +326,11 @@ int ls_LoadCharacter(void* stream)
 			}
 		}
 		if (u[9] == 0xffffffff || u[10] == 0xffffffff) {
-			sprintf(path, s_6a23e0, *((unsigned char*) u + 9));
+			sprintf(
+				path,
+				"ls_LoadCharacter(): invalid next or prev-action pointer for action-type:%i",
+				*((unsigned char*) u + 9)
+			);
 			u[9] = 0;
 			u[10] = 0;
 			n = 0;

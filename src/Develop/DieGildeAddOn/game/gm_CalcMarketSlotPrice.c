@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/client_types.h"
 static const float flt_1 = 1.0f;
+static const double dbl_5_0 = 5.0;
 
 char* gm_FindCityItemHolder(int id);
 char* gm_FindKind47ByOwner(int owner);

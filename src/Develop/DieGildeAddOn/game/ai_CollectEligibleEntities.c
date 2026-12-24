@@ -52,7 +52,7 @@ unsigned int ai_CollectEligibleEntities(
 			*out = *(unsigned short*) ai_FeudTargetEntity;
 		}
 	}
-	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < *&dbl_100_0) && minFavor < maxFavor) {
+	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < 100.0) && minFavor < maxFavor) {
 		checkFavor = 1;
 	}
 	base = amt_GetRoleLevel(*(unsigned char*) ((char*) source + 0x166));

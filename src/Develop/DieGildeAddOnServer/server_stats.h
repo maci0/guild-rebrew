@@ -9,7 +9,7 @@ void srv_FormatStatAemter(unsigned char* entity, char* out);
 void srv_FormatStatDumpBegin(void);
 void srv_FormatStatDumpEnd(void);
 
-extern char srv_EntityKindNames[][24];
+extern char srv_EntityKindNames[10][24];
 
 void srv_FormatStatIdentity(unsigned char* entity, char* out);
 

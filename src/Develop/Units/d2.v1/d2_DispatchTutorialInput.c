@@ -43,7 +43,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern Seq* d2_TutorialState;
+extern Seq* const d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00564670 */
 /* ADDRESS: GOLDDE 0x00576040 */

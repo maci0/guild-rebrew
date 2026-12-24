@@ -41,12 +41,6 @@ impl = ""
 [specials.VTBL_66701c]
 impl = "char VTBL_66701c[] = {0};"
 
-[specials.flt_677684]
-impl = "float flt_677684[] = {0};"
-
-[specials.flt_677688]
-impl = "float flt_677688 = 0;"
-
 [specials.g_100b0c4]
 impl = "void* g_100b0c4 = 0;"
 
@@ -134,12 +128,6 @@ impl = "unsigned char* g_7e4544 = 0;"
 [specials.g_7f4e18]
 impl = "char g_7f4e18[] = {0};"
 
-[specials.int_67769c]
-impl = "int int_67769c[] = {0};"
-
-[specials.str_6776b8]
-impl = "char str_6776b8[] = {0};"
-
 # Native initial value measured at reference row g_6791c8 (first bytes: ff ff ff ff).
 [specials.g_6791c8]
 impl = "int g_6791c8 = -1;"
@@ -187,26 +175,6 @@ impl = "int g_6a2c00 = -1;"
 # Native initial value measured at reference row g_6a9b9c (first bytes: ff ff ff ff).
 [specials.g_6a9b9c]
 impl = "int g_6a9b9c = -1;"
-
-# Native initial value measured at reference row gm_FilterBuildingId (first bytes: ff ff ff ff).
-[specials.gm_FilterBuildingId]
-impl = "int gm_FilterBuildingId = -1;"
-
-# Native initial value measured at reference row gm_FilterOwnerSlot (first bytes: ff 7f).
-[specials.gm_FilterOwnerSlot]
-impl = "short gm_FilterOwnerSlot = 32767;"
-
-# Native initial value measured at reference row gm_FilterBuildingSlot (first bytes: ff 7f).
-[specials.gm_FilterBuildingSlot]
-impl = "short gm_FilterBuildingSlot = 32767;"
-
-# Native initial value measured at reference row gm_FilterBuildingType (first bytes: ff).
-[specials.gm_FilterBuildingType]
-impl = "unsigned char gm_FilterBuildingType = 255;"
-
-# Native initial value measured at reference row gm_FilterBuildingCategory (first bytes: ff).
-[specials.gm_FilterBuildingCategory]
-impl = "unsigned char gm_FilterBuildingCategory = 255;"
 
 # Comparison-only capacity from observed access; native storage ownership is unresolved.
 [specials.g_68da68]
@@ -313,15 +281,6 @@ impl = "int g_688118[0x702] = {0};"
 
 [specials.g_68a9cc]
 impl = "int g_68a9cc = 0;"
-
-[specials.cm_LastEntityId]
-impl = "int cm_LastEntityId = 0;"
-
-[specials.cm_LastBuildingId]
-impl = "int cm_LastBuildingId = 0;"
-
-[specials.cm_LastObjectId]
-impl = "int cm_LastObjectId = 0;"
 
 [specials.g_68ff68]
 impl = "int g_68ff68[0x105] = {0};"

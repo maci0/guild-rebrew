@@ -15,8 +15,6 @@ extern const int g_field_worker_count_wt1[4];
 
 extern const int g_field_worker_count_wt2[4];
 
-extern const int g_field_worker_count_wt3[4];
-
 /* ADDRESS: GOLDDETL 0x004dd6c0 */
 /* ADDRESS: SERVERDE 0x1000f350 */
 /* ADDRESS: GOLDDE 0x004ef4f0 */
@@ -261,12 +259,11 @@ extern int cm_GetBuildingStatCount(unsigned char* entity);
 extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_BuildingStatCount(e) cm_GetBuildingSlotCount((unsigned char*) (e))
 #endif
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define gv_SlotWorkerCount(worktype, index) (g_field_worker_count_wt##worktype[(index)])
+#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define gv_SlotTable (g_slot_table)
 #define gv_SlotTableEnd ((char*) gm_CityEntity)
 #else
-#define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])
 #define gv_SlotTable (gm_EntitySlotTable)
 #define gv_SlotTableEnd (gm_CityEntity)
 #endif
@@ -382,19 +379,16 @@ void* gv_FindSlotEntryFiltered(
 		return 0;
 	}
 	if (kind == 0) {
-		end = (unsigned char*) *(int*) (group + 8) + ((int*) gv_SlotWorkerCountTable)[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 8) + g_field_worker_count_wt0[type[0x247]] * 20;
 	}
 	else if (kind == 1) {
-		end = (unsigned char*) *(int*) (group + 0xc) +
-			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x10))[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0xc) + g_field_worker_count_wt1[type[0x247]] * 20;
 	}
 	else if (kind == 2) {
-		end = (unsigned char*) *(int*) (group + 0x10) +
-			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x20))[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0x10) + g_field_worker_count_wt2[type[0x247]] * 20;
 	}
 	else if (kind == 3) {
-		end = (unsigned char*) *(int*) (group + 0x14) +
-			  ((int*) ((char*) gv_SlotWorkerCountTable + 0x30))[type[0x247]] * 20;
+		end = (unsigned char*) *(int*) (group + 0x14) + g_field_worker_count_wt3[type[0x247]] * 20;
 	}
 	else if (kind == 0xff) {
 		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount(building_record) * 20;

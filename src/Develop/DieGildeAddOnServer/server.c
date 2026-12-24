@@ -1834,6 +1834,19 @@ void srv_FormatStatDumpBegin(void)
 }
 
 #if !defined(REBREW_SERVER)
+char srv_EntityKindNames[10][24] = {
+	"DUMMY_NPC",
+	"MEISTER_NPC",
+	"POLITICIAN_NPC",
+	"AI_NPC",
+	"NPC",
+	"PLAYER",
+	"REMOTE_PLAYER",
+	"RELATIVE_PLAYER",
+	"USED_PLAYER",
+	"INVISIBLE_NPC",
+};
+
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDETL 0x004d3ab0 */
 /* ADDRESS: GOLDDE 0x004e58e0 */

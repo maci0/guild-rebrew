@@ -28,6 +28,6 @@ void d2_OpenEntityPicker(int unused, int title)
 	d.flags = 0x204;
 	d.w = (*(int*) &gm_TargetPersonTypeMask);
 	d.caps = 6;
-	d.h = gm_TargetPersonFilter;
+	d.h = ((int*) &gm_TargetPersonTypeMask)[1];
 	d2_ShowTabbedSelectionDialog(&d, title, 0, 0);
 }

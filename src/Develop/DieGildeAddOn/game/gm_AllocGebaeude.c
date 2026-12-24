@@ -17,9 +17,6 @@ extern int gm_NextEntityId;
 extern char* lpGebaeudeINST;
 extern int lpObjektePROT;
 extern char str_empty;
-extern char s_699858[];
-extern char s_69982c[];
-extern char s_699820[];
 
 BUILDING_RECORD* gm_SearchStruct(void);
 char* gm_AllocObjekt(int, int, int);
@@ -103,7 +100,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	{
 		char buf[0x400];
 
-		sprintf(buf, s_699858, gm_NextEntityId, (unsigned char) type);
+		sprintf(buf, "----->GebID= %i GebProt= %i", gm_NextEntityId, (unsigned char) type);
 	}
 	geb->entity_id.s32 = gm_NextEntityId;
 	gm_NextEntityId = gm_NextEntityId + 1;
@@ -281,7 +278,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->f_30 = 0x13880;
 		break;
 	case 0x1e:
-		geb->plant_map.s32 = (int) m_alloc(0x600, s_69982c);
+		geb->plant_map.s32 = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		for (i = 0; i < 0x40; i++) {
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].owner = 0xff;
 			(*(PlotRecord5043d0**) (((char*) geb) + 0x71))[i].value = 0;
@@ -320,7 +317,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x4b:
 	case 0x4c:
 	case 0x4d:
-		obj = m_alloc(0x3c, s_699820);
+		obj = m_alloc(0x3c, "AHM_INFO");
 		geb->f_65.s32 = (int) obj;
 		*(int*) obj = -1;
 		break;

@@ -16,7 +16,7 @@ extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 extern unsigned char io_KeyDownTable[256];
-extern char d2_KanoneState[192];
+extern char d2_KanoneState[64];
 extern const float d2_CannonBarrelBasePos[3];
 extern D2_FORM_RECORD d2_Forms[];
 extern char d3_ZeroRotationVec4[];

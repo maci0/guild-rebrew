@@ -23,18 +23,9 @@ extern const float gm_CannonShotParameters[5][3];
 
 #include "Develop/DieGildeAddOn/game/cannon_shot.h"
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494c10: addresses read from its body (D18) */
 #define ADDR_665290 ((int) gm_CannonShotParameters + 0x8)
 #define ADDR_66528C ((int) gm_CannonShotParameters + 0x4)
 #define ADDR_665288 ((int) gm_CannonShotParameters)
-#else
-extern float g_665290[];
-#define ADDR_665290 ((char*) g_665290)
-extern float g_66528c[];
-#define ADDR_66528C ((char*) g_66528c)
-extern float g_665288[];
-#define ADDR_665288 ((char*) g_665288)
-#endif
 /* ADDRESS: GOLDDETL 0x00494c10 */
 /* ADDRESS: GOLDTL 0x004a6210 */
 /* ADDRESS: GOLDDE 0x004a67a0 */

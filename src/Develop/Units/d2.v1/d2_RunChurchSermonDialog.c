@@ -55,8 +55,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
-extern int gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 
 unsigned short* gm_QueryEntities(int container, int count, int arg, int arg2);
 char* cm_GetCommandResult(int rc);
@@ -102,8 +101,8 @@ int gm_RandomMod(unsigned short range);
 #define SERMON_FILES d2_FileObjTable
 #define SERMON_PLAYER ((char*) &((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
-#define SERMON_MASK gm_TargetPersonTypeMask
-#define SERMON_FILTER gm_TargetPersonFilter
+#define SERMON_MASK *(int*) &gm_TargetPersonTypeMask
+#define SERMON_FILTER ((int*) &gm_TargetPersonTypeMask)[1]
 #else
 #define SERMON_FORM "Locations\\Kirche\\Predigt"
 #define SERMON_BOUNDS d2_InitWindowBounds
@@ -116,8 +115,8 @@ int gm_RandomMod(unsigned short range);
 #define SERMON_FILES d2_FileObjTable
 #define SERMON_PLAYER ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SERMON_PLAYER_ID (((ENTITY_RECORD*) (gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
-#define SERMON_MASK gm_TargetPersonTypeMask
-#define SERMON_FILTER gm_TargetPersonFilter
+#define SERMON_MASK *(int*) &gm_TargetPersonTypeMask
+#define SERMON_FILTER ((int*) &gm_TargetPersonTypeMask)[1]
 #endif
 #define SERMON_BUILDING_ID (((BUILDING_RECORD*) building)->entity_id.s32)
 #define SERMON_OWNER (((BUILDING_RECORD*) building)->slot_index.u16)

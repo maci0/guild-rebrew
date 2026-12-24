@@ -32,10 +32,23 @@ int rand(void);
  * probability/volume/interval rows (GoldTL 0x681758, GOLDDETL 0x62bda8, Gold 0x602af0). */
 char d3snd_WindNames[3][50] = {"Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_s"};
 
-/* The native probability and interval slots straddle the bound volume symbol. */
-#define d3snd_WIND_PROB ((float*) ((unsigned int) &d3snd_WindSoundVol - 4))
-#define d3snd_WIND_VOL (&d3snd_WindSoundVol)
-#define d3snd_WIND_INT ((int*) ((unsigned int) &d3snd_WindSoundVol + 4))
+/* SIZE 0xc */
+typedef struct {
+	float probability;
+	float volume;
+	int interval;
+} D3SND_WIND_SEASON;
+
+D3SND_WIND_SEASON d3snd_WindSeasons[4] = {
+	{0.7f, 0.5f, 16000},
+	{0.3f, 0.2f, 27000},
+	{0.9f, 0.6f, 12000},
+	{0.5f, 0.4f, 20000},
+};
+
+#define d3snd_WIND_PROB (&d3snd_WindSeasons[0].probability)
+#define d3snd_WIND_VOL (&d3snd_WindSeasons[0].volume)
+#define d3snd_WIND_INT (&d3snd_WindSeasons[0].interval)
 
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* ADDRESS: GOLDDETL 0x004ae7f0 */

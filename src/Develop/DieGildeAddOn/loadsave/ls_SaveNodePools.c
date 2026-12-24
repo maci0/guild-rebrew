@@ -98,6 +98,6 @@ int ls_SaveNodePools(void* fp)
 		if (vfs_fwrite(&cm_LastBuildingId, 4, 1, fp) <= 0) {
 			return 0;
 		}
-		return vfs_fwrite(cm_LastObjectId, 4, 1, fp) > 0;
+		return vfs_fwrite(&cm_LastObjectId, 4, 1, fp) > 0;
 	}
 }

@@ -7,7 +7,7 @@ static const float flt_9_81 = 9.81f;
 static const float flt_neg_2_5 = -2.5f;
 extern float d3_UnitAxisVectors[3];
 extern float d3_BasisUpX;
-extern float d3_BasisUpY;
+extern const float d3_BasisUpY;
 extern float d3_BasisUpZ;
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLD 0x005dd250 */

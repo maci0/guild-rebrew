@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_particle_emitter.h"
 static const double dbl_2_div_9 = 0.2222222222222222;
 static const double dbl_2_div_7 = 0.2857142857142857;
+static const double dbl_0_25 = 0.25;
 
 int rand(void);
 

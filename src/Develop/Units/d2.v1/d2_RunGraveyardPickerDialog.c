@@ -83,9 +83,9 @@ typedef struct {
 } PickResult;       /* SIZE 0x14 */
 
 extern char* lpObjektePROT;
-extern int d2_GraveSlotIconIds[4];
-extern int d2_GraveSlotObjektIds[4];
-extern int he_GraveSlotTextIds[];
+extern const int d2_GraveSlotIconIds[4];
+extern const int d2_GraveSlotObjektIds[4];
+extern const int he_GraveSlotTextIds[];
 extern char* txt_TextEntries[];
 
 void d2_SetForm(int, int);
@@ -118,7 +118,7 @@ void* gv_FindSlotEntryFiltered(
 	int (*predicate)(void*, void*),
 	int kind
 );
-extern int g_5eecc0[];
+extern const int d2_GraveyardActiveSlotIcons[4];
 
 typedef struct SpinWindow {
 	int field_00;
@@ -131,7 +131,7 @@ extern SpinWindow g_f8f368[];
 #else
 int d2_AddElementToWindow(int, int, int, int);
 void* gv_FindSlotEntryFiltered(int, char*, void*, void*, int);
-extern int d2_GraveyardActiveSlotIcons[4];
+extern const int d2_GraveyardActiveSlotIcons[4];
 extern int d2_WindowMetricsView[1];
 #endif
 
@@ -206,7 +206,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 				de->btn = d2_AddElementToWindow(1, count * 0x35 + 2, d2_GraveSlotIconIds[st->type], st->slot);
 			}
 			else {
-				de->btn = d2_AddElementToWindow(1, count * 0x35 + 2, g_5eecc0[st->type], st->slot);
+				de->btn = d2_AddElementToWindow(1, count * 0x35 + 2, d2_GraveyardActiveSlotIcons[st->type], st->slot);
 			}
 			if (he_HasActiveGrabpflege(building, item->id, de->kind)) {
 				d2_AddElementToWindow(0xf, count * 0x35 + 9, 0x7de, st->slot);

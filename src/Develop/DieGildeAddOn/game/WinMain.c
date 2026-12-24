@@ -95,7 +95,6 @@ extern short nt_ServerPort;
 extern char main_GfxPath[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
-extern int g_6a3444; /* 0x006a3444 */
 
 /* The display modes that main_ResolutionIndex selects. */
 ScreenSize main_ScreenSizes[3] = {{800, 600}, {1024, 768}, {1152, 864}};

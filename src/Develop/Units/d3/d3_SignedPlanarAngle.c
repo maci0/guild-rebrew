@@ -7,7 +7,7 @@
 
 extern float g_5eb788;
 extern float g_5ebb94;
-extern float d3_BasisUpY;
+extern const float d3_BasisUpY;
 extern float g_5ebb9c;
 extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */

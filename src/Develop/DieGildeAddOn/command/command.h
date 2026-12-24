@@ -66,7 +66,7 @@ void cm_InitCrimeRecords(void);
 extern int cm_LastBuildingId;
 extern int cm_LastCrimeId;
 extern int cm_LastEntityId;
-extern char cm_LastObjectId[];
+extern int cm_LastObjectId;
 extern char* cm_LoadBuf;
 extern unsigned int cm_LoadBufOffset;
 int cm_RecvSceneInitPacket(void);

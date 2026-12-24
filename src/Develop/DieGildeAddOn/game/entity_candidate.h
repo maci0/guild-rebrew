@@ -14,6 +14,6 @@ typedef struct {
 	ENTITY_CANDIDATE* cur;
 	int step;
 } ENTITY_CANDIDATE_RING;
-extern ENTITY_CANDIDATE_RING* ai_CandidateRingPtr;
+extern ENTITY_CANDIDATE_RING* const ai_CandidateRingPtr;
 
 #endif

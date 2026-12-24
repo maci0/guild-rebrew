@@ -1,4 +1,4 @@
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x005658c0 */
 /* ADDRESS: GOLDDE 0x00577290 */

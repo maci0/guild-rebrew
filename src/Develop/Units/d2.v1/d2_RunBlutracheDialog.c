@@ -14,8 +14,7 @@
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
 extern int io_RightButtonReleased;
-extern int gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {
@@ -80,9 +79,9 @@ void d2_RunBlutracheDialog(char* entity)
 	memset(query + 7, -1, 8 * sizeof(int));
 	query[0] = 1;
 	query[1] = 0x400;
-	query[2] = gm_TargetPersonTypeMask;
+	query[2] = *(int*) &gm_TargetPersonTypeMask;
 	query[4] = 6;
-	query[3] = gm_TargetPersonFilter;
+	query[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = d2_OpenTargetPicker(query, (int) txt_TextEntries[16835], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();

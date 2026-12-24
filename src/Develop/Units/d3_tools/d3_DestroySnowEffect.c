@@ -6,7 +6,6 @@ extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 extern int d3_CurrentContextIndex;
 extern int d3_CurrentFloor;
-extern char* g_5f35ec;
 extern unsigned char g_fd7c4c[];
 
 extern void d3_ReleaseTexture(int ref);
@@ -37,7 +36,7 @@ void d3_DestroySnowEffect(int scene)
 	p = (unsigned char*) d3_TextureBank;
 	for (; i < d3_TextureBankCount; i++) {
 		if (*(int*) (p + 0x40) > 0) {
-			if (strnicmp(&g_5f35ec, p, 3) == 0 && (p[0x68] & 2) == 0) {
+			if (strnicmp("DC_", p, 3) == 0 && (p[0x68] & 2) == 0) {
 				if (d3d_UsedTexFormat.fourcc == 0 && p[0x7d] > 8) {
 					ck = 1;
 				}

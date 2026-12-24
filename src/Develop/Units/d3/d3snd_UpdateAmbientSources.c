@@ -65,12 +65,8 @@ extern volatile unsigned int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
 static const float flt_0_0005 = 0.0005f;
 static const float flt_63_0 = 63.0f;
-extern float d3_TwoPi;
+extern const float d3_TwoPi;
 extern float d3_UnitAxisVectors[3];
-extern float flt_677688;
-extern float flt_677684[];
-extern int int_67769c[];
-extern char str_6776b8[];
 
 float d3_SampleAverageTerrainHeight(float* pos);
 unsigned char d3_GetFloorHeight(
@@ -93,10 +89,6 @@ void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
 static const float flt_1 = 1.0f;
-#define flt_677688 (*(float*) ((char*) d3snd_AmbientRanges + 0x4))
-#define flt_677684 ((float*) d3snd_AmbientRanges)
-#define int_67769c ((int*) d3snd_AmbientVolumes)
-#define str_6776b8 ((char*) d3snd_AmbientSampleNames)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
 void d3_TransposeMatrix4x4(int* src, int* dst);
 #define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
@@ -140,7 +132,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			if (d3snd_AmbientVoiceSlotA != 0) {
 				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, str_6776b8 + sampleIndex * 0x19);
+			voice = (int*) sb_PrepareVoice(0, d3snd_AmbientSampleNames[sampleIndex]);
 			d3snd_AmbientVoiceSlotA = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 1);
@@ -152,7 +144,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			*cacheSlot = selected_slot_address;
 			break;
 		}
-		if (strcmp((char*) D3_AMBIENT_SLOT_A, str_6776b8 + sampleIndex * 0x19) == 0) {
+		if (strcmp((char*) D3_AMBIENT_SLOT_A, d3snd_AmbientSampleNames[sampleIndex]) == 0) {
 			selected_slot_address = D3_AMBIENT_SLOT_A;
 		}
 		break;
@@ -162,7 +154,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			if (d3snd_AmbientVoiceSlotA != 0) {
 				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, str_6776b8 + sampleIndex * 0x19);
+			voice = (int*) sb_PrepareVoice(0, d3snd_AmbientSampleNames[sampleIndex]);
 			d3snd_AmbientVoiceSlotA = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 1);
@@ -173,7 +165,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			selected_slot_address = 0;
 			break;
 		}
-		sample_name = str_6776b8 + sampleIndex * 0x19;
+		sample_name = d3snd_AmbientSampleNames[sampleIndex];
 		if (strcmp((char*) D3_AMBIENT_SLOT_A, sample_name) == 0) {
 			selected_slot_address = D3_AMBIENT_SLOT_A;
 			*cacheSlot = 0;
@@ -206,7 +198,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			if (d3snd_AmbientVoiceSlotB != 0) {
 				d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotB, 0);
 			}
-			voice = (int*) sb_PrepareVoice(0, str_6776b8 + sampleIndex * 0x19);
+			voice = (int*) sb_PrepareVoice(0, d3snd_AmbientSampleNames[sampleIndex]);
 			d3snd_AmbientVoiceSlotB = (int) voice;
 			if (voice != 0 && voice[1] != 0) {
 				d3snd_SetVoiceFlag0x10(voice, 1);
@@ -217,7 +209,7 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			selected_slot_address = 0;
 			break;
 		}
-		if (strcmp((char*) D3_AMBIENT_SLOT_B, str_6776b8 + sampleIndex * 0x19) == 0) {
+		if (strcmp((char*) D3_AMBIENT_SLOT_B, d3snd_AmbientSampleNames[sampleIndex]) == 0) {
 			selected_slot_address = D3_AMBIENT_SLOT_B;
 			*cacheSlot = 1;
 		}
@@ -320,8 +312,9 @@ void d3snd_UpdateAmbientSources(void)
 		if (id <= 3 && id != 0) {
 			entries[0].id = id;
 			entries[0].volume =
-				(((float) (unsigned int) int_67769c[id] -
-				  ((float) (unsigned int) int_67769c[id] * 0.0f) / (flt_677684[id] * flt_677684[id])) *
+				(((float) (unsigned int) d3snd_AmbientVolumes[id] -
+				  ((float) (unsigned int) d3snd_AmbientVolumes[id] * 0.0f) /
+					  (d3snd_AmbientRanges[id] * d3snd_AmbientRanges[id])) *
 				 (2000 - hint) * 0.0005f);
 			entries[0].pan = 63;
 			count = 1;
@@ -335,7 +328,7 @@ void d3snd_UpdateAmbientSources(void)
 				((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 1;
 			}
 		}
-		for (steps = 1; (float) steps < flt_677688 && count < 2; steps++) {
+		for (steps = 1; (float) steps < d3snd_AmbientRanges[1] && count < 2; steps++) {
 			pos[0] = dir[0] * radius + center[0];
 			pos[1] = dir[1] * radius + center[1];
 			pos[2] = dir[2] * radius + center[2];
@@ -384,7 +377,7 @@ void d3snd_UpdateAmbientSources(void)
 					break;
 				}
 				if (((int*) d3sndw_SlotStates)[slot] != 2 ||
-					!((float) steps <= flt_677684[((int*) d3sndw_SlotWaterIds)[slot]])) {
+					!((float) steps <= d3snd_AmbientRanges[((int*) d3sndw_SlotWaterIds)[slot]])) {
 					continue;
 				}
 				volume = 1;
@@ -401,8 +394,9 @@ void d3snd_UpdateAmbientSources(void)
 				if (id < 4) {
 					entries[count].id = id;
 					entries[count].volume =
-						(((float) (unsigned int) int_67769c[id] -
-						  (float) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
+						(((float) (unsigned int) d3snd_AmbientVolumes[id] -
+						  (float) ((unsigned int) d3snd_AmbientVolumes[id] * steps * steps) /
+							  (d3snd_AmbientRanges[id] * d3snd_AmbientRanges[id])) *
 						 (2000 - hint) / 2000.0f);
 					entries[count].pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
 					count++;
@@ -413,12 +407,12 @@ void d3snd_UpdateAmbientSources(void)
 					if (elapsed > 60000 && elapsed < 120000) {
 						sb_PlayVoice(
 							0,
-							str_6776b8 + id * 25,
+							d3snd_AmbientSampleNames[id],
 							1,
 							(int) ((sum / volume + d3snd_PanCenter) * flt_63_0),
-							(int) (((float) (unsigned int) int_67769c[id] -
-									(float) ((unsigned int) int_67769c[id] * steps * steps) /
-										(flt_677684[id] * flt_677684[id])) *
+							(int) (((float) (unsigned int) d3snd_AmbientVolumes[id] -
+									(float) ((unsigned int) d3snd_AmbientVolumes[id] * steps * steps) /
+										(d3snd_AmbientRanges[id] * d3snd_AmbientRanges[id])) *
 								   (2000 - hint) / 2000.0f),
 							0,
 							0

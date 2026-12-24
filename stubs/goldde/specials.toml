@@ -143,15 +143,6 @@ impl = "int g_688118[0x702] = {0};"
 [specials.g_68a9cc]
 impl = "int g_68a9cc = 0;"
 
-[specials.cm_LastEntityId]
-impl = "int cm_LastEntityId = 0;"
-
-[specials.cm_LastBuildingId]
-impl = "int cm_LastBuildingId = 0;"
-
-[specials.cm_LastObjectId]
-impl = "int cm_LastObjectId = 0;"
-
 [specials.g_68ff68]
 impl = "int g_68ff68[0x105] = {0};"
 

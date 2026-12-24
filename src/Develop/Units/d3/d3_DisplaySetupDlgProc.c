@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <windows.h>
 #include "Develop/Units/d3/display_adapter_info.h"
-extern char d3_FormatNameTable[12][12];
+extern const char d3_FormatNameTable[12][12];
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 /* clang-format on */
 extern char d3_DisplaySetupAdapterCombo[];

@@ -14,8 +14,8 @@ typedef struct AI_TURN_PROTO {
 
 extern char* g_889f74;
 extern char* g_7e3f30;
-extern unsigned int gm_ResidenceBuildingMaskLo;
-extern unsigned int gm_ResidenceBuildingMaskHi;
+extern const unsigned int gm_ResidenceBuildingMaskLo;
+extern const unsigned int gm_ResidenceBuildingMaskHi;
 extern char g_770b82[];
 extern char g_7d5f82[];
 extern int g_770ae4;

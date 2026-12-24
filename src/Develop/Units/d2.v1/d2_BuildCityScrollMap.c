@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_CityScrollMapObjects;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-static const float flt_5_33 = 5.33f;
+extern float d2_CityMapScale;
 extern char* tp_ch_PathGrid;
 extern char* d2_CurrentWindow;
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
@@ -59,7 +59,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_GRID tp_ch_PathGrid
 #define CITY_BASE_X (int) (gm_TownTable + 0x2ec)
 #define CITY_BASE_Y (int) (gm_TownTable + 0x2f0)
-#define CITY_SCALE flt_5_33
+#define CITY_SCALE d2_CityMapScale
 #define CITY_TOWNS gm_TownTable
 #define CITY_ENTITY(i) ((ENTITY_RECORD*) (gm_EntitySlotTable + (i) * 0x21c))
 #define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
@@ -112,7 +112,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_BASE_X ((int) &gm_TownTable + 0x2ec)
 #define CITY_BASE_Y ((int) &gm_TownTable + 0x2f0)
 #endif
-#define CITY_SCALE flt_5_33
+#define CITY_SCALE d2_CityMapScale
 #define CITY_TOWNS gm_TownTable
 #define CITY_ENTITY(i) (&((ENTITY_RECORD*) gm_EntitySlotTable)[i])
 #define CITY_KIND(i) gm_SlotTableKindView[i].kind
