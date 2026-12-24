@@ -186,10 +186,13 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 #else
 	ok = d3_CheckVfsHeaderFlag(buf);
 	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
-	if (obj == 0) {
-		d3_AddFLChunk(buf, ok);
-		obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
+	if (obj != 0) {
+		obj->recalculated = ok == 0;
+		FINALIZE_MESH(obj, 0);
+		return (char*) obj;
 	}
+	d3_AddFLChunk(buf, ok);
+	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj != 0) {
 		obj->recalculated = ok == 0;
 		FINALIZE_MESH(obj, 0);
