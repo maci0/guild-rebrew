@@ -274,7 +274,7 @@
       "actions": [
         "flags = slot_index == 0 ? 0x2503 : 0x2103"
       ],
-      "src": "server.c:1067",
+      "src": "server.c:1050",
       "doc": "A new client takes the seat. The first seat makes its client the host."
     },
     {
@@ -288,7 +288,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "A packet of type 3 is answered with type 3, the connection id and the host marker. Other types get no answer. Flags 0x80 and 0x2 are cleared in both cases.",
-      "src": "server.c:1349"
+      "src": "server.c:1333"
     },
     {
       "from": "lobby",
@@ -303,7 +303,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The game is full: the client gets a type 2 reply, \"Game is full\" is logged and its connection is closed, which frees the seat. The server thread keeps running.",
-      "src": "lobbycommands.c:145"
+      "src": "lobbycommands.c:146"
     },
     {
       "from": "lobby",
@@ -313,7 +313,7 @@
       "actions": [
         "flags &= ~0x2000"
       ],
-      "src": "lobbycommands.c:240",
+      "src": "lobbycommands.c:241",
       "doc": "The client reports that it entered the lobby and sent its player record."
     },
     {
@@ -324,7 +324,7 @@
       "actions": [
         "flags |= 0x800"
       ],
-      "src": "lobbycommands.c:80",
+      "src": "lobbycommands.c:81",
       "doc": "The player ticks ready in the lobby."
     },
     {
@@ -335,7 +335,7 @@
       "actions": [
         "flags &= ~0x800"
       ],
-      "src": "lobbycommands.c:83",
+      "src": "lobbycommands.c:84",
       "doc": "The player takes back the ready mark."
     },
     {
@@ -346,7 +346,7 @@
       "actions": [
         "flags |= 0x3000"
       ],
-      "src": "lobbycommands.c:275",
+      "src": "lobbycommands.c:276",
       "doc": "The player leaves the lobby and all others are told."
     },
     {
@@ -354,7 +354,7 @@
       "to": "session-ended",
       "event": "reap",
       "guard": "flags & 0x400",
-      "src": "server.c:370",
+      "src": "server.c:353",
       "doc": "The leaving player is the host, so the whole session ends."
     },
     {
@@ -367,7 +367,7 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:379",
+      "src": "server.c:362",
       "doc": "The leaving player's seat is released for another client."
     },
     {
@@ -377,7 +377,7 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "src": "server.c:390",
+      "src": "server.c:373",
       "doc": "The lobby is over and the client now waits for the world data."
     },
     {
@@ -387,8 +387,8 @@
       "actions": [
         "flags = (flags & 0xfffffdff) | 0x4004"
       ],
-      "doc": "The loop at server.c:387 tests only mask 1 (used), so a client that never sent its hello is moved on as well.",
-      "src": "server.c:390"
+      "doc": "The loop at server.c:370 tests only mask 1 (used), so a client that never sent its hello is moved on as well.",
+      "src": "server.c:373"
     },
     {
       "from": "awaiting-data",
@@ -398,7 +398,7 @@
       "actions": [
         "flags |= 8"
       ],
-      "src": "server.c:455",
+      "src": "server.c:438",
       "doc": "The host is told to upload its savegame to the server."
     },
     {
@@ -408,7 +408,7 @@
       "actions": [
         "flags &= ~8"
       ],
-      "src": "server.c:1396",
+      "src": "server.c:1380",
       "doc": "The host has sent the whole savegame."
     },
     {
@@ -418,8 +418,8 @@
       "actions": [
         "flags &= ~4"
       ],
-      "doc": "The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at server.c:573 without a transfer when g_host_flags & 4 is set.",
-      "src": "server.c:535"
+      "doc": "The player's client has the world and needs no more data. Flag 4 is cleared when the relay offset reaches total_size, or at server.c:556 without a transfer when g_host_flags & 4 is set.",
+      "src": "server.c:518"
     },
     {
       "from": "data-complete",
@@ -429,7 +429,7 @@
       "actions": [
         "flags |= 0x10"
       ],
-      "src": "server.c:596",
+      "src": "server.c:579",
       "doc": "A new game needs every client to create its player character."
     },
     {
@@ -440,7 +440,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:646",
+      "src": "server.c:629",
       "doc": "A saved network game already contains the players, so the client can start at once."
     },
     {
@@ -453,7 +453,7 @@
       "calls": [
         "srv_QueueCommandForProcessing"
       ],
-      "src": "server.c:1420",
+      "src": "server.c:1404",
       "doc": "The client's player creation command arrived and was queued for execution."
     },
     {
@@ -463,7 +463,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:646",
+      "src": "server.c:629",
       "doc": "The server tells the client that the game begins."
     },
     {
@@ -473,7 +473,7 @@
       "actions": [
         "flags |= 0x20"
       ],
-      "src": "command.c:5938",
+      "src": "command.c:12194",
       "doc": "The client reports that it finished its round start work and is ready for the clock."
     },
     {
@@ -483,8 +483,8 @@
       "actions": [
         "flags |= 0x40"
       ],
-      "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1695).",
-      "src": "command.c:5942"
+      "doc": "The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1680).",
+      "src": "command.c:12198"
     },
     {
       "from": "playing",
@@ -497,7 +497,7 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "src": "server.c:694",
+      "src": "server.c:677",
       "doc": "The server returns the held sync command once every client has sent one, so all clients continue together."
     },
     {
@@ -508,7 +508,7 @@
       "actions": [
         "flags &= ~0x20"
       ],
-      "src": "server.c:724",
+      "src": "server.c:707",
       "doc": "All clients are ready, so the ready marks are used up and the clock starts."
     },
     {
@@ -523,14 +523,14 @@
         "closesocket"
       ],
       "doc": "Flag word 0, socket -1, id 0, 0x57 bytes at +0x26420c cleared. Log \"Connection dropped.\".",
-      "src": "server.c:1130"
+      "src": "server.c:1113"
     }
   ],
   "notes": [
     "Bit meanings read from the code: 0x1 used, 0x2 hello expected, 0x4 needs the savegame, 0x8 uploads the savegame, 0x10 awaits player allocation, 0x20 ready for the next clock tick, 0x40 sync command held, 0x80 complete packet waiting, 0x100 send buffer idle, 0x200 lobby mode, 0x400 host, 0x800 ready, 0x1000 leave requested, 0x2000 not yet joined, 0x4000 in game.",
-    "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:59, lobbycommands.c:122, lobbycommands.c:269). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
-    "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (server.c:1401).",
-    "A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (server.c:379) or of a client refused because the game is full (lobbycommands.c:151) does not end the thread.",
-    "The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lobbycommands.c:66, lobbycommands.c:71); the flag word stays unchanged."
+    "Lobby commands are refused with a type 2 reply when 0x2000 or 0x4000 does not match (lobbycommands.c:60, lobbycommands.c:123, lobbycommands.c:270). The lobby handlers belong to the lobby slice and were read only for their flag writes.",
+    "During the phases awaiting-data and data-complete a packet from a slot with flag 4 is answered with type 2, log \"Unexpected Request from connection nr %i\" (server.c:1385).",
+    "A drop caused by a timeout or a socket error inside srv_LoadBuf or ProcessSendData makes them return -1 and the server thread ends (\"Datatransfer failed => terminating\", see server-main-thread-phases). A drop of a leaving lobby player (server.c:362) or of a client refused because the game is full (lobbycommands.c:152) does not end the thread.",
+    "The ready command is also refused with a type 2 reply when its id at +0x14 differs from the slot id or its value at +0x18 is above 1 (lobbycommands.c:67, lobbycommands.c:72); the flag word stays unchanged."
   ]
 }

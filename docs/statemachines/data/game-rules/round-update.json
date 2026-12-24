@@ -51,7 +51,7 @@
     },
     {
       "function": "gm_UpdateAllTownSeasonPrices",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005016c0",
       "basis": "source"

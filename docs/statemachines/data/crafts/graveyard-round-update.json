@@ -15,7 +15,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c",
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendSpawnEntities",
       "module": "GOLDTL",
       "va": "0x004f2e80",

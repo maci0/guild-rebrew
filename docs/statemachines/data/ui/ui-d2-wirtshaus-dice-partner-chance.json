@@ -231,7 +231,7 @@
         "offered = 0"
       ],
       "doc": "A new game clears the dynasty records, so the chance of every dynasty starts at 0.",
-      "src": "spiel.c:4218"
+      "src": "spiel.c:7067"
     },
     {
       "from": "*",
@@ -249,7 +249,7 @@
       "to": "*",
       "event": "load",
       "doc": "The saved chance replaces the current one (savegame version 0x10014 or later; older savegames keep the cleared value).",
-      "src": "loadsave.c:1959"
+      "src": "loadsave.c:2326"
     }
   ],
   "notes": [

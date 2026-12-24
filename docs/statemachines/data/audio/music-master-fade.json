@@ -9,21 +9,21 @@
   "stateVar": "msx_MasterFadeTarget",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/FadeMasterVolume.c",
+      "file": "src/Develop/Units/Msx/msx.c",
       "function": "FadeMasterVolume",
       "module": "GOLDTL",
       "va": "0x00420530",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_UpdateTracks.c",
+      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_UpdateTracks",
       "module": "GOLDTL",
       "va": "0x00420210",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/Msx/SetMasterVolume.c",
+      "file": "src/Develop/Units/Msx/msx.c",
       "function": "SetMasterVolume",
       "module": "GOLDTL",
       "va": "0x0041fc80",
@@ -133,14 +133,14 @@
       "event": "fade",
       "guard": "!driver",
       "doc": "Ignored without a track driver. A target outside 0.0 to 1.0 is ignored the same way.",
-      "src": "FadeMasterVolume.c:14"
+      "src": "msx.c:491"
     },
     {
       "from": "fading",
       "to": "fading",
       "event": "fade",
       "guard": "!driver",
-      "src": "FadeMasterVolume.c:14",
+      "src": "msx.c:491",
       "doc": "A fade request without an open music driver is ignored while an earlier fade keeps running."
     },
     {
@@ -154,7 +154,7 @@
       "calls": [
         "SetMasterVolume"
       ],
-      "src": "FadeMasterVolume.c:18",
+      "src": "msx.c:495",
       "doc": "A request with duration 0 changes the overall music loudness at once, with no ramp."
     },
     {
@@ -169,7 +169,7 @@
         "SetMasterVolume"
       ],
       "doc": "The scale jumps, but the armed ramp is not cancelled and overwrites it on the next update.",
-      "src": "FadeMasterVolume.c:18"
+      "src": "msx.c:495"
     },
     {
       "from": "*",
@@ -180,7 +180,7 @@
         "start = scale",
         "dur = duration"
       ],
-      "src": "FadeMasterVolume.c:24",
+      "src": "msx.c:501",
       "doc": "A ramp toward the requested loudness is armed. It starts from the current loudness so the change is smooth."
     },
     {

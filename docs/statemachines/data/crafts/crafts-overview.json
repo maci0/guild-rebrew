@@ -22,7 +22,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c",
+      "file": "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c",
       "function": "ahm_GetCommandPayloadSize",
       "module": "GOLDTL",
       "va": "0x004c3a50",

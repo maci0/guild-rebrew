@@ -136,8 +136,8 @@
         "packet_id = server_next",
         "server_next++"
       ],
-      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5878), cutscene id with timeGetTime stamp (command.c:6370), object ids from gm_NextObjectId (for example command.c:3494, 3549, 5056, 6600).",
-      "src": "command.c:6221"
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:12068), cutscene id with timeGetTime stamp (command.c:12717), object ids from gm_NextObjectId (for example command.c:9136, 9231, 10978, 13049).",
+      "src": "command.c:12611"
     },
     {
       "from": "stamped",
@@ -148,8 +148,8 @@
         "used_id = packet_id",
         "local_next = packet_id"
       ],
-      "doc": "The command arrives at a client that is connected to a server. Also command.c:6400 (cutscene), command.c:6650 (sermon topic object), command.c:7341 (building).",
-      "src": "command.c:6278"
+      "doc": "The command arrives at a client that is connected to a server. Also command.c:12717 (cutscene), command.c:13107 (sermon topic object), command.c:14171 (building).",
+      "src": "command.c:12641"
     },
     {
       "from": "requested",
@@ -160,27 +160,27 @@
         "local_next++",
         "used_id = local_next"
       ],
-      "src": "command.c:6281",
+      "src": "command.c:12644",
       "doc": "There is no server, so the client is its own authority."
     },
     {
       "from": "adopted",
       "to": "requested",
       "event": "again",
-      "src": "command.c:6278",
+      "src": "command.c:12641",
       "doc": "The next creation request starts the same exchange."
     },
     {
       "from": "local",
       "to": "requested",
       "event": "again",
-      "src": "command.c:6281",
+      "src": "command.c:12644",
       "doc": "The next creation request is again numbered locally."
     }
   ],
   "notes": [
-    "Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3550-3552 and cm_ClientExEmployWorker.c:35-41).",
-    "The offline path for the crime id increments first and uses the new value (command.c:6281). Other record types let their allocator advance the counter.",
+    "Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:9232-9234 and command.c:12640-12646).",
+    "The offline path for the crime id increments first and uses the new value (command.c:12644). Other record types let their allocator advance the counter.",
     "Offline there is no server step: cm_FlushCommandQueue moves the request straight into the execute queue."
   ]
 }

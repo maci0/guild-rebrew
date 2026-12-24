@@ -9,7 +9,7 @@
   "stateVar": "lb_LobbyChanged",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
@@ -17,7 +17,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_InitSceneState.c",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_InitLobby",
       "module": "GOLDTL",
       "va": "0x004ce100",
@@ -131,7 +131,7 @@
         "removed_flag = 0"
       ],
       "doc": "A lobby session starts: the player id table and all scene entries are zeroed, lb_SessionState becomes 1 and the local client id and session parameter are stored.",
-      "src": "d3_InitSceneState.c:21"
+      "src": "lobbycommands.c:732"
     },
     {
       "from": "dirty",
@@ -141,7 +141,7 @@
         "removed_flag = 0"
       ],
       "doc": "Same reset. The init function does not clear the dirty flag.",
-      "src": "d3_InitSceneState.c:21"
+      "src": "lobbycommands.c:732"
     },
     {
       "from": "*",
@@ -153,7 +153,7 @@
         "ack = 1"
       ],
       "doc": "The host sent a new player id table (0x24 bytes), which replaces the local copy.",
-      "src": "d3_ApplyLobbySceneUpdate.c:44"
+      "src": "lobbycommands.c:922"
     },
     {
       "from": "*",
@@ -165,7 +165,7 @@
         "ack = 1"
       ],
       "doc": "The first two fields of an existing entry are overwritten (its id and the value at +0x18).",
-      "src": "d3_ApplyLobbySceneUpdate.c:51"
+      "src": "lobbycommands.c:929"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "ack = 1"
       ],
       "doc": "A new entry (a player or game joining the list) is copied into the first free slot.",
-      "src": "d3_ApplyLobbySceneUpdate.c:59"
+      "src": "lobbycommands.c:936"
     },
     {
       "from": "*",
@@ -190,7 +190,7 @@
         "removed_flag = kick_flag ? 1 : removed_flag"
       ],
       "doc": "An entry leaves the list and its slot is zeroed. When the record's second field is 1, g_9baa08 is set; its reader was not found.",
-      "src": "d3_ApplyLobbySceneUpdate.c:69"
+      "src": "lobbycommands.c:946"
     },
     {
       "from": "*",
@@ -202,7 +202,7 @@
         "ack = 1"
       ],
       "doc": "An existing entry is replaced as a whole. Types 4 and 5 do the same thing here.",
-      "src": "d3_ApplyLobbySceneUpdate.c:76"
+      "src": "lobbycommands.c:954"
     },
     {
       "from": "*",
@@ -217,7 +217,7 @@
         "lb_AppendChatLog"
       ],
       "doc": "A chat line (two ints and 0x40 bytes of text) is appended to the lobby chat log.",
-      "src": "d3_ApplyLobbySceneUpdate.c:87"
+      "src": "lobbycommands.c:965"
     },
     {
       "from": "clean",
@@ -228,7 +228,7 @@
         "ret = type > 6 || type < 0 ? 1 : (type == 2 ? -1 : -2)"
       ],
       "doc": "The record could not be applied: unknown type (1), no free slot (-1) or unknown entry id (-2). The result byte stays 2.",
-      "src": "d3_ApplyLobbySceneUpdate.c:49"
+      "src": "lobbycommands.c:927"
     },
     {
       "from": "dirty",
@@ -239,12 +239,12 @@
         "ret = type > 6 || type < 0 ? 1 : (type == 2 ? -1 : -2)"
       ],
       "doc": "Same failure results; an earlier change stays pending.",
-      "src": "d3_ApplyLobbySceneUpdate.c:49"
+      "src": "lobbycommands.c:927"
     }
   ],
   "notes": [
     "The reader that clears lb_LobbyChanged is not covered by this machine; lb_LobbyChanged and g_9baa08 are written only in these two files among the C sources searched.",
     "The entry field meanings (21 ints, a short and a byte) are not named in the source.",
-    "GOLDTL lb_ResetLobby (0x004ce150, RELOC, d3_ResetSceneState.c:43) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets lb_SessionState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves lb_LobbyChanged and g_9baa08 unchanged, so it does not change the state of this machine."
+    "GOLDTL lb_ResetLobby (0x004ce150, RELOC, d3_ResetSceneState.c:31) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets lb_SessionState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves lb_LobbyChanged and g_9baa08 unchanged, so it does not change the state of this machine."
   ]
 }

@@ -71,14 +71,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/rd_object.c",
+      "file": "src/Develop/Units/d3/rd_object.c",
       "function": "rd_object",
       "module": "GOLDTL",
       "va": "0x00447110",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_StartMovement.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "ch_StartMovement",
       "module": "GOLDTL",
       "va": "0x004c5da0",

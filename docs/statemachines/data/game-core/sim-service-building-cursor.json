@@ -109,7 +109,7 @@
         "sim_StartEntityQueryByType"
       ],
       "doc": "The character has a home and is sent there. Returns the home building. *sub is the id of the building's main object from sim_StartEntityQueryByType, or -1.",
-      "src": "sim.c:810"
+      "src": "sim.c:812"
     },
     {
       "from": "idle",
@@ -120,7 +120,7 @@
         "tries = 0xff"
       ],
       "doc": "A homeless character is sent to a public building, so the scan starts after the last one handed out.",
-      "src": "sim.c:821"
+      "src": "sim.c:823"
     },
     {
       "from": "scanning",
@@ -132,7 +132,7 @@
         "ret = 1"
       ],
       "doc": "A public building is found and the character is sent there. *sub = -1, *id = building id.",
-      "src": "sim.c:827"
+      "src": "sim.c:829"
     },
     {
       "from": "scanning",
@@ -143,7 +143,7 @@
         "ret = 0"
       ],
       "doc": "255 probes without a hit. The stored cursor is unchanged.",
-      "src": "sim.c:834"
+      "src": "sim.c:836"
     },
     {
       "from": "scanning",
@@ -154,12 +154,12 @@
         "tries--"
       ],
       "doc": "This record is empty or not a public building, try the next one.",
-      "src": "sim.c:833"
+      "src": "sim.c:835"
     }
   ],
   "notes": [
     "The stored cursor is idx + 1 without a wrap, so it can be 0x100. The next call then reads record 0x100, one past the table, before the index wraps. The model masks the start index instead.",
-    "The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:766) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.",
-    "sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:748)."
+    "The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:768) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.",
+    "sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:750)."
   ]
 }

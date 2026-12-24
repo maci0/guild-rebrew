@@ -15,14 +15,14 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c",
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendSetGraveOwner",
       "module": "GOLDTL",
       "va": "0x004f2a10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c",
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendExtendProductionTime",
       "module": "GOLDTL",
       "va": "0x004f2810",

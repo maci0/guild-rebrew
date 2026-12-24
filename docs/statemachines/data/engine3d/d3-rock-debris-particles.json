@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_UpdateRockDebrisParticles",
-      "file": "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00418210",
       "basis": "source"
@@ -98,7 +98,7 @@
         "rand"
       ],
       "doc": "A rock debris burst is requested: the chip is thrown out with random colour, direction and speed. Which game event asks for it is not covered by this machine. Random colour around the emitter colour, random offset and velocity. A launch speed outside 0.4..1.0 of emitter+0x10 in the xz plane is rescaled.",
-      "src": "d3_UpdateRockDebrisParticles.c:72"
+      "src": "d3_tools.c:2133"
     },
     {
       "from": "flying",
@@ -108,7 +108,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles.c:154",
+      "src": "d3_tools.c:2211",
       "doc": "The chip has faded out completely while still moving and is removed."
     },
     {
@@ -119,7 +119,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles.c:137",
+      "src": "d3_tools.c:2194",
       "doc": "The chip hit the ground with too little bounce left and stays where it landed."
     },
     {
@@ -141,7 +141,7 @@
         "alpha = alpha - fade"
       ],
       "doc": "The chip flies on and gravity pulls it down. vy -= dt * emitter+0x04 while vy is not exactly 0.",
-      "src": "d3_UpdateRockDebrisParticles.c:144"
+      "src": "d3_tools.c:2201"
     },
     {
       "from": "resting",
@@ -151,7 +151,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles.c:154",
+      "src": "d3_tools.c:2211",
       "doc": "The lying chip has faded out completely and is removed."
     },
     {
@@ -161,7 +161,7 @@
       "actions": [
         "alpha = alpha - fade"
       ],
-      "src": "d3_UpdateRockDebrisParticles.c:149",
+      "src": "d3_tools.c:2206",
       "doc": "The chip lies still and keeps getting fainter."
     }
   ],

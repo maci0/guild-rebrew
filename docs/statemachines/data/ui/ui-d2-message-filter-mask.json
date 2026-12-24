@@ -170,7 +170,7 @@
         "ret = (id >= 0x605 && id <= 0x60d) ? ((mask >> (id - 0x605)) & 1) : 0"
       ],
       "doc": "The bit of the id is reported. Ids outside the range report 0.",
-      "src": "d2_IsPrivilegeMessageEnabled.c:69"
+      "src": "d2_IsPrivilegeMessageEnabled.c:9"
     },
     {
       "from": "idle",

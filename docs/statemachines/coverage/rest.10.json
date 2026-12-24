@@ -68,11 +68,6 @@
     "reason": "Hashes a 5x5 height patch plus the context index and returns the matching GOLD floor tile cache entry, refreshing its last-use tick at entry+4."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FindFreeSceneEntry.c",
-    "verdict": "lookup",
-    "reason": "Returns the first scene entry (stride 0x57) whose first word is zero, or 0 when all eight are taken."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_FindGridCellOutsideRadius.c",
     "verdict": "stateless",
     "reason": "Searches walkable super-map cells in growing diamonds around a node and returns the nearest or farthest cell more than 30 units away."
@@ -151,16 +146,6 @@
     "verdict": "part-of",
     "machine": "d3-camera-control",
     "reason": "Animates the camera toward the clicked object, runs frame loops while d3_CameraAnimating is set, runs the default building interior, then restores the saved camera transform with d3_AnimateCameraToStoredTransform."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FormatDisplayMode.c",
-    "verdict": "stateless",
-    "reason": "Prints a display mode's width, height, refresh and depth into a buffer."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_FormatGuid.c",
-    "verdict": "stateless",
-    "reason": "Prints a GUID in the usual hex group layout into a buffer."
   },
   {
     "file": "src/Develop/Units/d3/d3_FormatModelVariantName.c",
@@ -275,11 +260,6 @@
     "reason": "Returns the water type of the run in the block's water table that contains the grid cell, -1 when none."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetFormatName.c",
-    "verdict": "lookup",
-    "reason": "Maps a surface format id 0x14 to 0x1f to its entry in d3_FormatNameTable."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_GetLastFrameFaceCount.c",
     "verdict": "stateless",
     "reason": "Getter for d3_LastFrameFaceCount."
@@ -298,11 +278,6 @@
     "file": "src/Develop/Units/d3/d3_GetLastRenderedVertexCount.c",
     "verdict": "stateless",
     "reason": "Getter for the rendered vertex count at 0x6b8044."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_GetLocalSceneEntry.c",
-    "verdict": "stateless",
-    "reason": "Wrapper that looks up the scene entry of the local client id."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetMaxVertexDistance.c",
@@ -357,11 +332,6 @@
     "reason": "Switches to scene context 0, transforms the object origin to world space and switches back to the saved context."
   },
   {
-    "file": "src/Develop/Units/d3/d3_GetSceneEntry.c",
-    "verdict": "stateless",
-    "reason": "Wrapper around lb_FindPlayerRecord."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_GetSceneMemorySize.c",
     "verdict": "part-of",
     "machine": "d3-resource-visit-marks",
@@ -371,11 +341,6 @@
     "file": "src/Develop/Units/d3/d3_GetScenePresetCount.c",
     "verdict": "lookup",
     "reason": "GOLD: maps a scene file version stamp to the number of preset slots (0, 4, 6 or 7)."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_GetSceneState.c",
-    "verdict": "stateless",
-    "reason": "Returns the fixed address 0x9baa00 of the scene state block."
   },
   {
     "file": "src/Develop/Units/d3/d3_GetSceneVersionSlotCount.c",
@@ -456,12 +421,6 @@
     "reason": "Visitor that d3_UpdateBuildingView runs over the scene: a node named with \"gate\" becomes pickable (pick_mask 1, bit 0x40 of +0x214 cleared), every other node gets pick_mask 0."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_InitLensFlareParticles.c",
-    "verdict": "part-of",
-    "machine": "d3-lens-flare-particles",
-    "reason": "Stores gravity, alpha decay and floor height in the lens flare system and marks every particle dead (bit 0 of +0x51 cleared) with a random warm color."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_InitMeshFaces.c",
     "verdict": "stateless",
     "reason": "Empty function, EXACT at GOLDTL 0x0044d3e0."
@@ -493,11 +452,6 @@
     "verdict": "part-of",
     "machine": "d3-sky-layer-alpha-fade",
     "reason": "Unless cutscenes are skipped, creates the cutscene sky dome as the active sky, adds one cloud layer and starts its transition to alpha 0xff over 10 units."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c",
-    "verdict": "stateless",
-    "reason": "GOLD: builds the 8, 16 and 32-bit snow mip chains from snow_256_ns (or a blank source) and smoothed random dither maps; a one-time asset build."
   },
   {
     "file": "src/Develop/Units/d3/d3_InitializeFloorGrid.c",
@@ -533,12 +487,6 @@
     "verdict": "part-of",
     "machine": "d3-daylight-phase",
     "reason": "Blends fog color and near/far distance between two of the six fog palette entries, applies it with d3_SetFog and records slotA in d3_ActiveFogPaletteIndex; d3_UpdateDaylightPhase calls it every phase step."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_InvalidateDeviceResources.c",
-    "verdict": "part-of",
-    "machine": "app-window-activation",
-    "reason": "GOLDDETL device-loss step called from d3_ResetDeviceObjects and d3_ReleaseGraphicsInterfaces: tells the font it lost the device and releases the shared vertex buffer."
   },
   {
     "file": "src/Develop/Units/d3/d3_InvalidateFloorChunks.c",
@@ -631,12 +579,6 @@
     "reason": "Frees any old path, reads an .oam keyframe path for a kind 3 or 4 object into a new 0x44-byte state at object+0x1d0 with the loop bit, start pose and starting record indexes (from the end when reverse bit 0x02 of +0x2d is set), and stamps the start tick."
   },
   {
-    "file": "src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c",
-    "verdict": "part-of",
-    "machine": "d3-path-anim-playback",
-    "reason": "GOLD body of d3_LoadObjectAnim: same .oam read and initial path state at object+0x1d0 with GOLD addresses."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_LoadObjectFile.c",
     "verdict": "stateless",
     "reason": "Opens an object file (or uses the given stream), reads one object or a counted list with rd_object, links siblings and attaches them under the parent; it clears d3_MissingLodFlag, which rd_object only ever sets and nothing reads."
@@ -661,11 +603,6 @@
     "file": "src/Develop/Units/d3/d3_LookupParserToken.c",
     "verdict": "lookup",
     "reason": "Returns the index (from 2) of a token name in a parser token table, -1 when absent."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LookupSceneEntry.c",
-    "verdict": "lookup",
-    "reason": "Returns the scene entry (stride 0x57) whose id matches, 0 for id 0."
   },
   {
     "file": "src/Develop/Units/d3/d3_MapWaterRangeIndex.c",
@@ -711,24 +648,9 @@
     "reason": "Multiplies two affine 4x4 matrices."
   },
   {
-    "file": "src/Develop/Units/d3/d3_NextVisibleSceneNode.c",
-    "verdict": "stateless",
-    "reason": "Returns the next sibling, skipping siblings without bit 0 of +0x214 when the node has no children."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_NormalizeVector.c",
     "verdict": "stateless",
     "reason": "Normalizes a 3D vector (zero for zero length); d3_ExtractBoxCenterAndAngles in the same file derives the center and Euler angles of a box from its eight corners."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ParseDisplayMode.c",
-    "verdict": "stateless",
-    "reason": "Parses width, height, refresh and depth of a display mode string."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ParseGuid.c",
-    "verdict": "stateless",
-    "reason": "Parses a GUID string into its fields."
   },
   {
     "file": "src/Develop/Units/d3/d3_ParseHasShadow.c",
@@ -932,11 +854,6 @@
     "verdict": "part-of",
     "machine": "d3-resource-visit-marks",
     "reason": "Precaches each texture of an object's material table once per pass: only when the visited bit (0x40 at +0x54, GOLD 0x80 at +0x68) is clear, then sets it."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_PresentFrame.c",
-    "verdict": "stateless",
-    "reason": "Calls the device Present method."
   },
   {
     "file": "src/Develop/Units/d3/d3_ProjectFloorCellBounds.c",
@@ -1207,12 +1124,6 @@
     "reason": "GOLD: frees the floor's mask and mip buffers and the raw geometry of all 64 chunks, clearing their counters, when floor geometry is released."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c",
-    "verdict": "part-of",
-    "machine": "d3-graphics-device-create",
-    "reason": "At shutdown invalidates device resources and releases the overlay font, the Direct3D device and the Direct3D object, clearing each pointer."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ReleaseLightSlot.c",
     "verdict": "part-of",
     "machine": "d3-cannon-projectile-slots",
@@ -1372,12 +1283,6 @@
     "reason": "Projects the object's bounds along the light onto the ground, stores the covered floor or supermap rectangle in the shadow record, and renders the object into the matching shadow render texture."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_RenderRainLines.c",
-    "verdict": "part-of",
-    "machine": "d3-rain-effect-options",
-    "reason": "Advances the drop count and wind transitions started by the rain options, updates the drops and draws them as line lists."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RenderRootSceneObjects.c",
     "verdict": "part-of",
     "machine": "d3-render-scene-frame",
@@ -1446,11 +1351,5 @@
     "file": "src/Develop/Units/d3/d3_UpdateAnimatedObjectLighting.c",
     "verdict": "stateless",
     "reason": "Recomputes the vertex colours of an animated object from the ambient and point lights; no state is kept."
-  },
-  {
-    "file": "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c",
-    "verdict": "part-of",
-    "machine": "dd-gold-display-mode-setup",
-    "reason": "Sets the GOLD display mode and creates its surfaces."
   }
 ]

@@ -221,12 +221,6 @@
     "reason": "Shuffles 12 scores offset by half the suitor's role level and stores three of them at +0xbc with money values scaled by the two persons' wealth at +0xc0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_SaveEvents.c",
-    "verdict": "part-of",
-    "machine": "ls-save-game",
-    "reason": "Writes all used action slots of he_ActionSlots, the used he_EventDeals entries and the live he_ApEvents slots to the savegame stream."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_ScheduleActionFromCurrentTime.c",
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
@@ -375,12 +369,6 @@
     "reason": "cut_InitCutsceneRegistry clears the 96 cutscene slots to id -1 and fills the 12 entry he_EventCallbacks table (run, prompt, event, check handler and flag per cutscene type) through cut_RegisterEventCallbacks."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_handlung_a.c",
-    "verdict": "part-of",
-    "machine": "action-kredit",
-    "reason": "Lists up to nine running Kredit (loan) actions 0x23 by borrower or by lender building, for the loan dialogs."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_salon_scenes.c",
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
@@ -448,11 +436,6 @@
     "file": "src/Develop/DieGildeAddOn/game/init_Betrieb.c",
     "verdict": "stateless",
     "reason": "One-time starting stock: for a category 1 or 4 building, computes how many units of its first product's inputs fit a 16000 (24000 for type 0x15) credit budget and puts them into the stock with sell-objekt commands."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c",
-    "verdict": "stateless",
-    "reason": "Builds at load time the table mapping each good to the building type that produces it, from fixed subtype seeds and the building prototypes' component lists; price evaluation reads it as constant data."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/init_EnsureObjektSceneContext.c",
@@ -881,12 +864,6 @@
     "reason": "Per-slot update handlers for ambient cats or dogs and sheep: when the animal is idle they mostly queue a standing, barking or grazing clip, otherwise queue walk actions (kind 0x2d) to one to three nearby walkable points."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/spiel_client_004f.c",
-    "verdict": "part-of",
-    "machine": "graveyard-plot-lifecycle",
-    "reason": "gv_RentGravePlot validates a rent request (graveyard category 0x1d, active slot, size 0 to 3), fills a free grave plot with holder, health and paid-until time, moves the fee to the graveyard owner and notifies him; gm_CalcScaledWealthValue is a log-scaled wealth helper for the death pact."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/sv_ResetSelectionState.c",
     "verdict": "part-of",
     "machine": "app-sv-click-target",
@@ -925,12 +902,6 @@
     "reason": "ch_FindCharacterByName and ch_FindCharacterByKey return the first of the 768 character slots whose model name (case-insensitive) or key at +0x34 matches."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c",
-    "verdict": "part-of",
-    "machine": "graveyard-plot-lifecycle",
-    "reason": "Frees a graveyard field slot's worker table (+0x1c) and entry table (+0x20), clearing both pointers, and then the slot itself; called when a graveyard is upgraded or freed."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c",
     "verdict": "part-of",
     "machine": "ui-d2-save-slot-list",
@@ -959,52 +930,16 @@
     "reason": "Frees the production settings list hp_ProdEntryList and sets it to 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadActionsAndEvents.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that frees all actions and reads back the action records (with message buffers and the 0xc/0xd payload fix-ups, actor slots from version 0x1002f), re-registers flagged events, then reads the event deals and AP event slots."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the alchemy draw cursors, steps, prototype index and RNG seed and the three draw slots with their essences, kind and recipe, then resets the alchemy state."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCameraBookmarks.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the camera bookmark count and each bookmark's hotkey scancode, scene id and entity id."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCommandQueue.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that restores the command queue node pool and its head and free lists (indices back to pointers), the client packet pool and queue head, the command tick, the 0x2000 or 0x8000 status entries, the sync window and the last created id slots."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCutscenes.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the planned cutscene slots (type, participants, payload) and fills a due time and host field that older save versions lack."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadGameMatrices.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the entity relation matrix and, from version 0x10036, the relation delta matrix, sized 0x100, 0x200 or 0x300 by save version."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the current and next historical office and ruler ids and the selected special office, setting all five to -1 if any read fails."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadHistoryState.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the chronicle active flag, reloads the history text, restores its cursor and due-entry offsets, the 16 event flags and the four history groups."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c",
@@ -1030,58 +965,10 @@
     "reason": "Reads a 160x120 RGB preview file and converts it into ls_SavePreviewPixels in the screen pixel format."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadStatsAndCrimeGrid.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the city statistics, population slope and targets, last population time, disaster state, 16 history samples, round tax history and the 8x8 crime grid cells."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadTabAndWeatherState.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the snow mode and the 24 hourly weather samples and, for save version 0x10050 or later, the weather wave and render slot blocks; older versions fail."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadTownData.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads the season price tables (0x3e entries per season unless the file gives a count) and the town records, then sets the town info text from _STADTAUSWAHL_<town>_INFO+0 or the town name."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
     "reason": "Load block that reads the weather wave values and five 24 entry weather curves."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_PrepareSavedSceneRefs.c",
-    "verdict": "part-of",
-    "machine": "ls-save-game",
-    "reason": "Save step that writes each building's id into its scene object (+0x204, Gold +0x200) and replaces the 0x8000 saved scene reference pointers with ids by kind (entity, record, building, cutscene) before the scene is written."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_ReadCharacterRecord.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Reads one saved character into a newly allocated character slot: name, scene building and object, flags, resource names, position, rotation, sitting flag 0x20, linked entity and the version-dependent attachment and looping animation names; clears flags 0x2004."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c",
-    "verdict": "part-of",
-    "machine": "ls-save-game",
-    "reason": "Save step that restores each building's scene object back pointer (+0x204) and turns the 0x8000 saved scene references from ids back into entity, record, building or cutscene pointers."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_ReloadAvatarStatesWrapper.c",
-    "verdict": "part-of",
-    "machine": "ls-avatar-slot-restore",
-    "reason": "Wrapper that calls ls_LoadAvatarStates for the savegame stream."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c",
-    "verdict": "part-of",
-    "machine": "ls-save-game",
-    "reason": "Save block that writes the person and graveyard-object character figures, then converts the character action queue links to indices, writes every queue entry whose character has a scene entity, and converts the links back to pointers."
   },
   {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c",
@@ -1101,25 +988,9 @@
     "reason": "Sets the given backdrop, captures the 160x120 preview and writes it as raw RGB to the named file."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadCharacter.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load block that reads person and object character records, re-creates their meshes in the right scene context with attachments, looping clips and carts, then reloads the 0x300 to 0x7d0 character action queue entries and relinks them to characters and their queues."
-  },
-  {
     "file": "src/Develop/DieGildeAddOnServer/exit_handler.c",
     "verdict": "stateless",
     "reason": "Handler that ignores its three arguments and returns 1."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c",
-    "verdict": "stateless",
-    "reason": "Gold-only writer of /gamedata/ai/alchemy.dfn: magic 'RmHa', then the alchemist player prototypes and the recipe prototypes; returns 0 on a write error."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/amt_GetOfficeScore.c",
-    "verdict": "stateless",
-    "reason": "Gold-only getter: returns role level + 1 of the person's office (1 without a template, 0 without an office) or, unless local_only, the higher score of the linked person."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CreateInfoPanelChild.c",
@@ -1192,22 +1063,10 @@
     "reason": "Script command, only for the active event context: prepares a voice for the named sample of a bank and starts it without fade."
   },
   {
-    "file": "src/Develop/Units/Msx/SetTrackVolume.c",
-    "verdict": "part-of",
-    "machine": "music-track-fade",
-    "reason": "Under msx_TrackLock looks up a music track by name and sets its volume through msx_SetTrackVolume, when the track driver is open."
-  },
-  {
     "file": "src/Develop/Units/Msx/StopSample.c",
     "verdict": "part-of",
     "machine": "voice-playback",
     "reason": "Script command that stops a voice immediately through sb_StopVoice and returns 0."
-  },
-  {
-    "file": "src/Develop/Units/Msx/StopTrackByName.c",
-    "verdict": "part-of",
-    "machine": "music-track-channel",
-    "reason": "Looks up a music track by name under msx_TrackLock and stops it with the given fade through msx_StopTrack, when the track driver is open."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/msx_ApplyAudioSettings.c",
@@ -1322,12 +1181,6 @@
     "reason": "Resets a registered sample handle to AIL defaults through AIL_init_sample, the step sb_AllocVoice uses to make a voice ready; -1 when uninitialised or unknown."
   },
   {
-    "file": "src/Develop/Units/Msx/msx_IsStreamIdle.c",
-    "verdict": "part-of",
-    "machine": "music-track-channel",
-    "reason": "Under msx_TrackLock reports whether a music track's stream has finished (AIL status 4); also returns 1 when the track driver is not open."
-  },
-  {
     "file": "src/Develop/Units/Msx/msx_PauseStream.c",
     "verdict": "part-of",
     "machine": "music-track-channel",
@@ -1367,11 +1220,6 @@
     "verdict": "part-of",
     "machine": "music-override",
     "reason": "Calls msx_RestoreMusicVolume unless cutscene skip mode is active."
-  },
-  {
-    "file": "src/Develop/Units/Msx/msx_SetAmbientVolume.c",
-    "verdict": "stateless",
-    "reason": "Under msx_TrackLock sets the ambient wave driver's master volume and stores it in msx_AmbientVolume, which no C function reads."
   },
   {
     "file": "src/Develop/Units/Msx/msx_SetMasterVolume.c",

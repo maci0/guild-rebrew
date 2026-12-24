@@ -131,7 +131,7 @@
       "file": "src/Develop/DieGildeAddOn/game/gm_HandleIncitingHatredPrivilege.c"
     },
     {
-      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",
@@ -139,7 +139,7 @@
     },
     {
       "function": "dd_BeginLines",
-      "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5b0",
       "basis": "source"

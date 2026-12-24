@@ -12,7 +12,7 @@
       "module": "GOLDTL",
       "va": "0x004ce210",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c"
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
     },
     {
       "function": "lb_ExPlayerReadyStatus",
@@ -26,7 +26,7 @@
       "module": "GOLDTL",
       "va": "0x004ce430",
       "basis": "source",
-      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c"
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
     },
     {
       "function": "ServerMainThread",
@@ -119,7 +119,7 @@
         "cm_EnqueueClientPacket"
       ],
       "doc": "The player toggles ready. The client sends command 0x5f, request 1.",
-      "src": "lb_RequestToggleReady.c:35"
+      "src": "lobbycommands.c:823"
     },
     {
       "from": "requested",
@@ -127,7 +127,7 @@
       "event": "server-recv",
       "guard": "valid",
       "doc": "The server accepts and tells everybody.",
-      "src": "lobbycommands.c:77"
+      "src": "lobbycommands.c:78"
     },
     {
       "from": "requested",
@@ -135,14 +135,14 @@
       "event": "server-recv",
       "guard": "!valid",
       "doc": "The server rejects the request (wrong state, foreign id or bad value) and tells only the sender.",
-      "src": "lobbycommands.c:62"
+      "src": "lobbycommands.c:63"
     },
     {
       "from": "refused",
       "to": "shown",
       "event": "client-recv",
       "doc": "The refusal arrives as packet type 2. The reject handler leaves the request failed.",
-      "src": "command.c:3474"
+      "src": "command.c:9118"
     },
     {
       "from": "accepted",
@@ -152,7 +152,7 @@
         "shown_ready = !shown_ready"
       ],
       "doc": "Each client writes the new mark into the player's row and redraws the lobby.",
-      "src": "d3_ApplyLobbySceneUpdate.c:51"
+      "src": "lobbycommands.c:929"
     },
     {
       "from": "shown",
@@ -160,7 +160,7 @@
       "event": "loop",
       "guard": "all_ready",
       "doc": "Every seat is taken and every player is ready, so the server starts the game.",
-      "src": "server.c:390"
+      "src": "server.c:373"
     },
     {
       "from": "shown",
@@ -168,7 +168,7 @@
       "event": "loop",
       "guard": "!all_ready",
       "doc": "Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself.",
-      "src": "server.c:326"
+      "src": "server.c:309"
     }
   ],
   "notes": [

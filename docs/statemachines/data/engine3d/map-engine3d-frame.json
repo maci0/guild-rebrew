@@ -24,7 +24,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_LockDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041dec0",
@@ -32,7 +32,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "d3_ClearSoftwareViewport",
       "module": "GOLD",
       "va": "0x0041e100",

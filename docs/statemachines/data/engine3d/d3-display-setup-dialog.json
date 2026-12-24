@@ -8,7 +8,7 @@
   "summary": "Dialog procedure of the display setup dialog. It fills the adapter list on WM_INITDIALOG, refills the mode list when the adapter selection changes and saves both selections to the registry on WM_CLOSE.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_DisplaySetupDlgProc",
       "module": "GOLDTL",
       "va": "0x0041adc0",

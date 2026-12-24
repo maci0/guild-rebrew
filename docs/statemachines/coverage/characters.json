@@ -115,11 +115,6 @@
     "machine": "ch-ani-morph"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_StartMovement.c",
-    "verdict": "machine",
-    "machine": "ch-start-movement-request"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c",
     "verdict": "machine",
     "machine": "ch-turn90-start"
@@ -235,7 +230,7 @@
     "machine": "rd-connect-building-to-supermap"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/rd_object.c",
+    "file": "src/Develop/Units/d3/rd_object.c",
     "verdict": "machine",
     "machine": "rd-object-reader"
   }

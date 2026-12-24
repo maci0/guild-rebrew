@@ -23,42 +23,42 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_SetMatchingSlotValue",
       "module": "GOLDTL",
       "va": "0x004eeb10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_HandleFireCommand",
       "module": "GOLDTL",
       "va": "0x004eec60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_CalcResearchStep",
       "module": "GOLDTL",
       "va": "0x004ecd50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_HasRecipeSlotCapacity",
       "module": "GOLDTL",
       "va": "0x004ec9a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_UnlockSlotRecipe",
       "module": "GOLDTL",
       "va": "0x004ee830",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_RequestSetMatchingSlotValue",
       "module": "GOLDTL",
       "va": "0x004eea30",
@@ -150,7 +150,7 @@
       "event": "learn",
       "guard": "!capacity",
       "doc": "The alchemist cannot hold more recipes: the third essence limits how many of the six slots may be used. The request is not even sent.",
-      "src": "ahm_UnlockSlotRecipe.c:33"
+      "src": "alchemistry_logic.c:1541"
     },
     {
       "from": "empty",
@@ -165,7 +165,7 @@
         "gm_RefreshLocalMarketStock"
       ],
       "doc": "A recipe is learned that needs no research. It is added to the laboratory's product list at once.",
-      "src": "alchemistry_logic.c:711"
+      "src": "alchemistry_logic.c:1601"
     },
     {
       "from": "empty",
@@ -179,7 +179,7 @@
         "gm_RefreshLocalMarketStock"
       ],
       "doc": "The first free slot takes the recipe id and its starting progress. The recipe's product is added to the laboratory's product list and the market stock is refreshed.",
-      "src": "alchemistry_logic.c:710"
+      "src": "alchemistry_logic.c:1600"
     },
     {
       "from": "research",
@@ -190,7 +190,7 @@
         "progress = new_pct"
       ],
       "doc": "Research finished: the recipe reaches full progress.",
-      "src": "ahm_SetMatchingSlotValue.c:10"
+      "src": "alchemistry_logic.c:1705"
     },
     {
       "from": "research",
@@ -200,7 +200,7 @@
         "progress = new_pct"
       ],
       "doc": "Research advanced. The new fraction replaces the old one.",
-      "src": "ahm_SetMatchingSlotValue.c:10"
+      "src": "alchemistry_logic.c:1705"
     },
     {
       "from": "complete",
@@ -211,7 +211,7 @@
         "progress = new_pct"
       ],
       "doc": "The handler stores whatever fraction is sent, so progress can also be lowered. No caller that does this was identified.",
-      "src": "ahm_SetMatchingSlotValue.c:10"
+      "src": "alchemistry_logic.c:1705"
     },
     {
       "from": "complete",
@@ -221,7 +221,7 @@
         "progress = new_pct"
       ],
       "doc": "Full progress is written again. Nothing changes for the player.",
-      "src": "ahm_SetMatchingSlotValue.c:10"
+      "src": "alchemistry_logic.c:1705"
     },
     {
       "from": "research",
@@ -234,7 +234,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The recipe is dropped while still in research. Its product leaves the laboratory's product list and the slot is free again.",
-      "src": "alchemistry_logic.c:748"
+      "src": "alchemistry_logic.c:1658"
     },
     {
       "from": "complete",
@@ -247,7 +247,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "A finished recipe is dropped. Its product leaves the laboratory's product list and the slot is free again.",
-      "src": "alchemistry_logic.c:748"
+      "src": "alchemistry_logic.c:1658"
     },
     {
       "from": "research",
@@ -260,7 +260,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The alchemist is dismissed and takes the unfinished recipe along.",
-      "src": "ahm_HandleFireCommand.c:31"
+      "src": "alchemistry_logic.c:1784"
     },
     {
       "from": "complete",
@@ -273,13 +273,13 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The alchemist is dismissed and the laboratory loses the finished recipe.",
-      "src": "ahm_HandleFireCommand.c:31"
+      "src": "alchemistry_logic.c:1784"
     }
   ],
   "notes": [
     "Research time: ahm_CalcResearchDuration gives 14400 plus (1 - recipe prototype +4) * 14400, so 14400 to 28800 for a prototype value from 1 down to 0, then reduced by up to half through essence 0 (constants 1.0, -14400.0 and 0.5 at 0x6628a0, 0x665280, 0x6628cc). ahm_CalcResearchStep scales it by (1 - essence2 * 0.5) and by the remaining progress and returns the progress gained for the time available.",
     "The unit of the 14400 base is not stated in the code.",
     "The percent variables stand for floats. The game stores 0.0 to 1.0.",
-    "The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken. The SERVER twin of ahm_AllocateEntitySlot (alchemistry_logic.c:672) calls gm_ObjectsAvailble where the client calls gm_RefreshLocalMarketStock."
+    "The learn request (ahm_UnlockSlotRecipe) also returns -1 without sending when ahm_CheckFlag fails or the recipe prototype is not found. The handler returns 0 when all six slots are taken. The SERVER twin of ahm_AllocateEntitySlot (alchemistry_logic.c:1562) calls gm_ObjectsAvailble where the client calls gm_RefreshLocalMarketStock."
   ]
 }

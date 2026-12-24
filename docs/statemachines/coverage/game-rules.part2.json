@@ -276,11 +276,6 @@
     "reason": "Predicate that checks an owner selector 0 to 7 against the entity; stores nothing."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsBuildingTypeAllowed.c",
-    "verdict": "lookup",
-    "reason": "Predicate on building type and owner; returns 0, 1 or 2 and stores nothing."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_LeaveEntityStateUnchanged.c",
     "verdict": "stateless",
     "reason": "Empty function body."
@@ -289,26 +284,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c",
     "verdict": "lookup",
     "reason": "Scans the 32 slot battle table for an id, with a tile score and an AI weight row selection in the same file; no stored state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MapClassToBuildingCategory.c",
-    "verdict": "lookup",
-    "reason": "Pure map from class to building category."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MapEntityToCategorySlot.c",
-    "verdict": "lookup",
-    "reason": "Pure map from a category number to a slot number."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c",
-    "verdict": "lookup",
-    "reason": "Pure map from job class to two skill numbers."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c",
-    "verdict": "lookup",
-    "reason": "Pure map from Zunft (guild) to building category."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_NotifyDomizilCallback.c",
@@ -336,16 +311,6 @@
     "reason": "Rolls one tavern guest into a scratch record; nothing carries over to the next call."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c",
-    "verdict": "machine",
-    "machine": "object-query-setup"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c",
-    "verdict": "stateless",
-    "reason": "One shot cleanup of an object: ends its pending action record, destroys its character and unlinks it from its building."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_ReplaceCardSlot.c",
     "verdict": "machine",
     "machine": "card-deck-slot"
@@ -354,11 +319,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c",
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ResetWarehouseStock.c",
-    "verdict": "stateless",
-    "reason": "Sets the quantity of warehouse goods to 2."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c",
@@ -463,18 +423,6 @@
     "reason": "Holds gm_UpdateAllTitles, the loop that calls gm_AdvanceTitle for every character."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c",
-    "verdict": "part-of",
-    "machine": "town-season-price-update",
-    "reason": "Gold twin of gm_UpdateAllTownSeasonPrices, the loop over the towns."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
-    "verdict": "part-of",
-    "machine": "town-season-price-update",
-    "reason": "Loop that calls the price update for every town."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
     "verdict": "machine",
     "machine": "ambient-animal-slot"
@@ -505,18 +453,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c",
     "verdict": "part-of",
     "machine": "city-population"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c",
-    "verdict": "part-of",
-    "machine": "town-season-price-update",
-    "reason": "Gold twin of gm_UpdateTownSeasonPrices."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c",
-    "verdict": "part-of",
-    "machine": "market-foreign-slot",
-    "reason": "Gold twin of gm_UpdateMarketStockSlots."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c",
@@ -560,29 +496,14 @@
     "reason": "Recomputes +0x20 on every graveyard object from scratch: clears it and sets value 1 (bit 0) when a role 1 character of that graveyard object has bit 0 of +0x1b4 set. The old value is not read."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
-    "verdict": "machine",
-    "machine": "market-foreign-slot"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c",
     "verdict": "machine",
     "machine": "owner-building-round-pass"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateResidenceOwnerDecor.c",
-    "verdict": "stateless",
-    "reason": "Refreshes the decoration meshes of a residence from the current owner data."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
     "verdict": "machine",
     "machine": "combat-unit-task"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c",
-    "verdict": "machine",
-    "machine": "town-season-price-update"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
@@ -615,16 +536,6 @@
     "verdict": "machine",
     "machine": "entity-turn-event-dispatch",
     "reason": "Primary source of entity-turn-event-dispatch."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_hire_wages.c",
-    "verdict": "lookup",
-    "reason": "Maps a building category to a guild slot and returns the hire wage times 3 or 9."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_stat_range.c",
-    "verdict": "lookup",
-    "reason": "Pure switch maps from job or building category numbers to category and id values."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",

@@ -13,14 +13,14 @@
       "module": "GOLDTL",
       "va": "0x004c4940",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_EnqueueCommand",
       "module": "GOLDTL",
       "va": "0x004c49f0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     }
   ],
   "variables": [
@@ -102,7 +102,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_PollCommandQueue.c:16",
+      "src": "command.c:2877",
       "doc": "Single player has no socket to read."
     },
     {
@@ -112,7 +112,7 @@
       "calls": [
         "nt_Recv"
       ],
-      "src": "cm_PollCommandQueue.c:18",
+      "src": "command.c:2879",
       "doc": "Multiplayer: ask the socket for data."
     },
     {
@@ -122,8 +122,8 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "No further complete packet is available right now. Also the loop exit at cm_PollCommandQueue.c:31.",
-      "src": "cm_PollCommandQueue.c:21"
+      "doc": "No further complete packet is available right now. Also the loop exit at command.c:2892.",
+      "src": "command.c:2882"
     },
     {
       "from": "receiving",
@@ -137,7 +137,7 @@
         "cm_EnqueueCommand",
         "nt_CloseClientConnection"
       ],
-      "src": "cm_PollCommandQueue.c:27",
+      "src": "command.c:2888",
       "doc": "A packet arrived and could not be stored because the command memory is used up."
     },
     {
@@ -151,14 +151,14 @@
         "cm_EnqueueCommand",
         "nt_Recv"
       ],
-      "src": "cm_PollCommandQueue.c:26",
+      "src": "command.c:2887",
       "doc": "A complete packet is put at the end of the execute queue and the next one is requested."
     },
     {
       "from": "pool-full",
       "to": "idle",
       "event": "return",
-      "src": "cm_PollCommandQueue.c:27",
+      "src": "command.c:2888",
       "doc": "The caller is told about the failure."
     }
   ]

@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "gm_AllocClientSpieler",
       "module": "GOLD",
       "va": "0x00507690",
@@ -36,7 +36,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "gm_ApplyRandomEntityDefect",
       "module": "GOLDTL",
       "va": "0x00508540",

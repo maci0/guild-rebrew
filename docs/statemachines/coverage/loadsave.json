@@ -11,12 +11,6 @@
     "machine": "ls-avatar-slot-restore"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Block reader for the buildings step. Its only state write clamps a saved building state above 4 to 2."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c",
     "verdict": "part-of",
     "machine": "ls-load-savegame",
@@ -40,35 +34,14 @@
     "reason": "Also a source of ls-net-sync-flags."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c",
-    "verdict": "machine",
-    "machine": "ls-load-savegame"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c",
-    "verdict": "machine",
-    "machine": "ls-send-game"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
     "verdict": "machine",
     "machine": "ls-load-network-game"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c",
-    "verdict": "machine",
-    "machine": "ls-save-game"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c",
     "verdict": "machine",
     "machine": "ls-save-network-game"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c",
-    "verdict": "part-of",
-    "machine": "ls-net-sync-flags",
-    "reason": "Handler that ORs the server's payload byte into nt_NetSyncFlags."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c",

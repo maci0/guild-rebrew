@@ -17,7 +17,7 @@
     },
     {
       "function": "amt_HandleOfficeAction",
-      "file": "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLD",
       "va": "0x004e9ce0",
@@ -146,41 +146,41 @@
         "gm_RandomFloat01"
       ],
       "doc": "The success roll is made first, before the request is checked.",
-      "src": "aemter.c:4584"
+      "src": "aemter.c:5003"
     },
     {
       "from": "route",
       "to": "dismiss",
       "guard": "office == 0x1e",
       "doc": "The actor is master of guild office 0x1e.",
-      "src": "aemter.c:4587"
+      "src": "aemter.c:5006"
     },
     {
       "from": "route",
       "to": "discord",
       "guard": "office == 0x1f || office == 0x21",
       "doc": "The actor is master of guild office 0x1f or 0x21.",
-      "src": "aemter.c:4648"
+      "src": "aemter.c:5067"
     },
     {
       "from": "route",
       "to": "favour",
       "guard": "office == 0x20",
       "doc": "The actor is master of guild office 0x20.",
-      "src": "aemter.c:4649"
+      "src": "aemter.c:5068"
     },
     {
       "from": "route",
       "to": "refused",
       "doc": "The actor holds no guild master office, so he has no intrigue.",
-      "src": "aemter.c:4650"
+      "src": "aemter.c:5069"
     },
     {
       "from": "dismiss",
       "to": "refused",
       "guard": "target_kind != 1 || !target_valid",
       "doc": "The dismissal needs a living office holder other than the actor as target.",
-      "src": "aemter.c:4588"
+      "src": "aemter.c:5007"
     },
     {
       "from": "dismiss",
@@ -199,7 +199,7 @@
       ],
       "returns": "1",
       "doc": "A status 4 command removes the target from his office and closes the seat. A player target gets text 0x1684, other players 0x1682, the acting player 0x1680.",
-      "src": "aemter.c:4605"
+      "src": "aemter.c:5024"
     },
     {
       "from": "dismiss",
@@ -215,14 +215,14 @@
       ],
       "returns": "-1",
       "doc": "The target keeps his office. A player target gets text 0x1685, other players 0x1683, the acting player 0x1681.",
-      "src": "aemter.c:4627"
+      "src": "aemter.c:5046"
     },
     {
       "from": "favour",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "aemter.c:4652"
+      "src": "aemter.c:5071"
     },
     {
       "from": "favour",
@@ -243,7 +243,7 @@
       ],
       "returns": "1",
       "doc": "The relation between the actor and every other holder of the group rises by ((random + 1) * skill 4 * 15 + 5) * 2.55. Players get text 0x167a, the acting player 0x1678.",
-      "src": "aemter.c:4660"
+      "src": "aemter.c:5079"
     },
     {
       "from": "favour",
@@ -259,14 +259,14 @@
       ],
       "returns": "-1",
       "doc": "Nothing changes in the group. Players get text 0x167b, the acting player 0x1679.",
-      "src": "aemter.c:4687"
+      "src": "aemter.c:5106"
     },
     {
       "from": "discord",
       "to": "refused",
       "guard": "target_kind != 4 || !target_valid",
       "doc": "The intrigue needs an office group 1 to 6 as target.",
-      "src": "aemter.c:4702"
+      "src": "aemter.c:5121"
     },
     {
       "from": "discord",
@@ -287,7 +287,7 @@
       ],
       "returns": "1",
       "doc": "For every pair of holders in the group, leaving out the actor, the relation drops by the same formula in both directions. Holders who are players get text 0x1672, other players 0x1670, the acting player 0x166e.",
-      "src": "aemter.c:4710"
+      "src": "aemter.c:5129"
     },
     {
       "from": "discord",
@@ -304,7 +304,7 @@
       ],
       "returns": "-1",
       "doc": "The holders' relations stay as they were. Holders who are players get text 0x1673, other players 0x1671, the acting player 0x166f.",
-      "src": "aemter.c:4752"
+      "src": "aemter.c:5176"
     }
   ],
   "notes": [

@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "dd_BeginLines",
-      "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5b0",
       "basis": "source"
@@ -39,7 +39,7 @@
     },
     {
       "function": "dd_EnumDevicesCallback",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c460",
       "status": "RELOC",
@@ -47,7 +47,7 @@
     },
     {
       "function": "dd_LockPrimarySurface",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041ddb0",
       "basis": "source"
@@ -69,7 +69,7 @@
     },
     {
       "function": "ls_WaitAndLoadNetSave",
-      "file": "src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "module": "GOLDTL",
       "va": "0x00525b40",
       "basis": "source"

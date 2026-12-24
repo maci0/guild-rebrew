@@ -111,7 +111,7 @@
       "to": "absent",
       "event": "context-switch",
       "doc": "The new scene has terrain and there was no interior shadow map, so nothing is needed.",
-      "src": "d3_interface.c:692"
+      "src": "d3_interface.c:691"
     },
     {
       "from": "present",
@@ -122,7 +122,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_interface.c:685"
+      "src": "d3_interface.c:684"
     },
     {
       "from": "present",
@@ -132,7 +132,7 @@
         "gv_Free3Fields"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
-      "src": "d3_interface.c:693"
+      "src": "d3_interface.c:692"
     },
     {
       "from": "present",

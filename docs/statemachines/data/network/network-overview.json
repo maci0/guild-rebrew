@@ -8,7 +8,7 @@
   "summary": "Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",

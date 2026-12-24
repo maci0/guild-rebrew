@@ -123,7 +123,7 @@
         "CreateThread",
         "ServerMainThread"
       ],
-      "src": "server.c:202",
+      "src": "server.c:185",
       "doc": "The host game starts the server and the thread begins to run."
     },
     {
@@ -134,14 +134,14 @@
         "ret = 0"
       ],
       "doc": "CreateThread failed. The handle stays 0.",
-      "src": "server.c:203"
+      "src": "server.c:186"
     },
     {
       "from": "not-started",
       "to": "not-started",
       "event": "exit",
       "doc": "Exit returns at once when the handle is 0.",
-      "src": "server.c:215"
+      "src": "server.c:198"
     },
     {
       "from": "running",
@@ -150,7 +150,7 @@
       "actions": [
         "shutdown_requested = 1"
       ],
-      "src": "server.c:218",
+      "src": "server.c:201",
       "doc": "The host game asks the server to stop and waits for it."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "srv_CleanupSockets"
       ],
-      "src": "server.c:819",
+      "src": "server.c:802",
       "doc": "The server stopped by itself after an error or because the host left the lobby."
     },
     {
@@ -174,15 +174,15 @@
         "TerminateThread",
         "CloseHandle"
       ],
-      "doc": "The thread clears the flag and returns (server.c:658). Exit leaves its wait loop (server.c:221) and terminates the thread handle (server.c:223).",
-      "src": "server.c:657"
+      "doc": "The thread clears the flag and returns (server.c:641). Exit leaves its wait loop (server.c:204) and terminates the thread handle (server.c:206).",
+      "src": "server.c:640"
     },
     {
       "from": "stopping",
       "to": "exit-blocked",
       "event": "thread-aborts",
       "doc": "The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends.",
-      "src": "server.c:819"
+      "src": "server.c:802"
     },
     {
       "from": "thread-ended",
@@ -191,14 +191,14 @@
       "actions": [
         "shutdown_requested = 1"
       ],
-      "src": "server.c:218",
+      "src": "server.c:201",
       "doc": "The host game asks an already ended server to stop and waits for an answer that cannot come."
     }
   ],
   "notes": [
-    "The flag is cleared only at server.c:658, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (server.c:307, server.c:440) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.",
-    "The send loop (server.c:493) and the player allocation loop (server.c:602) do not test the flag.",
+    "The flag is cleared only at server.c:641, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (server.c:290, server.c:423) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.",
+    "The send loop (server.c:476) and the player allocation loop (server.c:585) do not test the flag.",
     "exit-blocked follows from the code paths above. It was not observed at run time.",
-    "SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (server.c:222)."
+    "SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (server.c:205)."
   ]
 }

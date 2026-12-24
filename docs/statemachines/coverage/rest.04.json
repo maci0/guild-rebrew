@@ -12,33 +12,10 @@
     "reason": "New-game setup reached through gm_InitCityAndTradeState: hands buildings and homes to the starting dynasties, staffs city buildings 0xb to 0xd and 0x10, seeds random mutual affinities and ensures the standing city actions."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_InitTownGoodsTable.c",
-    "verdict": "part-of",
-    "machine": "town-season-price-update",
-    "reason": "Resets the 0x55 goods slots of one town from the template, recomputing target stock or production supply and the base price that the season price update later reads."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c",
-    "verdict": "part-of",
-    "machine": "app-engine-open",
-    "reason": "Engine start step that allocates the building and object prototype and instance tables, loads A_Geb.dat and A_Obj.dat and returns -1 to -6 on the failing step."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_InitializeShopInventory.c",
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Map-load step that stocks every kind 0x47 estate's buy (0x1db) and sell (0x1dc) shop with the town variant's 16 goods."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsActiveWithoutThievesGuild.c",
-    "verdict": "stateless",
-    "reason": "Returns 1 when the entity's +0x1b1 flag is set and no category 4 building in the instance table names it as owner at +0x65."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsEligibleHeir.c",
-    "verdict": "part-of",
-    "machine": "action-character-death",
-    "reason": "Heir test used by gm_SelectEntityHeir: accepts a child slot or a same-age same-family peer only when no older living heir or parent blocks it."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_IsEntityAtBuilding.c",
@@ -68,37 +45,10 @@
     "reason": "Guard that lets this client simulate an entity only when offline, the entity is a player or hashes to the local shard, and flags 0x3000 at +0x1cc are clear."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsRawItem.c",
-    "verdict": "lookup",
-    "reason": "Maps an object prototype's kind to 1 for the raw material kinds 1, 3, 4, 0xb, 0x1a, 0x1b and 0x1c."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c",
-    "verdict": "stateless",
-    "reason": "Returns whether the slot entry's id at +4 is not -1."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_IsWarehouse.c",
-    "verdict": "lookup",
-    "reason": "Maps a building's prototype category to 1 when it is 10 (warehouse)."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_IssueEscapeOrder.c",
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Converts the target object's position to map cells and sends a cutscene entity slot update with order 3 for the unit, the escape order of the combat cutscene."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_LiquidateEntityAssets.c",
-    "verdict": "part-of",
-    "machine": "cut-pleite-cutscene",
-    "reason": "Bankruptcy and death settlement: hands all but the best residence to the city, moves the treasury to the city, strips linked objects, pays 1500 units back and optionally resets the entity's stats, then writes the report text."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_LiquidateEntityEstate.c",
-    "verdict": "part-of",
-    "machine": "cut-pleite-cutscene",
-    "reason": "GOLD edition of gm_LiquidateEntityAssets with literal addresses; same estate transfer, payout, optional stat reset and report text."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_LoadCityIniData.c",
@@ -138,16 +88,6 @@
     "reason": "Kills orphaned old commoners when the town is over 652.8 active entities, promotes kind 8 children with dead parents to kind 3, and spawns new kind 0x10 and kind 3 NPCs with starting money when the population is low."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MatchCraftedItemKind.c",
-    "verdict": "lookup",
-    "reason": "Maps an object prototype's kind to itself when it is one of 15 listed craftable kinds, else 0."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c",
-    "verdict": "stateless",
-    "reason": "Returns 1 when the needle id appears among the first gm_PowerOfTwoMasks[*list] 0x44 byte entries of the list."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c",
     "verdict": "stateless",
     "reason": "Candidate filter for ai_SelectRankedCandidates: rejects a target by slot, office, kind, gender, family, age, flag bits and a favor window given in the query."
@@ -157,11 +97,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-choose-mission-warning",
     "reason": "Advances the mission LCG gm_RandomSeed (seeded by d2_RunChooseMissionWarning and ls_StartNetworkGame) and returns the high word modulo 0x7fff and n."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ModifyHealth.c",
-    "verdict": "stateless",
-    "reason": "Wrapper that forwards to cm_RequestModifyHealth."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c",
@@ -361,11 +296,6 @@
     "reason": "Effect handler: picks a target and records one (two with object 0x2c5 active) random category 2 crime in force against it with the user as accuser."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c",
-    "verdict": "stateless",
-    "reason": "Converts an unpacked game time into the packed form: year plus 1400, season times 3 plus 1, and the copied hour, minute and tick fields."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_PauseGameSimulation.c",
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots",
@@ -470,25 +400,9 @@
     "reason": "Wrapper that returns gm_GetSeason for the given clock."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RandomizeIntArray.c",
-    "verdict": "stateless",
-    "reason": "Shuffles an int array in place with n/2 plus n/4 random swaps."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RankPlayers.c",
-    "verdict": "stateless",
-    "reason": "Scores up to 8 dynasties by skills, title, offices, average favor and wealth into rank rows for the ranking and compare dialogs."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_RebuildCrimeGrid.c",
     "verdict": "stateless",
     "reason": "Clears and recomputes the 8 by 8 crime heat grid from all crime records near non-city buildings; nothing is kept between calls (GOLD body RELOC)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RebuildLoadedReferences.c",
-    "verdict": "part-of",
-    "machine": "ls-load-savegame",
-    "reason": "Load step that turns saved ids back into pointers: city and market entities, entity links, object owner chains, scene object handlers, action and reference tables."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_RecordAssassinEvidence.c",
@@ -501,16 +415,6 @@
     "verdict": "part-of",
     "machine": "round-update",
     "reason": "Round step that sends each living person's three income slots, wealth and a wealth-trend float at +0x1e4, and decays desire 3 by 5 percent, stepping the command queue every 64 commands."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RemoveObjectQuantity.c",
-    "verdict": "stateless",
-    "reason": "Subtracts a quantity of one object type from an entity's, object's or building's list and removes the entry when it reaches 0."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RemoveObjectWrapper.c",
-    "verdict": "stateless",
-    "reason": "Removes an object type from the list at +0x5d and maps result -2 to -3, otherwise 0."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_RemoveSpecialTableItems.c",
@@ -559,11 +463,6 @@
     "reason": "Clears the 8 cannon tower slots to id -1 with unit scales, stamps the cannon update time and resets the cannon UI state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ResolveEntityOwnerBuilding.c",
-    "verdict": "stateless",
-    "reason": "Resolves the id at +0xa to an entity or, for a building, to the entity slot of its owner."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_ResolveHeadSetIcons.c",
     "verdict": "machine",
     "machine": "gm-head-set-icon-cache",
@@ -594,12 +493,6 @@
     "reason": "GOLD edition of gm_ResumeGame: unpauses the game clock timer slot and the paused character animations."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c",
-    "verdict": "part-of",
-    "machine": "action-captive-release-offer",
-    "reason": "Guard roll: succeeds when favor/100 times numerator over denominator beats a random value plus 0.15."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_RollSkill3Contest.c",
     "verdict": "stateless",
     "reason": "Returns 1 when a random value is at most a's skill 3 minus half of b's plus 0.1; no caller is known in the C sources."
@@ -621,16 +514,6 @@
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-1d-38",
     "reason": "Event handler that, unless object 0x290 protects the victim, destroys one of the victim's trade shipments, restamps its action and reports the lost value."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c",
-    "verdict": "stateless",
-    "reason": "Returns whether the two records' second words (ids) are equal."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ScoreBuildingSlotChain.c",
-    "verdict": "stateless",
-    "reason": "Scores in percent how many of a building's production chain components it actually holds."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c",
@@ -666,12 +549,6 @@
     "reason": "Data setter used by amt_InitOfficeHolders: writes a new age to +10 and rescales the health float at +0x1c for the added years."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SetEntityLevel.c",
-    "verdict": "part-of",
-    "machine": "cm-command-dispatch-40-5f",
-    "reason": "Command handler action that sets a person's profession level at +0x164, clears +0x174 on a change, records the old and new level in the dynasty table and raises d2_BuildingUiRefreshNeeded."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_SetFirstMissionJob.c",
     "verdict": "part-of",
     "machine": "action-mission-check",
@@ -701,11 +578,6 @@
     "reason": "Installs the impact callback and context of a cannon tower slot, defaulting to gm_NotifyDomizilCallback with the slot's state record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ShuffleBytes.c",
-    "verdict": "stateless",
-    "reason": "Fills a byte array with 0..count-1 and shuffles it with count/2 plus count/4 random swaps."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c",
     "verdict": "machine",
     "machine": "action-sim-wirtshaus",
@@ -715,11 +587,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c",
     "verdict": "stateless",
     "reason": "Searches up to 16 times for a launch speed and angle within bounds whose range hits the target within 2.5 units, returning bearing, speed, angle and the launch vectors, or -1."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SortEntitiesByName.c",
-    "verdict": "stateless",
-    "reason": "Sorts entity ids by their formatted title and name with a pairwise swap sort unless the flag is set."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_SpawnAmbientCat.c",
@@ -734,26 +601,6 @@
     "reason": "Fills an ambient animal slot with a sheep (kind 4) created at a random dummy_SHEEP point, unpickable and running action 0x38."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SumBuildingComponentValues.c",
-    "verdict": "stateless",
-    "reason": "Sums the component values of a building prototype's components of one kind."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SumContainerCredits.c",
-    "verdict": "stateless",
-    "reason": "Sums the quantity of all kind 9 (money) objects in a container."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SumContainerGold.c",
-    "verdict": "stateless",
-    "reason": "Sums the int at +0xe of all kind 9 (money) objects in a container."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_SumQueryEntryValues.c",
-    "verdict": "stateless",
-    "reason": "Sums the quantity of all kind 9 (money) objects in a list."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c",
     "verdict": "stateless",
     "reason": "Counts buildings of a kind (or all) and how many belong to dynasty members, with the share as a float."
@@ -764,20 +611,10 @@
     "reason": "Counts buildings of a kind (or all) and how many belong to the given entity slot, with the share as a float."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_TradeUnitsToAmount.c",
-    "verdict": "stateless",
-    "reason": "Multiplies an amount by the per-town factor in the character stat record table."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_TransferAndSellAssets.c",
     "verdict": "part-of",
     "machine": "action-razzia",
     "reason": "Plunder step of a raid or combat win: takes 7 to 12 percent of the victim's money (capped) and 80 to 99 percent of each stock item for the winner, adding the loot value to the winner's table +0x1c."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_UnpackGameTimestamp.c",
-    "verdict": "stateless",
-    "reason": "Converts a packed game time back into year minus 1400, season, day and tick fields."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_UseSkillModifier82Stats0And4.c",
@@ -822,11 +659,6 @@
     "reason": "Mission condition helpers: whether the person owns a mature (age beyond the threshold) category 2 building, and whether three buildings of the person's trade hold every component."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_building_slot_objects.c",
-    "verdict": "stateless",
-    "reason": "Lists a building prototype's component object ids, all or those after a given component up to the next kind 2 or 6 entry, skipping kind 0x21 in the count."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/aip_exec_privileges.c",
     "verdict": "part-of",
     "machine": "ai-run-social-methods",
@@ -856,34 +688,6 @@
     "reason": "Returns whether an entity slot is in use, has a nonzero byte at +8 and is a living person (kind 5, 6 or 7) or an active building (kind 0)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c",
-    "verdict": "stateless",
-    "reason": "Returns 0 when gm_MapEntityStatRange gives 10 to 14 and 2 otherwise, plus a stub that always returns 2."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c",
-    "verdict": "part-of",
-    "machine": "town-season-price-update",
-    "reason": "Computes a town season slot's target stock from population and its production supply from producing buildings, both read by the season price update."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_werbung_steps.c",
-    "verdict": "part-of",
-    "machine": "action-courtship",
-    "reason": "gm_CalcWerbungSteps gives the 2 to 15 courtship steps from wealth gap, favor, age and attributes, halved by privilege 0x10; also holds the entity age getter."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c",
-    "verdict": "part-of",
-    "machine": "ai-master-production",
-    "reason": "Picks a random free graveyard field and sends the worker allocation command, called by ai_TryHireWorker in the graveyard upkeep step."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c",
-    "verdict": "stateless",
-    "reason": "Sums fixed bonuses for seven graveyard upgrade objects present and scales the total by 0.0125."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gv_CalcGravePrice.c",
     "verdict": "stateless",
     "reason": "Prices a grave from the person's wealth on a log10 scale by tier and appearance byte and returns the graveyard owner's share through out."
@@ -904,17 +708,6 @@
     "reason": "Counts kind 0x14 workers whose home is this graveyard and returns whether the count is below the prototype's two capacity fields, or -1 for a non-graveyard."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c",
-    "verdict": "part-of",
-    "machine": "entity-kind-lifecycle",
-    "reason": "gm_DecayServantHealth lowers a kind 0x14 servant's health by its decay less graveyard upgrades (all of it without a non-city owner) and returns 1 so gm_AgeAndUpdateEntity clears the alive byte."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_EnqueueSlotCommand.c",
-    "verdict": "stateless",
-    "reason": "Wraps a 0x1f byte graveyard slot request in command 0x60 and enqueues the client packet."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gv_FindEntityGraveSlot.c",
     "verdict": "stateless",
     "reason": "Scans the 256 building instances for a graveyard with a slot entry holding the entity's id and returns building and slot."
@@ -930,73 +723,12 @@
     "reason": "Returns the valid grave slot with the lowest condition byte below the limit, for a non-city owned graveyard with the required object."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c",
-    "verdict": "lookup",
-    "reason": "Maps a 20-byte entry pointer to its index in the owner's array for its kind 0 to 3, else -1."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_IsSameField.c",
-    "verdict": "stateless",
-    "reason": "GOLD slot filter that matches a slot's word at +8 against the entity's slot index unless it is 0x7fff."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c",
-    "verdict": "stateless",
-    "reason": "Finds the building slot entry whose id equals the given record's id, or 0 for a missing or -1 id."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c",
-    "verdict": "stateless",
-    "reason": "Slot filter that matches a slot's word at +8 against the entity's slot index unless it is 0x7fff."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gv_PickMaxFieldEntry.c",
     "verdict": "stateless",
     "reason": "Returns the id of the used 0x44 byte entry with the largest sum of its five attribute bytes, or -1."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c",
-    "verdict": "stateless",
-    "reason": "Returns a used field entry of a level 1 to 3 graveyard, scanning cyclically from a random index."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c",
-    "verdict": "part-of",
-    "machine": "graveyard-section-flags",
-    "reason": "Sends graveyard slot request 4 with owner, building and section type, which the activate-section handler applies to the section flags."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c",
-    "verdict": "part-of",
-    "machine": "cm-graveyard-command-dispatch",
-    "reason": "Despite its name, sends graveyard sub command 0 (bury) with the dead person's id, the graveyard and the slot type and index."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c",
-    "verdict": "part-of",
-    "machine": "cm-graveyard-command-dispatch",
-    "reason": "Sends graveyard sub command 1 (rent a plot) with renter, graveyard, slot type, duration and price."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c",
-    "verdict": "part-of",
-    "machine": "graveyard-plot-lifecycle",
-    "reason": "Sends graveyard sub command 5 with a condition delta for one plot slot, which gv_UpdateGraveCondition applies."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-friedhof-gehilfen-dialog",
-    "reason": "For a non-city owned graveyard records crime 0x1b against the owner and sends the gravedigger allocation command for a field slot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-friedhof-dialog",
-    "reason": "Sends the move-slot request with payer, building, source and destination work types and cost."
-  },
-  {
-    "file": "src/Develop/Units/d3/gv_SpawnIfPending.c",
+    "file": "src/Develop/Units/d3/d3_ReleaseModelIfUsed.c",
     "verdict": "part-of",
     "machine": "anm-queued-animal-models",
     "reason": "GoldTL and GoldDETL only, no GOLD build: calls gv_SpawnEntities for a building whose pending spawn count at +0x1e0 is positive."
@@ -1118,12 +850,6 @@
     "verdict": "part-of",
     "machine": "action-kredit",
     "reason": "Ends every created or replicated kind 0x23 loan whose borrower at +0xb0 is the cleaned-up entity through he_AbortActionIfFlag2."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c",
-    "verdict": "part-of",
-    "machine": "action-0x95-ahm-unlock-recipe",
-    "reason": "Stamps the end time and sends -2 for every kind 0x95 to 0x97 laboratory action on the given building."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_CharacterBehavior.c",

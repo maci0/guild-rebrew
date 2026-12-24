@@ -107,7 +107,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:40-43 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:31) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9831-9834 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9822) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set."
     }
   ],
   "events": [
@@ -540,6 +540,6 @@
   "notes": [
     "State 3 falls through the generic branch at he_RunAction0x6f.c:89 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
     "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:138 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
-    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:4115) and twice by spiel.c:5369-76."
+    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:6964) and twice by spiel.c:10154-76."
   ]
 }

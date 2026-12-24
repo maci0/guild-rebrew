@@ -9,35 +9,35 @@
   "stateVar": "ahm_PlayerPrototypeDrawIdx, ahm_DrawSlots[i].is_active",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_DealPlayerPrototypes",
       "module": "GOLDTL",
       "va": "0x004ec9e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ResetAlchemyState",
       "module": "GOLDTL",
       "va": "0x004ecaa0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ShufflePlayerPrototypes",
       "module": "GOLDTL",
       "va": "0x004ecb40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ClearDrawSlot",
       "module": "GOLDTL",
       "va": "0x004ee080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_DispatchAlchemistCommand",
       "module": "GOLDTL",
       "va": "0x004ee220",
@@ -135,7 +135,7 @@
       "event": "turn",
       "guard": "count == 0",
       "doc": "Without candidate prototypes nothing is dealt.",
-      "src": "ahm_DealPlayerPrototypes.c:12"
+      "src": "alchemistry_logic.c:287"
     },
     {
       "from": "*",
@@ -147,7 +147,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list.",
-      "src": "ahm_DealPlayerPrototypes.c:16"
+      "src": "alchemistry_logic.c:291"
     },
     {
       "from": "*",
@@ -158,7 +158,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25.",
-      "src": "ahm_DealPlayerPrototypes.c:17"
+      "src": "alchemistry_logic.c:292"
     },
     {
       "from": "reshuffle",
@@ -174,7 +174,7 @@
         "gm_RandomMod"
       ],
       "doc": "A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew.",
-      "src": "ahm_alchemy_recipe_state.c:31"
+      "src": "alchemistry_logic.c:319"
     },
     {
       "from": "offer",
@@ -190,7 +190,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer.",
-      "src": "ahm_ClearDrawSlot.c:11"
+      "src": "alchemistry_logic.c:1020"
     },
     {
       "from": "offer",
@@ -206,14 +206,14 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The last candidate on offer is hired.",
-      "src": "ahm_ClearDrawSlot.c:11"
+      "src": "alchemistry_logic.c:1020"
     },
     {
       "from": "offer",
       "to": "offer",
       "event": "hire",
       "doc": "The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays.",
-      "src": "ahm_DispatchAlchemistCommand.c:31"
+      "src": "alchemistry_logic.c:1107"
     },
     {
       "from": "none",
@@ -224,7 +224,7 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save.",
-      "src": "ahm_alchemy_recipe_state.c:24"
+      "src": "alchemistry_logic.c:312"
     },
     {
       "from": "offer",
@@ -235,7 +235,7 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save.",
-      "src": "ahm_alchemy_recipe_state.c:24"
+      "src": "alchemistry_logic.c:312"
     }
   ],
   "notes": [

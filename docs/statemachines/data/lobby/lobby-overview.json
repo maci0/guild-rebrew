@@ -19,7 +19,7 @@
       "module": "GOLDTL",
       "va": "0x004ce430",
       "basis": "source",
-      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c"
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
     },
     {
       "function": "ServerMainThread",
@@ -33,7 +33,7 @@
       "module": "GOLDTL",
       "va": "0x004ce210",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c"
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
     },
     {
       "function": "lb_ExLobbyServerCommand",

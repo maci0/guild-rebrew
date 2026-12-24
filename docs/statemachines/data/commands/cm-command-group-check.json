@@ -20,7 +20,7 @@
       "module": "GOLDTL",
       "va": "0x004c4b00",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_ProcessCommandQueue",
@@ -112,15 +112,15 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type == 5",
-      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1653.",
-      "src": "cm_IsQueuedCommandComplete.c:111"
+      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1638.",
+      "src": "command.c:3040"
     },
     {
       "from": "no-group",
       "to": "no-group",
       "event": "packet",
       "guard": "type != 5",
-      "src": "cm_IsQueuedCommandComplete.c:127",
+      "src": "command.c:3056",
       "doc": "An ordinary command outside any group. It runs on its own."
     },
     {
@@ -131,16 +131,16 @@
       "calls": [
         "cm_CheckCommandGroup"
       ],
-      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1658.",
-      "src": "cm_IsQueuedCommandComplete.c:116"
+      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1643.",
+      "src": "command.c:3045"
     },
     {
       "from": "collecting",
       "to": "collecting",
       "event": "packet",
       "guard": "type != 6",
-      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1667.",
-      "src": "cm_IsQueuedCommandComplete.c:125"
+      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1652.",
+      "src": "command.c:3054"
     },
     {
       "from": "checking",
@@ -150,7 +150,7 @@
         "head_mark = 2",
         "member_mark = 2"
       ],
-      "src": "command.c:1975",
+      "src": "command.c:2130",
       "doc": "A member's precondition does not hold."
     },
     {
@@ -160,7 +160,7 @@
         "head_mark = 1",
         "member_mark = 1"
       ],
-      "src": "command.c:1965",
+      "src": "command.c:2121",
       "doc": "Every command of the group may run, so the whole group is accepted."
     },
     {
@@ -168,14 +168,14 @@
       "to": "no-group",
       "event": "resume",
       "doc": "The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1).",
-      "src": "cm_IsQueuedCommandComplete.c:122"
+      "src": "command.c:3051"
     },
     {
       "from": "rejected",
       "to": "no-group",
       "event": "resume",
-      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1731).",
-      "src": "cm_IsQueuedCommandComplete.c:122"
+      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1716).",
+      "src": "command.c:3051"
     }
   ],
   "notes": [

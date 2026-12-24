@@ -41,7 +41,7 @@
     },
     {
       "function": "amt_ApplyForOffice",
-      "file": "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e7d40",

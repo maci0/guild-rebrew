@@ -311,12 +311,6 @@
     "reason": "Forwards the RGB color to d2_SetActiveTextColor."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetTooltipPanelVisible.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-hud-visible-flag",
-    "reason": "GOLD: shows or hides the tooltip panel form when its id is set; called from d2_SetHudVisibility."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_SetValueGaugeFlags.c",
     "verdict": "stateless",
     "reason": "Writes the flag word of a value gauge control (value_098)."

@@ -1,20 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ClientExExecuteOffice.c",
-    "verdict": "part-of",
-    "machine": "amt-office-command"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExAssignOffice.c",
-    "verdict": "part-of",
-    "machine": "amt-office-application"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExSimCommand.c",
-    "verdict": "part-of",
-    "machine": "amt-office-swap"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/aemter.c",
     "verdict": "machine",
     "machine": "amt-office-slot-status"
@@ -28,11 +13,6 @@
     "file": "src/Develop/DieGildeAddOn/game/amt_GetDesireByName.c",
     "verdict": "lookup",
     "reason": "Maps a name string to a desire index by comparing against a fixed list. Pure lookup."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c",
-    "verdict": "machine",
-    "machine": "amt-office-application"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c",
@@ -50,11 +30,6 @@
     "reason": "Fills a rank value per seat from a fixed 15 entry table, started at a random index, minus half the role level. Called once from amt_InitOfficeHolders. No state is kept or tested."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c",
-    "verdict": "part-of",
-    "machine": "amt-office-holder-flags"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/amt_CalcTotalOfficeSalaries.c",
     "verdict": "stateless",
     "reason": "Sums base pay times the pay law multiplier over all held office slots and returns the total. Reads the slot table, writes nothing."
@@ -63,21 +38,6 @@
     "file": "src/Develop/DieGildeAddOn/game/amt_CollectOfficeHolderRecords.c",
     "verdict": "stateless",
     "reason": "Copies the entity records of the holders of one office group into an output list. Read only."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c",
-    "verdict": "stateless",
-    "reason": "Ranks the vacant open offices (status 3, fewer than 4 applicants) by the affinity of one character and returns the best n. Reads slot status, writes only its output list."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c",
-    "verdict": "part-of",
-    "machine": "amt-zunft-office-action"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/amt_GetEffectiveRoleLevel.c",
-    "verdict": "stateless",
-    "reason": "Returns the role level of a character plus one, or the higher level of the linked character at +0x5c. Pure computation over entity fields."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/amt_GetSpecialOfficeId.c",

@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:40-43 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:31) the bit stays as requested."
+      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9831-9834 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9822) the bit stays as requested."
     },
     {
       "name": "cmd_done",
@@ -297,7 +297,7 @@
       "to": "s1",
       "event": "set-he",
       "guard": "synced_state == 1",
-      "src": "command.c:5918",
+      "src": "command.c:12168",
       "doc": "A peer that does not drive the action learns that the target player is being asked for an answer."
     },
     {
@@ -305,7 +305,7 @@
       "to": "s2",
       "event": "set-he",
       "guard": "synced_state == 2",
-      "src": "command.c:5918",
+      "src": "command.c:12168",
       "doc": "A peer that does not drive the action learns that the duel was accepted."
     },
     {
@@ -313,7 +313,7 @@
       "to": "sm1",
       "event": "set-he",
       "guard": "synced_state == -1",
-      "src": "command.c:5918",
+      "src": "command.c:12168",
       "doc": "A peer that does not drive the action learns that the duel request ended without a duel."
     },
     {

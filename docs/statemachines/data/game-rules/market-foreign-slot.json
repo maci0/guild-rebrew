@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "gm_UpdateMarketStockSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005017a0",
       "basis": "native"

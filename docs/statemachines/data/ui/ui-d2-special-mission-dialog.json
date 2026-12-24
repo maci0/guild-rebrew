@@ -74,7 +74,7 @@
       "actions": [
         "close_requested = 0"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:54",
+      "src": "d2_RunSpecialMissionDialog.c:26",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -90,7 +90,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:64",
+      "src": "d2_RunSpecialMissionDialog.c:36",
       "doc": "The player dismisses the notice with the right mouse button."
     },
     {
@@ -100,7 +100,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:67",
+      "src": "d2_RunSpecialMissionDialog.c:39",
       "doc": "The player dismisses the notice with its button."
     },
     {
@@ -108,7 +108,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSpecialMissionDialog.c:71",
+      "src": "d2_RunSpecialMissionDialog.c:43",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -118,7 +118,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSpecialMissionDialog.c:62",
+      "src": "d2_RunSpecialMissionDialog.c:34",
       "doc": "Nothing was decided this frame; the dialog stays on screen."
     }
   ],

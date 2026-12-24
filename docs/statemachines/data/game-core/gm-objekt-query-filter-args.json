@@ -160,7 +160,7 @@
         "id_filter = value & 0xffff"
       ],
       "doc": "The caller restricts the search to one object type.",
-      "src": "spiel.c:1921"
+      "src": "spiel.c:3227"
     },
     {
       "from": "parse",
@@ -171,7 +171,7 @@
         "inst_filter = value"
       ],
       "doc": "The caller looks for one object by instance id.",
-      "src": "spiel.c:1925"
+      "src": "spiel.c:3231"
     },
     {
       "from": "parse",
@@ -179,7 +179,7 @@
       "event": "arg",
       "guard": "tag == 2",
       "doc": "The caller passes the unused tag 2.",
-      "src": "spiel.c:1929"
+      "src": "spiel.c:3235"
     },
     {
       "from": "parse",
@@ -190,7 +190,7 @@
         "slot_filter = value & 0xffff"
       ],
       "doc": "The caller restricts the search to one character slot's objects.",
-      "src": "spiel.c:1931"
+      "src": "spiel.c:3237"
     },
     {
       "from": "parse",
@@ -201,7 +201,7 @@
         "kind_filter = value & 0xff"
       ],
       "doc": "The caller restricts the search to one kind of object.",
-      "src": "spiel.c:1935"
+      "src": "spiel.c:3241"
     },
     {
       "from": "parse",
@@ -212,7 +212,7 @@
         "allow_any = 1"
       ],
       "doc": "The caller wants everything in the container.",
-      "src": "spiel.c:1939"
+      "src": "spiel.c:3245"
     },
     {
       "from": "parse",
@@ -223,7 +223,7 @@
         "children = 1"
       ],
       "doc": "The caller wants nested objects too.",
-      "src": "spiel.c:1942"
+      "src": "spiel.c:3248"
     },
     {
       "from": "parse",
@@ -234,72 +234,72 @@
         "scan_array = 1"
       ],
       "doc": "The caller wants to scan all objects in the game.",
-      "src": "spiel.c:1945"
+      "src": "spiel.c:3251"
     },
     {
       "from": "parse",
       "to": "ignored",
       "event": "arg",
       "doc": "The caller passed an unknown search condition (tag above 7), which is ignored.",
-      "src": "spiel.c:1948"
+      "src": "spiel.c:3254"
     },
     {
       "from": "t0",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1924"
+      "src": "spiel.c:3230"
     },
     {
       "from": "t1",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1928"
+      "src": "spiel.c:3234"
     },
     {
       "from": "t2",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1930"
+      "src": "spiel.c:3236"
     },
     {
       "from": "t3",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1934"
+      "src": "spiel.c:3240"
     },
     {
       "from": "t4",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1938"
+      "src": "spiel.c:3244"
     },
     {
       "from": "t5",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1941"
+      "src": "spiel.c:3247"
     },
     {
       "from": "t6",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1944"
+      "src": "spiel.c:3250"
     },
     {
       "from": "t7",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1947"
+      "src": "spiel.c:3253"
     },
     {
       "from": "ignored",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:1949"
+      "src": "spiel.c:3255"
     }
   ],
   "notes": [
-    "Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:1953). The client twin gm_QueryEntities (gm_QueryEntities.c, RELOC in GOLD, GOLDTL, GOLDDETL) parses the same tags and returns 0 without the log.",
-    "Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:1896)."
+    "Tags 6 and 7 together make gm_ff_Objekt log 'Invalid Combination of Flags' and return 0 (spiel.c:3259). The client twin gm_QueryEntities (gm_QueryEntities.c, RELOC in GOLD, GOLDTL, GOLDDETL) parses the same tags and returns 0 without the log.",
+    "Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:3202)."
   ]
 }

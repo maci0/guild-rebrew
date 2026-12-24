@@ -5,12 +5,6 @@
     "reason": "Sets the camera-relative world transform and stencil blend states, then draws the shadow patches of every visible and culled object whose flag byte +0x216 has bit 0x80, keeping nothing after the call."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_RenderSnowLines.c",
-    "verdict": "part-of",
-    "machine": "d3-snow-effect-options",
-    "reason": "Applies the flake count and wind/size transitions started by d3_SetSnowEffectOptions (interpolating between the stored start and end ticks), stores the last update tick, then moves the flakes and draws them as triangles in batches of 64."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_RenderWaterFloorCells.c",
     "verdict": "stateless",
     "reason": "Sets the floor transform relative to the active camera, optionally advances the animated floor materials, and draws water for each of the 8x8 cells whose water flag is set."
@@ -51,11 +45,6 @@
     "reason": "Releases every Gold floor tile cache slot, clears its built flag at +0x40 and counters, and invalidates the floor chunks of the current and all stored floors so the tile textures are built again."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ResetGraphicsDevice.c",
-    "verdict": "stateless",
-    "reason": "Wrapper that calls the Direct3D device Reset method with the stored present parameters and returns whether it succeeded."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ResetMemoryCountFlags.c",
     "verdict": "machine",
     "machine": "d3-resource-visit-marks",
@@ -72,12 +61,6 @@
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "Gold build of the animation context reset: marks the current animation 0xff, zeroes the clock fields, stores the argument at +0x18 and stops the three animation slots by clearing bit 0x02 and their frame fields."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_ResetParticleEmitter.c",
-    "verdict": "part-of",
-    "machine": "d3-emitter-particle-life",
-    "reason": "Stores a new start value and parameter in the emitter header and marks every particle slot dead by clearing bit 0x01 of particle +0x51."
   },
   {
     "file": "src/Develop/Units/d3/d3_ResetRenderGeometryScratch.c",
@@ -113,12 +96,6 @@
     "verdict": "part-of",
     "machine": "d3-bind-entity-scene-object",
     "reason": "Splits a scene object name into prefix and type, drops an _A.._H suffix, looks the type up in the Objekt or Gebaeude prototype tables (KONTOR maps to building 0x47) and stores the tagged prototype id at +0x48."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_RestoreDeviceResources.c",
-    "verdict": "part-of",
-    "machine": "d3-graphics-device-create",
-    "reason": "Recreates the overlay font if missing and resets it for the new device, creates the line vertex buffer and reapplies the gamma ramp after a device (re)creation."
   },
   {
     "file": "src/Develop/Units/d3/d3_SafeReleaseSceneResource.c",
@@ -271,11 +248,6 @@
     "verdict": "part-of",
     "machine": "d3-gold-floor-tile-texture-build",
     "reason": "Gold function that derives the tile atlas size, shift and quality level from a resolution of 4..256, rebuilds the atlas coordinates and resets the floor tile cache so every tile texture is built again."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_SetGammaParams.c",
-    "verdict": "stateless",
-    "reason": "Copies the brightness, contrast and gamma triples into the engine globals and applies the gamma ramp."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetHardwareRendering.c",
@@ -507,12 +479,6 @@
     "reason": "Stops any running camera animation (clearing d3_ActiveCameraAnimation and d3_CameraAnimating), places the camera at the current height fraction looking at the entity's object, stores that view in the saved camera target and the local player's record, and makes the entity the selected building and focused object."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_SpawnBlutEffect.c",
-    "verdict": "part-of",
-    "machine": "d3-blood-spray-particles",
-    "reason": "Creates a 200 particle \"Blut\" system driven by d3_UpdateBloodSprayParticles, stores mode and velocity parameters and marks every particle dead so the spray starts empty."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_SpawnBlutlacheEffect.c",
     "verdict": "stateless",
     "reason": "Spawns a blood puddle model at the character's position with a random yaw and starts its animation."
@@ -538,12 +504,6 @@
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "Computes the shadow patch colour from its light entity and the alpha capability, then refills the patch's vertex and index buffers (recreating them when too small) either by walking the terrain under the patch rectangle or as one flat quad; returns whether triangles were written."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_TestCooperativeLevel.c",
-    "verdict": "part-of",
-    "machine": "app-window-activation",
-    "reason": "Returns the Direct3D device's TestCooperativeLevel result (E_FAIL without a device), which the window activation code uses to decide whether the device can be reset."
   },
   {
     "file": "src/Develop/Units/d3/d3_TestObjectFrustum.c",
@@ -643,12 +603,6 @@
     "reason": "Empty function body."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UnlinkEffect.c",
-    "verdict": "part-of",
-    "machine": "d3-object-dispose",
-    "reason": "Gold function that removes an effect node from its scene's render list and refreshes the active list head and tail, as d3_FreeMeshObject requires."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UnlinkFromRenderList.c",
     "verdict": "part-of",
     "machine": "d3-object-dispose",
@@ -693,12 +647,6 @@
     "file": "src/Develop/Units/d3/d3_WrapYawDelta.c",
     "verdict": "stateless",
     "reason": "Returns the signed ground plane angle between two vectors, adding 2 pi when it is below -pi."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_WriteSceneFile.c",
-    "verdict": "part-of",
-    "machine": "d3-scene-node-tree-writer",
-    "reason": "Gold scene writer: writes the scene header (mega camera, ambient and fog values, seven lighting presets), the object count and every object through wr_object, the floor when present and the event table."
   },
   {
     "file": "src/Develop/Units/d3/d3_d3d.c",
@@ -925,7 +873,7 @@
     "reason": "With a 40 percent chance loads the worker order bank if missing and plays a worker reply from the larger gender group of the selected context characters, the sample picked by their average favor with the player."
   },
   {
-    "file": "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c",
+    "file": "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c",
     "verdict": "stateless",
     "reason": "Builds a sample name from the base name, a voice suffix chosen by speaker code (fixed suffixes for negative codes, gender and id for entities) and an optional variation number, and prepares that voice."
   },
@@ -1129,18 +1077,6 @@
     "reason": "Sets the trigger bit 0x02 of +0xd5 so a finite or gated emitter spawns another burst on its next update."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c",
-    "verdict": "part-of",
-    "machine": "alchemy-candidate-deal",
-    "reason": "Frees the alchemist player prototypes and recipe prototypes and sets both counts, including ahm_PlayerPrototypeCount that the candidate deal draws from, to 0."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c",
-    "verdict": "part-of",
-    "machine": "alchemy-candidate-deal",
-    "reason": "Loads ahm_PlayerPrototypeCount alchemist prototypes (four essences clamped to 0..252, kind 0x12..0x1e, recipe object) and the recipe prototypes (two score bonuses clamped to 0..1) from alchemy_data.ini, dropping both tables and counts on any failure."
-  },
-  {
     "file": "src/Develop/Units/vfs/bio_rd_array_debug.c",
     "verdict": "stateless",
     "reason": "Reads element size and count from a stream, skips the data and returns 0 on a count mismatch, otherwise allocates and reads the array."
@@ -1198,12 +1134,6 @@
     "file": "src/Develop/DieGildeAddOn/game/ch_ValidateActorPtrs.c",
     "verdict": "stateless",
     "reason": "Debug check that breaks into the debugger when the actor or any of its object pointers (+0x34, +0x70..+0x80 and their +0x68 links) is not a tracked allocation."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c",
-    "verdict": "part-of",
-    "machine": "cm-raw-payload-staging",
-    "reason": "Returns -1 for an unknown entity id, otherwise copies the 0xf8 byte record plus the payload into a temporary block, stages it as raw payload and enqueues packet 0x1c."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_BuildShapeBank.c",

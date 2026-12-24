@@ -105,7 +105,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e.",
-      "src": "d2_ShowMissionBriefingDialog.c:30"
+      "src": "d2_ShowMissionBriefingDialog.c:0"
     },
     {
       "from": "open",
@@ -116,7 +116,7 @@
         "close_requested = 1"
       ],
       "doc": "The player accepts the mission order.",
-      "src": "d2_ShowMissionBriefingDialog.c:46"
+      "src": "d2_ShowMissionBriefingDialog.c:0"
     },
     {
       "from": "open",
@@ -126,7 +126,7 @@
         "close_requested = 1"
       ],
       "doc": "The player refuses the mission order.",
-      "src": "d2_ShowMissionBriefingDialog.c:43"
+      "src": "d2_ShowMissionBriefingDialog.c:0"
     },
     {
       "from": "open",
@@ -142,7 +142,7 @@
         "sb_StopVoice"
       ],
       "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
-      "src": "d2_ShowMissionBriefingDialog.c:52"
+      "src": "d2_ShowMissionBriefingDialog.c:0"
     }
   ],
   "notes": [

@@ -9,14 +9,14 @@
   "stateVar": "position in nt_ConnectTcp; select_poll_count (local)",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLD",
       "va": "0x00424990",
@@ -175,7 +175,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "No server is wanted, so nothing is opened.",
-      "src": "nt_ConnectTcp.c:85"
+      "src": "net.c:713"
     },
     {
       "from": "reset",
@@ -210,7 +210,7 @@
         "WSACleanup"
       ],
       "doc": "No socket could be created. Only WSACleanup runs on this path.",
-      "src": "nt_ConnectTcp.c:92"
+      "src": "net.c:720"
     },
     {
       "from": "options",
@@ -237,7 +237,7 @@
         "WSACleanup"
       ],
       "doc": "One setting was refused, so the attempt is abandoned without a log line.",
-      "src": "nt_ConnectTcp.c:96"
+      "src": "net.c:724"
     },
     {
       "from": "resolve",
@@ -265,7 +265,7 @@
         "WSACleanup"
       ],
       "doc": "The server's name leads to no address, so the player cannot connect.",
-      "src": "nt_ConnectTcp.c:119"
+      "src": "net.c:747"
     },
     {
       "from": "connect",
@@ -282,7 +282,7 @@
         "WSACleanup"
       ],
       "doc": "The connect was refused outright and the winsock error text is logged.",
-      "src": "nt_ConnectTcp.c:127"
+      "src": "net.c:755"
     },
     {
       "from": "connect",
@@ -295,7 +295,7 @@
         "connect"
       ],
       "doc": "The connect is under way and the client starts waiting for it.",
-      "src": "nt_ConnectTcp.c:131"
+      "src": "net.c:759"
     },
     {
       "from": "poll",
@@ -309,7 +309,7 @@
         "getsockopt"
       ],
       "doc": "The socket became writable, which means the server accepted the connection.",
-      "src": "nt_ConnectTcp.c:148"
+      "src": "net.c:776"
     },
     {
       "from": "poll",
@@ -326,7 +326,7 @@
         "WSACleanup"
       ],
       "doc": "The wait itself failed and the winsock error text is logged.",
-      "src": "nt_ConnectTcp.c:139"
+      "src": "net.c:767"
     },
     {
       "from": "poll",
@@ -337,7 +337,7 @@
         "polls++"
       ],
       "doc": "Half a second passed without an answer and the client waits again.",
-      "src": "nt_ConnectTcp.c:142"
+      "src": "net.c:770"
     },
     {
       "from": "poll",
@@ -354,12 +354,12 @@
         "WSACleanup"
       ],
       "doc": "The server did not answer within 16 rounds, so the client gives up.",
-      "src": "nt_ConnectTcp.c:146"
+      "src": "net.c:774"
     }
   ],
   "notes": [
-    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp.c:132).",
+    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (net.c:760).",
     "GOLD: nt_ConnectTcp.c has the same steps and calls nt_LogWinsockError. It was read as source only.",
-    "The server build's nt_Connect (net.c:451) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time."
+    "The server build's nt_Connect (net.c:319) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time."
   ]
 }

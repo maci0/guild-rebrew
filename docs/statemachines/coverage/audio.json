@@ -65,11 +65,6 @@
     "machine": "msx-stream-handle"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_UpdateTracks.c",
-    "verdict": "machine",
-    "machine": "music-track-fade"
-  },
-  {
     "file": "src/Develop/Units/Msx/sb_CheckVoicePlaying.c",
     "verdict": "part-of",
     "machine": "voice-playback"
@@ -140,39 +135,14 @@
     "machine": "music-override"
   },
   {
-    "file": "src/Develop/Units/Msx/FadeMasterVolume.c",
-    "verdict": "machine",
-    "machine": "music-master-fade"
-  },
-  {
-    "file": "src/Develop/Units/Msx/SetMasterVolume.c",
-    "verdict": "part-of",
-    "machine": "music-master-fade"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/msx_FadeMasterVolumeIfTrackActive.c",
     "verdict": "part-of",
     "machine": "music-master-fade"
   },
   {
-    "file": "src/Develop/Units/Msx/msx_SetFadeDuration.c",
-    "verdict": "part-of",
-    "machine": "music-track-fade"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/msx_FindActiveGroup.c",
     "verdict": "part-of",
     "machine": "music-group-score"
-  },
-  {
-    "file": "src/Develop/Units/Msx/msx_thread.c",
-    "verdict": "machine",
-    "machine": "music-driver-lifecycle"
-  },
-  {
-    "file": "src/Develop/Units/Msx/msx_ShutdownDrivers.c",
-    "verdict": "part-of",
-    "machine": "music-driver-lifecycle"
   },
   {
     "file": "src/Develop/Units/Msx/msx_InitAIL.c",

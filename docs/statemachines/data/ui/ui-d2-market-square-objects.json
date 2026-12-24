@@ -136,14 +136,14 @@
       "event": "tick",
       "guard": "clicked == 0",
       "doc": "Nothing was clicked. Only the hover names are refreshed.",
-      "src": "d2_HandleMarketSquareObjects.c:115"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "idle",
       "to": "route",
       "event": "tick",
       "doc": "The player clicked a scene object.",
-      "src": "d2_HandleMarketSquareObjects.c:118"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -153,14 +153,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for joiner and smith goods.",
-      "src": "d2_HandleMarketSquareObjects.c:119"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s92",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the joiner and smith stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -170,14 +170,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for stonemason and innkeeper goods.",
-      "src": "d2_HandleMarketSquareObjects.c:122"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s93",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stonemason and innkeeper stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -187,14 +187,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for perfume and herbs.",
-      "src": "d2_HandleMarketSquareObjects.c:125"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s94",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the perfume and herb stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -204,14 +204,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for raw materials.",
-      "src": "d2_HandleMarketSquareObjects.c:128"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s95",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the raw materials stall and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -221,14 +221,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for imported goods.",
-      "src": "d2_HandleMarketSquareObjects.c:131"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s96",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for imported goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -238,14 +238,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for church goods.",
-      "src": "d2_HandleMarketSquareObjects.c:134"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s97",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for church goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -255,14 +255,14 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "The player clicked the stall for occult goods.",
-      "src": "d2_HandleMarketSquareObjects.c:137"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "s2db",
       "to": "idle",
       "event": "closed",
       "doc": "The player leaves the stall for occult goods and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -272,14 +272,14 @@
         "d2_RunSchwarzesBrettDialog"
       ],
       "doc": "The notice board or its contact spot was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:143"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "brett",
       "to": "idle",
       "event": "closed",
       "doc": "The notice board was closed.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -289,14 +289,14 @@
         "d2_ShowBardPoemDialog"
       ],
       "doc": "The player clicked the Tribuene (stage), so the bard recites a poem.",
-      "src": "d2_HandleMarketSquareObjects.c:146"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "poem",
       "to": "idle",
       "event": "closed",
       "doc": "The bard's poem is closed and the player is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
@@ -306,25 +306,25 @@
         "d2_OpenMarktstandPanel"
       ],
       "doc": "A Nuernberg contact spot with a stored entity was clicked.",
-      "src": "d2_HandleMarketSquareObjects.c:151"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "contact",
       "to": "idle",
       "event": "closed",
       "doc": "The player closes the raw materials panel of the Nuernberg contact and is back on the market square.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Any other object, or a contact spot without an entity, is ignored here.",
-      "src": "d2_HandleMarketSquareObjects.c:154"
+      "src": "d2_HandleMarketSquareObjects.c:86"
     }
   ],
   "notes": [
     "RELOC in GOLDTL and GOLDDETL (0x00588840, 734 bytes). No GOLD row exists for this function.",
     "The opened panels run inside the call. The states for them stand for the time the callee is on screen.",
-    "The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_MarketDefaults (spiel_data.c:92-178) names its stall in the target field, and gm_UpdateMarketStockSlots.c:110-122 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock."
+    "The numbers 0x92 to 0x97 and 0x2db are object type ids; the stall names in the labels are their English names in the game's text data (object name text id * 2 + 0x9a8). d2_OpenMarktstandPanel (RELOC in all editions) looks the stall object up with gm_QueryEntities(market object list, 1, 0, type) and runs d2_RunTradeInventoryPanel(building, 9) on it while sv_SelectedBuilding stays set. Which goods a stall carries is set in the code, not the data files: each of the 85 town goods rows of gm_MarketDefaults (spiel_data.c:92-178) names its stall in the target field, and spiel.c:1813-1825 puts the good into that stall object (so this rests on its C body). The goods listed per state are a selection of those rows, named from the object prototype and text data. The amounts on offer are run time stock."
   ]
 }

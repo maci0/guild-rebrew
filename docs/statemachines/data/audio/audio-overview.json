@@ -22,14 +22,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_thread.c",
+      "file": "src/Develop/Units/Msx/msx.c",
       "function": "msx_InitDrivers",
       "module": "GOLDTL",
       "va": "0x0041fad0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/FadeMasterVolume.c",
+      "file": "src/Develop/Units/Msx/msx.c",
       "function": "FadeMasterVolume",
       "module": "GOLDTL",
       "va": "0x00420530",

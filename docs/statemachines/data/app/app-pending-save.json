@@ -63,12 +63,12 @@
     {
       "id": "request-save",
       "label": "Title stored in g_774988",
-      "doc": "System message 15 (command.c:6099) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
+      "doc": "System message 15 (command.c:12279) stored the save slot in cm_SaveRequestSlot and a save title in g_774988; the frame loop saves at the end of a frame."
     },
     {
       "id": "request-wait",
       "label": "main_FrameCountdownTicks + 1",
-      "doc": "System message 17 (command.c:6171) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end."
+      "doc": "System message 17 (command.c:12376) names a player other than the local one, or -1, and adds one to the frame countdown; the save-and-wait routine runs once more at a frame end."
     },
     {
       "id": "frame",
@@ -117,7 +117,7 @@
         "countdown++"
       ],
       "doc": "Another player asked for a save-and-wait; it runs at the next frame end that allows saving.",
-      "src": "command.c:6171"
+      "src": "command.c:12376"
     },
     {
       "from": "counting",
@@ -127,7 +127,7 @@
         "countdown++"
       ],
       "doc": "A further request while the countdown runs adds one more save-and-wait frame.",
-      "src": "command.c:6171"
+      "src": "command.c:12376"
     },
     {
       "from": "save-pending",
@@ -137,7 +137,7 @@
         "countdown++"
       ],
       "doc": "A save-and-wait request arrives while a named save is still waiting.",
-      "src": "command.c:6171"
+      "src": "command.c:12376"
     },
     {
       "from": "save-pending",

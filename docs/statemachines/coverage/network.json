@@ -1,17 +1,11 @@
 [
   {
-    "file": "src/Develop/Units/net/net.c",
-    "verdict": "part-of",
-    "machine": "net-client-connection",
-    "reason": "nt_LogWinsockError is a pure error code to log text mapping. The rest of the file is the server build's copy of the client connection functions (nt_Connect, nt_Disconnect, nt_Recv, nt_Send, statistics), discarded at link time; differences are in the notes of the net-client machines."
-  },
-  {
     "file": "src/Develop/Units/net/nt_CloseBroadcastSocket.c",
     "verdict": "machine",
     "machine": "net-broadcast-socket"
   },
   {
-    "file": "src/Develop/Units/net/nt_CloseClientConnection.c",
+    "file": "src/Develop/Units/net/net.c",
     "verdict": "machine",
     "machine": "net-client-connection"
   },
@@ -19,33 +13,6 @@
     "file": "src/Develop/Units/net/nt_ListenForServerAnnouncements.c",
     "verdict": "machine",
     "machine": "net-server-discovery"
-  },
-  {
-    "file": "src/Develop/Units/net/nt_ConnectTcp.c",
-    "verdict": "machine",
-    "machine": "net-connect-tcp"
-  },
-  {
-    "file": "src/Develop/Units/net/nt_Recv.c",
-    "verdict": "machine",
-    "machine": "net-client-recv",
-    "reason": "Matches in all four clients; the machine was read from the disassembly at 0x004210a0."
-  },
-  {
-    "file": "src/Develop/Units/net/nt_FlushSend.c",
-    "verdict": "machine",
-    "machine": "net-client-send"
-  },
-  {
-    "file": "src/Develop/Units/net/nt_packet_stats.c",
-    "verdict": "machine",
-    "machine": "net-packet-stats"
-  },
-  {
-    "file": "src/Develop/Units/net/nt_FormatPacketStats.c",
-    "verdict": "part-of",
-    "machine": "net-packet-stats",
-    "reason": "Formats the counters into text."
   },
   {
     "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
@@ -64,12 +31,6 @@
     "verdict": "part-of",
     "machine": "net-broadcast-socket",
     "reason": "Server side one shot SendBroadcastPacket (also a source of server-lobby-announce-timer and net-server-discovery) and the server build's CloseBroadcastSocket."
-  },
-  {
-    "file": "src/Develop/Units/net/nt_GetLocalIp.c",
-    "verdict": "part-of",
-    "machine": "net-client-connection",
-    "reason": "Reads nt_WsaInitialized to decide whether it must start and stop winsock itself, and caches the local address text once. Not modelled as its own machine."
   },
   {
     "file": "src/Develop/download_state.h",

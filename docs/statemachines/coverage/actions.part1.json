@@ -1,23 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerHe.c",
-    "verdict": "part-of",
-    "machine": "action-slot-assignment",
-    "reason": "Clears a character's assignment on player command."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c",
-    "verdict": "part-of",
-    "machine": "action-record-lifecycle",
-    "reason": "Command that creates a record."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetHE.c",
-    "verdict": "part-of",
-    "machine": "action-record-lifecycle",
-    "reason": "Sends the SetHE state change packet 0x1d whose execution writes action_state. Also a source of action-razzia."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c",
     "verdict": "part-of",
     "machine": "action-courtship",
@@ -214,11 +196,6 @@
     "verdict": "part-of",
     "machine": "action-record-lifecycle",
     "reason": "Re-runs the owner check on an estate transfer."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c",
-    "verdict": "lookup",
-    "reason": "Maps the kind of the first linked action (4, 149, 150, 151) to a return code and a progress fraction. Pure read."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",

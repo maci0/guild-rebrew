@@ -230,7 +230,7 @@
         "removed = 0"
       ],
       "doc": "Nothing can be found in an unfinished directory, so nothing is removed.",
-      "src": "vfs.c:1524"
+      "src": "vfs.c:1484"
     },
     {
       "from": "pending",
@@ -308,7 +308,7 @@
         "m_FreeTracked"
       ],
       "doc": "A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0.",
-      "src": "vfs.c:1527"
+      "src": "vfs.c:1487"
     },
     {
       "from": "loaded",
@@ -318,7 +318,7 @@
         "removed = 0"
       ],
       "doc": "The file is unknown or lives inside an archive. Archive members cannot be deleted.",
-      "src": "vfs.c:1539"
+      "src": "vfs.c:1499"
     },
     {
       "from": "pending",
@@ -333,7 +333,7 @@
         "m_FreeTracked"
       ],
       "doc": "Unmount: pending entries go back to the pool and the node is freed together with its children and siblings.",
-      "src": "vfs.c:1439"
+      "src": "vfs.c:1399"
     },
     {
       "from": "loaded",
@@ -347,7 +347,7 @@
         "m_FreeTracked"
       ],
       "doc": "Unmount: the file table and the node are freed together with its children and siblings.",
-      "src": "vfs.c:1443"
+      "src": "vfs.c:1403"
     }
   ],
   "notes": [

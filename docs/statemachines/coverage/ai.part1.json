@@ -488,12 +488,6 @@
     "reason": "Returns the trade cap (5..16 by city population) used in the skip byte guard."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c",
-    "verdict": "part-of",
-    "machine": "ai-meister-trade-dispatch-counter",
-    "reason": "Line 41 resets ai_DispatchedTradeCount each game tick. Only that reset is used here."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c",
     "verdict": "part-of",
     "machine": "ai-master-production",

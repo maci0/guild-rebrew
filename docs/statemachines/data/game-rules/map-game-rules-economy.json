@@ -16,7 +16,7 @@
     },
     {
       "function": "gm_UpdateMarketStockSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005017a0",
       "basis": "native"
@@ -30,21 +30,21 @@
     },
     {
       "function": "gm_GenerateLoanOffers",
-      "file": "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050d6d0",
       "basis": "source"
     },
     {
       "function": "eval_ObjektPreis2Credits",
-      "file": "src/Develop/DieGildeAddOn/game/eval_ObjektPreis2Credits.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050b980",
       "basis": "source"
     },
     {
       "function": "gm_QueryEntities",
-      "file": "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502cd0",
       "basis": "source"

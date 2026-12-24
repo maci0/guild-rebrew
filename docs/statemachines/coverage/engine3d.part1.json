@@ -60,12 +60,6 @@
     "machine": "d3-graphics-options-apply"
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
-    "verdict": "machine",
-    "machine": "d3-lobby-scene-update",
-    "reason": "Primary source of d3-lobby-scene-update. Also a source of lb-client-lobby-update-dispatch."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AttachMatchingAnimation.c",
     "verdict": "part-of",
     "machine": "d3-anim-stream-preload"
@@ -123,14 +117,9 @@
     "reason": "Creates the keyframe path that d3-path-anim-playback plays. Read natively at GoldTL 0x00414fb0: option byte 1 gets 0x1c (spline, keep at end, last pass) and byte 8 bit 2 (running), so a flight is one spline pass that is kept when it ends. Duration is split evenly over the waypoints."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateGraphicsDevice.c",
+    "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
     "verdict": "machine",
     "machine": "d3-graphics-device-create"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c",
-    "verdict": "stateless",
-    "reason": "Constructor wrapper: creates a particle system, copies parameters into it and positions it. The particle lifecycles are modelled by the particle machines of this slice."
   },
   {
     "file": "src/Develop/Units/d3/d3_DeinitUniverse.c",
@@ -141,11 +130,6 @@
     "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
     "verdict": "machine",
     "machine": "d3-binary-chunk-dispatch"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c",
-    "verdict": "machine",
-    "machine": "d3-display-setup-dialog"
   },
   {
     "file": "src/Develop/Units/d3/d3_DisposeObject.c",
@@ -225,11 +209,6 @@
     "reason": "GOLD: allocates a floor chunk's point, polygon, split and bp buffers when missing and resets its LOD fields (current step 255 meaning none, pending step 0, change counter 0), which is the start condition of d3-floor-chunk-lod."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitSceneState.c",
-    "verdict": "part-of",
-    "machine": "d3-lobby-scene-update"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_InitUniverse.c",
     "verdict": "part-of",
     "machine": "d3-universe-state-flags"
@@ -243,16 +222,6 @@
     "file": "src/Develop/Units/d3/d3_LoadCachedModel.c",
     "verdict": "stateless",
     "reason": "One-shot loader: resolves the model path, loads its texture set and AGF mesh, sets three callbacks and links the model into the model list. The branches only decide who frees the texture set; nothing is read back as a state."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c",
-    "verdict": "part-of",
-    "machine": "d3-graphics-device-create"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c",
-    "verdict": "machine",
-    "machine": "d3-load-scene-and-terrain"
   },
   {
     "file": "src/Develop/Units/d3/d3_MatchObjectTypeMask.c",
@@ -328,11 +297,6 @@
     "file": "src/Develop/Units/d3/d3_FindFreeSceneContext.c",
     "verdict": "part-of",
     "machine": "d3-scene-context"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c",
-    "verdict": "part-of",
-    "machine": "d3-graphics-device-create"
   },
   {
     "file": "src/Develop/Units/d3/d3_Shutdown.c",

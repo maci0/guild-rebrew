@@ -13,42 +13,42 @@
       "module": "GOLDTL",
       "va": "0x004c4510",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_AppendPacketFieldDelta",
       "module": "GOLDTL",
       "va": "0x004c4570",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldDelta.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_AppendPacketFieldValue",
       "module": "GOLDTL",
       "va": "0x004c4670",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldValue.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_AppendCommandSyncField",
       "module": "GOLDTL",
       "va": "0x004c4700",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_AppendCommandSyncField.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_SendSetAttribute",
       "module": "GOLDTL",
       "va": "0x004c53a0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_SendSetAttribute.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_RequestChangeAttribute",
       "module": "GOLDTL",
       "va": "0x004c5360",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     }
   ],
   "variables": [
@@ -144,7 +144,7 @@
       "calls": [
         "gm_ResolveEntityById"
       ],
-      "src": "cm_BeginPacketFieldDelta.c:20",
+      "src": "command.c:2619",
       "doc": "Game code starts describing changes to one record."
     },
     {
@@ -157,7 +157,7 @@
         "count++",
         "err = 0"
       ],
-      "src": "cm_AppendPacketFieldDelta.c:27",
+      "src": "command.c:2652",
       "doc": "One more field is added to the list."
     },
     {
@@ -167,8 +167,8 @@
       "actions": [
         "err = 1"
       ],
-      "doc": "The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (cm_AppendPacketFieldDelta.c:20) or payload would reach 0x77 bytes.",
-      "src": "cm_AppendPacketFieldDelta.c:24"
+      "doc": "The field does not fit into the packet or has an unsupported size. It is left out and the caller is told. Bad width (command.c:2645) or payload would reach 0x77 bytes.",
+      "src": "command.c:2649"
     },
     {
       "from": "building",
@@ -177,7 +177,7 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "cm_SendSetAttribute.c:16",
+      "src": "command.c:3594",
       "doc": "The list is sent as 'set these fields to these values'."
     },
     {
@@ -187,13 +187,13 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "cm_RequestChangeAttribute.c:16",
+      "src": "command.c:3580",
       "doc": "The list is sent as 'add these amounts to these fields'."
     }
   ],
   "notes": [
     "Three append functions share the same size test and header. cm_AppendPacketFieldDelta stores current minus previous value, reading the previous value at cm_PacketDeltaBase + offset. cm_AppendPacketFieldValue and cm_AppendCommandSyncField store the given values.",
-    "cm_BeginPacketFieldDelta only updates cm_PacketDeltaBase when the entity id resolves (cm_BeginPacketFieldDelta.c:24). With an unknown id the previous base stays in use.",
+    "cm_BeginPacketFieldDelta only updates cm_PacketDeltaBase when the entity id resolves (command.c:2623). With an unknown id the previous base stays in use.",
     "Nothing stops an append or a send without a begin. The states describe the intended call order."
   ]
 }

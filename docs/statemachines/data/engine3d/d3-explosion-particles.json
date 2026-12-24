@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d3_UpdateExplosionParticles",
-      "file": "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x00417bf0",
       "basis": "source"
@@ -74,7 +74,7 @@
       ],
       "returns": "1",
       "doc": "The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added.",
-      "src": "d3_UpdateExplosionParticles.c:49"
+      "src": "d3_tools.c:1871"
     },
     {
       "from": "expanding",
