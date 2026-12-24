@@ -3,12 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 
-/* ADDRESS: GOLDDE 0x0052eed0 */
-void d3_ClearSelectionBox(void)
-{
-	d3_SelectionBoxActive = 0;
-}
-
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 

@@ -1,7 +1,12 @@
+#ifdef REBREW_GOLD
+#define MODEL_PART_SIZE 0x198
+#else
+#define MODEL_PART_SIZE 0x4a4
+#endif
+
 typedef struct {
-	char b[0x4a4];
+	char b[MODEL_PART_SIZE];
 } D3_MODEL_PART;
-/* SIZE 0x4a4 */
 
 typedef struct {
 	char pad000[0xf4];
@@ -19,8 +24,14 @@ typedef struct {
 void d3_AddObjectDrawData(char* o);
 void d3_AttachModelPart();
 
+#ifdef REBREW_GOLD
+#define d3_LODMode d3_ModelDetailMode
+#endif
+
 /* ADDRESS: GOLDTL 0x00449f90 */
 /* ADDRESS: GOLDDETL 0x00440670 */
+/* ADDRESS: GOLD 0x0044cbb0 */
+/* ADDRESS: GOLDDE 0x0044cbb0 */
 void d3_AttachCachedModelParts(char* o, void* part, char* name)
 {
 	int i;

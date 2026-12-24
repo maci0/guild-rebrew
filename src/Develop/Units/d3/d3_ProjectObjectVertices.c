@@ -12,53 +12,6 @@ extern char d3_SceneRootSentinel[];
 extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 
-/* ADDRESS: GOLD 0x00438e60 */
-/* ADDRESS: GOLDDE 0x00438e60 */
-char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (*callback)(char*))
-{
-	char* p;
-	unsigned int single;
-
-	if (flags == 0) {
-		return 0;
-	}
-	if (node != 0) {
-		single = flags & 0x200;
-		p = node;
-		do {
-			if (d3_MatchObjectTypeMask(*(int*) (p + 0x218), flags)) {
-				callback(p);
-			}
-			if (*(char**) (p + 0x1fc) != 0) {
-				d3_TraverseSceneObjects(scene, *(char**) (p + 0x1fc), flags & ~0x200U, callback);
-			}
-			if (single != 0) {
-				break;
-			}
-			p = *(char**) (p + 0x1f0);
-			if (p != 0 && (p[0x210] & 1)) {
-				goto fail_1;
-			}
-		} while (p != 0);
-	}
-	else {
-		if (scene == (char*) d3_ActiveScene) {
-			*(int*) (scene + 0x80) = (int) d3_ObjectListHead;
-			*(int*) (scene + 0x84) = (int) d3_SceneRootSentinelTail;
-			*(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
-			*(int*) (scene + 0xa8) = g_fb9598;
-		}
-		p = *(char**) (scene + 0x80);
-		while (p != 0 && p != d3_SceneRootSentinel) {
-			d3_TraverseSceneObjects(scene, p, flags, callback);
-			p = *(char**) (p + 0x1f0);
-		}
-	}
-	goto fail_1;
-fail_1:
-	return 1;
-}
-
 #include <math.h>
 
 /* ADDRESS: GOLD 0x00438f60 */

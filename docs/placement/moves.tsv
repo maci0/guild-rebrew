@@ -3215,3 +3215,24 @@ src/Develop/Units/Msx/msx_handle_ops.c	src/Develop/Units/Msx/msx_SetStreamMsPosi
 src/Develop/Units/Msx/msx_handle_ops.c	src/Develop/Units/Msx/msx_GetStreamLengthMs.c	moved	proven	msx_GetStreamLengthMs	edition twins folded: one source gives the same code in all four clients
 src/Develop/Units/Msx/msx_handle_ops.c	src/Develop/Units/Msx/msx_FindSampleHandleIndex.c	moved	proven	msx_FindSampleHandleIndex	edition twins folded: one source gives the same code in all four clients
 src/Develop/Units/Msx/msx_handle_ops.c	src/Develop/Units/Msx/msx_FindStreamIndex.c	moved	proven	msx_FindStreamIndex	edition twins folded: one source gives the same code in all four clients
+src/Develop/Units/d3/d3_ResetSelectionBox.c	src/Develop/Units/d3/d3_ClearSelectionBox.c	moved	proven	d3_ClearSelectionBox	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_SampleHeightmap.c	src/Develop/Units/d3/d3sm_3D2SuperMap.c	moved	proven	d3sm_3D2SuperMap	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_ShowAmtInfo.c	src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c	moved	proven	d2_RunAmtCandidatesMenu	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_FindSceneObjectGold.c	src/Develop/Units/d3/d3_scene_object_lookup.c	moved	proven	d3_FindSceneObject	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_UnlinkSkyLayer.c	src/Develop/Units/d3/d3_RemoveSkyLayer.c	moved	proven	d3_RemoveSkyLayer	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_UnlinkSkyLayer.c	src/Develop/Units/d3/d3_CreateSkyLayer.c	moved	proven	d3_CreateSkyLayer	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c	src/Develop/Units/d3/d3_SetSkyLayerTransition.c	moved	proven	d3_SetSkyLayerTransition	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_model_lifecycle.c	src/Develop/Units/d3/d3_FindCachedModel.c	moved	proven	d3_FindCachedModel	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_model_lifecycle.c	src/Develop/Units/d3/d3_AttachCachedModelParts.c	moved	proven	d3_AttachCachedModelParts	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_VisitSceneNodes.c	src/Develop/Units/d3/d3_TraverseSceneObjects.c	moved	proven	d3_TraverseSceneObjects	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_EncodeTextureFlags.c	src/Develop/Units/d3/d3_FindTextureVariant.c	moved	proven	d3_FindTextureVariant	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_OpenBook.c	src/Develop/Units/d2.v1/d2_OpenJournalBook.c	moved	proven	d2_OpenJournalBook	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_OpenBook.c	src/Develop/Units/d3/d3_CloseBookPagerDialog.c	moved	proven	d3_CloseBookPagerDialog	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_ShowAlignedText.c	src/Develop/Units/d2.v1/d2_ShowCenteredText.c	moved	proven	d2_ShowCenteredText	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d2.v1/d2_ShowAlignedText.c	src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c	moved	proven	d2_CreateRightAlignedText	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_GetMaxVertexDistance.c	src/Develop/Units/d3/d3_CalculateAnimNormals.c	moved	proven	d3_CalculateAnimNormals	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_ReleaseResourceSlot.c	src/Develop/Units/d3/d3_texture_release.c	moved	proven	d3_ReleaseMeshSlotTextures	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_SampleHeightmap.c	src/Develop/Units/d3/d3sm_RaycastScreenPoint.c	moved	proven	d3sm_RaycastScreenPoint	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_ClearObjectDrawRecord.c	src/Develop/Units/d3/d3_object.c	moved	proven	d3_ReleaseObjectResources	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/d3_VisitSceneNodes.c	src/Develop/Units/d3/d3_ProjectObjectVertices.c	moved	proven	d3_ProjectObjectVertices	file named after its only function
+src/Develop/Units/d3/d3_model_lifecycle.c	src/Develop/Units/d3/d3_ReleaseStockModel.c	moved	proven	d3_ReleaseStockModel	file named after its only function

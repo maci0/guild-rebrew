@@ -30,17 +30,3 @@ void d2_ShowAmtInfo(int k)
 	} while (main_RunFrameLoop(d2_ShowAmtInfo, 0x657c7) != 0);
 	d2_DestroyForm(h);
 }
-
-#if defined(REBREW_GOLD)
-#include "Develop/Units/vfs/txt_text_entries.h"
-void d3_EndCameraAndUiMode(void);
-void d2_RunAmtCandidatesDialog(int office);
-
-/* ADDRESS: GOLD 0x005c1c70 */
-/* ADDRESS: GOLDDE 0x005c1b20 */
-void d2_RunAmtCandidatesMenu(void)
-{
-	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextEntries[140], 1);
-	d3_EndCameraAndUiMode();
-}
-#endif

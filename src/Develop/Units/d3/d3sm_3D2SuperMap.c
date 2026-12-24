@@ -4,6 +4,8 @@
 
 /* ADDRESS: GOLDTL 0x0045b990 */
 /* ADDRESS: GOLDDETL 0x00450a50 */
+/* ADDRESS: GOLD 0x0045f160 */
+/* ADDRESS: GOLDDE 0x0045f170 */
 char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
 	int x;

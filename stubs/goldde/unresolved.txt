@@ -465,7 +465,7 @@ cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _he_EventC
 cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_DuelHudFormId
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _d2_HudVisibleFlag
 d3_SetViewport.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZNear
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionDist
+d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionDist
 d3_SetViewport.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZFar
 d2_form_controls.c.obj : error LNK2001: unresolved external symbol _d2_UiCenterScale
 d2_SetMouseTooltip.c.obj : error LNK2001: unresolved external symbol _d2_HoverTextBuffer
@@ -546,6 +546,7 @@ cut_UpdateCombatHoverTarget.c.obj : error LNK2001: unresolved external symbol _c
 d2_SetOverlayAnimation.c.obj : error LNK2001: unresolved external symbol _d2_CursorStateId
 d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _d2_HoveredSceneObject
 cut_UpdateCombatSelectionBox.c.obj : error LNK2001: unresolved external symbol _io_RightButtonHeld
+d3_ClearSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxActive
 d3_ResetSelectionBox.c.obj : error LNK2001: unresolved external symbol _d3_SelectionBoxActive
 d2_RunWorldHudLoop.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonDoubleClicked
 d2_RunWorldHudLoop.c.obj : error LNK2001: unresolved external symbol _d2_InsideBuildingActive
@@ -1676,7 +1677,8 @@ d2_Open.c.obj : error LNK2001: unresolved external symbol _g_5fe720
 d2_Open.c.obj : error LNK2001: unresolved external symbol _g_14635a4
 d2_Open.c.obj : error LNK2001: unresolved external symbol _d2_RedrawInfo2
 d2_Open.c.obj : error LNK2001: unresolved external symbol _g_6ed998
-d2_OpenBook.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
+d2_OpenJournalBook.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
+d3_CloseBookPagerDialog.c.obj : error LNK2001: unresolved external symbol _d3_WBufferEnabled
 d2_OpenDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _g_1038150
 d2_OpenDependencyDiagram.c.obj : error LNK2001: unresolved external symbol _d2_DepDiagramOpenTick
 d2_ShowDuelChallengeDialog.c.obj : error LNK2001: unresolved external symbol _g_14673a0
@@ -1819,11 +1821,11 @@ d2_Show.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCacheBytes
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b59e0
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b546c
 d2_ShowAlchemyFormulaBook.c.obj : error LNK2001: unresolved external symbol _g_14b5470
-d2_ShowAlignedText.c.obj : error LNK2001: unresolved external symbol _g_6ed970
-d2_ShowAlignedText.c.obj : error LNK2001: unresolved external symbol _g_6ed974
-d2_ShowAlignedText.c.obj : error LNK2001: unresolved external symbol _g_6ed968
-d2_ShowAlignedText.c.obj : error LNK2001: unresolved external symbol _g_6ed96c
-d2_ShowAlignedText.c.obj : error LNK2001: unresolved external symbol _g_f8f148
+d2_ShowCenteredText.c.obj : error LNK2001: unresolved external symbol _g_6ed970
+d2_ShowCenteredText.c.obj : error LNK2001: unresolved external symbol _g_6ed974
+d2_ShowCenteredText.c.obj : error LNK2001: unresolved external symbol _g_6ed968
+d2_ShowCenteredText.c.obj : error LNK2001: unresolved external symbol _g_6ed96c
+d2_ShowCenteredText.c.obj : error LNK2001: unresolved external symbol _g_f8f148
 d2_ShowBardPoemDialog.c.obj : error LNK2001: unresolved external symbol _g_1016198
 d2_ShowBardPoemDialog.c.obj : error LNK2001: unresolved external symbol _g_10161b4
 d2_ShowBuildingInfoPanel.c.obj : error LNK2001: unresolved external symbol _g_14ad0d4
@@ -1965,7 +1967,7 @@ CreateParticle.c.obj : error LNK2001: unresolved external symbol _g_5eb8e0
 CreateParticle.c.obj : error LNK2001: unresolved external symbol _g_5eb8f0
 EvtSensenmann.c.obj : error LNK2001: unresolved external symbol _he_SensenmannMusicActive
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfFovY
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionScaleY
+d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionScaleY
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfHeight
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_ViewportHalfWidth
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_Initialized
@@ -2005,7 +2007,7 @@ d3_ShutdownFloorTileCache.c.obj : error LNK2001: unresolved external symbol _d3_
 d3_AcquireFloorTileTexture.c.obj : error LNK2001: unresolved external symbol _g_633751
 d3_UpdateSceneDetailLevel.c.obj : error LNK2001: unresolved external symbol _d3_FloorTileTexResolution
 d3_AcquireFloorTileTexture.c.obj : error LNK2001: unresolved external symbol _g_633750
-d3_model_lifecycle.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank
+d3_ReleaseStockModel.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank
 d3_ReloadAllTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
 d3_AddRefTexture.c.obj : error LNK2001: unresolved external symbol _d3_PaletteCapacity
 d3_AdjustCameraHeight.c.obj : error LNK2001: unresolved external symbol _d3_CameraHeightStep
@@ -2071,11 +2073,11 @@ d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_TopView
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_FrontViewCamera
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SideViewCamera
 d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
+d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
 d3_ResetRenderGeometryScratch.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
+d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_CloneTexture.c.obj : error LNK2001: unresolved external symbol _d3_NextTextureId
 d3_CollectConquerNode.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodes
 d3_FindNearestEnemyWare.c.obj : error LNK2001: unresolved external symbol _d3_CollectedNodeCount
@@ -2089,7 +2091,8 @@ d3_CopyOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3_Octre
 d3_CopyOctreePalette.c.obj : error LNK2001: unresolved external symbol _d3_OctreePaletteGreen
 d3_LoadTextureSurface.c.obj : error LNK2001: unresolved external symbol _d3d_UsedTexFormat
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _g_fb9280
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _g_fb9598
+d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _g_fb9598
+d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _g_fb9598
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _g_6333cc
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _g_fb9074
 d3_CreateSceneResource.c.obj : error LNK2001: unresolved external symbol _d3d_UsedCard
@@ -2109,8 +2112,8 @@ d3_FillFlatTriangleRows.c.obj : error LNK2001: unresolved external symbol _d3_Ra
 d3_FillFlatTriangleRows.c.obj : error LNK2001: unresolved external symbol _d3_ShadowRows8Bit
 d3_FindFreeSceneEntry.c.obj : error LNK2001: unresolved external symbol _d3_SceneEntries
 d3_FindNearestPaletteColor.c.obj : error LNK2001: unresolved external symbol _d3_OctreeSqDiffTable
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportCenterY
-d3_VisitSceneNodes.c.obj : error LNK2001: unresolved external symbol _d3_ViewportCenterX
+d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _d3_ViewportCenterY
+d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _d3_ViewportCenterX
 d3_FindSceneObjectByName.c.obj : error LNK2001: unresolved external symbol _d3_FoundSceneObject
 d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _g_fe75b0
 d3_RenderSceneObject.c.obj : error LNK2001: unresolved external symbol _g_fc2dc4

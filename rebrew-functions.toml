@@ -61032,13 +61032,14 @@ measured_at = "2026-12-24T11:37:12+00:00"
 ["GOLD.0x00434d60"]
 size = 2023
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T20:57:42+00:00"
-file = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CalculateAnimNormals.c"
 name = "d3_CalculateAnimNormals"
 symbol = "_d3_CalculateAnimNormals"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
 ["GOLD.0x00434d60".verification]
 source_hash = "5fdcc195192cb62d2220209a6ca899243032df6518cc336bb66cd8f262c3db87"
@@ -64291,12 +64292,13 @@ updated_by = "test"
 size = 244
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 name = "d3_TraverseSceneObjects"
 symbol = "_d3_TraverseSceneObjects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 
 ["GOLD.0x00438e60".verification]
 source_hash = "6d534852b1ecf4d209b470673feb80bf57dc23d112cfab62990725778749f269"
@@ -64395,13 +64397,14 @@ updated_by = "test"
 ["GOLD.0x00438f60"]
 size = 620
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:29:12+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:53:06+00:00"
+file = "src/Develop/Units/d3/d3_ProjectObjectVertices.c"
 name = "d3_ProjectObjectVertices"
 symbol = "_d3_ProjectObjectVertices"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 
 ["GOLD.0x00438f60".verification]
 source_hash = "6d534852b1ecf4d209b470673feb80bf57dc23d112cfab62990725778749f269"
@@ -67904,12 +67907,13 @@ kind = "FUNCTION"
 size = 239
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_object.c"
 name = "d3_ReleaseObjectResources"
 symbol = "_d3_ReleaseObjectResources"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c"
 
 ["GOLD.0x0043cc90".verification]
 source_hash = "7bb34705190548c788dcd0b2168384826b6ec7db01827c28b51a598e77f9c3f6"
@@ -77663,12 +77667,13 @@ measured_at = "2026-12-22T17:23:59+00:00"
 size = 127
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneObjectGold.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 name = "d3_FindSceneObject"
 symbol = "_d3_FindSceneObject"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneObjectGold.c"
 
 ["GOLD.0x00449690".verification]
 source_hash = "894c5693d20c7668eac347697bdf80c475e862d2d9046c2c0f8bef4674ce88c0"
@@ -79438,12 +79443,13 @@ size = 60
 status = "RELOC"
 source = "naked"
 updated_by = "rehome"
-updated_at = "2026-12-08T09:05:46+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_FindCachedModel.c"
 name = "d3_FindCachedModel"
 symbol = "_d3_FindCachedModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLD.0x0044c5d0".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -79783,12 +79789,13 @@ kind = "FUNCTION"
 size = 387
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T09:06:06+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_AttachCachedModelParts.c"
 name = "d3_AttachCachedModelParts"
 symbol = "_d3_AttachCachedModelParts"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLD.0x0044cbb0".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -79882,12 +79889,13 @@ kind = "FUNCTION"
 size = 251
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T09:06:23+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_at = "2026-12-24T18:53:06+00:00"
+file = "src/Develop/Units/d3/d3_ReleaseStockModel.c"
 name = "d3_ReleaseStockModel"
 symbol = "_d3_ReleaseStockModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLD.0x0044cd40".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -94340,12 +94348,13 @@ updated_by = "test"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseResourceSlot.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_texture_release.c"
 name = "d3_ReleaseMeshSlotTextures"
 symbol = "_d3_ReleaseMeshSlotTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseResourceSlot.c"
 
 ["GOLD.0x0045cc80".verification]
 source_hash = "9a1f6092b2f18ca3b7602f3d8be8a565a06451059e2c61b4a45d8393f617862c"
@@ -95120,12 +95129,13 @@ updated_by = "test"
 size = 124
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:57:16+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 symbol = "_d3_RemoveSkyLayer"
 kind = "FUNCTION"
 name = "d3_RemoveSkyLayer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 
 ["GOLD.0x0045d7f0".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -95152,13 +95162,14 @@ measured_at = "2026-12-23T11:04:19+00:00"
 ["GOLD.0x0045d870"]
 size = 218
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:02:50+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 name = "d3_CreateSkyLayer"
 symbol = "_d3_CreateSkyLayer"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 
 ["GOLD.0x0045d870".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -95302,13 +95313,14 @@ measured_at = "2026-12-22T17:23:27+00:00"
 ["GOLD.0x0045d990"]
 size = 79
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T14:24:42+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 name = "d3_SetSkyLayerTransition"
 symbol = "_d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLD.0x0045d990".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -96783,12 +96795,13 @@ updated_by = "test"
 size = 314
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_SampleHeightmap.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3sm_3D2SuperMap.c"
 name = "d3sm_3D2SuperMap"
 symbol = "_d3sm_3D2SuperMap"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SampleHeightmap.c"
 
 ["GOLD.0x0045f160".verification]
 source_hash = "363f9867ba768e77b4a550ccdc2df1e219d443bea748a238d485d43cffbca040"
@@ -96893,13 +96906,14 @@ updated_by = "test"
 ["GOLD.0x0045f2a0"]
 size = 856
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:04:26+00:00"
-file = "src/Develop/Units/d3/d3_SampleHeightmap.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
 name = "d3sm_RaycastScreenPoint"
 symbol = "_d3sm_RaycastScreenPoint"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SampleHeightmap.c"
 
 ["GOLD.0x0045f2a0".verification]
 source_hash = "363f9867ba768e77b4a550ccdc2df1e219d443bea748a238d485d43cffbca040"
@@ -99031,13 +99045,14 @@ measured_at = "2026-12-22T19:58:16+00:00"
 ["GOLD.0x00460af0"]
 size = 141
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T21:10:56+00:00"
-file = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 name = "d3_FindTextureVariant"
 symbol = "_d3_FindTextureVariant"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
 
 ["GOLD.0x00460af0".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -268901,12 +268916,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 11
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ResetSelectionBox.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_ClearSelectionBox.c"
 symbol = "_d3_ClearSelectionBox"
 kind = "FUNCTION"
 name = "d3_ClearSelectionBox"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetSelectionBox.c"
 
 ["GOLD.0x0052ef00".verification]
 source_hash = "6aed5db1113afb829b2870eb89927d98bea631e0bffbd8004a9b1d030fa04b72"
@@ -269304,12 +269320,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 452
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenBook.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
 name = "d2_OpenJournalBook"
 symbol = "_d2_OpenJournalBook"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenBook.c"
 
 ["GOLD.0x0052f390".verification]
 source_hash = "7d9ea0c0d394f9bbebc67483d312aeaca4afb420d935719e1e78ee2b6fd8b9a9"
@@ -269408,13 +269425,14 @@ updated_by = "test"
 ["GOLD.0x0052f560"]
 size = 208
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T01:25:29+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenBook.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
 name = "d3_CloseBookPagerDialog"
 symbol = "_d3_CloseBookPagerDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenBook.c"
 
 ["GOLD.0x0052f560".verification]
 source_hash = "7d9ea0c0d394f9bbebc67483d312aeaca4afb420d935719e1e78ee2b6fd8b9a9"
@@ -339860,12 +339878,13 @@ updated_by = "verify"
 size = 207
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T23:14:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowCenteredText.c"
 name = "d2_ShowCenteredText"
 symbol = "_d2_ShowCenteredText"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
 
 ["GOLD.0x005bd210".verification]
 source_hash = "3832a9d61b5859ca3b36380249f6c555e8ee265b7a2b209eabc1fde5e14c0af3"
@@ -339959,12 +339978,13 @@ kind = "FUNCTION"
 size = 90
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-07T23:14:43+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c"
 name = "d2_CreateRightAlignedText"
 symbol = "_d2_CreateRightAlignedText"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
 
 ["GOLD.0x005bd2e0".verification]
 source_hash = "3832a9d61b5859ca3b36380249f6c555e8ee265b7a2b209eabc1fde5e14c0af3"
@@ -343456,13 +343476,14 @@ measured_at = "2026-12-23T12:34:18+00:00"
 ["GOLD.0x005c1c70"]
 size = 26
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T17:36:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
 name = "d2_RunAmtCandidatesMenu"
 symbol = "_d2_RunAmtCandidatesMenu"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
 ["GOLD.0x005c1c70".verification]
 source_hash = "2e9c843690d4a6186c9e049684ec0aa075340a79167ac02a7d44358c60d8d127"
@@ -397110,13 +397131,14 @@ measured_at = "2026-12-24T11:37:16+00:00"
 ["GOLDDE.0x00434d60"]
 size = 2023
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:42:53+00:00"
-file = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CalculateAnimNormals.c"
 name = "d3_CalculateAnimNormals"
 kind = "FUNCTION"
 symbol = "_d3_CalculateAnimNormals"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetMaxVertexDistance.c"
 
 ["GOLDDE.0x00434d60".verification]
 source_hash = "5fdcc195192cb62d2220209a6ca899243032df6518cc336bb66cd8f262c3db87"
@@ -398224,13 +398246,14 @@ measured_at = "2026-12-22T17:24:03+00:00"
 ["GOLDDE.0x00438e60"]
 size = 244
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_TraverseSceneObjects.c"
 name = "d3_TraverseSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_TraverseSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 
 ["GOLDDE.0x00438e60".verification]
 source_hash = "6d534852b1ecf4d209b470673feb80bf57dc23d112cfab62990725778749f269"
@@ -398257,13 +398280,14 @@ measured_at = "2026-12-22T17:24:03+00:00"
 ["GOLDDE.0x00438f60"]
 size = 620
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:29:19+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:53:06+00:00"
+file = "src/Develop/Units/d3/d3_ProjectObjectVertices.c"
 name = "d3_ProjectObjectVertices"
 kind = "FUNCTION"
 symbol = "_d3_ProjectObjectVertices"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneNodes.c"
 
 ["GOLDDE.0x00438f60".verification]
 source_hash = "6d534852b1ecf4d209b470673feb80bf57dc23d112cfab62990725778749f269"
@@ -399568,13 +399592,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0043cc90"]
 size = 239
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_object.c"
 name = "d3_ReleaseObjectResources"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseObjectResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c"
 
 ["GOLDDE.0x0043cc90".verification]
 source_hash = "7bb34705190548c788dcd0b2168384826b6ec7db01827c28b51a598e77f9c3f6"
@@ -403241,13 +403266,14 @@ measured_at = "2026-12-22T17:24:13+00:00"
 ["GOLDDE.0x00449690"]
 size = 127
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FindSceneObjectGold.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_scene_object_lookup.c"
 name = "d3_FindSceneObject"
 kind = "FUNCTION"
 symbol = "_d3_FindSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FindSceneObjectGold.c"
 
 ["GOLDDE.0x00449690".verification]
 source_hash = "894c5693d20c7668eac347697bdf80c475e862d2d9046c2c0f8bef4674ce88c0"
@@ -403979,13 +404005,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044c5d0"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_FindCachedModel.c"
 name = "d3_FindCachedModel"
 kind = "FUNCTION"
 symbol = "_d3_FindCachedModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLDDE.0x0044c5d0".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -404084,13 +404111,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044cbb0"]
 size = 387
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_AttachCachedModelParts.c"
 name = "d3_AttachCachedModelParts"
 kind = "FUNCTION"
 symbol = "_d3_AttachCachedModelParts"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLDDE.0x0044cbb0".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -404117,13 +404145,14 @@ measured_at = "2026-12-23T11:01:16+00:00"
 ["GOLDDE.0x0044cd40"]
 size = 251
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_model_lifecycle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:53:06+00:00"
+file = "src/Develop/Units/d3/d3_ReleaseStockModel.c"
 name = "d3_ReleaseStockModel"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseStockModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_model_lifecycle.c"
 
 ["GOLDDE.0x0044cd40".verification]
 source_hash = "5c990d560b2358dff7f6a3c637d2333fe968dcd09454d487971829b905b1028e"
@@ -410411,13 +410440,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045cc90"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseResourceSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_texture_release.c"
 name = "d3_ReleaseMeshSlotTextures"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseMeshSlotTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseResourceSlot.c"
 
 ["GOLDDE.0x0045cc90".verification]
 source_hash = "9a1f6092b2f18ca3b7602f3d8be8a565a06451059e2c61b4a45d8393f617862c"
@@ -410701,13 +410731,14 @@ updated_by = "test"
 ["GOLDDE.0x0045d800"]
 size = 124
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_RemoveSkyLayer.c"
 name = "d3_RemoveSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_RemoveSkyLayer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 
 ["GOLDDE.0x0045d800".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -410734,13 +410765,14 @@ measured_at = "2026-12-23T11:04:41+00:00"
 ["GOLDDE.0x0045d880"]
 size = 218
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T11:04:41+00:00"
-file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CreateSkyLayer.c"
 name = "d3_CreateSkyLayer"
 kind = "FUNCTION"
 symbol = "_d3_CreateSkyLayer"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 
 ["GOLDDE.0x0045d880".verification]
 source_hash = "ff09e52faa7df9f028e03faa7612f023b5758440dfd93367fc24428bb45f10bc"
@@ -410806,13 +410838,14 @@ measured_at = "2026-12-22T17:23:47+00:00"
 ["GOLDDE.0x0045d9a0"]
 size = 79
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_SetSkyLayerTransition.c"
 name = "d3_SetSkyLayerTransition"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTransition"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c"
 
 ["GOLDDE.0x0045d9a0".verification]
 source_hash = "38f916f58534829a422310bd7b5f176d0acfecd9023b7e7ef9ba4b1327ab9e33"
@@ -411361,13 +411394,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0045f170"]
 size = 314
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SampleHeightmap.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3sm_3D2SuperMap.c"
 name = "d3sm_3D2SuperMap"
 kind = "FUNCTION"
 symbol = "_d3sm_3D2SuperMap"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SampleHeightmap.c"
 
 ["GOLDDE.0x0045f170".verification]
 source_hash = "363f9867ba768e77b4a550ccdc2df1e219d443bea748a238d485d43cffbca040"
@@ -411394,13 +411428,14 @@ measured_at = "2026-12-23T16:04:49+00:00"
 ["GOLDDE.0x0045f2b0"]
 size = 856
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T16:04:49+00:00"
-file = "src/Develop/Units/d3/d3_SampleHeightmap.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3sm_RaycastScreenPoint.c"
 name = "d3sm_RaycastScreenPoint"
 kind = "FUNCTION"
 symbol = "_d3sm_RaycastScreenPoint"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SampleHeightmap.c"
 
 ["GOLDDE.0x0045f2b0".verification]
 source_hash = "363f9867ba768e77b4a550ccdc2df1e219d443bea748a238d485d43cffbca040"
@@ -412201,13 +412236,14 @@ measured_at = "2026-12-22T19:58:36+00:00"
 ["GOLDDE.0x00460b00"]
 size = 141
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_FindTextureVariant.c"
 name = "d3_FindTextureVariant"
 kind = "FUNCTION"
 symbol = "_d3_FindTextureVariant"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_EncodeTextureFlags.c"
 
 ["GOLDDE.0x00460b00".verification]
 source_hash = "e689b62d8f4154a92c7db4224d81d8b7cb79d4f79126ba323cce02480d222492"
@@ -488925,13 +488961,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0052eed0"]
 size = 11
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_ResetSelectionBox.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_ClearSelectionBox.c"
 name = "d3_ClearSelectionBox"
 kind = "FUNCTION"
 symbol = "_d3_ClearSelectionBox"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetSelectionBox.c"
 
 ["GOLDDE.0x0052eed0".verification]
 source_hash = "6aed5db1113afb829b2870eb89927d98bea631e0bffbd8004a9b1d030fa04b72"
@@ -489112,13 +489149,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0052f360"]
 size = 452
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenBook.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_OpenJournalBook.c"
 name = "d2_OpenJournalBook"
 kind = "FUNCTION"
 symbol = "_d2_OpenJournalBook"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenBook.c"
 
 ["GOLDDE.0x0052f360".verification]
 source_hash = "7d9ea0c0d394f9bbebc67483d312aeaca4afb420d935719e1e78ee2b6fd8b9a9"
@@ -489145,13 +489183,14 @@ measured_at = "2026-12-22T22:04:40+00:00"
 ["GOLDDE.0x0052f530"]
 size = 208
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenBook.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d3/d3_CloseBookPagerDialog.c"
 name = "d3_CloseBookPagerDialog"
 kind = "FUNCTION"
 symbol = "_d3_CloseBookPagerDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenBook.c"
 
 ["GOLDDE.0x0052f530".verification]
 source_hash = "7d9ea0c0d394f9bbebc67483d312aeaca4afb420d935719e1e78ee2b6fd8b9a9"
@@ -524784,13 +524823,14 @@ measured_at = "2026-12-21T08:26:21+00:00"
 ["GOLDDE.0x005bd0c0"]
 size = 207
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowCenteredText.c"
 name = "d2_ShowCenteredText"
 kind = "FUNCTION"
 symbol = "_d2_ShowCenteredText"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
 
 ["GOLDDE.0x005bd0c0".verification]
 source_hash = "3832a9d61b5859ca3b36380249f6c555e8ee265b7a2b209eabc1fde5e14c0af3"
@@ -524817,13 +524857,14 @@ measured_at = "2026-12-22T21:02:13+00:00"
 ["GOLDDE.0x005bd190"]
 size = 90
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c"
 name = "d2_CreateRightAlignedText"
 kind = "FUNCTION"
 symbol = "_d2_CreateRightAlignedText"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
 
 ["GOLDDE.0x005bd190".verification]
 source_hash = "3832a9d61b5859ca3b36380249f6c555e8ee265b7a2b209eabc1fde5e14c0af3"
@@ -526035,13 +526076,14 @@ measured_at = "2026-12-23T12:34:38+00:00"
 ["GOLDDE.0x005c1b20"]
 size = 26
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:51:19+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c"
 name = "d2_RunAmtCandidatesMenu"
 kind = "FUNCTION"
 symbol = "_d2_RunAmtCandidatesMenu"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c"
 
 ["GOLDDE.0x005c1b20".verification]
 source_hash = "2e9c843690d4a6186c9e049684ec0aa075340a79167ac02a7d44358c60d8d127"
