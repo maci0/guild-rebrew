@@ -42549,3 +42549,4 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - Rejected: two swapped instructions in the block fill of `d3_CreateOutline`, against the native order at GOLD `0x454906`; an infinite loop in `d2_ShowPersonalbuch`; another result without the end of `vfs_Tfopen`.
 - Decision owner: user (sweep, merge and push often).
 - 2026-12-24. Atlas references follow the third sweep batch. Decision owner: user (keep the atlas current). Verification: `bun run check` reports 0 errors.
+- 2026-12-24. Status graphs refreshed by the pre-push hook after the third sweep batch. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
