@@ -312,23 +312,23 @@ typedef struct {
 	char (*update)(void* effect, unsigned int ticks); /* 0x310 */
 } EFFECT_OBJECT;
 
+char* d3_FindTextureVariant(int texture_index, char animation_frame_index);
+
 /* ADDRESS: GOLDTL 0x00452740 */
 /* ADDRESS: GOLDDETL 0x00447ff0 */
 void d3_UpdateAndRenderEffect(void* arg)
 {
-	EFFECT_OBJECT* obj = arg;
-	EFFECT_PARTICLE* particle;
-	char* texture;
-	float* vertex;
-	float size;
-	float matrix[16];
-	int a;
-	int cnt;
-	int cur;
-	int emitted;
-	int i = 0;
 	int k;
+	int cnt;
+	EFFECT_OBJECT* obj;
+	int emitted;
+	EFFECT_PARTICLE* particle;
+	int i;
+	int cur;
+	float matrix[16];
+	char* texture;
 
+	obj = arg;
 	if (obj->update == 0 || obj->update(obj, (unsigned int) gm_GameTicks) == 0) {
 		d3_FreeMeshObject((char*) obj);
 		return;
@@ -336,17 +336,12 @@ void d3_UpdateAndRenderEffect(void* arg)
 	d3_FrameFaceCount += obj->count * 2;
 	d3_FrameVertexCount += obj->count * 4;
 	cnt = 0;
-	for (; i < obj->count; i++) {
-		particle = &obj->particles[i];
+	for (i = 0; i < obj->count; i++) {
+		particle = obj->particles + i;
 		if ((particle->flags & 1) && particle->color[3] > 0) {
-			if (particle->variant > 0) {
-				texture = (char*) d3_FindTextureVariant(obj->texture_index, particle->variant);
-			}
-			else {
-				texture = obj->texture;
-			}
-			cnt++;
-			obj->textures[cnt - 1] = texture;
+			obj->textures[cnt++] = particle->variant > 0
+									   ? (char*) d3_FindTextureVariant(obj->texture_index, particle->variant)
+									   : obj->texture;
 			obj->visible[cnt - 1] = particle;
 		}
 	}
@@ -377,29 +372,33 @@ void d3_UpdateAndRenderEffect(void* arg)
 			cur = d3_RenderVertexBufferCursor;
 			emitted = 0;
 			if ((unsigned char) d3_RenderVertexFvf & 0x20) {
-				(*(int(__stdcall**)(void*, int, int, float**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
+				float* vertex;
+				EFFECT_PARTICLE* p1;
+
+				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
 					tp_d3_RenderVertexBuffer,
 					d3_RenderVertexStride* cur,
 					(cnt - k) * d3_RenderVertexStride,
-					&vertex,
+					(void**) &vertex,
 					cur ? 0x1000 : 0x2000
 				);
 				for (i = k; i < cnt; i++) {
 					if (obj->textures[i] == obj->textures[k]) {
-						particle = obj->visible[i];
-						vertex[0] = particle->x;
-						vertex[1] = particle->y;
-						vertex[2] = particle->z;
-						vertex[3] = particle->size;
+						int a;
+
+						p1 = obj->visible[i];
+						vertex[0] = p1->x;
+						vertex[1] = p1->y;
+						vertex[2] = p1->z;
+						vertex[3] = p1->size;
 						if (texture[0x5a] & 1) {
-							a = particle->color[3];
-							((int*) vertex)[4] = ((((a << 8) | ((particle->color[2] * a) >> 8 & 0xff)) << 8 |
-												   ((particle->color[1] * a) >> 8 & 0xff))
-												  << 8) |
-												 ((particle->color[0] * a) >> 8 & 0xff);
+							a = p1->color[3];
+							((unsigned int*) vertex)[4] =
+								((unsigned int) a << 24) | (((p1->color[2] * a) >> 8 & 0xff) << 16) |
+								(((p1->color[1] * a) >> 8 & 0xff) << 8) | ((p1->color[0] * a) >> 8 & 0xff);
 						}
 						else {
-							((unsigned int*) vertex)[4] = *(unsigned int*) particle->color;
+							((unsigned int*) vertex)[4] = *(unsigned int*) p1->color;
 						}
 						vertex += 5;
 						emitted++;
@@ -410,32 +409,37 @@ void d3_UpdateAndRenderEffect(void* arg)
 				}
 			}
 			else {
+				float* vertex2;
+				EFFECT_PARTICLE* p2;
+				float size;
+
 				size = 0.0f;
-				(*(int(__stdcall**)(void*, int, int, float**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
+				(*(int(__stdcall**)(void*, int, unsigned int, void**, int))(*(char**) tp_d3_RenderVertexBuffer + 0x2c))(
 					tp_d3_RenderVertexBuffer,
 					d3_RenderVertexStride* cur,
 					(cnt - k) * d3_RenderVertexStride,
-					&vertex,
+					(void**) &vertex2,
 					cur ? 0x1000 : 0x2000
 				);
 				for (i = k; i < cnt; i++) {
 					if (obj->textures[i] == obj->textures[k]) {
-						particle = obj->visible[i];
-						vertex[0] = particle->x;
-						vertex[1] = particle->y;
-						vertex[2] = particle->z;
-						size += particle->size;
+						int a;
+
+						p2 = obj->visible[i];
+						vertex2[0] = p2->x;
+						vertex2[1] = p2->y;
+						vertex2[2] = p2->z;
+						size += p2->size;
 						if (texture[0x5a] & 1) {
-							a = particle->color[3];
-							((int*) vertex)[3] = ((((a << 8) | ((particle->color[2] * a) >> 8 & 0xff)) << 8 |
-												   ((particle->color[1] * a) >> 8 & 0xff))
-												  << 8) |
-												 ((particle->color[0] * a) >> 8 & 0xff);
+							a = p2->color[3];
+							((unsigned int*) vertex2)[3] =
+								((unsigned int) a << 24) | (((p2->color[2] * a) >> 8 & 0xff) << 16) |
+								(((p2->color[1] * a) >> 8 & 0xff) << 8) | ((p2->color[0] * a) >> 8 & 0xff);
 						}
 						else {
-							((unsigned int*) vertex)[3] = *(unsigned int*) particle->color;
+							((unsigned int*) vertex2)[3] = *(unsigned int*) p2->color;
 						}
-						vertex += 4;
+						vertex2 += 4;
 						emitted++;
 						if (i > k) {
 							obj->textures[i] = 0;

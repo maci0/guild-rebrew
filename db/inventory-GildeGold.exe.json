@@ -2705,8 +2705,17 @@
   },
   {
     "va": 4313824,
-    "size": 2768,
-    "name": "dd_InitDisplayMode"
+    "size": 2764,
+    "name": "dd_InitDisplayMode",
+    "extent_history": [
+      {
+        "old_size": 2768,
+        "new_size": 2764,
+        "reason": "Same boundary as the English edition: the last 4 bytes of the 2768-byte extent are nop padding",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-24T11:44:50.406641+00:00"
+      }
+    ]
   },
   {
     "va": 4316592,

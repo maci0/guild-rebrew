@@ -148,6 +148,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #endif
 
 extern int d2_DefaultFontSpaceWidth;
+/* ADDRESS: GOLD 0x0046eac0 */
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDETL 0x0045ec70 */
 /* ADDRESS: GOLDDE 0x0046ead0 */
@@ -182,15 +183,16 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 	w = MARKUP_WINDOW(win);
 	savedFlags = MARKUP_FLAGS(w);
 #if defined(REBREW_GOLD)
-	lastc = (unsigned char) xstart;
+	step = d2_DefaultFontSpaceWidth;
+	sum = 0;
+	rem = 0;
+	hflag = 0;
 #else
 	lastc = 0;
-#endif
 	step = d2_DefaultFontSpaceWidth;
 	rem = hflag = 0;
 	sum = 0;
 	lastc = 0;
-#if !defined(REBREW_GOLD)
 	back = -1;
 #endif
 	special = -1;
@@ -203,7 +205,16 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 	for (i = 0; i < MARKUP_COUNT; i++) {
 		sum += MARKUP_TOKEN(i)->x_position;
 	}
+#if defined(REBREW_GOLD)
+	if (MARKUP_FLAGS(w) & 8) {
+		base = 1;
+	}
+	else {
+		base = 0;
+	}
+#else
 	base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
+#endif
 	for (; base < w->count; base++) {
 		tile = &MARKUP_TILES[w->children[base]];
 		if (MARKUP_SKIP(tile) == 0 && y + MARKUP_FONT_HEIGHT > MARKUP_Y(tile) &&
@@ -225,9 +236,16 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 		x = xstart + (((xlimit - (MARKUP_COUNT - 1) * step) - sum) - xstart) / 2;
 	}
 	for (i = 0; i < MARKUP_COUNT; i++) {
+#if defined(REBREW_GOLD)
+		if (MARKUP_FLAGS(w) & 8) {
+			base = 1;
+		}
+		else {
+			base = 0;
+		}
+#else
 		tval = MARKUP_FLAGS(w);
 		base = (unsigned int) ((char) tval & 8) >> 3;
-#if !defined(REBREW_GOLD)
 		if ((char) tval & 0x20) {
 			base += 2;
 		}
@@ -236,14 +254,14 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, char flag, int ne
 		special = -1;
 		if (MARKUP_TOKEN(i)->text[0] == '$') {
 			switch (MARKUP_TOKEN(i)->text[1]) {
+			case 'T':
+				x = MARKUP_TOKEN(i)->x_position;
+				flag = 1;
+				break;
 			case 'H':
 				hflag = 1;
 				/* fall through */
 			case 'M':
-				flag = 1;
-				break;
-			case 'T':
-				x = MARKUP_TOKEN(i)->x_position;
 				flag = 1;
 				break;
 			case '[':

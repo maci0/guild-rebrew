@@ -45,10 +45,9 @@ void d3_RenderProjectedShadow(
 	float maxx;
 	float minz;
 	float maxz;
-	void* surf;
 	int idx;
 	float size;
-	float d[3];
+	float d[4];
 	float light[4];
 	char* tex;
 	float point[3];
@@ -64,6 +63,7 @@ void d3_RenderProjectedShadow(
 	int z;
 	int x0;
 	int x1;
+	int z0;
 	int z1;
 	int w;
 	int top;
@@ -93,6 +93,8 @@ void d3_RenderProjectedShadow(
 			 (void**) (*(char**) (subObj + 0x318) +
 					   0x1f0))(object, subObj, ((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8);
 		for (i = 8; i != 0; i--) {
+			float pz;
+
 			if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
 				k = -((v[1] - height) / va[1]);
 				v[0] = k * va[0] + v[0];
@@ -109,10 +111,12 @@ void d3_RenderProjectedShadow(
 				v[2] = k * d[2] + vb[2];
 			}
 			if (!(v[2] > minz)) {
-				minz = v[2];
+				pz = v[2];
+				minz = pz;
 			}
 			if (!(v[2] < maxz)) {
-				maxz = v[2];
+				pz = v[2];
+				maxz = pz;
 			}
 			if (!(minx < v[0])) {
 				minx = v[0];
@@ -137,52 +141,46 @@ void d3_RenderProjectedShadow(
 			rec[0x1a] = ((maxz - map->floorOriginZ.f32) / map->cellYAxisZ.f32);
 			rec[0x1b] = ((minz - map->floorOriginZ.f32) / map->cellYAxisZ.f32 + 1.0);
 			w = map->heightGridSide;
-			if (rec[0x18] < w) {
-				if (rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
-					mask = 0;
-					x0 = rec[0x18] < 0 ? 0 : rec[0x18];
-					if (w - 1 < rec[0x19]) {
-						x1 = w - 1;
-						z = rec[0x1a] < 0 ? 0 : rec[0x1a];
-					}
-					else {
-						x1 = rec[0x19];
-						z = rec[0x1a] < 0 ? 0 : rec[0x1a];
-					}
-					z1 = w - 1 < rec[0x1b] ? w - 1 : rec[0x1b];
-					rec[0x1d] = x0 / map->floorCellSpan;
-					rec[0x1f] = x1 / map->floorCellSpan;
-					rec[0x1c] = z / map->floorCellSpan;
-					rec[0x1e] = z1 / map->floorCellSpan;
-					for (z = rec[0x1c]; z <= rec[0x1e]; z++) {
-						for (x = rec[0x1d]; x <= rec[0x1f]; x++) {
-							top = *(unsigned char*) (((char*) map) + (x + z * 8) * 500 + 0x28e);
-							if (mask <= top) {
-								mask = top;
-							}
+			if (rec[0x18] < w && rec[0x19] > 0 && rec[0x1a] < w && rec[0x1b] > 0) {
+				mask = 0;
+				x0 = rec[0x18] < 0 ? 0 : rec[0x18];
+				x1 = w - 1 < rec[0x19] ? w - 1 : rec[0x19];
+				z0 = rec[0x1a] < 0 ? 0 : rec[0x1a];
+				z1 = w - 1 < rec[0x1b] ? w - 1 : rec[0x1b];
+				rec[0x1d] = x0 / map->floorCellSpan;
+				rec[0x1f] = x1 / map->floorCellSpan;
+				rec[0x1c] = z0 / map->floorCellSpan;
+				rec[0x1e] = z1 / map->floorCellSpan;
+				for (z = rec[0x1c]; z <= rec[0x1e]; z++) {
+					for (x = rec[0x1d]; x <= rec[0x1f]; x++) {
+						top = *(unsigned char*) (((char*) map) + (x + z * 8) * 500 + 0x28e);
+						if (mask <= top) {
+							mask = top;
 						}
 					}
-					rec[6] = mask;
-					if (mask > 1) {
-						top = mask - 1;
-						rec[0x18] &= ~top;
-						rec[0x19] = (rec[0x19] & (mask - 1)) ? (rec[0x19] + mask) & ~(mask - 1) : rec[0x19];
-						rec[0x1a] &= ~top;
-						rec[0x1b] = (rec[0x1b] & (mask - 1)) ? (rec[0x1b] + mask) & ~(mask - 1) : rec[0x1b];
-					}
-					rec[4] = map->heightMap.s32;
-					rec[5] = map->heightGridSide - 1;
-					rec[0xb] = map->cellXAxisX.s32;
-					rec[0xc] = map->cellZAxisY.s32;
-					rec[0xd] = map->cellYAxisZ.s32;
-					rec[0xf] = map->floorOriginX.s32;
-					rec[0x10] = map->floorOriginY.s32;
-					rec[0x11] = map->floorOriginZ.s32;
-					minx = (float) rec[0x18] * map->cellXAxisX.f32 + map->floorOriginX.f32;
-					maxx = (float) rec[0x19] * map->cellXAxisX.f32 + map->floorOriginX.f32;
-					minz = (float) rec[0x1a] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
-					maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 				}
+				rec[6] = mask;
+				if (mask > 1) {
+					int keep;
+
+					keep = ~(mask - 1);
+					rec[0x18] = rec[0x18] & ~(mask - 1);
+					rec[0x19] = (rec[0x19] & ((unsigned int) mask - 1)) ? (rec[0x19] + mask) & keep : rec[0x19];
+					rec[0x1a] = rec[0x1a] & keep;
+					rec[0x1b] = (rec[0x1b] & ((unsigned int) mask - 1)) ? (rec[0x1b] + mask) & keep : rec[0x1b];
+				}
+				rec[4] = map->heightMap.s32;
+				rec[5] = map->heightGridSide - 1;
+				rec[0xb] = map->cellXAxisX.s32;
+				rec[0xc] = map->cellZAxisY.s32;
+				rec[0xd] = map->cellYAxisZ.s32;
+				rec[0xf] = map->floorOriginX.s32;
+				rec[0x10] = map->floorOriginY.s32;
+				rec[0x11] = map->floorOriginZ.s32;
+				minx = (float) rec[0x18] * map->cellXAxisX.f32 + map->floorOriginX.f32;
+				maxx = (float) rec[0x19] * map->cellXAxisX.f32 + map->floorOriginX.f32;
+				minz = (float) rec[0x1a] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
+				maxz = (float) rec[0x1b] * map->cellYAxisZ.f32 + map->floorOriginZ.f32;
 			}
 		}
 		else if (d3_InteriorSupermap != 0 && *(unsigned char*) &rec[0x26] == 0) {
@@ -215,14 +213,16 @@ void d3_RenderProjectedShadow(
 	if (*(unsigned char*) &rec[0x26] != 0) {
 		return;
 	}
-	else {
+	{
+		void* surf;
+
 		size = *(unsigned int*) ((char*) rec[0] + 0x64);
-		normal[0] = 0.0f;
 		point[0] = 0.0f;
 		point[1] = height;
 		point[2] = 0.0f;
-		*(int*) &normal[2] = 0;
+		normal[0] = 0.0f;
 		normal[1] = 1.0f;
+		normal[2] = 0.0f;
 		D3DXPlaneFromPointNormal(plane, point, normal);
 		if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
 			light[0] = -va[0];
@@ -288,11 +288,10 @@ void d3_RenderProjectedShadow(
 			for (i = 0; i < *(unsigned int*) (*(char**) (renderObj + 0x318) + 0x1e4); i++) {
 				(*(int(__stdcall**)(void*, unsigned int))(*(char**) mesh + 0xc))(mesh, i);
 			}
-			(*(int(__stdcall**)(void*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x18))(
-				d3_ShadowRenderToSurfaces[idx]
-			);
+			(*(int(__stdcall**)(void*))((char*) *d3_ShadowRenderToSurfaces[idx] + 0x18))(d3_ShadowRenderToSurfaces[idx]);
 		}
 		d3_LastReleaseRefCount = (*(unsigned long(__stdcall**)(void*))(*(char**) surf + 8))(surf);
+		surf = 0;
 		if (*(unsigned char*) ((char*) rec[3] + 0x10) != 0) {
 			d3_FilterTextureMipMaps(*(int*) (tex + 0x50));
 		}

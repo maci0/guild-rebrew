@@ -86,18 +86,17 @@ extern int d3_ObjectBasePathDir;
  * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x0043bc20 */
 /* ADDRESS: GOLDDE 0x0043bc20 */
-char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
+char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 {
-	D3_GOLD_INIT_CONFIG* cfg_local = cfg;
 	unsigned char* p;
 	int row;
-	int i = 0;
+	int i;
 	int pass;
 	unsigned char a;
 	unsigned char b;
 	unsigned char t;
 
-	d3_HardwareAvailable = d3_EditorModeEnabled = 0;
+	d3_EditorModeEnabled = d3_HardwareAvailable = 0;
 	{
 		int len;
 
@@ -141,10 +140,10 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		/* clang-format on */
 #endif
 	}
-	if (d3_InitConfig.w < d3_InitConfig.x + d3_InitConfig.cw) {
+	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w) {
 		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
 	}
-	if (d3_InitConfig.h < d3_InitConfig.y + d3_InitConfig.ch) {
+	if (d3_InitConfig.y + d3_InitConfig.ch > d3_InitConfig.h) {
 		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
 	}
 	if ((d3_InitConfig.mode == 0 || d3_InitConfig.mode == 2 || d3_InitConfig.mode == 4) && d3_InitConfig.useD3D != 0) {
@@ -193,18 +192,18 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(void**) ((char*) d3_SoftwareRasterizers + 0x14) = (void*) d2_NoOp;
 	d3_PolyList1 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList1");
 	d3_PolyList2 = m_alloc(d3_InitConfig.polyCount * 8, "d3:PolyList2");
+	*(void**) &g_fc2dc8 = d3_PolyList1;
+	g_fc2dcc = 0;
 	*(unsigned char*) ((char*) d3_SceneRootSentinel + 0x213) |= 8;
 	*(unsigned char*) ((char*) &d3_SceneObjectHeadSentinel + 0x213) |= 8;
-	g_fc2dcc = 0;
-	*(void**) &g_fc2dc8 = d3_PolyList1;
 	d3_InitSceneObject((char*) &d3_SceneObjectHeadSentinel);
 	d3_InitSceneObject((char*) d3_SceneRootSentinel);
 	*(int*) ((char*) &d3_SceneObjectHeadSentinel + 0x1f0) = (int) d3_SceneRootSentinel;
 	*(int*) ((char*) d3_SceneRootSentinel + 0x1f4) = ((int) &d3_SceneObjectHeadSentinel);
 	*(int*) &d3_ActiveCamera = 0;
 	*(int*) &d3_ModelListHead = (int) d3_ModelListSentinel;
-	*(int*) 0xfc3000 = 0;
 	*(int*) ((char*) d3_ModelListSentinel + 0x1fc) = 0;
+	*(int*) ((char*) &d3_ModelListHead + 4) = 0;
 	*(int*) ((char*) d3_ModelListSentinel + 0x200) = 0xfc2e00;
 	*(int*) ((char*) d3_AnimListSentinel + 0x160) = 0;
 	*(int*) ((int) &d3_AnimListTailSentinel + 0x164) = 0;
@@ -217,7 +216,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	d3_InitTextureStorage(d3_InitConfig.texA, 0, d3_InitConfig.texB, 0x40);
 	if (d3_HardwareAvailable) {
 		d3_HardwareAvailable =
-			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_BlueBits + dd_GreenBits + dd_RedBits, d3_InitConfig.f28);
+			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_RedBits + dd_GreenBits + dd_BlueBits, d3_InitConfig.f28);
 		if (d3_HardwareAvailable) {
 			d3d_ApplyRenderOptions((void*) &d3_DefaultRenderStateFlags);
 			d3_SetZEnable(1);
@@ -232,15 +231,15 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(int*) (GOLD_SHADOW_OBJECT + 0x214) = 3;
 	*(unsigned char*) (GOLD_SHADOW_OBJECT + 0x211) |= 0x20;
 	d3_AddObjectDrawData(GOLD_SHADOW_OBJECT);
-	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
 	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
+	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (d3s_ShadowCellCount >> 4) * 25;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) &d3s_ShadowCellCount * 2;
 	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
-	d3_SetHardwareRendering(d3_HardwareAvailable);
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = 0;
+	d3_SetHardwareRendering(*(int*) &d3_HardwareAvailable & 0xff);
 	d3_Initialized = 1;
 	d3_SetViewport(
 		d3_InitConfig.x,
@@ -254,7 +253,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		d3_InitConfig.h
 	);
 	d3_CurrentContextIndex = 0;
-	*(float*) 0xfe7600 = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
+	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
 	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
 	{
 		int len;

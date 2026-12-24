@@ -3878,8 +3878,17 @@
   },
   {
     "va": 4313824,
-    "size": 2768,
-    "name": "dd_InitDisplayMode"
+    "size": 2764,
+    "name": "dd_InitDisplayMode",
+    "extent_history": [
+      {
+        "old_size": 2768,
+        "new_size": 2764,
+        "reason": "The local pipeline measured this function at 2764 bytes; the stored 2768-byte extent adds trailing padding (90909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-24T10:49:18.683175+00:00"
+      }
+    ]
   },
   {
     "va": 4316592,

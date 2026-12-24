@@ -55,7 +55,7 @@ extern unsigned int g_1463568;
 extern unsigned int g_1463588;
 extern unsigned int g_14661a0;
 extern unsigned int g_14635ac; /* 0 DIB section, 1 and 2 windowed, 3 and 4 full screen */
-extern int g_14635a4;
+extern unsigned int g_14635a4;
 extern void* g_14635a0;
 extern void* g_1463590;
 extern void* g_1463584;
