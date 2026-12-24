@@ -1717,8 +1717,7 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 /* ADDRESS: GOLDDE 0x0041e390 */
 void dd_PresentDrawingBuffer(void)
 {
-	volatile unsigned int flipFlags;
-	volatile void* buffer;
+	void* buffer;
 	POINT origin;
 	RECT destination;
 	RECT source;
@@ -1728,12 +1727,11 @@ void dd_PresentDrawingBuffer(void)
 	int flags;
 	HDC dc;
 	HDC memoryDC;
+	HGDIOBJ previousBitmap;
 
 	flags = 1;
-	flipFlags = flags;
 	if (dd_WaitForVsync == 0) {
-		flipFlags = 9;
-		flags = flipFlags;
+		flags = 9;
 	}
 	mode = dd_DisplayMode;
 	dd_BackBufferCleared = 0;
@@ -1745,17 +1743,11 @@ void dd_PresentDrawingBuffer(void)
 			return;
 		}
 		{
-			int n;
-			char* src;
-			char* dst;
-			src = (char*) (dd_SoftwareBuffer);
-			n = (int) (dd_SoftwareBufferSize);
-			dst = (char*) buffer;
 #ifdef NOASM
 			{
-				char* copy_dst_ = (char*) dst;
-				const char* copy_src_ = (const char*) src;
-				int copy_len_ = (int) n;
+				char* copy_dst_ = (char*) buffer;
+				const char* copy_src_ = (const char*) dd_SoftwareBuffer;
+				int copy_len_ = dd_SoftwareBufferSize;
 
 				while (copy_len_-- > 0) {
 					*copy_dst_++ = *copy_src_++;
@@ -1769,9 +1761,9 @@ void dd_PresentDrawingBuffer(void)
 			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, dst         ; edi = destination
-				mov esi, src         ; esi = source
-				mov ebx, n           ; ebx = byte count
+				mov edi, buffer                ; edi = destination
+				mov esi, dd_SoftwareBuffer     ; esi = source
+				mov ebx, dd_SoftwareBufferSize ; ebx = byte count
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 				sub ebx, ecx         ; bytes left after the head
@@ -1791,7 +1783,7 @@ void dd_PresentDrawingBuffer(void)
 		d3_UnlockSurface(dd_BackBuffer);
 		do {
 			primary = dd_FrontBuffer;
-			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flipFlags);
+			result = ((DD_PRESENT_FLIP) (*(void***) primary)[11])(primary, 0, flags);
 			if (result == 0) {
 				return;
 			}
@@ -1804,17 +1796,11 @@ void dd_PresentDrawingBuffer(void)
 		buffer = (void*) dd_LockPrimarySurface(dd_BackBuffer);
 		if (buffer) {
 			{
-				int n;
-				char* src;
-				char* dst;
-				n = (int) (dd_SoftwareBufferSize);
-				src = (char*) (dd_SoftwareBuffer);
-				dst = (char*) buffer;
 #ifdef NOASM
 				{
-					char* copy_dst_ = (char*) dst;
-					const char* copy_src_ = (const char*) src;
-					int copy_len_ = (int) n;
+					char* copy_dst_ = (char*) buffer;
+					const char* copy_src_ = (const char*) dd_SoftwareBuffer;
+					int copy_len_ = dd_SoftwareBufferSize;
 
 					while (copy_len_-- > 0) {
 						*copy_dst_++ = *copy_src_++;
@@ -1828,9 +1814,9 @@ void dd_PresentDrawingBuffer(void)
 				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
-					mov edi, dst         ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, n           ; ebx = byte count
+					mov edi, buffer                ; edi = destination
+					mov esi, dd_SoftwareBuffer     ; esi = source
+					mov ebx, dd_SoftwareBufferSize ; ebx = byte count
 					lea ecx, [edi+edi*2] ; ecx = 3 * destination
 					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 					sub ebx, ecx         ; bytes left after the head
@@ -1896,10 +1882,10 @@ void dd_PresentDrawingBuffer(void)
 	case 0:
 		dc = GetDC(*(HWND*) ((int) &dd_Window));
 		memoryDC = CreateCompatibleDC(dc);
-		buffer = (void*) SelectObject(memoryDC, *(HGDIOBJ*) ((int) &dd_DibSection));
+		previousBitmap = SelectObject(memoryDC, *(HGDIOBJ*) ((int) &dd_DibSection));
 		BitBlt(dc, 0, 0, d3_ScreenWidth, d3_ScreenHeight, memoryDC, 0, 0, 0xcc0020);
 		ReleaseDC(*(HWND*) ((int) &dd_Window), dc);
-		SelectObject(memoryDC, (HGDIOBJ) buffer);
+		SelectObject(memoryDC, previousBitmap);
 		DeleteDC(memoryDC);
 		return;
 	}
