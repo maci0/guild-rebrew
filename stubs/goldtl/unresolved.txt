@@ -80,7 +80,6 @@ ch_AssignHeadIcon.c.obj : error LNK2001: unresolved external symbol _d3_Universe
 d3_DisposeObject.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_Universes
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 ch_UpdateWalkOnPath.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 d3_FindFreeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 d3_GetContextIndex.c.obj : error LNK2001: unresolved external symbol _d3_Universes
@@ -122,7 +121,6 @@ UpdateSceneLighting.c.obj : error LNK2001: unresolved external symbol _d3_Curren
 d3_ProjectNodeShadows.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_GetSceneMemorySize.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_DeinitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
@@ -137,7 +135,6 @@ d3sm_supermaps.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloo
 ch_ReplanBlockedPath.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 PlayEntitySound.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 d3_AlignObjectToTerrain.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
 he_salon_scenes.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
 d3sm_supermaps.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
@@ -230,7 +227,6 @@ gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _d3_Cu
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
 d3_ResetDeviceObjects.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
 d3_ConfigureSceneRenderQuality.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
 d3_DisposeObject.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
 d3_DeinitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_CurrentContextIndex
@@ -462,7 +458,6 @@ d3_HandleDebugCameraHotkeys.c.obj : error LNK2001: unresolved external symbol _d
 d3_UpdateFloorVisibility.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_RenderFloorTerrain.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_PickFloorPoint.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_AccumulateObjectBounds.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
@@ -2561,7 +2556,6 @@ d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSe
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
 d3_HandleDebugCameraHotkeys.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
 d3_InitSceneLevel.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
 d3_MoveObjectToScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
@@ -2577,14 +2571,12 @@ d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_Sc
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_MoveObjectToScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_InitRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_ReleaseRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_RenderSceneList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_MoveObjectToScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
@@ -2592,7 +2584,6 @@ d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_Sc
 d3_ResetScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
 d3_MoveObjectToScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
@@ -2604,7 +2595,6 @@ d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHea
 d3_HandleDebugCameraHotkeys.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
@@ -2679,7 +2669,6 @@ d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _d3_R
 d3_DrawObjectShadowPatches.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
 d3_RenderFloorCellWater.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
 d3_UpdateFloorVisibility.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
 d3_VisitRenderSceneNode.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
 d3_RenderRootSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
 d3_Init.c.obj : error LNK2001: unresolved external symbol _d3_RenderedFaceCount
@@ -2737,13 +2726,11 @@ d3_SaveSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogE
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
 d3_SaveSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogEnd
 d3_SaveSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_SaveSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogStart
 d3_GetLastRenderedFaceCount.c.obj : error LNK2001: unresolved external symbol _d3_LastRenderedFaceCount
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _d3_LastRenderedFaceCount
@@ -2773,7 +2760,6 @@ cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_Activ
 cut_CleanupCombatScene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_ResetDeviceObjects.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_InvalidateSceneRenderCache.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
 d3_ResetScene.c.obj : error LNK2001: unresolved external symbol _d3_ActiveSky
@@ -2840,7 +2826,6 @@ d3_ReleaseRenderVertexBuffer.c.obj : error LNK2001: unresolved external symbol _
 d3_ReleaseVertexBufferPtr.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_InitSceneLevel.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_TransferObjectSceneCallback.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_ResetScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
@@ -2857,7 +2842,6 @@ d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
 d3_ResetScene.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_SceneContextSlots
 d3_UpdateDaylightPhase.c.obj : error LNK2001: unresolved external symbol _d3_SceneContextSlots
 d3_ResetScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneContextSlots
@@ -2880,7 +2864,6 @@ d3_texture_release.c.obj : error LNK2001: unresolved external symbol _d3_ShadowM
 d3_AllocShadowTextures.c.obj : error LNK2001: unresolved external symbol _d3_ShadowMaxTextureSize
 d3_RenderProjectedShadow.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3_InitUniverse.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3s_ReleaseCache.c.obj : error LNK2001: unresolved external symbol _d3_InteriorSupermap
 d3_RenderScene.c.obj : error LNK2001: unresolved external symbol _g_1052bb0
@@ -2924,7 +2907,6 @@ d3_LoadSceneHeaderAndObjects.c.obj : error LNK2001: unresolved external symbol _
 d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
 d3_RenderFloorCellWater.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
 d3_UpdateFloorLighting.c.obj : error LNK2001: unresolved external symbol _d3_FloorLightFalloffTable
 d3_InitLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_FloorLightFalloffTable
 d3_ProjectFloorCellBounds.c.obj : error LNK2001: unresolved external symbol _d3_FloorCellAxisZ
@@ -2977,9 +2959,7 @@ d3_LoadAGF.c.obj : error LNK2001: unresolved external symbol _d3_TextureBank
 d3_UpdateAnimatedFloorMaterials.c.obj : error LNK2001: unresolved external symbol _d3_TextureFramePeriodByRate
 d3_UpdateAnimatedTextures.c.obj : error LNK2001: unresolved external symbol _d3_TextureFramePeriodByRate
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _g_67a380
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _g_67a380
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _g_67a37c
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _g_67a37c
 d3_debug_object_input.c.obj : error LNK2001: unresolved external symbol _d3_TopViewCamera
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_TopViewCamera
 d3_CreateSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_TopViewCamera
@@ -3002,12 +2982,10 @@ d3_SaveSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLi
 d3_LoadSceneHeaderAndObjects.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_SaveSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_CaptureSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_InterpolateSceneFog.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_ClearSceneState.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_SaveSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_BlendSceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_ActiveFogPalette
 d3_InitSceneLevel.c.obj : error LNK2001: unresolved external symbol _g_1040960
@@ -3031,18 +3009,13 @@ d3_PrecacheAllSceneTextures.c.obj : error LNK2001: unresolved external symbol _d
 d3_ResetMemoryCountFlags.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
 d3_GetAllTexturesMemorySize.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
 d3_FindTextureByName.c.obj : error LNK2001: unresolved external symbol _d3_TextureBankCount
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_SceneContextSwitched
 d3_ResetWorldSceneState.c.obj : error LNK2001: unresolved external symbol _d3_SceneContextSwitched
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSupermapDepth
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSupermapDepth
 d3_SelectShadowTextureFormat.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSupermapDepth
 d3_debug_object_input.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
 d3_RenderSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
 d3_HandleDebugCameraHotkeys.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
 d3_UpdateFreeCameraInput.c.obj : error LNK2001: unresolved external symbol _d3_DebugSelectedNode
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _g_6b86cc
-GOLDTL.d3_SelectSceneContext.c.obj : error LNK2001: unresolved external symbol _g_6b86c8
 d3_FindObjectsAtScreenPoint.c.obj : error LNK2001: unresolved external symbol _d3_ScreenPickContext
 d3_PickObject.c.obj : error LNK2001: unresolved external symbol _d3_QuadViewEnabled
 d3_RenderSceneCameras.c.obj : error LNK2001: unresolved external symbol _d3_QuadViewEnabled
