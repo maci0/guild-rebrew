@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-form-slot.json`](../../data/ui/ui-d2-form-slot.js
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_DestroyForm) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.
+Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-form-slot)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `load` | d2_LoadForm(x, y, name) | A dialog opens its form. Returns the slot index or -1. |
 | `load-direct` | d2_LoadFormDirect(x, y, path) | Same as load with a full path. |
-| `destroy` | d2_DestroyForm(slot) | The dialog closes its form (GOLD: d2_DestroyForm). |
+| `destroy` | d2_DestroyForm(slot) | The dialog closes its form. |
 
 ## Variables
 

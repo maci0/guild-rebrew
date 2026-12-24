@@ -76,6 +76,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD differs through the REBREW_GOLD macros in the same file: accept code 0, form name at 0x62be50, g_slot_table, d2_InitWindowBounds and amt_HandleOfficeAction instead of amt_HandleOfficeAction.
+- GOLD differs through the REBREW_GOLD macros in the same file: accept code 0 instead of 2, and it reads the characters through g_slot_table instead of gm_EntitySlotTable.
 - A right click in the same frame as the accept button is overwritten by the accept value because the right click test runs first.
-- The C file lists GOLD and GOLDDETL addresses only. functions.tsv lists the GOLDTL function as RELOC.
+- Addresses: GOLD 0x005a1680, GOLDDE 0x005a1530, GOLDTL 0x005aa9a0 and GOLDDETL 0x0058f4b0.

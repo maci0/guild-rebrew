@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Which grave situation? | The player clicks the grave object. |  | `FindSlotEntryFiltered` | `d2_RunGraveyardDialog.c:42` |
+| 0 | Not called | open |  | Which grave situation? | The player clicks the grave object. |  | `gv_FindSlotEntryFiltered` | `d2_RunGraveyardDialog.c:42` |
 | 1 | Which grave situation? | automatic | `has_grave_here && form_ok` | d2_RunRentAGraveMenu | The dynasty rents a grave in this cemetery. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` `d2_RunRentAGraveMenu` | `d2_RunGraveyardDialog.c:55` |
 | 2 | Which grave situation? | automatic | `has_grave_here` | Returned | The grave form could not be created; the function returns without ending camera and UI mode. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` | `d2_RunGraveyardDialog.c:60` |
 | 3 | Which grave situation? | automatic | `!has_grave_elsewhere` | d2_OpenRentAGraveDialog | The dynasty has no grave yet. |  | `gv_FindEntityGraveSlot` `d2_OpenRentAGraveDialog` | `d2_RunGraveyardDialog.c:67` |
@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `has_grave_here` | input | bool | 0 |  | FindSlotEntryFiltered finds the local player's grave entry in this building. |
+| `has_grave_here` | input | bool | 0 |  | gv_FindSlotEntryFiltered finds the local player's grave entry in this building. |
 | `form_ok` | input | bool | 1 |  | d2_CreateRentAGraveDialog returned nonzero. |
 | `has_grave_elsewhere` | input | bool | 0 |  | gv_FindEntityGraveSlot returns nonzero for the local player. |
 

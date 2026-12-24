@@ -51,7 +51,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | seek | `!valid` | Idle | Null stream, missing handle or a memory stream: nothing happens and the call fails. | `method = 0`<br>`ret = -1` |  | `vfs.c:2614` |
-| 1 | Idle | seek | `(mode & 1) == 0` | Idle | A file being written cannot jump to another position. The message "Seeking only supported in read-only files" is reported. | `method = 6`<br>`ret = -1` | `ReportClientMessage` | `vfs.c:2675` |
+| 1 | Idle | seek | `(mode & 1) == 0` | Idle | A file being written cannot jump to another position. The message "Seeking only supported in read-only files" is reported. | `method = 6`<br>`ret = -1` | `ReportMessage` | `vfs.c:2675` |
 | 2 | Idle | seek | `mode & 0x10` | Seek inside a zip member | Archive member. The first-read probe bit is cleared because the next read no longer starts at the file header. |  |  | `vfs.c:2617` |
 | 3 | Idle | seek | `(mode & 8) && lib_ok` | Idle | File behind the gzip layer: gzseek does the work. | `method = 4`<br>`ret = 0` | `gzseek` | `vfs.c:2666` |
 | 4 | Idle | seek | `!(mode & 8) && lib_ok` | Idle | Plain C file: fseek does the work. | `method = 5`<br>`ret = 0` | `fseek` | `vfs.c:2670` |
@@ -63,8 +63,8 @@ stateDiagram-v2
 | 10 | Seek inside a zip member | automatic | `whence == 1 && off == 0` | Idle | A relative seek by 0 bytes succeeds at once. | `method = 1`<br>`ret = 0` |  | `vfs.c:2646` |
 | 11 | Seek inside a zip member | automatic | `whence == 1 && off > 0 && skip_ok` | Idle | Relative seek forward: bytes are read and thrown away. The fast chunk scan skips chunks this way. | `method = 2`<br>`ret = 0` | `m_alloc` `unzReadCurrentFile` `m_FreeTracked` | `vfs.c:2650` |
 | 12 | Seek inside a zip member | automatic | `whence == 1 && off > 0` | Idle | The discard read ended early, for example at the end of the member. | `method = 0`<br>`ret = -1` |  | `vfs.c:2651` |
-| 13 | Seek inside a zip member | automatic | `whence == 1` | Idle | Relative seek backward is not supported in a zip member. The message "Unsupported vfs_fseek(inzip,SEEK_CUR)" is reported. | `method = 6`<br>`ret = -1` | `ReportClientMessage` | `vfs.c:2658` |
-| 14 | Seek inside a zip member | automatic |  | Idle | Seeking from the end is not supported in a zip member. The message "Unsupported vfs_fseek(inzip,SEEK_END)" is reported. | `method = 6`<br>`ret = -1` | `ReportClientMessage` | `vfs.c:2662` |
+| 13 | Seek inside a zip member | automatic | `whence == 1` | Idle | Relative seek backward is not supported in a zip member. The message "Unsupported vfs_fseek(inzip,SEEK_CUR)" is reported. | `method = 6`<br>`ret = -1` | `ReportMessage` | `vfs.c:2658` |
+| 14 | Seek inside a zip member | automatic |  | Idle | Seeking from the end is not supported in a zip member. The message "Unsupported vfs_fseek(inzip,SEEK_END)" is reported. | `method = 6`<br>`ret = -1` | `ReportMessage` | `vfs.c:2662` |
 
 ## Events
 

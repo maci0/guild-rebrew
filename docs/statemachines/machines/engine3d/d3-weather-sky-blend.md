@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | update |  | Rain count | The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:56` |
-| 1 | Rain count | automatic | `!rain` | Sky present | There is no rain effect in this scene. |  |  | `d3_UpdateWeatherAndSkyBlend.c:60` |
-| 2 | Rain count | automatic | `snow && (slot_cur & 1)` | Sky present | Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet). | `rain_count = slot_cur / 5` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:63` |
-| 3 | Rain count | automatic | `snow` | Sky present | Snow season with an even weather value: it only snows, rain is faded to nothing. | `rain_count = 0` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:66` |
-| 4 | Rain count | automatic |  | Sky present | No snow effect: the weather value of the hour becomes the rain strength. | `rain_count = slot_cur` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:70` |
-| 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:102` |
-| 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:105` |
-| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:166` |
-| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:169` |
+| 0 | Idle | update |  | Rain count | The weather value of the current game hour is looked up and the snowfall is steered towards it. Hour = low word of gm_GameTimeHour. Snow gets opcode 1 (count transition) to the current slot. | `lim = max(slot_prev, max(slot_cur, slot_next))`<br>`snow_count = snow ? slot_cur : snow_count` | `d3_SetSnowEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:46` |
+| 1 | Rain count | automatic | `!rain` | Sky present | There is no rain effect in this scene. |  |  | `d3_UpdateWeatherAndSkyBlend.c:50` |
+| 2 | Rain count | automatic | `snow && (slot_cur & 1)` | Sky present | Snow season with an odd weather value: a light rain of one fifth of the value falls with the snow (sleet). | `rain_count = slot_cur / 5` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:53` |
+| 3 | Rain count | automatic | `snow` | Sky present | Snow season with an even weather value: it only snows, rain is faded to nothing. | `rain_count = 0` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:56` |
+| 4 | Rain count | automatic |  | Sky present | No snow effect: the weather value of the hour becomes the rain strength. | `rain_count = slot_cur` | `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:60` |
+| 5 | Sky present | automatic | `!sky` | Idle | Indoors there is no sky, so only rain and snow were updated. Before this test each existing effect gets opcode 2 with wind = -c[hour] * lim and -d[hour] * lim, times 2.0 for snow and 0.5 for rain; both exits of this choice share those calls. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:92` |
+| 6 | Sky present | automatic |  | Cloud texture swap | A sky exists, so clouds are updated. |  | `d3_SetSnowEffectOptions` `d3_SetRainEffectOptions` | `d3_UpdateWeatherAndSkyBlend.c:95` |
+| 7 | Cloud texture swap | automatic | `lim == 0` | Idle | Clear weather: the dark cloud layer is faded away slowly. | `cloud_alpha = 0`<br>`cloud_time = 2500` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:156` |
+| 8 | Cloud texture swap | automatic |  | Idle | Bad weather: the dark cloud layer becomes more opaque the stronger the weather is. | `cloud_alpha = (lim << 6) / 1000 + 0x60`<br>`cloud_time = 1000` | `d3_SetSkyLayerScrollSpeed` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:159` |
 
 ## Events
 
@@ -67,8 +67,8 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `snow` | input | bool | 0 |  | gm_WeatherState.snow (snow effect handle) is set. |
-| `rain` | input | bool | 1 |  | gm_WeatherState.rain (rain effect handle) is set. |
+| `snow` | input | bool | 0 |  | gm_HourlyWeatherSlots.snow_effect (snow effect handle) is set. |
+| `rain` | input | bool | 1 |  | gm_HourlyWeatherSlots.rain_effect (rain effect handle) is set. |
 | `sky` | input | bool | 1 |  | d3_ActiveSky is set. |
 | `slot_prev` | input | int | 0 | 0.. | Weather slot of hour - 1. |
 | `slot_cur` | input | int | 120 | 0.. | Weather slot of the current hour. |
@@ -94,4 +94,4 @@ stateDiagram-v2
 
 - Evidence is the C body, which is RELOC for Gold 0x005301d0. GoldTL 0x00536bb0 and GOLDDETL 0x0051e570 compile the same text.
 - Scroll speed f = sqrt(c*c + d*d) * (lim + 150) / 8: base layer 0.75 * f, weather layer f, cloud layer 1.5 * f.
-- The meaning of the two float tables gm_WeatherState.c and .d (wind components per hour) is inferred from their use as rain and snow drift.
+- The meaning of the two float tables wave_sine_samples and wave_cosine_samples of gm_HourlyWeatherSlots (wind components per hour) is inferred from their use as rain and snow drift.

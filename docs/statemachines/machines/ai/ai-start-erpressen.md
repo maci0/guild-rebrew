@@ -77,4 +77,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartErpressen has addresses in GOLD, GOLDTL and GOLDDETL; the C file annotates GOLDTL and GOLDDETL.
+- ai_StartErpressen: GOLD 0x0049d690, GOLDDE 0x0049d6a0, GOLDTL 0x0049d0d0 and GOLDDETL 0x0048bb10.

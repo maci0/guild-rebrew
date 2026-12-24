@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `set` | d2_ToggleMessageFilterFlag(id, on) | The filter dialog stores one check box. |
-| `test` | d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_IsPrivilegeMessageEnabled) | Code asks whether the bit of a message type is set. |
+| `test` | d2_IsPrivilegeMessageEnabled(id) | Code asks whether the bit of a message type is set. |
 | `load` | main_LoadMessageFilterMask(ini_path) | The ini path is stored and the whole mask is read from the ini file. |
 | `set-mask` | io_SetMessageFilterMask(bits, on) | Code sets or clears a raw group of bits. |
 | `test-mask` | io_TestMessageFilterMask(bits) | Code asks which of a raw group of bits are set. |

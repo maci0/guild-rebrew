@@ -82,4 +82,4 @@ stateDiagram-v2
 
 - he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.
 - The owner slot pointer at he_RunInitBetrieb.c:58 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.
-- he_RunInitBetrieb.c carries only the GOLDDETL annotation; functions.tsv lists GOLD 0x00565be0, GOLDDETL 0x00553f50, GOLDTL 0x0056df50, all RELOC.
+- he_RunInitBetrieb: GOLD 0x00565be0, GOLDDE 0x00565940, GOLDTL 0x0056df50 and GOLDDETL 0x00553f50.

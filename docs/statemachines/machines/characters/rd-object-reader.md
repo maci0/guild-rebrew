@@ -80,7 +80,7 @@ stateDiagram-v2
 | 4 | Header read, object spawned | next | `kind == 2 \|\| kind == 3` | Position and rotation block | The object is a transform node, so position and rotation follow. |  |  | `rd_object.c:610` |
 | 5 | Header read, object spawned | next | `kind == 0` | Kind 0 block | The object has kind 0. Its flag byte, one dword, its position and two vectors follow, but no rotation. |  |  | `rd_object.c:628` |
 | 6 | Header read, object spawned | next | `kind >= 5 && kind <= 8` | Light block | The object is a light, so the light settings follow. |  |  | `rd_object.c:639` |
-| 7 | Header read, object spawned | next |  | Unknown kind | The object kind is unknown. The game reports it and reads no kind data. |  | `ReportClientMessage` | `rd_object.c:746` |
+| 7 | Header read, object spawned | next |  | Unknown kind | The object kind is unknown. The game reports it and reads no kind data. |  | `ReportMessage` | `rd_object.c:746` |
 | 8 | Hidden or model block | next |  | Position and rotation block | Falls through to the transform block. When a LOD model from version 0x3a6c00a4 fails to load, the global d3_MissingLodFlag is set; the "Missing LOD" text is formatted but never reported. |  | `d3_LoadModel` `d3_AttachCachedModelParts` `d3_AddObjectDrawData` | `rd_object.c:612` |
 | 9 | Position and rotation block | next |  | Child subtree | The transform is applied and the reader goes on to the children. |  | `vfs_ReadVec3` `d3_SetObjectRotation` `d3_SetNodePosition` `d3_SetObjectVisible` | `rd_object.c:749` |
 | 10 | Kind 0 block | next |  | Child subtree | The plain node's data is applied and the reader goes on to the children. |  | `vfs_ReadDword` `vfs_ReadVec3` `d3_SetObjectRotation` `d3_SetNodePosition` `d3_SetObjectVisible` | `rd_object.c:749` |

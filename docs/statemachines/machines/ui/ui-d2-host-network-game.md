@@ -1,10 +1,10 @@
-# Host a network game (GOLD)
+# Host a network game
 
 Generated from [`data/ui/ui-d2-host-network-game.json`](../../data/ui/ui-d2-host-network-game.json). Do not edit.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md) / [Modal dialog run loop](ui-dialog-loop.md)
 
-GOLD main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.
+Main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-host-network-game)
 
@@ -14,7 +14,7 @@ GOLD main menu path for hosting a network game. The player first picks the numbe
 
 Reviewed: a second reader compared every transition with the code.
 
-![Host a network game (GOLD)](../../svg/ui/ui-d2-host-network-game.svg)
+![Host a network game](../../svg/ui/ui-d2-host-network-game.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -80,5 +80,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The function exists in GOLD only (RELOC, 370 bytes). The add-on editions host through d2_RunLoadNetworkGameDialog and related menu code.
+- d2_StartLocalSessionSetup.c holds one body for all four clients: GOLD 0x00532960, GOLDDE 0x005328f0, GOLDTL 0x00539490 and GOLDDETL 0x00520c90. In GOLD and GOLDDE the call of d2_ClearBackdropResource reaches the empty function d2_NoOp.
 - Reading client mode flag 0x10 as hosting is inferred from this function only.

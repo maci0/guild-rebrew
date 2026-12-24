@@ -92,8 +92,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sim_CreateCitizen` | C source | RELOC | SERVER `0x10015500` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `sim_CreateCitizenClient` | C source | UNKNOWN | GOLDTL `0x00500580` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `sim_CreateCitizenClient` | C source | UNKNOWN | GOLD `0x004fddb0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_CreateCitizen` | C source | RELOC | GOLDTL `0x00500580` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_CreateCitizen` | C source | RELOC | GOLD `0x004fddb0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 
 ## Sub-machines
 
@@ -103,5 +103,5 @@ stateDiagram-v2
 
 - The server version ignores its workplace argument and bit 2 (sim.c:858).
 - sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:333, sim.c:362, sim.c:433, sim.c:464), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
-- Clients allocate through gm_AllocClientSpieler, GOLD through gm_AllocClientSpieler (sim.c). The flag handling is the same in all three bodies.
-- GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.
+- The clients allocate through gm_AllocClientSpieler. The flag handling is the same in all three bodies.
+- GoldTL reachability: the only direct caller of sim_CreateCitizen passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.

@@ -76,4 +76,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The file's ADDRESS comments list Gold (0x530820) and GoldDETL (0x51ebc0). functions.tsv also lists GoldTL 0x537210 as RELOC.
+- Addresses: GOLD 0x00530820, GOLDDE 0x005307f0, GOLDTL 0x00537210 and GOLDDETL 0x0051ebc0.

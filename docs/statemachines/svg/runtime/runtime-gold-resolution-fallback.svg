@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1531 609" width="1531" height="609" role="img" aria-labelledby="t d" data-machine="runtime-gold-resolution-fallback" data-body="0 74 1531 535">
-<title id="t">GOLD resolution fallback</title><desc id="d">GOLD edition only. main_InitGraphicsAndUi asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.</desc>
+<title id="t">GOLD resolution fallback</title><desc id="d">GOLD edition only. main_CreateGameWindowAndDevice asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

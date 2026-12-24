@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.
-- The same statements appear for the drift emitter at d3_particle_emitters.c:511 to 513.
+- The same statements appear for the drift emitter at d3_particle_emitters.c:511 to 518.

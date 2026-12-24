@@ -94,5 +94,5 @@ stateDiagram-v2
 
 - The loop from 0x005c2d28 to 0x005c30c0 was read in the GOLDTL listing and agrees with the C body. The setup from 0x005c2a40 to 0x005c2d28 was compared through the decompile and the call order only.
 - The loop is a do while loop: the input checks run once before the first frame.
-- GOLDDETL uses other data addresses for the labels (0x14501c0, 0x14501c4, 0x14501c8). functions.tsv has no GOLD entry.
+- GOLDDETL uses other data addresses for the labels (0x14501c0, 0x14501c4, 0x14501c8). Addresses: GOLD 0x005b7130, GOLDDE 0x005b6fe0, GOLDTL 0x005c2a40 and GOLDDETL 0x005a4e80.
 - The row button test does not look at the enabled flag. The guard row_available models that the GUI does not report a press on a control whose field +0x5c is 0. That GUI rule lives outside this function.

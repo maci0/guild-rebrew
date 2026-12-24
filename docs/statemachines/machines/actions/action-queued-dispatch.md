@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest.c:93) and cleared by he_FreeAction (he_FreeAction.c:51); both belong to other machines of this slice.
-- The file carries only the GOLDDETL address annotation; functions.tsv lists GOLD 0x0053f050, GOLDDETL 0x0052d410 and GOLDTL 0x00546d90, all 71 bytes, status RELOC.
+- Addresses: GOLD 0x0053f050, GOLDDE 0x0053edf0, GOLDTL 0x00546d90 and GOLDDETL 0x0052d410, 71 bytes each.

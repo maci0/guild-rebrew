@@ -60,7 +60,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `spawn-check` | amt_SpawnHistoricalOfficeHolders() | Step 1 of he_RunSpecialOffices and the end of amt_InitOfficeHolders. |
-| `character-created` | amt_InitRulerEntity() | Called while the new character record is filled (gm_AllocClientSpieler, gm_AllocClientSpieler). |
+| `character-created` | amt_InitRulerEntity() | Called while the new character record is filled (gm_AllocClientSpieler). |
 | `retire-check` | amt_RetireExpiredRulers() | Step 0 of he_RunSpecialOffices. |
 | `ruler-killed` | gm_KillSpieler(ruler) | The ruler character dies or is removed for any reason (also through the retire step's own kill request). gm_KillSpieler calls gm_CleanupPlayerActions, which calls amt_ClearEntityOffices. |
 | `command-applied` | Slot emptied by the office command | The office command sent by the retire step has emptied the ruler slot. |

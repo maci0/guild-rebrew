@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_Open` | C source | EXACT | SERVER `0x10015950` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocGebaeude` | C source | RELOC | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ObjectsAvailble` | C source | RELOC | SERVER `0x10015f70` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

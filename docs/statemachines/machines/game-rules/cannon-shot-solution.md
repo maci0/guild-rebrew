@@ -10,7 +10,7 @@ gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a targ
 
 | Kind | Level | States | Transitions | State variable |
 | --- | --- | ---: | ---: | --- |
-| fsm | 3 (Component) | 2 | 14 | `gm_CachedCannonActorId, gm_CachedCannonBuildingId` |
+| fsm | 3 (Component) | 2 | 14 | `gm_CachedCannonActorId, gm_CannonShot.building_id` |
 
 Reviewed: a second reader compared every transition with the code.
 
@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No solution | `-1` | initial | No shot is prepared. gm_CachedCannonActorId and gm_CachedCannonBuildingId are -1. |  |
+| No solution | `-1` | initial | No shot is prepared. gm_CachedCannonActorId and gm_CannonShot.building_id are -1. |  |
 | Solution stored |  | normal | A shot is prepared for one gunner and one cannon building and can be fired. |  |
 
 ## Transitions

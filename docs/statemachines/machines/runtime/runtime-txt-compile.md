@@ -79,7 +79,7 @@ stateDiagram-v2
 | 8 | Parse the text source files | automatic | `fail_at == 6` | Compile failed | More than 0x4800 text entries were found. | `box = 6` | `MessageBoxA` | `0x0042d30f` |
 | 9 | Parse the text source files | automatic |  | Build the text bank | All files were parsed without error. |  |  | `0x0042ccfa` |
 | 10 | Build the text bank | automatic | `fail_at == 7` | Compile failed | The allocator has no memory for the text bank. | `box = 7` | `MessageBoxA` | `0x0042d355` |
-| 11 | Build the text bank | automatic |  | Write the .res file | The strings are copied into the bank. A consistency check can report "txt_OpenText():Zugriffsverletzung!" (access violation) through ReportClientMessage at 0x0042cddc. |  | `m_alloc` | `0x0042cd0a` |
+| 11 | Build the text bank | automatic |  | Write the .res file | The strings are copied into the bank. A consistency check can report "txt_OpenText():Zugriffsverletzung!" (access violation) through ReportMessage at 0x0042cddc. |  | `m_alloc` | `0x0042cd0a` |
 | 12 | Write the .res file | automatic | `fail_at == 8` | Compile failed | The .res file cannot be written, for example in a read only install folder. | `box = 8` | `MessageBoxA` | `0x0042d38d` |
 | 13 | Write the .res file | automatic | `file < includes` | Parse the text source files | The file was compiled. The include index is incremented and the next #include file is opened, parsed and gets its own bank and .res file. | `file++` | `sprintf` | `0x0042d064` |
 | 14 | Write the .res file | automatic |  | Write the header file | The last file was written and the text "txt_OpenText(): %s compiled!" formatted; the header step follows the include loop. |  | `sprintf` | `0x0042d039` |

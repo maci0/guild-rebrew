@@ -123,5 +123,5 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartUseObjectAnsehen has addresses in GOLD, GOLDTL and GOLDDETL (functions.tsv); the C file annotates GOLDTL and GOLDDETL.
+- ai_StartUseObjectAnsehen: GOLD 0x0049a680, GOLDDE 0x0049a690, GOLDTL 0x0049a0c0 and GOLDDETL 0x00488b00.
 - Slot order: 0x155, 0x15d, 0x157, 0x15f, 0x159, 0x165, 0x166, 0x16b, 0x170, 0x167, 0x229, 0x2b6.

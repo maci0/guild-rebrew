@@ -89,4 +89,4 @@ stateDiagram-v2
 ## Notes
 
 - The click dispatch at line 55 only tests e+0x27 against gm_LocalPlayerSlot, while registration at line 36 also needs e+0x27 != 0xffff. For an unowned church the handles keep their old values. The guards model the registered case.
-- The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL.
+- Addresses: GOLD 0x005a3960, GOLDDE 0x005a3810, GOLDTL 0x005acc80 and GOLDDETL 0x00591790.

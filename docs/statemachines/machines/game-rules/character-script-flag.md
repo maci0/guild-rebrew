@@ -101,12 +101,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_SetEntityScriptFlag` | C source | RELOC | GOLDTL `0x005904a0` | [`he_SetEntityScriptFlag.c`](../../../../src/Develop/DieGildeAddOn/game/he_SetEntityScriptFlag.c) |
 | `ahm_ResetEntityState` | C source | EXACT | GOLDTL `0x0047ddf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
-| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` |  |
+| `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `cm_ClientExEmployWorker` | C source | RELOC | GOLDTL `0x004cbde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `d2_RunProdSettingsDialog` | C source | RELOC | GOLDTL `0x005ceef0` | [`d2_RunProdSettingsDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c) |
-| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` |  |
+| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` | [`gm_UpdateOwnerBuildings.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c) |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `he_RunAction0x93` | native disassembly | RELOC | GOLDTL `0x0057b390` |  |
+| `he_RunAction0x93` | native disassembly | RELOC | GOLDTL `0x0057b390` | [`he_RunAction0x93.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunAction0x93.c) |
 | `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |
 | `he_DispatchEntityInteractReturn` | C source | RELOC | GOLDTL `0x0058f020` | [`he_DispatchEntityInteractReturn.c`](../../../../src/Develop/DieGildeAddOn/game/he_DispatchEntityInteractReturn.c) |
 | `ls_LoadEntities` | C source | RELOC | GOLDTL `0x00522e30` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |

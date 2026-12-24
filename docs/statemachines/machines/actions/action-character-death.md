@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `ReportClientMessage` `he_FreeAction` | `he_AllocKillPlayer.c:26` |
+| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `ReportMessage` `he_FreeAction` | `he_AllocKillPlayer.c:26` |
 | 1 | Record allocated | create | `duplicate` | Record freed | Another kind 0x72 record already targets this entity. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_AllocKillPlayer.c:31` |
 | 2 | Record allocated | create |  | 0 Stop character | A character is about to die and the steps from collapse to inheritance are prepared. +0xb4 = -1, +0xb0 = -1, pending_command_id = -1, due time = start time (+0x44). |  |  | `he_AllocKillPlayer.c:38` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x72 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |

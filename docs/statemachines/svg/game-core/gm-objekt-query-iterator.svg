@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 742" width="868" height="742" role="img" aria-labelledby="t d" data-machine="gm-objekt-query-iterator" data-body="0 74 868 668">
-<title id="t">gm_ff_Objekt object query iterator</title><desc id="d">One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntities) resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.</desc>
+<title id="t">gm_QueryEntities object query iterator</title><desc id="d">One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
@@ -27,7 +27,7 @@
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="868" height="742" rx="10"/>
 <g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-core · 5 states · 12 transitions</text>
-<text class="fa-title" x="24" y="53">gm_ff_Objekt object query iterator</text>
+<text class="fa-title" x="24" y="53">gm_QueryEntities object query iterator</text>
 <line class="fa-rule" x1="24" y1="66" x2="418" y2="66"/><line class="fa-rule" x1="450" y1="66" x2="844" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="434.0" cy="66.0" r="7"/><circle cx="434.0" cy="66.0" r="2.4"/><line x1="441.0" y1="66.0" x2="444.0" y2="66.0"/><line x1="438.9" y1="70.9" x2="441.1" y2="73.1"/><line x1="434.0" y1="73.0" x2="434.0" y2="76.0"/><line x1="429.1" y1="70.9" x2="426.9" y2="73.1"/><line x1="427.0" y1="66.0" x2="424.0" y2="66.0"/><line x1="429.1" y1="61.1" x2="426.9" y2="58.9"/><line x1="434.0" y1="59.0" x2="434.0" y2="56.0"/><line x1="438.9" y1="61.1" x2="441.1" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">

@@ -94,4 +94,4 @@ stateDiagram-v2
 ## Notes
 
 - The create handler he_AllocSmokeEffect is not covered by this machine.
-- Only GOLDDETL is annotated in the file; functions.tsv lists GOLD 0x0054ff30, GOLDTL 0x00557fe0 and GOLDDETL 0x0053e340 as RELOC.
+- Addresses: GOLD 0x0054ff30, GOLDDE 0x0054fce0, GOLDTL 0x00557fe0 and GOLDDETL 0x0053e340.

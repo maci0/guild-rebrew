@@ -103,4 +103,4 @@ stateDiagram-v2
 
 - The form background fades in: window alpha = min(0.25, (gm_GameTicks - t0) * 0.00133) with t0 taken at each rebuild.
 - The button row has three buttons; the first (text txt_TextEntries[0xd3]) is hidden, the second is Import and the third Export.
-- The source file has no ADDRESS annotation; functions.tsv lists GOLDTL 0x0059e090 only.
+- Only GOLDTL has a row for this function (0x0059e090).

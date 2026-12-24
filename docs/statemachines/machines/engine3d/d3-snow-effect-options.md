@@ -91,7 +91,7 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD.d3_SetSnowEffectOptions.c is the same body with an int* first parameter.
+- Addresses: GOLD 0x00414c60, GOLDDE 0x00414c60, GOLDTL 0x00416300 and GOLDDETL 0x00414700.
 - The GoldTL and Gold bodies were used.
 - The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.
-- Callers: d3_UpdateWeatherAndSkyBlend.c:58 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:172-173 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.
+- Callers: d3_UpdateWeatherAndSkyBlend.c:48 (opcode 1) and d3_UpdateWeatherAndSkyBlend.c:73 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:172-173 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.

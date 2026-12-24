@@ -101,4 +101,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The C file annotates only GOLDDETL; functions.tsv lists GOLD 0x004a13e0 and GOLDTL 0x004a0e20 with status RELOC.
+- Addresses: GOLD 0x004a13e0, GOLDDE 0x004a13e0, GOLDTL 0x004a0e20 and GOLDDETL 0x0048f850.

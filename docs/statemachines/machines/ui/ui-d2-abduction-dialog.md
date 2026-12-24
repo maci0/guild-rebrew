@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE. | `created = has_entity && needs_actor`<br>`last_action = 0`<br>`close_requested = 0` | `gm_LookupEntityRecordById` `ch_CreateCharacterAtUniverse` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunKerkerZelleMenu.c:43` |
+| 0 | Not running | enter |  | Menu loop | If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE. | `created = has_entity && needs_actor`<br>`last_action = 0`<br>`close_requested = 0` | `gm_LookupEntityRecordById` `ch_SpawnEntityCharacter` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunKerkerZelleMenu.c:43` |
 | 1 | Menu loop | click-abduct | `menu_flag` | Menu loop | The player clicks the object that starts a new abduction. The abduction planning dialog opens on top. | `last_action = 1` | `d2_StartEntfuehrungDialog` | `d2_RunKerkerZelleMenu.c:73` |
 | 2 | Menu loop | click-ransom | `menu_flag` | Menu loop | The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top. | `last_action = 2` | `d2_RunLoesegeldDialog` | `d2_RunKerkerZelleMenu.c:76` |
 | 3 | Menu loop | click-rescue | `has_entity && rescue_offered` | Menu loop | The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs. | `last_action = 3` | `d2_AttemptThiefRescue` | `d2_RunKerkerZelleMenu.c:79` |
@@ -93,6 +93,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The function exists only in GOLD (0x005a5d10, RELOC).
+- Addresses: GOLD 0x005a5d10, GOLDDE 0x005a5bc0, GOLDTL 0x005af140 and GOLDDETL 0x00593b40.
 - The body never writes d2_DialogCloseRequested. The loop ends when a sub dialog or the frame loop requests the close.
 - The status texts are registered on the scene objects named by the GOLD strings "contact_ENTFUEHREN" (abduct), "contact_LOESEGELD" (ransom) and "contact_AUSBRECHEN" (break out), read from Europa1400Gold.exe.

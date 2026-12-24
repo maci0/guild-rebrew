@@ -71,4 +71,4 @@ stateDiagram-v2
 
 - The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, command.c:14205) for each participant still holding that cutscene's id. Character creation (spiel.c:11648) and loading saves older than version 0x1003e (loadsave.c:3854) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
 - The handler calls the check itself (command.c:14533), so the test also runs outside a group.
-- Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice.
+- Client handler: the client branch of cm_ExCutsceneReady in command.c (GOLDTL 0x004cd590), not a candidate of this slice.

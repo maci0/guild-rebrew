@@ -93,6 +93,6 @@ stateDiagram-v2
 - he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan.c:242 and ai_RunKreditNehmen.c:51, set the request flags to 0x12, which he_CreateEventFromRequest.c:105 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate.c:121 (main_RunGameLoop.c:710); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit.c:96). If it is missing the record is freed without collecting; the machine folds this into lender_found being checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
-- Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (he_handlung_a.c) and the d2 Kredit dialogs list active loans; they were not modeled.
+- Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (spiel.c) and the d2 Kredit dialogs list active loans; they were not modeled.
 - action_state values below -2 or above 0 return after clearing pending_command_id (lines 43 to 48).
 - GOLD 0x0055c950 and GOLDDETL 0x0054ad40 are the same function, status RELOC.

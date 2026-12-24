@@ -69,7 +69,7 @@ stateDiagram-v2
 | 3 | Record type | automatic | `kind == 2 \|\| kind == 3` | Transform fields | Kind 2 nodes and cameras have only a transform. |  | `vfs_WriteVec3` `vfs_WriteByte` | `d3_WriteSceneNodeTree.c:147` |
 | 4 | Record type | automatic | `kind == 0` | Kind 0 fields | Kind 0 has its own short record. |  | `vfs_WriteByte` `vfs_WriteInt32` `vfs_WriteVec3` | `d3_WriteSceneNodeTree.c:161` |
 | 5 | Record type | automatic | `kind >= 5 && kind <= 8` | Kind 5 to 8 fields | Kinds 5 to 8 share the long record with seven sub records. |  | `vfs_WriteByte` `vfs_WriteInt32` `vfs_WriteVec3` `vfs_WriteInt` | `d3_WriteSceneNodeTree.c:168` |
-| 6 | Record type | automatic |  | Unknown kind | Any other kind reports unknown object type. |  | `ReportClientMessage` | `d3_WriteSceneNodeTree.c:193` |
+| 6 | Record type | automatic |  | Unknown kind | Any other kind reports unknown object type. |  | `ReportMessage` | `d3_WriteSceneNodeTree.c:193` |
 | 7 | Model fields | automatic |  | Transform fields | The model case has no break, so the transform fields follow the model fields. |  | `vfs_WriteVec3` `vfs_WriteByte` | `d3_WriteSceneNodeTree.c:146` |
 | 8 | Transform fields | automatic |  | Child and sibling | Position and rotation of the node are written. Next come its children and siblings. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree.c:198` |
 | 9 | Kind 0 fields | automatic |  | Child and sibling | The short record of the kind 0 node is written. Next come its children and siblings. |  | `vfs_WriteByte` | `d3_WriteSceneNodeTree.c:198` |

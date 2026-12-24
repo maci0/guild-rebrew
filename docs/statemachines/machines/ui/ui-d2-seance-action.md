@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Grave slot check | The game looks for the player's rented grave in this building. | `ap_paid = 0`<br>`bit_requested = 0`<br>`msgbox = 0` | `FindSlotEntryFiltered` | `0x0058eea5` |
+| 0 | Not running | enter |  | Grave slot check | The game looks for the player's rented grave in this building. | `ap_paid = 0`<br>`bit_requested = 0`<br>`msgbox = 0` | `gv_FindSlotEntryFiltered` | `0x0058eea5` |
 | 1 | Grave slot check | automatic | `!slot_found` | Rejected | No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002. | `msgbox = 1` | `d2_ShowModalMessageBox` | `0x0058eeb1` |
 | 2 | Grave slot check | automatic | `!form_ok` | Ended | The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14. |  | `d2_CreateRentAGraveDialog` `d3_EndCameraAndUiMode` | `0x0058ef0a` |
 | 3 | Grave slot check | automatic |  | Seance menu | The grave list is shown and the seance menu starts. |  | `gm_GetEntitySlotIndex` `io_FormatTextBuffer` `d2_CreateRentAGraveDialog` `d2_RunSeanceMenu` | `0x0058ef24` |
@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `slot_found` | input | bool | 1 |  | FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry. |
+| `slot_found` | input | bool | 1 |  | gv_FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry. |
 | `form_ok` | input | bool | 1 |  | d2_CreateRentAGraveDialog(dlg, txt_TextEntries[0x40cc]) returned nonzero. |
 | `kind` | input | int | 1 | 0 = none, 1 = evidence seance, 2 = item seance, 3 = treasure seance | result.kind written by d2_OpenSeanceDialog. |
 | `cost` | input | int | 4 | 0..8 | result.cost, the action point price of the ritual. |
@@ -116,4 +116,4 @@ stateDiagram-v2
 
 - All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.
 - d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.
-- Callers: d2_RunFriedhofSeanceMenu and, in GOLD only, d2_RunFriedhofSeanceMenu.
+- The only caller is d2_RunFriedhofSeanceMenu.

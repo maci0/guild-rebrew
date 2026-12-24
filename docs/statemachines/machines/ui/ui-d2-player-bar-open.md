@@ -1,10 +1,10 @@
-# Player bar open (GOLD)
+# Player bar open
 
 Generated from [`data/ui/ui-d2-player-bar-open.json`](../../data/ui/ui-d2-player-bar-open.json). Do not edit.
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Town view and HUD](map-ui-hud.md)
 
-GOLD: opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.
+Opens the player bar, the side panel that lists the player's workers so they can be selected for an order. It only opens when no player bar exists, hides the info panel, empties the 32 worker slots and clears old selection marks.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-player-bar-open)
 
@@ -14,7 +14,7 @@ GOLD: opens the player bar, the side panel that lists the player's workers so th
 
 Reviewed: a second reader compared every transition with the code.
 
-![Player bar open (GOLD)](../../svg/ui/ui-d2-player-bar-open.svg)
+![Player bar open](../../svg/ui/ui-d2-player-bar-open.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -64,5 +64,5 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD only. The GOLDTL twin is d2_InitPlayerBar at 0x0052a0c0, outside this candidate list.
+- d2_InitPlayerBar.c holds one body for all four clients: GOLD 0x00525260, GOLDDE 0x00525220, GOLDTL 0x0052a0c0 and GOLDDETL 0x005132d0. ui-d2-player-bar-form models it together with d2_RestoreHudAfterDialog.
 - Closing the bar is done by d2_RestoreHudAfterDialog, which is not part of this file.

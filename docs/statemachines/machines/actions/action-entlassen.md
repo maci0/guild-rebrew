@@ -84,7 +84,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_InitEntlassen.c carries no ADDRESS annotation; functions.tsv lists it as RELOC at GOLDTL 0x005660d0.
+- he_InitEntlassen has a row in GOLDTL only (0x005660d0); he_HandleEntlassen is in all four clients (GOLD 0x0055de60, GOLDDE 0x0055dbe0, GOLDTL 0x00566110 and GOLDDETL 0x0054c220).
 - The handler has no replica (flags & 4) check and no pending-command gate.
 - States other than 0, -1 and -2 are ignored by the switch.
 - ch_StartMovement gets mode 0 with the object id when gm_FindFallbackPublicBuilding returns an object, otherwise mode 1 with object -1.

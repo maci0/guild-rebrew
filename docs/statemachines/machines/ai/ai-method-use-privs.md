@@ -103,4 +103,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_RunUsePrivs has a native body in GOLD, GOLDTL and GOLDDETL; the C file carries only the GOLDDETL address annotation.
+- ai_RunUsePrivs: GOLD 0x0049d7c0, GOLDDE 0x0049d7d0, GOLDTL 0x0049d200 and GOLDDETL 0x0048bc40.

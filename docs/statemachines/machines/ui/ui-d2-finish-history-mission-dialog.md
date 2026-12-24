@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The body has 394 bytes in GOLDTL and GOLDDETL. The three result branches and all calls were read from the GOLDTL listing and match the C body.
-- GOLD has no such function. Its d2_RunMissionDialog (GOLD 0x004b5c20) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
+- The body has 394 bytes in every client: GOLD 0x004b6110, GOLDDE 0x004b6110, GOLDTL 0x004b62e0 and GOLDDETL 0x004a4570. The three result branches and all calls were read from the GOLDTL listing and match the C body.
+- d2_RunMissionDialog (GOLD 0x004b5c20, GOLDDE 0x004b5c20, GOLDTL 0x004b5df0 and GOLDDETL 0x004a4080) shows the three choices as buttons of form special\mission; see ui-d2-mission-dialog.
 - Receiver: case 10 of cm_ExSysMessage (GOLDTL native 0x004c975c) acts only if the sender id equals gm_ActiveMissionEntityId (otherwise status 2). It sets gm_ActiveMissionEntityId to -1, and a flag of 1 sets main_ExitGameLoopFlag, so every machine leaves the game loop. When gm_SelectedMissionIndex is 5 it also calls gm_SetFirstMissionJob for the local player with the message dword at +0x20.

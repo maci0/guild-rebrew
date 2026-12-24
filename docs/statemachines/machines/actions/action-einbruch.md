@@ -138,4 +138,4 @@ stateDiagram-v2
 - he_HasNoActiveAction0x62 (RELOC in all three clients) returns 0 when a kind 0x62 Schutzgeld (protection money) record targets this building (+0xb0 = building id) with answer +0xb8 == 1, that is the owner has agreed to pay the collector; otherwise 1 (he_HasNoActiveAction0x62.c:10-15). So a burglary fails while a paid Schutzgeld demand on the target is still running. It does not test building bit 0x100, which marks the paid protection for 0x30 hours.
 - GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (he_RunEinbruch.c:62-68).
 - Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.
-- he_StartEinbruch is not in the GOLD function table; he_RunEinbruch is (GOLD 0x00561cc0, 3776 bytes).
+- he_StartEinbruch: GOLD 0x00561c40, GOLDDE 0x005619a0, GOLDTL 0x00569f70 and GOLDDETL 0x0054ffb0. he_RunEinbruch: GOLD 0x00561cc0, GOLDDE 0x00561a20, GOLDTL 0x00569ff0 and GOLDDETL 0x00550030.

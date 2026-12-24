@@ -78,4 +78,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD has the same routine as d2_MoveElement (0x0046cd90, d2_PositionControl.c).
+- d2_PositionControl: GOLD 0x0046cd90, GOLDDE 0x0046cda0, GOLDTL 0x00469c40 and GOLDDETL 0x0045d560.

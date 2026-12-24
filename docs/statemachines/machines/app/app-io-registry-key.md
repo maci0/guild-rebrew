@@ -72,5 +72,5 @@ stateDiagram-v2
 ## Notes
 
 - io_CloseRegistryKey forwards its argument to the import table slot (0x662010 in GoldTL, 0x615010 in GoldDETL, 0x5eb008 in Gold). The import tables of all three programs name each slot ADVAPI32.dll RegCloseKey.
-- io_OpenRegistryKey.c carries only a GoldDETL ADDRESS comment; functions.tsv lists it as RELOC in all three client editions.
+- io_OpenRegistryKey: GOLD 0x004103a0, GOLDDE 0x004103a0, GOLDTL 0x004112b0 and GOLDDETL 0x004100b0.
 - Callers are the d3 and dd display configuration functions (d3_ReadRegistryConfig, d3_WriteRegistrySettings, dd_ShowDeviceSelectionDialog and others), outside this slice.

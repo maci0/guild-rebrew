@@ -112,11 +112,11 @@ stateDiagram-v2
 ## Sub-machines
 
 - [gm_AllocObjekt type specific init](gm-alloc-objekt-type-init.md): After the common fields are written and the 0x1f data bytes at +0x1c are zeroed, gm_AllocObjekt switches on the object type id to preset the type data. A final test on the prototype kind zeroes the first data dword for kinds 0x17, 0x20 and 0x25.
-- [gm_ff_Objekt object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_ff_Objekt (client twin gm_QueryEntities) resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.
+- [gm_QueryEntities object query iterator](gm-objekt-query-iterator.md): One global iterator over object records. gm_QueryEntities resets the filter globals, parses the tagged arguments, stores the start cursor and returns the first match. gm_NextEntityQueryMatch returns each further match. A new start overwrites a running query, so nested queries are not possible.
 
 ## Notes
 
 - The GOLDTL bytes of gm_AllocObjekt at 0x00502fe0 were read: early exits, list append, field stores and both jump tables agree with the C body. The client only cart spawn block is covered in gm-alloc-karren-spawn.
 - gm_ClearObjektResources frees the route points at +0x29 of kind 0x1d objects on the clients (rt_FreeRoutePoints). On the servers the body is empty.
-- gm_SubObjekt exists only in the servers in functions.tsv. Clients use gm_SubObjectNoKill.
+- Clients and servers have both functions. gm_SubObjekt: GOLD 0x00500a40, GOLDDE 0x00500a40, GOLDTL 0x00503890, GOLDDETL 0x004eec10, SERVER 0x10016de0 and SERVERDE 0x100155c0. gm_SubObjectNoKill: GOLD 0x00500ae0, GOLDDE 0x00500ae0, GOLDTL 0x00503930, GOLDDETL 0x004eecb0, SERVER 0x10016ea0 and SERVERDE 0x10015660.
 - gm_RemoveObjectByType matches on the type word, gm_RemoveLinkedNodeById on the object id at +2. Both set the type to 0 and decrement gm_ActiveObjectCount.

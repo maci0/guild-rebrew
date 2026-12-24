@@ -88,6 +88,6 @@ stateDiagram-v2
 ## Notes
 
 - Check twins: client cm_ChkJoinLeaveElection at command.c:6578, server at command.c:6491. They return the same verdicts without writing.
-- The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in cm_election_trade_commands.c (GOLDTL 0x004cd090). That file was not a candidate of this slice; the transitions cite the server handler.
+- The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in command.c (GOLDTL 0x004cd090). The transitions cite the server handler.
 - The handler presets status 2 and writes status 1 on the accepting paths.
 - For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:6657, command.c:14456).

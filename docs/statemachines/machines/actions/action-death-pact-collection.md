@@ -90,4 +90,4 @@ stateDiagram-v2
 - The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection.c:20-25). No writer of such a value was found in the files read, so those states are not modelled.
 - On the health penalty path he_FreeAction is called twice (lines 48 and 51). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.
 - The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.
-- GOLDDETL 0x0055ffe0 is the same function. No GOLD row exists in the function table.
+- Addresses: GOLD 0x00571ce0, GOLDDE 0x005719e0, GOLDTL 0x0057a180 and GOLDDETL 0x0055ffe0.

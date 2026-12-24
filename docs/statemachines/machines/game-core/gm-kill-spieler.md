@@ -95,5 +95,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Server body: spiel.c:6861..6919. Client body: spiel.c:6935..7043. GOLD compiles the server shaped body and has no row in functions.tsv.
+- Server body: spiel.c:6861..6919. Client body: spiel.c:6935..7043. Rows: GOLDDE 0x00503c60, GOLDTL 0x00506ab0, GOLDDETL 0x004f1e30, SERVER 0x10017fb0 and SERVERDE 0x100166c0. GOLD has the client body at 0x00503c60 (540 bytes); its row there carries no name.
 - The 'permanently' and 'holding data' messages are formatted into a local buffer and never output.

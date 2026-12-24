@@ -57,7 +57,7 @@ stateDiagram-v2
 | 1 | Select stepper | tick | `travel_type == 1` | 1 Carrier | The transport is a carrier on foot, so the carrier routine advances it. |  | `he_StepTransportCarrier` | `0x0055ebb5` |
 | 2 | Select stepper | tick | `travel_type == 3` | 3 Stadt to Stadt | The transport runs between towns, so the town to town routine advances it. |  | `he_TransportStadtStadt` | `0x0055ebc2` |
 | 3 | Select stepper | tick | `travel_type == 4` | 4 Entry | The transport ends inside a building, so the entry routine advances it. |  | `he_StepTransportEntry` | `0x0055ebcf` |
-| 4 | Select stepper | tick |  | Invalid type | No routine exists for this kind of transport; the game reports an internal error. | `error_reported = 1` | `ReportClientMessage` | `0x0055ebdc` |
+| 4 | Select stepper | tick |  | Invalid type | No routine exists for this kind of transport; the game reports an internal error. | `error_reported = 1` | `ReportMessage` | `0x0055ebdc` |
 | 5 | 2 Cart | return |  | Select stepper | The cart routine is done for this tick. |  |  | `0x0055ebe6` |
 | 6 | 1 Carrier | return |  | Select stepper | The carrier routine is done for this tick. |  |  | `0x0055ebe6` |
 | 7 | 3 Stadt to Stadt | return |  | Select stepper | The town to town routine is done for this tick. |  |  | `0x0055ebe6` |
@@ -76,7 +76,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `travel_type` | input | int | 2 | 1 = carrier, 2 = cart, 3 = Stadt to Stadt (city to city), 4 = entry into a Gebaeude | What kind of transport is travelling (record field +0xc8). It selects the routine that moves it this tick. |
-| `error_reported` | output | bool | 0 |  | ReportClientMessage("he_RunTransport: invalid type!") was called. |
+| `error_reported` | output | bool | 0 |  | ReportMessage("he_RunTransport: invalid type!") was called. |
 
 ## Sources
 

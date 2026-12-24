@@ -103,5 +103,5 @@ stateDiagram-v2
 
 - The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:11 to tb_OpenFunction.c:13).
 - tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.
-- tb_OpenFunction.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042de90 with status RELOC.
+- tb_OpenFunction: GOLD 0x0042e970, GOLDDE 0x0042e970, GOLDTL 0x0042de90 and GOLDDETL 0x00427c60.
 - tb_CloseFunction.c and tb_SetCallbackPaused.c live under DieGildeAddOn/game and are used here because they write the same table.

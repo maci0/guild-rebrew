@@ -74,7 +74,7 @@ stateDiagram-v2
 | Site chosen |  | final | Returns the site object; name_aus holds the variant path picked at the start. |  |
 | Cancelled |  | final | Returns 0 without building. Covers the refused duplicate warning, a missing site prefix, a refused cost and closing the map or right-clicking. |  |
 | No free site |  | final | No unused construction site exists for this building; the message box text at txt_TextEntries[0x17f0] is shown and 0 is returned. |  |
-| Model missing |  | final | No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportClientMessage and 0 is returned. |  |
+| Model missing |  | final | No variant model was found or the chosen one failed to load; a 'Could not find/load 3D-Object-Group' text goes to ReportMessage and 0 is returned. |  |
 
 ## Transitions
 
@@ -82,12 +82,12 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Duplicate check | automatic | `owns_same_type2 && !confirm_dup` | Cancelled | The player already has this one-per-player kind of building and declines to build another. |  | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `0x00598986` |
 | 1 | Duplicate check | automatic | `!owns_same_type2 \|\| confirm_dup` | Find variants | No duplicate, or the player wants a second one anyway. |  |  | `0x0059898c` |
-| 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_ResolvePath` `ReportClientMessage` | `0x00598afd` |
+| 2 | Find variants | automatic | `groups == 0` | Model missing | Neither the base model file nor the first lettered variant (_A) exists. A missing base file alone does not stop the search (0x00598ac7). |  | `vfs_ResolvePath` `ReportMessage` | `0x00598afd` |
 | 3 | Find variants | automatic | `groups > 0` | Collect sites | The variant paths are stored and the result variant is chosen. |  | `vfs_ResolvePath` `gm_RandomMod` | `0x00598b36` |
 | 4 | Collect sites | automatic | `!prefix_ok` | Cancelled | The building type has no construction site kind; the function returns 0 without a message. |  | `lc_GetBauplatzPrefix` | `0x00598b94` |
 | 5 | Collect sites | automatic | `prefix_ok && sites <= 0` | No free site | Every site of this kind is taken, so the player is told there is no room. |  | `d3_CollectUnusedSceneObjects` `d2_ShowModalMessageBox` | `0x00598be3` |
 | 6 | Collect sites | automatic | `prefix_ok && sites > 0` | Load ghost | Pennants appear over all free sites and the site list is handed to the city map through d2_CityScrollMapObjects. |  | `d3_CollectUnusedSceneObjects` `d3_TransformPoint` `d3_LoadObjectFile` `d3_ChangeObjectTransparency` `d3_SetSubtreeColor` `d3_ApplyObjectAnimation` | `0x00598be9` |
-| 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `ReportClientMessage` `d3_DestroyObject` | `0x00598dc0` |
+| 7 | Load ghost | automatic | `!load_ok` | Model missing | The chosen variant model fails to load; the pennants are removed. |  | `ReportMessage` `d3_DestroyObject` | `0x00598dc0` |
 | 8 | Load ghost | automatic | `load_ok` | City scroll map | The ghost appears and the first frame goes straight to the city map because of the preset scancode. | `colour = near_site ? 1 : 2` | `UpdateSceneLighting` `io_ClearInputButtonFlags` `gm_RandomMod` `d3_LoadObjectFile` `d3_AlignObjectToTerrain` `d3_FindNearestSceneObject` `d3_SetSubtreeColor` `d3_ComputeObjectWorldBounds` | `0x00598ee5` |
 | 9 | City scroll map | automatic | `map_pick` | Placing ghost | The camera flies to the site picked on the map and the ghost is set down there. | `first_map = 0` | `d2_RunCityScrollMapDialog` `d3_AnimateCameraToObject` `d3_SetObjectGroundPosition` | `0x00598f2a` |
 | 10 | City scroll map | automatic | `!map_pick && first_map` | Closing | Closing the map the first time without a pick ends placement after this frame. | `first_map = 0`<br>`close_req = 1`<br>`result = 0` | `d2_RunCityScrollMapDialog` | `0x00598f57` |

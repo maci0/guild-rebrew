@@ -61,7 +61,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!entity_found` | Record freed | Logs "he_AllocDiePlayer: player not found!". |  | `ReportClientMessage` `he_FreeAction` | `he_AllocDiePlayer.c:24` |
+| 0 | Record allocated | create | `!entity_found` | Record freed | Logs "he_AllocDiePlayer: player not found!". |  | `ReportMessage` `he_FreeAction` | `he_AllocDiePlayer.c:24` |
 | 1 | Record allocated | create |  | 0 Stop script | The player character is dead from this moment and the death scene can start. Clears the health byte +8 of the entity record and sets the due time to now. |  |  | `he_AllocDiePlayer.c:28` |
 | 2 | 0 Stop script | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 3 | 1 Wait for script exit | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x71 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |

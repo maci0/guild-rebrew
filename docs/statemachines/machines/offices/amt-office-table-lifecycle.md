@@ -93,7 +93,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `amt_fio_LoadAemter` | C source | RELOC | GOLDTL `0x004ec520` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_fio_SaveAemter` | C source | RELOC | GOLDTL `0x004ec410` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `srv_InitBuildingTypeTable` | C source | RELOC | GOLDTL `0x004e7810` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
+| `srv_InitBuildingTypeTable` | C source | RELOC | GOLDTL `0x004e7810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_fio_LoadAemter` | C source | RELOC | SERVER `0x1000baf0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 
 ## Sub-machines

@@ -71,4 +71,4 @@ stateDiagram-v2
 - The icon kind is fixed at creation. A later refresh with another make_icon value keeps the existing element but still runs the branch for the new value (lines 220 to 249).
 - First price (mode mask 2): season price of the item times 1.1 when the building prototype's first byte is 0x0a, times the float at building+0x49 otherwise, and the price of town building+0x65 when the building type is 0x47. Second price (mode mask 1): season price times 0.9, or the same town price for type 0x47.
 - Input field tiles clamp the selected amount to r->item_quantity and limit the range to quantity minus r->f2c unless d2_SelectedEntityUiFlags has mask 0x200. For both icon kinds, control field +0x60 is 1 when the quantity is 0.
-- GOLD uses d2_AddWindowValueGauge, d2_DestroyElement and the 0x3c4 window stride for the same steps. GOLD has no row in functions.tsv; GOLDTL and GOLDDETL are RELOC.
+- GOLD uses the 0x3c4 window stride for the same steps. Addresses: GOLD 0x0058e780, GOLDDE 0x0058e6a0, GOLDTL 0x00596d70 and GOLDDETL 0x0057c830.

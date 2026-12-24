@@ -90,5 +90,5 @@ stateDiagram-v2
 ## Notes
 
 - Preview pictures are only drawn when ls_FileVersion is 0x10028 or newer (line 92).
-- GOLD (GOLD.d2_PopulateSaveSlotList.c, 0x005d3c00, RELOC) has the same control flow and constants; only the window and control table layouts differ.
+- GOLD (0x005d3c00) has the same control flow and constants; only the window and control table layouts differ.
 - The savegame dialog that uses this list is documented by another machine (ui-d2-save-game-dialog).

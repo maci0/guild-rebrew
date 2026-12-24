@@ -103,4 +103,4 @@ stateDiagram-v2
 
 - The function returns 0 on every path, also after a successful manipulation. Callers read packet[3] and packet[4].
 - The news text is built from a random variant (0x1656 to 0x1658 for a rise, 0x165a to 0x165c for a cut) plus the guild name id 0x1648 + guild and the two product name ids. With a single product the second name id is built from product id 0.
-- The function exists in GoldTL (0x004eb3e0) and GoldDETL. functions.tsv lists no Gold address for it.
+- Addresses: GOLD 0x004e9660, GOLDDE 0x004e9660, GOLDTL 0x004eb3e0 and GOLDDETL 0x004d7830.

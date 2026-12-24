@@ -131,7 +131,7 @@ stateDiagram-v2
 
 - amt_ApplyOfficeAssignment copies request byte 5 into the status without a range check. The game code in this slice only sends 1, 2, 3 and 4.
 - amt_ReleaseEntityOffices with flag 0 keeps the holder: only setter references and the application of the character are dropped. cm_ExBlockCharacter passes the flag.
-- amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1773) and a GoldTL body (aemter.c:1818) that walks the same table through fixed addresses. Both write the same values.
+- amt_ClearEntityOffices has one body for the servers, GOLD and GOLDDE (aemter.c:1773) and one for GOLDTL and GOLDDETL (aemter.c:1818). Both walk amt_OfficeSlots and write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
 - Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.
 - The transitions of amt_SyncAllOfficeSlots and amt_ValidateOfficeApplication were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.

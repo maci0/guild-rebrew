@@ -101,4 +101,4 @@ stateDiagram-v2
 ## Notes
 
 - The file comment calls this the recruitable thief offer. The code checks actions 0x3e (ransom) and 0x3d and text ids 0x19c4 to 0x19c9. The reading as a ransom dialog follows the function name and the caller d2_RunKerkerZelleMenu (contact_LOESEGELD).
-- GOLD uses g_slot_table and renamed form helpers through macros. All three editions are RELOC.
+- GOLD reads the characters through g_slot_table (a macro in the C file). All three editions are RELOC.

@@ -51,9 +51,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `plots > 0` | Visiting plots | The graveyard has at least one valid plot, so the plot loop starts. | `spawned = 0`<br>`told_renewals = 0`<br>`told_neglect = 0` | `FindSlotEntryFiltered` | `0x004f3f59` |
+| 0 | any state | update | `plots > 0` | Visiting plots | The graveyard has at least one valid plot, so the plot loop starts. | `spawned = 0`<br>`told_renewals = 0`<br>`told_neglect = 0` | `gv_FindSlotEntryFiltered` | `0x004f3f59` |
 | 1 | any state | update |  | Check occupants | The graveyard has no valid plot. The pass goes straight to the occupant check. | `spawned = 0`<br>`told_renewals = 0`<br>`told_neglect = 0` |  | `0x004f3f65` |
-| 2 | Visiting plots | next-plot | `plots > 1` | Visiting plots | The next plot is fetched and handled. | `plots--` | `FindSlotEntryFiltered` | `0x004f432c` |
+| 2 | Visiting plots | next-plot | `plots > 1` | Visiting plots | The next plot is fetched and handled. | `plots--` | `gv_FindSlotEntryFiltered` | `0x004f432c` |
 | 3 | Visiting plots | next-plot |  | Check occupants | All graves have been looked after. Now the graveyard checks whether enough graves are occupied. | `plots = 0` |  | `0x004f4338` |
 | 4 | Check occupants | automatic | `occupied < 4` | Tell the owner | Fewer than 4 occupied places: a command asks for 1 or 2 new entities for the graveyard. The SERVER build executes it with gv_SpawnEntities, the clients with gm_AssignBuildingResidents; what kind of entity appears was not established. | `spawned = 1` | `gm_RandomMod` `gv_SendSpawnEntities` | `0x004f4360` |
 | 5 | Check occupants | automatic |  | Tell the owner | The graveyard has enough occupants. Nothing is spawned. |  |  | `0x004f434f` |
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `update` | gv_UpdateGraveyardPlots(graveyard) | The owner building update reaches a graveyard. |
-| `next-plot` | FindSlotEntryFiltered(...) | The plot loop moves to the next valid plot. |
+| `next-plot` | gv_FindSlotEntryFiltered(...) | The plot loop moves to the next valid plot. |
 
 ## Variables
 
@@ -98,5 +98,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.
+- The flow was read from GOLDTL 0x004f3ef0. Every branch and call of the native code has a counterpart in the C body. GOLD 0x004f1de0 and GOLDDETL 0x004dffb0 were disassembled and compared with it: all three are 390 instructions with the same opcodes and operands apart from addresses. GOLDDETL calls the same functions; GOLD calls its own copies under other names (gv_FindSlotEntryFiltered for gv_FindSlotEntryFiltered, gm_GetEntitySlotIndex for gm_GetEntitySlotIndex) at the same places.
 - Entity state is the person kind byte +0x02: 6 is the local human player and 7 another human player (see entity-kind-lifecycle).

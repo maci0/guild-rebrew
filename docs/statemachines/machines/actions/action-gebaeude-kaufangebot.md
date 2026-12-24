@@ -91,7 +91,7 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLDTL 0x00564460 has 1388 bytes and GOLD 0x0055c220 has 1392. There is no GOLDDETL row in functions.tsv. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
+- Addresses: GOLD 0x0055c220, GOLDDE 0x0055bfd0, GOLDTL 0x00564460 and GOLDDETL 0x0054a610, 1388 bytes each. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.
 - Edition difference recorded in the C source and confirmed in both binaries: GOLD 0x0055c220 tests d2_DialogButtonAction (0xf8a668) with test eax, eax at 0x0055c603 (0 accepts), GOLDTL with cmp eax, 2 at 0x564843 (2 accepts). Both then compare with 1 for decline (GOLD 0x0055c6dc). Apart from addresses, the d2 popup helpers and 4 bytes of trailing nop padding, the two dumps have the same instructions.
 - The AI reject path frees the record twice in the native code (calls at 0x564797 and 0x5647a0). The player reject path frees it once.
 - In state 1 the bidder and building lookups are not null-checked before use.

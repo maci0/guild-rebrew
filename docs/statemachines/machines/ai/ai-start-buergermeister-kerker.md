@@ -127,4 +127,4 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartBuergermeisterKerker exists in GOLDTL and GOLDDETL only.
+- ai_StartBuergermeisterKerker: GOLD 0x0049e350, GOLDDE 0x0049e350, GOLDTL 0x0049dd90 and GOLDDETL 0x0048c7c0.

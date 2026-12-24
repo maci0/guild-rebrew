@@ -92,5 +92,5 @@ stateDiagram-v2
 
 - The stored goal is the method kind byte, the model uses the table index; both are equal for registered methods as far as the registration code shows (am_Methods[type]).
 - ai_ComputeBaseActionScore: a method whose flags match the character's eligibility mask divides its effects by 40 (effect on the current drive) or 50 (other drives); other methods use 50 and 100 and must have a positive effect on the current drive to be rated at all.
-- Line 91 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod has no GOLD address in the source header.
+- Line 91 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod: GOLD 0x004957c0, GOLDDE 0x004957d0, GOLDTL 0x00495180 and GOLDDETL 0x00483c40.
 - Start routines may call ai_SelectBestMethod to plan a prerequisite; see ai-sub-method-selection.

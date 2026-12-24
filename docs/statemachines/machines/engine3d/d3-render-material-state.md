@@ -91,4 +91,4 @@ stateDiagram-v2
 - With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (line 84).
 - With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (line 88).
 - d3_ResetRenderStates does not write d3_CullDisabled; d3_RenderScene re-applies the cull mode after the alpha list.
-- GOLDDETL twin at 0x004307d0. GOLD has no function of this name in functions.tsv.
+- Addresses: GOLDTL 0x004372d0 and GOLDDETL 0x004307d0. GOLD and GOLDDE have no row for this function.

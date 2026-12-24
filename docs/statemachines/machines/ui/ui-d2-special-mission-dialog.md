@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - The loop tests main_RunFrameLoop before the first input check, so a 0 return on the first frame closes the dialog without reading input.
-- Addresses exist for GOLDDETL and GOLDTL only.
+- Addresses: GOLD 0x004b58b0, GOLDDE 0x004b58b0, GOLDTL 0x004b5a80 and GOLDDETL 0x004a3d10.

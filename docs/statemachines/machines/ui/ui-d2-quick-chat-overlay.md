@@ -64,6 +64,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD frees the window slot with d2_DestroyForm instead of d2_DestroyForm.
+- The window slot is freed with d2_DestroyForm in every client.
 - d2_QuickChatLastTick starts at -1 (never).
 - Writers of d2_QuickChatLastTick: command.c:13425 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:69 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.

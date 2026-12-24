@@ -81,5 +81,5 @@ stateDiagram-v2
 ## Notes
 
 - The cancel path does not clear bit 0x400 that the start handler set.
-- The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x00564210 as RELOC.
+- Addresses: GOLD 0x0055bfd0, GOLDDE 0x0055bd80, GOLDTL 0x00564210 and GOLDDETL 0x0054a3c0.
 - Registered in he_RegisterActionHandlers.c:187.

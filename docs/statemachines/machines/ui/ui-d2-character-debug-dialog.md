@@ -84,5 +84,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The function table binds GOLD 0x0043bc20 to this file, but that function is the GOLD 3D engine start, not this dialog (see d3-engine-init). No GOLD copy of this dialog was identified; this machine follows the GoldTL body (RELOC).
+- Only GOLDTL has a row for this function (0x005b4660).
 - The loop flags are main_LoopFlags with mask 0x38 cleared (line 56).
