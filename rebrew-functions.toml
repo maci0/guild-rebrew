@@ -256443,13 +256443,14 @@ updated_by = "test"
 size = 7527
 status = "STUB"
 note = "Goal63 native role counterpart of GOLDTL.0x00519190. io_Text-family GUI text expansion and append. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.793176 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-24T17:50:18+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T18:16:30+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 name = "io_AppendText"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
 similarity = 95.806028
+blocker = "Icon part of the %i directive: native shares one body for the letters with an argument, ours keeps two (0x516512-0x516680)"
 
 ["GOLD.0x00515990".verification]
 source_hash = "8f5ce39ece0581d841171e3eb3d238653ebd52bd115e034f4a82484a11154171"
@@ -483260,13 +483261,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00515960"]
 size = 7527
 status = "STUB"
-updated_by = "test"
-updated_at = "2026-12-24T17:50:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-24T18:16:34+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 name = "io_AppendText"
 kind = "FUNCTION"
 symbol = "_io_AppendText"
 similarity = 95.158526
+blocker = "Icon part of the %i directive: native shares one body for the letters with an argument, ours keeps two"
 
 ["GOLDDE.0x00515960".verification]
 source_hash = "8f5ce39ece0581d841171e3eb3d238653ebd52bd115e034f4a82484a11154171"
