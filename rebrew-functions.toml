@@ -1376708,11 +1376708,11 @@ source_hash = "595134d5f1a45f098768bb9b62a66a9c0094176098c94c7b3ea7d714a7a2b7a0"
 evidence = "The German GildeGold.exe body at 0x004276a0 equals Gold 0x004276a0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLD]
-source_hash = "d96d01ff5d653e5cd810eac042e2dee20087eb6f5ca344257e86f7929734072e"
+source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "Native Gold 0x00409bd0 carries int3 at 0x00409d09 when waypoint allocation returns 0; the __asm block reproduces that trap in place of the former null dereference. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c".ch_WalkOnPath58.GOLDDE]
-source_hash = "d96d01ff5d653e5cd810eac042e2dee20087eb6f5ca344257e86f7929734072e"
+source_hash = "4f0859e4b082d9fca6ccd08096909e576878ffeb63459b0d11a223f1108dc413"
 evidence = "The German GildeGold.exe body at 0x00409bd0 equals Gold 0x00409bd0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c".hst_ParseText_Real.GOLD]
@@ -1377868,11 +1377868,11 @@ source_hash = "7620ad681395baa18a03279746b1e4928a71a5a7272a61fd1c3371e465881285"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4ef889, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLD]
-source_hash = "0608e5ca0a026402d05030f76a67c7b8025cb3b1c4bb872fac8b3744aa40924c"
+source_hash = "63a22f1f7c15714e6d418508800c68a272a6496e3875541d0e510af6c21a0e95"
 evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same structure as GoldTL d3_Init 0x439020: a 0x60-byte copy at 0x43bc37 (fixed EBX count from [ebp-4]=0x60, lea ecx,[edi+edi*2]; and ecx,3; rep movsb/movsd/movsb) and a 0xf800-byte zero fill at 0x43c115 (count homed in the cfg parameter slot, lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLDDE]
-source_hash = "0608e5ca0a026402d05030f76a67c7b8025cb3b1c4bb872fac8b3744aa40924c"
+source_hash = "63a22f1f7c15714e6d418508800c68a272a6496e3875541d0e510af6c21a0e95"
 evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 [source.definitions."src/Develop/Units/d3/d3sm_Rebuild.c".d3sm_Rebuild.GOLD]
 source_hash = "84d2becd3de2bc9cbbdae0b6181c83a9aff9426d17cfeaf7a38108fa6b566d76"
