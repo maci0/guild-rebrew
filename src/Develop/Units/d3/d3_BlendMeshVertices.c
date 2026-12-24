@@ -160,6 +160,11 @@ void d3_BlendMeshVertices(int object, int* copies, MORPH_VERTEX* vertex, float* 
 	mesh = OBJ_MESH(object);
 	uv = (int*) mesh->vertexIdPairs;
 	count = 1;
+	/*
+	 * The binary shows that the layer is read both through the object and through
+	 * the pointer. Which field takes which path is inferred: several mixtures give
+	 * the same bytes.
+	 */
 	for (i = 0; i < 3; i++) {
 		layer = &OBJ_LAYERS(object)[i];
 		if (OBJ_LAYERS(object)[i].anim != 0 && OBJ_LAYERS(object)[i].weight != 0.0f) {
