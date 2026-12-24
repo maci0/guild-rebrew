@@ -7868,6 +7868,11 @@ int cm_ExSimCommand(void* cmd, char* result)
  * the float slots here resolve to the reference's own globals, gm_CharacterStatScale
  * (252.0) and 0.0f (0.0), verified against the .obj relocations.
  * Prior full dead-end log in .scratch/a0_baseline2.c. */
+/* The servers link this constant by name; the clients hold it as a literal. */
+#if !defined(REBREW_SERVER)
+#define gm_CharacterStatScale 252.0f
+#endif
+
 /* ADDRESS: SERVERDE 0x1000eec0 */
 int cm_ExModifyStat(int* cmd)
 {
