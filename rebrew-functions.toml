@@ -238886,13 +238886,14 @@ updated_by = "test"
 ["GOLD.0x004fe140"]
 size = 145
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-08T07:37:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AddTime"
 symbol = "_gm_AddTime"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLD.0x004fe140".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -239108,13 +239109,13 @@ kind = "FUNCTION"
 size = 111
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CompareGameTime"
 kind = "FUNCTION"
 name = "gm_CompareGameTime"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CompareGameTime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLD.0x004fe210".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -239154,13 +239155,13 @@ updated_by = "verify"
 size = 58
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetElapsedMinutes"
 kind = "FUNCTION"
 name = "gm_GetElapsedMinutes"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_GetElapsedMinutes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLD.0x004fe280".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -239188,12 +239189,13 @@ measured_at = "2026-12-23T16:03:30+00:00"
 size = 66
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_PackGameTime"
 symbol = "_gm_PackGameTime"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLD.0x004fe2c0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -239286,12 +239288,13 @@ kind = "FUNCTION"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AdvanceGameTime"
 symbol = "_gm_AdvanceGameTime"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
 ["GOLD.0x004fe310".verification]
 source_hash = "9144f43e6c78e714941a1fcbe69a75829fe17a935f4f3fb3819e9df6696a17d6"
@@ -239368,12 +239371,13 @@ kind = "FUNCTION"
 size = 23
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeasonFromDate"
 symbol = "_gm_GetSeasonFromDate"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
 ["GOLD.0x004fe330".verification]
 source_hash = "4d561fb97a058036d9e0d09bb1470a67a68b2137d9045050ca8a00aeda896205"
@@ -239466,12 +239470,13 @@ kind = "FUNCTION"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeason"
 symbol = "_gm_GetSeason"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
 ["GOLD.0x004fe350".verification]
 source_hash = "6946c2864fb95395fdd904a5ce0ad62b01eca6209f3239d82f2972f211448ac6"
@@ -239563,13 +239568,14 @@ kind = "FUNCTION"
 ["GOLD.0x004fe370"]
 size = 508
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T12:03:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
-name = "gm_InitItemBuildingMap"
-symbol = "_gm_InitItemBuildingMap"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "init_BuildObjectProducerTables"
+symbol = "_init_BuildObjectProducerTables"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
 
 ["GOLD.0x004fe370".verification]
 source_hash = "fef9289a4e296edd344478e06b1d628bf5c82fb9fdea4827bdf8982b722a7ba6"
@@ -239674,13 +239680,14 @@ updated_by = "test"
 ["GOLD.0x004fe570"]
 size = 625
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:40:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
-name = "gm_InitializeGameTables"
-symbol = "_gm_InitializeGameTables"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_InitGameData"
+symbol = "_gm_InitGameData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
 
 ["GOLD.0x004fe570".verification]
 source_hash = "dcfd4f78be183622acd0e04c44a96019762694debf0f5d3ae4c5a3f34a2f1757"
@@ -244256,13 +244263,14 @@ updated_by = "verify"
 ["GOLD.0x00504510"]
 size = 632
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:45:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcActionCompletionTime"
 symbol = "_gm_CalcActionCompletionTime"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLD.0x00504510".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -246497,14 +246505,14 @@ updated_by = "test"
 ["GOLD.0x005060d0"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:01:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcPersonBirthDate"
 symbol = "_gm_CalcPersonBirthDate"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLD.0x005060d0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -250868,13 +250876,14 @@ updated_by = "test"
 ["GOLD.0x0050b9f0"]
 size = 2330
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:14:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_UpdateDependencyDiagram"
 symbol = "_d2_UpdateDependencyDiagram"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLD.0x0050b9f0".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -474059,13 +474068,14 @@ updated_by = "test"
 ["GOLDDE.0x004fe140"]
 size = 145
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AddTime"
 kind = "FUNCTION"
 symbol = "_gm_AddTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDE.0x004fe140".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -474125,13 +474135,14 @@ measured_at = "2026-12-23T16:03:49+00:00"
 ["GOLDDE.0x004fe210"]
 size = 111
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CompareGameTime"
 kind = "FUNCTION"
 symbol = "_gm_CompareGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDE.0x004fe210".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -474158,13 +474169,14 @@ measured_at = "2026-12-23T16:03:49+00:00"
 ["GOLDDE.0x004fe280"]
 size = 58
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetElapsedMinutes"
 kind = "FUNCTION"
 symbol = "_gm_GetElapsedMinutes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDE.0x004fe280".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -474191,13 +474203,14 @@ measured_at = "2026-12-23T16:03:49+00:00"
 ["GOLDDE.0x004fe2c0"]
 size = 66
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_PackGameTime"
 kind = "FUNCTION"
 symbol = "_gm_PackGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDDE.0x004fe2c0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -474224,13 +474237,14 @@ measured_at = "2026-12-24T11:01:54+00:00"
 ["GOLDDE.0x004fe310"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AdvanceGameTime"
 kind = "FUNCTION"
 symbol = "_gm_AdvanceGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
 ["GOLDDE.0x004fe310".verification]
 source_hash = "76ed7d4ed00fc13b5811f8e688711069597eeaba534b3d49419345b66036cadd"
@@ -474257,13 +474271,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004fe330"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeasonFromDate"
 kind = "FUNCTION"
 symbol = "_gm_GetSeasonFromDate"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
 ["GOLDDE.0x004fe330".verification]
 source_hash = "2243abf8101ea532b48b369d423ef4050523be3909320360217c8c73a771a669"
@@ -474290,13 +474305,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004fe350"]
 size = 19
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeason"
 kind = "FUNCTION"
 symbol = "_gm_GetSeason"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
 ["GOLDDE.0x004fe350".verification]
 source_hash = "4342c6d07e421779bfa9b4d997ff9d4a1e6da8250cc2a3e3f3784ab06693fe82"
@@ -474323,13 +474339,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004fe370"]
 size = 508
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:48:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
-name = "gm_InitItemBuildingMap"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "init_BuildObjectProducerTables"
 kind = "FUNCTION"
-symbol = "_gm_InitItemBuildingMap"
+symbol = "_init_BuildObjectProducerTables"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
 
 ["GOLDDE.0x004fe370".verification]
 source_hash = "fef9289a4e296edd344478e06b1d628bf5c82fb9fdea4827bdf8982b722a7ba6"
@@ -474362,13 +474379,14 @@ updated_by = "test"
 ["GOLDDE.0x004fe570"]
 size = 625
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
-name = "gm_InitializeGameTables"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
+name = "gm_InitGameData"
 kind = "FUNCTION"
-symbol = "_gm_InitializeGameTables"
+symbol = "_gm_InitGameData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c"
 
 ["GOLDDE.0x004fe570".verification]
 source_hash = "f50437d066cc15fcaf093e9c6bd79289f5e8019b2c01582baef705560f5d5546"
@@ -477011,14 +477029,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x00504510"]
 size = 632
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T13:15:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcActionCompletionTime"
 kind = "FUNCTION"
 symbol = "_gm_CalcActionCompletionTime"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_EstimateActionCompletion.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDE.0x00504510".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -478048,14 +478066,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005060d0"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:01:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcPersonBirthDate"
 kind = "FUNCTION"
 symbol = "_gm_CalcPersonBirthDate"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDDE.0x005060d0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -480413,13 +480431,14 @@ updated_by = "test"
 ["GOLDDE.0x0050b9f0"]
 size = 2330
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T10:13:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_UpdateDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_UpdateDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDE.0x0050b9f0".verification]
 source_hash = "3642a58e3757c012c1c68730710d8c8d8a9d5c99d3835078f9efdfb9708ddb41"
@@ -635720,13 +635739,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ec320"]
 size = 145
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-08T07:38:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AddTime"
 kind = "FUNCTION"
 symbol = "_gm_AddTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDETL.0x004ec320".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -635793,13 +635813,13 @@ measured_at = "2026-12-23T22:49:21+00:00"
 size = 111
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CompareGameTime"
 kind = "FUNCTION"
 symbol = "_gm_CompareGameTime"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CompareGameTime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDETL.0x004ec3f0".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -635827,13 +635847,13 @@ measured_at = "2026-12-23T22:49:21+00:00"
 size = 58
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetElapsedMinutes"
 kind = "FUNCTION"
 symbol = "_gm_GetElapsedMinutes"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_GetElapsedMinutes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDETL.0x004ec460".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -635860,13 +635880,14 @@ measured_at = "2026-12-23T22:49:21+00:00"
 ["GOLDDETL.0x004ec4a0"]
 size = 66
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_PackGameTime"
 kind = "FUNCTION"
 symbol = "_gm_PackGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDDETL.0x004ec4a0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -635893,13 +635914,14 @@ measured_at = "2026-12-24T11:01:58+00:00"
 ["GOLDDETL.0x004ec4f0"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_AdvanceGameTime"
 kind = "FUNCTION"
 symbol = "_gm_AdvanceGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
 ["GOLDDETL.0x004ec4f0".verification]
 source_hash = "9144f43e6c78e714941a1fcbe69a75829fe17a935f4f3fb3819e9df6696a17d6"
@@ -635926,13 +635948,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ec510"]
 size = 23
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeasonFromDate"
 kind = "FUNCTION"
 symbol = "_gm_GetSeasonFromDate"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
 ["GOLDDETL.0x004ec510".verification]
 source_hash = "4d561fb97a058036d9e0d09bb1470a67a68b2137d9045050ca8a00aeda896205"
@@ -635959,13 +635982,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ec530"]
 size = 19
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetSeason"
 kind = "FUNCTION"
 symbol = "_gm_GetSeason"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
 ["GOLDDETL.0x004ec530".verification]
 source_hash = "6946c2864fb95395fdd904a5ce0ad62b01eca6209f3239d82f2972f211448ac6"
@@ -635992,13 +636016,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004ec550"]
 size = 508
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T15:17:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "init_BuildObjectProducerTables"
 kind = "FUNCTION"
 symbol = "_init_BuildObjectProducerTables"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 
 ["GOLDDETL.0x004ec550".verification]
 source_hash = "2651918daf22e291cc09b769029454b00029ed834ab08839d310e8a12e0ceecd"
@@ -636037,13 +636062,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ec750"]
 size = 623
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T15:38:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_InitGameData"
 kind = "FUNCTION"
 symbol = "_gm_InitGameData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
 
 ["GOLDDETL.0x004ec750".verification]
 source_hash = "7ce74bbab1abe96e02abf2e6def633e9ef9c648cbee33c2f53a364fda7ae71d0"
@@ -638729,14 +638755,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004f26e0"]
 size = 632
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:21:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcActionCompletionTime"
 kind = "FUNCTION"
 symbol = "_gm_CalcActionCompletionTime"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcActionCompletionTime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDETL.0x004f26e0".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -639801,14 +639827,14 @@ updated_by = "test"
 ["GOLDDETL.0x004f42a0"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:01:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_CalcPersonBirthDate"
 kind = "FUNCTION"
 symbol = "_gm_CalcPersonBirthDate"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDDETL.0x004f42a0".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -642311,13 +642337,14 @@ updated_by = "test"
 ["GOLDDETL.0x004f9bc0"]
 size = 2251
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T10:03:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_UpdateDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_UpdateDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDDETL.0x004f9bc0".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -877284,13 +877311,14 @@ updated_by = "test"
 ["GOLDTL.0x00500bb0"]
 size = 145
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-08T07:37:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AddTime"
 name = "gm_AddTime"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x00500bb0".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -877362,13 +877390,14 @@ measured_at = "2026-12-23T22:49:10+00:00"
 ["GOLDTL.0x00500c80"]
 size = 42
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:25:50+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CopyGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CopyGameTime"
 kind = "FUNCTION"
 name = "gm_CopyGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_CopyGameTime.c"
 
 ["GOLDTL.0x00500c80".verification]
 source_hash = "1d165eebbe8950e44420efb099c7024e77fb83b56a52c2a712ca166d03dd8125"
@@ -877402,13 +877431,13 @@ updated_by = "test"
 size = 111
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CompareGameTime"
 kind = "FUNCTION"
 name = "gm_CompareGameTime"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CompareGameTime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x00500cb0".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -877436,13 +877465,13 @@ measured_at = "2026-12-23T22:49:10+00:00"
 size = 58
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-21T06:20:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetElapsedMinutes"
 kind = "FUNCTION"
 name = "gm_GetElapsedMinutes"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_GetElapsedMinutes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x00500d20".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -877470,12 +877499,13 @@ measured_at = "2026-12-23T22:49:10+00:00"
 size = 66
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_PackGameTime"
 kind = "FUNCTION"
 name = "gm_PackGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDTL.0x00500d60".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -877503,12 +877533,13 @@ measured_at = "2026-12-24T11:01:45+00:00"
 size = 43
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UnpackGameTimestamp.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_UnpackGameTimestamp"
 kind = "FUNCTION"
 name = "gm_UnpackGameTimestamp"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UnpackGameTimestamp.c"
 
 ["GOLDTL.0x00500db0".verification]
 source_hash = "bc780571db93b44da7b72fb5cbf978d7d01d6da3908ceda9624a106bc2700909"
@@ -877536,12 +877567,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 29
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AdvanceGameTime"
 kind = "FUNCTION"
 name = "gm_AdvanceGameTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c"
 
 ["GOLDTL.0x00500de0".verification]
 source_hash = "9144f43e6c78e714941a1fcbe69a75829fe17a935f4f3fb3819e9df6696a17d6"
@@ -877581,12 +877613,13 @@ updated_by = "verify"
 size = 23
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetSeasonFromDate"
 kind = "FUNCTION"
 name = "gm_GetSeasonFromDate"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeasonFromDate.c"
 
 ["GOLDTL.0x00500e00".verification]
 source_hash = "4d561fb97a058036d9e0d09bb1470a67a68b2137d9045050ca8a00aeda896205"
@@ -877614,12 +877647,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetSeason"
 kind = "FUNCTION"
 name = "gm_GetSeason"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetSeason.c"
 
 ["GOLDTL.0x00500e20".verification]
 source_hash = "6946c2864fb95395fdd904a5ce0ad62b01eca6209f3239d82f2972f211448ac6"
@@ -877658,13 +877692,14 @@ updated_by = "verify"
 ["GOLDTL.0x00500e40"]
 size = 508
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-18T22:38:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_init_BuildObjectProducerTables"
 name = "init_BuildObjectProducerTables"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 
 ["GOLDTL.0x00500e40".verification]
 source_hash = "2651918daf22e291cc09b769029454b00029ed834ab08839d310e8a12e0ceecd"
@@ -877709,13 +877744,14 @@ updated_by = "test"
 ["GOLDTL.0x00501040"]
 size = 623
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T06:51:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_InitGameData"
 kind = "FUNCTION"
 name = "gm_InitGameData"
 similarity = 92.708333
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitGameData.c"
 
 ["GOLDTL.0x00501040".verification]
 source_hash = "b27f66278b9a310c5daba557b45f66b214772dd12f8b730a9eac0b3c177dd19a"
@@ -881791,14 +881827,14 @@ updated_by = "test"
 ["GOLDTL.0x00507540"]
 size = 632
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:21:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcActionCompletionTime"
 name = "gm_CalcActionCompletionTime"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcActionCompletionTime.c"
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x00507540".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
@@ -883140,14 +883176,14 @@ updated_by = "test"
 ["GOLDTL.0x00509120"]
 size = 161
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:01:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcPersonBirthDate"
 name = "gm_CalcPersonBirthDate"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_PackGameTime.c"
 
 ["GOLDTL.0x00509120".verification]
 source_hash = "802a0ab199b9dbd776383cad751e76a6d864de0aeb8e92fedfee4a4a6a91e7fd"
@@ -886756,13 +886792,14 @@ updated_by = "test"
 ["GOLDTL.0x0050ee80"]
 size = 2251
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:14:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/sim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:05:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_UpdateDependencyDiagram"
 name = "d2_UpdateDependencyDiagram"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/sim.c"
 
 ["GOLDTL.0x0050ee80".verification]
 source_hash = "84f2eb05fc7ea5a37eb66d15108d0f824f3227e5a5c1fd988d365b3522861c0b"
