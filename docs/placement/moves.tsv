@@ -3716,3 +3716,6 @@ src/Develop/Units/d3/d3_PresentFrame.c	src/Develop/Units/d8_vesa/d8_vesa.c	moved
 src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c	src/Develop/Units/d8_vesa/d8_vesa.c	moved	proven	d2_PackColorForPixelFormat	unit d8_vesa.c: dd_Line names d8_vesa.c, the settings use the registry key d8_vesa, the rest of the run are display functions or twins of Dd_vesa.c functions
 src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c	src/Develop/Units/d8_vesa/d8_vesa.c	moved	proven	gfx_UnpackPixelRgb	unit d8_vesa.c: dd_Line names d8_vesa.c, the settings use the registry key d8_vesa, the rest of the run are display functions or twins of Dd_vesa.c functions
 src/Develop/Units/dd_vesa/dd_BeginLines.c	src/Develop/Units/d8_vesa/d8_vesa.c	moved	proven	dd_BeginLines	unit d8_vesa.c: dd_Line names d8_vesa.c, the settings use the registry key d8_vesa, the rest of the run are display functions or twins of Dd_vesa.c functions
+src/Develop/Units/Msx/SetTrackVolume.c	src/Develop/Units/Msx/msx.c	moved	proven	SetTrackVolume	unit msx.c: GOLDTL-only functions inside the run
+src/Develop/Units/Msx/StopTrackByName.c	src/Develop/Units/Msx/msx.c	moved	proven	StopTrackByName	unit msx.c: GOLDTL-only functions inside the run
+src/Develop/Units/Msx/msx_IsStreamIdle.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_IsStreamIdle	unit msx.c: GOLDTL-only functions inside the run

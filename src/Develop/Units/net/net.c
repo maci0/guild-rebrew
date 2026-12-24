@@ -655,7 +655,7 @@ void nt_FormatPacketStats(void)
 	}
 }
 
-#if !defined(REBREW_GOLD)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* The local host's address as dotted text, resolved once. */
 /* ADDRESS: GOLDTL 0x00420d20 */
 char* nt_GetLocalIp(void)

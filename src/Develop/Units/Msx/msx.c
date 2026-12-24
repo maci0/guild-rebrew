@@ -84,6 +84,23 @@ void msx_ShutdownDrivers(void)
 	}
 }
 
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0041fbd0 */
+void SetTrackVolume(const char* name, int volume)
+{
+	Chan_14cc460* p;
+
+	if (msx_TrackDriver != 0) {
+		EnterCriticalSection(&msx_TrackLock);
+		p = FindTrackByName(name);
+		if (p != 0) {
+			msx_SetTrackVolume(p, volume);
+		}
+		LeaveCriticalSection(&msx_TrackLock);
+	}
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x0041cc20 */
 /* ADDRESS: GOLD 0x00423930 */
 /* ADDRESS: GOLDTL 0x0041fc10 */
@@ -256,6 +273,23 @@ int msx_StartTrackInternal(Chan_14cc460* track, int restart)
 	return 0;
 }
 
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x004200d0 */
+void StopTrackByName(const char* name, int fade)
+{
+	Chan_14cc460* track;
+
+	if (msx_TrackDriver != 0) {
+		EnterCriticalSection(&msx_TrackLock);
+		track = FindTrackByName(name);
+		LeaveCriticalSection(&msx_TrackLock);
+		if (track != 0) {
+			msx_StopTrack(track, fade);
+		}
+	}
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x0041d0e0 */
 /* ADDRESS: GOLD 0x00423df0 */
 /* ADDRESS: GOLDTL 0x00420120 */
@@ -278,6 +312,32 @@ void msx_StopTrack(Chan_14cc460* track, int fade)
 		LeaveCriticalSection(&msx_TrackLock);
 	}
 }
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* Guarded MSX channel lookup under the global lock: returns 1 when the handle
+ * is idle (state 4), and also 1 when the subsystem is not initialised.
+ * Native function spans 0x004201a0..0x004201f4 (85 bytes); inventory rows
+ * 0x4201a0 (15) and 0x4201af (70) are one function split at the jne target. */
+/* ADDRESS: GOLDTL 0x004201a0 */
+int msx_IsStreamIdle(void* track)
+{
+	int stream_handle;
+
+	if (msx_TrackDriver == 0) {
+		return 1;
+	}
+	EnterCriticalSection(&msx_TrackLock);
+	stream_handle = ((Chan_14cc460*) track)->handle;
+	if (stream_handle != 0) {
+		if (msx_GetStreamStatus(stream_handle) == 4) {
+			LeaveCriticalSection(&msx_TrackLock);
+			return 1;
+		}
+	}
+	LeaveCriticalSection(&msx_TrackLock);
+	return 0;
+}
+#endif
 
 /* ADDRESS: GOLDTL 0x00420200 */
 /* ADDRESS: GOLDDETL 0x0041d160 */

@@ -235,7 +235,7 @@ function(rebrew_client_path_order sources)
       "Unassigned/tb_StartTimer.c|Units/m_alloc/tb_StartTimer.c"
       "Unassigned/tb_TimerCallback.c|Units/m_alloc/tb_TimerCallback.c"
       "Units/Error/tr_AllocTraceBuffer.c|Units/m_alloc/tr_AllocTraceBuffer.c"
-      "Units/Msx/msx.c|Units/Msx/FadeMasterVolume.c"
+      "Units/Msx/msx.c|Units/Msx/msx_IsStreamIdle.c"
       "Units/Msx/msx_OpenDigOutput.c|Units/m_alloc/msx_OpenDigOutput.c"
       "Units/Msx/msx_ReleaseWaveDriver.c|Units/m_alloc/msx_ReleaseWaveDriver.c"
       "Units/Msx/msx_ResumeSample.c|Units/Msx/msx_StopSamplePlayback.c"
