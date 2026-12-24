@@ -79,14 +79,22 @@ int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, in
 
 static const float flt_7874_0 = 7874.0f;
 
+#define VEC_SCALE(out, v, scale)                                                                                       \
+	(out).x = (v).x * (scale);                                                                                         \
+	(out).y = (v).y * (scale);                                                                                         \
+	(out).z = (v).z * (scale)
+
+#define VEC_ADD(out, a, b)                                                                                             \
+	(out).x = (a).x + (b).x;                                                                                           \
+	(out).y = (a).y + (b).y;                                                                                           \
+	(out).z = (a).z + (b).z
+
 /* ADDRESS: GOLDTL 0x00588aa0 */
 /* ADDRESS: GOLDDETL 0x0056e760 */
 /* ADDRESS: GOLDDE 0x00580160 */
 void d2_FireKanone(Emitter* emitter, char* building)
 {
-#if defined(REBREW_GOLD)
 	CANNON_ROW_588AA0* row;
-#endif
 	Particle p0;
 	Particle p1;
 	Particle p2;
@@ -103,20 +111,29 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	int o1;
 	int o2;
 	int h;
-	int sel;
-	int dx;
-	int dy;
-	int ex;
-	int ey;
-	int ez;
+	int script_right;
+	int script_left;
+	int script_top;
+	int barrels;
+	int right_x;
+	int right_y;
+	int right_z;
+	int left_x;
+	int left_y;
+	int left_z;
+	int top_x;
+	int top_y;
+	int top_z;
 
-	ez = 0;
-	dy = 0;
-	ex = 0;
-	ey = 0;
-	dx = 0;
-	slot0 = 0;
-	slot1 = 0;
+	right_x = 0;
+	right_y = 0;
+	right_z = 0;
+	left_x = 0;
+	left_y = 0;
+	left_z = 0;
+	top_x = 0;
+	top_y = 0;
+	top_z = 0;
 	slot0 = d2_GetControlValue(emitter->slot0);
 	slot1 = d2_GetControlValue(emitter->slot1);
 	if (!gm_CanFireCannonShot(
@@ -131,18 +148,9 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
-#if defined(REBREW_GOLD)
 	row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
 	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
 	b = row->f08;
-#else
-	{
-		CANNON_ROW_588AA0* row;
-		row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
-		speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
-		b = row->f08;
-	}
-#endif
 	d2_ResetKanoneHitTable();
 	dir1.x = emitter->dir1.x;
 	dir1.y = emitter->dir1.y;
@@ -154,15 +162,11 @@ void d2_FireKanone(Emitter* emitter, char* building)
 	dir3.y = emitter->dir3.y;
 	dir3.z = emitter->dir3.z;
 	if (emitter->mode == 0) {
-		Vec4 pos;
+		Vec4 start;
 
-		pos.x = dir1.x * 50.0f;
-		pos.y = dir1.y * 50.0f;
-		pos.z = dir1.z * 50.0f;
-		pos.x += emitter->pos.x;
-		pos.y += emitter->pos.y;
-		pos.z += emitter->pos.z;
-		d3_SpawnPhysicsParticle(&p0, (Vec3*) &pos, &emitter->dir1, speed, b, flt_7874_0);
+		VEC_SCALE(start, dir1, 50.0f);
+		VEC_ADD(start, start, emitter->pos);
+		d3_SpawnPhysicsParticle(&p0, (Vec3*) &start, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		h = gm_SendCannonVolleys(
 			building,
@@ -174,39 +178,27 @@ void d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		dy = 0;
-		dx = 0;
-		ey = 50;
-		sel = 1;
+		right_x = 0;
+		right_y = 0;
+		right_z = 50;
+		barrels = 1;
 	}
 	else if (emitter->mode == 1) {
-		Vec4 pos;
-		Vec4 delta;
-		Vec4 pos2;
+		Vec4 muzzle;
+		Vec4 right;
+		Vec4 left;
+		Vec4 to_right;
+		Vec4 to_left;
 
-		delta.x = dir1.x * 40.0f;
-		delta.y = dir1.y * 40.0f;
-		delta.z = dir1.z * 40.0f;
-		pos.x = delta.x + emitter->pos.x;
-		pos.y = delta.y + emitter->pos.y;
-		pos.z = delta.z + emitter->pos.z;
-		pos2.x = delta.x + emitter->pos.x;
-		pos2.y = delta.y + emitter->pos.y;
-		pos2.z = delta.z + emitter->pos.z;
-		delta.x = dir2.x * 5.0f;
-		delta.z = dir2.z * 5.0;
-		delta.y = dir2.y * 5.0f;
-		pos.x += delta.x;
-		pos.y += delta.y;
-		pos.z += delta.z;
-		delta.x = dir2.x * -5.0f;
-		delta.y = dir2.y * -5.0f;
-		delta.z = dir2.z * -5.0f;
-		pos2.x += delta.x;
-		pos2.y += delta.y;
-		pos2.z += delta.z;
-		d3_SpawnPhysicsParticle(&p1, (Vec3*) &pos, &emitter->dir1, speed, b, flt_7874_0);
-		d3_SpawnPhysicsParticle(&p0, (Vec3*) &pos2, &emitter->dir1, speed, b, flt_7874_0);
+		VEC_SCALE(muzzle, dir1, 40.0f);
+		VEC_ADD(right, muzzle, emitter->pos);
+		VEC_ADD(left, muzzle, emitter->pos);
+		VEC_SCALE(to_right, dir2, 5.0f);
+		VEC_ADD(right, right, to_right);
+		VEC_SCALE(to_left, dir2, -5.0f);
+		VEC_ADD(left, left, to_left);
+		d3_SpawnPhysicsParticle(&p1, (Vec3*) &right, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p0, (Vec3*) &left, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		h = gm_SendCannonVolleys(
@@ -219,59 +211,40 @@ void d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		ey = 40;
-		sel = 2;
-		dy = 0;
-		dx = -5;
+		right_x = 5;
+		right_y = 0;
+		right_z = 40;
+		left_x = -5;
+		left_y = 0;
+		left_z = 40;
+		barrels = 2;
 	}
 	else if (emitter->mode == 2) {
-		Vec4 pos;
-		Vec4 delta;
-		Vec4 pos2;
-		Vec4 pos3;
+		Vec4 muzzle;
+		Vec4 right;
+		Vec4 left;
+		Vec4 top;
+		Vec4 to_top;
+		Vec4 to_bottom;
+		Vec4 to_right;
+		Vec4 to_left;
 
-		pos.x = (dir1.x * 40.0f);
-		pos.z = dir1.z * 40.0f;
-		pos3.x = pos.x + emitter->pos.x;
-		pos.y = dir1.y * 40.0f;
-		pos3.y = pos.y + emitter->pos.y;
-		pos3.z = pos.z + emitter->pos.z;
-		pos2.x = pos.x + emitter->pos.x;
-		pos2.y = pos.y + emitter->pos.y;
-		pos2.z = pos.z + emitter->pos.z;
-		pos.x += emitter->pos.x;
-		pos.y += emitter->pos.y;
-		pos.z += emitter->pos.z;
-		delta.x = (dir3.x * 5.0f);
-		delta.y = dir3.y * 5.0f;
-		delta.z = dir3.z * 5.0f;
-		pos.x += delta.x;
-		pos.y += delta.y;
-		pos.z += delta.z;
-		delta.x = dir3.x * -3.0f;
-		delta.y = dir3.y * -3.0f;
-		delta.z = dir3.z * -3.0f;
-		pos3.x += delta.x;
-		pos3.y += delta.y;
-		pos3.z += delta.z;
-		pos2.x += delta.x;
-		pos2.y += delta.y;
-		pos2.z += delta.z;
-		delta.z = dir2.z * 5.0f;
-		delta.x = dir2.x * 5.0f;
-		delta.y = dir2.y * 5.0f;
-		pos3.x += delta.x;
-		pos3.y += delta.y;
-		pos3.z += delta.z;
-		delta.x = dir2.x * -5.0f;
-		delta.y = dir2.y * -5.0f;
-		delta.z = dir2.z * -5.0f;
-		pos2.x += delta.x;
-		pos2.y += delta.y;
-		pos2.z += delta.z;
-		d3_SpawnPhysicsParticle(&p2, (Vec3*) &pos3, &emitter->dir1, speed, b, flt_7874_0);
-		d3_SpawnPhysicsParticle(&p0, (Vec3*) &pos2, &emitter->dir1, speed, b, flt_7874_0);
-		d3_SpawnPhysicsParticle(&p1, (Vec3*) &pos, &emitter->dir1, speed, b, flt_7874_0);
+		VEC_SCALE(muzzle, dir1, 40.0f);
+		VEC_ADD(right, muzzle, emitter->pos);
+		VEC_ADD(left, muzzle, emitter->pos);
+		VEC_ADD(top, muzzle, emitter->pos);
+		VEC_SCALE(to_top, dir3, 5.0f);
+		VEC_ADD(top, top, to_top);
+		VEC_SCALE(to_bottom, dir3, -3.0f);
+		VEC_ADD(right, right, to_bottom);
+		VEC_ADD(left, left, to_bottom);
+		VEC_SCALE(to_right, dir2, 5.0f);
+		VEC_ADD(right, right, to_right);
+		VEC_SCALE(to_left, dir2, -5.0f);
+		VEC_ADD(left, left, to_left);
+		d3_SpawnPhysicsParticle(&p2, (Vec3*) &right, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p0, (Vec3*) &left, &emitter->dir1, speed, b, flt_7874_0);
+		d3_SpawnPhysicsParticle(&p1, (Vec3*) &top, &emitter->dir1, speed, b, flt_7874_0);
 		d3_PerturbParticleVelocity((float*) &p2, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p0, spread, &emitter->dir2, spread, &emitter->dir3, scale);
 		d3_PerturbParticleVelocity((float*) &p1, spread, &emitter->dir2, spread, &emitter->dir3, scale);
@@ -285,43 +258,45 @@ void d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		sel = 3;
-		ez = 40;
-		dx = -5;
-		ex = 5;
-		ey = 40;
-		dy = -3;
+		right_x = 5;
+		right_y = -3;
+		right_z = 40;
+		left_x = -5;
+		left_y = -3;
+		left_z = 40;
+		top_x = 0;
+		top_y = 5;
+		top_z = 40;
+		barrels = 3;
 	}
 	else {
 		return;
 	}
-	if (h != -1) {
-		while (!cm_GetCommandStatus(h)) {
-			main_RunFrameLoop(0, 0x20007);
-		}
+	while (h != -1 && !cm_GetCommandStatus(h)) {
+		main_RunFrameLoop(0, 0x20007);
 	}
-	if (sel == 0) {
+	if (barrels == 0) {
 		return;
 	}
-	if (sel == 3) {
-		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		slot1 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		slot0 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		evt_CallScriptFunction(h, 4, 5, dy, 40, emitter->frame2);
-		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame2);
-		evt_CallScriptFunction(slot0, 4, 0, ex, ez, emitter->frame2);
+	if (barrels == 3) {
+		script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_left = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_top = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame2);
+		evt_CallScriptFunction(script_left, 4, left_x, left_y, left_z, emitter->frame2);
+		evt_CallScriptFunction(script_top, 4, top_x, top_y, top_z, emitter->frame2);
 		sb_PlayPrioritizedVoice(0, "Explosion", 1, 1, 0x3f, 0x7f, 0);
 		return;
 	}
-	if (sel == 2) {
-		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		slot1 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		evt_CallScriptFunction(h, 4, 5, dy, ey, emitter->frame1);
-		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame1);
+	if (barrels == 2) {
+		script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		script_left = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame1);
+		evt_CallScriptFunction(script_left, 4, left_x, left_y, left_z, emitter->frame1);
 		sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
 		return;
 	}
-	h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-	evt_CallScriptFunction(h, 4, dx, dy, ey, emitter->frame0);
+	script_right = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+	evt_CallScriptFunction(script_right, 4, right_x, right_y, right_z, emitter->frame0);
 	sb_PlayPrioritizedVoice(0, "Explosion", 3, 1, 0x3f, 0x7f, 0);
 }
