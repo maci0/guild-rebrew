@@ -7,14 +7,21 @@
 
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
-/* g_100dc20 */
+/* What the master of the watched building planned in this tick; cm_ExAdvanceGameTick clears
+ * the whole block. SIZE 0xb00 */
 typedef struct {
-	char* owner;
-	char pad4[0x14];
-	int count;
-	char pad1c[0x2e4];
-	GOODS_PLAN_ENTRY lights[4];
-} LightState;
+	char* owner;                  /* +0x000: the watched building */
+	char pad_4[0x10];             /* +0x004: ai_MeisterAssignedEntityId to ai_EvaluatedMeisterBudget */
+	int helper_count;             /* +0x014 */
+	int tracked_count;            /* +0x018 */
+	int dispatched_count;         /* +0x01c */
+	int entry_counts[8];          /* +0x020 */
+	char tracked[4][0x58];        /* +0x040: PRODUCTION_GOODS_RECORD */
+	char dispatched[4][0x58];     /* +0x1a0: PRODUCTION_GOODS_RECORD */
+	GOODS_PLAN_ENTRY entries[32]; /* +0x300 */
+} MEISTER_DEBUG_BLOCK;
+
+extern MEISTER_DEBUG_BLOCK ai_MeisterDebugState;
 
 /* g_1007ce0 */
 typedef struct {
@@ -387,13 +394,6 @@ typedef struct {
 	int f58;
 	char pad5c[0x9c];
 } Msg_aed340;
-
-/* g_f8f110 */
-typedef struct {
-	char pad0[0x27c];
-	int panel;
-	char pad280[0x3c4 - 0x280];
-} Slot_f8f110;
 
 /* g_f8f120 */
 typedef struct {

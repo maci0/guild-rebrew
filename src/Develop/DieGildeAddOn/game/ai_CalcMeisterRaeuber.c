@@ -20,7 +20,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern LightState ai_MeisterDebugState;
 
 unsigned short gm_RandomMod(int);
 double gm_RandomFloat01(void);
@@ -141,7 +140,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				freehits++;
 			}
 		}
-		if (ai_MeisterDebugState.owner == meister->home_building.s32) {
+		if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32) {
 			ai_MeisterHelperCount = freehits;
 			if (meister->ai_target_entity_id != -1) {
 				ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->ai_target_entity_id);

@@ -38,21 +38,6 @@ typedef struct {
 	int x20;                   /* +0x20 */
 } Req;                         /* 0x24 */
 
-/* The 0xb00-byte debug block behind ai_MeisterDebugState. */
-typedef struct {
-	int owner;                             /* +0x000 */
-	char pad4[0x10];                       /* +0x004 */
-	int helper_count;                      /* +0x014 */
-	int tracked_count;                     /* +0x018 */
-	int dispatched_count;                  /* +0x01c */
-	int entry_counts[8];                   /* +0x020 */
-	PRODUCTION_GOODS_RECORD tracked[4];    /* +0x040 */
-	PRODUCTION_GOODS_RECORD dispatched[4]; /* +0x1a0 */
-	GOODS_PLAN_ENTRY entries[32];          /* +0x300 */
-} MEISTER_DEBUG_BLOCK;
-
-extern LightState ai_MeisterDebugState;
-#define MEISTER_DEBUG (*(MEISTER_DEBUG_BLOCK*) &ai_MeisterDebugState)
 extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -290,18 +275,20 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 done:
 	ai_RequestProductionGoods(craft);
 	ai_PlanResourceRestock(bld, craft);
-	if (MEISTER_DEBUG.owner == bld->building_context) {
-		for (i = 0; MEISTER_DEBUG.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
-			MEISTER_DEBUG.tracked[MEISTER_DEBUG.tracked_count] = ai_ProductionGoodsPlans[i];
+	if (ai_MeisterDebugState.owner == (char*) bld->building_context) {
+		for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
+			*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.tracked[ai_MeisterDebugState.tracked_count] =
+				ai_ProductionGoodsPlans[i];
 			for (j = 0; j < 4; j++) {
 				if (ai_ProductionGoodsPlans[i].building_indices[j] >= 0) {
-					MEISTER_DEBUG.entries
-						[MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count] + MEISTER_DEBUG.tracked_count * 4] =
+					ai_MeisterDebugState.entries
+						[ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count] +
+						 ai_MeisterDebugState.tracked_count * 4] =
 						ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]];
-					MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count]++;
+					ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]++;
 				}
 			}
-			MEISTER_DEBUG.tracked_count++;
+			ai_MeisterDebugState.tracked_count++;
 		}
 	}
 	ai_CancelBlockedActions(bld, 4);
@@ -316,8 +303,8 @@ done:
 			put.eligible_worker_count++;
 		}
 	}
-	if (MEISTER_DEBUG.owner == bld->building_context) {
-		MEISTER_DEBUG.helper_count = put.eligible_worker_count;
+	if (ai_MeisterDebugState.owner == (char*) bld->building_context) {
+		ai_MeisterDebugState.helper_count = put.eligible_worker_count;
 	}
 	put.flagged_plan_count = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -346,9 +333,11 @@ done:
 			put.request_kind = 4;
 			put.goods_plan = (int) &ai_ProductionGoodsPlans[i];
 			ai_DispatchMeisterAction(&put);
-			if (MEISTER_DEBUG.owner == bld->building_context && MEISTER_DEBUG.dispatched_count < 4) {
-				MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *(PRODUCTION_GOODS_RECORD*) put.goods_plan;
-				MEISTER_DEBUG.dispatched_count++;
+			if (ai_MeisterDebugState.owner == (char*) bld->building_context &&
+				ai_MeisterDebugState.dispatched_count < 4) {
+				*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+					*(PRODUCTION_GOODS_RECORD*) put.goods_plan;
+				ai_MeisterDebugState.dispatched_count++;
 			}
 		}
 	}

@@ -32,7 +32,6 @@ typedef struct GOLDTL_Msg481 {
 	char pad84[0x74];
 } GOLDTL_Msg481; /* SIZE 0xf8 */
 extern pos14_7f4c00 gm_GameTime;
-extern LightState ai_MeisterDebugState;
 extern char* lpObjektePROT;
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -116,9 +115,9 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 		ai_PlanMeisterSupplies(meister, lager, HOME->ai_budget_allowance);
 		ai_ArmMeisterWorkers(meister, lager);
 		if (ai_MeisterDebugState.owner == meister->home_building.p) {
-			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceRequestCount; i++) {
-				ai_MeisterDebugState.lights[ai_MeisterDebugState.count] = ai_ResourceRequests[i];
-				ai_MeisterDebugState.count++;
+			for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ResourceRequestCount; i++) {
+				ai_MeisterDebugState.entries[ai_MeisterDebugState.tracked_count] = ai_ResourceRequests[i];
+				ai_MeisterDebugState.tracked_count++;
 			}
 		}
 		ai_MeisterCollectTrans(meister);

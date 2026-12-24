@@ -9,7 +9,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern LightState ai_MeisterDebugState;
 int gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(int, int, int);
 void ai_TryHireWorker(int);
@@ -35,20 +34,6 @@ void ai_DispatchMeisterAction(void*);
 
 typedef struct Master47de Master47de;
 
-/* The meister debug block as this function uses it (0xb00 bytes at ai_MeisterDebugState). */
-typedef struct {
-	int owner;                             /* 0x000 */
-	char pad4[0x10];                       /* 0x004 */
-	int helper_count;                      /* 0x014 */
-	int tracked_count;                     /* 0x018 */
-	int dispatched_count;                  /* 0x01c */
-	int entry_counts[8];                   /* 0x020 */
-	PRODUCTION_GOODS_RECORD tracked[4];    /* 0x040 */
-	PRODUCTION_GOODS_RECORD dispatched[4]; /* 0x1a0 */
-	GOODS_PLAN_ENTRY entries[32];          /* 0x300 */
-} MEISTER_DEBUG_BLOCK;
-
-#define MEISTER_DEBUG (*(MEISTER_DEBUG_BLOCK*) &ai_MeisterDebugState)
 #define PROT(id) (((OBJECT_PROTOTYPE*) lpObjektePROT)[id])
 
 /* ADDRESS: GOLDTL 0x00483480 */
@@ -194,8 +179,7 @@ void ai_PlanMasterProduction(Master47de* master)
 		}
 		if (rec1->f_1c.u8[0] >= ai_ProductionGoodsPlans[order[i]].min_1 &&
 			rec1->f_1c.u8[1] >= ai_ProductionGoodsPlans[order[i]].min_2 &&
-			ai_ProductionGoodsPlans[order[i]].capacity >=
-				PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 &&
+			ai_ProductionGoodsPlans[order[i]].capacity >= PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 &&
 			(res = gm_FindCityItemHolder(ai_ProductionGoodsPlans[order[i]].goods_id)) != 0 &&
 			gm_eval_SlotVoll(res, ai_ProductionGoodsPlans[order[i]].goods_id, 1000000) >=
 				PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 + ai_ProductionGoodsPlans[order[i]].stock &&
@@ -203,11 +187,7 @@ void ai_PlanMasterProduction(Master47de* master)
 			ai_ProductionGoodsPlans[order[i]].flags |= 8;
 			ai_PlanGoodIngredients((int) e, &ai_ProductionGoodsPlans[order[i]]);
 			e->f_1bc = (unsigned short) ai_ProductionGoodsPlans[order[i]].goods_id;
-			sprintf(
-				msg,
-				"Produktion von %s starten",
-				(char*) &PROT(ai_ProductionGoodsPlans[order[i]].goods_id) + 1
-			);
+			sprintf(msg, "Produktion von %s starten", (char*) &PROT(ai_ProductionGoodsPlans[order[i]].goods_id) + 1);
 			goto tail;
 		}
 	}
@@ -222,8 +202,7 @@ void ai_PlanMasterProduction(Master47de* master)
 		}
 		if (rec1->f_1c.u8[0] >= ai_ProductionGoodsPlans[order[i]].min_1 &&
 			rec1->f_1c.u8[1] >= ai_ProductionGoodsPlans[order[i]].min_2 &&
-			ai_ProductionGoodsPlans[order[i]].capacity >=
-				PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 &&
+			ai_ProductionGoodsPlans[order[i]].capacity >= PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 &&
 			(res = gm_FindCityItemHolder(ai_ProductionGoodsPlans[order[i]].goods_id)) != 0 &&
 			gm_eval_SlotVoll(res, ai_ProductionGoodsPlans[order[i]].goods_id, 1000000) >=
 				PROT(ai_ProductionGoodsPlans[order[i]].goods_id).value_036 + ai_ProductionGoodsPlans[order[i]].stock &&
@@ -263,18 +242,20 @@ tail:
 			ai_ProductionGoodsPlans[ai_ResourceRequests[i].parent_index].flags |= 0x10;
 		}
 	}
-	if (MEISTER_DEBUG.owner == e->home_building.s32) {
-		for (i = 0; MEISTER_DEBUG.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
-			MEISTER_DEBUG.tracked[MEISTER_DEBUG.tracked_count] = ai_ProductionGoodsPlans[i];
+	if (ai_MeisterDebugState.owner == e->home_building.p) {
+		for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
+			*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.tracked[ai_MeisterDebugState.tracked_count] =
+				ai_ProductionGoodsPlans[i];
 			for (j = 0; j < 4; j++) {
 				if (ai_ProductionGoodsPlans[i].building_indices[j] >= 0) {
-					MEISTER_DEBUG.entries
-						[MEISTER_DEBUG.tracked_count * 4 + MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count]] =
+					ai_MeisterDebugState.entries
+						[ai_MeisterDebugState.tracked_count * 4 +
+						 ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]] =
 						ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]];
-					MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count]++;
+					ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]++;
 				}
 			}
-			MEISTER_DEBUG.tracked_count++;
+			ai_MeisterDebugState.tracked_count++;
 		}
 	}
 	ai_CancelBlockedActions((int) e, 4);
@@ -288,17 +269,13 @@ tail:
 				*(int*) (*(int*) &gm_EntitySlotTable[i * 0x21c + 0x16c] + 1) &&
 			(*(char**) &gm_EntitySlotTable[i * 0x21c + 0x17c] == 0 ||
 			 **(char**) &gm_EntitySlotTable[i * 0x21c + 0x17c] == 4)) {
-			((void (*)(int, int, int, int)) he_AssignActionSlot)(
-				e->home_building.s32,
-				0,
-				*(unsigned short*) &gm_EntitySlotTable[i * 0x21c],
-				0
-			);
+			((void (*)(int, int, int, int))
+				 he_AssignActionSlot)(e->home_building.s32, 0, *(unsigned short*) &gm_EntitySlotTable[i * 0x21c], 0);
 			arg.available_slot_count++;
 		}
 	}
-	if (MEISTER_DEBUG.owner == e->home_building.s32) {
-		MEISTER_DEBUG.helper_count = arg.available_slot_count;
+	if (ai_MeisterDebugState.owner == e->home_building.p) {
+		ai_MeisterDebugState.helper_count = arg.available_slot_count;
 	}
 	ai_StartGrabpflege((char*) e);
 	arg.plan_task_count = 0;
@@ -329,9 +306,10 @@ tail:
 				arg.action_type = 0x8c;
 				arg.goods_plan = &ai_ProductionGoodsPlans[i];
 				ai_DispatchMeisterAction(&arg);
-				if (MEISTER_DEBUG.owner == e->home_building.s32 && MEISTER_DEBUG.dispatched_count < 4) {
-					MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *arg.goods_plan;
-					MEISTER_DEBUG.dispatched_count++;
+				if (ai_MeisterDebugState.owner == e->home_building.p && ai_MeisterDebugState.dispatched_count < 4) {
+					*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+						*arg.goods_plan;
+					ai_MeisterDebugState.dispatched_count++;
 				}
 			}
 		}
@@ -339,9 +317,10 @@ tail:
 			arg.action_type = 4;
 			arg.goods_plan = &ai_ProductionGoodsPlans[i];
 			ai_DispatchMeisterAction(&arg);
-			if (MEISTER_DEBUG.owner == e->home_building.s32 && MEISTER_DEBUG.dispatched_count < 4) {
-				MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *arg.goods_plan;
-				MEISTER_DEBUG.dispatched_count++;
+			if (ai_MeisterDebugState.owner == e->home_building.p && ai_MeisterDebugState.dispatched_count < 4) {
+				*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+					*arg.goods_plan;
+				ai_MeisterDebugState.dispatched_count++;
 			}
 		}
 	}

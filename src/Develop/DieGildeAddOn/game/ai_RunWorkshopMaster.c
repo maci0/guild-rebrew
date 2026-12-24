@@ -45,7 +45,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-extern LightState ai_MeisterDebugState; /* owner production building */
 /* clang-format off */
 extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -82,22 +81,6 @@ extern char ai_TrackedGoodPlanEntries[];
 #define type_entry(id) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)]))
 #define PROTO(id) (((OBJECT_PROTOTYPE*) lpObjektePROT)[(id)])
 #define ENTITY(id) (((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
-
-/* The whole debug block at ai_MeisterDebugState; one object, so its copies */
-/* reload the counters. */
-typedef struct {
-	char* owner;                        /* +0x000 */
-	char pad4[0x10];                    /* +0x004 */
-	int helper_count;                   /* +0x014 */
-	int goods_count;                    /* +0x018 */
-	int started_count;                  /* +0x01c */
-	int resource_counts[8];             /* +0x020 */
-	PRODUCTION_GOODS_RECORD goods[4];   /* +0x040 */
-	PRODUCTION_GOODS_RECORD started[4]; /* +0x1a0 */
-	GOODS_PLAN_ENTRY resources[16];     /* +0x300 */
-} MEISTER_DEBUG;
-
-#define DEBUG_STATE (*(MEISTER_DEBUG*) &ai_MeisterDebugState)
 
 /* Checks the workshop levels, the capacity and the room for one more batch. */
 __inline static int can_store(OBJECT_INSTANCE* stk, int n)
@@ -322,18 +305,20 @@ after_start:
 		}
 	}
 
-	if (DEBUG_STATE.owner == (char*) e->root) {
-		for (i = 0; DEBUG_STATE.goods_count < 4 && i < ai_ProductionGoodsCount; i++) {
-			DEBUG_STATE.goods[DEBUG_STATE.goods_count] = ai_ProductionGoodsPlans[i];
+	if (ai_MeisterDebugState.owner == (char*) e->root) {
+		for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
+			*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.tracked[ai_MeisterDebugState.tracked_count] =
+				ai_ProductionGoodsPlans[i];
 			for (k = 0; k < 4; k++) {
 				if (ai_ProductionGoodsPlans[i].building_indices[k] >= 0) {
-					DEBUG_STATE
-						.resources[DEBUG_STATE.resource_counts[DEBUG_STATE.goods_count] + DEBUG_STATE.goods_count * 4] =
+					ai_MeisterDebugState.entries
+						[ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count] +
+						 ai_MeisterDebugState.tracked_count * 4] =
 						ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[k]];
-					DEBUG_STATE.resource_counts[DEBUG_STATE.goods_count]++;
+					ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]++;
 				}
 			}
-			DEBUG_STATE.goods_count++;
+			ai_MeisterDebugState.tracked_count++;
 		}
 	}
 
@@ -350,8 +335,8 @@ after_start:
 			plan.workers++;
 		}
 	}
-	if (DEBUG_STATE.owner == (char*) e->root) {
-		DEBUG_STATE.helper_count = plan.workers;
+	if (ai_MeisterDebugState.owner == (char*) e->root) {
+		ai_MeisterDebugState.helper_count = plan.workers;
 	}
 
 	plan.jobs = 0;
@@ -378,9 +363,12 @@ after_start:
 					plan.kind = 0x8c;
 					plan.entry = (int) &ai_ProductionGoodsPlans[i];
 					ai_DispatchMeisterAction(&plan);
-					if (DEBUG_STATE.owner == (char*) e->root && DEBUG_STATE.started_count < 4) {
-						DEBUG_STATE.started[DEBUG_STATE.started_count] = *(PRODUCTION_GOODS_RECORD*) plan.entry;
-						DEBUG_STATE.started_count++;
+					if (ai_MeisterDebugState.owner == (char*) e->root && ai_MeisterDebugState.dispatched_count < 4) {
+						*(
+							 PRODUCTION_GOODS_RECORD*
+						) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+							*(PRODUCTION_GOODS_RECORD*) plan.entry;
+						ai_MeisterDebugState.dispatched_count++;
 					}
 				}
 			}
@@ -388,9 +376,10 @@ after_start:
 				plan.kind = 4;
 				plan.entry = (int) &ai_ProductionGoodsPlans[i];
 				ai_DispatchMeisterAction(&plan);
-				if (DEBUG_STATE.owner == (char*) e->root && DEBUG_STATE.started_count < 4) {
-					DEBUG_STATE.started[DEBUG_STATE.started_count] = *(PRODUCTION_GOODS_RECORD*) plan.entry;
-					DEBUG_STATE.started_count++;
+				if (ai_MeisterDebugState.owner == (char*) e->root && ai_MeisterDebugState.dispatched_count < 4) {
+					*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+						*(PRODUCTION_GOODS_RECORD*) plan.entry;
+					ai_MeisterDebugState.dispatched_count++;
 				}
 			}
 		}
