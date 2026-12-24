@@ -1690,11 +1690,24 @@ int ls_SaveFiguresAndAnimQueue(void* handle)
 }
 #endif
 
-/* Client-only (TL 0x520310, discarded): writes the five town tables and four city records that
- * ls_LoadTownData reads back, always with 0x55 records per town. */
-int ls_SaveTownData(void* file)
+#if defined(REBREW_SERVER)
+extern unsigned char g_city_records[];
+#define MARKET_TABLES gm_SeasonalMarketTables
+#define TOWN_RECORDS g_city_records
+#else
+#include "Develop/DieGildeAddOn/game/season_slots.h"
+#define MARKET_TABLES gm_SeasonTable
+#define TOWN_RECORDS gm_TownTable
+#endif
+
+/* Writes the five market tables and four town records that ls_LoadTownData
+ * reads back, always with 0x55 entries per table. */
+/* ADDRESS: GOLDTL 0x00520310 */
+/* ADDRESS: GOLD 0x0051b370 */
+/* ADDRESS: GOLDDETL 0x005095e0 */
+/* ADDRESS: GOLDDE 0x0051b340 */
+int ls_SaveMarketsAndSeasons(void* file)
 {
-	extern unsigned char g_city_records[];
 	typedef struct {
 		short objekt_id; /* 0x00 */
 		short pad02;
@@ -1766,7 +1779,7 @@ int ls_SaveTownData(void* file)
 		return 0;
 	}
 	for (record_count_or_table_index = 0; record_count_or_table_index < 5; record_count_or_table_index++) {
-		town = &((TOWN*) gm_SeasonalMarketTables)[record_count_or_table_index];
+		town = &((TOWN*) MARKET_TABLES)[record_count_or_table_index];
 		if (vfs_fwrite(&town->header_words[0], 4, 1, file) <= 0) {
 			return 0;
 		}
@@ -1817,7 +1830,7 @@ int ls_SaveTownData(void* file)
 		}
 	}
 	for (record_count_or_table_index = 0; record_count_or_table_index < 4; record_count_or_table_index++) {
-		city = &((City*) g_city_records)[record_count_or_table_index];
+		city = &((City*) TOWN_RECORDS)[record_count_or_table_index];
 		if (vfs_fwrite(city->name, 0x20, 1, file) <= 0) {
 			return 0;
 		}
@@ -1920,27 +1933,623 @@ int ls_SaveTownData(void* file)
 	return 1;
 }
 
-int ls_SaveRelationships(void* stream)
+/* ADDRESS: GOLDTL 0x00520860 */
+/* ADDRESS: GOLD 0x0051b8c0 */
+/* ADDRESS: GOLDDETL 0x00509b30 */
+/* ADDRESS: GOLDDE 0x0051b890 */
+int ls_SaveRelationMatrices(int stream)
 {
 	int column;
 	int row;
 
 	for (row = 0; row < 0x300; row++) {
 		for (column = 0; column < 0x300; column++) {
-			if (vfs_fwrite(&g_relationship_matrix_primary[row * 0x300 + column], 1, 1, stream) <= 0) {
+			if (vfs_fwrite(&g_relationship_matrix_primary[row * 0x300 + column], 1, 1, (char*) stream) <= 0) {
 				return 0;
 			}
 		}
 	}
 	for (row = 0; row < 0x300; row++) {
 		for (column = 0; column < 0x300; column++) {
-			if (vfs_fwrite(&g_relationship_matrix_secondary[row * 0x300 + column], 1, 1, stream) <= 0) {
+			if (vfs_fwrite(&g_relationship_matrix_secondary[row * 0x300 + column], 1, 1, (char*) stream) <= 0) {
 				return 0;
 			}
 		}
 	}
 	return 1;
 }
+
+#if !defined(REBREW_SERVER)
+#include "Develop/DieGildeAddOn/game/crime_grid_fields.h"
+
+extern int g_99f5e4;
+extern int g_99f5e8;
+extern int g_99f604;
+extern char gm_LastCityPopTime[];
+extern Rec24_99f5a0 gm_DisasterState;
+extern GRAPH_SAMPLE gm_CityHistorySamples[16];
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
+
+/* ADDRESS: GOLDTL 0x005208e0 */
+/* ADDRESS: GOLD 0x0051b940 */
+/* ADDRESS: GOLDDETL 0x00509bb0 */
+/* ADDRESS: GOLDDE 0x0051b910 */
+int ls_SaveCityStatsAndCrimeGrid(char* saveStream)
+{
+	int entryIndex;
+	int gridRow;
+
+	if (vfs_fwrite((void*) &gm_CityStatsBuffer, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&g_99f5e4, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&g_99f5e8, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&gm_MissingResidenceRate, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x4), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x8), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0xc), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x10), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x14), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&g_99f604, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&gm_CityPopulationSlope, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) &gm_LastCityPopTime, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_LastCityPopTime + 0x4), 2, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_LastCityPopTime + 0x6), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_LastCityPopTime + 0xa), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&gm_CityPopulation, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&gm_TargetCityPopulation, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(&gm_DisasterState, 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x4), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x8), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0xc), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x10), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x14), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x18), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x1c), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x20), 4, 1, saveStream) <= 0) {
+		return 0;
+	}
+	for (entryIndex = 0; entryIndex < 16; entryIndex++) {
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].a, 4, 1, saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].b, 4, 1, saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].missing_residence_rate, 4, 1, saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].d, 4, 1, saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_CityHistorySamples[entryIndex].city_population, 4, 1, saveStream) <= 0) {
+			return 0;
+		}
+	}
+	if (vfs_fwrite((void*) &gm_RoundTaxStatHistory, 0x44, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x44), 0x44, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x88), 0x44, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0xcc), 0x44, 1, saveStream) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x110), 0x44, 1, saveStream) <= 0) {
+		return 0;
+	}
+	for (gridRow = 0; gridRow < 8; gridRow++) {
+		for (entryIndex = 0; entryIndex < 8; entryIndex++) {
+			if (vfs_fwrite(&gm_CrimeGrid[gridRow][entryIndex].demand, 2, 1, saveStream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&gm_CrimeGrid[gridRow][entryIndex].supply, 2, 1, saveStream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(
+					(char*) &gm_CrimeGrid[gridRow][entryIndex] + CRIME_GRID_PATROL_CANDIDATE_OFFSET,
+					1,
+					1,
+					saveStream
+				) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(
+					(char*) &gm_CrimeGrid[gridRow][entryIndex] + CRIME_GRID_SAVED_STATE_OFFSET,
+					4,
+					1,
+					saveStream
+				) <= 0) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x00520d80 */
+/* ADDRESS: GOLD 0x0051bde0 */
+/* ADDRESS: GOLDDETL 0x0050a050 */
+/* ADDRESS: GOLDDE 0x0051bdb0 */
+int ls_SaveAvatarStatesThunk(void* stream)
+{
+	return ls_SaveAvatarStates((int) stream);
+}
+
+#include "Develop/DieGildeAddOn/game/event_deal.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+
+/* ADDRESS: GOLDTL 0x00520d90 */
+/* ADDRESS: GOLD 0x0051bdf0 */
+/* ADDRESS: GOLDDETL 0x0050a060 */
+/* ADDRESS: GOLDDE 0x0051bdc0 */
+int he_SaveEvents(void* stream)
+{
+	int record_count;
+	int i;
+	int actor_index;
+
+	record_count = 0;
+	for (i = 0; i < 1024; i++) {
+		if (he_ActionSlots[i].kind != 0) {
+			record_count++;
+		}
+	}
+	if (vfs_fwrite(&record_count, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	i = 0xa0;
+	if (vfs_fwrite(&i, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 1024; i++) {
+		if (he_ActionSlots[i].kind != 0) {
+			HE_ACTION* action = &he_ActionSlots[i];
+			if (vfs_fwrite(&action->kind, 1, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->serial, 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->house, 2, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->owner, 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->unk_10, 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(action->request_params, 0x30, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(action->position, 0xe, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(action->due_time, 0xe, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(action->unk_60, 0xe, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->action_state, 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&action->flags, 1, 1, stream) <= 0) {
+				return 0;
+			}
+			for (actor_index = 0; actor_index < 8; actor_index++) {
+				if (vfs_fwrite(&action->actor_entity_ids[actor_index], 4, 1, stream) <= 0) {
+					return 0;
+				}
+			}
+			if (action->data != 0 && action->data_size != 0) {
+				if (vfs_fwrite(&action->data_size, 4, 1, stream) <= 0) {
+					return 0;
+				}
+				if (vfs_fwrite(action->data, action->data_size, 1, stream) <= 0) {
+					return 0;
+				}
+			}
+			else {
+				int empty_data_size = 0;
+				if (vfs_fwrite(&empty_data_size, 4, 1, stream) <= 0) {
+					return 0;
+				}
+			}
+			if (vfs_fwrite(action->request_payload, 0xa0, 1, stream) <= 0) {
+				return 0;
+			}
+		}
+	}
+	record_count = 0;
+	for (i = 0; i < 256; i++) {
+		if (he_EventDeals[i].id != 0) {
+			record_count++;
+		}
+	}
+	if (vfs_fwrite(&record_count, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 256; i++) {
+		if (he_EventDeals[i].id == 0) {
+			continue;
+		}
+		if (vfs_fwrite((void*) (he_EventDeals[i].id + 4), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_EventDeals[i].state, 1, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_EventDeals[i].has_amount, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_EventDeals[i].owner, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_EventDeals[i].amount, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_EventDeals[i].pos, 0xe, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(he_EventDeals[i].name, 0x80, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	record_count = 0;
+	for (i = 0; i < 256; i++) {
+		if (he_ApEvents[i].health_delta != 0 || he_ApEvents[i].currency_delta != 0 || he_ApEvents[i].name[0] != 0) {
+			record_count++;
+		}
+	}
+	if (vfs_fwrite(&record_count, 4, 1, stream) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 256; i++) {
+		if (he_ApEvents[i].health_delta == 0 && he_ApEvents[i].currency_delta == 0 && he_ApEvents[i].name[0] == 0) {
+			continue;
+		}
+		if (vfs_fwrite(&he_ApEvents[i].lifetime, 1, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_ApEvents[i].subject_slot_index, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_ApEvents[i].health_delta, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&he_ApEvents[i].currency_delta, 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(he_ApEvents[i].name, 0x40, 1, stream) <= 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* SIZE 0x114 */
+typedef struct CUTSCENE_SLOT_RECORD {
+	int cutscene_id;
+	char pad4[4];
+	char type;
+	char pad9[3];
+	int field0c;
+	char pad10[4];
+	int field14;
+	char saved_game_time[0xe];
+	char field26;
+	char pad27[9];
+	char participant_count;
+	char pad31[3];
+	int participant_entity_ids[16];
+	char field74;
+	char pad75[7];
+	char field7c[0x98];
+} CUTSCENE_SLOT_RECORD;
+
+/* ADDRESS: GOLDTL 0x005212c0 */
+/* ADDRESS: GOLD 0x0051c320 */
+/* ADDRESS: GOLDDETL 0x0050a590 */
+/* ADDRESS: GOLDDE 0x0051c2f0 */
+int ls_SaveCutscenes(int saveStream)
+{
+	int activeCutsceneCount;
+	int cutsceneIndex;
+	CUTSCENE_SLOT_RECORD* cutsceneRecord;
+
+	activeCutsceneCount = 0;
+	for (cutsceneIndex = 0; cutsceneIndex < 96; cutsceneIndex++) {
+		if (((CUTSCENE_SLOT_RECORD*) cut_Cutscenes)[cutsceneIndex].cutscene_id != -1) {
+			activeCutsceneCount++;
+		}
+	}
+	if (vfs_fwrite(&activeCutsceneCount, 4, 1, (char*) saveStream) <= 0) {
+		return 0;
+	}
+	for (cutsceneIndex = 0; cutsceneIndex < 96; cutsceneIndex++) {
+		cutsceneRecord = &((CUTSCENE_SLOT_RECORD*) cut_Cutscenes)[cutsceneIndex];
+		if (cutsceneRecord->cutscene_id == -1) {
+			continue;
+		}
+		if (vfs_fwrite(&cutsceneRecord->cutscene_id, 4, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->type, 1, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->field14, 4, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->field26, 1, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->participant_count, 1, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(cutsceneRecord->participant_entity_ids, 4, 0x10, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->field74, 1, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(cutsceneRecord->field7c, 0x98, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(cutsceneRecord->saved_game_time, 0xe, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cutsceneRecord->field0c, 4, 1, (char*) saveStream) <= 0) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* SIZE 0x8 */
+typedef struct {
+	int entity_id;
+	int context_index;
+} Pair;
+
+/* SIZE 0x44 */
+typedef struct {
+	int enabled;
+	Pair pairs[8];
+} Group;
+
+extern char hst_HistoryTextActive;
+
+/* ADDRESS: GOLDTL 0x00521420 */
+/* ADDRESS: GOLD 0x0051c480 */
+/* ADDRESS: GOLDDETL 0x0050a6f0 */
+/* ADDRESS: GOLDDE 0x0051c450 */
+int ls_SaveHistoryState(void* file)
+{
+	int v;
+	int i;
+	int k;
+
+	if (vfs_fwrite(&(*(unsigned char*) &hst_HistoryTextActive), 1, 1, file) <= 0) {
+		return 0;
+	}
+	v = hst_HistoryTextCursor - hst_HistoryTextBase;
+	if (vfs_fwrite(&v, 4, 1, file) <= 0) {
+		return 0;
+	}
+	v = hst_DueEventReadOffset - hst_DueEventStartOffset;
+	if (vfs_fwrite(&v, 4, 1, file) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 16; i++) {
+		if (vfs_fwrite(&((unsigned char*) hst_EventHistoryFlags)[i], 1, 1, file) <= 0) {
+			return 0;
+		}
+	}
+	for (i = 0; i < 4; i++) {
+		if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].enabled, 4, 1, file) <= 0) {
+			return 0;
+		}
+		for (k = 0; k < 8; k++) {
+			if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].pairs[k].entity_id, 4, 1, file) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite(&((Group*) hst_HistoryGroups)[i].pairs[k].context_index, 4, 1, file) <= 0) {
+				return 0;
+			}
+		}
+	}
+	return 1;
+}
+
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+
+#pragma pack(push, 1)
+typedef struct QUEUED_NODE_SAVE_VIEW {
+	unsigned char type;
+	char packet_fields[0x90];
+	unsigned int previous_node_index;
+	unsigned int next_node_index;
+} QUEUED_NODE_SAVE_VIEW;
+#pragma pack(pop)
+/* SIZE 0x99 */
+
+/* Writes the 0x99-byte command and client packet pools into a save stream,
+ * turning each linked-list pointer back into its pool index. */
+/* ADDRESS: GOLDTL 0x00521530 */
+/* ADDRESS: GOLD 0x0051c590 */
+/* ADDRESS: GOLDDETL 0x0050a800 */
+/* ADDRESS: GOLDDE 0x0051c560 */
+int ls_SaveNodePools(void* fp)
+{
+	int index;
+	QUEUED_NODE_SAVE_VIEW saved_node;
+	char* r;
+	char* cell;
+
+	for (r = (char*) cm_CommandQueuePool + 0x91; (int) r < (int) ((char*) cm_CommandQueuePool + 0x132091); r += 0x99) {
+		saved_node = *(QUEUED_NODE_SAVE_VIEW*) (r - 0x91);
+		index = *(unsigned int*) r ? (*(unsigned int*) r - (unsigned int) cm_CommandQueuePool) / 0x99 : 0xffffffff;
+		saved_node.previous_node_index = index;
+		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - (unsigned int) cm_CommandQueuePool) / 0x99
+										 : 0xffffffff;
+		saved_node.next_node_index = index;
+		if (vfs_fwrite(&saved_node, 0x99, 1, fp) <= 0) {
+			return 0;
+		}
+	}
+	if ((unsigned int) cm_CommandQueueHead) {
+		index = ((unsigned int) cm_CommandQueueHead - (unsigned int) cm_CommandQueuePool) / 0x99;
+	}
+	else {
+		index = 0xffffffff;
+	}
+	if (vfs_fwrite(&index, 4, 1, fp) <= 0) {
+		return 0;
+	}
+	if ((unsigned int) cm_CommandQueueFreeHead) {
+		index = ((unsigned int) cm_CommandQueueFreeHead - (unsigned int) cm_CommandQueuePool) / 0x99;
+	}
+	else {
+		index = 0xffffffff;
+	}
+	if (vfs_fwrite(&index, 4, 1, fp) <= 0) {
+		return 0;
+	}
+	for (r = (char*) cm_ClientPacketPool + 0x91; (int) r < (int) ((char*) cm_ClientPacketPool + 0x4c8091); r += 0x99) {
+		saved_node = *(QUEUED_NODE_SAVE_VIEW*) (r - 0x91);
+		index = *(unsigned int*) r ? (*(unsigned int*) r - (unsigned int) cm_ClientPacketPool) / 0x99 : 0xffffffff;
+		saved_node.previous_node_index = index;
+		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - (unsigned int) cm_ClientPacketPool) / 0x99
+										 : 0xffffffff;
+		saved_node.next_node_index = index;
+		if (vfs_fwrite(&saved_node, 0x99, 1, fp) <= 0) {
+			return 0;
+		}
+	}
+	if ((unsigned int) cm_ClientPacketQueueHead) {
+		index = ((unsigned int) cm_ClientPacketQueueHead - (unsigned int) cm_ClientPacketPool) / 0x99;
+	}
+	else {
+		index = 0xffffffff;
+	}
+	if (vfs_fwrite(&index, 4, 1, fp) <= 0) {
+		return 0;
+	}
+	else {
+		if (vfs_fwrite(&cm_CommandTick, 4, 1, fp) <= 0) {
+			return 0;
+		}
+		for (cell = (char*) cm_CommandStatusQueue; (int) cell < (int) (cm_CommandStatusQueue + 0x8000); cell += 0xa) {
+			if (vfs_fwrite(cell, 0xa, 1, fp) <= 0) {
+				return 0;
+			}
+		}
+		if (vfs_fwrite(&cm_CommandSyncStart, 4, 1, fp) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cm_CommandSyncEnd, 4, 1, fp) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&cm_LastEntityId, 4, 1, fp) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(cm_LastBuildingId, 4, 1, fp) <= 0) {
+			return 0;
+		}
+		return vfs_fwrite(cm_LastObjectId, 4, 1, fp) > 0;
+	}
+}
+
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
+
+/* ADDRESS: GOLDTL 0x00521840 */
+/* ADDRESS: GOLD 0x0051c8a0 */
+/* ADDRESS: GOLDDETL 0x0050ab10 */
+/* ADDRESS: GOLDDE 0x0051c870 */
+int ls_SaveWeatherAndSlots(int stream)
+{
+	int i;
+
+	if (vfs_fwrite(&gm_HourlyWeatherSlots.snow_mode, 4, 1, (char*) stream) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 24; i++) {
+		if (vfs_fwrite(&gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour[i], 4, 1, (char*) stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_HourlyWeatherSlots.samples.weather_variant_by_hour[i], 4, 1, (char*) stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_HourlyWeatherSlots.samples.wave_sine_samples[i], 4, 1, (char*) stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(&gm_HourlyWeatherSlots.samples.wave_cosine_samples[i], 4, 1, (char*) stream) <= 0) {
+			return 0;
+		}
+	}
+	if (ls_SaveWeatherState(stream) == 0) {
+		return 0;
+	}
+	if (ls_SaveRenderSlots(stream) == 0) {
+		return 0;
+	}
+	return 1;
+}
+#endif
 
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 /* ADDRESS: GOLD 0x0051c950 */
@@ -4210,8 +4819,6 @@ int ls_LoadTownData(void* file)
 	return 1;
 }
 #else
-#include "Develop/DieGildeAddOn/game/season_slots.h"
-
 extern char* txt_TextEntries[];
 int txt_FindEntryIndex(const char* name);
 
@@ -4474,12 +5081,13 @@ int ls_LoadTownData(void* stream)
 }
 #endif
 
-#if defined(REBREW_SERVER)
-/* Client-only: reads the two 768x768 relationship matrices of a savegame
- * (256 or 512 rows in older versions).  No server function calls it, so
- * /OPT:REF discards it; its absolute fixups still count toward LINK's .reloc
- * reservation. */
-int ls_LoadRelationships(void* stream_ctx)
+/* Reads the two 768x768 relation matrices of a savegame (256 or 512 rows in
+ * older versions). The server never calls it, so /OPT:REF discards it there. */
+/* ADDRESS: GOLDTL 0x00524610 */
+/* ADDRESS: GOLD 0x0051f680 */
+/* ADDRESS: GOLDDETL 0x0050d8e0 */
+/* ADDRESS: GOLDDE 0x0051f650 */
+int ls_LoadGameMatrices(void* stream_ctx)
 {
 	int n;
 	int i;
@@ -4509,54 +5117,8 @@ int ls_LoadRelationships(void* stream_ctx)
 	}
 	return 1;
 }
-#else
-#include "Develop/DieGildeAddOn/game/game_matrices.h"
 
-/* ADDRESS: GOLDTL 0x00524610 */
-/* ADDRESS: GOLD 0x0051f680 */
-/* ADDRESS: GOLDDETL 0x0050d8e0 */
-/* ADDRESS: GOLDDE 0x0051f650 */
-int ls_LoadGameMatrices(void* stream)
-{
-	int matrixExtent;
-	int columnIndex;
-	int rowIndex;
-
-	if (ls_FileVersion < 0x1003a) {
-		matrixExtent = 0x100;
-	}
-	else {
-		matrixExtent = ls_FileVersion < 0x10042 ? 0x200 : 0x300;
-	}
-	for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
-		for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
-			if (ls_ReadVfsDataChecked(&gm_EntityRelationMatrix[rowIndex][columnIndex], 1, 1, stream) == 0) {
-				return 0;
-			}
-		}
-	}
-	if (ls_FileVersion >= 0x10036) {
-		for (rowIndex = 0; rowIndex < matrixExtent; rowIndex++) {
-			for (columnIndex = 0; columnIndex < matrixExtent; columnIndex++) {
-				if (ls_ReadVfsDataChecked(&gm_RelationDeltaMatrix[rowIndex][columnIndex], 1, 1, stream) == 0) {
-					return 0;
-				}
-			}
-		}
-	}
-	return 1;
-}
-
-#include "Develop/DieGildeAddOn/game/crime_grid_fields.h"
-
-extern int g_99f5e4;
-extern int g_99f5e8;
-extern int g_99f604;
-extern char gm_LastCityPopTime[];
-extern Rec24_99f5a0 gm_DisasterState;
-extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
-
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x005246e0 */
 /* ADDRESS: GOLD 0x0051f750 */
 /* ADDRESS: GOLDDETL 0x0050d9b0 */
@@ -4716,9 +5278,6 @@ int ls_ReloadAvatarStatesWrapper(void* stream)
 	return ls_LoadAvatarStates(stream);
 }
 
-#include "Develop/DieGildeAddOn/game/event_deal.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
-
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLD 0x0051fbc0 */
 /* ADDRESS: GOLDDETL 0x0050de20 */
@@ -4872,20 +5431,6 @@ int ls_LoadActionsAndEvents(void* S)
 
 void gm_AddTime(void*, int, int, int);
 
-typedef struct CUTSCENE_SLOT_RECORD {
-	char pad0[0x14];
-	int field14;
-	char saved_game_time[0xe];
-	char pad26[1];
-	char pad27[0x9];
-	char participant_count;
-	char pad31[3];
-	int participant_entity_ids[0x10];
-	char field74;
-	char pad75[0x7];
-	char field7c[0x98];
-} CUTSCENE_SLOT_RECORD;
-
 /* Reads the 0x114-byte records of cut_Cutscenes from a save stream. Records
  * written by version 0x1003f and later carry a time; older ones get the current
  * game time. */
@@ -4910,16 +5455,16 @@ int ls_LoadCutscenes(void* saveStream)
 	}
 	cutsceneRecord = (CUTSCENE_SLOT_RECORD*) cut_Cutscenes;
 	for (; cutsceneIndex < savedCutsceneCount; cutsceneIndex++, cutsceneRecord++) {
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->pad0[0], 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&cutsceneRecord->cutscene_id, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->pad0[8], 1, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&cutsceneRecord->type, 1, 1, saveStream)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field14, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked(&cutsceneRecord->pad26[0], 1, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field26, 1, 1, saveStream)) {
 			return 0;
 		}
 		if (!ls_ReadVfsDataChecked(&cutsceneRecord->participant_count, 1, 1, saveStream)) {
@@ -4954,30 +5499,16 @@ int ls_LoadCutscenes(void* saveStream)
 			gm_AddTime(&cutsceneRecord->saved_game_time[0], cutsceneIndex + 1, 0, 0);
 		}
 		if (ls_FileVersion >= 0x10040) {
-			if (!ls_ReadVfsDataChecked(&cutsceneRecord->pad0[0xc], 4, 1, saveStream)) {
+			if (!ls_ReadVfsDataChecked(&cutsceneRecord->field0c, 4, 1, saveStream)) {
 				return 0;
 			}
 		}
 		else {
-			*(int*) (&cutsceneRecord->pad0[0xc]) = -1;
+			cutsceneRecord->field0c = -1;
 		}
 	}
 	return 1;
 }
-
-/* SIZE 0x8 */
-typedef struct {
-	int entity_id;
-	int context_index;
-} Pair;
-
-/* SIZE 0x44 */
-typedef struct {
-	int enabled;
-	Pair pairs[8];
-} Group;
-
-extern char hst_HistoryTextActive;
 
 /* ADDRESS: GOLDTL 0x005251c0 */
 /* ADDRESS: GOLD 0x00520230 */
@@ -5031,9 +5562,6 @@ int ls_LoadHistoryState(void* file)
 	}
 	return 1;
 }
-
-#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
-#include "Develop/DieGildeAddOn/command/command.h"
 
 #pragma pack(push, 1)
 typedef struct CMD_QUEUE_NODE_99 {
@@ -5165,8 +5693,6 @@ int ls_LoadCommandQueue(void* queueStream)
 	}
 	return 0;
 }
-
-#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 
 /* ADDRESS: GOLDTL 0x005255b0 */
 /* ADDRESS: GOLD 0x00520620 */
