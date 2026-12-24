@@ -2172,8 +2172,10 @@ VAR _g_14cf902, 0x14cf902
 VAR _io_PolledCursorY, 0x14cf902
 VAR _io_PolledLeftButtonClicked, 0x14cf90c
 VAR _io_PolledLeftButtonHeld, 0x14cf910
+VAR _io_PolledLeftButtonPressed, 0x14cf918
 VAR _io_PolledRightButtonReleased, 0x14cf920
 VAR _io_PolledRightButtonHeld, 0x14cf924
+VAR _io_PolledRightButtonPressed, 0x14cf92c
 VAR _io_MouseEventHandle, 0x14cf94c
 VAR _io_LastKeyScancode, 0x14cf950
 VAR _io_DirectInput, 0x14cf954
