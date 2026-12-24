@@ -34,7 +34,7 @@ void d3d_EndScene(void);
 int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count);
 void d3d_DrawTriangleList(int a, int b, unsigned int c);
 void d3d_LogResultError(const char*, int, const char*);
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
+void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned char test);
 
 /* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
  * is (docs/handwritten-asm.md). */
@@ -80,52 +80,55 @@ __inline static void d3_EmitVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* verte
 #endif
 }
 
-/* Writes one screen vertex of a clipped triangle. Clobbers eax, ecx, edx, esi and edi. Asm because the original is
- * (docs/handwritten-asm.md). */
-__inline static void d3_EmitClippedVertex(D3_SCREEN_VERTEX* out, D3_QUEUE_VERTEX* vertex)
-{
-	float* v = &vertex->clip_v;
-	float* u = &vertex->clip_u;
-
+/* Writes one screen vertex of a clipped triangle; vertex_ names a pointer variable. Clobbers eax, ecx, edx, esi and edi.
+ * Asm because the original is (docs/handwritten-asm.md). A macro because native reads the caller's variable, not a
+ * copy. */
 #ifdef NOASM
-	out->reciprocal_w = 1.0f / vertex->z;
-	out->u = *u;
-	out->v = *v;
-	out->x = vertex->screen_x;
-	out->y = vertex->screen_y;
-	out->color = vertex->color;
-	out->specular = vertex->status.specular;
-	out->depth = (vertex->z + d3_TriangleDepthOffset) * d3_DepthScale;
+#define D3_EMIT_CLIPPED_VERTEX(out_, vertex_)                                                                          \
+	do {                                                                                                               \
+		D3_SCREEN_VERTEX* out = (out_);                                                                                \
+		out->reciprocal_w = 1.0f / (vertex_)->z;                                                                       \
+		out->u = (vertex_)->clip_u;                                                                                    \
+		out->v = (vertex_)->clip_v;                                                                                    \
+		out->x = (vertex_)->screen_x;                                                                                  \
+		out->y = (vertex_)->screen_y;                                                                                  \
+		out->color = (vertex_)->color;                                                                                 \
+		out->specular = (vertex_)->status.specular;                                                                    \
+		out->depth = ((vertex_)->z + d3_TriangleDepthOffset) * d3_DepthScale;                                          \
+	} while (0)
 #else
-	/* clang-format off */
-	__asm {
-		mov edi, out
-		mov esi, vertex
-		mov ecx, u
-		mov edx, v
-		fld1
-		fdiv dword ptr [esi+8] ; 1 / z while the integer moves run
-		mov eax, [ecx]
-		mov [edi+24], eax
-		mov eax, [edx]
-		mov [edi+28], eax
-		mov eax, [esi+16]    ; screen x and y
-		mov [edi], eax
-		mov eax, [esi+20]
-		mov [edi+4], eax
-		mov eax, [esi+64]    ; color
-		mov [edi+16], eax
-		mov eax, [esi+76]    ; specular
-		mov [edi+20], eax
-		fstp dword ptr [edi+12]
-		fld dword ptr [esi+8]
-		fadd d3_TriangleDepthOffset
-		fmul d3_DepthScale
-		fstp dword ptr [edi+8]
-	}
-	/* clang-format on */
+/* clang-format off */
+#define D3_EMIT_CLIPPED_VERTEX(out_, vertex_) \
+	do { \
+		float* v = &(vertex_)->clip_v; \
+		float* u = &(vertex_)->clip_u; \
+		D3_SCREEN_VERTEX* out = (out_); \
+		__asm { mov edi, out } \
+		__asm { mov esi, vertex_ } \
+		__asm { mov ecx, u } \
+		__asm { mov edx, v } \
+		__asm { fld1 } \
+		__asm { fdiv dword ptr [esi+8] } /* 1 / z while the integer moves run */ \
+		__asm { mov eax, [ecx] } /* u */ \
+		__asm { mov [edi+24], eax } \
+		__asm { mov eax, [edx] } /* v */ \
+		__asm { mov [edi+28], eax } \
+		__asm { mov eax, [esi+16] } /* screen x and y */ \
+		__asm { mov [edi], eax } \
+		__asm { mov eax, [esi+20] } \
+		__asm { mov [edi+4], eax } \
+		__asm { mov eax, [esi+64] } /* color */ \
+		__asm { mov [edi+16], eax } \
+		__asm { mov eax, [esi+76] } /* specular */ \
+		__asm { mov [edi+20], eax } \
+		__asm { fstp dword ptr [edi+12] } /* 1 / z */ \
+		__asm { fld dword ptr [esi+8] } /* depth */ \
+		__asm { fadd d3_TriangleDepthOffset } \
+		__asm { fmul d3_DepthScale } \
+		__asm { fstp dword ptr [edi+8] } \
+	} while (0)
+/* clang-format on */
 #endif
-}
 
 /* Draws the sorted queue from the first entry to the last, one batch per texture. */
 /* ADDRESS: GOLD 0x0043a7d0 */
@@ -207,8 +210,11 @@ void d3_RenderSortedTrianglesHW(void)
 			}
 		}
 		if (texture != 0) {
+			float scroll;
+
 			d3_TriangleOffsetU = d3_TextureScrollVOffsets[texture->scroll_u & 0x1f] + triangle->offset_u;
-			d3_TriangleOffsetV = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f] + triangle->offset_v;
+			scroll = d3_TextureScrollUOffsets[texture->scroll_v & 0x1f];
+			d3_TriangleOffsetV = scroll + triangle->offset_v;
 		}
 		else {
 			d3_TriangleOffsetV = 0.0f;
@@ -224,14 +230,13 @@ void d3_RenderSortedTrianglesHW(void)
 				d3_EmitVertex(next++, triangle->vertices[0], &triangle->vertices[0]->env_u);
 				d3_EmitVertex(next++, triangle->vertices[1], &triangle->vertices[1]->env_u);
 				d3_EmitVertex(next++, triangle->vertices[2], &triangle->vertices[2]->env_u);
-				count += 3;
 			}
 			else {
 				d3_EmitVertex(next++, triangle->vertices[0], triangle_uv);
 				d3_EmitVertex(next++, triangle->vertices[1], triangle_uv + 2);
 				d3_EmitVertex(next++, triangle->vertices[2], triangle_uv + 4);
-				count += 3;
 			}
+			count += 3;
 		}
 		else {
 			d3_ClipVertexLists[0][0] = triangle->vertices[0];
@@ -271,7 +276,8 @@ void d3_RenderSortedTrianglesHW(void)
 						vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 					}
 				}
-				d3_EmitClippedVertex(&fan, list[0]);
+				vertex = list[0];
+				D3_EMIT_CLIPPED_VERTEX(&fan, vertex);
 				for (k = 1; k < d3_ClipOutputCount - 1; k++) {
 					{
 						int n;
@@ -318,9 +324,11 @@ void d3_RenderSortedTrianglesHW(void)
 #endif
 					}
 					second = next;
-					d3_EmitClippedVertex(next++, list[k]);
+					vertex = list[k];
+					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
 					third = next;
-					d3_EmitClippedVertex(next++, list[k + 1]);
+					vertex = list[k + 1];
+					D3_EMIT_CLIPPED_VERTEX(next++, vertex);
 					count += 3;
 					if ((int) (triangle->one_sided - triangle->reversed - planes->mirrored) == 1 &&
 						(fan.y - third->y) * (fan.x - second->x) < (fan.y - second->y) * (fan.x - third->x)) {
@@ -334,8 +342,8 @@ void d3_RenderSortedTrianglesHW(void)
 			d3d_DrawTriangleList(storage, (int) buffer, count);
 			storage = d3d_GetVertexBufferStorage(&buffer, &limit);
 			limit -= 0x80;
-			count = 0;
 			next = (D3_SCREEN_VERTEX*) buffer;
+			count = 0;
 		}
 	}
 	d3d_DrawTriangleList(storage, (int) buffer, count);

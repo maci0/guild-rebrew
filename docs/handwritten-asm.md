@@ -218,8 +218,10 @@ its NOASM body returns 1.
   pointers from the stack into edi, esi and edx (and ecx), then moves the
   fields through eax. The clipped one runs `fdiv` during the integer moves.
   A block copy (0x43ae78) duplicates the first vertex of the fan.
-- Reconstruction: inline helpers `d3_EmitVertex` and `d3_EmitClippedVertex`.
-- Status: 60 % before, 90.5 % after; the rest is registers and stack slots.
+- Reconstruction: inline helper `d3_EmitVertex` and macro
+  `D3_EMIT_CLIPPED_VERTEX`. The macro reads the caller's `vertex`: native keeps
+  all three clipped vertices in one stack slot.
+- Status: 60 % before, RELOC after.
 
 ## int 3 checks
 
