@@ -405,7 +405,6 @@ VAR _gm_SelectedMissionIndex, 0x624588
 VAR _g_6a3444, 0x62458c
 VAR _main_GfxPath, 0x624590
 VAR _main_MoviePath, 0x6247a0
-VAR _gm_PlayerCount, 0x6248a4
 VAR _gm_ActiveMissionEntityId, 0x6248a8
 VAR _d3_GoldViewportLeft, 0x6248ac
 VAR _d3_ViewportLeft_2, 0x6248ac
