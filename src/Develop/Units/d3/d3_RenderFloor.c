@@ -59,16 +59,13 @@ void d3_BlitFloorTileCells(void* buffer, char* cells);
 void d3_BuildTextureMipMaps(void* surface, int back);
 void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
 
-__inline static void copy0(void* dst, void* src, int size)
+__inline static void copy0(void* dst, void* src, unsigned int len)
 {
-	int n;
-
-	n = size;
 #ifdef NOASM
 	{
 		char* copy_dst_ = (char*) (dst);
 		const char* copy_src_ = (const char*) (src);
-		int copy_len_ = (int) (n);
+		int copy_len_ = (int) (len);
 
 		while (copy_len_-- > 0) {
 			*copy_dst_++ = *copy_src_++;
@@ -85,7 +82,7 @@ __inline static void copy0(void* dst, void* src, int size)
 	__asm {
 		mov edi, dst         ; edi = destination
 		mov esi, src         ; esi = source
-		mov ebx, n           ; ebx = byte count
+		mov ebx, len         ; ebx = byte count
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 		sub ebx, ecx         ; bytes left after the head
@@ -109,9 +106,15 @@ __inline static void copy0(void* dst, void* src, int size)
 	(out)[2] = (scale) * (v)[2]
 
 #define VEC_ADD(out, a, b)                                                                                             \
-	(out)[0] = (a)[0] + (b)[0];                                                                                        \
-	(out)[1] = (a)[1] + (b)[1];                                                                                        \
-	(out)[2] = (a)[2] + (b)[2]
+	{                                                                                                                  \
+		float* out_ = (out);                                                                                           \
+		const float* a_ = (a);                                                                                         \
+		const float* b_ = (b);                                                                                         \
+                                                                                                                       \
+		out_[0] = a_[0] + b_[0];                                                                                       \
+		out_[1] = a_[1] + b_[1];                                                                                       \
+		out_[2] = a_[2] + b_[2];                                                                                       \
+	}
 
 #define MIN(a, b) ((a) > (b) ? (b) : (a))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -163,13 +166,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 	unsigned int row_cell;
 	unsigned int count;
 	unsigned int face_count;
-	unsigned int tile_x;
-	unsigned int tile_y;
 	unsigned int edge1_cell;
 	unsigned int edge2_cell;
 	unsigned int edge3_cell;
 	unsigned int edge4_cell;
-	unsigned int variant;
 	unsigned char light;
 	unsigned char tile;
 	unsigned char* subdivision;
@@ -256,9 +256,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					continue;
 				}
 				half = step >> 1;
-				scale = (float) x0;
+				scale = (float) (col * span);
 				VEC_SCALE(a, scale, d3_FloorAxisX);
-				scale = (float) y0;
+				scale = (float) (row * span);
 				VEC_SCALE(b, scale, d3_FloorAxisY);
 				VEC_ADD(a, a, b);
 				VEC_ADD(base, d3_FloorOrigin, a);
@@ -371,14 +371,12 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 					split = floor->chunks[row][col].splits;
 					if (col < 7 && floor->chunks[row][col + 1].step > 0 && floor->chunks[row][col + 1].step < step) {
 						VEC_SCALE(a, (float) (x0 + span), d3_FloorAxisX);
-						y = y0 + half;
 						VEC_ADD(a, a, d3_FloorOrigin);
 						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
-						scale = ((float) step);
+						scale = (float) step;
 						VEC_SCALE(step_y, scale, d3_FloorAxisY);
-						x = x0 + span;
-						edge1_cell = (y * side + x0 + span) & mask;
+						edge1_cell = ((y0 + half) * side + x0 + span) & mask;
 						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
 						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
 						uv = floor->chunks[row][col].uvs;
@@ -392,8 +390,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								vertex->y = b[1] + a[1];
 								vertex->z = b[2] + a[2];
 								split->vertex = vertex;
-								split->x = x;
-								split->y = y + i * step;
+								split->x = x0 + span;
+								split->y = y0 + half + i * step;
 								LIGHT_VERTEX(vertex, lights[edge1_cell]);
 								copy0(uv, split_face->uv, sizeof(D3_FLOOR_FACE_UV));
 								if (face->diagonal) {
@@ -443,15 +441,14 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 						}
 					}
 					if (col > 0 && floor->chunks[row][col - 1].step > 0 && floor->chunks[row][col - 1].step < step) {
-						y = y0 + half;
 						scale = (float) x0;
 						VEC_SCALE(a, scale, d3_FloorAxisX);
-						VEC_ADD(a, d3_FloorOrigin, a);
-						VEC_SCALE(b, (float) y, d3_FloorAxisY);
+						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
 						scale = (float) step;
 						VEC_SCALE(step_y, scale, d3_FloorAxisY);
-						edge2_cell = (y * side + x0) & mask;
+						edge2_cell = ((y0 + half) * side + x0) & mask;
 						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
 						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
 						uv = floor->chunks[row][col].uvs + floor->chunks[row][col].uv_count;
@@ -466,7 +463,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								vertex->z = b[2] + a[2];
 								split->vertex = vertex;
 								split->x = x0;
-								split->y = y + i * step;
+								split->y = y0 + half + i * step;
 								LIGHT_VERTEX(vertex, lights[edge2_cell]);
 								*uv = *face->uv;
 								if (face->diagonal) {
@@ -516,13 +513,13 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 						}
 					}
 					if (row > 0 && floor->chunks[row - 1][col].step > 0 && floor->chunks[row - 1][col].step < step) {
-						x = x0 + half;
 						VEC_SCALE(a, (float) (x0 + half), d3_FloorAxisX);
 						VEC_ADD(a, a, d3_FloorOrigin);
 						scale = (float) y0;
 						VEC_SCALE(b, scale, d3_FloorAxisY);
 						VEC_ADD(a, a, b);
-						VEC_SCALE(step_x, (float) step, d3_FloorAxisX);
+						scale = (float) step;
+						VEC_SCALE(step_x, scale, d3_FloorAxisX);
 						edge3_cell = (y0 * side + x0 + half) & mask;
 						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
 						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
@@ -536,7 +533,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								vertex->y = b[1] + a[1];
 								vertex->z = b[2] + a[2];
 								split->vertex = vertex;
-								split->x = x + i * step;
+								split->x = x0 + half + i * step;
 								split->y = y0;
 								LIGHT_VERTEX(vertex, lights[edge3_cell]);
 								if (face->diagonal) {
@@ -590,14 +587,12 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 						}
 					}
 					if (row < 7 && floor->chunks[row + 1][col].step > 0 && floor->chunks[row + 1][col].step < step) {
-						x = x0 + half;
 						VEC_SCALE(a, (float) (x0 + half), d3_FloorAxisX);
 						VEC_ADD(a, a, d3_FloorOrigin);
 						VEC_SCALE(b, (float) (y0 + span), d3_FloorAxisY);
-						y = y0 + span;
 						VEC_ADD(a, a, b);
 						VEC_SCALE(step_x, (float) step, d3_FloorAxisX);
-						edge4_cell = (y * side + x0 + half) & mask;
+						edge4_cell = ((y0 + span) * side + x0 + half) & mask;
 						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
 						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
 						uv = floor->chunks[row][col].uvs + floor->chunks[row][col].uv_count;
@@ -610,8 +605,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								vertex->y = b[1] + a[1];
 								vertex->z = b[2] + a[2];
 								split->vertex = vertex;
-								split->x = x + i * step;
-								split->y = y;
+								split->x = x0 + half + i * step;
+								split->y = y0 + span;
 								LIGHT_VERTEX(vertex, lights[edge4_cell]);
 								split_face = face->diagonal ? face : face + 1;
 								copy0(uv, split_face->uv, sizeof(D3_FLOOR_FACE_UV));
