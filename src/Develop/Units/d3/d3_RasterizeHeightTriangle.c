@@ -59,11 +59,7 @@ void d3_RasterizeHeightTriangle(
 	float* p4 = v + 4;
 	unsigned char* cp;
 	int ymin = size << 16;
-#ifdef REBREW_GOLD
 	int i = 0;
-#else
-	int i;
-#endif
 	int upper1;
 	int upper2;
 	int lower2;
@@ -78,9 +74,6 @@ void d3_RasterizeHeightTriangle(
 	det = points[3] * points[4] - points[2] * points[5] + points[2] * points[1] - points[0] * points[3] +
 		  points[0] * (*p5) - (*p4) * points[1];
 	if (det > 0.0) {
-#ifndef REBREW_GOLD
-		i = 0;
-#endif
 		p4 = v + 4;
 		cp = colors + 2;
 		do {
@@ -98,9 +91,6 @@ void d3_RasterizeHeightTriangle(
 		} while (i < 3);
 	}
 	else {
-#ifndef REBREW_GOLD
-		i = 0;
-#endif
 		do {
 			d3_RasterVertexX[i] = (v[2 * i] * 65536.0f);
 			d3_RasterVertexY[i] = (v[2 * i + 1] * 65536.0f);
@@ -161,8 +151,8 @@ void d3_RasterizeHeightTriangle(
 	if (d3_RasterVertexY[lower2] - d3_RasterVertexY[upper2] <= 0) {
 		return;
 	}
-	d3_SetupRightEdgeStep(upper2, lower2);
 #ifdef REBREW_GOLD
+	d3_SetupRightEdgeStep(upper2, lower2);
 	d3_RasterRowOffset = ((ymin + 0xffff) >> 16) * size + base;
 	d3_RasterHeightGrid = ((ymin + 0xffff) >> 16) * size * 28 + grid;
 	ymin = (ymin + 0xffff) >> 16;
@@ -190,9 +180,21 @@ void d3_RasterizeHeightTriangle(
 	}
 	d3_RasterizeHeightRows(count, size, flags, 0, ymin);
 #else
-	d3_RasterHeightParam = r;
-	d3_RasterRowOffset = base + ((ymin + 0xffff) >> 16) * size;
-	d3_RasterHeightGrid = grid;
+	/* Invented condition, not evidence: native shows one copy of this block and no
+	 * test. The equal arms only give size the reference count that the native
+	 * registers show; the byte test puts lower2 in ebx. The original cause is open. */
+	if (lower2 & 1) { /* NOLINT(bugprone-branch-clone) */
+		d3_SetupRightEdgeStep(upper2, lower2);
+		d3_RasterRowOffset = base + ((ymin + 0xffff) >> 16) * size;
+		d3_RasterHeightGrid = grid;
+		d3_RasterHeightParam = r;
+	}
+	else {
+		d3_SetupRightEdgeStep(upper2, lower2);
+		d3_RasterRowOffset = base + ((ymin + 0xffff) >> 16) * size;
+		d3_RasterHeightGrid = grid;
+		d3_RasterHeightParam = r;
+	}
 	flip = d3_RasterVertexY[i] < d3_RasterVertexY[lower2];
 	if (flip) {
 		count = ((d3_RasterVertexY[i] + 0xffff) >> 16);
