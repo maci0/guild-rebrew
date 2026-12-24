@@ -1431,6 +1431,7 @@ int gm_InitGameData(char* dir)
 #endif
 #if !defined(REBREW_SERVER)
 /* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
+#include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 void* ahm_GetWorkshopOwner(unsigned char* e);
@@ -15333,6 +15334,329 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 }
 
 #if !defined(REBREW_SERVER)
+#pragma pack(1)
+typedef struct {
+	int id;
+	EVENT_DEAL* deal;
+	char* tail;
+	int amount;
+	Pos14 pos;
+} DEAL_SUMMARY_ENTRY; /* 0x1e bytes */
+
+typedef struct {
+	int width;
+	char pad4[0x31 - 4];
+	int height;
+	DEAL_SUMMARY_ENTRY entries[16];
+	int total;
+	int count;
+} DEAL_SUMMARY; /* 0x21d bytes */
+#pragma pack()
+
+/* ADDRESS: GOLDDETL 0x004f90d0 */
+/* ADDRESS: GOLDDE 0x0050af00 */
+int gm_BuildDealSummary(int owner, DEAL_SUMMARY* out)
+{
+	BUILDING_SLOTS slots;
+	int k;
+	EVENT_DEAL* d;
+	char* p;
+	int i;
+
+	memset(out, 0, sizeof(DEAL_SUMMARY));
+	p = (char*) gm_StartFilteredEntitySearch(1, 4, owner);
+	while (p != 0) {
+		gm_CollectBuildingObjectSlots((unsigned char*) p, &slots);
+		if (slots.special != 0xffff && slots.special == owner) {
+			out->width += 0xe;
+			out->height += 0xe;
+			break;
+		}
+		p = (char*) gm_FindNextFilteredEntity();
+	}
+	k = 0;
+	for (i = 0; i < 256; i++) {
+		d = &he_EventDeals[i];
+		if (d->id != 0 && d->owner == owner) {
+			out->entries[k].id = d->id;
+			if (d->has_amount != 0) {
+				out->entries[k].amount = d->amount;
+			}
+			out->entries[k].pos = d->pos;
+			out->entries[k].tail = d->name;
+			if (d->has_amount != 0) {
+				out->total -= d->amount;
+			}
+			out->entries[k].deal = d;
+			out->count++;
+			k++;
+		}
+	}
+	return 0;
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0050e490 */
+int gm_GetDefaultBuildingLookupResult(void)
+{
+	return 0;
+}
+#endif
+#endif /* !REBREW_SERVER */
+
+/* The server link discards its guild and wealth functions. */
+
+#if defined(REBREW_SERVER)
+char* gm_GetGuildHall(int guild)
+{
+	char* hall;
+
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7162, "gm_GetGuildHall(): enter", 1);
+	hall = 0;
+	switch (guild) {
+	case 1:
+		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0xf);
+		break;
+	case 6:
+	case 7:
+		hall = 0;
+		break;
+	case 2:
+		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x17);
+		break;
+	case 3:
+		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x18);
+		break;
+	case 4:
+		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x19);
+		break;
+	case 5:
+		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x1a);
+		break;
+	}
+	return hall;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f91e0 */
+/* ADDRESS: GOLDDE 0x0050b010 */
+char* gm_GetGuildHall(int building_slot)
+{
+	char* building;
+
+	building = 0;
+	switch (building_slot) {
+	case 1:
+		building = (char*) gm_StartFilteredEntitySearch(1, 5, 0xf);
+		break;
+	case 6:
+	case 7:
+		building = 0;
+		break;
+	case 2:
+		building = (char*) gm_StartFilteredEntitySearch(1, 5, 0x17);
+		break;
+	case 3:
+		building = (char*) gm_StartFilteredEntitySearch(1, 5, 0x18);
+		break;
+	case 4:
+		building = (char*) gm_StartFilteredEntitySearch(1, 5, 0x19);
+		break;
+	case 5:
+		building = (char*) gm_StartFilteredEntitySearch(1, 5, 0x1a);
+		break;
+	}
+	return building;
+}
+#endif
+
+#if defined(REBREW_SERVER)
+int gm_GetTypeGuild(int type_index, int* guild)
+{
+	int found;
+
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7194, "gm_GetTypeGuild(): enter", 1);
+	found = 1;
+	switch ((unsigned char) g_entity_type_table[type_index * 0x24d]) {
+	case 15:
+		*guild = 1;
+		break;
+	case 23:
+		*guild = 2;
+		break;
+	case 24:
+		*guild = 3;
+		break;
+	case 25:
+		*guild = 4;
+		break;
+	case 26:
+		*guild = 5;
+		break;
+	case 7:
+		*guild = 6;
+		found = 0;
+		break;
+	case 4:
+		*guild = 7;
+		found = 0;
+		break;
+	case 16:
+		*guild = 7;
+	default:
+		found = 0;
+		break;
+	}
+	return found;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f9260 */
+/* ADDRESS: GOLDDE 0x0050b090 */
+int gm_GetBuildingCategorySlot(int buildingType, int* out)
+{
+	int r;
+
+	r = 1;
+	switch (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[buildingType].category) {
+	case 15:
+		*out = 1;
+		break;
+	case 23:
+		*out = 2;
+		break;
+	case 24:
+		*out = 3;
+		break;
+	case 25:
+		*out = 4;
+		break;
+	case 26:
+		*out = 5;
+		break;
+	case 7:
+		*out = 6;
+		r = 0;
+		break;
+	case 4:
+		*out = 7;
+		r = 0;
+		break;
+	case 16:
+		*out = 7;
+	default:
+		r = 0;
+		break;
+	}
+	return r;
+}
+#endif
+
+#if defined(REBREW_SERVER)
+#include "entity_record.h"
+#define gm_EntitySlotTable g_slot_table
+#endif
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+int gm_GetWealthRank(int slot, int extra)
+{
+	unsigned char* e;
+	int rank;
+	int wealth;
+	int j;
+
+	rank = 1;
+	if (slot < 0 || slot >= 0x300) {
+		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+		LogMessageInternal(
+			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
+			7240,
+			"gm_GetWealthRank(): slot out of range",
+			1
+		);
+		return 0;
+	}
+	wealth = *(int*) (g_slot_table + 0x1ac + slot * 0x21c) + extra;
+	for (j = 0, e = g_slot_table; j < 0x300; j++, e += 0x21c) {
+		if (wealth <= *(int*) (e + 0x1ac) && *(unsigned short*) e != 0xffff && e[2] < 10 && j != slot) {
+			rank++;
+		}
+	}
+	return rank;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f9340 */
+/* ADDRESS: GOLDDE 0x0050b170 */
+int gm_GetKircheRank(int entityIdx, int add)
+{
+	int rank;
+	int value;
+	int j;
+
+	rank = 1;
+	if (entityIdx < 0 || entityIdx >= 0x300) {
+		return 0;
+	}
+	value = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[entityIdx].wealth + add;
+	for (j = 0; j < 768; j++) {
+		if (value <= ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].wealth &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].entity_index != 0xffff &&
+			((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].entity_type < 10 && j != entityIdx) {
+			rank++;
+		}
+	}
+	return rank;
+}
+#endif
+
+/* ADDRESS: GOLDDETL 0x004f93b0 */
+/* ADDRESS: GOLDDE 0x0050b1e0 */
+void gm_GetKircheTop5(int* ids, int* vals)
+{
+	int i;
+	int j;
+
+	for (i = 0; i < 5; i++) {
+		ids[i] = 0xffff;
+		vals[i] = 0;
+	}
+	for (i = 0; i < 768; i++) {
+		if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_id) != -1 &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type) < 10 &&
+			(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].wealth) > vals[4]) {
+			vals[4] = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].wealth);
+			ids[4] = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index);
+			for (j = 3; j > -1; j--) {
+				if ((((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].wealth) <= vals[j] ||
+					(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_type) >= 10) {
+					break;
+				}
+				vals[j + 1] = vals[j];
+				ids[j + 1] = ids[j];
+				vals[j] = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].wealth);
+				ids[j] = (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i].entity_index);
+			}
+		}
+	}
+}
+#if defined(REBREW_SERVER)
+#undef gm_EntitySlotTable
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x0050e720 */
+/* ADDRESS: GOLDDETL 0x004f9460 */
+/* ADDRESS: GOLDDE 0x0050b290 */
+int gm_RollFavorRatioCheck(int entity1, int entity2, int numerator, int denominator)
+{
+	double scaledFavor;
+
+	scaledFavor = gm_CalcEntityFavor(entity1, entity2, 1) * 0.01f;
+	return scaledFavor * numerator / denominator > gm_RandomFloat01() + 0.15;
+}
+
+extern unsigned short d2_DepDiagramDepthOffsets[];
+extern int d2_DepDiagramMaxDepth;
+extern int d2_DepDiagramOpenTick;
 extern int d2_DependencyDiagramFormId;
 #if defined(REBREW_GOLD)
 extern D2_FORM_RECORD d2_Forms[];
@@ -15345,6 +15669,12 @@ typedef struct D2_CONTROL_TL {
 	int value_1f4;
 	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
+typedef struct {
+	char pad0[8];
+	short width;
+	short height;
+	char padc[0x3c4 - 0xc];
+} DIAGRAM_WINDOW;
 int d2_CreateChildWindow(short, short, short, short, int, int);
 int d2_AddElementToWindow(short, short, int, int);
 #define DIAGRAM_FORM_STRIDE 0x2ac
@@ -15353,6 +15683,12 @@ int d2_AddElementToWindow(short, short, int, int);
 	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x14) = 1;                                                         \
 	*(short*) ((char*) d2_Windows + (wid) * 0x3c4 + 0x16) = 1
 #else
+typedef struct {
+	char pad0[0xc];
+	int width;
+	int height;
+	char pad14[0x3cc - 0x14];
+} DIAGRAM_WINDOW;
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 #define DIAGRAM_FORM_STRIDE 0x2bc
@@ -15362,7 +15698,258 @@ int d2_AddElementToWindow(int, int, int, int);
 	*(int*) ((char*) d2_Windows + (wid) * 0x3cc + 0x24) = 1
 #endif
 int d2_CloseWindow(int);
+void d2_DrawLine(int, int, int, int, int, int, int);
+int d2_LoadForm(int a, int b, int c);
+void d2_SetForm(int h, int mode);
 int io_AppendText(char*, ...);
+
+/* ADDRESS: GOLDDETL 0x004f94c0 */
+/* ADDRESS: GOLDDE 0x0050b2f0 */
+int d2_CalculateDependencyDepth(int i)
+{
+	int a;
+	int b;
+	int k;
+	int n;
+	int p;
+
+	a = 0;
+	b = 0;
+	if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth != 0xffff) {
+		return ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth;
+	}
+	if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a == 0) {
+		return 0;
+	}
+	n = d2_DependencyNodeCount;
+	for (k = 0; k < n; k++) {
+		if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a ==
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[k].item_id) {
+			a = d2_CalculateDependencyDepth(k) + 1;
+			break;
+		}
+	}
+	p = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b;
+	if (p == 0) {
+		return a;
+	}
+	for (k = 0; k < n; k++) {
+		if (p == ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[k].item_id) {
+			b = d2_CalculateDependencyDepth(k) + 1;
+			break;
+		}
+	}
+	return a > b ? a : b;
+}
+
+/* ADDRESS: GOLD 0x0050b3a0 */
+/* ADDRESS: GOLDTL 0x0050e830 */
+/* ADDRESS: GOLDDETL 0x004f9570 */
+/* ADDRESS: GOLDDE 0x0050b3a0 */
+int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, int height)
+{
+	char* rec;
+	char* pItem;
+	char* pParent;
+	char* pDef;
+	int cnt;
+	int count;
+	int idx;
+	int i;
+	DEPENDENCY_DIAGRAM_NODE tmp;
+
+	int j;
+	int k;
+	unsigned short n;
+	int sum;
+	int max;
+	int min;
+	int v;
+	int rootCount;
+	int span;
+	int h;
+	int len;
+	int acc;
+	int d;
+	int base;
+	int flag;
+	float scale;
+
+	rec = g_entity_type_table + *a0 * 0x24d;
+	idx = 0;
+	while (idx < *(unsigned char*) (rec + 0x22) && (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) != *a1) {
+		idx++;
+	}
+	if (idx >= *(unsigned char*) (rec + 0x22)) {
+		return 1;
+	}
+	d2_DependencyNodeCount = 0;
+
+	for (idx++; idx < *(unsigned char*) (rec + 0x22); idx++) {
+		pDef = g_item_def_table + (*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff) * 0x41;
+		if (*pDef == 2 || *pDef == 6) {
+			break;
+		}
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].item_id =
+			*(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_a =
+			*(unsigned short*) (rec + 0xa3 + idx * 4);
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].parent_b =
+			*(unsigned short*) (rec + 0xa5 + idx * 4);
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].depth = 0xffff;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].x = 0;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].y = 0;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].window_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_ctrl_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].icon_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].extra_icon_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].label_window_id = -1;
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].state = 0xff;
+		d2_DependencyNodeCount++;
+	}
+	count = d2_DependencyNodeCount;
+	if (count == 0) {
+		return 1;
+	}
+	max = 0;
+	for (i = 0; i < count; i++) {
+		v = d2_CalculateDependencyDepth(i);
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth = v;
+		if (max <= (v & 0xffff)) {
+			max = v & 0xffff;
+		}
+	}
+	max++;
+	d2_DepDiagramMaxDepth = max;
+	do {
+		v = 0;
+		for (i = 0; i < count; i++) {
+			for (j = i + 1; j < count; j++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].depth <
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth) {
+					tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j];
+					v = 1;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j] = tmp;
+				}
+			}
+		}
+	} while (v);
+	d2_DepDiagramDepthOffsets[0] = 0;
+	for (i = 0, v = 0; i < count; i++) {
+		if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth > v) {
+			v++;
+			d2_DepDiagramDepthOffsets[v] = i;
+		}
+	}
+	d2_DepDiagramDepthOffsets[d2_DepDiagramMaxDepth] = count;
+	rootCount = d2_DepDiagramDepthOffsets[1];
+	span = width / (rootCount * 2);
+	for (i = 0; i < rootCount; i++) {
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x = (i * 2 + 1) * span - 0x18;
+	}
+	for (k = 1; k < d2_DepDiagramMaxDepth; k++) {
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			sum = 0;
+			count = 0;
+			for (h = 0; h < d2_DepDiagramDepthOffsets[k]; h++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
+					/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a) {
+					sum += ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x;
+					count++;
+				}
+				else if (
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].item_id ==
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b
+				) {
+					sum += ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x;
+					count++;
+				}
+			}
+			if (count != 0) {
+				sum /= count;
+			}
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x = sum;
+		}
+		do {
+			v = 0;
+			for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+				for (h = i + 1; h < d2_DepDiagramDepthOffsets[k + 1]; h++) {
+					if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x <
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+						tmp = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i];
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i] =
+							((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h];
+						v = 1;
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h] = tmp;
+					}
+				}
+			}
+		} while (v);
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			j = i;
+			while (j < d2_DepDiagramDepthOffsets[k + 1] &&
+				   ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x ==
+					   ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].x) {
+				j++;
+			}
+			if (j > i + 1) {
+				j -= i;
+				base = (width / rootCount >> (k - 1)) - (j * 3 + 3) * 8;
+				for (h = 0; h < j; h++) {
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i + h].x += h * base / (j - 1) - (base >> 1);
+				}
+			}
+		}
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			for (h = i + 1; h < d2_DepDiagramDepthOffsets[k + 1]; h++) {
+				if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x -
+						((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x <
+					0x50) {
+					d = (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x -
+						 ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x + 0x50) >>
+						1;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x -= d;
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[h].x += d;
+				}
+			}
+		}
+	}
+	max = -1;
+	min = width + 1;
+	for (k = 0; k < d2_DepDiagramMaxDepth; k++) {
+		for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+			if (min >= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+				min = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
+			}
+			if (max <= ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x) {
+				max = ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x;
+			}
+		}
+	}
+	if ((min - 0x18) < 0 || max + 0x60 >= width) {
+		scale = (float) width / ((max - min) + 0x78);
+		base = -((float) (min - 0x18) * scale);
+		for (k = 0; k < d2_DepDiagramMaxDepth; k++) {
+			for (i = d2_DepDiagramDepthOffsets[k]; i < d2_DepDiagramDepthOffsets[k + 1]; i++) {
+				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x =
+					(int) ((float) ((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x * scale) + base;
+			}
+		}
+	}
+	v = d2_DepDiagramMaxDepth * 0x60;
+	h = height - 0x10;
+	if (v >= h) {
+		v = h;
+	}
+	for (i = 0; i < d2_DependencyNodeCount; i++) {
+		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].y =
+			((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth * v / d2_DepDiagramMaxDepth + 0x10;
+	}
+	return 0;
+}
 
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLD 0x0050b9f0 */
@@ -15729,6 +16316,136 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 	}
 }
 
+/* ADDRESS: GOLDTL 0x0050f750 */
+/* ADDRESS: GOLDDETL 0x004fa490 */
+/* ADDRESS: GOLDDE 0x0050c310 */
+void d2_DrawDependencyLine(int x0, int y0, int x1, int y1)
+{
+	d2_DrawLine(x0, y0, x1, y1, 0x58, 0x1f, 0x14);
+}
+
+/* ADDRESS: GOLDDETL 0x004fa4c0 */
+/* ADDRESS: GOLDDE 0x0050c340 */
+int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
+{
+	DIAGRAM_WINDOW* s;
+	int i;
+	int j;
+
+	d2_DependencyDiagramFormId = d2_LoadForm(0, 0, arg);
+	d2_CenterDialogWindows(d2_DependencyDiagramFormId);
+	d2_DepDiagramOpenTick = gm_GameTicks;
+	s = &(
+		(DIAGRAM_WINDOW*) d2_Windows
+	)[*(int*) ((int) d2_Forms + 0x10 + d2_DependencyDiagramFormId * DIAGRAM_FORM_STRIDE)];
+	d2_SetForm(0, 1);
+	if (*b == 0xfd) {
+		io_AppendText("$[%s$]", 0x19, *a * 14 + 0x48e);
+	}
+	else {
+		io_AppendText("$[%s$]", 0x19, *b * 2 + 0x9a8);
+	}
+	d2_SetForm(0, 3);
+	if (d2_BuildDependencyDiagram(a, b, s->width, s->height)) {
+		d2_DestroyForm(d2_DependencyDiagramFormId);
+		return -1;
+	}
+	d2_UpdateDependencyDiagram(a, (OBJECT_INSTANCE*) b);
+	for (i = 0; i < d2_DependencyNodeCount; i++) {
+		for (j = 0; j < i; j++) {
+			if (((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].item_id ==
+				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_a) {
+				d2_DrawDependencyLine(
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].x + 0x18,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].y + 0x30,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x + 0x18,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].y + 0x18
+				);
+			}
+			else if (
+				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].item_id ==
+				((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].parent_b
+			) {
+				d2_DrawDependencyLine(
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].x + 0x18,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[j].y + 0x30,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].x + 0x18,
+					((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].y + 0x18
+				);
+			}
+		}
+	}
+	return d2_DependencyDiagramFormId;
+}
+
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDDETL 0x004fa640 */
+void d2_CloseDependencyDiagram(void)
+{
+	d2_DestroyForm(d2_DependencyDiagramFormId);
+}
+#endif
+#undef DIAGRAM_FORM_STRIDE
+#undef INIT_DEP_WIN
+#endif /* !REBREW_SERVER */
+
+int gm_GetRelationship(int a, int b)
+{
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7266, "gm_GetRelationship(): enter", 1);
+	if (a == b) {
+		return 0x7f;
+	}
+	return (signed char) g_relationship_matrix_primary[a * 0x300 + b];
+}
+
+#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+int gm_HasNoGuildHouse(char* entity)
+{
+	unsigned char* e;
+	int i;
+
+	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
+	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7279, "gm_HasNoGuildHouse(): enter", 1);
+	if (entity[0x1b1] == 0) {
+		return 0;
+	}
+	e = g_entity_ptr;
+	for (i = 0; i < 0x100; i++, e += 0xa9) {
+		if (*e != 0 && g_entity_type_table[*e * 0x24d] == 4 && *(int*) (e + 0x65) == *(int*) (entity + 4)) {
+			return 0;
+		}
+	}
+	return 1;
+}
+#endif
+
+/* ADDRESS: SERVERDE 0x10018690 */
+void gm_EntitySetField(void)
+{
+	int entity;
+	int sub;
+	entity = (int) gm_StartFilteredEntitySearch(1, 0, 0x1e);
+	if (!entity) {
+		return;
+	}
+	do {
+		sub = (int) gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xff);
+		if (sub) {
+			sub = (int) gm_QueryEntities(*(int*) (sub + 0x14), 1, 5);
+			if (sub) {
+				do {
+					if (*(int*) (sub + 0xe) != 2) {
+						*(int*) (sub + 0xe) = 2;
+					}
+				} while ((sub = (int) gm_NextEntityQueryMatch()) != 0);
+			}
+		}
+		entity = (int) gm_FindNextFilteredEntity();
+	} while (entity);
+}
+
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0050cd40 */
 /* ADDRESS: GOLDTL 0x005101e0 */
@@ -15804,185 +16521,8 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	return (bonus + avg) * f;
 }
 #endif /* !REBREW_SERVER */
-#undef DIAGRAM_FORM_STRIDE
-#undef INIT_DEP_WIN
-#endif /* !REBREW_SERVER */
 
-/* Client-only guild, wealth-ranking and relationship helpers (discarded). */
-
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-char* gm_GetGuildHall(int guild)
-{
-	char* hall;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7162, "gm_GetGuildHall(): enter", 1);
-	hall = 0;
-	switch (guild) {
-	case 1:
-		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0xf);
-		break;
-	case 6:
-	case 7:
-		hall = 0;
-		break;
-	case 2:
-		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x17);
-		break;
-	case 3:
-		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x18);
-		break;
-	case 4:
-		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x19);
-		break;
-	case 5:
-		hall = (char*) gm_StartFilteredEntitySearch(1, 5, 0x1a);
-		break;
-	}
-	return hall;
-}
-#endif
-
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int gm_GetTypeGuild(int type_index, int* guild)
-{
-	int found;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7194, "gm_GetTypeGuild(): enter", 1);
-	found = 1;
-	switch ((unsigned char) g_entity_type_table[type_index * 0x24d]) {
-	case 15:
-		*guild = 1;
-		break;
-	case 23:
-		*guild = 2;
-		break;
-	case 24:
-		*guild = 3;
-		break;
-	case 25:
-		*guild = 4;
-		break;
-	case 26:
-		*guild = 5;
-		break;
-	case 7:
-		*guild = 6;
-		found = 0;
-		break;
-	case 4:
-		*guild = 7;
-		found = 0;
-		break;
-	case 16:
-		*guild = 7;
-	default:
-		found = 0;
-		break;
-	}
-	return found;
-}
-#endif
-
-#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int gm_GetWealthRank(int slot, int extra)
-{
-	unsigned char* e;
-	int rank;
-	int wealth;
-	int j;
-
-	rank = 1;
-	if (slot < 0 || slot >= 0x300) {
-		/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-		LogMessageInternal(
-			"D:\\Develop\\DieGildeAddOn\\game\\spiel.c",
-			7240,
-			"gm_GetWealthRank(): slot out of range",
-			1
-		);
-		return 0;
-	}
-	wealth = *(int*) (g_slot_table + 0x1ac + slot * 0x21c) + extra;
-	for (j = 0, e = g_slot_table; j < 0x300; j++, e += 0x21c) {
-		if (wealth <= *(int*) (e + 0x1ac) && *(unsigned short*) e != 0xffff && e[2] < 10 && j != slot) {
-			rank++;
-		}
-	}
-	return rank;
-}
-#endif
-#endif
-
-#if defined(REBREW_SERVER)
-#include "entity_record.h"
-#define gm_EntitySlotTable g_slot_table
-#if defined(REBREW_SERVERDE)
-#include "gm_GetKircheRank.c"
-#endif
-#include "gm_GetKircheTop5.c"
-#undef gm_EntitySlotTable
-#endif
-
-int gm_GetRelationship(int a, int b)
-{
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7266, "gm_GetRelationship(): enter", 1);
-	if (a == b) {
-		return 0x7f;
-	}
-	return (signed char) g_relationship_matrix_primary[a * 0x300 + b];
-}
-
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-int gm_HasNoGuildHouse(char* entity)
-{
-	unsigned char* e;
-	int i;
-
-	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 7279, "gm_HasNoGuildHouse(): enter", 1);
-	if (entity[0x1b1] == 0) {
-		return 0;
-	}
-	e = g_entity_ptr;
-	for (i = 0; i < 0x100; i++, e += 0xa9) {
-		if (*e != 0 && g_entity_type_table[*e * 0x24d] == 4 && *(int*) (e + 0x65) == *(int*) (entity + 4)) {
-			return 0;
-		}
-	}
-	return 1;
-}
-#endif
-
-/* ADDRESS: SERVERDE 0x10018690 */
-void gm_EntitySetField(void)
-{
-	int entity;
-	int sub;
-	entity = (int) gm_StartFilteredEntitySearch(1, 0, 0x1e);
-	if (!entity) {
-		return;
-	}
-	do {
-		sub = (int) gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xff);
-		if (sub) {
-			sub = (int) gm_QueryEntities(*(int*) (sub + 0x14), 1, 5);
-			if (sub) {
-				do {
-					if (*(int*) (sub + 0xe) != 2) {
-						*(int*) (sub + 0xe) = 2;
-					}
-				} while ((sub = (int) gm_NextEntityQueryMatch()) != 0);
-			}
-		}
-		entity = (int) gm_FindNextFilteredEntity();
-	} while (entity);
-}
-
-/* Client-only building-upgrade counts (discarded). */
+/* The server link discards its building upgrade counts. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_CountHouseUpgradesA(char* house)

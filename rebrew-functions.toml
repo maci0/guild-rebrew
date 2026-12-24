@@ -250542,12 +250542,13 @@ updated_by = "test"
 size = 260
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:58:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+updated_at = "2026-12-24T19:47:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_BuildDealSummary"
 kind = "FUNCTION"
 name = "gm_BuildDealSummary"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLD.0x0050af00".verification]
 source_hash = "6cd8e39b64c7b7680939fa8e00923189ab9dc0f4318d774147288e5abb5f7b18"
@@ -250575,12 +250576,13 @@ measured_at = "2026-12-19T10:49:51+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetGuildHall"
 kind = "FUNCTION"
 name = "gm_GetGuildHall"
 similarity = 73.786407
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
 
 ["GOLD.0x0050b010".verification]
 source_hash = "6a88dcf30c855087886b6ff79a340d382477340be30f5d347703b44e88224597"
@@ -250608,12 +250610,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 215
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetBuildingCategorySlot"
 kind = "FUNCTION"
 name = "gm_GetBuildingCategorySlot"
 similarity = 68.918918
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
 
 ["GOLD.0x0050b090".verification]
 source_hash = "7a07f00219fe39cd14f50c711e9ebfa4e9f967b1747a8c6bc90bc45e63eb89f4"
@@ -250641,12 +250644,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetKircheRank"
 kind = "FUNCTION"
 name = "gm_GetKircheRank"
 similarity = 91.428571
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
 
 ["GOLD.0x0050b170".verification]
 source_hash = "62b7d2375a050b0f45be1697148f1cdeecfb11bbcd2d4b5db69ebdfc6229e181"
@@ -250674,12 +250678,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetKircheTop5"
 kind = "FUNCTION"
 name = "gm_GetKircheTop5"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
 
 ["GOLD.0x0050b1e0".verification]
 source_hash = "8976415ca2c1017896fcd9fc4af6a866a75d345ecee2ac6add57ac2015ee46c2"
@@ -250706,13 +250711,14 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x0050b290"]
 size = 82
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:39:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RollFavorRatioCheck"
 symbol = "_gm_RollFavorRatioCheck"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
 
 ["GOLD.0x0050b290".verification]
 source_hash = "72ed8abda2f27365abf70167aebd6204916c306fd4a68cc0c68291cd1d9e12a1"
@@ -250806,13 +250812,13 @@ kind = "FUNCTION"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_CalculateDependencyDepth"
 kind = "FUNCTION"
 name = "d2_CalculateDependencyDepth"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLD.0x0050b2f0".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -250839,13 +250845,14 @@ measured_at = "2026-12-24T11:38:27+00:00"
 ["GOLD.0x0050b3a0"]
 size = 1609
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:53:13+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_BuildDependencyDiagram"
 symbol = "_d2_BuildDependencyDiagram"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLD.0x0050b3a0".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -251056,12 +251063,13 @@ updated_by = "test"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_DrawDependencyLine"
 symbol = "_d2_DrawDependencyLine"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
 
 ["GOLD.0x0050c310".verification]
 source_hash = "6c8ed6cb05462e3ebffb1dffb99fc0ef5ecd92879242056fc8d617793cdfd76b"
@@ -251125,13 +251133,14 @@ kind = "FUNCTION"
 ["GOLD.0x0050c340"]
 size = 387
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:44:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_OpenDependencyDiagram"
 symbol = "_d2_OpenDependencyDiagram"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
 ["GOLD.0x0050c340".verification]
 source_hash = "93a59c1cef4f099f070ebff5277a6bfe58ba833b3b03327b36b4f8978b1250c8"
@@ -480298,13 +480307,14 @@ measured_at = "2026-12-24T07:46:21+00:00"
 ["GOLDDE.0x0050af00"]
 size = 260
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_BuildDealSummary"
 kind = "FUNCTION"
 symbol = "_gm_BuildDealSummary"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDDE.0x0050af00".verification]
 source_hash = "8980603a47986ef1ffa54413e70173981ab5a29c42f9596c9615cbae135d68da"
@@ -480331,13 +480341,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050b010"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetGuildHall"
 kind = "FUNCTION"
 symbol = "_gm_GetGuildHall"
 similarity = 75.728155
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
 
 ["GOLDDE.0x0050b010".verification]
 source_hash = "6e422abe46de4e952abc93f65a22f80f59de63e5379d33d4236bfb7410bce526"
@@ -480364,13 +480375,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050b090"]
 size = 215
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetBuildingCategorySlot"
 kind = "FUNCTION"
 symbol = "_gm_GetBuildingCategorySlot"
 similarity = 71.621621
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
 
 ["GOLDDE.0x0050b090".verification]
 source_hash = "5a857b56759f3b644f15dbd2834a45b4129edb34d8e0c2e13f3f8830413b490c"
@@ -480397,13 +480409,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050b170"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetKircheRank"
 kind = "FUNCTION"
 symbol = "_gm_GetKircheRank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
 
 ["GOLDDE.0x0050b170".verification]
 source_hash = "bfdc09d1e22147e7a6a787a37ad903994a58ecb96c3a5faac67195a20e4a6d71"
@@ -480430,13 +480443,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050b1e0"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetKircheTop5"
 kind = "FUNCTION"
 symbol = "_gm_GetKircheTop5"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
 
 ["GOLDDE.0x0050b1e0".verification]
 source_hash = "fadd7b4db7a3e99b2ad8d8f969ad4211de0feee013b7c8c693fc42b308ce941d"
@@ -480463,13 +480477,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050b290"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RollFavorRatioCheck"
 kind = "FUNCTION"
 symbol = "_gm_RollFavorRatioCheck"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
 
 ["GOLDDE.0x0050b290".verification]
 source_hash = "6aeca24d43291d642ea57a5b4338d91b29cc1884a78bc7a762cfb73ddb12b28c"
@@ -480497,13 +480512,13 @@ measured_at = "2026-12-21T08:26:20+00:00"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_CalculateDependencyDepth"
 kind = "FUNCTION"
 symbol = "_d2_CalculateDependencyDepth"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDDE.0x0050b2f0".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -480530,13 +480545,14 @@ measured_at = "2026-12-24T11:38:32+00:00"
 ["GOLDDE.0x0050b3a0"]
 size = 1609
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:38:32+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_BuildDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_BuildDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDDE.0x0050b3a0".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -480614,13 +480630,14 @@ updated_by = "test"
 ["GOLDDE.0x0050c310"]
 size = 35
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_DrawDependencyLine"
 kind = "FUNCTION"
 symbol = "_d2_DrawDependencyLine"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
 
 ["GOLDDE.0x0050c310".verification]
 source_hash = "4013f7af4a84734f1223d84849e5704aef990108524fff1f8a089d5eb512a9c2"
@@ -480647,13 +480664,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0050c340"]
 size = 387
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_OpenDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_OpenDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
 ["GOLDDE.0x0050c340".verification]
 source_hash = "93a59c1cef4f099f070ebff5277a6bfe58ba833b3b03327b36b4f8978b1250c8"
@@ -642275,13 +642293,14 @@ measured_at = "2026-12-24T07:46:37+00:00"
 ["GOLDDETL.0x004f90d0"]
 size = 260
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_BuildDealSummary"
 kind = "FUNCTION"
 symbol = "_gm_BuildDealSummary"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDDETL.0x004f90d0".verification]
 source_hash = "6cd8e39b64c7b7680939fa8e00923189ab9dc0f4318d774147288e5abb5f7b18"
@@ -642308,13 +642327,14 @@ measured_at = "2026-12-19T10:49:54+00:00"
 ["GOLDDETL.0x004f91e0"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetGuildHall"
 kind = "FUNCTION"
 symbol = "_gm_GetGuildHall"
 similarity = 69.72477
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
 
 ["GOLDDETL.0x004f91e0".verification]
 source_hash = "6a88dcf30c855087886b6ff79a340d382477340be30f5d347703b44e88224597"
@@ -642341,13 +642361,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f9260"]
 size = 215
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetBuildingCategorySlot"
 kind = "FUNCTION"
 symbol = "_gm_GetBuildingCategorySlot"
 similarity = 68.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
 
 ["GOLDDETL.0x004f9260".verification]
 source_hash = "7a07f00219fe39cd14f50c711e9ebfa4e9f967b1747a8c6bc90bc45e63eb89f4"
@@ -642374,13 +642395,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f9340"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetKircheRank"
 kind = "FUNCTION"
 symbol = "_gm_GetKircheRank"
 similarity = 91.428571
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
 
 ["GOLDDETL.0x004f9340".verification]
 source_hash = "62b7d2375a050b0f45be1697148f1cdeecfb11bbcd2d4b5db69ebdfc6229e181"
@@ -642407,13 +642429,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f93b0"]
 size = 170
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_GetKircheTop5"
 kind = "FUNCTION"
 symbol = "_gm_GetKircheTop5"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
 
 ["GOLDDETL.0x004f93b0".verification]
 source_hash = "8976415ca2c1017896fcd9fc4af6a866a75d345ecee2ac6add57ac2015ee46c2"
@@ -642440,13 +642463,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004f9460"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_RollFavorRatioCheck"
 kind = "FUNCTION"
 symbol = "_gm_RollFavorRatioCheck"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
 
 ["GOLDDETL.0x004f9460".verification]
 source_hash = "72ed8abda2f27365abf70167aebd6204916c306fd4a68cc0c68291cd1d9e12a1"
@@ -642474,13 +642498,13 @@ measured_at = "2026-12-12T00:57:39+00:00"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:55:51+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_CalculateDependencyDepth"
 kind = "FUNCTION"
 symbol = "_d2_CalculateDependencyDepth"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDDETL.0x004f94c0".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -642507,13 +642531,14 @@ measured_at = "2026-12-24T11:38:41+00:00"
 ["GOLDDETL.0x004f9570"]
 size = 1609
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:38:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_BuildDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_BuildDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDDETL.0x004f9570".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -642585,13 +642610,14 @@ updated_by = "test"
 ["GOLDDETL.0x004fa490"]
 size = 35
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_DrawDependencyLine"
 kind = "FUNCTION"
 symbol = "_d2_DrawDependencyLine"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
 
 ["GOLDDETL.0x004fa490".verification]
 source_hash = "6c8ed6cb05462e3ebffb1dffb99fc0ef5ecd92879242056fc8d617793cdfd76b"
@@ -642618,13 +642644,14 @@ measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004fa4c0"]
 size = 381
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_OpenDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_OpenDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
 ["GOLDDETL.0x004fa4c0".verification]
 source_hash = "93a59c1cef4f099f070ebff5277a6bfe58ba833b3b03327b36b4f8978b1250c8"
@@ -642651,13 +642678,14 @@ measured_at = "2026-12-23T12:25:26+00:00"
 ["GOLDDETL.0x004fa640"]
 size = 13
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:50+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "d2_CloseDependencyDiagram"
 kind = "FUNCTION"
 symbol = "_d2_CloseDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c"
 
 ["GOLDDETL.0x004fa640".verification]
 source_hash = "745b861fecfd7f73eac7f097211fa0afe9a0e28b44b963d8003bb7686f9fc17f"
@@ -886724,12 +886752,13 @@ updated_by = "test"
 size = 260
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:58:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+updated_at = "2026-12-24T19:47:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_BuildDealSummary"
 kind = "FUNCTION"
 name = "gm_BuildDealSummary"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDTL.0x0050e380".verification]
 source_hash = "6cd8e39b64c7b7680939fa8e00923189ab9dc0f4318d774147288e5abb5f7b18"
@@ -886768,13 +886797,14 @@ updated_by = "test"
 ["GOLDTL.0x0050e490"]
 size = 3
 status = "EXACT"
-updated_by = "rename"
-updated_at = "2026-12-01T07:50:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetDefaultBuildingLookupResult.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetDefaultBuildingLookupResult"
 name = "gm_GetDefaultBuildingLookupResult"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetDefaultBuildingLookupResult.c"
 
 ["GOLDTL.0x0050e490".verification]
 source_hash = "f302b2dd407ccc5f180f533c6cd618de2159cafde37acee7dc66f5e60ff0eeab"
@@ -886802,12 +886832,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 128
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetGuildHall"
 kind = "FUNCTION"
 name = "gm_GetGuildHall"
 similarity = 71.698113
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c"
 
 ["GOLDTL.0x0050e4a0".verification]
 source_hash = "6a88dcf30c855087886b6ff79a340d382477340be30f5d347703b44e88224597"
@@ -886835,12 +886866,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 215
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetBuildingCategorySlot"
 kind = "FUNCTION"
 name = "gm_GetBuildingCategorySlot"
 similarity = 70.344827
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c"
 
 ["GOLDTL.0x0050e520".verification]
 source_hash = "7a07f00219fe39cd14f50c711e9ebfa4e9f967b1747a8c6bc90bc45e63eb89f4"
@@ -886880,12 +886912,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetKircheRank"
 kind = "FUNCTION"
 name = "gm_GetKircheRank"
 similarity = 91.428571
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheRank.c"
 
 ["GOLDTL.0x0050e600".verification]
 source_hash = "62b7d2375a050b0f45be1697148f1cdeecfb11bbcd2d4b5db69ebdfc6229e181"
@@ -886913,12 +886946,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 170
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetKircheTop5"
 kind = "FUNCTION"
 name = "gm_GetKircheTop5"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetKircheTop5.c"
 
 ["GOLDTL.0x0050e670".verification]
 source_hash = "8976415ca2c1017896fcd9fc4af6a866a75d345ecee2ac6add57ac2015ee46c2"
@@ -886946,12 +886980,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RollFavorRatioCheck"
 name = "gm_RollFavorRatioCheck"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_RollFavorRatioCheck.c"
 
 ["GOLDTL.0x0050e720".verification]
 source_hash = "72ed8abda2f27365abf70167aebd6204916c306fd4a68cc0c68291cd1d9e12a1"
@@ -887003,13 +887038,13 @@ updated_by = "test"
 size = 164
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-23T15:56:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_CalculateDependencyDepth"
 kind = "FUNCTION"
 name = "d2_CalculateDependencyDepth"
 similarity = 100.0
-moved_from = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDTL.0x0050e780".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -887036,13 +887071,14 @@ measured_at = "2026-12-24T11:38:23+00:00"
 ["GOLDTL.0x0050e830"]
 size = 1609
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:58:07+00:00"
-file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_BuildDependencyDiagram"
 name = "d2_BuildDependencyDiagram"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 
 ["GOLDTL.0x0050e830".verification]
 source_hash = "a427185169675dc04d086482b5a17b3d6ee09190720897e9b358ca51618eb7d1"
@@ -887127,12 +887163,13 @@ updated_by = "test"
 size = 35
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_DrawDependencyLine"
 kind = "FUNCTION"
 name = "d2_DrawDependencyLine"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c"
 
 ["GOLDTL.0x0050f750".verification]
 source_hash = "6c8ed6cb05462e3ebffb1dffb99fc0ef5ecd92879242056fc8d617793cdfd76b"
@@ -887160,12 +887197,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 381
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_OpenDependencyDiagram"
 kind = "FUNCTION"
 name = "d2_OpenDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c"
 
 ["GOLDTL.0x0050f780".verification]
 source_hash = "93a59c1cef4f099f070ebff5277a6bfe58ba833b3b03327b36b4f8978b1250c8"
@@ -887205,12 +887243,13 @@ updated_by = "verify"
 size = 13
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c"
+updated_at = "2026-12-24T19:47:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_d2_CloseDependencyDiagram"
 kind = "FUNCTION"
 name = "d2_CloseDependencyDiagram"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c"
 
 ["GOLDTL.0x0050f900".verification]
 source_hash = "745b861fecfd7f73eac7f097211fa0afe9a0e28b44b963d8003bb7686f9fc17f"

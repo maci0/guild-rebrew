@@ -26819,11 +26819,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Deal[256]"
 name = "he_EventDeals"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'Deal[256]' (3 of 4 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:48:00+00:00"
 size = 41984
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDTL.0x007d2020".verification]
 status = "DISPLACED"
