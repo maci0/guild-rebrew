@@ -129,7 +129,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunDunkleEcke` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00557460` | [`he_RunDunkleEcke.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c) |
+| `he_RunDunkleEcke` | native disassembly | RELOC | GOLDTL `0x00557460` | [`he_RunDunkleEcke.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c) |
 | `he_InitDunkleEcke` | C source | RELOC | GOLDTL `0x00557270` | [`he_InitDunkleEcke.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c) |
 
 ## Sub-machines

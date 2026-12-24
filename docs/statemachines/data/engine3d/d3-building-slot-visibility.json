@@ -114,14 +114,14 @@
         "result = 0"
       ],
       "doc": "The traversal hands over the next scene node of the building.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:71"
+      "src": "d3_UpdateBuildingSlotVisibility.c:313"
     },
     {
       "from": "classify",
       "to": "idle",
       "guard": "tagged && proto_kind == 2",
       "doc": "Kind 0x1d slots are left exactly as they are. What kind 0x1d stands for is not established here.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:84"
+      "src": "d3_UpdateBuildingSlotVisibility.c:326"
     },
     {
       "from": "classify",
@@ -136,7 +136,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "The building has this room or enterable object and the player is allowed in: it is shown and can be clicked to go inside.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:204"
+      "src": "d3_UpdateBuildingSlotVisibility.c:446"
     },
     {
       "from": "classify",
@@ -150,7 +150,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "The room or object exists but cannot be entered from here: it is shown. Its pick mask +0x224 is set to 0 (no click target) unless it is a kind 2 or 6 object inside a building interior, where the mask is left unchanged.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:198"
+      "src": "d3_UpdateBuildingSlotVisibility.c:440"
     },
     {
       "from": "classify",
@@ -164,7 +164,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "The building owns the item, so its model appears in its slot. For raw goods stacked on a parent slot the code picks which stack to show (lines 66 to 143).",
-      "src": "d3_UpdateBuildingSlotVisibility.c:177"
+      "src": "d3_UpdateBuildingSlotVisibility.c:419"
     },
     {
       "from": "classify",
@@ -177,7 +177,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "The building does not have the item: the slot stays empty. Its slot link +0x204 is cleared. Kind 0x21 slots are left alone, and nodes whose dword +0x218 equals 1 keep their visibility.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:221"
+      "src": "d3_UpdateBuildingSlotVisibility.c:463"
     },
     {
       "from": "classify",
@@ -192,7 +192,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:256"
+      "src": "d3_UpdateBuildingSlotVisibility.c:498"
     },
     {
       "from": "classify",
@@ -205,13 +205,13 @@
         "SelectTextureSet"
       ],
       "doc": "Plants and vegetation inside the scene take the texture variant of the current season.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:277"
+      "src": "d3_UpdateBuildingSlotVisibility.c:519"
     },
     {
       "from": "classify",
       "to": "idle",
       "doc": "Any other node is plain scenery and is not touched.",
-      "src": "d3_UpdateBuildingSlotVisibility.c:284"
+      "src": "d3_UpdateBuildingSlotVisibility.c:526"
     }
   ],
   "notes": [

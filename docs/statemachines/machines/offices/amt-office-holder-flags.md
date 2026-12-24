@@ -58,19 +58,19 @@ stateDiagram-v2
 | 0 | Evaluate | automatic | `f166 != 0 \|\| f169 != 0 \|\| (bits & 0xe00) != 0` | Holds an office or title | The character holds a city office, a council seat or a title and draws an office salary. |  |  | `amt_ProcessPrivilegeIncome.c:60` |
 | 1 | Evaluate | automatic |  | No office | The character holds nothing and gets no office salary. |  |  | `amt_ProcessPrivilegeIncome.c:60` |
 | 2 | any state | application-accepted | `f168 == 0` | Evaluate | Only a character with no pending application passes the check. | `f168 = role` |  | `0x004e8125` |
-| 3 | any state | appointed | `role <= 0x1b` | Evaluate | Appointment to a city office: the character holds it, his best office is updated and a matching application ends. | `f167 = rank_not_lower ? role : f167`<br>`f166 = role`<br>`f168 = f168 == role ? 0 : f168`<br>`bits \|= role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))` |  | `aemter.c:1077` |
-| 4 | any state | appointed | `role <= 0x22` | Evaluate | Appointment to a council seat, stored apart from the city office so both can be held together. | `f169 = role` |  | `aemter.c:1125` |
-| 5 | any state | appointed |  | Evaluate | A title is granted. A character carries at most one of the three titles. | `bits = (bits & ~0xe00) \| (role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))` |  | `aemter.c:1128` |
-| 6 | any state | superseded | `f166 == role` | Evaluate | The character loses his city office because the seat went to somebody else. | `f166 = 0` |  | `aemter.c:1038` |
-| 7 | any state | superseded | `f169 == role` | Evaluate | The character loses his council seat because it went to somebody else. | `f169 = 0` |  | `aemter.c:1041` |
-| 8 | any state | superseded |  | Evaluate | The character loses his title because the title slot was emptied or given away. | `bits &= ~(role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))` |  | `aemter.c:1044` |
-| 9 | any state | swapped |  | Evaluate | Each of the two holders takes the role of the other slot. +0x167 is not updated. | `f166 = role` |  | `aemter.c:1388` |
-| 10 | any state | released-all |  | Evaluate | The title bits in +0x1cc are not touched. | `f166 = 0`<br>`f169 = 0`<br>`f168 = 0` |  | `aemter.c:1481` |
-| 11 | any state | released-application |  | Evaluate | A blocked character stops being an applicant but keeps office and council seat. | `f168 = 0` |  | `aemter.c:1513` |
+| 3 | any state | appointed | `role <= 0x1b` | Evaluate | Appointment to a city office: the character holds it, his best office is updated and a matching application ends. | `f167 = rank_not_lower ? role : f167`<br>`f166 = role`<br>`f168 = f168 == role ? 0 : f168`<br>`bits \|= role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))` |  | `aemter.c:1033` |
+| 4 | any state | appointed | `role <= 0x22` | Evaluate | Appointment to a council seat, stored apart from the city office so both can be held together. | `f169 = role` |  | `aemter.c:1081` |
+| 5 | any state | appointed |  | Evaluate | A title is granted. A character carries at most one of the three titles. | `bits = (bits & ~0xe00) \| (role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))` |  | `aemter.c:1084` |
+| 6 | any state | superseded | `f166 == role` | Evaluate | The character loses his city office because the seat went to somebody else. | `f166 = 0` |  | `aemter.c:994` |
+| 7 | any state | superseded | `f169 == role` | Evaluate | The character loses his council seat because it went to somebody else. | `f169 = 0` |  | `aemter.c:997` |
+| 8 | any state | superseded |  | Evaluate | The character loses his title because the title slot was emptied or given away. | `bits &= ~(role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))` |  | `aemter.c:1000` |
+| 9 | any state | swapped |  | Evaluate | Each of the two holders takes the role of the other slot. +0x167 is not updated. | `f166 = role` |  | `aemter.c:1344` |
+| 10 | any state | released-all |  | Evaluate | The title bits in +0x1cc are not touched. | `f166 = 0`<br>`f169 = 0`<br>`f168 = 0` |  | `aemter.c:1437` |
+| 11 | any state | released-application |  | Evaluate | A blocked character stops being an applicant but keeps office and council seat. | `f168 = 0` |  | `aemter.c:1469` |
 | 12 | any state | daily-sync | `holder_dead && f166 != 0` | Evaluate | A dead character still listed as holder of a city seat loses his city office byte through an attribute change, after the seat is vacated if it was not already status 3. His application byte is cleared by the second loop as for everyone. | `f166 = 0`<br>`f168 = 0` |  | `0x004ea3ab` |
 | 13 | any state | daily-sync |  | Evaluate | Sent as an attribute change for every character with a nonzero byte. | `f168 = 0` |  | `0x004ea404` |
 | 14 | any state | nominated |  | Evaluate | The character is marked as nominee for the title of this year. | `bits \|= role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000)` |  | `amt_NominateSpecialOfficeCandidates.c:99` |
-| 15 | any state | nominations-cleared |  | Evaluate | The nomination bit of one title is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists. | `bits &= ~(role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000))` |  | `aemter.c:1147` |
+| 15 | any state | nominations-cleared |  | Evaluate | The nomination bit of one title is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists. | `bits &= ~(role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000))` |  | `aemter.c:1103` |
 | 16 | any state | ruler-created |  | Evaluate | The new ruler is marked as holder of ruler office 0x26 or 0x27. | `bits \|= role == 0x26 ? 0x1000 : 0x2000` |  | `amt_InitRulerEntity.c:76` |
 | 17 | any state | support-used |  | Evaluate | The office support privilege is marked as used so it cannot be used again. | `bits \|= 0x80000` |  | `amt_ApplyOfficeSupportEffect.c:47` |
 
@@ -112,7 +112,7 @@ stateDiagram-v2
 | `amt_ClearEntityOffices` | C source | RELOC | GOLDTL `0x004e8940` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SwapOfficeOccupants` | C source | RELOC | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ValidateOfficeApplication` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_ValidateOfficeApplication` | native disassembly | RELOC | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ProcessPrivilegeIncome` | C source | RELOC | GOLDTL `0x004fcda0` | [`amt_ProcessPrivilegeIncome.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ProcessPrivilegeIncome.c) |
 | `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`amt_InitRulerEntity.c`](../../../../src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c) |

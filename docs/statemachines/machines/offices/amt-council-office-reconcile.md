@@ -55,16 +55,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | start |  | Checking council holders | The round update starts by listing the seven council seats. | `removed = 0` | `amt_CollectOfficeGroup7` | `aemter.c:4052` |
-| 1 | Checking council holders | check-slot | `!slot_held` | Checking council holders | Nobody holds this council office, so there is nobody to check. |  |  | `aemter.c:4056` |
-| 2 | Checking council holders | check-slot | `holder_alive && office_byte_matches && profession >= (role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))) && profession <= (role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))) + 5` | Checking council holders | The council member still has the right to the office and keeps it. | `lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))` |  | `aemter.c:4100` |
-| 3 | Checking council holders | check-slot |  | Checking council holders | Players are told, then a status 4 system command empties the slot. The function waits for the command. | `lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))`<br>`removed++` | `amt_NotifyOfficeLost` `amt_SendOfficeCommand` `cm_GetCommandStatus` `cm_StepCommandQueue` | `aemter.c:4107` |
-| 4 | Checking council holders | slots-done |  | Action 0x80 running | The holder checks are finished and the refill of the seats begins. |  |  | `aemter.c:4115` |
-| 5 | Action 0x80 running | automatic | `action_0x80_running` | Offices 0x1c and 0x1d | The guild master step is skipped while an action of type 0x80 exists. |  |  | `aemter.c:4115` |
-| 6 | Action 0x80 running | automatic |  | Guild master offices 0x1e to 0x21 | No action of type 0x80 is active, so the four guild master seats are refilled. |  | `amt_calc_zuenfte` | `aemter.c:4116` |
-| 7 | Guild master offices 0x1e to 0x21 | step |  | Offices 0x1c and 0x1d | The guild masters are settled. The wealth based seats 0x1c and 0x1d follow. |  | `amt_FillOffice0x1c0x1dFromRichest` | `aemter.c:4121` |
-| 8 | Offices 0x1c and 0x1d | step |  | Office 0x22 | Seats 0x1c and 0x1d are settled. Seat 0x22 follows. |  | `amt_FillOffice0x22FromRichest` | `aemter.c:4122` |
-| 9 | Office 0x22 | step |  | Done | All council seats were refilled and the routine ends. |  |  | `aemter.c:4123` |
+| 0 | Idle | start |  | Checking council holders | The round update starts by listing the seven council seats. | `removed = 0` | `amt_CollectOfficeGroup7` | `aemter.c:4008` |
+| 1 | Checking council holders | check-slot | `!slot_held` | Checking council holders | Nobody holds this council office, so there is nobody to check. |  |  | `aemter.c:4012` |
+| 2 | Checking council holders | check-slot | `holder_alive && office_byte_matches && profession >= (role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))) && profession <= (role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))) + 5` | Checking council holders | The council member still has the right to the office and keeps it. | `lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))` |  | `aemter.c:4056` |
+| 3 | Checking council holders | check-slot |  | Checking council holders | Players are told, then a status 4 system command empties the slot. The function waits for the command. | `lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))`<br>`removed++` | `amt_NotifyOfficeLost` `amt_SendOfficeCommand` `cm_GetCommandStatus` `cm_StepCommandQueue` | `aemter.c:4063` |
+| 4 | Checking council holders | slots-done |  | Action 0x80 running | The holder checks are finished and the refill of the seats begins. |  |  | `aemter.c:4071` |
+| 5 | Action 0x80 running | automatic | `action_0x80_running` | Offices 0x1c and 0x1d | The guild master step is skipped while an action of type 0x80 exists. |  |  | `aemter.c:4071` |
+| 6 | Action 0x80 running | automatic |  | Guild master offices 0x1e to 0x21 | No action of type 0x80 is active, so the four guild master seats are refilled. |  | `amt_calc_zuenfte` | `aemter.c:4072` |
+| 7 | Guild master offices 0x1e to 0x21 | step |  | Offices 0x1c and 0x1d | The guild masters are settled. The wealth based seats 0x1c and 0x1d follow. |  | `amt_FillOffice0x1c0x1dFromRichest` | `aemter.c:4077` |
+| 8 | Offices 0x1c and 0x1d | step |  | Office 0x22 | Seats 0x1c and 0x1d are settled. Seat 0x22 follows. |  | `amt_FillOffice0x22FromRichest` | `aemter.c:4078` |
+| 9 | Office 0x22 | step |  | Done | All council seats were refilled and the routine ends. |  |  | `aemter.c:4079` |
 
 ## Events
 
@@ -106,6 +106,6 @@ stateDiagram-v2
 ## Notes
 
 - amt_UpdateAllOffices (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.
-- The switch on the role (aemter.c:4061) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.
-- amt_CheckZunftTaxLaw (aemter.c:4138, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
+- The switch on the role (aemter.c:4017) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.
+- amt_CheckZunftTaxLaw (aemter.c:4094, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.
 - amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer.

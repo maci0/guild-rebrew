@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_CheckHighOfficeEligibility for the local player (aemter.c:4394, RELOC). |
+| `eligibility` | input | int | 1 | 0 = no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3, 1 = may use the privilege, -1 = privilege already used this round (mask 0x10000000 at entity +0x1c8), -2 = fewer than 8 points at entity +0x194 | amt_CheckHighOfficeEligibility for the local player (aemter.c:4350, RELOC). |
 | `grade` | input | int | 30 | 30 = 0x1e dismissal, 31 = 0x1f discord, 32 = 0x20 feud, 33 = 0x21 discord | role_flags[4] of the local player. |
 
 ## Sources

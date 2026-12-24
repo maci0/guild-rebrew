@@ -159,7 +159,7 @@ stateDiagram-v2
 | `d3_UpdateConquerFlag` | native disassembly | RELOC | GOLDTL `0x004d87f0` | [`d3_UpdateConquerFlag.c`](../../../../src/Develop/Units/d3/d3_UpdateConquerFlag.c) |
 | `d3_GetObjectMesh` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00436930` | [`d3_GetObjectMesh.c`](../../../../src/Develop/Units/d3/d3_GetObjectMesh.c) |
 | `d3_UpdateBuildStageMeshes` | C source | RELOC | GOLDTL `0x00573e10` | [`d3_UpdateBuildStageMeshes.c`](../../../../src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c) |
-| `d3_HandleDebugObjectInput` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
+| `d3_HandleDebugObjectInput` | native disassembly | RELOC | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
 | `d3_UpdateSceneObjectLodAndBounds` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00438450` | [`d3_UpdateSceneObjectLodAndBounds.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c) |
 | `d3_ChangeObjectTransparency` | C source | RELOC | GOLDTL `0x0043a3f0` | [`d3_ChangeObjectTransparency.c`](../../../../src/Develop/Units/d3/d3_ChangeObjectTransparency.c) |
 | `anm_QueueAnimalModel` | C source | RELOC | GOLDTL `0x004bcab0` | [`anm_animal_queue.c`](../../../../src/Develop/Units/d3/anm_animal_queue.c) |

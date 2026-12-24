@@ -139,7 +139,7 @@ stateDiagram-v2
 | `ch_Updatelowpoly` | C source | RELOC | GOLDTL `0x004033e0` | [`ch_Updatelowpoly.c`](../../../../src/Develop/DieGildeAddOn/game/character_c/ch_Updatelowpoly.c) |
 | `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch_UpdatePendingPositions.c`](../../../../src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c) |
 | `ch_CreateMesh` | C source | RELOC | GOLDTL `0x00403880` | [`ch_CreateMesh.c`](../../../../src/Develop/DieGildeAddOn/game/character_c/ch_CreateMesh.c) |
-| `ch_ApplyCharacterSeparation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
+| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
 
 ## Sub-machines
 

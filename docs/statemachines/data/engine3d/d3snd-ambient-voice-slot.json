@@ -148,35 +148,35 @@
         "sel = 0"
       ],
       "doc": "The caller starts over with both slots available.",
-      "src": "d3snd_UpdateAmbientSources.c:410"
+      "src": "d3snd_UpdateAmbientSources.c:439"
     },
     {
       "from": "*",
       "to": "route",
       "event": "acquire",
       "doc": "A water source asks for a voice.",
-      "src": "d3snd_UpdateAmbientSources.c:124"
+      "src": "d3snd_UpdateAmbientSources.c:136"
     },
     {
       "from": "route",
       "to": "try-a-only",
       "guard": "hint == 1",
       "doc": "B is in use by the other source.",
-      "src": "d3snd_UpdateAmbientSources.c:125"
+      "src": "d3snd_UpdateAmbientSources.c:137"
     },
     {
       "from": "route",
       "to": "try-a",
       "guard": "hint == -1",
       "doc": "First source of the update: A is preferred.",
-      "src": "d3snd_UpdateAmbientSources.c:147"
+      "src": "d3snd_UpdateAmbientSources.c:159"
     },
     {
       "from": "route",
       "to": "try-b",
       "guard": "hint == 0",
       "doc": "A is in use by the other source.",
-      "src": "d3snd_UpdateAmbientSources.c:191"
+      "src": "d3snd_UpdateAmbientSources.c:203"
     },
     {
       "from": "route",
@@ -185,7 +185,7 @@
         "sel = 0"
       ],
       "doc": "Any other hint value returns nothing.",
-      "src": "d3snd_UpdateAmbientSources.c:214"
+      "src": "d3snd_UpdateAmbientSources.c:226"
     },
     {
       "from": "try-a-only",
@@ -201,7 +201,7 @@
         "strncpy"
       ],
       "doc": "A is idle: its old voice is unflagged and a fresh voice for the sample is prepared and reserved.",
-      "src": "d3snd_UpdateAmbientSources.c:126"
+      "src": "d3snd_UpdateAmbientSources.c:138"
     },
     {
       "from": "try-a-only",
@@ -216,7 +216,7 @@
         "d3snd_SetVoiceFlag0x10"
       ],
       "doc": "A was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
-      "src": "d3snd_UpdateAmbientSources.c:139"
+      "src": "d3snd_UpdateAmbientSources.c:151"
     },
     {
       "from": "try-a-only",
@@ -226,7 +226,7 @@
         "sel = 1"
       ],
       "doc": "A already plays this water sample, so it is simply reused.",
-      "src": "d3snd_UpdateAmbientSources.c:143"
+      "src": "d3snd_UpdateAmbientSources.c:155"
     },
     {
       "from": "try-a-only",
@@ -235,7 +235,7 @@
         "sel = 0"
       ],
       "doc": "A is busy with a different sample.",
-      "src": "d3snd_UpdateAmbientSources.c:146"
+      "src": "d3snd_UpdateAmbientSources.c:158"
     },
     {
       "from": "try-a",
@@ -251,7 +251,7 @@
         "strncpy"
       ],
       "doc": "A is idle: a fresh voice for the sample is prepared in A.",
-      "src": "d3snd_UpdateAmbientSources.c:148"
+      "src": "d3snd_UpdateAmbientSources.c:160"
     },
     {
       "from": "try-a",
@@ -265,7 +265,7 @@
         "d3snd_SetVoiceFlag0x10"
       ],
       "doc": "A was idle but the sample could not be prepared. B is not tried. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
-      "src": "d3snd_UpdateAmbientSources.c:161"
+      "src": "d3snd_UpdateAmbientSources.c:173"
     },
     {
       "from": "try-a",
@@ -276,13 +276,13 @@
         "hint = 0"
       ],
       "doc": "A already plays this water sample and is reused.",
-      "src": "d3snd_UpdateAmbientSources.c:165"
+      "src": "d3snd_UpdateAmbientSources.c:177"
     },
     {
       "from": "try-a",
       "to": "try-b",
       "doc": "A is busy with another sample, so B is examined.",
-      "src": "d3snd_UpdateAmbientSources.c:170"
+      "src": "d3snd_UpdateAmbientSources.c:182"
     },
     {
       "from": "try-b",
@@ -298,7 +298,7 @@
         "strncpy"
       ],
       "doc": "B is idle: a fresh voice for the sample is prepared in B.",
-      "src": "d3snd_UpdateAmbientSources.c:192"
+      "src": "d3snd_UpdateAmbientSources.c:204"
     },
     {
       "from": "try-b",
@@ -312,7 +312,7 @@
         "d3snd_SetVoiceFlag0x10"
       ],
       "doc": "B was idle but the sample could not be prepared. The old voice was already unflagged and the slot's voice pointer now holds the failed result.",
-      "src": "d3snd_UpdateAmbientSources.c:205"
+      "src": "d3snd_UpdateAmbientSources.c:217"
     },
     {
       "from": "try-b",
@@ -323,7 +323,7 @@
         "hint = 1"
       ],
       "doc": "B already plays this water sample and is reused.",
-      "src": "d3snd_UpdateAmbientSources.c:208"
+      "src": "d3snd_UpdateAmbientSources.c:220"
     },
     {
       "from": "try-b",
@@ -332,7 +332,7 @@
         "sel = 0"
       ],
       "doc": "B is busy with a different sample.",
-      "src": "d3snd_UpdateAmbientSources.c:212"
+      "src": "d3snd_UpdateAmbientSources.c:224"
     }
   ],
   "notes": [

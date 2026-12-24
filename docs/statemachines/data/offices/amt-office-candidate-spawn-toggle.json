@@ -71,7 +71,7 @@
         "passed = 0"
       ],
       "doc": "The first candidate of the session gets a random 0 and the next one will get 1.",
-      "src": "aemter.c:2752"
+      "src": "aemter.c:2708"
     },
     {
       "from": "unseeded",
@@ -81,7 +81,7 @@
         "passed = 1"
       ],
       "doc": "The first candidate of the session gets a random 1 and the next one will get 0.",
-      "src": "aemter.c:2752"
+      "src": "aemter.c:2708"
     },
     {
       "from": "zero",
@@ -91,7 +91,7 @@
         "passed = 0"
       ],
       "doc": "This candidate gets 0 and the value flips for the next one.",
-      "src": "aemter.c:2768"
+      "src": "aemter.c:2724"
     },
     {
       "from": "one",
@@ -101,11 +101,11 @@
         "passed = 1"
       ],
       "doc": "This candidate gets 1 and the value flips for the next one.",
-      "src": "aemter.c:2768"
+      "src": "aemter.c:2724"
     }
   ],
   "notes": [
-    "The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (spiel.c:6058-6062, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.",
+    "The last argument of cm_RequestAllocSpieler is the gender of the new character: gm_AllocSpieler writes it to byte +9, and the value 2 makes it roll gm_RandomMod(2) instead (spiel.c:6079-6083, SERVER 0x10018850 EXACT). The toggle therefore alternates the gender of outside candidates; amt_InitOfficeHolders passes 0, 1 or 2 (random) in the same position.",
     "The value is not saved. It restarts at 2 with each program start.",
     "When amt_GetRankLimits fails the function returns before touching the value."
   ]

@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_ApplyCharacterSeparation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
+| `ch_ApplyCharacterSeparation` | native disassembly | RELOC | GOLDTL `0x00402d00` | [`ch_ApplyCharacterSeparation.c`](../../../../src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c) |
 | `ch_UpdatePendingPositions` | C source | RELOC | GOLDTL `0x00403040` | [`ch_UpdatePendingPositions.c`](../../../../src/Develop/DieGildeAddOn/game/character_c/ch_UpdatePendingPositions.c) |
 | `ch_UpdateCharacterObjectPositions` | C source | RELOC | GOLDTL `0x00402ff0` | [`ch_UpdateCharacterObjectPositions.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateCharacterObjectPositions.c) |
 

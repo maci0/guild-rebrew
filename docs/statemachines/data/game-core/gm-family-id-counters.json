@@ -118,7 +118,7 @@
         "human++"
       ],
       "doc": "The sixteenth and last dynasty is founded.",
-      "src": "spiel.c:6199"
+      "src": "spiel.c:6220"
     },
     {
       "from": "open",
@@ -130,7 +130,7 @@
         "human++"
       ],
       "doc": "A dynasty is founded. Its low four bits select its dynasty record.",
-      "src": "spiel.c:6199"
+      "src": "spiel.c:6220"
     },
     {
       "from": "open",
@@ -142,7 +142,7 @@
         "other++"
       ],
       "doc": "A common family gets the next running number.",
-      "src": "spiel.c:6207"
+      "src": "spiel.c:6228"
     },
     {
       "from": "open",
@@ -152,7 +152,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "spiel.c:6203"
+      "src": "spiel.c:6224"
     },
     {
       "from": "full",
@@ -163,7 +163,7 @@
         "fam = 0xffff"
       ],
       "doc": "The founder is refused and gm_AllocSpieler returns 0xffff.",
-      "src": "spiel.c:6190"
+      "src": "spiel.c:6211"
     },
     {
       "from": "full",
@@ -175,7 +175,7 @@
         "other++"
       ],
       "doc": "Common families are not limited.",
-      "src": "spiel.c:6207"
+      "src": "spiel.c:6228"
     },
     {
       "from": "full",
@@ -185,7 +185,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "spiel.c:6203"
+      "src": "spiel.c:6224"
     },
     {
       "from": "*",
@@ -221,6 +221,6 @@
     }
   ],
   "notes": [
-    "Preset citizens (role 0x10) also draw from the common counter (spiel.c:5988). Children take the family word of a parent and do not touch the counters (spiel.c:6366)."
+    "Preset citizens (role 0x10) also draw from the common counter (spiel.c:6009). Children take the family word of a parent and do not touch the counters (spiel.c:6387)."
   ]
 }

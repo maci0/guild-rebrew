@@ -87,5 +87,5 @@ stateDiagram-v2
 - The clients use gm_AddTime with two while loops (sim.c:1302..1309). SERVER divides once and loops over the carry (sim.c:1264..1277), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1246..1255). All three give the same result.
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
 - gm_GetSeason and gm_PackGameTime in spiel.c (lines 217 and 252) are compiled for the servers only. The clients link their own copies from gm_GetSeason.c (GOLDTL 0x00500e20) and gm_PackGameTime.c (GOLDTL 0x00500d60), both EXACT in all three client editions; their bodies are statement for statement the same as the server ones (year % 4, and year + 0x578 with month season * 3 + 1).
-- gm_DaytimeMinutesBetween (spiel.c:7019) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
+- gm_DaytimeMinutesBetween (spiel.c:7040) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
 - Buildings of prototype 4 to 7 store a copy of the clock block when they are created (spiel.c:3279).

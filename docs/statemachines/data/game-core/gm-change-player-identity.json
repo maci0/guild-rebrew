@@ -125,7 +125,7 @@
         "ret = -1"
       ],
       "doc": "The old head is unknown, nothing is changed.",
-      "src": "spiel.c:5683"
+      "src": "spiel.c:5704"
     },
     {
       "from": "lookup-from",
@@ -135,7 +135,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The old head of the family is found, so the handover can begin with his houses.",
-      "src": "spiel.c:5682"
+      "src": "spiel.c:5703"
     },
     {
       "from": "release-residences",
@@ -147,7 +147,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "The residences are with the town for the moment.",
-      "src": "spiel.c:5689"
+      "src": "spiel.c:5710"
     },
     {
       "from": "lookup-to",
@@ -158,7 +158,7 @@
         "ret = -2"
       ],
       "doc": "The heir is unknown. The residences have already gone to the town.",
-      "src": "spiel.c:5706"
+      "src": "spiel.c:5727"
     },
     {
       "from": "lookup-to",
@@ -168,7 +168,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The heir is found and takes over from the old head.",
-      "src": "spiel.c:5705"
+      "src": "spiel.c:5726"
     },
     {
       "from": "clear-offices",
@@ -178,7 +178,7 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "Offices do not pass to the heir.",
-      "src": "spiel.c:5713"
+      "src": "spiel.c:5734"
     },
     {
       "from": "build-records",
@@ -191,28 +191,28 @@
         "gm_GetOppositeStatIndex"
       ],
       "doc": "Both records are ready in local buffers.",
-      "src": "spiel.c:5715"
+      "src": "spiel.c:5736"
     },
     {
       "from": "swap-slots",
       "to": "reparent-objects",
       "event": "step",
       "doc": "The two people have changed places in the table.",
-      "src": "spiel.c:5746"
+      "src": "spiel.c:5767"
     },
     {
       "from": "reparent-objects",
       "to": "swap-relations",
       "event": "step",
       "doc": "Inventories point at the right owner again.",
-      "src": "spiel.c:5749"
+      "src": "spiel.c:5770"
     },
     {
       "from": "swap-relations",
       "to": "transfer-items",
       "event": "step",
       "doc": "Family links are consistent again.",
-      "src": "spiel.c:5760"
+      "src": "spiel.c:5781"
     },
     {
       "from": "transfer-items",
@@ -222,7 +222,7 @@
         "gm_AddObjekt"
       ],
       "doc": "The heir has the old head's money.",
-      "src": "spiel.c:5793"
+      "src": "spiel.c:5814"
     },
     {
       "from": "finish",
@@ -235,7 +235,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The old head is dead and kept in the family tree.",
-      "src": "spiel.c:5804"
+      "src": "spiel.c:5825"
     }
   ],
   "notes": [

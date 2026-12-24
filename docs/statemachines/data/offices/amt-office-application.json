@@ -343,7 +343,7 @@
         "applied = 0"
       ],
       "doc": "The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role.",
-      "src": "aemter.c:1078"
+      "src": "aemter.c:1034"
     },
     {
       "from": "registered",
@@ -353,7 +353,7 @@
         "applied = 0"
       ],
       "doc": "The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots.",
-      "src": "aemter.c:1513"
+      "src": "aemter.c:1469"
     }
   ],
   "notes": [

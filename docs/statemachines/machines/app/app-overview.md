@@ -120,7 +120,7 @@ stateDiagram-v2
 | `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
 | `io_FormatEntityNameMarkup` | C source | RELOC | GOLDTL `0x005186c0` | [`io_FormatEntityNameMarkup.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c) |
 | `io_OpenRegistryKey` | C source | RELOC | GOLDTL `0x004112b0` | [`io_OpenRegistryKey.c`](../../../../src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c) |
-| `io_FormatTextBuffer` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0051af00` | [`io_FormatTextBuffer.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c) |
+| `io_FormatTextBuffer` | native disassembly | RELOC | GOLDTL `0x0051af00` | [`io_FormatTextBuffer.c`](../../../../src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c) |
 | `main_RunRainierProtectionCheck` | C source | RELOC | GOLDTL `0x00544a90` | [`main_RunRainierProtectionCheck.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c) |
 
 ## Sub-machines

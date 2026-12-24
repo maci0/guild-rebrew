@@ -90,7 +90,7 @@ stateDiagram-v2
 | `gv_ExtendProductionTime` | C source | RELOC | GOLDTL `0x004f2880` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
 | `gv_UpdateGraveCondition` | C source | RELOC | GOLDTL `0x004f2d90` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
 | `gv_CheckSlotActive` | C source | EXACT | GOLDTL `0x004f15d0` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
-| `gv_UpdateGraveyardPlots` | native disassembly | NEAR_MATCHING | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
+| `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
 
 ## Sub-machines
 

@@ -22,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:2748) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty."
+      "doc": "Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:2704) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty."
     },
     {
       "name": "status",

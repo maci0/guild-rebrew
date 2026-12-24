@@ -327,6 +327,6 @@
   ],
   "notes": [
     "Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil.c (lines 30..90) shows the same control flow.",
-    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil.c:53 and :78 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
+    "The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil.c:62 and :88 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary."
   ]
 }

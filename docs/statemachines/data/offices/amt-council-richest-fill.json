@@ -125,14 +125,14 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The owners of the two building classes are collected as candidates.",
-      "src": "aemter.c:3601"
+      "src": "aemter.c:3557"
     },
     {
       "from": "gate",
       "to": "done",
       "guard": "found < 3 || candidates == 0",
       "doc": "Fewer than three such buildings or no fitting owner: the seats are left as they are.",
-      "src": "aemter.c:3655"
+      "src": "aemter.c:3611"
     },
     {
       "from": "gate",
@@ -141,14 +141,14 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "Enough candidates exist. Their wealth is compared.",
-      "src": "aemter.c:3689"
+      "src": "aemter.c:3645"
     },
     {
       "from": "pick",
       "to": "done",
       "guard": "!richer",
       "doc": "Nobody is richer than the current holder, so nothing changes.",
-      "src": "aemter.c:3697"
+      "src": "aemter.c:3653"
     },
     {
       "from": "pick",
@@ -163,7 +163,7 @@
         "amt_SendOfficeCommand"
       ],
       "doc": "Same class: the candidate gets the office of his class. The messages name the old holder's office byte.",
-      "src": "aemter.c:3701"
+      "src": "aemter.c:3657"
     },
     {
       "from": "pick",
@@ -179,7 +179,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Other class: the candidate gets the office of his class and the other office is emptied.",
-      "src": "aemter.c:3713"
+      "src": "aemter.c:3669"
     },
     {
       "from": "pick",
@@ -192,11 +192,11 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "Both seats were empty. The richest candidate takes the seat of his class and players are told.",
-      "src": "aemter.c:3728"
+      "src": "aemter.c:3684"
     }
   ],
   "notes": [
-    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3680). When the chosen id has no record the seats count as empty.",
+    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3636). When the chosen id has no record the seats count as empty.",
     "The commands are status 1 system commands and are not waited for.",
     "In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte."
   ]

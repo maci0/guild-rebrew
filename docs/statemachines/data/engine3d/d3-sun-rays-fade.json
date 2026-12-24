@@ -194,7 +194,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays are a little more visible than in the last frame.",
-      "src": "d3_UpdateSunRays.c:169"
+      "src": "d3_UpdateSunRays.c:167"
     },
     {
       "from": "fading-out",
@@ -223,7 +223,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays are a little weaker than in the last frame.",
-      "src": "d3_UpdateSunRays.c:175"
+      "src": "d3_UpdateSunRays.c:173"
     },
     {
       "from": "shown",
@@ -239,7 +239,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays follow the camera and turn toward the light by 0.0002 rad per update.",
-      "src": "d3_UpdateSunRays.c:184"
+      "src": "d3_UpdateSunRays.c:182"
     }
   ],
   "notes": [

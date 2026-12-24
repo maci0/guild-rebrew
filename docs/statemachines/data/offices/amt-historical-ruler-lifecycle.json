@@ -231,7 +231,7 @@
       "to": "vacant",
       "event": "command-applied",
       "doc": "The ruler slot is empty again and the next historical ruler can be spawned.",
-      "src": "aemter.c:1153"
+      "src": "aemter.c:1109"
     }
   ],
   "notes": [

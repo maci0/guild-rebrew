@@ -119,8 +119,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateActiveEntities` | native disassembly | NEAR_MATCHING | GOLDTL `0x004ff0f0` | [`gm_UpdateActiveEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c) |
-| `gm_TransferEntityBuildings` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005099e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_UpdateActiveEntities` | native disassembly | RELOC | GOLDTL `0x004ff0f0` | [`gm_UpdateActiveEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c) |
+| `gm_TransferEntityBuildings` | native disassembly | RELOC | GOLDTL `0x005099e0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_TransferDynastyEstate` | native disassembly | RELOC | GOLDTL `0x00509620` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ResetDynastySlot` | C source | RELOC | GOLDTL `0x005413d0` | [`gm_ResetDynastySlot.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c) |
 | `gm_UpdateEntityPregnancy` | C source | RELOC | GOLDTL `0x004ff490` | [`gm_UpdateEntityPregnancy.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c) |

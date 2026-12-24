@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gv_UpdateGraveyardPlots` | native disassembly | NEAR_MATCHING | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
+| `gv_UpdateGraveyardPlots` | native disassembly | RELOC | GOLDTL `0x004f3ef0` | [`gv_UpdateGraveyardPlots.c`](../../../../src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c) |
 | `gv_SendSpawnEntities` | C source | RELOC | GOLDTL `0x004f2e80` | [`gv_SendSpawnEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c) |
 | `he_NotifyContractDefault` | C source | RELOC | GOLDTL `0x005b2c60` | [`he_NotifyContractDefault.c`](../../../../src/Develop/DieGildeAddOn/game/he_NotifyContractDefault.c) |
 

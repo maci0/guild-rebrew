@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3snd_UpdateAmbientSources` | native disassembly | NEAR_MATCHING | GOLDTL `0x00419990` | [`d3snd_UpdateAmbientSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateAmbientSources.c) |
+| `d3snd_UpdateAmbientSources` | native disassembly | RELOC | GOLDTL `0x00419990` | [`d3snd_UpdateAmbientSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateAmbientSources.c) |
 | `d3snd_PlayAmbientVoice` | C source | RELOC | GOLDDETL `0x005009d0` | [`d3snd_PlayAmbientVoice.c`](../../../../src/Develop/Units/d3/d3snd_PlayAmbientVoice.c) |
 | `d3snd_UpdateSoundSources` | C source | RELOC | GOLDTL `0x00418e00` | [`d3snd_UpdateSoundSources.c`](../../../../src/Develop/Units/d3/d3snd_UpdateSoundSources.c) |
 | `d3snd_UpdateVoiceQueue` | C source | RELOC | GOLDTL `0x004c0b40` | [`d3snd_UpdateVoiceQueue.c`](../../../../src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c) |

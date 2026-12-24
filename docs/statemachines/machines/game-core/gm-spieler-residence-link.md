@@ -52,7 +52,7 @@ stateDiagram-v2
 | 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim.c:597` |
 | 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim.c:598` |
 | 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim.c:597` |
-| 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:6051` |
+| 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:6072` |
 | 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:6807` |
 | 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:6807` |
 | 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `command.c:6825` |
@@ -97,6 +97,6 @@ stateDiagram-v2
 ## Notes
 
 - When gm_AssignBuildingOwner (GoldTL 0x005059b0) moves a residence to another slot, it clears the old owner's home pointer if it names that building (0x00505a54-0x00505a5d) and does not search the old owner's remaining residences. A dynasty that owns a second residence, for example after the head changes identity and a house changes hands, stays without a home pointer until it is assigned another residence.
-- gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5720).
-- ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:430), gm_AllocSpieler clears both when a slot is taken (spiel.c:5916), and loading a game clears the field (loadsave.c:415, 2187, 2751).
+- gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5741).
+- ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:430), gm_AllocSpieler clears both when a slot is taken (spiel.c:5937), and loading a game clears the field (loadsave.c:415, 2187, 2751).
 - gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:3002). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here.

@@ -186,7 +186,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `hst_ParseContext` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004b2300` | [`hst_ParseContext.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseContext.c) |
+| `hst_ParseContext` | native disassembly | RELOC | GOLDTL `0x004b2300` | [`hst_ParseContext.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseContext.c) |
 | `hst_HandleBuergermeister` | C source | RELOC | GOLDTL `0x004ae2a0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
 | `hst_HandleBischof` | C source | RELOC | GOLDTL `0x004ae3c0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |
 | `hst_HandleRndGildenmeister` | C source | RELOC | GOLDTL `0x004ae4e0` | [`hst_person_token_handlers.c`](../../../../src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c) |

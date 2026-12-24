@@ -53,13 +53,13 @@ stateDiagram-v2
 | 0 | No drag | frame | `selected && left_held && right_held` | Release check | Both buttons went down. The cursor position is recorded as the drag origin and nothing moves yet. | `left = 1`<br>`right = 1` |  | `0x004496e8` |
 | 1 | No drag | frame | `selected && left_held` | Release check | The left button went down. The cursor position is recorded as the drag origin. | `left = 1` |  | `0x004496e8` |
 | 2 | No drag | frame | `selected && right_held` | Release check | The right button went down. The cursor position is recorded as the drag origin. | `right = 1` |  | `0x004497ea` |
-| 3 | Left drag: rotate | frame | `selected` | Release check | While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated. | `right = right_held ? 1 : right` | `d3_StepObjectBasisTransform` `d3_SetObjectRotation` | `d3_debug_object_input.c:96` |
-| 4 | Right drag: move | frame | `selected` | Release check | While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times. | `left = left_held ? 1 : left` | `d3_StepObjectBasisTransform` `d3_SetNodePosition` | `d3_debug_object_input.c:129` |
-| 5 | Both drags | frame | `selected` | Release check | Rotation and movement are applied in one transform step. |  | `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `d3_debug_object_input.c:197` |
+| 3 | Left drag: rotate | frame | `selected` | Release check | While the left button is still held, the cursor delta, scaled to pi per screen width or height, rotates the node; a frame with the flag set but the button up applies nothing. The three fixed view cameras and nodes without the field +0x218 cannot be rotated. | `right = right_held ? 1 : right` | `d3_StepObjectBasisTransform` `d3_SetObjectRotation` | `d3_debug_object_input.c:101` |
+| 4 | Right drag: move | frame | `selected` | Release check | While the right button is still held, the cursor delta moves the node; a frame with the flag set but the button up applies nothing. Faster mouse movement is amplified up to three times. | `left = left_held ? 1 : left` | `d3_StepObjectBasisTransform` `d3_SetNodePosition` | `d3_debug_object_input.c:131` |
+| 5 | Both drags | frame | `selected` | Release check | Rotation and movement are applied in one transform step. |  | `d3_StepObjectBasisTransform` `d3_SetNodePosition` `d3_SetObjectRotation` | `d3_debug_object_input.c:225` |
 | 6 | Release check | automatic | `(!left \|\| left_up) && (!right \|\| right_up)` | No drag | Every active drag ended. The lighting is recomputed once per released button so the moved node is lit correctly. | `left = 0`<br>`right = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a3b` |
 | 7 | Release check | automatic | `right && (!left \|\| left_up)` | Right drag: move | Only the right drag continues. If the left button was released the lighting is recomputed. | `left = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a3b` |
 | 8 | Release check | automatic | `left && (!right \|\| right_up)` | Left drag: rotate | Only the left drag continues. If the right button was released the lighting is recomputed. | `right = 0` | `UpdateSceneLighting` `d3_HandleDebugCameraHotkeys` | `0x00449a63` |
-| 9 | Release check | automatic |  | Both drags | Both buttons are still down. |  | `d3_HandleDebugCameraHotkeys` | `d3_debug_object_input.c:219` |
+| 9 | Release check | automatic |  | Both drags | Both buttons are still down. |  | `d3_HandleDebugCameraHotkeys` | `d3_debug_object_input.c:237` |
 
 ## Events
 
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_HandleDebugObjectInput` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
+| `d3_HandleDebugObjectInput` | native disassembly | RELOC | GOLDTL `0x00449630` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
 | `d3_SelectDebugLightAxis` | C source | RELOC | GOLDTL `0x00449600` | [`d3_debug_object_input.c`](../../../../src/Develop/Units/d3/d3_debug_object_input.c) |
 
 ## Notes
