@@ -64,7 +64,6 @@ D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float
 	D3_BOUNDS_BOX box;
 	D3_BOUNDS_FRAME* frame;
 	D3_BOUNDS_VERTEX* vertex;
-	D3_BOUNDS_VEC3* point;
 	int i;
 
 	if (n->vertex_count == 0) {
@@ -116,19 +115,37 @@ D3_BOUNDS_VERTEX* d3_ComputeNodeBoundsBox(char* object, D3_BOUNDS_MESH* n, float
 		for (i = 0; i < 8; i++, vertex++) {
 			vertex->x = corners[i][0] * matrix[0] + corners[i][1] * matrix[4] + corners[i][2] * matrix[8] + matrix[12];
 			vertex->y = corners[i][0] * matrix[1] + corners[i][1] * matrix[5] + corners[i][2] * matrix[9] + matrix[13];
-			vertex->z = corners[i][0] * matrix[2] + corners[i][1] * matrix[6] + corners[i][2] * matrix[10] + matrix[14];
+			vertex->z =
+				corners[i][0] * matrix[2] + (corners[i][1] * matrix[6] + corners[i][2] * matrix[10]) + matrix[14];
 		}
 	}
 	else {
 		vertex = n->vertices + n->vertex_count;
 		for (i = 0; i < 8; i++, vertex++) {
-			point = vertex->point;
-			vertex->x =
-				vertex->point->x * matrix[0] + vertex->point->y * matrix[4] + vertex->point->z * matrix[8] + matrix[12];
-			vertex->y = matrix[13] +
-						(vertex->point->x * matrix[1] + (vertex->point->y * matrix[5] + vertex->point->z * matrix[9]));
-			vertex->z = vertex->point->x * matrix[2] + vertex->point->y * matrix[6] + vertex->point->z * matrix[10] +
-						matrix[14];
+			float sum;
+			float factor;
+
+			factor = vertex->point->y;
+			sum = factor * matrix[4];
+			factor = matrix[0];
+			sum += factor * vertex->point->x;
+			factor = matrix[8];
+			sum += factor * vertex->point->z;
+			sum += matrix[12];
+			vertex->x = sum;
+			factor = vertex->point->z;
+			sum = factor * matrix[9];
+			factor = vertex->point->y;
+			sum += factor * matrix[5];
+			factor = matrix[1];
+			sum += factor * vertex->point->x;
+			sum += matrix[13];
+			vertex->y = sum;
+			sum = vertex->point->z * matrix[10];
+			sum += vertex->point->y * matrix[6];
+			sum += vertex->point->x * matrix[2];
+			sum += matrix[14];
+			vertex->z = sum;
 		}
 	}
 	return n->vertices + n->vertex_count;
