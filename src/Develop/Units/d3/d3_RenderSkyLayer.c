@@ -96,101 +96,111 @@ char d3_RenderSkyLayer(char* dome, char* layer)
 #else
 void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
 
-extern int d3_ViewportRect[4];
-#define SKY_VIEW_TOP ((int) d3_ViewportRect + 0x4)
-#define SKY_VIEW_RIGHT ((int) d3_ViewportRect + 0x8)
-#define SKY_VIEW_BOTTOM ((int) d3_ViewportRect + 0xc)
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float rhw;
+	unsigned int diffuse;
+	unsigned char specular[4];
+	float u;
+	float v;
+} SKY_VERTEX;
+
+typedef struct {
+	void* vertexBuffer;
+	void* indexBuffer;
+	unsigned char color[4];
+	int vertexCount;
+	int indexCount;
+	float angle;
+	char pad_18[0x18];
+	unsigned char visible[0x30];
+	unsigned char alpha[0x30];
+	float samples[0x30][4];
+} SKY_DOME;
+
+typedef struct {
+	float scale;
+	float uOffset;
+	char pad_08[0xc];
+	float vOffset;
+	float vScale;
+	char* texture;
+	char pad_20[6];
+	unsigned char flags;
+	char pad_27[3];
+	unsigned char alpha;
+} SKY_LAYER;
+
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDETL 0x0044e5c0 */
-char d3_RenderSkyLayer(char* dome, char* layer)
+char d3_RenderSkyLayer(SKY_DOME* dome, SKY_LAYER* layer)
 {
-	void* obj;
-	char* vt;
 	float x;
 	float y;
 	float scale;
 	float xstep;
 	float ystep;
+	float f;
 	unsigned char col[4];
-	char* buf;
+	SKY_VERTEX* buf;
+	int i;
 	int row;
-	int col_idx;
+	int column;
 	int shade;
-	float* uv;
-	if (dome != 0 && *(int*) (dome + 0xc) > 0 && layer != 0 && *(int*) (layer + 0x1c) != 0) {
-		scale = *(float*) layer * 0.5f;
+
+	if (dome != 0 && dome->vertexCount > 0 && layer != 0 && layer->texture != 0) {
+		scale = layer->scale * 0.5f;
 		scale = scale * 0.31830987334251404f;
-		if (((unsigned char*) layer)[0x2a] == 0) {
+		if (layer->alpha == 0) {
 			return 1;
 		}
-		obj = d3_Direct3DDevice8;
-		vt = (char*) *(int*) obj;
-		(*(void(__stdcall**)(void*, int, int))(vt + 0xf4))(obj, 0, *(int*) (*(int*) (layer + 0x1c) + 0x50));
-		d3_SetRenderMaterialState(
-			((unsigned char*) layer)[0x2a],
-			((unsigned char*) layer)[0x26] & 1,
-			0,
-			(((unsigned char*) layer)[0x26] >> 1) & 1,
-			0
-		);
-		if (((unsigned char*) layer)[0x26] & 1) {
-			shade = ((unsigned char*) dome)[0xb];
-			col[2] = ((((unsigned char*) dome)[0xa] * shade) >> 8);
-			col[1] = ((((unsigned char*) dome)[9] * shade) >> 8);
-			col[0] = ((((unsigned char*) dome)[8] * shade) >> 8);
+		((void(__stdcall*)(void*, int, int))(
+			*(void***) d3_Direct3DDevice8
+		)[0xf4 / 4])(d3_Direct3DDevice8, 0, *(int*) (layer->texture + 0x50));
+		d3_SetRenderMaterialState(layer->alpha, layer->flags & 1, 0, (layer->flags >> 1) & 1, 0);
+		if (layer->flags & 1) {
+			shade = dome->color[3];
+			col[2] = (dome->color[2] * shade) >> 8;
+			col[1] = (dome->color[1] * shade) >> 8;
+			col[0] = (dome->color[0] * shade) >> 8;
 		}
 		else {
-			*(unsigned int*) col = (((((unsigned char*) layer)[0x2a] << 8) | ((unsigned char*) dome)[0xa]) << 8 |
-									((unsigned char*) dome)[9])
-									   << 8 |
-								   ((unsigned char*) dome)[8];
+			*(unsigned int*) col = (((layer->alpha << 8 | dome->color[2]) << 8) | dome->color[1]) << 8 | dome->color[0];
 		}
-		xstep = 0.1428571492433548f * ((float) (*(int*) SKY_VIEW_RIGHT - d3_ViewportRect[0]));
-		ystep = (float) (*(int*) SKY_VIEW_BOTTOM - *(int*) SKY_VIEW_TOP) * 0.2f;
-		obj = *(void**) dome;
-		(*(void(__stdcall**)(void*, int, int, void**, int))(*(int*) obj + 0x2c))(
-			obj,
-			0,
-			*(int*) (dome + 0xc) << 5,
-			(void**) &buf,
-			0x2000
-		);
-		row = 0;
-		y = *(int*) SKY_VIEW_TOP;
-		uv = (float*) (dome + 0x94);
-		do {
+		xstep = (float) (d3_ViewportRect[2] - d3_ViewportRect[0]);
+		xstep *= 0.1428571492433548f;
+		ystep = (float) (d3_ViewportRect[3] - d3_ViewportRect[1]) * 0.2f;
+		((void(__stdcall*)(void*, int, int, void**, int))(
+			*(void***) dome->vertexBuffer
+		)[0x2c / 4])(dome->vertexBuffer, 0, dome->vertexCount << 5, (void**) &buf, 0x2000);
+		y = d3_ViewportRect[1];
+		for (row = 0; row < 6; row++) {
 			x = d3_ViewportRect[0];
-			for (col_idx = 8; col_idx != 0; col_idx--, row++) {
-				if (dome[0x30 + row] != 0) {
-					*(float*) (buf + 0x20 * (row)) = x;
-					*(float*) (buf + 0x20 * (row) + 4) = y;
-					*(float*) (buf + 0x20 * (row) + 8) = 1.0f;
-					*(float*) (buf + 0x20 * (row) + 0xc) = 1.0f;
-					*(unsigned int*) (buf + 0x20 * (row) + 0x10) = *(unsigned int*) col;
-					buf[0x20 * (row) + 0x17] = dome[0x60 + row];
-					*(float*) (buf + 0x20 * (row) + 0x18) =
-						(uv[2] + *(float*) (dome + 0x14)) * scale + *(float*) (layer + 4);
-					*(float*) (buf + 0x20 * (row) + 0x1c) =
-						-(*(float*) (layer + 0x18) * uv[0]) + *(float*) (layer + 0x14);
+			for (column = 0; column < 8; column++) {
+				i = row * 8 + column;
+				if (dome->visible[i] != 0) {
+					buf[i].x = x;
+					buf[i].y = y;
+					buf[i].z = 1.0f;
+					buf[i].rhw = 1.0f;
+					buf[i].diffuse = *(unsigned int*) col;
+					buf[i].specular[3] = dome->alpha[i];
+					buf[i].u = (dome->samples[i][3] + dome->angle) * scale + layer->uOffset;
+					f = layer->vScale * dome->samples[i][1];
+					f = -f;
+					buf[i].v = f + layer->vOffset;
 				}
 				x += xstep;
-				uv += 4;
 			}
 			y += ystep;
-		} while (row < 0x30);
-		obj = *(void**) dome;
-		(*(void(__stdcall**)(void*))(*(int*) obj + 0x30))(obj);
-		if (*(int*) (dome + 0xc) != 0 && *(int*) (dome + 0x10) != 0) {
-			obj = d3_Direct3DDevice8;
-			vt = (char*) *(int*) obj;
-			(*(void(__stdcall**)(void*, int, int, int, int, int))(vt + 0x11c))(
-				obj,
-				4,
-				0,
-				*(int*) (dome + 0xc),
-				0,
-				*(int*) (dome + 0x10) / 3
-			);
+		}
+		((void(__stdcall*)(void*))(*(void***) dome->vertexBuffer)[0x30 / 4])(dome->vertexBuffer);
+		if (dome->vertexCount != 0 && dome->indexCount != 0) {
+			((void(__stdcall*)(void*, int, int, int, int, int))(
+				*(void***) d3_Direct3DDevice8
+			)[0x11c / 4])(d3_Direct3DDevice8, 4, 0, dome->vertexCount, 0, dome->indexCount / 3);
 		}
 		return 1;
 	}
