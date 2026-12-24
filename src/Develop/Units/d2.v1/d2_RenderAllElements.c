@@ -535,13 +535,10 @@ void d2_RenderAllElements(void)
 void d2_RenderAllElements(int clearAll)
 {
 	D2_CLIENT_VIEWPORT viewport;
-	D2_RENDER_CLIP_RECT borders[2];
-	char buf[64];
 	D2_CONTROL_TL* e;
 	D2_CONTROL_TL* frame;
 	D2_WIN_VIEW_TL* win;
 	char* data;
-	float scale;
 	int i;
 	int n;
 	int x;
@@ -585,6 +582,8 @@ void d2_RenderAllElements(int clearAll)
 		);
 	}
 	else {
+		D2_RENDER_CLIP_RECT borders[2];
+
 		n = 0;
 		if (g_1052be4 > 0) {
 			borders[0].left = 0;
@@ -672,7 +671,8 @@ void d2_RenderAllElements(int clearAll)
 					}
 				}
 				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
-					scale = d2_SpriteQuadScaleTable[e->value_080];
+					float scale = d2_SpriteQuadScaleTable[e->value_080];
+
 					if (e->value_03c) {
 						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, 0, scale, 1);
 					}
@@ -719,7 +719,8 @@ void d2_RenderAllElements(int clearAll)
 					e->value_03c = 1;
 				}
 				if (e->value_080 != 0 && e->value_080 != 1 && e->value_080 != -1) {
-					scale = d2_SpriteQuadScaleTable[e->value_080];
+					float scale = d2_SpriteQuadScaleTable[e->value_080];
+
 					if (e->value_03c) {
 						d2_DrawScaledSpriteQuad(x, y, d2_ScreenSurface, e->data, e->value_088, scale, 1);
 					}
@@ -747,6 +748,8 @@ void d2_RenderAllElements(int clearAll)
 						d2_DrawDimmedSpriteFrame(x, y, d2_ScreenSurface, data, e->value_088);
 						d2_SetClipRect(left, top, right, bottom);
 						if (d2_CurrentElementId != e->value_000) {
+							char buf[64];
+
 							sprintf(buf, "%i%%", (int) ((e->value_1f4.real > 1.0 ? 1.0 : e->value_1f4.real) * 100.0));
 							d2_SelectFont(d2_DefaultFont + 1);
 							d2_DrawWordWrappedText(
