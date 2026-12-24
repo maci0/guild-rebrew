@@ -97,7 +97,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	int window_offset;
 	char* vorlage;
 	char* wort;
-	int ergebnis;
+	char* praefix;
 	int stellen;
 	int zufall;
 	int k;
@@ -188,17 +188,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 1 || grammatik_zustand == 2) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
 							}
 							else {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
+								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_u);
-								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_u, muster);
+								sprintf(zwischen_buf, "%s %s %s", praefix, slot_u, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
@@ -207,17 +207,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 3 || grammatik_zustand == 4) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
 							}
 							else {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
+								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_b);
-								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_b, muster);
+								sprintf(zwischen_buf, "%s %s %s", praefix, slot_b, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
@@ -226,17 +226,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 5 || grammatik_zustand == 6) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
 							}
 							else {
-								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
+								praefix = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
+								sprintf(zwischen_buf, "%s %s", praefix, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_e);
-								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_e, muster);
+								sprintf(zwischen_buf, "%s %s %s", praefix, slot_e, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
