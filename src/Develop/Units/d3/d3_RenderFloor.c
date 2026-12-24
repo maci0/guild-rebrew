@@ -331,34 +331,34 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 							upper = &vertex[i * nx + j];
 							lower = &vertex[(i + 1) * nx + j];
 							if (tile & 0x80) {
+								face[0].diagonal = 0;
 								face[0].texture = face[1].texture = texture;
 								offset = variant * sizeof(d3_FloorTileUvs[0]);
 								face[0].vertices[0] = lower;
 								face[0].vertices[1] = upper;
 								face[0].vertices[2] = upper + 1;
-								face[0].diagonal = 0;
 								face[1].vertices[0] = upper + 1;
 								face[1].vertices[1] = lower + 1;
 								face[1].vertices[2] = lower;
 								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 0);
 								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 24);
-								chunk->face_count += 2;
 								face += 2;
+								chunk->face_count += 2;
 							}
 							else {
+								face[0].diagonal = 1;
 								face[0].texture = face[1].texture = texture;
 								offset = variant * sizeof(d3_FloorTileUvs[0]);
 								face[0].vertices[0] = upper;
 								face[0].vertices[1] = lower + 1;
 								face[0].vertices[2] = lower;
-								face[0].diagonal = 1;
 								face[1].vertices[0] = upper;
 								face[1].vertices[1] = upper + 1;
 								face[1].vertices[2] = lower + 1;
 								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 48);
 								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 72);
-								chunk->face_count += 2;
 								face += 2;
+								chunk->face_count += 2;
 							}
 						}
 						cell += floor->side / step;
