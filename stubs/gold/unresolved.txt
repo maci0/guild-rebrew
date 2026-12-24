@@ -10381,13 +10381,6 @@ vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_f8f3a
 nt_InitBroadcastSocket.c.obj : error LNK2001: unresolved external symbol _nt_BroadcastAddr
 nt_SendBroadcast.c.obj : error LNK2001: unresolved external symbol _nt_BroadcastAddr
 nt_InitBroadcastSocket.c.obj : error LNK2001: unresolved external symbol _nt_BroadcastBindAddr
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_PacketStats
-net.c.obj : error LNK2001: unresolved external symbol _nt_WsaInitialized
-net.c.obj : error LNK2001: unresolved external symbol _nt_LastRecvSequence
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_LabelCount
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_LabelDepths
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_LabelEntryIndices

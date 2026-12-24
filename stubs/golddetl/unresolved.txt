@@ -1640,13 +1640,6 @@ tr_AllocTraceBuffer.c.obj : error LNK2001: unresolved external symbol _err_Trace
 tr_AllocTraceBuffer.c.obj : error LNK2001: unresolved external symbol _err_TraceStackTop
 tr_AllocTraceBuffer.c.obj : error LNK2001: unresolved external symbol _err_TraceStackBase
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_102ce50
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_PacketStats
-net.c.obj : error LNK2001: unresolved external symbol _nt_WsaInitialized
-net.c.obj : error LNK2001: unresolved external symbol _nt_LastRecvSequence
 nt_InitBroadcastSocket.c.obj : error LNK2001: unresolved external symbol _nt_BroadcastAddr
 nt_InitBroadcastSocket.c.obj : error LNK2001: unresolved external symbol _nt_BroadcastBindAddr
 vfs_text.c.obj : error LNK2001: unresolved external symbol _txt_TextRecords

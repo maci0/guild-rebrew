@@ -123,11 +123,6 @@ VAR _msx_ThreadStopFlag, 0x6325c0
 VAR _msx_TrackDriver, 0x6325c4
 VAR _msx_AmbientDriver, 0x6325c8
 VAR _msx_Tracks, 0x6325d0
-VAR _nt_WsaInitialized, 0x633160
-VAR _nt_ReceivedBytes, 0x633174
-VAR _nt_ReceivedPacketCount, 0x633178
-VAR _nt_SentBytes, 0x63317c
-VAR _nt_SentPacketCount, 0x633180
 VAR _ch_PathUseForwardSearch, 0x633184
 VAR _sb_MaxSampleMemory, 0x633190
 VAR _MemUsed, 0x633194
@@ -1718,8 +1713,6 @@ VAR _g_1460ab8, 0x1460ab8
 VAR _ch_PathGoalNode, 0x1460abc
 VAR _ch_PathMeetNode, 0x1460abe
 VAR _ch_PathHeuristicScale, 0x1460ac0
-VAR _nt_LastRecvSequence, 0x1460ac4
-VAR _nt_PacketStats, 0x1460b00
 VAR _msx_TrackPath, 0x14611a0
 VAR _msx_NullTrack, 0x14612a0
 VAR _msx_TrackLock, 0x14613e0

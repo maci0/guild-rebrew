@@ -1760,16 +1760,8 @@ msx.c.obj : error LNK2001: unresolved external symbol _msx_TrackLogBuffer
 msx.c.obj : error LNK2001: unresolved external symbol _msx_LastReportedDelayPeak
 msx.c.obj : error LNK2001: unresolved external symbol _msx_MasterFadeStartTime
 msx.c.obj : error LNK2001: unresolved external symbol _msx_Tracks
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_SentPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedBytes
-net.c.obj : error LNK2001: unresolved external symbol _nt_ReceivedPacketCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_PacketStats
-net.c.obj : error LNK2001: unresolved external symbol _nt_WsaInitialized
-net.c.obj : error LNK2001: unresolved external symbol _nt_LocalIpString
 net.c.obj : error LNK2001: unresolved external symbol _cm_LastSyncCount
 command.c.obj : error LNK2001: unresolved external symbol _cm_LastSyncCount
-net.c.obj : error LNK2001: unresolved external symbol _nt_LastRecvSequence
 FindPath.c.obj : error LNK2001: unresolved external symbol _ch_PathUseForwardSearch
 RunBidirectionalPathSearch.c.obj : error LNK2001: unresolved external symbol _ch_PathMeetNode
 RunForwardPathSearch.c.obj : error LNK2001: unresolved external symbol _ch_PathMeetNode

@@ -2390,9 +2390,9 @@ file = "src/Develop/Units/net/net.c"
 name = "nt_WsaInitialized"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 size = 4
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -2406,16 +2406,15 @@ built_va = "0x769990"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633174"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ReceivedBytes"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633174".verification]
 status = "DISPLACED"
@@ -2426,16 +2425,15 @@ built_va = "0x76996c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633178"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ReceivedPacketCount"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633178".verification]
 status = "DISPLACED"
@@ -2446,16 +2444,15 @@ built_va = "0x769970"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0063317c"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_SentBytes"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x0063317c".verification]
 status = "DISPLACED"
@@ -2466,16 +2463,15 @@ built_va = "0x769984"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633180"]
-file = "src/Develop/Units/net/net.h"
+file = "src/Develop/Units/net/net.c"
 name = "nt_SentPacketCount"
 kind = "GLOBAL"
-type = "int"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x00633180".verification]
 status = "DISPLACED"
@@ -4742,9 +4738,9 @@ file = "src/Develop/Units/net/net.c"
 name = "nt_Connection"
 kind = "GLOBAL"
 type = "NT_CONNECTION"
-section = ".data"
-updated_by = "rehome"
-updated_at = "2026-12-24T19:53:37+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 size = 24
 storage_kind = "object"
 moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
@@ -4779,16 +4775,15 @@ built_va = "0x7692b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460b00"]
-file = "src/Develop/Units/net/net.h"
-name = "nt_PacketStats"
+file = "src/Develop/Units/net/net.c"
+name = "nt_PacketCounts"
 kind = "GLOBAL"
-type = "int[0x6a][4]"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+type = "unsigned int[106][4]"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 section = ".bss"
 size = 1696
 storage_kind = "object"
-status = "DISPLACED"
 
 ["GOLD.0x01460b00".verification]
 status = "DISPLACED"
@@ -29844,11 +29839,12 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "nt_Connection"
 type = "NT_CONNECTION"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:36+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 size = 24
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x0068a9d8"]
 kind = "GLOBAL"
@@ -31334,53 +31330,58 @@ updated_at = "2026-12-08T16:01:13+00:00"
 
 ["GOLDTL.0x014cbcc0"]
 kind = "GLOBAL"
-name = "nt_PacketStats"
-type = "int[0x6a][4]"
-section = ".data"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
+section = ".bss"
 size = 1696
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d58"]
 kind = "GLOBAL"
 name = "nt_ReceivedPacketCount"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d54"]
 kind = "GLOBAL"
 name = "nt_ReceivedBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d60"]
 kind = "GLOBAL"
 name = "nt_SentPacketCount"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d5c"]
 kind = "GLOBAL"
 name = "nt_SentBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x00662374"]
 kind = "GLOBAL"
@@ -31407,11 +31408,12 @@ backing = "nt_Connection"
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:46:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7e8c"]
 kind = "GLOBAL"
@@ -33737,11 +33739,12 @@ section = ".data"
 kind = "GLOBAL"
 name = "nt_Connection"
 type = "NT_CONNECTION"
-section = ".data"
+section = ".bss"
 size = 24
 updated_by = "data"
-updated_at = "2026-12-23T21:26:50+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x00615308"]
 kind = "GLOBAL"
@@ -33768,21 +33771,23 @@ backing = "nt_Connection"
 kind = "GLOBAL"
 name = "nt_WsaInitialized"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:47:40+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x0066107c"]
 kind = "GLOBAL"
 name = "nt_SentBytes"
-type = "int"
-section = ".data"
+type = "unsigned int"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-11T15:47:40+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x0066109c"]
 kind = "GLOBAL"
@@ -37667,7 +37672,9 @@ name = "str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe"
 size = 70
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EG@KJGH@nt_Recv?$CI?$CJ?3?5Lost?5a?5Command?0?5cmd?9?$DO@"
 
 ["GOLDTL.0x00678e94"]
 type = "char[13]"
@@ -40616,7 +40623,9 @@ name = "dbl_100_0"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDTL.0x00662cc0"]
 type = "double"
@@ -40752,7 +40761,9 @@ name = "str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn"
 size = 64
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EA@MBEP@nt_Recv?$CI?$CJ?3?5Received?5Sync?0?5cmd?9?$DOC@"
 
 ["GOLDTL.0x00679000"]
 type = "char[14]"
@@ -43921,7 +43932,9 @@ name = "str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn"
 size = 100
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0GE@JKNJ@nt_Recv?$CI?$CJ?3?5Received?5a?5Command?5wi@"
 
 ["GOLDTL.0x006790b0"]
 type = "char[3]"
@@ -50428,9 +50441,10 @@ type = "double"
 name = "dbl_100_0"
 size = 8
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLD.0x005eba38".verification]
 status = "DISPLACED"
@@ -58313,7 +58327,9 @@ name = "str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe"
 size = 70
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EG@KJGH@nt_Recv?$CI?$CJ?3?5Lost?5a?5Command?0?5cmd?9?$DO@"
 
 ["GOLDDETL.0x00623cac"]
 type = "char[13]"
@@ -60951,7 +60967,9 @@ name = "dbl_100_0"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDDETL.0x00615bc0"]
 type = "double"
@@ -61056,7 +61074,9 @@ name = "str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn"
 size = 64
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0EA@MBEP@nt_Recv?$CI?$CJ?3?5Received?5Sync?0?5cmd?9?$DOC@"
 
 ["GOLDDETL.0x00625530"]
 type = "char[12]"
@@ -63959,7 +63979,9 @@ name = "str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn"
 size = 100
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0GE@JKNJ@nt_Recv?$CI?$CJ?3?5Received?5a?5Command?5wi@"
 
 ["GOLDDETL.0x00623de4"]
 type = "char[3]"
@@ -86677,11 +86699,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
 storage_kind = "object"
-status = "DISPLACED"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLD.0x01460ac4".verification]
 status = "DISPLACED"
@@ -95143,9 +95165,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "char[16]"
 name = "nt_LocalIpString"
 size = 16
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x006b7d64"]
 type = "int"
@@ -99797,10 +99821,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T15:51:59+00:00"
+updated_at = "2026-12-24T23:34:42+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDTL.0x014cbca8"]
 type = "unsigned char *"
@@ -112328,10 +112353,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "nt_LastRecvSequence"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T15:53:20+00:00"
+updated_at = "2026-12-24T23:34:39+00:00"
 storage_kind = "object"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDETL.0x01470ba8"]
 type = "unsigned char *"
@@ -142841,7 +142867,9 @@ type = "double"
 size = 8
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+storage_kind = "literal"
+link_symbol = "__real@4059000000000000"
 
 ["GOLDDE.0x005eba40"]
 name = "vfs_ArchiveExtensions"
@@ -154747,51 +154775,56 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "nt_WsaInitialized"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633174"]
 name = "nt_ReceivedBytes"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633178"]
 name = "nt_ReceivedPacketCount"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x0063317c"]
 name = "nt_SentBytes"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633180"]
 name = "nt_SentPacketCount"
-type = "int"
+type = "unsigned int"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x00633184"]
 name = "ch_PathUseForwardSearch"
@@ -162330,20 +162363,22 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "nt_LastRecvSequence"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae0"]
 name = "nt_Connection"
 type = "NT_CONNECTION"
 size = 24
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-23T21:26:45+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x01460ae4"]
 name = "nt_RecvBuffer"
@@ -162408,14 +162443,15 @@ updated_at = "2026-12-23T21:26:45+00:00"
 backing = "nt_Connection"
 
 ["GOLDDE.0x01460b00"]
-name = "nt_PacketStats"
-type = "int[0x6a][4]"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
 size = 1696
 section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:36+00:00"
+file = "src/Develop/Units/net/net.c"
 
 ["GOLDDE.0x014611a0"]
 name = "msx_TrackPath"
@@ -182845,16 +182881,31 @@ size = 4
 name = "nt_ReceivedBytes"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x00661078"]
 name = "nt_ReceivedPacketCount"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x00661080"]
 name = "nt_SentPacketCount"
 type = "unsigned int"
 size = 4
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x006611dc"]
 name = "evt_WaitingScriptTask"
@@ -187428,9 +187479,14 @@ type = "float"
 size = 4
 
 ["GOLDDETL.0x01470bc0"]
-name = "nt_PacketStats"
-type = "unsigned int[424]"
+name = "nt_PacketCounts"
+type = "unsigned int[106][4]"
 size = 1696
+storage_kind = "object"
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"
 
 ["GOLDDETL.0x01471260"]
 name = "msx_TrackPath"
@@ -190546,3 +190602,30 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
+
+["GOLD.0x00633164"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:31+00:00"
+
+["GOLDDE.0x00633164"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:36+00:00"
+
+["GOLDDETL.0x00661064"]
+storage_kind = "object"
+name = "nt_LocalIpString"
+size = 16
+section = ".bss"
+file = "src/Develop/Units/net/net.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:39+00:00"

@@ -5,7 +5,7 @@
  * Header name and placement are reconstructed from network users. */
 #ifndef CLIENT_NET_STATS_H
 #define CLIENT_NET_STATS_H
-extern unsigned int nt_PacketStats[0x6a][4];
+extern unsigned int nt_PacketCounts[0x6a][4];
 extern unsigned int nt_ReceivedPacketCount;
 extern unsigned int nt_ReceivedBytes;
 extern unsigned int nt_SentPacketCount;
