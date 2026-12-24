@@ -457,7 +457,55 @@ read_pixels:
 				}
 			}
 			else {
-				memset(pixels + row * bih.biWidth + col, pair[1], pair[0]);
+				char* fill_dst;
+				int fill;
+				int fill_len;
+
+				fill = pair[1];
+				fill_len = pair[0];
+				fill_dst = pixels + row * bih.biWidth + col;
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) (fill_dst);
+					int fill_len_ = (int) (fill_len);
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = (char) (fill);
+					}
+				}
+#else
+				/* Block fill: zero (or, for the value variant, fill with the low byte
+				 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+				 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+				 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+				 * it sees used. Asm because the original likely used an inline asm
+				 * fill macro, and no MSVC 6 memset spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, fill_dst     ; edi = destination
+					mov eax, fill         ; eax = fill value
+					mov ebx, fill_len     ; ebx = byte count
+					mov ah, al            ; replicate the fill byte into ah
+					shl eax, 0x10         ; move the two fill bytes to the high word
+					mov ecx, eax          ; copy them
+					shr ecx, 0x10         ; back down to the low word
+					add eax, ecx          ; eax = fill byte in all four bytes
+					lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+					and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx          ; bytes left after the head
+					jle short RleFillTail ; too short for the aligned path: do it all bytewise
+					rep stosb             ; fill one byte at a time
+					mov ecx, ebx          ; ecx = bytes after the head
+					and ebx, 3            ; ebx = tail bytes
+					shr ecx, 2            ; ecx = whole dwords
+					rep stosd             ; fill four bytes at a time
+				RleFillTail:
+					add ecx, ebx          ; ecx = remaining bytes
+					rep stosb             ; fill one byte at a time
+				}
+				/* clang-format on */
+#endif
 				col += pair[0];
 			}
 		}

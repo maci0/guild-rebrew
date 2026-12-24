@@ -479,15 +479,10 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 							fenster
 						);
 						if (p[2] == '[') {
-#if !defined(REBREW_GOLD)
 							char* zp;
 							int zn;
-#endif
 
 							s = p + 3;
-#if defined(REBREW_GOLD)
-							memset(bufs.dup, 0, 0x200);
-#else
 							zn = 0x200;
 							zp = bufs.dup;
 							/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
@@ -529,7 +524,6 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 								rep stosb            ; fill one byte at a time
 							}
 							/* clang-format on */
-#endif
 #endif
 							e = strchr(s, ']');
 							if (!e) {
@@ -631,15 +625,10 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				}
 				else if ((p[1] == 't') || (p[1] == 'a') || (p[1] == 'n')) {
 					if (p[2] == '[') {
-#if !defined(REBREW_GOLD)
 						char* zp;
 						int zn;
-#endif
 
 						s = p + 3;
-#if defined(REBREW_GOLD)
-						memset(bufs.buf, 0, 0x80);
-#else
 						zn = 0x80;
 						zp = bufs.buf;
 						/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
@@ -681,7 +670,6 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 							rep stosb            ; fill one byte at a time
 						}
 						/* clang-format on */
-#endif
 #endif
 						MARKUP_ITEM_FIELD(img, value_04c, value_05c) = 1;
 						MARKUP_ITEMS[img].font = MARKUP_POS(slot, 0x27c, 0x28c);
