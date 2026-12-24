@@ -2,11 +2,17 @@
 #if defined(REBREW_GOLD)
 /* Gold's function has no parameter. The prototype in d2_gui.h stays: other files' register choice depends on it. */
 #define d2_RenderAllElements d2_RenderAllElementsTl
+/* Gold passes the frame index of the shape helpers as a byte. */
+#define d2_DrawShapeFrameDispatch d2_DrawShapeFrameDispatchInt
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #undef d2_RenderAllElements
+#undef d2_DrawShapeFrameDispatch
 void d2_RenderAllElements(void);
+int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned char frameIdx);
+#include "Develop/Units/d2.v1/anim_slot.h"
+#include "Develop/Units/d2.v1/gold_window.h"
 #endif
 #include "Develop/Units/d2.v1/shp_shape_header.h"
 
@@ -31,10 +37,15 @@ extern int d2_RenderedFrameCounter;
 extern int d2_TooltipTargetElemId;
 extern void* d2_TooltipTargetElement;
 extern void** d2_ZOrderStack;
+extern int d2_GoldUiDrawingSurface;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
+extern int d2_LastTextHeight;
+extern unsigned char g_5fe71c;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char c);
-int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
 int d2_GetResourceBankEntry(int obj, unsigned int idx);
 int d2_FindResourceByName(const char* name);
 int d2_SelectFont(int font);
@@ -77,458 +88,413 @@ extern void d2_NoOp();
 /* ADDRESS: GOLDDE 0x0046d3d0 */
 void d2_RenderAllElements(void)
 {
-	char buf[40];
-	char* ent;
-	char* child;
-	char* e2;
-	char* font;
+	char buf[64];
+	D2_CONTROL_VIEW_GOLD* e;
+	D2_CONTROL_VIEW_GOLD* frame;
+	GOLD_GUI_WINDOW* win;
+	char* bank;
+	char* data;
 	int i;
-	int dx;
-	int dy;
+	int x;
+	int y;
 	int left;
 	int right;
 	int top;
 	int bottom;
 	int bx;
 	int by;
-	int t;
+	int tx;
+	int ty;
 	int flags;
-	int v;
-	int y2;
+	int font;
+	int split;
 	int w2;
 	int h2;
-	int surf;
-	float f;
-	char* bank;
-	char* entry;
 
-	i = 0;
 	d2_TooltipTargetElemId = 0;
 	d2_TooltipTargetElement = 0;
 	d2_UpdateAnimations();
-	if (!*(char**) d2_ZOrderStack) {
-		goto done_loop;
-	}
-	while (1) {
-		if (i >= 0x2fe) {
-			goto done_loop;
-		}
-		ent = ((char**) d2_ZOrderStack)[i];
-		dx = ((D2_CONTROL_VIEW_GOLD*) ent)->x;
-		dy = ((D2_CONTROL_VIEW_GOLD*) ent)->y;
-		if ((!((D2_CONTROL_VIEW_GOLD*) ent)->f_40.s32 || !*(int*) (((D2_CONTROL_VIEW_GOLD*) ent)->f_40.p + 0x198)) &&
-			((D2_CONTROL_VIEW_GOLD*) ent)->used && !((D2_CONTROL_VIEW_GOLD*) ent)->f_38) {
-			top = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_top;
-			left = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_left;
-			right = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_right;
-			bottom = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_bottom;
-			child = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.p;
-			while (child) {
+	for (i = 0; d2_ZOrderStack[i] && i < 0x2fe; i++) {
+		e = (D2_CONTROL_VIEW_GOLD*) d2_ZOrderStack[i];
+		x = e->x;
+		y = e->y;
+		if ((!e->f_40.s32 || !*(int*) (e->f_40.p + 0x198)) && e->used && !e->f_38) {
+			left = e->clip_left;
+			right = e->clip_right;
+			top = e->clip_top;
+			bottom = e->clip_bottom;
+			for (win = (GOLD_GUI_WINDOW*) e->parent.p; win; win = (GOLD_GUI_WINDOW*) frame->parent.p) {
 				bx = 0;
 				by = 0;
-				if ((*(unsigned char*) (child + 0x0c) & 4) && !ent[0x6e]) {
-					bank = d2_GetResourceData(*(int*) (child + 0x278));
-					entry = (char*) d2_GetResourceBankEntry((int) bank, 4);
-					by = ((SHP_SHAPE_HEADER*) entry)->f_a.u16;
-					entry = (char*) d2_GetResourceBankEntry((int) bank, 6);
-					bx = ((SHP_SHAPE_HEADER*) entry)->f_6.u16;
+				if ((win->window_flags & 4) && !e->f_6e) {
+					bank = d2_GetResourceData(*(int*) &win->unk_270[8]);
+					by = ((SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 4))->f_a.u16;
+					bx = ((SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 6))->f_6.u16;
 				}
-				e2 = (char*) d2_Controls + *(int*) (child + 0x26c) * 0x2ec;
-				if (left <= ((D2_CONTROL_VIEW_GOLD*) e2)->clip_left + bx) {
-					left = ((D2_CONTROL_VIEW_GOLD*) e2)->clip_left + bx;
+				/* Stays unset for an element without a parent; the text clip below tests it. */
+				frame = &((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id];
+				if (left <= frame->clip_left + bx) {
+					left = frame->clip_left + bx;
 				}
-				if (right >= ((D2_CONTROL_VIEW_GOLD*) e2)->clip_right - bx) {
-					right = ((D2_CONTROL_VIEW_GOLD*) e2)->clip_right - bx;
+				if (right >= frame->clip_right - bx) {
+					right = frame->clip_right - bx;
 				}
-				if (top <= ((D2_CONTROL_VIEW_GOLD*) e2)->clip_top + by) {
-					top = ((D2_CONTROL_VIEW_GOLD*) e2)->clip_top + by;
+				if (top <= frame->clip_top + by) {
+					top = frame->clip_top + by;
 				}
-				if (bottom >= ((D2_CONTROL_VIEW_GOLD*) e2)->clip_bottom - by) {
-					bottom = ((D2_CONTROL_VIEW_GOLD*) e2)->clip_bottom - by;
+				if (bottom >= frame->clip_bottom - by) {
+					bottom = frame->clip_bottom - by;
 				}
-				child = ((D2_CONTROL_VIEW_GOLD*) e2)->parent.p;
 			}
-			if (d2_TooltipTargetElement && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != d2_TooltipTargetElemId ||
-											!*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
+			if (d2_TooltipTargetElement &&
+				(e->parent.s32 != d2_TooltipTargetElemId || !*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-				d2_DrawElementTooltip(((char*) d2_TooltipTargetElement));
-				d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
+				d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
+				d2_TooltipTargetElemId = e->parent.s32;
 				d2_TooltipTargetElement = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
-			surf = d2_ScreenSurface;
-			switch (((D2_CONTROL_VIEW_GOLD*) ent)->kind) {
+			switch (e->kind) {
 			case 1:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
+				if (e->overlay_sprite_resource_id != -1) {
 					d2_DrawSpriteFromSet(
-						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
-						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
-						surf,
-						font,
+						e->x + e->overlay_sprite_offset_x,
+						e->y + e->overlay_sprite_offset_y,
+						d2_ScreenSurface,
+						d2_GetResourceData(e->overlay_sprite_resource_id),
 						*(unsigned char*) &d2_ResourceOffset
 					);
 				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 2) {
-					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent ||
-						!((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
-						if (!((D2_CONTROL_VIEW_GOLD*) ent)->hidden) {
-							if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-								((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
-							}
-						}
-						else if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
+				if (e->flags & 2) {
+					if ((&((D2_CONTROL_VIEW_GOLD*) d2_Controls)[d2_CurrentElementId] == e || e->f_28) && !e->hidden) {
+						if (e->flags & 1) {
+							e->f_2c = 1;
 						}
 					}
-					else if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
+					else if (e->flags & 1) {
+						e->f_2c = 0;
 					}
 				}
-				v = ((D2_CONTROL_VIEW_GOLD*) ent)->scale;
-				if (v != 0 && v != 1 && v != -1) {
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
-						d2_DrawOrMeasureSpriteFrame(
-							dx,
-							dy,
-							(char*) surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-							0,
-							v,
-							1
-						);
+				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
+					if (e->f_2c) {
+						d2_DrawOrMeasureSpriteFrame(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 1);
 					}
 					else {
-						d2_DrawOrMeasureSpriteFrame(
-							dx,
-							dy,
-							(char*) surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-							0,
-							v,
-							0
-						);
+						d2_DrawOrMeasureSpriteFrame(x, y, (char*) d2_ScreenSurface, e->data.p, 0, e->scale, 0);
 					}
 				}
 				else {
-					if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_58) {
-						d2_DrawSpriteFromSet(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.p, 0);
+					if (e->f_44) {
+						shp_ShowShapeFromBankMode2(x + e->pad_6c[0], y + e->pad_6c[1], d2_ScreenSurface, e->data.vp, 0);
 					}
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
-						d2_DrawShapeFrameHighlighted(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.p, 0);
+					if (!e->f_58) {
+						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, 0);
 					}
-					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_58) {
-						d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.vp, 0);
+					if (e->f_2c) {
+						d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, 0);
 					}
-					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
-						shp_ShowShapeFromBankMode2(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.vp, 0);
+					else if (e->f_58) {
+						d2_DrawShapeFrameDispatch(x, y, (void*) d2_ScreenSurface, e->data.vp, 0);
+					}
+					else if (e->f_50) {
+						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, 0);
+					}
+				}
+				if (!e->parent.s32) {
+					d2_AddDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight);
+				}
+				break;
+			case 0x11:
+				if (e->mode > 0) {
+					((void (*)(int, int, int, int)) d2_NoOp)(x, y, d2_ScreenSurface, e->data.s32);
+					if (e->mode == 2 && g_5fe71c != 1) {
+						((void (*)(int, int, int, int)) d2_NoOp)(x, y, d2_GoldUiDrawingSurface, e->data.s32);
+					}
+					if (g_5fe71c != 1) {
+						e->mode--;
 					}
 				}
 				break;
 			case 4:
-				d2_DrawAnimSlotFrame(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
+				d2_DrawAnimSlotFrame(e->f_78.s32, d2_ScreenSurface);
+				if (!e->parent.s32) {
+					if (d2_AnimationSlots[e->f_78.s32].looping) {
+						d2_AddDirtyRect(x, y, e->width + 8, e->height + 8);
+					}
+					else {
+						d2_AddDirtyRect(x, y, e->width, e->height);
+					}
+				}
 				break;
 			case 5:
 			case 8:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
-					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
+				if (e->overlay_sprite_resource_id != -1) {
 					d2_DrawSpriteFromSet(
-						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
-						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
-						surf,
-						font,
+						e->x + e->overlay_sprite_offset_x,
+						e->y + e->overlay_sprite_offset_y,
+						d2_ScreenSurface,
+						d2_GetResourceData(e->overlay_sprite_resource_id),
 						*(unsigned char*) &d2_ResourceOffset
 					);
 				}
-				if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec != ent && ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
+				if (&((D2_CONTROL_VIEW_GOLD*) d2_Controls)[d2_CurrentElementId] != e && !e->f_28) {
+					if (e->flags & 1) {
+						e->f_2c = 0;
 					}
 				}
-				else if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-					((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
+				else if (e->flags & 1) {
+					e->f_2c = 1;
 				}
-				v = ((D2_CONTROL_VIEW_GOLD*) ent)->scale;
-				if (v != 0 && v != 1 && v != -1) {
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
+				if (e->scale != 0 && e->scale != 1 && e->scale != -1) {
+					if (e->f_2c) {
 						d2_DrawOrMeasureSpriteFrame(
-							dx,
-							dy,
-							(char*) surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32,
-							v,
+							x,
+							y,
+							(char*) d2_ScreenSurface,
+							e->data.p,
+							e->f_78.s32,
+							e->scale,
 							1
 						);
 					}
 					else {
 						d2_DrawOrMeasureSpriteFrame(
-							dx,
-							dy,
-							(char*) surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32,
-							v,
+							x,
+							y,
+							(char*) d2_ScreenSurface,
+							e->data.p,
+							e->f_78.s32,
+							e->scale,
 							0
 						);
 					}
 				}
-				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
-					d2_DrawShapeFrameHighlighted(
-						dx,
-						dy,
-						surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
-				}
-				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_58) {
-					d2_DrawShapeFrameDispatch(
-						dx,
-						dy,
-						(void*) surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.vp,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
-				}
-				else if (!(!((D2_CONTROL_VIEW_GOLD*) ent)->f_50)) {
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 == 0.0f) {
-						shp_ShowShapeFromBankMode2(
-							dx,
-							dy,
-							surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.vp,
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-						);
-					}
-					else {
-						d2_DrawSpriteFromSet(
-							dx,
-							dy,
-							surf,
-							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-						);
-					}
-				}
 				else {
-					d2_DrawSpriteFromSet(
-						dx,
-						dy,
-						surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 != 0.0f) {
-					y2 = (int) ((1.0f - ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4) *
-								(float) ((D2_CONTROL_VIEW_GOLD*) ent)->height) +
-						 dy;
-					if (bottom <= y2 - 1) {
-						y2 = bottom;
-					}
-					d2_SetClipRect(left, top, right, y2);
-					shp_ShowShapeFromBankMode2(
-						dx,
-						dy,
-						surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.vp,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
-					d2_SetClipRect(left, top, right, bottom);
-					if (d2_CurrentElementId != ((D2_CONTROL_VIEW_GOLD*) ent)->id) {
-						f = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 > 0.99f ? 0.99f : ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4;
-						sprintf(buf, "%d%%", (int) (f * 100.0));
-						d2_SelectFont(d2_DefaultFontId + 1);
-						d2_DrawWordWrappedText(
-							dx,
-							dy + ((D2_CONTROL_VIEW_GOLD*) ent)->height - 0xf,
-							*(unsigned short*) (((D2_CONTROL_VIEW_GOLD*) ent)->data.p + 6),
-							((D2_CONTROL_VIEW_GOLD*) ent)->height,
-							surf,
-							buf,
-							0x28
+					if (e->f_44) {
+						shp_ShowShapeFromBankMode2(
+							x + e->pad_6c[0],
+							y + e->pad_6c[1],
+							d2_ScreenSurface,
+							e->data.vp,
+							e->f_78.s32
 						);
 					}
-				}
-				if (ent[0x7c]) {
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->font) {
-						d2_SelectFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
+					if (!e->f_58) {
+						d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32);
 					}
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32) {
+					if (e->f_2c) {
+						if (e->flags & 0x80) {
+							d2_DrawSpriteFromSet(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32 + 1);
+						}
+						else {
+							d2_DrawShapeFrameHighlighted(x, y, d2_ScreenSurface, e->data.p, e->f_78.s32);
+						}
+					}
+					else if (e->f_58) {
+						d2_DrawShapeFrameDispatch(x, y, (void*) d2_ScreenSurface, e->data.vp, e->f_78.s32);
+					}
+					else if (e->f_50 && e->f_1e4 == 0.0f) {
+						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, e->data.vp, e->f_78.s32);
+					}
+					if (e->f_1e4 != 0.0f) {
+						data = e->data.p;
+						split = (int) ((1.0f - e->f_1e4) * e->height + y);
+						if (bottom < split) {
+							split = bottom;
+						}
+						d2_SetClipRect(left, top, right, split);
+						shp_ShowShapeFromBankMode2(x, y, d2_ScreenSurface, data, e->f_78.s32);
+						d2_SetClipRect(left, top, right, bottom);
+						if (d2_CurrentElementId != e->id) {
+							sprintf(buf, "%i%%", (int) ((e->f_1e4 > 1.0 ? 1.0 : e->f_1e4) * 100.0));
+							d2_SelectFont(d2_DefaultFontId + 1);
+							d2_DrawWordWrappedText(
+								e->x,
+								e->y + e->height - 0xf,
+								*(unsigned short*) (data + 0x2c),
+								e->height,
+								d2_ScreenSurface,
+								buf,
+								0x28
+							);
+						}
+					}
+				}
+				if (e->f_7c.c) {
+					if (e->font) {
+						d2_SelectFont(e->font);
+					}
+					if (frame) {
 						d2_SetClipRect(left, top, right, bottom);
 					}
 					else {
-						d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+						d2_SetClipRect(0, 0, 800, 600);
 					}
 					flags = 0;
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
+					if (e->f_2c) {
 						flags = 2;
 					}
-					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
+					else if (e->f_50) {
 						flags = 1;
 					}
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_5c) {
+					if (e->f_5c) {
 						flags |= 8;
 					}
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_60) {
+					if (e->f_60) {
 						flags |= 0x10;
 					}
-					d2_QueryElementResourceSize(((D2_CONTROL_VIEW_GOLD*) ent)->id, &w2, &h2);
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1cc != -1) {
-						t = dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1cc;
+					d2_QueryElementResourceSize(e->id, &w2, &h2);
+					if (e->f_1cc != -1) {
+						tx = e->x + e->f_1cc;
 					}
 					else {
-						t = w2 + dx + 6;
+						tx = e->x + w2 + 6;
 					}
-					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d0 != -1) {
-						v = dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d0;
+					if (e->f_1d0 != -1) {
+						ty = e->y + e->f_1d0;
 					}
 					else {
-						v = dy - 1;
+						ty = e->y - 1;
 					}
-					d2_DrawWordWrappedText(
-						t,
-						v,
-						((D2_CONTROL_VIEW_GOLD*) ent)->width,
-						((D2_CONTROL_VIEW_GOLD*) ent)->height,
-						surf,
-						ent + 0x7c,
-						flags
-					);
+					d2_DrawWordWrappedText(tx, ty, e->width, e->height, d2_ScreenSurface, &e->f_7c.c, flags);
 				}
-				if (ent[0xbc]) {
-					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl &&
-						!(((D2_CONTROL_VIEW_GOLD*) ent)->flags & 0x40) && !((D2_CONTROL_VIEW_GOLD*) ent)->hidden) {
-						d2_TooltipTargetElement = ent;
-						d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
+				if (e->f_bc) {
+					if (&((D2_CONTROL_VIEW_GOLD*) d2_Controls)[d2_CurrentElementId] == e && !tp_d2_SelectedControl &&
+						!(e->flags & 0x40)) {
+						d2_TooltipTargetElement = e;
+						d2_TooltipTargetElemId = e->parent.s32;
 					}
 				}
-				break;
-			case 9:
-				d2_DrawTextButton(((D2_CONTROL_VIEW_GOLD*) ent)->id, surf);
-				break;
-			case 0x11:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode > 0) {
-					((void (*)(int, int, int, int)) d2_NoOp)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.s32);
+				if (!e->parent.s32) {
+					if (e->f_44) {
+						d2_AddDirtyRect(x, y, d2_LastDrawnShapeWidth + 8, d2_LastDrawnShapeHeight + 8);
+					}
+					else {
+						d2_AddDirtyRect(x, y, d2_LastDrawnShapeWidth, d2_LastDrawnShapeHeight);
+					}
 				}
 				break;
 			case 0x40:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode <= 0) {
-					break;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32) {
-					child = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.p;
-					d2_SetSurfaceClipRectGold(
-						((D2_CONTROL_VIEW_GOLD*) ent)->clip_left,
-						((D2_CONTROL_VIEW_GOLD*) ent)->clip_top,
-						*(short*) (child + 8),
-						*(short*) (child + 0x0a),
-						(char*) surf
-					);
-				}
-				d2_DrawWindow(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
-				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->width, ((D2_CONTROL_VIEW_GOLD*) ent)->height);
-				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
-				break;
-			case 0x41:
-				d2_DrawField(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
-				break;
-			case 0x43:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode <= 0 || ((D2_CONTROL_VIEW_GOLD*) ent)->f_68) {
-					break;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 2) {
-					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent ||
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
-						if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-							((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
+				if (e->mode > 0) {
+					d2_SetSurfaceClipRectGold(left, top, right - left, bottom - top, (char*) d2_ScreenSurface);
+					d2_DrawWindow(e->f_78.s32, d2_ScreenSurface);
+					if ((d2_Windows[e->f_78.s32].window_flags & 0x1000) &&
+						*(short*) d2_Windows[e->f_78.s32].unk_268 == 1) {
+						d2_DrawWindow(e->f_78.s32, d2_GoldUiDrawingSurface);
+					}
+					if (!e->parent.s32) {
+						if (d2_Windows[e->f_78.s32].window_flags & 0x8000) {
+							d2_AddDirtyRect(e->x - 2, e->y - 2, e->width + 4, e->height + 4);
+						}
+						else {
+							d2_AddDirtyRect(e->x, e->y, e->width, e->height);
 						}
 					}
-					else if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 1) {
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
+					d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
+				}
+				break;
+			case 0x41:
+				d2_DrawField(e->f_78.s32, d2_ScreenSurface);
+				break;
+			case 0x43:
+				if (e->mode > 0 && !e->f_68) {
+					if (e->flags & 2) {
+						if (&((D2_CONTROL_VIEW_GOLD*) d2_Controls)[d2_CurrentElementId] != e && !e->f_28) {
+							if (e->flags & 1) {
+								e->f_2c = 0;
+							}
+						}
+						else if (e->flags & 1) {
+							e->f_2c = 1;
+						}
 					}
+					if (e->mode == 2) {
+						e->mode = 1;
+					}
+					font = d2_CurrentFont;
+					d2_SelectFont(e->font);
+					flags = 0;
+					if (e->f_2c) {
+						flags = 2;
+					}
+					else if (e->f_50) {
+						flags = 1;
+					}
+					if (e->f_5c) {
+						flags |= 8;
+					}
+					if (e->f_60) {
+						flags |= 0x10;
+					}
+					if (e->f_44) {
+						flags |= 4;
+					}
+					if (e->f_7c.c) {
+						d2_SetTextColor(
+							((unsigned char*) e)[0x7d],
+							((unsigned char*) e)[0x7e],
+							((unsigned char*) e)[0x7f]
+						);
+						d2_DrawWordWrappedText(
+							e->x,
+							e->y,
+							e->width,
+							e->height,
+							d2_ScreenSurface,
+							e->f_78.p,
+							flags | 0x40
+						);
+					}
+					else {
+						d2_DrawWordWrappedText(e->x, e->y, e->width, e->height, d2_ScreenSurface, e->f_78.p, flags);
+					}
+					e->height = d2_LastTextHeight;
+					if (!e->parent.s32) {
+						d2_AddDirtyRect(e->x, e->y, e->width, e->height);
+					}
+					d2_SelectFont(font);
 				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode == 2) {
-					((D2_CONTROL_VIEW_GOLD*) ent)->mode = 1;
-				}
-				d2_SelectFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
-				flags = 0;
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
-					flags = 2;
-				}
-				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
-					flags = 1;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_5c) {
-					flags |= 8;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_60) {
-					flags |= 0x10;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_44) {
-					flags |= 4;
-				}
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->flags & 0x80) {
-					d2_SetTextColor(
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_1e0,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_1e1,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_1e2
-					);
-				}
-				d2_DrawWordWrappedText(
-					dx,
-					dy,
-					((D2_CONTROL_VIEW_GOLD*) ent)->width,
-					((D2_CONTROL_VIEW_GOLD*) ent)->height,
-					surf,
-					((D2_CONTROL_VIEW_GOLD*) ent)->f_78.p,
-					flags
-				);
-				d2_AddDirtyRect(
-					dx,
-					((D2_CONTROL_VIEW_GOLD*) ent)->y,
-					((D2_CONTROL_VIEW_GOLD*) ent)->width,
-					((D2_CONTROL_VIEW_GOLD*) ent)->height
-				);
-				d2_SelectFont(d2_DefaultFontId);
 				break;
 			case 0x44:
-				d2_StepFadeOverlay(((D2_CONTROL_VIEW_GOLD*) ent)->data.vp);
+				d2_StepFadeOverlay(e->data.vp);
 				break;
 			case 0x45:
-				if (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32) {
-					child = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.p;
+				if (e->parent.s32) {
 					d2_SetSurfaceClipRectGold(
-						((D2_CONTROL_VIEW_GOLD*) ent)->clip_left,
-						((D2_CONTROL_VIEW_GOLD*) ent)->clip_top,
-						*(short*) (child + 8),
-						*(short*) (child + 0x0a),
-						(char*) surf
+						e->clip_left,
+						e->clip_top,
+						((GOLD_GUI_WINDOW*) e->parent.p)->width,
+						((GOLD_GUI_WINDOW*) e->parent.p)->height,
+						(char*) d2_ScreenSurface
 					);
 				}
-				d2_DrawValueGauge(((D2_CONTROL_VIEW_GOLD*) ent)->id, surf);
-				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->width, ((D2_CONTROL_VIEW_GOLD*) ent)->height);
-				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
+				d2_DrawValueGauge(e->id, d2_ScreenSurface);
+				if (!e->parent.s32) {
+					d2_AddDirtyRect(e->x, e->y - 4, e->width, e->height + 8);
+				}
+				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
+				break;
+			case 9:
+				d2_DrawTextButton(e->id, d2_ScreenSurface);
+				if (!e->parent.s32) {
+					d2_AddDirtyRect(e->x, e->y, e->width, e->height);
+				}
 				break;
 			case 0x47:
-				((D2_CONTROL_VIEW_GOLD*) ent)->clip_top = top;
-				((D2_CONTROL_VIEW_GOLD*) ent)->clip_bottom = bottom;
-				d2_DrawBitmapElement(((D2_CONTROL_VIEW_GOLD*) ent)->id, surf);
-				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->width, ((D2_CONTROL_VIEW_GOLD*) ent)->height);
+				e->clip_top = top;
+				e->clip_bottom = bottom;
+				d2_DrawBitmapElement(e->id, d2_ScreenSurface);
+				if (!e->parent.s32) {
+					d2_AddDirtyRect(e->x, e->y, e->width, e->height);
+				}
 				break;
 			}
 		}
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-		i++;
-		if (!((char**) d2_ZOrderStack)[i]) {
-			break;
-		}
 	}
-done_loop:
 	if (d2_TooltipTargetElement) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-		d2_DrawElementTooltip(((char*) d2_TooltipTargetElement));
+		d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
 		d2_TooltipTargetElemId = 0;
 		d2_TooltipTargetElement = 0;
 	}
@@ -538,9 +504,9 @@ done_loop:
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-	*(int*) &d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName("_FONT"));
+	d2_CurrentFontBank = d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_FontHeight = 0x18;
-	(d2_RenderedFrameCounter)++;
+	d2_RenderedFrameCounter++;
 }
 #else
 /* ADDRESS: GOLDTL 0x0046a110 */
