@@ -222,7 +222,7 @@ EXPECTED = {
             ("GOLDTL", "0x00424270"),
         ]
     },
-    "DieGildeAddOn/game/rt_AllocRoutePoint.c": {
+    "DieGildeAddOn/auxillary/routes.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
@@ -376,7 +376,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
             "GetPrivateProfileStringA(",
         ),
         "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
-        "DieGildeAddOn/game/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+        "DieGildeAddOn/auxillary/routes.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
         text = (DEVELOP / name).read_text(encoding="latin-1")

@@ -9199,9 +9199,6 @@ d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _g_
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _g_7e3f60
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _g_6f2f88
 d2_RunTechTreeDialog.c.obj : error LNK2001: unresolved external symbol _g_7f3f24
-d2_RunTradeRouteEditor.c.obj : error LNK2001: unresolved external symbol _d2_RouteMapBackup
-d2_RunTradeRouteEditor.c.obj : error LNK2001: unresolved external symbol _d2_SelectedRoutePointObj
-d2_UpdateRouteMapControlStates.c.obj : error LNK2001: unresolved external symbol _d2_SelectedRoutePointObj
 d2_RunWorldHudLoop.c.obj : error LNK2001: unresolved external symbol _d2_MouseY
 d2_SetOverlayAnimation.c.obj : error LNK2001: unresolved external symbol _d2_MouseY
 d2_RunWorldHudLoop.c.obj : error LNK2001: unresolved external symbol _d3_FloorGeometryDirty
