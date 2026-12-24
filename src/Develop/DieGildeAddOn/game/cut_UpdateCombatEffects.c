@@ -13,6 +13,14 @@ typedef struct {
 	unsigned char x;
 } V43a3f0;
 
+#ifdef REBREW_GOLD
+#define OBJECT_FLAG_BYTE 0x212
+#define OBJECT_FLAG_BIT 2
+#else
+#define OBJECT_FLAG_BYTE 0x215
+#define OBJECT_FLAG_BIT 0x80
+#endif
+
 extern char* cut_ActivePlayerEntity;
 extern int cut_CombatActive;
 extern volatile int gm_GameTicks;
@@ -34,6 +42,8 @@ void d3_SetObjectEulerRotation(char*, int, float, int);
    proximity/visibility states against the current selection. */
 /* ADDRESS: GOLDTL 0x004d0070 */
 /* ADDRESS: GOLDDETL 0x004bd360 */
+/* ADDRESS: GOLD 0x004cf000 */
+/* ADDRESS: GOLDDE 0x004cf000 */
 void cut_UpdateCombatEffects(void)
 {
 	V43a3f0 c;
@@ -93,13 +103,13 @@ void cut_UpdateCombatEffects(void)
 				c.f1 = 0;
 				c.r = 0x80;
 				d3_SetSubtreeVisible((int) *(char**) (*(char**) (e + 0x184) + 0x34), 1);
-				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) &= 0x7f;
+				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + OBJECT_FLAG_BYTE) &= ~OBJECT_FLAG_BIT;
 				d3_ChangeObjectTransparency(
 					*(char**) (*(char**) (e + 0x184) + 0x34),
 					*(char**) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x1cc),
 					c
 				);
-				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) |= 0x80;
+				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + OBJECT_FLAG_BYTE) |= OBJECT_FLAG_BIT;
 			}
 			else {
 				found = 0;
@@ -129,13 +139,13 @@ void cut_UpdateCombatEffects(void)
 					c.f1 = 0;
 					v = best * 0.01f;
 					c.r = (unsigned char) (int) (255.0f - v * 255.0f);
-					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) &= 0x7f;
+					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + OBJECT_FLAG_BYTE) &= ~OBJECT_FLAG_BIT;
 					d3_ChangeObjectTransparency(
 						*(char**) (*(char**) (e + 0x184) + 0x34),
 						*(char**) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x1cc),
 						c
 					);
-					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x215) |= 0x80;
+					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + OBJECT_FLAG_BYTE) |= OBJECT_FLAG_BIT;
 				}
 			}
 		}
@@ -172,10 +182,8 @@ void cut_UpdateCombatEffects(void)
 	}
 	d2_UpdateFloatingStatTexts();
 }
+#ifndef REBREW_GOLD
 unsigned char _dpad_7e3a58[2056];
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_7e4260[324];
-#else
 /* Reference gaps only; the emitted objects inside the span keep their own rows. */
 unsigned char _dpad_7e42e4[28];
 unsigned char _dpad_7e4324[92];

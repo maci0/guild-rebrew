@@ -1,30 +1,34 @@
-#include "Develop/DieGildeAddOn/game/game_law_record.h"
-#include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/client_types.h"
+
+extern pos14_7f4c00 gm_GameTime;
+
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
 float gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* entity, int objId);
 
-#pragma pack(1)
 typedef struct {
 	int a;
 	pos14_7f4c00 timestamp;
-	int b;
-	int c;
-	short d;
+	char b[4];
+	char c[4];
+	char d[2];
 	char e;
-	int reported_value;
-	int location_entity_id;
-	int h;
-	int i;
+	char reported_value[4];
+	char location_entity_id[4];
+	char h[4];
+	char i[4];
 } CRIME_REPORT_MSG;
-#pragma pack()
+
+/* Inferred name. */
 /* ADDRESS: GOLDTL 0x004f4f60 */
 /* ADDRESS: GOLDDETL 0x004e1000 */
+/* ADDRESS: GOLD 0x004f2e30 */
+/* ADDRESS: GOLDDE 0x004f2e30 */
 int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId)
 {
 	GM_LAW_ENTRY rec;
@@ -81,7 +85,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 		goto fail;
 	}
 	f = gm_CalcCrimeReportChance((unsigned short*) h1);
-	if (f > gm_RandomFloat01()) {
+	if (gm_RandomFloat01() < f) {
 		goto fail;
 	}
 	if (gm_HasActiveSpecialObject(h1, 0x22a) != 0) {
@@ -89,17 +93,14 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 			goto fail;
 		}
 	}
-	*(int*) &msg.timestamp = *(int*) &gm_GameTime;
-	*(((int*) &msg.timestamp) + 1) = *(int*) &gm_GameTimeHour;
-	*(((int*) &msg.timestamp) + 2) = *(int*) &gm_GameTimeSliceDword;
-	*(short*) (((int*) &msg.timestamp) + 3) = *(short*) &gm_GameTimeTailWord;
-	msg.reported_value = id;
+	msg.timestamp = gm_GameTime;
+	*(int*) msg.reported_value = id;
 	msg.e = rec.id;
-	msg.b = targetId;
-	msg.c = actorId;
-	msg.d = (short) rec.initial_count;
-	msg.h = 1;
-	msg.location_entity_id = locationId;
+	*(int*) msg.b = targetId;
+	*(int*) msg.c = actorId;
+	*(short*) msg.d = (short) rec.initial_count;
+	*(int*) msg.h = 1;
+	*(int*) msg.location_entity_id = locationId;
 	return cm_SendAddStraftat(&msg);
 fail:
 	return -1;

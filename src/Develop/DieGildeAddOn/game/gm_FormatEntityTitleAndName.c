@@ -17,6 +17,8 @@ char* io_SelectDelimitedString(char*, int, int);
 	 (x)[strlen(x) - 1] == 'x')
 /* ADDRESS: GOLDTL 0x00517c00 */
 /* ADDRESS: GOLDDETL 0x00502670 */
+/* ADDRESS: GOLD 0x00514400 */
+/* ADDRESS: GOLDDE 0x005143d0 */
 int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char* nameOut)
 {
 	unsigned char b1[0x100];
@@ -324,6 +326,8 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 	}
 	return 1;
 }
+#ifndef REBREW_GOLD
 unsigned char _dpad_149d188[33176];
 unsigned char _dpad_14a5320[620];
 unsigned char _dpad_14abc28[38612];
+#endif

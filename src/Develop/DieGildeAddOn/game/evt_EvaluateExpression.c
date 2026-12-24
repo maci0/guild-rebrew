@@ -60,6 +60,8 @@ void evt_RequestScriptExit(char* g);
  * expression end ("," , ";" or the pEnd bound) or at a ")" / "]" token. */
 /* ADDRESS: GOLDTL 0x00428800 */
 /* ADDRESS: GOLDDETL 0x00423220 */
+/* ADDRESS: GOLD 0x00429f30 */
+/* ADDRESS: GOLDDE 0x00429f30 */
 int evt_EvaluateExpression(char* pEnd)
 {
 	struct tok_428800 t;

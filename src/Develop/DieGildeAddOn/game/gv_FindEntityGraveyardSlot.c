@@ -9,8 +9,14 @@
 
 void* gv_FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
 #endif
+#ifdef REBREW_GOLD
+extern unsigned char* lpGebaeudeINST;
+#endif
 
+/* ADDRESS: GOLDTL 0x004f4650 */
 /* ADDRESS: GOLDDETL 0x004e0710 */
+/* ADDRESS: GOLD 0x004f2540 */
+/* ADDRESS: GOLDDE 0x004f2540 */
 int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 {
 	unsigned char* rec;

@@ -618,15 +618,15 @@ built_va = "0x5b41f2"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005ebb74"]
-file = "src/Develop/DieGildeAddOn/game/ch_QueueObjectWalkAndFace.c"
+file = "src/Develop/DieGildeAddOn/game/ch_QueueWalkToDummyRotate.c"
 name = "d3_UnitAxisVectors"
 kind = "GLOBAL"
 type = "float[3]"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:59:45+00:00"
 size = 12
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ch_QueueObjectWalkAndFace.c"
 
 ["GOLD.0x005ebb74".verification]
 status = "DISPLACED"

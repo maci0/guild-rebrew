@@ -303,6 +303,26 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c
     src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Destroy.c
+    src/Develop/Units/d3/d3sm_FindNearestValidCell.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c
+    src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c
+    src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c
+    src/Develop/DieGildeAddOn/game/gm_SumBuildingComponentValues.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c
+    src/Develop/DieGildeAddOn/game/gm_InitStartingBuildingsAndWorkers.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c
+    src/Develop/DieGildeAddOn/game/ch_UpdateFade.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ch_QueueWalkToDummyRotate.c
+    src/Develop/DieGildeAddOn/game/ch_QueuePlayAnimation.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ch_CountCharacters.c
+    src/Develop/DieGildeAddOn/game/ch_CreateAction.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c
+    src/Develop/DieGildeAddOn/game/SetCharacterCamera.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/RunBidirectionalPathSearch.c
+    src/Develop/DieGildeAddOn/game/RunForwardPathSearch.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

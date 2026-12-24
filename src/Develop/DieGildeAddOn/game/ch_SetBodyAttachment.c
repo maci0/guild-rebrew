@@ -6,6 +6,8 @@ void d3_StartChildAnimByName(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLDTL 0x00407800 */
 /* ADDRESS: GOLDDETL 0x004069a0 */
+/* ADDRESS: GOLD 0x00406c60 */
+/* ADDRESS: GOLDDE 0x00406c60 */
 void ch_SetBodyAttachment(char* e, int mode, char* name)
 {
 	char** slot = 0;
@@ -34,10 +36,19 @@ void ch_SetBodyAttachment(char* e, int mode, char* name)
 			d3_SelectSceneContext(previous, 1);
 			return;
 		}
+#ifdef REBREW_GOLD
+		(*slot)[0x212] |= 0xc;
+		(*slot)[0x211] &= ~2;
+		(*slot)[0x213] &= ~4;
+#else
 		(*slot)[0x216] |= 3;
 		(*slot)[0x214] &= ~0x80;
 		(*slot)[0x217] &= ~1;
+#endif
 		((D3_OBJECT*) *slot)->scene_kind = 5;
+#ifdef REBREW_GOLD
+		d3_UpdateObjectLighting(*slot);
+#endif
 		if (mode == 1) {
 			d3_StartChildAnimByName(*slot, "d3_LeftHand");
 		}
