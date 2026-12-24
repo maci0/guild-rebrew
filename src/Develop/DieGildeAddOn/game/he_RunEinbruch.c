@@ -128,7 +128,7 @@ void he_RunEinbruch(char* aktions_rec)
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		if (gebaeude == 0) {
 			aktion->action_state = -1;
-			return;
+			break;
 		}
 		charakter_id_cursor = &aktion->first_actor_entity_id;
 		for (anzahl = 0; anzahl < 8; anzahl++, charakter_id_cursor++) {
@@ -144,12 +144,12 @@ void he_RunEinbruch(char* aktions_rec)
 		*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
 		gm_AddTime(aktions_rec + 0x52, 0, 4, 0);
 		aktion->action_state = 1;
-		return;
+		break;
 	case 1:
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		if (gebaeude == 0) {
 			aktion->action_state = -1;
-			return;
+			break;
 		}
 		for (anzahl = 0, charakter_id_cursor = &aktion->first_actor_entity_id; anzahl < 8;
 			 anzahl++, charakter_id_cursor++) {
@@ -167,7 +167,7 @@ void he_RunEinbruch(char* aktions_rec)
 		*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
 		gm_AddTime(aktions_rec + 0x52, 0, 0, 1);
 		aktion->action_state = 2;
-		return;
+		break;
 	case 2:
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		if (gebaeude != 0) {
@@ -192,25 +192,25 @@ void he_RunEinbruch(char* aktions_rec)
 				aktion->f_bc = patrouille->f_b0;
 				aktion->action_state = 3;
 				*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
-				return;
+				break;
 			}
 		}
 		aktion->action_state = 5;
 		*(pos14_7f4c00*) (aktions_rec + 0x52) = gm_GameTime;
 		gm_AddTime(aktions_rec + 0x52, 0, 0xf, 0);
-		return;
+		break;
 	case 3: {
 		HE_ACTION_RECORD* patrouille;
 		int* beweis;
 
 		if (aktion->f_b4.s32 != -1 && cm_GetCommandStatus(aktion->f_b4.s32) == 0) {
-			return;
+			break;
 		}
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		patrouille = he_StartHandlungSearch(1, 1, aktion->f_b8);
 		if (gebaeude == 0 || patrouille == 0 || patrouille->f_d4 != aktion->serial || aktion->f_b4.s32 == -1) {
 			aktion->action_state = -1;
-			return;
+			break;
 		}
 		besitzer = EINBRUCH_SLOT(patrouille->house);
 		beweis = (int*) cm_GetCommandResult(aktion->f_b4.s32);
@@ -219,7 +219,7 @@ void he_RunEinbruch(char* aktions_rec)
 		}
 		aktion->action_state = 4;
 		gm_AddTime(aktions_rec + 0x52, 0, 0xa, 0);
-		return;
+		break;
 	}
 	case 4: {
 		HE_ACTION_RECORD* patrouille;
@@ -232,7 +232,7 @@ void he_RunEinbruch(char* aktions_rec)
 		}
 		if (patrouille->f_d4 == aktion->serial) {
 			gm_AddTime(aktions_rec + 0x52, 0, 6, 0);
-			return;
+			break;
 		}
 		gebaeude = gm_StartFilteredEntitySearch(1, 1, aktion->f_ac.s32);
 		if (gebaeude != 0) {
@@ -303,7 +303,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 		}
 		aktion->action_state = -1;
-		return;
+		break;
 	}
 	case 5: {
 		int beute;
@@ -316,35 +316,38 @@ void he_RunEinbruch(char* aktions_rec)
 		}
 		if (gebaeude == 0 || auftraggeber == 0) {
 			aktion->action_state = -1;
-			return;
+			break;
 		}
 		besitzer = EINBRUCH_SLOT(gebaeude->slot_index.u16);
 		if (besitzer == 0) {
 			aktion->action_state = -1;
-			return;
+			break;
 		}
 		if (lager != 0) {
 			eingang = gm_SetupEntityQuery((char*) lager);
 			versteck = gm_QueryEntities(lager->object_list_head.s32, 2, 6, 0, 0x116);
 			charakter_id_cursor = &aktion->first_actor_entity_id;
-			for (anzahl = 0; anzahl < 8; anzahl++, charakter_id_cursor++) {
-				if (*charakter_id_cursor != -1) {
-					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
-					if (einbrecher != 0) {
-						cm_SendCancelCharacterActions(*charakter_id_cursor);
-						ch_StartMovement(
-							*charakter_id_cursor,
-							lager->entity_id.s32,
-							eingang->entity_id.s32,
-							0,
-							0,
-							"Einbruch"
-						);
-						einbrecher_zahl++;
-						gm_GetScaledEntitySkill((char*) einbrecher, 2);
-						ASSIGN_ACTION_SLOT(lager, 0, einbrecher->entity_index.u16, 0);
-					}
+			for (anzahl = 0; anzahl < 8; anzahl++) {
+				if (*charakter_id_cursor == -1) {
+					charakter_id_cursor++;
+					continue;
 				}
+				einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+				if (einbrecher != 0) {
+					cm_SendCancelCharacterActions(*charakter_id_cursor);
+					ch_StartMovement(
+						*charakter_id_cursor,
+						lager->entity_id.s32,
+						eingang->entity_id.s32,
+						0,
+						0,
+						"Einbruch"
+					);
+					einbrecher_zahl++;
+					gm_GetScaledEntitySkill((char*) einbrecher, 2);
+					ASSIGN_ACTION_SLOT(lager, 0, einbrecher->entity_index.u16, 0);
+				}
+				charakter_id_cursor++;
 			}
 			loot_container = gm_QueryEntities(lager->object_list_head.s32, 1, 0, 0xca);
 			while (loot_container != 0) {
@@ -524,7 +527,7 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 		}
 		he_FreeAction(aktions_rec);
-		return;
+		break;
 	}
 	case -2:
 	case -1:
@@ -556,6 +559,6 @@ void he_RunEinbruch(char* aktions_rec)
 			}
 		}
 		he_FreeAction(aktions_rec);
-		return;
+		break;
 	}
 }
