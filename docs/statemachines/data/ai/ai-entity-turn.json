@@ -53,7 +53,7 @@
       "type": "int",
       "init": 0,
       "min": 0,
-      "doc": "Number of own workshops (category in the mask g_5eed78/g_5eed7c, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2."
+      "doc": "Number of own workshops (category in the mask gm_ResidenceBuildingMaskLo/gm_ResidenceBuildingMaskHi, flag 1 at +0x5a clear, building category group not 6) without an employee of role 1 or 2."
     },
     {
       "name": "health",

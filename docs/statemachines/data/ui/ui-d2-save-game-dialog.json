@@ -117,7 +117,7 @@
     {
       "id": "confirm-overwrite",
       "label": "Overwrite question",
-      "doc": "The chosen slot already holds a save, so the game asks whether to replace it. Message box with text g_14ac64c and flags 0x101."
+      "doc": "The chosen slot already holds a save, so the game asks whether to replace it. Message box with text txt_TextEntries[0x1ccb] and flags 0x101."
     },
     {
       "id": "closed",

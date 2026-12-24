@@ -204,7 +204,7 @@
     {
       "id": "d3-gold-hardware-rendering",
       "label": "Gold hardware rendering switch",
-      "doc": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it.",
+      "doc": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it.",
       "machine": "d3-gold-hardware-rendering"
     },
     {

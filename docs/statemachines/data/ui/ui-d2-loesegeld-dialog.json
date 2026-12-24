@@ -75,9 +75,9 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "g_14aba40 prisoner missing",
+        "1": "txt_TextEntries[0x19c8] prisoner missing",
         "2": "0x19c9 ransom already demanded",
-        "3": "g_14aba48 no kidnap action",
+        "3": "txt_TextEntries[0x19ca] no kidnap action",
         "4": "0x19c5 ransom demanded",
         "5": "0x19c6 released",
         "6": "0x19c7 kept"

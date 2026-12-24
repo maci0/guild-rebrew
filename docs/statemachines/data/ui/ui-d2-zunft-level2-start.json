@@ -54,7 +54,7 @@
     {
       "id": "city-map",
       "label": "City map picker",
-      "doc": "The city map shows buildings owned by someone else (request kind 6, any size) whose category is in mask 0x007d4190 plus extra word 1; the title is the text at g_14aac9c.",
+      "doc": "The city map shows buildings owned by someone else (request kind 6, any size) whose category is in mask 0x007d4190 plus extra word 1; the title is the text at txt_TextEntries[0x165f].",
       "machine": "ui-d2-city-scroll-map-dialog"
     }
   ],

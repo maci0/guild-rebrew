@@ -59,7 +59,7 @@
       "init": 0,
       "values": {
         "0": "none",
-        "1": "g_14ab9f4 text",
+        "1": "txt_TextEntries[0x19b5] text",
         "2": "text 0x19b6"
       },
       "doc": "Message box shown by a failed precheck."

@@ -101,7 +101,7 @@
     {
       "id": "banner",
       "label": "Status banner 0x89 'You are about to die...'",
-      "doc": "A short status line tells the player that the character is dying, and no dialog opens. g_14a5544 is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE)."
+      "doc": "A short status line tells the player that the character is dying, and no dialog opens. The text is txt_TextEntries[0x89], 'You are about to die...' in the game's text data (key _ABOUT_TO_DIE)."
     }
   ],
   "transitions": [

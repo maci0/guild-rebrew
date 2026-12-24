@@ -206,6 +206,6 @@
   ],
   "notes": [
     "g_774988 and cm_SaveRequestSlot are written by system message 15 and main_FrameCountdownTicks is incremented by system message 17, both in the command dispatcher in command.c.",
-    "cm_SaveGameAndWait(flags, g_14ac5e8) is called on every counted frame, not only when the countdown ends."
+    "cm_SaveGameAndWait(flags, txt_TextEntries[0x1cb2]) is called on every counted frame, not only when the countdown ends."
   ]
 }

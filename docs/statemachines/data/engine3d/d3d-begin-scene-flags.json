@@ -107,7 +107,7 @@
         "SetRenderState",
         "d3d_LogResultError"
       ],
-      "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0.",
+      "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode.",
       "src": "d3_d3d.c:2929"
     },
     {

@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) returned nonzero."
+      "doc": "d2_ConfirmTextIdMessageBox(txt_TextEntries[0x1cc9], 0x101) returned nonzero."
     },
     {
       "name": "close_requested",

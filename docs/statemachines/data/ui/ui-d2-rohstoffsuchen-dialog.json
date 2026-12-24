@@ -87,7 +87,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The message box with text g_14b556c (no worker available) was shown."
+      "doc": "The message box with text txt_TextEntries[0x4093] (no worker available) was shown."
     }
   ],
   "events": [
