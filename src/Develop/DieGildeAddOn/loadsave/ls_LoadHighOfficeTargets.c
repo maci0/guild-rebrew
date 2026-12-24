@@ -5,8 +5,9 @@
 /* ADDRESS: GOLDTL 0x004adba0 */
 /* ADDRESS: GOLDDETL 0x0049bee0 */
 /* ADDRESS: GOLDDE 0x004ada80 */
-int ls_LoadHighOfficeTargets(void* saveStream)
+int ls_LoadHighOfficeTargets(void* saveStream, int version)
 {
+	(void) version;
 	if (!ls_ReadVfsDataChecked(&gm_CurrentHistoricalOfficeId, 4, 1, saveStream)) {
 		amt_SelectedSpecialOfficeIdx = gm_NextHistoricalRulerId = gm_NextHistoricalOfficeId =
 			gm_CurrentHistoricalRulerId = gm_CurrentHistoricalOfficeId = -1;

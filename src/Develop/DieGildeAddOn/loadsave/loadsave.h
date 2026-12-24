@@ -12,7 +12,7 @@ int ls_LoadRelationships(void* stream);
 int ls_LoadGraveyardData(void* stream, unsigned char* field);
 #ifndef REBREW_SERVER
 char d3_ClearSceneObjectActiveFlag(unsigned char* obj);
-int ls_LoadHighOfficeTargets(void* stream);
+int ls_LoadHighOfficeTargets(void*, int); /* stream, file version */
 int ls_ReloadAvatarStatesWrapper(void* stream);
 int ls_LoadSavegame(char* cpath);
 #endif

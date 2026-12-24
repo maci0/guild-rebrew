@@ -258522,13 +258522,14 @@ measured_at = "2026-12-22T22:03:39+00:00"
 ["GOLD.0x0051c980"]
 size = 1421
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-13T12:33:50+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:52+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadSavegame"
 symbol = "_ls_LoadSavegame"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
 ["GOLD.0x0051c980".verification]
 source_hash = "bc1be53483d95770caddbfb19695448e73ea8c9bfd30c3ea6c58be8d7d6620db"
@@ -258738,13 +258739,14 @@ updated_by = "test"
 ["GOLD.0x0051d300"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T23:02:04+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:52+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_LoadSceneAndTerrain"
 symbol = "_d3_LoadSceneAndTerrain"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
 
 ["GOLD.0x0051d300".verification]
 source_hash = "489960a6a10e36b44146fb6cbd13f746de1c696fc8bb47813f42b29f3361404a"
@@ -258887,14 +258889,12 @@ updated_by = "test"
 
 ["GOLD.0x0051d520"]
 size = 64
-status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_ApplyMatchingSceneBindings.c"
-name = "d3_ApplyMatchingSceneBindings"
-symbol = "_d3_ApplyMatchingSceneBindings"
+updated_at = "2026-12-24T19:01:24+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+name = "d3_BindBuildingSceneObjects"
+symbol = "_d3_BindBuildingSceneObjects"
 kind = "FUNCTION"
-similarity = 100.0
 
 ["GOLD.0x0051d520".verification]
 source_hash = "3f29fa1b050311401b6863bee5d50a31d1e56d10638a398489d9507d6c4eb350"
@@ -258957,6 +258957,7 @@ measured_at = "2026-10-23T13:50:07+00:00"
 
 ["GOLD.0x0051d520".binding_history.replacement]
 
+
 [["GOLD.0x0051d520".binding_history]]
 action = "rebind"
 reason = "Rebinds a row retired at an earlier date (0x51d520 is no longer an inventory function start after the reviewed extent merges in the declared library band; the row); this source now matches it byte-for-byte. Replayed from the swarm/wave-0 branch (ba6d7a964) onto upstream main: Gold-only source from wave-0 src/Develop/Unassigned/GOLD.fcn_0051d520.c, identifiers renamed to upstream's names; re-measured on this tree with rebrew 6.95.0 before binding."
@@ -258989,16 +258990,60 @@ name = "fcn_0051d520"
 symbol = "_fcn_0051d520"
 kind = "FUNCTION"
 
+
+[["GOLD.0x0051d520".binding_history]]
+action = "rebind"
+reason = "Same function as GOLDTL 0x5224b0: visits the building table and binds the scene object by its entity id"
+changed_at = "2026-12-24T19:01:24.418020+00:00"
+counterpart_va = 0
+
+["GOLD.0x0051d520".binding_history.previous]
+size = 64
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_ApplyMatchingSceneBindings.c"
+name = "d3_ApplyMatchingSceneBindings"
+symbol = "_d3_ApplyMatchingSceneBindings"
+kind = "FUNCTION"
+similarity = 100.0
+
+["GOLD.0x0051d520".binding_history.previous.verification]
+source_hash = "3f29fa1b050311401b6863bee5d50a31d1e56d10638a398489d9507d6c4eb350"
+reference_hash = "730ab20ebd181594cb102ca125621d1f2f9541ab43b9d07b0e2e0087ce44c07b"
+reference_size = "64"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x51d520"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "1bf17ab50c7fde25c7c998add2751616ee40318db2830f39109538297d954904"
+aligned_pairs = 24
+target_instructions = 24
+candidate_instructions = 24
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:56:31+00:00"
+
+["GOLD.0x0051d520".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+name = "d3_BindBuildingSceneObjects"
+symbol = "_d3_BindBuildingSceneObjects"
+kind = "FUNCTION"
 ["GOLD.0x0051d560"]
 size = 22
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T14:51:22+00:00"
-file = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:52+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_ClearSceneObjectActiveFlag"
 kind = "FUNCTION"
 symbol = "_d3_ClearSceneObjectActiveFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
 
 ["GOLD.0x0051d560".verification]
 source_hash = "90a5a4b0af11e7f16e2afd759864785b4a37e479e3553c10493e6f43cd6712fa"
@@ -259025,13 +259070,14 @@ measured_at = "2026-12-23T14:51:22+00:00"
 ["GOLD.0x0051d580"]
 size = 1455
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:16:59+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:52+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadClientBuildingEntityState"
 symbol = "_ls_LoadClientBuildingEntityState"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
 
 ["GOLD.0x0051d580".verification]
 source_hash = "7fead805abab8365400c43b50a8a5f14f6ded9daa74a5ec5d13dd1031d60cd7d"
@@ -484347,13 +484393,14 @@ measured_at = "2026-12-22T22:03:55+00:00"
 ["GOLDDE.0x0051c950"]
 size = 1421
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:58+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadSavegame"
 kind = "FUNCTION"
 symbol = "_ls_LoadSavegame"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
 ["GOLDDE.0x0051c950".verification]
 source_hash = "bc1be53483d95770caddbfb19695448e73ea8c9bfd30c3ea6c58be8d7d6620db"
@@ -484413,13 +484460,14 @@ measured_at = "2026-12-22T22:03:55+00:00"
 ["GOLDDE.0x0051d2d0"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:00:20+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:58+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_LoadSceneAndTerrain"
 kind = "FUNCTION"
 symbol = "_d3_LoadSceneAndTerrain"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
 
 ["GOLDDE.0x0051d2d0".verification]
 source_hash = "489960a6a10e36b44146fb6cbd13f746de1c696fc8bb47813f42b29f3361404a"
@@ -484484,14 +484532,12 @@ measured_at = "2026-12-22T22:03:55+00:00"
 
 ["GOLDDE.0x0051d4f0"]
 size = 64
-status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_ApplyMatchingSceneBindings.c"
-name = "d3_ApplyMatchingSceneBindings"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:01:31+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+name = "d3_BindBuildingSceneObjects"
+symbol = "_d3_BindBuildingSceneObjects"
 kind = "FUNCTION"
-symbol = "_d3_ApplyMatchingSceneBindings"
-similarity = 100.0
 
 ["GOLDDE.0x0051d4f0".verification]
 source_hash = "b9ed245d677ffc9951391a74992b4973cdecf76fbdf9fa140cf3d4a132dcead1"
@@ -484515,16 +484561,59 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-21T08:26:20+00:00"
 
+[["GOLDDE.0x0051d4f0".binding_history]]
+action = "rebind"
+reason = "Same function as GOLDTL 0x5224b0: visits the building table and binds the scene object by its entity id"
+changed_at = "2026-12-24T19:01:31.726127+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0051d4f0".binding_history.previous]
+size = 64
+status = "RELOC"
+file = "src/Develop/Units/d3/d3_ApplyMatchingSceneBindings.c"
+name = "d3_ApplyMatchingSceneBindings"
+kind = "FUNCTION"
+symbol = "_d3_ApplyMatchingSceneBindings"
+similarity = 100.0
+
+["GOLDDE.0x0051d4f0".binding_history.previous.verification]
+source_hash = "b9ed245d677ffc9951391a74992b4973cdecf76fbdf9fa140cf3d4a132dcead1"
+reference_hash = "b31c0b7d5aa4e5d2ef565fd0d77b2dac3cb74311af3bc203811595bc7ee46653"
+reference_size = "64"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDE"
+va = "0x51d4f0"
+context_hash = ""
+defines = "REBREW_GOLDREBREW_GOLDDE"
+input_hash = "06aaa1402601a34ce7d0c6922aa07479781ae144fa5ed9fc443a4159e58dc738"
+aligned_pairs = 24
+target_instructions = 24
+candidate_instructions = 24
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-21T08:26:20+00:00"
+
+["GOLDDE.0x0051d4f0".binding_history.replacement]
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+name = "d3_BindBuildingSceneObjects"
+symbol = "_d3_BindBuildingSceneObjects"
+kind = "FUNCTION"
 ["GOLDDE.0x0051d530"]
 size = 22
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T14:51:32+00:00"
-file = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:58+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_ClearSceneObjectActiveFlag"
 kind = "FUNCTION"
 symbol = "_d3_ClearSceneObjectActiveFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
 
 ["GOLDDE.0x0051d530".verification]
 source_hash = "90a5a4b0af11e7f16e2afd759864785b4a37e479e3553c10493e6f43cd6712fa"
@@ -484551,13 +484640,14 @@ measured_at = "2026-12-23T14:51:32+00:00"
 ["GOLDDE.0x0051d550"]
 size = 1455
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:58+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadClientBuildingEntityState"
 kind = "FUNCTION"
 symbol = "_ls_LoadClientBuildingEntityState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
 
 ["GOLDDE.0x0051d550".verification]
 source_hash = "7fead805abab8365400c43b50a8a5f14f6ded9daa74a5ec5d13dd1031d60cd7d"
@@ -646494,13 +646584,14 @@ measured_at = "2026-12-22T22:04:23+00:00"
 ["GOLDDETL.0x0050abf0"]
 size = 1421
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:31:59+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadSavegame"
 kind = "FUNCTION"
 symbol = "_ls_LoadSavegame"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
 ["GOLDDETL.0x0050abf0".verification]
 source_hash = "bc1be53483d95770caddbfb19695448e73ea8c9bfd30c3ea6c58be8d7d6620db"
@@ -646578,13 +646669,14 @@ updated_by = "test"
 ["GOLDDETL.0x0050b570"]
 size = 234
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_LoadSceneAndTerrain"
 kind = "FUNCTION"
 symbol = "_d3_LoadSceneAndTerrain"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
 
 ["GOLDDETL.0x0050b570".verification]
 source_hash = "489960a6a10e36b44146fb6cbd13f746de1c696fc8bb47813f42b29f3361404a"
@@ -646645,12 +646737,13 @@ measured_at = "2026-12-22T22:04:23+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:16:58+00:00"
-file = "src/Develop/Units/d3/d3_BindBuildingSceneObjects.c"
+updated_at = "2026-12-24T19:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_BindBuildingSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_BindBuildingSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BindBuildingSceneObjects.c"
 
 ["GOLDDETL.0x0050b780".verification]
 source_hash = "a5dd2ab1d2a01ddef1d705b117e2a165d56060aaf7c17e60fe573549a0b676fd"
@@ -646678,12 +646771,13 @@ measured_at = "2026-12-12T00:57:39+00:00"
 size = 22
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:17:11+00:00"
-file = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
+updated_at = "2026-12-24T19:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "d3_ClearSceneObjectActiveFlag"
 kind = "FUNCTION"
 symbol = "_d3_ClearSceneObjectActiveFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
 
 ["GOLDDETL.0x0050b7c0".verification]
 source_hash = "90a5a4b0af11e7f16e2afd759864785b4a37e479e3553c10493e6f43cd6712fa"
@@ -646711,12 +646805,13 @@ measured_at = "2026-12-23T14:44:15+00:00"
 size = 1455
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T05:01:46+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
+updated_at = "2026-12-24T19:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 name = "ls_LoadClientBuildingEntityState"
 kind = "FUNCTION"
 symbol = "_ls_LoadClientBuildingEntityState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
 
 ["GOLDDETL.0x0050b7e0".verification]
 source_hash = "7fead805abab8365400c43b50a8a5f14f6ded9daa74a5ec5d13dd1031d60cd7d"
@@ -891921,13 +892016,14 @@ updated_by = "test"
 ["GOLDTL.0x00521920"]
 size = 1421
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T13:31:52+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:00:39+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_LoadSavegame"
 name = "ls_LoadSavegame"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
 ["GOLDTL.0x00521920".verification]
 source_hash = "bc1be53483d95770caddbfb19695448e73ea8c9bfd30c3ea6c58be8d7d6620db"
@@ -892322,12 +892418,13 @@ updated_by = "test"
 size = 234
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
+updated_at = "2026-12-24T19:00:39+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_d3_LoadSceneAndTerrain"
 kind = "FUNCTION"
 name = "d3_LoadSceneAndTerrain"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c"
 
 ["GOLDTL.0x005222a0".verification]
 source_hash = "489960a6a10e36b44146fb6cbd13f746de1c696fc8bb47813f42b29f3361404a"
@@ -892400,12 +892497,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:16:58+00:00"
-file = "src/Develop/Units/d3/d3_BindBuildingSceneObjects.c"
+updated_at = "2026-12-24T19:00:39+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_d3_BindBuildingSceneObjects"
 kind = "FUNCTION"
 name = "d3_BindBuildingSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BindBuildingSceneObjects.c"
 
 ["GOLDTL.0x005224b0".verification]
 source_hash = "a5dd2ab1d2a01ddef1d705b117e2a165d56060aaf7c17e60fe573549a0b676fd"
@@ -892433,12 +892531,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 22
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-02T09:17:11+00:00"
-file = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
+updated_at = "2026-12-24T19:00:39+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_d3_ClearSceneObjectActiveFlag"
 name = "d3_ClearSceneObjectActiveFlag"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c"
 
 ["GOLDTL.0x005224f0".verification]
 source_hash = "90a5a4b0af11e7f16e2afd759864785b4a37e479e3553c10493e6f43cd6712fa"
@@ -892472,12 +892571,13 @@ updated_by = "test"
 size = 1455
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T05:01:46+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
+updated_at = "2026-12-24T19:00:39+00:00"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_LoadClientBuildingEntityState"
 name = "ls_LoadClientBuildingEntityState"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadClientBuildingEntityState.c"
 
 ["GOLDTL.0x00522510".verification]
 source_hash = "7fead805abab8365400c43b50a8a5f14f6ded9daa74a5ec5d13dd1031d60cd7d"
