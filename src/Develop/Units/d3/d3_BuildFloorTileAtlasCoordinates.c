@@ -1,189 +1,169 @@
 /* clang-format off */
+#include "Develop/Units/d3/d3_floor_chunk.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <stdlib.h>
 /* clang-format on */
-extern char d3_TwoPi[];
+extern float d3_TwoPi;
 
-/* Inferred: one inset base record followed by 63 randomized coordinate records. */
+/* A fourth element pads each point to 16 bytes. */
+typedef struct D3_ATLAS_POINT {
+	float x;
+	float y;
+	float z;
+	float w;
+} D3_ATLAS_POINT;
+
+/* Rotate a point of the tile plane; its height stays. */
+__inline static D3_ATLAS_POINT d3_RotateAtlasPoint(float* m, D3_ATLAS_POINT* p)
+{
+	D3_ATLAS_POINT out;
+
+	out.x = m[0] * p->x + m[4] * p->y + m[8] * p->z;
+	out.y = m[1] * p->x + m[5] * p->y + m[9] * p->z;
+	out.z = p->z;
+	return out;
+}
+
+/* Fill the texture coordinates of 64 tile variants with four triangles each: variant 0 covers
+ * the tile up to the inset, the others shift, scale and rotate every triangle at random. */
 /* ADDRESS: GOLD 0x0043f300 */
 /* ADDRESS: GOLDDE 0x0043f300 */
 void d3_BuildFloorTileAtlasCoordinates(float* output)
 {
-	float inset, extent;
-	float x1, y1, scale1;
-	float x2, y2, scale2;
-	float x4, y4, scale4;
-	float x3, y3, scale3;
-	float angle2[3];
-	float angle1[3], matrix[16];
-	float angle3[3];
-	float angle4[3];
-	float prod1, prod2, sum1, sum2;
-
-	float* out;
+	D3_ATLAS_POINT rotated;
+	D3_ATLAS_POINT right, corner, bottom;
+	D3_ATLAS_POINT unit_right, unit_corner, unit_bottom;
+	D3_ATLAS_POINT angles;
+	float matrix[16];
+	float x, y, scale, inset, turn;
 	int record;
+	D3_FLOOR_FACE_UV* tile;
+	D3_FLOOR_FACE_UV* face;
 
 	inset = 1.0f / (float) *(unsigned int*) &d3_FloorTileTexResolution;
-	extent = 1.0f - inset;
-	extent = extent - inset;
-	prod1 = extent;
-	prod2 = extent;
-	sum2 = prod2 + inset;
-	sum1 = prod1 + inset;
+	right.x = 1.0f - inset - inset;
+	right.y = 0.0f;
+	right.z = 0.0f;
+	bottom.x = 0.0f;
+	bottom.y = 1.0f - inset - inset;
+	bottom.z = 0.0f;
+	corner.x = right.x + bottom.x;
+	corner.y = right.y + bottom.y;
+	corner.z = right.z + bottom.z;
 
-	out = output;
-	out[2] = inset;
-	out[3] = inset;
-	out[0] = inset;
+	tile = (D3_FLOOR_FACE_UV*) output;
+	face = tile + 0;
+	face->u1 = inset;
+	face->v1 = inset;
+	face->u0 = bottom.x + inset;
+	face->v0 = bottom.y + inset;
+	face->u2 = right.x + inset;
+	face->v2 = right.y + inset;
+	face = tile + 1;
+	face->u0 = right.x + inset;
+	face->v0 = right.y + inset;
+	face->u1 = corner.x + inset;
+	face->v1 = corner.y + inset;
+	face->u2 = bottom.x + inset;
+	face->v2 = bottom.y + inset;
+	face = tile + 2;
+	face->u0 = inset;
+	face->v0 = inset;
+	face->u1 = corner.x + inset;
+	face->v1 = corner.y + inset;
+	face->u2 = bottom.x + inset;
+	face->v2 = bottom.y + inset;
+	face = tile + 3;
+	face->u0 = inset;
+	face->v0 = inset;
+	face->u1 = right.x + inset;
+	face->v1 = right.y + inset;
+	face->u2 = corner.x + inset;
+	face->v2 = corner.y + inset;
 
-	out[1] = sum1;
-	out[4] = sum2;
-	out[5] = inset;
-	out[6] = sum1;
-	out[7] = inset;
-	out[8] = sum2;
-	out[9] = sum1;
-	out[10] = inset;
-	out[11] = sum2;
-	out[12] = inset;
-	out[13] = inset;
-	out[14] = sum1;
-	out[15] = sum2;
-	out[16] = inset;
-	out[17] = sum1;
-	out[18] = inset;
-	out[19] = inset;
-	out[20] = sum2;
-	out[21] = inset;
-	out[22] = sum1;
-	out[23] = sum2;
+	unit_right.x = 1.0f;
+	unit_right.y = 0.0f;
+	unit_right.z = 0.0f;
+	unit_corner.x = 1.0f;
+	unit_corner.y = 1.0f;
+	unit_corner.z = 0.0f;
+	unit_bottom.x = 0.0f;
+	unit_bottom.y = 1.0f;
+	unit_bottom.z = 0.0f;
+	for (record = 0; record < 63; record++) {
+		tile = ((D3_FLOOR_FACE_UV(*)[4]) output)[record + 1];
 
-	out = output + 32;
+		x = (float) rand() / RAND_MAX;
+		y = (float) rand() / RAND_MAX;
+		scale = (float) rand() / RAND_MAX / 3.0f + 0.9f;
+		turn = (float) rand() * d3_TwoPi / RAND_MAX;
+		angles.z = turn;
+		angles.x = 0.0f;
+		angles.y = 0.0f;
+		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		face = tile + 0;
+		face->u1 = x;
+		face->v1 = y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_bottom);
+		face->u0 = rotated.x * scale + x;
+		face->v0 = rotated.y * scale + y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_right);
+		face->u2 = rotated.x * scale + x;
+		face->v2 = rotated.y * scale + y;
 
-	for (record = 0; record < 63; ++record) {
-		x1 = (float) rand() * 3.051851e-05f;
-		y1 = (float) rand() * 3.051851e-05f;
-		scale1 = (float) rand() * 1.01728365e-05f + 0.9f;
+		x = (float) rand() / RAND_MAX;
+		y = (float) rand() / RAND_MAX;
+		scale = (float) rand() / RAND_MAX / 3.0f + 0.9f;
+		turn = (float) rand() * d3_TwoPi / RAND_MAX;
+		angles.z = turn;
+		angles.x = 0.0f;
+		angles.y = 0.0f;
+		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		face = tile + 1;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_right);
+		face->u0 = rotated.x * scale + x;
+		face->v0 = rotated.y * scale + y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_corner);
+		face->u1 = rotated.x * scale + x;
+		face->v1 = rotated.y * scale + y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_bottom);
+		face->u2 = rotated.x * scale + x;
+		face->v2 = rotated.y * scale + y;
 
-		angle1[0] = 0.0f;
-		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle1[2] = prod1 * 3.051851e-05f;
-		angle1[1] = 0.0f;
+		x = (float) rand() / RAND_MAX;
+		y = (float) rand() / RAND_MAX;
+		scale = (float) rand() / RAND_MAX / 3.0f + 0.9f;
+		turn = (float) rand() * d3_TwoPi / RAND_MAX;
+		angles.z = turn;
+		angles.x = 0.0f;
+		angles.y = 0.0f;
+		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		face = tile + 2;
+		face->u0 = x;
+		face->v0 = y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_corner);
+		face->u1 = rotated.x * scale + x;
+		face->v1 = rotated.y * scale + y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_bottom);
+		face->u2 = rotated.x * scale + x;
+		face->v2 = rotated.y * scale + y;
 
-		d3_BuildEulerRotationMatrix(angle1, matrix);
-
-		prod1 = matrix[8] * 0.0f;
-		prod2 = matrix[4] * 0.0f;
-		out[-6] = x1;
-		out[-5] = y1;
-		sum1 = prod1 + prod2 + matrix[0];
-		prod2 = matrix[5] * 0.0f;
-		prod1 = matrix[9] * 0.0f;
-		sum2 = (prod1 + prod2) + matrix[1];
-		out[-7] = sum2 * scale1 + y1;
-		out[-8] = sum1 * scale1 + x1;
-		prod1 = matrix[4] * 0.0f;
-		prod2 = matrix[8] * 0.0f;
-		sum1 = prod1 + prod2 + matrix[0];
-		prod1 = matrix[5] * 0.0f;
-		prod2 = matrix[9] * 0.0f;
-		sum2 = prod1 + prod2 + matrix[1];
-		out[-4] = sum1 * scale1 + x1;
-		out[-3] = sum2 * scale1 + y1;
-
-		x2 = (float) rand() * 3.051851e-05f;
-		y2 = (float) rand() * 3.051851e-05f;
-		scale2 = (float) rand() * 1.01728365e-05f + 0.9f;
-
-		angle2[0] = 0.0f;
-		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle2[1] = 0.0f;
-		angle2[2] = prod1 * 3.051851e-05f;
-
-		d3_BuildEulerRotationMatrix(angle2, matrix);
-
-		prod1 = matrix[4] * 0.0f;
-		prod2 = matrix[8] * 0.0f;
-		sum1 = (prod1 + matrix[0]) + prod2;
-		prod1 = matrix[5] * 0.0f;
-		prod2 = matrix[9] * 0.0f;
-		sum2 = (prod1 + matrix[1]) + prod2;
-		out[-1] = sum2 * scale2 + y2;
-		out[-2] = sum1 * scale2 + x2;
-		prod1 = matrix[8] * 0.0f;
-		sum1 = (matrix[4] + matrix[0]) + prod1;
-		prod1 = matrix[9] * 0.0f;
-		sum2 = prod1 + matrix[5] + matrix[1];
-		out[0] = sum1 * scale2 + x2;
-		out[1] = sum2 * scale2 + y2;
-		prod1 = matrix[0] * 0.0f;
-		prod2 = matrix[8] * 0.0f;
-		sum1 = (prod2 + matrix[4]) + prod1;
-		prod1 = matrix[1] * 0.0f;
-		prod2 = matrix[9] * 0.0f;
-		sum2 = prod1 + prod2 + matrix[5];
-		out[3] = sum2 * scale2 + y2;
-		out[2] = sum1 * scale2 + x2;
-
-		x3 = (float) rand() * 3.051851e-05f;
-		y3 = (float) rand() * 3.051851e-05f;
-		scale3 = (float) rand() * 1.01728365e-05f + 0.9f;
-
-		angle3[0] = 0.0f;
-		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle3[1] = 0.0f;
-		angle3[2] = prod1 * 3.051851e-05f;
-
-		d3_BuildEulerRotationMatrix(angle3, matrix);
-
-		prod1 = matrix[8] * 0.0;
-		out[4] = x3;
-		out[5] = y3;
-		sum1 = prod1 + matrix[4] + matrix[0];
-		prod1 = matrix[9] * 0.0f;
-		sum2 = (prod1 + matrix[5]) + matrix[1];
-		out[6] = sum1 * scale3 + x3;
-		out[7] = sum2 * scale3 + y3;
-		prod1 = matrix[0] * 0.0f;
-		prod2 = matrix[8] * 0.0f;
-		{
-			sum1 = (prod1 + prod2);
-			sum1 += matrix[4];
-		}
-		prod1 = matrix[1] * 0.0f;
-		prod2 = matrix[9] * 0.0f;
-		sum2 = (prod2 + matrix[5]) + prod1;
-		out[8] = sum1 * scale3 + x3;
-		out[9] = sum2 * scale3 + y3;
-
-		x4 = (float) rand() * 3.051851e-05f;
-		y4 = (float) rand() * 3.051851e-05f;
-		scale4 = (float) rand() * 1.01728365e-05f + 0.9f;
-
-		angle4[0] = 0.0f;
-		angle4[1] = 0.0f;
-		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle4[2] = prod1 * 3.051851e-05f;
-
-		d3_BuildEulerRotationMatrix(angle4, matrix);
-
-		prod1 = matrix[4] * 0.0f;
-		prod2 = matrix[8] * 0.0f;
-		out[10] = x4;
-		out[11] = y4;
-		sum1 = prod1 + prod2 + matrix[0];
-		prod1 = matrix[5] * 0.0f;
-		prod2 = matrix[9] * 0.0f;
-		sum2 = (prod2 + matrix[1]) + prod1;
-		out[12] = sum1 * scale4 + x4;
-		out[13] = sum2 * scale4 + y4;
-		prod1 = matrix[8] * 0.0f;
-		sum1 = prod1 + matrix[4] + matrix[0];
-		prod1 = matrix[9] * 0.0f;
-		sum2 = prod1 + matrix[5] + matrix[1];
-		out[14] = sum1 * scale4 + x4;
-		out[15] = sum2 * scale4 + y4;
-
-		out += 24;
+		x = (float) rand() / RAND_MAX;
+		y = (float) rand() / RAND_MAX;
+		scale = (float) rand() / RAND_MAX / 3.0f + 0.9f;
+		turn = (float) rand() * d3_TwoPi / RAND_MAX;
+		angles.z = turn;
+		angles.x = 0.0f;
+		angles.y = 0.0f;
+		d3_BuildEulerRotationMatrix(&angles.x, matrix);
+		face = tile + 3;
+		face->u0 = x;
+		face->v0 = y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_right);
+		face->u1 = rotated.x * scale + x;
+		face->v1 = rotated.y * scale + y;
+		rotated = d3_RotateAtlasPoint(matrix, &unit_corner);
+		face->u2 = rotated.x * scale + x;
+		face->v2 = rotated.y * scale + y;
 	}
 }
