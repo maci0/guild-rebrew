@@ -42916,7 +42916,9 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:46:34+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDTL.0x0067d67c"]
 type = "char[6]"
@@ -43762,7 +43764,9 @@ name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:46:34+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDTL.0x006660f0"]
 type = "float"
@@ -53409,9 +53413,10 @@ type = "float"
 name = "flt_inv_32767"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:46:26+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLD.0x005eb8f8".verification]
 status = "DISPLACED"
@@ -54373,9 +54378,10 @@ type = "float"
 name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:46:26+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLD.0x005eb974".verification]
 status = "DRIFT"
@@ -62998,7 +63004,9 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T23:46:32+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDDETL.0x00627e84"]
 type = "char[6]"
@@ -63834,7 +63842,9 @@ name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:46:32+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDDETL.0x00618f80"]
 type = "float"
@@ -117325,12 +117335,12 @@ type = "const float"
 name = "flt_1_0"
 size = 4
 section = ".rdata"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+file = "src/Develop/Units/util/util.c"
 kind = "DATA"
 note = "Owned by src/Develop/DieGildeAddOn/game/zufall.c (obj:zufall.c.obj .rdata, __real@3f800000, 4 B). Referenced by 9 German reloc(s) (first 0x10008689)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x10024338".verification]
 status = "EXACT"
@@ -142774,7 +142784,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:46:29+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDDE.0x005eb900"]
 name = "dbl_0_001"
@@ -142930,7 +142942,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:46:29+00:00"
+storage_kind = "literal"
+link_symbol = "__real@bf800000"
 
 ["GOLDDE.0x005eb988"]
 name = "flt_5_0"

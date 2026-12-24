@@ -56942,12 +56942,13 @@ kind = "FUNCTION"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomMod"
 kind = "FUNCTION"
 name = "gm_RandomMod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec00".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -56975,12 +56976,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomFloat01"
 kind = "FUNCTION"
 name = "gm_RandomFloat01"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec20".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -57008,12 +57010,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomQuadratic"
 kind = "FUNCTION"
 name = "gm_RandomQuadratic"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec40".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -57041,12 +57044,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 10
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomFloat01Squared"
 kind = "FUNCTION"
 name = "gm_RandomFloat01Squared"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec70".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -57074,12 +57078,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 14
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandomWithTime"
 kind = "FUNCTION"
 name = "srv_SeedRandomWithTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec80".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -57107,12 +57112,13 @@ measured_at = "2026-12-24T22:14:47+00:00"
 size = 5
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandom"
 kind = "FUNCTION"
 name = "srv_SeedRandom"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLD.0x0042ec90".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396247,13 +396253,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec00"]
 size = 32
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomMod"
 kind = "FUNCTION"
 symbol = "_gm_RandomMod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec00".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396280,13 +396287,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec20"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomFloat01"
 kind = "FUNCTION"
 symbol = "_gm_RandomFloat01"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec20".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396313,13 +396321,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec40"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomQuadratic"
 kind = "FUNCTION"
 symbol = "_gm_RandomQuadratic"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec40".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396346,13 +396355,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec70"]
 size = 10
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomFloat01Squared"
 kind = "FUNCTION"
 symbol = "_gm_RandomFloat01Squared"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec70".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396379,13 +396389,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec80"]
 size = 14
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandomWithTime"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandomWithTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec80".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -396412,13 +396423,14 @@ measured_at = "2026-12-24T22:16:22+00:00"
 ["GOLDDE.0x0042ec90"]
 size = 5
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandom"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandom"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDE.0x0042ec90".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558004,13 +558016,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427ef0"]
 size = 32
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomMod"
 kind = "FUNCTION"
 symbol = "_gm_RandomMod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427ef0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558037,13 +558050,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427f10"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomFloat01"
 kind = "FUNCTION"
 symbol = "_gm_RandomFloat01"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427f10".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558070,13 +558084,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427f30"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomQuadratic"
 kind = "FUNCTION"
 symbol = "_gm_RandomQuadratic"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427f30".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558103,13 +558118,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427f60"]
 size = 10
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomFloat01Squared"
 kind = "FUNCTION"
 symbol = "_gm_RandomFloat01Squared"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427f60".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558136,13 +558152,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427f70"]
 size = 14
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandomWithTime"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandomWithTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427f70".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -558169,13 +558186,14 @@ measured_at = "2026-12-24T22:16:38+00:00"
 ["GOLDDETL.0x00427f80"]
 size = 5
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandom"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandom"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDDETL.0x00427f80".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756025,12 +756043,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomMod"
 name = "gm_RandomMod"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e410".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756059,12 +756078,13 @@ size = 22
 status = "RELOC"
 note = "Native reachable extent22 bytes followed by10 alignment NOPs; shared gm_RandomRange inferred from its complete C body and call to TL42e410. Inventory omits this entry. Full native bytes and every typed operand checked with wrong-call+4 control; see random-unit-probe/native-proof-catalog-corrected.json."
 updated_by = "rehome"
-updated_at = "2026-11-27T04:30:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 kind = "FUNCTION"
 name = "gm_RandomRange"
 symbol = "_gm_RandomRange"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e430".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756163,12 +756183,13 @@ updated_by = "test"
 size = 22
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomFloat01"
 kind = "FUNCTION"
 name = "gm_RandomFloat01"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e450".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756196,12 +756217,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomQuadratic"
 kind = "FUNCTION"
 name = "gm_RandomQuadratic"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e470".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756229,12 +756251,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 10
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomFloat01Squared"
 kind = "FUNCTION"
 name = "gm_RandomFloat01Squared"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e4a0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756262,12 +756285,13 @@ measured_at = "2026-12-24T22:15:05+00:00"
 size = 14
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-10-10T22:34:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandomWithTime"
 kind = "FUNCTION"
 name = "srv_SeedRandomWithTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e4b0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -756294,13 +756318,14 @@ measured_at = "2026-12-24T22:15:05+00:00"
 ["GOLDTL.0x0042e4c0"]
 size = 5
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-21T18:28:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandom"
 kind = "FUNCTION"
 name = "srv_SeedRandom"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["GOLDTL.0x0042e4c0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1344712,12 +1344737,13 @@ updated_by = "verify"
 size = 32
 status = "EXACT"
 ghidra = "ahm_RandomBelow"
-updated_by = "verify"
-updated_at = "2026-12-17T05:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomMod"
 kind = "FUNCTION"
 name = "gm_RandomMod"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVER.0x1001a0d0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1345623,12 +1345649,13 @@ updated_by = "verify"
 ["SERVER.0x1001a0f0"]
 size = 22
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-17T05:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomFloat01"
 kind = "FUNCTION"
 name = "gm_RandomFloat01"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVER.0x1001a0f0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1346534,12 +1346561,13 @@ updated_by = "verify"
 ["SERVER.0x1001a110"]
 size = 48
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-17T05:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_gm_RandomQuadratic"
 kind = "FUNCTION"
 name = "gm_RandomQuadratic"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVER.0x1001a110".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1347445,12 +1347473,13 @@ updated_by = "verify"
 ["SERVER.0x1001a140"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-17T05:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandomWithTime"
 kind = "FUNCTION"
 name = "srv_SeedRandomWithTime"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVER.0x1001a140".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1348356,12 +1348385,13 @@ updated_by = "verify"
 ["SERVER.0x1001a150"]
 size = 12
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-17T05:56:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 symbol = "_srv_SeedRandom"
 kind = "FUNCTION"
 name = "srv_SeedRandom"
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVER.0x1001a150".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1356585,13 +1356615,14 @@ updated_by = "verify"
 ["SERVERDE.0x10008640"]
 size = 32
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomMod"
 kind = "FUNCTION"
 symbol = "_gm_RandomMod"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x10008640".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1356642,13 +1356673,14 @@ updated_by = "verify"
 ["SERVERDE.0x10008660"]
 size = 22
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomFloat01"
 kind = "FUNCTION"
 symbol = "_gm_RandomFloat01"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x10008660".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1356699,13 +1356731,14 @@ updated_by = "verify"
 ["SERVERDE.0x10008680"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "gm_RandomQuadratic"
 kind = "FUNCTION"
 symbol = "_gm_RandomQuadratic"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x10008680".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1356756,13 +1356789,14 @@ updated_by = "verify"
 ["SERVERDE.0x100086b0"]
 size = 14
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandomWithTime"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandomWithTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x100086b0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
@@ -1356813,13 +1356847,14 @@ updated_by = "verify"
 ["SERVERDE.0x100086c0"]
 size = 5
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/zufall.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:46:17+00:00"
+file = "src/Develop/Units/util/util.c"
 name = "srv_SeedRandom"
 kind = "FUNCTION"
 symbol = "_srv_SeedRandom"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/zufall.c"
 
 ["SERVERDE.0x100086c0".verification]
 source_hash = "68d86a962ddf4214def402a0e4511e569e21541402eaa17c7edb7d8659f3f786"
