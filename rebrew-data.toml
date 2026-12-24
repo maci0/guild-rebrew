@@ -2836,15 +2836,15 @@ built_va = "0x1d0b384"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x00633408"]
-file = "src/Develop/Units/vfs/vfs.h"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_CaseSensitive"
 kind = "GLOBAL"
 type = "char"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
 size = 1
-status = "DISPLACED"
+storage_kind = "object"
 
 ["GOLD.0x00633408".verification]
 status = "DISPLACED"
@@ -6896,12 +6896,13 @@ file = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 name = "str_empty"
 kind = "STRING"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T14:27:21+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDTL.0x006b5c60".verification]
 status = "DISPLACED"
@@ -7337,14 +7338,15 @@ built_va = "0x87fa3c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b7fdc"]
-file = "src/Develop/Units/vfs/vfs_low.c"
+file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_RootDir"
 kind = "GLOBAL"
 type = "void*"
-section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:26:28+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
 size = 4
+storage_kind = "object"
 
 ["GOLDTL.0x006b7fdc".verification]
 status = "DISPLACED"
@@ -18462,11 +18464,11 @@ kind = "GLOBAL"
 type = "char[36]"
 size = 36
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034644"
-note = "Layout span between g_array_ptr and g_vfs_root in the English server map; byte offset 4 from g_array_ptr."
+note = "Layout span between g_array_ptr and vfs_RootDir in the English server map; byte offset 4 from g_array_ptr."
 status = "EXACT"
 
 ["SERVER.0x10034644".verification]
@@ -18480,14 +18482,13 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034668"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_vfs_root"
+name = "vfs_RootDir"
 kind = "DATA"
 type = "void*"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_root"
 
@@ -18502,16 +18503,15 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x1003466c"]
 file = "src/bss_layout/bss_head2.c"
-name = "vfs_ServerItemPool"
+name = "vfs_ItemPool"
 kind = "DATA"
 type = "void*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerItemPool"
-status = "EXACT"
 
 ["SERVER.0x1003466c".verification]
 writer = "verify"
@@ -18524,15 +18524,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 
 ["SERVER.0x10034670"]
 file = "src/bss_layout/bss_head2.c"
-name = "vfs_ServerStreamPool"
+name = "vfs_StreamPool"
 kind = "GLOBAL"
 type = "void*"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
-status = "EXACT"
 
 ["SERVER.0x10034670".verification]
 writer = "verify"
@@ -18545,14 +18544,13 @@ measured_at = "2026-12-15T10:53:25+00:00"
 
 ["SERVER.0x10034674"]
 file = "src/bss_layout/bss_head2.c"
-name = "g_vfs_case_sensitive"
+name = "vfs_CaseSensitive"
 kind = "DATA"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_case_sensitive"
 
@@ -18567,17 +18565,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034675"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_1"
+name = "layout_after_vfs_CaseSensitive_at_1"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034675"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 1 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 1 from vfs_CaseSensitive."
 
 ["SERVER.0x10034675".verification]
 status = "EXACT"
@@ -18590,17 +18587,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034676"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_2"
+name = "layout_after_vfs_CaseSensitive_at_2"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034676"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 2 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 2 from vfs_CaseSensitive."
 
 ["SERVER.0x10034676".verification]
 status = "EXACT"
@@ -18613,17 +18609,16 @@ measured_at = "2026-11-14T03:08:40+00:00"
 
 ["SERVER.0x10034677"]
 file = "src/bss_layout/bss_head2.c"
-name = "layout_after_g_vfs_case_sensitive_at_3"
+name = "layout_after_vfs_CaseSensitive_at_3"
 kind = "DATA"
 type = "char[1]"
 size = 1
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:55+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034677"
-note = "Layout span between g_vfs_case_sensitive and vfs_OpenStreamCount in the English server map; byte offset 3 from g_vfs_case_sensitive."
-status = "EXACT"
+note = "Layout span between vfs_CaseSensitive and vfs_OpenStreamCount in the English server map; byte offset 3 from vfs_CaseSensitive."
 
 ["SERVER.0x10034677".verification]
 status = "EXACT"
@@ -22196,11 +22191,11 @@ kind = "GLOBAL"
 type = "char[8]"
 size = 8
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:21+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_11764098"
-note = "Layout span between srv_ThreadHandle and g_alloc_root_name in the English server map; byte offset 4 from srv_ThreadHandle."
+note = "Layout span between srv_ThreadHandle and m_AllocRoot in the English server map; byte offset 4 from srv_ThreadHandle."
 status = "EXACT"
 
 ["SERVER.0x11764098".verification]
@@ -23305,15 +23300,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631090"]
 type = "char[1]"
 name = "str_empty"
-section = ".data"
+section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
 storage_kind = "literal"
 size = 1
-status = "DISPLACED"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLD.0x00631090".verification]
 status = "DISPLACED"
@@ -28204,14 +28199,14 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633400"]
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 note = "Inferred VFS pool-head storage; native dword use and adjacent head establish the extent; native source owner unproven."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00633400".verification]
 status = "DISPLACED"
@@ -28224,14 +28219,14 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633404"]
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 note = "Inferred VFS pool-head storage; native dword use and adjacent head establish the extent; native source owner unproven."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00633404".verification]
 status = "DISPLACED"
@@ -30855,10 +30850,11 @@ kind = "GLOBAL"
 name = "vfs_RootDir"
 size = 4
 type = "void*"
-section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x006333fc".verification]
 status = "DISPLACED"
@@ -31464,24 +31460,34 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "vfs_CaseSensitive"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7fe0"]
 kind = "GLOBAL"
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7fe4"]
 kind = "GLOBAL"
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x00fc2564"]
 kind = "GLOBAL"
@@ -32820,7 +32826,11 @@ kind = "GLOBAL"
 name = "vfs_RootDir"
 size = 4
 type = "void*"
-section = ".data"
+section = ".bss"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
 
 ["GOLDDETL.0x006200e8"]
 kind = "GLOBAL"
@@ -32969,12 +32979,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "STRING"
 name = "str_empty"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-11T14:27:51+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDETL.0x00615c70"]
 kind = "GLOBAL"
@@ -34035,24 +34046,34 @@ updated_at = "2026-12-08T01:15:58+00:00"
 kind = "GLOBAL"
 name = "vfs_CaseSensitive"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661300"]
 kind = "GLOBAL"
 name = "vfs_ItemPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661304"]
 kind = "GLOBAL"
 name = "vfs_StreamPool"
 size = 4
-type = "char[4]"
-section = ".data"
+type = "void*"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x0066131a"]
 kind = "GLOBAL"
@@ -39662,8 +39683,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:37:09+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDTL.0x006a42c8"]
 type = "char[5]"
@@ -41244,7 +41266,9 @@ name = "str_rt"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDTL.0x006799b4"]
 type = "char[6]"
@@ -43942,7 +43966,9 @@ name = "str_wb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDTL.0x0067a9f8"]
 type = "char[71]"
@@ -49406,9 +49432,10 @@ type = "char[3]"
 name = "str_rb"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLD.0x005f1084".verification]
 status = "DISPLACED"
@@ -51377,9 +51404,10 @@ type = "char[3]"
 name = "str_rt"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLD.0x005f831c".verification]
 status = "DISPLACED"
@@ -54694,9 +54722,10 @@ type = "char[3]"
 name = "str_wb"
 size = 3
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLD.0x005f8324".verification]
 status = "DISPLACED"
@@ -60008,7 +60037,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDDETL.0x0064e61c"]
 type = "char[5]"
@@ -61541,7 +61572,9 @@ name = "str_rt"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:47+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDDETL.0x00624648"]
 type = "char[6]"
@@ -63989,7 +64022,9 @@ name = "str_wb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:50+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDETL.0x00627c5c"]
 type = "char[7]"
@@ -79341,10 +79376,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:37+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x0063340c".verification]
 status = "DISPLACED"
@@ -95311,9 +95347,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:19:58+00:00"
+updated_at = "2026-12-24T23:37:48+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b7ff8"]
 type = "unsigned char"
@@ -107956,9 +107994,11 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:19+00:00"
+updated_at = "2026-12-24T23:37:44+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x00661318"]
 type = "unsigned char"
@@ -113965,13 +114005,13 @@ type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-05T06:27:04+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:25+00:00"
 storage_kind = "object"
 link_symbol = "_g_alloc_root_name"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-note = "Evidenced game .bss global placed at 0x11760c80 (_g_alloc_root_name in src/bss_layout/bss_late.c)."
+note = "Evidenced game .bss global placed at 0x11760c80 (_m_AllocRoot in src/bss_layout/bss_late.c)."
 status = "EXACT"
 
 ["SERVERDE.0x11760c80".verification]
@@ -128910,15 +128950,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_root"
 type = "void *"
-name = "g_vfs_root"
+name = "vfs_RootDir"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_root, 4 B)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_RootDir, 4 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031258".verification]
 status = "EXACT"
@@ -128932,15 +128971,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerItemPool"
 type = "void *"
-name = "vfs_ServerItemPool"
+name = "vfs_ItemPool"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_item_pool, 4 B)."
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_ItemPool, 4 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x1003125c".verification]
 writer = "verify"
@@ -128954,15 +128992,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 storage_kind = "object"
 link_symbol = "_vfs_ServerStreamPool"
 type = "void *"
-name = "vfs_ServerStreamPool"
+name = "vfs_StreamPool"
 size = 4
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_stream_pool, 4 B). Referenced by 3 German reloc(s) (first 0x100087e0)."
-updated_by = "verify"
-updated_at = "2026-12-15T12:08:34+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_StreamPool, 4 B). Referenced by 3 German reloc(s) (first 0x100087e0)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031260".verification]
 writer = "verify"
@@ -128976,15 +129013,14 @@ measured_at = "2026-12-15T12:08:34+00:00"
 storage_kind = "object"
 link_symbol = "_g_vfs_case_sensitive"
 type = "char"
-name = "g_vfs_case_sensitive"
+name = "vfs_CaseSensitive"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "GLOBAL"
-note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _g_vfs_case_sensitive, 1 B)."
-updated_by = "verify"
-updated_at = "2026-12-05T06:28:35+00:00"
-status = "EXACT"
+note = "Owned by src/bss_layout/bss_head2.c (obj:bss_head2.c.obj .bss, _vfs_CaseSensitive, 1 B)."
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031264".verification]
 status = "EXACT"
@@ -128998,15 +129034,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034675"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_1"
+name = "layout_after_vfs_CaseSensitive_at_1"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034675)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031265".verification]
 status = "EXACT"
@@ -129020,15 +129055,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034676"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_2"
+name = "layout_after_vfs_CaseSensitive_at_2"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034676)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031266".verification]
 status = "EXACT"
@@ -129042,15 +129076,14 @@ measured_at = "2026-12-05T06:28:35+00:00"
 storage_kind = "span"
 link_symbol = "_g_gap_10034677"
 type = "char"
-name = "layout_after_g_vfs_case_sensitive_at_3"
+name = "layout_after_vfs_CaseSensitive_at_3"
 size = 1
 section = ".bss"
 file = "src/bss_layout/bss_head2.c"
 kind = "DATA"
 note = "1-byte .bss alignment placeholder in src/bss_layout/bss_head2.c (_g_gap_10034677)."
-updated_by = "verify"
-updated_at = "2026-12-08T03:17:54+00:00"
-status = "EXACT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:57+00:00"
 
 ["SERVERDE.0x10031267".verification]
 status = "EXACT"
@@ -144350,7 +144383,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDDE.0x005f10f8"]
 name = "nt_BroadcastSocket"
@@ -145897,7 +145932,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02MMAH@rt?$AA@"
 
 ["GOLDDE.0x005f8324"]
 name = "str_wb"
@@ -145905,7 +145942,9 @@ type = "char[3]"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02NGAF@wb?$AA@"
 
 ["GOLDDE.0x005f8330"]
 name = "evt_ScriptPath"
@@ -154171,11 +154210,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "str_empty"
 type = "char[1]"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "STRING"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDE.0x006310b0"]
 name = "io_MouseLeftBound"
@@ -155186,47 +155226,55 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "vfs_RootDir"
 type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633400"]
 name = "vfs_ItemPool"
-type = "char[4]"
+type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633404"]
 name = "vfs_StreamPool"
-type = "char[4]"
+type = "void*"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633408"]
 name = "vfs_CaseSensitive"
 type = "char"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x0063340c"]
 name = "vfs_OpenStreamCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:41+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x00633410"]
 name = "d3d_VertexBuffer"

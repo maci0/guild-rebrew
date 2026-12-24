@@ -14,7 +14,6 @@ d3_ApplyVegetationTextureSet.c.obj : error LNK2001: unresolved external symbol _
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _gm_CurrentYear
 d3sm_Rebuild.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_RebuildSceneQuadtreeAndLighting.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
-vfs_text.c.obj : error LNK2001: unresolved external symbol _vfs_RootDir
 cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_GroupsPath
 d2_ShowIntimidationDialog.c.obj : error LNK2001: unresolved external symbol _g_slot_table
 d3_UpdateBuildingInteriorState.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
@@ -1883,10 +1882,6 @@ vfs_text.c.obj : error LNK2001: unresolved external symbol _txt_TextRecords
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_FullLabelNames
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_TextBuffer
 txt_ReleaseTextBank.c.obj : error LNK2001: unresolved external symbol _txt_TextBankBuffers
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_CaseSensitive
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_ItemPool
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_OpenStreamCount
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_StreamPool
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_fa5d20
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _g_f8f3a0
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer

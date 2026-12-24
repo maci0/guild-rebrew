@@ -169,11 +169,6 @@ VAR _err_TraceStackTop, 0x6333f0
 VAR _err_TraceStackEnd, 0x6333f4
 VAR _err_TraceStackBase, 0x6333f8
 VAR _g_6333fc, 0x6333fc
-VAR _vfs_RootDir, 0x6333fc
-VAR _vfs_ItemPool, 0x633400
-VAR _vfs_StreamPool, 0x633404
-VAR _vfs_CaseSensitive, 0x633408
-VAR _vfs_OpenStreamCount, 0x63340c
 VAR _d3d_VertexBuffer, 0x633410
 VAR _d3d_D3D, 0x633414
 VAR _g_633414, 0x633414

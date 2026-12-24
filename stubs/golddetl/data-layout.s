@@ -154,11 +154,6 @@ VAR _tb_SlowMotionSubTicks, 0x6612ec
 VAR _err_TraceStackTop, 0x6612f0
 VAR _err_TraceStackEnd, 0x6612f4
 VAR _err_TraceStackBase, 0x6612f8
-VAR _vfs_RootDir, 0x6612fc
-VAR _vfs_ItemPool, 0x661300
-VAR _vfs_StreamPool, 0x661304
-VAR _vfs_CaseSensitive, 0x661308
-VAR _vfs_OpenStreamCount, 0x66130c
 VAR _d3_TextureMipSkip, 0x661318
 VAR _d3_WBufferEnabled, 0x661319
 VAR _d3_RenderAmbientOnly, 0x66131a

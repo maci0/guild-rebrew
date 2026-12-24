@@ -62,7 +62,6 @@ command.c.obj : error LNK2001: unresolved external symbol _d3_DaylightPhaseIndex
 d3_ResetWorldSceneState.c.obj : error LNK2001: unresolved external symbol _d3_CurrentSeason
 d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _d3_ActiveCamera
 d3_RebuildSceneQuadtree.c.obj : error LNK2001: unresolved external symbol _d3_SceneCellTree
-vfs_text.c.obj : error LNK2001: unresolved external symbol _vfs_RootDir
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d3_GroupsPath
 d2_InitProdSettingControls.c.obj : error LNK2001: unresolved external symbol _g_entity_type_table
 d3_SnapCameraToEntity.c.obj : error LNK2001: unresolved external symbol _d2_SelectedBuilding
@@ -1654,8 +1653,4 @@ txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_TextBufferSi
 txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_LabelNames
 txt_OpenText.c.obj : error LNK2001: unresolved external symbol _txt_FullLabelNames
 txt_ReleaseTextBank.c.obj : error LNK2001: unresolved external symbol _txt_TextBankBuffers
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_CaseSensitive
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_ItemPool
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_OpenStreamCount
-vfs.c.obj : error LNK2001: unresolved external symbol _vfs_StreamPool
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
