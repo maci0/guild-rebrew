@@ -33,6 +33,7 @@ void d3_DestroySunRayObject(void* obj)
 /* clang-format on */
 extern int d3_ActiveScene;
 extern int SonnenstrahlenAktiv;
+extern int d3_CurrentContextIndex;
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
@@ -46,7 +47,7 @@ void d3_DestroySunRayObject(char* p)
 	int k;
 	int save;
 
-	save = *(int*) ((int) &SonnenstrahlenAktiv + 0x2314);
+	save = d3_CurrentContextIndex;
 	k = -1;
 	if (((D3_OBJECT_VIEW_TL*) p)->f_20c.s32 != d3_ActiveScene) {
 		k = d3_GetContextIndex(((D3_OBJECT_VIEW_TL*) p)->f_20c.s32);
