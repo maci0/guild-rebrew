@@ -731,12 +731,10 @@ gm_IsActionAllowedForEntity.c.obj : error LNK2001: unresolved external symbol _g
 gm_IsActionAllowedForEntity.c.obj : error LNK2001: unresolved external symbol _gm_ActionClassMaskLo
 gm_IsDiceStageValid.c.obj : error LNK2001: unresolved external symbol _gm_ValidDiceStages
 gm_IsNpcEntityState.c.obj : error LNK2001: unresolved external symbol _main_PlayerTurnIndex
-gm_LookupSpecialObject.c.obj : error LNK2001: unresolved external symbol _gm_SpecialObjectOffers
 gm_LookupTortureRecord.c.obj : error LNK2001: unresolved external symbol _gm_TortureMultipliers
 d2_ShowFestInvitation.c.obj : error LNK2001: unresolved external symbol _gm_TargetPersonFilter
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_85a0a0
 gm_MaintainNpcPopulation.c.obj : error LNK2001: unresolved external symbol _g_7f4ca0
-gm_PickRandomOfferId.c.obj : error LNK2001: unresolved external symbol _gm_SpecialObjectOfferCount
 gm_PickWirtshausGuest.c.obj : error LNK2001: unresolved external symbol _gm_WirtshausGuestScratch
 gm_PostPeriodicCityReport.c.obj : error LNK2001: unresolved external symbol _g_dbl_662950
 gm_PostPeriodicCityReport.c.obj : error LNK2001: unresolved external symbol _g_99ed1c
@@ -1419,9 +1417,6 @@ d2_AddDirtyRect.c.obj : error LNK2001: unresolved external symbol _d2_ClipBottom
 d2_AddDirtyRect.c.obj : error LNK2001: unresolved external symbol _d2_ClipRight
 d2_AddDirtyRect.c.obj : error LNK2001: unresolved external symbol _g_6ed9a4
 d2_AddDirtyRect.c.obj : error LNK2001: unresolved external symbol _g_63120c
-d2_RunTradeRouteEditor.c.obj : error LNK2001: unresolved external symbol _d2_RouteRadioGroupId
-d2_PollRadioSlots.c.obj : error LNK2001: unresolved external symbol _d2_RadioSlots
-d2_AddRoutePointMarker.c.obj : error LNK2001: unresolved external symbol _d2_RouteRadioSlotCount
 d2_AddRoutePointMarker.c.obj : error LNK2001: unresolved external symbol _g_86834c
 d2_AddToRadioGroup.c.obj : error LNK2001: unresolved external symbol _g_00fa5aa4
 d2_CreateItemRowControls.c.obj : error LNK2001: unresolved external symbol _g_f8f39c
@@ -1777,7 +1772,6 @@ d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_NoEntityName
 d2_RunProdSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_ProdSettingsFocusMode
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_RoundSummaryPendingFlag
-d2_RunRoutingSettingsDialog.c.obj : error LNK2001: unresolved external symbol _d2_ActiveRouteListHead
 d2_RunSabotageDialog.c.obj : error LNK2001: unresolved external symbol _flt_0_02
 d2_RunSeanceAction.c.obj : error LNK2001: unresolved external symbol _g_14b5674
 d2_RunStadtStatistikDialog.c.obj : error LNK2001: unresolved external symbol _g_6f22a0

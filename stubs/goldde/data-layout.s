@@ -222,7 +222,6 @@ VAR _s_6815c0, 0x602978
 VAR _s_6815c8, 0x602980
 VAR _s_681608, 0x6029c0
 VAR _s_68162c, 0x6029e4
-VAR _d2_RouteRadioGroupId, 0x602a90
 VAR _d3snd_VoiceVolumeScale, 0x602b08
 VAR _d3snd_WindSoundVol, 0x602bac
 VAR _g_681820, 0x602bd8
@@ -400,8 +399,6 @@ VAR _g_62c170, 0x62c170
 VAR _d2_CityScrollMapDragEnabled, 0x62c26c
 VAR _flt_5_33, 0x62c270
 VAR _d2_InfoPanelChildWindowId, 0x62c418
-VAR _gm_SpecialObjectOffers, 0x62c420
-VAR _gm_SpecialObjectOfferCount, 0x62cb58
 VAR _d2_SelectionDialogTabs, 0x62d148
 VAR _main_ScreenWidth, 0x62d7d0
 VAR _main_ScreenHeight, 0x62d7d4
@@ -814,9 +811,7 @@ VAR _gm_AmbientAnimalSpawnTick, 0x6f0740
 VAR _g_6f0748, 0x6f0748
 VAR _plt_NextPlantSlotId, 0x6f0748
 VAR _d2_RouteMapBackup, 0x6f074c
-VAR _d2_RouteRadioSlotCount, 0x6f0750
 VAR _d2_SelectedRoutePointObj, 0x6f0754
-VAR _d2_ActiveRouteListHead, 0x6f0758
 VAR _msx_OutdoorTrackLogBuf, 0x6f0760
 VAR _msx_SeasonTrackLogBuf, 0x6f0860
 VAR _gm_AmbientLogBuf, 0x6f0960
@@ -1686,7 +1681,6 @@ VAR _d3snd_RainHeavyNearVoice, 0xf8126c
 VAR _d3snd_RainLightFarVoice, 0xf81274
 VAR _d3snd_RainMediumFarVoice, 0xf8127c
 VAR _d3snd_RainHeavyFarVoice, 0xf81284
-VAR _d2_RadioSlots, 0xf812a0
 VAR _g_aux_entity_count, 0xf812e0
 VAR _g_aux_entity_buffer, 0xf812e4
 VAR _rd_SupermapScenePtr, 0xf81300
