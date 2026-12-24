@@ -66,7 +66,7 @@ int ls_LoadCrimeRecords(void* stream)
 	if (ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, stream) == 0) {
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10041) {
+	if (ls_FileVersion >= 0x10041) {
 		if (ls_ReadVfsDataChecked(&activeCrimeCount, 4, 1, stream) == 0) {
 			return 0;
 		}

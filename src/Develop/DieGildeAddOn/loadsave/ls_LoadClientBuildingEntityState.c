@@ -89,19 +89,19 @@ int ls_LoadClientBuildingEntityState(void* stream)
 				return 0;
 			}
 
-			if (ls_SaveVersion >= 0x10028) {
+			if (ls_FileVersion >= 0x10028) {
 				if (!ls_ReadVfsDataChecked(entityRecord + 0x49, 4, 1, stream)) {
 					return 0;
 				}
 			}
 
-			if (ls_SaveVersion < 0x10032) {
+			if (ls_FileVersion < 0x10032) {
 				if (!ls_ReadVfsDataChecked(&legacyData, 4, 1, stream)) {
 					return 0;
 				}
 			}
 
-			if (ls_SaveVersion >= 0x10057) {
+			if (ls_FileVersion >= 0x10057) {
 				if (!ls_ReadVfsDataChecked(entityRecord + 0x4d, 4, 1, stream)) {
 					return 0;
 				}
@@ -191,7 +191,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 				}
 			}
 			else if (entityRecord[0] == 0x48 || entityRecord[0] == 0x49 || entityRecord[0] == 0x4a) {
-				if (ls_SaveVersion >= 0x10047) {
+				if (ls_FileVersion >= 0x10047) {
 					load_result = ls_LoadGraveyardData(stream, (unsigned char*) entityRecord);
 				}
 				else {
@@ -206,7 +206,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 				}
 			}
 			else if (entityRecord[0] == 0x4b || entityRecord[0] == 0x4c || entityRecord[0] == 0x4d) {
-				if (ls_SaveVersion >= 0x10049) {
+				if (ls_FileVersion >= 0x10049) {
 					load_result = ahm_AllocAhmInfo(stream, (int) entityRecord);
 				}
 				else {
@@ -230,7 +230,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 			}
 
 		label_tail:
-			if (ls_SaveVersion >= 0x10043) {
+			if (ls_FileVersion >= 0x10043) {
 				if (!ls_ReadVfsDataChecked(entityRecord + 0x99, 0x10, 1, stream)) {
 					return 0;
 				}

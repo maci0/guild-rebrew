@@ -33,8 +33,8 @@ int ls_LoadTabAndWeatherState(void* stream)
 			return 0;
 		}
 	}
-	if (ls_SaveVersion >= 0x10050 && ls_LoadWeatherState(stream) != 0 &&
-		ls_LoadRenderSlots(stream, ls_SaveVersion) != 0) {
+	if (ls_FileVersion >= 0x10050 && ls_LoadWeatherState(stream) != 0 &&
+		ls_LoadRenderSlots(stream, ls_FileVersion) != 0) {
 		return 1;
 	}
 	return 0;

@@ -61,7 +61,7 @@ int ls_LoadCutscenes(void* saveStream)
 		if (!ls_ReadVfsDataChecked(&cutsceneRecord->participant_count, 1, 1, saveStream)) {
 			return 0;
 		}
-		if (ls_SaveVersion >= 0x10059) {
+		if (ls_FileVersion >= 0x10059) {
 			if (!ls_ReadVfsDataChecked(&cutsceneRecord->participant_entity_ids[0], 4, 0x10, saveStream)) {
 				return 0;
 			}
@@ -80,7 +80,7 @@ int ls_LoadCutscenes(void* saveStream)
 		if (!ls_ReadVfsDataChecked(&cutsceneRecord->field7c[0], 0x98, 1, saveStream)) {
 			return 0;
 		}
-		if (ls_SaveVersion >= 0x1003f) {
+		if (ls_FileVersion >= 0x1003f) {
 			if (!ls_ReadVfsDataChecked(&cutsceneRecord->saved_game_time[0], 0xe, 1, saveStream)) {
 				return 0;
 			}
@@ -89,7 +89,7 @@ int ls_LoadCutscenes(void* saveStream)
 			*(pos14_7f4c00*) (&cutsceneRecord->saved_game_time[0]) = gm_GameTime;
 			gm_AddTime(&cutsceneRecord->saved_game_time[0], cutsceneIndex + 1, 0, 0);
 		}
-		if (ls_SaveVersion >= 0x10040) {
+		if (ls_FileVersion >= 0x10040) {
 			if (!ls_ReadVfsDataChecked(&cutsceneRecord->pad0[0xc], 4, 1, saveStream)) {
 				return 0;
 			}

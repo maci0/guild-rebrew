@@ -59,7 +59,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 		return 0;
 	}
 	gm_MarketEntity = (char*) gm_StartFilteredEntitySearch(1, 5, 10);
-	if (ls_SaveVersion >= 0x10017) {
+	if (ls_FileVersion >= 0x10017) {
 		for (i = 0; i < 8; i++) {
 			gm_DuelistEquippedItems[i] = (char*) gm_LookupEntityRecordById((int) gm_DuelistEquippedItems[i]);
 		}

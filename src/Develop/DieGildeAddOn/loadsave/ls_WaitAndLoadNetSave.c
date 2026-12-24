@@ -84,10 +84,10 @@ int ls_WaitAndLoadNetSave(void)
 	gm_SyncGameTime = gm_GameTime;
 	ls_ReadVfsDataChecked(&g_773d7c, 4, 1, f);
 	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, f);
-	if (ls_SaveVersion >= 0x10030) {
+	if (ls_FileVersion >= 0x10030) {
 		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, f);
 	}
-	if (ls_SaveVersion >= 0x1003d) {
+	if (ls_FileVersion >= 0x1003d) {
 		ls_ReadVfsDataChecked(&cm_LastCrimeId, 4, 1, f);
 	}
 	else {
@@ -129,7 +129,7 @@ int ls_WaitAndLoadNetSave(void)
 		cm_LoadBuf = 0;
 		return 0;
 	}
-	if (ls_SaveVersion >= 0x10045 && amt_fio_LoadAemter(f, ls_SaveVersion) == 0) {
+	if (ls_FileVersion >= 0x10045 && amt_fio_LoadAemter(f, ls_FileVersion) == 0) {
 		CloseVfsStream(f);
 		m_FreeTracked(cm_LoadBuf);
 		cm_LoadBuf = 0;

@@ -25,10 +25,10 @@ typedef struct {
 	char filename[0x107];
 } SaveFileRec;
 
+extern int ls_FileVersion;
 extern int g_6333fc;
 extern char* g_6ed980;
 extern int g_6ed938;
-extern int g_623658;
 extern short g_766320[];
 extern char* g_f8f080;
 extern SaveListWindowSlot g_f8f134[];
@@ -87,7 +87,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
 		items[index].used = 1;
-		if (g_623658 >= 0x10028) {
+		if (ls_FileVersion >= 0x10028) {
 			for (x = 0; x < 120; x++) {
 				g_766320[x * 160] = 0;
 				g_766320[x * 160 + 159] = 0;
@@ -244,7 +244,7 @@ void d2_PopulateSaveSlotList(int a, int b, SaveSlotItem* items, SaveFileRec* rec
 		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
 		items[index].used = 1;
-		if (ls_SaveVersion >= 0x10028) {
+		if (ls_FileVersion >= 0x10028) {
 			for (x = 0; x < 120; x++) {
 				ls_SavePreviewPixels[x * 160] = 0;
 				ls_SavePreviewPixels[x * 160 + 159] = 0;
