@@ -6,6 +6,8 @@ typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDETL 0x00425380 */
 /* ADDRESS: GOLDTL 0x0042ae90 */
+/* ADDRESS: GOLD 0x0042c090 */
+/* ADDRESS: GOLDDE 0x0042c090 */
 int msx_SetStreamLoopCount(int streamHandle, int loopCount)
 {
 	int result = 0;

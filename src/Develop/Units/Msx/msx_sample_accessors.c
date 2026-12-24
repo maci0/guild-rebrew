@@ -50,9 +50,10 @@ int msx_GetSamplePlaybackRate(int sampleHandle, int* out)
 }
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042a920 */
 /* ADDRESS: GOLDDETL 0x004250b0 */
+/* ADDRESS: GOLD 0x0042bdc0 */
+/* ADDRESS: GOLDDE 0x0042bdc0 */
 int msx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int result = 0;
@@ -70,7 +71,6 @@ int msx_SetSampleVolume(int sampleHandle, int volume)
 	}
 	return result;
 }
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a960 */
@@ -93,9 +93,10 @@ int msx_GetSampleVolume(int key, int* out)
 }
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042a9a0 */
 /* ADDRESS: GOLDDETL 0x004250f0 */
+/* ADDRESS: GOLD 0x0042be00 */
+/* ADDRESS: GOLDDE 0x0042be00 */
 int msx_SetSamplePan(int sampleHandle, int pan)
 {
 	int r = 0;
@@ -113,7 +114,6 @@ int msx_SetSamplePan(int sampleHandle, int pan)
 	}
 	return r;
 }
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042a9e0 */
@@ -136,9 +136,10 @@ int msx_GetSamplePan(int sampleHandle, int* out)
 }
 #endif
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042aa20 */
 /* ADDRESS: GOLDDETL 0x00425130 */
+/* ADDRESS: GOLD 0x0042be40 */
+/* ADDRESS: GOLDDE 0x0042be40 */
 int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 {
 	int result = 0;
@@ -156,7 +157,6 @@ int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 	}
 	return result;
 }
-#endif
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x0042aa60 */

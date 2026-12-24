@@ -3,6 +3,8 @@
 
 /* ADDRESS: GOLDDETL 0x00425570 */
 /* ADDRESS: GOLDTL 0x0042b1c0 */
+/* ADDRESS: GOLD 0x0042c280 */
+/* ADDRESS: GOLDDE 0x0042c280 */
 int msx_FindSampleHandleIndex(int sample_handle)
 {
 	int driver_index;
