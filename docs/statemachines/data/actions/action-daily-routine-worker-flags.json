@@ -9,7 +9,7 @@
   "stateVar": "*(unsigned int*) (entity + 0x1c8) & 0x1800",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyRoutine.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
       "function": "he_RunDailyRoutine",
       "module": "GOLDTL",
       "va": "0x00567590",

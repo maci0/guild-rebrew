@@ -222,7 +222,7 @@
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_GetEntityReturnTarget.c",
-    "verdict": "part-of",
+    "verdict": "machine",
     "machine": "action-daily-routine"
   },
   {
@@ -627,11 +627,6 @@
     "verdict": "machine",
     "machine": "action-daily-council-event",
     "reason": "Dispatch handler of action 0x86; switch on action_state. Candidate slots detailed in action-daily-council-candidate-slot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/he_RunDailyRoutine.c",
-    "verdict": "machine",
-    "machine": "action-daily-routine"
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_RunDeathAnimation.c",
