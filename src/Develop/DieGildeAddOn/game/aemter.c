@@ -4033,13 +4033,6 @@ void amt_UpdateAllOffices(void)
 #endif
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#define TAX_LAW_ROLE17_CASE 5
-#define TAX_LAW_NO_OFFICE_CASE 4
-#else
-#define TAX_LAW_ROLE17_CASE 4
-#define TAX_LAW_NO_OFFICE_CASE 5
-#endif
 /* ADDRESS: GOLD 0x004e9400 */
 /* ADDRESS: GOLDTL 0x004eb180 */
 /* ADDRESS: GOLDDETL 0x004d75d0 */
@@ -4066,10 +4059,10 @@ int amt_CheckZunftTaxLaw(int rankRange)
 	case 3:
 		officeType = 0x1a;
 		break;
-	case TAX_LAW_ROLE17_CASE:
+	case 5:
 		officeType = 0x17;
 		break;
-	case TAX_LAW_NO_OFFICE_CASE:
+	case 4:
 		return 0;
 	default:
 		goto ret0;
