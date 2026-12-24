@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
@@ -14,6 +15,9 @@
  * address order (GOLDTL 0x005b58a0..0x005b9979). They share one file because MSVC 6 only keeps the
  * fields of a local gauge in registers when the functions that receive its address are defined
  * above the caller and take it as a pointer.
+ *
+ * The order of three register reloads in d2_ShowPersonalbuch (GOLDTL 0x005b6cb7) depends on the
+ * number of names declared above it, modulo 64.
  */
 
 /* SIZE 0xf8 */
@@ -25,11 +29,8 @@ typedef struct {
 	int building_entity_id; /* +0x0c */
 	int f10;                /* +0x10 */
 	char pad14[0x28 - 0x14];
-	int f28;   /* +0x28 */
-	int f2c;   /* +0x2c */
-	int f30;   /* +0x30 */
-	short w34; /* +0x34 */
-	char b36;  /* +0x36 */
+	pos14_7f4c00 time; /* +0x28 */
+	char b36;          /* +0x36 */
 	char pad37[0x58 - 0x37];
 	char b58; /* +0x58 */
 	char b59; /* +0x59 */
@@ -94,17 +95,12 @@ typedef struct {
 
 extern char str_empty[];
 extern unsigned char* lpGebaeudePROT;
-extern char d2_Windows[];
 extern WIN* d2_CurrentWindow;
 extern int d2_CurrentFormIndex;
 extern unsigned short gm_LocalPlayerSlot;
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_ClientModeFlags;
 extern char* gm_MarketEntity;
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern int gm_AllEntitiesControllable;
 extern int main_LoopFlags;
 extern int sv_SelectedBuilding;
@@ -813,10 +809,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 							nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 							nachricht.building_entity_id = gebaeude->entity_id.s32;
 							nachricht.b36 = 1;
-							nachricht.f28 = gm_GameTime;
-							nachricht.f2c = gm_GameTimeHour;
-							nachricht.f30 = gm_GameTimeSliceDword;
-							nachricht.w34 = gm_GameTimeTailWord;
+							nachricht.time = gm_GameTime;
 							nachricht.row_action_flags[0] = 1;
 							if (gm_CheckEntityType(gebaeude) != 0) {
 								nachricht.row_action_flags[1] = -1;
@@ -854,10 +847,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 						nachricht.type = 0x31;
 						nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 						nachricht.building_entity_id = gebaeude->entity_id.s32;
-						nachricht.f28 = gm_GameTime;
-						nachricht.f2c = gm_GameTimeHour;
-						nachricht.f30 = gm_GameTimeSliceDword;
-						nachricht.w34 = gm_GameTimeTailWord;
+						nachricht.time = gm_GameTime;
 						nachricht.b36 = 1;
 						*(int*) &nachricht.b58 = *(int*) (meister_person + 4);
 						cm_SendCopyEntityData(&nachricht);
@@ -984,10 +974,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 					nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 					nachricht.building_entity_id = gebaeude->entity_id.s32;
 					nachricht.b36 = 1;
-					nachricht.f28 = gm_GameTime;
-					nachricht.f2c = gm_GameTimeHour;
-					nachricht.f30 = gm_GameTimeSliceDword;
-					nachricht.w34 = gm_GameTimeTailWord;
+					nachricht.time = gm_GameTime;
 					nachricht.row_action_flags[auswahl] = 1;
 					if (gm_CheckEntityType(gebaeude) != 0) {
 						nachricht.f8c = -1;
@@ -1016,10 +1003,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 					nachricht.type = 0x31;
 					nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 					nachricht.building_entity_id = gebaeude->entity_id.s32;
-					nachricht.f28 = gm_GameTime;
-					nachricht.f2c = gm_GameTimeHour;
-					nachricht.f30 = gm_GameTimeSliceDword;
-					nachricht.w34 = gm_GameTimeTailWord;
+					nachricht.time = gm_GameTime;
 					nachricht.b36 = 1;
 					*(int*) &nachricht.b58 = *(int*) (zeilen[auswahl].entity_record + 4);
 					cm_SendCopyEntityData(&nachricht);
@@ -1070,10 +1054,7 @@ void d2_ShowPersonalbuch(BUILDING_RECORD* gebaeude, int gebaeude_id)
 						nachricht.type = 0x32;
 						nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 						nachricht.building_entity_id = gebaeude->entity_id.s32;
-						nachricht.f28 = gm_GameTime;
-						nachricht.f2c = gm_GameTimeHour;
-						nachricht.f30 = gm_GameTimeSliceDword;
-						nachricht.w34 = gm_GameTimeTailWord;
+						nachricht.time = gm_GameTime;
 						nachricht.b36 = 2;
 						*(int*) &nachricht.b58 = *(int*) (zeiger + 4);
 						cm_SendCopyEntityData(&nachricht);
@@ -1478,10 +1459,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 					nachricht.building_entity_id = *(int*) (gebaeude + 1);
 					nachricht.b36 = 1;
-					nachricht.f28 = gm_GameTime;
-					nachricht.f2c = gm_GameTimeHour;
-					nachricht.f30 = gm_GameTimeSliceDword;
-					nachricht.w34 = gm_GameTimeTailWord;
+					nachricht.time = gm_GameTime;
 					nachricht.row_action_flags[auswahl] = 1;
 					if (gm_CheckEntityType((BUILDING_RECORD*) gebaeude) != 0) {
 						nachricht.f8c = -1;
@@ -1509,10 +1487,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					nachricht.type = 0x31;
 					nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 					nachricht.building_entity_id = *(int*) (gebaeude + 1);
-					nachricht.f28 = gm_GameTime;
-					nachricht.f2c = gm_GameTimeHour;
-					nachricht.f30 = gm_GameTimeSliceDword;
-					nachricht.w34 = gm_GameTimeTailWord;
+					nachricht.time = gm_GameTime;
 					nachricht.b36 = 1;
 					*(int*) &nachricht.b58 = *(int*) (zeilen[auswahl].entity_record + 4);
 					cm_SendCopyEntityData(&nachricht);
@@ -1529,10 +1504,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					nachricht.type = 0x32;
 					nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 					nachricht.building_entity_id = *(int*) (gebaeude + 1);
-					nachricht.f28 = gm_GameTime;
-					nachricht.f2c = gm_GameTimeHour;
-					nachricht.f30 = gm_GameTimeSliceDword;
-					nachricht.w34 = gm_GameTimeTailWord;
+					nachricht.time = gm_GameTime;
 					nachricht.b36 = 2;
 					*(int*) &nachricht.b58 = *(int*) (zeilen[auswahl].entity_record + 4);
 					cm_SendCopyEntityData(&nachricht);
@@ -1886,10 +1858,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 				nachricht.building_entity_id = *(int*) (gebaeude + 1);
 				nachricht.b36 = 1;
-				nachricht.f28 = gm_GameTime;
-				nachricht.f2c = gm_GameTimeHour;
-				nachricht.f30 = gm_GameTimeSliceDword;
-				nachricht.w34 = gm_GameTimeTailWord;
+				nachricht.time = gm_GameTime;
 				nachricht.row_action_flags[0] = 1;
 				if (gm_CheckEntityType((BUILDING_RECORD*) gebaeude) != 0) {
 					nachricht.row_action_flags[1] = -1;
@@ -1918,10 +1887,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* objekt_name)
 				nachricht.type = 0x31;
 				nachricht.owner_entity_id = ENTITY(gm_LocalPlayerSlot).entity_id;
 				nachricht.building_entity_id = *(int*) (gebaeude + 1);
-				nachricht.f28 = gm_GameTime;
-				nachricht.f2c = gm_GameTimeHour;
-				nachricht.f30 = gm_GameTimeSliceDword;
-				nachricht.w34 = gm_GameTimeTailWord;
+				nachricht.time = gm_GameTime;
 				nachricht.b36 = 1;
 				*(int*) &nachricht.b58 = *(int*) (meister.entity_record + 4);
 				cm_SendCopyEntityData(&nachricht);
