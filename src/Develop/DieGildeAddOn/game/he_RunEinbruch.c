@@ -413,33 +413,35 @@ void he_RunEinbruch(char* aktions_rec)
 				if (versteck != 0) {
 					ware = gm_QueryEntities(truhe->children, 1, 5);
 					while (ware != 0) {
-						if (gm_RandomMod(0x64) > 0x32 && ware->type.u16 != 0x1c7 && ware->type.u16 != 0x1c4 &&
-							ware->type.u16 != 0x1c5 && ware->type.u16 != 0x1c6 && ware->type.u16 != 0x2af &&
-							ware->type.u16 != 0x2b0 && ware->type.u16 != 0x1c1 && ware->type.u16 != 0x1c2 &&
-							ware->type.u16 != 0x1c3) {
-							int menge;
+						int menge;
 
-							menge = gm_GetMsgField((char*) truhe, (char*) ware) * (einbrecher_zahl * 0.1);
-							if (menge < 1) {
-								menge = 1;
-							}
-							sprintf(
-								beute_zeile_buf,
-								"%i %s$A",
-								menge,
-								*(char**) (ware->type.u16 * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
-							);
-							strcat(beute_summe_buf, beute_zeile_buf);
-							cm_SendSellObjekt(
-								versteck->entity_id.s32,
-								truhe->entity_id.s32,
-								ware->type.u16,
-								menge,
-								gm_ActiveTownIndex,
-								0
-							);
-							beute = gm_GetSeasonPrice(ware->type.u16, gm_ActiveTownIndex) * menge + beute;
+						if (gm_RandomMod(0x64) <= 0x32 || ware->type.u16 == 0x1c7 || ware->type.u16 == 0x1c4 ||
+							ware->type.u16 == 0x1c5 || ware->type.u16 == 0x1c6 || ware->type.u16 == 0x2af ||
+							ware->type.u16 == 0x2b0 || ware->type.u16 == 0x1c1 || ware->type.u16 == 0x1c2 ||
+							ware->type.u16 == 0x1c3) {
+							ware = gm_NextEntityQueryMatch();
+							continue;
 						}
+						menge = gm_GetMsgField((char*) truhe, (char*) ware) * (einbrecher_zahl * 0.1);
+						if (menge < 1) {
+							menge = 1;
+						}
+						sprintf(
+							beute_zeile_buf,
+							"%i %s$A",
+							menge,
+							*(char**) (ware->type.u16 * 8 + (int) &txt_TextEntries[TXT_OBJEKT_NAMES])
+						);
+						strcat(beute_summe_buf, beute_zeile_buf);
+						cm_SendSellObjekt(
+							versteck->entity_id.s32,
+							truhe->entity_id.s32,
+							ware->type.u16,
+							menge,
+							gm_ActiveTownIndex,
+							0
+						);
+						beute = gm_GetSeasonPrice(ware->type.u16, gm_ActiveTownIndex) * menge + beute;
 						ware = gm_NextEntityQueryMatch();
 					}
 				}
