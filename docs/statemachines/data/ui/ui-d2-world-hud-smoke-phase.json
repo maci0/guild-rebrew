@@ -9,7 +9,6 @@
  "stateVar": "state (local of d2_RunWorldHudLoop)",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
    "function": "d2_RunWorldHudLoop",
    "module": "GOLDTL",
    "va": "0x0059a340",
@@ -80,7 +79,7 @@
     "evt_FindScriptById",
     "evt_RequestScriptExit"
    ],
-   "src": "d2_RunWorldHudLoop.c:125",
+   "src": "d2_RunWorldHudLoop:65",
    "doc": "The hour is outside opening hours, so the smoke script of every building that has one is ended and its id cleared to -1."
   },
   {
@@ -95,7 +94,7 @@
     "gm_StartFilteredEntitySearch",
     "gm_UpdateBuildingSmokeEffect"
    ],
-   "src": "d2_RunWorldHudLoop.c:142",
+   "src": "d2_RunWorldHudLoop:82",
    "doc": "Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script."
   },
   {
@@ -111,7 +110,7 @@
     "evt_FindScriptById",
     "evt_RequestScriptExit"
    ],
-   "src": "d2_RunWorldHudLoop.c:155",
+   "src": "d2_RunWorldHudLoop:95",
    "doc": "Closing time has come again and the smoke is switched off for good in this visit."
   }
  ],

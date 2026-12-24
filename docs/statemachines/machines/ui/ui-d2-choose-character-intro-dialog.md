@@ -49,12 +49,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `d2_RunChooseCharacterIntroDialog.c:41` |
-| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:58` |
-| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:58` |
-| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseCharacterIntroDialog.c:62` |
-| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:53` |
-| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:53` |
+| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `d2_RunChooseCharacterIntroDialog:12` |
+| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog:29` |
+| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog:29` |
+| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseCharacterIntroDialog:33` |
+| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog:24` |
+| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog:24` |
 
 ## Events
 
@@ -82,8 +82,8 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- GOLD tests the accept action against 0 (line 34).
+- GOLD tests the accept action against 0 (d2_RunChooseCharacterIntroDialog:29).
 - Loop flags 0xc6.
-- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (lines 60 to 78).
+- d2_UpdateRadioGroup runs every frame, but the selected radio item is not read before d2_ClearRadioGroup (d2_RunChooseCharacterIntroDialog:21-39).
 - Accept or Enter is tested after Esc and right click in the same frame, so it overrides their -1 with 1.
 - The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back.

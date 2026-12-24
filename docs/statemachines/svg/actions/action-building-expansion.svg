@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 770" width="1023" height="770" role="img" aria-labelledby="t d" data-machine="action-building-expansion" data-body="0 74 1023 696">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1023 770" width="1023" height="770" role="img" aria-labelledby="t d" data-machine="action-building-expansion" data-key="6ca20e3f64a9" data-body="0 74 1023 696">
 <title id="t">Build storage slots in a building (kind 0x12)</title><desc id="d">Runs action kind 0x12, which grows an object of a building (id at +0xac) step by step. Two hours after the start it adds one unit to the first size byte (+0x1c) per step while the counter at +0xb0 lasts, then to the second (+0x1d) while +0xb4 lasts, one step every 15 minutes, then reports to the owner and frees the record. Kind 0x12 is HE_LAGERSLOTS_BAUEN (build storage slots) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

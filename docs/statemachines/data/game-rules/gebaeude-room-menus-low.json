@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_RunGebaeudeVisit",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
       "module": "GOLDTL",
       "va": "0x005a76b0",
       "basis": "source"
@@ -226,14 +225,14 @@
       "to": "route",
       "event": "enter-room",
       "doc": "The visit loop reaches a room of this range.",
-      "src": "gm_RunGebaeudeVisit.c:220"
+      "src": "gm_RunGebaeudeVisit:122"
     },
     {
       "from": "closed",
       "to": "route",
       "event": "enter-room",
       "doc": "The visit loop reaches the next room of this range.",
-      "src": "gm_RunGebaeudeVisit.c:220"
+      "src": "gm_RunGebaeudeVisit:122"
     },
     {
       "from": "route",
@@ -243,14 +242,14 @@
         "d2_RunCharacterActionsHud"
       ],
       "doc": "Room type 0x13 is character actions of the residence.",
-      "src": "gm_RunGebaeudeVisit.c:221"
+      "src": "gm_RunGebaeudeVisit:123"
     },
     {
       "from": "r-13",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves character actions of the residence for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:222"
+      "src": "gm_RunGebaeudeVisit:124"
     },
     {
       "from": "route",
@@ -260,14 +259,14 @@
         "d2_RunSabotageActionsHud"
       ],
       "doc": "Room type 0x14 is sabotage actions.",
-      "src": "gm_RunGebaeudeVisit.c:224"
+      "src": "gm_RunGebaeudeVisit:126"
     },
     {
       "from": "r-14",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves sabotage actions for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:225"
+      "src": "gm_RunGebaeudeVisit:127"
     },
     {
       "from": "route",
@@ -277,14 +276,14 @@
         "d2_RunWeinschrankMenu"
       ],
       "doc": "Room type 0x16 is the Weinschrank (wine cabinet).",
-      "src": "gm_RunGebaeudeVisit.c:227"
+      "src": "gm_RunGebaeudeVisit:129"
     },
     {
       "from": "r-16",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Weinschrank (wine cabinet) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:228"
+      "src": "gm_RunGebaeudeVisit:130"
     },
     {
       "from": "route",
@@ -294,14 +293,14 @@
         "d2_RunRhetoricActionsHud"
       ],
       "doc": "Room type 0x15 is rhetoric actions.",
-      "src": "gm_RunGebaeudeVisit.c:230"
+      "src": "gm_RunGebaeudeVisit:132"
     },
     {
       "from": "r-15",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves rhetoric actions for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:231"
+      "src": "gm_RunGebaeudeVisit:133"
     },
     {
       "from": "route",
@@ -311,14 +310,14 @@
         "d2_RunSocialActionsHud"
       ],
       "doc": "Room type 0x17 is social actions.",
-      "src": "gm_RunGebaeudeVisit.c:233"
+      "src": "gm_RunGebaeudeVisit:135"
     },
     {
       "from": "r-17",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves social actions for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:234"
+      "src": "gm_RunGebaeudeVisit:136"
     },
     {
       "from": "route",
@@ -328,14 +327,14 @@
         "d2_RunGeliebteHud"
       ],
       "doc": "Room type 0x18 is the Geliebte (lover).",
-      "src": "gm_RunGebaeudeVisit.c:236"
+      "src": "gm_RunGebaeudeVisit:138"
     },
     {
       "from": "r-18",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Geliebte (lover) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:237"
+      "src": "gm_RunGebaeudeVisit:139"
     },
     {
       "from": "route",
@@ -345,14 +344,14 @@
         "d2_RunWirtshausTableMenu"
       ],
       "doc": "Room type 0x1f is a Wirtshaus (tavern) table.",
-      "src": "gm_RunGebaeudeVisit.c:239"
+      "src": "gm_RunGebaeudeVisit:141"
     },
     {
       "from": "r-1f",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a Wirtshaus (tavern) table for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:240"
+      "src": "gm_RunGebaeudeVisit:142"
     },
     {
       "from": "route",
@@ -362,14 +361,14 @@
         "d2_RunTutorialSchmiedeHud"
       ],
       "doc": "Room type 0x74 is the tutorial Schmiede (smithy).",
-      "src": "gm_RunGebaeudeVisit.c:242"
+      "src": "gm_RunGebaeudeVisit:144"
     },
     {
       "from": "r-74",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the tutorial Schmiede (smithy) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:243"
+      "src": "gm_RunGebaeudeVisit:145"
     },
     {
       "from": "route",
@@ -379,14 +378,14 @@
         "d2_RunTischlereiInteriorHud"
       ],
       "doc": "Room type 0x85 is the Tischlerei (joinery).",
-      "src": "gm_RunGebaeudeVisit.c:245"
+      "src": "gm_RunGebaeudeVisit:147"
     },
     {
       "from": "r-85",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Tischlerei (joinery) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:246"
+      "src": "gm_RunGebaeudeVisit:148"
     },
     {
       "from": "route",
@@ -396,14 +395,14 @@
         "d2_RunMixingProductionMenu"
       ],
       "doc": "Room type 0xcf is a mixing production room.",
-      "src": "gm_RunGebaeudeVisit.c:248"
+      "src": "gm_RunGebaeudeVisit:150"
     },
     {
       "from": "r-cf",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a mixing production room for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:249"
+      "src": "gm_RunGebaeudeVisit:151"
     },
     {
       "from": "route",
@@ -413,14 +412,14 @@
         "d2_RunIdleBuildingInterior0xd6"
       ],
       "doc": "Room type 0xd6 is a room without actions (type 0xd6).",
-      "src": "gm_RunGebaeudeVisit.c:251"
+      "src": "gm_RunGebaeudeVisit:153"
     },
     {
       "from": "r-d6",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a room without actions (type 0xd6) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:252"
+      "src": "gm_RunGebaeudeVisit:154"
     },
     {
       "from": "route",
@@ -430,14 +429,14 @@
         "d2_RunAlchemistCreatureHud"
       ],
       "doc": "Room type 0xdd is the alchemist creature room.",
-      "src": "gm_RunGebaeudeVisit.c:254"
+      "src": "gm_RunGebaeudeVisit:156"
     },
     {
       "from": "r-dd",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the alchemist creature room for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:255"
+      "src": "gm_RunGebaeudeVisit:157"
     },
     {
       "from": "route",
@@ -447,14 +446,14 @@
         "d2_RunSteinmetzMenu"
       ],
       "doc": "Room type 0x9b is the Steinmetz (stonemason).",
-      "src": "gm_RunGebaeudeVisit.c:257"
+      "src": "gm_RunGebaeudeVisit:159"
     },
     {
       "from": "r-9b",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Steinmetz (stonemason) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:258"
+      "src": "gm_RunGebaeudeVisit:160"
     },
     {
       "from": "route",
@@ -464,14 +463,14 @@
         "d2_RunBankContactMenu"
       ],
       "doc": "Room type 0xa5 is the bank counter.",
-      "src": "gm_RunGebaeudeVisit.c:260"
+      "src": "gm_RunGebaeudeVisit:162"
     },
     {
       "from": "r-a5",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the bank counter for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:261"
+      "src": "gm_RunGebaeudeVisit:163"
     },
     {
       "from": "route",
@@ -481,14 +480,14 @@
         "d2_RunKircheMenu"
       ],
       "doc": "Room type 0xe5 or 0xe6 is the Kirche (church) nave.",
-      "src": "gm_RunGebaeudeVisit.c:263"
+      "src": "gm_RunGebaeudeVisit:165"
     },
     {
       "from": "r-e5",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Kirche (church) nave for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:265"
+      "src": "gm_RunGebaeudeVisit:167"
     },
     {
       "from": "route",
@@ -498,14 +497,14 @@
         "d2_RunKircheAltarMenu"
       ],
       "doc": "Room type 0xf0 is the church altar.",
-      "src": "gm_RunGebaeudeVisit.c:267"
+      "src": "gm_RunGebaeudeVisit:169"
     },
     {
       "from": "r-f0",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the church altar for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:268"
+      "src": "gm_RunGebaeudeVisit:170"
     },
     {
       "from": "route",
@@ -515,14 +514,14 @@
         "d2_RunKerkerplanHotspot"
       ],
       "doc": "Room type 0xb7 is the Kerker (dungeon) plan.",
-      "src": "gm_RunGebaeudeVisit.c:270"
+      "src": "gm_RunGebaeudeVisit:172"
     },
     {
       "from": "r-b7",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Kerker (dungeon) plan for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:271"
+      "src": "gm_RunGebaeudeVisit:173"
     },
     {
       "from": "route",
@@ -532,14 +531,14 @@
         "d2_RunKerkermeisterMenu"
       ],
       "doc": "Room type 0xba is the Kerkermeister (jailer).",
-      "src": "gm_RunGebaeudeVisit.c:273"
+      "src": "gm_RunGebaeudeVisit:175"
     },
     {
       "from": "r-ba",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Kerkermeister (jailer) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:274"
+      "src": "gm_RunGebaeudeVisit:176"
     },
     {
       "from": "route",
@@ -549,14 +548,14 @@
         "d2_RunIdleBuildingInterior0xbb"
       ],
       "doc": "Room type 0xbb is a room without actions (type 0xbb).",
-      "src": "gm_RunGebaeudeVisit.c:276"
+      "src": "gm_RunGebaeudeVisit:178"
     },
     {
       "from": "r-bb",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a room without actions (type 0xbb) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:277"
+      "src": "gm_RunGebaeudeVisit:179"
     },
     {
       "from": "route",
@@ -566,14 +565,14 @@
         "d2_RunRaeuberlagerMenu"
       ],
       "doc": "Room type 0x54 is the Raeuberlager (robber camp).",
-      "src": "gm_RunGebaeudeVisit.c:279"
+      "src": "gm_RunGebaeudeVisit:181"
     },
     {
       "from": "r-54",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Raeuberlager (robber camp) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:280"
+      "src": "gm_RunGebaeudeVisit:182"
     },
     {
       "from": "route",
@@ -583,14 +582,14 @@
         "d2_RunIdleBuildingInterior0x4d"
       ],
       "doc": "Room type 0x4d is a room without actions (type 0x4d).",
-      "src": "gm_RunGebaeudeVisit.c:282"
+      "src": "gm_RunGebaeudeVisit:184"
     },
     {
       "from": "r-4d",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a room without actions (type 0x4d) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:283"
+      "src": "gm_RunGebaeudeVisit:185"
     },
     {
       "from": "route",
@@ -600,14 +599,14 @@
         "d2_RunWachstubeMenu"
       ],
       "doc": "Room type 0x5c is the Wachstube (guard room).",
-      "src": "gm_RunGebaeudeVisit.c:285"
+      "src": "gm_RunGebaeudeVisit:187"
     },
     {
       "from": "r-5c",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Wachstube (guard room) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:286"
+      "src": "gm_RunGebaeudeVisit:188"
     },
     {
       "from": "route",
@@ -617,14 +616,14 @@
         "d2_RunWachstubeRegenMenu"
       ],
       "doc": "Room type 0x60 is the guard room recovery spot.",
-      "src": "gm_RunGebaeudeVisit.c:288"
+      "src": "gm_RunGebaeudeVisit:190"
     },
     {
       "from": "r-60",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the guard room recovery spot for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:289"
+      "src": "gm_RunGebaeudeVisit:191"
     },
     {
       "from": "route",
@@ -634,14 +633,14 @@
         "d2_RunKerkerZelleMenu"
       ],
       "doc": "Room type 0x65 is a dungeon cell.",
-      "src": "gm_RunGebaeudeVisit.c:291"
+      "src": "gm_RunGebaeudeVisit:193"
     },
     {
       "from": "r-65",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves a dungeon cell for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:292"
+      "src": "gm_RunGebaeudeVisit:194"
     },
     {
       "from": "route",
@@ -651,14 +650,14 @@
         "d2_RunBeichtstuhlMenu"
       ],
       "doc": "Room type 0xf2 is the Beichtstuhl (confessional).",
-      "src": "gm_RunGebaeudeVisit.c:294"
+      "src": "gm_RunGebaeudeVisit:196"
     },
     {
       "from": "r-f2",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Beichtstuhl (confessional) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:295"
+      "src": "gm_RunGebaeudeVisit:197"
     },
     {
       "from": "route",
@@ -668,26 +667,26 @@
         "d2_RunSchreibstubeMenu"
       ],
       "doc": "Room type 0xf7 is the Schreibstube (scriptorium).",
-      "src": "gm_RunGebaeudeVisit.c:318"
+      "src": "gm_RunGebaeudeVisit:220"
     },
     {
       "from": "r-f7",
       "to": "closed",
       "event": "leave-room",
       "doc": "The player leaves the Schreibstube (scriptorium) for another room or the exit.",
-      "src": "gm_RunGebaeudeVisit.c:319"
+      "src": "gm_RunGebaeudeVisit:221"
     },
     {
       "from": "route",
       "to": "outside-range",
       "doc": "No case of this range matches the room type.",
-      "src": "gm_RunGebaeudeVisit.c:348"
+      "src": "gm_RunGebaeudeVisit:250"
     },
     {
       "from": "outside-range",
       "to": "closed",
       "doc": "The room is handled by the sibling machine or by the default interior.",
-      "src": "gm_RunGebaeudeVisit.c:348"
+      "src": "gm_RunGebaeudeVisit:250"
     }
   ],
   "notes": [

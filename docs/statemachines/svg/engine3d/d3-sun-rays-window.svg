@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 498" width="515" height="498" role="img" aria-labelledby="t d" data-machine="d3-sun-rays-window" data-body="0 74 515 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 515 498" width="515" height="498" role="img" aria-labelledby="t d" data-machine="d3-sun-rays-window" data-key="da54a07b0f8d" data-body="0 74 515 424">
 <title id="t">Sun rays after rain</title><desc id="d">On the town map, between 11 and 17 o'clock, when the hourly weather table had a nonzero strength for the previous hour and has zero for this one, and the minute is past 30, the sun may break through: with a chance of about one in four per frame a Sonnenstrahlen (sun rays) object is created. The hour is remembered and the rays are stopped after half past the following hour.</desc>
 <style>
 .fa-bg{fill:#0a1130}

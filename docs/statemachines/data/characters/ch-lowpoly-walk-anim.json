@@ -8,7 +8,6 @@
   "summary": "In the city the low poly model plays its own walk clip while the high poly model has a walk or cart clip. ch_Updatelowpoly attaches the clip, copies the playback speed each call and removes it when the character stops. A failed attach sets flag 0x80 and disables the feature for this character.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_Updatelowpoly.c",
       "function": "ch_Updatelowpoly",
       "module": "GOLDTL",
       "va": "0x004033e0",
@@ -78,7 +77,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The clip starts at the current frame of the high poly clip.",
-      "src": "character_c/ch_Updatelowpoly.c:350"
+      "src": "ch_Updatelowpoly:100"
     },
     {
       "from": "detached",
@@ -90,14 +89,14 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:353",
+      "src": "ch_Updatelowpoly:100",
       "doc": "The character walks but the walk clip of the simple model could not be attached."
     },
     {
       "from": "detached",
       "to": "detached",
       "event": "update",
-      "src": "character_c/ch_Updatelowpoly.c:333",
+      "src": "ch_Updatelowpoly:83",
       "doc": "The character does not walk, so the simple model needs no clip."
     },
     {
@@ -108,7 +107,7 @@
       "calls": [
         "d3_RemoveObjectAnim"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:361",
+      "src": "ch_Updatelowpoly:115",
       "doc": "The character stopped, so the simple model's walk clip is removed."
     },
     {
@@ -116,7 +115,7 @@
       "to": "attached",
       "event": "update",
       "doc": "Playback speed (+0x60 of the clip) is copied.",
-      "src": "character_c/ch_Updatelowpoly.c:365"
+      "src": "ch_Updatelowpoly:115"
     }
   ],
   "notes": [

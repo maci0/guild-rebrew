@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunPlayerEditorDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
       "module": "GOLDTL",
       "va": "0x005936f0",
       "status": "RELOC",
@@ -193,7 +192,7 @@
         "close_requested = 0",
         "ini_written = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:142",
+      "src": "d2_RunPlayerEditorDialog:28",
       "calls": [
         "GetPrivateProfileStringA",
         "GetPrivateProfileIntA",
@@ -217,7 +216,7 @@
       "actions": [
         "ini_written = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:349",
+      "src": "d2_RunPlayerEditorDialog:235",
       "calls": [
         "d2_ClearRadioGroup",
         "D2_DESTROY_FORM",
@@ -232,7 +231,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:245",
+      "src": "d2_RunPlayerEditorDialog:131",
       "doc": "Back at the first step leaves the wizard without completing the character (result stays 0)."
     },
     {
@@ -242,7 +241,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:248",
+      "src": "d2_RunPlayerEditorDialog:134",
       "doc": "The player goes back from the family name to the first name; the family name window is hidden again."
     },
     {
@@ -252,7 +251,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:248",
+      "src": "d2_RunPlayerEditorDialog:134",
       "doc": "The player goes back from the gender choice to the family name."
     },
     {
@@ -262,7 +261,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:248",
+      "src": "d2_RunPlayerEditorDialog:134",
       "doc": "The player goes back from the faith choice to the gender choice."
     },
     {
@@ -272,7 +271,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:248",
+      "src": "d2_RunPlayerEditorDialog:134",
       "doc": "The player goes back from the crest choice to the faith choice."
     },
     {
@@ -282,7 +281,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:248",
+      "src": "d2_RunPlayerEditorDialog:134",
       "doc": "A back input in the very frame after the crest was confirmed undoes the confirmation before it is committed."
     },
     {
@@ -292,7 +291,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:271",
+      "src": "d2_RunPlayerEditorDialog:157",
       "calls": [
         "d2_GetControlValue",
         "strcpy"
@@ -306,7 +305,7 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:280",
+      "src": "d2_RunPlayerEditorDialog:166",
       "calls": [
         "d2_GetControlValue",
         "strcpy"
@@ -321,7 +320,7 @@
         "gender = 0",
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:291",
+      "src": "d2_RunPlayerEditorDialog:177",
       "doc": "The player picks Male (value 0, button text txt_TextEntries[0x1ad5]) and the faith buttons appear."
     },
     {
@@ -332,7 +331,7 @@
         "gender = 1",
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:296",
+      "src": "d2_RunPlayerEditorDialog:182",
       "doc": "The player picks Female (value 1, button text txt_TextEntries[0x1ad6]) and the faith buttons appear."
     },
     {
@@ -343,7 +342,7 @@
         "faith = 1",
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:306",
+      "src": "d2_RunPlayerEditorDialog:192",
       "doc": "The player picks the Catharic faith (value 1) and the crest grid appears."
     },
     {
@@ -354,7 +353,7 @@
         "faith = 0",
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:311",
+      "src": "d2_RunPlayerEditorDialog:197",
       "doc": "The player picks the Catholic faith (value 0) and the crest grid appears."
     },
     {
@@ -364,14 +363,14 @@
       "actions": [
         "redraw = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:320",
+      "src": "d2_RunPlayerEditorDialog:206",
       "doc": "The player keeps the crest that is currently highlighted and confirms with Enter."
     },
     {
       "from": "s4",
       "to": "s5",
       "event": "click-crest",
-      "src": "d2_RunPlayerEditorDialog.c:324",
+      "src": "d2_RunPlayerEditorDialog:210",
       "doc": "The player clicks one of the eight coats of arms. The other crest buttons are released and the choice is taken as final."
     },
     {
@@ -382,7 +381,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:335",
+      "src": "d2_RunPlayerEditorDialog:221",
       "doc": "The finished character is committed: the selected crest becomes the player's coat of arms, the setup is marked complete (result 1) and the wizard asks to close."
     },
     {
@@ -392,7 +391,7 @@
       "actions": [
         "redraw = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:252",
+      "src": "d2_RunPlayerEditorDialog:138",
       "calls": [
         "d2_GetWindowListItem",
         "D2_SET_SLOT_VISIBILITY",
@@ -407,7 +406,7 @@
       "actions": [
         "redraw = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:252",
+      "src": "d2_RunPlayerEditorDialog:138",
       "calls": [
         "D2_SET_SLOT_VISIBILITY",
         "d2_SelectControl"
@@ -421,7 +420,7 @@
       "actions": [
         "redraw = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:289",
+      "src": "d2_RunPlayerEditorDialog:175",
       "calls": [
         "d2_UpdateRadioGroup"
       ],
@@ -434,7 +433,7 @@
       "actions": [
         "redraw = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:304",
+      "src": "d2_RunPlayerEditorDialog:190",
       "calls": [
         "d2_UpdateRadioGroup"
       ],
@@ -447,7 +446,7 @@
       "actions": [
         "redraw = 0"
       ],
-      "src": "d2_RunPlayerEditorDialog.c:319",
+      "src": "d2_RunPlayerEditorDialog:205",
       "calls": [
         "d2_UpdateRadioGroup"
       ],
@@ -458,7 +457,7 @@
       "to": "s0",
       "event": "lobby-update",
       "guard": "scene_changed",
-      "src": "d2_RunPlayerEditorDialog.c:219",
+      "src": "d2_RunPlayerEditorDialog:105",
       "calls": [
         "lb_RequestPlayerList",
         "cm_GetCommandStatus",
@@ -473,7 +472,7 @@
       "to": "s1",
       "event": "lobby-update",
       "guard": "scene_changed",
-      "src": "d2_RunPlayerEditorDialog.c:219",
+      "src": "d2_RunPlayerEditorDialog:105",
       "calls": [
         "lb_RequestPlayerList",
         "cm_GetCommandStatus",
@@ -488,7 +487,7 @@
       "to": "s2",
       "event": "lobby-update",
       "guard": "scene_changed",
-      "src": "d2_RunPlayerEditorDialog.c:219",
+      "src": "d2_RunPlayerEditorDialog:105",
       "calls": [
         "lb_RequestPlayerList",
         "cm_GetCommandStatus",
@@ -503,7 +502,7 @@
       "to": "s3",
       "event": "lobby-update",
       "guard": "scene_changed",
-      "src": "d2_RunPlayerEditorDialog.c:219",
+      "src": "d2_RunPlayerEditorDialog:105",
       "calls": [
         "lb_RequestPlayerList",
         "cm_GetCommandStatus",
@@ -518,7 +517,7 @@
       "to": "s4",
       "event": "lobby-update",
       "guard": "scene_changed",
-      "src": "d2_RunPlayerEditorDialog.c:219",
+      "src": "d2_RunPlayerEditorDialog:105",
       "calls": [
         "lb_RequestPlayerList",
         "cm_GetCommandStatus",
@@ -530,9 +529,9 @@
     }
   ],
   "notes": [
-    "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at lines 305 to 318 and is not modeled as a state.",
+    "If Enter and a crest click arrive in the same frame at step 4, sel is incremented twice to 6. No branch handles 6, so the dialog then stays open with nothing active until back is used. This is in the code at d2_RunPlayerEditorDialog:206-219 and is not modeled as a state.",
     "At step 5 both branches of the gm_SelectedMissionIndex test set result = 1.",
     "GOLD and GOLDDE compile the same body with the GOLD control layout (macros at the top of the file). Addresses: GOLD 0x0058b220, GOLDDE 0x0058af50, GOLDTL 0x005936f0 and GOLDDETL 0x005793a0.",
-    "The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 \"Now enter your gender!\" and 0x1ad7 \"What is your faith?\"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog.c:160, 165), so gender 0 is male and faith 0 Catholic."
+    "The four button texts are txt_TextEntries[0x1ad5], [0x1ad6], [0x1ad8] and [0x1ad9], next to the row headers 0x1ad4 \"Now enter your gender!\" and 0x1ad7 \"What is your faith?\"; d2_RunChoosePlayerDialog uses the same four. Read from the game's text data: 0x1ad5 Male, 0x1ad6 Female, 0x1ad8 Catholic, 0x1ad9 Catharic. The buttons are created in that order (d2_RunPlayerEditorDialog:46,51), so gender 0 is male and faith 0 Catholic."
   ]
 }

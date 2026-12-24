@@ -44,13 +44,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot free | accept |  | Deadline armed | A new client starts with a fresh five minute allowance. | `deadline = now + 0x493e0` |  | `server.c:1061` |
-| 1 | Deadline armed | recv-data |  | Deadline armed | A complete or partial packet body from the client restarts the allowance. Header bytes alone do not. | `deadline = now + 0x493e0` |  | `server.c:1199` |
-| 2 | Deadline armed | send-data |  | Deadline armed | Data accepted by the client's socket restarts the allowance. | `deadline = now + 0x493e0` |  | `server.c:1250` |
-| 3 | Deadline armed | recv-zero | `deadline < now` | Timed out | The client has closed its connection and the deadline has passed, so its slot is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `server.c:1148` |
-| 4 | Deadline armed | recv-zero |  | Deadline armed | The client closed its connection, but the slot is kept until the deadline passes. |  |  | `server.c:1148` |
-| 5 | Deadline armed | send-zero | `deadline < now` | Timed out | Nothing could be sent for more than five minutes and the client is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `server.c:1234` |
-| 6 | Deadline armed | send-zero |  | Deadline armed | Nothing could be sent, but the allowance has not run out. |  |  | `server.c:1232` |
+| 0 | Slot free | accept |  | Deadline armed | A new client starts with a fresh five minute allowance. | `deadline = now + 0x493e0` |  | `srv_AcceptConnections:70` |
+| 1 | Deadline armed | recv-data |  | Deadline armed | A complete or partial packet body from the client restarts the allowance. Header bytes alone do not. | `deadline = now + 0x493e0` |  | `srv_ReceivePacketHeader:73` |
+| 2 | Deadline armed | send-data |  | Deadline armed | Data accepted by the client's socket restarts the allowance. | `deadline = now + 0x493e0` |  | `srv_SendPlayerData:35` |
+| 3 | Deadline armed | recv-zero | `deadline < now` | Timed out | The client has closed its connection and the deadline has passed, so its slot is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `srv_ReceivePacketHeader:22` |
+| 4 | Deadline armed | recv-zero |  | Deadline armed | The client closed its connection, but the slot is kept until the deadline passes. |  |  | `srv_ReceivePacketHeader:22` |
+| 5 | Deadline armed | send-zero | `deadline < now` | Timed out | Nothing could be sent for more than five minutes and the client is dropped. | `closed = 1` | `cm_ClosePlayerConnection` | `srv_SendPlayerData:19` |
+| 6 | Deadline armed | send-zero |  | Deadline armed | Nothing could be sent, but the allowance has not run out. |  |  | `srv_SendPlayerData:17` |
 
 ## Events
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 ## Notes
 
 - The comparisons are unsigned in the code. The simulator compares signed 32 bit values.
-- A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, server.c:907), so an idle but open connection never reaches the timeout path.
+- A recv or send that fails with WSAEWOULDBLOCK (0x2733) returns at once without testing the deadline. The accepted sockets inherit non blocking mode from the listen socket (ioctlsocket FIONBIO, srv_CreateListenSocket:55), so an idle but open connection never reaches the timeout path.

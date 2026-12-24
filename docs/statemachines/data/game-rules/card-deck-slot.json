@@ -10,35 +10,30 @@
   "sources": [
     {
       "function": "gm_DrawCard",
-      "file": "src/Develop/DieGildeAddOn/game/gm_DrawCard.c",
       "module": "GOLDTL",
       "va": "0x004a7880",
       "basis": "source"
     },
     {
       "function": "gm_ReplaceCardSlot",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ReplaceCardSlot.c",
       "module": "GOLDTL",
       "va": "0x004a7af0",
       "basis": "source"
     },
     {
       "function": "gm_ResetCardGameRound",
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
       "module": "GOLDTL",
       "va": "0x004a6ea0",
       "basis": "source"
     },
     {
       "function": "gm_SettleCardGameRound",
-      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
       "module": "GOLDTL",
       "va": "0x004a87b0",
       "basis": "source"
     },
     {
       "function": "gm_DealInitialCards",
-      "file": "src/Develop/DieGildeAddOn/game/gm_DealInitialCards.c",
       "module": "GOLDTL",
       "va": "0x004a8640",
       "basis": "source"
@@ -154,7 +149,7 @@
         "face_up = 0"
       ],
       "doc": "The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken.",
-      "src": "gm_DrawCard.c:38"
+      "src": "gm_DrawCard:20"
     },
     {
       "from": "held",
@@ -164,7 +159,7 @@
         "face_up = 1"
       ],
       "doc": "The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see.",
-      "src": "gm_DealInitialCards.c:26"
+      "src": "gm_DealInitialCards:10"
     },
     {
       "from": "held",
@@ -178,7 +173,7 @@
         "gm_DrawCard"
       ],
       "doc": "The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat.",
-      "src": "gm_ReplaceCardSlot.c:26"
+      "src": "gm_ReplaceCardSlot:7"
     },
     {
       "from": "held",
@@ -190,7 +185,7 @@
         "face_up = 0"
       ],
       "doc": "The table is reset and the card goes back into the deck.",
-      "src": "gm_ResetCardGameRound.c:53"
+      "src": "gm_ResetCardGameRound:16"
     },
     {
       "from": "discarded",
@@ -201,7 +196,7 @@
         "face_up = 0"
       ],
       "doc": "The table is reset and the discarded card goes back into the deck.",
-      "src": "gm_ResetCardGameRound.c:53"
+      "src": "gm_ResetCardGameRound:16"
     },
     {
       "from": "deck",
@@ -212,7 +207,7 @@
         "face_up = 0"
       ],
       "doc": "A reset leaves an undrawn card in the deck and refills the counter.",
-      "src": "gm_ResetCardGameRound.c:46"
+      "src": "gm_ResetCardGameRound:9"
     },
     {
       "from": "held",
@@ -222,7 +217,7 @@
         "holder = -1",
         "face_up = 0"
       ],
-      "src": "gm_card_game_settlement.c:67",
+      "src": "gm_SettleCardGameRound:15",
       "doc": "After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound."
     },
     {
@@ -232,7 +227,7 @@
       "actions": [
         "face_up = 0"
       ],
-      "src": "gm_card_game_settlement.c:67",
+      "src": "gm_SettleCardGameRound:15",
       "doc": "After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value."
     }
   ],

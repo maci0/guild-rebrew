@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 770" width="956" height="770" role="img" aria-labelledby="t d" data-machine="ui-cut-auction-bid-dialog" data-body="0 74 956 696">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 770" width="956" height="770" role="img" aria-labelledby="t d" data-machine="ui-cut-auction-bid-dialog" data-key="42685d13c6ae" data-body="0 74 956 696">
 <title id="t">Auction bid prompt</title><desc id="d">Timed bid prompt of the lease auction cutscene (form cutscenes\pacht). The bidder must be listed in the auction record and able to pay the minimum bid. A number control starts at the minimum bid, a gauge counts down, and the accept button stores the chosen amount in the bidder record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

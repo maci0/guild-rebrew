@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1458 298" width="1458" height="298" role="img" aria-labelledby="t d" data-machine="ui-d2-law-target-dialog-dispatch" data-body="0 74 1458 224">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1458 298" width="1458" height="298" role="img" aria-labelledby="t d" data-machine="ui-d2-law-target-dialog-dispatch" data-key="fb44de6bf44a" data-body="0 74 1458 224">
 <title id="t">Law target dialog dispatch</title><desc id="d">Entry point for choosing the target of a law related action on a building. Buildings whose type has a building category slot get no dialog and an empty selection. All others open the law target selection dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

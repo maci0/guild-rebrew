@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 1106" width="514" height="1106" role="img" aria-labelledby="t d" data-machine="d3-load-scene-and-terrain" data-body="0 74 514 1032">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 514 1106" width="514" height="1106" role="img" aria-labelledby="t d" data-machine="d3-load-scene-and-terrain" data-key="b564eb1c3e7f" data-body="0 74 514 1032">
 <title id="t">World scene and terrain load sequence</title><desc id="d">d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on context 1 so context 0 can be disposed, loads the stream, builds the path grid supermap and binds building objects. Each step event is the next statement group of the one call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 558" width="793" height="558" role="img" aria-labelledby="t d" data-machine="cm-graveyard-worker-allocation" data-body="0 74 793 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 793 558" width="793" height="558" role="img" aria-labelledby="t d" data-machine="cm-graveyard-worker-allocation" data-key="1223009f6a40" data-body="0 74 793 484">
 <title id="t">Graveyard worker allocation result</title><desc id="d">GoldTL command 0x62 calls the graveyard worker allocator and interprets its return value. It recognizes 0xffff as failure, while negative allocator errors fall through as successful slot indices.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
   "summary": "What one click in the trade panel does with the amounts the player has picked up. Goods can sit in three places (storage, cart cargo, character inventory); the place holding picked amounts is the source and the clicked place is the target.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
       "function": "d2_RunTradeInventoryPanel",
       "module": "GOLDTL",
       "va": "0x005ba910",

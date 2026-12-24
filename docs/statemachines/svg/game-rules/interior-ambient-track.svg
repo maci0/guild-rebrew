@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1105 438" width="1105" height="438" role="img" aria-labelledby="t d" data-machine="interior-ambient-track" data-body="0 74 1105 364">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1105 438" width="1105" height="438" role="img" aria-labelledby="t d" data-machine="interior-ambient-track" data-key="419c5321864d" data-body="0 74 1105 364">
 <title id="t">Interior ambience track</title><desc id="d">While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings. The volume follows the number of people in the room.</desc>
 <style>
 .fa-bg{fill:#0a1130}

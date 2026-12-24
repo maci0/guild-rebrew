@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 1362" width="944" height="1362" role="img" aria-labelledby="t d" data-machine="d3-scene-update-cycle" data-body="0 74 944 1288">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 1362" width="944" height="1362" role="img" aria-labelledby="t d" data-machine="d3-scene-update-cycle" data-key="b9e97b5e640e" data-body="0 74 944 1288">
 <title id="t">Scene update cycle (d3_UpdateScene)</title><desc id="d">One call of d3_UpdateScene. It takes the scene render lock, and when the force argument is set it advances the texture scroll offsets, walks the active scene with the animation callback, optionally walks the object lists of every other scene context, and refreshes both frame rate counters. It always ends with d3_IncrementScenePass and releases the lock.</desc>
 <style>
 .fa-bg{fill:#0a1130}

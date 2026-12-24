@@ -136,14 +136,8 @@ const int d3_FormatBitsPerPixel[12] = {24, 32, 32, 16, 16, 16, 16, 8, 0, 16, 16,
 int d3_DisplaySetupLastAdapter = -1;
 float d3_GammaContrast[3] = {1.0f, 1.0f, 1.0f};
 float d3_GammaExponent[3] = {1.0f, 1.0f, 1.0f};
-float d3_CachedViewportWidth = -1.0f;
-float d3_CachedViewportHeight = -1.0f;
-float d3_CachedViewportX = -1.0f;
-float d3_CachedViewportY = -1.0f;
-float d3_CachedProjZNear = -1.0f;
-float d3_CachedProjZFar = -1.0f;
-float d3_CachedProjFov = -1.0f;
-float d3_CachedProjAspect = -1.0f;
+/* Belongs to d8_vesa.c. */
+void* d3_Direct3DDevice8 = 0;
 float d3_DefaultMaterialDiffuseR = 1.0f;
 float d3_DefaultMaterialDiffuseG = 1.0f;
 float d3_DefaultMaterialDiffuseB = 1.0f;

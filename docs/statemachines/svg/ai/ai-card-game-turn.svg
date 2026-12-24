@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 541" width="657" height="541" role="img" aria-labelledby="t d" data-machine="ai-card-game-turn" data-body="0 74 657 467">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 541" width="657" height="541" role="img" aria-labelledby="t d" data-machine="ai-card-game-turn" data-key="c3255c930763" data-body="0 74 657 467">
 <title id="t">AI card swap in the tavern card game</title><desc id="d">ai_PlayCardGameTurn plays the swap step for both seats of the tavern card game (step 6 of card-game-round). It counts how many cards of each rank and suit a seat holds on the 6 by 4 board and, depending on the seat's strategy (0 to 3), replaces the first hand card, the second, or none.</desc>
 <style>
 .fa-bg{fill:#0a1130}

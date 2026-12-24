@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_AllocRaum",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00506000",
       "basis": "source"
@@ -102,14 +101,14 @@
         "ret = 0"
       ],
       "doc": "Not enough room in the object table, or no tables: the room is not created.",
-      "src": "spiel.c:6344"
+      "src": "gm_AllocRaum:14"
     },
     {
       "from": "check",
       "to": "alloc-room",
       "event": "step",
       "doc": "The tables are loaded and enough object records are free, so the room can be built.",
-      "src": "spiel.c:6344"
+      "src": "gm_AllocRaum:14"
     },
     {
       "from": "alloc-room",
@@ -119,7 +118,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "The room object now hangs in the building.",
-      "src": "spiel.c:6351"
+      "src": "gm_AllocRaum:21"
     },
     {
       "from": "sub-components",
@@ -129,7 +128,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "Everything the prototype lists after this room, up to the next room, has been placed inside it.",
-      "src": "spiel.c:6372"
+      "src": "gm_AllocRaum:42"
     },
     {
       "from": "storage-limits",
@@ -140,7 +139,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The room is a market stall (Marktstand), which needs goods to sell.",
-      "src": "spiel.c:6418"
+      "src": "gm_AllocRaum:88"
     },
     {
       "from": "storage-limits",
@@ -154,7 +153,7 @@
         "gm_QueryEntities"
       ],
       "doc": "An ordinary room is complete once its production store and general storage have their slot limits.",
-      "src": "spiel.c:6418"
+      "src": "gm_AllocRaum:88"
     },
     {
       "from": "stall-setup",
@@ -169,10 +168,10 @@
         "ReportMessage"
       ],
       "doc": "The stall offers every product of its kind that is currently available in the town.",
-      "src": "spiel.c:6438"
+      "src": "gm_AllocRaum:108"
     }
   ],
   "notes": [
-    "The result of the first gm_AllocObjekt is used without a null test (spiel.c:6384)."
+    "The result of the first gm_AllocObjekt is used without a null test (gm_AllocRaum:54)."
   ]
 }

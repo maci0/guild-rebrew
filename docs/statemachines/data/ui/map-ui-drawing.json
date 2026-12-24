@@ -9,63 +9,54 @@
   "sources": [
     {
       "function": "d2_Open",
-      "file": "src/Develop/Units/d2.v1/d2_Open.c",
       "module": "GOLDTL",
       "va": "0x004700a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c",
       "function": "d2_BindQuadVertexBuffer",
       "module": "GOLDTL",
       "va": "0x0047c4e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_Show.c",
       "function": "d2_Show",
       "module": "GOLDTL",
       "va": "0x004659c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_BuildQuadVertices.c",
       "function": "d2_QueueClippedTexturedQuad",
       "module": "GOLDTL",
       "va": "0x0047c1f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_GetBMPData",
       "module": "GOLDTL",
       "va": "0x004754b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartScreenFade.c",
       "function": "d2_StartScreenFade",
       "module": "GOLDTL",
       "va": "0x004730c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StepFadeOverlay.c",
       "function": "d2_StepFadeOverlay",
       "module": "GOLD",
       "va": "0x00476100",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddDirtyRect.c",
       "function": "d2_AddDirtyRect",
       "module": "GOLD",
       "va": "0x00468ea0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/OpenMovieWindow.c",
       "function": "OpenMovieWindow",
       "module": "GOLDTL",
       "va": "0x0041e680",
@@ -73,56 +64,48 @@
     },
     {
       "function": "d2_Plot",
-      "file": "src/Develop/Units/d2.v1/d2_Plot.c",
       "module": "GOLDTL",
       "va": "0x00472960",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_FrameTimerCallback.c",
       "function": "d2_FrameTimerCallback",
       "module": "GOLDTL",
       "va": "0x00470080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
       "function": "shp_ShowScaledShapeFromBank",
       "module": "GOLDTL",
       "va": "0x00479c30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c",
       "function": "shp_ShowShapeFromBankMode2",
       "module": "GOLDTL",
       "va": "0x00479d70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_InitRenderState.c",
       "function": "shp_InitRenderState",
       "module": "GOLDTL",
       "va": "0x00477520",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c",
       "function": "shp_CreateSpriteFromSurface",
       "module": "GOLDTL",
       "va": "0x004788b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_CreateSurface",
       "module": "GOLD",
       "va": "0x00478cb0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "function": "d2_WriteSurfacePixel",
       "module": "GOLDTL",
       "va": "0x00476b10",
@@ -130,7 +113,6 @@
     },
     {
       "function": "d2_RenderAllElements",
-      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
       "module": "GOLDTL",
       "va": "0x0046a110",
       "status": "RELOC",
@@ -138,7 +120,6 @@
     },
     {
       "function": "d2_LockSurface",
-      "file": "src/Develop/Units/d2.v1/GFX.c",
       "module": "GOLDTL",
       "va": "0x00475fd0",
       "status": "EXACT",
@@ -146,7 +127,6 @@
     },
     {
       "function": "VideoWindowProc",
-      "file": "src/Develop/Units/d2.v1/VideoWindowProc.c",
       "module": "GOLDTL",
       "va": "0x0041e530",
       "basis": "source"

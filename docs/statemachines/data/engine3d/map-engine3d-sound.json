@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d3snd_UpdateAmbientSources",
-      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
@@ -17,28 +16,24 @@
     },
     {
       "function": "d3snd_PlayAmbientVoice",
-      "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayAmbientVoice.c",
       "module": "GOLDDETL",
       "va": "0x005009d0",
       "basis": "source"
     },
     {
       "function": "d3snd_UpdateSoundSources",
-      "file": "src/Develop/Units/d3/d3snd_UpdateSoundSources.c",
       "module": "GOLDTL",
       "va": "0x00418e00",
       "basis": "source"
     },
     {
       "function": "d3snd_UpdateVoiceQueue",
-      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c",
       "module": "GOLDTL",
       "va": "0x004c0b40",
       "basis": "source"
     },
     {
       "function": "d3snd_UpdateRainSoundTier",
-      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"

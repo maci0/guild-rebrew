@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | refresh | `stored` | Item type id | x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid.c:54` |
-| 1 | Item type id | refresh |  | Item type id | Refresh the stored amount and the capacity of the claimed type. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid.c:70` |
-| 2 | 0 Free | sync | `stored && ware_kind` | Item type id | The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid.c:257` |
-| 3 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid.c:303` |
-| 4 | Item type id | sync | `stored` | Item type id | The type is still stored: the sync refreshes x2c, x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid.c:265` |
-| 5 | Item type id | reset |  | 0 Free | Dialog setup clears all 16 slots and sets their element ids to -1. | `pending = 0` |  | `d2_ResetBuildingUiSlots.c:81` |
+| 0 | 0 Free | refresh | `stored` | Item type id | x2c, x30 and x34 are zeroed, then the second loop fills x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid:33` |
+| 1 | Item type id | refresh |  | Item type id | Refresh the stored amount and the capacity of the claimed type. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetMsgField` `gm_GetStorageSlotCapacity` | `d2_UpdateProduktionSlotGrid:49` |
+| 2 | 0 Free | sync | `stored && ware_kind` | Item type id | The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:36` |
+| 3 | Item type id | sync | `!stored` | 0 Free | The type is no longer in storage: x0 is cleared. | `pending = 0` | `gm_QueryEntities` | `d2_SyncWareProduktionSlotGrid:82` |
+| 4 | Item type id | sync | `stored` | Item type id | The type is still stored: the sync refreshes x2c, x30 and x34. | `pending = slider != 0` | `gm_QueryEntities` `gm_GetStorageSlotCapacity` `gm_GetMsgField` | `d2_SyncWareProduktionSlotGrid:44` |
+| 5 | Item type id | reset |  | 0 Free | Dialog setup clears all 16 slots and sets their element ids to -1. | `pending = 0` |  | `d2_ResetBuildingUiSlots:47` |
 
 ## Events
 
@@ -75,6 +75,6 @@ stateDiagram-v2
 ## Notes
 
 - d2_UpdateProduktionSlotGrid never frees a slot. A slot whose type left the storage keeps its id and its last x30 and x34 until d2_SyncWareProduktionSlotGrid or the reset clears it.
-- A new type is dropped silently when all 16 slots are claimed (line 53).
-- The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (line 34). That part is a pure lookup.
+- A new type is dropped silently when all 16 slots are claimed (d2_UpdateProduktionSlotGrid:32).
+- The function also fills the four lane kinds g_778d4c[i].kind from a constant 17 by 4 table indexed by the byte ep+0x1c (d2_UpdateProduktionSlotGrid:13). That part is a pure lookup.
 - Only GOLDTL has a row for d2_UpdateProduktionSlotGrid (RELOC). d2_BuildProduktionSlotGrid claims slots in the same way and was not modelled.

@@ -74,5 +74,5 @@ stateDiagram-v2
 ## Notes
 
 - he_StepSensenmannMove was NEAR_MATCHING at the time in all three editions. The branches and return values were read from the GOLDTL disassembly at 0x00558680; the C body shows the same control flow.
-- The function keeps no state variable of its own; the states here are the four outcomes of a call. The caller EvtSensenmann (src/Develop/Units/d3/EvtSensenmann.c) owns action_state and is outside this chunk, so this machine is not linked from it.
+- The function keeps no state variable of its own; the states here are the four outcomes of a call. The caller EvtSensenmann owns action_state and is outside this chunk, so this machine is not linked from it.
 - GOLD tests model field +0x10 instead of +0x318 (SENSEN_MODEL_READY_OFF).

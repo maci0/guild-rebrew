@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 862" width="965" height="862" role="img" aria-labelledby="t d" data-machine="action-betriebs-pruefung" data-body="0 74 965 788">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 965 862" width="965" height="862" role="img" aria-labelledby="t d" data-machine="action-betriebs-pruefung" data-key="5b0620198311" data-body="0 74 965 788">
 <title id="t">Betriebspruefung (business inspection) action (kind 0x64)</title><desc id="d">Runs a Betriebspruefung (business inspection), kind 0x64. The inspector entity (+0xac) walks to the building (+0xb0), the building is checked for bad mood and for a matching object with condition below 0x50, a fine goes from the building owner to the action owner when the check fails, and the inspector walks back. Kind 0x64 is HE_BETRIEBS_PRUEFUNG (business inspection) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 563 332" width="563" height="332" role="img" aria-labelledby="t d" data-machine="bauplatz-vegetation-visibility" data-body="0 74 563 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 563 332" width="563" height="332" role="img" aria-labelledby="t d" data-machine="bauplatz-vegetation-visibility" data-key="e9babfdeb046" data-body="0 74 563 258">
 <title id="t">Building site vegetation visibility</title><desc id="d">lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown. The plants are hidden as soon as a building stands on the site: the function compares the site's anchor object and every bk_ marker object with the positions of all buildings, using a tolerance of 100 units.</desc>
 <style>
 .fa-bg{fill:#0a1130}

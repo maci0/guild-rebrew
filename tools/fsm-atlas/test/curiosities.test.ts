@@ -5,7 +5,7 @@ import { ATLAS, loadMachines } from "../src/cli";
 import { type Curiosity, validateCuriosities } from "../src/schema";
 
 const ids = new Set(["door", "lock"]);
-const good: Curiosity = { title: "A door", category: "bug", machine: "door", text: "It sticks.", evidence: ["door.c:1"], basis: "source" };
+const good: Curiosity = { title: "A door", category: "bug", machine: "door", text: "It sticks.", evidence: ["door_Open:1"], basis: "source" };
 
 test("a complete curiosity validates", () => {
   expect(validateCuriosities([good, { ...good, title: "Two doors", machines: ["lock"] }], ids)).toEqual([]);

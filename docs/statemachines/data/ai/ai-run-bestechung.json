@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunBestechung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c",
       "module": "GOLDTL",
       "va": "0x00496ca0",
       "basis": "source"
@@ -113,7 +112,7 @@
       ],
       "returns": "0",
       "doc": "Not a bribe order, or the person is gone.",
-      "src": "ai_RunBestechung.c:28"
+      "src": "ai_RunBestechung:9"
     },
     {
       "from": "*",
@@ -132,7 +131,7 @@
       ],
       "returns": "9",
       "doc": "The briber hands over the money. A human player reads who bribed them and how much (text 0x1751).",
-      "src": "ai_RunBestechung.c:38"
+      "src": "ai_RunBestechung:19"
     }
   ],
   "notes": [

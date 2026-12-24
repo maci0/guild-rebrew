@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 406" width="486" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-ch2-visit-filter" data-body="0 74 486 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 406" width="486" height="406" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-ch2-visit-filter" data-key="06ac3353cab3" data-body="0 74 486 332">
 <title id="t">Tutorial chapter 2 visit lesson filter</title><desc id="d">Event filter shared in form by two chapter 2 lessons that send the player into a place and out again. Entering the right place starts the countdown, leaving it finishes the lesson.</desc>
 <style>
 .fa-bg{fill:#0a1130}

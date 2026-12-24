@@ -1288,8 +1288,10 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:53:31+00:00"
+updated_at = "2026-12-24T23:35:37+00:00"
 size = 3
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLD.0x005f8318".verification]
 status = "DISPLACED"
@@ -1328,9 +1330,9 @@ size = 29
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal, no independent C global or data verification claim. Original unit/expression content attested."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:58+00:00"
+link_symbol = "??_C@_0BN@BCCC@D?3?2develop?2Units?2d3?2d3_d3d?4c?$AA@"
 
 ["GOLD.0x005f944c".verification]
 status = "DISPLACED"
@@ -1349,9 +1351,9 @@ size = 41
 section = ".data"
 storage_kind = "literal"
 note = "Exact complete compiler string literal, no independent C global or data verification claim. Original unit/expression content attested."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:36:58+00:00"
+link_symbol = "??_C@_0CJ@HGGF@d3d_Device?9?$DOlpVtbl?9?$DOEndScene?$CId3d@"
 
 ["GOLD.0x005faf08".verification]
 status = "DRIFT"
@@ -1380,15 +1382,16 @@ built_va = "0x5bf7b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005fb800"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
 size = 288
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb800".verification]
 status = "DISPLACED"
@@ -2857,16 +2860,16 @@ built_va = "0x1cf0925"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633418"]
-file = "src/Develop/Units/d3/d3_d3d.h"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3d_Device"
 kind = "GLOBAL"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 note = "Declaration-only native4-byte accessed view; no storage definition or data verification. Complete allocation owner and interface type unresolved. Device name attested in native diagnostic; LastResult name inferred."
 updated_by = "data"
-updated_at = "2026-12-19T03:15:31+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 
 ["GOLD.0x00633418".verification]
 status = "DISPLACED"
@@ -4201,17 +4204,17 @@ built_va = "0x46732bc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f812a0"]
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RadioSlots"
 kind = "GLOBAL"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "object"
 size = 64
 note = "Eight 8-byte radio slots; native poll bounds f812a0..f812e0 and stride8. One source-owned 64B array replaces the undersized int[8] scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLD.0x00f812a0".verification]
 status = "DISPLACED"
@@ -4240,15 +4243,16 @@ built_va = "0x6b705c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f83ea4"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodCount"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:19+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83ea4".verification]
 status = "DISPLACED"
@@ -4259,14 +4263,16 @@ built_va = "0x61f234"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f86900"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodStack"
 kind = "GLOBAL"
-type = "int[]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+type = "int[73]"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
+size = 292
 
 ["GOLD.0x00f86900".verification]
 status = "DISPLACED"
@@ -5966,8 +5972,10 @@ kind = "GLOBAL"
 type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:55:03+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 size = 3
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDTL.0x00679060".verification]
 status = "DISPLACED"
@@ -5996,14 +6004,16 @@ built_va = "0x6a5d08"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067a470"]
-file = "src/Develop/Units/d3/d3_FindEventName.c"
+file = "src/Develop/Units/d3/d3_event.c"
 name = "d3_SceneEvents"
 kind = "GLOBAL"
 type = "SCENE_EVENT_ENTRY[8]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
 size = 288
+moved_from = "src/Develop/Units/d3/d3_FindEventName.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a470".verification]
 status = "DISPLACED"
@@ -6900,12 +6910,13 @@ file = "src/Develop/DieGildeAddOn/game/he_NotifyStraftatExpired.c"
 name = "str_empty"
 kind = "STRING"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-11T14:27:21+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL) passed as dummy name; native push operand proved; extent 1, no separate allocation claimed."
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDTL.0x006b5c60".verification]
 status = "DISPLACED"
@@ -8547,17 +8558,17 @@ built_va = "0x70a25c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x010058a0"]
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 name = "d2_RadioSlots"
 kind = "GLOBAL"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-04T20:45:44+00:00"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:41+00:00"
 storage_kind = "object"
 size = 64
 note = "Eight 8-byte radio slots; complete native64B traversal. Storage defined once in d2_radio_slots.c."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDTL.0x010058a0".verification]
 status = "DISPLACED"
@@ -8585,14 +8596,16 @@ built_va = "0x70a2d8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01008524"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodCount"
 kind = "GLOBAL"
 type = "int"
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:34:52+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008524".verification]
 status = "DISPLACED"
@@ -8603,13 +8616,16 @@ built_va = "0x70a364"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0100af80"]
-file = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 name = "ai_ActiveMethodStack"
 kind = "GLOBAL"
-type = "int[]"
-section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:48+00:00"
+type = "int[73]"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:54+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c"
+storage_kind = "object"
+size = 292
 
 ["GOLDTL.0x0100af80".verification]
 status = "DISPLACED"
@@ -11948,8 +11964,9 @@ kind = "GLOBAL"
 type = "const int[4]"
 size = 16
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T19:55:40+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
+status = "EXACT"
 
 ["SERVER.0x1002574c".verification]
 status = "EXACT"
@@ -12855,20 +12872,21 @@ kind = "DATA"
 type = "char[2]"
 size = 2
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:17:06+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_01BJG@?6?$AA@"
 note = "Literal of DispatchLogOutput in Error.c."
+status = "EXACT"
 
 ["SERVER.0x100270e4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "a97b7c15d228df770c76cac87395fc7a1ce67f985a34bb67c89b9bb6a46ecd0d"
-definition_hash = "a4c38306c8bce62a96e3a48c02e8b0a24a06c92567b18cce4ec3f1e3cc33063c"
+input_hash = "6c73b162d4e24074dc4a1623ad41230f28f6e5776ef0cc48c60568b2ae63cefe"
+definition_hash = "a0730c9f69596a93f5ddfdbdf22f590e9efbab18969215ca3e57e7a60ad0c844"
 built_va = "0x100270e4"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-24T23:23:00+00:00"
 
 ["SERVER.0x100270e6"]
 file = "src/crt_region/section_spans.c"
@@ -12898,20 +12916,21 @@ kind = "DATA"
 type = "char[13]"
 size = 13
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:17:37+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "literal"
 note = "Literal of DispatchLogOutput in Error.c."
 link_symbol = "??_C@_0N@IKB@__server?4log?$AA@"
+status = "EXACT"
 
 ["SERVER.0x100270e8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "5eb2f72c7b1232e602b726595a780a4947a4a0b4ea3d3fa26ad214a232e78a53"
-definition_hash = "afed7169e5899de18115e50d0191e7f358ff49854a108dd5c5cf264bebeedb8d"
+input_hash = "125ebab4e84720509b3f62a99ddd22ebf148404e820c9d11bdaa55eab8509225"
+definition_hash = "20d9004bc883c841620564e0f531320972e2ff6d5d5d03fd8f3b4b99127036e8"
 built_va = "0x100270e8"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-24T23:23:00+00:00"
 
 ["SERVER.0x100270f5"]
 file = "src/crt_region/section_spans.c"
@@ -17018,9 +17037,10 @@ kind = "DATA"
 type = "int[2720]"
 size = 10880
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T19:55:40+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Source operand at 0x100159b5."
+status = "EXACT"
 
 ["SERVER.0x1002dde0".verification]
 status = "EXACT"
@@ -17077,8 +17097,9 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T19:55:40+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
+status = "EXACT"
 
 ["SERVER.0x10030b6c".verification]
 status = "EXACT"
@@ -18096,9 +18117,10 @@ kind = "GLOBAL"
 type = "void(*)(void)"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10034610".verification]
 writer = "verify"
@@ -18137,9 +18159,10 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x10034618".verification]
 writer = "verify"
@@ -22449,9 +22472,10 @@ kind = "GLOBAL"
 type = "char[8192]"
 size = 8192
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x117640e0".verification]
 writer = "verify"
@@ -22469,9 +22493,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x117660e0".verification]
 writer = "verify"
@@ -22512,9 +22537,10 @@ kind = "GLOBAL"
 type = "char[260]"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x11766100".verification]
 writer = "verify"
@@ -22532,9 +22558,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:17+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:00+00:00"
 storage_kind = "object"
+status = "EXACT"
 
 ["SERVER.0x11766204".verification]
 writer = "verify"
@@ -23141,15 +23168,15 @@ built_va = "0x61f3d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fe7a20"]
-file = "src/Develop/Units/d3/d3_d3d.h"
+file = "src/Develop/Units/d3/d3_d3d.c"
 name = "d3d_PrecacheBuffer"
 kind = "DATA"
 type = "D3D_TL_VERTEX[3]"
 storage_kind = "object"
-section = ".data"
+section = ".bss"
 note = "Name d3d_PrecacheBuffer attested in native d3_d3d.c DrawPrimitive diagnostic. Declaration-only address view passed to DrawPrimitive; complete allocation extent, vertex declaration and storage owner unresolved. No storage or initialized-data verification is claimed."
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 size = 96
 
 ["GOLD.0x00fe7a20".verification]
@@ -23223,13 +23250,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x01008420"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
 updated_by = "data"
-updated_at = "2026-12-19T06:42:58+00:00"
+updated_at = "2026-12-24T23:34:48+00:00"
 size = 260
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008420".verification]
 status = "DISPLACED"
@@ -23242,14 +23271,15 @@ measured_at = "2026-12-05T20:56:49.429771+00:00"
 ["GOLDTL.0x01008540"]
 type = "AM_METHOD[73]"
 name = "am_Methods"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; linked placeholder is 4 bytes and native owner is unresolved."
-updated_by = "verify"
-updated_at = "2026-12-05T20:34:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:57+00:00"
 size = 10804
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLDTL.0x01008540".verification]
 status = "DISPLACED"
@@ -23262,13 +23292,15 @@ measured_at = "2026-12-05T20:34:07+00:00"
 ["GOLD.0x00f83da0"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
 updated_by = "data"
-updated_at = "2026-12-19T06:42:51+00:00"
+updated_at = "2026-12-24T23:34:17+00:00"
 size = 260
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83da0".verification]
 status = "DISPLACED"
@@ -23281,14 +23313,15 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00f83ec0"]
 type = "AM_METHOD[73]"
 name = "am_Methods"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; linked placeholder is 4 bytes and native owner is unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:34:24+00:00"
 size = 10804
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+storage_kind = "object"
 
 ["GOLD.0x00f83ec0".verification]
 status = "DISPLACED"
@@ -23301,15 +23334,16 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631090"]
 type = "char[1]"
 name = "str_empty"
-section = ".data"
-file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
+section = ".bss"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 kind = "STRING"
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "literal"
 size = 1
-status = "DISPLACED"
+link_symbol = "??_C@_00A@?$AA@"
+moved_from = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 
 ["GOLD.0x00631090".verification]
 status = "DISPLACED"
@@ -24383,12 +24417,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633410"]
 name = "d3d_VertexBuffer"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Inferred pointer-slot name from the m_alloc(0x10000, d3d:VertexBuffer) store, getter and free/zero uses. Declaration only; complete allocation and defining source owner unknown. Native sites and rejecting controls: .scratch/goal92-getter/REPORT.md."
-updated_by = "verify"
-updated_at = "2026-10-18T19:40:33+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+storage_kind = "object"
+size = 4
+file = "src/Develop/Units/d3/d3_d3d.c"
+type = "void*"
 
 ["GOLD.0x00633410".verification]
 status = "DISPLACED"
@@ -24603,11 +24640,12 @@ size = 4
 ["GOLDTL.0x00664174"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:43:18+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
 name = "flt_1_1"
 storage_kind = "literal"
 type = "float"
 size = 4
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDTL.0x0100b0c0"]
 type = "char[8192]"
@@ -25495,11 +25533,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "d3_RenderAmbientOnly"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 size = 1
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7ffa".verification]
 status = "DISPLACED"
@@ -25513,12 +25553,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "VECTOR3"
 name = "d3_SceneAmbientColor"
 section = ".data"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'VECTOR3' (7 of 8 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:35:28+00:00"
 size = 12
 storage_kind = "object"
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
 
 ["GOLDTL.0x0067bbdc".verification]
 status = "DISPLACED"
@@ -25532,11 +25573,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "d3_LightingEnabled"
 section = ".data"
-file = "src/Develop/Units/d3/d3_BeginScenePass.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (2 of 3 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 size = 1
+moved_from = "src/Develop/Units/d3/d3_BeginScenePass.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2ac".verification]
 status = "DISPLACED"
@@ -26458,13 +26501,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int[]"
 name = "d2_ObjektNameTable"
 section = ".data"
-file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Type conflict canonicalized: majority .c declaration 'int[]' (6 of 9 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x26a0. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "rehome"
-updated_at = "2026-12-24T17:29:17+00:00"
+updated_at = "2026-12-24T23:32:57+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
-moved_from = "src/Develop/Units/d2.v1/d2_CreateRouteWareSlot.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 
 ["GOLDTL.0x014a79c0".verification]
 status = "DISPLACED"
@@ -26889,13 +26932,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "txt_NoEntityName"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
+file = "src/Develop/DieGildeAddOn/game/text_format.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (3 of 4 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x6908. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
-updated_by = "data"
-updated_at = "2026-12-07T22:38:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:27+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 
 ["GOLDTL.0x014abc28".verification]
 status = "DISPLACED"
@@ -27849,13 +27893,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ROUTING_NODE *"
 name = "d2_ActiveRouteListHead"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "verify"
-updated_at = "2026-12-04T21:47:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x00772908".verification]
 status = "DISPLACED"
@@ -28052,14 +28096,15 @@ built_va = "0x8809d8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01052bd0"]
-type = "Flags"
+type = "D3_DISPLAY_CONFIG"
 name = "d3_RenderQualityFlags"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_ConfigureSceneRenderQuality.c"
+file = "src/Develop/Units/d3/d3_d3d.c"
 note = "Type conflict resolved from source usage evidence: field access g_1052bd0.on; memcpy(g_1052bd0, flags, 8) buffer."
 updated_by = "data"
-updated_at = "2026-12-14T07:14:45+00:00"
-size = 1
+updated_at = "2026-12-24T23:37:18+00:00"
+size = 8
+storage_kind = "object"
 
 ["GOLDTL.0x01052bd0".verification]
 status = "DISPLACED"
@@ -29067,12 +29112,12 @@ name = "d2_RouteRadioGroupId"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-04T23:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x006816d8".verification]
 status = "DISPLACED"
@@ -29088,12 +29133,12 @@ name = "d2_RouteRadioGroupId"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x00602a70".verification]
 status = "DISPLACED"
@@ -29863,26 +29908,25 @@ updated_at = "2026-12-19T06:35:27+00:00"
 
 ["GOLDTL.0x0068e020"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:34+00:00"
 
 ["GOLD.0x0060f2f0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:26:28+00:00"
 
 ["GOLD.0x0060f2f0".verification]
 status = "DISPLACED"
@@ -29894,14 +29938,14 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDDETL.0x006385a0"]
 name = "gm_PresetCharacterSlots"
-file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 kind = "DATA"
 type = "GM_PRESET_CHARACTER_SLOT[32]"
 size = 7808
 section = ".data"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:26:37+00:00"
 
 ["GOLDTL.0x00690648"]
 name = "gm_WorkerMaleHeadSets"
@@ -32960,12 +33004,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "STRING"
 name = "str_empty"
 type = "char[1]"
-section = ".data"
+section = ".bss"
 storage_kind = "literal"
 size = 1
 note = "Empty-string literal (single NUL); extent 1, no separate allocation claimed."
 updated_by = "data"
-updated_at = "2026-12-11T14:27:51+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDETL.0x00615c70"]
 kind = "GLOBAL"
@@ -33838,7 +33883,9 @@ type = "char[3]"
 section = ".data"
 size = 3
 updated_by = "data"
-updated_at = "2026-12-19T05:56:20+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDDETL.0x01470870"]
 kind = "GLOBAL"
@@ -34046,19 +34093,23 @@ section = ".data"
 kind = "GLOBAL"
 name = "d3_RenderAmbientOnly"
 type = "char"
-section = ".data"
+section = ".bss"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ad0"]
 kind = "GLOBAL"
 name = "d3_RenderQualityFlags"
-type = "Flags"
-section = ".data"
-size = 1
+type = "D3_DISPLAY_CONFIG"
+section = ".bss"
+size = 8
 updated_by = "data"
-updated_at = "2026-12-14T07:15:02+00:00"
+updated_at = "2026-12-24T23:37:20+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00624f10"]
 kind = "GLOBAL"
@@ -34067,7 +34118,9 @@ type = "char"
 section = ".data"
 size = 1
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00fe74a0"]
 kind = "GLOBAL"
@@ -34838,10 +34891,12 @@ updated_at = "2026-12-24T21:54:11+00:00"
 kind = "GLOBAL"
 name = "ai_ActiveMethodCount"
 type = "int"
-section = ".data"
+section = ".bss"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:34:40+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x0079cd44"]
 kind = "GLOBAL"
@@ -35040,22 +35095,24 @@ size = 4
 type = "int"
 section = ".data"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is -1 (ffffffff) in all3editions; canonical declarations and one definition replace the scaffold."
-updated_by = "data"
-updated_at = "2026-12-04T22:11:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x00fad460"]
 kind = "GLOBAL"
 name = "d2_RadioSlots"
 type = "D2_RADIO_SLOT[8]"
-section = ".data"
+section = ".bss"
 storage_kind = "object"
 size = 64
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Eight 8-byte radio slots; complete native64B traversal. Shared storage definition in d2_radio_slots.c; German raw link remains unavailable."
 updated_by = "data"
-updated_at = "2026-12-04T20:28:02+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDDETL.0x0071bc28"]
 kind = "GLOBAL"
@@ -35064,10 +35121,11 @@ type = "ROUTING_NODE *"
 section = ".bss"
 storage_kind = "object"
 size = 4
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "data"
-updated_at = "2026-12-04T21:36:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x0071c030"]
 kind = "GLOBAL"
@@ -36940,7 +36998,9 @@ name = "str_gfx_gfx_CreateSurface_s"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BI@IGIC@gfx?3gfx_CreateSurface?3s?$AA@"
 
 ["GOLDTL.0x006ac95c"]
 type = "char[5]"
@@ -37020,7 +37080,9 @@ name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDTL.0x0067a194"]
 type = "char[31]"
@@ -37653,7 +37715,9 @@ name = "str_rt_load"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDTL.0x006a5ad0"]
 type = "char[8]"
@@ -39659,8 +39723,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:37:09+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDTL.0x006a42c8"]
 type = "char[5]"
@@ -40142,8 +40207,9 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:25:56+00:00"
-storage_kind = "object"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_03HGLM@tmp?$AA@"
 
 ["GOLDTL.0x006a314c"]
 type = "char[25]"
@@ -43697,7 +43763,9 @@ name = "flt_inv_255"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3b808081"
 
 ["GOLDTL.0x0066293c"]
 type = "float"
@@ -45935,9 +46003,11 @@ updated_at = "2026-12-03T15:56:32+00:00"
 type = "void *"
 name = "d2_RenderToSurface"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/GFX.c"
 
 ["GOLDTL.0x00774658"]
 type = "int"
@@ -47177,9 +47247,10 @@ type = "char[8]"
 name = "str_rt_load"
 size = 8
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLD.0x00602ae0".verification]
 status = "DRIFT"
@@ -57602,7 +57673,9 @@ name = "str_gfx_gfx_CreateSurface_s"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BI@IGIC@gfx?3gfx_CreateSurface?3s?$AA@"
 
 ["GOLDDETL.0x006564a4"]
 type = "char[5]"
@@ -57682,7 +57755,9 @@ name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDDETL.0x00624df8"]
 type = "char[31]"
@@ -58314,7 +58389,9 @@ name = "str_rt_load"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDDETL.0x0064fd40"]
 type = "char[8]"
@@ -60011,7 +60088,9 @@ name = "str_rb"
 size = 3
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02JKAF@rb?$AA@"
 
 ["GOLDDETL.0x0064e61c"]
 type = "char[5]"
@@ -60492,8 +60571,9 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:27:09+00:00"
-storage_kind = "object"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_03HGLM@tmp?$AA@"
 
 ["GOLDDETL.0x0064d684"]
 type = "char[25]"
@@ -63766,7 +63846,9 @@ name = "flt_inv_255"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "literal"
+link_symbol = "__real@3b808081"
 
 ["GOLDDETL.0x0061585c"]
 type = "float"
@@ -65754,9 +65836,11 @@ updated_at = "2026-12-03T15:56:52+00:00"
 type = "void *"
 name = "d2_RenderToSurface"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/GFX.c"
 
 ["GOLDDETL.0x0071d774"]
 type = "int"
@@ -67092,10 +67176,10 @@ type = "const float"
 name = "flt_1_1"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
 storage_kind = "literal"
-status = "DISPLACED"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLD.0x005ecee8".verification]
 status = "DISPLACED"
@@ -69362,9 +69446,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:33+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:49+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb920".verification]
 status = "DISPLACED"
@@ -69379,9 +69465,10 @@ type = "char[30]"
 name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLD.0x005fb92c".verification]
 status = "DISPLACED"
@@ -69396,9 +69483,10 @@ type = "char[35]"
 name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:27:49+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLD.0x005fb94c".verification]
 status = "DISPLACED"
@@ -70591,9 +70679,10 @@ type = "char[9]"
 name = "str_rt_point"
 size = 9
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLD.0x00602a74".verification]
 status = "DISPLACED"
@@ -70608,9 +70697,10 @@ type = "char[34]"
 name = "str_misc_routing_choose_good_enhanced"
 size = 34
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLD.0x00602a80".verification]
 status = "DISPLACED"
@@ -80297,12 +80387,12 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x006f0750".verification]
 status = "DISPLACED"
@@ -80316,10 +80406,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLD.0x006f0754".verification]
 status = "DISPLACED"
@@ -89288,8 +89379,9 @@ name = "d3_CachedViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a290"]
 type = "float"
@@ -89297,8 +89389,9 @@ name = "d3_CachedViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a294"]
 type = "float"
@@ -89306,8 +89399,9 @@ name = "d3_CachedViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a298"]
 type = "float"
@@ -89315,8 +89409,9 @@ name = "d3_CachedViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a29c"]
 type = "float"
@@ -89324,8 +89419,9 @@ name = "d3_CachedProjZNear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a0"]
 type = "float"
@@ -89333,8 +89429,9 @@ name = "d3_CachedProjZFar"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a4"]
 type = "float"
@@ -89342,8 +89439,9 @@ name = "d3_CachedProjFov"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a2a8"]
 type = "float"
@@ -89351,8 +89449,9 @@ name = "d3_CachedProjAspect"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:05+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a374"]
 type = "int"
@@ -89385,9 +89484,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:28+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:55+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067a59c"]
 type = "char[30]"
@@ -89395,7 +89496,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDTL.0x0067a5bc"]
 type = "char[35]"
@@ -89403,7 +89506,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:55+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDTL.0x0067a930"]
 type = "char[5]"
@@ -89887,8 +89992,9 @@ name = "d2_CreateSurfFlagBit1"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d91d"]
 type = "signed char"
@@ -89896,8 +90002,9 @@ name = "d2_CreateSurfFlagBit5"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d920"]
 type = "int"
@@ -89905,8 +90012,9 @@ name = "d2_MaxBmpTextureSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d934"]
 type = "char[11]"
@@ -89914,8 +90022,9 @@ name = "str_gfx_bitmap"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:23:33+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_0L@DBDB@gfx?3bitmap?$AA@"
 
 ["GOLDTL.0x0067dab8"]
 type = "int"
@@ -90286,7 +90395,9 @@ name = "str_rt_point"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDTL.0x00681750"]
 type = "float"
@@ -95334,73 +95445,91 @@ updated_at = "2026-12-04T15:19:58+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ff9"]
 type = "unsigned char"
 name = "d3_WBufferEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffb"]
 type = "unsigned char"
 name = "d3_AdditiveBlendActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffc"]
 type = "unsigned char"
 name = "d3_AlphaTestActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffd"]
 type = "unsigned char"
 name = "d3_ScenePassFogActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7ffe"]
 type = "unsigned char"
 name = "d3_CullDisabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b7fff"]
 type = "unsigned char"
 name = "d3_SphereEnvMapActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8000"]
 type = "char"
 name = "d3_ReflectionPassActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8001"]
 type = "unsigned char"
 name = "d3_AnisotropicFilterEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x006b8004"]
 type = "char"
@@ -96138,12 +96267,12 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-04T23:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDTL.0x00772900".verification]
 status = "DISPLACED"
@@ -96157,9 +96286,11 @@ measured_at = "2026-12-04T23:10:25+00:00"
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:35:41+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDTL.0x00772910"]
 type = "char[256]"
@@ -99683,41 +99814,51 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "float"
 name = "d3_CachedMaterialAlpha"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052bdc"]
 type = "int"
 name = "d3_CachedMaterialColor"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052be0"]
-type = "struct D3D_VIEWPORT8"
+type = "char[24]"
 name = "d3_D3DViewport"
 size = 24
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:18+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052c00"]
 type = "float[16]"
 name = "d3_ProjectionMatrix"
 size = 64
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052c40"]
 type = "char"
 name = "d3_CachedMaterialFlags"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:05+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDTL.0x01052de0"]
 type = "int"
@@ -100863,8 +101004,9 @@ name = "flt_1_1"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T10:44:42+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDDETL.0x0061707c"]
 type = "float"
@@ -102185,8 +102327,9 @@ name = "d3_CachedViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624ef4"]
 type = "float"
@@ -102194,8 +102337,9 @@ name = "d3_CachedViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624ef8"]
 type = "float"
@@ -102203,8 +102347,9 @@ name = "d3_CachedViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624efc"]
 type = "float"
@@ -102212,8 +102357,9 @@ name = "d3_CachedViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f00"]
 type = "float"
@@ -102221,8 +102367,9 @@ name = "d3_CachedProjZNear"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f04"]
 type = "float"
@@ -102230,8 +102377,9 @@ name = "d3_CachedProjZFar"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f08"]
 type = "float"
@@ -102239,8 +102387,9 @@ name = "d3_CachedProjFov"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f0c"]
 type = "float"
@@ -102248,8 +102397,9 @@ name = "d3_CachedProjAspect"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:37:09+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00624f54"]
 type = "int"
@@ -102282,9 +102432,11 @@ name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:31+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:59+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0062517c"]
 type = "char[30]"
@@ -102292,7 +102444,9 @@ name = "str_d3e_RegisterEvent_eventtable"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDETL.0x0062519c"]
 type = "char[35]"
@@ -102300,7 +102454,9 @@ name = "str_d3e_RegisterSceneEvent_eventtable"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:27:59+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDETL.0x00625510"]
 type = "char[5]"
@@ -102766,8 +102922,9 @@ name = "d2_CreateSurfFlagBit1"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x006280d1"]
 type = "signed char"
@@ -102775,8 +102932,9 @@ name = "d2_CreateSurfFlagBit5"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x006280d4"]
 type = "int"
@@ -102784,8 +102942,9 @@ name = "d2_MaxBmpTextureSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00628108"]
 type = "int"
@@ -103156,7 +103315,9 @@ name = "str_rt_point"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDDETL.0x0062bda0"]
 type = "float"
@@ -107995,73 +108156,91 @@ updated_at = "2026-12-04T15:20:19+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661319"]
 type = "unsigned char"
 name = "d3_WBufferEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131b"]
 type = "unsigned char"
 name = "d3_AdditiveBlendActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131c"]
 type = "unsigned char"
 name = "d3_AlphaTestActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131d"]
 type = "unsigned char"
 name = "d3_ScenePassFogActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131e"]
 type = "unsigned char"
 name = "d3_CullDisabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x0066131f"]
 type = "unsigned char"
 name = "d3_SphereEnvMapActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661320"]
 type = "char"
 name = "d3_ReflectionPassActive"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661321"]
 type = "unsigned char"
 name = "d3_AnisotropicFilterEnabled"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00661324"]
 type = "char"
@@ -108735,19 +108914,22 @@ type = "int"
 name = "d2_RouteRadioSlotCount"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-04T22:11:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Source-owned 4B UI routing scalar. Native initial word is zero in all3editions; canonical declarations and one definition replace the scaffold."
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDETL.0x0071bc24"]
 type = "char *"
 name = "d2_SelectedRoutePointObj"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T23:35:43+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDETL.0x0071bc30"]
 type = "char[256]"
@@ -112231,41 +112413,51 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "float"
 name = "d3_CachedMaterialAlpha"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7adc"]
 type = "int"
 name = "d3_CachedMaterialColor"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ae0"]
-type = "struct D3D_VIEWPORT8"
+type = "char[24]"
 name = "d3_D3DViewport"
 size = 24
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:20+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7b00"]
 type = "float[16]"
 name = "d3_ProjectionMatrix"
 size = 64
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7b40"]
 type = "char"
 name = "d3_CachedMaterialFlags"
 size = 1
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:37:09+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDETL.0x00ff7ce0"]
 type = "int"
@@ -112960,21 +113152,23 @@ type = "const int[4]"
 name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-24T19:55:57+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "object"
 link_symbol = "_gm_PowerOfTwoMasks"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 kind = "GLOBAL"
 note = "Four grave-slot worker capacities. Shared owner in game_float_constants.c. Seven German relocations, first at 0x1000fea2."
+status = "EXACT"
 
 ["SERVERDE.0x1002476c".verification]
 status = "EXACT"
-definition_hash = "9c2099fc9d73b0a8f8304372fdadbd3cf61bcc27791915d4592fb9d460acffb3"
-input_hash = "820d910d4b4f47e73e568a207f06e3e3bce6a627a6119897c5df5d13d80b92db"
+writer = "verify"
+input_hash = "13e25ddde783296e3dd6ffe4930f29f6550f83dc42c0ea2354a1800093e279da"
+definition_hash = "6db3195337170bddaff29ad5252824dc5fbd3da98bd068c9835604dc56fe5992"
 built_va = "0x1002476c"
 placement_method = "link-symbol"
-writer = "verify"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1002479c"]
 type = "const int[4][4]"
 name = "gv_SlotWorkerCountTable"
@@ -113178,22 +113372,23 @@ type = "char[2]"
 name = "str_newline"
 size = 2
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T23:17:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "literal"
 link_symbol = "??_C@_01BJG@?6?$AA@"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
 note = "Literal of DispatchLogOutput in Error.c."
+status = "EXACT"
 
 ["SERVERDE.0x100260b0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "f236de3fc18a2dfd7c8313575a516cdf60e65c71a6716a81e2b142798df273be"
-definition_hash = "309d015686920194d613a12e0061012deb7c6feb04daefbbc8c6ffefee67f753"
+input_hash = "18e3811ba3545860fb203efad2b04b69436bf8c23c9329c2a3fcc16840350b0a"
+definition_hash = "2c4c2a9d8df1f8203c5150366f204f0f872eade2301de11ac1ed7121d4701e46"
 built_va = "0x100260b0"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100260c8"]
 type = "char[6]"
 name = "s_fmt_path_join"
@@ -113343,11 +113538,11 @@ status = "EXACT"
 ["SERVERDE.0x1002dcc4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "b977798a21988c544ddba19ce90356f5584bc57903ff2e55044d95caf948b75e"
+input_hash = "f8c1a7838cea4106ae70075844a4ae1d16e65e7e0af7c38cc77966c9d6781654"
 definition_hash = "2d8f4c65397c7fae79ce5cffa33b0c2c79a5ed4d8aaaedbfab9dba42f76cd3fa"
 built_va = "0x1002dcc4"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1002dcec"]
 type = "int"
 name = "gm_ObjectQueryIdFilter"
@@ -113517,11 +113712,11 @@ status = "EXACT"
 ["SERVERDE.0x10031200".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "84614f7c2e64492f8ed40a2a9491efbb167f9c4600b328be0c1e1afc75314997"
+input_hash = "c0148f45f859b47b87595ad278cd3921a7d315a286e9c44820438a023a3a312b"
 definition_hash = "937bcde178ddf12c6fb054e92b9aeea3c8d7c950591e5c47c966cb99cc14e3da"
 built_va = "0x10031200"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10031208"]
 type = "unsigned int"
 name = "err_LogOutputFlags"
@@ -113539,11 +113734,11 @@ status = "EXACT"
 ["SERVERDE.0x10031208".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "8e26e5abdbae9de1e7216e33e8f3d8a77321a67df79501f2ebf0c45a63768e28"
+input_hash = "1ffc8ffd8dc7abac6e5a41d78a641799341f6093c0b75ee83dfda3c494c5941a"
 definition_hash = "d2ba4332ebcd2d2a05bfcb9f81d39a010ebf72283fb2869a01da5fe396c37a82"
 built_va = "0x10031208"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10031214"]
 type = "int"
 name = "m_TrackedSlotCapacity"
@@ -113825,11 +114020,11 @@ status = "EXACT"
 ["SERVERDE.0x10032040".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "978c29e789e33f5057678c3332f724a6d09049cca8c6e4d3db4e5a66892bd8f3"
+input_hash = "799f91d7f4c0d20d1c49d3e6375162245d5154fa30a04594ac466a5f09df77b9"
 definition_hash = "50e7871250f449966db52b2edaa04fabbef6e3b1673b5cd7bef365956dda6a3f"
 built_va = "0x10032040"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10032044"]
 type = "unsigned char"
 name = "gm_QueryActive"
@@ -113869,11 +114064,11 @@ status = "EXACT"
 ["SERVERDE.0x10032048".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "138336212b5b4da2c8b4899ffa4973f30df368ecbfa07d7bd8dbb91bc9dfdbdc"
+input_hash = "9cf4634280c1cf7d05fbabcb698a0de5425af71551a351e04ca1c3dd13db8a91"
 definition_hash = "04485393b7b27a657ac71a12bd1e157fc5214fe40f924b94fb6f6bc7605e9dcf"
 built_va = "0x10032048"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1003204c"]
 type = "unsigned char"
 name = "gm_ObjectQueryScanArray"
@@ -113997,11 +114192,11 @@ status = "EXACT"
 ["SERVERDE.0x100a5818".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "d46d3f42b6888c13de520b850a6af501837b845da01f84faa334d318f5ec2a8e"
+input_hash = "a26ff3f94a254d554efda4b4a8e6ce9d0f8e5c9eba813203318a62ea6ff2aa52"
 definition_hash = "df76bb6f95b79d2cff0daf7204a364b42f92ca1d762b8513bd5f226c692840bf"
 built_va = "0x100a5818"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11760c80"]
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
@@ -114029,96 +114224,100 @@ type = "char[8192]"
 name = "err_MessageBuffer"
 size = 8192
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:23+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_message_buffer"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11760cc0 (_g_log_message_buffer in src/bss_layout/bss_late.c)."
+status = "EXACT"
 
 ["SERVERDE.0x11760cc0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "52bfc3586fb3a717a255e2c09fc09fd877c75daace58a421a6c9204d37b4da43"
+input_hash = "7768ea864ddcf6a9c39c4e1b6ba6708769a8cca92e7d843fcd563737ac883e94"
 definition_hash = "4daf3eb89b0f373da042bebc7246b8611e29f4dcb56a5b86442fdc6c69030b7d"
 built_va = "0x11760cc0"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11762cc0"]
 type = "HWND"
 name = "err_MainWindow"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:23+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "object"
 link_symbol = "_g_owner_window"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762cc0 (_g_owner_window in src/bss_layout/bss_late.c)."
+status = "EXACT"
 
 ["SERVERDE.0x11762cc0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1d27200d43d89e385653c8dcec88572bef79782152ea0227be3e6d54548e822c"
+input_hash = "8a91364cf65c0aa3bbfd8014e14f5525545e91694bcbde55d971ffbeded02e07"
 definition_hash = "5c620c2b9da41cabdc26a664d4634ad895ce955475f1146c1391989366465d0c"
 built_va = "0x11762cc0"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11762ce0"]
 type = "char[260]"
 name = "err_LogPath"
 size = 260
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:23+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_buffer"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762ce0 (_g_log_buffer in src/bss_layout/bss_late.c)."
+status = "EXACT"
 
 ["SERVERDE.0x11762ce0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "d926af5f099e4cc213df561be17516d1e03d59b2a1cdf283ad23f73739f22e59"
+input_hash = "c25515a4535cd611c8d7bfba40c3c4d961e379bc989f6a6b1c429ea6046fa4c5"
 definition_hash = "3ead67496c1490c269506f89eb09553d6484f3cf6f2f92fad2173f5b3482877d"
 built_va = "0x11762ce0"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x11762de4"]
 type = "int"
 name = "err_OutputHandle"
 size = 4
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T23:00:23+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
 storage_kind = "object"
 link_symbol = "_g_log_file_handle"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Evidenced game .bss global placed at 0x11762de4 (_g_log_file_handle in src/bss_layout/bss_late.c)."
+status = "EXACT"
 
 ["SERVERDE.0x11762de4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "0e1b51a029fba1a42f907292bd38a96bf9a5b416784d6975cf94d048a2021a23"
+input_hash = "ed8acabe442d0c9a8ef2777f1765d69aebb1b9e9d5bec8b982682b481dcce582"
 definition_hash = "9a2a93b38f408cfb7782ca8dc43ec6a1443a764fb3480f8150824605c53e4dec"
 built_va = "0x11762de4"
-placement_method = "link-symbol"
-measured_at = "2026-12-05T06:27:04+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["GOLD.0x006f0758"]
 storage_kind = "object"
 type = "ROUTING_NODE *"
 name = "d2_ActiveRouteListHead"
 size = 4
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 note = "Four-byte UI route-list head pointer; native helper load and route allocation/use establish pointer ownership and width. Defined once in d2_route_state.c; forward declaration retains the existing private node layout."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLD.0x006f0758".verification]
 status = "DISPLACED"
@@ -114302,16 +114501,18 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/game/spiel_data.c"
 kind = "GLOBAL"
 note = "Template for 85 market slots of 128 bytes. gm_Open copies it at header +0x10 in every market table. Two native references, the first operand at 0x10014327."
-updated_by = "data"
-updated_at = "2026-12-24T19:55:57+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
 ["SERVERDE.0x1002af38".verification]
 status = "EXACT"
-definition_hash = "20ffe27c4127c11894dfb61548888363e10c00a655c239108d97cb50e3aa3067"
-input_hash = "8ab03b2223c2488071adfd8e4df7e2f944e42d3ab603730688b219444754b876"
+writer = "verify"
+input_hash = "669f36c8fdfc2c6aac0d061ea11d2309bc0b2e4de2d9810fcb91b7da22896023"
+definition_hash = "658dc1654a601119e51ea2bfb79a7a1a448682e67c04b07475ee99ce044af10e"
 built_va = "0x1002af38"
 placement_method = "link-symbol"
-writer = "verify"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1002d9b8"]
 storage_kind = "object"
 link_symbol = "_gm_DefaultBuildingItems"
@@ -118194,11 +118395,11 @@ status = "EXACT"
 ["SERVERDE.0x10024fe0".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "a9af4c0732a5500a377b1833450a030330592aa3548a6c6019d6321dada42c6d"
+input_hash = "b8457ab7529ca9cf84ce0ab8dba0940f0bcd5d89d10e7fa0083b81a5eff28979"
 definition_hash = "63b68482a6eb12b0e02496e8cbd721517e13d66f16b82b8ca7e0c175baef4889"
 built_va = "0x10024fe0"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10024ff8"]
 storage_kind = "object"
 link_symbol = "$T16943"
@@ -118215,11 +118416,11 @@ status = "EXACT"
 ["SERVERDE.0x10024ff8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "f2b3500df9074f82b6abd5e91526cbd690121bfe98a0b2a114b725c888f7171a"
+input_hash = "7ea438f56ad995cab2d9320330434c6d932bbdc91468722161e7ffa9348e0e42"
 definition_hash = "cd3579b65249f6e135079b62a2387516378424bafeb5c485c0457e16e00a0350"
 built_va = "0x10024ff8"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10025010"]
 storage_kind = "object"
 link_symbol = "$T17067"
@@ -118236,11 +118437,11 @@ status = "EXACT"
 ["SERVERDE.0x10025010".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "94c4179684d1480f0f84b364902ac84b1a564cd383760439ee04e927df923af8"
+input_hash = "49e7b9062d107f000b870f2da3db872fe7b5b859749907c5a09a42c48a8dd132"
 definition_hash = "ac4222d86c226ae6148d8242980e9e1068245915c52bd05d3e1fdd0c04132ee7"
 built_va = "0x10025010"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1002501c"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -118277,11 +118478,11 @@ status = "EXACT"
 ["SERVERDE.0x10025020".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "dae7a1432c496a615a949eae1dd81d23c713121d6496a0008c92e6cf05bf333c"
+input_hash = "8bed3f1c2f8fb55cee96138a04aaf09056c663b0446a8094caea97c2481d8d53"
 definition_hash = "25a7cef10308349a1e9a5ff5696878574a6af52f6fbe62f8b6941f883aaab12d"
 built_va = "0x10025020"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10025038"]
 storage_kind = "object"
 link_symbol = "___lookuptable"
@@ -118772,11 +118973,11 @@ status = "EXACT"
 ["SERVERDE.0x10025138".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "4a4bfbd727dd0de7f3a54bee59382f2c9cac542ef9c6508221bf431220de432f"
+input_hash = "3450f9867c47c7f5ede6dfe9ef5e58b624e5f3cb3e8385250d50d8b35da84dc5"
 definition_hash = "c6e61f3ae16d15b61abfa0c2f09ac53b60100336512009ddc1f1a322e5ac2893"
 built_va = "0x10025138"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10025150"]
 storage_kind = "object"
 link_symbol = "$T16954"
@@ -118793,11 +118994,11 @@ status = "EXACT"
 ["SERVERDE.0x10025150".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "43e75d66116a7a073360df6064f4292158fcc1a59462875bf94c35e9d9134f8c"
+input_hash = "d6bd8464f2ea2a4a8ad66c1a1d4735ac7f272d6ed3136bb7c80befbe9da4e23c"
 definition_hash = "05b74ab8c37121724dbed17f6500a8cf8c954b3b6ebfb47a954708e87055fec0"
 built_va = "0x10025150"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10025168"]
 storage_kind = "literal"
 link_symbol = "??_C@_0P@GGKG@runtime?5error?5?$AA@"
@@ -119779,11 +119980,11 @@ status = "EXACT"
 ["SERVERDE.0x10025498".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "489e637797294a35a3ccda322ba2869e2f27df5e201ae5f016a9f943fb601f7a"
+input_hash = "92276dadeef933b115db221dd80397703e03e86f256bbe27c7cad8d7d9873c3b"
 definition_hash = "8864862d13eefb760b8c711051ec5b7bb7e7bd704e1a1bae015a3422dfa657c4"
 built_va = "0x10025498"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100254a4"]
 storage_kind = "literal"
 link_symbol = "??_C@_0BD@NJFP@GetLastActivePopup?$AA@"
@@ -121350,11 +121551,11 @@ status = "EXACT"
 ["SERVERDE.0x10025628".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "ff658a0e8562c2d1c5d2197b8ff75285e96bd964093fa28a4718a84856c355ff"
+input_hash = "a30e676084a329c19b7cd4529658f3311bf3b086fea111c6cc42b39561c045de"
 definition_hash = "b98998023af4c1c6af8b56a6345e05f4e6ac169f8940b5dd3cf40fbdcb0d6df3"
 built_va = "0x10025628"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 
 ["SERVERDE.0x10026030"]
 storage_kind = "object"
@@ -121492,17 +121693,18 @@ section = ".data"
 file = "src/Develop/Units/Error/Error.c"
 kind = "GLOBAL"
 note = "Literal of DispatchLogOutput in Error.c."
-updated_by = "data"
-updated_at = "2026-12-24T23:17:35+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
 ["SERVERDE.0x100260b4".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "74ea63436c518772aa9a9deb43fd6f08df9e4e0f0400e902e39d69be9b14a257"
-definition_hash = "85cdb11a9565a5a50fd6559e3b021df14bee1692ed15ed6fece1b5e9c00636ab"
+input_hash = "f2c21711045c85c90fe7feddcdd12845c5b69c47244c0eda4e4381079718a716"
+definition_hash = "eb22beba75b7b2aabb278a0f6858ab2493ececa9691ee4e7ecbe7479c9c2b38f"
 built_va = "0x100260b4"
 placement_method = "link-symbol"
-measured_at = "2026-12-05T06:28:35+00:00"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100260c1"]
 storage_kind = "span"
 type = "unsigned char[3]"
@@ -127230,11 +127432,11 @@ status = "EXACT"
 ["SERVERDE.0x1002e250".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "e6d056d755577f0f354b134ed3776283ca5f41571380d76e54acc9d3ee5e3791"
+input_hash = "429fc6089a147a7f3312087203a87cbc90f83b3a3b943a36e61f03c262fc6e80"
 definition_hash = "6b278341cff530fd2056c5e827343902eddca5a3c84890e154de1e0c438d3895"
 built_va = "0x1002e250"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1002e3b8"]
 storage_kind = "span"
 type = "unsigned char[8]"
@@ -127645,11 +127847,11 @@ status = "EXACT"
 ["SERVERDE.0x10030788".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "92f94cb348042ce37124d0f7957c6f365ff24e07a3eec1e8663bec7f48b70d13"
+input_hash = "474bf6b3ba7b9cc7590f054453126231b99950f84fd7af1d4f7b964d0fc92801"
 definition_hash = "93973a92d67e72d1410e78aaa251f14ce8dc7a02ce6f164ed00a51b22ab8bd5f"
 built_va = "0x10030788"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x1003078c"]
 storage_kind = "object"
 link_symbol = "___old_sbh_threshold"
@@ -128081,11 +128283,11 @@ status = "EXACT"
 ["SERVERDE.0x10030b68".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1b3acdb937bf328b3cbeea83d9b3a11ada11240ce5b1dcae84364b5c79e51f4c"
+input_hash = "3d67d2473daebf491f8d7719b02215adb44f887f027232e863be7ed3d4134ed1"
 definition_hash = "17353274f89e1024b55c3c4b01495a11aedf7bab204685bf8939f00d1292ee64"
 built_va = "0x10030b68"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030bf8"]
 storage_kind = "span"
 type = "unsigned char[8]"
@@ -128185,11 +128387,11 @@ status = "EXACT"
 ["SERVERDE.0x10030c0c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "707c0f7d7985160a9112234a277d98865939932e38e7869af2db73332e161b89"
+input_hash = "2153a34a87f988021886932a8f0e1d133b820757c330f42ca375a10994f4a614"
 definition_hash = "bb3c511fb0deef8285cd780a346c9b680ac2f3ca59dbc999d13f98d8ea1fe1d2"
 built_va = "0x10030c0c"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030c4c"]
 storage_kind = "object"
 link_symbol = "_tzdst"
@@ -128206,11 +128408,11 @@ status = "EXACT"
 ["SERVERDE.0x10030c4c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "9165cb2eca5880a2aa74e16406ee7c250ef4d1a1970a5871a1599f6693a10f8a"
+input_hash = "239be90182abbce731f0361ea5031bdbd3a36c75c580a1a85c65f33a455ca985"
 definition_hash = "f533cb0c3cb2f75709e0a4c91dfff253a0f7ccfb20cb39316963ce8af4a133eb"
 built_va = "0x10030c4c"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030c8c"]
 storage_kind = "object"
 link_symbol = "__tzname"
@@ -128268,11 +128470,11 @@ status = "EXACT"
 ["SERVERDE.0x10030c98".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "43844d0b4aa2723b60d5b244f27d1ee05e428307fb48eb23763d52fe993d7149"
+input_hash = "3993e79e9dd0724e8d6c24e54218b2754671f2a1b08a68b584ddeb7ae606fa64"
 definition_hash = "1e38fc9e9333aab270af70ef849a7bf15079a462a82385e0327e75bd0023937e"
 built_va = "0x10030c98"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030ca4"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -128309,11 +128511,11 @@ status = "EXACT"
 ["SERVERDE.0x10030ca8".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "ca19ac53865d8822edd9f7ce8c8281eb15184127ca17f47d39149ff9388c516b"
+input_hash = "44acd05c57e46eb07c0f287b5cabdb66d2c5d60882a430ae56956518988a8fe2"
 definition_hash = "df5d55dea9a71722f95bd2cbfb59d0ffc64cc105d15ae2643682f97ba49878f8"
 built_va = "0x10030ca8"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030cb4"]
 storage_kind = "object"
 link_symbol = "__lpdays"
@@ -128392,11 +128594,11 @@ status = "EXACT"
 ["SERVERDE.0x10030d20".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "b93256fb014397a0b0174aa9e5fb8dfdfc5350f7806177a4e6047639e79e005c"
+input_hash = "438f3b6da3e70c14e7f029ecf0bbed1f87d9f89b948e48dc6f3bd2458055ccfc"
 definition_hash = "8b968b9e539617c763c1be37038ee29a2337491c16c43e83b91c5565039a8784"
 built_va = "0x10030d20"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030d38"]
 storage_kind = "object"
 link_symbol = "_FloatFormat"
@@ -128413,11 +128615,11 @@ status = "EXACT"
 ["SERVERDE.0x10030d38".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "b3d4af5b8dc7f2989265c69069563ebf8a65c3a3b5fa1e8aec9018abab31ba25"
+input_hash = "daf08b19dc4380083bbdd4dc89dd3c9909ba27286a37e6cbd08ecd15fd473ad7"
 definition_hash = "efc399b2269aa10b02e40b75b3c5f191afe4cc9b8a78acf2093c8aec6dce4e28"
 built_va = "0x10030d38"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030d50"]
 storage_kind = "object"
 link_symbol = "___rgctypeflag"
@@ -128434,11 +128636,11 @@ status = "EXACT"
 ["SERVERDE.0x10030d50".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "8e815413c1e87b4f16f4120f20f6dfbb9f232ce35dae57c90c5239ddfc15a0ac"
+input_hash = "1a5150f482267613c401502dc35d73a8a1599908ebf4cc7aa5951c177b19f108"
 definition_hash = "2c9a802d8093a8b7fe48ed0a968996af52fa2a79bc40f4fd7a5950c5b2b8296f"
 built_va = "0x10030d50"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030d54"]
 storage_kind = "span"
 type = "unsigned char[4]"
@@ -128475,11 +128677,11 @@ status = "EXACT"
 ["SERVERDE.0x10030d58".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "be20bc2c1160a0ef8a69438aceca66c792aa0687b3ec2ded852c3c7fdf6d2724"
+input_hash = "6c10252661f38b4b2ff92e0d14840db636f58daed899faf8bf1ab06152bc7269"
 definition_hash = "7e17b46ee3b2540243789530314d91a1c1db011b840d8b7adf8705c75ae656cb"
 built_va = "0x10030d58"
-placement_method = "link-symbol"
-measured_at = "2026-12-15T03:16:44+00:00"
+placement_method = "identical-image"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10030e48"]
 storage_kind = "object"
 link_symbol = "___lc_time_curr"
@@ -129309,21 +129511,25 @@ measured_at = "2026-12-17T23:57:08+00:00"
 type = "AM_METHOD[73]"
 name = "am_Methods"
 size = 10804
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Native initialization clears 0x49 records of 0x94 bytes; native owner is unresolved."
 updated_by = "data"
-updated_at = "2026-12-05T20:33:31+00:00"
+updated_at = "2026-12-24T23:34:46+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x00faff60"]
 type = "char[260]"
 name = "am_MethodIniPath"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T06:43:04+00:00"
+updated_at = "2026-12-24T23:34:37+00:00"
 size = 260
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDTL.0x00681758"]
 storage_kind = "object"
@@ -129512,11 +129718,12 @@ updated_at = "2026-12-08T11:20:30+00:00"
 type = "char[16]"
 name = "str_gfx_tGetBMPData"
 updated_by = "data"
-updated_at = "2026-12-19T05:40:02+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
 size = 16
 storage_kind = "literal"
 section = ".data"
 kind = "STRING"
+link_symbol = "??_C@_0BA@PCDJ@gfx?3tGetBMPData?$AA@"
 
 ["GOLD.0x0062c284"]
 file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
@@ -139360,9 +139567,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "SERVERDE entity slot table: native base 0x10032480, scan end 0x10097880 (0x65400), 768 records of 0x21c. Source tiles the allocation in bss_late.c; metadata extent is the full table."
-updated_by = "data"
-updated_at = "2026-12-19T05:33:51+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032480".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "5adb79cca0e47c12f7df392205ebee5e585d188361f712770559f5ab5541176f"
+definition_hash = "ad853086c7a6b7237730f867b6773fab31ba54df95bea27dcc150f0c7a459a2b"
+built_va = "0x10032480"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10032482"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139374,9 +139590,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Kind field at byte 2 of the first ordinary entity slot. Native scans step 0x21c bytes between the fields."
-updated_by = "data"
-updated_at = "2026-12-19T05:33:58+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032482".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "f2349f3b72a00e93b767f31d4021d522ecdbee3152ce1eed96e41231efb84f3c"
+definition_hash = "9ee9e386f2a448d0eb620ab56d11d1093fe95c28f9526c691e6a684357813edf"
+built_va = "0x10032482"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10032484"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139388,9 +139613,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Legacy extern retained for VC6 symbol order; field view of g_slot_table + 4, no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:01+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032484".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "d660cd62dc643d99a7e613fe96499580c8c9b30a0fd2b0bdd5dc6513fb9ad693"
+definition_hash = "eeaadcbf50e9aa36b0a9bc8425f56a5a8cc1fe2ddc72bd247b94ac72f62d4bac"
+built_va = "0x10032484"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10032488"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139402,9 +139636,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +8 (char[84], 84 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:04+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032488".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "82688ad78c1737ee1bad1d04a4b560d503adceb600d8937dd45e2ea326671783"
+definition_hash = "d8671a363b4e6ac475f8512f32e172ef21d21f403be97cf27769c670e0efb212"
+built_va = "0x10032488"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100324dc"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139416,9 +139659,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Legacy extern retained for VC6 symbol order; field view of g_slot_table + 0x5c, no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:06+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100324dc".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "a22d65beb6bd61d03ffb44e07d6ba3c43d15e69de7827a38c90dc43f5126725f"
+definition_hash = "07469cf9f378e9da577cbde0ed97bebe1d8c6a50ef15d371ba58957d0566f67f"
+built_va = "0x100324dc"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100324e0"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139430,9 +139682,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +96 (char[260], 260 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:09+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100324e0".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "28875901e2c9c3f547ede2097f5745d4a49fe72d2daa42658ffa756f719eae68"
+definition_hash = "1517986b0c944982f7f54b625af34c72462ba7a43c976045fcfb4b7506cdd207"
+built_va = "0x100324e0"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325e5"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139444,9 +139705,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +357 (char[1], 1 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:16+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325e5".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "954582906d156fab65682e489fbf5cb5a1267c6bdfc9cbde5f6e9699682c4166"
+definition_hash = "e24e68ae5592fd7cbfbc698f5418c1e82a69da379315d45471309bb54fe7948f"
+built_va = "0x100325e5"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325e6"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139458,9 +139728,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +358 (char[1], 1 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:18+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325e6".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "c7127817385a537b3a5af72901b36c9e1c806be3cea6b035081335f70c63fe5f"
+definition_hash = "082bdbfd9982f9ce55a4db3d7ac775daac2f56fd84a90fd11cbd1fa7d469b5de"
+built_va = "0x100325e6"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325e7"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139472,9 +139751,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +359 (char[1], 1 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:21+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325e7".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "81234a856f5852c5b04fc7e186cd93e5f29db55a5c8b74774090826c70f6d080"
+definition_hash = "398441116e630849e503d1ceb04ec3af6c117de200ab471241d7da5931ce8e5f"
+built_va = "0x100325e7"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325e8"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139486,9 +139774,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +360 (char[4], 4 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:24+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325e8".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "21dbb223718f528a269791071ef889ee4c21c964aeddf852437f0017a81df5e0"
+definition_hash = "aeddea9a7ecfa51ada0fd1ac22f9dc825c2af680dc448dfee27257ecbf04b8d1"
+built_va = "0x100325e8"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325ec"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139500,9 +139797,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
 note = "Legacy extern retained for VC6 symbol order; view of g_slot_table + 0x16c, one building pointer per 0x21c-byte record, not a contiguous 768-element array."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:28+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325ec".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "9e22278e9baaeea4a75a195eb653664b780029435a9fc0d6300aac654097b58c"
+definition_hash = "9f6033b071824eba76c4a20ec48e1b8b92c9d01a364a19c6fb7736072bda8363"
+built_va = "0x100325ec"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100325f0"]
 storage_kind = "alias"
 backing = "g_slot_table"
@@ -139514,9 +139820,18 @@ section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
 note = "Layout piece of g_slot_table at +368 (char[414352], 414352 B); no separate allocation."
-updated_by = "data"
-updated_at = "2026-12-19T05:34:30+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100325f0".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "72268dff52b645c29bf9f00ab37c26c40b74f4f17bb062aa5cff945d15c2378f"
+definition_hash = "14d1119afa19933d58daaa8192fff7b2058235960d7b299ce06c8b6943bbe23e"
+built_va = "0x100325f0"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["GOLDDETL.0x006153c0"]
 type = "const unsigned int[256]"
 name = "vfs_Crc32Table"
@@ -139536,9 +139851,18 @@ size = 2752
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:12+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10097880".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "893dc8c41ea40b881da986ea33bd5fec3003eb64f05dbf258ae34f3d0e3333c7"
+definition_hash = "6fdfe314a82dadcdf435868207b6ef67fa6634991d84f24e09cbd59aab65cd6f"
+built_va = "0x10097880"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10097882"]
 storage_kind = "alias"
 backing = "g_entity_base"
@@ -139549,9 +139873,18 @@ size = 1
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:18+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10097882".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "07576ae6e79d6d145785ee96325be678cf78a059be99557df18c4f97429cbcdf"
+definition_hash = "4217c929f0d5b74dd618d2fb992dc5306c9c7c172559deb0983d1a27e0c3604f"
+built_va = "0x10097882"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10097883"]
 storage_kind = "alias"
 backing = "g_entity_base"
@@ -139562,9 +139895,18 @@ size = 1
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:23+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10097883".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "dd83d7f0431edab153aaedcac11a11ce5acf0e44d7691c74f44499e120a4e60b"
+definition_hash = "f6ed0fdd01562c3a898f784e7314db4d29e5363099f82fc48534e27d426ba04d"
+built_va = "0x10097883"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x10097884"]
 storage_kind = "alias"
 backing = "g_entity_base"
@@ -139575,9 +139917,18 @@ size = 88
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:27+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10097884".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "88bd06689e2b41186da7962b4de091df87a4528ba0df9e0f17a9b79a5bd07704"
+definition_hash = "0b4c2cba07d936b736eb8a196338b5caaebaf09b84d441b65793aa9219874f3c"
+built_va = "0x10097884"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100978dc"]
 storage_kind = "alias"
 backing = "g_entity_base"
@@ -139588,9 +139939,18 @@ size = 4
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:33+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100978dc".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "90f5f1c646239c487699027ac680b77f1b76979f2adc9b813bf746175f86df3d"
+definition_hash = "f3ad265e47e5e5b9d7a94923362b5f14e827760c56c999310a01cb36ed6f2c73"
+built_va = "0x100978dc"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["SERVERDE.0x100978e0"]
 storage_kind = "alias"
 backing = "g_entity_base"
@@ -139601,9 +139961,18 @@ size = 2656
 section = ".bss"
 file = "src/bss_layout/bss_late.c"
 kind = "DATA"
-updated_by = "data"
-updated_at = "2026-12-19T05:46:39+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T23:23:04+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100978e0".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "a32b8fc4d452b6b7d241d80e3b5ceb9a3e01b33072039db0b49ca1dda51b39f2"
+definition_hash = "63018ed5b02f419aa568e50a46859dd63b4233d7fcdec0ae21cddf70d580debf"
+built_va = "0x100978e0"
+placement_method = "link-symbol"
+measured_at = "2026-12-24T23:23:04+00:00"
 ["GOLD.0x005ecf14"]
 storage_kind = "literal"
 type = "float"
@@ -143194,7 +143563,8 @@ size = 4
 section = ".rdata"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+link_symbol = "__real@3f8ccccd"
 
 ["GOLDDE.0x005eceec"]
 name = "flt_0_66"
@@ -145760,7 +146130,9 @@ size = 3
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_02DILL@?$CFs?$AA@"
 
 ["GOLDDE.0x005f831c"]
 name = "str_rt"
@@ -146086,7 +146458,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+link_symbol = "??_C@_0BN@BCCC@D?3?2develop?2Units?2d3?2d3_d3d?4c?$AA@"
 
 ["GOLDDE.0x005faf08"]
 name = "str_d3d_Device_EndScene"
@@ -146096,7 +146469,8 @@ section = ".data"
 kind = "GLOBAL"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+link_symbol = "??_C@_0CJ@HGGF@d3d_Device?9?$DOlpVtbl?9?$DOEndScene?$CId3d@"
 
 ["GOLDDE.0x005fb5b0"]
 name = "d3_ActiveScene"
@@ -146139,7 +146513,9 @@ size = 288
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_event.c"
 
 ["GOLDDE.0x005fb920"]
 name = "d3e_EventHandlerResolver"
@@ -146147,9 +146523,11 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T20:59:35+00:00"
-file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+updated_at = "2026-12-24T23:27:52+00:00"
+file = "src/Develop/Units/d3/d3_event.c"
 kind = "DATA"
+moved_from = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb92c"]
 name = "str_d3e_RegisterEvent_eventtable"
@@ -146157,7 +146535,9 @@ type = "char[30]"
 size = 30
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BO@KBMC@d3e?3RegisterEvent?$CIeventtable?$CJ?$AA@"
 
 ["GOLDDE.0x005fb94c"]
 name = "str_d3e_RegisterSceneEvent_eventtable"
@@ -146165,7 +146545,9 @@ type = "char[35]"
 size = 35
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:27:52+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CD@BMIN@d3e?3RegisterSceneEvent?$CIeventtabl@"
 
 ["GOLDDE.0x005fbd00"]
 name = "d3_ActiveFogPaletteIndex"
@@ -147816,9 +148198,10 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x00602a94"]
 name = "str_rt_point"
@@ -147826,7 +148209,9 @@ type = "char[9]"
 size = 9
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_08CCLH@rt_point?$AA@"
 
 ["GOLDDE.0x00602aa0"]
 name = "str_misc_routing_choose_good_enhanced"
@@ -147834,7 +148219,9 @@ type = "char[34]"
 size = 34
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0CC@FDDM@misc?2routing_choose_good_enhance@"
 
 ["GOLDDE.0x00602b00"]
 name = "str_rt_load"
@@ -147842,7 +148229,9 @@ type = "char[8]"
 size = 8
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_07OFGG@rt_load?$AA@"
 
 ["GOLDDE.0x00602b08"]
 name = "d3snd_VoiceVolumeScale"
@@ -148949,7 +149338,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:26:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/avatar.c"
 
 ["GOLDDE.0x00611190"]
 name = "str_Avatar_not_found_in_savegame"
@@ -154046,11 +154436,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "str_empty"
 type = "char[1]"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "STRING"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+link_symbol = "??_C@_00A@?$AA@"
 
 ["GOLDDE.0x006310b0"]
 name = "io_MouseLeftBound"
@@ -155100,20 +155491,25 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00633410"]
 name = "d3d_VertexBuffer"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:15+00:00"
+storage_kind = "object"
+size = 4
+file = "src/Develop/Units/d3/d3_d3d.c"
+type = "void*"
 
 ["GOLDDE.0x00633418"]
 name = "d3d_Device"
 type = "void *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633438"]
 name = "d3_EditorModeEnabled"
@@ -156067,17 +156463,20 @@ type = "int"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0754"]
 name = "d2_SelectedRoutePointObj"
 type = "char *"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDE.0x006f0758"]
 name = "d2_ActiveRouteListHead"
@@ -156085,9 +156484,10 @@ type = "ROUTING_NODE *"
 size = 4
 section = ".bss"
 storage_kind = "object"
-updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_route_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:18+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_route_state.c"
 
 ["GOLDDE.0x006f0760"]
 name = "msx_OutdoorTrackLogBuf"
@@ -160453,12 +160853,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "d2_RadioSlots"
 type = "D2_RADIO_SLOT[8]"
 size = 64
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
-file = "src/Develop/Units/d2.v1/d2_radio_slots.c"
+updated_at = "2026-12-24T23:35:39+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
+moved_from = "src/Develop/Units/d2.v1/d2_radio_slots.c"
 
 ["GOLDDE.0x00f812e0"]
 name = "g_aux_entity_count"
@@ -160547,36 +160948,45 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "am_MethodIniPath"
 type = "char[260]"
 size = 260
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:26+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f83ea4"]
 name = "ai_ActiveMethodCount"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:29+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f83ec0"]
 name = "am_Methods"
 type = "AM_METHOD[73]"
 size = 10804
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:35+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f86900"]
 name = "ai_ActiveMethodStack"
-type = "int[]"
-section = ".data"
+type = "int[73]"
+section = ".bss"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:34:32+00:00"
+storage_kind = "object"
+size = 292
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDE.0x00f86a24"]
 name = "ai_MeisterTradeAbortFlag"
@@ -161778,12 +162188,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 ["GOLDDE.0x00fe7a20"]
 name = "d3d_PrecacheBuffer"
 type = "D3D_TL_VERTEX[3]"
-section = ".data"
+section = ".bss"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 size = 96
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7a80"]
 name = "tb_TimeCaps"
@@ -163213,10 +163624,12 @@ updated_at = "2026-12-23T08:10:46+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:46+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x006f22d4"]
 type = "float"
@@ -163342,10 +163755,12 @@ updated_at = "2026-12-23T08:10:47+00:00"
 type = "unsigned char"
 name = "d3_TextureMipSkip"
 size = 1
-section = ".data"
+section = ".bss"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:47+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x006f22d4"]
 type = "float"
@@ -164969,8 +165384,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -165464,7 +165880,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063341c"]
 name = "d3d_Viewport"
@@ -165472,7 +165890,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633420"]
 name = "d3d_ZBuffer"
@@ -165480,7 +165900,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063342e"]
 name = "d3d_balpha"
@@ -165488,7 +165910,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633432"]
 name = "d3d_AlternateBlend"
@@ -165496,7 +165920,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633448"]
 name = "d3_FrameVertexCount"
@@ -168278,7 +168704,9 @@ type = "D3D_RENDER_OPTIONS"
 size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe798d"]
 name = "g_fe798d"
@@ -168304,7 +168732,9 @@ type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe79c4"]
 name = "g_fe79c4"
@@ -176297,8 +176727,9 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -176774,7 +177205,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063341c"]
 name = "d3d_Viewport"
@@ -176782,7 +177215,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633420"]
 name = "d3d_ZBuffer"
@@ -176790,7 +177225,9 @@ type = "void*"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063342e"]
 name = "d3d_balpha"
@@ -176798,7 +177235,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633432"]
 name = "d3d_AlternateBlend"
@@ -176806,7 +177245,9 @@ type = "unsigned char"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633448"]
 name = "d3_FrameVertexCount"
@@ -179580,7 +180021,9 @@ type = "D3D_RENDER_OPTIONS"
 size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe798d"]
 name = "g_fe798d"
@@ -179606,7 +180049,9 @@ type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe79c4"]
 name = "g_fe79c4"
@@ -184458,10 +184903,13 @@ size = 4
 
 ["GOLDDETL.0x00fb2ac0"]
 name = "ai_ActiveMethodStack"
-type = "int[]"
+type = "int[73]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:25+00:00"
+updated_at = "2026-12-24T23:34:43+00:00"
+storage_kind = "object"
+size = 292
+file = "src/Develop/DieGildeAddOn/ai/ai_method.c"
 
 ["GOLDDETL.0x00fb2c20"]
 name = "g_100b0e0"
@@ -188067,7 +188515,9 @@ name = "d3d_MinMipSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9430"]
 type = "float"
@@ -188075,8 +188525,9 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9434"]
 type = "float"
@@ -188084,8 +188535,9 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9438"]
 type = "float"
@@ -188093,8 +188545,9 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f943c"]
 type = "float"
@@ -188102,8 +188555,9 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9440"]
 type = "float"
@@ -188111,8 +188565,9 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005f9444"]
 type = "float"
@@ -188120,8 +188575,9 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:49+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLD.0x005fb5c0"]
 type = "int"
@@ -188189,7 +188645,9 @@ name = "d3_WBufferEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063342f"]
 type = "unsigned char"
@@ -188197,7 +188655,9 @@ name = "d3d_AdditiveBlend"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633430"]
 type = "unsigned char"
@@ -188205,7 +188665,9 @@ name = "d3d_ColorKeyMode"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633431"]
 type = "unsigned char"
@@ -188213,7 +188675,9 @@ name = "d3d_ColorKeyEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633433"]
 type = "unsigned char"
@@ -188221,7 +188685,9 @@ name = "d3d_OptionsCached"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00633434"]
 type = "unsigned char"
@@ -188229,7 +188695,9 @@ name = "d3d_HasMultitexture"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:40+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0063348c"]
 type = "float"
@@ -188334,7 +188802,9 @@ name = "d2_RouteMapBackup"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:44+00:00"
+updated_at = "2026-12-24T23:35:37+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLD.0x006f2314"]
 type = "int"
@@ -188567,15 +189037,19 @@ name = "d3d_ZBufferMemoryCaps"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe7620"]
-type = "int[10]"
+type = "D3D_TEX_FORMATS"
 name = "d3d_UsedZBufferFormat"
-size = 40
+size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T23:37:12+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x00fe7680"]
 type = "DD_DEVICE"
@@ -188583,7 +189057,9 @@ name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
+updated_at = "2026-12-24T23:36:58+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x0146358c"]
 type = "int"
@@ -188997,7 +189473,9 @@ name = "d3d_MinMipSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9430"]
 type = "float"
@@ -189005,8 +189483,9 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9434"]
 type = "float"
@@ -189014,8 +189493,9 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9438"]
 type = "float"
@@ -189023,8 +189503,9 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f943c"]
 type = "float"
@@ -189032,8 +189513,9 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9440"]
 type = "float"
@@ -189041,8 +189523,9 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005f9444"]
 type = "float"
@@ -189050,8 +189533,9 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:55+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
 file = "src/Develop/Units/d3/d3_d3d.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fb5c0"]
 type = "int"
@@ -189137,7 +189621,9 @@ name = "d3_WBufferEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063342f"]
 type = "unsigned char"
@@ -189145,7 +189631,9 @@ name = "d3d_AdditiveBlend"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633430"]
 type = "unsigned char"
@@ -189153,7 +189641,9 @@ name = "d3d_ColorKeyMode"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633431"]
 type = "unsigned char"
@@ -189161,7 +189651,9 @@ name = "d3d_ColorKeyEnabled"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633433"]
 type = "unsigned char"
@@ -189169,7 +189661,9 @@ name = "d3d_OptionsCached"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00633434"]
 type = "unsigned char"
@@ -189177,7 +189671,9 @@ name = "d3d_HasMultitexture"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:43+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0063348c"]
 type = "float"
@@ -189282,7 +189778,9 @@ name = "d2_RouteMapBackup"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:48+00:00"
+updated_at = "2026-12-24T23:35:39+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/auxillary/routes.c"
 
 ["GOLDDE.0x006f2314"]
 type = "int"
@@ -189523,15 +190021,19 @@ name = "d3d_ZBufferMemoryCaps"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7620"]
-type = "int[10]"
+type = "D3D_TEX_FORMATS"
 name = "d3d_UsedZBufferFormat"
-size = 40
+size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T23:37:15+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x00fe7680"]
 type = "DD_DEVICE"
@@ -189539,7 +190041,9 @@ name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T10:24:52+00:00"
+updated_at = "2026-12-24T23:37:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x0146358c"]
 type = "int"
@@ -190523,3 +191027,112 @@ section = ".rdata"
 file = "src/Develop/DieGildeAddOn/game/game_float_constants.c"
 updated_by = "data"
 updated_at = "2026-12-24T21:54:16+00:00"
+["GOLDDETL.0x00625050"]
+storage_kind = "object"
+name = "d3_SceneEvents"
+size = 288
+section = ".data"
+file = "src/Develop/Units/d3/d3_event.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:28:11+00:00"
+type = "SCENE_EVENT_ENTRY[8]"
+
+["GOLD.0x00633424"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+type = "int"
+
+["GOLD.0x00633428"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:12+00:00"
+type = "int"
+
+["GOLDDE.0x00633424"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:15+00:00"
+type = "int"
+
+["GOLDDE.0x00633428"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:15+00:00"
+type = "int"
+
+["GOLDTL.0x006b7ff0"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "int"
+
+["GOLDTL.0x006b7ff4"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "int"
+
+["GOLDTL.0x0067a288"]
+storage_kind = "object"
+name = "d3d_MinMipSize"
+size = 4
+section = ".data"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:18+00:00"
+type = "unsigned int"
+
+["GOLDDETL.0x00661310"]
+storage_kind = "object"
+name = "d3d_Unused1"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "int"
+
+["GOLDDETL.0x00661314"]
+storage_kind = "object"
+name = "d3d_Unused2"
+size = 4
+section = ".bss"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "int"
+
+["GOLDDETL.0x00624eec"]
+storage_kind = "object"
+name = "d3d_MinMipSize"
+size = 4
+section = ".data"
+file = "src/Develop/Units/d3/d3_d3d.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:20+00:00"
+type = "unsigned int"

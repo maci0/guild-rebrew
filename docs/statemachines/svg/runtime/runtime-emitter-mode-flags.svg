@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2051 382" width="2051" height="382" role="img" aria-labelledby="t d" data-machine="runtime-emitter-mode-flags" data-body="0 74 2051 308">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2051 382" width="2051" height="382" role="img" aria-labelledby="t d" data-machine="runtime-emitter-mode-flags" data-key="dbb46e5e46bf" data-body="0 74 2051 308">
 <title id="t">Particle emitter mode bits (script commands)</title><desc id="d">Four script commands write the mode bits of an emitter object: a 5 bit texture mode, two unnamed flags, the is-trigger bit and the trigger-once bit, plus a scale. Each command first checks that its handle is a live allocator block and logs a script error otherwise. The files sit under Units/m_alloc by address, they are script command handlers.</desc>
 <style>
 .fa-bg{fill:#0a1130}

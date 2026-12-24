@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 660" width="634" height="660" role="img" aria-labelledby="t d" data-machine="gegenspionage-action" data-body="0 74 634 586">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 660" width="634" height="660" role="img" aria-labelledby="t d" data-machine="gegenspionage-action" data-key="0f7518d86071" data-body="0 74 634 586">
 <title id="t">Gegenspionage action</title><desc id="d">Gegenspionage (counter espionage) costs 4 points and ends every spying action (type 0x18) aimed at the actor by setting its due time to now. Each exposed spy gets an action record of type 0x18.</desc>
 <style>
 .fa-bg{fill:#0a1130}

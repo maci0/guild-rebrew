@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 720" width="956" height="720" role="img" aria-labelledby="t d" data-machine="action-daily-routine-worker-flags" data-body="0 74 956 646">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 720" width="956" height="720" role="img" aria-labelledby="t d" data-machine="action-daily-routine-worker-flags" data-key="88ba66f003eb" data-body="0 74 956 646">
 <title id="t">Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)</title><desc id="d">Two bits in the flag word +0x1c8 of each character record that keep the daily routine from moving a worker twice. 0x1000 is set when the morning pass has sent the worker to work, 0x800 when the evening pass has sent it home. Both are cleared at the start of the next turn. gm_SimulatePoliticians sets and clears bit 0x1000 for office holders through the same word. Kind 0x3a is HE_SIM_PERSONAL (simulation of the staff) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

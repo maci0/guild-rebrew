@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 402" width="1050" height="402" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup-chat-input" data-body="0 74 1050 328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 402" width="1050" height="402" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup-chat-input" data-key="562857eafb88" data-body="0 74 1050 328">
 <title id="t">Lobby chat input toggle</title><desc id="d">Flag in the lobby loop that tracks whether the chat edit control is active. Selecting the control or pressing Enter starts typing. Deselecting it or pressing Enter again reads the text, clears the control and sends a non-empty line to the selected player or to everyone.</desc>
 <style>
 .fa-bg{fill:#0a1130}

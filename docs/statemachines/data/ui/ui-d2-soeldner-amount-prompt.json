@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_PromptSoeldnerAmountDialog",
-      "file": "src/Develop/Units/d2.v1/d2_PromptSoeldnerAmountDialog.c",
       "module": "GOLDTL",
       "va": "0x005b5750",
       "status": "RELOC",
@@ -100,8 +99,8 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_gauge_controls.c:1259) or the Personalbuch (d2_gauge_controls.c:741).",
-      "src": "d2_PromptSoeldnerAmountDialog.c:61"
+      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog:165) or the Personalbuch (d2_ShowPersonalbuch:277).",
+      "src": "d2_PromptSoeldnerAmountDialog:11"
     },
     {
       "from": "check",
@@ -117,7 +116,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:61"
+      "src": "d2_PromptSoeldnerAmountDialog:11"
     },
     {
       "from": "check",
@@ -133,7 +132,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:64"
+      "src": "d2_PromptSoeldnerAmountDialog:14"
     },
     {
       "from": "open",
@@ -148,7 +147,7 @@
         "d2_GetControlValue"
       ],
       "doc": "The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:81"
+      "src": "d2_PromptSoeldnerAmountDialog:31"
     },
     {
       "from": "open",
@@ -159,7 +158,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses cancel or Escape. Nothing is spent and 0 is returned.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:75"
+      "src": "d2_PromptSoeldnerAmountDialog:25"
     },
     {
       "from": "open",
@@ -169,7 +168,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:85"
+      "src": "d2_PromptSoeldnerAmountDialog:35"
     },
     {
       "from": "open",
@@ -179,11 +178,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:88"
+      "src": "d2_PromptSoeldnerAmountDialog:38"
     }
   ],
   "notes": [
-    "A right click after an accept in the same frame keeps the accepted value: line 85 only sets the close flag.",
-    "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (lines 39 and 46)."
+    "A right click after an accept in the same frame keeps the accepted value: d2_PromptSoeldnerAmountDialog:35 only sets the close flag.",
+    "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (d2_PromptSoeldnerAmountDialog:24)."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 558" width="549" height="558" role="img" aria-labelledby="t d" data-machine="d3-debug-shadow-toggle" data-body="0 74 549 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 558" width="549" height="558" role="img" aria-labelledby="t d" data-machine="d3-debug-shadow-toggle" data-key="0b1e485e220f" data-body="0 74 549 484">
 <title id="t">Debug shadow switch cycle</title><desc id="d">The S hotkey steps through three combinations of d3_ShadowRenderEnabled and the 3 bit field 0x1c of the render quality flags.</desc>
 <style>
 .fa-bg{fill:#0a1130}

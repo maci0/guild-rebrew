@@ -9,7 +9,6 @@
   "stateVar": "d3_ShadowRenderEnabled, quality flags & 0x1c",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
       "function": "d3_HandleDebugCameraHotkeys",
       "module": "GOLDTL",
       "va": "0x00448b10",

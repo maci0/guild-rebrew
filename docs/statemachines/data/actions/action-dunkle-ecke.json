@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) dlg)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
       "function": "he_RunDunkleEcke",
       "module": "GOLDTL",
       "va": "0x00557460",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c",
       "function": "he_InitDunkleEcke",
       "module": "GOLDTL",
       "va": "0x00557270",
@@ -255,7 +253,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "This peer only holds a copy of the hunt, so it hires no informant. The create handler returns at once.",
-      "src": "he_InitDunkleEcke.c:32"
+      "src": "he_InitDunkleEcke:7"
     },
     {
       "from": "created",
@@ -275,7 +273,7 @@
         "gm_QueryEntities",
         "cm_SendSetHE"
       ],
-      "src": "he_InitDunkleEcke.c:69",
+      "src": "he_InitDunkleEcke:44",
       "doc": "This building already has a running evidence hunt, or its Dunkle Ecke object is missing, so the new action ends at once."
     },
     {
@@ -302,13 +300,13 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The owner of the Dunkle Ecke (dark corner) hires an informant, who appears at the home building. +0xc4 = random start slot, +0xc8 = random stride, +0xb8 = -1, start time +0x44 = now, due in 1 minute. Stamps the current day into the corner object (+0x28) and requests a character of type 0xe; the command id goes to +0xac.",
-      "src": "he_InitDunkleEcke.c:63"
+      "src": "he_InitDunkleEcke:38"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
     },
     {
@@ -563,10 +561,10 @@
     }
   ],
   "notes": [
-    "The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke.c. The inner record scan loops were compared by their calls and constants only.",
+    "The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke. The inner record scan loops were compared by their calls and constants only.",
     "Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.",
     "State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.",
-    "he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke.c) removes a corner object whose day stamp (+0x28, written by he_InitDunkleEcke) is more than one day old. It does not touch the action record.",
-    "+0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog.c:225 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke.c:13), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu.c:127. Request +0x5c (record +0xb0) is the building."
+    "he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke) removes a corner object whose day stamp (+0x28, written by he_InitDunkleEcke) is more than one day old. It does not touch the action record.",
+    "+0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog:152 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke:5), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu:77. Request +0x5c (record +0xb0) is the building."
   ]
 }

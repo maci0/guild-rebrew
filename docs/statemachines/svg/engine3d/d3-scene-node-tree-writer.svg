@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 428" width="1680" height="428" role="img" aria-labelledby="t d" data-machine="d3-scene-node-tree-writer" data-body="0 74 1680 354">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 428" width="1680" height="428" role="img" aria-labelledby="t d" data-machine="d3-scene-node-tree-writer" data-key="42b1bf35a55c" data-body="0 74 1680 354">
 <title id="t">Scene tree writer record types</title><desc id="d">Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved. The record body depends on the object kind: models, plain transform nodes, cameras, the root kind 0 and the light kinds 5 to 8 each have their own field list.</desc>
 <style>
 .fa-bg{fill:#0a1130}

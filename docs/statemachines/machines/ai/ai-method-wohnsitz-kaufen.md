@@ -74,8 +74,8 @@ stateDiagram-v2
 | 10 | Compare price | automatic | `budget >= price` | Purchase order written (0x10) | The house is affordable: the purchase order with the building id is written and 0x10 returned. | `msg_kind = 4`<br>`ret = 0x10` |  | `0x00497c52` |
 | 11 | Compare price | automatic | `budget < price && loan_ok` | Loan requested | The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned. | `msg_kind = 18` | `gm_CalculateGebaeudeValue` `ai_StartKreditNehmen` | `0x00497cf3` |
 | 12 | Compare price | automatic | `budget < price && !loan_ok` | Rejected (0) | Too much money is missing, so the method returns 0 without trying further buildings. |  | `gm_CalculateGebaeudeValue` | `0x00497ccc` |
-| 13 | Purchase order written (0x10) | run | `msg_kind == 4 && offer_found` | Bought | The sale offer for the ordered building is still there, so the building is bought at the offered price. | `run_ret = 0x10` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_wohnsitz_kaufen.c:212` |
-| 14 | Purchase order written (0x10) | run | `msg_kind != 4 \|\| !offer_found` | Rejected (0) | The order is not a purchase or the offer has gone, so nothing is bought. | `run_ret = 0` |  | `ai_wohnsitz_kaufen.c:210` |
+| 13 | Purchase order written (0x10) | run | `msg_kind == 4 && offer_found` | Bought | The sale offer for the ordered building is still there, so the building is bought at the offered price. | `run_ret = 0x10` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_RunWohnsitzKaufen:15` |
+| 14 | Purchase order written (0x10) | run | `msg_kind != 4 \|\| !offer_found` | Rejected (0) | The order is not a purchase or the offer has gone, so nothing is bought. | `run_ret = 0` |  | `ai_RunWohnsitzKaufen:13` |
 
 ## Events
 
@@ -110,7 +110,7 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartWohnsitzKaufen was SIZE_MISMATCH when this was read. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with ai_wohnsitz_kaufen.c.
+- ai_StartWohnsitzKaufen was SIZE_MISMATCH when this was read. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.
 - Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors are read from 0x00664178, 0x00664158 and 0x006628bc, at the places where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25. Read from the GOLDTL image they are 0.66, -0.5 and 0.25. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.
 - The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.
 - For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.

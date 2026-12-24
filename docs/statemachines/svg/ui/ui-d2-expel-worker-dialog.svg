@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 1168" width="1841" height="1168" role="img" aria-labelledby="t d" data-machine="ui-d2-expel-worker-dialog" data-body="0 74 1841 1094">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 1168" width="1841" height="1168" role="img" aria-labelledby="t d" data-machine="ui-d2-expel-worker-dialog" data-key="986508a599c6" data-body="0 74 1841 1094">
 <title id="t">Arbeiter ausweisen (expel a worker) privilege dialog</title><desc id="d">Privilege action that expels one worker of a chosen workshop from town for 5 action points. The AI path acts on the entity named in the request. The player path picks a building on the city map, confirms, and a random worker of that building is removed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

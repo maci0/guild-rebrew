@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583 558" width="583" height="558" role="img" aria-labelledby="t d" data-machine="he-update-necromancer-fog" data-body="0 74 583 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583 558" width="583" height="558" role="img" aria-labelledby="t d" data-machine="he-update-necromancer-fog" data-key="d0cc2841d0e6" data-body="0 74 583 484">
 <title id="t">Necromancer fog effect keeper</title><desc id="d">Action kind 0x91. Keeps the fog gfx script of a Nekromantenturm (necromancer tower) alive while the parent action exists: loads the script when none is running, restarts it when it disappears and stops it when the parent action or the building is gone.</desc>
 <style>
 .fa-bg{fill:#0a1130}

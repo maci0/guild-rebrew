@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "vfs_init",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x00431070",
       "basis": "source"
     },
     {
       "function": "vfs_exit",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x004310f0",
       "basis": "source"
     },
     {
       "function": "vfs_FreeDirs",
-      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042fc50",
       "basis": "source"
@@ -131,7 +128,7 @@
         "getcwd"
       ],
       "doc": "The open stream counter is reset, the name compare mode stored and the root folder scanned.",
-      "src": "vfs.c:3091"
+      "src": "vfs_init:8"
     },
     {
       "from": "scanning",
@@ -141,7 +138,7 @@
         "ret = 1"
       ],
       "doc": "The data folder was found and indexed. The game can now load its files.",
-      "src": "vfs.c:3099"
+      "src": "vfs_init:16"
     },
     {
       "from": "scanning",
@@ -150,7 +147,7 @@
         "ret = 0"
       ],
       "doc": "The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail.",
-      "src": "vfs.c:3099"
+      "src": "vfs_init:16"
     },
     {
       "from": "mounted",
@@ -170,7 +167,7 @@
         "m_pool_free_all"
       ],
       "doc": "Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed.",
-      "src": "vfs.c:3130"
+      "src": "vfs_exit:18"
     },
     {
       "from": "mounted",
@@ -188,7 +185,7 @@
         "m_pool_free_all"
       ],
       "doc": "Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released.",
-      "src": "vfs.c:3126"
+      "src": "vfs_exit:14"
     },
     {
       "from": "unmounted",
@@ -199,7 +196,7 @@
         "closed_leftovers = open_streams"
       ],
       "doc": "Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset.",
-      "src": "vfs.c:3140",
+      "src": "vfs_exit:28",
       "calls": [
         "ReportMessage",
         "m_pool_first",

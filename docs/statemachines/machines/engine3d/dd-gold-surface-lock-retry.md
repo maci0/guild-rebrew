@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `Dd_vesa.c:2861` |
-| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `Dd_vesa.c:2864` |
-| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `Dd_vesa.c:2865` |
-| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `Dd_vesa.c:2864` |
-| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `Dd_vesa.c:2865` |
+| 0 | Lock requested | lock-result | `hr == 0` | Locked | The picture memory is open and the game can draw into it. |  |  | `d3_LockSurface:12` |
+| 1 | Lock requested | lock-result | `hr == 1` | Restoring a lost surface | Result 0x887601c2 means the surface was lost, which can be repaired. |  |  | `d3_LockSurface:15` |
+| 2 | Lock requested | lock-result |  | Failed | Any other error ends the attempt. |  |  | `d3_LockSurface:16` |
+| 3 | Restoring a lost surface | restore-result | `restore_ok` | Lock requested | The surface has memory again, so the lock is repeated. |  |  | `d3_LockSurface:15` |
+| 4 | Restoring a lost surface | restore-result |  | Failed | The surface cannot be restored yet, typically while the game is still in the background. |  |  | `d3_LockSurface:16` |
 
 ## Events
 

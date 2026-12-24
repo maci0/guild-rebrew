@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No gauge | update | `in_countdown` | Gauge shown | The countdown began: the gauge form is opened and set to the remaining time. |  | `d2_OpenTutorialProgress` `d2_SetElementValue` | `d2_UpdateTutorialProgress.c:21` |
-| 1 | Gauge shown | update | `in_countdown` | Gauge shown | The gauge value shrinks with the elapsed time. |  | `d2_SetElementValue` | `d2_UpdateTutorialProgress.c:26` |
-| 2 | Gauge shown | update |  | No gauge | The lesson left the countdown, the gauge is closed. |  | `d2_CloseTutorialProgress` | `d2_UpdateTutorialProgress.c:29` |
-| 3 | No gauge | update |  | No gauge | No countdown is running. The close helper is called and finds nothing to close. |  | `d2_CloseTutorialProgress` | `d2_UpdateTutorialProgress.c:29` |
+| 0 | No gauge | update | `in_countdown` | Gauge shown | The countdown began: the gauge form is opened and set to the remaining time. |  | `d2_OpenTutorialProgress` `d2_SetElementValue` | `d2_UpdateTutorialProgress:7` |
+| 1 | Gauge shown | update | `in_countdown` | Gauge shown | The gauge value shrinks with the elapsed time. |  | `d2_SetElementValue` | `d2_UpdateTutorialProgress:12` |
+| 2 | Gauge shown | update |  | No gauge | The lesson left the countdown, the gauge is closed. |  | `d2_CloseTutorialProgress` | `d2_UpdateTutorialProgress:15` |
+| 3 | No gauge | update |  | No gauge | No countdown is running. The close helper is called and finds nothing to close. |  | `d2_CloseTutorialProgress` | `d2_UpdateTutorialProgress:15` |
 
 ## Events
 

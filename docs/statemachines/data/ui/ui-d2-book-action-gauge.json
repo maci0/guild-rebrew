@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_PopulateBookActionGauge",
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "module": "GOLDTL",
       "va": "0x005b5ce0",
       "status": "RELOC",
@@ -72,7 +71,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_gauge_controls.c:308"
+      "src": "d2_PopulateBookActionGauge:14"
     },
     {
       "from": "empty",
@@ -84,7 +83,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:320"
+      "src": "d2_PopulateBookActionGauge:26"
     },
     {
       "from": "empty",
@@ -95,7 +94,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:328"
+      "src": "d2_PopulateBookActionGauge:34"
     },
     {
       "from": "assigned",
@@ -107,7 +106,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_gauge_controls.c:308"
+      "src": "d2_PopulateBookActionGauge:14"
     },
     {
       "from": "assigned",
@@ -119,7 +118,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:320"
+      "src": "d2_PopulateBookActionGauge:26"
     },
     {
       "from": "assigned",
@@ -130,7 +129,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:328"
+      "src": "d2_PopulateBookActionGauge:34"
     },
     {
       "from": "busy",
@@ -142,7 +141,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
-      "src": "d2_gauge_controls.c:308"
+      "src": "d2_PopulateBookActionGauge:14"
     },
     {
       "from": "busy",
@@ -154,7 +153,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:320"
+      "src": "d2_PopulateBookActionGauge:26"
     },
     {
       "from": "busy",
@@ -165,7 +164,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:328"
+      "src": "d2_PopulateBookActionGauge:34"
     }
   ],
   "notes": [

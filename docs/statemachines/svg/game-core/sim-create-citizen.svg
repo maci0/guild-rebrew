@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 936" width="1075" height="936" role="img" aria-labelledby="t d" data-machine="sim-create-citizen" data-body="0 74 1075 862">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1075 936" width="1075" height="936" role="img" aria-labelledby="t d" data-machine="sim-create-citizen" data-key="1bd7e5531dfe" data-body="0 74 1075 862">
 <title id="t">Citizen creation by flags</title><desc id="d">Creates a citizen for the simulation. Bit 0 of the flags asks for a child of two random existing citizens, otherwise a parentless person is generated. Bit 1 overrides occupation and worker role of the child. Bit 2, on the clients, also places the new figure in a building.</desc>
 <style>
 .fa-bg{fill:#0a1130}

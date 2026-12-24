@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start |  | 0 Evict occupants | The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0. |  | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` | `he_StartGebAbreissen.c:18` |
-| 1 | 0 Evict occupants | step | `!bld_found` | 0 Evict occupants | The building cannot be found right now, so the eviction waits. |  |  | `he_UpdateGebAbreissen.c:54` |
-| 2 | 0 Evict occupants | step |  | 1 Demolish | For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes. |  | `gm_StartFilteredEntitySearch` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `gm_AddTime` | `he_UpdateGebAbreissen.c:73` |
-| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeAction` | `he_UpdateGebAbreissen.c:95` |
-| 4 | -1 / -2 End requested | step |  | Freed | The demolition was called off; the record is removed and the building stays. |  | `he_FreeAction` | `he_UpdateGebAbreissen.c:99` |
-| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateGebAbreissen.c:97` |
+| 0 | Created | start |  | 0 Evict occupants | The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0. |  | `gm_StartFilteredEntitySearch` `cm_RequestChangeBits` | `he_StartGebAbreissen:9` |
+| 1 | 0 Evict occupants | step | `!bld_found` | 0 Evict occupants | The building cannot be found right now, so the eviction waits. |  |  | `he_UpdateGebAbreissen:13` |
+| 2 | 0 Evict occupants | step |  | 1 Demolish | For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes. |  | `gm_StartFilteredEntitySearch` `cm_RequestCancelEntityEvent` `gm_FindFallbackPublicBuilding` `ch_StartMovement` `gm_AddTime` | `he_UpdateGebAbreissen:32` |
+| 3 | 1 Demolish | step |  | Freed | Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf. | `demolished = bld_found && !is_cat_0f` | `gm_StartFilteredEntitySearch` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_RequestDestroyBuilding` `he_FreeAction` | `he_UpdateGebAbreissen:54` |
+| 4 | -1 / -2 End requested | step |  | Freed | The demolition was called off; the record is removed and the building stays. |  | `he_FreeAction` | `he_UpdateGebAbreissen:58` |
+| 5 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateGebAbreissen:56` |
 
 ## Events
 
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 - The cancel path does not clear bit 0x400 that the start handler set.
 - Addresses: GOLD 0x0055bfd0, GOLDDE 0x0055bd80, GOLDTL 0x00564210 and GOLDDETL 0x0054a3c0.
-- Registered in he_RegisterActionHandlers.c:187.
+- Registered in he_RegisterActionHandlers:60.

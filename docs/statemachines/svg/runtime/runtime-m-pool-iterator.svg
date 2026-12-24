@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1129 600" width="1129" height="600" role="img" aria-labelledby="t d" data-machine="runtime-m-pool-iterator" data-body="0 74 1129 526">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1129 600" width="1129" height="600" role="img" aria-labelledby="t d" data-machine="runtime-m-pool-iterator" data-key="74c44ea2f979" data-body="0 74 1129 526">
 <title id="t">Pool item iterator</title><desc id="d">m_pool_first and m_pool_next walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.</desc>
 <style>
 .fa-bg{fill:#0a1130}

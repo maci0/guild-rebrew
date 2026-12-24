@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 562" width="420" height="562" role="img" aria-labelledby="t d" data-machine="runtime-dd-surface-lock-retry" data-body="0 74 420 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 562" width="420" height="562" role="img" aria-labelledby="t d" data-machine="runtime-dd-surface-lock-retry" data-key="e85936accfae" data-body="0 74 420 488">
 <title id="t">GOLD primary surface lock with restore</title><desc id="d">GOLD edition only. dd_LockPrimarySurface locks a DirectDraw surface for direct pixel access. When DirectDraw answers that the surface memory was lost (0x887601c2, which happens after the player switches away from the full screen game), the surface is restored and the lock is tried again.</desc>
 <style>
 .fa-bg{fill:#0a1130}

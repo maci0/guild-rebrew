@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not probing | enumerate |  | DirectDraw object needed | A new probe forgets the old result first. | `has800 = 0`<br>`has1024 = 0`<br>`has1152 = 0`<br>`created_here = !dd_present`<br>`ret = 0` |  | `Dd_vesa.c:2158` |
-| 1 | DirectDraw object needed | automatic | `dd_present \|\| driver_ok` | Receiving modes | A DirectDraw object is at hand and EnumDisplayModes is called with the wanted colour depth. |  | `dd_SelectDirectDrawDriver` | `Dd_vesa.c:2167` |
-| 2 | DirectDraw object needed | automatic |  | Not probing | DirectDraw cannot be started. The probe reports failure and all three flags stay clear. | `created_here = 0` |  | `Dd_vesa.c:2185` |
-| 3 | Receiving modes | mode | `rgb && depth_match && width == 800 && height == 600` | Receiving modes | The player's display can show the game in 800x600. | `has800 = 1` |  | `Dd_vesa.c:2134` |
-| 4 | Receiving modes | mode | `rgb && depth_match && width == 1024 && height == 768` | Receiving modes | The display can do 1024x768. | `has1024 = 1` |  | `Dd_vesa.c:2137` |
-| 5 | Receiving modes | mode | `rgb && depth_match && width == 1152 && height == 864` | Receiving modes | The display can do 1152x864. | `has1152 = 1` |  | `Dd_vesa.c:2140` |
-| 6 | Receiving modes | mode |  | Receiving modes | Any other size, colour depth or palette mode is of no interest. The callback returns 1 so the listing continues. |  |  | `Dd_vesa.c:2144` |
-| 7 | Receiving modes | end | `created_here` | Not probing | The object made only for this probe is released again. An error result of the listing is logged with source line 0x4b9 but does not change the return value. | `ret = 1`<br>`created_here = 0` | `d3d_LogResultError` | `Dd_vesa.c:2180` |
-| 8 | Receiving modes | end |  | Not probing | The game's own DirectDraw object is kept. | `ret = 1` | `d3d_LogResultError` | `Dd_vesa.c:2183` |
+| 0 | Not probing | enumerate |  | DirectDraw object needed | A new probe forgets the old result first. | `has800 = 0`<br>`has1024 = 0`<br>`has1152 = 0`<br>`created_here = !dd_present`<br>`ret = 0` |  | `dd_EnumerateDisplayModes:8` |
+| 1 | DirectDraw object needed | automatic | `dd_present \|\| driver_ok` | Receiving modes | A DirectDraw object is at hand and EnumDisplayModes is called with the wanted colour depth. |  | `dd_SelectDirectDrawDriver` | `dd_EnumerateDisplayModes:17` |
+| 2 | DirectDraw object needed | automatic |  | Not probing | DirectDraw cannot be started. The probe reports failure and all three flags stay clear. | `created_here = 0` |  | `dd_EnumerateDisplayModes:35` |
+| 3 | Receiving modes | mode | `rgb && depth_match && width == 800 && height == 600` | Receiving modes | The player's display can show the game in 800x600. | `has800 = 1` |  | `dd_EnumVideoModesCallback:6` |
+| 4 | Receiving modes | mode | `rgb && depth_match && width == 1024 && height == 768` | Receiving modes | The display can do 1024x768. | `has1024 = 1` |  | `dd_EnumVideoModesCallback:9` |
+| 5 | Receiving modes | mode | `rgb && depth_match && width == 1152 && height == 864` | Receiving modes | The display can do 1152x864. | `has1152 = 1` |  | `dd_EnumVideoModesCallback:12` |
+| 6 | Receiving modes | mode |  | Receiving modes | Any other size, colour depth or palette mode is of no interest. The callback returns 1 so the listing continues. |  |  | `dd_EnumVideoModesCallback:16` |
+| 7 | Receiving modes | end | `created_here` | Not probing | The object made only for this probe is released again. An error result of the listing is logged with source line 0x4b9 but does not change the return value. | `ret = 1`<br>`created_here = 0` | `d3d_LogResultError` | `dd_EnumerateDisplayModes:30` |
+| 8 | Receiving modes | end |  | Not probing | The game's own DirectDraw object is kept. | `ret = 1` | `d3d_LogResultError` | `dd_EnumerateDisplayModes:33` |
 
 ## Events
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (Dd_vesa.c:2131 to Dd_vesa.c:2139).
+- The callback reads width at +0xc, height at +8, pixel format flags at +0x4c and bit count at +0x54 of the surface description (dd_EnumVideoModesCallback:3 to dd_EnumVideoModesCallback:11).
 - Only GOLD and GOLDDE have rows for these functions. GOLDTL and GOLDDETL use Direct3D 8 (d3_EnumerateDisplayAdapters) and have no such flags.
-- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, Dd_vesa.c:2041) is summarized in the driver state and belongs to another slice.
+- dd_SelectDirectDrawDriver (GOLD 0x0041cfb0, dd_SelectDirectDrawDriver:1) is summarized in the driver state and belongs to another slice.
 - Dd_vesa.c also holds dd_BuildGlyphIndexTable (GOLD 0x00418ce0), a fixed character to glyph index table without state.

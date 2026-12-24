@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459 474" width="459" height="474" role="img" aria-labelledby="t d" data-machine="kerkerplan-hotspot-loop" data-body="0 74 459 400">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459 474" width="459" height="474" role="img" aria-labelledby="t d" data-machine="kerkerplan-hotspot-loop" data-key="e19c390286f2" data-body="0 74 459 400">
 <title id="t">Kerkerplan (dungeon plan) hotspot loop</title><desc id="d">d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}

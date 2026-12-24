@@ -9,35 +9,30 @@
   "stateVar": "lb_ChatLogCount",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_GetFirstChatRecord",
       "module": "GOLDTL",
       "va": "0x004ce000",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_GetNextChatRecord",
       "module": "GOLDTL",
       "va": "0x004ce040",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_ResetChatLog",
       "module": "GOLDTL",
       "va": "0x004ce080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
       "function": "lb_AppendChatLog",
       "module": "GOLDTL",
       "va": "0x004cdf40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c",
       "function": "d2_RefreshNetLobbyChatLog",
       "module": "GOLDTL",
       "va": "0x005941e0",
@@ -75,7 +70,7 @@
     {
       "id": "reset",
       "label": "lb_ResetChatLog()",
-      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:104)."
+      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup:12)."
     },
     {
       "id": "append",
@@ -122,7 +117,7 @@
         "write = 0",
         "count = 0"
       ],
-      "src": "lobbycommands.c:684",
+      "src": "lb_ResetChatLog:3",
       "doc": "The ring is emptied; the record contents stay in memory."
     },
     {
@@ -133,7 +128,7 @@
         "write = 1",
         "count = 1"
       ],
-      "src": "lobbycommands.c:627",
+      "src": "lb_AppendChatLog:15",
       "doc": "The first line goes into record 0."
     },
     {
@@ -145,7 +140,7 @@
         "write++",
         "count++"
       ],
-      "src": "lobbycommands.c:627",
+      "src": "lb_AppendChatLog:15",
       "doc": "Another line is stored at the write index."
     },
     {
@@ -157,7 +152,7 @@
         "write = 0",
         "count = 15"
       ],
-      "src": "lobbycommands.c:628",
+      "src": "lb_AppendChatLog:16",
       "doc": "The 15th line fills record 14 and the write index wraps to 0."
     },
     {
@@ -167,14 +162,14 @@
       "actions": [
         "write = write == 14 ? 0 : write + 1"
       ],
-      "src": "lobbycommands.c:628",
+      "src": "lb_AppendChatLog:16",
       "doc": "The oldest line is overwritten and the count stays at 15."
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "first",
-      "src": "lobbycommands.c:649",
+      "src": "lb_GetFirstChatRecord:10",
       "doc": "Returns 0 and leaves the cursor alone."
     },
     {
@@ -184,7 +179,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "lobbycommands.c:643",
+      "src": "lb_GetFirstChatRecord:4",
       "doc": "write - count is 0, so reading starts at record 0, the oldest line."
     },
     {
@@ -194,7 +189,7 @@
       "actions": [
         "cursor = write + 1"
       ],
-      "src": "lobbycommands.c:645",
+      "src": "lb_GetFirstChatRecord:6",
       "doc": "write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array."
     },
     {
@@ -205,7 +200,7 @@
       "actions": [
         "cursor++"
       ],
-      "src": "lobbycommands.c:666",
+      "src": "lb_GetNextChatRecord:11",
       "doc": "Moves to the next record and returns it, or returns 0 when the cursor reached the write index."
     },
     {
@@ -216,7 +211,7 @@
       "actions": [
         "cursor = cursor + 1 == 15 ? 0 : cursor + 1"
       ],
-      "src": "lobbycommands.c:666",
+      "src": "lb_GetNextChatRecord:11",
       "doc": "Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line."
     },
     {
@@ -224,7 +219,7 @@
       "to": "*",
       "event": "next",
       "guard": "cursor == write",
-      "src": "lobbycommands.c:663",
+      "src": "lb_GetNextChatRecord:8",
       "doc": "The reader has reached the write index and gets 0."
     }
   ],

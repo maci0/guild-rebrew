@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | show | `text_empty` | No banner | An empty text replaces the announcement, so the banner disappears at once. |  |  | `d2_ShowStatusBanner.c:29` |
-| 1 | any state | show |  | Banner shown | The new announcement replaces any older one and its display time starts again. |  |  | `d2_ShowStatusBanner.c:29` |
-| 2 | Banner shown | frame | `expired` | No banner | The announcement is drawn one last time and then removed because its display time is over. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText.c:36` |
-| 3 | Banner shown | frame |  | Banner shown | The player can read the announcement. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText.c:32` |
+| 0 | any state | show | `text_empty` | No banner | An empty text replaces the announcement, so the banner disappears at once. |  |  | `d2_ShowStatusBanner:3` |
+| 1 | any state | show |  | Banner shown | The new announcement replaces any older one and its display time starts again. |  |  | `d2_ShowStatusBanner:3` |
+| 2 | Banner shown | frame | `expired` | No banner | The announcement is drawn one last time and then removed because its display time is over. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText:20` |
+| 3 | Banner shown | frame |  | Banner shown | The player can read the announcement. |  | `d2_SelectFont` `d2_DrawWordWrappedText` | `d2_DrawStatusBannerText:16` |
 
 ## Events
 

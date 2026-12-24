@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 572" width="546" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-dialog" data-body="0 74 546 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 572" width="546" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-dialog" data-key="0d02e3672e89" data-body="0 74 546 498">
 <title id="t">Friedhof grave slot dialog</title><desc id="d">Confirms placing an entry into a chosen grave slot. The graveyard owner pays nothing; anyone else pays 16000. The move is sent to the server and may be rejected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

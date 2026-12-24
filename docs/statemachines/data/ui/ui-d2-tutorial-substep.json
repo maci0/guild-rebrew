@@ -9,35 +9,30 @@
   "stateVar": "d2_TutorialState[14]",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat0aBuildGate.c",
       "function": "d2_CheckTutCh3Cat0aBuildGate",
       "module": "GOLDTL",
       "va": "0x0057fa40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c",
       "function": "d2_CheckTutCh3Cat12BuyGate",
       "module": "GOLDTL",
       "va": "0x0057fbc0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c",
       "function": "d2_CheckTutCh3Msg26Node1d0Gate",
       "module": "GOLDTL",
       "va": "0x0057fce0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c",
       "function": "d2_GetTutSubStepIndex",
       "module": "GOLDTL",
       "va": "0x0057fbb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
       "function": "d2_StepTutorialStateMachine",
       "module": "GOLDTL",
       "va": "0x0057e0a0",
@@ -129,7 +124,7 @@
       "to": "s0",
       "event": "page",
       "src": "0x0057e0a0",
-      "doc": "Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:82, state 1 case)."
+      "doc": "Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine:47, state 1 case)."
     },
     {
       "from": "*",
@@ -139,7 +134,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat0aBuildGate.c:14",
+      "src": "d2_CheckTutCh3Cat0aBuildGate:4",
       "doc": "The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1."
     },
     {
@@ -150,7 +145,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat0aBuildGate.c:19",
+      "src": "d2_CheckTutCh3Cat0aBuildGate:9",
       "doc": "The player placed the asked-for building."
     },
     {
@@ -161,7 +156,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat0aBuildGate.c:19",
+      "src": "d2_CheckTutCh3Cat0aBuildGate:9",
       "doc": "Another building of the right category keeps the step at 2."
     },
     {
@@ -172,7 +167,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:16",
+      "src": "d2_CheckTutCh3Cat12BuyGate:4",
       "doc": "First step of the buy lesson: control 0x155."
     },
     {
@@ -183,7 +178,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:20",
+      "src": "d2_CheckTutCh3Cat12BuyGate:8",
       "doc": "Second step: control 0x1d0."
     },
     {
@@ -194,7 +189,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:19",
+      "src": "d2_CheckTutCh3Cat12BuyGate:7",
       "doc": "Using control 0x1d0 again keeps the step at 2; the test is 'at least 1'."
     },
     {
@@ -205,7 +200,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:19",
+      "src": "d2_CheckTutCh3Cat12BuyGate:7",
       "doc": "Using control 0x1d0 after the purchase sets the step back to 2."
     },
     {
@@ -216,7 +211,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:26",
+      "src": "d2_CheckTutCh3Cat12BuyGate:14",
       "doc": "The player bought a category 0x12 building of their own."
     },
     {
@@ -227,7 +222,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Cat12BuyGate.c:26",
+      "src": "d2_CheckTutCh3Cat12BuyGate:14",
       "doc": "A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3."
     },
     {
@@ -238,7 +233,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d2_CheckTutCh3Msg26Node1d0Gate.c:13",
+      "src": "d2_CheckTutCh3Msg26Node1d0Gate:9",
       "doc": "The player used control 0x1d0; this lesson has only the one step."
     }
   ],

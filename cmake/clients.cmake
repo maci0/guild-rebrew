@@ -106,11 +106,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c)
-  # Keep the shared scene reader before the shadow map builder in Gold.
-  rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
-    src/Develop/Units/d3/d3sm_Rebuild.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c

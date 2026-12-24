@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 538" width="513" height="538" role="img" aria-labelledby="t d" data-machine="action-gamble-bet" data-body="0 74 513 464">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 538" width="513" height="538" role="img" aria-labelledby="t d" data-machine="action-gamble-bet" data-key="18e49adf76b9" data-body="0 74 513 464">
 <title id="t">Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)</title><desc id="d">A player has put money into a venture and now learns the result. Kind 0x56 (86), HE_EVT_BETEILIGUNG (taking a share) in he_ActionNames, created by the prompt of kind 0x55 when the player accepts. The first call comes 24 hours after creation. The byte at +0xac counts down one per call (the prompt sets 4). When it is 0 the result is rolled: gm_RandomMod(0x100) &lt; slot byte (unk_07c[4]) * 0.5 + 64 pays twice the stake at +0xb0 (text 0x10b5), otherwise half the stake is paid back (text 0x10b6). The record is then freed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

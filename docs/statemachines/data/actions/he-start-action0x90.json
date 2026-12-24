@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
       "function": "he_StartAction0x90",
       "module": "GOLDTL",
       "va": "0x0057a700",
@@ -44,7 +43,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -58,7 +57,7 @@
       "id": "untouched",
       "label": "0 Untouched (hold flag)",
       "kind": "final",
-      "doc": "The record is on hold, so the handler only resets action_state and leaves the rest alone. action_state was still rewritten to 0 at line 40.",
+      "doc": "The record is on hold, so the handler only resets action_state and leaves the rest alone. action_state was still rewritten to 0 at he_StartAction0x90:6.",
       "value": "0"
     },
     {
@@ -82,7 +81,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAction0x90.c:42",
+      "src": "he_StartAction0x90:7",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -98,7 +97,7 @@
         "he_fn_Handlung",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x90.c:46",
+      "src": "he_StartAction0x90:11",
       "doc": "Only one action of this kind may run per building; the newcomer is cancelled."
     },
     {
@@ -117,7 +116,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0.",
-      "src": "he_StartAction0x90.c:52"
+      "src": "he_StartAction0x90:17"
     }
   ],
   "notes": [

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseAmt",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseAmt.c",
       "module": "GOLDTL",
       "va": "0x0049c760",
       "status": "RELOC",
@@ -93,7 +92,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:19",
+      "src": "ai_StartUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -103,7 +102,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:19",
+      "src": "ai_StartUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -113,7 +112,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:19",
+      "src": "ai_StartUseAmt:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -121,13 +120,13 @@
       "to": "rejected",
       "guard": "a != 0 || c != 0",
       "returns": "0",
-      "src": "ai_StartUseAmt.c:24-29",
+      "src": "ai_StartUseAmt:6-11",
       "doc": "The callback was reached as a nested request (nonzero parent method or request code), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-action",
-      "src": "ai_StartUseAmt.c:30",
+      "src": "ai_StartUseAmt:12",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -139,7 +138,7 @@
       ],
       "returns": "0",
       "doc": "The actor holds no office action it can use now.",
-      "src": "ai_StartUseAmt.c:34"
+      "src": "ai_StartUseAmt:16"
     },
     {
       "from": "c-action",
@@ -152,7 +151,7 @@
       ],
       "returns": "0x27",
       "doc": "An office action and its target are stored for the run callback.",
-      "src": "ai_StartUseAmt.c:36"
+      "src": "ai_StartUseAmt:18"
     }
   ]
 }

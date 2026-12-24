@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_AllocSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10018850",
       "basis": "source"
     },
     {
       "function": "gm_KillAllSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00506cd0",
       "basis": "source"
     },
     {
       "function": "gm_GetEntityTableEntry",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00509570",
       "basis": "source"
@@ -118,7 +115,7 @@
         "human++"
       ],
       "doc": "The sixteenth and last dynasty is founded.",
-      "src": "spiel.c:11255"
+      "src": "gm_AllocSpieler:376"
     },
     {
       "from": "open",
@@ -130,7 +127,7 @@
         "human++"
       ],
       "doc": "A dynasty is founded. Its low four bits select its dynasty record.",
-      "src": "spiel.c:11255"
+      "src": "gm_AllocSpieler:376"
     },
     {
       "from": "open",
@@ -142,7 +139,7 @@
         "other++"
       ],
       "doc": "A common family gets the next running number.",
-      "src": "spiel.c:11263"
+      "src": "gm_AllocSpieler:384"
     },
     {
       "from": "open",
@@ -152,7 +149,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "spiel.c:11259"
+      "src": "gm_AllocSpieler:380"
     },
     {
       "from": "full",
@@ -163,7 +160,7 @@
         "fam = 0xffff"
       ],
       "doc": "The founder is refused and gm_AllocSpieler returns 0xffff.",
-      "src": "spiel.c:11246"
+      "src": "gm_AllocSpieler:367"
     },
     {
       "from": "full",
@@ -175,7 +172,7 @@
         "other++"
       ],
       "doc": "Common families are not limited.",
-      "src": "spiel.c:11263"
+      "src": "gm_AllocSpieler:384"
     },
     {
       "from": "full",
@@ -185,7 +182,7 @@
         "fam = 0x7fff"
       ],
       "doc": "The person belongs to no family.",
-      "src": "spiel.c:11259"
+      "src": "gm_AllocSpieler:380"
     },
     {
       "from": "*",
@@ -196,7 +193,7 @@
         "other = 0"
       ],
       "doc": "Both counters restart at 0 and the 16 dynasty records are blanked.",
-      "src": "spiel.c:7066"
+      "src": "gm_KillAllSpieler:18"
     },
     {
       "from": "*",
@@ -207,7 +204,7 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game already has all 16 dynasties.",
-      "src": "loadsave.c:6124"
+      "src": "srv_RecvGame:47"
     },
     {
       "from": "*",
@@ -217,10 +214,10 @@
         "human = loaded_human"
       ],
       "doc": "A loaded game continues numbering where the saved game stopped. The common counter is restored too; the model keeps its value.",
-      "src": "loadsave.c:6123"
+      "src": "srv_RecvGame:46"
     }
   ],
   "notes": [
-    "Preset citizens (role 0x10) also draw from the common counter (spiel.c:11044). Children take the family word of a parent and do not touch the counters (spiel.c:11422)."
+    "Preset citizens (role 0x10) also draw from the common counter (gm_AllocSpieler:165). Children take the family word of a parent and do not touch the counters (gm_AllocSpieler:543)."
   ]
 }

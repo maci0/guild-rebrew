@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1065 622" width="1065" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemy-dialog" data-body="0 74 1065 548">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1065 622" width="1065" height="622" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemy-dialog" data-key="100ff6eb1649" data-body="0 74 1065 548">
 <title id="t">Alchemy recipe order dialog</title><desc id="d">Lists up to three active draw slots (recipes) with four essence bars each, selected through a radio group. OK sends the order for the selected slot, the OK button is enabled only while a radio entry is selected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

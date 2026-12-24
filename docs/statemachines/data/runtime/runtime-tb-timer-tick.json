@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "tb_TimerCallback",
-      "file": "src/Develop/Unassigned/tb_TimerCallback.c",
       "module": "GOLDTL",
       "va": "0x0042dcd0",
       "basis": "source"
@@ -131,7 +130,7 @@
       "event": "tick",
       "guard": "busy",
       "doc": "Dropped: a tick is still running.",
-      "src": "tb_TimerCallback.c:41"
+      "src": "tb_TimerCallback:12"
     },
     {
       "from": "idle",
@@ -141,14 +140,14 @@
         "timer_ticks++",
         "rearmed = 0"
       ],
-      "src": "tb_TimerCallback.c:46",
+      "src": "tb_TimerCallback:17",
       "doc": "A clock tick arrives and is counted, whether the game is paused or not."
     },
     {
       "from": "in-callback",
       "to": "rearm",
       "guard": "paused",
-      "src": "tb_TimerCallback.c:47",
+      "src": "tb_TimerCallback:18",
       "doc": "The game is paused (pause menu, modal message box, lost window focus): no callbacks run and game time stands still."
     },
     {
@@ -159,7 +158,7 @@
         "half_ticks += game_ticks & 1"
       ],
       "doc": "Everything in the game that runs on time is called. This covers every slot of tb_TimerCallbacks whose function is set, whose period divides gm_GameTicks and that is not paused. Then the animation tick is counted on every third game tick and the half rate tick on odd game ticks.",
-      "src": "tb_TimerCallback.c:48"
+      "src": "tb_TimerCallback:19"
     },
     {
       "from": "advance",
@@ -169,7 +168,7 @@
         "sub_ticks++",
         "game_ticks++"
       ],
-      "src": "tb_TimerCallback.c:64",
+      "src": "tb_TimerCallback:35",
       "doc": "Slow motion: game time moves one step on every 20th clock tick, so the game runs at one twentieth of normal speed."
     },
     {
@@ -179,7 +178,7 @@
       "actions": [
         "sub_ticks++"
       ],
-      "src": "tb_TimerCallback.c:62",
+      "src": "tb_TimerCallback:33",
       "doc": "Slow motion between two steps: the clock tick is counted but game time does not move."
     },
     {
@@ -188,7 +187,7 @@
       "actions": [
         "game_ticks++"
       ],
-      "src": "tb_TimerCallback.c:68",
+      "src": "tb_TimerCallback:39",
       "doc": "Normal speed: game time moves one step per clock tick."
     },
     {
@@ -201,13 +200,13 @@
       "calls": [
         "timeSetEvent"
       ],
-      "src": "tb_TimerCallback.c:72",
+      "src": "tb_TimerCallback:43",
       "doc": "One-shot clock: the callback requests the next tick itself."
     },
     {
       "from": "rearm",
       "to": "idle",
-      "src": "tb_TimerCallback.c:74",
+      "src": "tb_TimerCallback:45",
       "doc": "Periodic clock: Windows delivers the next tick on its own."
     }
   ],

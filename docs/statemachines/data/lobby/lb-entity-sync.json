@@ -11,8 +11,7 @@
       "function": "lb_HandleEntitySync",
       "module": "SERVER",
       "va": "0x10014bf0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -89,7 +88,7 @@
       "to": "lookup",
       "event": "request",
       "doc": "A client wants to know the lobby entry of a player.",
-      "src": "lobbycommands.c:384"
+      "src": "lb_HandleEntitySync:9"
     },
     {
       "from": "lookup",
@@ -102,7 +101,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:386"
+      "src": "lb_HandleEntitySync:11"
     },
     {
       "from": "lookup",
@@ -115,7 +114,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The player exists. Its record is copied into the answer, which goes back to the sender only.",
-      "src": "lobbycommands.c:405"
+      "src": "lb_HandleEntitySync:30"
     },
     {
       "from": "lookup",
@@ -127,21 +126,21 @@
         "srv_PutConnSCommand"
       ],
       "doc": "No player has this id, for example because it just left.",
-      "src": "lobbycommands.c:411"
+      "src": "lb_HandleEntitySync:36"
     },
     {
       "from": "answered",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:406"
+      "src": "lb_HandleEntitySync:31"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:412"
+      "src": "lb_HandleEntitySync:37"
     }
   ],
   "notes": [

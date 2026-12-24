@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 310" width="1376" height="310" role="img" aria-labelledby="t d" data-machine="server-overview" data-body="0 74 1376 236">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 310" width="1376" height="310" role="img" aria-labelledby="t d" data-machine="server-overview" data-key="0a23a11ea811" data-body="0 74 1376 236">
 <title id="t">Game server overview</title><desc id="d">The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 553 904" width="553" height="904" role="img" aria-labelledby="t d" data-machine="action-pacht" data-body="0 74 553 830">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 553 904" width="553" height="904" role="img" aria-labelledby="t d" data-machine="action-pacht" data-key="7bed38535645" data-body="0 74 553 830">
 <title id="t">Pacht (lease auction) announcement action</title><desc id="d">Action kind 103 (0x67). One day after creation it announces a building for Pacht (lease) to all player houses (text 0x11be with the minimum in f_b0), then at 13:30 of the next day collects up to eight candidate houses that can afford it and stages one packet (kind 0xa, code 0x22) that starts the bidding, and ends. Kind 0x67 is HE_PACHT (lease) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

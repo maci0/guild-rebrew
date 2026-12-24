@@ -8,14 +8,12 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunUpgraden.c",
       "function": "he_RunUpgraden",
       "module": "GOLDTL",
       "va": "0x0057a3d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
       "function": "he_StartUpgraden",
       "module": "GOLDTL",
       "va": "0x0057a260",
@@ -135,7 +133,7 @@
         "gm_AddTime"
       ],
       "doc": "The training starts: the character is tied to the building and the training gets a time limit. +0x44, +0x52 and +0x60 = now. The character takes the action slot (with the object at +0xb4 when it is found in the building). Due = now + 30 minutes; deadline +0xb8 = due + 3 hours.",
-      "src": "he_StartUpgraden.c:27"
+      "src": "he_StartUpgraden:9"
     },
     {
       "from": "new",
@@ -144,14 +142,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartUpgraden.c:51",
+      "src": "he_StartUpgraden:33",
       "doc": "The character is missing, already in training, or the building is gone, so no training starts."
     },
     {
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunUpgraden.c:110",
+      "src": "he_RunUpgraden:69",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -161,7 +159,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunUpgraden.c:116",
+      "src": "he_RunUpgraden:75",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -172,7 +170,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunUpgraden.c:60",
+      "src": "he_RunUpgraden:19",
       "doc": "The building disappeared during training, so the training is dropped."
     },
     {
@@ -192,7 +190,7 @@
         "gm_AddTime"
       ],
       "doc": "One training period: the skill rises by an amount that depends on time worked and the building's equipment, and less the higher the skill already is. Gain = (work minutes since +0x60 / 30 * 8) * (1 + tech effect 0xc / 100), divided by (1 + skill / 252) and capped so the skill does not pass 252. +0x52 and +0x60 = now, due = now + 30 minutes.",
-      "src": "he_RunUpgraden.c:73"
+      "src": "he_RunUpgraden:32"
     },
     {
       "from": "s0",
@@ -202,7 +200,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunUpgraden.c:83",
+      "src": "he_RunUpgraden:42",
       "doc": "The character or the building is gone at the end, so the training is dropped without a report."
     },
     {
@@ -221,7 +219,7 @@
         "he_FreeAction"
       ],
       "doc": "The training is complete because the skill is at its maximum or the time limit ran out; the house is told and the character is free again. Training finished (cap reached or deadline passed): message to the house unless the owner mutes it or no jump target object is found, the character's action slot is cleared.",
-      "src": "he_RunUpgraden.c:107"
+      "src": "he_RunUpgraden:66"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1364 932" width="1364" height="932" role="img" aria-labelledby="t d" data-machine="ui-d2-unterschlagung-dialog" data-body="0 74 1364 858">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1364 932" width="1364" height="932" role="img" aria-labelledby="t d" data-machine="ui-d2-unterschlagung-dialog" data-key="63c7c2f652c2" data-body="0 74 1364 858">
 <title id="t">Unterschlagung (embezzlement) dialog</title><desc id="d">Privilege action that embezzles a random share of the office income. An AI actor pays 4 action points and gets the money directly. A player actor (type byte 6) gets a confirmation form and, after accepting, waits for the command and sees the amount.</desc>
 <style>
 .fa-bg{fill:#0a1130}

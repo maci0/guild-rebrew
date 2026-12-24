@@ -10,42 +10,36 @@
   "sources": [
     {
       "function": "ecmd_SetTransient",
-      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c",
       "module": "GOLD",
       "va": "0x0040ef40",
       "basis": "source"
     },
     {
       "function": "ecmd_SetBlocked",
-      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c",
       "module": "GOLD",
       "va": "0x0040eef0",
       "basis": "source"
     },
     {
       "function": "d3_InitSceneObject",
-      "file": "src/Develop/Units/d3/d3_InitSceneObject.c",
       "module": "GOLD",
       "va": "0x0043ce60",
       "basis": "source"
     },
     {
       "function": "d3_ClassifyBuildingSceneObject",
-      "file": "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c",
       "module": "GOLD",
       "va": "0x00511730",
       "basis": "source"
     },
     {
       "function": "d3_ExpandObjectBounds",
-      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
       "module": "GOLD",
       "va": "0x0045e170",
       "basis": "source"
     },
     {
       "function": "d3_ProjectObjectToSupermap",
-      "file": "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c",
       "module": "GOLD",
       "va": "0x0045e200",
       "basis": "native"
@@ -159,7 +153,7 @@
         "blocked = 0"
       ],
       "doc": "Object set-up keeps only bits 0x01, 0x40 and 0x80 of the byte, clearing layer and blocked bit.",
-      "src": "d3_InitSceneObject.c:64"
+      "src": "d3_InitSceneObject:33"
     },
     {
       "from": "solid",
@@ -170,7 +164,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script puts the object on a transient layer.",
-      "src": "ecmd_SetTransient.c:21"
+      "src": "ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -181,7 +175,7 @@
         "layer = tag & 3"
       ],
       "doc": "A script moves the object to another transient layer.",
-      "src": "ecmd_SetTransient.c:21"
+      "src": "ecmd_SetTransient:16"
     },
     {
       "from": "transient",
@@ -192,7 +186,7 @@
         "layer = 0"
       ],
       "doc": "A script makes the object part of every supermap again.",
-      "src": "ecmd_SetTransient.c:21"
+      "src": "ecmd_SetTransient:16"
     },
     {
       "from": "blocked",
@@ -202,7 +196,7 @@
         "layer = tag & 3"
       ],
       "doc": "The layer changes, but the blocked bit still keeps the object in the supermap.",
-      "src": "ecmd_SetTransient.c:21"
+      "src": "ecmd_SetTransient:16"
     },
     {
       "from": "solid",
@@ -213,7 +207,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks the object as an obstacle.",
-      "src": "ecmd_SetBlocked.c:21"
+      "src": "ecmd_SetBlocked:16"
     },
     {
       "from": "transient",
@@ -224,7 +218,7 @@
         "blocked = 1"
       ],
       "doc": "A script marks a transient object as an obstacle.",
-      "src": "ecmd_SetBlocked.c:21"
+      "src": "ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -235,7 +229,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed and the transient layer applies again.",
-      "src": "ecmd_SetBlocked.c:21"
+      "src": "ecmd_SetBlocked:16"
     },
     {
       "from": "blocked",
@@ -246,7 +240,7 @@
         "blocked = 0"
       ],
       "doc": "The obstacle mark is removed from an object on layer 0.",
-      "src": "ecmd_SetBlocked.c:21"
+      "src": "ecmd_SetBlocked:16"
     },
     {
       "from": "solid",
@@ -257,7 +251,7 @@
         "layer = 3"
       ],
       "doc": "Parts of a type 0x1f building go on both transient layers.",
-      "src": "d3_ClassifyBuildingSceneObject.c:44"
+      "src": "d3_ClassifyBuildingSceneObject:23"
     },
     {
       "from": "solid",
@@ -268,7 +262,7 @@
         "layer = 1"
       ],
       "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set).",
-      "src": "d3_ClassifyBuildingSceneObject.c:13"
+      "src": "d3_ClassifyBuildingSceneObject:12,18"
     },
     {
       "from": "transient",
@@ -279,7 +273,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest.",
-      "src": "d3_ClassifyBuildingSceneObject.c:13"
+      "src": "d3_ClassifyBuildingSceneObject:12,18"
     },
     {
       "from": "blocked",
@@ -290,7 +284,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap.",
-      "src": "d3_ClassifyBuildingSceneObject.c:13"
+      "src": "d3_ClassifyBuildingSceneObject:12,18"
     },
     {
       "from": "transient",
@@ -325,10 +319,10 @@
     }
   ],
   "notes": [
-    "GOLD only. The comment in d3_ClassifyBuildingSceneObject.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
+    "GOLD only. The comment in d3_ClassifyBuildingSceneObject says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.",
     "Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.",
-    "Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
-    "d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:215) grows the scene bounds only from objects with layer 0 or the blocked bit.",
+    "Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, CreateSonnenstrahlen and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.",
+    "d3_ExpandObjectBounds (d3_ExpandObjectBounds:8) grows the scene bounds only from objects with layer 0 or the blocked bit.",
     "d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well."
   ]
 }

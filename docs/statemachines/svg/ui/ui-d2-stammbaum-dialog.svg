@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1321 914" width="1321" height="914" role="img" aria-labelledby="t d" data-machine="ui-d2-stammbaum-dialog" data-body="0 74 1321 840">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1321 914" width="1321" height="914" role="img" aria-labelledby="t d" data-machine="ui-d2-stammbaum-dialog" data-key="9391e02a60be" data-body="0 74 1321 840">
 <title id="t">Stammbaum dialog</title><desc id="d">Modal Stammbaum (family tree) view around one person: two records on the top row (fields +0x60 and +0x64), the person and the partner (+0x5c) in the middle with up to four more records from the +0x60 record's list, and up to five records from the person's own list on the bottom row. The mode byte decides which portraits are clickable and what a click does. A click that hits no portrait rebuilds the tree.</desc>
 <style>
 .fa-bg{fill:#0a1130}

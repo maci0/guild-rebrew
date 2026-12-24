@@ -8,7 +8,6 @@
   "summary": "A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_InitFrameProfile.c",
       "function": "main_InitFrameProfile",
       "module": "GOLDTL",
       "va": "0x00525eb0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_CloseFrameRateTimer.c",
       "function": "main_CloseFrameRateTimer",
       "module": "GOLDTL",
       "va": "0x00525ee0",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_SampleFrameCounter.c",
       "function": "main_SampleFrameCounter",
       "module": "GOLDTL",
       "va": "0x00525e90",
@@ -32,7 +29,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_InitFrameRateTimer.c",
       "function": "main_InitFrameRateTimer",
       "module": "GOLD",
       "va": "0x00520f10",
@@ -100,7 +96,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The engine registers the callback with period argument 0x47. The same function also clears the per-entity tint flags and the active bomb table.",
-      "src": "main_InitFrameProfile.c:13"
+      "src": "main_InitFrameProfile:3"
     },
     {
       "from": "sampling",
@@ -110,7 +106,7 @@
         "frames++"
       ],
       "doc": "One more frame was drawn and counts towards the frame rate.",
-      "src": "main_RunFrameLoop.c:705"
+      "src": "main_RunFrameLoop:487"
     },
     {
       "from": "sampling",
@@ -121,7 +117,7 @@
         "frames = 0"
       ],
       "doc": "The count since the last sample becomes the current frame rate.",
-      "src": "main_SampleFrameCounter.c:12"
+      "src": "main_SampleFrameCounter:5"
     },
     {
       "from": "sampling",
@@ -131,7 +127,7 @@
         "tb_CloseFunction"
       ],
       "doc": "The callback is removed during shutdown (called from main_ShutdownGameModules).",
-      "src": "main_CloseFrameRateTimer.c:16"
+      "src": "main_CloseFrameRateTimer:3"
     }
   ],
   "notes": [

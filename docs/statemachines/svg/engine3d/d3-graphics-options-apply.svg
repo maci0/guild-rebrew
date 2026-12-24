@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 1184" width="501" height="1184" role="img" aria-labelledby="t d" data-machine="d3-graphics-options-apply" data-body="0 74 501 1110">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 1184" width="501" height="1184" role="img" aria-labelledby="t d" data-machine="d3-graphics-options-apply" data-key="357f3009ec22" data-body="0 74 501 1110">
 <title id="t">Apply graphics options to the engine</title><desc id="d">d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma. Each step event is the next block of the one call.</desc>
 <style>
 .fa-bg{fill:#0a1130}

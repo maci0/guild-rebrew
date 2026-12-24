@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunProdSettingsDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c",
       "module": "GOLDTL",
       "va": "0x005ceef0",
       "status": "RELOC",
@@ -184,7 +183,7 @@
         "budget_sent = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:84",
+      "src": "d2_RunProdSettingsDialog:30",
       "calls": [
         "hp_FindProdSetting",
         "hp_AddProdSetting",
@@ -200,7 +199,7 @@
       "actions": [
         "mode = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:90",
+      "src": "d2_RunProdSettingsDialog:36",
       "calls": [
         "d2_InitProdSettingControls"
       ],
@@ -210,7 +209,7 @@
       "from": "setup",
       "to": "general",
       "guard": "mode == 0",
-      "src": "d2_RunProdSettingsDialog.c:105",
+      "src": "d2_RunProdSettingsDialog:51",
       "calls": [
         "d2_InitProdSettingControls",
         "d2_CreateButtonRow"
@@ -220,7 +219,7 @@
     {
       "from": "setup",
       "to": "shares",
-      "src": "d2_RunProdSettingsDialog.c:118",
+      "src": "d2_RunProdSettingsDialog:64",
       "calls": [
         "d2_PopulateProdSettingBars",
         "d2_CreateButtonRow"
@@ -234,7 +233,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:136",
+      "src": "d2_RunProdSettingsDialog:82",
       "doc": "The player backs out with the right mouse button. The budget is still saved when the dialog closes."
     },
     {
@@ -244,14 +243,14 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:136",
+      "src": "d2_RunProdSettingsDialog:82",
       "doc": "The player backs out with the right mouse button. The budget is still saved when the dialog closes."
     },
     {
       "from": "general",
       "to": "general",
       "event": "drag-scale",
-      "src": "d2_RunProdSettingsDialog.c:171",
+      "src": "d2_RunProdSettingsDialog:117",
       "calls": [
         "d2_GetControlValue",
         "hp_SetProdSettingScale"
@@ -262,13 +261,13 @@
       "from": "shares",
       "to": "shares",
       "event": "drag-share",
-      "src": "d2_RunProdSettingsDialog.c:145",
+      "src": "d2_RunProdSettingsDialog:91",
       "calls": [
         "d2_GetControlValue",
         "gm_AdjustProductionShare",
         "d2_SetElementValue"
       ],
-      "doc": "The player changes how much of the production goes to one ware. The other unlocked shares are rebalanced. While held (line 139) and again on the button action (line 216): the share is adjusted and all seven gauges are reloaded from the record."
+      "doc": "The player changes how much of the production goes to one ware. The other unlocked shares are rebalanced. While held (d2_RunProdSettingsDialog:91) and again on the button action (d2_RunProdSettingsDialog:168): the share is adjusted and all seven gauges are reloaded from the record."
     },
     {
       "from": "shares",
@@ -277,7 +276,7 @@
       "actions": [
         "locks ^= 1 << share_index"
       ],
-      "src": "d2_RunProdSettingsDialog.c:183",
+      "src": "d2_RunProdSettingsDialog:129",
       "calls": [
         "d2_SetElementEnabled"
       ],
@@ -291,7 +290,7 @@
       "actions": [
         "mode = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:258",
+      "src": "d2_RunProdSettingsDialog:204",
       "calls": [
         "d2_GetControlValue",
         "d2_PopulateProdSettingBars"
@@ -305,7 +304,7 @@
       "actions": [
         "mode = 0"
       ],
-      "src": "d2_RunProdSettingsDialog.c:214",
+      "src": "d2_RunProdSettingsDialog:160",
       "calls": [
         "d2_InitProdSettingControls"
       ],
@@ -319,7 +318,7 @@
       "actions": [
         "flags |= 1 << flag_index"
       ],
-      "src": "d2_RunProdSettingsDialog.c:274",
+      "src": "d2_RunProdSettingsDialog:220",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -336,7 +335,7 @@
       "actions": [
         "flags &= ~(1 << flag_index)"
       ],
-      "src": "d2_RunProdSettingsDialog.c:290",
+      "src": "d2_RunProdSettingsDialog:236",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -354,7 +353,7 @@
       "actions": [
         "budget_sent = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:338",
+      "src": "d2_RunProdSettingsDialog:284",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
@@ -374,7 +373,7 @@
       "actions": [
         "budget_sent = 1"
       ],
-      "src": "d2_RunProdSettingsDialog.c:338",
+      "src": "d2_RunProdSettingsDialog:284",
       "calls": [
         "gm_ConvertUnitsToAmount",
         "cm_BeginPacketFieldDelta",
@@ -389,22 +388,22 @@
       "from": "general",
       "to": "general",
       "event": "frame",
-      "src": "d2_RunProdSettingsDialog.c:338",
+      "src": "d2_RunProdSettingsDialog:284",
       "doc": "Nothing closed the dialog this frame. The general page stays up."
     },
     {
       "from": "shares",
       "to": "shares",
       "event": "frame",
-      "src": "d2_RunProdSettingsDialog.c:338",
+      "src": "d2_RunProdSettingsDialog:284",
       "doc": "Nothing closed the dialog this frame. The share page stays up."
     }
   ],
   "notes": [
     "d2_ProdSettingsFocusMode is read and written only in this function. It is a global, so the page shown last is the page shown at the next open unless no settings record exists.",
-    "A right click takes priority over the held left button test in the same frame (if / else if at lines 129 to 132). The lock icon test and the button action test still run in that frame.",
-    "The lock icon loop at line 173 runs in both modes and reads share_lock_icon_ids, which is only filled by d2_PopulateProdSettingBars. The model offers click-lock on page 1 only.",
+    "A right click takes priority over the held left button test in the same frame (if / else if at d2_RunProdSettingsDialog:81-84). The lock icon test and the button action test still run in that frame.",
+    "The lock icon loop at d2_RunProdSettingsDialog:125 runs in both modes and reads share_lock_icon_ids, which is only filled by d2_PopulateProdSettingBars. The model offers click-lock on page 1 only.",
     "The flags output starts at 0 in the simulator. In the game it starts from the word at actor+0x1b4 and is reloaded from there before each flag change.",
-    "GOLD writes the lock icon state to control field +0x28, GOLDTL and GOLDDETL to field value_038 (line 178 to 183). The GOLD body is 4 bytes longer."
+    "GOLD writes the lock icon state to control field +0x28, GOLDTL and GOLDDETL to field value_038 (d2_RunProdSettingsDialog:130-135). The GOLD body is 4 bytes longer."
   ]
 }

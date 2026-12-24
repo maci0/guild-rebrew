@@ -41,13 +41,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Visible (kind != 1) | hide |  | Hidden (kind 1) | The real kind is parked at +0x21c and the object becomes hidden. | `saved = kind`<br>`kind = 1` |  | `d3_SetObjectVisible.c:28` |
-| 1 | Hidden (kind 1) | hide |  | Hidden (kind 1) | Hiding a hidden object changes nothing, so the saved kind is not overwritten with 1. |  |  | `d3_SetObjectVisible.c:27` |
-| 2 | Hidden (kind 1) | show | `saved == 5 \|\| (single && saved == 6)` | Visible (kind != 1) | A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5. | `kind = saved` | `UpdateSceneLighting(0)` | `d3_SetObjectVisible.c:21` |
-| 3 | Hidden (kind 1) | show |  | Visible (kind != 1) | Any other hidden object comes back with its saved kind after a leading '!' is stripped from its name. | `kind = saved` |  | `d3_SetObjectVisible.c:24` |
-| 4 | Visible (kind != 1) | show |  | Visible (kind != 1) | Showing a visible object changes nothing. |  |  | `d3_SetObjectVisible.c:16` |
-| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:18` |
-| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3_FreeObjectLightNodes` `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback.c:25` |
+| 0 | Visible (kind != 1) | hide |  | Hidden (kind 1) | The real kind is parked at +0x21c and the object becomes hidden. | `saved = kind`<br>`kind = 1` |  | `d3_SetObjectVisible:19` |
+| 1 | Hidden (kind 1) | hide |  | Hidden (kind 1) | Hiding a hidden object changes nothing, so the saved kind is not overwritten with 1. |  |  | `d3_SetObjectVisible:18` |
+| 2 | Hidden (kind 1) | show | `saved == 5 \|\| (single && saved == 6)` | Visible (kind != 1) | A hidden light comes back: a leading '!' is stripped from its name, the scene is relit and the saved kind is restored. The subtree callback relights only for kind 5. | `kind = saved` | `UpdateSceneLighting(0)` | `d3_SetObjectVisible:12` |
+| 3 | Hidden (kind 1) | show |  | Visible (kind != 1) | Any other hidden object comes back with its saved kind after a leading '!' is stripped from its name. | `kind = saved` |  | `d3_SetObjectVisible:15` |
+| 4 | Visible (kind != 1) | show |  | Visible (kind != 1) | Showing a visible object changes nothing. |  |  | `d3_SetObjectVisible:7` |
+| 5 | Visible (kind != 1) | light-on | `kind == 5 && name_r` | Visible (kind != 1) | Gold: an 'r' light is switched to kind 6, the flickering kind; the current game tick is stored at +0x40 and the subtree is marked dirty. | `kind = 6` | `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback:5` |
+| 6 | Visible (kind != 1) | light-off | `kind == 6` | Visible (kind != 1) | Gold: a kind 6 light goes back to kind 5, its light nodes are freed and the subtree is marked dirty. | `kind = 5` | `d3_FreeObjectLightNodes` `d3_InvalidateSubTreeFlags` | `d3_ToggleObjectHighlightCallback:12` |
 
 ## Events
 
@@ -78,6 +78,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible.c:14).
+- d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible:4).
 - d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3_FreeObjectLightNodes call (see d3-object-highlight-mode).
 - The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced.

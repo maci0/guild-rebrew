@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 typedef struct Req {
 	unsigned short* special_object_slot;
@@ -8,8 +10,7 @@ typedef struct Req {
 } Req;
 /* SIZE 0x14 */
 
-extern float g_1009888[8];
-extern float g_10098a8[8];
+extern AM_METHOD am_Methods[];
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 float* gm_LookupSpecialObject(int id);
@@ -34,17 +35,25 @@ int ai_RunUseObjectGemeinheit(char* e, int* p, int* q)
 		r.callback_arg1 = q[2];
 		if (gm_UseSpecialObject(e, &r) == 1) {
 			if (r.effect_direction == 1) {
-				g_10098a8[0] = g_1009888[0] * d[3];
-				g_10098a8[2] = g_1009888[2] * d[3];
-				g_10098a8[4] = g_1009888[4] * d[3];
-				g_10098a8[6] = g_1009888[6] * d[3];
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[0].value * d[3];
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[1].value =
+					am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[1].value * d[3];
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[2].value =
+					am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[2].value * d[3];
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[3].value =
+					am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[3].value * d[3];
 				return 0x21;
 			}
 			if (r.effect_direction == -1) {
-				g_10098a8[0] = -(g_1009888[0] * d[3] * 0.5f);
-				g_10098a8[2] = -(g_1009888[2] * d[3] * 0.5f);
-				g_10098a8[4] = -(g_1009888[4] * d[3] * 0.5f);
-				g_10098a8[6] = -(g_1009888[6] * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[0].value =
+					-(am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[0].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[1].value =
+					-(am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[1].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[2].value =
+					-(am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[2].value * d[3] * 0.5f);
+				am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].saved_effects[3].value =
+					-(am_Methods[am_METHOD_USE_OBJECT_GEMEINHEIT].effects[3].value * d[3] * 0.5f);
 			}
 			return 0x21;
 		}

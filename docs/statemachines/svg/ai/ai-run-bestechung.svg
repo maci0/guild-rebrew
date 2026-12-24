@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 307" width="592" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-bestechung" data-body="0 74 592 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 592 307" width="592" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-bestechung" data-key="25076797d7a8" data-body="0 74 592 233">
 <title id="t">Run: Bestechung (bribe)</title><desc id="d">Executes method 9: the character pays a bribe to a person. The money moves at once, the target's opinion of the briber rises by (level + 1) * 4, or * 6 when the briber has flag 0x800, and the briber is marked as having bribed (bit 0x400 of the flags at +0x1e8). A human target gets a news message.</desc>
 <style>
 .fa-bg{fill:#0a1130}

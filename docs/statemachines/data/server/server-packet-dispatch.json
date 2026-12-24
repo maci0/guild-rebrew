@@ -9,7 +9,6 @@
   "stateVar": "slot flag word, packet type byte at conn + 0x18",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",
@@ -131,14 +130,14 @@
       "from": "waiting",
       "to": "route",
       "event": "packet",
-      "src": "server.c:1295",
+      "src": "srv_LoadBuf:29",
       "doc": "A complete packet arrived and is classified."
     },
     {
       "from": "route",
       "to": "failed",
       "guard": "f_hello && cmd == 3 && !put_ok",
-      "src": "server.c:1325",
+      "src": "srv_LoadBuf:59",
       "doc": "The hello reply could not be queued."
     },
     {
@@ -154,7 +153,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "Type 3 is answered with the connection id and host marker. Flags 0x80 and 0x2 cleared, 0x200 set.",
-      "src": "server.c:1299"
+      "src": "srv_LoadBuf:33"
     },
     {
       "from": "route",
@@ -166,13 +165,13 @@
         "f_lobby = 1"
       ],
       "doc": "A first packet of another type gets no answer, but the client is still moved to the lobby: flags 0x80 and 0x2 cleared, 0x200 set.",
-      "src": "server.c:1333"
+      "src": "srv_LoadBuf:67"
     },
     {
       "from": "route",
       "to": "failed",
       "guard": "f_lobby && cmd == 0x5f && !lobby_ok",
-      "src": "server.c:1339",
+      "src": "srv_LoadBuf:73",
       "doc": "A lobby handler failed to queue its answer."
     },
     {
@@ -186,7 +185,7 @@
         "lb_ExLobbyServerCommand"
       ],
       "doc": "Log \"LOBBY mode\". Only type 0x5f is passed to lb_ExLobbyServerCommand. Other types are dropped. Flag 0x80 cleared.",
-      "src": "server.c:1336"
+      "src": "srv_LoadBuf:70"
     },
     {
       "from": "route",
@@ -199,13 +198,13 @@
         "m_alloc"
       ],
       "doc": "Type 8 starts the download, type 9 appends 0x80 bytes (server-save-upload). Flag 0x80 cleared.",
-      "src": "server.c:1350"
+      "src": "srv_LoadBuf:84"
     },
     {
       "from": "route",
       "to": "failed",
       "guard": "f_need_data && !put_ok",
-      "src": "server.c:1390",
+      "src": "srv_LoadBuf:124",
       "doc": "The refusal could not be queued."
     },
     {
@@ -219,13 +218,13 @@
         "srv_PutConnSCommand"
       ],
       "doc": "Log \"Unexpected Request from connection nr %i\". A command of type 2 is sent back. Flag 0x80 cleared.",
-      "src": "server.c:1385"
+      "src": "srv_LoadBuf:119"
     },
     {
       "from": "route",
       "to": "failed",
       "guard": "f_alloc && !queue_ok",
-      "src": "server.c:1401",
+      "src": "srv_LoadBuf:135",
       "doc": "The player creation command could not be queued because the buffer is full."
     },
     {
@@ -240,13 +239,13 @@
         "srv_QueueCommandForProcessing"
       ],
       "doc": "Flags 0x80 and 0x10 cleared.",
-      "src": "server.c:1399"
+      "src": "srv_LoadBuf:133"
     },
     {
       "from": "route",
       "to": "failed",
       "guard": "!queue_ok",
-      "src": "server.c:1408",
+      "src": "srv_LoadBuf:142",
       "doc": "The game command could not be queued because the buffer is full."
     },
     {
@@ -259,12 +258,12 @@
         "srv_QueueCommandForProcessing"
       ],
       "doc": "The player's command is queued for the game and the next packet can come. Flag 0x80 is cleared.",
-      "src": "server.c:1407"
+      "src": "srv_LoadBuf:141"
     }
   ],
   "notes": [
     "The inner loop repeats while flag 1 of the slot is set and stops when srv_ReceivePacketHeader leaves flag 0x80 clear.",
-    "The reply packet on the unexpected request arm is a local buffer of which only byte 0 is written (server.c:1389).",
-    "SERVERDE indexes the slot table by slot number instead of walking a pointer (server.c:1280)."
+    "The reply packet on the unexpected request arm is a local buffer of which only byte 0 is written (srv_LoadBuf:123).",
+    "SERVERDE indexes the slot table by slot number instead of walking a pointer (srv_LoadBuf:14)."
   ]
 }

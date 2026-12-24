@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | key | `scancode == 0x4f` | 1 Action tests | Numpad 1 selects the action test keys. The same key press is then passed to that set. |  | `gm_DispatchDebugActionKeys` | `gm_DispatchDebugMode.c:19` |
-| 1 | any state | key | `scancode == 0x50` | 2 d2 hotkeys | Numpad 2 selects the interface debug keys. |  | `d2_DispatchDebugHotkey` | `gm_DispatchDebugMode.c:22` |
-| 2 | any state | key | `scancode == 0x52` | 0 Subsystem toggles | Numpad 0 selects the subsystem toggles. |  | `gm_DispatchDebugSubsystemKeys` | `gm_DispatchDebugMode.c:25` |
-| 3 | 0 Subsystem toggles | key |  | 0 Subsystem toggles | Any other key is handled as a subsystem toggle key. |  | `gm_DispatchDebugSubsystemKeys` | `gm_DispatchDebugMode.c:29` |
-| 4 | 1 Action tests | key |  | 1 Action tests | Any other key is handled as an action test key. |  | `gm_DispatchDebugActionKeys` | `gm_DispatchDebugMode.c:32` |
-| 5 | 2 d2 hotkeys | key |  | 2 d2 hotkeys | Any other key is handled by the interface debug keys. |  | `d2_DispatchDebugHotkey` | `gm_DispatchDebugMode.c:35` |
+| 0 | any state | key | `scancode == 0x4f` | 1 Action tests | Numpad 1 selects the action test keys. The same key press is then passed to that set. |  | `gm_DispatchDebugActionKeys` | `gm_DispatchDebugMode:5` |
+| 1 | any state | key | `scancode == 0x50` | 2 d2 hotkeys | Numpad 2 selects the interface debug keys. |  | `d2_DispatchDebugHotkey` | `gm_DispatchDebugMode:8` |
+| 2 | any state | key | `scancode == 0x52` | 0 Subsystem toggles | Numpad 0 selects the subsystem toggles. |  | `gm_DispatchDebugSubsystemKeys` | `gm_DispatchDebugMode:11` |
+| 3 | 0 Subsystem toggles | key |  | 0 Subsystem toggles | Any other key is handled as a subsystem toggle key. |  | `gm_DispatchDebugSubsystemKeys` | `gm_DispatchDebugMode:15` |
+| 4 | 1 Action tests | key |  | 1 Action tests | Any other key is handled as an action test key. |  | `gm_DispatchDebugActionKeys` | `gm_DispatchDebugMode:18` |
+| 5 | 2 d2 hotkeys | key |  | 2 d2 hotkeys | Any other key is handled by the interface debug keys. |  | `d2_DispatchDebugHotkey` | `gm_DispatchDebugMode:21` |
 
 ## Events
 

@@ -9,14 +9,12 @@
   "stateVar": "d2_FileObjTable[i] +0x40",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_AddRefcount.c",
       "function": "d2_AddRefcount",
       "module": "GOLDTL",
       "va": "0x00469900",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SubRefcount.c",
       "function": "d2_SubRefcount",
       "module": "GOLD",
       "va": "0x0046cab0",
@@ -24,7 +22,6 @@
     },
     {
       "function": "d2_SubRefcount",
-      "file": "src/Develop/Units/d2.v1/d2_SubRefcount.c",
       "module": "GOLDTL",
       "va": "0x00469960",
       "basis": "source"
@@ -58,7 +55,7 @@
     {
       "id": "add",
       "label": "d2_AddRefcount(i)",
-      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:38)."
+      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_SetElementImage:32)."
     },
     {
       "id": "sub",
@@ -89,7 +86,7 @@
         "refs++",
         "last_use = ticks"
       ],
-      "src": "d2_AddRefcount.c:31",
+      "src": "d2_AddRefcount:11",
       "doc": "The first control that uses the image takes a reference and stamps the time."
     },
     {
@@ -100,7 +97,7 @@
         "refs++",
         "last_use = ticks"
       ],
-      "src": "d2_AddRefcount.c:31",
+      "src": "d2_AddRefcount:11",
       "doc": "Another control uses the same image."
     },
     {
@@ -111,7 +108,7 @@
       "actions": [
         "refs--"
       ],
-      "src": "d2_SubRefcount.c:20",
+      "src": "d2_SubRefcount:12",
       "doc": "One of several users goes away."
     },
     {
@@ -122,14 +119,14 @@
       "actions": [
         "refs--"
       ],
-      "src": "d2_SubRefcount.c:20",
+      "src": "d2_SubRefcount:12",
       "doc": "The last user goes away."
     },
     {
       "from": "unused",
       "to": "unused",
       "event": "sub",
-      "src": "d2_SubRefcount.c:23",
+      "src": "d2_SubRefcount:15",
       "doc": "Releasing an unused resource only reports 'd2_SubRefcount: invalid refcount!' as a client message."
     }
   ],

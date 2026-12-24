@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1252 1380" width="1252" height="1380" role="img" aria-labelledby="t d" data-machine="action-schutzgeld" data-body="0 74 1252 1306">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1252 1380" width="1252" height="1380" role="img" aria-labelledby="t d" data-machine="action-schutzgeld" data-key="58b0541f4007" data-body="0 74 1252 1306">
 <title id="t">Schutzgeld (protection money) action</title><desc id="d">Runs action kind 98. A collector walks to a target building and demands 6.5 percent of its value. A computer owner decides by a roll, a human owner gets a dialog (action kind 99) and three hours to answer. A paid demand sets the building's protection bit for 0x30 hours. Every state change is sent with cm_SendSetHE and the handler waits for that command before the next step. Kind 0x62 is HE_SCHUTZGELD (protection money) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

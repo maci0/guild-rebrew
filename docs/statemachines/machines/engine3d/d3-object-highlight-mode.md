@@ -33,17 +33,17 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Kind 5 | `5` | initial | The r named node is in its kind 5 variant, a steady light, used while the d3_GfxDetails option is off. |  |
-| Kind 6 | `6` | normal | The r named node is in its kind 6 variant, a flickering light: d3_UpdateSceneLightFlickers animates only kind 6 lights (d3_light_flicker.c:85). Used while d3_GfxDetails is on. gm_GameTicks is stored at +0x40 as the flicker start. |  |
+| Kind 6 | `6` | normal | The r named node is in its kind 6 variant, a flickering light: d3_UpdateSceneLightFlickers animates only kind 6 lights (d3_UpdateSceneLightFlickers:6). Used while d3_GfxDetails is on. gm_GameTicks is stored at +0x40 as the flicker start. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Kind 5 | on | `name_r` | Kind 6 | An r named node changes to kind 6 and its subtree is invalidated so the scene is relit with the new variant. |  | `d3_InvalidateSubTreeFlags` `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback.c:18` |
-| 1 | Kind 5 | on |  | Kind 5 | Nodes with other names are not affected; only the scene relighting runs. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback.c:17` |
-| 2 | Kind 6 | off |  | Kind 5 | Every kind 6 node falls back to kind 5 when the option is turned off. |  | `d3_InvalidateSubTreeFlags` `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback.c:25` |
-| 3 | Kind 6 | on |  | Kind 6 | The node is already kind 6; switching on again changes nothing for it. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback.c:17` |
-| 4 | Kind 5 | off |  | Kind 5 | The node is already kind 5; switching off changes nothing for it. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback.c:24` |
+| 0 | Kind 5 | on | `name_r` | Kind 6 | An r named node changes to kind 6 and its subtree is invalidated so the scene is relit with the new variant. |  | `d3_InvalidateSubTreeFlags` `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback:5` |
+| 1 | Kind 5 | on |  | Kind 5 | Nodes with other names are not affected; only the scene relighting runs. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback:4` |
+| 2 | Kind 6 | off |  | Kind 5 | Every kind 6 node falls back to kind 5 when the option is turned off. |  | `d3_InvalidateSubTreeFlags` `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback:12` |
+| 3 | Kind 6 | on |  | Kind 6 | The node is already kind 6; switching on again changes nothing for it. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback:4` |
+| 4 | Kind 5 | off |  | Kind 5 | The node is already kind 5; switching off changes nothing for it. |  | `UpdateSceneLighting` | `d3_ToggleObjectHighlightCallback:11` |
 
 ## Events
 
@@ -67,5 +67,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The function name comes from the reconstruction. d3_ApplyGraphicsOptions.c:262-266 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
-- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectHighlightCallback.c:27).
+- The function name comes from the reconstruction. d3_ApplyGraphicsOptions:66-70 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d3_ApplyGraphicsOptions also calls it.
+- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectHighlightCallback:14).

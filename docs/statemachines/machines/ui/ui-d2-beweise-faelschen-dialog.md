@@ -49,14 +49,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Target picker | The player orders forged evidence in the Domizil cabinet. The prices are worked out from wealth and the target picker opens. |  | `gm_CalcPersonWealth` `d2_OpenTargetPicker` | `d2_RunBeweiseFaelschenDialog.c:139` |
-| 1 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. Nothing is ordered. |  |  | `d2_RunBeweiseFaelschenDialog.c:140` |
-| 2 | Target picker | automatic |  | Level dialog open | A target was picked. The dialog appears with a three step quality gauge showing price and action point cost. |  | `amt_GetRoleLevel` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_GetWindowListItem` | `d2_RunBeweiseFaelschenDialog.c:151` |
-| 3 | Level dialog open | confirm | `stock_ok && blocker_ok && no_assassin` | Wait for the command | The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player. | `sent = 1` | `gm_CheckEntityStock` `d2_CheckActionBlocker` `he_HasNoActiveAssassinAction` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `d2_RunBeweiseFaelschenDialog.c:194` |
-| 4 | Wait for the command | command-done |  | Level dialog open | The server processed the order. A sound confirms it and the dialog closes. | `close_requested = 1` | `d3snd_PlaySoundEffect` | `d2_RunBeweiseFaelschenDialog.c:261` |
-| 5 | Level dialog open | cancel |  | Level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog.c:265` |
-| 6 | Level dialog open | right-click |  | Level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog.c:186` |
-| 7 | Level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the cabinet room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBeweiseFaelschenDialog.c:269` |
+| 0 | Not running | enter |  | Target picker | The player orders forged evidence in the Domizil cabinet. The prices are worked out from wealth and the target picker opens. |  | `gm_CalcPersonWealth` `d2_OpenTargetPicker` | `d2_RunBeweiseFaelschenDialog:25` |
+| 1 | Target picker | automatic | `!picked` | Closed | The player left the picker without a target. Nothing is ordered. |  |  | `d2_RunBeweiseFaelschenDialog:26` |
+| 2 | Target picker | automatic |  | Level dialog open | A target was picked. The dialog appears with a three step quality gauge showing price and action point cost. |  | `amt_GetRoleLevel` `d2_LoadForm` `d2_AddWindowValueGauge` `d2_GetWindowListItem` | `d2_RunBeweiseFaelschenDialog:37` |
+| 3 | Level dialog open | confirm | `stock_ok && blocker_ok && no_assassin` | Wait for the command | The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player. | `sent = 1` | `gm_CheckEntityStock` `d2_CheckActionBlocker` `he_HasNoActiveAssassinAction` `gm_GetEntityTableEntry` `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `d2_RunBeweiseFaelschenDialog:80` |
+| 4 | Wait for the command | command-done |  | Level dialog open | The server processed the order. A sound confirms it and the dialog closes. | `close_requested = 1` | `d3snd_PlaySoundEffect` | `d2_RunBeweiseFaelschenDialog:147` |
+| 5 | Level dialog open | cancel |  | Level dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog:151` |
+| 6 | Level dialog open | right-click |  | Level dialog open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseFaelschenDialog:72` |
+| 7 | Level dialog open | automatic | `close_requested` | Closed | The dialog is removed and the camera returns to the cabinet room. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBeweiseFaelschenDialog:155` |
 
 ## Events
 
@@ -88,6 +88,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The early return without a target does not call d3_EndCameraAndUiMode (line 142).
+- The early return without a target does not call d3_EndCameraAndUiMode (d2_RunBeweiseFaelschenDialog:27).
 - A failed check leaves the dialog open. The checks show their own message boxes: gm_CheckEntityStock text 0x75, d2_CheckActionBlocker text 0x74, he_HasNoActiveAssassinAction he_AssassinActionActiveMessage.
 - The target picker state links to ui-d2-target-picker, which keeps its own parent.

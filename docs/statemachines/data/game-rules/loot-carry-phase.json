@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_UpdateTaskProgress",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
       "module": "GOLDTL",
       "va": "0x004d8d00",
       "basis": "native"
     },
     {
       "function": "gm_StartGroundCollectAction",
-      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c",
       "module": "GOLDTL",
       "va": "0x004d8660",
       "basis": "source"
     },
     {
       "function": "gm_StartGroundPickupAnimation",
-      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundPickupAnimation.c",
       "module": "GOLDTL",
       "va": "0x004d8700",
       "basis": "source"

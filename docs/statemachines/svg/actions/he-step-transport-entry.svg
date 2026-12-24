@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 713 562" width="713" height="562" role="img" aria-labelledby="t d" data-machine="he-step-transport-entry" data-body="0 74 713 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 713 562" width="713" height="562" role="img" aria-labelledby="t d" data-machine="he-step-transport-entry" data-key="3e8f01ff517c" data-body="0 74 713 488">
 <title id="t">Transport stepper, entry into a Gebaeude (type 4)</title><desc id="d">Travel stepper that walks the transporter to the destination door, moves it into the building interior scene and requests state 3. While under way it restarts a stalled walk after more than 0x10 ticks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

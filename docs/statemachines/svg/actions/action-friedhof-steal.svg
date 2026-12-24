@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 562" width="735" height="562" role="img" aria-labelledby="t d" data-machine="action-friedhof-steal" data-body="0 74 735 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 735 562" width="735" height="562" role="img" aria-labelledby="t d" data-machine="action-friedhof-steal" data-key="ac6fcc7df45c" data-body="0 74 735 488">
 <title id="t">Friedhof (graveyard) theft action</title><desc id="d">One-shot action. If the target entity (+0xac) has a home building and its relation to the building's dynasty is -26 or lower, one random item is taken from the building's storage object (type 0x2a, else 0x116) through cm_SendSellObjekt and the acting dynasty gets text 0x414b. The record is freed in the same call in every case.</desc>
 <style>
 .fa-bg{fill:#0a1130}

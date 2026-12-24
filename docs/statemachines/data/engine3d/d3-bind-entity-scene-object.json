@@ -8,7 +8,6 @@
   "summary": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
       "function": "d3_BindEntitySceneObject",
       "module": "GOLDTL",
       "va": "0x00510820",
@@ -109,7 +108,7 @@
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building.",
-      "src": "d3_BindEntitySceneObject.c:31"
+      "src": "d3_BindEntitySceneObject:15"
     },
     {
       "from": "*",
@@ -123,7 +122,7 @@
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "The model becomes a clickable building named after its building prototype. Its visibility is left as loaded.",
-      "src": "d3_BindEntitySceneObject.c:28"
+      "src": "d3_BindEntitySceneObject:12"
     },
     {
       "from": "*",
@@ -137,7 +136,7 @@
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared.",
-      "src": "d3_BindEntitySceneObject.c:34"
+      "src": "d3_BindEntitySceneObject:18"
     },
     {
       "from": "*",
@@ -151,7 +150,7 @@
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "The model becomes a clickable item (Objekt) named after its item prototype.",
-      "src": "d3_BindEntitySceneObject.c:40"
+      "src": "d3_BindEntitySceneObject:24"
     },
     {
       "from": "*",
@@ -161,7 +160,7 @@
         "d3_ResolveSceneObjectProtoId"
       ],
       "doc": "Any other kind only records which game entity the model belongs to.",
-      "src": "d3_BindEntitySceneObject.c:43"
+      "src": "d3_BindEntitySceneObject:27"
     }
   ],
   "notes": [

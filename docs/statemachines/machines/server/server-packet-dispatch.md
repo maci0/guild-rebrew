@@ -51,19 +51,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for packet | packet |  | Test flags | A complete packet arrived and is classified. |  |  | `server.c:1295` |
-| 1 | Test flags | automatic | `f_hello && cmd == 3 && !put_ok` | Return -1 | The hello reply could not be queued. |  |  | `server.c:1325` |
-| 2 | Test flags | automatic | `f_hello && cmd == 3` | Waiting for packet | Type 3 is answered with the connection id and host marker. Flags 0x80 and 0x2 cleared, 0x200 set. | `route = 1`<br>`f_hello = 0`<br>`f_lobby = 1` | `srv_PutConnSCommand` | `server.c:1299` |
-| 3 | Test flags | automatic | `f_hello` | Waiting for packet | A first packet of another type gets no answer, but the client is still moved to the lobby: flags 0x80 and 0x2 cleared, 0x200 set. | `route = 1`<br>`f_hello = 0`<br>`f_lobby = 1` |  | `server.c:1333` |
-| 4 | Test flags | automatic | `f_lobby && cmd == 0x5f && !lobby_ok` | Return -1 | A lobby handler failed to queue its answer. |  |  | `server.c:1339` |
-| 5 | Test flags | automatic | `f_lobby` | Waiting for packet | Log "LOBBY mode". Only type 0x5f is passed to lb_ExLobbyServerCommand. Other types are dropped. Flag 0x80 cleared. | `route = 2` | `lb_ExLobbyServerCommand` | `server.c:1336` |
-| 6 | Test flags | automatic | `f_upload` | Waiting for packet | Type 8 starts the download, type 9 appends 0x80 bytes (server-save-upload). Flag 0x80 cleared. | `route = 3` | `m_alloc` | `server.c:1350` |
-| 7 | Test flags | automatic | `f_need_data && !put_ok` | Return -1 | The refusal could not be queued. |  |  | `server.c:1390` |
-| 8 | Test flags | automatic | `f_need_data` | Waiting for packet | Log "Unexpected Request from connection nr %i". A command of type 2 is sent back. Flag 0x80 cleared. | `route = 4` | `srv_PutConnSCommand` | `server.c:1385` |
-| 9 | Test flags | automatic | `f_alloc && !queue_ok` | Return -1 | The player creation command could not be queued because the buffer is full. |  |  | `server.c:1401` |
-| 10 | Test flags | automatic | `f_alloc` | Waiting for packet | Flags 0x80 and 0x10 cleared. | `route = 5`<br>`f_alloc = 0` | `srv_QueueCommandForProcessing` | `server.c:1399` |
-| 11 | Test flags | automatic | `!queue_ok` | Return -1 | The game command could not be queued because the buffer is full. |  |  | `server.c:1408` |
-| 12 | Test flags | automatic |  | Waiting for packet | The player's command is queued for the game and the next packet can come. Flag 0x80 is cleared. | `route = 6` | `srv_QueueCommandForProcessing` | `server.c:1407` |
+| 0 | Waiting for packet | packet |  | Test flags | A complete packet arrived and is classified. |  |  | `srv_LoadBuf:29` |
+| 1 | Test flags | automatic | `f_hello && cmd == 3 && !put_ok` | Return -1 | The hello reply could not be queued. |  |  | `srv_LoadBuf:59` |
+| 2 | Test flags | automatic | `f_hello && cmd == 3` | Waiting for packet | Type 3 is answered with the connection id and host marker. Flags 0x80 and 0x2 cleared, 0x200 set. | `route = 1`<br>`f_hello = 0`<br>`f_lobby = 1` | `srv_PutConnSCommand` | `srv_LoadBuf:33` |
+| 3 | Test flags | automatic | `f_hello` | Waiting for packet | A first packet of another type gets no answer, but the client is still moved to the lobby: flags 0x80 and 0x2 cleared, 0x200 set. | `route = 1`<br>`f_hello = 0`<br>`f_lobby = 1` |  | `srv_LoadBuf:67` |
+| 4 | Test flags | automatic | `f_lobby && cmd == 0x5f && !lobby_ok` | Return -1 | A lobby handler failed to queue its answer. |  |  | `srv_LoadBuf:73` |
+| 5 | Test flags | automatic | `f_lobby` | Waiting for packet | Log "LOBBY mode". Only type 0x5f is passed to lb_ExLobbyServerCommand. Other types are dropped. Flag 0x80 cleared. | `route = 2` | `lb_ExLobbyServerCommand` | `srv_LoadBuf:70` |
+| 6 | Test flags | automatic | `f_upload` | Waiting for packet | Type 8 starts the download, type 9 appends 0x80 bytes (server-save-upload). Flag 0x80 cleared. | `route = 3` | `m_alloc` | `srv_LoadBuf:84` |
+| 7 | Test flags | automatic | `f_need_data && !put_ok` | Return -1 | The refusal could not be queued. |  |  | `srv_LoadBuf:124` |
+| 8 | Test flags | automatic | `f_need_data` | Waiting for packet | Log "Unexpected Request from connection nr %i". A command of type 2 is sent back. Flag 0x80 cleared. | `route = 4` | `srv_PutConnSCommand` | `srv_LoadBuf:119` |
+| 9 | Test flags | automatic | `f_alloc && !queue_ok` | Return -1 | The player creation command could not be queued because the buffer is full. |  |  | `srv_LoadBuf:135` |
+| 10 | Test flags | automatic | `f_alloc` | Waiting for packet | Flags 0x80 and 0x10 cleared. | `route = 5`<br>`f_alloc = 0` | `srv_QueueCommandForProcessing` | `srv_LoadBuf:133` |
+| 11 | Test flags | automatic | `!queue_ok` | Return -1 | The game command could not be queued because the buffer is full. |  |  | `srv_LoadBuf:142` |
+| 12 | Test flags | automatic |  | Waiting for packet | The player's command is queued for the game and the next packet can come. Flag 0x80 is cleared. | `route = 6` | `srv_QueueCommandForProcessing` | `srv_LoadBuf:141` |
 
 ## Events
 
@@ -95,5 +95,5 @@ stateDiagram-v2
 ## Notes
 
 - The inner loop repeats while flag 1 of the slot is set and stops when srv_ReceivePacketHeader leaves flag 0x80 clear.
-- The reply packet on the unexpected request arm is a local buffer of which only byte 0 is written (server.c:1389).
-- SERVERDE indexes the slot table by slot number instead of walking a pointer (server.c:1280).
+- The reply packet on the unexpected request arm is a local buffer of which only byte 0 is written (srv_LoadBuf:123).
+- SERVERDE indexes the slot table by slot number instead of walking a pointer (srv_LoadBuf:14).

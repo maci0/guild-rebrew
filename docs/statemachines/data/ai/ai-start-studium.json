@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartStudium",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartStudium.c",
       "module": "GOLDTL",
       "va": "0x004a0e20",
       "status": "RELOC",
@@ -147,7 +146,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium.c:42",
+      "src": "ai_StartStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -157,7 +156,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium.c:42",
+      "src": "ai_StartStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartStudium.c:42",
+      "src": "ai_StartStudium:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -175,13 +174,13 @@
       "to": "rejected",
       "guard": "selection_mode != 0 || parent_method != 0",
       "returns": "0",
-      "src": "ai_StartStudium.c:59",
+      "src": "ai_StartStudium:18",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-partner",
-      "src": "ai_StartStudium.c:59",
+      "src": "ai_StartStudium:18",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -193,13 +192,13 @@
         "gm_IsNpcEntityState"
       ],
       "returns": "0",
-      "src": "ai_StartStudium.c:68",
+      "src": "ai_StartStudium:27",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-partner",
       "to": "c-student",
-      "src": "ai_StartStudium.c:68",
+      "src": "ai_StartStudium:27",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -210,7 +209,7 @@
         "gm_LookupEntityRecordById"
       ],
       "returns": "0",
-      "src": "ai_StartStudium.c:85",
+      "src": "ai_StartStudium:44",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -221,7 +220,7 @@
         "gm_GetStatRecord",
         "gm_RandomMod"
       ],
-      "src": "ai_StartStudium.c:88",
+      "src": "ai_StartStudium:47",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -231,7 +230,7 @@
       "actions": [
         "pick_rule = 1"
       ],
-      "src": "ai_StartStudium.c:99",
+      "src": "ai_StartStudium:58",
       "doc": "The coin flip selects the course that builds on the student's strongest stats."
     },
     {
@@ -240,7 +239,7 @@
       "actions": [
         "pick_rule = 2"
       ],
-      "src": "ai_StartStudium.c:105",
+      "src": "ai_StartStudium:64",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -251,7 +250,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartStudium.c:112",
+      "src": "ai_StartStudium:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -262,7 +261,7 @@
       ],
       "returns": "0x3b",
       "doc": "The family will send the child to university. request = {type 7, student id, tuition}, details = {type 0xe, stat id, goal stat id}.",
-      "src": "ai_StartStudium.c:116"
+      "src": "ai_StartStudium:75"
     }
   ],
   "notes": [

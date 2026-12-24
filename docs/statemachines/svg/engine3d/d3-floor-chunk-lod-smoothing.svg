@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598 408" width="598" height="408" role="img" aria-labelledby="t d" data-machine="d3-floor-chunk-lod-smoothing" data-body="0 74 598 334">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598 408" width="598" height="408" role="img" aria-labelledby="t d" data-machine="d3-floor-chunk-lod-smoothing" data-key="fdc4ce1ede44" data-body="0 74 598 334">
 <title id="t">GOLD floor chunk visibility and LOD pass</title><desc id="d">GOLD d3_UpdateFloorChunkLods runs two passes over the 8 by 8 chunks. Pass one tests each chunk against the frustum. Pass two selects the LOD step of visible chunks, replaces a 4 next to a 1 (or the reverse) by 2, applies the minimum step of the floor render mode and reports whether any chunk changed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

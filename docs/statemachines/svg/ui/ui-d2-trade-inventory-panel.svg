@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1801 724" width="1801" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-inventory-panel" data-body="0 74 1801 650">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1801 724" width="1801" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-inventory-panel" data-key="8309ef5153e3" data-body="0 74 1801 650">
 <title id="t">Handel/Transport panel (carts, storage and trade)</title><desc id="d">The trade and transport panel: the storage of a building or market on one side, up to 16 carts with three cargo places each, and the inventory of the player character. The player drags amounts between them, sends carts to a destination, sets escorts and trade routes, repairs, buys and sells carts. One function serves the own business, foreign buildings, the market, the market stalls and the import and export counters.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include <string.h>
@@ -44,8 +45,6 @@ typedef struct UseObjectQuery {
 	int callback_done;
 } UseObjectQuery;
 
-extern float g_1009638;
-extern float g_1009658;
 char* gm_QueryEntities(int, int, int, int);
 int gm_LookupSpecialObject(int);
 
@@ -57,13 +56,6 @@ int gm_LookupSpecialObject(int);
 /* ADDRESS: GOLD 0x0049ad70 */
 int ai_RunUseObjectAps(char* ctx, int* arg)
 {
-#if defined(REBREW_GOLDDETL)
-#define g_1009638 (*(float*) ((char*) am_Methods + 0x10f8))
-#define g_1009658 (*(float*) ((char*) am_Methods + 0x1118))
-#define AI_USE_OBJECT_NEGATIVE_SCALE 0.5f
-#else
-#define AI_USE_OBJECT_NEGATIVE_SCALE (0.5f)
-#endif
 	char* e;
 	char* rec;
 	int r;
@@ -84,22 +76,18 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 		q.callback_done = 0;
 		if (gm_UseSpecialObject(ctx, &q) == 1) {
 			if (q.effect_direction == 1) {
-				g_1009658 = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
+				am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value =
+					am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
 				return 0x1d;
 			}
 			if (q.effect_direction == -1) {
-				t = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
-				g_1009658 = -(t * AI_USE_OBJECT_NEGATIVE_SCALE);
+				t = am_Methods[am_METHOD_USE_OBJECT_APS].effects[0].value * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
+				am_Methods[am_METHOD_USE_OBJECT_APS].saved_effects[0].value = -(t * 0.5f);
 			}
 			return 0x1d;
 		}
 	}
 	return 0;
-#undef AI_USE_OBJECT_NEGATIVE_SCALE
-#if defined(REBREW_GOLDDETL)
-#undef g_1009638
-#undef g_1009658
-#endif
 }
 
 /* ADDRESS: GOLDTL 0x0049a880 */

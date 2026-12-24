@@ -50,11 +50,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | After the variable name | automatic | `!is_delim` | No effect | The variable name is not followed by a delimiter, so there is nothing to do here. |  |  | `evt_ParseVariableAssignment.c:42` |
-| 1 | After the variable name | automatic | `delim == 2` | Assign | An assignment: the right side is evaluated and written by variable type. |  | `evt_EvaluateExpression` | `evt_ParseVariableAssignment.c:49` |
-| 2 | After the variable name | automatic | `delim == 3 && (vtype == 1 \|\| vtype == 2)` | Increment | The ++ operator on a counting variable. |  |  | `evt_ParseVariableAssignment.c:65` |
-| 3 | After the variable name | automatic | `delim == 5 && (vtype == 1 \|\| vtype == 2)` | Decrement | The -- operator on a counting variable. |  |  | `evt_ParseVariableAssignment.c:73` |
-| 4 | After the variable name | automatic |  | No effect | Another delimiter, or ++ and -- on a string or float variable, is ignored without an error. |  |  | `evt_ParseVariableAssignment.c:48` |
+| 0 | After the variable name | automatic | `!is_delim` | No effect | The variable name is not followed by a delimiter, so there is nothing to do here. |  |  | `evt_ParseVariableAssignment:9` |
+| 1 | After the variable name | automatic | `delim == 2` | Assign | An assignment: the right side is evaluated and written by variable type. |  | `evt_EvaluateExpression` | `evt_ParseVariableAssignment:16` |
+| 2 | After the variable name | automatic | `delim == 3 && (vtype == 1 \|\| vtype == 2)` | Increment | The ++ operator on a counting variable. |  |  | `evt_ParseVariableAssignment:32` |
+| 3 | After the variable name | automatic | `delim == 5 && (vtype == 1 \|\| vtype == 2)` | Decrement | The -- operator on a counting variable. |  |  | `evt_ParseVariableAssignment:40` |
+| 4 | After the variable name | automatic |  | No effect | Another delimiter, or ++ and -- on a string or float variable, is ignored without an error. |  |  | `evt_ParseVariableAssignment:15` |
 
 ## Variables
 
@@ -74,5 +74,5 @@ stateDiagram-v2
 
 - String elements are 0x60 bytes apart; the index is not range checked in this function.
 - The function always returns 0.
-- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment.c:49-63).
-- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment.c:46-48).
+- An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment:16-30).
+- The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment:13-15).

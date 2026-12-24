@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1339 918" width="1339" height="918" role="img" aria-labelledby="t d" data-machine="ui-d2-player-editor-dialog" data-body="0 74 1339 844">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1339 918" width="1339" height="918" role="img" aria-labelledby="t d" data-machine="ui-d2-player-editor-dialog" data-key="dc1333715e18" data-body="0 74 1339 844">
 <title id="t">Player editor wizard</title><desc id="d">Network player setup wizard (form Menu\CHOOSEPLAYER). The local step counter sel walks first name, family name, gender, faith and coat of arms, revealing one more form window per step. Enter or a button advances, back steps down and closes at step 0. Step 5 commits the crest and closes. On close the values are written to the Network section of the game ini file.</desc>
 <style>
 .fa-bg{fill:#0a1130}

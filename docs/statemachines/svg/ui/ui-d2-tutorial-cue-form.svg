@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1096 718" width="1096" height="718" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-cue-form" data-body="0 74 1096 644">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1096 718" width="1096" height="718" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-cue-form" data-key="63c58465f350" data-body="0 74 1096 644">
 <title id="t">Tutorial cue box placement</title><desc id="d">Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side and rebuilt when the side changes. Past the last cue the form is destroyed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

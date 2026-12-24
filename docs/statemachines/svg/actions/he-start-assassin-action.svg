@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 406" width="826" height="406" role="img" aria-labelledby="t d" data-machine="he-start-assassin-action" data-body="0 74 826 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 826 406" width="826" height="406" role="img" aria-labelledby="t d" data-machine="he-start-assassin-action" data-key="13b2be3d7da0" data-body="0 74 826 332">
 <title id="t">Assassin: create decision (kind 0x99)</title><desc id="d">Create handler of the assassin action. A house may run one assassin at a time; otherwise the action requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.</desc>
 <style>
 .fa-bg{fill:#0a1130}

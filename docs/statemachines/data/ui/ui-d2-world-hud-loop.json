@@ -8,7 +8,6 @@
   "summary": "Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
       "function": "d2_RunWorldHudLoop",
       "module": "GOLDTL",
       "va": "0x0059a340",
@@ -170,7 +169,7 @@
         "snd_PlayMarketAmbient",
         "tb_SetCallbackPaused"
       ],
-      "src": "d2_RunWorldHudLoop.c:76",
+      "src": "d2_RunWorldHudLoop:16",
       "doc": "The player arrives in the town view. Ambient sound starts and the game clock runs."
     },
     {
@@ -180,14 +179,14 @@
       "calls": [
         "d2_ShowBuildingMenu"
       ],
-      "src": "d2_RunWorldHudLoop.c:176",
+      "src": "d2_RunWorldHudLoop:116",
       "doc": "The player presses the build button in the info panel."
     },
     {
       "from": "build-menu",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop.c:177",
+      "src": "d2_RunWorldHudLoop:117",
       "doc": "The player has closed the build menu and is back in the town view."
     },
     {
@@ -199,7 +198,7 @@
         "d2_DispatchTutorialEvent",
         "d2_EnterGebaeudeInterior"
       ],
-      "src": "d2_RunWorldHudLoop.c:187",
+      "src": "d2_RunWorldHudLoop:127",
       "doc": "The player clicks the selected building to go inside, and it has an interior the player may enter."
     },
     {
@@ -212,7 +211,7 @@
         "gm_RunGebaeudeVisit"
       ],
       "doc": "Also taken when the building has an interior but tutorial event 0x1b was refused.",
-      "src": "d2_RunWorldHudLoop.c:190"
+      "src": "d2_RunWorldHudLoop:130"
     },
     {
       "from": "town",
@@ -221,7 +220,7 @@
       "actions": [
         "insidePending = 1"
       ],
-      "src": "d2_RunWorldHudLoop.c:201",
+      "src": "d2_RunWorldHudLoop:141",
       "doc": "Another part of the game asks the town view to walk into a building."
     },
     {
@@ -235,7 +234,7 @@
       "calls": [
         "d3_FocusCameraOnEntity"
       ],
-      "src": "d2_RunWorldHudLoop.c:225",
+      "src": "d2_RunWorldHudLoop:165",
       "doc": "The requested building has no entry object, so the camera only centres on it."
     },
     {
@@ -246,7 +245,7 @@
       "actions": [
         "insidePending = 0"
       ],
-      "src": "d2_RunWorldHudLoop.c:205",
+      "src": "d2_RunWorldHudLoop:145",
       "doc": "The requested building is locked, so the request is dropped."
     },
     {
@@ -259,7 +258,7 @@
         "d2_EnterGebaeudeInterior"
       ],
       "doc": "The flag is not cleared on this path.",
-      "src": "d2_RunWorldHudLoop.c:209"
+      "src": "d2_RunWorldHudLoop:149"
     },
     {
       "from": "town",
@@ -271,7 +270,7 @@
         "gm_RunGebaeudeVisit"
       ],
       "doc": "The flag is not cleared on this path.",
-      "src": "d2_RunWorldHudLoop.c:213"
+      "src": "d2_RunWorldHudLoop:153"
     },
     {
       "from": "town",
@@ -284,7 +283,7 @@
       "calls": [
         "d3_FocusCameraOnEntity"
       ],
-      "src": "d2_RunWorldHudLoop.c:217",
+      "src": "d2_RunWorldHudLoop:157",
       "doc": "The requested building is a warehouse, which has no visit screen, so the camera only centres on it."
     },
     {
@@ -295,20 +294,20 @@
         "d3_FocusCameraOnEntity"
       ],
       "doc": "Needs the right button up and no active camera animation.",
-      "src": "d2_RunWorldHudLoop.c:173"
+      "src": "d2_RunWorldHudLoop:113"
     },
     {
       "from": "interior",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop.c:231",
+      "src": "d2_RunWorldHudLoop:171",
       "doc": "The player has left the building interior."
     },
     {
       "from": "visit",
       "to": "town",
       "event": "returned",
-      "src": "d2_RunWorldHudLoop.c:231",
+      "src": "d2_RunWorldHudLoop:171",
       "doc": "The building visit has ended."
     },
     {
@@ -326,7 +325,7 @@
         "io_SetMouseCursorPos",
         "main_RunFrameLoop"
       ],
-      "src": "d2_RunWorldHudLoop.c:233",
+      "src": "d2_RunWorldHudLoop:173",
       "doc": "The town view frame loop reports that it is finished; this function does not show why."
     }
   ],

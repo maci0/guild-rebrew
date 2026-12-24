@@ -92,13 +92,13 @@ stateDiagram-v2
 | 15 | 5 Threatening, then loot | tick | `target_found && house_entity_found && !(home_found && victim_unprotected)` | Freed | No loot. If the home building exists the actors still walk home and crime 0x17 is recorded. Texts 0x19e7 (raider) and 0x19e9 (victim) go to player types 6 and 7. | `result = 2`<br>`crime_recorded = home_found` | `he_HasNoActiveAction0x62` `he_MessageBoxQuickjump` `he_FreeAction` | `0x0056fb59` |
 | 16 | -1 Abort | tick |  | Freed | Each existing actor has its actions cancelled, walks to the home building (or to -1 if it is missing) and is unbound from the slot. | `result = result ? result : 4` | `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `0x0056fc30` |
 | 17 | -2 Cancelled | tick |  | Freed | Same cleanup as -1 (shared jump table target 0x56fb7e). | `result = result ? result : 4` | `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `he_FreeAction` | `0x0056fc30` |
-| 18 | 0 Set out | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 19 | 1 Walking to target | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 20 | 2 Arrived, patrol check | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 21 | 3 Caught, wait for crime record | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 22 | 4 Held by patrol | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 23 | 5 Threatening, then loot | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 24 | -1 Abort | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 18 | 0 Set out | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 19 | 1 Walking to target | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 20 | 2 Arrived, patrol check | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 21 | 3 Caught, wait for crime record | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 22 | 4 Held by patrol | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 23 | 5 Threatening, then loot | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 24 | -1 Abort | cancel |  | -2 Cancelled | The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called. |  |  | `he_CancelInvalidBuildingAction:41` |
 
 ## Events
 
@@ -133,8 +133,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch that leads to he_FreeAction. The C body in he_RunRaubzug.c agrees with that control flow. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.
-- No state tests the due time in this function; the states only write +0x52. he_RunDueActions (he_RunDueActions.c:23) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.
+- The machine was read from the native code of GOLDTL (3556 bytes): dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch that leads to he_FreeAction. The C body in he_RunRaubzug agrees with that control flow. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.
+- No state tests the due time in this function; the states only write +0x52. he_RunDueActions (he_RunDueActions:9) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.
 - In state 2, when the target building is missing, the native code still runs the actor loop with a null building pointer (0x56f1bc).
 - GOLD 0x00566ad0 is 12 bytes larger (3568). Disassembled: its 1160 instructions equal GOLDTL apart from addresses and the CRT helpers; the extra 12 bytes are nop padding at 0x005678b4 and the constants 0.35 and 0.1 are equal. GOLDDETL 0x00554e40 has the same size as GOLDTL.
-- he_InitRaubzug is the creation handler for kind 0x75 (he_RegisterActionHandlers.c:290).
+- he_InitRaubzug is the creation handler for kind 0x75 (he_RegisterActionHandlers:163).

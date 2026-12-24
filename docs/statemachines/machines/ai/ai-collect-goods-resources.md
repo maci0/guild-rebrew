@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | call |  | Weapon requests added | The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0. | `request_count = new_weapon_ids`<br>`incoming_counted = 0` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:48` |
-| 1 | Weapon requests added | step |  | Armor requests added | The armor list is walked the same way. | `request_count += new_armor_ids` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:72` |
-| 2 | Armor requests added | step |  | Not running | For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request. | `incoming_counted = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectGoodsResources.c:96` |
+| 0 | Not running | call |  | Weapon requests added | The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0. | `request_count = new_weapon_ids`<br>`incoming_counted = 0` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources:13` |
+| 1 | Weapon requests added | step |  | Armor requests added | The armor list is walked the same way. | `request_count += new_armor_ids` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources:37` |
+| 2 | Armor requests added | step |  | Not running | For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request. | `incoming_counted = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectGoodsResources:61` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 ## Notes
 
 - RELOC match, so the C source is the evidence. Addresses: GOLD 0x00486180, GOLDDE 0x00486190, GOLDTL 0x00485650 and GOLDDETL 0x00474600.
-- Line 94 prices an armor request with ai_WeaponGoodsIds[j], the weapon id at the same index, not with the armor id.
+- ai_CollectGoodsResources:51 prices an armor request with ai_WeaponGoodsIds[j], the weapon id at the same index, not with the armor id.
 - The function does not reset ai_ResourceCount and does not check the 0x80 row limit of ai_ResourceRequests.
 - Callers confirmed natively: ai_CalcMeisterWache 0x00480370 (after zeroing both counters at 0x00480364 and 0x0048036a, followed by ai_PlanMeisterSupplies, ai_ArmMeisterWorkers, ai_MeisterCollectTrans and ai_MeisterTrade at 0x00480395), ai_CalcMeisterDiebe 0x0048144b and ai_CalcMeisterRaeuber 0x00482407. Only these call sites were read in the three callers. The rest of those functions is not covered here.
-- ai_PlanMeisterSupplies rewrites entries of ai_WeaponGoodsIds (ai_PlanMeisterSupplies.c:44), so the lists are not constant. That function is outside this assignment.
+- ai_PlanMeisterSupplies rewrites entries of ai_WeaponGoodsIds (ai_PlanMeisterSupplies:32), so the lists are not constant. That function is outside this assignment.

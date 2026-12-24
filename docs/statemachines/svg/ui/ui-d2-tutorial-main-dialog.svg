@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1132 516" width="1132" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-main-dialog" data-body="0 74 1132 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1132 516" width="1132" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-main-dialog" data-key="9c1cf701e6e0" data-body="0 74 1132 442">
 <title id="t">Tutorial main dialog: open and wait for continue</title><desc id="d">The tutorial explains each step in a popup with spoken text and a continue button. d2_OpenTutorialMainDialog creates the popup once, d2_PollTutorialVoiceDone is polled every frame and reports when the player pressed continue or Enter, stopping the voice.</desc>
 <style>
 .fa-bg{fill:#0a1130}

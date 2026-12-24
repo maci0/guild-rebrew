@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunChooseOpponentsDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunChooseOpponentsDialog.c",
    "module": "GOLDTL",
    "va": "0x0053eb60",
    "status": "RELOC",
@@ -87,7 +86,7 @@
     "d2_SetValueGaugeStepLabels"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:50"
+   "src": "d2_RunChooseOpponentsDialog:11"
   },
   {
    "from": "open",
@@ -101,7 +100,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player confirms the opponent settings.",
-   "src": "d2_RunChooseOpponentsDialog.c:79"
+   "src": "d2_RunChooseOpponentsDialog:40"
   },
   {
    "from": "open",
@@ -115,7 +114,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:78"
+   "src": "d2_RunChooseOpponentsDialog:39"
   },
   {
    "from": "open",
@@ -129,12 +128,12 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:78"
+   "src": "d2_RunChooseOpponentsDialog:39"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "There is no cancel path: every exit stores the values (lines 98 to 100).",
+  "There is no cancel path: every exit stores the values (d2_RunChooseOpponentsDialog:44-46).",
   "GOLD uses accept action 0; this machine follows the GoldTL and GoldDETL body."
  ]
 }

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartGraveyardOwner",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartGraveyardOwner.c",
       "module": "GOLDTL",
       "va": "0x0048fc30",
       "status": "RELOC",
@@ -195,7 +194,7 @@
         "ret = 0",
         "plan = -1"
       ],
-      "src": "ai_StartGraveyardOwner.c:43",
+      "src": "ai_StartGraveyardOwner:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -206,7 +205,7 @@
         "ret = 0",
         "plan = -1"
       ],
-      "src": "ai_StartGraveyardOwner.c:43",
+      "src": "ai_StartGraveyardOwner:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -217,7 +216,7 @@
         "ret = 0",
         "plan = -1"
       ],
-      "src": "ai_StartGraveyardOwner.c:43",
+      "src": "ai_StartGraveyardOwner:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -225,13 +224,13 @@
       "to": "rejected",
       "guard": "a3 != 0",
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:60",
+      "src": "ai_StartGraveyardOwner:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-a3",
       "to": "c-a1",
-      "src": "ai_StartGraveyardOwner.c:60",
+      "src": "ai_StartGraveyardOwner:18",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -239,13 +238,13 @@
       "to": "rejected",
       "guard": "a1 != 0x3d && a1 != 0",
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:63",
+      "src": "ai_StartGraveyardOwner:21",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-a1",
       "to": "c-kind",
-      "src": "ai_StartGraveyardOwner.c:63",
+      "src": "ai_StartGraveyardOwner:21",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -253,13 +252,13 @@
       "to": "rejected",
       "guard": "kind3",
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:66",
+      "src": "ai_StartGraveyardOwner:24",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-kind",
       "to": "c-stat",
-      "src": "ai_StartGraveyardOwner.c:66",
+      "src": "ai_StartGraveyardOwner:24",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -270,13 +269,13 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:69",
+      "src": "ai_StartGraveyardOwner:27",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-stat",
       "to": "c-target",
-      "src": "ai_StartGraveyardOwner.c:69",
+      "src": "ai_StartGraveyardOwner:27",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -288,7 +287,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:73",
+      "src": "ai_StartGraveyardOwner:31",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -305,7 +304,7 @@
         "ai_PlanDeathPact",
         "gm_RandomMod"
       ],
-      "src": "ai_StartGraveyardOwner.c:80",
+      "src": "ai_StartGraveyardOwner:38",
       "doc": "The graveyard exists. All four planners are asked what they could do."
     },
     {
@@ -317,7 +316,7 @@
         "ret = 0x3d"
       ],
       "returns": "0x3d",
-      "src": "ai_StartGraveyardOwner.c:86",
+      "src": "ai_StartGraveyardOwner:44",
       "doc": "This planner has a feasible plan and its request records are returned."
     },
     {
@@ -328,14 +327,14 @@
         "n--",
         "k = (k + 1) % 4"
       ],
-      "src": "ai_StartGraveyardOwner.c:91",
+      "src": "ai_StartGraveyardOwner:49",
       "doc": "This planner has nothing, so the next one is tried."
     },
     {
       "from": "c-probe",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartGraveyardOwner.c:94",
+      "src": "ai_StartGraveyardOwner:52",
       "doc": "None of the four graveyard actions is feasible."
     }
   ],

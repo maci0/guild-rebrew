@@ -8,7 +8,6 @@
   "summary": "init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c",
       "function": "init_SetPflanzenMap",
       "module": "GOLDTL",
       "va": "0x004bcf20",

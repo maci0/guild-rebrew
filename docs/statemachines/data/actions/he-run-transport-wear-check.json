@@ -8,14 +8,12 @@
   "stateVar": "action[0xf1]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunTransport.c",
       "function": "he_RunTransport",
       "module": "GOLDTL",
       "va": "0x0055ea30",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportEntry.c",
       "function": "he_StepTransportEntry",
       "module": "GOLDTL",
       "va": "0x0055e4a0",
@@ -174,7 +172,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:204",
+      "src": "he_StepTransportEntry:154",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     },
     {
@@ -184,7 +182,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:204",
+      "src": "he_StepTransportEntry:154",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     },
     {
@@ -194,7 +192,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:204",
+      "src": "he_StepTransportEntry:154",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     }
   ],

@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "ai_PushActiveMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c",
       "module": "GOLDTL",
       "va": "0x00495120",
       "basis": "source"
     },
     {
       "function": "ai_PopActiveMethod",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c",
       "module": "GOLDTL",
       "va": "0x00495140",
       "basis": "source"
     },
     {
       "function": "ai_IsMethodActive",
-      "file": "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c",
       "module": "GOLDTL",
       "va": "0x00495150",
       "basis": "source"
@@ -94,7 +91,7 @@
         "count++"
       ],
       "doc": "The id is written at index count and the count grows.",
-      "src": "ai_PushActiveMethod.c:19"
+      "src": "ai_PushActiveMethod:5"
     },
     {
       "from": "nested",
@@ -104,7 +101,7 @@
         "count++"
       ],
       "doc": "A helper asks for its own prerequisite: one level deeper.",
-      "src": "ai_PushActiveMethod.c:19"
+      "src": "ai_PushActiveMethod:5"
     },
     {
       "from": "nested",
@@ -115,7 +112,7 @@
         "count--"
       ],
       "doc": "A nested helper has answered; the outer one is still active.",
-      "src": "ai_PopActiveMethod.c:8"
+      "src": "ai_PopActiveMethod:3"
     },
     {
       "from": "nested",
@@ -125,7 +122,7 @@
         "count--"
       ],
       "doc": "The outermost helper has answered.",
-      "src": "ai_PopActiveMethod.c:8"
+      "src": "ai_PopActiveMethod:3"
     },
     {
       "from": "empty",
@@ -136,7 +133,7 @@
       ],
       "returns": "0",
       "doc": "Nothing is active, the answer is always no.",
-      "src": "ai_IsMethodActive.c:16"
+      "src": "ai_IsMethodActive:7"
     },
     {
       "from": "nested",
@@ -147,7 +144,7 @@
       ],
       "returns": "found",
       "doc": "The answer is yes when the id is on the stack.",
-      "src": "ai_IsMethodActive.c:17"
+      "src": "ai_IsMethodActive:8"
     }
   ],
   "notes": [

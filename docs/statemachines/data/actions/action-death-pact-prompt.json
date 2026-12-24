@@ -9,35 +9,30 @@
   "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_HandleDeathPactPrompt.c",
       "function": "he_HandleDeathPactPrompt",
       "module": "GOLDTL",
       "va": "0x00579460",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
       "function": "he_StartDeathPactPrompt",
       "module": "GOLDTL",
       "va": "0x00579320",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
       "function": "he_AcceptDeathPactPayment",
       "module": "GOLDTL",
       "va": "0x00579390",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c",
       "function": "he_DeclineDeathPactPayment",
       "module": "GOLDTL",
       "va": "0x00579410",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
       "function": "he_RunQueuedActions",
       "module": "GOLDTL",
       "va": "0x00546d90",
@@ -142,7 +137,7 @@
     {
       "id": "tick",
       "label": "he_HandleDeathPactPrompt()",
-      "doc": "One dispatch from he_RunQueuedActions (he_RunQueuedActions.c:18), which steps every record in he_ActiveActions regardless of the due time."
+      "doc": "One dispatch from he_RunQueuedActions (he_RunQueuedActions:10), which steps every record in he_ActiveActions regardless of the due time."
     },
     {
       "id": "cancel",
@@ -195,7 +190,7 @@
         "gm_AddTime"
       ],
       "doc": "Late in the day: due = now + 24 hours, then the hour word of the due time is set to 0xc.",
-      "src": "he_AcceptDeathPactPayment.c:20"
+      "src": "he_StartDeathPactPrompt:5"
     },
     {
       "from": "requested",
@@ -208,20 +203,20 @@
         "gm_AddTime"
       ],
       "doc": "The player has six hours to answer the demand of the pact with death. due = now + 6 hours.",
-      "src": "he_AcceptDeathPactPayment.c:25"
+      "src": "he_StartDeathPactPrompt:10"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
     },
     {
@@ -236,7 +231,7 @@
         "he_FreeAction"
       ],
       "doc": "The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record.",
-      "src": "he_HandleDeathPactPrompt.c:45"
+      "src": "he_HandleDeathPactPrompt:11"
     },
     {
       "from": "s0",
@@ -250,7 +245,7 @@
         "he_FreeAction"
       ],
       "doc": "The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call.",
-      "src": "he_HandleDeathPactPrompt.c:42"
+      "src": "he_HandleDeathPactPrompt:8"
     },
     {
       "from": "s0",
@@ -264,7 +259,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:58",
+      "src": "he_HandleDeathPactPrompt:24",
       "doc": "No popup slot could be created for the demand, so the record is freed without asking."
     },
     {
@@ -279,7 +274,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09.",
-      "src": "he_HandleDeathPactPrompt.c:66"
+      "src": "he_HandleDeathPactPrompt:32"
     },
     {
       "from": "s1",
@@ -293,7 +288,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:42",
+      "src": "he_HandleDeathPactPrompt:8",
       "doc": "The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer."
     },
     {
@@ -309,7 +304,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:69",
+      "src": "he_HandleDeathPactPrompt:35",
       "doc": "The player did not answer in time. This counts as a refusal and the collector's owner is told so."
     },
     {
@@ -318,7 +313,7 @@
       "event": "tick",
       "guard": "popup_lost",
       "doc": "The popup slot is gone; state 0 recreates it on the next tick.",
-      "src": "he_HandleDeathPactPrompt.c:76"
+      "src": "he_HandleDeathPactPrompt:42"
     },
     {
       "from": "s1",
@@ -326,7 +321,7 @@
       "event": "tick",
       "guard": "!prompt_active || button == -1",
       "doc": "The player has not decided yet, or another popup is active. The demand stays open.",
-      "src": "he_HandleDeathPactPrompt.c:79"
+      "src": "he_HandleDeathPactPrompt:45"
     },
     {
       "from": "s1",
@@ -342,7 +337,7 @@
         "he_FreeAction"
       ],
       "doc": "The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets flag bit 0x1 of the payer's byte +0x1cc, message 0x40fe is posted.",
-      "src": "he_HandleDeathPactPrompt.c:82"
+      "src": "he_HandleDeathPactPrompt:48"
     },
     {
       "from": "s1",
@@ -358,19 +353,19 @@
         "he_FreeAction"
       ],
       "doc": "The player refuses and pays nothing. Message 0x40ff reports the refusal.",
-      "src": "he_HandleDeathPactPrompt.c:88"
+      "src": "he_HandleDeathPactPrompt:54"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "Any other button value is ignored.",
-      "src": "he_HandleDeathPactPrompt.c:93"
+      "src": "he_HandleDeathPactPrompt:59"
     }
   ],
   "notes": [
     "GOLD (0x00570fc0) accepts on d2_DialogButtonAction == 0, GoldTL and GoldDETL on 2 (DEATH_PACT_ACCEPT in the source). The model uses the GoldTL value.",
-    "he_StartDeathPactPrompt is defined in he_AcceptDeathPactPayment.c.",
+    "he_StartDeathPactPrompt is defined in he_AcceptDeathPactPayment.",
     "The creating request (he_RunDeathPact, 0x005791ca) sets flags to 9. Bit 8 puts the record into he_ActiveActions and excludes it from he_RunDueActions ((flags & 0x18) == 0 test), so +0x52 acts only as the answer deadline."
   ]
 }

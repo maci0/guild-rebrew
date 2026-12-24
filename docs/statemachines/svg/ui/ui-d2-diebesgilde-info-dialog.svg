@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 558" width="441" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-diebesgilde-info-dialog" data-body="0 74 441 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 558" width="441" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-diebesgilde-info-dialog" data-key="2b33c9fd3c79" data-body="0 74 441 484">
 <title id="t">Diebesgilde info list</title><desc id="d">List in the Diebesgilde (thieves' guild) of up to eight linked objects of kind 0xca, each shown with its target building and loot value. The button removes the selected entry and rebuilds the list.</desc>
 <style>
 .fa-bg{fill:#0a1130}

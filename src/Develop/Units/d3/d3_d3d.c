@@ -1,5 +1,13 @@
+/* The Direct3D device: DirectX 7 in 1.06, DirectX 8 in the Transform and Lighting version. The two
+ * versions share no function, but their variables follow the same plan. */
+/* clang-format off */
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/Units/d3/d3_d3d.h"
-
+#include <string.h>
+#include <stdio.h>
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d_device.h"
@@ -9,11 +17,77 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
-
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <windows.h>
+/* clang-format on */
+
+#ifdef REBREW_GOLD
+#define OPTION_STATE(state, value, line, expression)                                                                   \
+	do {                                                                                                               \
+		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
+		if (d3d_LastResult != 0)                                                                                       \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
+	} while (0)
+#define OPTION_STAGE(state, value, line, expression)                                                                   \
+	do {                                                                                                               \
+		d3d_LastResult = ((D3D_OPTION_STAGE) (*(void***) d3d_Device)[40])(d3d_Device, 0, (state), (value));            \
+		if (d3d_LastResult != 0)                                                                                       \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
+	} while (0)
+#define SET_BLEND_STATE(state, value, line, expression)                                                                \
+	do {                                                                                                               \
+		d3d_LastResult = ((D3D_BLEND_METHOD) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
+		if (d3d_LastResult != 0)                                                                                       \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
+	} while (0)
+#define TEX_VTBL(t) (*(int**) (t))
+
+/* Same 16-byte GUID view as d3_ParseGuid.c. */
+typedef struct {
+	unsigned long d1;
+	unsigned short d2;
+	unsigned short d3;
+	unsigned char d4[8];
+} Guid;
+
+typedef struct Vec4Words {
+	int a;
+	int b;
+	int c;
+	int d;
+} Vec4Words;
+
+typedef int(__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
+
+typedef int(__stdcall* D3D_OPTION_STATE)(void*, unsigned int, unsigned int);
+
+typedef int(__stdcall* D3D_OPTION_STAGE)(void*, unsigned int, unsigned int, unsigned int);
+
+/* D3DVIEWPORT2 (DirectX 6), SIZE 0x2c. */
+typedef struct D3D_VIEWPORT2 {
+	unsigned int size;
+	unsigned int x;
+	unsigned int y;
+	unsigned int width;
+	unsigned int height;
+	float clipX;
+	float clipY;
+	float clipWidth;
+	float clipHeight;
+	float minZ;
+	float maxZ;
+} D3D_VIEWPORT2;
+
+typedef int(__stdcall* D3D_SET_VIEWPORT2)(void*, D3D_VIEWPORT2*);
+
+typedef int(__stdcall* D3D_SET_TRANSFORM)(void*, int, float (*)[4]);
+
+typedef int(__stdcall* D3D_BEGIN_METHOD)(void*);
+
+typedef int(__stdcall* D3D_STATE_METHOD)(void*, int, int);
+
+typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
+
 extern unsigned char dd_BlueBits;
 extern unsigned char dd_GreenBits;
 extern unsigned char dd_RedBits;
@@ -25,10 +99,98 @@ extern int __stdcall dd_EnumDevicesCallback(
 	unsigned char* capsB,
 	int depth
 );
+char d3_ParseGuid(const char*, Guid*);
+int io_ReadRegistryString(HKEY, const char*, char*);
+#else
+struct D3D_DEV_CTX;
 
-extern unsigned int g_6334a0;
-unsigned char d3d_HasMultitexture;
-unsigned int d3d_MinMipExtent = 4;
+struct D3D_DEV_CTX_VTBL {
+	char pad0[0x94];
+	long(__stdcall* SetTransform)(struct D3D_DEV_CTX*, int, const float*);
+	char pad98[0xa0 - 0x98];
+	long(__stdcall* SetViewport)(struct D3D_DEV_CTX*, const void*);
+};
+
+struct D3D_DEV_CTX {
+	struct D3D_DEV_CTX_VTBL* vtbl;
+};
+
+struct D3D_VIEWPORT8 {
+	unsigned long x;
+	unsigned long y;
+	unsigned long width;
+	unsigned long height;
+	float min_z;
+	float max_z;
+};
+
+typedef int(__stdcall* Fn3)(void* self, int a, int b);
+
+struct D3DTexture8Com;
+
+/* SIZE 0xc */
+struct D3DTexture8ComVtbl {
+	long(__stdcall* QueryInterface)(struct D3DTexture8Com*, void*, void**);
+	unsigned long(__stdcall* AddRef)(struct D3DTexture8Com*);
+	unsigned long(__stdcall* Release)(struct D3DTexture8Com*);
+};
+
+/* SIZE 0x4 */
+struct D3DTexture8Com {
+	struct D3DTexture8ComVtbl* vtbl;
+};
+
+typedef int(__stdcall* D3_TEXTURE_RELEASE_FN)(void* self);
+
+typedef long(__stdcall* D3_SCENE_METHOD_FN)(D3D_DEVICE_VIEW*);
+
+typedef long(__stdcall* D3_TEXTURE_SET_FN)(D3D_DEVICE_VIEW*, int, int);
+
+typedef int(__stdcall* Fn1)(void* self);
+
+typedef int(__stdcall* Fn4)(void* self, int a, int b, int c);
+
+float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
+void __stdcall D3DXFilterTexture(void*, int, int, int);
+extern unsigned long d3_LastReleaseRefCount;
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+long __stdcall D3DXCreateTextureFromFileInMemoryEx(
+	void*,
+	void*,
+	unsigned int,
+	unsigned int,
+	unsigned int,
+	unsigned int,
+	unsigned long,
+	int,
+	int,
+	unsigned long,
+	unsigned long,
+	unsigned long,
+	void*,
+	void*,
+	struct D3DTexture8Com**
+);
+long __stdcall D3DXCreateTexture(
+	void* device,
+	int width,
+	int height,
+	int mip_levels,
+	int usage,
+	int format,
+	int pool,
+	void** texture_out
+);
+void io_WriteRegistryDword(int, const char*, int);
+int io_ReadRegistryString(int h, const char* name, char* out);
+int _strcmpi(const char* a, const char* b);
+#endif
+
+/* The smallest edge of a mip level; the Transform and Lighting version no longer uses it. */
+/* ADDRESS: GOLD 0x005f942c */
+unsigned int d3d_MinMipSize = 4;
+#ifdef REBREW_GOLD
+/* Viewport last sent to the device. */
 float d3d_ViewportWidth = -1.0f;
 float d3d_ViewportHeight = -1.0f;
 float d3d_ViewportX = -1.0f;
@@ -37,7 +199,61 @@ float d3d_ViewportNearClip = -1.0f;
 float d3d_ViewportFarClip = -1.0f;
 /* Set while a scene writes depth; blending then turns depth writes off. */
 unsigned char d3d_BlendDisablesZWrite = 1;
+void* d3d_VertexBuffer = 0;
+void* d3d_D3D = 0;
+void* d3d_Device = 0;
+void* d3d_Viewport = 0;
+void* d3d_ZBuffer = 0;
+#else
+/* Viewport and projection last sent to the device. */
+float d3_CachedViewportWidth = -1.0f;
+float d3_CachedViewportHeight = -1.0f;
+float d3_CachedViewportX = -1.0f;
+float d3_CachedViewportY = -1.0f;
+float d3_CachedProjZNear = -1.0f;
+float d3_CachedProjZFar = -1.0f;
+float d3_CachedProjFov = -1.0f;
+float d3_CachedProjAspect = -1.0f;
+char d3_LightingEnabled = 1;
+#endif
+/* No function of any client names these 8 bytes; type, number and names are unknown. */
+int d3d_Unused1 = 0;
+int d3d_Unused2 = 0;
+unsigned char d3_TextureMipSkip = 0;
+unsigned char d3_WBufferEnabled = 0;
+/* Render state last sent to the device. */
+#ifdef REBREW_GOLD
+unsigned char d3d_balpha = 0;
+unsigned char d3d_AdditiveBlend = 0;
+unsigned char d3d_ColorKeyMode = 0;
+unsigned char d3d_ColorKeyEnabled = 0;
+unsigned char d3d_AlternateBlend = 0;
+unsigned char d3d_OptionsCached = 0;
+unsigned char d3d_HasMultitexture = 0;
+int d3d_ZBufferMemoryCaps;
+D3D_TEX_FORMATS d3d_UsedZBufferFormat;
+D3D_RENDER_OPTIONS d3d_AppliedOptions;
+DD_DEVICE d3d_UsedCard;
+D3D_TEX_FORMATS d3d_UsedTexFormat;
+D3D_TL_VERTEX d3d_PrecacheBuffer[3];
+#else
+char d3_RenderAmbientOnly = 0;
+unsigned char d3_AdditiveBlendActive = 0;
+unsigned char d3_AlphaTestActive = 0;
+unsigned char d3_ScenePassFogActive = 0;
+unsigned char d3_CullDisabled = 0;
+unsigned char d3_SphereEnvMapActive = 0;
+char d3_ReflectionPassActive = 0;
+unsigned char d3_AnisotropicFilterEnabled = 0;
+D3_DISPLAY_CONFIG d3_RenderQualityFlags;
+float d3_CachedMaterialAlpha;
+int d3_CachedMaterialColor;
+char d3_D3DViewport[sizeof(struct D3D_VIEWPORT8)];
+float d3_ProjectionMatrix[16];
+char d3_CachedMaterialFlags;
+#endif
 
+#ifdef REBREW_GOLD
 /* Inferred inline helpers of d3d_SelectTexturePixelFormat. */
 __inline static int d3d_BitsDistance(unsigned int bits, unsigned int wanted)
 {
@@ -238,10 +454,6 @@ int __stdcall d3d_SelectTexturePixelFormat(D3D_PIXEL_FORMAT* format, D3D_TEX_FOR
 	return 1;
 }
 
-/* clang-format off */
-#include "Develop/Units/d3/d3_d3d.h"
-/* clang-format on */
-
 /* Inferred name: enumerates and publishes the selected texture pixel formats. */
 /* ADDRESS: GOLD 0x00435c50 */
 /* ADDRESS: GOLDDE 0x00435c50 */
@@ -314,22 +526,6 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 									d3d_UsedTexFormat.format.green_mask == d3d_UsedTexFormat.alpha_format.green_mask &&
 									d3d_UsedTexFormat.format.blue_mask == d3d_UsedTexFormat.alpha_format.blue_mask;
 }
-
-/* clang-format off */
-#include "Develop/Units/d3/client_d3_dialog.h"
-/* clang-format on */
-
-/* Same 16-byte GUID view as d3_ParseGuid.c. */
-typedef struct {
-	unsigned long d1;
-	unsigned short d2;
-	unsigned short d3;
-	unsigned char d4[8];
-} Guid;
-int io_OpenRegistryKey(const char*, int);
-int io_ReadRegistryString(HKEY, const char*, char*);
-void io_CloseRegistryKey(int);
-char d3_ParseGuid(const char*, Guid*);
 
 /* Inferred name: selects an enumerated Direct3D device and publishes its caps. */
 /* ADDRESS: GOLD 0x00435d70 */
@@ -456,15 +652,6 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 	return 1;
 }
 
-typedef struct Vec4Words {
-	int a;
-	int b;
-	int c;
-	int d;
-} Vec4Words;
-
-typedef int(__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
-
 /* ADDRESS: GOLD 0x00435fb0 */
 /* ADDRESS: GOLDDE 0x00435fb0 */
 void d3_ClearViewport(void)
@@ -496,7 +683,7 @@ void d3_ClearViewport(void)
 
 		if ((d3d_LastResult = ((int(__stdcall*)(void*, int, int*, int, int, float, int))(
 				 *(void***) d3d_Viewport
-			 )[20])(d3d_Viewport, 1, mr, flags, g_6334a0, 1.0f, 0)) != 0) {
+			 )[20])(d3d_Viewport, 1, mr, flags, d3_FogColor, 1.0f, 0)) != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d3\\d3_d3d.c",
 				0x145,
@@ -583,42 +770,6 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 	return 1;
 }
 
-#if !defined(REBREW_GOLD)
-/* Inferred function name; native unit and buffer name are attested. */
-void d3_PrecacheTexture(void* t)
-{
-	int result;
-	void* device;
-
-	if (t == 0) {
-		return;
-	}
-	device = d3d_Device;
-	result = ((int(__stdcall*)(void*, int, void*))(*(void***) device)[38])(device, 0, t);
-	d3d_LastResult = result;
-	if (result != 0) {
-		d3d_LogResultError(
-			"D:\\develop\\Units\\d3\\d3_d3d.c",
-			0x167,
-			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t)"
-		);
-	}
-	device = d3d_Device;
-	result = ((int(__stdcall*)(void*, int, int, void*, int, int))(
-		*(void***) device
-	)[28])(device, 4, 0x1c4, d3d_PrecacheBuffer, 3, 0);
-	d3d_LastResult = result;
-	if (result != 0) {
-		d3d_LogResultError(
-			"D:\\develop\\Units\\d3\\d3_d3d.c",
-			0x168,
-			"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, "
-			"(void*)d3d_PrecacheBuffer, 3, 0)"
-		);
-	}
-}
-#endif
-
 /* ADDRESS: GOLD 0x004360e0 */
 /* ADDRESS: GOLDDE 0x004360e0 */
 void d3_PrecacheTexture(void* texture)
@@ -656,7 +807,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	int i;
 
 	d3_WBufferEnabled = 0;
-	d3d_MinMipExtent = 4;
+	d3d_MinMipSize = 4;
 	d3_TextureMipSkip = 0;
 	d3d_balpha = 0;
 	d3d_AdditiveBlend = 0;
@@ -671,11 +822,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	d3d_ViewportFarClip = -1.0f;
 	d3d_ViewportNearClip = -1.0f;
 	if (d3d_UsedCard.info.zBuffer) {
-		d3d_UsedZBufferFormat[0] = depthBits;
+		d3d_UsedZBufferFormat.bits = depthBits;
 		object = d3d_D3D;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*, void*, void*))(
 			*(void***) object
-		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_SelectDepthPixelFormat, d3d_UsedZBufferFormat);
+		)[10])(object, &d3d_UsedCard.guid, (void*) d3d_SelectDepthPixelFormat, &d3d_UsedZBufferFormat);
 		if (d3d_LastResult != 0) {
 			d3d_LogResultError(
 				"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -736,7 +887,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (dst2);
-				const char* copy_src_ = (const char*) &d3d_UsedZBufferFormat[2];
+				const char* copy_src_ = (const char*) &d3d_UsedZBufferFormat.format;
 				int copy_len_ = (int) (n2);
 
 				while (copy_len_-- > 0) {
@@ -895,23 +1046,6 @@ void d3d_DrawTriangleList(int a, int b, unsigned int c)
 		}
 	}
 }
-
-#include <string.h>
-
-typedef int(__stdcall* D3D_OPTION_STATE)(void*, unsigned int, unsigned int);
-typedef int(__stdcall* D3D_OPTION_STAGE)(void*, unsigned int, unsigned int, unsigned int);
-#define OPTION_STATE(state, value, line, expression)                                                                   \
-	do {                                                                                                               \
-		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
-		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
-	} while (0)
-#define OPTION_STAGE(state, value, line, expression)                                                                   \
-	do {                                                                                                               \
-		d3d_LastResult = ((D3D_OPTION_STAGE) (*(void***) d3d_Device)[40])(d3d_Device, 0, (state), (value));            \
-		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
-	} while (0)
 
 /* Inferred name: initializes or updates the native 12-byte render-option cache. */
 /* ADDRESS: GOLD 0x00436560 */
@@ -1284,26 +1418,6 @@ void d3d_ApplyRenderOptions(D3D_RENDER_OPTIONS* options)
 		}
 	}
 }
-#undef OPTION_STATE
-#undef OPTION_STAGE
-
-/* D3DVIEWPORT2 (DirectX 6), SIZE 0x2c. */
-typedef struct D3D_VIEWPORT2 {
-	unsigned int size;
-	unsigned int x;
-	unsigned int y;
-	unsigned int width;
-	unsigned int height;
-	float clipX;
-	float clipY;
-	float clipWidth;
-	float clipHeight;
-	float minZ;
-	float maxZ;
-} D3D_VIEWPORT2;
-
-typedef int(__stdcall* D3D_SET_VIEWPORT2)(void*, D3D_VIEWPORT2*);
-typedef int(__stdcall* D3D_SET_TRANSFORM)(void*, int, float (*)[4]);
 
 /* Inferred name: updates the native viewport and cached projection transforms. */
 /* ADDRESS: GOLD 0x00436de0 */
@@ -1534,12 +1648,6 @@ void d3d_ReleaseRenderDevice(void)
 	}
 	d3_WBufferEnabled = 0;
 }
-
-#include "Develop/Units/Error/error_message.h"
-#include "Develop/Units/d3/d3_d3d.h"
-
-void d3_ScaleSurface(unsigned int*, unsigned int*);
-#define TEX_VTBL(t) (*(int**) (t))
 
 /* ADDRESS: GOLD 0x004371d0 */
 /* ADDRESS: GOLDDE 0x004371d0 */
@@ -2175,13 +2283,13 @@ void d3d_LoadTextureResources(
 		d3d_LogResultError(("D:\\develop\\Units\\d3\\d3_d3d.c"), 0x391, ("loadt->lpVtbl->Unlock(loadt, NULL)"));
 	}
 	if (((mip.mainDesc[2] > mip.mainDesc[3] ? mip.mainDesc[2] : mip.mainDesc[3]) >> mipmap_limit_or_level) >=
-		d3d_MinMipExtent) {
+		d3d_MinMipSize) {
 		mipmap_level_count = mipmap_limit_or_level + 1;
 	}
 	else {
 		remaining_extent = mip.mainDesc[2] > mip.mainDesc[3] ? mip.mainDesc[2] : mip.mainDesc[3];
 		mipmap_level_count = 0;
-		while (remaining_extent >= d3d_MinMipExtent) {
+		while (remaining_extent >= d3d_MinMipSize) {
 			remaining_extent >>= 1;
 			mipmap_level_count++;
 		}
@@ -2875,9 +2983,6 @@ void d3d_CreateSquareTexture(
 	}
 }
 
-typedef int(__stdcall* D3D_BEGIN_METHOD)(void*);
-typedef int(__stdcall* D3D_STATE_METHOD)(void*, int, int);
-
 /* ADDRESS: GOLD 0x004385a0 */
 /* ADDRESS: GOLDDE 0x004385a0 */
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
@@ -2992,15 +3097,6 @@ void d3d_EndScene(void)
 		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4f0, "d3d_Device->lpVtbl->EndScene(d3d_Device)");
 	}
 }
-
-#if defined(REBREW_GOLD)
-typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
-#define SET_BLEND_STATE(state, value, line, expression)                                                                \
-	do {                                                                                                               \
-		d3d_LastResult = ((D3D_BLEND_METHOD) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
-		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
-	} while (0)
 
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
@@ -3173,5 +3269,523 @@ void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 		}
 	}
 }
-#undef SET_BLEND_STATE
+
+#else
+
+#pragma optimize("y", off)
+/* ADDRESS: GOLDTL 0x00436aa0 */
+/* ADDRESS: GOLDDETL 0x0042ffc0 */
+void d3_ResetRenderStates(unsigned char* flags)
+{
+	float m[16];
+	int copy_size;
+	float f;
+
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8e, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x1a, 1);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x9c, 1);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x9d, 1);
+	f = 0.0f;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x9e, *(int*) &f);
+	f = 0.0f;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x9f, *(int*) &f);
+	f = 1.0f;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0xa0, *(int*) &f);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x30, 1);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8c, 3);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x19, 5);
+	if ((flags != 0 && (*flags & 2) != 0) || d3_AnisotropicFilterEnabled != 0) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x10, 2);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x12, 2);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x11, 3);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x15, d3d_CapsMaxAnisotropy);
+	}
+	else {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x10, 2);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x12, 1);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x11, 2);
+	}
+	if (flags != 0) {
+		d3_AnisotropicFilterEnabled = ((*flags >> 1) & 1);
+	}
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 4, 3);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 5, 2);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 6, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 1, 4);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 2, 2);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 3, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x1b, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 1);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 2);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0xf, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0xb, 0);
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x18, 0);
+	d3_RenderAmbientOnly = 0;
+	d3_AdditiveBlendActive = 0;
+	d3_AlphaTestActive = 0;
+	d3_ScenePassFogActive = 0;
+	d3_SphereEnvMapActive = 0;
+	m[0] = 0.5f;
+	m[1] = 0.0f;
+	m[2] = 0.0f;
+	m[3] = 0.0f;
+	m[4] = 0.0f;
+	m[5] = 0.5f;
+	m[6] = 0.0f;
+	m[7] = 0.0f;
+	m[8] = 0.0f;
+	m[9] = 0.0f;
+	m[10] = 1.0f;
+	m[11] = 0.0f;
+	m[12] = 0.5f;
+	m[13] = 0.5f;
+	m[14] = 0.0f;
+	m[15] = 1.0f;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x10, m);
+	if (flags == 0) {
+		return;
+	}
+	copy_size = 8;
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (&d3_RenderQualityFlags);
+		const char* copy_src_ = (const char*) (flags);
+		int copy_len_ = (int) (copy_size);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+     * destination boundary, then dwords, then the tail. Inputs: edi
+     * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+     * the compiler saves the ebx, esi and edi it sees used. Asm because the
+     * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+     * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+    __asm {
+        mov edi, offset d3_RenderQualityFlags ; edi = destination
+        mov esi, flags                        ; esi = source
+        mov ebx, copy_size                    ; ebx = byte count
+        lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
+        and ecx, 3                            ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx                          ; bytes left after the head
+        jle short L436aa0copy                 ; too short for the aligned path: do it all bytewise
+        rep movsb                             ; copy one byte at a time
+        mov ecx, ebx                          ; ecx = bytes after the head
+        and ebx, 3                            ; ebx = tail bytes
+        shr ecx, 2                            ; ecx = whole dwords
+        rep movsd                             ; copy four bytes at a time
+    L436aa0copy:
+        add ecx, ebx                          ; ecx = remaining bytes
+        rep movsb                             ; copy one byte at a time
+    }
+	/* clang-format on */
+#endif
+}
+#pragma optimize("", on)
+
+/* Sets the viewport and the perspective projection, skipping whichever of
+ * the two did not change since the last call. */
+/* ADDRESS: GOLDTL 0x00436df0 */
+/* ADDRESS: GOLDDETL 0x00430310 */
+void d3_SetViewportAndProjection(
+	float fov,
+	float aspect,
+	float width,
+	float height,
+	float x,
+	float y,
+	float znear,
+	float zfar
+)
+{
+	struct D3D_DEV_CTX* dev;
+
+	dev = (d3_Direct3DDevice8);
+	if (dev == 0) {
+		return;
+	}
+	if (width != d3_CachedViewportWidth || height != d3_CachedViewportHeight || x != d3_CachedViewportX ||
+		y != d3_CachedViewportY) {
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->width = width;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->height = height;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->min_z = 0.0f;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->max_z = 1.0f;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->x = x;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->y = y;
+		dev->vtbl->SetViewport(dev, d3_D3DViewport);
+		d3_CachedViewportWidth = width;
+		d3_CachedViewportHeight = height;
+		d3_CachedViewportX = x;
+		d3_CachedViewportY = y;
+	}
+	if (fov != d3_CachedProjFov || aspect != d3_CachedProjAspect || znear != d3_CachedProjZNear ||
+		zfar != d3_CachedProjZFar) {
+		D3DXMatrixPerspectiveFovLH(d3_ProjectionMatrix, fov, aspect, znear, zfar);
+		((struct D3D_DEV_CTX*) d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 3, d3_ProjectionMatrix);
+		d3_CachedProjZNear = znear;
+		d3_CachedProjZFar = zfar;
+		d3_CachedProjAspect = aspect;
+		d3_CachedProjFov = fov;
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00436f70 */
+/* ADDRESS: GOLDDETL 0x00430490 */
+void d3_SetFogEnabled(char on)
+{
+	if (((void**) d3_Direct3DDevice8) != 0 && (d3d_CapsRasterCaps & 0x40000) != 0 &&
+		on != (*(char*) &d3_WBufferEnabled)) {
+		((Fn3) ((void**) *((void**) d3_Direct3DDevice8))[0xc8 / 4])(((void**) d3_Direct3DDevice8), 7, (on != 0) + 1);
+		(*(char*) &d3_WBufferEnabled) = on;
+	}
+}
+
+/* ADDRESS: GOLDTL 0x00436fb0 */
+char d3_GetDefaultRenderResult(void)
+{
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x00436fc0 */
+void d3_ShutdownFinalNoop(void)
+{
+}
+
+/* ADDRESS: GOLDTL 0x00436fd0 */
+/* ADDRESS: GOLDDETL 0x004304d0 */
+void d3_FilterTextureMipMaps(void* p)
+{
+	D3DXFilterTexture(p, 0, -1, -1);
+}
+
+/* Loads a texture file through the VFS into a managed Direct3D texture,
+ * scaled down by the texture detail shift. */
+/* ADDRESS: GOLDTL 0x00436ff0 */
+/* ADDRESS: GOLDDETL 0x004304f0 */
+void d3_LoadTextureFromFile(
+	char* name,
+	int format,
+	struct D3DTexture8Com** tex,
+	unsigned char mips,
+	unsigned int width,
+	unsigned int height
+)
+{
+	char* buf;
+	int size;
+	int read;
+	void* f;
+	char msg[0x100];
+
+	if (*tex != 0) {
+		d3_LastReleaseRefCount = (*tex)->vtbl->Release(*tex);
+		*tex = 0;
+	}
+	size = width * height * 4 + 0x1036;
+	buf = m_alloc(size, "d3d:LoadTexture");
+	f = vfs_Tfopen(name, "rb", vfs_RootDir);
+	if (f != 0) {
+		read = vfs_ReadData(buf, size, 1, f);
+		if (read >= size) {
+			sprintf(msg, "Memory size estimate for \"%s\" is too small!", name);
+			ReportMessage(msg);
+		}
+		CloseVfsStream(f);
+	}
+	D3DXCreateTextureFromFileInMemoryEx(
+		d3_Direct3DDevice8,
+		buf,
+		read,
+		width >> (unsigned char) (*(unsigned int*) &d3_TextureMipSkip),
+		height >> (unsigned char) (*(unsigned int*) &d3_TextureMipSkip),
+		mips,
+		0,
+		format,
+		1,
+		0xffffffff,
+		0xffffffff,
+		0xff000000,
+		0,
+		0,
+		tex
+	);
+	m_FreeTracked(buf);
+}
+
+/* ADDRESS: GOLDTL 0x00437110 */
+/* ADDRESS: GOLDDETL 0x00430610 */
+int d3_CreateDeviceTexture(
+	int edge_length,
+	int format,
+	int usage,
+	void** texture_out,
+	unsigned char additional_mip_levels
+)
+{
+	if (*texture_out != 0) {
+		(*(int*) &d3_LastReleaseRefCount) = ((D3_TEXTURE_RELEASE_FN) (*(void***) *texture_out)[2])(*texture_out);
+		*texture_out = 0;
+	}
+	return D3DXCreateTexture(
+		d3_Direct3DDevice8,
+		edge_length,
+		edge_length,
+		additional_mip_levels + 1,
+		usage,
+		format,
+		~usage & 1,
+		texture_out
+	);
+}
+
+/* ADDRESS: GOLDTL 0x00437160 */
+/* ADDRESS: GOLDDETL 0x00430660 */
+void d3_BeginScenePass(unsigned char fog, int color, char light)
+{
+	((D3_SCENE_METHOD_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[34])((d3_Direct3DDevice8));
+	((D3_TEXTURE_SET_FN) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+		 ->vtbl->before_texture_stage_state[10])((d3_Direct3DDevice8), 0, 0);
+	d3_SetScaledMaterial(1.0f, (float*) &(*(char*) &d3_SceneAmbientColor), 0, 0);
+	d3_CachedMaterialAlpha = 1.0f;
+	d3_CachedMaterialColor = 0;
+	d3_CachedMaterialFlags = 0;
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x1c, fog);
+	if (fog) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x22, color);
+	}
+	((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+		->vtbl->SetRenderState((d3_Direct3DDevice8), 7, light ? ((*(char*) &d3_WBufferEnabled) != 0) + 1 : 0);
+	if (light) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetRenderState((d3_Direct3DDevice8), 0xe, light && d3_RenderAmbientOnly == 0);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetRenderState((d3_Direct3DDevice8), 0x2f, d3_RenderAmbientOnly ? 0x10 : 0);
+	}
+	d3_ScenePassFogActive = fog;
+	d3_LightingEnabled = light;
+}
+
+/* ADDRESS: GOLDTL 0x00437270 */
+/* ADDRESS: GOLDDETL 0x00430770 */
+void d3_EndScenePass(void)
+{
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xc8 / 4])(((void**) d3_Direct3DDevice8), 0x1c, 0);
+	(*(char*) &d3_ScenePassFogActive) = 0;
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0xf4 / 4])(((void**) d3_Direct3DDevice8), 0, 0);
+	((Fn3) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x154 / 4])(((void**) d3_Direct3DDevice8), 0, 0);
+	((Fn4) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x14c / 4])(((void**) d3_Direct3DDevice8), 0, 0, 0);
+	((Fn1) ((void**) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl)[0x8c / 4])(((void**) d3_Direct3DDevice8));
+}
+
+/* ADDRESS: GOLDTL 0x004372d0 */
+/* ADDRESS: GOLDDETL 0x004307d0 */
+void d3_SetRenderMaterialState(
+	unsigned char alpha,
+	unsigned char flags,
+	int color,
+	unsigned char test,
+	unsigned char cull
+)
+{
+	float f;
+	unsigned char b;
+
+	f = (float) alpha * (1.0f / 255.0f);
+	if (alpha < 0xff || (flags & 1) != 0) {
+		if (d3_RenderAmbientOnly == 0) {
+			if (d3_LightingEnabled) {
+				((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x2f, 0x10);
+				((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0xe, 0);
+			}
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1b, 1);
+			d3_RenderAmbientOnly = 1;
+		}
+		if ((flags & 1) != 0 && d3_AdditiveBlendActive == 0) {
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 2);
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 2);
+			if (d3_ScenePassFogActive) {
+				((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1c, 0);
+			}
+			d3_AdditiveBlendActive = 1;
+		}
+		else if ((flags & 1) == 0) {
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 6);
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 5);
+			if (d3_ScenePassFogActive) {
+				((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1c, 1);
+			}
+			d3_AdditiveBlendActive = 0;
+		}
+	}
+	else if (d3_RenderAmbientOnly != 0) {
+		if (d3_LightingEnabled) {
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x2f, 0);
+			((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0xe, 1);
+		}
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1b, 0);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 1);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 2);
+		d3_RenderAmbientOnly = 0;
+		d3_AdditiveBlendActive = 0;
+	}
+	if (f != d3_CachedMaterialAlpha || color != d3_CachedMaterialColor) {
+		d3_SetScaledMaterial((float) alpha * (1.0f / 255.0f), (float*) &d3_SceneAmbientColor, color, flags & 1);
+		d3_CachedMaterialAlpha = f;
+		d3_CachedMaterialFlags = flags;
+		d3_CachedMaterialColor = color;
+	}
+	if (test != d3_AlphaTestActive) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0xf, test);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 4, test ? 4 : 3);
+		d3_AlphaTestActive = test;
+	}
+	if (test) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetRenderState(d3_Direct3DDevice8, 0x18, d3_RenderAmbientOnly ? 0 : 0xbf);
+	}
+	if (cull != d3_CullDisabled) {
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetRenderState(d3_Direct3DDevice8, 0x16, cull ? 1 : (d3_ReflectionPassActive ? 2 : 3));
+		d3_CullDisabled = cull;
+	}
+	b = (flags >> 1) & 1;
+	if (b != d3_SphereEnvMapActive) {
+		d3_SphereEnvMapActive = b;
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 0xb, b ? 0x30000 : 0);
+		((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)
+			->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 0x18, d3_SphereEnvMapActive ? 2 : 0);
+	}
+}
+
+/* Writes the Direct3D display options to the registry. */
+/* ADDRESS: GOLDTL 0x004375e0 */
+void d3_SaveDisplayOptions(unsigned char flags, int fill, const char* key)
+{
+	int h;
+	char mode[0x100];
+
+	h = io_OpenRegistryKey(key, 2);
+	if (h == -1) {
+		return;
+	}
+	io_WriteRegistryDword(h, "d3d_beautiful", (flags >> 1) & 1);
+	switch (fill) {
+	case 1:
+		strcpy(mode, "D3DFILL_POINT");
+		break;
+	case 2:
+		strcpy(mode, "D3DFILL_WIREFRAME");
+		break;
+	case 3:
+		strcpy(mode, "D3DFILL_SOLID");
+		break;
+	default:
+		strcpy(mode, "");
+		break;
+	}
+	io_WriteRegistryString(h, (int) "d3d_fillmode", mode);
+	io_WriteRegistryDword(h, "d3_mirrors", flags & 1);
+	io_WriteRegistryDword(h, "d3d_shadows", (flags >> 2) & 7);
+	io_WriteRegistryDword(h, "d3d_registry_version", 3);
+	io_CloseRegistryKey(h);
+}
+
+/* Reads the Direct3D display options from the registry over the defaults. */
+/* ADDRESS: GOLDTL 0x00437710 */
+char d3_LoadDisplayConfigFromRegistry(D3_DISPLAY_CONFIG* cfg, const char* key, D3_DISPLAY_CONFIG* def)
+{
+	int v;
+	int n;
+	int h;
+	char mode[0x100];
+
+	if (cfg != def) {
+		n = sizeof(D3_DISPLAY_CONFIG);
+		/*
+		 * TODO: replace this inline-asm copy with proper C once a spelling is
+		 * found; recorded C fill/copy probes did not emit the prelude
+		 * (archived docs/msvc6-allocator.md Finding 19).
+		 */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (cfg);
+			const char* copy_src_ = (const char*) (def);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, cfg         ; edi = destination
+			mov esi, def         ; esi = source
+			mov ebx, n           ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	h = io_OpenRegistryKey(key, 1);
+	if (h != -1) {
+		v = io_ReadRegistryDword(h, (int) "d3d_registry_version");
+		if (v != 3) {
+			io_CloseRegistryKey(h);
+		}
+		else {
+			if (io_TryReadRegistryDword(h, (int) "d3d_beautiful", &v) != 0) {
+				cfg->beautiful = v;
+			}
+			if (io_ReadRegistryString(h, "d3d_fillmode", mode) != 0) {
+				if (_strcmpi(mode, "D3DFILL_POINT") == 0) {
+					cfg->fill = 1;
+				}
+				else if (_strcmpi(mode, "D3DFILL_WIREFRAME") == 0) {
+					cfg->fill = 2;
+				}
+				/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+				else if (_strcmpi(mode, "D3DFILL_SOLID") == 0) {
+					cfg->fill = 3;
+				}
+				else {
+					cfg->fill = 3;
+				}
+			}
+			if (io_TryReadRegistryDword(h, (int) "d3_mirrors", &v) != 0) {
+				cfg->mirrors = v;
+			}
+			if (io_TryReadRegistryDword(h, (int) "d3d_shadows", &v) != 0) {
+				cfg->shadows = v;
+			}
+			io_CloseRegistryKey(h);
+			return 1;
+		}
+	}
+	return 0;
+}
 #endif

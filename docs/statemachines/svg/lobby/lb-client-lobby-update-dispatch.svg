@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1317 696" width="1317" height="696" role="img" aria-labelledby="t d" data-machine="lb-client-lobby-update-dispatch" data-body="0 74 1317 622">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1317 696" width="1317" height="696" role="img" aria-labelledby="t d" data-machine="lb-client-lobby-update-dispatch" data-key="32c1e3b80564" data-body="0 74 1317 622">
 <title id="t">Client lobby update dispatch (command 0x5f)</title><desc id="d">Client handler of command 0x5f. Every answer or broadcast of the server's lobby handlers arrives here. The request number at +0x10 selects how the local player list or chat log is updated, and the lobby screen is marked for redraw.</desc>
 <style>
 .fa-bg{fill:#0a1130}

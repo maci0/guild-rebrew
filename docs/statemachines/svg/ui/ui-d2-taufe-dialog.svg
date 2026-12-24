@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1317 766" width="1317" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-taufe-dialog" data-body="0 74 1317 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1317 766" width="1317" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-taufe-dialog" data-key="ca76d269f997" data-body="0 74 1317 692">
 <title id="t">Taufe (baptism, change of confession) dialog</title><desc id="d">Church dialog that changes the confession byte (+0xc) of the local player. In the player's own church it flips the confession of the player and family for 15 percent of wealth; in another owner's church it adopts that owner's confession for 1 percent of wealth.</desc>
 <style>
 .fa-bg{fill:#0a1130}

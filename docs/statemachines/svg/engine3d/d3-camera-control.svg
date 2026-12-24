@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 590" width="630" height="590" role="img" aria-labelledby="t d" data-machine="d3-camera-control" data-body="0 74 630 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 590" width="630" height="590" role="img" aria-labelledby="t d" data-machine="d3-camera-control" data-key="be6cc7fdbd65" data-body="0 74 630 516">
 <title id="t">Camera animation ownership</title><desc id="d">The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.</desc>
 <style>
 .fa-bg{fill:#0a1130}

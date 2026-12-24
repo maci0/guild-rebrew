@@ -8,7 +8,6 @@
   "summary": "gm_AllocClientSpieler (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "gm_AllocClientSpieler",
       "module": "GOLD",
       "va": "0x00507690",

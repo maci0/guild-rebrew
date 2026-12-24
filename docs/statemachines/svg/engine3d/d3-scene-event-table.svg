@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 364" width="1146" height="364" role="img" aria-labelledby="t d" data-machine="d3-scene-event-table" data-body="0 74 1146 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 364" width="1146" height="364" role="img" aria-labelledby="t d" data-machine="d3-scene-event-table" data-key="42e6c7d19395" data-body="0 74 1146 290">
 <title id="t">Scene and object script event table</title><desc id="d">A scene (+0x3c8) or a 3D object (+0x1d4) can carry a table of 7 script event slots of 0x84 bytes: a handler function and a script name of up to 0x7f characters. The table is allocated when the first slot is set and freed when the last slot is cleared. Scene files store the slots by event name; the game fires slot 4 and 5 on building visits and cutscene cleanup and slot 6 every 500 ticks.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunUpgradeZunft",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUpgradeZunft.c",
       "module": "GOLDTL",
       "va": "0x004a08a0",
       "basis": "source"
@@ -39,7 +38,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:27), so a negative amount also passes."
+      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft:7), so a negative amount also passes."
     },
     {
       "name": "resolved",
@@ -108,7 +107,7 @@
       ],
       "returns": "0x39",
       "doc": "The character pays into the guild fund.",
-      "src": "ai_RunUpgradeZunft.c:27"
+      "src": "ai_RunUpgradeZunft:7"
     },
     {
       "from": "*",
@@ -120,7 +119,7 @@
       ],
       "returns": "0",
       "doc": "The character keeps its donation, because the guild fund named in the order no longer exists.",
-      "src": "ai_RunUpgradeZunft.c:30"
+      "src": "ai_RunUpgradeZunft:10"
     },
     {
       "from": "*",
@@ -140,7 +139,7 @@
       ],
       "returns": "0x39",
       "doc": "The guild house is extended.",
-      "src": "ai_RunUpgradeZunft.c:40"
+      "src": "ai_RunUpgradeZunft:20"
     },
     {
       "from": "*",
@@ -151,7 +150,7 @@
       ],
       "returns": "0",
       "doc": "The orders fit neither case or an object is gone.",
-      "src": "ai_RunUpgradeZunft.c:70"
+      "src": "ai_RunUpgradeZunft:50"
     }
   ],
   "notes": [

@@ -8,14 +8,12 @@
   "summary": "Shows three study offers from gm_CalcStudiumOffers, one per town entry 1 to 3, and a close entry. Picking an offer sends command 0x5f for the student and sets bit 0x10000 in field 0x1c8.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunStudiumOfferDialog.c",
       "function": "d2_RunStudiumOfferDialog",
       "module": "GOLDTL",
       "va": "0x005dbb60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunStudiumDialog.c",
       "function": "d2_RunStudiumDialog",
       "module": "GOLD",
       "va": "0x005cf640",
@@ -87,7 +85,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:107",
+      "src": "d2_RunStudiumOfferDialog:36",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -97,7 +95,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:111",
+      "src": "d2_RunStudiumOfferDialog:40",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -113,7 +111,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:116",
+      "src": "d2_RunStudiumOfferDialog:45",
       "doc": "The player sends the child to the first offered university course."
     },
     {
@@ -129,7 +127,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:116",
+      "src": "d2_RunStudiumOfferDialog:45",
       "doc": "The player sends the child to the second offered university course."
     },
     {
@@ -145,7 +143,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:116",
+      "src": "d2_RunStudiumOfferDialog:45",
       "doc": "The player sends the child to the third offered university course."
     }
   ],

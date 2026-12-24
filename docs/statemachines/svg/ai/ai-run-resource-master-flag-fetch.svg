@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1419 488" width="1419" height="488" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master-flag-fetch" data-body="0 74 1419 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1419 488" width="1419" height="488" role="img" aria-labelledby="t d" data-machine="ai-run-resource-master-flag-fetch" data-key="77c131b5b1f8" data-body="0 74 1419 414">
 <title id="t">Goods plan flag 0x10: fetch job</title><desc id="d">Flag 0x10 in ai_ProductionGoodsPlans[i].flags marks a good that a worker must go and get before it can be used. The resource pass sets it for crops (object kind 0x17) and dispatches action 8. The graveyard pass sets it for special goods (class flag 0x400) and dispatches action 0x8c. The table build clears it on every pass.</desc>
 <style>
 .fa-bg{fill:#0a1130}

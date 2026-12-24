@@ -9,21 +9,18 @@
   "stateVar": "queue head at slot + 0x2641f4, free list head at slot + 0x2641fc",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_PutConnSCommand",
       "module": "SERVER",
       "va": "0x1000a9a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ProcessSendData",
       "module": "SERVER",
       "va": "0x1000a860",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "list_unlink_relink",
       "module": "SERVER",
       "va": "0x1000aa50",
@@ -104,7 +101,7 @@
         "ahm_GetCommandPayloadSize"
       ],
       "doc": "The node becomes the head. Its length word at +1 is set from ahm_GetCommandPayloadSize.",
-      "src": "server.c:1562"
+      "src": "srv_PutConnSCommand:24"
     },
     {
       "from": "pending",
@@ -120,7 +117,7 @@
         "ahm_GetCommandPayloadSize"
       ],
       "doc": "The list is walked to its tail and the node is appended.",
-      "src": "server.c:1553"
+      "src": "srv_PutConnSCommand:15"
     },
     {
       "from": "pending",
@@ -130,7 +127,7 @@
         "ret = -1"
       ],
       "doc": "Too many commands already wait for this player, so the new one is refused. Log \"Commandbuffer full!\".",
-      "src": "server.c:1545"
+      "src": "srv_PutConnSCommand:7"
     },
     {
       "from": "pending",
@@ -144,7 +141,7 @@
       "calls": [
         "list_unlink_relink"
       ],
-      "src": "server.c:1481",
+      "src": "ProcessSendData:32",
       "doc": "The last waiting command moves into the send buffer and the queue is empty."
     },
     {
@@ -159,7 +156,7 @@
       "calls": [
         "list_unlink_relink"
       ],
-      "src": "server.c:1481",
+      "src": "ProcessSendData:32",
       "doc": "The oldest waiting command moves into the send buffer."
     },
     {
@@ -167,11 +164,11 @@
       "to": "pending",
       "event": "pump",
       "doc": "The previous command is still on its way to the player, so the waiting ones stay in the queue.",
-      "src": "server.c:1474"
+      "src": "ProcessSendData:25"
     }
   ],
   "notes": [
     "Node links: previous at +0x91, next at +0x95.",
-    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (server.c:504), and the refusal to the overflow slot ignores the result (server.c:1435)."
+    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (ServerMainThread:287), and the refusal to the overflow slot ignores the result (srv_LoadBuf:169)."
   ]
 }

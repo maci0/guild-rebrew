@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_OpenFriedhofFogDialog",
-      "file": "src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c",
       "module": "GOLDTL",
       "va": "0x0058dbe0",
       "status": "RELOC",
@@ -38,7 +37,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog.c:171)."
+      "doc": "Radius of the fog, 0 to 2, chosen on the first gauge; sent as +0x5c of the 0x90 request (d2_OpenFriedhofFogDialog:121)."
     },
     {
       "name": "gauge2",
@@ -47,7 +46,7 @@
       "init": 0,
       "min": 0,
       "max": 2,
-      "doc": "Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog.c:172)."
+      "doc": "Intensity of the fog, 0 to 2, chosen on the second gauge; sent as +0x60 of the 0x90 request (d2_OpenFriedhofFogDialog:122)."
     },
     {
       "name": "blocker_ok",
@@ -137,7 +136,7 @@
       "to": "precheck",
       "event": "enter",
       "doc": "The player chose the graveyard action. The game first looks for an action of the same kind that is still running.",
-      "src": "d2_OpenFriedhofFogDialog.c:69"
+      "src": "d2_OpenFriedhofFogDialog:19"
     },
     {
       "from": "precheck",
@@ -148,7 +147,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The graveyard already runs this action. A sound plays, a message box tells the player, and no dialog opens.",
-      "src": "d2_OpenFriedhofFogDialog.c:69"
+      "src": "d2_OpenFriedhofFogDialog:19"
     },
     {
       "from": "precheck",
@@ -157,7 +156,7 @@
         "d2_RunCityScrollMapDialog"
       ],
       "doc": "No such action is running. The city map opens so the player can pick the target building.",
-      "src": "d2_OpenFriedhofFogDialog.c:122"
+      "src": "d2_OpenFriedhofFogDialog:72"
     },
     {
       "from": "pick-target",
@@ -167,7 +166,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player left the city map without picking a building. The camera returns to normal and nothing is ordered.",
-      "src": "d2_OpenFriedhofFogDialog.c:123"
+      "src": "d2_OpenFriedhofFogDialog:73"
     },
     {
       "from": "pick-target",
@@ -181,7 +180,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player picked a target building. The gauge dialog opens and shows the cost for the default gauge settings.",
-      "src": "d2_OpenFriedhofFogDialog.c:127"
+      "src": "d2_OpenFriedhofFogDialog:77"
     },
     {
       "from": "open",
@@ -197,7 +196,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player presses the order button and can afford the cost. The order with both gauge values is sent and the dialog closes.",
-      "src": "d2_OpenFriedhofFogDialog.c:159"
+      "src": "d2_OpenFriedhofFogDialog:109"
     },
     {
       "from": "open",
@@ -207,7 +206,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenFriedhofFogDialog.c:179"
+      "src": "d2_OpenFriedhofFogDialog:129"
     },
     {
       "from": "open",
@@ -217,7 +216,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFriedhofFogDialog.c:155"
+      "src": "d2_OpenFriedhofFogDialog:105"
     },
     {
       "from": "open",
@@ -228,7 +227,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenFriedhofFogDialog.c:183"
+      "src": "d2_OpenFriedhofFogDialog:133"
     }
   ],
   "notes": [

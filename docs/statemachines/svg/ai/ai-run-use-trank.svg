@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 720" width="706" height="720" role="img" aria-labelledby="t d" data-machine="ai-run-use-trank" data-body="0 74 706 646">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 720" width="706" height="720" role="img" aria-labelledby="t d" data-machine="ai-run-use-trank" data-key="3bedc0307c9e" data-body="0 74 706 646">
 <title id="t">AI method 0x24 Use Trank (run)</title><desc id="d">Run callback of computer player method 0x24. It finds the item in the inventory, uses it through gm_UseSpecialObject and stores four scaled effect values in g_1009a64.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 964" width="680" height="964" role="img" aria-labelledby="t d" data-machine="action-level-training" data-body="0 74 680 890">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 964" width="680" height="964" role="img" aria-labelledby="t d" data-machine="action-level-training" data-key="403949e0c9ff" data-body="0 74 680 890">
 <title id="t">Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)</title><desc id="d">A character learns a profession in three daily sessions. Kind 0x5e, HE_BERUFSAUSBILDUNG (vocational training) in he_ActionNames. Each session books the fee at +0xb4 as a money entry for the entity at +0xac. After the third the trainee (the house of the record) gains 16 to 31 in two job attributes, receives the new rank and the action ends. Every tick is gated by the suspend flag and by the pending command.</desc>
 <style>
 .fa-bg{fill:#0a1130}

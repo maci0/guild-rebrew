@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartPamphlete",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c",
       "module": "GOLDTL",
       "va": "0x0049cb20",
       "status": "RELOC",
@@ -153,7 +152,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:24",
+      "src": "ai_StartPamphlete:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -163,7 +162,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:24",
+      "src": "ai_StartPamphlete:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -173,7 +172,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:24",
+      "src": "ai_StartPamphlete:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -181,13 +180,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:32",
+      "src": "ai_StartPamphlete:9",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-cool",
-      "src": "ai_StartPamphlete.c:32",
+      "src": "ai_StartPamphlete:9",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -198,13 +197,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartPamphlete.c:36",
+      "src": "ai_StartPamphlete:13",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-cool",
       "to": "c-home",
-      "src": "ai_StartPamphlete.c:40",
+      "src": "ai_StartPamphlete:17",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -212,14 +211,14 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Request {type 5, a 4, b 1} under parent id 0x28, request code 1.",
-      "src": "ai_StartPamphlete.c:47"
+      "src": "ai_StartPamphlete:24"
     },
     {
       "from": "c-home",
       "to": "rejected",
       "guard": "kind3 && !flag_4",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:56",
+      "src": "ai_StartPamphlete:33",
       "doc": "A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets."
     },
     {
@@ -230,12 +229,12 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1.",
-      "src": "ai_StartPamphlete.c:67"
+      "src": "ai_StartPamphlete:44"
     },
     {
       "from": "c-home",
       "to": "c-target",
-      "src": "ai_StartPamphlete.c:74",
+      "src": "ai_StartPamphlete:51",
       "doc": "The actor is equipped and chooses a victim."
     },
     {
@@ -248,14 +247,14 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at lines 48 or 68.",
-      "src": "ai_StartPamphlete.c:48"
+      "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at ai_StartPamphlete:26,46.",
+      "src": "ai_StartPamphlete:25"
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:52",
+      "src": "ai_StartPamphlete:29",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -269,19 +268,19 @@
         "ai_SelectPamphletTarget"
       ],
       "returns": "0x29",
-      "src": "ai_StartPamphlete.c:77",
+      "src": "ai_StartPamphlete:54",
       "doc": "A victim was found and the pamphlet campaign is selected."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:81",
+      "src": "ai_StartPamphlete:58",
       "doc": "ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails."
     }
   ],
   "notes": [
-    "The residence request uses parent id 0x28 (Drohen), not 0x29 (line 46).",
+    "The residence request uses parent id 0x28 (Drohen), not 0x29 (ai_StartPamphlete:24).",
     "Addresses: GOLD 0x0049d0e0, GOLDDE 0x0049d0f0, GOLDTL 0x0049cb20 and GOLDDETL 0x0048b560."
   ]
 }

@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "gm_UpdateBuildingSmokeEffect",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c",
       "module": "GOLDTL",
       "va": "0x0052db70",
       "basis": "source"
     },
     {
       "function": "cm_ExDestroyBuilding",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "module": "GOLDTL",
       "va": "0x004cbc90",
       "basis": "source"
@@ -102,14 +100,14 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Work has started: the smoke script is started at the world position of the chimney marker.",
-      "src": "gm_UpdateBuildingSmokeEffect.c:89"
+      "src": "gm_UpdateBuildingSmokeEffect:61"
     },
     {
       "from": "off",
       "to": "off",
       "event": "update",
       "doc": "Nobody works, it is outside opening hours, or the building has no chimney marker.",
-      "src": "gm_UpdateBuildingSmokeEffect.c:75"
+      "src": "gm_UpdateBuildingSmokeEffect:47"
     },
     {
       "from": "on",
@@ -124,14 +122,14 @@
         "evt_RequestScriptExit"
       ],
       "doc": "Work has stopped: the script is asked to exit and the id is cleared.",
-      "src": "gm_UpdateBuildingSmokeEffect.c:62"
+      "src": "gm_UpdateBuildingSmokeEffect:34"
     },
     {
       "from": "on",
       "to": "on",
       "event": "update",
       "doc": "Still working; the running script is left alone, also after closing time.",
-      "src": "gm_UpdateBuildingSmokeEffect.c:71"
+      "src": "gm_UpdateBuildingSmokeEffect:43"
     },
     {
       "from": "on",
@@ -145,13 +143,13 @@
         "evt_RequestScriptExit"
       ],
       "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
-      "src": "command.c:12581"
+      "src": "cm_ExDestroyBuilding:60"
     }
   ],
   "notes": [
     "Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.",
     "The same field +0x95 gates the workshop ambience track in interior-ambient-track.",
     "The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.",
-    "+0x95 is also set to -1 when a building record is initialised (spiel.c:5053) and after loading a save (loadsave.c:3626), so smoke always restarts from off."
+    "+0x95 is also set to -1 when a building record is initialised (gm_AllocGebaeude:327) and after loading a save (ls_LoadBuildingEntityState:220), so smoke always restarts from off."
   ]
 }

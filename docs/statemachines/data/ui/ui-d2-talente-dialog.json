@@ -8,7 +8,6 @@
   "summary": "Shows one of the five talents of the local player and offers to train it for action points. The cost comes from the talent value band, minus 1 when the matching privilege is held. Button 2 starts training only in the affordable state.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c",
       "function": "d2_RunTalenteDialog",
       "module": "GOLDTL",
       "va": "0x005bebe0",
@@ -160,7 +159,7 @@
       "to": "rejected",
       "event": "call",
       "guard": "talent >= 5",
-      "src": "d2_RunTalenteDialog.c:104",
+      "src": "d2_RunTalenteDialog:25",
       "doc": "An invalid talent index was passed."
     },
     {
@@ -175,7 +174,7 @@
         "d2_LoadForm",
         "d2_DrawSegmentedBar"
       ],
-      "src": "d2_RunTalenteDialog.c:117",
+      "src": "d2_RunTalenteDialog:38",
       "doc": "The talent sheet opens and the training price in action points is worked out from the current talent level."
     },
     {
@@ -185,7 +184,7 @@
       "actions": [
         "textId = 0x16b3"
       ],
-      "src": "d2_RunTalenteDialog.c:160",
+      "src": "d2_RunTalenteDialog:81",
       "doc": "The character is already training a talent, so the sheet only shows the progress."
     },
     {
@@ -195,7 +194,7 @@
       "actions": [
         "textId = 0x16b2"
       ],
-      "src": "d2_RunTalenteDialog.c:163",
+      "src": "d2_RunTalenteDialog:84",
       "doc": "The talent is at its maximum and cannot be trained further."
     },
     {
@@ -205,7 +204,7 @@
       "actions": [
         "textId = privilege ? 0x16b0 : 0x16b1"
       ],
-      "src": "d2_RunTalenteDialog.c:169",
+      "src": "d2_RunTalenteDialog:90",
       "doc": "The player has enough action points, so training is offered."
     },
     {
@@ -214,7 +213,7 @@
       "actions": [
         "textId = 0x16b4"
       ],
-      "src": "d2_RunTalenteDialog.c:211",
+      "src": "d2_RunTalenteDialog:132",
       "doc": "The player lacks the action points for this training."
     },
     {
@@ -232,7 +231,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c.",
-      "src": "d2_RunTalenteDialog.c:227"
+      "src": "d2_RunTalenteDialog:148"
     },
     {
       "from": "running",
@@ -242,7 +241,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog.c:243",
+      "src": "d2_RunTalenteDialog:164",
       "doc": "The player closes the sheet."
     },
     {
@@ -253,7 +252,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog.c:243",
+      "src": "d2_RunTalenteDialog:164",
       "doc": "The player closes the sheet."
     },
     {
@@ -264,7 +263,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog.c:243",
+      "src": "d2_RunTalenteDialog:164",
       "doc": "The player closes the sheet without training."
     },
     {
@@ -275,7 +274,7 @@
         "d3_EndCameraAndUiMode",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTalenteDialog.c:243",
+      "src": "d2_RunTalenteDialog:164",
       "doc": "The player closes the sheet."
     },
     {
@@ -288,7 +287,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog.c:224"
+      "src": "d2_RunTalenteDialog:145"
     },
     {
       "from": "maxed",
@@ -300,7 +299,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog.c:224"
+      "src": "d2_RunTalenteDialog:145"
     },
     {
       "from": "offer",
@@ -312,7 +311,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog.c:224"
+      "src": "d2_RunTalenteDialog:145"
     },
     {
       "from": "poor",
@@ -324,7 +323,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A right click closes the sheet unless a control is being dragged.",
-      "src": "d2_RunTalenteDialog.c:224"
+      "src": "d2_RunTalenteDialog:145"
     }
   ],
   "notes": [

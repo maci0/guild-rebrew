@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2675 1208" width="2675" height="1208" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup" data-body="0 74 2675 1134">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2675 1208" width="2675" height="1208" role="img" aria-labelledby="t d" data-machine="ui-d2-net-lobby-setup" data-key="9aadc46b681a" data-body="0 74 2675 1134">
 <title id="t">Network lobby setup screen</title><desc id="d">Runs the multiplayer lobby. It checks the scene state, loads the player profile from the INI file, registers the local player with the host (sync stamp 0x5f) and waits for the reply, then runs the lobby form until all players are ready, the player leaves or the connection drops. On exit it writes the profile back to the INI file. Returns 0, or -1 on failure or leave.</desc>
 <style>
 .fa-bg{fill:#0a1130}

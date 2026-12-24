@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1189 562" width="1189" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-substep" data-body="0 74 1189 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1189 562" width="1189" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-substep" data-key="7d22c9920809" data-body="0 74 1189 488">
 <title id="t">Tutorial lesson sub-step counter</title><desc id="d">d2_TutorialState[14] (+0x38) counts how far the player got inside one tutorial lesson that needs several clicks. d2_StepTutorialStateMachine sets it to 0 when a lesson page is shown; the chapter 3 lesson filters raise it as the player opens the right panel, presses the right button and finally places or buys the right building. d2_GetTutSubStepIndex and d2_GetTutCh5SubStep read it so the cue arrows point at the next control.</desc>
 <style>
 .fa-bg{fill:#0a1130}

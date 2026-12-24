@@ -50,16 +50,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No window | begin |  | Window open | Game code starts a batch of commands and wants to know when all of them are done. | `pending = 0`<br>`failed = 0` |  | `command.c:2562` |
-| 1 | All done | begin |  | Window open | A caller starts the next batch. | `pending = 0`<br>`failed = 0` |  | `command.c:2562` |
-| 2 | Done, at least one failed | begin |  | Window open | A caller starts a new batch after a failed one. | `pending = 0`<br>`failed = 0` |  | `command.c:2562` |
-| 3 | Window open | request |  | Window open | A command is queued inside the batch. | `pending++` |  | `command.c:2510` |
-| 4 | Window open | end |  | Window sealed, waiting | The caller has queued everything and closes the batch. |  |  | `command.c:2572` |
-| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `command.c:3077` |
-| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `command.c:3078` |
-| 7 | Window sealed, waiting | query | `pending > 0` | Window sealed, waiting | The caller asks and is told to keep waiting. | `ret = 0` |  | `command.c:2593` |
-| 8 | Window sealed, waiting | query | `failed` | Done, at least one failed | The caller asks. Everything is back but something was refused. | `ret = -1` |  | `command.c:2596` |
-| 9 | Window sealed, waiting | query |  | All done | The caller asks. Everything is back and was applied. | `ret = 1` |  | `command.c:2603` |
+| 0 | No window | begin |  | Window open | Game code starts a batch of commands and wants to know when all of them are done. | `pending = 0`<br>`failed = 0` |  | `cm_BeginCommandSync:3` |
+| 1 | All done | begin |  | Window open | A caller starts the next batch. | `pending = 0`<br>`failed = 0` |  | `cm_BeginCommandSync:3` |
+| 2 | Done, at least one failed | begin |  | Window open | A caller starts a new batch after a failed one. | `pending = 0`<br>`failed = 0` |  | `cm_BeginCommandSync:3` |
+| 3 | Window open | request |  | Window open | A command is queued inside the batch. | `pending++` |  | `cm_EnqueueClientPacket:33` |
+| 4 | Window open | end |  | Window sealed, waiting | The caller has queued everything and closes the batch. |  |  | `cm_EndCommandSync:3` |
+| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `cm_ExecCommand:83` |
+| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `cm_ExecCommand:84` |
+| 7 | Window sealed, waiting | query | `pending > 0` | Window sealed, waiting | The caller asks and is told to keep waiting. | `ret = 0` |  | `cm_AreQueuedCommandsDone:15` |
+| 8 | Window sealed, waiting | query | `failed` | Done, at least one failed | The caller asks. Everything is back but something was refused. | `ret = -1` |  | `cm_AreQueuedCommandsDone:18` |
+| 9 | Window sealed, waiting | query |  | All done | The caller asks. Everything is back and was applied. | `ret = 1` |  | `cm_AreQueuedCommandsDone:25` |
 
 ## Events
 
@@ -92,5 +92,5 @@ stateDiagram-v2
 
 - The scan returns 0 at the first pending slot it meets, so a failed slot before a pending one is not reported until everything has finished.
 - Replies can also arrive while the window is still open. The simulator only counts them after the seal.
-- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily.c:102, cut_SetupBattleArena.c:340) only wait for a nonzero result and do not test for -1.
+- Status 2 is also what several character command handlers write on success (see cm-command-status-slot), so a batch containing such a command ends as -1 although it worked. The callers read here (gm_CreateSetupFamily:30, GOLD.cut_SetupBattleArena:229) only wait for a nonzero result and do not test for -1.
 - cm_BeginCommandSync can be called again at any time and simply moves the start; an empty window (start equal to end) or a start above the end makes the scan return 1 at once, since the ticks are compared unsigned.

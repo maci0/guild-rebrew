@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_RunRoundUpdate",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
     },
     {
       "function": "gm_HandleVerhoer",
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c",
       "module": "GOLDTL",
       "va": "0x005dafd0",
       "basis": "source"
     },
     {
       "function": "gm_TryAutoUpgradeBuildingSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
       "module": "GOLDTL",
       "va": "0x00487970",
       "basis": "source"
@@ -88,7 +85,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The interrogation privilege is marked as used for this round.",
-      "src": "gm_HandleVerhoer.c:84"
+      "src": "gm_HandleVerhoer:33"
     },
     {
       "from": "latched",
@@ -101,7 +98,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Another latch was already set; the Verhoer bit is added.",
-      "src": "gm_HandleVerhoer.c:84"
+      "src": "gm_HandleVerhoer:33"
     },
     {
       "from": "clear",
@@ -111,7 +108,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "An AI dynasty bought building slots and may not do so again this round.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+      "src": "gm_TryAutoUpgradeBuildingSlots:94"
     },
     {
       "from": "latched",
@@ -121,7 +118,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "Another latch was already set; the slot upgrade bit is added.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+      "src": "gm_TryAutoUpgradeBuildingSlots:94"
     },
     {
       "from": "latched",
@@ -132,7 +129,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "The round change clears every per round bit and keeps the permanent ones.",
-      "src": "gm_RunRoundUpdate.c:113"
+      "src": "gm_RunRoundUpdate:21"
     },
     {
       "from": "clear",
@@ -143,7 +140,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "Nothing was latched; the masks still run.",
-      "src": "gm_RunRoundUpdate.c:114"
+      "src": "gm_RunRoundUpdate:22"
     }
   ],
   "notes": [

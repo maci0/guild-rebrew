@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 710" width="422" height="710" role="img" aria-labelledby="t d" data-machine="d3-anim-stream-preload" data-body="0 74 422 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 710" width="422" height="710" role="img" aria-labelledby="t d" data-machine="d3-anim-stream-preload" data-key="87f9f58ee8a7" data-body="0 74 422 636">
 <title id="t">Animation stream preload and attach</title><desc id="d">Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.</desc>
 <style>
 .fa-bg{fill:#0a1130}

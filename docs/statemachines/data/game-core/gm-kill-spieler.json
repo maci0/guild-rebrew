@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "gm_KillSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00506ab0",
       "basis": "source"
     },
     {
       "function": "gm_KillSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10017fb0",
       "basis": "source"
@@ -122,7 +120,7 @@
         "gm_CleanupPlayerActions"
       ],
       "doc": "A living person dies on a client.",
-      "src": "spiel.c:6954"
+      "src": "gm_KillSpieler:20"
     },
     {
       "from": "mark-dead",
@@ -132,7 +130,7 @@
         "gm_InitEntityIfValid"
       ],
       "doc": "On a server the death is recorded and offices are cleared. An already dead person skips this part.",
-      "src": "spiel.c:6872"
+      "src": "SERVER.gm_KillSpieler:12"
     },
     {
       "from": "purge-crimes",
@@ -142,7 +140,7 @@
         "he_NotifyStraftatExpired"
       ],
       "doc": "Cases against the dead are closed.",
-      "src": "spiel.c:6972"
+      "src": "gm_KillSpieler:38"
     },
     {
       "from": "free-objects",
@@ -153,7 +151,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The inventory is gone. The client continues with the visible world.",
-      "src": "spiel.c:6997"
+      "src": "gm_KillSpieler:63"
     },
     {
       "from": "free-objects",
@@ -164,7 +162,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The dead person's belongings are gone. On the server nothing visible has to be removed.",
-      "src": "spiel.c:6878"
+      "src": "SERVER.gm_KillSpieler:18"
     },
     {
       "from": "detach-world",
@@ -174,27 +172,27 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The figure disappears from the town and the house has room for someone else.",
-      "src": "spiel.c:6998"
+      "src": "gm_KillSpieler:64"
     },
     {
       "from": "mode-check",
       "to": "held",
       "guard": "mode == 0",
       "doc": "The dead person stays on record for the family tree.",
-      "src": "spiel.c:7042"
+      "src": "gm_KillSpieler:108"
     },
     {
       "from": "mode-check",
       "to": "unlink-refs",
       "doc": "The person is to be erased, together with every reference to him or her.",
-      "src": "spiel.c:7010"
+      "src": "gm_KillSpieler:76"
     },
     {
       "from": "unlink-refs",
       "to": "wipe-slot",
       "event": "step",
       "doc": "Relatives no longer point at the person.",
-      "src": "spiel.c:7014"
+      "src": "gm_KillSpieler:80"
     },
     {
       "from": "wipe-slot",
@@ -204,11 +202,11 @@
         "erased = 1"
       ],
       "doc": "The slot can hold a new person.",
-      "src": "spiel.c:7027"
+      "src": "gm_KillSpieler:93"
     }
   ],
   "notes": [
-    "Server body: spiel.c:6861..6919. Client body: spiel.c:6935..7043. Rows: GOLDDE 0x00503c60, GOLDTL 0x00506ab0, GOLDDETL 0x004f1e30, SERVER 0x10017fb0 and SERVERDE 0x100166c0. GOLD has the client body at 0x00503c60 (540 bytes); its row there carries no name.",
+    "Server body: SERVER.gm_KillSpieler:1-59. Client body: gm_KillSpieler:1-109. Rows: GOLDDE 0x00503c60, GOLDTL 0x00506ab0, GOLDDETL 0x004f1e30, SERVER 0x10017fb0 and SERVERDE 0x100166c0. GOLD has the client body at 0x00503c60 (540 bytes); its row there carries no name.",
     "The 'permanently' and 'holding data' messages are formatted into a local buffer and never output."
   ]
 }

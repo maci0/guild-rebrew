@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1518 1240" width="1518" height="1240" role="img" aria-labelledby="t d" data-machine="d3-camera-edge-preset-view" data-body="0 74 1518 1166">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1518 1240" width="1518" height="1240" role="img" aria-labelledby="t d" data-machine="d3-camera-edge-preset-view" data-key="ca4af940476f" data-body="0 74 1518 1166">
 <title id="t">Screen edge preset camera views</title><desc id="d">Inside buildings and in battles the camera is fixed to preset views stored on the camera object: a main view plus optional left, right, upper and lower views. Moving the cursor to a screen edge glides the camera to the neighbouring view. A latch then waits for the cursor to leave the edge before another step is allowed.</desc>
 <style>
 .fa-bg{fill:#0a1130}
