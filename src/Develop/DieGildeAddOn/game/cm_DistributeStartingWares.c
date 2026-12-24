@@ -102,7 +102,7 @@ void cm_DistributeStartingWares(int count, int size, int* faces)
 				v = (p->skills[j] + bonus[cm_StartingBonusChoices[i]]);
 				n = (252.0f < v ? 252.0f : v);
 				b = n < 0 ? 0 : n;
-				cm_AppendCommandSyncField(1, 1, (short) (&p->skills[j] - cm_PacketDeltaBase), &b);
+				cm_AppendCommandSyncField(1, 1, (short) ((char*) &p->skills[j] - cm_PacketDeltaBase), &b);
 			}
 			cm_SendSetAttribute();
 		}

@@ -24962,12 +24962,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Rec2d_9a3800[512]"
 name = "cm_CrimeRecords"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec2d_9a3800[512]' (15 of 18 .c files)."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:37+00:00"
+updated_at = "2026-12-24T19:04:31+00:00"
 size = 23040
-moved_from = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
 
 ["GOLDTL.0x009a3800".verification]
 status = "DISPLACED"

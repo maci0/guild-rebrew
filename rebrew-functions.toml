@@ -143174,13 +143174,14 @@ kind = "FUNCTION"
 ["GOLD.0x00496060"]
 size = 6
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T21:21:16+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunDummyBeruf.c"
 name = "cm_RunDummyBeruf"
 kind = "FUNCTION"
 symbol = "_cm_RunDummyBeruf"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
 
 ["GOLD.0x00496060".verification]
 source_hash = "33dd7c6822c234fcb8e12ebea34d4575e4c43ea2cf87bb63e5838cdb9eaf8a5f"
@@ -146004,13 +146005,14 @@ measured_at = "2026-12-12T00:56:29+00:00"
 ["GOLD.0x0049a370"]
 size = 6
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T21:22:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunApsSparen.c"
 name = "cm_RunApsSparen"
 kind = "FUNCTION"
 symbol = "_cm_RunApsSparen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
 
 ["GOLD.0x0049a370".verification]
 source_hash = "20e8ff4fcedd6dd0021ff40ff3715d20ac9cef68256927d4fdac19c4062e1715"
@@ -147954,13 +147956,14 @@ measured_at = "2026-12-22T15:59:01+00:00"
 ["GOLD.0x0049c3b0"]
 size = 25
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-11-30T20:03:03+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_StartUseTrank.c"
 name = "cm_StartUseTrank"
 symbol = "_cm_StartUseTrank"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
 
 ["GOLD.0x0049c3b0".verification]
 source_hash = "b2eb9e2258498ce9e324d3f6b370039df050e4d67abe6bb09c30322501102751"
@@ -163781,12 +163784,13 @@ kind = "FUNCTION"
 size = 154
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c"
 symbol = "_ls_LoadHighOfficeTargets"
 kind = "FUNCTION"
 name = "ls_LoadHighOfficeTargets"
 similarity = 90.74074
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
 
 ["GOLD.0x004ada80".verification]
 source_hash = "1e53e63ebe9bdf05ebb1f0be9dacf5eb84a245925833acf92a6f6fdf6ad2e44b"
@@ -163814,13 +163818,13 @@ measured_at = "2026-12-12T00:56:29+00:00"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c"
 symbol = "_ls_SaveHighOfficeTargets"
 kind = "FUNCTION"
 name = "ls_SaveHighOfficeTargets"
 similarity = 91.37931
-moved_from = "src/Develop/Units/vfs/ls_SaveHighOfficeTargets.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
 
 ["GOLD.0x004adb20".verification]
 source_hash = "917e039fc365d415296cb3f7b6ba7e58987db2000b97baae38441001f81fff62"
@@ -166206,13 +166210,14 @@ kind = "FUNCTION"
 ["GOLD.0x004b0d40"]
 size = 645
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:06:13+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 name = "cm_ParseChurchDebugArgument"
 symbol = "_cm_ParseChurchDebugArgument"
 kind = "FUNCTION"
 similarity = 96.279069
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
 
 ["GOLD.0x004b0d40".verification]
 source_hash = "3db00e0f8d8f82930b158ddb0c3ab89d4b248e6dde180408aac2e211680c5c78"
@@ -172609,13 +172614,14 @@ kind = "FUNCTION"
 ["GOLD.0x004b62e0"]
 size = 204
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T16:50:48+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 name = "ls_SaveMissionJobs"
 kind = "FUNCTION"
 symbol = "_ls_SaveMissionJobs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
 
 ["GOLD.0x004b62e0".verification]
 source_hash = "5a8c003d2a56a717f83f91e2746a9bc22055eb2d88e3eeefc9f799ed76ae8b45"
@@ -172643,12 +172649,13 @@ measured_at = "2026-12-22T16:50:48+00:00"
 size = 197
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 symbol = "_ls_LoadMissionJobs"
 kind = "FUNCTION"
 name = "ls_LoadMissionJobs"
 similarity = 96.341463
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
 
 ["GOLD.0x004b63b0".verification]
 source_hash = "94fdcabe538b6185df60e62f287bd12afff7c9b1f450c72f4587a25a8d1e78ab"
@@ -222256,13 +222263,13 @@ updated_by = "test"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 98.387096
-moved_from = "src/Develop/Units/vfs/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
 
 ["GOLD.0x004ed1e0".verification]
 source_hash = "23f21d7be01191b242c73dfb2529e269b05706ad61d39886b34a8be4f9050d2d"
@@ -222289,13 +222296,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004ed270"]
 size = 376
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T23:07:01+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 92.682926
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
 
 ["GOLD.0x004ed270".verification]
 source_hash = "0fb1c29e6f5a7ca017485bdbcd33bc11d4edd2dda70ef3e5f33f11fd9f46a9ba"
@@ -222367,13 +222375,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004ed480"]
 size = 1157
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:27:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveRenderSlots.c"
 name = "ls_SaveRenderSlots"
 symbol = "_ls_SaveRenderSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
 
 ["GOLD.0x004ed480".verification]
 source_hash = "be3efa801233ee9c1504a0895addad6fffb1036f86fa7a5a3b29d858fabe4a38"
@@ -222472,13 +222481,14 @@ updated_by = "test"
 ["GOLD.0x004ed910"]
 size = 1234
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:27:41+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadRenderSlots.c"
 name = "ls_LoadRenderSlots"
 symbol = "_ls_LoadRenderSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
 
 ["GOLD.0x004ed910".verification]
 source_hash = "df8175be9186a1670e223883e834f14729d38cb7a00b1257d76d4e042574eff2"
@@ -222932,12 +222942,13 @@ updated_by = "test"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotAddNCta.c"
 symbol = "_cm_SendSlotAddNCta"
 kind = "FUNCTION"
 name = "cm_SendSlotAddNCta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
 
 ["GOLD.0x004eea70".verification]
 source_hash = "07d409e3a8e3699ce96cb28e658e7c8604af6ceab082cf35ba82ff2d704ac6a3"
@@ -223706,12 +223717,13 @@ updated_by = "test"
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CountOccupiedBuildingStats.c"
 symbol = "_cm_CountOccupiedBuildingStats"
 kind = "FUNCTION"
 name = "cm_CountOccupiedBuildingStats"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
 
 ["GOLD.0x004ef440".verification]
 source_hash = "a79dcefbdca7342d79cfbc4dc4c0a7c6f3395ea879fe71fc74188174257e1ab2"
@@ -223739,12 +223751,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_GetBuildingSlotCount.c"
 symbol = "_cm_GetBuildingSlotCount"
 kind = "FUNCTION"
 name = "cm_GetBuildingSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
 
 ["GOLD.0x004ef470".verification]
 source_hash = "45bea2d29b17aaceac007f155e066fd7b6b0953edafe8c35fe4730b0eb6aa8dc"
@@ -227241,13 +227254,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 593
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
+updated_at = "2026-12-24T19:04:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c"
 name = "ls_SaveCrimeRecords"
 symbol = "_ls_SaveCrimeRecords"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
 
 ["GOLD.0x004f28d0".verification]
 source_hash = "02ed4f5f2e39d9843c676c667de968b9324fe8561b9c07b003dd04650ae1ae7d"
@@ -227340,13 +227353,14 @@ kind = "FUNCTION"
 ["GOLD.0x004f2b30"]
 size = 617
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T21:17:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c"
 name = "ls_LoadCrimeRecords"
 symbol = "_ls_LoadCrimeRecords"
 kind = "FUNCTION"
 similarity = 96.694214
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
 
 ["GOLD.0x004f2b30".verification]
 source_hash = "11ee5a1ad349c233ca4d34e93378f305795c4d8d08cec50dfe2e5ac434e3875b"
@@ -227906,12 +227920,13 @@ updated_by = "test"
 size = 38
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c"
 symbol = "_cm_FindFreeCrimeSlot"
 kind = "FUNCTION"
 name = "cm_FindFreeCrimeSlot"
 similarity = 92.857142
+moved_from = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
 
 ["GOLD.0x004f36b0".verification]
 source_hash = "d61e8b9e4273e8fab8210f4d5ad7852bd197ba9fa6d55fe0308ad10220cafe0e"
@@ -228048,13 +228063,14 @@ updated_by = "test"
 ["GOLD.0x004f3700"]
 size = 114
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:02:32+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c"
 name = "cm_PruneCompletedStraftaten"
 symbol = "_cm_PruneCompletedStraftaten"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
 
 ["GOLD.0x004f3700".verification]
 source_hash = "d0b55a0abfb884b63fb86b900b119ac47ffa2f814e706a24552acf0dc9b90304"
@@ -228309,12 +228325,13 @@ updated_by = "test"
 size = 148
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c"
 symbol = "_cm_UpdateStraftatState"
 kind = "FUNCTION"
 name = "cm_UpdateStraftatState"
 similarity = 83.018867
+moved_from = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
 
 ["GOLD.0x004f3910".verification]
 source_hash = "09e03165a234dcf48d0d9dcad8320008e0ac4a949d3ad16b41f1c3144510318c"
@@ -229022,12 +229039,13 @@ kind = "FUNCTION"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c"
 symbol = "_cm_InitCrimeRecords"
 kind = "FUNCTION"
 name = "cm_InitCrimeRecords"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
 
 ["GOLD.0x004f4350".verification]
 source_hash = "f8a4bf7f234c9dd594d6326bba443041ab23c9d24094966f24b09ef32b346470"
@@ -233658,12 +233676,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 270
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:45:37+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SubtractCrimeGrid.c"
 symbol = "_cm_SubtractCrimeGrid"
 kind = "FUNCTION"
 name = "cm_SubtractCrimeGrid"
 similarity = 97.87234
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
 
 ["GOLD.0x004f8590".verification]
 source_hash = "3d18fcb952cbfed17658d0f529ecf686c440df050a8bc694a356ae6f1f5b1737"
@@ -233691,12 +233710,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 85
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:00:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CrimeGridCellToWorld.c"
 symbol = "_cm_CrimeGridCellToWorld"
 kind = "FUNCTION"
 name = "cm_CrimeGridCellToWorld"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
 
 ["GOLD.0x004f86a0".verification]
 source_hash = "7d6be23019957b503619354185848d1918674489982d967e0dec4bc558e2c755"
@@ -253014,12 +253034,13 @@ measured_at = "2026-12-22T22:01:14+00:00"
 size = 615
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:02:46+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
+updated_at = "2026-12-24T19:04:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
 symbol = "_cm_DistributeStartingWares"
 kind = "FUNCTION"
 name = "cm_DistributeStartingWares"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
 
 ["GOLD.0x0050e330".verification]
 source_hash = "4f24cc95ae0d7648ad983e8f3886eecd5cf09c6c28ea817283c6ded1bebca00a"
@@ -428629,13 +428650,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00496070"]
 size = 6
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T21:22:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunDummyBeruf.c"
 name = "cm_RunDummyBeruf"
 kind = "FUNCTION"
 symbol = "_cm_RunDummyBeruf"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
 
 ["GOLDDE.0x00496070".verification]
 source_hash = "33dd7c6822c234fcb8e12ebea34d4575e4c43ea2cf87bb63e5838cdb9eaf8a5f"
@@ -429914,13 +429936,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0049a380"]
 size = 6
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-23T21:23:59+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunApsSparen.c"
 name = "cm_RunApsSparen"
 kind = "FUNCTION"
 symbol = "_cm_RunApsSparen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
 
 ["GOLDDE.0x0049a380".verification]
 source_hash = "20e8ff4fcedd6dd0021ff40ff3715d20ac9cef68256927d4fdac19c4062e1715"
@@ -430613,13 +430636,14 @@ measured_at = "2026-12-22T15:59:22+00:00"
 ["GOLDDE.0x0049c3c0"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_StartUseTrank.c"
 name = "cm_StartUseTrank"
 kind = "FUNCTION"
 symbol = "_cm_StartUseTrank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
 
 ["GOLDDE.0x0049c3c0".verification]
 source_hash = "ee977e33db0361caea59b4ae32d9c0e40c6b0e125209fe8cf13c30e8d2241a68"
@@ -436676,13 +436700,14 @@ measured_at = "2026-12-22T22:01:26+00:00"
 ["GOLDDE.0x004ada80"]
 size = 154
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c"
 name = "ls_LoadHighOfficeTargets"
 kind = "FUNCTION"
 symbol = "_ls_LoadHighOfficeTargets"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
 
 ["GOLDDE.0x004ada80".verification]
 source_hash = "bb51b3fb28cd3ffb928cfe23fcf57dd4419b8a73f8909d571e4863e345d2c0ba"
@@ -436710,13 +436735,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c"
 name = "ls_SaveHighOfficeTargets"
 kind = "FUNCTION"
 symbol = "_ls_SaveHighOfficeTargets"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveHighOfficeTargets.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
 
 ["GOLDDE.0x004adb20".verification]
 source_hash = "d540c9e4b6ee8ccbd53c90cf561188022903f55383d38cc8a5b731002b70ff57"
@@ -438113,13 +438138,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004b0d40"]
 size = 645
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 name = "cm_ParseChurchDebugArgument"
 kind = "FUNCTION"
 symbol = "_cm_ParseChurchDebugArgument"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
 
 ["GOLDDE.0x004b0d40".verification]
 source_hash = "f92ffa700b49468a04c60428618bbe75184d3698314974fb9a1d1d189681bfc7"
@@ -441051,13 +441077,14 @@ measured_at = "2026-12-22T15:49:18+00:00"
 ["GOLDDE.0x004b62e0"]
 size = 204
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T16:51:04+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 name = "ls_SaveMissionJobs"
 kind = "FUNCTION"
 symbol = "_ls_SaveMissionJobs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
 
 ["GOLDDE.0x004b62e0".verification]
 source_hash = "5a8c003d2a56a717f83f91e2746a9bc22055eb2d88e3eeefc9f799ed76ae8b45"
@@ -441084,13 +441111,14 @@ measured_at = "2026-12-22T16:51:04+00:00"
 ["GOLDDE.0x004b63b0"]
 size = 197
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 name = "ls_LoadMissionJobs"
 kind = "FUNCTION"
 symbol = "_ls_LoadMissionJobs"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
 
 ["GOLDDE.0x004b63b0".verification]
 source_hash = "c9cd6927a29983e8a8469ddfa05810ca5c12657737af2537eba41c29efaf7538"
@@ -466192,13 +466220,13 @@ measured_at = "2026-12-21T08:26:20+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
 
 ["GOLDDE.0x004ed1e0".verification]
 source_hash = "6fba68dcc8700b7c732d9f8690cbd02938a12708214f3782d6af17c232fd17eb"
@@ -466225,13 +466253,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ed270"]
 size = 376
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
 
 ["GOLDDE.0x004ed270".verification]
 source_hash = "7711958000a0365d1bc72ef7bddf4eca0472a57a628701aa3d9f2baf6c671e93"
@@ -466291,13 +466320,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ed480"]
 size = 1157
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:06+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveRenderSlots.c"
 name = "ls_SaveRenderSlots"
 kind = "FUNCTION"
 symbol = "_ls_SaveRenderSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
 
 ["GOLDDE.0x004ed480".verification]
 source_hash = "be3efa801233ee9c1504a0895addad6fffb1036f86fa7a5a3b29d858fabe4a38"
@@ -466330,13 +466360,14 @@ updated_by = "test"
 ["GOLDDE.0x004ed910"]
 size = 1234
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:13+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadRenderSlots.c"
 name = "ls_LoadRenderSlots"
 kind = "FUNCTION"
 symbol = "_ls_LoadRenderSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
 
 ["GOLDDE.0x004ed910".verification]
 source_hash = "df8175be9186a1670e223883e834f14729d38cb7a00b1257d76d4e042574eff2"
@@ -466573,13 +466604,14 @@ updated_by = "test"
 ["GOLDDE.0x004eea70"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotAddNCta.c"
 name = "cm_SendSlotAddNCta"
 kind = "FUNCTION"
 symbol = "_cm_SendSlotAddNCta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
 
 ["GOLDDE.0x004eea70".verification]
 source_hash = "62b49a8fd34b00abdf0e2fe1d96f280511ebfd2081787984216f9dfa73e25740"
@@ -467047,13 +467079,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004ef440"]
 size = 46
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CountOccupiedBuildingStats.c"
 name = "cm_CountOccupiedBuildingStats"
 kind = "FUNCTION"
 symbol = "_cm_CountOccupiedBuildingStats"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
 
 ["GOLDDE.0x004ef440".verification]
 source_hash = "347940ddbc9d33de8cb42e4923c1875cdb0e37f93887f62ed2c5ee2695a85622"
@@ -467080,13 +467113,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ef470"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_GetBuildingSlotCount.c"
 name = "cm_GetBuildingSlotCount"
 kind = "FUNCTION"
 symbol = "_cm_GetBuildingSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
 
 ["GOLDDE.0x004ef470".verification]
 source_hash = "75ba95b8e662557d16c0e5038041f61c901c34516553015285cffbe653ef6bac"
@@ -468820,13 +468854,13 @@ measured_at = "2026-12-21T08:26:20+00:00"
 size = 593
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
+updated_at = "2026-12-24T19:04:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c"
 name = "ls_SaveCrimeRecords"
 kind = "FUNCTION"
 symbol = "_ls_SaveCrimeRecords"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
 
 ["GOLDDE.0x004f28d0".verification]
 source_hash = "02ed4f5f2e39d9843c676c667de968b9324fe8561b9c07b003dd04650ae1ae7d"
@@ -468853,13 +468887,14 @@ measured_at = "2026-12-22T22:03:42+00:00"
 ["GOLDDE.0x004f2b30"]
 size = 617
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c"
 name = "ls_LoadCrimeRecords"
 kind = "FUNCTION"
 symbol = "_ls_LoadCrimeRecords"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
 
 ["GOLDDE.0x004f2b30".verification]
 source_hash = "ce086da3559422ba523a53a9a725cd9c7d0a098e2d773a81334808b017f38297"
@@ -469184,13 +469219,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004f36b0"]
 size = 38
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c"
 name = "cm_FindFreeCrimeSlot"
 kind = "FUNCTION"
 symbol = "_cm_FindFreeCrimeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
 
 ["GOLDDE.0x004f36b0".verification]
 source_hash = "e2aee84f6b98456da3298692ff9c922983e8f6b979ccc02fe7316ee706a50794"
@@ -469262,13 +469298,14 @@ updated_by = "test"
 ["GOLDDE.0x004f3700"]
 size = 114
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c"
 name = "cm_PruneCompletedStraftaten"
 kind = "FUNCTION"
 symbol = "_cm_PruneCompletedStraftaten"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
 
 ["GOLDDE.0x004f3700".verification]
 source_hash = "d0b55a0abfb884b63fb86b900b119ac47ffa2f814e706a24552acf0dc9b90304"
@@ -469361,13 +469398,14 @@ measured_at = "2026-12-22T22:02:24+00:00"
 ["GOLDDE.0x004f3910"]
 size = 148
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c"
 name = "cm_UpdateStraftatState"
 kind = "FUNCTION"
 symbol = "_cm_UpdateStraftatState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
 
 ["GOLDDE.0x004f3910".verification]
 source_hash = "cc7675c3e23e9f8c69e2b533d64926b27e2682a637901dc7d4ee691b1fa398c6"
@@ -469743,13 +469781,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004f4350"]
 size = 58
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c"
 name = "cm_InitCrimeRecords"
 kind = "FUNCTION"
 symbol = "_cm_InitCrimeRecords"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
 
 ["GOLDDE.0x004f4350".verification]
 source_hash = "f8a4bf7f234c9dd594d6326bba443041ab23c9d24094966f24b09ef32b346470"
@@ -472132,13 +472171,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004f8590"]
 size = 270
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SubtractCrimeGrid.c"
 name = "cm_SubtractCrimeGrid"
 kind = "FUNCTION"
 symbol = "_cm_SubtractCrimeGrid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
 
 ["GOLDDE.0x004f8590".verification]
 source_hash = "0f0210c0bf63a8d9a6dd07cf151a88501fd2d142f2b2cc35121012a1442d2805"
@@ -472165,13 +472205,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004f86a0"]
 size = 85
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CrimeGridCellToWorld.c"
 name = "cm_CrimeGridCellToWorld"
 kind = "FUNCTION"
 symbol = "_cm_CrimeGridCellToWorld"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
 
 ["GOLDDE.0x004f86a0".verification]
 source_hash = "5b9cdbbdf369c13f22abb4d70d92787c94132fe51b74c60ead43a4b48e748fae"
@@ -481821,13 +481862,14 @@ measured_at = "2026-12-22T22:01:33+00:00"
 ["GOLDDE.0x0050e330"]
 size = 615
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
 name = "cm_DistributeStartingWares"
 kind = "FUNCTION"
 symbol = "_cm_DistributeStartingWares"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
 
 ["GOLDDE.0x0050e330".verification]
 source_hash = "4f24cc95ae0d7648ad983e8f3886eecd5cf09c6c28ea817283c6ded1bebca00a"
@@ -588841,13 +588883,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x004844e0"]
 size = 6
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunDummyBeruf.c"
 name = "cm_RunDummyBeruf"
 kind = "FUNCTION"
 symbol = "_cm_RunDummyBeruf"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
 
 ["GOLDDETL.0x004844e0".verification]
 source_hash = "7f3dc3ce2ec6e27d97253cf4daf97aa56263a8de999cbb6f908e25b24d3cad1d"
@@ -590210,13 +590253,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x004887f0"]
 size = 6
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunApsSparen.c"
 name = "cm_RunApsSparen"
 kind = "FUNCTION"
 symbol = "_cm_RunApsSparen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
 
 ["GOLDDETL.0x004887f0".verification]
 source_hash = "87823d021a2539cf84fcdafbde791c14d865bf6e722e1ab31ecc8d0474e2bb04"
@@ -590927,13 +590971,14 @@ measured_at = "2026-12-22T15:47:10+00:00"
 ["GOLDDETL.0x0048a830"]
 size = 25
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_StartUseTrank.c"
 name = "cm_StartUseTrank"
 kind = "FUNCTION"
 symbol = "_cm_StartUseTrank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
 
 ["GOLDDETL.0x0048a830".verification]
 source_hash = "b2eb9e2258498ce9e324d3f6b370039df050e4d67abe6bb09c30322501102751"
@@ -597179,13 +597224,14 @@ measured_at = "2026-12-22T22:01:45+00:00"
 ["GOLDDETL.0x0049bee0"]
 size = 154
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c"
 name = "ls_LoadHighOfficeTargets"
 kind = "FUNCTION"
 symbol = "_ls_LoadHighOfficeTargets"
 similarity = 90.74074
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
 
 ["GOLDDETL.0x0049bee0".verification]
 source_hash = "1e53e63ebe9bdf05ebb1f0be9dacf5eb84a245925833acf92a6f6fdf6ad2e44b"
@@ -597213,13 +597259,13 @@ measured_at = "2026-12-12T00:57:37+00:00"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c"
 name = "ls_SaveHighOfficeTargets"
 kind = "FUNCTION"
 symbol = "_ls_SaveHighOfficeTargets"
 similarity = 91.37931
-moved_from = "src/Develop/Units/vfs/ls_SaveHighOfficeTargets.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
 
 ["GOLDDETL.0x0049bf80".verification]
 source_hash = "917e039fc365d415296cb3f7b6ba7e58987db2000b97baae38441001f81fff62"
@@ -598613,13 +598659,14 @@ measured_at = "2026-12-17T08:13:48+00:00"
 ["GOLDDETL.0x0049f1a0"]
 size = 645
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 name = "cm_ParseChurchDebugArgument"
 kind = "FUNCTION"
 symbol = "_cm_ParseChurchDebugArgument"
 similarity = 96.279069
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
 
 ["GOLDDETL.0x0049f1a0".verification]
 source_hash = "3db00e0f8d8f82930b158ddb0c3ab89d4b248e6dde180408aac2e211680c5c78"
@@ -601658,13 +601705,13 @@ measured_at = "2026-12-22T15:49:31+00:00"
 size = 204
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 name = "ls_SaveMissionJobs"
 kind = "FUNCTION"
 symbol = "_ls_SaveMissionJobs"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveMissionJobs.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
 
 ["GOLDDETL.0x004a4740".verification]
 source_hash = "5a8c003d2a56a717f83f91e2746a9bc22055eb2d88e3eeefc9f799ed76ae8b45"
@@ -601691,13 +601738,14 @@ measured_at = "2026-12-22T16:51:20+00:00"
 ["GOLDDETL.0x004a4810"]
 size = 197
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 name = "ls_LoadMissionJobs"
 kind = "FUNCTION"
 symbol = "_ls_LoadMissionJobs"
 similarity = 96.341463
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
 
 ["GOLDDETL.0x004a4810".verification]
 source_hash = "94fdcabe538b6185df60e62f287bd12afff7c9b1f450c72f4587a25a8d1e78ab"
@@ -627621,13 +627669,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 name = "ls_SaveAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_SaveAvatarStates"
 similarity = 98.387096
-moved_from = "src/Develop/Units/vfs/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
 
 ["GOLDDETL.0x004db3b0".verification]
 source_hash = "23f21d7be01191b242c73dfb2529e269b05706ad61d39886b34a8be4f9050d2d"
@@ -627654,13 +627702,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004db440"]
 size = 376
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 name = "ls_LoadAvatarStates"
 kind = "FUNCTION"
 symbol = "_ls_LoadAvatarStates"
 similarity = 92.682926
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
 
 ["GOLDDETL.0x004db440".verification]
 source_hash = "0fb1c29e6f5a7ca017485bdbcd33bc11d4edd2dda70ef3e5f33f11fd9f46a9ba"
@@ -627720,13 +627769,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004db650"]
 size = 1157
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:18+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveRenderSlots.c"
 name = "ls_SaveRenderSlots"
 kind = "FUNCTION"
 symbol = "_ls_SaveRenderSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
 
 ["GOLDDETL.0x004db650".verification]
 source_hash = "be3efa801233ee9c1504a0895addad6fffb1036f86fa7a5a3b29d858fabe4a38"
@@ -627759,13 +627809,14 @@ updated_by = "test"
 ["GOLDDETL.0x004dbae0"]
 size = 1234
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T22:17:32+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadRenderSlots.c"
 name = "ls_LoadRenderSlots"
 kind = "FUNCTION"
 symbol = "_ls_LoadRenderSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
 
 ["GOLDDETL.0x004dbae0".verification]
 source_hash = "df8175be9186a1670e223883e834f14729d38cb7a00b1257d76d4e042574eff2"
@@ -628002,13 +628053,14 @@ updated_by = "test"
 ["GOLDDETL.0x004dcc40"]
 size = 36
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotAddNCta.c"
 name = "cm_SendSlotAddNCta"
 kind = "FUNCTION"
 symbol = "_cm_SendSlotAddNCta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
 
 ["GOLDDETL.0x004dcc40".verification]
 source_hash = "07d409e3a8e3699ce96cb28e658e7c8604af6ceab082cf35ba82ff2d704ac6a3"
@@ -628488,13 +628540,14 @@ measured_at = "2026-12-24T11:23:45+00:00"
 ["GOLDDETL.0x004dd610"]
 size = 46
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CountOccupiedBuildingStats.c"
 name = "cm_CountOccupiedBuildingStats"
 kind = "FUNCTION"
 symbol = "_cm_CountOccupiedBuildingStats"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
 
 ["GOLDDETL.0x004dd610".verification]
 source_hash = "a79dcefbdca7342d79cfbc4dc4c0a7c6f3395ea879fe71fc74188174257e1ab2"
@@ -628521,13 +628574,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004dd640"]
 size = 125
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_GetBuildingSlotCount.c"
 name = "cm_GetBuildingSlotCount"
 kind = "FUNCTION"
 symbol = "_cm_GetBuildingSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
 
 ["GOLDDETL.0x004dd640".verification]
 source_hash = "45bea2d29b17aaceac007f155e066fd7b6b0953edafe8c35fe4730b0eb6aa8dc"
@@ -630319,13 +630373,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 593
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
+updated_at = "2026-12-24T19:04:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c"
 name = "ls_SaveCrimeRecords"
 kind = "FUNCTION"
 symbol = "_ls_SaveCrimeRecords"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
 
 ["GOLDDETL.0x004e0aa0".verification]
 source_hash = "02ed4f5f2e39d9843c676c667de968b9324fe8561b9c07b003dd04650ae1ae7d"
@@ -630352,13 +630406,14 @@ measured_at = "2026-12-22T22:03:57+00:00"
 ["GOLDDETL.0x004e0d00"]
 size = 617
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c"
 name = "ls_LoadCrimeRecords"
 kind = "FUNCTION"
 symbol = "_ls_LoadCrimeRecords"
 similarity = 96.694214
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
 
 ["GOLDDETL.0x004e0d00".verification]
 source_hash = "11ee5a1ad349c233ca4d34e93378f305795c4d8d08cec50dfe2e5ac434e3875b"
@@ -630694,13 +630749,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004e1880"]
 size = 38
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c"
 name = "cm_FindFreeCrimeSlot"
 kind = "FUNCTION"
 symbol = "_cm_FindFreeCrimeSlot"
 similarity = 92.857142
+moved_from = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
 
 ["GOLDDETL.0x004e1880".verification]
 source_hash = "d61e8b9e4273e8fab8210f4d5ad7852bd197ba9fa6d55fe0308ad10220cafe0e"
@@ -630778,13 +630834,14 @@ updated_by = "test"
 ["GOLDDETL.0x004e18d0"]
 size = 114
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c"
 name = "cm_PruneCompletedStraftaten"
 kind = "FUNCTION"
 symbol = "_cm_PruneCompletedStraftaten"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
 
 ["GOLDDETL.0x004e18d0".verification]
 source_hash = "d0b55a0abfb884b63fb86b900b119ac47ffa2f814e706a24552acf0dc9b90304"
@@ -630877,13 +630934,14 @@ measured_at = "2026-12-22T22:02:45+00:00"
 ["GOLDDETL.0x004e1ae0"]
 size = 148
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c"
 name = "cm_UpdateStraftatState"
 kind = "FUNCTION"
 symbol = "_cm_UpdateStraftatState"
 similarity = 83.018867
+moved_from = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
 
 ["GOLDDETL.0x004e1ae0".verification]
 source_hash = "09e03165a234dcf48d0d9dcad8320008e0ac4a949d3ad16b41f1c3144510318c"
@@ -631283,13 +631341,14 @@ updated_by = "verify"
 ["GOLDDETL.0x004e2520"]
 size = 58
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T13:44:44+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c"
 name = "cm_InitCrimeRecords"
 kind = "FUNCTION"
 symbol = "_cm_InitCrimeRecords"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
 
 ["GOLDDETL.0x004e2520".verification]
 source_hash = "f8a4bf7f234c9dd594d6326bba443041ab23c9d24094966f24b09ef32b346470"
@@ -633774,12 +633833,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 270
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:45:37+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SubtractCrimeGrid.c"
 name = "cm_SubtractCrimeGrid"
 kind = "FUNCTION"
 symbol = "_cm_SubtractCrimeGrid"
 similarity = 97.87234
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
 
 ["GOLDDETL.0x004e6760".verification]
 source_hash = "3d18fcb952cbfed17658d0f529ecf686c440df050a8bc694a356ae6f1f5b1737"
@@ -633807,12 +633867,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 85
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:00:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CrimeGridCellToWorld.c"
 name = "cm_CrimeGridCellToWorld"
 kind = "FUNCTION"
 symbol = "_cm_CrimeGridCellToWorld"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
 
 ["GOLDDETL.0x004e6870".verification]
 source_hash = "7d6be23019957b503619354185848d1918674489982d967e0dec4bc558e2c755"
@@ -643854,12 +643915,13 @@ measured_at = "2026-12-22T22:01:48+00:00"
 size = 615
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:02:46+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
+updated_at = "2026-12-24T19:04:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
 name = "cm_DistributeStartingWares"
 kind = "FUNCTION"
 symbol = "_cm_DistributeStartingWares"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
 
 ["GOLDDETL.0x004fc4a0".verification]
 source_hash = "4f24cc95ae0d7648ad983e8f3886eecd5cf09c6c28ea817283c6ded1bebca00a"
@@ -817019,12 +817081,13 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunDummyUnversehrtheit.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunDummyUnversehrtheit.c"
 name = "cm_RunDummyUnversehrtheit"
 kind = "FUNCTION"
 symbol = "_cm_RunDummyUnversehrtheit"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunDummyUnversehrtheit.c"
 
 [["GOLDTL.0x00495a10".status_history]]
 old_status = "MISSING_SIZE"
@@ -817103,12 +817166,13 @@ updated_by = "verify"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunDummyBeruf.c"
 name = "cm_RunDummyBeruf"
 kind = "FUNCTION"
 symbol = "_cm_RunDummyBeruf"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunDummyBeruf.c"
 
 [["GOLDTL.0x00495a40".status_history]]
 old_status = "MISSING_SIZE"
@@ -819017,12 +819081,13 @@ updated_by = "test"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_RunApsSparen.c"
 symbol = "_cm_RunApsSparen"
 name = "cm_RunApsSparen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RunApsSparen.c"
 
 ["GOLDTL.0x00499db0".verification]
 source_hash = "87823d021a2539cf84fcdafbde791c14d865bf6e722e1ab31ecc8d0474e2bb04"
@@ -819854,12 +819919,13 @@ updated_by = "test"
 size = 25
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_StartUseTrank.c"
 symbol = "_cm_StartUseTrank"
 kind = "FUNCTION"
 name = "cm_StartUseTrank"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_StartUseTrank.c"
 
 ["GOLDTL.0x0049bdf0".verification]
 source_hash = "b2eb9e2258498ce9e324d3f6b370039df050e4d67abe6bb09c30322501102751"
@@ -827632,12 +827698,13 @@ measured_at = "2026-12-22T22:00:42+00:00"
 size = 154
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadHighOfficeTargets.c"
 symbol = "_ls_LoadHighOfficeTargets"
 kind = "FUNCTION"
 name = "ls_LoadHighOfficeTargets"
 similarity = 90.74074
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadHighOfficeTargets.c"
 
 ["GOLDTL.0x004adba0".verification]
 source_hash = "1e53e63ebe9bdf05ebb1f0be9dacf5eb84a245925833acf92a6f6fdf6ad2e44b"
@@ -827665,13 +827732,13 @@ measured_at = "2026-12-12T00:55:25+00:00"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveHighOfficeTargets.c"
 symbol = "_ls_SaveHighOfficeTargets"
 kind = "FUNCTION"
 name = "ls_SaveHighOfficeTargets"
 similarity = 91.37931
-moved_from = "src/Develop/Units/vfs/ls_SaveHighOfficeTargets.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c"
 
 ["GOLDTL.0x004adc40".verification]
 source_hash = "917e039fc365d415296cb3f7b6ba7e58987db2000b97baae38441001f81fff62"
@@ -829229,12 +829296,13 @@ updated_by = "verify"
 size = 645
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_ParseChurchDebugArgument.c"
 symbol = "_cm_ParseChurchDebugArgument"
 kind = "FUNCTION"
 name = "cm_ParseChurchDebugArgument"
 similarity = 96.279069
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c"
 
 ["GOLDTL.0x004b0e80".verification]
 source_hash = "3db00e0f8d8f82930b158ddb0c3ab89d4b248e6dde180408aac2e211680c5c78"
@@ -832838,13 +832906,13 @@ measured_at = "2026-12-22T15:48:44+00:00"
 size = 204
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveMissionJobs.c"
 name = "ls_SaveMissionJobs"
 symbol = "_ls_SaveMissionJobs"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveMissionJobs.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c"
 
 ["GOLDTL.0x004b64b0".verification]
 source_hash = "5a8c003d2a56a717f83f91e2746a9bc22055eb2d88e3eeefc9f799ed76ae8b45"
@@ -832998,12 +833066,13 @@ updated_by = "test"
 size = 197
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadMissionJobs.c"
 symbol = "_ls_LoadMissionJobs"
 kind = "FUNCTION"
 name = "ls_LoadMissionJobs"
 similarity = 96.341463
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadMissionJobs.c"
 
 ["GOLDTL.0x004b6580".verification]
 source_hash = "94fdcabe538b6185df60e62f287bd12afff7c9b1f450c72f4587a25a8d1e78ab"
@@ -866529,13 +866598,13 @@ kind = "FUNCTION"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveAvatarStates.c"
 symbol = "_ls_SaveAvatarStates"
 kind = "FUNCTION"
 name = "ls_SaveAvatarStates"
 similarity = 98.387096
-moved_from = "src/Develop/Units/vfs/ls_SaveAvatarStates.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c"
 
 ["GOLDTL.0x004ef040".verification]
 source_hash = "23f21d7be01191b242c73dfb2529e269b05706ad61d39886b34a8be4f9050d2d"
@@ -866563,12 +866632,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 376
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadAvatarStates.c"
 symbol = "_ls_LoadAvatarStates"
 kind = "FUNCTION"
 name = "ls_LoadAvatarStates"
 similarity = 92.682926
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAvatarStates.c"
 
 ["GOLDTL.0x004ef0d0".verification]
 source_hash = "0fb1c29e6f5a7ca017485bdbcd33bc11d4edd2dda70ef3e5f33f11fd9f46a9ba"
@@ -866640,13 +866710,14 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004ef2e0"]
 size = 1157
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:36:03+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveRenderSlots.c"
 symbol = "_ls_SaveRenderSlots"
 name = "ls_SaveRenderSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
 
 ["GOLDTL.0x004ef2e0".verification]
 source_hash = "be3efa801233ee9c1504a0895addad6fffb1036f86fa7a5a3b29d858fabe4a38"
@@ -866685,13 +866756,14 @@ updated_by = "test"
 ["GOLDTL.0x004ef770"]
 size = 1234
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:36:15+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadRenderSlots.c"
 symbol = "_ls_LoadRenderSlots"
 name = "ls_LoadRenderSlots"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadRenderSlots.c"
 
 ["GOLDTL.0x004ef770".verification]
 source_hash = "df8175be9186a1670e223883e834f14729d38cb7a00b1257d76d4e042574eff2"
@@ -866953,12 +867025,13 @@ updated_by = "test"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotAddNCta.c"
 symbol = "_cm_SendSlotAddNCta"
 kind = "FUNCTION"
 name = "cm_SendSlotAddNCta"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotAddNCta.c"
 
 ["GOLDTL.0x004f08d0".verification]
 source_hash = "07d409e3a8e3699ce96cb28e658e7c8604af6ceab082cf35ba82ff2d704ac6a3"
@@ -866986,12 +867059,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 36
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotRemoveNCtd.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotRemoveNCtd.c"
 symbol = "_cm_SendSlotRemoveNCtd"
 kind = "FUNCTION"
 name = "cm_SendSlotRemoveNCtd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotRemoveNCtd.c"
 
 ["GOLDTL.0x004f0900".verification]
 source_hash = "826b772e5cecc2c9e90f2c3c448149f3a1e1a22d3ccf13e983ffb6435888341a"
@@ -867019,12 +867093,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 33
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SendSlotReleaseById.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SendSlotReleaseById.c"
 symbol = "_cm_SendSlotReleaseById"
 kind = "FUNCTION"
 name = "cm_SendSlotReleaseById"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendSlotReleaseById.c"
 
 ["GOLDTL.0x004f0930".verification]
 source_hash = "5df97f252c1f24d7cf074584dd3742f7e7d6490be146172a3f1064de6c9f7c01"
@@ -867751,12 +867826,13 @@ updated_by = "test"
 size = 46
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CountOccupiedBuildingStats.c"
 symbol = "_cm_CountOccupiedBuildingStats"
 kind = "FUNCTION"
 name = "cm_CountOccupiedBuildingStats"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CountOccupiedBuildingStats.c"
 
 ["GOLDTL.0x004f13a0".verification]
 source_hash = "a79dcefbdca7342d79cfbc4dc4c0a7c6f3395ea879fe71fc74188174257e1ab2"
@@ -867784,12 +867860,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 125
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_GetBuildingSlotCount.c"
 symbol = "_cm_GetBuildingSlotCount"
 kind = "FUNCTION"
 name = "cm_GetBuildingSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_GetBuildingSlotCount.c"
 
 ["GOLDTL.0x004f13d0".verification]
 source_hash = "45bea2d29b17aaceac007f155e066fd7b6b0953edafe8c35fe4730b0eb6aa8dc"
@@ -870207,13 +870284,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 593
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
+updated_at = "2026-12-24T19:04:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_SaveCrimeRecords.c"
 symbol = "_ls_SaveCrimeRecords"
 kind = "FUNCTION"
 name = "ls_SaveCrimeRecords"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveCrimeRecords.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c"
 
 ["GOLDTL.0x004f49e0".verification]
 source_hash = "02ed4f5f2e39d9843c676c667de968b9324fe8561b9c07b003dd04650ae1ae7d"
@@ -870241,12 +870318,13 @@ measured_at = "2026-12-22T22:02:58+00:00"
 size = 617
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/ls_LoadCrimeRecords.c"
 symbol = "_ls_LoadCrimeRecords"
 kind = "FUNCTION"
 name = "ls_LoadCrimeRecords"
 similarity = 96.694214
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCrimeRecords.c"
 
 ["GOLDTL.0x004f4c40".verification]
 source_hash = "11ee5a1ad349c233ca4d34e93378f305795c4d8d08cec50dfe2e5ac434e3875b"
@@ -870715,12 +870793,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 38
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c"
 symbol = "_cm_FindFreeCrimeSlot"
 kind = "FUNCTION"
 name = "cm_FindFreeCrimeSlot"
 similarity = 92.857142
+moved_from = "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
 
 ["GOLDTL.0x004f57e0".verification]
 source_hash = "d61e8b9e4273e8fab8210f4d5ad7852bd197ba9fa6d55fe0308ad10220cafe0e"
@@ -870793,12 +870872,13 @@ updated_by = "test"
 size = 114
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c"
 symbol = "_cm_PruneCompletedStraftaten"
 name = "cm_PruneCompletedStraftaten"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
 
 ["GOLDTL.0x004f5830".verification]
 source_hash = "d0b55a0abfb884b63fb86b900b119ac47ffa2f814e706a24552acf0dc9b90304"
@@ -870864,13 +870944,14 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004f5910"]
 size = 45
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-11T12:56:55+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_HasStraftatEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_HasStraftatEntry.c"
 symbol = "_cm_HasStraftatEntry"
 name = "cm_HasStraftatEntry"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_HasStraftatEntry.c"
 
 ["GOLDTL.0x004f5910".verification]
 source_hash = "a1a7eeff85d3dd1c281a62e80c190125f80fec40b4757865e95c8cad8d38cb81"
@@ -871248,12 +871329,13 @@ updated_by = "test"
 size = 148
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c"
 symbol = "_cm_UpdateStraftatState"
 kind = "FUNCTION"
 name = "cm_UpdateStraftatState"
 similarity = 83.018867
+moved_from = "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
 
 ["GOLDTL.0x004f5d00".verification]
 source_hash = "09e03165a234dcf48d0d9dcad8320008e0ac4a949d3ad16b41f1c3144510318c"
@@ -871690,12 +871772,13 @@ updated_by = "verify"
 size = 58
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c"
 symbol = "_cm_InitCrimeRecords"
 kind = "FUNCTION"
 name = "cm_InitCrimeRecords"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
 
 ["GOLDTL.0x004f6740".verification]
 source_hash = "f8a4bf7f234c9dd594d6326bba443041ab23c9d24094966f24b09ef32b346470"
@@ -874484,12 +874567,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 270
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:45:37+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_SubtractCrimeGrid.c"
 symbol = "_cm_SubtractCrimeGrid"
 kind = "FUNCTION"
 name = "cm_SubtractCrimeGrid"
 similarity = 97.87234
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SubtractCrimeGrid.c"
 
 ["GOLDTL.0x004fa980".verification]
 source_hash = "3d18fcb952cbfed17658d0f529ecf686c440df050a8bc694a356ae6f1f5b1737"
@@ -874517,12 +874601,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 size = 85
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:00:50+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_CrimeGridCellToWorld.c"
 symbol = "_cm_CrimeGridCellToWorld"
 kind = "FUNCTION"
 name = "cm_CrimeGridCellToWorld"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_CrimeGridCellToWorld.c"
 
 ["GOLDTL.0x004faa90".verification]
 source_hash = "7d6be23019957b503619354185848d1918674489982d967e0dec4bc558e2c755"
@@ -888617,12 +888702,13 @@ measured_at = "2026-12-22T22:00:39+00:00"
 size = 615
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:02:46+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
+updated_at = "2026-12-24T19:04:54+00:00"
+file = "src/Develop/DieGildeAddOn/game/cm_DistributeStartingWares.c"
 symbol = "_cm_DistributeStartingWares"
 kind = "FUNCTION"
 name = "cm_DistributeStartingWares"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_DistributeStartingWares.c"
 
 ["GOLDTL.0x00511900".verification]
 source_hash = "4f24cc95ae0d7648ad983e8f3886eecd5cf09c6c28ea817283c6ded1bebca00a"
