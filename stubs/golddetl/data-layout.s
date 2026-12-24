@@ -293,7 +293,6 @@ VAR _d2_SliderDragStartMouseX, 0x71b8fc
 VAR _d2_SliderDragStartMouseY, 0x71b900
 VAR _d2_ActiveButtonLatch, 0x71b904
 VAR _d2_ActiveDragState, 0x71b908
-VAR _d2_RenderToSurface, 0x71b90c
 VAR _shp_RenderStateReady, 0x71b914
 VAR _d2_ClipLeft, 0x71b918
 VAR _d2_ClipTop, 0x71b91c
