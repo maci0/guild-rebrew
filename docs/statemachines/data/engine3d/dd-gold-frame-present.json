@@ -21,7 +21,7 @@
       "function": "dd_PresentDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041e390",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

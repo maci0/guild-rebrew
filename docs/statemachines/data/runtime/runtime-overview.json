@@ -42,7 +42,7 @@
       "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c460",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
