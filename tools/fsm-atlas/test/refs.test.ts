@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { type Report, checkRefs, followLines, hashBody, ledgerByFunction, ledgerText, lockOf, moveText, movesOf, similarity } from "../src/refs";
+import { type Report, checkRefs, followLines, hashBody, joinRulings, ledgerByFunction, ledgerText, lockOf, moveText, movesOf, similarity } from "../src/refs";
 import { type Builds, Sources } from "../src/source";
 
 const builds: Builds = new Map([
@@ -172,4 +172,15 @@ test("ledger rows of files become rows of their functions", () => {
   expect(rows.get("b")).toEqual([{ functions: ["gm_Open"], verdict: "stateless" }, { functions: ["gm_Send"], verdict: "stateless" }]);
   expect(report.edited).toEqual(["coverage: gm_Open: ruled by stateless, not m1"]);
   expect(ledgerText([{ functions: ["gm_A", "gm_B"], verdict: "lookup" }])).toBe('[\n  {\n    "functions": ["gm_A", "gm_B"],\n    "verdict": "lookup"\n  }\n]\n');
+});
+
+test("two names of one function become one ruling", () => {
+  const files = new Map([
+    ["a", [{ functions: ["gm_Old"], verdict: "part-of", machine: "m1" }, { functions: ["gm_New", "gm_Other"], verdict: "part-of", machine: "m1" }]],
+    ["b", [{ functions: ["gm_Alone", "gm_Older"], verdict: "stateless", reason: "pure" }]],
+  ]);
+  const renamed = new Map([["gm_Old", "gm_New"], ["gm_Older", "gm_Other"], ["gm_Alone", "gm_Single"]]);
+  const rows = joinRulings(files, renamed);
+  expect(rows.get("a")).toEqual([{ functions: ["gm_New", "gm_Other"], verdict: "part-of", machine: "m1" }]);
+  expect(rows.get("b")).toEqual([{ functions: ["gm_Alone"], verdict: "stateless", reason: "pure" }]);
 });

@@ -401,7 +401,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:19",
+      "src": "ai_RunUseObjectAps:12",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -413,7 +413,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:22",
+      "src": "ai_RunUseObjectAps:15",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -423,7 +423,7 @@
         "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseObjectAps:23",
+      "src": "ai_RunUseObjectAps:16",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -434,7 +434,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectAps:28",
+      "src": "ai_RunUseObjectAps:21",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -449,7 +449,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:29",
+      "src": "ai_RunUseObjectAps:22",
       "doc": "The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update."
     },
     {
@@ -464,7 +464,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:33",
+      "src": "ai_RunUseObjectAps:27",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value."
     },
     {
@@ -478,12 +478,12 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_RunUseObjectAps:37",
+      "src": "ai_RunUseObjectAps:31",
       "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
     "ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.",
-    "The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_RunUseObjectAps:3-9)."
+    "The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:29)."
   ]
 }

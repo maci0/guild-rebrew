@@ -1374,7 +1374,7 @@ instruction, and edition differences.
 ### [AI method 0x1d UseObject (APS)](machines/ai/ai-method-use-object-aps.md)
 
 - ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.
-- The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_RunUseObjectAps:3-9).
+- The scale of a negative effect is the constant 0.5, in GOLDTL at 0x6628cc (ai_RunUseObjectAps:29).
 
 ### [AI method 0x1e UseObject (Bildung) (pick)](machines/ai/ai-start-education-object.md)
 
@@ -1913,7 +1913,7 @@ instruction, and edition differences.
 ### [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:52).
+- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:54).
 - Bit 0x40000000 of flags_1cc is set here after a direct purchase (mode 1). gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while the bit is set, so the character buys at most one alchemy item directly per round.
 
 ### [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md)
@@ -1923,7 +1923,7 @@ instruction, and edition differences.
 ### [Run: Baumeister (city builder office)](machines/ai/ai-run-baumeister.md)
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- When the first order's field +0x10 is 1..3, saved effect number +0x10 of method 0x2f (am_Methods record, float at 0x100a0c0 + 8 * slot) is set to twice the method's first base effect (0x100a0a0), on both success paths (ai_RunBaumeister:30,46).
+- When the first order's field +0x10 is 1..3, saved effect number +0x10 of method 0x2f (am_Methods record, float at 0x100a0c0 + 8 * slot) is set to twice the method's first base effect (0x100a0a0), on both success paths (ai_RunBaumeister:30,47).
 - Addresses: GOLD 0x0049ea90, GOLDDE 0x0049ea90, GOLDTL 0x0049e4d0 and GOLDDETL 0x0048cf00.
 
 ### [Run: Berufsausbildung (vocational training)](machines/ai/ai-run-berufsausbildung.md)
@@ -7684,7 +7684,7 @@ instruction, and edition differences.
 ### [Player ranking dialog](machines/ui/ui-d2-player-ranking-dialog.md)
 
 - Only GOLDTL (0x005d46d0) and GOLDDETL (0x005b5f30) have a row for this function.
-- gm_RankPlayers (GOLDTL 0x005091d0, RELOC; gm_RankPlayers:88-97) fills both fields. +0x1c is the weighted score: 0.3 x wealth share (gm_CalcPersonWealth of the player, at least 1, divided by the highest value among the ranked players) + 0.25 x talents (sum of the five bytes at slot +0x80, divided by 1260) + 0.15 x (title level (slot byte +0x0d) divided by 9 + office value (role template byte of the public office +0x166 plus that of the guild office +0x169, divided by 13) + favor (mean gm_CalcEntityFavor of the player toward every other person of type 4 to 7, times 0.01)). +0x20 is that score times 0.0001 x the highest wealth, truncated to an integer. The debug line built at the end names the parts vermögen, vermoegen_trend, ansehen, talente and amt; the +0x0d term is not named there; it is the title level, whose name is text 0x114 + level (0x11e + level for a woman, gm_FormatEntityTitleAndName:55).
+- gm_RankPlayers (GOLDTL 0x005091d0, RELOC; gm_RankPlayers:88-97) fills both fields. +0x1c is the weighted score: 0.3 x wealth share (gm_CalcPersonWealth of the player, at least 1, divided by the highest value among the ranked players) + 0.25 x talents (sum of the five bytes at slot +0x80, divided by 1260) + 0.15 x (title level (slot byte +0x0d) divided by 9 + office value (role template byte of the public office +0x166 plus that of the guild office +0x169, divided by 13) + favor (mean gm_CalcEntityFavor of the player toward every other person of type 4 to 7, times 0.01)). +0x20 is that score times 0.0001 x the highest wealth, truncated to an integer. The debug line built at the end names the parts vermögen, vermoegen_trend, ansehen, talente and amt; the +0x0d term is not named there; it is the title level, whose name is text 0x114 + level (0x11e + level for a woman, gm_FormatEntityTitleAndName:49).
 
 ### [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md)
 
@@ -8194,7 +8194,6 @@ instruction, and edition differences.
 ### [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md)
 
 - A stop that is not found in the list gets the number after the last one, because d2_FindLinkedRecordIndex returns the list length.
-- d2_UpdateActiveSlotImages is the GOLD build of d2_UpdateAllRoutePointImages.
 
 ### [Straftat (crime) accusation dialog](machines/ui/ui-d2-straftat-accuse-dialog.md)
 

@@ -214,7 +214,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_AppendText` | native disassembly | RELOC | GOLDTL `0x00519190` | [`io_AppendText.c`](../../../../src/Develop/DieGildeAddOn/game/io_AppendText.c) |
+| `io_AppendText` | native disassembly | RELOC | GOLDTL `0x00519190` | [`text_format.c`](../../../../src/Develop/DieGildeAddOn/game/text_format.c) |
 
 ## Notes
 

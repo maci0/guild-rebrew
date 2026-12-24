@@ -67,9 +67,9 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_PushActiveMethod` | C source | RELOC | GOLDTL `0x00495120` | [`ai_PushActiveMethod.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c) |
-| `ai_PopActiveMethod` | C source | RELOC | GOLDTL `0x00495140` | [`ai_PopActiveMethod.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c) |
-| `ai_IsMethodActive` | C source | RELOC | GOLDTL `0x00495150` | [`ai_IsMethodActive.c`](../../../../src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c) |
+| `ai_PushActiveMethod` | C source | RELOC | GOLDTL `0x00495120` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_PopActiveMethod` | C source | RELOC | GOLDTL `0x00495140` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
+| `ai_IsMethodActive` | C source | RELOC | GOLDTL `0x00495150` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Notes
 

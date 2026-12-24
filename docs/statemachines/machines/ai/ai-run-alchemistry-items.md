@@ -51,7 +51,7 @@ stateDiagram-v2
 | 1 | any state | run | `o1_kind == 2 && mode == 2 && o2_kind == 4 && seller_has_stock` | Item bought from seller | The character buys the item from an alchemist who has it in stock. | `ret = 0x48`<br>returns `0x48` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_SendSellObjekt` | `ai_RunAlchemistryItems:29` |
 | 2 | any state | run | `o1_kind == 2` | Rejected | Unknown buy mode, or the seller is gone or sold out. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:15` |
 | 3 | any state | run | `o1_kind == 1 && item_owned && use_ok` | Item used | The character uses the item. Note that the routine reports method 0x1c (use object for Ansehen), not 0x48. | `ret = 0x1c`<br>`effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)`<br>returns `0x1c` | `gm_LookupSpecialObject` `gm_UseSpecialObject` | `ai_RunAlchemistryItems:46` |
-| 4 | any state | run |  | Rejected | Wrong order kind, item not owned, or the use failed. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:57` |
+| 4 | any state | run |  | Rejected | Wrong order kind, item not owned, or the use failed. | `ret = 0`<br>returns `0` |  | `ai_RunAlchemistryItems:59` |
 
 ## Events
 
@@ -82,5 +82,5 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:52).
+- On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems:54).
 - Bit 0x40000000 of flags_1cc is set here after a direct purchase (mode 1). gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader is the pick callback ai_StartAlchemistryItems (RELOC, GOLDTL 0x0048eba0, ai_StartAlchemistryItems:43), which offers no further direct purchase while the bit is set, so the character buys at most one alchemy item directly per round.

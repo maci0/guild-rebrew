@@ -40,8 +40,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Badge matches the route | frame | `used` | Check the number | The badge of a used stop is checked against the route. |  | `d2_FindLinkedRecordIndex` | `d2_UpdateAllRoutePointImages:6` |
 | 1 | Badge matches the route | frame |  | Badge matches the route | The slot has no stop, so there is nothing to number. |  |  | `d2_UpdateAllRoutePointImages:6` |
-| 2 | Check the number | automatic | `image != 0x7bb + index` | Badge matches the route | The stop moved up or down in the route, so the badge gets its new number. | `image = 0x7bb + index` | `d2_SetElementImage` | `d2_UpdateRoutePointImage:14` |
-| 3 | Check the number | automatic |  | Badge matches the route | The number is still right and the picture is left alone. |  |  | `d2_UpdateRoutePointImage:14` |
+| 2 | Check the number | automatic | `image != 0x7bb + index` | Badge matches the route | The stop moved up or down in the route, so the badge gets its new number. | `image = 0x7bb + index` | `d2_SetElementImage` | `d2_UpdateRoutePointImage:6` |
+| 3 | Check the number | automatic |  | Badge matches the route | The number is still right and the picture is left alone. |  |  | `d2_UpdateRoutePointImage:6` |
 
 ## Events
 
@@ -61,12 +61,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateRoutePointImage` | C source | RELOC | GOLDTL `0x004bfbc0` | [`d2_UpdateRoutePointImage.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c) |
-| `d2_UpdateAllRoutePointImages` | C source | RELOC | GOLDTL `0x004bfc10` | [`d2_UpdateAllRoutePointImages.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c) |
-| `d2_UpdateActiveSlotImages` | C source | RELOC | GOLD `0x004bf3b0` | [`d2_UpdateActiveSlotImages.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c) |
-| `d2_FindLinkedRecordIndex` | C source | EXACT | GOLDTL `0x004be300` | [`d2_FindLinkedRecordIndex.c`](../../../../src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c) |
+| `d2_UpdateRoutePointImage` | C source | RELOC | GOLDTL `0x004bfbc0` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_UpdateAllRoutePointImages` | C source | RELOC | GOLDTL `0x004bfc10` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
+| `d2_FindLinkedRecordIndex` | C source | EXACT | GOLDTL `0x004be300` | [`routes.c`](../../../../src/Develop/DieGildeAddOn/auxillary/routes.c) |
 
 ## Notes
 
 - A stop that is not found in the list gets the number after the last one, because d2_FindLinkedRecordIndex returns the list length.
-- d2_UpdateActiveSlotImages is the GOLD build of d2_UpdateAllRoutePointImages.

@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_viewport_fog.c`](../../../../src/Develop/Units/d3/d3_viewport_fog.c) |
+| `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_SetZEnable` | C source | RELOC | GOLD `0x00437060` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3d_ReleaseRenderDevice` | C source | RELOC | GOLD `0x004370e0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3d_CreateRenderDevice` | native disassembly | RELOC | GOLD `0x00436160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |

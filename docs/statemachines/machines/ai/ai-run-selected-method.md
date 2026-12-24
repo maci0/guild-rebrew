@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_RunSelectedMethod.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c) |
+| `ai_RunSelectedMethod` | C source | RELOC | GOLDTL `0x00495690` | [`ai_method.c`](../../../../src/Develop/DieGildeAddOn/ai/ai_method.c) |
 
 ## Notes
 

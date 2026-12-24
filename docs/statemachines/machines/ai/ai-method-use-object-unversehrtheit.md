@@ -104,8 +104,8 @@ stateDiagram-v2
 | 21 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectUnversehrtheit:12` |
 | 22 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:18` |
 | 23 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update. | `run_ret = 0x1f`<br>`effect_sign = 1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:19` |
-| 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:23` |
-| 25 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:26` |
+| 24 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value. | `run_ret = 0x1f`<br>`effect_sign = -1`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:24` |
+| 25 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed. | `run_ret = 0x1f`<br>`effect_sign = 0`<br>returns `0x1f` | `gm_UseSpecialObject` | `ai_RunUseObjectUnversehrtheit:28` |
 
 ## Events
 

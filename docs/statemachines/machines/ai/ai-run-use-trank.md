@@ -57,7 +57,7 @@ stateDiagram-v2
 | 4 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseTrank:16` |
 | 5 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with field +0xc at 1 (every object except 0x175 on a failed roll), and the full effect value times the object strength is recorded for the desire update. | `run_ret = 0x24`<br>`effect_scale_x2 = 2`<br>returns `0x24` |  | `ai_RunUseTrank:17` |
 | 6 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Field +0xc reads -1 and minus half the effect value is recorded. No known writer produces -1, so this branch is not reached through recovered code. | `run_ret = 0x24`<br>`effect_scale_x2 = -1`<br>returns `0x24` |  | `ai_RunUseTrank:24` |
-| 7 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed. | `run_ret = 0x24`<br>`effect_scale_x2 = 0`<br>returns `0x24` |  | `ai_RunUseTrank:30` |
+| 7 | gm_UseSpecialObject | automatic |  | Executed | Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed. | `run_ret = 0x24`<br>`effect_scale_x2 = 0`<br>returns `0x24` |  | `ai_RunUseTrank:34` |
 | 8 | Executed | run |  | Item and definition present? | The decision loop executes the stored method for the entity. | `run_ret = 0` |  | `ai_RunUseTrank:1` |
 | 9 | Run failed (returns 0) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. | `run_ret = 0` |  | `ai_RunUseTrank:1` |
 

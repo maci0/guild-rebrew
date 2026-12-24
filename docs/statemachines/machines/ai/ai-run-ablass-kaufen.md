@@ -46,8 +46,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | run | `o1_kind != 4 \|\| !church_ok` | Rejected | The character stays burdened with its crimes, because there is no church to go to. The first order does not name a church, or the church has no owner. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen:9` |
 | 1 | any state | run | `o2_kind == 0x12` | Indulgence bought | The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_RequestTransferCurrencyNoKill` `gs_ClearTargetStraftaten` `he_NotifyAblassPurchase` | `ai_RunAblassKaufen:21` |
-| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gs_ClearTargetStraftaten` `gm_ModifyHealth` `he_NotifyConfession` | `ai_RunAblassKaufen:47` |
-| 3 | any state | run |  | Rejected | Unknown second order, or confession without a priest. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen:54` |
+| 2 | any state | run | `o2_kind == 0x0f && priest` | Confessed | The character confesses to the priest instead of paying. | `ret = 0x26`<br>returns `0x26` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gs_ClearTargetStraftaten` `gm_ModifyHealth` `he_NotifyConfession` | `ai_RunAblassKaufen:50` |
+| 3 | any state | run |  | Rejected | Unknown second order, or confession without a priest. | `ret = 0`<br>returns `0` |  | `ai_RunAblassKaufen:57` |
 
 ## Events
 
