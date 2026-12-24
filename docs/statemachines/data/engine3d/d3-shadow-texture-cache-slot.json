@@ -101,7 +101,7 @@
         "d3_CreateTexture"
       ],
       "doc": "The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size.",
-      "src": "d3_shadow_textures.c:125"
+      "src": "d3_shadow_textures.c:126"
     },
     {
       "from": "bound",
@@ -112,7 +112,7 @@
         "d3_BindShadowMapTexture"
       ],
       "doc": "The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated.",
-      "src": "d3_shadow_textures.c:129"
+      "src": "d3_shadow_textures.c:130"
     },
     {
       "from": "bound",
@@ -125,7 +125,7 @@
         "d3_CreateTexture"
       ],
       "doc": "No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created.",
-      "src": "d3_shadow_textures.c:141"
+      "src": "d3_shadow_textures.c:142"
     }
   ],
   "notes": [
