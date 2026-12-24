@@ -1046,7 +1046,6 @@ d2_CreateElementCore.c.obj : error LNK2001: unresolved external symbol _d2_Resou
 d2_UpdateCardGameBetGauge.c.obj : error LNK2001: unresolved external symbol _d2_WindowMetricsView
 d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2_PlayerStatsBuildingCount
 d2_SweepFadeOverlays.c.obj : error LNK2001: unresolved external symbol _d2_OverlaySprites
-d2_ResetRenderToSurface.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
 d2_CreateTiledSurface.c.obj : error LNK2001: unresolved external symbol _d2_TextureMemoryBytes
 d2_CreateTiledSurface.c.obj : error LNK2001: unresolved external symbol _d2_TextureSurfaceCount
 d2_CreateWindow.c.obj : error LNK2001: unresolved external symbol _d2_OpenWindowCount
