@@ -103,6 +103,7 @@ int io_AppendText(char* format_selector, ...)
 	int saved;
 	char directive;
 	char c;
+	int next;
 
 	text_index = 0;
 	redraw = 0;
@@ -314,7 +315,8 @@ int io_AppendText(char* format_selector, ...)
 				memcpy(text + text_index - 1, work, strlen(work));
 				break;
 			case 'i':
-				c = text[text_index + 1];
+				next = text_index + 1;
+				c = text[next];
 				if (c != 'i' && c != 'c' && c != 'b' && c != 'a' && c != 'n' && c != 't') {
 					if (digit != -1) {
 						itoa(digit, number_buf, 10);
