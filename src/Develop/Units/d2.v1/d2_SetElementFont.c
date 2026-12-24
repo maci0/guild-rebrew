@@ -5,17 +5,15 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 
-/* Text box records and the offset of the font of a window. */
+/* Offset of the font of a window. */
 #ifdef REBREW_GOLD
-#define TEXT_BOXES g_fa6158
 #define WINDOW_FONT 0x27c
 typedef short WINDOW_FONT_ID;
 #else
-#define TEXT_BOXES g_102d278
 #define WINDOW_FONT 0x28c
 typedef int WINDOW_FONT_ID;
 #endif
-extern Tex_102d278 TEXT_BOXES[];
+extern UI_FIELD d2_UiFields[0x10];
 
 /* ADDRESS: GOLD 0x004760a0 */
 /* ADDRESS: GOLDTL 0x00472900 */
@@ -32,7 +30,7 @@ void d2_SetElementFont(int id, int font)
 		*(WINDOW_FONT_ID*) ((char*) &d2_Windows[control->value_088] + WINDOW_FONT) = font;
 		break;
 	case 0x41:
-		TEXT_BOXES[control->value_088].i[0] = font;
+		d2_UiFields[control->value_088].font = font;
 		break;
 	}
 }
