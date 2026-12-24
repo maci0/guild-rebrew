@@ -7,8 +7,12 @@
 
 const float d3_TwoPi = 6.2831855f;
 const D3_TRIANGLE_NEIGHBORS d3_TriangleVertexNeighbors[3] = {{1, 2}, {2, 0}, {0, 1}};
-const float d3_UnitAxisVectors[3] = {0.0f, 0.0f, 1.0f};
+/* Three rows of four: the forward and the right axis, then the up axis, whose three values
+ * have their own names. d3_UpdateCannonAimMatrices reads each row as a vector. */
+const float d3_UnitAxisVectors[8] = {0.0f, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f};
+const float d3_BasisUpX = 0.0f;
 const float d3_BasisUpY = 1.0f;
+const float d3_BasisUpZ = 0.0f;
 const float d3_ShadowSizeThresholds[2] = {60.0f, 200.0f};
 const char d3_TerrainSurfaceNames[15][9] = {
 	"_ill*",
@@ -93,6 +97,8 @@ float d3_WinterAmbientColorPresets[7][4] = {
 int d3_LastDaylightPhaseIndex = -1;
 float d3_DaylightPhaseFraction = 0.5f;
 int d3_LastStormHour = -1;
+int d3_ViewportLeft_2 = 0;
+int d3_ViewportTop_2 = 0;
 int d3_ViewportRight_2 = 694;
 int d3_ViewportBottom_2 = 600;
 unsigned int d3_FriedhofChatLastTick = 0xffffffff;

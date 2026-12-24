@@ -79,8 +79,6 @@ d3_UpdateParticleTimeAndAlpha.c.obj : error LNK2001: unresolved external symbol 
 NewCameraFlight.c.obj : error LNK2001: unresolved external symbol _evt_WaitingScriptTask
 d2_UpdateCityScrollMap.c.obj : error LNK2001: unresolved external symbol _ch_CharacterSlots
 d3_SpawnCityMarkerObject.c.obj : error LNK2001: unresolved external symbol _d3_ZeroVec4
-CreateEmitter.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpZ
-CreateEmitter.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpX
 CreateEmitter.c.obj : error LNK2001: unresolved external symbol _evt_DefaultEmitterConfig
 ExpandPathNode.c.obj : error LNK2001: unresolved external symbol _ch_PathMeetNode
 ExpandPathNode.c.obj : error LNK2001: unresolved external symbol _ch_PathForwardFlag
@@ -373,8 +371,6 @@ cut_DispatchTacticalOrder.c.obj : error LNK2001: unresolved external symbol _io_
 d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _sv_ClickedObjekt
 d2_UpdateHoverTooltip.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonClicked
 d2_ShowGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _d3_FogDensitySetting
-d2_RunKanoneUI.c.obj : error LNK2001: unresolved external symbol _d3_ViewportLeft_2
-d2_RunKanoneUI.c.obj : error LNK2001: unresolved external symbol _d3_ViewportTop_2
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _he_EventCallbacks
 d3_SetViewport.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZNear
 d3_ProjectObjectVertices.c.obj : error LNK2001: unresolved external symbol _d3_ProjectionDist
@@ -1835,8 +1831,6 @@ d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_6338c4
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_fc2700
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_fd7c20
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _g_633dc4
-d3_SignedPlanarAngle.c.obj : error LNK2001: unresolved external symbol _g_5ebb94
-d3_SignedPlanarAngle.c.obj : error LNK2001: unresolved external symbol _g_5ebb9c
 d3_SignedPlanarAngle.c.obj : error LNK2001: unresolved external symbol _g_5eb788
 d3_TransformBoundsCorners.c.obj : error LNK2001: unresolved external symbol _d3_TransformedBoundsCorners
 d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _d3_ViewedBuildingRecord

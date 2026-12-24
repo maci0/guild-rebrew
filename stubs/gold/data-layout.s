@@ -16,10 +16,6 @@ VAR _g_5eb788, 0x5eb788
 VAR _g_6628a8, 0x5eb788
 VAR _dbl_0_0, 0x5eb830
 VAR _g_dbl_662950, 0x5eb830
-VAR _d3_BasisUpX, 0x5ebb94
-VAR _g_5ebb94, 0x5ebb94
-VAR _d3_BasisUpZ, 0x5ebb9c
-VAR _g_5ebb9c, 0x5ebb9c
 VAR _d3_ZeroVec4, 0x5ebba4
 VAR _g_5ebba4, 0x5ebba4
 VAR _d3_ZeroRotationVec4, 0x5ebbb4
@@ -27,9 +23,7 @@ VAR _g_6641a0, 0x5ecf18
 VAR _hst_HistoricalOfficeEntries, 0x600f48
 VAR _hst_HistoricalRulerEntries, 0x600f4c
 VAR _d3_GoldViewportLeft, 0x6248ac
-VAR _d3_ViewportLeft_2, 0x6248ac
 VAR _d3_GoldViewportTop, 0x6248b0
-VAR _d3_ViewportTop_2, 0x6248b0
 VAR _d2_NetLobbyEditCharBtnId, 0x62aa80
 VAR _g_62aa80, 0x62aa80
 VAR _d2_CardGameButtonIds, 0x62dda4

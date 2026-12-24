@@ -347,8 +347,6 @@ d3_SelectTavernCardTableCity.c.obj : error LNK2001: unresolved external symbol _
 d2_UpdatePagedPanel.c.obj : error LNK2001: unresolved external symbol _io_LeftButtonClicked
 d2_InitCombatUnitCards.c.obj : error LNK2001: unresolved external symbol _cut_ActivePlayerEntity
 d3_ApplyGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _d3_FogDensitySetting
-d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d3_ViewportLeft_2
-sv_UpdateSceneHover.c.obj : error LNK2001: unresolved external symbol _d3_ViewportTop_2
 cut_ExecuteCutscene.c.obj : error LNK2001: unresolved external symbol _he_EventCallbacks
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZNear
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_ViewportZFar
@@ -638,8 +636,6 @@ gm_SetFirstMissionJob.c.obj : error LNK2001: unresolved external symbol _g_10069
 gm_SetSlotCallback.c.obj : error LNK2001: unresolved external symbol _gm_CannonTowerSlotStates
 gm_ShutdownGameRuntime.c.obj : error LNK2001: unresolved external symbol _gm_GameSessionRunning
 d3snd_UpdateRainSoundTier.c.obj : error LNK2001: unresolved external symbol _gm_HourlyWeatherSlots
-gm_SolveBallisticTrajectory.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpZ
-gm_SolveBallisticTrajectory.c.obj : error LNK2001: unresolved external symbol _d3_BasisUpX
 ls_SaveCityStatsAndCrimeGrid.c.obj : error LNK2001: unresolved external symbol _gm_CityPopulationSlope
 gm_TickStampedItems.c.obj : error LNK2001: unresolved external symbol _g_6f2f70
 gm_TickStampedItems.c.obj : error LNK2001: unresolved external symbol _g_6f2f74

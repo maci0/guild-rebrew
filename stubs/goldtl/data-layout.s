@@ -15,8 +15,6 @@ VAR _flt_0_0, 0x6628a8
 VAR _g_6628a8, 0x6628a8
 VAR _dbl_0_0, 0x662950
 VAR _g_dbl_662950, 0x662950
-VAR _d3_BasisUpX, 0x662d60
-VAR _d3_BasisUpZ, 0x662d68
 VAR _d3_ZeroVec4, 0x662d70
 VAR _g_662d74, 0x662d74
 VAR _g_662d78, 0x662d78
@@ -28,8 +26,6 @@ VAR _d3_LightAtten0Scale, 0x67bc0c
 VAR _d3_LightAtten1Scale, 0x67bc10
 VAR _hst_HistoricalOfficeEntries, 0x67fbb0
 VAR _hst_HistoricalRulerEntries, 0x67fbb4
-VAR _d3_ViewportLeft_2, 0x6a3764
-VAR _d3_ViewportTop_2, 0x6a3768
 VAR _d2_NetLobbyEditCharBtnId, 0x6a9b94
 VAR _d2_CardGameButtonIds, 0x6ad56c
 VAR _d2_CardGameBetGaugeId, 0x6ad580

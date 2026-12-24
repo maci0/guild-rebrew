@@ -230,10 +230,10 @@ void d2_InitHudPanels(char* name)
 	m_FreeTracked(themeResourceData);
 	memset(d2_GroundplanElements, 0xff, sizeof(d2_GroundplanElements));
 	(*(char**) &d2_HudThemeResourceId) = name;
-	((D2_RECT_HUD*) &d2_DirtyMaxX)->right = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->right;
-	((D2_RECT_HUD*) &d2_DirtyMaxX)->left = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->left;
-	((D2_RECT_HUD*) &d2_DirtyMaxX)->top = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->top;
-	((D2_RECT_HUD*) &d2_DirtyMaxX)->bottom = ((D2_RECT_HUD*) &d3_ViewportLeft_2)->bottom;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->right = d3_ViewportRight_2;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->left = d3_ViewportLeft_2;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->top = d3_ViewportTop_2;
+	((D2_RECT_HUD*) &d2_DirtyMaxX)->bottom = d3_ViewportBottom_2;
 	memset(&desc2, 0, sizeof(desc2));
 	desc2.width = 0x68;
 	desc2.height = 0x6e;
