@@ -562504,13 +562504,13 @@ size = 1223
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
-file = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
+updated_at = "2026-12-24T19:01:41+00:00"
+file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 name = "d3_SelectSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_SelectSceneContext"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c"
+moved_from = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
 
 ["GOLDDETL.0x0043b720".verification]
 source_hash = "ef65e340867a216ad79d84ed32cf8ea3d6d2eddb0a811e9ea89e9b28aa3a07c7"
@@ -763665,13 +763665,13 @@ status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 note = "Goal70 native-only role mapping: Universe state selection and save/restore. Rejects signed indices >=64, short-circuits the same current index, snapshots current universe lists/terrain/render state into the indexed row, restores the selected row and global pointer/index, and updates camera/shadow/cache state. Negative indices are not rejected by the entry guard; no lower-bound validation is invented. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1223 bytes, inventory span 1232 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x4478e0 (1400 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_at = "2026-12-24T19:01:41+00:00"
 name = "d3_SelectSceneContext"
-file = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
+file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 symbol = "_d3_SelectSceneContext"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c"
+moved_from = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
 
 ["GOLDTL.0x004432d0".verification]
 source_hash = "ef65e340867a216ad79d84ed32cf8ea3d6d2eddb0a811e9ea89e9b28aa3a07c7"

@@ -3244,3 +3244,4 @@ src/Develop/Units/d2.v1/d2_CreateGuiWindow.c	src/Develop/Units/d2.v1/d2_CreateWi
 src/Develop/Units/d3/d3_BlendLightSet.c	src/Develop/Units/d3/d3_BlendSceneLightingPreset.c	moved	proven	d3_BlendSceneLightingPreset	edition twins folded into one file, one body or two under REBREW_GOLD
 src/Develop/Units/d3/d3_LoadTexture.c	src/Develop/Units/d3/d3_LoadOrReuseTexture.c	moved	proven	d3_LoadOrReuseTexture	edition twins folded into one file, one body or two under REBREW_GOLD
 src/Develop/Units/d3/d3sm_Build.c	src/Develop/Units/d3/d3sm_Rebuild.c	moved	proven	d3sm_Rebuild	edition twins folded into one file, one body or two under REBREW_GOLD
+src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c	src/Develop/Units/d3/d3_SelectSceneContext.c	moved	proven	d3_SelectSceneContext	edition twins in one file, two bodies under REBREW_GOLD
