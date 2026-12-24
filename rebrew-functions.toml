@@ -27197,13 +27197,14 @@ kind = "FUNCTION"
 ["GOLD.0x004115b0"]
 size = 198
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:30:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c"
-name = "io_ClearInputAxes"
-symbol = "_io_ClearInputAxes"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:55:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/io_ClearInputButtonFlags.c"
+name = "io_ClearInputButtonFlags"
+symbol = "_io_ClearInputButtonFlags"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c"
 
 [["GOLD.0x004115b0".binding_history]]
 action = "retire"
@@ -280874,13 +280875,14 @@ measured_at = "2026-12-22T15:59:11+00:00"
 ["GOLD.0x00544a90"]
 size = 3480
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:03:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c"
-symbol = "_he_StepCourtshipAction"
-name = "he_StepCourtshipAction"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:55:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunCourtship.c"
+symbol = "_he_RunCourtship"
+name = "he_RunCourtship"
 kind = "FUNCTION"
 similarity = 98.885793
+moved_from = "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c"
 
 ["GOLD.0x00544a90".verification]
 source_hash = "11d213655c291b6af84433d8108b653933f0840618fd30e3628a9e763721d7d3"
@@ -383172,13 +383174,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004115b0"]
 size = 198
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c"
-name = "io_ClearInputAxes"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:55:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/io_ClearInputButtonFlags.c"
+name = "io_ClearInputButtonFlags"
 kind = "FUNCTION"
-symbol = "_io_ClearInputAxes"
+symbol = "_io_ClearInputButtonFlags"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c"
 
 ["GOLDDE.0x004115b0".verification]
 source_hash = "c2222419f37ea57bfb8ba901ad3fec43ce8fc801de531e03e66e206d8c220f3a"
@@ -494660,13 +494663,14 @@ measured_at = "2026-12-22T15:59:32+00:00"
 ["GOLDDE.0x00544840"]
 size = 3480
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:46:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c"
-name = "he_StepCourtshipAction"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:55:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/he_RunCourtship.c"
+name = "he_RunCourtship"
 kind = "FUNCTION"
-symbol = "_he_StepCourtshipAction"
+symbol = "_he_RunCourtship"
 similarity = 99.023709
+moved_from = "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c"
 
 ["GOLDDE.0x00544840".verification]
 source_hash = "c0538e0d849584b4343dae2bb4db99ddaaf17eca643d68eef4644c9ebeb45704"
@@ -1373482,6 +1373486,13 @@ evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+
 source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
 evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x533a31, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
+[source.definitions."src/Develop/DieGildeAddOn/game/he_RunCourtship.c".he_RunCourtship.GOLD]
+source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x545611, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/he_RunCourtship.c".he_RunCourtship.GOLDDE]
+source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5453c1, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_CreateConfiguredParticleEmitter.c".d3_CreateParticleEmitter.GOLD]
 source_hash = "af0f725fced9429379a3341c87e388a411a48fd235c81f309d6dda56448215a5"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bcc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1373762,14 +1373773,6 @@ evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[ed
 [source.definitions."src/Develop/Units/d3/d3_int_io_LoadFloor.c".d3_int_io_LoadFloor.GOLDTL]
 source_hash = "25dcf76a4655c1efcd89b7fa6ec52b7a82d91020b4afe1da03cc7eff54ff2664"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x447e65, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c".he_StepCourtshipAction.GOLD]
-source_hash = "9d1252672b4c78fea8445ced1ab3d5ceedfce3fc25f870e0f29d7024bc1977d0"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x545611, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c".he_StepCourtshipAction.GOLDDE]
-source_hash = "9d1252672b4c78fea8445ced1ab3d5ceedfce3fc25f870e0f29d7024bc1977d0"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5453c1, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_ClearSceneState.c".d3_ClearSceneState.GOLDDETL]
 source_hash = "d2d3cea7541730361ae6df9c002e0d7e2c8b96278e54422062a93162180748dd"

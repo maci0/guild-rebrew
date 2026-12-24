@@ -907,7 +907,7 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ComputeWerbungSteps.c",
     "verdict": "part-of",
     "machine": "action-courtship",
-    "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_StepCourtshipAction stores it in the action at +0xb9."
+    "reason": "GOLD (native 0x005c6770 read): computes the number of courtship steps, 2 to 15, from the two persons' wealth, favor, ages and privilege 16; he_RunCourtship stores it in the action at +0xb9."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_ConsumeRandomEntitySlotBit.c",

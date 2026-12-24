@@ -1190,7 +1190,6 @@ void init_LoadCharacterNames(void);
 void init_LoadGebaeudeScene(int prototypeIndex);
 void init_LocalData(void);
 int io_BuildKeyTranslateTable(void);
-void io_ClearInputAxes(unsigned char flags);
 void io_ClearInputState(void);
 void io_ClearMouseAndKeyState(void);
 void io_CloseRegistryKey(int value);

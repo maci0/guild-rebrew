@@ -38,7 +38,9 @@ unsigned short gm_RandomMod(int);
 #define COURTSHIP_REQUIRED_STEPS_OFFSET 0xb9
 
 #pragma optimize("y", off)
+/* ADDRESS: GOLD 0x00544a90 */
 /* ADDRESS: GOLDTL 0x0054ca10 */
+/* ADDRESS: GOLDDE 0x00544840 */
 /* ADDRESS: GOLDDETL 0x00532eb0 */
 void he_RunCourtship(char* action_record)
 {

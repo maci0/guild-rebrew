@@ -623,12 +623,6 @@
     "machine": "he-step-action-timer"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StepCourtshipAction.c",
-    "verdict": "part-of",
-    "machine": "action-courtship",
-    "reason": "GOLD edition (0x00544a90) of he_RunCourtship, the run handler of kind 65. Same states 0, 1, 4, 5 and the same cm_SendSetHE targets as he_RunCourtship.c; the machine belongs to the part that owns he_RunCourtship.c."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c",
     "verdict": "machine",
     "machine": "he-step-sensenmann-move"

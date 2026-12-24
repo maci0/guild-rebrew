@@ -144,6 +144,8 @@ if(REBREW_BUILD_GOLD)
   # at the former GOLD.* slot (apply later slots first).
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c
     src/Develop/DieGildeAddOn/loadsave/loadsave.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunCourtship.c
+    src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c
     src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c

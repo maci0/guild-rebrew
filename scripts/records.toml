@@ -1965,7 +1965,7 @@ struct_name = "CM_CUTSCENE_HEADER"
 header = "src/Develop/DieGildeAddOn/command/cm_cutscene_header.h"
 include = "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
 stride = 0x34
-seed_locals = ["he_RunCourtship:msg", "he_StepCourtshipAction:msg", "d2_RunTheatreCutscenePicker:m"]
+seed_locals = ["he_RunCourtship:msg", "d2_RunTheatreCutscenePicker:m"]
 
 [records.cm_cut_command55]
 struct_name = "CM_CUT_COMMAND55"

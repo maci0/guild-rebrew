@@ -103,11 +103,6 @@ int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 
-void __cdecl io_ClearInputButtonFlags(unsigned char mask)
-{
-	(void) mask;
-}
-
 #include "Develop/Units/m_alloc/group_node.h"
 
 /* Function stubs */
@@ -161,10 +156,6 @@ void __cdecl d3_SetExteriorLightingDefaults(void)
 }
 
 void __cdecl d3_SetInteriorLightingDefaults(void)
-{
-}
-
-void __cdecl he_RunCourtship(char* e)
 {
 }
 

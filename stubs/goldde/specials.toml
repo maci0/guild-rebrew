@@ -1721,9 +1721,6 @@ impl = ""
 [specials.d2_SelectFont]
 impl = "char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }"
 
-[specials.io_ClearInputButtonFlags]
-impl = "void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }"
-
 [specials.d3_UpdateCameraAtScreenEdges]
 impl = ""
 

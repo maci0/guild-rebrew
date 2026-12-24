@@ -499,12 +499,6 @@
     "reason": "Fills the 256 entry io_KeyTranslateTable once from VkKeyScanA and MapVirtualKeyA (0xffff for unmapped characters); the table is constant afterwards."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/io_ClearInputAxes.c",
-    "verdict": "part-of",
-    "machine": "app-io-input-frame-poll",
-    "reason": "Gold variant that clears the selected pressed, clicked or held flags of the left and right mouse buttons in both the live and polled input state, honouring swapped buttons."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/io_ClearInputButtonFlags.c",
     "verdict": "part-of",
     "machine": "app-io-input-frame-poll",

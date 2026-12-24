@@ -20,7 +20,7 @@ int CountDisplayCounters(void)
 void d2_PositionControl(short x, short y, int id);
 int d2_CreateElement(short x, short y, int type);
 void d2_SetMouseTooltip(char* text);
-void io_ClearInputAxes(unsigned char mask);
+void io_ClearInputButtonFlags(unsigned char mask);
 int d2_MeasureTextWidth(const char* text, int font);
 
 extern int d2_TextCursorOffsetY;
@@ -39,7 +39,7 @@ extern int d2_HeadlineGoldBigResourceId;
 #define ACTIVE_MOVE d2_PositionControl
 #define ACTIVE_CREATE d2_CreateElement
 #define ACTIVE_SET_FIELD d2_SetFieldEntryText
-#define ACTIVE_CLEAR_BUTTON io_ClearInputAxes
+#define ACTIVE_CLEAR_BUTTON io_ClearInputButtonFlags
 #define ACTIVE_MEASURE d2_MeasureTextWidth
 extern int tp_d2_SelectedControl;
 extern int d2_ActiveDragState;

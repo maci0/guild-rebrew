@@ -46,7 +46,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 void io_ClearInputState(void);
 void io_ClearMouseAndKeyState(void);
-void io_ClearInputAxes(int);
+void io_ClearInputButtonFlags(int);
 void sb_PlayVoice(char*, char*, int, int, int, int, int);
 void d3_FreeObjectAnimation(void*);
 void d3_SetNodePosition(char*, float*);
@@ -100,7 +100,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		else {
 			d2_HighlightSelectedControl(0);
 		}
-		io_ClearInputAxes(0x10);
+		io_ClearInputButtonFlags(0x10);
 		if (io_LastKeyScancode != 0x1c) {
 			return;
 		}
@@ -155,7 +155,7 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 				(sv_SelectionGuardFlag != 0 ||
 				 (d2_SelectedItem != 0 && g_item_def_table[*(unsigned short*) d2_SelectedItem * 0x41] == 0x1d))) {
 				sv_ResetSelectionState();
-				io_ClearInputAxes(0x10);
+				io_ClearInputButtonFlags(0x10);
 			}
 			if ((d2_VisitedBuilding != 0 &&
 				 d2_DispatchTutorialEvent(0x1a, (int) d2_VisitedBuilding, 0, *(unsigned short*) sv_SelectedBuilding) ==

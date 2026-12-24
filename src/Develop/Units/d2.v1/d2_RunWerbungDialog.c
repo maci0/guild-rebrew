@@ -51,8 +51,6 @@ void io_ClearInputButtonFlags(int);
 #define WERBUNG_ACCEPT 0
 #define WERBUNG_FORM "privillegien\\werbung2"
 int gm_CalcWerbungSteps(int, int);
-void io_ClearInputAxes(int);
-#define io_ClearInputButtonFlags io_ClearInputAxes
 #else
 #define WERBUNG_ACCEPT 2
 #define WERBUNG_FORM "privillegien\\werbung2"

@@ -8859,7 +8859,6 @@ he_ProcessTradeCartRoute.c.obj : error LNK2001: unresolved external symbol _he_T
 he_RedirectStreifeSelection.c.obj : error LNK2001: unresolved external symbol _he_StreifeTargetGroup
 sv_HandleObjects.c.obj : error LNK2001: unresolved external symbol _he_StreifeTargetGroup
 sv_UpdateObjectSelection.c.obj : error LNK2001: unresolved external symbol _he_StreifeTargetGroup
-he_RegisterEventHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunCourtship
 he_RunEntfuehrungHostage.c.obj : error LNK2001: unresolved external symbol _g_14b5280
 he_RunEvent0x83TextQueue.c.obj : error LNK2001: unresolved external symbol _io_OptHelpEvents
 io_LoadIniSettings.c.obj : error LNK2001: unresolved external symbol _io_OptHelpEvents
@@ -9244,7 +9243,6 @@ lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d2_HudC
 d2_DestroyHudOverlay.c.obj : error LNK2001: unresolved external symbol _d2_HudCityMapButtonId
 d2_HandleEntityChooser.c.obj : error LNK2001: unresolved external symbol _d2_HudCityMapButtonId
 d2_SetHudVisibility.c.obj : error LNK2001: unresolved external symbol _d2_HudCityMapButtonId
-lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _io_ClearInputButtonFlags
 lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d2_CityScrollMapObjects
 d2_BuildCityScrollMap.c.obj : error LNK2001: unresolved external symbol _d2_CityScrollMapObjects
 d2_RunCityScrollMapDialog.c.obj : error LNK2001: unresolved external symbol _d2_CityScrollMapObjects

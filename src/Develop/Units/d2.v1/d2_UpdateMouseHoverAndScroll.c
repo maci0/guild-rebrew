@@ -49,7 +49,7 @@ extern int io_MouseWheelUp;
 extern Control* d2_GoldControlTable;
 extern Win d2_Windows[];
 
-void io_ClearInputAxes(unsigned char flags);
+void io_ClearInputButtonFlags(unsigned char flags);
 int d2_SelectFont(int index);
 void d2_ScrollWindow(int delta, int step, int k);
 extern int io_MiddleButtonHeld;
@@ -95,7 +95,7 @@ void d2_UpdateMouseHoverAndScroll(void)
 		d2_GoldHoverAnchorX = g_f8a674;
 		d2_GoldHoverAnchorY = g_f8a676;
 		d2_HoverPendingFlag = 0;
-		io_ClearInputAxes(0x10);
+		io_ClearInputButtonFlags(0x10);
 	}
 done:
 	d2_HoverPreviousControlId = d2_HoveredControlId;
