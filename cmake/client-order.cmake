@@ -31,7 +31,6 @@ function(rebrew_client_path_order sources)
   )
   REBREW_CLIENT_SLOTS(Unassigned DieGildeAddOn/game
     ahm_SaveAlchemyData.c
-    amt_GetOfficeScore.c
     he_GetPoemValue51.c
     main_GetLanguageId.c
   )

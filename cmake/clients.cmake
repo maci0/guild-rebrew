@@ -228,10 +228,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c
     src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_RankPlayers.c
-    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c
-    src/Develop/DieGildeAddOn/game/gm_RankPlayers.c)
+    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c
     src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c

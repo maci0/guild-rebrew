@@ -492,13 +492,13 @@ int sim_IsUnderage(int slot)
 /* ADDRESS: GOLDTL 0x004fffb0 */
 /* ADDRESS: GOLDDETL 0x004eb9c0 */
 /* ADDRESS: GOLDDE 0x004fd7e0 */
-int gm_CheckEntityAgeLimit(int index)
+int gm_CheckEntityAgeLimit(unsigned short index)
 {
 	unsigned short w;
 	unsigned int slot;
 	int v;
 
-	slot = (unsigned int) index & 0xffff;
+	slot = index;
 	w = *(unsigned short*) (gm_EntityAgeField + slot * 540);
 	v = w;
 	return v < *(float*) (gm_EntityAgeLimitField + slot * 540);
