@@ -1,333 +1,291 @@
-#include "Develop/Units/d3/d3_float_to_int.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
 
 #include <math.h>
-#include <string.h>
 
-/* Compiler float/double pools and lighting constants. */
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_UnitAxisVectors[3];
-#include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
-extern float g_6b86c8;
-extern float g_6b86cc;
 extern float d3_FloorLightFalloffTable[0x400];
 
 void d3_TransformDirection(char* node, float* in, float* out);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 char d3_CollectFloorLightCallback(char* node, void* ctx);
 
-typedef void(__stdcall* LightLock)(char*, int, char**);
-typedef void(__stdcall* LightUnlock)(char*);
+/* Vertex of the floor meshes. */
+typedef struct {
+	float x, y, z;
+	unsigned int color;
+	D3_TEXTURE_COORD texture;
+} FLOOR_VERTEX;
 
-/* Iterator context: the handle lives at ctx+0, the first hit at ctx+4. */
-typedef struct LightIter {
-	char* obj;
-	void* item;
-} LightIter;
+/* The entries of the ID3DXMesh table that give access to the vertices. */
+typedef struct {
+	void* methods00[14];
+	int(__stdcall* LockVertexBuffer)(D3_X_MESH*, unsigned int, FLOOR_VERTEX**); /* 0x38 */
+	int(__stdcall* UnlockVertexBuffer)(D3_X_MESH*);                             /* 0x3c */
+} FLOOR_MESH_VTABLE;
+
+/* Light colour of the floor, 0..1, or 255 without a light. */
+typedef struct {
+	float unused, red, green, blue;
+} FLOOR_LIGHT;
+
+/* The handler stores the first light it finds. */
+typedef struct {
+	D3_FLOOR_TL* floor;
+	char* light;
+} LIGHT_SEARCH;
 
 #pragma optimize("y", off)
+
+/* Sets size bytes at dst to 0. */
+__inline static void fill0(void* dst, int count)
+{
+#ifdef NOASM
+	{
+		char* fill_dst_ = dst;
+		int fill_len_ = count;
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: bytewise up to a 4-byte boundary, then dwords, then the tail.
+	 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees
+	 * used. Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, dst         ; edi = destination
+		mov ebx, count       ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
+}
+
+/* Stores a float as an integer, rounded by the current FPU mode (to nearest). The same three instructions as
+ * d3_FloatToInt, with the arguments in the other order: native takes the address of the result before it computes a
+ * value that needs a call. Clobbers edx. */
+__inline static void round_to_int(float value, int* out)
+{
+#ifdef NOASM
+	double base = floor(value);
+	double fraction = value - base;
+
+	*out = (int) base;
+	if (fraction > 0.5 || (fraction == 0.5 && (*out & 1))) {
+		++*out;
+	}
+#else
+	/* clang-format off */
+	__asm {
+		fld value               ; st0 = value
+		mov edx, out            ; edx = destination
+		fistp dword ptr [edx]   ; store rounded, pop
+	}
+	/* clang-format on */
+#endif
+}
+
+/* Rebuilds the light mask from the slopes of the height map, then the positions, colours and texture coordinates of
+ * all floor meshes. */
 /* ADDRESS: GOLDTL 0x0043ef20 */
 /* ADDRESS: GOLDDETL 0x00437af0 */
 void d3_UpdateFloorLighting(char* floor_data)
 {
-	char* lum;
-	char* bmp;
-	char* curRow;
-	char* planep;
-	unsigned char b0;
-	int w;
-	int rowOff;
-	int i;
-	int j;
-	int k;
-	int y;
-	int x;
-	int c1;
-	int c2;
-	int d1;
-	int d2;
-	int idx;
-	unsigned int texel;
-	unsigned int t;
-	int val;
-	float u[4];
-	float n[4];
-	float f27;
-	float grad;
-	float ka;
-	float kb;
-	float kaa;
-	float s1;
-	float s2;
-	float nrm;
-	float tot;
-	LightIter it;
-	char* fillDst;
-	char* self = floor_data; /* native stores the fill count over the floor_data argument slot */
+	D3_FLOOR_TL* floor = (D3_FLOOR_TL*) floor_data;
+	LIGHT_SEARCH search;
+	int cell_y, cell_x, texture;
+	int value;
 
-	if ((((D3_FLOOR_TL*) self)->renderFlags & 2) == 0 && ((D3_FLOOR_TL*) self)->lightMask != 0) {
-		d3_InvalidateFloorChunks(self);
-		w = *(int*) self;
-		floor_data = (char*) (w * w);
-		fillDst = (char*) ((D3_FLOOR_TL*) self)->lightMask;
-#ifdef NOASM
-		{
-			char* fill_dst_ = (char*) (fillDst);
-			int fill_len_ = (int) (floor_data);
+	if ((floor->renderFlags & 2) || floor->lightMask == 0) {
+		return;
+	}
+	d3_InvalidateFloorChunks((char*) floor);
+	{
+		int size = floor->heightGridSide;
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
-			}
-		}
-#else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
-		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
-		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
-		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
-		 * it sees used. Asm because the original likely used an inline asm
-		 * fill macro, and no MSVC 6 memset spelling emits this sequence
-		 * (docs/handwritten-asm.md). */
-		/* clang-format off */
-		__asm {
-			mov edi, fillDst        ; edi = destination
-			mov ebx, floor_data     ; ebx = byte count
-			xor eax, eax            ; fill value 0
-			lea ecx, [edi+edi*2]    ; ecx = 3 * destination
-			and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
-			sub ebx, ecx            ; bytes left after the head
-			jle short LightFillTail ; too short for the aligned path: do it all bytewise
-			rep stosb               ; fill one byte at a time
-			mov ecx, ebx            ; ecx = bytes after the head
-			and ebx, 3              ; ebx = tail bytes
-			shr ecx, 2              ; ecx = whole dwords
-			rep stosd               ; fill four bytes at a time
-		LightFillTail:
-			add ecx, ebx            ; ecx = remaining bytes
-			rep stosb               ; fill one byte at a time
-		}
-		/* clang-format on */
-#endif
-		it.obj = self;
-		it.item = 0;
-		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &it);
-		if (it.item != 0) {
-			char* e;
+		fill0((void*) floor->lightMask, size * size);
+		search.floor = floor;
+		search.light = 0;
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
+		if (search.light != 0) {
+			unsigned char *heights, *mask;
+			float normal[4];
+			float direction[4];
+			float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
+			int x, y;
 
-			e = it.item;
-			f27 = *(float*) (e + 0x94) * 0.5f;
-			*(float*) (self + 0x90) = *(float*) (e + 0x5c) * 0.003921569f;
-			*(float*) (self + 0x94) = *(float*) (e + 0x60) * 0.003921569f;
-			*(float*) (self + 0x98) = *(float*) (e + 0x64) * 0.003921569f;
-			d3_TransformDirection(e, d3_UnitAxisVectors, u);
-			grad = (*(float*) (self + 0x78)) * *(float*) (self + 0x84);
-			grad += grad;
-			lum = *(char**) (self + 0x10);
-			bmp = (char*) ((D3_FLOOR_TL*) self)->lightMask;
-			ka = *(float*) (self + 0x78) * *(float*) (self + 0x60) * -4.0f;
-			kb = *(float*) (self + 0x84) * *(float*) (self + 0x60);
-			kb += kb;
-			if (w > 0) {
-				kaa = ka * ka;
-				rowOff = 0;
-				for (y = 0; y < w; y++) {
-					curRow = (char*) (((y + 1) & (w - 1)) * w) + (int) lum;
-					rowOff = y * w;
-					for (x = 0; x < w; x++) {
-						c1 = (unsigned char) lum[rowOff + ((x - 1) & (w - 1))];
-						c2 = (unsigned char) lum[rowOff + ((x + 1) & (w - 1))];
-						d1 = c2 - c1;
-						d2 = (int) (unsigned char) curRow[x] -
-							 (int) (unsigned char) ((char*) (((y - 1) & (w - 1)) * w) + (int) lum)[x];
-						s1 = ((float) d1) * grad;
-						s2 = (float) d2 * kb;
-						nrm = 1.0f / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
-						n[0] = s1 * nrm;
-						n[1] = ka * nrm;
-						n[2] = s2 * nrm;
-						tot = u[2] * n[2] + u[1] * n[1] + u[0] * n[0];
-						if (tot < flt_0_0) {
-							idx = (int) (tot * -1023.0);
-							d3_FloatToInt(&val, f27 * d3_FloorLightFalloffTable[idx]);
-							if ((unsigned int) val > 0x7f) {
-								val = 0x7f;
-							}
-							bmp[rowOff + x] = bmp[rowOff + x] | (unsigned char) val;
-						}
+			strength = *(float*) (search.light + 0x94) * 0.5f;
+			((FLOOR_LIGHT*) floor->pad_8c)->red = *(float*) (search.light + 0x5c) * 0.003921569f;
+			((FLOOR_LIGHT*) floor->pad_8c)->green = *(float*) (search.light + 0x60) * 0.003921569f;
+			((FLOOR_LIGHT*) floor->pad_8c)->blue = *(float*) (search.light + 0x64) * 0.003921569f;
+			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			slope_x_scale = floor->cellYAxisZ.f32 * floor->cellZAxisY.f32;
+			slope_x_scale += slope_x_scale;
+			heights = floor->heightMap.up;
+			mask = (unsigned char*) floor->lightMask;
+			up = floor->cellYAxisZ.f32 * floor->cellXAxisX.f32 * -4.0f;
+			slope_y_scale = floor->cellZAxisY.f32 * floor->cellXAxisX.f32 * 2.0f;
+			for (y = 0; y < size; y++) {
+				for (x = 0; x < size; x++) {
+					dx = (heights[y * size + ((x + 1) & (size - 1))] - heights[y * size + ((x - 1) & (size - 1))]) *
+						 slope_x_scale;
+					dy = (heights[((y + 1) & (size - 1)) * size + x] - heights[((y - 1) & (size - 1)) * size + x]) *
+						 slope_y_scale;
+					scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
+					normal[0] = dx * scale;
+					normal[1] = up * scale;
+					normal[2] = dy * scale;
+					dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
+					if (dot < 0.0f) {
+						round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], &value);
+						mask[y * size + x] |= (unsigned int) value > 0x7f ? 0x7f : value;
 					}
-					rowOff += w;
 				}
 			}
 		}
 		else {
-			*(int*) (self + 0x90) = 0x437f0000;
-			*(int*) (self + 0x94) = 0x437f0000;
-			*(int*) (self + 0x98) = 0x437f0000;
+			((FLOOR_LIGHT*) floor->pad_8c)->red = 255.0f;
+			((FLOOR_LIGHT*) floor->pad_8c)->green = 255.0f;
+			((FLOOR_LIGHT*) floor->pad_8c)->blue = 255.0f;
 		}
-		curRow = self + 0xc0;
-		planep = curRow;
-		i = 8;
-		do {
-			k = 8;
-			do {
-				j = 8;
-				do {
-					if (*(unsigned int*) curRow > 0) {
-						(**(LightLock***) (curRow - 0xc))[0xe](*(char**) (curRow - 0xc), 0x2000, &floor_data);
-						t = 0;
-						if (*(unsigned int*) curRow > 0) {
-							do {
-								int red;
-								int grn;
-								int blu;
+	}
+	for (cell_y = 0; cell_y < 8; cell_y++) {
+		for (cell_x = 0; cell_x < 8; cell_x++) {
+			for (texture = 0; texture < 8; texture++) {
+				D3_FLOOR_MESH* mesh = &floor->cells[cell_y][cell_x].meshes[texture];
+				FLOOR_VERTEX* vertex;
+				unsigned int i, point;
+				int red, green, blue;
+				unsigned char light;
+				float shade;
 
-								texel = *(unsigned int*) (*(int*) (curRow - 0x1c) + (int) t * 4) & 0xffffff;
-								*(float*) floor_data =
-									(float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
-								*(float*) (floor_data + 4) =
-									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (floor_data + 8) =
-									(float) (texel / *(unsigned int*) self) * *(float*) (self + 0x78);
-								b0 = ((char*) ((D3_FLOOR_TL*) self)->lightMask)[texel];
-								grad = b0 & 0x7f;
-								grad += grad;
-								if (b0 & 0x80) {
-									d3_FloatToInt(
-										&red,
-										d3_SceneLightingVec.x +
-											(grad * *(float*) (self + 0x90) + d3_SceneAmbientColor.x)
-									);
-									if ((unsigned int) red > 0xff) {
-										red = 0xff;
-									}
-									d3_FloatToInt(
-										&grn,
-										d3_SceneLightingVec.y +
-											(grad * *(float*) (self + 0x94) + d3_SceneAmbientColor.y)
-									);
-									if ((unsigned int) grn > 0xff) {
-										grn = 0xff;
-									}
-									d3_FloatToInt(
-										&blu,
-										d3_SceneLightingVec.z +
-											(grad * *(float*) (self + 0x98) + d3_SceneAmbientColor.z)
-									);
-									if ((unsigned int) blu > 0xff) {
-										blu = 0xff;
-									}
-								}
-								else {
-									d3_FloatToInt(&red, (grad * *(float*) (self + 0x90) + d3_SceneAmbientColor.x));
-									if ((unsigned int) red > 0xff) {
-										red = 0xff;
-									}
-									red = red & 0xff;
-									d3_FloatToInt(&grn, (grad * *(float*) (self + 0x94) + d3_SceneAmbientColor.y));
-									if ((unsigned int) grn > 0xff) {
-										grn = 0xff;
-									}
-									grn = grn & 0xff;
-									d3_FloatToInt(&blu, (grad * *(float*) (self + 0x98) + d3_SceneAmbientColor.z));
-									if ((unsigned int) blu > 0xff) {
-										blu = 0xff;
-									}
-									blu = blu & 0xff;
-								}
-								*(unsigned int*) (floor_data + 0xc) =
-									(*(unsigned int*) (*(int*) (curRow - 0x1c) + (int) t * 4) & 0xff000000) +
-									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
-								*(int*) (floor_data + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
-								*(int*) (floor_data + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
-								floor_data += 0x18;
-								t++;
-							} while (t < *(unsigned int*) curRow);
+				if ((unsigned int) mesh->uniqueVertexCount > 0) {
+					(*(FLOOR_MESH_VTABLE**) mesh->uniqueMesh)->LockVertexBuffer(mesh->uniqueMesh, 0x2000, &vertex);
+					for (i = 0; i < (unsigned int) mesh->uniqueVertexCount; i++) {
+						point = mesh->uniqueVertices[i] & 0xffffff;
+						vertex->x = (point % (unsigned int) floor->heightGridSide) * floor->cellXAxisX.f32;
+						vertex->y = floor->heightMap.up[point] * floor->cellZAxisY.f32;
+						vertex->z = (point / (unsigned int) floor->heightGridSide) * floor->cellYAxisZ.f32;
+						light = ((unsigned char*) floor->lightMask)[point];
+						shade = (light & 0x7f) * 2.0f;
+						if (light & 0x80) {
+							round_to_int(
+								d3_SceneLightingVec.x +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x),
+								&red
+							);
+							if ((unsigned int) red > 0xff) {
+								red = 0xff;
+							}
+							round_to_int(
+								d3_SceneLightingVec.y +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y),
+								&green
+							);
+							if ((unsigned int) green > 0xff) {
+								green = 0xff;
+							}
+							round_to_int(
+								d3_SceneLightingVec.z +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z),
+								&blue
+							);
+							if ((unsigned int) blue > 0xff) {
+								blue = 0xff;
+							}
 						}
-						(**(LightUnlock***) (curRow - 0xc))[0xf](*(char**) (curRow - 0xc));
-					}
-					if (*(unsigned int*) (curRow + 4) > 0) {
-						(**(LightLock***) (curRow - 8))[0xe](*(char**) (curRow - 8), 0x2000, &floor_data);
-						t = 0;
-						if (*(unsigned int*) (curRow + 4) > 0) {
-							do {
-								int red;
-								int grn;
-								int blu;
-
-								texel = *(unsigned int*) (*(int*) (curRow - 0x18) + (int) t * 4) & 0xffffff;
-								*(float*) floor_data =
-									(float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
-								*(float*) (floor_data + 4) =
-									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
-								*(float*) (floor_data + 8) =
-									(float) (texel / *(unsigned int*) self) * *(float*) (self + 0x78);
-								b0 = ((char*) ((D3_FLOOR_TL*) self)->lightMask)[texel];
-								grad = b0 & 0x7f;
-								grad += grad;
-								if (b0 & 0x80) {
-									d3_FloatToInt(
-										&red,
-										d3_SceneLightingVec.x +
-											(grad * *(float*) (self + 0x90) + d3_SceneAmbientColor.x)
-									);
-									if ((unsigned int) red > 0xff) {
-										red = 0xff;
-									}
-									d3_FloatToInt(
-										&grn,
-										d3_SceneLightingVec.y +
-											(grad * *(float*) (self + 0x94) + d3_SceneAmbientColor.y)
-									);
-									if ((unsigned int) grn > 0xff) {
-										grn = 0xff;
-									}
-									d3_FloatToInt(
-										&blu,
-										d3_SceneLightingVec.z +
-											(grad * *(float*) (self + 0x98) + d3_SceneAmbientColor.z)
-									);
-									if ((unsigned int) blu > 0xff) {
-										blu = 0xff;
-									}
-								}
-								else {
-									d3_FloatToInt(&red, (grad * *(float*) (self + 0x90) + d3_SceneAmbientColor.x));
-									if ((unsigned int) red > 0xff) {
-										red = 0xff;
-									}
-									red = red & 0xff;
-									d3_FloatToInt(&grn, (grad * *(float*) (self + 0x94) + d3_SceneAmbientColor.y));
-									if ((unsigned int) grn > 0xff) {
-										grn = 0xff;
-									}
-									grn = grn & 0xff;
-									d3_FloatToInt(&blu, (grad * *(float*) (self + 0x98) + d3_SceneAmbientColor.z));
-									if ((unsigned int) blu > 0xff) {
-										blu = 0xff;
-									}
-									blu = blu & 0xff;
-								}
-								*(unsigned int*) (floor_data + 0xc) =
-									(*(unsigned int*) (*(int*) (curRow - 0x18) + (int) t * 4) & 0xff000000) +
-									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
-								*(int*) (floor_data + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
-								*(int*) (floor_data + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
-								floor_data += 0x18;
-								t++;
-							} while (t < *(unsigned int*) (curRow + 4));
+						else {
+							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x, &red);
+							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
+							round_to_int(
+								shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y,
+								&green
+							);
+							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
+							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z, &blue);
+							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 						}
-						(**(LightUnlock***) (curRow - 8))[0xf](*(char**) (curRow - 8));
+						vertex->color = (mesh->uniqueVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
+						vertex->texture.u = floor->textureCoords[point].u;
+						vertex->texture.v = floor->textureCoords[point].v;
+						vertex++;
 					}
-					curRow += 0x34;
-					j--;
-				} while (j);
-				planep += 0x1f4;
-				curRow = planep;
-				k--;
-			} while (k);
-			curRow = planep;
-			i--;
-		} while (i);
+					(*(FLOOR_MESH_VTABLE**) mesh->uniqueMesh)->UnlockVertexBuffer(mesh->uniqueMesh);
+				}
+				if ((unsigned int) mesh->blendVertexCount > 0) {
+					(*(FLOOR_MESH_VTABLE**) mesh->blendMesh)->LockVertexBuffer(mesh->blendMesh, 0x2000, &vertex);
+					for (i = 0; i < (unsigned int) mesh->blendVertexCount; i++) {
+						point = mesh->blendVertices[i] & 0xffffff;
+						vertex->x = (point % (unsigned int) floor->heightGridSide) * floor->cellXAxisX.f32;
+						vertex->y = floor->heightMap.up[point] * floor->cellZAxisY.f32;
+						vertex->z = (point / (unsigned int) floor->heightGridSide) * floor->cellYAxisZ.f32;
+						light = ((unsigned char*) floor->lightMask)[point];
+						shade = (light & 0x7f) * 2.0f;
+						if (light & 0x80) {
+							round_to_int(
+								d3_SceneLightingVec.x +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x),
+								&red
+							);
+							if ((unsigned int) red > 0xff) {
+								red = 0xff;
+							}
+							round_to_int(
+								d3_SceneLightingVec.y +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y),
+								&green
+							);
+							if ((unsigned int) green > 0xff) {
+								green = 0xff;
+							}
+							round_to_int(
+								d3_SceneLightingVec.z +
+									(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z),
+								&blue
+							);
+							if ((unsigned int) blue > 0xff) {
+								blue = 0xff;
+							}
+						}
+						else {
+							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->red + d3_SceneAmbientColor.x, &red);
+							red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
+							round_to_int(
+								shade * ((FLOOR_LIGHT*) floor->pad_8c)->green + d3_SceneAmbientColor.y,
+								&green
+							);
+							green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
+							round_to_int(shade * ((FLOOR_LIGHT*) floor->pad_8c)->blue + d3_SceneAmbientColor.z, &blue);
+							blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
+						}
+						vertex->color = (mesh->blendVertices[i] & 0xff000000) + (((red << 8) + green) << 8) + blue;
+						vertex->texture.u = floor->textureCoords[point].u;
+						vertex->texture.v = floor->textureCoords[point].v;
+						vertex++;
+					}
+					(*(FLOOR_MESH_VTABLE**) mesh->blendMesh)->UnlockVertexBuffer(mesh->blendMesh);
+				}
+			}
+		}
 	}
 }
+
+#pragma optimize("", on)
