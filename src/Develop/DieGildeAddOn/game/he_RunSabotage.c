@@ -167,7 +167,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		}
 		action->f_c4.s32 = -1;
 		action->action_state = -1;
-		return;
+		return; /* not break: the other failure exits are merged into this one */
 	}
 	case 1:
 		building = gm_StartFilteredEntitySearch(1, 1, action->f_ac.s32);
@@ -262,6 +262,7 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 	case 4: {
 		pos14_7f4c00* time;
 		float score;
+		int worked;
 
 		time = ACTION_TIME(action);
 		if (gm_CompareGameTime(time, &gm_GameTime) >= 0) {
@@ -276,7 +277,8 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		owner = &ENTITIES[building->slot_index.u16];
 		sender = &ENTITIES[action->house];
 		score = gm_CalcSkillDuelScore(sender, owner, 2);
-		if (gm_RandomFloat01() + score >= 1.0f && !gm_HasActiveSpecialObject(owner, 0x2c0)) {
+		worked = gm_RandomFloat01() + score >= 1.0f && !gm_HasActiveSpecialObject(owner, 0x2c0);
+		if (worked) {
 			io_FormatTextBuffer(text, 0x1735, owner->entity_index.u16, building);
 			he_MessageBoxQuickjump(sender->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
 			if (building->slot_index.u16 != 0xffff) {
@@ -323,42 +325,46 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 					);
 				}
 			}
+		}
+		else {
+			owner = &ENTITIES[building->slot_index.u16];
+			sender = &ENTITIES[action->house];
+			if (gm_HasActiveSpecialObject(owner, 0x2c0)) {
+				gm_ModifyHealth(sender->entity_id.s32, -1);
+				if (sender->entity_state.u8 == 6 || sender->entity_state.u8 == 7) {
+					io_FormatTextBuffer(text, 0x1013, owner->entity_index.u16, building);
+					he_PostEntityMessage(sender->entity_id.s32, -1, text, 0, 0x5fa, 0);
+				}
+				if (owner->entity_state.u8 == 6 || owner->entity_state.u8 == 7) {
+					io_FormatTextBuffer(text, 0x1011, building);
+					he_PostEntityMessage(owner->entity_id.s32, -1, text, 0, 0x5fb, "_NACHRICHTEN_HS_17");
+				}
+				action->action_state++;
+			}
+			else {
+				io_FormatTextBuffer(text, 0x1738, building->slot_index.u16, building);
+				he_MessageBoxQuickjump(sender->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
+				if (building->slot_index.u16 != 0xffff) {
+					io_FormatTextBuffer(text, 0x1739, building);
+					he_MessageBoxQuickjump(owner->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
+					gm_TryRecordCrime(
+						0x18,
+						1,
+						ENTITIES[action->house].entity_id.s32,
+						ENTITIES[building->slot_index.u16].entity_id.s32,
+						building->entity_id.s32
+					);
+					action->action_state = -1;
+					break; /* native keeps this exit apart from the one below */
+				}
+				action->action_state = -1;
+			}
+		}
+		if (worked) {
 			action->action_state++;
 			*time = gm_GameTime;
 			gm_AddTime(time, 0, 10, 0);
-			break;
 		}
-		owner = &ENTITIES[building->slot_index.u16];
-		sender = &ENTITIES[action->house];
-		if (gm_HasActiveSpecialObject(owner, 0x2c0)) {
-			gm_ModifyHealth(sender->entity_id.s32, -1);
-			if (sender->entity_state.u8 == 6 || sender->entity_state.u8 == 7) {
-				io_FormatTextBuffer(text, 0x1013, owner->entity_index.u16, building);
-				he_PostEntityMessage(sender->entity_id.s32, -1, text, 0, 0x5fa, 0);
-			}
-			if (owner->entity_state.u8 == 6 || owner->entity_state.u8 == 7) {
-				io_FormatTextBuffer(text, 0x1011, building);
-				he_PostEntityMessage(owner->entity_id.s32, -1, text, 0, 0x5fb, "_NACHRICHTEN_HS_17");
-			}
-			action->action_state++;
-			break;
-		}
-		io_FormatTextBuffer(text, 0x1738, building->slot_index.u16, building);
-		he_MessageBoxQuickjump(sender->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
-		if (building->slot_index.u16 != 0xffff) {
-			io_FormatTextBuffer(text, 0x1739, building);
-			he_MessageBoxQuickjump(owner->entity_id.s32, -1, text, 0, 0x5f0, building->entity_id.s32, -1, 0, 0);
-			gm_TryRecordCrime(
-				0x18,
-				1,
-				ENTITIES[action->house].entity_id.s32,
-				ENTITIES[building->slot_index.u16].entity_id.s32,
-				building->entity_id.s32
-			);
-			action->action_state = -1;
-			break;
-		}
-		action->action_state = -1;
 		break;
 	}
 	case 5:
