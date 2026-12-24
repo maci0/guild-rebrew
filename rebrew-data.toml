@@ -2034,13 +2034,13 @@ built_va = "0x6b70a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00617448"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
 type = "unsigned short[352]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:37:01+00:00"
+updated_at = "2026-12-24T21:06:38+00:00"
 size = 704
 
 ["GOLD.0x00617448".verification]
@@ -6545,13 +6545,13 @@ built_va = "0x6a7928"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00696178"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
 type = "unsigned short[352]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:36:54+00:00"
+updated_at = "2026-12-24T21:06:40+00:00"
 size = 704
 
 ["GOLDTL.0x00696178".verification]
@@ -26873,10 +26873,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Rec34_7f3f00[]"
 name = "d2_DependencyDiagramNodes"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec34_7f3f00[]' (2 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T16:01:13+00:00"
+updated_at = "2026-12-24T21:06:40+00:00"
 size = 3328
 
 ["GOLDTL.0x007f3f00".verification]
