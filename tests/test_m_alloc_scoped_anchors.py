@@ -209,8 +209,10 @@ EXPECTED = {
     },
     "Units/Msx/sb_LoadSampleBank.c": {
         "sb_LoadSampleBank": [
+            ("GOLD", "0x00426950"),
             ("GOLDTL", "0x00422dc0"),
             ("GOLDDETL", "0x0041fc40"),
+            ("GOLDDE", "0x00426950"),
         ]
     },
     "Units/Msx/sbs_AddSampleToSet.c": {
