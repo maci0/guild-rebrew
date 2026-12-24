@@ -1,3 +1,4 @@
+#ifdef REBREW_GOLD
 #include <string.h>
 extern int d2_RenderSurfaceWidth;
 extern int d2_ClipTop;
@@ -190,3 +191,13 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	/* clang-format on */
 #endif
 }
+#else
+extern short d2_LastDrawnShapeHeight;
+extern short d2_LastDrawnShapeWidth;
+/* ADDRESS: GOLDTL 0x00477500 */
+void d2_BlitRleShape8(void)
+{
+	d2_LastDrawnShapeWidth = 0;
+	d2_LastDrawnShapeHeight = 0;
+}
+#endif

@@ -1543,16 +1543,17 @@ built_va = "0x6213f8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005feb8c"]
-file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
+file = "src/Develop/Units/d2.v1/d2_StartScreenFade.c"
 name = "str_d2_fadeinfo"
 kind = "GLOBAL"
 type = "char[12]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:53:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:27:40+00:00"
 link_symbol = "_str_d2_fadeinfo"
 note = "Native bytes spell d2:fadeinfo. The xref at 0x4767e2 pushes this allocation tag."
 size = 12
+moved_from = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
 
 ["GOLD.0x005feb8c".verification]
 status = "DISPLACED"
@@ -2790,15 +2791,15 @@ built_va = "0x6b4208"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006333d8"]
-file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
+file = "src/Develop/Units/d2.v1/d2_StartScreenFade.c"
 name = "tb_TimerTicks"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:27:40+00:00"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
 
 ["GOLD.0x006333d8".verification]
 status = "DISPLACED"
@@ -4461,14 +4462,15 @@ built_va = "0x6205d4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fd7ba0"]
-file = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
+file = "src/Develop/Units/d3/d3_GetContextIndex.c"
 name = "d3_Universes"
 kind = "GLOBAL"
 type = "char[64][992]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:27:40+00:00"
 size = 63488
+moved_from = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
 
 ["GOLD.0x00fd7ba0".verification]
 status = "DISPLACED"
@@ -163496,18 +163498,20 @@ type = "Anim[16]"
 name = "d2_AnimationSlots"
 size = 272
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
-updated_by = "data"
-updated_at = "2026-12-23T18:03:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:27:40+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
 
 ["GOLDDE.0x00f8a520"]
 type = "Anim[16]"
 name = "d2_AnimationSlots"
 size = 272
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
-updated_by = "data"
-updated_at = "2026-12-23T18:03:52+00:00"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:27:40+00:00"
+moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
 
 ["GOLD.0x005eb8e0"]
 name = "g_5eb8e0"
