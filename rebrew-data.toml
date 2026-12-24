@@ -37426,7 +37426,9 @@ name = "flt_1_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x006628a4"]
 type = "float"
@@ -39915,7 +39917,9 @@ name = "flt_neg_2_5"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "literal"
+link_symbol = "__real@c0200000"
 
 ["GOLDTL.0x0068bf58"]
 type = "char[23]"
@@ -40493,7 +40497,9 @@ name = "flt_inv_74"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x006660e0"]
 type = "float"
@@ -40501,7 +40507,9 @@ name = "flt_inches_per_meter"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:24+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x00662914"]
 type = "float"
@@ -42318,8 +42326,9 @@ name = "d3_ProjectileTimeScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:12+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0077473c"]
 type = "int"
@@ -42907,7 +42916,9 @@ name = "flt_0_0254"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x006a7e18"]
 type = "char[9]"
@@ -43085,7 +43096,9 @@ name = "flt_9_81"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x00664f20"]
 type = "double"
@@ -43681,7 +43694,9 @@ name = "flt_inv_148"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:28+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x00662c30"]
 type = "float"
@@ -46828,9 +46843,10 @@ type = "float"
 name = "flt_1_2"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eee0c".verification]
 status = "DRIFT"
@@ -50215,9 +50231,10 @@ type = "float"
 name = "flt_inv_74"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eee00".verification]
 status = "DRIFT"
@@ -50230,9 +50247,10 @@ type = "float"
 name = "flt_inches_per_meter"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eedf4".verification]
 status = "DRIFT"
@@ -52600,8 +52618,9 @@ name = "d3_ProjectileTimeScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:04+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLD.0x0062de58".verification]
 status = "DISPLACED"
@@ -53635,9 +53654,10 @@ type = "float"
 name = "flt_9_81"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eedfc".verification]
 status = "DISPLACED"
@@ -58072,7 +58092,9 @@ name = "flt_1_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x006157c4"]
 type = "float"
@@ -60250,7 +60272,9 @@ name = "flt_neg_2_5"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "literal"
+link_symbol = "__real@c0200000"
 
 ["GOLDDETL.0x00636590"]
 type = "char[23]"
@@ -60828,7 +60852,9 @@ name = "flt_inv_74"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00618f70"]
 type = "float"
@@ -60836,7 +60862,9 @@ name = "flt_inches_per_meter"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:45+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00615834"]
 type = "float"
@@ -62433,8 +62461,9 @@ name = "d3_ProjectileTimeScale"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0078c600"]
 type = "int"
@@ -62971,7 +63000,9 @@ name = "flt_0_0254"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00652088"]
 type = "char[9]"
@@ -63149,7 +63180,9 @@ name = "flt_9_81"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00617e08"]
 type = "double"
@@ -63735,7 +63768,9 @@ name = "flt_inv_148"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:49+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00615b30"]
 type = "float"
@@ -68267,9 +68302,10 @@ type = "const float"
 name = "flt_7874_0"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eee08".verification]
 status = "DISPLACED"
@@ -68284,9 +68320,10 @@ type = "float"
 name = "flt_0_1_2"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eee10".verification]
 status = "DISPLACED"
@@ -68301,9 +68338,10 @@ type = "float"
 name = "flt_60_0"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLD.0x005eee14".verification]
 status = "DISPLACED"
@@ -78269,8 +78307,9 @@ name = "d3_TerrainTraceClearance"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:04+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLD.0x0062de5c".verification]
 status = "DISPLACED"
@@ -78286,8 +78325,9 @@ name = "d3_DefaultParticleColor"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:04+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLD.0x0062de60".verification]
 status = "DISPLACED"
@@ -88648,7 +88688,9 @@ name = "flt_7874_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x006660fc"]
 type = "float"
@@ -88656,7 +88698,9 @@ name = "flt_0_1_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x00666100"]
 type = "float"
@@ -88664,7 +88708,9 @@ name = "flt_60_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:12+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDTL.0x0066cdb0"]
 type = "const GUID"
@@ -94749,8 +94795,9 @@ name = "d3_TerrainTraceClearance"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:12+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006ad628"]
 type = "float[4]"
@@ -94758,8 +94805,9 @@ name = "d3_DefaultParticleColor"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:12+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006b23a4"]
 type = "unsigned short **"
@@ -101548,7 +101596,9 @@ name = "flt_7874_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00618f8c"]
 type = "float"
@@ -101556,7 +101606,9 @@ name = "flt_0_1_2"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x00618f90"]
 type = "float"
@@ -101564,7 +101616,9 @@ name = "flt_60_0"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:40:15+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDETL.0x0061cc50"]
 type = "const GUID"
@@ -107406,8 +107460,9 @@ name = "d3_TerrainTraceClearance"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00657130"]
 type = "float[4]"
@@ -107415,8 +107470,9 @@ name = "d3_DefaultParticleColor"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:15+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0065bea4"]
 type = "unsigned short **"
@@ -144232,7 +144288,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eedfc"]
 name = "flt_9_81"
@@ -144240,7 +144298,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee00"]
 name = "flt_inv_74"
@@ -144248,7 +144308,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee08"]
 name = "flt_7874_0"
@@ -144256,7 +144318,9 @@ type = "const float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee0c"]
 name = "flt_1_2"
@@ -144264,7 +144328,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee10"]
 name = "flt_0_1_2"
@@ -144272,7 +144338,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee14"]
 name = "flt_60_0"
@@ -144280,7 +144348,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:40:08+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 
 ["GOLDDE.0x005eee20"]
 name = "c_dfDIKeyboard"
@@ -154017,8 +154087,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:08+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062de5c"]
 name = "d3_TerrainTraceClearance"
@@ -154026,8 +154097,9 @@ type = "float"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:08+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062de60"]
 name = "d3_DefaultParticleColor"
@@ -154035,8 +154107,9 @@ type = "float[4]"
 size = 16
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d3/d3_initial_state.c"
+updated_at = "2026-12-24T23:40:08+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+storage_kind = "object"
 
 ["GOLDDE.0x0062e108"]
 name = "crt_HoldRand"
@@ -190583,3 +190656,43 @@ file = "src/Develop/Units/d3/d3_event.c"
 updated_by = "data"
 updated_at = "2026-12-24T23:28:11+00:00"
 type = "SCENE_EVENT_ENTRY[8]"
+
+["GOLD.0x005eedf8"]
+storage_kind = "object"
+type = "const float"
+name = "flt_0_0254"
+size = 4
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+
+["GOLD.0x005eee04"]
+storage_kind = "object"
+type = "const float"
+name = "flt_inv_148"
+size = 4
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:04+00:00"
+
+["GOLDDE.0x005eedf8"]
+storage_kind = "object"
+type = "const float"
+name = "flt_0_0254"
+size = 4
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:08+00:00"
+
+["GOLDDE.0x005eee04"]
+storage_kind = "object"
+type = "const float"
+name = "flt_inv_148"
+size = 4
+section = ".rdata"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:40:08+00:00"

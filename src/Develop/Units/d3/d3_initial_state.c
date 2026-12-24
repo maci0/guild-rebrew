@@ -103,9 +103,6 @@ int d3_ViewportTop_2 = 0;
 int d3_ViewportRight_2 = 694;
 int d3_ViewportBottom_2 = 600;
 unsigned int d3_FriedhofChatLastTick = 0xffffffff;
-float d3_ProjectileTimeScale = 1.5f;
-float d3_TerrainTraceClearance = 98.4252f;
-float d3_DefaultParticleColor[4] = {0.0f, 0.0f, 1.0f, 25.0f};
 #ifdef REBREW_GOLD
 int d3_MaxLightingUpdateVerts = 512;
 #else

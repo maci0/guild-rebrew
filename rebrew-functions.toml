@@ -356271,12 +356271,13 @@ measured_at = "2026-12-24T21:43:25+00:00"
 size = 99
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:26+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_CalcParticleSphereMass"
 symbol = "_d3_CalcParticleSphereMass"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLD.0x005dc2f0".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -356445,12 +356446,13 @@ kind = "FUNCTION"
 size = 40
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
+updated_at = "2026-12-24T23:38:26+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_CalcSpeedRangeFromMass"
 kind = "FUNCTION"
 name = "d3_CalcSpeedRangeFromMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
 
 ["GOLD.0x005dc360".verification]
 source_hash = "5aae19d66e21e0d760504aafb65a660586a3564490a7f06babd83aef40f8e78b"
@@ -356478,12 +356480,13 @@ measured_at = "2026-12-24T20:27:41+00:00"
 size = 341
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:26+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_SpawnPhysicsParticle"
 symbol = "_d3_SpawnPhysicsParticle"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLD.0x005dc390".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -356652,12 +356655,13 @@ kind = "FUNCTION"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:40:08+00:00"
-file = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
+updated_at = "2026-12-24T23:38:26+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_PerturbParticleVelocity"
 kind = "FUNCTION"
 name = "d3_PerturbParticleVelocity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
 
 ["GOLD.0x005dc4f0".verification]
 source_hash = "20e846288cddc39ac9f526788d11cb3af10763ab0ddfedf29c1f098a2ef8ff53"
@@ -356684,13 +356688,14 @@ measured_at = "2026-12-24T20:27:41+00:00"
 ["GOLD.0x005dc5f0"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T04:52:22+00:00"
-file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:26+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepBallisticProjectile"
 symbol = "_d3_StepBallisticProjectile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 
 ["GOLD.0x005dc5f0".verification]
 source_hash = "647875569714aa11c01dee983fd87c2385031c9923531008f4d7e3d7d0a591d1"
@@ -356801,13 +356806,14 @@ updated_by = "test"
 ["GOLD.0x005dcb20"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:09:48+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:27+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepProjectileHeun"
 symbol = "_d3_StepProjectileHeun"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
 
 ["GOLD.0x005dcb20".verification]
 source_hash = "34f73b7834361ae9787f068d213697fbfa8a759fbab28e5f6148662a604b1f0e"
@@ -356907,12 +356913,13 @@ updated_by = "test"
 size = 390
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
+updated_at = "2026-12-24T23:38:27+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_TraceTerrainSegment"
 kind = "FUNCTION"
 name = "d3_TraceTerrainSegment"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
 
 ["GOLD.0x005dd050".verification]
 source_hash = "7dc41101f954cf3f1b6c1f9ee1f5320a2a9cabb867ba195ada753a35a173d90e"
@@ -356940,12 +356947,13 @@ measured_at = "2026-12-24T20:27:41+00:00"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
+updated_at = "2026-12-24T23:38:27+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_ClampNormalizeFloat"
 kind = "FUNCTION"
 name = "d3_ClampNormalizeFloat"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
 
 ["GOLD.0x005dd1e0".verification]
 source_hash = "59bf305aa45af2daa49dc6eac7507230479adb0e495710bec4b8729930b83419"
@@ -356972,13 +356980,14 @@ measured_at = "2026-12-24T20:27:41+00:00"
 ["GOLD.0x005dd250"]
 size = 727
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:10:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:27+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "gm_SolveBallisticTrajectory"
 symbol = "_gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
 
 ["GOLD.0x005dd250".verification]
 source_hash = "e67a1074b88ee2d6fa5875e77649858d836177e2e5c495a0b8b9678b620a7410"
@@ -533565,13 +533574,14 @@ measured_at = "2026-12-24T21:45:01+00:00"
 ["GOLDDE.0x005dc1a0"]
 size = 99
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_CalcParticleSphereMass"
 kind = "FUNCTION"
 symbol = "_d3_CalcParticleSphereMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDDE.0x005dc1a0".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -533598,13 +533608,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dc210"]
 size = 40
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_CalcSpeedRangeFromMass"
 kind = "FUNCTION"
 symbol = "_d3_CalcSpeedRangeFromMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
 
 ["GOLDDE.0x005dc210".verification]
 source_hash = "5aae19d66e21e0d760504aafb65a660586a3564490a7f06babd83aef40f8e78b"
@@ -533631,13 +533642,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dc240"]
 size = 341
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_SpawnPhysicsParticle"
 kind = "FUNCTION"
 symbol = "_d3_SpawnPhysicsParticle"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDDE.0x005dc240".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -533664,13 +533676,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dc3a0"]
 size = 254
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_PerturbParticleVelocity"
 kind = "FUNCTION"
 symbol = "_d3_PerturbParticleVelocity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
 
 ["GOLDDE.0x005dc3a0".verification]
 source_hash = "20e846288cddc39ac9f526788d11cb3af10763ab0ddfedf29c1f098a2ef8ff53"
@@ -533697,13 +533710,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dc4a0"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:47:41+00:00"
-file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepBallisticProjectile"
 kind = "FUNCTION"
 symbol = "_d3_StepBallisticProjectile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 
 ["GOLDDE.0x005dc4a0".verification]
 source_hash = "647875569714aa11c01dee983fd87c2385031c9923531008f4d7e3d7d0a591d1"
@@ -533748,13 +533762,14 @@ updated_by = "test"
 ["GOLDDE.0x005dc9d0"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:50:31+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepProjectileHeun"
 kind = "FUNCTION"
 symbol = "_d3_StepProjectileHeun"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
 
 ["GOLDDE.0x005dc9d0".verification]
 source_hash = "34f73b7834361ae9787f068d213697fbfa8a759fbab28e5f6148662a604b1f0e"
@@ -533787,13 +533802,14 @@ updated_by = "test"
 ["GOLDDE.0x005dcf00"]
 size = 390
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_TraceTerrainSegment"
 kind = "FUNCTION"
 symbol = "_d3_TraceTerrainSegment"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
 
 ["GOLDDE.0x005dcf00".verification]
 source_hash = "7dc41101f954cf3f1b6c1f9ee1f5320a2a9cabb867ba195ada753a35a173d90e"
@@ -533820,13 +533836,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dd090"]
 size = 98
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_ClampNormalizeFloat"
 kind = "FUNCTION"
 symbol = "_d3_ClampNormalizeFloat"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
 
 ["GOLDDE.0x005dd090".verification]
 source_hash = "59bf305aa45af2daa49dc6eac7507230479adb0e495710bec4b8729930b83419"
@@ -533853,13 +533870,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dd100"]
 size = 727
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:50:42+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:32+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 symbol = "_gm_SolveBallisticTrajectory"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
 
 ["GOLDDE.0x005dd100".verification]
 source_hash = "e67a1074b88ee2d6fa5875e77649858d836177e2e5c495a0b8b9678b620a7410"
@@ -698479,12 +698497,13 @@ measured_at = "2026-12-24T21:45:13+00:00"
 size = 99
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_CalcParticleSphereMass"
 kind = "FUNCTION"
 symbol = "_d3_CalcParticleSphereMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDDETL.0x005ca090".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -698511,13 +698530,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x005ca100"]
 size = 40
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_CalcSpeedRangeFromMass"
 kind = "FUNCTION"
 symbol = "_d3_CalcSpeedRangeFromMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
 
 ["GOLDDETL.0x005ca100".verification]
 source_hash = "5aae19d66e21e0d760504aafb65a660586a3564490a7f06babd83aef40f8e78b"
@@ -698545,12 +698565,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 341
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_SpawnPhysicsParticle"
 kind = "FUNCTION"
 symbol = "_d3_SpawnPhysicsParticle"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDDETL.0x005ca130".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -698578,12 +698599,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:40:08+00:00"
-file = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_PerturbParticleVelocity"
 kind = "FUNCTION"
 symbol = "_d3_PerturbParticleVelocity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
 
 ["GOLDDETL.0x005ca290".verification]
 source_hash = "20e846288cddc39ac9f526788d11cb3af10763ab0ddfedf29c1f098a2ef8ff53"
@@ -698610,13 +698632,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x005ca390"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T07:47:48+00:00"
-file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepBallisticProjectile"
 kind = "FUNCTION"
 symbol = "_d3_StepBallisticProjectile"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 
 [["GOLDDETL.0x005ca390".status_history]]
 old_status = "MISSING_SIZE"
@@ -698655,13 +698678,14 @@ measured_at = "2026-12-24T22:16:44+00:00"
 ["GOLDDETL.0x005ca8c0"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:57:47+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepProjectileHeun"
 kind = "FUNCTION"
 symbol = "_d3_StepProjectileHeun"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
 
 ["GOLDDETL.0x005ca8c0".verification]
 source_hash = "34f73b7834361ae9787f068d213697fbfa8a759fbab28e5f6148662a604b1f0e"
@@ -698694,13 +698718,14 @@ updated_by = "test"
 ["GOLDDETL.0x005cadf0"]
 size = 390
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_TraceTerrainSegment"
 kind = "FUNCTION"
 symbol = "_d3_TraceTerrainSegment"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
 
 ["GOLDDETL.0x005cadf0".verification]
 source_hash = "7dc41101f954cf3f1b6c1f9ee1f5320a2a9cabb867ba195ada753a35a173d90e"
@@ -698727,13 +698752,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x005caf80"]
 size = 98
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_ClampNormalizeFloat"
 kind = "FUNCTION"
 symbol = "_d3_ClampNormalizeFloat"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
 
 ["GOLDDETL.0x005caf80".verification]
 source_hash = "59bf305aa45af2daa49dc6eac7507230479adb0e495710bec4b8729930b83419"
@@ -698760,13 +698786,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x005caff0"]
 size = 727
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T01:57:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:37+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 symbol = "_gm_SolveBallisticTrajectory"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
 
 ["GOLDDETL.0x005caff0".verification]
 source_hash = "e67a1074b88ee2d6fa5875e77649858d836177e2e5c495a0b8b9678b620a7410"
@@ -960223,12 +960250,13 @@ measured_at = "2026-12-24T21:43:39+00:00"
 size = 99
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_CalcParticleSphereMass"
 kind = "FUNCTION"
 name = "d3_CalcParticleSphereMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDTL.0x005e8de0".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -960256,12 +960284,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 40
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_CalcSpeedRangeFromMass"
 kind = "FUNCTION"
 name = "d3_CalcSpeedRangeFromMass"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcSpeedRangeFromMass.c"
 
 ["GOLDTL.0x005e8e50".verification]
 source_hash = "5aae19d66e21e0d760504aafb65a660586a3564490a7f06babd83aef40f8e78b"
@@ -960289,12 +960318,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 341
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T09:36:54+00:00"
-file = "src/Develop/Units/d3/d3_physics_particle.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_SpawnPhysicsParticle"
 kind = "FUNCTION"
 name = "d3_SpawnPhysicsParticle"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_physics_particle.c"
 
 ["GOLDTL.0x005e8e80".verification]
 source_hash = "9a5535cfcab18a872001e1215d3c23282dfc5aec254b2fbc46b35debe2a733bb"
@@ -960322,12 +960352,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 254
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:40:08+00:00"
-file = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_PerturbParticleVelocity"
 kind = "FUNCTION"
 name = "d3_PerturbParticleVelocity"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PerturbParticleVelocity.c"
 
 ["GOLDTL.0x005e8fe0".verification]
 source_hash = "20e846288cddc39ac9f526788d11cb3af10763ab0ddfedf29c1f098a2ef8ff53"
@@ -960366,13 +960397,14 @@ updated_by = "test"
 ["GOLDTL.0x005e90e0"]
 size = 964
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:20:05+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectilePhysics.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_StepProjectilePhysics"
 name = "d3_StepProjectilePhysics"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectilePhysics.c"
 
 ["GOLDTL.0x005e90e0".verification]
 source_hash = "5ee589ee7f5917782419eee4e4d4f76a38aa8c20f3a5f3542bd3d70f32bad347"
@@ -960429,13 +960461,14 @@ kind = "LIBRARY"
 ["GOLDTL.0x005e94b0"]
 size = 958
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T16:42:54+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepProjectile"
 symbol = "_d3_StepProjectile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectile.c"
 
 ["GOLDTL.0x005e94b0".verification]
 source_hash = "858db2aedd774a6dcdb6dab662ad93de5d35c748273a4fefad67095ae8f56850"
@@ -960559,13 +960592,14 @@ size = 1334
 ["GOLDTL.0x005e9870"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T05:17:26+00:00"
-file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepBallisticProjectile"
 symbol = "_d3_StepBallisticProjectile"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 
 ["GOLDTL.0x005e9870".verification]
 source_hash = "647875569714aa11c01dee983fd87c2385031c9923531008f4d7e3d7d0a591d1"
@@ -960676,13 +960710,14 @@ updated_by = "test"
 ["GOLDTL.0x005e9da0"]
 size = 1318
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:20:16+00:00"
-file = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_StepProjectileHeun"
 symbol = "_d3_StepProjectileHeun"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_StepProjectileHeun.c"
 
 ["GOLDTL.0x005e9da0".verification]
 source_hash = "34f73b7834361ae9787f068d213697fbfa8a759fbab28e5f6148662a604b1f0e"
@@ -960782,12 +960817,13 @@ updated_by = "test"
 size = 390
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 symbol = "_d3_TraceTerrainSegment"
 kind = "FUNCTION"
 name = "d3_TraceTerrainSegment"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TraceTerrainSegment.c"
 
 ["GOLDTL.0x005ea2d0".verification]
 source_hash = "7dc41101f954cf3f1b6c1f9ee1f5320a2a9cabb867ba195ada753a35a173d90e"
@@ -960912,12 +960948,13 @@ measured_at = "2026-11-13T12:22:05+00:00"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "d3_ClampNormalizeFloat"
 symbol = "_d3_ClampNormalizeFloat"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClampNormalizeFloat.c"
 
 ["GOLDTL.0x005ea460".verification]
 source_hash = "59bf305aa45af2daa49dc6eac7507230479adb0e495710bec4b8729930b83419"
@@ -961009,13 +961046,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x005ea4d0"]
 size = 727
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T21:20:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:38:20+00:00"
+file = "src/Develop/DieGildeAddOn/world/physics.c"
 name = "gm_SolveBallisticTrajectory"
 symbol = "_gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
 
 ["GOLDTL.0x005ea4d0".verification]
 source_hash = "e67a1074b88ee2d6fa5875e77649858d836177e2e5c495a0b8b9678b620a7410"
