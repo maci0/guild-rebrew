@@ -219855,12 +219855,13 @@ updated_by = "verify"
 size = 173
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_GetEssenceValue"
 kind = "FUNCTION"
 name = "ahm_GetEssenceValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
 
 ["GOLD.0x004eab20".verification]
 source_hash = "f2bf3f12c0efca09266fde5c70a696970581f2a5ca42713cadf49711c80acf44"
@@ -219900,12 +219901,13 @@ updated_by = "test"
 size = 5
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FindRecipeSlot"
 kind = "FUNCTION"
 name = "ahm_FindRecipeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
 
 ["GOLD.0x004eabd0".verification]
 source_hash = "2858744c15512c1f01f9f1ac2fda232c9f74ea0a48655f61603cc6717bc9f5a7"
@@ -220031,12 +220033,13 @@ kind = "FUNCTION"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_HasRecipeSlotCapacity"
 kind = "FUNCTION"
 name = "ahm_HasRecipeSlotCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
 
 ["GOLD.0x004eac20".verification]
 source_hash = "a35340185d2497b2ac2140aa04cee622802da8afa93179945792681cf64dfd12"
@@ -220064,12 +220067,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 181
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_DealPlayerPrototypes"
 kind = "FUNCTION"
 name = "ahm_DealPlayerPrototypes"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLD.0x004eac60".verification]
 source_hash = "71eca18aa85aca72e55e5da99936a254d84394180a588fb4f20e5e55c210b842"
@@ -220097,12 +220101,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ResetAlchemyState"
 kind = "FUNCTION"
 name = "ahm_ResetAlchemyState"
 similarity = 95.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLD.0x004ead20".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -220130,12 +220135,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 150
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ShufflePlayerPrototypes"
 kind = "FUNCTION"
 name = "ahm_ShufflePlayerPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLD.0x004eadc0".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -220163,12 +220169,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FindRecipePrototypeByKey"
 kind = "FUNCTION"
 name = "ahm_FindRecipePrototypeByKey"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLD.0x004eae60".verification]
 source_hash = "7cf6191da685f0a8c8b5060fae619326c9822d2ce0e1c93b59e69fc4e57afe28"
@@ -220196,12 +220203,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_PickRandomUnknownRecipe"
 kind = "FUNCTION"
 name = "ahm_PickRandomUnknownRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLD.0x004eaea0".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -220241,12 +220249,13 @@ updated_by = "test"
 size = 72
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcResearchDuration"
 kind = "FUNCTION"
 name = "ahm_CalcResearchDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
 
 ["GOLD.0x004eaf50".verification]
 source_hash = "7ddca919ae56eee91107bfa13549366c5244f99f0a8975dbb29d56a132056805"
@@ -220274,12 +220283,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcUnlockDuration"
 kind = "FUNCTION"
 name = "ahm_CalcUnlockDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
 
 ["GOLD.0x004eafa0".verification]
 source_hash = "5599c4d4cbded36e5e1e17b4d41635525f603c7939416836f0eacb8ac701ab00"
@@ -220306,13 +220316,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004eafd0"]
 size = 221
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchStep"
 kind = "FUNCTION"
 symbol = "_ahm_CalcResearchStep"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
 
 ["GOLD.0x004eafd0".verification]
 source_hash = "ee2797fcc4d9dcb835d1816655190f41e46096dc01c2b9c1d08a3022780a5e76"
@@ -220340,12 +220351,13 @@ measured_at = "2026-12-22T15:59:14+00:00"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ConsumeEssenceCapacity"
 kind = "FUNCTION"
 name = "ahm_ConsumeEssenceCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
 
 ["GOLD.0x004eb0b0".verification]
 source_hash = "1f65946f663c864cd1df3447af5d60bb760b60fb4aee6666e2fc9fa19f4bef9a"
@@ -220385,12 +220397,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcRecipeProductivityBonus"
 kind = "FUNCTION"
 name = "ahm_CalcRecipeProductivityBonus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
 
 ["GOLD.0x004eb130".verification]
 source_hash = "dc10da117e2d3a089590bd6ebdcaf2eb0817b8611f91e0331f9c82bf7088f6de"
@@ -220429,13 +220442,14 @@ updated_by = "test"
 ["GOLD.0x004eb180"]
 size = 652
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T22:24:28+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "he_GetActionProgress"
 symbol = "_he_GetActionProgress"
 kind = "FUNCTION"
 similarity = 95.730337
+moved_from = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
 
 ["GOLD.0x004eb180".verification]
 source_hash = "439384dbf9de2212299a5311dde265649fd580561c32f90a122c50275b76fa8a"
@@ -220507,12 +220521,13 @@ updated_by = "test"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_he_CancelErforschenActions"
 kind = "FUNCTION"
 name = "he_CancelErforschenActions"
 similarity = 93.548387
+moved_from = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
 
 ["GOLD.0x004eb410".verification]
 source_hash = "8dcdd5df47f4eb0c81935f2d62b1ad5068cbe7d4aa4a2d65b7d37bc3de07d0a0"
@@ -220540,12 +220555,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 60
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ReloadAlchemyPrototypes"
 kind = "FUNCTION"
 name = "ahm_ReloadAlchemyPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
 
 ["GOLD.0x004eb480".verification]
 source_hash = "58f0ad4b312b02363050de4d92c3b67293fbf346a824746c453743911cf694ac"
@@ -220585,13 +220601,13 @@ updated_by = "test"
 size = 1467
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyDataIni"
 symbol = "_ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
 
 ["GOLD.0x004eb4c0".verification]
 source_hash = "df421b751e036f309ec02534b92c4e16e51ee040ee99d662ba900e257fa1d947"
@@ -220685,13 +220701,13 @@ kind = "FUNCTION"
 size = 735
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyData"
 symbol = "_ahm_LoadAlchemyData"
 kind = "FUNCTION"
 similarity = 97.435897
-moved_from = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
 
 ["GOLD.0x004eba80".verification]
 source_hash = "f5b86f35dac2f2d724c93b04f11efaec11d791d6a4e599a5a1e29d0c4328c917"
@@ -220791,13 +220807,13 @@ updated_by = "test"
 size = 486
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_fio_SaveAlchemyData"
 symbol = "_ahm_fio_SaveAlchemyData"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/ahm_SaveAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c"
 
 [["GOLD.0x004ebd60".binding_history]]
 action = "rebind"
@@ -220840,12 +220856,13 @@ measured_at = "2026-12-22T17:19:27+00:00"
 size = 16
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindObjektByObName"
 symbol = "_ahm_FindObjektByObName"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
 
 ["GOLD.0x004ebf50".verification]
 source_hash = "cb9124f098a9c3e13da9d1fc7332d2b85f1ac0ebfb9151fb839bbc511af4896c"
@@ -220911,13 +220928,13 @@ size = 65
 status = "RELOC"
 source = "naked"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FreeAlchemyPrototypes"
 symbol = "_ahm_FreeAlchemyPrototypes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
 
 ["GOLD.0x004ebf60".verification]
 source_hash = "f2262b13cff4abb9e20ae7f9d48626d549df223d0044f17ea2d4773944e7413c"
@@ -221010,13 +221027,13 @@ kind = "FUNCTION"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ls_SaveAlchemyDrawSlots"
 kind = "FUNCTION"
 name = "ls_SaveAlchemyDrawSlots"
 similarity = 95.092024
-moved_from = "src/Develop/Units/vfs/ls_SaveAlchemyDrawSlots.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
 
 ["GOLD.0x004ebfb0".verification]
 source_hash = "9e1bd52e84b3099c2639f12722e0dca66088cf9372c0c713bbf8b5e3bad3624d"
@@ -221056,12 +221073,13 @@ updated_by = "test"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ls_LoadAlchemyDrawSlots"
 kind = "FUNCTION"
 name = "ls_LoadAlchemyDrawSlots"
 similarity = 95.031055
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
 
 ["GOLD.0x004ec140".verification]
 source_hash = "b9968b7ca7ea79d2311321c2a12246dc7924519f2b0aa2a3fd7e8b17d361a623"
@@ -221101,12 +221119,13 @@ updated_by = "test"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_GetDrawSlot"
 kind = "FUNCTION"
 name = "ahm_GetDrawSlot"
 similarity = 90.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLD.0x004ec2d0".verification]
 source_hash = "594a265f1908405f9aac00c8f4414c43b6700ed746d45ef2d6558da714c2f35e"
@@ -221146,12 +221165,13 @@ updated_by = "test"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ClearDrawSlot"
 kind = "FUNCTION"
 name = "ahm_ClearDrawSlot"
 similarity = 88.888888
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
 
 ["GOLD.0x004ec2f0".verification]
 source_hash = "62c8751fb3579cf99a96419e52d3953dafc3b775077e544dc18ee925562a2e59"
@@ -221178,13 +221198,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004ec320"]
 size = 173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T17:56:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeScore"
 symbol = "_ahm_CalcRecipeScore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLD.0x004ec320".verification]
 source_hash = "ad0d6c3722a8fb69a50ee297ebe162a25b75159b914213315612a64d5c3757f7"
@@ -221345,13 +221366,14 @@ updated_by = "test"
 ["GOLD.0x004ec3d0"]
 size = 190
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T08:59:51+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcWorkshopOutputScore"
 symbol = "_ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLD.0x004ec3d0".verification]
 source_hash = "ad21d7ec8049d5cd8f2cdec5dcc8e2a37a74446e0028f083567d8521f974ad65"
@@ -221451,12 +221473,13 @@ updated_by = "test"
 size = 105
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_DispatchAlchemistCommand"
 kind = "FUNCTION"
 name = "ahm_DispatchAlchemistCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
 
 ["GOLD.0x004ec490".verification]
 source_hash = "48858d1b166598788621181d8afa1fbd5c858d9cde130eaa7e467766c5baf87f"
@@ -221582,13 +221605,14 @@ kind = "FUNCTION"
 ["GOLD.0x004ec940"]
 size = 181
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T10:42:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestApplyColorComponent"
 symbol = "_ahm_RequestApplyColorComponent"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
 
 ["GOLD.0x004ec940".verification]
 source_hash = "c958f5bcec493fd75b8d547d31d08a8ac93949a7f03ab5d6ab81e1b7612253ce"
@@ -221757,12 +221781,13 @@ updated_by = "test"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_UnlockSlotRecipe"
 kind = "FUNCTION"
 name = "ahm_UnlockSlotRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
 
 ["GOLD.0x004ecaa0".verification]
 source_hash = "5fae00647c4113c2e6a28abc898f5ceee6868766c603b6c50e4f121fd2408495"
@@ -221868,13 +221893,14 @@ updated_by = "test"
 ["GOLD.0x004ecc30"]
 size = 209
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:24:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestSetMatchingSlotValue"
 symbol = "_ahm_RequestSetMatchingSlotValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c"
 
 ["GOLD.0x004ecc30".verification]
 source_hash = "99329e59131ea0e3049f2e79524f3e59a72ccd81dfeee632cd9cf1983be5e810"
@@ -221992,12 +222018,13 @@ kind = "FUNCTION"
 size = 51
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SetMatchingSlotValue"
 symbol = "_ahm_SetMatchingSlotValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
 
 ["GOLD.0x004ecd10".verification]
 source_hash = "7811b51702a09aa014b7b95e38e9e08910e8459d79f5939175740b6a3cc7ade5"
@@ -222102,12 +222129,13 @@ kind = "FUNCTION"
 size = 85
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_SendSetFloatValue"
 kind = "FUNCTION"
 name = "ahm_SendSetFloatValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
 
 ["GOLD.0x004ecd50".verification]
 source_hash = "14e1cbe3723f456d1113cdbebc9a03f950b42ac3393c072bc02bb1b11113f92b"
@@ -222134,13 +222162,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004ecdb0"]
 size = 91
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:09:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_AccumulateClampedValue"
 symbol = "_ahm_AccumulateClampedValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
 
 ["GOLD.0x004ecdb0".verification]
 source_hash = "f24618d297bffd3ff90190ed1aa49914b234193db05df4e8817c66543659de8f"
@@ -222234,12 +222263,13 @@ kind = "FUNCTION"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_SendFireCommand"
 kind = "FUNCTION"
 name = "ahm_SendFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
 
 ["GOLD.0x004ece10".verification]
 source_hash = "14d46271d91fc01d31f5d650065f249ee4d8b4c1b4596fa9b359754dc4c4a8ab"
@@ -222267,12 +222297,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_HandleFireCommand"
 kind = "FUNCTION"
 name = "ahm_HandleFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
 
 ["GOLD.0x004ece60".verification]
 source_hash = "cc82d22dbaf706b362cf0db0e21bd270d0c13dfe9852da68d28fe6f1e840619f"
@@ -222312,12 +222343,13 @@ updated_by = "test"
 size = 296
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:55:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
+updated_at = "2026-12-24T19:58:51+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_fio_SaveAhmInfo"
 kind = "FUNCTION"
 name = "ahm_fio_SaveAhmInfo"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
 
 ["GOLD.0x004ecf10".verification]
 source_hash = "d7a5caf8bb014dac4ee6c3cd7d29ffb27e9f517dc9a5fadc3a5c13776b50a5a1"
@@ -465263,13 +465295,14 @@ measured_at = "2026-12-22T22:00:16+00:00"
 ["GOLDDE.0x004eab20"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_GetEssenceValue"
 kind = "FUNCTION"
 symbol = "_ahm_GetEssenceValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
 
 ["GOLDDE.0x004eab20".verification]
 source_hash = "2c6ce9d736696863d22dd8cf809080585c4f0c1186e3c67c66ddb6850caea283"
@@ -465296,13 +465329,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eabd0"]
 size = 5
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindRecipeSlot"
 kind = "FUNCTION"
 symbol = "_ahm_FindRecipeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
 
 ["GOLDDE.0x004eabd0".verification]
 source_hash = "4664a9d818c474494190478c132cf164a6092df6441aa59cdcbe15078357c758"
@@ -465362,13 +465396,14 @@ measured_at = "2026-12-22T22:00:16+00:00"
 ["GOLDDE.0x004eac20"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_HasRecipeSlotCapacity"
 kind = "FUNCTION"
 symbol = "_ahm_HasRecipeSlotCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
 
 ["GOLDDE.0x004eac20".verification]
 source_hash = "34abaad912460fcf77b3d2caee4f61837c4f72e32146e3b6a34354936df0ad26"
@@ -465395,13 +465430,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eac60"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DealPlayerPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_DealPlayerPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLDDE.0x004eac60".verification]
 source_hash = "9c5791daac10dbbdcd7d0294030f14abe888f15b18f480c05776e02a00f958da"
@@ -465428,13 +465464,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004ead20"]
 size = 160
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ResetAlchemyState"
 kind = "FUNCTION"
 symbol = "_ahm_ResetAlchemyState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDE.0x004ead20".verification]
 source_hash = "85ab88a9f408644d4143684f063505d4b8b0e259028728c8e56ed5888065a003"
@@ -465461,13 +465498,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004eadc0"]
 size = 150
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ShufflePlayerPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_ShufflePlayerPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDE.0x004eadc0".verification]
 source_hash = "85ab88a9f408644d4143684f063505d4b8b0e259028728c8e56ed5888065a003"
@@ -465494,13 +465532,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004eae60"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindRecipePrototypeByKey"
 kind = "FUNCTION"
 symbol = "_ahm_FindRecipePrototypeByKey"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDE.0x004eae60".verification]
 source_hash = "22a358e8327b437e742eeb1335396737e28d041721c417000ddac68423eecb78"
@@ -465527,13 +465566,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eaea0"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_PickRandomUnknownRecipe"
 kind = "FUNCTION"
 symbol = "_ahm_PickRandomUnknownRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDE.0x004eaea0".verification]
 source_hash = "85ab88a9f408644d4143684f063505d4b8b0e259028728c8e56ed5888065a003"
@@ -465560,13 +465600,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004eaf50"]
 size = 72
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchDuration"
 kind = "FUNCTION"
 symbol = "_ahm_CalcResearchDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
 
 ["GOLDDE.0x004eaf50".verification]
 source_hash = "2a9e3e4ded1d2991884449fb475a2d66675ac1653175df502db4c3ee4f3a1311"
@@ -465593,13 +465634,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eafa0"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcUnlockDuration"
 kind = "FUNCTION"
 symbol = "_ahm_CalcUnlockDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
 
 ["GOLDDE.0x004eafa0".verification]
 source_hash = "0413e87f6c48267d6aa581aa0d0a98d7c76c002065a7e7fccac19a3e25f6d74a"
@@ -465626,13 +465668,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eafd0"]
 size = 221
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:36+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchStep"
 kind = "FUNCTION"
 symbol = "_ahm_CalcResearchStep"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
 
 ["GOLDDE.0x004eafd0".verification]
 source_hash = "ee2797fcc4d9dcb835d1816655190f41e46096dc01c2b9c1d08a3022780a5e76"
@@ -465659,13 +465702,14 @@ measured_at = "2026-12-22T15:59:36+00:00"
 ["GOLDDE.0x004eb0b0"]
 size = 117
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ConsumeEssenceCapacity"
 kind = "FUNCTION"
 symbol = "_ahm_ConsumeEssenceCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
 
 ["GOLDDE.0x004eb0b0".verification]
 source_hash = "150026cf15849da1e7e0fcb37c7efcecdebf001f31a2134d3e32e4fb386d3050"
@@ -465692,13 +465736,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eb130"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeProductivityBonus"
 kind = "FUNCTION"
 symbol = "_ahm_CalcRecipeProductivityBonus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
 
 ["GOLDDE.0x004eb130".verification]
 source_hash = "8b5cdd3eb35d05b4f32dea8c42e33e74770a0e4aaa7d10ed8e68e1a3224fb459"
@@ -465725,13 +465770,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eb180"]
 size = 652
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "he_GetActionProgress"
 kind = "FUNCTION"
 symbol = "_he_GetActionProgress"
 similarity = 95.730337
+moved_from = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
 
 ["GOLDDE.0x004eb180".verification]
 source_hash = "439384dbf9de2212299a5311dde265649fd580561c32f90a122c50275b76fa8a"
@@ -465758,13 +465804,14 @@ measured_at = "2026-12-24T19:29:31+00:00"
 ["GOLDDE.0x004eb410"]
 size = 97
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "he_CancelErforschenActions"
 kind = "FUNCTION"
 symbol = "_he_CancelErforschenActions"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
 
 ["GOLDDE.0x004eb410".verification]
 source_hash = "d8c96d9e8451a4e17409d8be00302e41399a497a59eec5a128b3516ea64e652d"
@@ -465791,13 +465838,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004eb480"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ReloadAlchemyPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_ReloadAlchemyPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
 
 ["GOLDDE.0x004eb480".verification]
 source_hash = "58f0ad4b312b02363050de4d92c3b67293fbf346a824746c453743911cf694ac"
@@ -465825,13 +465873,13 @@ measured_at = "2026-12-22T22:00:05+00:00"
 size = 1467
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
 symbol = "_ahm_LoadAlchemyDataIni"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
 
 ["GOLDDE.0x004eb4c0".verification]
 source_hash = "df421b751e036f309ec02534b92c4e16e51ee040ee99d662ba900e257fa1d947"
@@ -465859,13 +465907,13 @@ measured_at = "2026-12-22T21:59:51+00:00"
 size = 735
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyData"
 kind = "FUNCTION"
 symbol = "_ahm_LoadAlchemyData"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
 
 ["GOLDDE.0x004eba80".verification]
 source_hash = "d9e3b58b10c01cea4389f132436df77b2aa67ba22b920ad4c276e6f1839225fa"
@@ -465893,13 +465941,13 @@ measured_at = "2026-12-21T08:59:17+00:00"
 size = 486
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_fio_SaveAlchemyData"
 kind = "FUNCTION"
 symbol = "_ahm_fio_SaveAlchemyData"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/ahm_SaveAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c"
 
 ["GOLDDE.0x004ebd60".verification]
 source_hash = "fc9263c2dda4ac7d7aedeaa17c71a87779f089109fd274e8cf32c99f81f2b169"
@@ -465926,13 +465974,14 @@ measured_at = "2026-12-22T17:19:52+00:00"
 ["GOLDDE.0x004ebf50"]
 size = 16
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindObjektByObName"
 kind = "FUNCTION"
 symbol = "_ahm_FindObjektByObName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
 
 ["GOLDDE.0x004ebf50".verification]
 source_hash = "5f3e8b368792adc5e83340e5a6bb543459221173b4ecdc97bcc6e367470b05a8"
@@ -465960,13 +466009,13 @@ measured_at = "2026-12-21T08:26:20+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FreeAlchemyPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_FreeAlchemyPrototypes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
 
 ["GOLDDE.0x004ebf60".verification]
 source_hash = "f93c00b41c537ae42f439522297afa37c13451b2081b04a25e7250cc115cf788"
@@ -465994,13 +466043,13 @@ measured_at = "2026-12-21T08:59:17+00:00"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ls_SaveAlchemyDrawSlots"
 kind = "FUNCTION"
 symbol = "_ls_SaveAlchemyDrawSlots"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveAlchemyDrawSlots.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
 
 ["GOLDDE.0x004ebfb0".verification]
 source_hash = "558bd76074ae3fcc8655e689777c455af2c59745f3a299313706968be7f1810e"
@@ -466027,13 +466076,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ec140"]
 size = 398
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ls_LoadAlchemyDrawSlots"
 kind = "FUNCTION"
 symbol = "_ls_LoadAlchemyDrawSlots"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
 
 ["GOLDDE.0x004ec140".verification]
 source_hash = "d5b1b51063cdc02884f07d217b3617cf8617c40bdc99aa2999ef1bfb7997e3ff"
@@ -466060,13 +466110,14 @@ measured_at = "2026-12-21T09:10:35+00:00"
 ["GOLDDE.0x004ec2d0"]
 size = 27
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_GetDrawSlot"
 kind = "FUNCTION"
 symbol = "_ahm_GetDrawSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLDDE.0x004ec2d0".verification]
 source_hash = "83719bfbf0ff63ca076c6cdbe97d7777a8613819f361cb58786761cd39bace10"
@@ -466093,13 +466144,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ec2f0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ClearDrawSlot"
 kind = "FUNCTION"
 symbol = "_ahm_ClearDrawSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
 
 ["GOLDDE.0x004ec2f0".verification]
 source_hash = "c30b52e0f350cea9b6f30e53e757562b18380f676e8084379b3bf6f674ec75ca"
@@ -466126,13 +466178,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ec320"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeScore"
 kind = "FUNCTION"
 symbol = "_ahm_CalcRecipeScore"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDE.0x004ec320".verification]
 source_hash = "22a358e8327b437e742eeb1335396737e28d041721c417000ddac68423eecb78"
@@ -466159,13 +466212,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ec3d0"]
 size = 190
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 symbol = "_ahm_CalcWorkshopOutputScore"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDE.0x004ec3d0".verification]
 source_hash = "22a358e8327b437e742eeb1335396737e28d041721c417000ddac68423eecb78"
@@ -466192,13 +466246,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ec490"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DispatchAlchemistCommand"
 kind = "FUNCTION"
 symbol = "_ahm_DispatchAlchemistCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
 
 ["GOLDDE.0x004ec490".verification]
 source_hash = "d9b8424d8ed4edcf6f44c97b2f2bfac659370dba5ee77448251caaa8575c5361"
@@ -466258,13 +466313,14 @@ measured_at = "2026-12-22T22:00:16+00:00"
 ["GOLDDE.0x004ec940"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestApplyColorComponent"
 kind = "FUNCTION"
 symbol = "_ahm_RequestApplyColorComponent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
 
 ["GOLDDE.0x004ec940".verification]
 source_hash = "ab3cbd3c90940b350c261732943d654ad7bd79445fa7ed06dd5cced37514790e"
@@ -466324,13 +466380,14 @@ measured_at = "2026-12-22T22:00:16+00:00"
 ["GOLDDE.0x004ecaa0"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_UnlockSlotRecipe"
 kind = "FUNCTION"
 symbol = "_ahm_UnlockSlotRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
 
 ["GOLDDE.0x004ecaa0".verification]
 source_hash = "7c8f9102c683c51508fb8466b49c39315e1ff5b5a74418cf6b4a84d7192ee1e3"
@@ -466423,13 +466480,14 @@ measured_at = "2026-12-22T22:00:16+00:00"
 ["GOLDDE.0x004ecc30"]
 size = 209
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestSetMatchingSlotValue"
 kind = "FUNCTION"
 symbol = "_ahm_RequestSetMatchingSlotValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c"
 
 ["GOLDDE.0x004ecc30".verification]
 source_hash = "99329e59131ea0e3049f2e79524f3e59a72ccd81dfeee632cd9cf1983be5e810"
@@ -466456,13 +466514,14 @@ measured_at = "2026-12-22T17:19:57+00:00"
 ["GOLDDE.0x004ecd10"]
 size = 51
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SetMatchingSlotValue"
 kind = "FUNCTION"
 symbol = "_ahm_SetMatchingSlotValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
 
 ["GOLDDE.0x004ecd10".verification]
 source_hash = "224741ce18cd30a390c477b7d095ae4d3ae0849aa7c7db1bbaaebabf81bf1095"
@@ -466489,13 +466548,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ecd50"]
 size = 85
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SendSetFloatValue"
 kind = "FUNCTION"
 symbol = "_ahm_SendSetFloatValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
 
 ["GOLDDE.0x004ecd50".verification]
 source_hash = "4428080199c2b80218bb70031a05bd21fc0bd41c3d245377522fb7ee7cd79331"
@@ -466522,13 +466582,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ecdb0"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_AccumulateClampedValue"
 kind = "FUNCTION"
 symbol = "_ahm_AccumulateClampedValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
 
 ["GOLDDE.0x004ecdb0".verification]
 source_hash = "b238b10864855e966ad80615e4218741283769755e7ee5a2b6197ddfe2e2690f"
@@ -466555,13 +466616,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ece10"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SendFireCommand"
 kind = "FUNCTION"
 symbol = "_ahm_SendFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
 
 ["GOLDDE.0x004ece10".verification]
 source_hash = "a39fb251e562b05c2835252e8ffaea8e7c52e9a06e7b97f1448a321a5c9728d5"
@@ -466588,13 +466650,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ece60"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_HandleFireCommand"
 kind = "FUNCTION"
 symbol = "_ahm_HandleFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
 
 ["GOLDDE.0x004ece60".verification]
 source_hash = "f3266d8861f8e6f976c23fbf8cd8cfd6f41b5ba3c1448bb288013254f8cff387"
@@ -466621,13 +466684,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004ecf10"]
 size = 296
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:57+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_fio_SaveAhmInfo"
 kind = "FUNCTION"
 symbol = "_ahm_fio_SaveAhmInfo"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
 
 ["GOLDDE.0x004ecf10".verification]
 source_hash = "b0a794424f4297b1f20346a131a795008aca857da67ebdf87aa250d0313c7279"
@@ -626673,13 +626737,14 @@ measured_at = "2026-12-22T22:00:37+00:00"
 ["GOLDDETL.0x004d8cf0"]
 size = 173
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_GetEssenceValue"
 kind = "FUNCTION"
 symbol = "_ahm_GetEssenceValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
 
 ["GOLDDETL.0x004d8cf0".verification]
 source_hash = "f2bf3f12c0efca09266fde5c70a696970581f2a5ca42713cadf49711c80acf44"
@@ -626706,13 +626771,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d8da0"]
 size = 5
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindRecipeSlot"
 kind = "FUNCTION"
 symbol = "_ahm_FindRecipeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
 
 ["GOLDDETL.0x004d8da0".verification]
 source_hash = "2858744c15512c1f01f9f1ac2fda232c9f74ea0a48655f61603cc6717bc9f5a7"
@@ -626772,13 +626838,14 @@ measured_at = "2026-12-22T22:00:37+00:00"
 ["GOLDDETL.0x004d8df0"]
 size = 63
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_HasRecipeSlotCapacity"
 kind = "FUNCTION"
 symbol = "_ahm_HasRecipeSlotCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
 
 ["GOLDDETL.0x004d8df0".verification]
 source_hash = "a35340185d2497b2ac2140aa04cee622802da8afa93179945792681cf64dfd12"
@@ -626805,13 +626872,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d8e30"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DealPlayerPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_DealPlayerPrototypes"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLDDETL.0x004d8e30".verification]
 source_hash = "71eca18aa85aca72e55e5da99936a254d84394180a588fb4f20e5e55c210b842"
@@ -626839,12 +626907,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ResetAlchemyState"
 kind = "FUNCTION"
 symbol = "_ahm_ResetAlchemyState"
 similarity = 95.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDETL.0x004d8ef0".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -626872,12 +626941,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 150
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ShufflePlayerPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_ShufflePlayerPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDETL.0x004d8f90".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -626904,13 +626974,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9030"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindRecipePrototypeByKey"
 kind = "FUNCTION"
 symbol = "_ahm_FindRecipePrototypeByKey"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDETL.0x004d9030".verification]
 source_hash = "7cf6191da685f0a8c8b5060fae619326c9822d2ce0e1c93b59e69fc4e57afe28"
@@ -626938,12 +627009,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_PickRandomUnknownRecipe"
 kind = "FUNCTION"
 symbol = "_ahm_PickRandomUnknownRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDDETL.0x004d9070".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -626970,13 +627042,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9120"]
 size = 72
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchDuration"
 kind = "FUNCTION"
 symbol = "_ahm_CalcResearchDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
 
 ["GOLDDETL.0x004d9120".verification]
 source_hash = "7ddca919ae56eee91107bfa13549366c5244f99f0a8975dbb29d56a132056805"
@@ -627003,13 +627076,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9170"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcUnlockDuration"
 kind = "FUNCTION"
 symbol = "_ahm_CalcUnlockDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
 
 ["GOLDDETL.0x004d9170".verification]
 source_hash = "5599c4d4cbded36e5e1e17b4d41635525f603c7939416836f0eacb8ac701ab00"
@@ -627036,13 +627110,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d91a0"]
 size = 221
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T01:39:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchStep"
 kind = "FUNCTION"
 symbol = "_ahm_CalcResearchStep"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
 
 ["GOLDDETL.0x004d91a0".verification]
 source_hash = "ee2797fcc4d9dcb835d1816655190f41e46096dc01c2b9c1d08a3022780a5e76"
@@ -627075,13 +627150,14 @@ updated_by = "test"
 ["GOLDDETL.0x004d9280"]
 size = 117
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ConsumeEssenceCapacity"
 kind = "FUNCTION"
 symbol = "_ahm_ConsumeEssenceCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
 
 ["GOLDDETL.0x004d9280".verification]
 source_hash = "1f65946f663c864cd1df3447af5d60bb760b60fb4aee6666e2fc9fa19f4bef9a"
@@ -627108,13 +627184,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9300"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeProductivityBonus"
 kind = "FUNCTION"
 symbol = "_ahm_CalcRecipeProductivityBonus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
 
 ["GOLDDETL.0x004d9300".verification]
 source_hash = "dc10da117e2d3a089590bd6ebdcaf2eb0817b8611f91e0331f9c82bf7088f6de"
@@ -627141,13 +627218,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9350"]
 size = 652
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "he_GetActionProgress"
 kind = "FUNCTION"
 symbol = "_he_GetActionProgress"
 similarity = 95.730337
+moved_from = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
 
 ["GOLDDETL.0x004d9350".verification]
 source_hash = "439384dbf9de2212299a5311dde265649fd580561c32f90a122c50275b76fa8a"
@@ -627174,13 +627252,14 @@ measured_at = "2026-12-24T19:29:49+00:00"
 ["GOLDDETL.0x004d95e0"]
 size = 97
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "he_CancelErforschenActions"
 kind = "FUNCTION"
 symbol = "_he_CancelErforschenActions"
 similarity = 93.548387
+moved_from = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
 
 ["GOLDDETL.0x004d95e0".verification]
 source_hash = "8dcdd5df47f4eb0c81935f2d62b1ad5068cbe7d4aa4a2d65b7d37bc3de07d0a0"
@@ -627207,13 +627286,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9650"]
 size = 60
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ReloadAlchemyPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_ReloadAlchemyPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
 
 ["GOLDDETL.0x004d9650".verification]
 source_hash = "58f0ad4b312b02363050de4d92c3b67293fbf346a824746c453743911cf694ac"
@@ -627241,13 +627321,13 @@ measured_at = "2026-12-22T22:00:20+00:00"
 size = 1467
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
 symbol = "_ahm_LoadAlchemyDataIni"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
 
 ["GOLDDETL.0x004d9690".verification]
 source_hash = "df421b751e036f309ec02534b92c4e16e51ee040ee99d662ba900e257fa1d947"
@@ -627281,13 +627361,13 @@ updated_by = "test"
 size = 735
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_LoadAlchemyData"
 kind = "FUNCTION"
 symbol = "_ahm_LoadAlchemyData"
 similarity = 97.435897
-moved_from = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
 
 ["GOLDDETL.0x004d9c50".verification]
 source_hash = "f5b86f35dac2f2d724c93b04f11efaec11d791d6a4e599a5a1e29d0c4328c917"
@@ -627314,13 +627394,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004d9f30"]
 size = 486
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAlchemyData.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_fio_SaveAlchemyData"
 kind = "FUNCTION"
 symbol = "_ahm_fio_SaveAlchemyData"
 similarity = 97.60479
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAlchemyData.c"
 
 ["GOLDDETL.0x004d9f30".verification]
 source_hash = "de5f80bf89e6b3640fd78f191d52409576a5ec4c07c0b9d856448a7264ee0b11"
@@ -627347,13 +627428,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004da120"]
 size = 16
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FindObjektByObName"
 kind = "FUNCTION"
 symbol = "_ahm_FindObjektByObName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
 
 ["GOLDDETL.0x004da120".verification]
 source_hash = "cb9124f098a9c3e13da9d1fc7332d2b85f1ac0ebfb9151fb839bbc511af4896c"
@@ -627381,13 +627463,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_FreeAlchemyPrototypes"
 kind = "FUNCTION"
 symbol = "_ahm_FreeAlchemyPrototypes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
 
 ["GOLDDETL.0x004da130".verification]
 source_hash = "f2262b13cff4abb9e20ae7f9d48626d549df223d0044f17ea2d4773944e7413c"
@@ -627415,13 +627497,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ls_SaveAlchemyDrawSlots"
 kind = "FUNCTION"
 symbol = "_ls_SaveAlchemyDrawSlots"
 similarity = 95.092024
-moved_from = "src/Develop/Units/vfs/ls_SaveAlchemyDrawSlots.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
 
 ["GOLDDETL.0x004da180".verification]
 source_hash = "9e1bd52e84b3099c2639f12722e0dca66088cf9372c0c713bbf8b5e3bad3624d"
@@ -627448,13 +627530,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004da310"]
 size = 398
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ls_LoadAlchemyDrawSlots"
 kind = "FUNCTION"
 symbol = "_ls_LoadAlchemyDrawSlots"
 similarity = 95.031055
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
 
 ["GOLDDETL.0x004da310".verification]
 source_hash = "b9968b7ca7ea79d2311321c2a12246dc7924519f2b0aa2a3fd7e8b17d361a623"
@@ -627481,13 +627564,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004da4a0"]
 size = 27
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_GetDrawSlot"
 kind = "FUNCTION"
 symbol = "_ahm_GetDrawSlot"
 similarity = 90.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLDDETL.0x004da4a0".verification]
 source_hash = "594a265f1908405f9aac00c8f4414c43b6700ed746d45ef2d6558da714c2f35e"
@@ -627514,13 +627598,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004da4c0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_ClearDrawSlot"
 kind = "FUNCTION"
 symbol = "_ahm_ClearDrawSlot"
 similarity = 88.888888
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
 
 ["GOLDDETL.0x004da4c0".verification]
 source_hash = "62c8751fb3579cf99a96419e52d3953dafc3b775077e544dc18ee925562a2e59"
@@ -627547,13 +627632,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004da4f0"]
 size = 173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T17:55:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeScore"
 symbol = "_ahm_CalcRecipeScore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDETL.0x004da4f0".verification]
 source_hash = "ad0d6c3722a8fb69a50ee297ebe162a25b75159b914213315612a64d5c3757f7"
@@ -627666,13 +627752,14 @@ kind = "FUNCTION"
 ["GOLDDETL.0x004da5a0"]
 size = 190
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T09:04:13+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 symbol = "_ahm_CalcWorkshopOutputScore"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDDETL.0x004da5a0".verification]
 source_hash = "ad21d7ec8049d5cd8f2cdec5dcc8e2a37a74446e0028f083567d8521f974ad65"
@@ -627705,13 +627792,14 @@ updated_by = "test"
 ["GOLDDETL.0x004da660"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DispatchAlchemistCommand"
 kind = "FUNCTION"
 symbol = "_ahm_DispatchAlchemistCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
 
 ["GOLDDETL.0x004da660".verification]
 source_hash = "48858d1b166598788621181d8afa1fbd5c858d9cde130eaa7e467766c5baf87f"
@@ -627777,13 +627865,14 @@ updated_by = "test"
 ["GOLDDETL.0x004dab10"]
 size = 181
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestApplyColorComponent"
 kind = "FUNCTION"
 symbol = "_ahm_RequestApplyColorComponent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
 
 ["GOLDDETL.0x004dab10".verification]
 source_hash = "c958f5bcec493fd75b8d547d31d08a8ac93949a7f03ab5d6ab81e1b7612253ce"
@@ -627843,13 +627932,14 @@ measured_at = "2026-12-22T22:00:37+00:00"
 ["GOLDDETL.0x004dac70"]
 size = 138
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_UnlockSlotRecipe"
 kind = "FUNCTION"
 symbol = "_ahm_UnlockSlotRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
 
 ["GOLDDETL.0x004dac70".verification]
 source_hash = "5fae00647c4113c2e6a28abc898f5ceee6868766c603b6c50e4f121fd2408495"
@@ -627942,13 +628032,14 @@ measured_at = "2026-12-22T22:00:37+00:00"
 ["GOLDDETL.0x004dae00"]
 size = 209
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:44:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_RequestSetMatchingSlotValue"
 kind = "FUNCTION"
 symbol = "_ahm_RequestSetMatchingSlotValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c"
 
 ["GOLDDETL.0x004dae00".verification]
 source_hash = "ac2f03e16630b4dd0b673c88003803da97dfb55d3764979a42f169fe88132b16"
@@ -627981,13 +628072,14 @@ updated_by = "test"
 ["GOLDDETL.0x004daee0"]
 size = 51
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SetMatchingSlotValue"
 kind = "FUNCTION"
 symbol = "_ahm_SetMatchingSlotValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
 
 ["GOLDDETL.0x004daee0".verification]
 source_hash = "7811b51702a09aa014b7b95e38e9e08910e8459d79f5939175740b6a3cc7ade5"
@@ -628014,13 +628106,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004daf20"]
 size = 85
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SendSetFloatValue"
 kind = "FUNCTION"
 symbol = "_ahm_SendSetFloatValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
 
 ["GOLDDETL.0x004daf20".verification]
 source_hash = "14e1cbe3723f456d1113cdbebc9a03f950b42ac3393c072bc02bb1b11113f92b"
@@ -628047,13 +628140,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004daf80"]
 size = 91
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T14:23:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_AccumulateClampedValue"
 kind = "FUNCTION"
 symbol = "_ahm_AccumulateClampedValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
 
 ["GOLDDETL.0x004daf80".verification]
 source_hash = "f24618d297bffd3ff90190ed1aa49914b234193db05df4e8817c66543659de8f"
@@ -628098,13 +628192,14 @@ updated_by = "test"
 ["GOLDDETL.0x004dafe0"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_SendFireCommand"
 kind = "FUNCTION"
 symbol = "_ahm_SendFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
 
 ["GOLDDETL.0x004dafe0".verification]
 source_hash = "14d46271d91fc01d31f5d650065f249ee4d8b4c1b4596fa9b359754dc4c4a8ab"
@@ -628131,13 +628226,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004db030"]
 size = 166
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_HandleFireCommand"
 kind = "FUNCTION"
 symbol = "_ahm_HandleFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
 
 ["GOLDDETL.0x004db030".verification]
 source_hash = "cc82d22dbaf706b362cf0db0e21bd270d0c13dfe9852da68d28fe6f1e840619f"
@@ -628165,12 +628261,13 @@ measured_at = "2026-12-12T00:57:38+00:00"
 size = 296
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:55:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
+updated_at = "2026-12-24T19:59:04+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_fio_SaveAhmInfo"
 kind = "FUNCTION"
 symbol = "_ahm_fio_SaveAhmInfo"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
 
 ["GOLDDETL.0x004db0e0".verification]
 source_hash = "d7a5caf8bb014dac4ee6c3cd7d29ffb27e9f517dc9a5fadc3a5c13776b50a5a1"
@@ -865161,12 +865258,13 @@ updated_by = "test"
 size = 173
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_GetEssenceValue"
 kind = "FUNCTION"
 name = "ahm_GetEssenceValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetEssenceValue.c"
 
 ["GOLDTL.0x004ec8a0".verification]
 source_hash = "f2bf3f12c0efca09266fde5c70a696970581f2a5ca42713cadf49711c80acf44"
@@ -865206,12 +865304,13 @@ updated_by = "verify"
 size = 5
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FindRecipeSlot"
 kind = "FUNCTION"
 name = "ahm_FindRecipeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipeSlot.c"
 
 ["GOLDTL.0x004ec950".verification]
 source_hash = "2858744c15512c1f01f9f1ac2fda232c9f74ea0a48655f61603cc6717bc9f5a7"
@@ -865310,12 +865409,13 @@ kind = "FUNCTION"
 size = 63
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_HasRecipeSlotCapacity"
 kind = "FUNCTION"
 name = "ahm_HasRecipeSlotCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c"
 
 ["GOLDTL.0x004ec9a0".verification]
 source_hash = "a35340185d2497b2ac2140aa04cee622802da8afa93179945792681cf64dfd12"
@@ -865343,12 +865443,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 181
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:37+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_DealPlayerPrototypes"
 kind = "FUNCTION"
 name = "ahm_DealPlayerPrototypes"
 similarity = 96.491228
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLDTL.0x004ec9e0".verification]
 source_hash = "71eca18aa85aca72e55e5da99936a254d84394180a588fb4f20e5e55c210b842"
@@ -865376,12 +865477,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 160
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ResetAlchemyState"
 kind = "FUNCTION"
 name = "ahm_ResetAlchemyState"
 similarity = 95.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDTL.0x004ecaa0".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -865409,12 +865511,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 150
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ShufflePlayerPrototypes"
 kind = "FUNCTION"
 name = "ahm_ShufflePlayerPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDTL.0x004ecb40".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -865442,12 +865545,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FindRecipePrototypeByKey"
 kind = "FUNCTION"
 name = "ahm_FindRecipePrototypeByKey"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDTL.0x004ecbe0".verification]
 source_hash = "7cf6191da685f0a8c8b5060fae619326c9822d2ce0e1c93b59e69fc4e57afe28"
@@ -865475,12 +865579,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:26:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_PickRandomUnknownRecipe"
 kind = "FUNCTION"
 name = "ahm_PickRandomUnknownRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c"
 
 ["GOLDTL.0x004ecc20".verification]
 source_hash = "2df1d56a2ab5aeb44988ad8f311d694344eb305915b355b675076b448b92de9c"
@@ -865520,12 +865625,13 @@ updated_by = "verify"
 size = 72
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcResearchDuration"
 kind = "FUNCTION"
 name = "ahm_CalcResearchDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchDuration.c"
 
 ["GOLDTL.0x004eccd0".verification]
 source_hash = "7ddca919ae56eee91107bfa13549366c5244f99f0a8975dbb29d56a132056805"
@@ -865553,12 +865659,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcUnlockDuration"
 kind = "FUNCTION"
 name = "ahm_CalcUnlockDuration"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcUnlockDuration.c"
 
 ["GOLDTL.0x004ecd20".verification]
 source_hash = "5599c4d4cbded36e5e1e17b4d41635525f603c7939416836f0eacb8ac701ab00"
@@ -865585,13 +865692,14 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004ecd50"]
 size = 221
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T01:39:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcResearchStep"
 symbol = "_ahm_CalcResearchStep"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c"
 
 ["GOLDTL.0x004ecd50".verification]
 source_hash = "ee2797fcc4d9dcb835d1816655190f41e46096dc01c2b9c1d08a3022780a5e76"
@@ -865631,12 +865739,13 @@ updated_by = "test"
 size = 117
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ConsumeEssenceCapacity"
 kind = "FUNCTION"
 name = "ahm_ConsumeEssenceCapacity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ConsumeEssenceCapacity.c"
 
 ["GOLDTL.0x004ece30".verification]
 source_hash = "1f65946f663c864cd1df3447af5d60bb760b60fb4aee6666e2fc9fa19f4bef9a"
@@ -865664,12 +865773,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcRecipeProductivityBonus"
 kind = "FUNCTION"
 name = "ahm_CalcRecipeProductivityBonus"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_CalcRecipeProductivityBonus.c"
 
 ["GOLDTL.0x004eceb0".verification]
 source_hash = "dc10da117e2d3a089590bd6ebdcaf2eb0817b8611f91e0331f9c82bf7088f6de"
@@ -865697,12 +865807,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 652
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_he_GetActionProgress"
 kind = "FUNCTION"
 name = "he_GetActionProgress"
 similarity = 95.089285
+moved_from = "src/Develop/DieGildeAddOn/game/he_GetActionProgress.c"
 
 ["GOLDTL.0x004ecf00".verification]
 source_hash = "439384dbf9de2212299a5311dde265649fd580561c32f90a122c50275b76fa8a"
@@ -865742,12 +865853,13 @@ updated_by = "test"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_he_CancelErforschenActions"
 kind = "FUNCTION"
 name = "he_CancelErforschenActions"
 similarity = 93.548387
+moved_from = "src/Develop/DieGildeAddOn/game/he_CancelErforschenActions.c"
 
 ["GOLDTL.0x004ed190".verification]
 source_hash = "8dcdd5df47f4eb0c81935f2d62b1ad5068cbe7d4aa4a2d65b7d37bc3de07d0a0"
@@ -865775,12 +865887,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 60
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ReloadAlchemyPrototypes"
 kind = "FUNCTION"
 name = "ahm_ReloadAlchemyPrototypes"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ReloadAlchemyPrototypes.c"
 
 ["GOLDTL.0x004ed200".verification]
 source_hash = "58f0ad4b312b02363050de4d92c3b67293fbf346a824746c453743911cf694ac"
@@ -865808,13 +865921,13 @@ measured_at = "2026-12-22T21:59:25+00:00"
 size = 1467
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_LoadAlchemyDataIni"
 name = "ahm_LoadAlchemyDataIni"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c"
 
 ["GOLDTL.0x004ed240".verification]
 source_hash = "df421b751e036f309ec02534b92c4e16e51ee040ee99d662ba900e257fa1d947"
@@ -865854,13 +865967,13 @@ updated_by = "test"
 size = 735
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_LoadAlchemyData"
 name = "ahm_LoadAlchemyData"
 kind = "FUNCTION"
 similarity = 97.435897
-moved_from = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c"
 
 ["GOLDTL.0x004ed800".verification]
 source_hash = "f5b86f35dac2f2d724c93b04f11efaec11d791d6a4e599a5a1e29d0c4328c917"
@@ -865894,12 +866007,13 @@ updated_by = "test"
 size = 486
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAlchemyData.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_fio_SaveAlchemyData"
 name = "ahm_fio_SaveAlchemyData"
 kind = "FUNCTION"
 similarity = 97.60479
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAlchemyData.c"
 
 ["GOLDTL.0x004edae0".verification]
 source_hash = "de5f80bf89e6b3640fd78f191d52409576a5ec4c07c0b9d856448a7264ee0b11"
@@ -865933,12 +866047,13 @@ updated_by = "test"
 size = 16
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FindObjektByObName"
 kind = "FUNCTION"
 name = "ahm_FindObjektByObName"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindObjektByObName.c"
 
 ["GOLDTL.0x004edcd0".verification]
 source_hash = "cb9124f098a9c3e13da9d1fc7332d2b85f1ac0ebfb9151fb839bbc511af4896c"
@@ -865972,13 +866087,13 @@ updated_by = "verify"
 size = 65
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_FreeAlchemyPrototypes"
 kind = "FUNCTION"
 name = "ahm_FreeAlchemyPrototypes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c"
 
 ["GOLDTL.0x004edce0".verification]
 source_hash = "f2262b13cff4abb9e20ae7f9d48626d549df223d0044f17ea2d4773944e7413c"
@@ -866006,13 +866121,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ls_SaveAlchemyDrawSlots"
 kind = "FUNCTION"
 name = "ls_SaveAlchemyDrawSlots"
 similarity = 95.092024
-moved_from = "src/Develop/Units/vfs/ls_SaveAlchemyDrawSlots.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c"
 
 ["GOLDTL.0x004edd30".verification]
 source_hash = "9e1bd52e84b3099c2639f12722e0dca66088cf9372c0c713bbf8b5e3bad3624d"
@@ -866052,12 +866167,13 @@ updated_by = "verify"
 size = 398
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ls_LoadAlchemyDrawSlots"
 kind = "FUNCTION"
 name = "ls_LoadAlchemyDrawSlots"
 similarity = 95.031055
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadAlchemyDrawSlots.c"
 
 ["GOLDTL.0x004edec0".verification]
 source_hash = "b9968b7ca7ea79d2311321c2a12246dc7924519f2b0aa2a3fd7e8b17d361a623"
@@ -866109,12 +866225,13 @@ updated_by = "test"
 size = 6
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-01T08:07:46+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlotCount.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_GetDrawSlotCount"
 kind = "FUNCTION"
 symbol = "_ahm_GetDrawSlotCount"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlotCount.c"
 
 [["GOLDTL.0x004ee050".status_history]]
 old_status = "MISSING_SIZE"
@@ -866148,12 +866265,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_GetDrawSlot"
 kind = "FUNCTION"
 name = "ahm_GetDrawSlot"
 similarity = 90.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLDTL.0x004ee060".verification]
 source_hash = "594a265f1908405f9aac00c8f4414c43b6700ed746d45ef2d6558da714c2f35e"
@@ -866193,12 +866311,13 @@ updated_by = "verify"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ClearDrawSlot"
 kind = "FUNCTION"
 name = "ahm_ClearDrawSlot"
 similarity = 88.888888
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c"
 
 ["GOLDTL.0x004ee080".verification]
 source_hash = "62c8751fb3579cf99a96419e52d3953dafc3b775077e544dc18ee925562a2e59"
@@ -866225,13 +866344,14 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004ee0b0"]
 size = 173
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T17:55:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_CalcRecipeScore"
 symbol = "_ahm_CalcRecipeScore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDTL.0x004ee0b0".verification]
 source_hash = "ad0d6c3722a8fb69a50ee297ebe162a25b75159b914213315612a64d5c3757f7"
@@ -866361,13 +866481,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x004ee160"]
 size = 190
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T08:56:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_CalcWorkshopOutputScore"
 name = "ahm_CalcWorkshopOutputScore"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDTL.0x004ee160".verification]
 source_hash = "ad21d7ec8049d5cd8f2cdec5dcc8e2a37a74446e0028f083567d8521f974ad65"
@@ -866407,12 +866528,13 @@ updated_by = "test"
 size = 105
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_DispatchAlchemistCommand"
 kind = "FUNCTION"
 name = "ahm_DispatchAlchemistCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c"
 
 ["GOLDTL.0x004ee220".verification]
 source_hash = "48858d1b166598788621181d8afa1fbd5c858d9cde130eaa7e467766c5baf87f"
@@ -866503,12 +866625,13 @@ updated_by = "test"
 size = 181
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_RequestApplyColorComponent"
 kind = "FUNCTION"
 name = "ahm_RequestApplyColorComponent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c"
 
 ["GOLDTL.0x004ee6d0".verification]
 source_hash = "c958f5bcec493fd75b8d547d31d08a8ac93949a7f03ab5d6ab81e1b7612253ce"
@@ -866593,12 +866716,13 @@ updated_by = "test"
 size = 138
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_UnlockSlotRecipe"
 kind = "FUNCTION"
 name = "ahm_UnlockSlotRecipe"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c"
 
 ["GOLDTL.0x004ee830".verification]
 source_hash = "5fae00647c4113c2e6a28abc898f5ceee6868766c603b6c50e4f121fd2408495"
@@ -866659,12 +866783,13 @@ measured_at = "2026-12-22T21:59:32+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestSlotClearMatch.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_RequestSlotClearMatch"
 kind = "FUNCTION"
 name = "ahm_RequestSlotClearMatch"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestSlotClearMatch.c"
 
 ["GOLDTL.0x004ee950".verification]
 source_hash = "ded72f633659196d03be585253f048148262284864bcd7b572196f5c5e634bcc"
@@ -866749,13 +866874,14 @@ updated_by = "test"
 ["GOLDTL.0x004eea30"]
 size = 209
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T00:00:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_RequestSetMatchingSlotValue"
 name = "ahm_RequestSetMatchingSlotValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c"
 
 ["GOLDTL.0x004eea30".verification]
 source_hash = "ac2f03e16630b4dd0b673c88003803da97dfb55d3764979a42f169fe88132b16"
@@ -866813,12 +866939,13 @@ updated_by = "test"
 size = 51
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_SetMatchingSlotValue"
 kind = "FUNCTION"
 name = "ahm_SetMatchingSlotValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c"
 
 ["GOLDTL.0x004eeb10".verification]
 source_hash = "7811b51702a09aa014b7b95e38e9e08910e8459d79f5939175740b6a3cc7ade5"
@@ -866846,12 +866973,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 85
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_SendSetFloatValue"
 kind = "FUNCTION"
 name = "ahm_SendSetFloatValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c"
 
 ["GOLDTL.0x004eeb50".verification]
 source_hash = "14e1cbe3723f456d1113cdbebc9a03f950b42ac3393c072bc02bb1b11113f92b"
@@ -866878,13 +867006,14 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004eebb0"]
 size = 91
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T14:30:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_AccumulateClampedValue"
 name = "ahm_AccumulateClampedValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c"
 
 ["GOLDTL.0x004eebb0".verification]
 source_hash = "f24618d297bffd3ff90190ed1aa49914b234193db05df4e8817c66543659de8f"
@@ -866942,12 +867071,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_SendFireCommand"
 kind = "FUNCTION"
 name = "ahm_SendFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c"
 
 ["GOLDTL.0x004eec10".verification]
 source_hash = "14d46271d91fc01d31f5d650065f249ee4d8b4c1b4596fa9b359754dc4c4a8ab"
@@ -866975,12 +867105,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 166
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_HandleFireCommand"
 kind = "FUNCTION"
 name = "ahm_HandleFireCommand"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c"
 
 ["GOLDTL.0x004eec60".verification]
 source_hash = "cc82d22dbaf706b362cf0db0e21bd270d0c13dfe9852da68d28fe6f1e840619f"
@@ -867020,12 +867151,13 @@ updated_by = "verify"
 size = 296
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:55:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
+updated_at = "2026-12-24T19:58:44+00:00"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_fio_SaveAhmInfo"
 kind = "FUNCTION"
 name = "ahm_fio_SaveAhmInfo"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_fio_SaveAhmInfo.c"
 
 ["GOLDTL.0x004eed10".verification]
 source_hash = "d7a5caf8bb014dac4ee6c3cd7d29ffb27e9f517dc9a5fadc3a5c13776b50a5a1"
