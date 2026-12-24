@@ -35,10 +35,22 @@ Strongest first. A weaker kind never overrides a stronger one.
    Check every client that has the function. A run boundary without a witness on
    both sides proves nothing: record "folder by run, unit open".
 4. Callers, private data and string literals shared with a proven unit.
-   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`.
-   A tag names the module, not its folder.
+   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`,
+   `d3_sky:` in `d3_sky.c`, `d3_ts:` in `ts_texture.c`. A tag names the module,
+   not its folder.
 5. The name prefix. Most names are inferred. When kinds 1 to 4 contradict the
    prefix, the file follows them and the name becomes a rename proposal.
+
+A unit with a proven run is one file with the attested name, functions in native
+order. The clients' units so far:
+
+| File | GOLD | GOLDTL | Limits |
+| --- | --- | --- | --- |
+| `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
+| `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |
+| `Units/d3/d3_interface.c`, `Units/d3/d3_sky.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
+
+Attested `.C` names are written `.c`, because CMake compiles `.C` as C++.
 
 A file with one function carries the function's name. When the Gold and the T&L
 editions need different bodies, one file holds both under `REBREW_GOLD`.
@@ -88,6 +100,41 @@ GOLD 0x4273d0 to 0x42b720).
 
 Files with a `d2_` or `d3_` name whose functions stand in the game part are still
 in `Units/d2.v1/` and `Units/d3/` by their prefix.
+
+In the engine part of the clients the folders up to `vfs` also follow each other
+in alphabetical order. The stretches between attested units have no folder name
+in any string, so their files stay where they are:
+
+| Stretch, GOLD | Content | Between |
+| --- | --- | --- |
+| 0x417150 to 0x418ce0 | sun rays, sources of 3D sound (`d3snd_`, `d3sndw_`) | `d3_tools.c` and `Dd_vesa.c` |
+| 0x41ebc0 to 0x4214a0 | scaling, conversion and octree quantization of surfaces | `Dd_vesa.c` and `Error.c` |
+| 0x422c90 to 0x423770 | video window | `m_alloc.c` and `msx.c` |
+| 0x424f30 to 0x425bc0 | path search | `net.c` and the sample banks |
+| 0x425bc0 to 0x4273d0 | sample banks and voices (`sb_`, `d3snd_`) | the path search and `evt` |
+| 0x42b720 to 0x42c3a0 | Miles sound system calls (`msx_`) | `evt` and the texts |
+| 0x42c3b0 to 0x42e7b0 | texts (`txt_`) | the Miles calls and the timers |
+| 0x42e7b0 to 0x42eca0 | timers (`tb_`), trace buffer (`tr_`), random numbers | the texts and `vfs.c` |
+
+Behind `vfs.c` come the animation functions (0x4315c0 to 0x4359f0) and
+`d3_d3d.c`, so the animation functions are a unit of `Units/d3/` whose file name
+sorts before `d3_d3d.c`. No string names it.
+
+### Units of the game part
+
+The clients link their objects in the order of folder, then file name:
+`auxillary\plant`, `command\command`, `command\lobbycommands`, `game\aemter`,
+`game\alchemistry_logic`, `game\friedhof_logic`, `game\sim`, `game\spiel`,
+`loadsave\loadsave`. The server links by file name alone.
+
+- `command.c` is GOLDTL 0x4c3d50 to 0x4cde70, `lobbycommands.c` 0x4cded0 to
+  0x4ce590.
+- `ahm_GetCommandPayloadSize` is not in `command.c`: with its body there, two
+  callers lose their match in all four clients.
+- An object places its initialised variables first, then the string literals that
+  it is the first to use. A variable behind a literal therefore starts a new
+  object. The reverse proves nothing, and the "variable" must not be a literal
+  copied into a local array.
 
 ### Prefixes
 
