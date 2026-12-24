@@ -1152,30 +1152,30 @@ run = 20
 textId = 24
 level = 26
 [types.entity_defect_word.GOLDTL]
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Moved unchanged into spiel.c with its function gm_ApplyRandomEntityDefect on 2026-12-25."
 cflags = "/O2 /Gd"
-source_hash = "3229b5719e6d8a87d3a7e898a54a72ba1106a0894180d3c9d3d2d67bf90ece07"
-headers_hash = "70f40dc23a6a70b93bc025caa9688b9156b5ae599861061b5951dbca3d2eac98"
+source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
+headers_hash = "1954a594c8aff7cba6c2fd180a098f3a5f411e8d1d0f2f618f4beb78dc855649"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types.entity_defect_word.GOLDTL.offsets]
 
 [types.entity_defect_word.GOLDDETL]
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged."
+evidence = "Reviewed current ENTITY_DEFECT_WORD after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after GOLDDE address anchors were added; size, native extent and modeled offsets unchanged (compiler-checked). Rebound one name per function across editions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound Data layout, 33 closer functions; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after the c9 and frames batch; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-25 after functions in its file or an included header changed; the definition is unchanged. Moved unchanged into spiel.c with its function gm_ApplyRandomEntityDefect on 2026-12-25."
 cflags = "/O2 /Gd"
-source_hash = "3229b5719e6d8a87d3a7e898a54a72ba1106a0894180d3c9d3d2d67bf90ece07"
-headers_hash = "70f40dc23a6a70b93bc025caa9688b9156b5ae599861061b5951dbca3d2eac98"
+source_hash = "5393b5c303350e207d684421599d983fda1af739da67bf56f4c271cf86b563ba"
+headers_hash = "1954a594c8aff7cba6c2fd180a098f3a5f411e8d1d0f2f618f4beb78dc855649"
 context_hash = "2dcbbee71691a7ea67f688f714f22af398b1457ba77682966ec3381cf080dc18"
 binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 

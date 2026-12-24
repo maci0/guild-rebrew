@@ -800,7 +800,7 @@ extern float gm_CannonShotDirection[3];
 extern float gm_CannonShotVelocity[3];
 void gm_ChangeObjektZustand(int id, int delta);
 int gm_CheckCardFlush(int* hand, int* out, int disabled);
-int gm_CheckEntityAgeLimit(int index);
+int gm_CheckEntityAgeLimit(unsigned short index);
 int gm_CheckPrimaryAmountThreshold(int id, char* thr);
 int gm_IsInRange(int a);
 int gm_CheckZunftPreismanipulation(char* entity);

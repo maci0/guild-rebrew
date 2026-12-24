@@ -146,10 +146,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c
     src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c
-    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c
-    src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c)
+    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c
     src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c
@@ -240,10 +238,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c
     src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_RankPlayers.c
-    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c
-    src/Develop/DieGildeAddOn/game/gm_RankPlayers.c)
+    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c
     src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c
@@ -286,7 +282,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c
     src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c
-    src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c)
+    src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/evt_EnterFunction.c
     src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/KillSampleBank.c
@@ -308,7 +304,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c
     src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c
-    src/Develop/DieGildeAddOn/game/gm_SumBuildingComponentValues.c)
+    src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c
     src/Develop/DieGildeAddOn/game/gm_InitStartingBuildingsAndWorkers.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c
@@ -339,8 +335,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_ShowTutorialInlineForm.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c
     src/Develop/Units/d2.v1/d2_SetForm.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c
-    src/Develop/Units/d2.v1/d2_DestroyElementWindow.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c
     src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/sb_LoadSampleBank.c

@@ -2699,6 +2699,7 @@ int ls_LoadRelationships(void* stream_ctx)
 /* original do/while over nxt copy-propagates into `mov eax,[eax+0x3f]` */
 /* (488/491). Probed in .scratch/pv3/w3-w6.c. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x10014070 */
 /* ADDRESS: SERVERDE 0x10012d60 */
 unsigned int ls_ID2Ptr(void)
@@ -3022,5 +3023,6 @@ int srv_RecvGame(void)
 	CloseVfsStream(file_handle);
 	return 1;
 }
+#endif
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 #endif
