@@ -2876,9 +2876,6 @@ d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneLastSh
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFrameRate
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFrameCount
 d3_UpdateScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneLastFrameTick
-d3_scene_helpers.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
-d3e_ReadSceneEvents.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
-main_OpenEngine.c.obj : error LNK2001: unresolved external symbol _d3e_EventHandlerResolver
 d3_SetFloorMipmapping.c.obj : error LNK2001: unresolved external symbol _d3_FloorMipmapEnabled
 d3_SetFloorRenderFlags.c.obj : error LNK2001: unresolved external symbol _d3_FloorMipmapEnabled
 d3_floor_grid.c.obj : error LNK2001: unresolved external symbol _d3_FloorMipmapEnabled
