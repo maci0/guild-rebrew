@@ -290,7 +290,6 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 		}
 		if (blocked & 1) {
 			int goal_x, goal_y;
-			int free_x, free_y;
 			if (self->distance < 0.5) {
 				self->distance = 0.5f;
 			}
@@ -349,6 +348,8 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 
 			walk = self->walk;
 			if (d3sm_3D2SuperMap(map, walk->owner->object->position, &goal_x, &goal_y, &height)) {
+				int free_x, free_y;
+
 				last = min(walk->position + 16, walk->count - 1);
 				tail_count = 0;
 				for (j = last + 1; j < walk->count; j++) {
