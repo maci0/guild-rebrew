@@ -53,6 +53,8 @@ typedef struct {
 } BUILDING_NAME_ROW;
 /* SIZE 0x38 */
 
+#define BUILDING_NAMES ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])
+
 /* Plot record allocated for type 0x1e. */
 typedef struct {
 	unsigned char unknown00[0xd];
@@ -74,7 +76,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];
-	unsigned int type;
+	unsigned short type;
 	BuildingProto5043d0* rec;
 	BuildingProto5043d0* prototypes;
 	BUILDING_RECORD* geb;
@@ -83,9 +85,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	OBJECT_PROTOTYPE* proto;
 	char* q;
 	int i;
+	int j;
 	int n;
 	int room_mode;
-	char** alias;
 
 	prototypes = (BuildingProto5043d0*) lpGebaeudePROT;
 	if (prototypes == 0) {
@@ -98,11 +100,11 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	}
 	type = geb_type;
 	rec = &prototypes[type];
-	geb->type.c = geb_type;
+	geb->type.c = (unsigned char) type;
 	{
 		char buf[0x100];
-		char msg[0x200];
-		sprintf(buf, s_699858, gm_NextEntityId, (int) type);
+
+		sprintf(buf, s_699858, gm_NextEntityId, type);
 		geb->entity_id.s32 = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
 		geb->owner_slot_index.u16 = owner;
@@ -129,13 +131,13 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->f_a5 = -1;
 		geb->f_99 |= 1;
 		{
-			char* fillStart;
+			int fill_len = 0x30;
+			char* fill_dst = ((char*) geb) + 0x65;
 
-			fillStart = ((char*) geb) + 0x65;
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) (fillStart);
-				int fill_len_ = (int) (0x30);
+				char* fill_dst_ = (char*) (fill_dst);
+				int fill_len_ = (int) (fill_len);
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -151,8 +153,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			 * spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-		mov edi, fillStart   ; edi = destination
-		mov ebx, 0x30   ; ebx = byte count
+		mov edi, fill_dst    ; edi = destination
+		mov ebx, fill_len    ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -171,22 +173,17 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 #endif
 		}
 		n = 0;
-		alias = ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].alias;
-		if (**alias != 0) {
-			strcpy(((char*) geb) + 5, ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].name);
-			i = 0;
+		if (*BUILDING_NAMES[type].alias[0] != 0) {
+			strcpy(((char*) geb) + 5, BUILDING_NAMES[type].name);
 		}
 		else {
 			geb->name_first_byte.c = str_empty;
-			i = 0;
 		}
-		for (; i < 12; i++, alias++) {
-			int j;
-
-			if (**alias == 0) {
+		for (i = 0; i < 12; i++) {
+			if (*BUILDING_NAMES[type].alias[i] == 0) {
 				continue;
 			}
-			strcpy(tmp, ((BUILDING_NAME_ROW*) &txt_TextEntries[TXT_BUILDING_NAMES])[type].alias[i]);
+			strcpy(tmp, BUILDING_NAMES[type].alias[i]);
 			for (j = 0; j < 0x100; j++) {
 				if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
 					break;
@@ -199,12 +196,14 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 				strcpy(names[n++], tmp);
 			}
 			else {
+				char msg[0x200];
+
 				sprintf(msg, s_69983c, tmp);
 			}
 		}
-	}
-	if (n != 0) {
-		strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
+		if (n != 0) {
+			strcpy(((char*) geb) + 5, names[gm_RandomMod(n) & 0xffff]);
+		}
 	}
 	for (i = 0; i < 0x40; i++) {
 		comp = rec->components[i];
@@ -213,16 +212,29 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		}
 		if (comp != 0xffff) {
 			proto = &((OBJECT_PROTOTYPE*) lpObjektePROT)[comp & 0x7fff];
-			if ((proto->kind) == 2 || (proto->kind) == 6) {
+			/* NOLINTNEXTLINE(bugprone-branch-clone): the split test gives room_mode its native register. */
+			if (proto->kind == 2) {
+				room_mode = 1;
+			}
+			else if (proto->kind == 6) {
 				room_mode = 1;
 			}
 			if ((comp & 0x8000) != 0) {
-				if ((proto->kind) == 2 || (proto->kind) == 6) {
+				switch (proto->kind) {
+				/* NOLINTNEXTLINE(bugprone-branch-clone): one body per case gives room_mode its native register. */
+				case 2:
 					room_mode = 1;
 					gm_AllocRaum((char*) geb, comp & 0x7fff);
-				}
-				else if (room_mode == 0) {
-					gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
+					break;
+				case 6:
+					room_mode = 1;
+					gm_AllocRaum((char*) geb, comp & 0x7fff);
+					break;
+				default:
+					if (room_mode == 0) {
+						gm_AllocObjekt(geb->entity_id.s32, comp & 0x7fff, 1);
+					}
+					break;
 				}
 			}
 		}
