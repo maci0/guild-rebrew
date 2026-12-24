@@ -284,3 +284,5 @@ GOLDTL 0x005bebc0 Behaviour fix 2026-12-24: d2_ResetAuxiliaryDialogSlots EXACT t
 GOLDTL 0x005ccbe0 Behaviour fix 2026-12-24: d2_ClearTabGroups EXACT to RELOC; a fixed native address became the variable, all bytes still match.
 GOLD 0x0046bf50 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
 GOLDDE 0x0046bf60 Behaviour fix 2026-12-24: d2_DrawTextButton RELOC to NEAR_MATCHING; two fixed native addresses became the variables, graded similarity falls from 100 to 98.04 (16 instructions).
+GOLD 0x0046d3c0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to STUB; graded similarity rises from 67.43 to 98.06. The size now equals the native size, where the label counts equal byte positions and one shifted instruction moves the rest.
+GOLDDE 0x0046d3d0 Matching edit 2026-12-25: d2_RenderAllElements SIZE_MISMATCH to STUB; graded similarity rises from 66.94 to 97.62, same cause as GOLD.
