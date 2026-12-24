@@ -15,8 +15,8 @@ char* io_SelectDelimitedString(char*, int, int);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);
 int d2_ClearWindowChildren(int, int);
-int gm_PackGameTime(int, char*);
-int gm_GetSeasonFromDate(char*, int);
+int gm_PackGameTime(int, void*);
+int gm_GetSeasonFromDate(void*);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int gm_FormatEntityTitleAndName(int, unsigned char, unsigned char, char*);
 int io_CopyTrailingDigits(char*, int, char*);
@@ -24,17 +24,7 @@ int main_GetLanguage(void);
 int toupper(int);
 long atoi(char*);
 
-/*
- * io_Text family markup expander.
- * Native extent 0x519190-0x51af00 (0x1d70 bytes: 0x1cac code, 0x68-entry
- * jump table at 0x51ae3c, 0x53-byte index table at 0x51aea4, 8 NOPs).
- * Native locals, measured from the post-push esp: random_count 0x80, arg_bufs[7][0x40]
- * 0xa0, text 0x260, work 0x1a30, i.e. 0x3200 bytes of stack. MSVC 6 /O2 only
- * puts text above arg_bufs when the two 0x17d0 buffers are members of one
- * aggregate, so they share a struct here. This build's locals total 0x31ec;
- * the native 0x31f4 immediate adds the 4 bytes that its `and esp,-8` prologue
- * reserves. That prologue is not reachable from C at /O2 (see group-323).
- */
+/* io_Text family markup expander; a sibling of io_FormatTextBuffer. */
 
 /* Byte offsets of the used fields in a d2_Windows entry; three fields are narrower in the older client. */
 #if defined(REBREW_GOLD)
@@ -66,7 +56,8 @@ typedef int IO_WINDOW_FIELD;
 #define CURRENT_WINDOW(type, field) (*(type*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (field)))
 #define ENTRY_CHILD_COUNT ENTRY_WINDOW(int, IO_WINDOW_CHILD_COUNT)
 #define ENTRY_CHILD (&ENTRY_WINDOW(int, IO_WINDOW_CHILDREN))[ENTRY_CHILD_COUNT]
-#define NEXT_ARG(type) (arg_cursor += sizeof(type), *(type*) (arg_cursor - sizeof(type)))
+#define NEXT_ARG(type) (*(type*) ((arg_cursor += sizeof(type)) - sizeof(type)))
+#define BEFORE(s) (text + (text_index + strlen(s) - 1))
 
 extern int d2_SuppressTextOutput;
 extern int txt_EntryCount;
@@ -76,32 +67,33 @@ extern char gm_TownTable[];
 /* ADDRESS: GOLDDE 0x00515960 */
 int io_AppendText(char* format_selector, ...)
 {
-	__declspec(align(8)) struct {
-		char text[0x17d0];
-		char work[0x17cc];
-	} S;
-	char arg_bufs[7][0x40];
+	char text[0x17d0];
+	char work[0x17d0];
+	char name_buf[0x100];
+	char article_digits[0x40];
+	char prefix_digits[0x40];
+	char ending_digits[0x40];
 	char random_count[0x20];
-	char date[0xc];
-	char number_buf[0x14];
 	char scratch_buf[0x20];
+	char number_buf[0x14];
+	short date[6];
+	int text_index;
 	int present_frame;
 	int redraw;
 	int plural;
 	int variant;
-	char* source;
 	int window_offset;
 	int inflection_mode;
-	int result;
+	char* source;
 	char* arg_cursor;
-	int digit;
 	char* article;
-	int text_index;
-	int directive_length;
-	int digit_pos;
-	int target;
+	int digit;
 	int value;
+	int target;
 	int k;
+	int e;
+	int result;
+	int directive_length;
 	int* form;
 	int saved;
 	char directive;
@@ -121,7 +113,7 @@ int io_AppendText(char* format_selector, ...)
 		return -1;
 	}
 	arg_cursor = (char*) &format_selector + 4;
-	memset(S.text, 0, sizeof(S.text));
+	memset(text, 0, 0x17d0);
 	if ((unsigned) format_selector < 0x4800) {
 		source = txt_TextEntries[(int) format_selector];
 		if (source == 0) {
@@ -130,31 +122,31 @@ int io_AppendText(char* format_selector, ...)
 		if (strlen(source) > 0x17c0) {
 			return -1;
 		}
-		strncpy(S.text, source, 0x17c0);
+		strncpy(text, source, 0x17c0);
 	}
 	else {
-		strcpy(S.text, format_selector);
+		strcpy(text, format_selector);
 	}
-	if (strlen(S.text) == 0) {
+	if (strlen(text) == 0) {
 		goto append;
 	}
-	do {
+	for (;;) {
 		if (text_index > 0x17d0) {
 			break;
 		}
 		for (;;) {
-			c = S.text[text_index];
-			if (c != '{' && c != '%' && c != '$') {
+			c = text[text_index];
+			if (c != '%' && c != '$' && c != '{') {
 				break;
 			}
-			digit = S.text[++text_index] - '0';
+			digit = text[++text_index] - '0';
 			if (digit < 0 || digit > 9) {
 				digit = -1;
 			}
 			else {
 				text_index++;
 			}
-			directive = S.text[text_index];
+			directive = text[text_index];
 			switch (directive) {
 			case 'C':
 				text_index++;
@@ -165,18 +157,18 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'S':
 			case 's':
-				if (S.text[text_index - 1] == '$') {
-					memmove(S.text + text_index + 9, S.text + text_index + 1, strlen(S.text) - text_index);
-					memcpy(S.text + text_index - 1, "          ", 10);
+				if (text[text_index - 1] == '$') {
+					memmove(text + text_index + 9, text + text_index + 1, strlen(text) - text_index);
+					memset(text + text_index - 1, ' ', 10);
 					break;
 				}
 				variant = 0xff;
-				if (S.text[text_index - 1] == '{') {
+				if (text[text_index - 1] == '{') {
 					text_index++;
 					break;
 				}
-				value = NEXT_ARG(int);
 				text_index++;
+				value = NEXT_ARG(int);
 				if (value > 0x4800) {
 					source = (char*) value;
 				}
@@ -189,7 +181,7 @@ int io_AppendText(char* format_selector, ...)
 					if (digit == -1) {
 						digit = 1;
 					}
-					if (S.text[text_index - 1] == 's' && plural == 0) {
+					if (text[text_index - 1] == 's' && plural == 0) {
 						source = io_SelectDelimitedString(source, digit, 4);
 					}
 					else {
@@ -199,247 +191,232 @@ int io_AppendText(char* format_selector, ...)
 				else if (source == 0) {
 					source = txt_TextEntries[value];
 				}
-				if (inflection_mode != 0) {
-					for (digit_pos = text_index - directive_length - 1; digit_pos >= 0; digit_pos--) {
-						if (isdigit(S.text[digit_pos])) {
-							break;
-						}
-						if (S.text[digit_pos] != ' ') {
-							digit_pos = -1;
-							break;
-						}
-					}
-					if (inflection_mode == 1 || inflection_mode == 2) {
-						article = io_SelectDelimitedString(
-							(txt_TextEntries + 0x3b)[variant],
-							digit,
-							S.text[text_index - 1] == 's' && plural == 0 ? 4 : 8
-						);
-						if (digit_pos <= -1) {
-							sprintf(S.work, "%s %s", article, source);
-						}
-						else {
-							directive_length = text_index - io_CopyTrailingDigits(S.text, digit_pos, arg_bufs[6]);
-							sprintf(S.work, "%s %s %s", article, arg_bufs[6], source);
-						}
-						if (main_GetLanguage() == 0 && inflection_mode == 2) {
-							S.work[0] = toupper(S.work[0]);
-						}
-					}
-					if (inflection_mode == 3 || inflection_mode == 4) {
-						article = io_SelectDelimitedString(
-							(txt_TextEntries + 0x38)[variant],
-							digit,
-							S.text[text_index - 1] == 's' && plural == 0 ? 4 : 8
-						);
-						if (digit_pos <= -1) {
-							sprintf(S.work, "%s %s", article, source);
-						}
-						else {
-							directive_length = text_index - io_CopyTrailingDigits(S.text, digit_pos, arg_bufs[5]);
-							sprintf(S.work, "%s %s %s", article, arg_bufs[5], source);
-						}
-						if (main_GetLanguage() == 0 && inflection_mode == 4) {
-							S.work[0] = toupper(S.work[0]);
-						}
-					}
-					if (inflection_mode == 5 || inflection_mode == 6) {
-						article = io_SelectDelimitedString(
-							(txt_TextEntries + 0x3e)[variant],
-							digit,
-							S.text[text_index - 1] == 's' && plural == 0 ? 4 : 8
-						);
-						if (digit_pos <= -1) {
-							sprintf(S.work, "%s %s", article, source);
-						}
-						else {
-							directive_length = text_index - io_CopyTrailingDigits(S.text, digit_pos, arg_bufs[4]);
-							sprintf(S.work, "%s %s %s", article, arg_bufs[4], source);
-						}
-						if (main_GetLanguage() == 0 && inflection_mode == 6) {
-							S.work[0] = toupper(S.work[0]);
-						}
-					}
-					if (strlen(S.work) + text_index > 0x17cb) {
-						return -1;
-					}
-					target = text_index - directive_length;
-					memmove(S.text + target + strlen(S.work), S.text + text_index, strlen(S.text) + 2 - text_index);
-					memcpy(S.text + target, S.work, strlen(S.work));
-					inflection_mode = 0;
-				}
-				else {
+				if (inflection_mode == 0) {
 					if (strlen(source) + text_index > 0x17cb) {
 						return -1;
 					}
 					target = text_index - directive_length;
-					memmove(S.text + target + strlen(source), S.text + text_index, strlen(S.text) + 2 - text_index);
-					memcpy(S.text + target, source, strlen(source));
+					memmove(text + target + strlen(source), text + text_index, strlen(text) + 2 - text_index);
+					memcpy(text + target, source, strlen(source));
+					text_index = target;
+					plural = 0;
 				}
-				text_index = target;
-				plural = 0;
+				else {
+					for (e = text_index - directive_length - 1; e >= 0; e--) {
+						if (isdigit(text[e])) {
+							break;
+						}
+						if (text[e] != ' ') {
+							e = -1;
+							break;
+						}
+					}
+					if (inflection_mode == 1 || inflection_mode == 2) {
+						if (text[text_index - 1] == 's' && plural == 0) {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 4);
+						}
+						else {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 8);
+						}
+						if (e <= -1) {
+							sprintf(work, "%s %s", article, source);
+						}
+						else {
+							directive_length = io_CopyTrailingDigits(text, e, article_digits);
+							sprintf(work, "%s %s %s", article, article_digits, source);
+							directive_length = text_index - directive_length;
+						}
+						if (main_GetLanguage() == 0 && inflection_mode == 2) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (inflection_mode == 3 || inflection_mode == 4) {
+						if (text[text_index - 1] == 's' && plural == 0) {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 4);
+						}
+						else {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 8);
+						}
+						if (e <= -1) {
+							sprintf(work, "%s %s", article, source);
+						}
+						else {
+							directive_length = io_CopyTrailingDigits(text, e, prefix_digits);
+							sprintf(work, "%s %s %s", article, prefix_digits, source);
+							directive_length = text_index - directive_length;
+						}
+						if (main_GetLanguage() == 0 && inflection_mode == 4) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (inflection_mode == 5 || inflection_mode == 6) {
+						if (text[text_index - 1] == 's' && plural == 0) {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 4);
+						}
+						else {
+							article = io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 8);
+						}
+						if (e <= -1) {
+							sprintf(work, "%s %s", article, source);
+						}
+						else {
+							directive_length = io_CopyTrailingDigits(text, e, ending_digits);
+							sprintf(work, "%s %s %s", article, ending_digits, source);
+							directive_length = text_index - directive_length;
+						}
+						if (main_GetLanguage() == 0 && inflection_mode == 6) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (strlen(work) + text_index > 0x17cb) {
+						return -1;
+					}
+					target = text_index - directive_length;
+					memmove(text + target + strlen(work), text + text_index, strlen(text) + 2 - text_index);
+					memcpy(text + target, work, strlen(work));
+					text_index = target;
+					inflection_mode = 0;
+					plural = 0;
+				}
 				break;
 			case 'l':
 			case 't':
-				value = NEXT_ARG(int);
 				redraw = 1;
-				ENTRY_CHILD = value;
+				ENTRY_CHILD = NEXT_ARG(int);
 				ENTRY_CHILD_COUNT++;
 				text_index++;
 				break;
 			case 'T':
-				if (S.text[text_index - 1] != '%') {
-					text_index++;
-					break;
+				if (text[text_index - 1] == '%') {
+					d2_FormatCurrencyString(NEXT_ARG(int), gm_ActiveTownIndex, work);
+					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					memcpy(text + text_index - 1, work, strlen(work));
 				}
-				d2_FormatCurrencyString(NEXT_ARG(int), gm_ActiveTownIndex, S.work);
-				memmove(
-					S.text + text_index - 1 + strlen(S.work),
-					S.text + text_index + 1,
-					strlen(S.text) + 1 - text_index
-				);
-				memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+				text_index++;
 				break;
 			case 'w':
 				value = NEXT_ARG(int);
 				strcpy(
-					S.work,
+					work,
 					io_SelectDelimitedString(
 						(txt_TextEntries + 0x9a8)[*(unsigned short*) (gm_TownTable + 0x54 + value * 0x2f4) * 2],
 						1,
 						8
 					)
 				);
-				memmove(
-					S.text + text_index - 1 + strlen(S.work),
-					S.text + text_index + 1,
-					strlen(S.text) + 1 - text_index
-				);
-				memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+				memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+				memcpy(text + text_index - 1, work, strlen(work));
 				break;
 			case 'i':
-				c = S.text[text_index + 1];
-				if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n' || c == 't') {
-					if (ENTRY_CHILD_COUNT > 0x40) {
-						ReportMessage("io_Text(): too many icons before redraw!");
-						text_index += 2;
-						break;
-					}
-					ENTRY_CHILD = -1;
-					/* NOLINTBEGIN(bugprone-branch-clone): identical branches reproduce the native code */
-					if (S.text[text_index + 1] == 'a') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = -1;
+				c = text[text_index + 1];
+				if (c != 'i' && c != 'c' && c != 'b' && c != 'a' && c != 'n' && c != 't') {
+					if (digit != -1) {
+						itoa(digit, number_buf, 10);
+						strcpy(scratch_buf, "%0");
+						strcat(scratch_buf, number_buf);
+						strcat(scratch_buf, "i");
+						value = NEXT_ARG(int);
+						if (value > 1 || value == 0) {
+							plural = 2;
 						}
-						else {
-							ENTRY_CHILD = -1;
+						sprintf(work, scratch_buf, value);
+						result = -1;
+						value = strlen(work) / 3 + strlen(work);
+						e = value;
+						for (k = strlen(work); k >= 0; k--) {
+							scratch_buf[e--] = work[k];
+							if (k != 0 && result > 0 && (result + 1) % 3 == 0) {
+								scratch_buf[e--] = '.';
+							}
+							result++;
 						}
-					}
-					else if (S.text[text_index + 1] == 'n') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = -1;
-						}
-						else {
-							ENTRY_CHILD = -1;
-						}
-					}
-					else if (S.text[text_index + 1] == 't') {
-						if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
-							CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
-							ENTRY_CHILD = 2;
-						}
-						else {
-							ENTRY_CHILD = 5;
-						}
+						scratch_buf[value] = 0;
+						memmove(
+							text + text_index - 3 + strlen(scratch_buf),
+							text + text_index,
+							strlen(text) + 1 - text_index
+						);
+						memcpy(text + text_index - 2, scratch_buf, strlen(scratch_buf));
 					}
 					else {
 						value = NEXT_ARG(int);
-						ENTRY_CHILD = value;
+						if (value > 1 || value == 0) {
+							plural = 2;
+						}
+						sprintf(scratch_buf, "%i", value);
+						result = -1;
+						value = (strlen(scratch_buf) - 1) / 3 + strlen(scratch_buf);
+						e = value;
+						for (k = strlen(scratch_buf); k >= 0; k--) {
+							work[e--] = scratch_buf[k];
+							if (k != 0 && result > 0 && (result + 1) % 3 == 0) {
+								work[e--] = '.';
+							}
+							result++;
+						}
+						work[value] = 0;
+						memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+						memcpy(text + text_index - 1, work, strlen(work));
 					}
-					/* NOLINTEND(bugprone-branch-clone) */
-					redraw = 1;
-					ENTRY_CHILD_COUNT++;
+					break;
+				}
+				if (ENTRY_CHILD_COUNT > 0x40) {
+					ReportMessage("io_Text(): too many icons before redraw!");
 					text_index += 2;
 					break;
 				}
-				if (digit != -1) {
-					itoa(digit, number_buf, 10);
-					strcpy(scratch_buf, "%0");
-					strcat(scratch_buf, number_buf);
-					strcat(scratch_buf, "i");
-					value = NEXT_ARG(int);
-					if (value > 1 || value == 0) {
-						plural = 2;
+				ENTRY_CHILD = -1;
+				/* NOLINTBEGIN(bugprone-branch-clone): identical branches reproduce the native code */
+				if (text[text_index + 1] == 'a') {
+					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+						ENTRY_CHILD = -1;
 					}
-					sprintf(S.work, scratch_buf, value);
-					result = -1;
-					value = strlen(S.work) / 3 + strlen(S.work);
-					target = value;
-					for (k = strlen(S.work); k >= 0; k--) {
-						scratch_buf[target--] = S.work[k];
-						if (k != 0 && result > 0 && (result + 1) % 3 == 0) {
-							scratch_buf[target--] = '.';
-						}
-						result++;
+					else {
+						ENTRY_CHILD = -1;
 					}
-					scratch_buf[value] = 0;
-					memmove(
-						S.text + text_index - 2 + strlen(scratch_buf),
-						S.text + text_index,
-						strlen(S.text) + 1 - text_index
-					);
-					memcpy(S.text + text_index - 2, scratch_buf, strlen(scratch_buf));
+				}
+				else if (text[text_index + 1] == 'n') {
+					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+						ENTRY_CHILD = -1;
+					}
+					else {
+						ENTRY_CHILD = -1;
+					}
+				}
+				else if (text[text_index + 1] == 't') {
+					if (CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x53 ||
+						CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_FONT) == 0x55) {
+						ENTRY_CHILD = 2;
+					}
+					else {
+						ENTRY_CHILD = 5;
+					}
 				}
 				else {
-					value = NEXT_ARG(int);
-					if (value > 1 || value == 0) {
-						plural = 2;
-					}
-					sprintf(scratch_buf, "%i", value);
-					result = -1;
-					value = (strlen(scratch_buf) - 1) / 3 + strlen(scratch_buf);
-					target = value;
-					for (k = strlen(scratch_buf); k >= 0; k--) {
-						S.work[target--] = scratch_buf[k];
-						if (k != 0 && result > 0 && (result + 1) % 3 == 0) {
-							S.work[target--] = '.';
-						}
-						result++;
-					}
-					S.work[value] = 0;
-					memmove(
-						S.text + text_index - 1 + strlen(S.work),
-						S.text + text_index + 1,
-						strlen(S.text) + 1 - text_index
-					);
-					memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+					ENTRY_CHILD = NEXT_ARG(int);
 				}
+				/* NOLINTEND(bugprone-branch-clone) */
+				redraw = 1;
+				ENTRY_CHILD_COUNT++;
+				text_index += 2;
 				break;
 			case 'I':
 				if (digit != -1) {
 					sprintf(scratch_buf, "%0%ii", digit);
-					sprintf(S.work, scratch_buf, NEXT_ARG(int));
-					memmove(
-						S.text + text_index - 2 + strlen(S.work),
-						S.text + text_index,
-						strlen(S.text) + 1 - text_index
-					);
-					memcpy(S.text + text_index - 2, S.work, strlen(S.work));
+					sprintf(work, scratch_buf, NEXT_ARG(int));
+					memmove(text + text_index - 3 + strlen(work), text + text_index, strlen(text) + 1 - text_index);
+					memcpy(text + text_index - 2, work, strlen(work));
 				}
 				else {
-					sprintf(S.work, "%i", NEXT_ARG(int));
-					memmove(
-						S.text + text_index - 1 + strlen(S.work),
-						S.text + text_index + 1,
-						strlen(S.text) + 1 - text_index
-					);
-					memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+					sprintf(work, "%i", NEXT_ARG(int));
+					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					memcpy(text + text_index - 1, work, strlen(work));
 				}
 				break;
 			case 'f':
-				result = S.text[text_index + 1] - '0';
+				result = text[text_index + 1] - '0';
 				if (result > 0 && result < 9) {
 					text_index++;
 				}
@@ -454,80 +431,84 @@ int io_AppendText(char* format_selector, ...)
 					strcat(scratch_buf, ".");
 					strcat(scratch_buf, number_buf);
 					strcat(scratch_buf, "f");
-					arg_cursor += sizeof(double);
-					sprintf(S.work, scratch_buf, *(double*) (arg_cursor - sizeof(double)));
-					if (strlen(S.work) + text_index > 0x17cb) {
+					{
+						double number = NEXT_ARG(double);
+						sprintf(work, scratch_buf, number);
+					}
+					if (strlen(work) + text_index > 0x17cb) {
 						return -1;
 					}
 					text_index++;
-					target = text_index - (result != -1) - 2;
-					memmove(S.text + target + strlen(S.work), S.text + text_index, strlen(S.text) + 1 - text_index);
-					memcpy(S.text + target, S.work, strlen(S.work));
+					article = text + (text_index - (result != -1) - 2);
+					memmove(article + strlen(work), text + text_index, strlen(text) + 1 - text_index);
+					memcpy(article, work, strlen(work));
 				}
 				else {
 					itoa(result, number_buf, 10);
 					strcpy(scratch_buf, "%.");
 					strcat(scratch_buf, number_buf);
 					strcat(scratch_buf, "f");
-					arg_cursor += sizeof(double);
-					sprintf(S.work, scratch_buf, *(double*) (arg_cursor - sizeof(double)));
-					if (strlen(S.work) + text_index > 0x17cb) {
+					{
+						double number = NEXT_ARG(double);
+						sprintf(work, scratch_buf, number);
+					}
+					if (strlen(work) + text_index > 0x17cb) {
 						return -1;
 					}
 					text_index++;
-					target = text_index - (result != -1) - 2;
-					memmove(S.text + target + strlen(S.work), S.text + text_index, strlen(S.text) + 1 - text_index);
-					memcpy(S.text + target, S.work, strlen(S.work));
+					article = text + (text_index - (result != -1) - 2);
+					memmove(article + strlen(work), text + text_index, strlen(text) + 1 - text_index);
+					memcpy(article, work, strlen(work));
 				}
 				break;
 			case 'v':
-				if (S.text[++text_index] != 'v') {
-					break;
+				text_index++;
+				if (text[text_index] == 'v') {
+					arg_cursor += 4;
 				}
-				arg_cursor += 4;
 				break;
 			case 'm':
-				c = S.text[++text_index];
+				text_index++;
 				redraw = 1;
-				if (c == 't') {
+				if (text[text_index] == 't') {
 					ENTRY_CHILD = NEXT_ARG(int);
 					ENTRY_CHILD_COUNT++;
 					ENTRY_CHILD = NEXT_ARG(int);
 					ENTRY_CHILD_COUNT++;
 					text_index++;
 				}
-				else if (c == 'b') {
+				else if (text[text_index] == 'b') {
 					ENTRY_CHILD = -1;
 					ENTRY_CHILD_COUNT++;
 					text_index++;
 				}
 				else {
-					ENTRY_CHILD_COUNT++;
 					ENTRY_CHILD = -1;
+					ENTRY_CHILD_COUNT++;
 				}
 				break;
 			case 'X':
-				S.text[text_index - 1] = ' ';
+				text[text_index - 1] = ' ';
 				present_frame = 1;
-				S.text[text_index] = ' ';
+				text[text_index] = ' ';
 				text_index++;
 				break;
 			case 'W':
 				if (digit == -1) {
 					digit = 0;
 				}
-				result = S.text[text_index + 1] - '0';
+				result = text[text_index + 1] - '0';
 				if (result <= 0 || result >= 9) {
 					result = -1;
 				}
 				source = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
-				if (strlen(source) + strlen(S.text) < 0x17cf) {
-					strncat(source, S.text, text_index);
+				if (strlen(source) + strlen(text) < 0x17cf) {
+					strncat(source, text, text_index);
 					strcat(CURRENT_WINDOW(char*, IO_WINDOW_TEXT), " ");
 					CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_STATE) = 2;
 				}
-				memmove(S.text, S.text + text_index + 2, strlen(S.text) - text_index);
-				S.text[strlen(S.text) - text_index] = 0;
+				memmove(text, text + text_index + 2, strlen(text) - text_index);
+				text[strlen(text) - text_index] = 0;
 				d2_SetForm(digit, result);
 				if (result == -1) {
 					text_index++;
@@ -538,123 +519,122 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'u':
 				inflection_mode = 1;
-				goto shift;
+				target = text_index - ((digit != -1) + 1);
+				memmove(text + target, text + text_index + 1, strlen(text) - text_index);
+				text_index = target - 1;
+				break;
 			case 'U':
 				inflection_mode = 2;
-			shift:
 				target = text_index - ((digit != -1) + 1);
-				memmove(S.text + target, S.text + text_index + 1, strlen(S.text) - text_index);
+				memmove(text + target, text + text_index + 1, strlen(text) - text_index);
 				text_index = target - 1;
 				break;
 			case 'b':
 				target = text_index - ((digit != -1) + 1);
-				if (S.text[target] != '%') {
-					text_index++;
-					break;
+				if (text[target] == '%') {
+					inflection_mode = 3;
+					memmove(text + target, text + text_index + 1, strlen(text) - text_index);
+					text_index = target - 1;
 				}
-				inflection_mode = 3;
-				memmove(S.text + target, S.text + text_index + 1, strlen(S.text) - text_index);
-				text_index = target - 1;
+				else {
+					text_index++;
+				}
 				break;
 			case 'B':
 				target = text_index - ((digit != -1) + 1);
-				if (S.text[target] != '%') {
-					text_index++;
-					break;
+				if (text[target] == '%') {
+					inflection_mode = 4;
+					memmove(text + target, text + text_index + 1, strlen(text) - text_index);
+					text_index = target - 1;
 				}
-				inflection_mode = 4;
-				memmove(S.text + target, S.text + text_index + 1, strlen(S.text) - text_index);
-				text_index = target - 1;
+				else {
+					text_index++;
+				}
 				break;
 			case 'e':
 				inflection_mode = 5;
-				goto shift_e;
-			case 'E':
-				inflection_mode = 6;
-			shift_e:
-				if (S.text[text_index + 1] != ' ') {
+				if (text[text_index + 1] != ' ') {
 					target = text_index - ((digit != -1) + 1);
-					memmove(S.text + target, S.text + text_index + 2, strlen(S.text) + 2 - text_index);
+					memmove(text + target, text + text_index + 2, strlen(text) + 2 - text_index);
 				}
 				else {
 					target = text_index - ((digit != -1) + 1);
-					memmove(S.text + target, S.text + text_index + 1, strlen(S.text) + 2 - text_index);
+					memmove(text + target, text + text_index + 1, strlen(text) + 2 - text_index);
+				}
+				text_index = target - 1;
+				break;
+			case 'E':
+				inflection_mode = 6;
+				if (text[text_index + 1] != ' ') {
+					target = text_index - ((digit != -1) + 1);
+					memmove(text + target, text + text_index + 2, strlen(text) + 2 - text_index);
+				}
+				else {
+					target = text_index - ((digit != -1) + 1);
+					memmove(text + target, text + text_index + 1, strlen(text) + 2 - text_index);
 				}
 				text_index = target - 1;
 				break;
 			case 'N':
 				text_index++;
-				if (digit == -1) {
-					break;
+				if (digit != -1 && text[text_index - 3] == '%' && text[text_index - 2] != '$') {
+					gm_FormatEntityTitleAndName(NEXT_ARG(int), digit, text[text_index] - '0', work);
+					memmove(text + text_index - 4 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
+					memcpy(text + text_index - 3, work, strlen(work));
 				}
-				if (S.text[text_index - 3] != '%' || S.text[text_index - 2] == '$') {
-					break;
-				}
-				gm_FormatEntityTitleAndName(NEXT_ARG(int), digit, S.text[text_index] - '0', S.work);
-				memmove(S.text + text_index - 3 + strlen(S.work), S.text + text_index, strlen(S.text) + 2 - text_index);
-				memcpy(S.text + text_index - 3, S.work, strlen(S.work));
 				break;
 			case 'a':
-				if (S.text[text_index - 1] == '%') {
-					sprintf(S.work, "%i%c", NEXT_ARG(int), 0x14);
-					memmove(
-						S.text + text_index - 1 + strlen(S.work),
-						S.text + text_index + 1,
-						strlen(S.text) + 1 - text_index
-					);
-					memcpy(S.text + text_index - 1, S.work, strlen(S.work));
-					break;
+				if (text[text_index - 1] == '%') {
+					sprintf(work, "%i%c", NEXT_ARG(int), 0x14);
+					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					memcpy(text + text_index - 1, work, strlen(work));
 				}
-				sprintf(S.work, "%c", 0x14);
-				memmove(
-					S.text + text_index - 1 + strlen(S.work),
-					S.text + text_index + 1,
-					strlen(S.text) + 1 - text_index
-				);
-				memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+				else {
+					sprintf(work, "%c", 0x14);
+					memmove(BEFORE(work), text + text_index + 1, strlen(text) + 1 - text_index);
+					memcpy(text + text_index - 1, work, strlen(work));
+				}
 				break;
 			case 'r':
-				if (directive != 'r') {
-					break;
-				}
-				memset(random_count, 0, sizeof(random_count));
-				result = 0;
-				value = S.text[text_index + 1] - '1';
-				if (value >= 0 && value <= 9) {
-					result = value + 9;
-				}
-				target = text_index + 3;
-				while (isdigit(S.text[target++])) {
-				}
-				target = target - text_index - 4;
-				strncpy(random_count, S.text + text_index + 3, target);
-				value = atoi(random_count);
-				for (k = (int) format_selector; k < txt_EntryCount; k++) {
-					if (txt_EntryVariantKinds[k] == result) {
-						break;
+				if (directive == 'r') {
+					result = 0;
+					memset(random_count, 0, sizeof(random_count));
+					value = text[text_index + 1] - '1';
+					if (value >= 0 && value <= 9) {
+						result = value + 9;
+					}
+					target = text_index + 3;
+					while (isdigit(text[target++])) {
+					}
+					target = target - text_index - 4;
+					strncpy(random_count, text + text_index + 3, target);
+					value = atoi(random_count);
+					for (k = (int) format_selector; k < txt_EntryCount; k++) {
+						if (txt_EntryVariantKinds[k] == result) {
+							break;
+						}
+					}
+					if (k < txt_EntryCount) {
+						source = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
+						if (source != 0) {
+							memmove(
+								text + strlen(source) + (text_index - target - 5),
+								text + text_index,
+								strlen(text) + (target - text_index) + 5
+							);
+							memcpy(text + text_index - 1, source, strlen(source));
+						}
+					}
+					else {
+						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
 					}
 				}
-				if (k >= txt_EntryCount) {
-					ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
-					break;
-				}
-				source = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
-				if (source == 0) {
-					break;
-				}
-				memmove(
-					S.text + strlen(source) + text_index - target - 5,
-					S.text + text_index,
-					strlen(S.text) + (target - text_index) + 5
-				);
-				memcpy(S.text + text_index - 1, source, strlen(source));
 				break;
 			case 'D':
 				gm_PackGameTime(NEXT_ARG(int), date);
-				value = *(short*) (date + 2);
-				sprintf(S.work, "%s %i", (txt_TextEntries + 0x4c)[gm_GetSeasonFromDate(date, value)], value);
-				memmove(S.text + text_index - 1 + strlen(S.work), S.text + text_index, strlen(S.text) + 2 - text_index);
-				memcpy(S.text + text_index - 1, S.work, strlen(S.work));
+				sprintf(work, "%s %i", (txt_TextEntries + 0x4c)[gm_GetSeasonFromDate(date)], date[1]);
+				memmove(text + text_index - 2 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
+				memcpy(text + text_index - 1, work, strlen(work));
 				break;
 			case 'G':
 				text_index++;
@@ -675,78 +655,71 @@ int io_AppendText(char* format_selector, ...)
 					source = txt_TextEntries[value];
 				}
 				if (article[5] != 0) {
-					sprintf(arg_bufs[0], "%s >%s<", source, article + 5);
+					sprintf(name_buf, "%s >%s<", source, article + 5);
 				}
 				else {
-					strcpy(arg_bufs[0], source);
+					strcpy(name_buf, source);
 				}
 				if (inflection_mode == 0) {
-					if (strlen(arg_bufs[0]) + text_index > 0x17cb) {
+					if (strlen(name_buf) + text_index > 0x17cb) {
 						return -1;
 					}
 					if (digit != -1) {
 						memmove(
-							S.text + text_index - 2 + strlen(arg_bufs[0]),
-							S.text + text_index,
-							strlen(S.text) + 2 - text_index
+							text + text_index - 3 + strlen(name_buf),
+							text + text_index,
+							strlen(text) + 2 - text_index
 						);
 					}
 					else {
 						memmove(
-							S.text + text_index - 1 + strlen(arg_bufs[0]),
-							S.text + text_index,
-							strlen(S.text) + 2 - text_index
+							text + text_index - 2 + strlen(name_buf),
+							text + text_index,
+							strlen(text) + 2 - text_index
 						);
 					}
-					memcpy(S.text + text_index - 2, arg_bufs[0], strlen(arg_bufs[0]));
+					memcpy(text + text_index - 2, name_buf, strlen(name_buf));
 					text_index -= 2;
-					break;
-				}
-				if (inflection_mode == 1 || inflection_mode == 2) {
-					article = io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 4);
-					sprintf(S.work, "%s %s", article, arg_bufs[0]);
-					if (main_GetLanguage() == 0 && inflection_mode == 2) {
-						S.work[0] = toupper(S.work[0]);
-					}
-				}
-				if (inflection_mode == 3 || inflection_mode == 4) {
-					article = io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 4);
-					sprintf(S.work, "%s %s", article, arg_bufs[0]);
-					if (main_GetLanguage() == 0 && inflection_mode == 4) {
-						S.work[0] = toupper(S.work[0]);
-					}
-				}
-				if (inflection_mode == 5 || inflection_mode == 6) {
-					article = io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 4);
-					sprintf(S.work, "%s %s", article, arg_bufs[0]);
-					if (main_GetLanguage() == 0 && inflection_mode == 6) {
-						S.work[0] = toupper(S.work[0]);
-					}
-				}
-				if (strlen(S.work) + text_index > 0x17cb) {
-					return -1;
-				}
-				if (digit != -1) {
-					memmove(
-						S.text + text_index - 2 + strlen(S.work),
-						S.text + text_index,
-						strlen(S.text) + 2 - text_index
-					);
 				}
 				else {
-					memmove(
-						S.text + text_index - 1 + strlen(S.work),
-						S.text + text_index,
-						strlen(S.text) + 2 - text_index
-					);
+					if (inflection_mode == 1 || inflection_mode == 2) {
+						article = io_SelectDelimitedString((txt_TextEntries + 0x3b)[variant], digit, 4);
+						sprintf(work, "%s %s", article, name_buf);
+						if (main_GetLanguage() == 0 && inflection_mode == 2) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (inflection_mode == 3 || inflection_mode == 4) {
+						article = io_SelectDelimitedString((txt_TextEntries + 0x38)[variant], digit, 4);
+						sprintf(work, "%s %s", article, name_buf);
+						if (main_GetLanguage() == 0 && inflection_mode == 4) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (inflection_mode == 5 || inflection_mode == 6) {
+						article = io_SelectDelimitedString((txt_TextEntries + 0x3e)[variant], digit, 4);
+						sprintf(work, "%s %s", article, name_buf);
+						if (main_GetLanguage() == 0 && inflection_mode == 6) {
+							work[0] = toupper(work[0]);
+						}
+					}
+					if (strlen(work) + text_index > 0x17cb) {
+						return -1;
+					}
+					if (digit != -1) {
+						memmove(text + text_index - 3 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
+					}
+					else {
+						memmove(text + text_index - 2 + strlen(work), text + text_index, strlen(text) + 2 - text_index);
+					}
+					memcpy(text + text_index - 2, work, strlen(work));
+					text_index -= 2;
+					inflection_mode = 0;
 				}
-				memcpy(S.text + text_index - 2, S.work, strlen(S.work));
-				text_index -= 2;
-				inflection_mode = 0;
 				break;
 			case '%':
-				S.text[text_index - 1] = 0x16;
-				memmove(S.text + text_index, S.text + text_index + 1, strlen(S.text) + 1 - text_index);
+				text[text_index - 1] = 0x16;
+				memmove(text + text_index, text + text_index + 1, strlen(text) + 1 - text_index);
 				break;
 			case 'F':
 				text_index++;
@@ -756,14 +729,18 @@ int io_AppendText(char* format_selector, ...)
 			}
 		}
 		text_index++;
-	} while (text_index < strlen(S.text));
+		if (text_index < strlen(text)) {
+			continue;
+		}
+		break;
+	}
 
 append:
 	source = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
-	if (strlen(source) + strlen(S.text) > 0x17cf) {
+	if (strlen(source) + strlen(text) > 0x17cf) {
 		return -1;
 	}
-	strcat(source, S.text);
+	strcat(source, text);
 	CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_STATE) = 2;
 	result = CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_LINES);
 	if (redraw) {
