@@ -3,19 +3,8 @@
 # This adds no provider to either edition.
 function(rebrew_client_path_order sources)
   set(relocated
-      "DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c|Units/d3/plt_ExecutePlantSlotCommand.c"
       "DieGildeAddOn/auxillary/plt_UpdatePlantStages.c|Units/d3/plt_UpdatePlantStages.c"
-      "DieGildeAddOn/command/cm_ChkCutsceneReady.c|DieGildeAddOn/command/command_c/cm_ChkCutsceneReady.c"
-      "DieGildeAddOn/command/cm_ExAddCutsceneParticipant.c|DieGildeAddOn/command/command_c/cm_ExAddCutsceneParticipant.c"
-      "DieGildeAddOn/command/cm_ExChrGotoBuilding.c|DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c"
-      "DieGildeAddOn/command/cm_ExChrWalkToDummy.c|DieGildeAddOn/command/command_c/cm_ExChrWalkToDummy.c"
-      "DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c|DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c"
-      "DieGildeAddOn/command/cm_ExCutsceneReady.c|DieGildeAddOn/command/command_c/cm_ExCutsceneReady.c"
-      "DieGildeAddOn/command/cm_ExSendCutInfo.c|DieGildeAddOn/command/command_c/cm_ExSendCutInfo.c"
-      "DieGildeAddOn/command/cm_ExSetLaw.c|DieGildeAddOn/command/command_c/cm_ExSetLaw.c"
-      "DieGildeAddOn/command/cm_ExSwapEntityModel.c|Units/d3/cm_ExSwapEntityModel.c"
       "DieGildeAddOn/command/cm_RequestSellObjekt.c|DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c"
-      "DieGildeAddOn/command/cm_SendRawEntityPacket.c|Units/m_alloc/cm_SendRawEntityPacket.c"
       "DieGildeAddOn/game/ConfirmProductionSelection.c|Units/d2.v1/ConfirmProductionSelection.c"
       "DieGildeAddOn/game/CountMatchingStraftatEntries.c|DieGildeAddOn/command/command_c/CountMatchingStraftatEntries.c"
       "DieGildeAddOn/game/CreateEmitter.c|Units/m_alloc/CreateEmitter.c"
@@ -386,7 +375,6 @@ function(rebrew_client_path_order sources)
       "Units/d3/d3_FreeQuadtreeNode.c|Units/m_alloc/d3_FreeQuadtreeNode.c"
       "Units/d3/d3_GenerateVertexExpandedMesh.c|Units/m_alloc/d3_GenerateVertexExpandedMesh.c"
       "Units/d3/d3_GetContextIndex.c|Units/d3/d3_GetSceneContextIndex.c"
-      "Units/d3/d3_GetSceneEntry.c|Unassigned/d3_GetSceneById.c"
       "Units/d3/d3_InflateObjectTree.c|Units/d3/d3_ObjectNoopStub.c"
       "Units/d3/d3_Init.c|Units/d3/GOLD.d3_Init.c"
       "Units/d3/d3_InitAGIPolyBuffer.c|Units/m_alloc/d3_InitAGIPolyBuffer.c"

@@ -45,7 +45,7 @@
         "-2": "nothing sent",
         "0": "everyone"
       },
-      "doc": "First argument of the last cm_SendChatMessage call."
+      "doc": "First argument of the last lb_SendChatMessage call."
     }
   ],
   "events": [
@@ -110,7 +110,7 @@
       "calls": [
         "d2_GetControlValue",
         "d2_SetElementValue",
-        "cm_SendChatMessage"
+        "lb_SendChatMessage"
       ],
       "doc": "The player clicks away from the chat line. The typed text is sent to the chosen player, or to everyone when nobody is chosen."
     },
@@ -137,7 +137,7 @@
       "calls": [
         "d2_GetControlValue",
         "d2_SetElementValue",
-        "cm_SendChatMessage"
+        "lb_SendChatMessage"
       ],
       "doc": "The player presses Enter to send the line to the chosen player, or to everyone when nobody is chosen."
     },

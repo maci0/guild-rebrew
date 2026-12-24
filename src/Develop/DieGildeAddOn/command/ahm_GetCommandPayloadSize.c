@@ -2,6 +2,7 @@
 /* ADDRESS: GOLDTL 0x004c3a50 */
 /* ADDRESS: GOLDDETL 0x004b1500 */
 /* ADDRESS: GOLDDE 0x004c3180 */
+/* ADDRESS: SERVERDE 0x1000b9d0 */
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 {
 	int count;
@@ -9,6 +10,10 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int total_size;
 	int entry_size;
 
+	/* One return per command, as in the native code: shared labels give 671 bytes instead of 760.
+	 * server.dll has the groups 0x1b and 0x32 at another place than the other five images, and
+	 * command 0x32 has 0x30 bytes in the clients and 0x34 in the servers. */
+	/* NOLINTBEGIN(bugprone-branch-clone) */
 	switch (*cmd_payload) {
 	case 0x3:
 		return 0x1c;
@@ -88,12 +93,12 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	case 0x17:
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (*cmd_payload == 0x16) {
-			total_size = 0x15;
 			cursor = cmd_payload + 0x15;
+			total_size = 0x15;
 		}
 		else {
-			total_size = 0x15;
 			cursor = cmd_payload + 0x15;
+			total_size = 0x15;
 		}
 		count = cmd_payload[0x14];
 		while (count > 0) {
@@ -109,6 +114,12 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x24;
 	case 0x53:
 		return 0x24;
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+	case 0x1b:
+		return 0x28;
+	case 0x64:
+		return 0x28;
+#endif
 	case 0x1d:
 		return 0x5f;
 	case 0x20:
@@ -155,12 +166,21 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x3c;
 	case 0x30:
 		return 0x3c;
+#if defined(REBREW_SERVERDE)
+	case 0x32:
+		return 0x34;
+#elif !defined(REBREW_SERVER)
 	case 0x32:
 		return 0x30;
+#endif
 	case 0x35:
 		return 0x5d;
 	case 0x37:
 		return 0x45;
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
+	case 0x32:
+		return 0x34;
+#endif
 	case 0x3e:
 		return 0x34;
 	case 0x4f:
@@ -205,14 +225,17 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x29;
 	case 0x62:
 		return 0x29;
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
 	case 0x1b:
 		return 0x28;
 	case 0x64:
 		return 0x28;
+#endif
 	case 0x5f:
 		return 0x80;
 	default:
 		return 0x91;
 	}
+	/* NOLINTEND(bugprone-branch-clone) */
 	return total_size;
 }

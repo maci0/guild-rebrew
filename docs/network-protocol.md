@@ -191,9 +191,7 @@ at `14`.
 | 5 | Look up player record | Requested ID at `14`. Reply replaces that area with the `0x57`-byte record. |
 | 6 | Route lobby message | Destination ID at `18`. Zero broadcasts to active lobby connections. A directed message goes to the recipient and is echoed to the sender when distinct. |
 
-Sources: [lobby handlers](../src/Develop/DieGildeAddOn/command/lobbycommands.c),
-[ready request](../src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c),
-[leave request](../src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c).
+Sources: [lobby handlers and requests](../src/Develop/DieGildeAddOn/command/lobbycommands.c).
 
 ### Save transfer
 
@@ -214,8 +212,8 @@ established meaning. The server opens the uploaded save through the gzip
 read path and can relay the buffered game state to other clients using the same frame pair.
 
 Sources: [host upload](../src/Develop/DieGildeAddOn/loadsave/ls_SendGame.c),
-[client allocation](../src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c),
-[client chunk handling](../src/Develop/DieGildeAddOn/command/cm_AppendLoadChunk.c),
+[client allocation](../src/Develop/DieGildeAddOn/command/command.c),
+[client chunk handling](../src/Develop/DieGildeAddOn/command/command.c),
 [server transfer](../src/Develop/DieGildeAddOnServer/server.c),
 [save reader](../src/Develop/DieGildeAddOn/loadsave/loadsave.c).
 
@@ -259,7 +257,7 @@ counter values. Length `11 00` is 17 bytes.
 20 11 00 00  01 00 00 00  01 00 00 00  00 00 00 00  0e
 ```
 
-Sources: [size routine](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
+Sources: [size routine](../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c),
 [delta writer](../src/Develop/DieGildeAddOn/command/command.c),
 [value writer](../src/Develop/DieGildeAddOn/command/command.c),
 [desire writer](../src/Develop/DieGildeAddOn/command/command.c).
@@ -420,8 +418,7 @@ The original dispatch tables contain 106 little-endian function addresses
 each, at GoldTL `0x0068a9e0` and English server `0x1002c3f8`. Handler names
 come from the project's address bindings. Other client dispatch table bases
 are Gold `0x0060bd78` and German GoldTL `0x00635030`.
-[Client sizes](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
-[server sizes](../src/Develop/DieGildeAddOn/game/alchemistry_logic.c),
+[Client and server sizes](../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c),
 [client dispatch bases](../src/Develop/DieGildeAddOn/command/command.c),
 [English server metadata](../rebrew-data.toml).
 
@@ -433,7 +430,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 
 | Opcode | Body fields | Evidence |
 | --- | --- | --- |
-| `04` | Sync flag byte at `10`, ORed into client flags. Server startup sends 9 to the uploading host and 2 to the other clients. | [Client flag handler](../src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c) |
+| `04` | Sync flag byte at `10`, ORed into client flags. Server startup sends 9 to the uploading host and 2 to the other clients. | [Client flag handler](../src/Develop/DieGildeAddOn/command/command.c) |
 | `0b`, `0c` | Player allocation records. | [Player layout](../src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h), [client player layout](../src/Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h) |
 | `0d` | Change player identity record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h) |
 | `0f` | Destination `i32@10`, source `i32@14`, assigned object `i32@18`, slot kind `u8@1c`, amount `i32@1d`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_move_credits_cmd.h) |
@@ -443,13 +440,13 @@ opcode length and use the sender or handler for variant-specific meanings.
 | `14` | Clear storage slot record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h) |
 | `24`, `25` | Link or clear evidence records. | [Clear layout](../src/Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h), [link layout](../src/Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h) |
 | `31` | Cancel character actions record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h) |
-| `32` | Character position update. See the writer for the position data and build-specific length above. | [Writer](../src/Develop/DieGildeAddOn/command/cm_SendSetCharacterPosition.c) |
+| `32` | Character position update. See the writer for the position data and build-specific length above. | [Writer](../src/Develop/DieGildeAddOn/command/command.c) |
 | `38`, `39` | Assign building owner or residence. | [Owner layout](../src/Develop/DieGildeAddOn/command/cm_set_geb_besitzer_cmd.h), [residence layout](../src/Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h) |
 | `3c`, `3d` | Update crime state or employ a worker. | [Crime layout](../src/Develop/DieGildeAddOn/command/cm_ex_update_straftat_state_cmd.h), [employment layout](../src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h) |
 | `40`, `43` | Market slot delta or residence decoration update. | [Market layout](../src/Develop/DieGildeAddOn/command/cm_market_slot_delta.h), [decoration layout](../src/Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h) |
 | `44`, `45`, `46` | Assign office, execute office or set law. | [Assign office](../src/Develop/DieGildeAddOn/command/cm_assign_office_body.h), [execute office](../src/Develop/DieGildeAddOn/command/cm_execute_office_body.h), [set law](../src/Develop/DieGildeAddOn/command/cm_set_law_body.h) |
 | `47`, `48` | Change player action state or set entity level. For `48`, entity ID `i32@10` and level `u8@14`. | [Player layout](../src/Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h), [level layout](../src/Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h) |
-| `4b` | In-game chat, fixed `0x80`-byte body copied at `10`. Lobby chat uses `5f/06`. | [In-game chat writer](../src/Develop/DieGildeAddOn/command/cm_RequestSendChat.c) |
+| `4b` | In-game chat, fixed `0x80`-byte body copied at `10`. Lobby chat uses `5f/06`. | [In-game chat writer](../src/Develop/DieGildeAddOn/command/command.c) |
 | `52` | Reduce lifespan record. | [Layout](../src/Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h) |
 | `55` | Cutscene ID `i32@10`, event kind `u8@14`, position words at `15,19,1d`, rotation words at `25,29,2d`. Event data occupies `35..60` and can include an entity ID at `45`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_cut_command55.h), [writer](../src/Develop/DieGildeAddOn/command/command.c) |
 | `5a` | Entity ID `i32@10`, health delta `i32@14`. | [Layout](../src/Develop/DieGildeAddOn/command/cm_modify_health_cmd.h) |
@@ -457,7 +454,7 @@ opcode length and use the sender or handler for variant-specific meanings.
 
 Lobby chat (`5f/06`) writes the sender ID at `14`, destination/channel at
 `18` and a 64-byte text field at `1c`. The writer NUL-terminates the text.
-[Lobby chat writer](../src/Develop/DieGildeAddOn/command/cm_SendChatMessage.c)
+[Lobby chat writer](../src/Develop/DieGildeAddOn/command/lobbycommands.c)
 
 ## Evidence limits
 

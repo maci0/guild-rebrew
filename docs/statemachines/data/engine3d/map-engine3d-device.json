@@ -75,7 +75,7 @@
     },
     {
       "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
-      "function": "d3_ApplyLobbySceneUpdate",
+      "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "status": "RELOC",
@@ -216,7 +216,7 @@
     {
       "id": "d3-lobby-scene-update",
       "label": "Lobby scene table updates",
-      "doc": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
+      "doc": "Multiplayer lobby state: lb_ExLobbyClientCommand applies one network record to the lobby tables (player id table, 0x57 byte player records, chat log) and marks them dirty for redraw. lb_InitLobby clears the tables.",
       "machine": "d3-lobby-scene-update"
     },
     {

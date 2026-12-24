@@ -102,6 +102,21 @@ no string gives their folder. Their files stay in `DieGildeAddOn/game/`:
 messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680) and `evt` (`evt:`, `evt_t:`,
 GOLD 0x4273d0 to 0x42b720).
 
+A folder `ai` under `DieGildeAddOn/` is the same kind of question as folders for
+`ch`, `ecmd` and `evt`. The project owner decides all four, and no file moves
+before that. For `ai`:
+
+- The first run of the game part (GOLDTL 0x47cf30 to 0x4bcb20) holds 314 of the
+  318 `ai_` functions, in GOLD and GOLDDE 308 of 311, in GOLDDETL 306 of 311.
+- It stands before `auxillary/plant.c`. The folders follow each other in
+  alphabetical order, so its folder sorts before `auxillary`, as `ai` does.
+- `ai_` is attested by messages such as `ai_CalcAngriff(): Meister %s ...`.
+- `ahm_ResetEntityState` stands inside the run in the clients (GOLDTL 0x47ddf0).
+  In `server.dll`, which links by file name, it stands between `aemter.c` and
+  `alchemistry_logic.c` (0x1000bd50), so its file name sorts between the two.
+- Against it: no string gives a path or a file name, and the run also holds 211
+  `gm_` and 56 `hst_` functions in GOLDTL.
+
 Files with a `d2_` or `d3_` name whose functions stand in the game part are still
 in `Units/d2.v1/` and `Units/d3/` by their prefix.
 

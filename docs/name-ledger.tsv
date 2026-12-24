@@ -11323,3 +11323,26 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-25	GOLDDE.0x004616a0	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
 2026-12-25	GOLDDETL.0x00452360	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
 2026-12-25	GOLDTL.0x0045d3b0	d3_CloneTextureWithColorKey	d3_CloneTextureIfOpaque	inferred	medium		Clones only a texture with full alpha and without colour key.
+2026-12-25	GOLDTL.0x004cded0	d3_FindFreeSceneEntry	lb_FindFreePlayerRecord	inferred	medium	GOLD.0x004cd350, GOLDDE.0x004cd350, GOLDDETL.0x004bb6b0	First of the eight 0x57 byte records with client id 0.
+2026-12-25	GOLDTL.0x004cdf00	d3_LookupSceneEntry	lb_FindPlayerRecord	inferred	medium	GOLD.0x004cd380, GOLDDE.0x004cd380, GOLDDETL.0x004bb6e0	Record of a client id, else the first free one.
+2026-12-25	GOLDTL.0x004ce000	d2_GetCurrentTextLogRecord	lb_GetFirstChatRecord	inferred	medium	GOLD.0x004cd480, GOLDDE.0x004cd480, GOLDDETL.0x004bb7e0	Oldest of the 15 lobby chat records, sets the read cursor.
+2026-12-25	GOLDTL.0x004ce040	d2_NextTextLogRecord	lb_GetNextChatRecord	inferred	medium	GOLD.0x004cd4c0, GOLDDE.0x004cd4c0, GOLDDETL.0x004bb820	Moves the same read cursor.
+2026-12-25	GOLDTL.0x004ce080	d2_ResetTextLog	lb_ResetChatLog	inferred	medium	GOLD.0x004cd500, GOLDDE.0x004cd500, GOLDDETL.0x004bb860	Clears count and write index of the lobby chat log.
+2026-12-25	GOLDTL.0x004ce090	gm_AreAllMultiplayerReady	lb_AreAllPlayersReady	inferred	medium	GOLD.0x004cd510, GOLDDE.0x004cd510, GOLDDETL.0x004bb870	Walks the lobby player id table and counts ready records.
+2026-12-25	GOLDTL.0x004ce100	d3_InitSceneState	lb_InitLobby	inferred	high	GOLD.0x004cd580, GOLDDE.0x004cd580, GOLDDETL.0x004bb8e0	Clears the id table and the records, stores client id and session parameter.
+2026-12-25	GOLDTL.0x004ce150	d3_ResetSceneState	lb_ResetLobby	inferred	high	-	Clears the same five variables as lb_InitLobby. The GOLD and GOLDDE function 0x43e1b0 of the old name is another one and keeps it.
+2026-12-25	GOLDTL.0x004ce190	d3_GetSceneEntry	lb_GetPlayerRecord	inferred	medium	GOLD.0x004cd5e0, GOLDDE.0x004cd5e0, GOLDDETL.0x004bb940	Returns lb_FindPlayerRecord.
+2026-12-25	GOLDTL.0x004ce1a0	d3_GetLocalSceneEntry	lb_GetLocalPlayerRecord	inferred	medium	GOLD.0x004cd5f0, GOLDDE.0x004cd5f0, GOLDDETL.0x004bb950	Record of lb_LocalClientId.
+2026-12-25	GOLDTL.0x004ce1b0	d3_ClearSceneDirtyFlag	lb_ClearChangedFlag	inferred	medium	-	Flag set by every lobby command.
+2026-12-25	GOLDTL.0x004ce1c0	d3_GetSceneState	lb_GetSessionState	inferred	medium	GOLD.0x004cd600, GOLDDE.0x004cd600, GOLDDETL.0x004bb960	Address of the lobby state word.
+2026-12-25	GOLDTL.0x004ce1d0	cm_RequestClearSceneEntries	lb_RequestPlayerList	inferred	high	GOLD.0x004cd610, GOLDDE.0x004cd610, GOLDDETL.0x004bb970	Packet 0x5f subcommand 0, handled by lb_ExPlayerlist in server.dll.
+2026-12-25	GOLDTL.0x004ce320	cm_SendSyncStamp0x5f	lb_SendPlayerJoined	inferred	high	GOLD.0x004cd760, GOLDDE.0x004cd760, GOLDDETL.0x004bbac0	Subcommand 2, handled by lb_ExPlayerHasJoined.
+2026-12-25	GOLDTL.0x004ce380	cm_SendUpdateSceneEntry	lb_SendPlayerRecord	inferred	high	GOLD.0x004cd7c0, GOLDDE.0x004cd7c0, GOLDDETL.0x004bbb20	Subcommand 4, handled by lb_ExPlayerRecordBroadcast.
+2026-12-25	GOLDTL.0x004ce3e0	cm_RequestPreloadSceneEntry	lb_RequestPlayerRecord	inferred	high	GOLD.0x004cd820, GOLDDE.0x004cd820, GOLDDETL.0x004bbb80	Subcommand 5, handled by lb_HandleEntitySync.
+2026-12-25	GOLDTL.0x004ce2a0	cm_SendChatMessage	lb_SendChatMessage	inferred	medium	GOLD.0x004cd6e0, GOLDDE.0x004cd6e0, GOLDDETL.0x004bba40	Subcommand 6.
+2026-12-25	GOLDTL.0x004ce430	d3_ApplyLobbySceneUpdate	lb_ExLobbyClientCommand	inferred	high	GOLD.0x004cd870, GOLDDE.0x004cd870, GOLDDETL.0x004bbbd0	Client side of packet 0x5f with the same seven subcommands as lb_ExLobbyServerCommand (attested by its trace string).
+2026-12-25	GOLDTL.0x009baae0	d3_SceneEntries	lb_PlayerRecords	inferred	medium	GOLD.0x009364e0, GOLDDE.0x009364e0, GOLDDETL.0x009626a0	The eight records.
+2026-12-25	GOLDTL.0x009baa00	d3_LobbySceneState	lb_SessionState	inferred	medium	GOLD.0x00936400, GOLDDE.0x00936400, GOLDDETL.0x009625c0	1 after lb_InitLobby, 0 after lb_ResetLobby.
+2026-12-25	GOLDTL.0x009baa04	d3_LobbySceneDirty	lb_LobbyChanged	inferred	medium	GOLD.0x00936404, GOLDDE.0x00936404, GOLDDETL.0x009625c4	Set by every lobby command.
+2026-12-25	GOLDTL.0x00772e8c	d2_ChatLogReadCursor	lb_ChatLogReadCursor	inferred	medium	GOLD.0x006f0cdc, GOLDDE.0x006f0cdc, GOLDDETL.0x0071c1ac	Read cursor of the lobby chat log.
+2026-12-25	GOLDTL.0x004f9300	lb_ExPlayerRecordBroadcast	gm_HandleIncitingHatredPrivilege	inferred	high	GOLD.0x004f6f10, GOLDDE.0x004f6f10, GOLDDETL.0x004e50e0	Handler of privilege 37 in slot 0x25 of the privilege table, opens d2_ShowIncitingHatredDialog, text 0x1dce (_PA_UNIQUE_HASS_ERZEUGEN_LISTE). The server function lb_ExPlayerRecordBroadcast is another one and keeps its name.

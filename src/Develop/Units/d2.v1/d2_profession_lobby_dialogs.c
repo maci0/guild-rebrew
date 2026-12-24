@@ -33,7 +33,7 @@ extern int d2_LobbyChatLineCount;
 extern int d2_LobbyChatPrevLineCount;
 extern char* d2_LobbyLocalPlayerEntry;
 
-/* Leading members of the record that d3_GetSceneEntry returns. */
+/* Leading members of the record that lb_GetPlayerRecord returns. */
 typedef struct {
 	int id;
 	int unknown_04;
@@ -41,7 +41,7 @@ typedef struct {
 	int color;
 } SCENE_ENTRY_HEAD;
 
-SCENE_ENTRY_HEAD* d3_GetSceneEntry(int);
+SCENE_ENTRY_HEAD* lb_GetPlayerRecord(int);
 int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLD)
@@ -142,14 +142,14 @@ void d2_RefreshNetLobbyChatLog(void)
 	SCENE_ENTRY_HEAD* p;
 
 	last = -1;
-	e = d2_GetCurrentTextLogRecord();
+	e = lb_GetFirstChatRecord();
 	d2_SetForm(d2_NetLobbyForm, 5);
 	h = D2_CHAT_WIN_LIMIT(d2_CurrentWindowId);
 	io_AppendText((char*) ((int) "$C"));
 	d2_LobbyChatLineCount = 0;
 	while (e != 0) {
 		d2_LobbyChatLineCount++;
-		p = d3_GetSceneEntry(((TEXT_LOG_RECORD*) e)->scene_entry_id);
+		p = lb_GetPlayerRecord(((TEXT_LOG_RECORD*) e)->scene_entry_id);
 		if (p != 0 && p->id == ((TEXT_LOG_RECORD*) e)->scene_entry_id) {
 			n = p->color;
 		}
@@ -166,7 +166,7 @@ void d2_RefreshNetLobbyChatLog(void)
 			sprintf(buf, "$%dFF%s: %s$A", n, e + 0x40, e);
 		}
 		last = io_AppendText((char*) ((int) buf));
-		e = d2_NextTextLogRecord();
+		e = lb_GetNextChatRecord();
 	}
 	if (d2_LobbyChatLineCount > d2_LobbyChatPrevLineCount && last >= 0 && h > D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId)) {
 		d2_LobbyChatPrevLineCount = d2_LobbyChatLineCount;

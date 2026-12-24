@@ -3,12 +3,11 @@
 unsigned short* gm_QueryEntities(int, int, ...);
 unsigned short* gm_NextEntityQueryMatch(void);
 
-/* The server builds its copies of the first and last function in alchemistry_logic.c. */
-
 /* ADDRESS: GOLD 0x004cd9d0 */
 /* ADDRESS: GOLDDE 0x004cd9d0 */
 /* ADDRESS: GOLDDETL 0x004bbd30 */
 /* ADDRESS: GOLDTL 0x004ce590 */
+/* ADDRESS: SERVERDE 0x1000b930 */
 int* gm_LookupWeaponSpec(int entity_id)
 {
 	int i;
@@ -24,6 +23,7 @@ int* gm_LookupWeaponSpec(int entity_id)
 	return (int*) 0;
 }
 
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004bbd60 */
 /* ADDRESS: GOLDDE 0x004cda00 */
 int* gm_GetUnitWeaponSpec(char* obj)
@@ -39,6 +39,7 @@ int* gm_GetUnitWeaponSpec(char* obj)
 	}
 	return gm_LookupWeaponSpec(0);
 }
+#endif
 
 /* The weapon record of the entity's first equipped combat item, or record 0 when it is worn out
  * or missing. */
@@ -46,6 +47,7 @@ int* gm_GetUnitWeaponSpec(char* obj)
 /* ADDRESS: GOLDDE 0x004cda50 */
 /* ADDRESS: GOLDDETL 0x004bbdb0 */
 /* ADDRESS: GOLDTL 0x004ce610 */
+/* ADDRESS: SERVERDE 0x1000b960 */
 int* gm_GetEquippedCombatGear(int arg1)
 {
 	unsigned short* query;

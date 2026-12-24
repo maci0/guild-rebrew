@@ -22,14 +22,14 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_GetSceneState() returned a pointer (stored at 0x779ce4)."
+      "doc": "lb_GetSessionState() returned a pointer (stored at 0x779ce4)."
     },
     {
       "name": "sync_handle_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "cm_SendSyncStamp0x5f(0x779c60) did not return -1."
+      "doc": "lb_SendPlayerJoined(0x779c60) did not return -1."
     },
     {
       "name": "sync_status",
@@ -49,21 +49,21 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "cm_RequestClearSceneEntries() did not return -1."
+      "doc": "lb_RequestPlayerList() did not return -1."
     },
     {
       "name": "local_entry",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_GetLocalSceneEntry() returned a pointer (stored at 0x779cb8)."
+      "doc": "lb_GetLocalPlayerRecord() returned a pointer (stored at 0x779cb8)."
     },
     {
       "name": "all_ready",
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "gm_AreAllMultiplayerReady() is nonzero."
+      "doc": "lb_AreAllPlayersReady() is nonzero."
     },
     {
       "name": "unready_ok",
@@ -105,7 +105,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Number of cm_SendUpdateSceneEntry requests sent from the edit button."
+      "doc": "Number of lb_SendPlayerRecord requests sent from the edit button."
     },
     {
       "name": "ret",
@@ -137,7 +137,7 @@
     },
     {
       "id": "ready-check",
-      "label": "gm_AreAllMultiplayerReady polled",
+      "label": "lb_AreAllPlayersReady polled",
       "doc": "The game asks whether every player in the lobby has pressed ready. Polled every frame before the buttons."
     },
     {
@@ -182,7 +182,7 @@
       "id": "scene-check",
       "label": "Scene state check",
       "kind": "choice",
-      "doc": "The game checks that a network session exists before showing the lobby. d2_ResetTextLog, zero 0x57 bytes at 0x779c60, lb_LobbyPlayerList = 0, d2_NetLobbySelectedPlayerId = -1."
+      "doc": "The game checks that a network session exists before showing the lobby. lb_ResetChatLog, zero 0x57 bytes at 0x779c60, lb_LobbyPlayerList = 0, d2_NetLobbySelectedPlayerId = -1."
     },
     {
       "id": "profile",
@@ -194,7 +194,7 @@
       "id": "clear",
       "label": "Clear scene entries",
       "kind": "choice",
-      "doc": "The game asks the host for a fresh player list and looks up the local player's own lobby entry. cm_RequestClearSceneEntries and wait, d2_SetBackdropResource(0x7d6), d3_GetLocalSceneEntry."
+      "doc": "The game asks the host for a fresh player list and looks up the local player's own lobby entry. lb_RequestPlayerList and wait, d2_SetBackdropResource(0x7d6), lb_GetLocalPlayerRecord."
     },
     {
       "id": "error-box",
@@ -239,8 +239,8 @@
       ],
       "src": "0x00592703",
       "calls": [
-        "d2_ResetTextLog",
-        "d3_GetSceneState"
+        "lb_ResetChatLog",
+        "lb_GetSessionState"
       ],
       "doc": "The player enters the multiplayer lobby. Old chat text and the previous lobby data are cleared."
     },
@@ -277,7 +277,7 @@
       ],
       "src": "0x00592923",
       "calls": [
-        "cm_SendSyncStamp0x5f"
+        "lb_SendPlayerJoined"
       ],
       "doc": "The join request could not even be sent."
     },
@@ -302,7 +302,7 @@
       "to": "clear",
       "src": "0x00592989",
       "calls": [
-        "cm_RequestClearSceneEntries"
+        "lb_RequestPlayerList"
       ],
       "doc": "The host accepted the player, so the game goes on to fetch the lobby contents."
     },
@@ -323,7 +323,7 @@
       "src": "0x005929d5",
       "calls": [
         "d2_SetBackdropResource",
-        "d3_GetLocalSceneEntry",
+        "lb_GetLocalPlayerRecord",
         "d2_LoadForm",
         "io_AppendText"
       ],
@@ -403,7 +403,7 @@
       ],
       "src": "0x00592bf7",
       "calls": [
-        "gm_AreAllMultiplayerReady"
+        "lb_AreAllPlayersReady"
       ],
       "doc": "Every player is ready, so the lobby closes and the game can start."
     },
@@ -435,7 +435,7 @@
       "calls": [
         "lb_RequestToggleReady",
         "cm_StepCommandQueue",
-        "gm_AreAllMultiplayerReady"
+        "lb_AreAllPlayersReady"
       ],
       "doc": "The player toggles their own ready state. Requests the opposite of entry field +4, waits for the command, copies the field into the button control and closes when everyone is ready."
     },
@@ -452,9 +452,9 @@
       "calls": [
         "lb_RequestToggleReady",
         "d2_RunPlayerEditorDialog",
-        "cm_SendUpdateSceneEntry",
+        "lb_SendPlayerRecord",
         "d2_ChooseProfession",
-        "cm_SendUpdateSceneEntry"
+        "lb_SendPlayerRecord"
       ],
       "doc": "The player edits their character and then picks a profession; both changes are sent to the host. The second update carries the profession byte from 0x7e23e3."
     },
@@ -471,7 +471,7 @@
       "calls": [
         "lb_RequestToggleReady",
         "d2_RunPlayerEditorDialog",
-        "cm_SendUpdateSceneEntry",
+        "lb_SendPlayerRecord",
         "d2_ChooseProfession"
       ],
       "doc": "The player edits their character but cancels the profession choice; only the character change is sent. Copies name, family name and three profile fields from 0x7e23e4 to 0x7e240a into the block at 0x779c60."
@@ -518,7 +518,7 @@
       ],
       "src": "0x00592f15",
       "calls": [
-        "gm_AreAllMultiplayerReady"
+        "lb_AreAllPlayersReady"
       ],
       "doc": "The host changed the lobby and now everyone is ready, so the lobby closes and the game can start."
     },
@@ -528,7 +528,7 @@
       "event": "scene-changed",
       "src": "0x00592f26",
       "calls": [
-        "cm_RequestClearSceneEntries",
+        "lb_RequestPlayerList",
         "cm_StepCommandQueue",
         "lb_GetPlayerList",
         "d2_DrawNetLobbyPlayerInfo",
