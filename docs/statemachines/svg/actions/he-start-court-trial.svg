@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 406" width="786" height="406" role="img" aria-labelledby="t d" data-machine="he-start-court-trial" data-body="0 74 786 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 406" width="786" height="406" role="img" aria-labelledby="t d" data-machine="he-start-court-trial" data-key="7f13d55f3cc6" data-body="0 74 786 332">
 <title id="t">Court trial: create decision (kind 0x2c)</title><desc id="d">Create handler of the court trial (Prozess) action. It gives the trial a date one day ahead, rejects a second accusation by the same accuser at the same court and queues the trial behind trials already scheduled there. Kind 0x2c is HE_PROZESS (trial) in he_ActionNames. Create step of the parent machine action-0x2c-prozess.</desc>
 <style>
 .fa-bg{fill:#0a1130}

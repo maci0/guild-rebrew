@@ -54,23 +54,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 empty | queue | `visible` | quads queued | The clipped image becomes the first queued quad, tinted 200,200,200. | `count++`<br>`depth++` | `d2_BuildQuadVertices` `d2_SetQuadVertexColor` | `d2_BuildQuadVertices.c:271` |
-| 1 | quads queued | queue | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:271` |
-| 2 | quads queued | queue | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_BuildQuadVertices.c:271` |
-| 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_BuildQuadVertices.c:228` |
-| 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_BuildQuadVertices.c:224` |
-| 5 | 0x400 full | queue-auto | `lock_ok && visible` | quads queued | The full queue is drawn and emptied, then the new image becomes its first quad. | `count = 1`<br>`depth++` | `d2_FlushQueuedQuads` `d2_BuildQuadVertices` | `d2_QueueTexturedQuad.c:52` |
-| 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad.c:58` |
-| 7 | 0x400 full | queue-auto |  | 0x400 full | The flush could not lock the vertex buffer, so the queue stays full and the image is dropped. |  |  | `d2_QueueTexturedQuad.c:54` |
-| 8 | 0 empty | queue-auto | `visible` | quads queued | The image becomes the first queued quad. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
-| 9 | quads queued | queue-auto | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
-| 10 | quads queued | queue-auto | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad.c:103` |
-| 11 | any state | queue-auto | `!visible` | same state | An image outside the clip rectangle is not queued. d2_QueueScaledQuad also skips an image without data or with no size left after clipping. |  |  | `d2_QueueTexturedQuad.c:58` |
+| 0 | 0 empty | queue | `visible` | quads queued | The clipped image becomes the first queued quad, tinted 200,200,200. | `count++`<br>`depth++` | `d2_BuildQuadVertices` `d2_SetQuadVertexColor` | `d2_QueueClippedTexturedQuad:67` |
+| 1 | quads queued | queue | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_QueueClippedTexturedQuad:67` |
+| 2 | quads queued | queue | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_QueueClippedTexturedQuad:67` |
+| 3 | any state | queue | `!visible` | same state | An image outside the clip rectangle is not queued. |  |  | `d2_QueueClippedTexturedQuad:24` |
+| 4 | 0x400 full | queue |  | 0x400 full | The image is dropped because the queue is full. |  |  | `d2_QueueClippedTexturedQuad:20` |
+| 5 | 0x400 full | queue-auto | `lock_ok && visible` | quads queued | The full queue is drawn and emptied, then the new image becomes its first quad. | `count = 1`<br>`depth++` | `d2_FlushQueuedQuads` `d2_BuildQuadVertices` | `d2_QueueTexturedQuad:32` |
+| 6 | 0x400 full | queue-auto | `lock_ok && !visible` | 0 empty | The full queue is drawn and emptied, but the new image lies outside the clip rectangle and is not queued. | `count = 0` | `d2_FlushQueuedQuads` | `d2_QueueTexturedQuad:38` |
+| 7 | 0x400 full | queue-auto |  | 0x400 full | The flush could not lock the vertex buffer, so the queue stays full and the image is dropped. |  |  | `d2_QueueTexturedQuad:34` |
+| 8 | 0 empty | queue-auto | `visible` | quads queued | The image becomes the first queued quad. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad:83` |
+| 9 | quads queued | queue-auto | `visible && count < 1023` | quads queued | Another image is queued in front of the earlier ones. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad:83` |
+| 10 | quads queued | queue-auto | `visible && count == 1023` | 0x400 full | The 1024th image fills the queue. | `count++`<br>`depth++` |  | `d2_QueueTexturedQuad:83` |
+| 11 | any state | queue-auto | `!visible` | same state | An image outside the clip rectangle is not queued. d2_QueueScaledQuad also skips an image without data or with no size left after clipping. |  |  | `d2_QueueTexturedQuad:38` |
 | 12 | quads queued | flush | `lock_ok && idx == 0` | 0 empty | All queued images are drawn in runs that share a texture and the queue is emptied. | `count = 0` | `d2_BindQuadVertexBuffer` `IDirect3DDevice8::DrawPrimitive` `d2_ResetQuadDeviceState` | `0x0047c76c` |
 | 13 | 0x400 full | flush | `lock_ok && idx == 0` | 0 empty | A full queue is drawn and emptied. | `count = 0` |  | `0x0047c76c` |
 | 14 | quads queued | flush | `lock_ok && idx > 0` | quads queued | Only the quads from idx on are drawn and removed; the earlier ones stay queued. | `count = idx` |  | `0x0047c76c` |
 | 15 | any state | flush | `!lock_ok` | same state | The vertex buffer cannot be locked, so nothing is drawn and the queue keeps its quads. |  |  | `0x0047c5a1` |
-| 16 | any state | reset |  | same state | A new frame starts its draw order at the back again. | `depth = 0` | `d2_ResetQuadDeviceState` | `d2_ResetDrawState.c:10` |
+| 16 | any state | reset |  | same state | A new frame starts its draw order at the back again. | `depth = 0` | `d2_ResetQuadDeviceState` | `d2_ResetDrawState:3` |
 
 ## Events
 

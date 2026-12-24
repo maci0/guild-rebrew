@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin |  | Box being dragged | The player pressed the mouse button in the 3D view: both corners are set to the cursor position clamped into the viewport. | `moves = 0` |  | `d3_BeginSelectionBox.c:20` |
+| 0 | any state | begin |  | Box being dragged | The player pressed the mouse button in the 3D view: both corners are set to the cursor position clamped into the viewport. | `moves = 0` |  | `d3_BeginSelectionBox:10` |
 | 1 | Box being dragged | update |  | Box being dragged | The free corner follows the clamped cursor. Each of the 32 scene characters that is active has its box highlight byte (+0x188) cleared, then set again when it is selectable (UI flag mask 0x800), in the active scene, has a mesh and its projected bounding box centre lies inside the rectangle. | `moves += 1` | `gm_GetEntityUiFlags` | `0x0052efed` |
 | 2 | No box | update |  | No box | Without a drag the update does nothing. |  |  | `0x0052ef1a` |
-| 3 | any state | clear |  | No box | The drag ends (button released or mode left); the outline disappears. |  |  | `d3_ClearSelectionBox.c:8` |
+| 3 | any state | clear |  | No box | The drag ends (button released or mode left); the outline disappears. |  |  | `d3_ClearSelectionBox:3` |
 
 ## Events
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 
 - d3_ClearSelectionBox: GOLD 0x0052ef00, GOLDDE 0x0052eed0, GOLDTL 0x005345a0 and GOLDDETL 0x0051ce90.
 - The update and draw functions cited are the GOLD ones in d3_ResetSelectionBox.c. d3_UpdateSelectionBoxHighlights was checked in GOLD native code up to the mesh test (0x0052ef10-0x0052f02a: flag test, cursor clamp, character loop, UI flag mask 0x800, scene and mesh checks); the projection arithmetic was read in C only. d3_UpdateControllableBoxHighlights was not checked natively.
-- The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox.c and sv_UpdateObjectSelection.c read the flag).
+- The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox and sv_UpdateObjectSelection read the flag).

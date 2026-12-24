@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `(mode == 1 \|\| mode == 3) && !kind24` | Returns 1 | The character's byte +0x166 is not 0x18. What that byte means is unknown. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege.c:22` |
-| 1 | Idle | call | `(mode == 1 \|\| mode == 3) && flag200` | Returns 9 | The character has flag 0x200. Meaning unknown. | `ret = 9` |  | `gm_HandleIncitingHatredPrivilege.c:25` |
-| 2 | Idle | call | `mode == 1 \|\| mode == 3` | Returns 2 | The checks pass. Only mode 3 opens the dialog (gm_HandleIncitingHatredPrivilege.c:27-29). | `ret = 2` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege.c:30` |
-| 3 | Idle | call | `(mode == 2 \|\| mode == 4) && flag100 && has_other && kind24` | Returns 0xa | The second character exists and passes the same byte test. Only mode 4 opens the dialog; mode 2 may format a text instead (gm_HandleIncitingHatredPrivilege.c:44-47). | `ret = 0xa` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege.c:42` |
-| 4 | Idle | call |  | Returns 1 | Any other case, including an unknown mode. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege.c:50` |
-| 5 | Returns 1 | return |  | Idle | The caller gets the default answer 1; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege.c:52` |
-| 6 | Returns 9 | return |  | Idle | The caller gets the answer 9 for a character with flag 0x200; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege.c:25` |
-| 7 | Returns 2 | return |  | Idle | The caller gets the answer 2: modes 1 and 3 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege.c:30` |
-| 8 | Returns 0xa | return |  | Idle | The caller gets the answer 0xa: modes 2 and 4 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege.c:47` |
+| 0 | Idle | call | `(mode == 1 \|\| mode == 3) && !kind24` | Returns 1 | The character's byte +0x166 is not 0x18. What that byte means is unknown. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege:12` |
+| 1 | Idle | call | `(mode == 1 \|\| mode == 3) && flag200` | Returns 9 | The character has flag 0x200. Meaning unknown. | `ret = 9` |  | `gm_HandleIncitingHatredPrivilege:15` |
+| 2 | Idle | call | `mode == 1 \|\| mode == 3` | Returns 2 | The checks pass. Only mode 3 opens the dialog (gm_HandleIncitingHatredPrivilege:17-19). | `ret = 2` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege:20` |
+| 3 | Idle | call | `(mode == 2 \|\| mode == 4) && flag100 && has_other && kind24` | Returns 0xa | The second character exists and passes the same byte test. Only mode 4 opens the dialog; mode 2 may format a text instead (gm_HandleIncitingHatredPrivilege:34-37). | `ret = 0xa` | `d2_ShowIncitingHatredDialog` | `gm_HandleIncitingHatredPrivilege:32` |
+| 4 | Idle | call |  | Returns 1 | Any other case, including an unknown mode. | `ret = 1` |  | `gm_HandleIncitingHatredPrivilege:40` |
+| 5 | Returns 1 | return |  | Idle | The caller gets the default answer 1; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege:42` |
+| 6 | Returns 9 | return |  | Idle | The caller gets the answer 9 for a character with flag 0x200; its game meaning is unknown. |  |  | `gm_HandleIncitingHatredPrivilege:15` |
+| 7 | Returns 2 | return |  | Idle | The caller gets the answer 2: modes 1 and 3 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege:20` |
+| 8 | Returns 0xa | return |  | Idle | The caller gets the answer 0xa: modes 2 and 4 passed the checks. |  |  | `gm_HandleIncitingHatredPrivilege:37` |
 
 ## Events
 
@@ -87,6 +87,6 @@ stateDiagram-v2
 ## Notes
 
 - Addresses: GOLD 0x004f6f10, GOLDTL 0x004f9300, GOLDDETL 0x004e50e0, all RELOC. The privilege table calls it from slot 0x25, see privilege-dispatch.
-- When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (gm_HandleIncitingHatredPrivilege.c:18-20 and 44-46). It is the privilege's list entry "Generate hatred between 2 people" (key _PA_UNIQUE_HASS_ERZEUGEN_LISTE), read from the game's text data, so the field holds the menu label of the privilege.
+- When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (gm_HandleIncitingHatredPrivilege:8-10,34-36). It is the privilege's list entry "Generate hatred between 2 people" (key _PA_UNIQUE_HASS_ERZEUGEN_LISTE), read from the game's text data, so the field holds the menu label of the privilege.
 - Unverified: the meaning of the modes, of byte +0x166 == 0x18, of flags 0x100 and 0x200 and of the return codes. The machine records the branch structure only.
 - The machine sits in the lobby slice because the function was filed in lobbycommands.c under the name of a server function until 2026-12-25.

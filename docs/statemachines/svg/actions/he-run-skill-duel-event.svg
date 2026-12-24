@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 882" width="1624" height="882" role="img" aria-labelledby="t d" data-machine="he-run-skill-duel-event" data-body="0 74 1624 808">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1624 882" width="1624" height="882" role="img" aria-labelledby="t d" data-machine="he-run-skill-duel-event" data-key="e464b79b0faf" data-body="0 74 1624 808">
 <title id="t">Anschwaerzen (denigration) verdict, kind 47</title><desc id="d">One character speaks ill of another in front of a third, and the third decides whether to believe it. Runs action kind 47 (0x2f), HE_ANSCHWAERZEN_MSG (message about denigrating someone) in he_ActionNames. f_b0 is the denigrator (called attacker here), f_ac the denigrated (defender), f_b4 the decider. A human decider gets a popup with a 24 hour deadline; otherwise or after a timeout the result is rolled from gm_CalcSkillDuelScore. The result is posted to the denigrator and applied as favor changes with cm_RequestCopyEntityData.</desc>
 <style>
 .fa-bg{fill:#0a1130}

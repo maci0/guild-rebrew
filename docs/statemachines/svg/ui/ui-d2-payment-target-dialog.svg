@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1053 669" width="1053" height="669" role="img" aria-labelledby="t d" data-machine="ui-d2-payment-target-dialog" data-body="0 74 1053 595">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1053 669" width="1053" height="669" role="img" aria-labelledby="t d" data-machine="ui-d2-payment-target-dialog" data-key="469054a98708" data-body="0 74 1053 595">
 <title id="t">Payment to a person dialog</title><desc id="d">Modal dialog on the parchment form misc\perga_rolle that lets the local player pay money to another person. The amount control starts at a share of both fortunes. Accept checks the player's stock, moves the credits, sends an entity data command and waits for it, optionally posts a message, records crime type 0x10 and closes with result 1. Cancel or a right click close with result 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

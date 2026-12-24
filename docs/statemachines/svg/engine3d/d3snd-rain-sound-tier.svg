@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 498" width="1005" height="498" role="img" aria-labelledby="t d" data-machine="d3snd-rain-sound-tier" data-body="0 74 1005 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 498" width="1005" height="498" role="img" aria-labelledby="t d" data-machine="d3snd-rain-sound-tier" data-key="2412c2ebfd27" data-body="0 74 1005 424">
 <title id="t">Rain sound intensity tiers</title><desc id="d">Picks the rain loop sounds from the number of drops in the rain effect. There are three strengths (Leicht, Mittel, Stark: light, medium, heavy), each with a near and a far loop whose volumes are mixed by camera height above the terrain, plus a drip sound (Tropfen) with a repeat interval. Between thresholds two neighbouring strengths are crossfaded. A season change, a missing floor or disabled ambience silences everything.</desc>
 <style>
 .fa-bg{fill:#0a1130}

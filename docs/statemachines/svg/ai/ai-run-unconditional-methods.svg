@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 627" width="560" height="627" role="img" aria-labelledby="t d" data-machine="ai-run-unconditional-methods" data-body="0 74 560 553">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 627" width="560" height="627" role="img" aria-labelledby="t d" data-machine="ai-run-unconditional-methods" data-key="50926b598063" data-body="0 74 560 553">
 <title id="t">Run routines without branches</title><desc id="d">Run routines that do not inspect their orders: they send their request and return their method id, or are empty stubs that return 0. Collected in one machine, one event per routine.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 790" width="890" height="790" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-sichten-dialog" data-body="0 74 890 716">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890 790" width="890" height="790" role="img" aria-labelledby="t d" data-machine="ui-d2-beweise-sichten-dialog" data-key="f645a1ecf960" data-body="0 74 890 716">
 <title id="t">Beweise sichten (review evidence) dialog</title><desc id="d">Privilege handler that lists every person the actor holds evidence against as a card with counts. A click on a card opens the evidence details, from where a court trial can be started. Non player actors skip the UI and start the trial directly.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2494 1296" width="2494" height="1296" role="img" aria-labelledby="t d" data-machine="ui-main-menu" data-body="0 74 2494 1222">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2494 1296" width="2494" height="1296" role="img" aria-labelledby="t d" data-machine="ui-main-menu" data-key="f9b077c358ef" data-body="0 74 2494 1222">
 <title id="t">Main menu screen</title><desc id="d">main_Menue fades the screen to black, loads the two menu 3D scenes and the MENU_MAIN_MENU form, adds the buttons and starts one of three music tracks. Its frame loop sends each button click to a sub screen. A sub screen that starts a game requests the close, otherwise the menu is shown again. Teardown fades the music out before the function returns.</desc>
 <style>
 .fa-bg{fill:#0a1130}

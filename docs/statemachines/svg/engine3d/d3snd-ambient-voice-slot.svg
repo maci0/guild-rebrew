@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1427 634" width="1427" height="634" role="img" aria-labelledby="t d" data-machine="d3snd-ambient-voice-slot" data-body="0 74 1427 560">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1427 634" width="1427" height="634" role="img" aria-labelledby="t d" data-machine="d3snd-ambient-voice-slot" data-key="ce15f901d18a" data-body="0 74 1427 560">
 <title id="t">Ambient voice slot choice</title><desc id="d">d3snd_AcquireAmbientVoice hands one of the two ambient voice slots (A and B) to a water sample. The caller passes a hint that says which slot was used by the previous source of the same update, so two sources never share a slot. A slot is taken when it is idle (a new voice is prepared for the sample) or when it already plays the wanted sample.</desc>
 <style>
 .fa-bg{fill:#0a1130}

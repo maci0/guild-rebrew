@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 364" width="587" height="364" role="img" aria-labelledby="t d" data-machine="d3-snow-effect" data-body="0 74 587 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 364" width="587" height="364" role="img" aria-labelledby="t d" data-machine="d3-snow-effect" data-key="3ae889de9528" data-body="0 74 587 290">
 <title id="t">Snow effect lifecycle</title><desc id="d">The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

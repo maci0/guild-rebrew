@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 316" width="803" height="316" role="img" aria-labelledby="t d" data-machine="ui-d2-mine-interior-hud" data-body="0 74 803 242">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 803 316" width="803" height="316" role="img" aria-labelledby="t d" data-machine="ui-d2-mine-interior-hud" data-key="933145423bc2" data-body="0 74 803 242">
 <title id="t">Mine interior HUD loop</title><desc id="d">Modal click menu inside a mine. With d2_SelectedEntityUiFlags bit 0x200 it registers contact_SUCHEN_ERZ and contact_ABBAUEN and routes a click to the production dialog or the production trade dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

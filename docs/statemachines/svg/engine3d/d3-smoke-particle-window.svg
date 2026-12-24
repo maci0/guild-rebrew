@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 443 318" width="443" height="318" role="img" aria-labelledby="t d" data-machine="d3-smoke-particle-window" data-body="0 74 443 244">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 443 318" width="443" height="318" role="img" aria-labelledby="t d" data-machine="d3-smoke-particle-window" data-key="1430bdade30b" data-body="0 74 443 244">
 <title id="t">Smoke puff activity window</title><desc id="d">One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). Inside the window it moves along its direction by the progress fraction, and its level rises linearly until peakProgress and then decays.</desc>
 <style>
 .fa-bg{fill:#0a1130}

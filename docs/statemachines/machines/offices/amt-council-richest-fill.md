@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | run |  | Enough buildings | The owners of the two building classes are collected as candidates. | `office = 0`<br>`other_emptied = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3928` |
-| 1 | Enough buildings | automatic | `found < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seats are left as they are. |  |  | `aemter.c:3982` |
-| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `aemter.c:4016` |
-| 3 | Pick by wealth | automatic | `!richer` | Done | Nobody is richer than the current holder, so nothing changes. |  |  | `aemter.c:4024` |
-| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` `amt_SendOfficeCommand` | `aemter.c:4028` |
-| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:4040` |
-| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:4055` |
+| 0 | Idle | run |  | Enough buildings | The owners of the two building classes are collected as candidates. | `office = 0`<br>`other_emptied = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `amt_FillOffice0x1c0x1dFromRichest:27` |
+| 1 | Enough buildings | automatic | `found < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seats are left as they are. |  |  | `amt_FillOffice0x1c0x1dFromRichest:81` |
+| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `amt_FillOffice0x1c0x1dFromRichest:115` |
+| 3 | Pick by wealth | automatic | `!richer` | Done | Nobody is richer than the current holder, so nothing changes. |  |  | `amt_FillOffice0x1c0x1dFromRichest:123` |
+| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` `amt_SendOfficeCommand` | `amt_FillOffice0x1c0x1dFromRichest:127` |
+| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `amt_FillOffice0x1c0x1dFromRichest:139` |
+| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `amt_FillOffice0x1c0x1dFromRichest:154` |
 
 ## Events
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:4007). When the chosen id has no record the seats count as empty.
+- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (amt_FillOffice0x1c0x1dFromRichest:106). When the chosen id has no record the seats count as empty.
 - The commands are status 1 system commands and are not waited for.
 - In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte.

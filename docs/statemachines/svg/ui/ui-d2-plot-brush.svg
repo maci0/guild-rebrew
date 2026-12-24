@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 368" width="1280" height="368" role="img" aria-labelledby="t d" data-machine="ui-d2-plot-brush" data-body="0 74 1280 294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 368" width="1280" height="368" role="img" aria-labelledby="t d" data-machine="ui-d2-plot-brush" data-key="73240cf79621" data-body="0 74 1280 294">
 <title id="t">Paintbox plot brush</title><desc id="d">Draws one point into a paintbox window, a window with its own pixel surface used for charts. The global d2_PlotRadius selects the brush: a single pixel, a plus of 5 pixels or a diamond of 13 pixels.</desc>
 <style>
 .fa-bg{fill:#0a1130}

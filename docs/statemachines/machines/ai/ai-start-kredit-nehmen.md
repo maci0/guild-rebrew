@@ -71,27 +71,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen.c:37` |
-| 1 | Rejected (returns 0) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen.c:37` |
-| 2 | Selected (returns 0x33) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen.c:37` |
-| 3 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartKreditNehmen.c:56` |
-| 4 | Not kind 3? | automatic |  | Parent id allowed? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen.c:56` |
-| 5 | Parent id allowed? | automatic | `code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen.c:59` |
-| 6 | Parent id allowed? | automatic |  | Roll against active loans? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen.c:59` |
-| 7 | Roll against active loans? | automatic | `rnd10 < active_loans + 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` | `ai_StartKreditNehmen.c:68` |
-| 8 | Roll against active loans? | automatic |  | Top-level or shortfall? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen.c:71` |
-| 9 | Top-level or shortfall? | automatic | `code == 0x33` | Building below budget threshold? | The actor decides on its own and looks for a workshop that needs money. |  |  | `ai_StartKreditNehmen.c:72` |
-| 10 | Top-level or shortfall? | automatic | `out1_kind != 0x12` | Rejected (returns 0) | The caller did not pass a money shortfall record (type 0x12). | returns `0` |  | `ai_StartKreditNehmen.c:141` |
-| 11 | Top-level or shortfall? | automatic |  | Lender and offers? | The caller named a shortfall to be covered by a loan. |  |  | `ai_StartKreditNehmen.c:143` |
-| 12 | Building below budget threshold? | automatic | `!needy_building` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen.c:91` |
-| 13 | Building below budget threshold? | automatic |  | Lender and offers? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen.c:94` |
-| 14 | Lender and offers? | automatic | `!lender_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen.c:105` |
-| 15 | Lender and offers? | automatic | `offers <= 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GenerateLoanOffers` | `ai_StartKreditNehmen.c:110` |
-| 16 | Lender and offers? | automatic |  | Selected (returns 0x33) | Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at lines 136..140 never rejects. | `loan_target = 1`<br>`ret = 0x33`<br>returns `0x33` | `gm_GetLawEntry` | `ai_StartKreditNehmen.c:131` |
-| 17 | Lender and offers? | automatic | `!lender_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen.c:154` |
-| 18 | Lender and offers? | automatic | `offers <= 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GenerateLoanOffers` | `ai_StartKreditNehmen.c:159` |
-| 19 | Lender and offers? | automatic | `best_offer < 0 \|\| best_offer > 2` | Rejected (returns 0) | Offers whose principal does not exceed the shortfall score -1. | returns `0` | `gm_GetLawEntry` | `ai_StartKreditNehmen.c:181` |
-| 20 | Lender and offers? | automatic |  | Selected (returns 0x33) | An offer covers the shortfall. The loan is requested without a target building. | `loan_target = 0`<br>`ret = 0x33`<br>returns `0x33` |  | `ai_StartKreditNehmen.c:183` |
+| 0 | Not evaluated | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen:1` |
+| 1 | Rejected (returns 0) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen:1` |
+| 2 | Selected (returns 0x33) | start |  | Not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartKreditNehmen:1` |
+| 3 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_RandomMod` | `ai_StartKreditNehmen:20` |
+| 4 | Not kind 3? | automatic |  | Parent id allowed? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen:20` |
+| 5 | Parent id allowed? | automatic | `code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen:23` |
+| 6 | Parent id allowed? | automatic |  | Roll against active loans? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen:23` |
+| 7 | Roll against active loans? | automatic | `rnd10 < active_loans + 1` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_RandomMod` | `ai_StartKreditNehmen:32` |
+| 8 | Roll against active loans? | automatic |  | Top-level or shortfall? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen:35` |
+| 9 | Top-level or shortfall? | automatic | `code == 0x33` | Building below budget threshold? | The actor decides on its own and looks for a workshop that needs money. |  |  | `ai_StartKreditNehmen:36` |
+| 10 | Top-level or shortfall? | automatic | `out1_kind != 0x12` | Rejected (returns 0) | The caller did not pass a money shortfall record (type 0x12). | returns `0` |  | `ai_StartKreditNehmen:105` |
+| 11 | Top-level or shortfall? | automatic |  | Lender and offers? | The caller named a shortfall to be covered by a loan. |  |  | `ai_StartKreditNehmen:107` |
+| 12 | Building below budget threshold? | automatic | `!needy_building` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen:55` |
+| 13 | Building below budget threshold? | automatic |  | Lender and offers? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartKreditNehmen:58` |
+| 14 | Lender and offers? | automatic | `!lender_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen:69` |
+| 15 | Lender and offers? | automatic | `offers <= 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GenerateLoanOffers` | `ai_StartKreditNehmen:74` |
+| 16 | Lender and offers? | automatic |  | Selected (returns 0x33) | Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:90-94 never rejects. | `loan_target = 1`<br>`ret = 0x33`<br>returns `0x33` | `gm_GetLawEntry` | `ai_StartKreditNehmen:95` |
+| 17 | Lender and offers? | automatic | `!lender_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartKreditNehmen:118` |
+| 18 | Lender and offers? | automatic | `offers <= 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GenerateLoanOffers` | `ai_StartKreditNehmen:123` |
+| 19 | Lender and offers? | automatic | `best_offer < 0 \|\| best_offer > 2` | Rejected (returns 0) | Offers whose principal does not exceed the shortfall score -1. | returns `0` | `gm_GetLawEntry` | `ai_StartKreditNehmen:145` |
+| 20 | Lender and offers? | automatic |  | Selected (returns 0x33) | An offer covers the shortfall. The loan is requested without a target building. | `loan_target = 0`<br>`ret = 0x33`<br>returns `0x33` |  | `ai_StartKreditNehmen:147` |
 
 ## Events
 
@@ -124,4 +124,4 @@ stateDiagram-v2
 ## Notes
 
 - ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.
-- On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (lines 136..147).
+- On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:90-101).

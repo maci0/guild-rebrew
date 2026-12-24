@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 562" width="968" height="562" role="img" aria-labelledby="t d" data-machine="entity-defect-flags" data-body="0 74 968 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 968 562" width="968" height="562" role="img" aria-labelledby="t d" data-machine="entity-defect-flags" data-key="7295f996f165" data-body="0 74 968 488">
 <title id="t">Entity defect levels</title><desc id="d">Four bit fields in the dword at +0x2c of a person hold the levels of four illnesses (modes 2 to 5: Dysentery, Pneumonia, Cough, Hair Loss). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes level times the mode's health factor off health (15 for mode 2, 20 for mode 3, 10 for mode 4, 0 for mode 5, so Hair Loss costs no health). gm_GetEntitySkill reads the levels as skill penalties. A cure clears one field, and the aging update halves every level.</desc>
 <style>
 .fa-bg{fill:#0a1130}

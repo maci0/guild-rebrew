@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1039 644" width="1039" height="644" role="img" aria-labelledby="t d" data-machine="ui-d2-quad-queue" data-body="0 74 1039 570">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1039 644" width="1039" height="644" role="img" aria-labelledby="t d" data-machine="ui-d2-quad-queue" data-key="ddc64ca26582" data-body="0 74 1039 570">
 <title id="t">2D textured quad queue</title><desc id="d">In hardware drawing mode the 2D interface queues clipped textured quads in d2_QueuedQuads (at most 0x400) and draws them in one batch. d2_QueueClippedTexturedQuad appends a quad with a depth taken from d2_DrawDepthIndex, so later quads lie in front; d2_FlushQueuedQuads copies the queue from a start index into the vertex buffer, draws runs that share a texture and cuts the queue back to that index. d2_ResetDrawState sets the depth counter back to 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

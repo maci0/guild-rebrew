@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="action-daily-council-candidate-slot" data-body="0 74 420 286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" width="420" height="360" role="img" aria-labelledby="t d" data-machine="action-daily-council-candidate-slot" data-key="2a2d08ee2de2" data-body="0 74 420 286">
 <title id="t">Office candidate spawn slot</title><desc id="d">One of the two candidate command slots (+0xb4, +0xb8) of the daily office candidate event. A slot holds the id of an amt_SpawnOfficeCandidate command until the command finishes, then files the application and returns to -1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

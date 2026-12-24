@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 519 918" width="519" height="918" role="img" aria-labelledby="t d" data-machine="app-server-dll" data-body="0 74 519 844">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 519 918" width="519" height="918" role="img" aria-labelledby="t d" data-machine="app-server-dll" data-key="0e9e6deef754" data-body="0 74 519 844">
 <title id="t">Host server DLL handle</title><desc id="d">Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting client loads Server\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.</desc>
 <style>
 .fa-bg{fill:#0a1130}

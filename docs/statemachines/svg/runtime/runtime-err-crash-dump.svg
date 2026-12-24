@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 2084" width="837" height="2084" role="img" aria-labelledby="t d" data-machine="runtime-err-crash-dump" data-body="0 74 837 2010">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 2084" width="837" height="2084" role="img" aria-labelledby="t d" data-machine="runtime-err-crash-dump" data-key="b30b81abab4a" data-body="0 74 837 2010">
 <title id="t">Unhandled exception crash dump</title><desc id="d">Top level exception filter of the client. It loads the encrypted .dbg symbol file that sits next to the executable, appends an entry to __crashdump.log with date, exception name and a symbolized stack walk, calls the crash callback and then chains to the default filter. Each resource that fails to open skips the remaining dump steps.</desc>
 <style>
 .fa-bg{fill:#0a1130}

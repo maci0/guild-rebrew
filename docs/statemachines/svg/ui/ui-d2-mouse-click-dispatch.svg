@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 361" width="1610" height="361" role="img" aria-labelledby="t d" data-machine="ui-d2-mouse-click-dispatch" data-body="0 74 1610 287">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1610 361" width="1610" height="361" role="img" aria-labelledby="t d" data-machine="ui-d2-mouse-click-dispatch" data-key="1eddaf6af69a" data-body="0 74 1610 287">
 <title id="t">Per frame mouse click dispatch</title><desc id="d">Once per frame the UI turns the mouse state into the values every dialog loop reads. A left click on a clickable control publishes that control's action code in d2_DialogButtonAction, flips toggle controls and switches radio groups. A frame without a click resets the action to -1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

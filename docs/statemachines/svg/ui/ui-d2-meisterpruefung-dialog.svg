@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1298 756" width="1298" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-meisterpruefung-dialog" data-body="0 74 1298 682">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1298 756" width="1298" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-meisterpruefung-dialog" data-key="3035e74e962b" data-body="0 74 1298 682">
 <title id="t">Meisterpruefung dialog</title><desc id="d">Modal dialog for the Meisterpruefung (master examination) at the residence. On entry it picks one of four pages from the pending action search, the completion grade and the rank. Confirm is only handled when the grade is at least 1.0: it costs 4 action points (slot field +0x194), then sends action type 0x26, HE_MEISTER_BESTANDEN (master exam passed), and closes. So the examination cannot be failed here: the action delivers the diploma 2 hours later.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 642" width="440" height="642" role="img" aria-labelledby="t d" data-machine="ui-d2-compare-dialog" data-body="0 74 440 568">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 642" width="440" height="642" role="img" aria-labelledby="t d" data-machine="ui-d2-compare-dialog" data-key="7dd805550b74" data-body="0 74 440 568">
 <title id="t">Player ranking dialog</title><desc id="d">Read-only ranking of the player houses with one gauge per house. Opens only when at least one house is ranked and the tutorial allows flag 4; a right click closes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

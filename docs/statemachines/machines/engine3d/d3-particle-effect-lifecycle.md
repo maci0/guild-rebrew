@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No effect | create |  | Running | An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here. |  | `d3_CreateParticleSystem` | `d3_tools.c:2252` |
+| 0 | No effect | create |  | Running | An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here. |  | `d3_CreateParticleSystem` | `d3_SpawnRockDebrisEffect:22` |
 | 1 | Running | frame | `!has_callback \|\| !cb_alive` | Freed | The update callback returned 0 (all particles burned out) or the effect never had one. The effect removes itself; no owner has to clean it up. |  | `d3_FreeMeshObject` | `0x00452ba5` |
 | 2 | Running | frame | `live > 0` | Running | Live particles are grouped by texture variant and drawn with the blend mode of the effect, so the player sees the puff, spray or sparks for this frame. | `draws++` | `d3_FindTextureVariant` `d3_ComposeObserverMatrix` `d3_SetRenderMaterialState` | `0x004527b5` |
 | 3 | Running | frame |  | Running | The effect is still running but no particle is visible right now, for example between two bursts. Nothing is drawn. |  |  | `0x00452761` |

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 946" width="660" height="946" role="img" aria-labelledby="t d" data-machine="cut-gfx-combat-intro" data-body="0 74 660 872">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 946" width="660" height="946" role="img" aria-labelledby="t d" data-machine="cut-gfx-combat-intro" data-key="81e3c53e5f02" data-body="0 74 660 872">
 <title id="t">Combat intro flight and battle music</title><desc id="d">Plays the camera flight that opens a fight. It first replaces the music with one of five battle tracks picked by a roll, refreshes weather and daylight, then runs the intro script with the overlay hidden.</desc>
 <style>
 .fa-bg{fill:#0a1130}

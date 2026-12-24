@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1236 766" width="1236" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemistry-workshop-dialog" data-body="0 74 1236 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1236 766" width="1236" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemistry-workshop-dialog" data-key="927eff093d14" data-body="0 74 1236 692">
 <title id="t">Alchemist contract (workshop) dialog</title><desc id="d">Shows the hired alchemist of a Domizil with four skill bars, a training button and a dismiss button. The panel is rebuilt when the running action kind changes or 0x32 game ticks passed. Without an alchemist only a text is shown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1499 808" width="1499" height="808" role="img" aria-labelledby="t d" data-machine="app-io-mouse-left-click" data-body="0 74 1499 734">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1499 808" width="1499" height="808" role="img" aria-labelledby="t d" data-machine="app-io-mouse-left-click" data-key="51c123e5a2e0" data-body="0 74 1499 734">
 <title id="t">Left button click, double click and drag detector</title><desc id="d">Turns the raw left button state into what the game reacts to. A release counts as a click only if the button was down for at most 15 ticks and the cursor stayed within 3 pixels of the press point; otherwise the press becomes a drag and its release is swallowed. A second click within 0x28 (40) ticks of the first becomes a double click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

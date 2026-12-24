@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 406" width="665" height="406" role="img" aria-labelledby="t d" data-machine="app-init-scene-context" data-body="0 74 665 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 406" width="665" height="406" role="img" aria-labelledby="t d" data-machine="app-init-scene-context" data-key="ea819d5e4ddc" data-body="0 74 665 332">
 <title id="t">Interior scene loading per building and Objekt type</title><desc id="d">Interior scenes are loaded on demand into scene contexts (universes). A table entry per Gebaeude category (d3_BuildingCategorySceneIndices) and per Objekt type (init_SceneContextIndices) remembers the context. The first request loads scenes/*gb_&lt;name&gt;.ed3 into a free context; a context marked dirty is reloaded in place and the characters living in it are put back on their positions.</desc>
 <style>
 .fa-bg{fill:#0a1130}

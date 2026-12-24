@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 762" width="1248" height="762" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-row-icon" data-body="0 74 1248 688">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 762" width="1248" height="762" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-stock-row-icon" data-key="0f55ead78791" data-body="0 74 1248 688">
 <title id="t">Produktion stock row status icon</title><desc id="d">Each goods row of the Produktion (production) stock list can carry a small status icon. On every refresh the game looks for an action of type 4, then type 3, tied to the row's good, and shows the icon that matches: working, waiting, or the type 3 icon. The row's progress bar is fed from the same action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

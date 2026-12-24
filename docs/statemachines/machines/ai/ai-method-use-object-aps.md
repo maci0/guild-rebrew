@@ -79,31 +79,31 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps.c:37` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps.c:37` |
-| 2 | Selected (returns 0x1d or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps.c:37` |
-| 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps.c:37` |
-| 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps.c:37` |
-| 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_StartEducationObject.c:58` |
-| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps.c:50` |
-| 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps.c:50` |
-| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps.c:55` |
-| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps.c:56` |
-| 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps.c:57` |
-| 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps.c:76` |
-| 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps.c:101` |
-| 13 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:68` |
-| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:73` |
-| 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps.c:97` |
-| 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:88` |
-| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps.c:93` |
-| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_StartEducationObject.c:76` |
-| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_StartEducationObject.c:79` |
-| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_StartEducationObject.c:80` |
-| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:85` |
-| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:86` |
-| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:90` |
-| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_StartEducationObject.c:94` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
+| 2 | Selected (returns 0x1d or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
+| 3 | Executed | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
+| 4 | Run failed (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUseObjectAps:1` |
+| 5 | Selected (returns 0x1d or sub-method id) | run |  | Item and definition present? | The decision loop executes the stored method for the entity. |  |  | `ai_RunUseObjectAps:1` |
+| 6 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartUseObjectAps:14` |
+| 7 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAps:14` |
+| 8 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 2` | Rejected (returns 0) | The inventory is full without one of the two objects, or both are blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:19` |
+| 9 | Inventory usable? | automatic |  | Owns an APS object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAps:20` |
+| 10 | Owns an APS object? | automatic | `cnt_total < 6 && cnt_free == 0` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartUseObjectAps:21` |
+| 11 | Owns an APS object? | automatic | `cnt_free != 0` | Which owned object? | The actor owns a usable object and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAps:40` |
+| 12 | Owns an APS object? | automatic |  | Rejected (returns 0) | Neither a usable object nor a free slot. | returns `0` |  | `ai_StartUseObjectAps:65` |
+| 13 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:32` |
+| 14 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:37` |
+| 15 | Which owned object? | automatic | `slot_idx != 0` | Selected (returns 0x1d or sub-method id) | Object 0x15b is used directly. | `ret = 0x1d`<br>returns `0x1d` |  | `ai_StartUseObjectAps:61` |
+| 16 | Which owned object? | automatic | `sub_ret != 0` | Selected (returns 0x1d or sub-method id) | Object 0x173 goes through a sub-method with request code 4. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:52` |
+| 17 | Which owned object? | automatic |  | Rejected (returns 0) | No method takes the use request for object 0x173. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAps:57` |
+| 18 | Item and definition present? | automatic | `!item_found` | Run failed (returns 0) | The object is no longer in the actor's inventory, so nothing is used. | returns `0` | `gm_QueryEntities` | `ai_RunUseObjectAps:19` |
+| 19 | Item and definition present? | automatic | `!def_found` | Run failed (returns 0) | The object has no special object definition, so nothing is used. | returns `0` | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:22` |
+| 20 | Item and definition present? | automatic |  | gm_UseSpecialObject | Object and definition are present, so the actor uses the object. |  | `gm_QueryEntities` `gm_LookupSpecialObject` | `ai_RunUseObjectAps:23` |
+| 21 | gm_UseSpecialObject | automatic | `!use_ok` | Run failed (returns 0) | The object could not be used, so the action fails. | returns `0` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:28` |
+| 22 | gm_UseSpecialObject | automatic | `effect_direction == 1` | Executed | The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update. | `run_ret = 0x1d`<br>`effect_scale_x2 = 2`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:29` |
+| 23 | gm_UseSpecialObject | automatic | `effect_direction == -1` | Executed | Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value. | `run_ret = 0x1d`<br>`effect_scale_x2 = -1`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:33` |
+| 24 | gm_UseSpecialObject | automatic |  | Executed | The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed. | `run_ret = 0x1d`<br>`effect_scale_x2 = 0`<br>returns `0x1d` | `gm_UseSpecialObject` | `ai_RunUseObjectAps:37` |
 
 ## Events
 
@@ -140,5 +140,5 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.c.
-- The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_StartEducationObject.c:60..66).
+- ai_StartUseObjectAps: GOLD 0x0049ab50, GOLDDE 0x0049ab60, GOLDTL 0x0049a590 and GOLDDETL 0x00488fd0. ai_RunUseObjectAps: GOLD 0x0049ad70, GOLDDE 0x0049ad80, GOLDTL 0x0049a7b0 and GOLDDETL 0x004891f0. ai_RunUseObjectAps lives in ai_StartEducationObject.
+- The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_RunUseObjectAps:3-9).

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1053 498" width="1053" height="498" role="img" aria-labelledby="t d" data-machine="d3-universe-state-flags" data-body="0 74 1053 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1053 498" width="1053" height="498" role="img" aria-labelledby="t d" data-machine="d3-universe-state-flags" data-key="17fb42c4504b" data-body="0 74 1053 424">
 <title id="t">Universe state flags (released scene buffers)</title><desc id="d">d3_UniverseStateFlags records which runtime buffers of the current context are marked released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given. Only GOLD acts on bit 1; GOLDTL and GOLDDETL store it without touching objects.</desc>
 <style>
 .fa-bg{fill:#0a1130}

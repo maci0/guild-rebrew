@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 604" width="875" height="604" role="img" aria-labelledby="t d" data-machine="d3-camera-mouse-drag" data-body="0 74 875 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 875 604" width="875" height="604" role="img" aria-labelledby="t d" data-machine="d3-camera-mouse-drag" data-key="ed50f876d668" data-body="0 74 875 530">
 <title id="t">Right button camera drag</title><desc id="d">d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. Holding the right button captures the cursor and drags the camera over the map; also holding the left button switches to turning the camera, where vertical mouse movement raises and tilts it and horizontal movement turns it. Otherwise the wheel changes the camera height. All of it is ignored while a scripted camera animation runs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1118 1376" width="1118" height="1376" role="img" aria-labelledby="t d" data-machine="action-0x6f-geliebte" data-body="0 74 1118 1302">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1118 1376" width="1118" height="1376" role="img" aria-labelledby="t d" data-machine="action-0x6f-geliebte" data-key="0a01970a52d6" data-body="0 74 1118 1302">
 <title id="t">Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)</title><desc id="d">Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between the owner (+0xac) and the lover (+0xb0, marked with bit 0x800000 at +0x1c8). Every 24 hours the affair costs the owner f_b8 (2) action points and the day is counted. The detail dialog can end the affair (state 1) or use the lover for an action (state 3). The relationship ends when either party is gone.</desc>
 <style>
 .fa-bg{fill:#0a1130}

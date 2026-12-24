@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 855 607" width="855" height="607" role="img" aria-labelledby="t d" data-machine="ui-d2-set-element-value" data-body="0 74 855 533">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 855 607" width="855" height="607" role="img" aria-labelledby="t d" data-machine="ui-d2-set-element-value" data-key="14a0df33e008" data-body="0 74 855 533">
 <title id="t">Set element value dispatcher</title><desc id="d">Routes a variadic value write by control kind and edit flags: text edit, numeric edit with optional step rounding, number control (kind 0x45) or a plain two state element.</desc>
 <style>
 .fa-bg{fill:#0a1130}

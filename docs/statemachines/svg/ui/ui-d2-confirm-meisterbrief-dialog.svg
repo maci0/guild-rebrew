@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 738" width="929" height="738" role="img" aria-labelledby="t d" data-machine="ui-d2-confirm-meisterbrief-dialog" data-body="0 74 929 664">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 738" width="929" height="738" role="img" aria-labelledby="t d" data-machine="ui-d2-confirm-meisterbrief-dialog" data-key="f3e10406ca78" data-body="0 74 929 664">
 <title id="t">Meisterbrief request dialog</title><desc id="d">Asks the player to request the master craftsman certificate for a workshop. Mode 0x20 shows text 0x1938 with a confirm and a decline entry, mode 0x10 shows texts 0x1949 and 0x194b with one confirm entry. Confirming sends a type 7 action packet unless one is already queued, then shows a notice.</desc>
 <style>
 .fa-bg{fill:#0a1130}

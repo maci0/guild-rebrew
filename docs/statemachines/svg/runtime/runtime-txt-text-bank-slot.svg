@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 579 558" width="579" height="558" role="img" aria-labelledby="t d" data-machine="runtime-txt-text-bank-slot" data-body="0 74 579 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 579 558" width="579" height="558" role="img" aria-labelledby="t d" data-machine="runtime-txt-text-bank-slot" data-key="238578c1c244" data-body="0 74 579 484">
 <title id="t">Text bank slot</title><desc id="d">txt_TextBanks holds 128 slots of 0x74 bytes, one per compiled text file (.res): the bank name, the first and last text id at +0x60 and +0x64 and the string buffer at +0x68. Loading a bank fills its text ids in txt_TextRecords, txt_EntryVariantKinds and txt_TextEntries. History banks are released at engine start and reloaded on demand by name; all banks are freed at shutdown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

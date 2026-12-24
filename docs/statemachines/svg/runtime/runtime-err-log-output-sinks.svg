@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 297" width="1367" height="297" role="img" aria-labelledby="t d" data-machine="runtime-err-log-output-sinks" data-body="0 74 1367 223">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1367 297" width="1367" height="297" role="img" aria-labelledby="t d" data-machine="runtime-err-log-output-sinks" data-key="41d050ae6117" data-body="0 74 1367 223">
 <title id="t">Log output sink selection</title><desc id="d">DispatchLogOutput sends one text line to up to three sinks chosen by flag bits: a log file picked by severity level, the debugger and the console. The file sink falls back to the default log when the level is unknown or its file cannot be opened.</desc>
 <style>
 .fa-bg{fill:#0a1130}

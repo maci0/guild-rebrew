@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" width="1180" height="488" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-dice-step" data-body="0 74 1180 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 488" width="1180" height="488" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-dice-step" data-key="a42b9977a4b3" data-body="0 74 1180 414">
 <title id="t">Tavern dice game display step</title><desc id="d">Shows one step of the dice game in the Wirtshaus (tavern) for a fixed time. The mode picks the text and how the dice are drawn: rolling animations that slow down for modes 1 and 2, a still result for modes 3 and 4. The fast flag skips the animation.</desc>
 <style>
 .fa-bg{fill:#0a1130}

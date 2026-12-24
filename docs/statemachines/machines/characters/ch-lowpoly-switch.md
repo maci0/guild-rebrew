@@ -88,7 +88,7 @@ stateDiagram-v2
 ## Notes
 
 - Visibility is only switched when the node's field +0x218 shows that a change is needed (1 means currently hidden).
-- GOLD (0x00402ba0, lines 28 to 178 of the file) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
+- GOLD (0x00402ba0, GOLD.ch_Updatelowpoly) also calls d3_UpdateObjectLighting after showing a model and uses model offsets +0x200, +0x84, +0x1c and +0x7c where GOLDTL uses +0x204, +0x390, +0x328 and +0x388.
 - ch_LeaveLowPolyUnchanged (GOLDTL 0x00403870) is a three byte function that returns 0.
-- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly.c:329) runs on every city path, also when the camera is near and the detailed model is shown, but not on the forced path, which returns at ch_Updatelowpoly.c:275.
-- ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible.c:65).
+- The low poly walk clip handling (ch-lowpoly-walk-anim, ch_Updatelowpoly:79) runs on every city path, also when the camera is near and the detailed model is shown, but not on the forced path, which returns at ch_Updatelowpoly:25.
+- ch_SetVisible calls ch_Updatelowpoly after changing flag 0x20 (ch_SetVisible:20).

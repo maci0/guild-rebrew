@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 766" width="990" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-gehilfen-dialog" data-body="0 74 990 692">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 766" width="990" height="766" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-gehilfen-dialog" data-key="b8494166cdf8" data-body="0 74 990 692">
 <title id="t">Friedhof Gehilfe (graveyard helper) hire dialog</title><desc id="d">Asks whether to hire a graveyard helper. Yes sends the allocation command, pumps frames until it has a status and then runs a gfx script with the new entity id.</desc>
 <style>
 .fa-bg{fill:#0a1130}

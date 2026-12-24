@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1271 406" width="1271" height="406" role="img" aria-labelledby="t d" data-machine="cannon-shot-solution" data-body="0 74 1271 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1271 406" width="1271" height="406" role="img" aria-labelledby="t d" data-machine="cannon-shot-solution" data-key="0877c4cccea2" data-body="0 74 1271 332">
 <title id="t">Cannon shot solution cache</title><desc id="d">gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.</desc>
 <style>
 .fa-bg{fill:#0a1130}

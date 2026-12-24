@@ -45,7 +45,7 @@ stateDiagram-v2
 | 2 | Button created | refresh | `!rebuild && !in_building` | Button created | The help text at +0xcc is copied from the help string table when io_OptPanelHelp is on and cleared otherwise. |  |  | `0x00528b74` |
 | 3 | Button created | refresh | `in_building` | No button (id -1) | Opening a building removes the button. |  | `d2_DestroyElement` | `0x00528c3f` |
 | 4 | Button created | refresh | `rebuild && !in_building` | Button created | A rebuild refresh destroys the button with the other HUD buttons and creates it again in the same call. |  | `d2_DestroyElement` `d2_CreateElement` | `0x0052806c` |
-| 5 | Button created | destroy-hud |  | No button (id -1) | The HUD overlay teardown destroys the button. |  | `d2_DestroyElement` | `d2_DestroyHudOverlay.c:25` |
+| 5 | Button created | destroy-hud |  | No button (id -1) | The HUD overlay teardown destroys the button. |  | `d2_DestroyElement` | `d2_DestroyHudOverlay:14` |
 
 ## Events
 
@@ -73,4 +73,4 @@ stateDiagram-v2
 
 - The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:682), see app-hud-button-dispatch.
 - d2_UpdateHudVisibility enables or hides the existing button without changing its id.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:205, 396-432) has the same logic.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView:43,234-270) has the same logic.

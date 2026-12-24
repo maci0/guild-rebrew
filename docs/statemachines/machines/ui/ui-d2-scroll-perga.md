@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `d2_CreateScrollPerga` | `d2_RunScrollPerga.c:11` |
-| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `d2_RunScrollPerga.c:14` |
-| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `d2_DestroyScrollPerga` | `d2_RunScrollPerga.c:18` |
-| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `d2_UpdateScrollPerga` | `d2_RunScrollPerga.c:13` |
+| 0 | Not running | enter |  | Scrolling | The parchment is created and starts scrolling. | `alive = 1`<br>`close_requested = 0` | `d2_CreateScrollPerga` | `d2_RunScrollPerga:3` |
+| 1 | Scrolling | right-click |  | Scrolling | The player ends the scroll with the right mouse button. | `close_requested = 1` |  | `d2_RunScrollPerga:6` |
+| 2 | Scrolling | frame | `close_requested` | Closed | The parchment is taken off the screen. | `alive = 0` | `d2_DestroyScrollPerga` | `d2_RunScrollPerga:10` |
+| 3 | Scrolling | frame |  | Scrolling | The text moves on by one frame. |  | `d2_UpdateScrollPerga` | `d2_RunScrollPerga:5` |
 
 ## Events
 

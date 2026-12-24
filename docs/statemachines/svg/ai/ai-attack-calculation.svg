@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 736" width="1087" height="736" role="img" aria-labelledby="t d" data-machine="ai-attack-calculation" data-body="0 74 1087 662">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1087 736" width="1087" height="736" role="img" aria-labelledby="t d" data-machine="ai-attack-calculation" data-key="d3b70310f83b" data-body="0 74 1087 662">
 <title id="t">Attack calculation of a guard master (ai_CalcAngriff)</title><desc id="d">ai_CalcAngriff prepares and launches a raid on a rival building over several calls. The master keeps one target (ai_target_entity_id). It first sends up to eight men to spy on it (Gebaeude-Spionage, action 0x40). Once a spy report on the target exists in the guard house and is good enough, and at least three men are free, it sends the attack (action 0x49) and forgets the target.</desc>
 <style>
 .fa-bg{fill:#0a1130}

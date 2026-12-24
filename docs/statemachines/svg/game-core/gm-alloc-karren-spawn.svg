@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 1374" width="512" height="1374" role="img" aria-labelledby="t d" data-machine="gm-alloc-karren-spawn" data-body="0 74 512 1300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 1374" width="512" height="1374" role="img" aria-labelledby="t d" data-machine="gm-alloc-karren-spawn" data-key="fa90fc117b7d" data-body="0 74 512 1300">
 <title id="t">Karren (cart) object setup</title><desc id="d">Case 0x134, 0x135, 0x136 of gm_AllocObjekt. Fixes the owner id, finds the building the cart stands in, allocates the cart's load object and, on the clients, creates the puller character and the cart model in the building's scene.</desc>
 <style>
 .fa-bg{fill:#0a1130}

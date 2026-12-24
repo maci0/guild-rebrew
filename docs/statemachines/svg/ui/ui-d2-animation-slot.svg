@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1843 392" width="1843" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-animation-slot" data-body="0 74 1843 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1843 392" width="1843" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-animation-slot" data-key="7d3bd299997f" data-body="0 74 1843 318">
 <title id="t">2D animation slot playback</title><desc id="d">Advances the 48 animation slots of the 2D UI (animated buttons, cursors, overlays). A slot steps one frame every two animation ticks, forward or backward, and at the end of the strip loops, stops or frees itself depending on the animation's end mode.</desc>
 <style>
 .fa-bg{fill:#0a1130}

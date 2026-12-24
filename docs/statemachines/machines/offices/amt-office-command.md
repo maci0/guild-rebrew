@@ -59,16 +59,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No command | send |  | Find slot by id | A caller starts an office change for one office id. |  |  | `aemter.c:1023` |
-| 1 | Find slot by id | automatic | `!slot_known` | Not sent | The office id is unknown, so no command is sent and the caller gets -1. | `handle = -1`<br>returns `-1` |  | `aemter.c:1029` |
-| 2 | Find slot by id | automatic |  | Request queued | The 11 byte request is handed to the command layer and the caller gets a handle to poll. | `handle = 1` | `cm_SendExecuteOffice` | `aemter.c:1036` |
-| 3 | Request queued | validate |  | Validation | The command reaches its validation step. |  | `amt_ValidateOfficeRequest` | `aemter.c:1086` |
-| 4 | Validation | automatic | `mode == 0xff` | Apply assignment | System commands are always valid. |  |  | `aemter.c:1090` |
-| 5 | Validation | automatic | `slot_status != 1 \|\| slot_has_setter` | Rejected | A user command needs a held slot without a pending motion. | `reply = 2` |  | `aemter.c:1101` |
-| 6 | Validation | automatic | `!ids_exist` | Rejected | A character named in the request no longer exists, so the change is refused. | `reply = 2` |  | `aemter.c:1107` |
-| 7 | Validation | automatic |  | Apply assignment | A player's dismissal motion against a held, unchallenged office is accepted for execution. |  |  | `aemter.c:1113` |
-| 8 | Apply assignment | execute | `!ids_exist \|\| !slot_known` | Rejected | The office or a person named in the command does not exist, so nobody gets or loses an office. amt_ApplyOfficeAssignment returned 0. | `reply = 2` | `amt_ApplyOfficeAssignment` | `command.c:13086` |
-| 9 | Apply assignment | execute |  | Applied | The change was carried out and the sender is told that it succeeded. | `reply = 1` | `amt_ApplyOfficeAssignment` | `command.c:13086` |
+| 0 | No command | send |  | Find slot by id | A caller starts an office change for one office id. |  |  | `amt_SendOfficeCommand:16` |
+| 1 | Find slot by id | automatic | `!slot_known` | Not sent | The office id is unknown, so no command is sent and the caller gets -1. | `handle = -1`<br>returns `-1` |  | `amt_SendOfficeCommand:22` |
+| 2 | Find slot by id | automatic |  | Request queued | The 11 byte request is handed to the command layer and the caller gets a handle to poll. | `handle = 1` | `cm_SendExecuteOffice` | `amt_SendOfficeCommand:29` |
+| 3 | Request queued | validate |  | Validation | The command reaches its validation step. |  | `amt_ValidateOfficeRequest` | `amt_ValidateOfficeRequest:1` |
+| 4 | Validation | automatic | `mode == 0xff` | Apply assignment | System commands are always valid. |  |  | `amt_ValidateOfficeRequest:5` |
+| 5 | Validation | automatic | `slot_status != 1 \|\| slot_has_setter` | Rejected | A user command needs a held slot without a pending motion. | `reply = 2` |  | `amt_ValidateOfficeRequest:16` |
+| 6 | Validation | automatic | `!ids_exist` | Rejected | A character named in the request no longer exists, so the change is refused. | `reply = 2` |  | `amt_ValidateOfficeRequest:22` |
+| 7 | Validation | automatic |  | Apply assignment | A player's dismissal motion against a held, unchallenged office is accepted for execution. |  |  | `amt_ValidateOfficeRequest:28` |
+| 8 | Apply assignment | execute | `!ids_exist \|\| !slot_known` | Rejected | The office or a person named in the command does not exist, so nobody gets or loses an office. amt_ApplyOfficeAssignment returned 0. | `reply = 2` | `amt_ApplyOfficeAssignment` | `cm_ClientExExecuteOffice:4` |
+| 9 | Apply assignment | execute |  | Applied | The change was carried out and the sender is told that it succeeded. | `reply = 1` | `amt_ApplyOfficeAssignment` | `cm_ClientExExecuteOffice:4` |
 
 ## Events
 
@@ -110,5 +110,5 @@ stateDiagram-v2
 
 - Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_AssignOfficeHolder(id, character, mode) sends status 1. amt_AssignEntityOfficeDefault(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.
 - Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.
-- cm_ValidateGeneric (command/command.c:6402) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (aemter.c:1043).
+- cm_ValidateGeneric (command/command.c:6402) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).
 - In the validation the mode test comes first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup.

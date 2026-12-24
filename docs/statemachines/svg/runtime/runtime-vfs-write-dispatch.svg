@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 751 598" width="751" height="598" role="img" aria-labelledby="t d" data-machine="runtime-vfs-write-dispatch" data-body="0 74 751 524">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 751 598" width="751" height="598" role="img" aria-labelledby="t d" data-machine="runtime-vfs-write-dispatch" data-key="14d7e5362867" data-body="0 74 751 524">
 <title id="t">Stream write dispatch</title><desc id="d">vfs_fwrite checks the stream and the request and then writes through the back end named by the stream mode byte: zlib deflate into memory, memory copy, gzip file or C file.</desc>
 <style>
 .fa-bg{fill:#0a1130}

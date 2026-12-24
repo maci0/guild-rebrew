@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 364" width="465" height="364" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-command-form" data-body="0 74 465 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 364" width="465" height="364" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-command-form" data-key="5ebe6dade93e" data-body="0 74 465 290">
 <title id="t">Combat command popup form</title><desc id="d">The small command form (Cutscenes combat_cmd) that appears next to a combat unit on screen. At most one exists; its id is kept in d2_CombatCommandFormId. Showing it for a unit replaces the previous one, and clearing the combat status overlays destroys it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

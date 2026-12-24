@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Retire expired rulers | step | `!hold` | 1 Spawn historical office holders | Rulers whose term has run out are retired. The next step follows two hours later. |  | `amt_RetireExpiredRulers` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices.c:25` |
-| 1 | 1 Spawn historical office holders | step | `!hold` | 2 Nominate candidates | Historical office holders enter the game. The next step follows two hours later. |  | `amt_SpawnHistoricalOfficeHolders` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices.c:30` |
-| 2 | 2 Nominate candidates | step | `!hold` | 3 Vacate special office | Special office candidates are nominated. sim_SetSyncParams(0x16, 0, 0) sets the due time to 22:00 of the same day. |  | `amt_NominateSpecialOfficeCandidates` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:35` |
-| 3 | 3 Vacate special office | step | `!hold` | 4 Assign special offices | The special office is vacated. sim_SetSyncParams(6, 5, 0) and the day increment set the due time to 06:05 of the next day. |  | `amt_VacateSpecialOffice` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:41` |
-| 4 | 4 Assign special offices | step | `!hold` | 0 Retire expired rulers | Special offices are assigned. sim_SetSyncParams(0xa, 0, 0) sets the due time to 10:00 of the same day, where the cycle starts again. |  | `amt_AssignSpecialOffices` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices.c:46` |
+| 0 | 0 Retire expired rulers | step | `!hold` | 1 Spawn historical office holders | Rulers whose term has run out are retired. The next step follows two hours later. |  | `amt_RetireExpiredRulers` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices:10` |
+| 1 | 1 Spawn historical office holders | step | `!hold` | 2 Nominate candidates | Historical office holders enter the game. The next step follows two hours later. |  | `amt_SpawnHistoricalOfficeHolders` `gm_AddTime` `cm_SendSetHE` | `he_RunSpecialOffices:15` |
+| 2 | 2 Nominate candidates | step | `!hold` | 3 Vacate special office | Special office candidates are nominated. sim_SetSyncParams(0x16, 0, 0) sets the due time to 22:00 of the same day. |  | `amt_NominateSpecialOfficeCandidates` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices:20` |
+| 3 | 3 Vacate special office | step | `!hold` | 4 Assign special offices | The special office is vacated. sim_SetSyncParams(6, 5, 0) and the day increment set the due time to 06:05 of the next day. |  | `amt_VacateSpecialOffice` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices:26` |
+| 4 | 4 Assign special offices | step | `!hold` | 0 Retire expired rulers | Special offices are assigned. sim_SetSyncParams(0xa, 0, 0) sets the due time to 10:00 of the same day, where the cycle starts again. |  | `amt_AssignSpecialOffices` `sim_SetSyncParams` `cm_SendSetHE` | `he_RunSpecialOffices:31` |
 
 ## Events
 

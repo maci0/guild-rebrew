@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1988 420" width="1988" height="420" role="img" aria-labelledby="t d" data-machine="ui-d2-resource-cache" data-body="0 74 1988 346">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1988 420" width="1988" height="420" role="img" aria-labelledby="t d" data-machine="ui-d2-resource-cache" data-key="b007b44e0e3f" data-body="0 74 1988 346">
 <title id="t">2D resource cache entry</title><desc id="d">One 0x54 byte entry of the 2D resource table d2_FileObjTable. d2_GetResourceData loads an entry on first use through d2_Show, which first evicts the least recently stamped unreferenced entries until the entry fits under d2_ResourceCacheLimit. Shape banks are converted into surface banks on load. vfs_ShutdownResources empties every entry at the end of the game.</desc>
 <style>
 .fa-bg{fill:#0a1130}

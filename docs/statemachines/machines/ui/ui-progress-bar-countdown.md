@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | reset |  | Counting down | A timed prompt starts and the player sees a full time bar. Stores the tick and the duration, disables the bar element for input and shows 100. | `startTick = now`<br>`duration = total`<br>`pct = 100` | `d2_SetElementEnabled` `d2_SetElementValue` | `d2_group.c:50` |
-| 1 | Counting down | poll | `max(100 - (now - startTick) * 100 / duration, 0) == 0` | Expired | The elapsed ticks reached the duration: the poll returns 0. | `pct = 0` | `d2_SetElementValue` | `d2_group.c:60` |
-| 2 | Counting down | poll |  | Counting down | pct = (1 - elapsed / duration) * 100, truncated, not below 0. | `pct = max(100 - (now - startTick) * 100 / duration, 0)` | `d2_SetElementValue` | `d2_group.c:56` |
-| 3 | Expired | poll |  | Expired | Later polls keep returning 0. | `pct = 0` | `d2_SetElementValue` | `d2_group.c:60` |
-| 4 | Not started | poll |  | Not started | A poll without a reset computes from the previous countdown's globals. |  | `d2_SetElementValue` | `d2_group.c:56` |
+| 0 | any state | reset |  | Counting down | A timed prompt starts and the player sees a full time bar. Stores the tick and the duration, disables the bar element for input and shows 100. | `startTick = now`<br>`duration = total`<br>`pct = 100` | `d2_SetElementEnabled` `d2_SetElementValue` | `d2_UpdateProgressBar:7` |
+| 1 | Counting down | poll | `max(100 - (now - startTick) * 100 / duration, 0) == 0` | Expired | The elapsed ticks reached the duration: the poll returns 0. | `pct = 0` | `d2_SetElementValue` | `d2_UpdateProgressBar:17` |
+| 2 | Counting down | poll |  | Counting down | pct = (1 - elapsed / duration) * 100, truncated, not below 0. | `pct = max(100 - (now - startTick) * 100 / duration, 0)` | `d2_SetElementValue` | `d2_UpdateProgressBar:13` |
+| 3 | Expired | poll |  | Expired | Later polls keep returning 0. | `pct = 0` | `d2_SetElementValue` | `d2_UpdateProgressBar:17` |
+| 4 | Not started | poll |  | Not started | A poll without a reset computes from the previous countdown's globals. |  | `d2_SetElementValue` | `d2_UpdateProgressBar:13` |
 
 ## Events
 

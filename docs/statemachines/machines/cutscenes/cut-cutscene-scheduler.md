@@ -57,20 +57,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Planned | hour-before | `is_owner && (flags & 5) == 0 && invited == 0` | Checking participants | One hour before the event the hosting machine starts the attendance check. |  | `cut_CutsceneReady` | `cut_UpdateCutscenes.c:63` |
-| 1 | Checking participants | automatic | `ready == -1` | Planned | The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later. | `delay = delay + 5 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes.c:66` |
-| 2 | Checking participants | automatic | `ready == 0` | Planned | Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night. | `delay = delay + 30 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes.c:73` |
-| 3 | Checking participants | automatic | `has_check && check_ok == 0` | Removed | The event has lost its point, for example because the defendant died. It is cancelled on all machines. |  | `cm_RequestRemoveCutscene` | `cut_UpdateCutscenes.c:80` |
-| 4 | Checking participants | automatic |  | Announced | Everybody can attend, so the event stays on the calendar. | `invited = 1` |  | `cut_UpdateCutscenes.c:80` |
-| 5 | Planned | due | `(flags & 5) == 0` | Deciding at the due time | The time has come on a machine that does not host the event, or the host check was never needed. |  |  | `cut_UpdateCutscenes.c:92` |
-| 6 | Announced | due |  | Deciding at the due time | The planned time of an announced event is reached. |  |  | `cut_UpdateCutscenes.c:92` |
-| 7 | Deciding at the due time | automatic | `has_check == 0` | Playing | Event types without a check are always played when their time comes. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:88` |
-| 8 | Deciding at the due time | automatic | `locked_here && (flags & 0x80) != 0` | Playing | The local player is bound to this event and has to watch it. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:98` |
-| 9 | Deciding at the due time | automatic | `is_owner && (flags & 2) != 0` | Playing | Nobody here takes part, but the host must work out the result. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes.c:105` |
-| 10 | Deciding at the due time | automatic | `locked_elsewhere && invited` | Announced | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes.c:99` |
-| 11 | Deciding at the due time | automatic | `locked_elsewhere` | Planned | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes.c:99` |
-| 12 | Deciding at the due time | automatic |  | Removed | The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:111` |
-| 13 | Playing | played |  | Removed | The event is over and its calendar entry is released. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes.c:117` |
+| 0 | Planned | hour-before | `is_owner && (flags & 5) == 0 && invited == 0` | Checking participants | One hour before the event the hosting machine starts the attendance check. |  | `cut_CutsceneReady` | `cut_UpdateCutscenes:15` |
+| 1 | Checking participants | automatic | `ready == -1` | Planned | The old host cannot lead the event any more. A new host was requested, so the event is tried again five minutes later. | `delay = delay + 5 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:18` |
+| 2 | Checking participants | automatic | `ready == 0` | Planned | Somebody is still busy in another scene. The event moves by half an hour, and by nine more hours if that would be at night. | `delay = delay + 30 + (late_hour ? 540 : 0)` | `gm_AddTime` | `cut_UpdateCutscenes:25` |
+| 3 | Checking participants | automatic | `has_check && check_ok == 0` | Removed | The event has lost its point, for example because the defendant died. It is cancelled on all machines. |  | `cm_RequestRemoveCutscene` | `cut_UpdateCutscenes:32` |
+| 4 | Checking participants | automatic |  | Announced | Everybody can attend, so the event stays on the calendar. | `invited = 1` |  | `cut_UpdateCutscenes:32` |
+| 5 | Planned | due | `(flags & 5) == 0` | Deciding at the due time | The time has come on a machine that does not host the event, or the host check was never needed. |  |  | `cut_UpdateCutscenes:44` |
+| 6 | Announced | due |  | Deciding at the due time | The planned time of an announced event is reached. |  |  | `cut_UpdateCutscenes:44` |
+| 7 | Deciding at the due time | automatic | `has_check == 0` | Playing | Event types without a check are always played when their time comes. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes:40` |
+| 8 | Deciding at the due time | automatic | `locked_here && (flags & 0x80) != 0` | Playing | The local player is bound to this event and has to watch it. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes:50` |
+| 9 | Deciding at the due time | automatic | `is_owner && (flags & 2) != 0` | Playing | Nobody here takes part, but the host must work out the result. |  | `cut_ExecuteCutscene` | `cut_UpdateCutscenes:57` |
+| 10 | Deciding at the due time | automatic | `locked_elsewhere && invited` | Announced | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes:51` |
+| 11 | Deciding at the due time | automatic | `locked_elsewhere` | Planned | The local player belongs to this event but is still bound to another one. Nothing is played or freed; the entry is tried again on the next frame. |  |  | `cut_UpdateCutscenes:51` |
+| 12 | Deciding at the due time | automatic |  | Removed | The local player does not take part with flag 128, and this machine is not the owner of a flag 2 event, so the entry is dropped without being shown. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes:63` |
+| 13 | Playing | played |  | Removed | The event is over and its calendar entry is released. |  | `cut_FreeCutscene` | `cut_UpdateCutscenes:69` |
 
 ## Events
 
@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - The model shows one entry. The real function handles all 96 entries in one call.
-- An entry with field +4 (done) already set starts 60 minutes early, because line 113 compares with the shifted time. This field can also be set over the network; that path is not modelled.
+- An entry with field +4 (done) already set starts 60 minutes early, because cut_UpdateCutscenes:66 compares with the shifted time. This field can also be set over the network; that path is not modelled.
 - Field +0x28 is set only by cm_ExCutsceneReady (command_c/command.c:14577, RELOC in GOLDTL 0x004cd590), the handler of the ready command that cut_CutsceneReady sends and waits for. That handler also writes the event id into each participant's cutscene_id. The model sets the field at the end of the successful check, which is when cut_CutsceneReady returns 1. If the server rejects the command (cm_ChkCutsceneReady finds a participant bound to another event) the handler leaves +0x28 at 0, cut_CutsceneReady returns 0 and the event is postponed by 30 minutes.

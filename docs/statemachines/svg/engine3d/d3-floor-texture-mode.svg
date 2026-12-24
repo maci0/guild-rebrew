@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="d3-floor-texture-mode" data-body="0 74 420 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="d3-floor-texture-mode" data-key="345377f433e1" data-body="0 74 420 272">
 <title id="t">GOLD floor texture mode switch</title><desc id="d">A global byte (GOLD 0x0063373c) holds the floor texture mode, set from the floor mipmapping option. A change reloads the floor texture slot and refreshes the textures of the current floor and of every other scene context floor.</desc>
 <style>
 .fa-bg{fill:#0a1130}

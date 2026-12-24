@@ -57,17 +57,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0 && (allowed & 0x10) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowLagerOptions` | `d2_RunTutorialSchmiedeHud.c:72` |
-| 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud.c:72` |
-| 2 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0 && (allowed & 0x20) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 2` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_RunProduktionDialog` | `d2_RunTutorialSchmiedeHud.c:75` |
-| 3 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud.c:75` |
-| 4 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0 && (allowed & 0x100) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 3` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_RunTutorialSchmiedeHud.c:78` |
-| 5 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud.c:78` |
-| 6 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0 && (allowed & 0x40) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 4` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowPersonalbuch` | `d2_RunTutorialSchmiedeHud.c:81` |
-| 7 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud.c:81` |
-| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0 && (allowed & 0x80) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_OpenMeisterbriefDialog` | `d2_RunTutorialSchmiedeHud.c:84` |
-| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud.c:84` |
-| 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTutorialSchmiedeHud.c:35` |
+| 0 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x400) != 0 && (allowed & 0x10) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 1` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowLagerOptions` | `d2_RunTutorialSchmiedeHud:52` |
+| 1 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:52` |
+| 2 | Frame loop: hotspots registered | click-prod | `(uiFlags & 0x200) != 0 && (allowed & 0x20) != 0` | In d2_RunProduktionDialog | The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens d2_RunProduktionDialog on top of the room view. | `opened = 2` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_RunProduktionDialog` | `d2_RunTutorialSchmiedeHud:55` |
+| 3 | In d2_RunProduktionDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:55` |
+| 4 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x400) != 0 && (allowed & 0x100) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 3` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_RunTutorialSchmiedeHud:58` |
+| 5 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:58` |
+| 6 | Frame loop: hotspots registered | click-personal | `(uiFlags & 0x400) != 0 && (allowed & 0x40) != 0` | In d2_ShowPersonalbuch | The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view. | `opened = 4` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_ShowPersonalbuch` | `d2_RunTutorialSchmiedeHud:61` |
+| 7 | In d2_ShowPersonalbuch | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:61` |
+| 8 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0 && (allowed & 0x80) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 5` | `d2_IsTutorialActionAllowed` `RegisterStatusText` `d2_OpenMeisterbriefDialog` | `d2_RunTutorialSchmiedeHud:64` |
+| 9 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunTutorialSchmiedeHud:64` |
+| 10 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunTutorialSchmiedeHud:15` |
 
 ## Events
 
@@ -97,5 +97,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_ClearStatusTextSlots runs again after the loop ends (line 88).
+- d2_ClearStatusTextSlots runs again after the loop ends (d2_RunTutorialSchmiedeHud:69).
 - d2_OpenContactEinkaufPanel(e) runs at the end of every frame.

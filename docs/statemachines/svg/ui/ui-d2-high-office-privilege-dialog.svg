@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581 398" width="1581" height="398" role="img" aria-labelledby="t d" data-machine="ui-d2-high-office-privilege-dialog" data-body="0 74 1581 324">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581 398" width="1581" height="398" role="img" aria-labelledby="t d" data-machine="ui-d2-high-office-privilege-dialog" data-key="191f66b3cc83" data-body="0 74 1581 324">
 <title id="t">High office privilege entry</title><desc id="d">Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title.</desc>
 <style>
 .fa-bg{fill:#0a1130}

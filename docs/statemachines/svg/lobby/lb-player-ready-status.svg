@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 498" width="678" height="498" role="img" aria-labelledby="t d" data-machine="lb-player-ready-status" data-body="0 74 678 424">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 498" width="678" height="498" role="img" aria-labelledby="t d" data-machine="lb-player-ready-status" data-key="56dbd0b87925" data-body="0 74 678 424">
 <title id="t">Ready request handling</title><desc id="d">Server handler of lobby request 1. It accepts a ready value of 0 or 1 from a joined player for its own id, stores it in the player's lobby record and the slot's flag 0x800, and tells every lobby member.</desc>
 <style>
 .fa-bg{fill:#0a1130}

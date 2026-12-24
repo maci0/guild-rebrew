@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2368 1994" width="2368" height="1994" role="img" aria-labelledby="t d" data-machine="action-pruegel" data-body="0 74 2368 1920">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2368 1994" width="2368" height="1994" role="img" aria-labelledby="t d" data-machine="action-pruegel" data-key="9a9074432efd" data-body="0 74 2368 1920">
 <title id="t">Pruegel (hired beating) action</title><desc id="d">Runs action kind 0x1a, Pruegel (pay a thug to beat up a person). The record waits for the thug character to be allocated, walks him to the victim's building, checks for a nearby patrol and resolves the beating by a skill check, then removes him. Only a thug released by a patrol (state 9) is sent home first; after a beating no walk is started, so state 5 normally finds him standing and ends the action. Each he_RunPruegel call handles the current action_state. Kind 0x1a is HE_PRUEGEL (beating) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

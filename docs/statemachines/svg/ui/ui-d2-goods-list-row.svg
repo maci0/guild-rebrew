@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654 540" width="654" height="540" role="img" aria-labelledby="t d" data-machine="ui-d2-goods-list-row" data-body="0 74 654 466">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654 540" width="654" height="540" role="img" aria-labelledby="t d" data-machine="ui-d2-goods-list-row" data-key="e70c877def79" data-body="0 74 654 466">
 <title id="t">Goods list row</title><desc id="d">One of the 16 rows of the goods list that the money exchange, Geldleihe exchange, money info and player stats dialogs keep for a goods store. Each row holds an icon element with an amount slider, a label element, the goods type (key), the amount chosen on the slider and the amount in store. d2_PopulateInventoryGrid claims a free row for every goods type in the store, refreshes the amount and label, frees a row when its goods are gone, and in selection mode lets only one row hold a chosen amount. After any row was claimed or freed d2_LayoutEntityList sorts the rows by name.</desc>
 <style>
 .fa-bg{fill:#0a1130}

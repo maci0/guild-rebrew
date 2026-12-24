@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 1282" width="761" height="1282" role="img" aria-labelledby="t d" data-machine="net-connect-tcp" data-body="0 74 761 1208">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 761 1282" width="761" height="1282" role="img" aria-labelledby="t d" data-machine="net-connect-tcp" data-key="85bf5888918d" data-body="0 74 761 1208">
 <title id="t">nt_ConnectTcp connect sequence</title><desc id="d">Opens the non blocking TCP socket to the server: reset state, start winsock, create the socket, set five options, resolve the host, start the connect and wait for it with up to 16 select calls of 500 ms.</desc>
 <style>
 .fa-bg{fill:#0a1130}

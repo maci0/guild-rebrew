@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 914" width="462" height="914" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-mission-warning" data-body="0 74 462 840">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 914" width="462" height="914" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-mission-warning" data-key="5f4fe23315a0" data-body="0 74 462 840">
 <title id="t">Mission pick with multiplayer warning</title><desc id="d">Seeds the random generator, picks a random mission entry for the selected mission index and, with more than one player, asks for confirmation. An accepted pick opens the mission description.</desc>
 <style>
 .fa-bg{fill:#0a1130}

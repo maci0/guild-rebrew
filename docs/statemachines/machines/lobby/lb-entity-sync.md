@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Look up the player | A client wants to know the lobby entry of a player. |  |  | `lobbycommands.c:384` |
-| 1 | Look up the player | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:386` |
-| 2 | Look up the player | automatic | `found` | Record sent | The player exists. Its record is copied into the answer, which goes back to the sender only. | `reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:405` |
-| 3 | Look up the player | automatic |  | Refused | No player has this id, for example because it just left. | `reply = 2` | `srv_PutConnSCommand` | `lobbycommands.c:411` |
-| 4 | Record sent | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:406` |
-| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:412` |
+| 0 | Idle | request |  | Look up the player | A client wants to know the lobby entry of a player. |  |  | `lb_HandleEntitySync:9` |
+| 1 | Look up the player | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` | `srv_PutConnSCommand` | `lb_HandleEntitySync:11` |
+| 2 | Look up the player | automatic | `found` | Record sent | The player exists. Its record is copied into the answer, which goes back to the sender only. | `reply = 1` | `srv_PutConnSCommand` | `lb_HandleEntitySync:30` |
+| 3 | Look up the player | automatic |  | Refused | No player has this id, for example because it just left. | `reply = 2` | `srv_PutConnSCommand` | `lb_HandleEntitySync:36` |
+| 4 | Record sent | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_HandleEntitySync:31` |
+| 5 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lb_HandleEntitySync:37` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 832" width="501" height="832" role="img" aria-labelledby="t d" data-machine="ui-d2-buergerrecht-dialog" data-body="0 74 501 758">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 832" width="501" height="832" role="img" aria-labelledby="t d" data-machine="ui-d2-buergerrecht-dialog" data-key="123a1435dece" data-body="0 74 501 758">
 <title id="t">Buergerrecht purchase dialog</title><desc id="d">Town hall dialog that sells the Buergerrecht (citizenship) for 0x3e80. Any button closes it; the accept button also pays and grants the right when the stock check passes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Look up attacker, target and record | Spies have come back from a building and their findings arrive. |  | `gm_SearchTable67` | `command.c:14814` |
-| 1 | Look up attacker, target and record | automatic | `!attacker_ok \|\| !target_ok` | Rejected, returns 1 | The spied building or the spies' home building no longer exists. | `ret = 1` |  | `command.c:14816` |
-| 2 | Look up attacker, target and record | automatic | `exists` | Existing record reused | The building was spied on before. |  |  | `command.c:14825` |
-| 3 | Look up attacker, target and record | automatic | `!alloc_ok` | Rejected, returns 1 | A new record was needed and could not be allocated. | `ret = 1` |  | `command.c:14830` |
-| 4 | Look up attacker, target and record | automatic |  | New record allocated | First spying run against this building. | `level = 0` | `gm_AllocObjekt` | `command.c:14828` |
-| 5 | New record allocated | return |  | Record updated | The knowledge of this run is added to the report's level, at most 100. | `level = min(level + delta, 100)`<br>`ret = 0` |  | `command.c:14834` |
-| 6 | Existing record reused | return |  | Record updated | The knowledge of this run is added to the existing level, at most 100. | `level = min(level + delta, 100)`<br>`ret = 0` |  | `command.c:14834` |
-| 7 | Record updated | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:14843` |
-| 8 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:14816` |
+| 0 | Idle | exec |  | Look up attacker, target and record | Spies have come back from a building and their findings arrive. |  | `gm_SearchTable67` | `cm_ExUpdateWarEvent:15` |
+| 1 | Look up attacker, target and record | automatic | `!attacker_ok \|\| !target_ok` | Rejected, returns 1 | The spied building or the spies' home building no longer exists. | `ret = 1` |  | `cm_ExUpdateWarEvent:17` |
+| 2 | Look up attacker, target and record | automatic | `exists` | Existing record reused | The building was spied on before. |  |  | `cm_ExUpdateWarEvent:26` |
+| 3 | Look up attacker, target and record | automatic | `!alloc_ok` | Rejected, returns 1 | A new record was needed and could not be allocated. | `ret = 1` |  | `cm_ExUpdateWarEvent:31` |
+| 4 | Look up attacker, target and record | automatic |  | New record allocated | First spying run against this building. | `level = 0` | `gm_AllocObjekt` | `cm_ExUpdateWarEvent:29` |
+| 5 | New record allocated | return |  | Record updated | The knowledge of this run is added to the report's level, at most 100. | `level = min(level + delta, 100)`<br>`ret = 0` |  | `cm_ExUpdateWarEvent:35` |
+| 6 | Existing record reused | return |  | Record updated | The knowledge of this run is added to the existing level, at most 100. | `level = min(level + delta, 100)`<br>`ret = 0` |  | `cm_ExUpdateWarEvent:35` |
+| 7 | Record updated | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExUpdateWarEvent:44` |
+| 8 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ExUpdateWarEvent:17` |
 
 ## Events
 
@@ -77,7 +77,7 @@ stateDiagram-v2
 | `exists` | input | bool | 0 |  | A report 0xca on this spied building is already in the home building's object list. |
 | `alloc_ok` | input | bool | 1 |  | gm_AllocObjekt succeeded. |
 | `delta` | input | int | 30 | 0..255 | Byte at +0x33: knowledge gained by this spying run: number of spies * their average skill 2 (at least 42) * 0.25 / the spied building's protection level, plus a random -2..1, kept within 2..100 (he_RunGebSpionage). |
-| `level` | internal | int | 0 | 0..100 | Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff.c:164), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog.c:136). |
+| `level` | internal | int | 0 | 0..100 | Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff:124), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog:71). |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources
@@ -89,6 +89,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ExAllocWarEvent: command.c:15011-15064, same steps. It also writes gm_NextEntityId into the packet at +0x10 so that clients allocate the same id.
+- Server twin cm_ExAllocWarEvent: cm_ExAllocWarEvent:1-54, same steps. It also writes gm_NextEntityId into the packet at +0x10 so that clients allocate the same id.
 - The level byte is added as an unsigned 8 bit value and then capped, so a sum above 255 wraps before the cap.
 - The only sender is he_RunGebSpionage (GOLDTL 0x0056aef0; C read, not compared with native) through cm_RequestAllocWarEvent, after spies return from a building: +0x14 is the spies' home building, +0x18 the date, +0x26 the spied building, +0x2a a tenth of its owner's wealth (capped at 160000), +0x2e the goods value of its store, +0x32 its technology effect 7 and +0x33 the knowledge gained. The handler never stores the wealth figure at +0x2a: object +0x2e stays unwritten on both server and client. The names war event, attacker and target are inherited.

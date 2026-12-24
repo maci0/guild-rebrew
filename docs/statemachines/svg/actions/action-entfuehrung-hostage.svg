@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1339 580" width="1339" height="580" role="img" aria-labelledby="t d" data-machine="action-entfuehrung-hostage" data-body="0 74 1339 506">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1339 580" width="1339" height="580" role="img" aria-labelledby="t d" data-machine="action-entfuehrung-hostage" data-key="364f19343854" data-body="0 74 1339 506">
 <title id="t">Entfuehrung hostage (held kidnap victim) action, kind 0x3d</title><desc id="d">Lives as long as a kidnap victim (+0xac) is held in the hideout building (+0xb0). While the victim's hostage counter (entity byte +0x1b1) is above 0 each call takes 2 action points from the hideout owner (he_RegisterApEvent), posts text 0x19c2 and, when the building owner has flag bit 0 at +0x1b4, queues a Loesegeld (ransom) action 0x3e sized from the victim's wealth. When the counter is 0 the victim is told (0x19da), sent home and the building's hostage field +0x65 is cleared. Kind 0x3d is HE_SPIELER_ENTFUEHRT (player character kidnapped) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

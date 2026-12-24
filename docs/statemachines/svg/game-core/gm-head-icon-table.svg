@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 769 332" width="769" height="332" role="img" aria-labelledby="t d" data-machine="gm-head-icon-table" data-body="0 74 769 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 769 332" width="769" height="332" role="img" aria-labelledby="t d" data-machine="gm-head-icon-table" data-key="19c2f4def8bf" data-body="0 74 769 258">
 <title id="t">Character name table lifecycle</title><desc id="d">Client only. gm_HeadIconEntries is a heap table of 48-byte name entries with gm_HeadIconCount entries. init_LoadCharacterNames builds it in two passes over the character names file, gm_FreeHeadIconTable releases it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

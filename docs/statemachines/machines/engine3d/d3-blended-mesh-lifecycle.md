@@ -47,16 +47,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No blended mesh | attach | `animated_model` | Blended mesh exists | Attaching an animation creates the blend target in advance. |  | `d3_CreateObjectMesh` | `d3_anim_frames.c:1234` |
+| 0 | No blended mesh | attach | `animated_model` | Blended mesh exists | Attaching an animation creates the blend target in advance. |  | `d3_CreateObjectMesh` | `d3_AttachAnimationToContext:81` |
 | 1 | No blended mesh | draw | `object_animated && animated_model` | Blended mesh exists | The first draw of an animated object creates the mesh (also after a device reset dropped it) and fills it. |  | `d3_CreateObjectMesh` `d3_BlendMeshVertices` | `0x00436995` |
 | 2 | No blended mesh | draw |  | No blended mesh | A static object or a model without blending draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
 | 3 | Blended mesh exists | draw | `object_animated && lock_ok` | Blended mesh exists | The vertex buffer is locked, filled with the blended pose and unlocked; the blended mesh is drawn. | returns `blended mesh` | `d3_BlendMeshVertices` | `0x004369d9` |
 | 4 | Blended mesh exists | draw | `object_animated` | Blended mesh exists | The lock failed, so the blended mesh is drawn with its previous contents. | returns `blended mesh` |  | `0x004369e7` |
 | 5 | Blended mesh exists | draw |  | Blended mesh exists | A non-animated object of the same model still draws the original mesh. | returns `original mesh` |  | `0x004369ee` |
-| 6 | Blended mesh exists | attach |  | Blended mesh exists | The blend target already exists. |  |  | `d3_anim_frames.c:1233` |
-| 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects.c:35` |
-| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh.c:60` |
-| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_FreeTracked` | `d3_ReleaseAGFMesh.c:56` |
+| 6 | Blended mesh exists | attach |  | Blended mesh exists | The blend target already exists. |  |  | `d3_AttachAnimationToContext:80` |
+| 7 | Blended mesh exists | device-reset |  | No blended mesh | Device loss releases the blended mesh of every model; it is created again on the next animated draw. |  | `Release` | `d3_ResetDeviceObjects:11` |
+| 8 | Blended mesh exists | free-model |  | Model freed | Unloading a model with flag 2 at +0x2a1 releases the blended mesh and frees the blend data. |  | `Release` `m_FreeTracked` | `d3_ReleaseAGFMesh:38` |
+| 9 | No blended mesh | free-model |  | Model freed | A model without a blended mesh is freed. |  | `m_FreeTracked` | `d3_ReleaseAGFMesh:34` |
 
 ## Events
 

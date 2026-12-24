@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 807 406" width="807" height="406" role="img" aria-labelledby="t d" data-machine="history-signed-person-command" data-body="0 74 807 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 807 406" width="807" height="406" role="img" aria-labelledby="t d" data-machine="history-signed-person-command" data-key="4921b60ec302" data-body="0 74 807 332">
 <title id="t">Chronicle gain or loss of a person</title><desc id="d">The commands VERMOEGEN (here: the cash a person holds) and ANSEHEN_BEI_AMTSTRAEGERN (reputation with office holders) give something to the person in the named slot or take it away. Both read -PLUS_&lt;n&gt; or -MINUS_&lt;n&gt;.</desc>
 <style>
 .fa-bg{fill:#0a1130}

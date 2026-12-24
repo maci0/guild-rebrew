@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591 692" width="591" height="692" role="img" aria-labelledby="t d" data-machine="script-command-call" data-body="0 74 591 618">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591 692" width="591" height="692" role="img" aria-labelledby="t d" data-machine="script-command-call" data-key="df1ad3b36c17" data-body="0 74 591 618">
 <title id="t">Script engine command call</title><desc id="d">evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_InvokeExternalCommand on later steps until the command stops asking.</desc>
 <style>
 .fa-bg{fill:#0a1130}

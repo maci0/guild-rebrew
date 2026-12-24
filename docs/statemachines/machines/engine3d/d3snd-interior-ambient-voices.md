@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No ambience | play |  | Ambience recorded | The first ambient sound starts and its handle is recorded. | `count++` | `sb_PlayVoice` | `d3snd_PlayAmbientVoice.c:15` |
-| 1 | Ambience recorded | play | `count < 16` | Ambience recorded | Another sound starts and is recorded. | `count++` | `sb_PlayVoice` | `d3snd_PlayAmbientVoice.c:15` |
-| 2 | Ambience recorded | play | `count >= 16` | Ambience recorded | The list is full: the sound still starts but is not recorded, so cleanup will not stop it. |  | `sb_PlayVoice` | `d3snd_PlayAmbientVoice.c:14` |
-| 3 | Ambience recorded | stop-all |  | No ambience | Every recorded sound is stopped and its slot cleared. | `count = 0` | `sb_StopVoice` | `d3snd_StopAllAmbientVoices.c:14` |
-| 4 | No ambience | stop-all |  | No ambience | Nothing is recorded, so nothing is stopped. |  |  | `d3snd_StopAllAmbientVoices.c:12` |
+| 0 | No ambience | play |  | Ambience recorded | The first ambient sound starts and its handle is recorded. | `count++` | `sb_PlayVoice` | `d3snd_PlayAmbientVoice:7` |
+| 1 | Ambience recorded | play | `count < 16` | Ambience recorded | Another sound starts and is recorded. | `count++` | `sb_PlayVoice` | `d3snd_PlayAmbientVoice:7` |
+| 2 | Ambience recorded | play | `count >= 16` | Ambience recorded | The list is full: the sound still starts but is not recorded, so cleanup will not stop it. |  | `sb_PlayVoice` | `d3snd_PlayAmbientVoice:6` |
+| 3 | Ambience recorded | stop-all |  | No ambience | Every recorded sound is stopped and its slot cleared. | `count = 0` | `sb_StopVoice` | `d3snd_StopAllAmbientVoices:7` |
+| 4 | No ambience | stop-all |  | No ambience | Nothing is recorded, so nothing is stopped. |  |  | `d3snd_StopAllAmbientVoices:5` |
 
 ## Events
 
@@ -67,6 +67,6 @@ stateDiagram-v2
 
 ## Notes
 
-- sb_PlayVoice gets pan 0x3f and 1 as its sixth argument (d3snd_PlayAmbientVoice.c:13); sb_PlayVoice (RELOC) passes the sixth argument to sb_StartVoice as fade_in, so every ambient voice starts at volume 0, sets fade flag 1 and records the fade start tick (sb_StartVoice.c:77-80); its loop count argument is 0. The third argument of d3snd_PlayAmbientVoice, named pitch, reaches sb_StartVoice as the repeat interval: when it is not 0 the sample loop count is set to 1 and the voice stores it as repeat_interval (sb_StartVoice.c:86-89).
+- sb_PlayVoice gets pan 0x3f and 1 as its sixth argument (d3snd_PlayAmbientVoice:5); sb_PlayVoice (RELOC) passes the sixth argument to sb_StartVoice as fade_in, so every ambient voice starts at volume 0, sets fade flag 1 and records the fade start tick (sb_StartVoice:57-60); its loop count argument is 0. The third argument of d3snd_PlayAmbientVoice, named pitch, reaches sb_StartVoice as the repeat interval: when it is not 0 the sample loop count is set to 1 and the voice stores it as repeat_interval (sb_StartVoice:66-69).
 - Counterparts (all RELOC): d3snd_PlayAmbientVoice GOLD 0x00512820, GOLDTL 0x00515f60, GOLDDETL 0x005009d0; d3snd_StopAllAmbientVoices GOLD 0x005128c0, GOLDTL 0x00516000, GOLDDETL 0x00500a70.
 - A sound started while 16 handles are recorded is not stopped by d3snd_StopAllAmbientVoices.

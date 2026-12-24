@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Pass with sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `server.c:136` |
-| 1 | Pass with sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `server.c:136` |
-| 2 | Pass without sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `server.c:136` |
-| 3 | Pass without sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `server.c:136` |
-| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:470` |
-| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `server.c:470` |
+| 0 | Pass with sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
+| 1 | Pass with sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
+| 2 | Pass without sleep | pass | `count % 0x10 == 0` | Pass with sleep | Every sixteenth pass the loop pauses. | `count++`<br>`sleeps++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
+| 3 | Pass without sleep | pass |  | Pass without sleep | The other fifteen passes run without a pause. | `count++` |  | `SERVERDE.SRV_TRANSFER_SLEEP:2` |
+| 4 | Pass with sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:253` |
+| 5 | Pass without sleep | reset |  | Pass with sleep | A new transfer phase starts counting from zero. | `count = 0` |  | `ServerMainThread:253` |
 
 ## Events
 
@@ -70,4 +70,4 @@ stateDiagram-v2
 ## Notes
 
 - The counter is not reset between the send loop and the allocation loop.
-- English server.dll: SRV_TRANSFER_SLEEP is Sleep(0x1e) (server.c:140).
+- English server.dll: SRV_TRANSFER_SLEEP is Sleep(0x1e) (SRV_TRANSFER_SLEEP:1).

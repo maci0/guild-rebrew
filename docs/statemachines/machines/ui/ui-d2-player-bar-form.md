@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 No player bar | init | `load_ok` | Player bar shown | A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected. | `info_visible = info_panel ? 0 : info_visible` | `d2_LoadForm` `d2_SetForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar.c:52` |
-| 1 | -1 No player bar | init |  | -1 No player bar | The form could not be loaded. The C body still writes control fields through the invalid id before this test. |  |  | `d2_InitPlayerBar.c:69` |
-| 2 | Player bar shown | init |  | Player bar shown | The bar already exists, so the call does nothing. |  |  | `d2_InitPlayerBar.c:49` |
-| 3 | Player bar shown | restore |  | -1 No player bar | The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog.c:18` |
-| 4 | -1 No player bar | restore |  | -1 No player bar | Restore without a bar still runs the same calls. d2_DestroyForm receives -1. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog.c:18` |
+| 0 | -1 No player bar | init | `load_ok` | Player bar shown | A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected. | `info_visible = info_panel ? 0 : info_visible` | `d2_LoadForm` `d2_SetForm` `d2_GetWindowListItem` `d2_SetFormVisibility` `d2_AddWindowImage` | `d2_InitPlayerBar:10` |
+| 1 | -1 No player bar | init |  | -1 No player bar | The form could not be loaded. The C body still writes control fields through the invalid id before this test. |  |  | `d2_InitPlayerBar:27` |
+| 2 | Player bar shown | init |  | Player bar shown | The bar already exists, so the call does nothing. |  |  | `d2_InitPlayerBar:7` |
+| 3 | Player bar shown | restore |  | -1 No player bar | The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog:3` |
+| 4 | -1 No player bar | restore |  | -1 No player bar | Restore without a bar still runs the same calls. d2_DestroyForm receives -1. | `info_visible = info_panel ? 1 : info_visible` | `d2_DestroyForm` `ResetDisplayCounters` `d2_SetFormVisibility` `d2_UpdateSelectionPanels` | `d2_RestoreHudAfterDialog:3` |
 
 ## Events
 

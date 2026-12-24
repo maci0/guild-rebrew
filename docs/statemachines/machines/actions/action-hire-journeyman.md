@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_ResolveEntityById` `he_FreeAction` | `he_RunHireJourneymanAction.c:32` |
-| 1 | 0 Waiting for worker | tick | `target_found && !cmd_done` | 0 Waiting for worker | The new journeyman has not been created yet, so the building keeps waiting. The assign worker command at +0xbc is still pending; the next check is 4 minutes later. |  | `gm_AddTime` `cm_GetCommandStatus` | `he_RunHireJourneymanAction.c:34` |
-| 2 | 0 Waiting for worker | tick | `target_found && cmd_done` | Freed | If a worker record came back it walks to the building (ch_StartMovement, tag "RndGeselle") and the message is posted. The record is freed in both cases. | `message_shown = worker_created` | `cm_GetCommandResult` `ch_StartMovement` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHireJourneymanAction.c:66` |
-| 3 | -2 Aborted | tick |  | Freed | The hire was aborted from outside; the record is freed and no journeyman message is shown. | `aborted = 1` | `he_FreeAction` | `he_RunHireJourneymanAction.c:32` |
-| 4 | 0 Waiting for worker | cancel |  | -2 Aborted | The hire is called off before the journeyman exists. Code outside this function writes -2; the scheduler does so when the acting house is gone or dead. |  |  | `he_RunHireJourneymanAction.c:31` |
+| 0 | 0 Waiting for worker | tick | `!target_found` | Freed | Building gone: free. The function does not return here; see notes. | `aborted = 1` | `gm_ResolveEntityById` `he_FreeAction` | `he_RunHireJourneymanAction:16` |
+| 1 | 0 Waiting for worker | tick | `target_found && !cmd_done` | 0 Waiting for worker | The new journeyman has not been created yet, so the building keeps waiting. The assign worker command at +0xbc is still pending; the next check is 4 minutes later. |  | `gm_AddTime` `cm_GetCommandStatus` | `he_RunHireJourneymanAction:18` |
+| 2 | 0 Waiting for worker | tick | `target_found && cmd_done` | Freed | If a worker record came back it walks to the building (ch_StartMovement, tag "RndGeselle") and the message is posted. The record is freed in both cases. | `message_shown = worker_created` | `cm_GetCommandResult` `ch_StartMovement` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunHireJourneymanAction:50` |
+| 3 | -2 Aborted | tick |  | Freed | The hire was aborted from outside; the record is freed and no journeyman message is shown. | `aborted = 1` | `he_FreeAction` | `he_RunHireJourneymanAction:16` |
+| 4 | 0 Waiting for worker | cancel |  | -2 Aborted | The hire is called off before the journeyman exists. Code outside this function writes -2; the scheduler does so when the acting house is gone or dead. |  |  | `he_RunHireJourneymanAction:15` |
 
 ## Events
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 
 ## Notes
 
-- After the he_FreeAction at he_RunHireJourneymanAction.c:32 the function continues into the second test on the record he_FreeAction has zeroed: action_state now reads 0 and +0xbc reads 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_FormatTextBuffer gets a null target, and he_FreeAction runs a second time on the zeroed record (line 65), which decrements he_ActiveActionCount again. The machine shows one free.
+- After the he_FreeAction at he_RunHireJourneymanAction:16 the function continues into the second test on the record he_FreeAction has zeroed: action_state now reads 0 and +0xbc reads 0, so the test asks cm_GetCommandStatus(0) whatever the old state (-2 included) and command were. When command slot 0 reports done, cm_GetCommandResult(0) may yield a record that is sent to building id 0, io_FormatTextBuffer gets a null target, and he_FreeAction runs a second time on the zeroed record (he_RunHireJourneymanAction:50), which decrements he_ActiveActionCount again. The machine shows one free.
 - action_state -1 is not tested: with -1 the function only reschedules itself.
-- he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle.c:23).
+- he_AllocRndGeselle sets the first wake-up to now + 6 minutes and calls cm_RequestAssignWorker(building, 0, prototype role +0x22f, 0). It frees the record when the building is missing but then continues with a null building pointer (he_AllocRndGeselle:8).
 - he_RunHireJourneymanAction: GOLD 0x005481e0, GOLDDE 0x00547f90, GOLDTL 0x00550150 and GOLDDETL 0x005365f0.

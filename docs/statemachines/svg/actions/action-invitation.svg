@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1993 1087" width="1993" height="1087" role="img" aria-labelledby="t d" data-machine="action-invitation" data-body="0 74 1993 1013">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1993 1087" width="1993" height="1087" role="img" aria-labelledby="t d" data-machine="action-invitation" data-key="c659955b6814" data-body="0 74 1993 1013">
 <title id="t">Invitation (Fest guest invitation) event</title><desc id="d">Runs event kind 54, the invitation one house receives to another house's Fest (feast). State 0 opens the invitation popup for a player guest, state 1 waits up to the deadline at +0x52 for the accept or decline button, state 2 lets ai_CheckFavorRankAcceptance answer. A non-player guest is forced into state 2 on every call. Accepting notifies the host; declining also removes the guest from the guest list. Kind 0x36 is HE_FEST_MSG (feast message) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

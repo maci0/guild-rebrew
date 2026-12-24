@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1547 964" width="1547" height="964" role="img" aria-labelledby="t d" data-machine="ch-walk-on-path-58" data-body="0 74 1547 890">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1547 964" width="1547" height="964" role="img" aria-labelledby="t d" data-machine="ch-walk-on-path-58" data-key="f7bcdbf86bca" data-body="0 74 1547 890">
 <title id="t">Walk on path action, variant 58</title><desc id="d">Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body.</desc>
 <style>
 .fa-bg{fill:#0a1130}

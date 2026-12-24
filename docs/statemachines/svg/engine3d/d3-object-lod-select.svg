@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 462" width="1047" height="462" role="img" aria-labelledby="t d" data-machine="d3-object-lod-select" data-body="0 74 1047 388">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1047 462" width="1047" height="462" role="img" aria-labelledby="t d" data-machine="d3-object-lod-select" data-key="371dc4a143b9" data-body="0 74 1047 388">
 <title id="t">Object LOD page selection</title><desc id="d">d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 799 678" width="799" height="678" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-prompt" data-body="0 74 799 604">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 799 678" width="799" height="678" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-prompt" data-key="d31c1f06f05b" data-body="0 74 799 604">
 <title id="t">Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)</title><desc id="d">The city asks a house for a donation of 3 percent of its wealth. Kind 0x54 (84), HE_EVT_SPENDE (donation) in he_ActionNames; the function name he_RunMeisterpruefungPrompt does not fit. From the start time at +0x44 on it shows a popup with text 0x10b1. Accept moves the credits from the house to the city and raises the office holders' favor by 8; decline lowers it by 6.</desc>
 <style>
 .fa-bg{fill:#0a1130}

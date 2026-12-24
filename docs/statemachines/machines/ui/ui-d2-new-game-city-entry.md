@@ -49,14 +49,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Main menu | start-local-session |  | Player count dialog | The player count dialog opens. |  | `d2_ChoosePlayerCount` | `d2_StartLocalSessionSetup.c:48` |
-| 1 | Player count dialog | count-chosen |  | City choice (local session) | The menu backdrop is released and the city choice opens. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_StartLocalSessionSetup.c:49` |
-| 2 | Player count dialog | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup.c:76` |
-| 3 | City choice (local session) | city-chosen |  | Game setup continues | The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set. | `ret = 1` | `d3_SetViewport` | `d2_StartLocalSessionSetup.c:51` |
-| 4 | City choice (local session) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup.c:76` |
-| 5 | Main menu | start-single-player |  | City choice (single player) | Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1. |  | `d2_SetOverlayAnimation` `d2_RunChooseCityDialog` | `d2_StartSinglePlayerChooseCity.c:17` |
-| 6 | City choice (single player) | city-chosen |  | Game setup continues | The city dialog's nonzero result is passed on to the caller unchanged (the model uses 1). | `ret = 1` |  | `d2_StartSinglePlayerChooseCity.c:25` |
-| 7 | City choice (single player) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartSinglePlayerChooseCity.c:22` |
+| 0 | Main menu | start-local-session |  | Player count dialog | The player count dialog opens. |  | `d2_ChoosePlayerCount` | `d2_StartLocalSessionSetup:3` |
+| 1 | Player count dialog | count-chosen |  | City choice (local session) | The menu backdrop is released and the city choice opens. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_StartLocalSessionSetup:4` |
+| 2 | Player count dialog | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:31` |
+| 3 | City choice (local session) | city-chosen |  | Game setup continues | The network save path is built from the city and player name, the host is set to 127.0.0.1, mask 0x10 of gm_ClientModeFlags is set, the session record is published with slot state 0x3f and the 3D viewport is set. | `ret = 1` | `d3_SetViewport` | `d2_StartLocalSessionSetup:6` |
+| 4 | City choice (local session) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartLocalSessionSetup:31` |
+| 5 | Main menu | start-single-player |  | City choice (single player) | Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1. |  | `d2_SetOverlayAnimation` `d2_RunChooseCityDialog` | `d2_StartSinglePlayerChooseCity:5` |
+| 6 | City choice (single player) | city-chosen |  | Game setup continues | The city dialog's nonzero result is passed on to the caller unchanged (the model uses 1). | `ret = 1` |  | `d2_StartSinglePlayerChooseCity:13` |
+| 7 | City choice (single player) | back |  | Main menu | The screen is cleared and the menu backdrop is shown again. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_StartSinglePlayerChooseCity:10` |
 
 ## Events
 

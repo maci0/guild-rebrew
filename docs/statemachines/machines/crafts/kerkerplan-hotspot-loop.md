@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in the loop | enter |  | Hotspot offered | The visit starts. Old status texts are cleared. |  | `d2_ClearStatusTextSlots` | `lc_location.c:28` |
-| 1 | Hotspot offered | frame | `loop_alive` | Hotspot offered | Another frame passes with the hotspot on screen. |  | `main_RunFrameLoop` `RegisterStatusText` | `lc_location.c:30` |
-| 2 | Hotspot offered | frame |  | Not in the loop | The frame loop ended, so the player left the building view. |  |  | `lc_location.c:29` |
-| 3 | Hotspot offered | click | `loop_alive` | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `lc_location.c:32` |
-| 4 | Kerkerplan dialog | frame | `loop_alive` | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `lc_location.c:29` |
-| 5 | Kerkerplan dialog | frame |  | Not in the loop | The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again. |  |  | `lc_location.c:29` |
+| 0 | Not in the loop | enter |  | Hotspot offered | The visit starts. Old status texts are cleared. |  | `d2_ClearStatusTextSlots` | `d2_RunKerkerplanHotspot:5` |
+| 1 | Hotspot offered | frame | `loop_alive` | Hotspot offered | Another frame passes with the hotspot on screen. |  | `main_RunFrameLoop` `RegisterStatusText` | `d2_RunKerkerplanHotspot:7` |
+| 2 | Hotspot offered | frame |  | Not in the loop | The frame loop ended, so the player left the building view. |  |  | `d2_RunKerkerplanHotspot:6` |
+| 3 | Hotspot offered | click | `loop_alive` | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `d2_RunKerkerplanHotspot:9` |
+| 4 | Kerkerplan dialog | frame | `loop_alive` | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `d2_RunKerkerplanHotspot:6` |
+| 5 | Kerkerplan dialog | frame |  | Not in the loop | The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again. |  |  | `d2_RunKerkerplanHotspot:6` |
 
 ## Events
 

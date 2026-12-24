@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 710" width="604" height="710" role="img" aria-labelledby="t d" data-machine="he-run-talent-boost" data-body="0 74 604 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 710" width="604" height="710" role="img" aria-labelledby="t d" data-machine="he-run-talent-boost" data-key="6eb12327f5f0" data-body="0 74 604 636">
 <title id="t">Talent gain of a player character</title><desc id="d">Runs action kind 96. One shot: when due in state 0 it raises one talent byte of the house's character by f_ac byte 0 minus a random part, capped at 252, notifies a human player and frees the record. Kind 0x60 is HE_TALENT_SPIELER (talent of a player character) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}
