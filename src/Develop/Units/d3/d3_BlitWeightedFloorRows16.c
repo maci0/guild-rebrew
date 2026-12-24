@@ -1,6 +1,6 @@
 /* MMX floor-row blitter. Asm because MSVC 6 emits no MMX instructions from C
  * and the body uses ebp as a pointer (docs/handwritten-asm.md). */
-extern float d3_FloorLight[4];
+extern unsigned int g_fbb870;
 extern int d3_FloorOutputPitch;
 extern int d3_FloorSourcePitch;
 extern int d3_FloorTexelBytes;
@@ -22,7 +22,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		do {
 			a = source;
 			out = (unsigned short*) output;
-			columns = *(unsigned int*) ((char*) d3_FloorLight + 0x10);
+			columns = g_fbb870;
 			do {
 				blue = *(unsigned int*) a;
 				blue &= 255;
@@ -47,7 +47,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		offset = row;
 		w = weights;
 		out = (unsigned short*) output;
-		columns = *(unsigned int*) ((char*) d3_FloorLight + 0x10);
+		columns = g_fbb870;
 		do {
 			a = sources[0] + offset;
 			b = sources[1] + offset;
@@ -115,7 +115,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 	CopyRow:
 		push edi
 		push esi
-		mov ebp, dword ptr d3_FloorLight[16] ; ebp = columns left
+		mov ebp, dword ptr g_fbb870 ; ebp = columns left
 		align 16
 	CopyPixel:
 		mov eax, [esi]
@@ -152,7 +152,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		push edi
 		push edx
 		push ebp
-		mov ecx, dword ptr d3_FloorLight[16] ; ecx = columns left
+		mov ecx, dword ptr g_fbb870 ; ecx = columns left
 		align 16
 	BlendPixel:
 		mov eax, [esi]
