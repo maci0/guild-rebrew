@@ -356047,13 +356047,14 @@ kind = "FUNCTION"
 ["GOLD.0x005dbd60"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:08:22+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "d3_GetDefaultParticleColor"
 kind = "FUNCTION"
 symbol = "_d3_GetDefaultParticleColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
 
 ["GOLD.0x005dbd60".verification]
 source_hash = "c13ac6ac0c803b1187030a44c4c67422e9934302de5e06046c348929b27787b2"
@@ -356081,12 +356082,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 13
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T04:35:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_GetNormalizedWeatherStrength"
 kind = "FUNCTION"
 name = "gm_GetNormalizedWeatherStrength"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
 
 ["GOLD.0x005dbd70".verification]
 source_hash = "2c5a5f611456351c98d7636c5fe4973fb4de12bf67897f0c01fd743bfe418553"
@@ -356114,12 +356116,13 @@ measured_at = "2026-12-24T22:14:57+00:00"
 size = 668
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_InitWeatherWave"
 kind = "FUNCTION"
 name = "gm_InitWeatherWave"
 similarity = 97.260273
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
 
 ["GOLD.0x005dbd80".verification]
 source_hash = "34596fe22b1def98dc7d18d42fb03e54c1e4a9f0a16ca52f1ef7469a13a8c320"
@@ -356159,12 +356162,13 @@ updated_by = "test"
 size = 235
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_UpdateWeatherWave"
 kind = "FUNCTION"
 name = "gm_UpdateWeatherWave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
 
 ["GOLD.0x005dc020".verification]
 source_hash = "c9b806fb6a2b02ee697b7d534d6fce8fea0b239fbe43a9cec3a4593ee2f9244f"
@@ -356204,13 +356208,13 @@ updated_by = "test"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:29+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_ls_SaveWeatherState"
 kind = "FUNCTION"
 name = "ls_SaveWeatherState"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveWeatherState.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
 
 ["GOLD.0x005dc110".verification]
 source_hash = "2f1cf4a567c735de875a9a3ec5627d463393340372024a6e5dd1f830fa95cce9"
@@ -356238,12 +356242,13 @@ measured_at = "2026-12-24T20:27:41+00:00"
 size = 223
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
+updated_at = "2026-12-24T23:42:17+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_ls_LoadWeatherState"
 kind = "FUNCTION"
 name = "ls_LoadWeatherState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
 
 ["GOLD.0x005dc210".verification]
 source_hash = "21e6a4fc20ef9aed56b9d3b613515d876c9ba1cbeb7ecc6fc78be951e6e352ee"
@@ -533375,13 +533380,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005dbc10"]
 size = 6
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T20:08:35+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "d3_GetDefaultParticleColor"
 kind = "FUNCTION"
 symbol = "_d3_GetDefaultParticleColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
 
 ["GOLDDE.0x005dbc10".verification]
 source_hash = "c13ac6ac0c803b1187030a44c4c67422e9934302de5e06046c348929b27787b2"
@@ -533408,13 +533414,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005dbc20"]
 size = 13
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_GetNormalizedWeatherStrength"
 kind = "FUNCTION"
 symbol = "_gm_GetNormalizedWeatherStrength"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
 
 ["GOLDDE.0x005dbc20".verification]
 source_hash = "2c5a5f611456351c98d7636c5fe4973fb4de12bf67897f0c01fd743bfe418553"
@@ -533441,13 +533448,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005dbc30"]
 size = 668
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_InitWeatherWave"
 kind = "FUNCTION"
 symbol = "_gm_InitWeatherWave"
 similarity = 95.302013
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
 
 ["GOLDDE.0x005dbc30".verification]
 source_hash = "34596fe22b1def98dc7d18d42fb03e54c1e4a9f0a16ca52f1ef7469a13a8c320"
@@ -533474,13 +533482,14 @@ measured_at = "2026-12-24T22:16:27+00:00"
 ["GOLDDE.0x005dbed0"]
 size = 235
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_UpdateWeatherWave"
 kind = "FUNCTION"
 symbol = "_gm_UpdateWeatherWave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
 
 ["GOLDDE.0x005dbed0".verification]
 source_hash = "c9b806fb6a2b02ee697b7d534d6fce8fea0b239fbe43a9cec3a4593ee2f9244f"
@@ -533508,13 +533517,13 @@ measured_at = "2026-12-24T22:16:27+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "ls_SaveWeatherState"
 kind = "FUNCTION"
 symbol = "_ls_SaveWeatherState"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveWeatherState.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
 
 ["GOLDDE.0x005dbfc0".verification]
 source_hash = "2f1cf4a567c735de875a9a3ec5627d463393340372024a6e5dd1f830fa95cce9"
@@ -533541,13 +533550,14 @@ measured_at = "2026-12-24T20:29:37+00:00"
 ["GOLDDE.0x005dc0c0"]
 size = 223
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:22+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "ls_LoadWeatherState"
 kind = "FUNCTION"
 symbol = "_ls_LoadWeatherState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
 
 ["GOLDDE.0x005dc0c0".verification]
 source_hash = "21e6a4fc20ef9aed56b9d3b613515d876c9ba1cbeb7ecc6fc78be951e6e352ee"
@@ -698297,13 +698307,14 @@ updated_by = "test"
 ["GOLDDETL.0x005c9b00"]
 size = 6
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "d3_GetDefaultParticleColor"
 kind = "FUNCTION"
 symbol = "_d3_GetDefaultParticleColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
 
 ["GOLDDETL.0x005c9b00".verification]
 source_hash = "c13ac6ac0c803b1187030a44c4c67422e9934302de5e06046c348929b27787b2"
@@ -698330,13 +698341,14 @@ measured_at = "2026-12-24T22:16:44+00:00"
 ["GOLDDETL.0x005c9b10"]
 size = 13
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_GetNormalizedWeatherStrength"
 kind = "FUNCTION"
 symbol = "_gm_GetNormalizedWeatherStrength"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
 
 ["GOLDDETL.0x005c9b10".verification]
 source_hash = "2c5a5f611456351c98d7636c5fe4973fb4de12bf67897f0c01fd743bfe418553"
@@ -698363,13 +698375,14 @@ measured_at = "2026-12-24T22:16:44+00:00"
 ["GOLDDETL.0x005c9b20"]
 size = 668
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_InitWeatherWave"
 kind = "FUNCTION"
 symbol = "_gm_InitWeatherWave"
 similarity = 94.666666
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
 
 ["GOLDDETL.0x005c9b20".verification]
 source_hash = "34596fe22b1def98dc7d18d42fb03e54c1e4a9f0a16ca52f1ef7469a13a8c320"
@@ -698396,13 +698409,14 @@ measured_at = "2026-12-24T22:16:44+00:00"
 ["GOLDDETL.0x005c9dc0"]
 size = 235
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "gm_UpdateWeatherWave"
 kind = "FUNCTION"
 symbol = "_gm_UpdateWeatherWave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
 
 ["GOLDDETL.0x005c9dc0".verification]
 source_hash = "c9b806fb6a2b02ee697b7d534d6fce8fea0b239fbe43a9cec3a4593ee2f9244f"
@@ -698430,13 +698444,13 @@ measured_at = "2026-12-24T22:16:44+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:34+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "ls_SaveWeatherState"
 kind = "FUNCTION"
 symbol = "_ls_SaveWeatherState"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveWeatherState.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
 
 ["GOLDDETL.0x005c9eb0".verification]
 source_hash = "2f1cf4a567c735de875a9a3ec5627d463393340372024a6e5dd1f830fa95cce9"
@@ -698463,13 +698477,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 ["GOLDDETL.0x005c9fb0"]
 size = 223
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:28+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 name = "ls_LoadWeatherState"
 kind = "FUNCTION"
 symbol = "_ls_LoadWeatherState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
 
 ["GOLDDETL.0x005c9fb0".verification]
 source_hash = "21e6a4fc20ef9aed56b9d3b613515d876c9ba1cbeb7ecc6fc78be951e6e352ee"
@@ -960039,12 +960054,13 @@ updated_by = "test"
 size = 6
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-file = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_d3_GetDefaultParticleColor"
 name = "d3_GetDefaultParticleColor"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetDefaultParticleColor.c"
 
 ["GOLDTL.0x005e8850".verification]
 source_hash = "c13ac6ac0c803b1187030a44c4c67422e9934302de5e06046c348929b27787b2"
@@ -960072,12 +960088,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 13
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_GetNormalizedWeatherStrength"
 kind = "FUNCTION"
 name = "gm_GetNormalizedWeatherStrength"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetNormalizedWeatherStrength.c"
 
 ["GOLDTL.0x005e8860".verification]
 source_hash = "2c5a5f611456351c98d7636c5fe4973fb4de12bf67897f0c01fd743bfe418553"
@@ -960105,12 +960122,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 668
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_InitWeatherWave"
 kind = "FUNCTION"
 name = "gm_InitWeatherWave"
 similarity = 95.302013
+moved_from = "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c"
 
 ["GOLDTL.0x005e8870".verification]
 source_hash = "34596fe22b1def98dc7d18d42fb03e54c1e4a9f0a16ca52f1ef7469a13a8c320"
@@ -960150,12 +960168,13 @@ updated_by = "test"
 size = 235
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_gm_UpdateWeatherWave"
 kind = "FUNCTION"
 name = "gm_UpdateWeatherWave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c"
 
 ["GOLDTL.0x005e8b10".verification]
 source_hash = "c9b806fb6a2b02ee697b7d534d6fce8fea0b239fbe43a9cec3a4593ee2f9244f"
@@ -960183,13 +960202,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 241
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_ls_SaveWeatherState"
 kind = "FUNCTION"
 name = "ls_SaveWeatherState"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/ls_SaveWeatherState.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c"
 
 ["GOLDTL.0x005e8c00".verification]
 source_hash = "2f1cf4a567c735de875a9a3ec5627d463393340372024a6e5dd1f830fa95cce9"
@@ -960217,12 +960236,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 223
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
+updated_at = "2026-12-24T23:42:09+00:00"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 symbol = "_ls_LoadWeatherState"
 kind = "FUNCTION"
 name = "ls_LoadWeatherState"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadWeatherState.c"
 
 ["GOLDTL.0x005e8d00".verification]
 source_hash = "21e6a4fc20ef9aed56b9d3b613515d876c9ba1cbeb7ecc6fc78be951e6e352ee"

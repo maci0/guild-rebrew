@@ -83178,13 +83178,14 @@ built_va = "0x61f8dc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f3300"]
-type = "Weather"
+type = "WEATHER_WAVE"
 name = "gm_WeatherWave"
 size = 496
-section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T23:43:31+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 
 ["GOLD.0x006f3300".verification]
 status = "DISPLACED"
@@ -97737,12 +97738,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x007763a0"]
-type = "Weather"
+type = "WEATHER_WAVE"
 name = "gm_WeatherWave"
 size = 496
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:43:35+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 
 ["GOLDTL.0x007765a0"]
 type = "CARD_PLAYER_SLOT[]"
@@ -110265,12 +110268,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0071f4c0"]
-type = "Weather"
+type = "WEATHER_WAVE"
 name = "gm_WeatherWave"
 size = 496
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T23:43:37+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 
 ["GOLDDETL.0x0071f6c0"]
 type = "CARD_PLAYER_SLOT[]"
@@ -158594,11 +158599,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f3300"]
 name = "gm_WeatherWave"
-type = "Weather"
+type = "WEATHER_WAVE"
 size = 496
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:43:33+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/world/weather.c"
 
 ["GOLDDE.0x006f35c4"]
 name = "d3_GfxDetails"
