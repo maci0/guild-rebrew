@@ -187,12 +187,12 @@ GOLDDE 0x004be940 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHIN
 GOLDDETL 0x00413b10 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDDETL 0x00418b00 Behaviour fix 2026-12-23: d3_DisplaySetupDlgProc NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDDETL 0x004a1fd0 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
-GOLDDETL 0x004acd30 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDDETL 0x004acd30 Correction 2026-12-24: d2_EditRoutePointDialog RELOC to NEAR_MATCHING; PR #65 reached RELOC with a zero hidden in a 64-bit shift.
 GOLDDETL 0x005b42a0 Behaviour fix 2026-12-23: gm_CalcWerbungSteps NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDTL 0x00415710 Behaviour fix 2026-12-23: d3_UpdateRain NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDTL 0x0041adc0 Behaviour fix 2026-12-23: d3_DisplaySetupDlgProc NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLDTL 0x004b3ce0 Behaviour fix 2026-12-23: gm_FindNextMissionSpec NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
-GOLDTL 0x004bf1b0 Behaviour fix 2026-12-23: d2_EditRoutePointDialog NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
+GOLDTL 0x004bf1b0 Correction 2026-12-24: d2_EditRoutePointDialog RELOC to NEAR_MATCHING; PR #65 reached RELOC with a zero hidden in a 64-bit shift.
 GOLDTL 0x005d2a40 Behaviour fix 2026-12-23: gm_CalcWerbungSteps NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises and instruction differences do not.
 GOLD 0x00474e70 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
 GOLDDE 0x00474e80 Matching edit 2026-12-23: d2_RenderFormToTextures stays STUB; its size now equals the original's 1605 bytes.
