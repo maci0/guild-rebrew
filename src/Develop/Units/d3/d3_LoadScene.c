@@ -468,7 +468,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	if (d3_CurrentFloor != 0) {
 		*(char**) (universe + 0xac) = (char*) d3_CurrentFloor;
 	}
-	d3_ReloadSceneTextureSurfaces(progress);
+	d3_ReloadAllTextures(progress);
 	d3_SceneRenderLock--;
 	if (filename != 0) {
 		strncpy((char*) d3_ActiveScene, filename, 0x7f);

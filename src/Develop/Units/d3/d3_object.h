@@ -325,7 +325,6 @@ int d3_CreateSceneTexture(
 );
 void d3_CreateTextureSurface(char* obj, int b, int c);
 char d3_DeinitUniverse(int flags);
-void d3_DestroyActiveSky(void);
 void d3_DestroyAllEffects(void);
 void d3_FreeMeshObject(char* object);
 void d3_DestroyEntityWimpelNodes(char* e);
@@ -338,7 +337,6 @@ void d3_DestroySkySystem(void);
 void d3_DestroySunRayObject(char* p);
 extern unsigned int d3_DisplayAdapterCount;
 extern char d3_DisplaySetupAdapterCombo[];
-void d3_EncodeTextureFlags(unsigned char* s, unsigned char* p, unsigned char* q);
 void d3_EndCameraAndUiMode(void);
 void d3_EndScenePass(void);
 float d3_EvalHermiteSpline(float p0, float p1, float m0, float m1, float t);
@@ -398,7 +396,11 @@ void d3_InitRenderVertexBuffer(void);
 void d3_InitSceneObject(char* o);
 void d3_InitSceneState(int clientId, int sessionParam);
 void d3_InitSnowMipMaps(void);
+#if defined(REBREW_GOLD)
+void d3_InitTextures(int textures, int hicol, int flags, int mode);
+#else
 void d3_InitTextures(unsigned int n, int levels);
+#endif
 void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1);
 char d3_InterpolateObjectSlotCallback(int obj, float* slotPos);
 void d3_InvalidateDeviceResources(void);
@@ -525,7 +527,6 @@ void d3_SetRenderMaterialState(
 	unsigned char cull
 );
 int d3_SetSceneLightColor(int* a, int* b, int* c);
-void d3_SetTextureDir(int a);
 void d3_SetViewportAndProjection(
 	float fov,
 	float aspect,

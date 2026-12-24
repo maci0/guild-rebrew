@@ -69,7 +69,7 @@ char d3_ReplaceObjectModel(char* o, int model_name)
 	d3_CleanupObjectDrawData((D3_OBJECT*) (o));
 	d3_LoadModel(model_name, model_name);
 	d3_AttachCachedModelParts(o, 0, model_name);
-	d3_ReloadSceneTextureSurfaces(0);
+	d3_ReloadAllTextures(0);
 	p = *(char**) (o + 0x1ec);
 	if (p != 0 && *(int*) (p + 0x40c) != 0) {
 		return 1;

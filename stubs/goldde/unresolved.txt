@@ -75,7 +75,7 @@ command.c.obj : error LNK2001: unresolved external symbol _ls_NetSavePeerChecksu
 command.c.obj : error LNK2001: unresolved external symbol _g_774988
 command.c.obj : error LNK2001: unresolved external symbol _ls_NetworkSaveRequest
 command.c.obj : error LNK2001: unresolved external symbol _ch_PathGridSceneCache
-d3_WriteSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
+d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentFloor
 command.c.obj : error LNK2001: unresolved external symbol _gm_RandomSeed
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
 command.c.obj : error LNK2001: unresolved external symbol _hst_DueHistoryScrollActive
@@ -2294,7 +2294,7 @@ ts_texture.c.obj : error LNK2001: unresolved external symbol _g_10404c4
 ts_texture.c.obj : error LNK2001: unresolved external symbol _g_1040544
 ts_texture.c.obj : error LNK2001: unresolved external symbol _d3_TextureScrollLastTick
 d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _d3_WeatherSkyLayer
-d3_WriteSceneFile.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogDistance
+d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneFogDistance
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _dd_DeviceCount
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_63341c
 d3_d3d.c.obj : error LNK2001: unresolved external symbol _g_633420

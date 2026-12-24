@@ -13,7 +13,7 @@ extern void d3_ReleaseTexture(int ref);
 extern void m_FreeTracked(void* p);
 extern int strnicmp(void* a, void* b, int c);
 extern char d3_SetTextureColorKey(void* p, int ckey);
-extern unsigned char d3_ReloadTextureSurfaces(void* p);
+extern char d3_ReloadTexture(void* p);
 extern void d3_ResetFloorTileCache(void);
 extern void d3_ReloadFloorTextureMipmaps(void* floor);
 /* ADDRESS: GOLD 0x00414b50 */
@@ -45,7 +45,7 @@ void d3_DestroySnowEffect(int scene)
 					ck = 0;
 				}
 				if (!d3_SetTextureColorKey(p, ck)) {
-					d3_ReloadTextureSurfaces(p);
+					d3_ReloadTexture(p);
 				}
 				*(int*) (p + 0x58) = 0;
 			}

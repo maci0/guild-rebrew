@@ -655,12 +655,7 @@ void ls_RebindSavedSceneRefs(void)
 	}
 }
 
-#if defined(REBREW_GOLD)
-#define SAVE_SCENE d3_WriteSceneFile
-#else
-#define SAVE_SCENE d3_SaveScene
-#endif
-void SAVE_SCENE(int, int);
+void d3_SaveScene(int, int);
 
 /* ADDRESS: GOLDTL 0x0051eb20 */
 /* ADDRESS: GOLD 0x00519b80 */
@@ -680,7 +675,7 @@ int gm_SaveSceneSnapshot(int a)
 				*(int*) (((char*) lpGebaeudeINST) + i * 0xa9 + 1);
 		}
 	}
-	SAVE_SCENE(0, a);
+	d3_SaveScene(0, a);
 	for (i = 0; i < 0x100; i++) {
 		e = ((char*) lpGebaeudeINST) + i * 0xa9;
 		if (*e != 0 && ((BUILDING_RECORD*) e)->scene_object.p != 0) {

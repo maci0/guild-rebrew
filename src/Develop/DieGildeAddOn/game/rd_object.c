@@ -437,7 +437,7 @@ void d3_AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
 int d3_LoadModel(char* a, char* b);
-void d3_LoadTextureSurfaceTl(void* resource);
+void d3_LoadTextureSurface(void* resource);
 
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
@@ -805,7 +805,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 							count = *(int*) (*(char**) (RD_DRAW(object) + off * 0x4a4 + 0x40c) + 0x1e4);
 							for (type = 0; type < count; type++) {
 								if (*(char**) (entries + type * 4) != 0) {
-									d3_LoadTextureSurfaceTl(*(char**) (entries + type * 4));
+									d3_LoadTextureSurface(*(char**) (entries + type * 4));
 								}
 							}
 						}

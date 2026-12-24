@@ -5,7 +5,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* d3_TextureBank;
 int d3_LoadOrReuseTexture(char* name, int style, int flags, int control);
-void d3_LoadTextureSurfaceTl(int texture);
+void d3_LoadTextureSurface(int texture);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDETL 0x00447d90 */
@@ -27,7 +27,7 @@ char* d3_CreateParticleSystem(
 	if (particleParameter > 0.0 && entryCount > 0) {
 		assetHandle = d3_LoadOrReuseTexture(assetName, textureFlags, 0, 0);
 		if (assetHandle != 0) {
-			d3_LoadTextureSurfaceTl(assetHandle);
+			d3_LoadTextureSurface(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_dc = assetHandle;
 			i = (assetHandle - (int) d3_TextureBank) / 0x70;

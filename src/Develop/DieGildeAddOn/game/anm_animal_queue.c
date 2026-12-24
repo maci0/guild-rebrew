@@ -3,7 +3,7 @@ extern int gm_QueuedAnimalModelCount;
 
 char* d3_AcquireModel(char* key, char* val);
 
-void gv_SpawnIfPending(char*);
+void d3_ReleaseModelIfUsed(char*);
 
 void anm_SpawnQueuedAnimals(void);
 char* anm_QueueAnimalModel(char*);
@@ -22,7 +22,7 @@ void anm_SpawnQueuedAnimals(void)
 
 	for (i = 0; i < gm_QueuedAnimalModelCount; i++) {
 		if (gm_QueuedAnimalModels[i] != 0) {
-			gv_SpawnIfPending(gm_QueuedAnimalModels[i]);
+			d3_ReleaseModelIfUsed(gm_QueuedAnimalModels[i]);
 		}
 		gm_QueuedAnimalModels[i] = 0;
 	}

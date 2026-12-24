@@ -29,7 +29,7 @@ void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 #ifdef REBREW_GOLD
 	d3_ReloadAllTextures(0, a);
 #else
-	d3_ReloadSceneTextureSurfaces(a);
+	d3_ReloadAllTextures(a);
 #endif
 	UpdateSceneLighting(1);
 }

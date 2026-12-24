@@ -82,10 +82,11 @@ int d3_LoadOrReuseTexture(char* name, FLOOR_COLOR_BITS style, unsigned char flag
 #ifdef REBREW_GOLD
 void d3_LoadTextureSurface(int texture, int selector);
 char* d3_LoadFloorPatchFromSpec(char*);
-#define d3_LoadTextureSurfaceTl(texture) d3_LoadTextureSurface(texture, 0)
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture, 0)
 #define d3_LoadFloorPatch d3_LoadFloorPatchFromSpec
 #else
-int d3_LoadTextureSurfaceTl(int texture);
+int d3_LoadTextureSurface(int texture);
+#define LOAD_TEXTURE_SURFACE(texture) d3_LoadTextureSurface(texture)
 char* d3_LoadFloorPatch(char*);
 #endif
 
@@ -203,7 +204,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 							bits.a = 0x7f;
 							last = d3_LoadOrReuseTexture(recName, bits, (((b1 & 0x0f) << 2) | (b2 & 1)), 0);
 							if (last != 0) {
-								d3_LoadTextureSurfaceTl(last);
+								LOAD_TEXTURE_SURFACE(last);
 							}
 						}
 						memset(&bits, 0, sizeof(bits));
