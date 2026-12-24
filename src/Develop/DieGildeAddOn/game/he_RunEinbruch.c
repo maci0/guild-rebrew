@@ -76,6 +76,10 @@ int gm_GetMsgField(char*, char*);
 
 /* Finds a record other than the entity whose 0xac field matches the entity's,
  * flags that entity, then copies the current selection into it. */
+/* ADDRESS: GOLD 0x00561c40 */
+/* ADDRESS: GOLDDE 0x005619a0 */
+/* ADDRESS: GOLDDETL 0x0054ffb0 */
+/* ADDRESS: GOLDTL 0x00569f70 */
 void he_StartEinbruch(char* action)
 {
 	pos14_7f4c00* clockPtr;
@@ -102,6 +106,7 @@ void he_StartEinbruch(char* action)
 /* ADDRESS: GOLDTL 0x00569ff0 */
 /* ADDRESS: GOLDDETL 0x00550030 */
 /* ADDRESS: GOLDDE 0x00561a20 */
+/* ADDRESS: GOLD 0x00561cc0 */
 void he_RunEinbruch(char* aktions_rec)
 {
 	HE_ACTION_RECORD* aktion = (HE_ACTION_RECORD*) aktions_rec;

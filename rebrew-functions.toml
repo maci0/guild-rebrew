@@ -108031,13 +108031,14 @@ measured_at = "2026-12-12T00:56:28+00:00"
 ["GOLD.0x00468880"]
 size = 97
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T10:33:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:59:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 name = "d2_FindResourceByName"
 symbol = "_d2_FindResourceByName"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
 
 ["GOLD.0x00468880".verification]
 source_hash = "b016aa8ed9f9107230d22defd54f9f642238636cf9eade593b67379db10d991d"
@@ -415047,13 +415048,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00468890"]
 size = 97
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:59:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 name = "d2_FindResourceByName"
 kind = "FUNCTION"
 symbol = "_d2_FindResourceByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
 
 ["GOLDDE.0x00468890".verification]
 source_hash = "b016aa8ed9f9107230d22defd54f9f642238636cf9eade593b67379db10d991d"
@@ -574354,13 +574356,14 @@ updated_by = "test"
 ["GOLDDETL.0x00459580"]
 size = 97
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:59:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 name = "d2_FindResourceByName"
 kind = "FUNCTION"
 symbol = "_d2_FindResourceByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
 
 ["GOLDDETL.0x00459580".verification]
 source_hash = "b016aa8ed9f9107230d22defd54f9f642238636cf9eade593b67379db10d991d"
@@ -795523,12 +795526,13 @@ updated_by = "test"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
+updated_at = "2026-12-24T16:59:13+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 symbol = "_d2_FindResourceByName"
 kind = "FUNCTION"
 name = "d2_FindResourceByName"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FindResourceByName.c"
 
 ["GOLDTL.0x00465950".verification]
 source_hash = "b016aa8ed9f9107230d22defd54f9f642238636cf9eade593b67379db10d991d"
