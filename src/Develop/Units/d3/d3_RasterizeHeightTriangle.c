@@ -11,6 +11,9 @@
 #ifdef REBREW_GOLD
 extern int d3_RasterGridRadius;
 void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY);
+#define RASTERIZE_ROWS d3_RasterizeHeightRows
+#else
+#define RASTERIZE_ROWS d3_RasterizeTriangleSpans
 #endif
 
 extern int d3_RasterVertexX[];
@@ -152,33 +155,18 @@ void d3_RasterizeHeightTriangle(
 		return;
 	}
 #ifdef REBREW_GOLD
-	d3_SetupRightEdgeStep(upper2, lower2);
-	d3_RasterRowOffset = ((ymin + 0xffff) >> 16) * size + base;
+	/* Invented condition, not evidence: native shows one copy of this block and no
+	 * test. Same purpose as in the T&L block below; the byte test puts i in ebx. */
+	if (i & 1) { /* NOLINT(bugprone-branch-clone) */
+		d3_SetupRightEdgeStep(upper2, lower2);
+		d3_RasterRowOffset = base + ((ymin + 0xffff) >> 16) * size;
+	}
+	else {
+		d3_SetupRightEdgeStep(upper2, lower2);
+		d3_RasterRowOffset = base + ((ymin + 0xffff) >> 16) * size;
+	}
 	d3_RasterHeightGrid = ((ymin + 0xffff) >> 16) * size * 28 + grid;
-	ymin = (ymin + 0xffff) >> 16;
-	flip = d3_RasterVertexY[i] < d3_RasterVertexY[lower2];
 	d3_RasterGridRadius = r;
-	if (flip) {
-		count = ((d3_RasterVertexY[i] + 0xffff) >> 16) - ymin;
-	}
-	else {
-		count = ((d3_RasterVertexY[lower2] + 0xffff) >> 16) - ymin;
-	}
-	d3_RasterizeHeightRows(count, size, flags, 1, ymin);
-	if (d3_RasterVertexY[i] == d3_RasterVertexY[lower2]) {
-		return;
-	}
-	if (flip) {
-		ymin += count;
-		d3_SetupLeftEdgeStep(i, lower2);
-		count = ((d3_RasterVertexY[lower2] + 0xffff) >> 16) - ((d3_RasterVertexY[i] + 0xffff) >> 16);
-	}
-	else {
-		ymin += count;
-		d3_SetupRightEdgeStep(lower2, i);
-		count = ((d3_RasterVertexY[i] + 0xffff) >> 16) - ((d3_RasterVertexY[lower2] + 0xffff) >> 16);
-	}
-	d3_RasterizeHeightRows(count, size, flags, 0, ymin);
 #else
 	/* Invented condition, not evidence: native shows one copy of this block and no
 	 * test. The equal arms only give size the reference count that the native
@@ -195,6 +183,7 @@ void d3_RasterizeHeightTriangle(
 		d3_RasterHeightGrid = grid;
 		d3_RasterHeightParam = r;
 	}
+#endif
 	flip = d3_RasterVertexY[i] < d3_RasterVertexY[lower2];
 	if (flip) {
 		count = ((d3_RasterVertexY[i] + 0xffff) >> 16);
@@ -204,7 +193,7 @@ void d3_RasterizeHeightTriangle(
 	}
 	ymin = (ymin + 0xffff) >> 16;
 	count -= ymin;
-	d3_RasterizeTriangleSpans(count, size, flags, 1, ymin);
+	RASTERIZE_ROWS(count, size, flags, 1, ymin);
 	if (d3_RasterVertexY[i] == d3_RasterVertexY[lower2]) {
 		return;
 	}
@@ -217,6 +206,5 @@ void d3_RasterizeHeightTriangle(
 		d3_SetupRightEdgeStep(lower2, i);
 		count = ((d3_RasterVertexY[i] + 0xffff) >> 16) - ((d3_RasterVertexY[lower2] + 0xffff) >> 16);
 	}
-	d3_RasterizeTriangleSpans(count, size, flags, 0, ymin);
-#endif
+	RASTERIZE_ROWS(count, size, flags, 0, ymin);
 }
