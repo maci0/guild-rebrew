@@ -185,10 +185,6 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 	}
 	return built;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
 #else
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #define TRAINING_ENTITY_LIST ((int) ch_ContextCharacters)
@@ -363,8 +359,4 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 	}
 	return built;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
 #endif

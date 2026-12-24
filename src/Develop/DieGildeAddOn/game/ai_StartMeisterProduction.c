@@ -409,7 +409,3 @@ done:
 	ai_MeisterCollectTrans(bld);
 	ai_MeisterTrade(bld, (int) craft);
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

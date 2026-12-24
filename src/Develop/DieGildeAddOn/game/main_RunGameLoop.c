@@ -735,11 +735,3 @@ void main_RunGameLoop(int skipBuildingInit)
 		(void) dummy2;
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

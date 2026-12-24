@@ -447,8 +447,4 @@ void d2_HandleTextInput(void)
 		goto common_tail;
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
 #endif

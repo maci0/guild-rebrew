@@ -131,7 +131,3 @@ void d3_SelectActiveObjectLights(float radius, float scale, char* probes, float*
 			 ->vtbl->before_render_state[8])(d3_Direct3DDevice8, i, 1);
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

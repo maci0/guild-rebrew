@@ -154,7 +154,3 @@ int he_SaveEvents(void* stream)
 	}
 	return 1;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

@@ -152,7 +152,3 @@ int ls_WaitAndLoadNetSave(void)
 	cm_LoadBuf = 0;
 	return 1;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; 0xaed32c..0xb0d740 is covered by emitted objects. */
-#endif

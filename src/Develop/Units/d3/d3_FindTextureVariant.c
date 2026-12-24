@@ -56,7 +56,3 @@ D3_TL_TEXTURE_FRAME* d3_FindTextureVariant(int texture_index, char animation_fra
 	}
 	return 0;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

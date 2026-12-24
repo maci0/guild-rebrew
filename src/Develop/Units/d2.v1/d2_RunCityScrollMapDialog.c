@@ -153,7 +153,3 @@ int d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (*cb)(int
 	d2_DestroyMapDialog(&ctx.dlg);
 	return v;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

@@ -44,7 +44,3 @@ Voice* sb_AllocVoice(void)
 	}
 	return oldest_available_voice;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

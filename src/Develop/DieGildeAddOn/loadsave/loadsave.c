@@ -3023,5 +3023,4 @@ int srv_RecvGame(void)
 	return 1;
 }
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
-/* SERVER gap before ls_FileVersion (span row g_before_g_file_version). */
 #endif

@@ -226,7 +226,3 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_DaylightLampStage = 0;
 	d3_UpdateDaylightPhase(now);
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

@@ -63,7 +63,3 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	}
 	return eval_ObjektPreis2Credits(id, 100);
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

@@ -106,10 +106,6 @@ void d2_ResetBuildingUiSlots(void)
 		d2_TradeCartUiSlots[i].x34 = -1;
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
 
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"

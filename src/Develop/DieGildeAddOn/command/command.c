@@ -8344,6 +8344,3 @@ int cm_GetBuildingStatCount(uchar* cmd)
 	return stat_count;
 }
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

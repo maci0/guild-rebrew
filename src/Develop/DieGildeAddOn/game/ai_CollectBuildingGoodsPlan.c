@@ -377,11 +377,3 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		ai_ProductionGoodsPlans[i].plan_index = i;
 	}
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-#endif

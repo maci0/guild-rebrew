@@ -60,7 +60,6 @@ int ls_LoadNetworkGame(char* name)
 	return 0;
 }
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
-/* Reference gap only; the emitted objects inside the span keep their own rows. */
 #elif defined(REBREW_GOLD)
 #elif defined(REBREW_GOLDDETL)
 #endif
