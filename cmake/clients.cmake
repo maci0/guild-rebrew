@@ -113,9 +113,6 @@ if(REBREW_BUILD_GOLD)
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
     src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
-  # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
-  rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
-    src/Develop/Units/net/nt_FormatPacketStats.c)
   # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
   rebrew_gold_source_before(src/Develop/Units/net/net.c
     src/Develop/Units/net/nt_SendBroadcast.c)
