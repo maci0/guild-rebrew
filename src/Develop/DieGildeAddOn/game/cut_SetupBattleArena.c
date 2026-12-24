@@ -2,12 +2,10 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 typedef D3_OBJECT_VIEW_GOLD SCENE_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask
-#define SCENE_USER_VALUE f_200
 #else
 #include "Develop/Units/d3/d3_object_view_tl.h"
 typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #define SCENE_PICK_MASK pick_mask.s32
-#define SCENE_USER_VALUE f_204.s32
 #endif
 
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -17,15 +15,15 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #include "Develop/Units/Msx/msx.h"
 int cut_StartSceneCutscene(char*);
 void d3_UpdateWeatherAndSkyBlend(void);
-void d3_ResetSkyDomeNormals(int, int);
+void d3_ResetSkyDomeNormals(char*, char);
 int sb_LoadSampleBank(char*, int);
-void* gm_StartFilteredEntitySearch(int, int, int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
 int cut_GetBuildingCombatType(void*);
 int d3_AcquireModel(char*, char*);
 int d3sm_CreateMap(int, int, int);
 int gm_LookupEntityRecordById(int);
 void d3_CollectCombatArenaMarkers(void);
-void cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_SendSellObjekt(int, int, short, int, char, int);
 void cm_StepCommandQueue(void);
 int cut_SpawnCombatActor(int, char*);
 void SelectTextureSet(int, int, int, int);
@@ -33,10 +31,10 @@ void d3_TraverseSceneObjects(int, int, int, int);
 int sprintf(char*, const char*, ...);
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_SetObjectVisible(int, int);
-void gm_ShuffleBytes(int, void*);
+void gm_ShuffleBytes(unsigned char, unsigned char*);
 void d3_SetSubtreeVisible(int, int);
 int gm_QueryEntities(int, int, ...);
-void gm_FindRecordById(int);
+OBJECT_INSTANCE* gm_FindRecordById(int);
 int gm_NextEntityQueryMatch(void);
 void d3_TransformPoint(int, int, void*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
@@ -45,10 +43,6 @@ void d3sm_Rebuild(int, int);
 int gm_GetBuildingTechEffect(int, int, int);
 int gm_CheckEntityType(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char d2_CombatUnitCards[192];
-extern char d3_ActionTimers[];
-extern char d3_Universes[];
-extern int cut_ArenaResetBuffer[1024];
 #if defined(REBREW_GOLD)
 extern char d3_ActiveBombs[];
 extern int cut_BombSampleBank;
@@ -56,6 +50,7 @@ extern int cut_BombSampleBank;
 #ifdef REBREW_GOLD
 extern unsigned short* cut_CombatDefenderEntity;
 #endif
+extern double dbl_1_1;
 extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 {
 	unsigned char kind;
@@ -77,34 +72,34 @@ extern float cut_CombatDamageScale;
 void cut_ClearBuildingPickMask(void);
 #if defined(REBREW_GOLD)
 #define SCENE_CTX_STRIDE 0x3e0
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
-#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
-#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
-#define CUT_ARENA_RESET_BUFFER_BASE ((int) gm_SmallEntityTable + 0x4380)
-#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
-#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
-#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
-#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfd7c58
+#define CUT_ACTION_TIMER_TICKS_START 0x9304c4
+#define CUT_ACTION_TIMER_TICKS_END 0x930604
+#define CUT_ARENA_RESET_BUFFER_BASE 0x934980
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x930600
+#define CUT_SMALL_ENTITY_TABLE_END 0x934980
+#define CUT_COMBAT_CARD_WINDOW_START 0x930408
+#define CUT_COMBAT_CARD_WINDOW_END 0x9304c8
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4bf2e0: addresses read from its body (D18) */
 #define SCENE_CTX_STRIDE 0x3dc
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
-#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
-#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
-#define CUT_ARENA_RESET_BUFFER_BASE ((int) gm_SmallEntityTable + 0x4380)
-#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
-#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
-#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
-#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0xfe8278
+#define CUT_ACTION_TIMER_TICKS_START 0x95c684
+#define CUT_ACTION_TIMER_TICKS_END 0x95c7c4
+#define CUT_ARENA_RESET_BUFFER_BASE 0x960b40
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x95c7c0
+#define CUT_SMALL_ENTITY_TABLE_END 0x960b40
+#define CUT_COMBAT_CARD_WINDOW_START 0x95c5c8
+#define CUT_COMBAT_CARD_WINDOW_END 0x95c688
 #else
 #define SCENE_CTX_STRIDE 0x3dc
-#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE ((int) &d3_Universes + 0xb8)
-#define CUT_ACTION_TIMER_TICKS_START ((int) &d3_ActionTimers + 0x4)
-#define CUT_ACTION_TIMER_TICKS_END ((int) &d3_ActionTimers + 0x144)
-#define CUT_ARENA_RESET_BUFFER_BASE ((int) cut_ArenaResetBuffer)
-#define CUT_SMALL_ENTITY_TABLE_BASE ((int) gm_SmallEntityTable)
-#define CUT_SMALL_ENTITY_TABLE_END ((int) &gm_SmallEntityTable + 0x4380)
-#define CUT_COMBAT_CARD_WINDOW_START ((int) &d2_CombatUnitCards + 0x8)
-#define CUT_COMBAT_CARD_WINDOW_END ((int) &d2_CombatUnitCards + 0xc8)
+#define CUT_SCENE_CONTEXT_SKY_FIELD_BASE 0x1043378
+#define CUT_ACTION_TIMER_TICKS_START 0x9b4904
+#define CUT_ACTION_TIMER_TICKS_END 0x9b4a44
+#define CUT_ARENA_RESET_BUFFER_BASE 0x9b8e40
+#define CUT_SMALL_ENTITY_TABLE_BASE 0x9b4a40
+#define CUT_SMALL_ENTITY_TABLE_END 0x9b8dc0
+#define CUT_COMBAT_CARD_WINDOW_START 0x9b4848
+#define CUT_COMBAT_CARD_WINDOW_END 0x9b4908
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDETL 0x004bf2e0 */
@@ -113,21 +108,21 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 {
 	register int cur;
 	BUILDING_PROTOTYPE* base;
-	int mode;
+
 	int i;
-	int j;
+
 	int k;
-	int n;
+	int state_defender, state_count, state_depth, state_next;
 	int m;
-	int* p;
 	int ent;
 	int e;
 	int t;
-	int first;
+	int* p;
 	char* cp;
 
 	int h;
 	int taunt_sample_bank;
+	int cargo_container_id;
 	int pain_sample_bank;
 	int cargo_container;
 	int slots[3];
@@ -137,7 +132,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	int** pp;
 	unsigned char cart_spawn_position[0x10];
 	char buf[0x100];
-	mode = 0xa;
+	state_depth = 0xa;
 	if ((((unsigned char*) arg)[0x7c] & 1) != 0) {
 		if ((((unsigned char*) arg)[0x7c] & 8) != 0) {
 			cut_StartSceneCutscene("Kampfszenario_STADT.ed3");
@@ -156,7 +151,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 				base = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) ent];
 				if (base->category == 0x10) {
 					cut_StartSceneCutscene("Kampfszenario_RAEUBERLAGER.ed3");
-					mode = 0xf;
+					state_depth = 0xf;
 				}
 				else if (base->category == 0xc) {
 					cut_StartSceneCutscene("Kampfszenario_STEINBRUCH.ed3");
@@ -205,7 +200,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			*(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_ActiveSky = *(int*) CUT_SCENE_CONTEXT_SKY_FIELD_BASE;
 		d3_UpdateWeatherAndSkyBlend();
-		d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
+		d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
 	}
 	for (p = (int*) ((int) d2_EntityStatusPopupWinIds), i = 0x20; i != 0; i--) {
 		*p++ = -1;
@@ -239,9 +234,10 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	*(int*) ((int) &cut_DaggerSampleBank) = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
 	*(int*) ((int) &cut_PistolSampleBank) = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
 	*(int*) ((int) &cut_SwordSampleBank) = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
-	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x10c));
-	t = first != 0 ? *(int*) ((int) &cut_AttackerCombatType) = cut_GetBuildingCombatType((void*) first)
-				   : *(int*) ((int) &cut_AttackerCombatType);
+	state_defender = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x10c));
+	t = state_defender != 0
+			? *(int*) ((int) &cut_AttackerCombatType) = cut_GetBuildingCombatType((void*) state_defender)
+			: *(int*) ((int) &cut_AttackerCombatType);
 	if (t == 2) {
 		*(int*) ((int) &cut_AttackerClickSampleBank) =
 			sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_DIEBE.sbf", 0);
@@ -268,9 +264,10 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		*(int*) ((int) &cut_AttackerTauntSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_HOHN_SOELDNER.sbf", 0);
 		*(int*) ((int) &cut_AttackerPainSampleBank) = sb_LoadLocalizedSampleBank("K_C2C_SCHMERZ_SOELDNER.sbf", 0);
 	}
-	first = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
-	t = first != 0 ? *(int*) ((int) &cut_DefenderCombatType) = cut_GetBuildingCombatType((void*) first)
-				   : *(int*) ((int) &cut_DefenderCombatType);
+	state_defender = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) ((unsigned char*) arg + 0x14));
+	t = state_defender != 0
+			? *(int*) ((int) &cut_DefenderCombatType) = cut_GetBuildingCombatType((void*) state_defender)
+			: *(int*) ((int) &cut_DefenderCombatType);
 	if (t != *(int*) ((int) &cut_AttackerCombatType)) {
 		if (t == 2) {
 			*(int*) ((int) &cut_DefenderClickSampleBank) =
@@ -322,18 +319,16 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	cut_BattleArenaScale = *(float*) (cur + 0x10) * 1.1;
 	d3_CameraPanSpeedScale = 0.15f;
 	cut_CameraUpdateEnabled[0] = 0;
-	cut_ActiveBattleContext = arg;
-	;
+	*(void**) ((int) &cut_ActiveBattleContext) = arg;
 	d3_CollectCombatArenaMarkers();
 	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
 	*(int*) ((int) &cut_CombatAttackerEntity) = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
 	if (((int*) gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] == cut_CombatActive &&
 		(((unsigned char*) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
-		for (p = (int*) ((unsigned char*) arg + 0x100), i = 3; i != 0; i--, p++) {
-			if (*p != -1) {
-				c = *(unsigned char*) &gm_ActiveTownIndex;
-				cm_SendSellObjekt(-2, -1, 0x154, 1, c, 0);
+		for (i = 0; i < 3; i++) {
+			if (((int*) ((unsigned char*) arg + 0x100))[i] != -1) {
+				cm_SendSellObjekt(-2, -1, 0x154, 1, gm_ActiveTownIndex, 0);
 			}
 		}
 		cm_EndCommandSync();
@@ -341,9 +336,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			cm_StepCommandQueue();
 		}
 	}
-	for (p = (int*) ((unsigned char*) arg + 0xc0), i = 0x10; i != 0; i--, p++) {
-		if (*p != -1) {
-			e = cut_SpawnCombatActor(*p, "dummy_OFFENSE_ENTRY");
+	for (i = 0; i < 0x10; i++) {
+		if (((int*) ((unsigned char*) arg + 0xc0))[i] != -1) {
+			e = cut_SpawnCombatActor(((int*) ((unsigned char*) arg + 0xc0))[i], "dummy_OFFENSE_ENTRY");
 			*(int*) (e + 0x16c) = (int) cut_CombatDefenderEntity;
 			if (*(int*) (e + 0x184) != 0) {
 				t = *(int*) (*(int*) (e + 0x184) + 0x34);
@@ -351,9 +346,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			}
 		}
 	}
-	for (p = (int*) ((unsigned char*) arg + 0x80), i = 0x10; i != 0; i--, p++) {
-		if (*p != -1) {
-			e = cut_SpawnCombatActor(*p, "dummy_DEFENSE_ENTRY");
+	for (i = 0; i < 0x10; i++) {
+		if (((int*) ((unsigned char*) arg + 0x80))[i] != -1) {
+			e = cut_SpawnCombatActor(((int*) ((unsigned char*) arg + 0x80))[i], "dummy_DEFENSE_ENTRY");
 			*(int*) (e + 0x16c) = *(int*) ((int) &cut_CombatAttackerEntity);
 			*(float*) (*(int*) (e + 0x184) + 0x1a0) = (*(float*) (*(int*) (e + 0x184) + 0x1a0) * 1.2);
 			if (*(int*) (e + 0x184) != 0) {
@@ -376,12 +371,12 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	}
 	i = 0;
 	do {
-		i++;
-		sprintf(buf, "WARE_0%i", i);
+		sprintf(buf, "WARE_0%i", i + 1);
 		h = d3_FindSceneObject(0, 0x40, 0, buf);
 		if (h != 0) {
 			d3_SetObjectVisible(h, 0);
 		}
+		i++;
 	} while (i < 9);
 	i = 0;
 	p = (int*) ((unsigned char*) arg + 0x100);
@@ -389,9 +384,9 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		slots[0] = 0;
 		slots[1] = 0;
 		slots[2] = 0;
-		gm_ShuffleBytes(9, ids);
-		j = i + 1;
-		sprintf(buf, "dummy_KARREN_0%i", j);
+		gm_ShuffleBytes(9, (unsigned char*) ids);
+		state_next = i + 1;
+		sprintf(buf, "dummy_KARREN_0%i", state_next);
 		h = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
@@ -399,16 +394,21 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 				if (ent == 0) {
 					gm_FindRecordById(*p);
 					*p = -1;
+					i++;
+					goto next_cart;
 				}
 				else {
 					cargo_container = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0x1dd);
-					n = 0;
+					state_count = 0;
 					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5);
-					while (n < 3 && m != 0) {
-						slots[n] = m;
-						n++;
+					do {
+						if (m == 0) {
+							break;
+						}
+						slots[state_count] = m;
+						state_count++;
 						m = gm_NextEntityQueryMatch();
-					}
+					} while (state_count < 3);
 					d3_TransformPoint(h, h + 0x4c, cart_spawn_position);
 					if (*(short*) ent == 0x134) {
 						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", d3_GroupsPath);
@@ -421,18 +421,18 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					}
 					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, cart_spawn_position);
+					*(int*) (e + 0x204) = ent;
 					k = 0;
-					((SCENE_OBJECT_VIEW*) e)->SCENE_USER_VALUE = ent;
 					cp = ids;
-					for (; k < 3; k++, cp++) {
-						sprintf(buf, "WARE_0%i", *cp + 1);
+					for (; k < 3; k++) {
+						sprintf(buf, "WARE_0%i", *cp++ + 1);
 						h = d3_FindSceneObject(0, 0xc0, 0, buf);
 						if (h != 0) {
-							if (k > n - 1) {
+							if (k > state_count - 1) {
 								d3_SetObjectVisible(h, 0);
 							}
 							else {
-								((SCENE_OBJECT_VIEW*) h)->SCENE_USER_VALUE = slots[k];
+								*(int*) (h + 0x204) = slots[k];
 								d3_SetObjectVisible(h, 1);
 								((SCENE_OBJECT_VIEW*) h)->SCENE_PICK_MASK = 1;
 							}
@@ -442,28 +442,29 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			}
 			else {
 				d3_SetSubtreeVisible(h, 0);
+				i = state_next; /* no cart */
+				goto next_cart;
 			}
 		}
-		i = j;
+		else {
+		}
+		i = state_next; /* advance */
+	next_cart:
 		p++;
 	} while (i < 3);
 	d3sm_Rebuild(*(int*) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
-	n = mode;
-	{
-		for (k = 0; k < n; k++) {
-			m = k;
-			while (m < *(int*) (cur + 0x20)) {
-				*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) - 1) * k + m) * 0x1c) = 0xd;
-				*(int*) (*(int*) (cur + 0x24) + (((*(int*) (cur + 0x20) - k) - 1) * *(int*) (cur + 0x20) + m) * 0x1c) =
-					0xd;
-				*(int*) (*(int*) (cur + 0x24) + (*(int*) (cur + 0x20) * m + k) * 0x1c) = 0xd;
-				m++;
-				*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) * m - k) - 1) * 0x1c) = 0xd;
-			}
+	for (k = 0; k < state_depth; k++) {
+		m = k;
+		while (m < *(int*) (cur + 0x20)) {
+			*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) - 1) * k + m) * 0x1c) = 0xd;
+			*(int*) (*(int*) (cur + 0x24) + (((*(int*) (cur + 0x20) - k) - 1) * *(int*) (cur + 0x20) + m) * 0x1c) = 0xd;
+			*(int*) (*(int*) (cur + 0x24) + (*(int*) (cur + 0x20) * m + k) * 0x1c) = 0xd;
+			m++;
+			*(int*) (*(int*) (cur + 0x24) + ((*(int*) (cur + 0x20) * m - k) - 1) * 0x1c) = 0xd;
 		}
 	}
-	if (first != 0) {
-		*(float*) ((int) &cut_CombatDamageScale) = (float) gm_GetBuildingTechEffect(first, 6, 1) + 1.4f;
+	if (state_defender != 0) {
+		*(float*) ((int) &cut_CombatDamageScale) = (float) gm_GetBuildingTechEffect(state_defender, 6, 1) + 1.4f;
 	}
 	else {
 		*(float*) ((int) &cut_CombatDamageScale) = 1.0f;

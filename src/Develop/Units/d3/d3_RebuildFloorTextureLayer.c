@@ -5,9 +5,6 @@
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char str_empty[];
-extern const char d3_FloorMipmapPrefixes[3][11];
-extern unsigned char d3_FloorRenderModeFlags;
 extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
@@ -21,7 +18,7 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 {
 	void** slot;
 	int count, result;
-	((D3_FLOOR_GOLD*) p)->textureNames[b * 64] = str_empty[0];
+	((D3_FLOOR_GOLD*) p)->textureNames[b * 64] = *(char*) 0x631090;
 	slot = (void**) (p + 0x30 + b * 4);
 	count = 3;
 	do {
@@ -31,7 +28,7 @@ int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 		}
 		slot += 8;
 	} while (--count);
-	result = d3_LoadFloorTextureMipmaps((char*) p, (char*) a, b);
+	result = d3_LoadFloorTextureMipmaps(p, (char*) a, b);
 	if (result >= 0) {
 		d3_ResetFloorTileCache();
 		d3_InvalidateFloorChunks(p);
@@ -56,7 +53,7 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 	for (slot = 0; slot < 8; ++slot) {
 		for (level = 0; level < 3; ++level) {
 			strcpy(path, ((D3_FLOOR_GOLD*) floor)->textureNames + slot * 64);
-			strcat(path, (char*) (((int) d3_FloorMipmapPrefixes) + level * 11));
+			strcat(path, (char*) (0x5ebaa8 + level * 11));
 			resolved = d3_ResolveTexturePath(path);
 			if (resolved != 0) {
 				pixels = *(char**) (floor + 0x30 + slot * 4 + level * 32);
@@ -74,6 +71,8 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 #include <string.h>
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
 void d3_InitializeFloorGrid(char* floor);
+
+extern char str_empty;
 
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
@@ -101,7 +100,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	texture_basename_or_layer_cursor = (char*) floorSpec->texture_map_basename;
 	strcpy(raw + 0x1a24, texture_basename_or_layer_cursor);
 	*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags =
-		(*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags ^ d3_FloorRenderModeFlags) & 0xf ^
+		(*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags ^ *(unsigned char*) 0x63373d) & 0xf ^
 		*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags;
 	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
 		*floor_patch = floorSpec->grid_size;
@@ -441,7 +440,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
 	do {
-		*texture_basename_or_layer_cursor = str_empty[0];
+		*texture_basename_or_layer_cursor = str_empty;
 		if (name && *name) {
 			d3_LoadFloorTextureMipmaps((char*) floor_patch, name, -1);
 		}
@@ -607,6 +606,7 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 	float intensity;
 	float inverse;
 	double fog;
+	double along;
 	int side;
 	int mask;
 	int count;
@@ -615,6 +615,8 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 	int cell;
 	int row;
 	int x;
+	int y;
+	int first;
 	int i;
 	int limit;
 	int channel;
@@ -648,19 +650,20 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 							offset[2] * d3_UnitAxisVectors[2]
 						);
 	for (water = chunk->water_rows; water->row >= 0; water++) {
-		material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + water->material;
-		row = water->row & 3;
-		row_cell = (water->row & mask) * side;
-		scale = (float) water->row;
-		position[0] = scale * d3_FloorAxisY[0] + d3_FloorOrigin[0];
-		position[1] = scale * d3_FloorAxisY[1] + d3_FloorOrigin[1];
-		position[2] = scale * d3_FloorAxisY[2] + d3_FloorOrigin[2];
+		y = water->row;
+		row_cell = (y & mask) * side;
+		along = y;
+		position[0] = (float) (along * d3_FloorAxisY[0]) + d3_FloorOrigin[0];
+		position[1] = (float) (along * d3_FloorAxisY[1]) + d3_FloorOrigin[1];
+		position[2] = (float) (along * d3_FloorAxisY[2]) + d3_FloorOrigin[2];
 		scale = (float) water->first;
-		position[0] = scale * d3_FloorAxisX[0] + position[0];
-		position[1] = scale * d3_FloorAxisX[1] + position[1];
-		position[2] = scale * d3_FloorAxisX[2] + position[2];
+		position[0] += scale * d3_FloorAxisX[0];
+		position[1] += scale * d3_FloorAxisX[1];
+		position[2] += scale * d3_FloorAxisX[2];
+		material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + water->material;
 		level = brightness * material->brightness_scale + material->brightness_base;
-		for (x = water->first; x <= water->last; x++) {
+		row = y & 3;
+		for (x = water->first; x <= water->last; x++, vertex++) {
 			cell = (x & mask) + row_cell;
 			scale = (float) heights[cell];
 			offset[0] = scale * d3_FloorAxisZ[0];
@@ -682,15 +685,15 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 				if (light & 0x80) {
 					LIGHT_CHANNEL(
 						vertex->diffuse.c.red,
-						intensity * d3_FloorLight[0] + d3_FloorAmbient[0] + d3_FloorHighlight[0]
+						intensity * d3_FloorLight[0] + d3_FloorHighlight[0] + d3_FloorAmbient[0]
 					);
 					LIGHT_CHANNEL(
 						vertex->diffuse.c.green,
-						intensity * d3_FloorLight[1] + d3_FloorAmbient[1] + d3_FloorHighlight[1]
+						intensity * d3_FloorLight[1] + d3_FloorHighlight[1] + d3_FloorAmbient[1]
 					);
 					LIGHT_CHANNEL(
 						vertex->diffuse.c.blue,
-						intensity * d3_FloorLight[2] + d3_FloorAmbient[2] + d3_FloorHighlight[2]
+						intensity * d3_FloorLight[2] + d3_FloorHighlight[2] + d3_FloorAmbient[2]
 					);
 				}
 				else {
@@ -704,7 +707,6 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 			position[0] = position[0] + d3_FloorAxisX[0];
 			position[1] = position[1] + d3_FloorAxisX[1];
 			position[2] = position[2] + d3_FloorAxisX[2];
-			vertex++;
 		}
 	}
 	d3_ClassifyMeshClipFlags(
@@ -723,7 +725,10 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 				vertex->screen_x = inverse * (vertex->x * d3_ProjectionDist) + d3_ViewportCenterX;
 				vertex->screen_y = inverse * (vertex->y * d3_ProjectionScaleY) + d3_ViewportCenterY;
 				vertex->inverse_z = inverse;
-				g_fc294c = vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
+				fog = vertex->z;
+				scale = vertex->y;
+				intensity = vertex->x;
+				g_fc294c = intensity * intensity + scale * scale + fog * fog;
 				if (g_fc294c > d3_FogStartSquared) {
 					fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
 					if (255.0 < fog) {
@@ -750,14 +755,11 @@ void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 		}
 	}
 	g_fc7b60 += face_count;
-	g_fe75b0 += count;
 	g_fc2dc4 += count;
-	limit = g_fe73f8 - g_fc2dcc;
-	if (face_count >= limit) {
-		face_count = limit;
-	}
+	g_fe75b0 += count;
+	limit = MIN(face_count, g_fe73f8 - g_fc2dcc);
 	face = chunk->water_faces;
-	for (i = 0; i < face_count; i++, face++) {
+	for (i = 0; i < limit; i++, face++) {
 		if (face->flags & 0x80) {
 			material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + face->material;
 			texture = (char*) material->active_texture;

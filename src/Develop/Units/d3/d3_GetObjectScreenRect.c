@@ -88,13 +88,16 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 	p = pts + 1;
 	n = 8;
 	do {
-		inv = 1.0f / p[1];
-		px = (d3_ProjectionDist * p[-1] * inv + d3_ViewportCenterX);
+		double w = 1.0f / p[1];
+
+		x = d3_ProjectionDist * p[-1] * w + d3_ViewportCenterX;
+		px = x;
 		x0 = rect[0] < px ? rect[0] : px;
 		rect[0] = x0;
 		x1 = rect[2] > px ? rect[2] : px;
 		rect[2] = x1;
-		py = (d3_ProjectionScaleY * p[0] * inv + d3_ViewportCenterY);
+		y = d3_ProjectionScaleY * p[0] * w + d3_ViewportCenterY;
+		py = y;
 		y0 = rect[1] < py ? rect[1] : py;
 		rect[1] = y0;
 		y1 = rect[3] > py ? rect[3] : py;

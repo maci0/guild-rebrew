@@ -34,8 +34,8 @@ int d2_GetResourceBankEntry(int bank, unsigned int index);
 #define SLIDER_SELECTED d2_CurrentElementId
 #define SLIDER_CAPTURE_X d2_SliderCaptureX
 #define SLIDER_CAPTURE_Y d2_SliderCaptureY
-#define SLIDER_MOUSE_X (*(short*) &io_ActiveCursorX)
-#define SLIDER_MOUSE_Y (*(short*) &io_ActiveCursorY)
+#define SLIDER_MOUSE_X io_CursorXGold
+#define SLIDER_MOUSE_Y io_CursorYGold
 #define SLIDER_DRAG io_LeftButtonHeld
 #define SLIDER_STEP_ON io_LeftButtonPressed
 #define SLIDER_STEP_LARGE io_LeftButtonDoubleClicked
@@ -93,6 +93,7 @@ typedef D2_CONTROL_TL SliderControl;
 #define SLIDER_DRAG_ALLOWED ((flags & 0x48) == 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x)
 #endif
 
+/* ADDRESS: GOLD 0x00477b90 */
 /* ADDRESS: GOLDDETL 0x00466d40 */
 /* ADDRESS: GOLDDE 0x00477ba0 */
 void d2_HandleSliderInput(void)
@@ -158,11 +159,17 @@ void d2_HandleSliderInput(void)
 #endif
 		if (SLIDER_DRAG_ALLOWED) {
 #if defined(REBREW_GOLD)
-			if ((flags & 2) && mx > s->x + bar->w && mx < s->x + s->width - bar->w) {
+			if ((flags & 2) != 0 && mx > s->x + bar->w && mx < s->width - bar->w + s->x) {
 				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			}
-			else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
-				pos = ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
+			else if (
+				(flags & 1) != 0 && my > SLIDER_CONTROL(SLIDER_SELECTED).y + bar->h &&
+				my < SLIDER_CONTROL(SLIDER_SELECTED).y + SLIDER_CONTROL(SLIDER_SELECTED).height - bar->h
+			) {
+				pos =
+					((SLIDER_CONTROL(SLIDER_SELECTED).y + SLIDER_CONTROL(SLIDER_SELECTED).height - g->h - my) *
+						 ((double) range / page) +
+					 min + 0.5);
 			}
 			else {
 				goto keyboard;
@@ -197,30 +204,31 @@ keyboard:;
 		pos = SLIDER_VALUE(s, 0x7c, value_08c);
 		max = SLIDER_VALUE(s, 0x84, value_094);
 		min = SLIDER_VALUE(s, 0x80, value_090);
-		if (SLIDER_UP(s) != 0) {
 #if defined(REBREW_GOLD)
-			if ((flags & 2) != 0) {
+		if ((flags & 2) != 0) {
+			if (SLIDER_UP(s) != 0) {
 				pos--;
 			}
-			else {
+			else if (SLIDER_DOWN(s) != 0) {
 				pos++;
 			}
+		}
+		else {
+			if (SLIDER_UP(s) != 0) {
+				pos++;
+			}
+			else if (SLIDER_DOWN(s) != 0) {
+				pos--;
+			}
+		}
 #else
+		if (SLIDER_UP(s) != 0) {
 			pos--;
-#endif
 		}
 		else if (SLIDER_DOWN(s) != 0) {
-#if defined(REBREW_GOLD)
-			if (0 != (flags & 2)) {
-				pos++;
-			}
-			else {
-				pos--;
-			}
-#else
 			pos++;
-#endif
 		}
+#endif
 		if (pos < min) {
 			pos = min;
 		}

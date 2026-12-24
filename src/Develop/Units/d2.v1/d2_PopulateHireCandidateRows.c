@@ -48,14 +48,17 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
+#define HIRE_ROW_LIMIT rowCount
 #define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*) d2_Controls)[(n)].width)
 #endif
 #ifndef REBREW_GOLD
+#define HIRE_ROW_LIMIT count
 #define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*) d2_Controls)[(n)].width)
 #define HIRE_WIDTH(n) (*(int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView))
 #define HIRE_HEIGHT(n) (*(int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView + 4))
 #define HIRE_SCROLL(n) (*(unsigned int*) ((n) * 0x3cc + (char*) d2_WindowMetricsView + 0x24c))
 #endif
+/* ADDRESS: GOLD 0x00582e00 */
 /* ADDRESS: GOLDTL 0x0058b440 */
 /* ADDRESS: GOLDDETL 0x00571100 */
 /* ADDRESS: GOLDDE 0x00582b40 */
@@ -82,15 +85,17 @@ void d2_PopulateHireCandidateRows(
 	int text_y;
 	int row_x_or_label_id;
 	int i;
+#if !defined(REBREW_GOLD)
 	int count;
+#endif
 	ENTITY_SLOT* linked_entity;
 
 	state = dialog_state;
 	saved_scroll = 0;
 	selected_group = (int*) dialog_state[dialog_state[0x4d] * 4 + 0xe];
-	count = ((int*) gm_PowerOfTwoMasks)[*selected_group];
+	HIRE_ROW_LIMIT = ((int*) gm_PowerOfTwoMasks)[*selected_group];
 	text_y = 0;
-	for (rowIndex = 0; rowIndex < count; rowIndex++) {
+	for (rowIndex = 0; rowIndex < HIRE_ROW_LIMIT; rowIndex++) {
 		if (*(int*) (selected_group[4] + rowIndex * 0x44) != -1) {
 			dialog_state[text_y * 3 + 0x50] = selected_group[4] + rowIndex * 0x44;
 			dialog_state[text_y * 3 + 0x51] = *(unsigned int*) (selected_group[4] + rowIndex * 0x44);

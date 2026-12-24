@@ -28,6 +28,7 @@ int shp_BuildLightTable(signed char bias)
 	unsigned char red = 0;
 	unsigned char green = 0;
 	unsigned char blue = 0;
+	unsigned int color;
 
 	shp_LightTable = m_alloc(0x20000, "d2:shp:shp_LightTable");
 	if (shp_LightTable != 0) {
@@ -51,7 +52,10 @@ int shp_BuildLightTable(signed char bias)
 			else {
 				red = 255;
 			}
-			shp_LightTable[i] = d2_PackColorForPixelFormat(red, green, blue);
+			/* The three colour bytes are passed as bytes; the shared header declares int parameters. */
+			color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char))
+						 d2_PackColorForPixelFormat)(red, green, blue);
+			shp_LightTable[i] = (unsigned short) color;
 		}
 		return 1;
 	}

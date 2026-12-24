@@ -9,6 +9,8 @@ extern char d3_TerrainSurfaceNames[15][9];
 /* GOLD twin of GOLDTL d3sm_GetCellMaterial: the name strings sit at img + 0x1a64
  * instead of 0x7e24. */
 
+#define D3_MIN(a, b) ((b) < (a) ? (b) : (a))
+#define D3_MAX(a, b) ((b) > (a) ? (b) : (a))
 /* ADDRESS: GOLDDE 0x0045db40 */
 int d3_GetTerrainSurfaceType(int x, int y, int* img)
 {
@@ -226,96 +228,128 @@ typedef struct {
 	unsigned char visible : 1;
 } D3_FACE_FLAGS;
 
+/* ADDRESS: GOLD 0x0045e200 */
 /* ADDRESS: GOLDDE 0x0045e210 */
 char d3_ProjectObjectToSupermap(void* obj, void* smap)
 {
-	unsigned char _mk_43;
+	typedef struct {
+		float x; /* +0x00 */
+		float y;
+		float z;
+		char pad0c[4];
+		float u; /* +0x10 */
+		float v;
+		char pad18[0x41 - 0x18];
+		unsigned char draw_flags; /* +0x41 */
+		unsigned char depth;      /* +0x42 */
+		char pad43[0x50 - 0x43];
+	} VERTEX;
+	typedef struct {
+		VERTEX* verts[3];
+		char pad0c[0x24 - 0x0c];
+		unsigned char f_24 : 6; /* +0x24 */
+		unsigned char upright : 1;
+		unsigned char visible : 1;
+		char pad25;
+		unsigned char flags; /* +0x26 */
+		char pad27;
+	} FACE;
+	typedef struct {
+		VERTEX* vertices;
+		FACE* faces;
+		int vertex_count;
+		int face_count;
+	} MESH;
+	typedef struct {
+		char pad0[0x1cc];
+		MESH* mesh; /* +0x1cc */
+		char pad1d0[0x212 - 0x1d0];
+		unsigned char f_0 : 2; /* +0x212 */
+		unsigned char hideMask : 2;
+		unsigned char drawHeight : 1;
+		unsigned char drawEntries : 1;
+		unsigned char noExtrude : 1;
+		unsigned char f_7 : 1;
+	} OBJECT;
+	typedef struct {
+		float x0; /* +0x00 */
+		float y0;
+		float z0;
+		char pad0c[4];
+		float ext[3]; /* +0x10 */
+		char pad1c[4];
+		int width; /* +0x20 */
+		char pad24[0x30 - 0x24];
+		int flags; /* +0x30 */
+	} MAP;
+	OBJECT* o = (OBJECT*) obj;
+	MAP* map = (MAP*) smap;
 	float invScale[4];
-	float* vertex_coords;
-	unsigned char flags;
-	int i, remaining_faces;
-	int* face;
-	float projected_height;
-	int vertex_a, vertex_b, vertex_c;
-	int cflag;
-	int highest_vertex;
-	int vertex_height;
-	_mk_43 = 2;
+	VERTEX* a; /* also walks the vertices */
+	VERTEX* b;
+	VERTEX* c;
+	FACE* face;
+	int i;
+	int remaining_faces;
+	int visible;
+	int highest;
+	int height;
 
-	if (((int**) obj)[0x73] != 0) {
-		flags = ((unsigned char*) obj)[0x212];
-		if ((((unsigned char*) smap)[0x30] & ((flags >> 2) & 3)) && ((flags & 0x10) == 0)) {
+	if (o->mesh != 0) {
+		if ((map->flags & o->hideMask) && !o->drawHeight) {
 			return 1;
 		}
-		for (i = 0; i < 3; ++i) {
-			*(invScale + i) = 1.0f / ((float*) smap)[4 + i];
+		for (i = 0; i < 3; i++) {
+			invScale[i] = 1.0f / map->ext[i];
 		}
-		/* fabs intrinsic target pattern */
-		vertex_coords = (float*) ((int**) obj)[0x73][0];
-		for (i = 0; i < ((int**) obj)[0x73][_mk_43]; i++, vertex_coords += 0x14) {
-			vertex_coords[4] = (vertex_coords[0] - ((float*) smap)[0]) * 0 [invScale] + 0.875f;
-			vertex_coords[5] = 2 [invScale] * (vertex_coords[2] - ((float*) smap)[2]) + 0.875f;
-			projected_height = ((*(vertex_coords + 1)) - ((float*) smap)[1]) * invScale[1];
-			projected_height = 254.0f < (1.0f > projected_height ? 1.0 : projected_height)
-								   ? 254.0f
-								   : (1.0f > projected_height ? 1.0f : projected_height);
-			((unsigned char*) vertex_coords)[0x42] = projected_height;
-			flags = ((unsigned char*) obj)[0x212];
-			((unsigned char*) vertex_coords)[0x41] =
-				((((((unsigned char*) smap)[0x30] & ((flags >> 2) & 3)) == 0) | (((flags & 0x20) == 0x20) << 1)) << 1 |
-				 ((flags & 0x10) == 0x10));
+		for (i = 0, a = o->mesh->vertices; i < o->mesh->vertex_count; i++, a++) {
+			a->u = (a->x - map->x0) * invScale[0] + 0.875f;
+			a->v = (a->z - map->z0) * invScale[2] + 0.875f;
+			a->depth = (int) D3_MIN(D3_MAX((a->y - map->y0) * invScale[1], 1.0f), 254.0f);
+			a->draw_flags =
+				((((map->flags & o->hideMask) == 0) | (((((unsigned char*) o)[0x212] & 0x20) == 0x20) << 1)) << 1) |
+				(o->drawHeight == 1);
 		}
 		remaining_faces = g_fe73f8 - g_fc2dcc;
-		if (((int**) obj)[0x73][3] < remaining_faces) {
-			remaining_faces = ((int**) obj)[0x73][3];
+		if (o->mesh->face_count < remaining_faces) {
+			remaining_faces = o->mesh->face_count;
 		}
-		face = (int*) ((int**) obj)[0x73][1];
-		for (; remaining_faces > 0; --remaining_faces, face += 10) {
-			vertex_a = face[0];
-			vertex_b = face[1];
-			vertex_c = face[2];
-			d3_CalculateTriangleNormal((void*) vertex_a, (void*) vertex_b, (void*) vertex_c, invScale);
-			if (fabs(invScale[1]) < 0.05f && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
-				((D3_FACE_FLAGS*) face)[0x24].upright = 1;
-				((D3_FACE_FLAGS*) face)[0x24].visible = 1;
+		for (face = o->mesh->faces; remaining_faces > 0; remaining_faces--, face++) {
+			a = face->verts[0];
+			b = face->verts[1];
+			c = face->verts[2];
+			d3_CalculateTriangleNormal((void*) a, (void*) b, (void*) c, invScale);
+			if (fabs(invScale[1]) < 0.05f && !o->noExtrude) {
+				face->upright = 1;
+				face->visible = 1;
 			}
 			else {
-				if ((((unsigned char*) face)[0x26] & 4) != 0 ||
-					(*(float*) (vertex_c + 0x10) * *(float*) (vertex_b + 0x14)) -
-							*(float*) (vertex_c + 0x14) * *(float*) (vertex_b + 0x10) +
-							(*(float*) (vertex_b + 0x10) * *(float*) (vertex_a + 0x14)) -
-							*(float*) (vertex_b + 0x14) * *(float*) (vertex_a + 0x10) +
-							*(float*) (vertex_c + 0x14) * *(float*) (vertex_a + 0x10) -
-							*(float*) (vertex_c + 0x10) * *(float*) (vertex_a + 0x14) <
-						0.0f) {
-					cflag = 1;
+				if ((face->flags & 4) != 0 ||
+					c->u * b->v - c->v * b->u + b->u * a->v - b->v * a->u + c->v * a->u - c->u * a->v < 0.0f) {
+					visible = 1;
 				}
 				else {
-					cflag &= 0;
+					visible = 0;
 				}
-				((D3_FACE_FLAGS*) face)[0x24].upright = 0;
-				((D3_FACE_FLAGS*) face)[0x24].visible = cflag;
+				face->upright = 0;
+				face->visible = visible;
 			}
-			if ((((D3_FACE_FLAGS*) face)[0x24].visible && (((unsigned char*) face)[0x26] & 2) == 0 &&
-				 *(float*) (vertex_a + 0x10) >= 0.0f && *(float*) (vertex_a + 0x10) < (float) ((int*) smap)[8] &&
-				 *(float*) (vertex_a + 0x14) >= 0.0f && *(float*) (vertex_a + 0x14) < (float) ((int*) smap)[8] &&
-				 *(float*) (vertex_b + 0x10) >= 0.0f && *(float*) (vertex_b + 0x10) < (float) ((int*) smap)[8] &&
-				 *(float*) (vertex_b + 0x14) >= 0.0f && *(float*) (vertex_b + 0x14) < (float) ((int*) smap)[8] &&
-				 *(float*) (vertex_c + 0x10) >= 0.0f && *(float*) (vertex_c + 0x10) < (float) ((int*) smap)[8] &&
-				 *(float*) (vertex_c + 0x14) >= 0.0f) &&
-				(*(float*) (vertex_c + 0x14) < (float) ((int*) smap)[8])) {
+			if (face->visible && (face->flags & 2) == 0 && a->u >= 0.0f && a->u < (float) map->width && a->v >= 0.0f &&
+				a->v < (float) map->width && b->u >= 0.0f && b->u < (float) map->width && b->v >= 0.0f &&
+				b->v < (float) map->width && c->u >= 0.0f && c->u < (float) map->width && c->v >= 0.0f &&
+				c->v < (float) map->width) {
 				g_fc2dc8[1] = (int) face;
 				g_fc2dcc++;
-				vertex_height = *(unsigned char*) (vertex_b + 0x42);
-				highest_vertex = *(unsigned char*) (vertex_a + 0x42);
-				if (highest_vertex <= vertex_height) {
-					highest_vertex = vertex_height;
+				highest = a->depth;
+				height = b->depth;
+				if (highest <= height) {
+					highest = height;
 				}
-				vertex_height = *(unsigned char*) (vertex_c + 0x42);
-				if (highest_vertex <= vertex_height) {
-					highest_vertex = vertex_height;
+				height = c->depth;
+				if (highest <= height) {
+					highest = height;
 				}
-				g_fc2dc8[0] = highest_vertex * 0x300;
+				g_fc2dc8[0] = highest * 0x300;
 				g_fc2dc8 += 2;
 			}
 		}

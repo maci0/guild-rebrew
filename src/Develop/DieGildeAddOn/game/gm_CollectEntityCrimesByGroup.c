@@ -10,9 +10,8 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 /* ADDRESS: GOLDDE 0x004f3dd0 */
 int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
-	int found[0x200];
-	int idx;
-	int* vp;
+	Rec2d_9a3800* found[0x200];
+	int k;
 	int i;
 	int n;
 	int total;
@@ -22,9 +21,10 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	int slot_id;
 	int pos;
 	int tmp;
-	unsigned char* rec;
+	Rec2d_9a3800* other;
+	Rec2d_9a3800* rec;
 	unsigned char* p;
-	int* pp;
+	int* entity;
 
 	for (i = 0; i < 0x20; i++) {
 		groupIds[i] = -1;
@@ -39,60 +39,47 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	pp = (int*) gm_EntitySlotTable + (entityIndex & 0xffff) * 0x87;
-	slot_id = pp[1];
+	entity = (int*) gm_EntitySlotTable + (entityIndex & 0xffff) * 0x87;
+	slot_id = entity[1];
 	n = 0;
 	for (p = (unsigned char*) cm_CrimeEvidenceLinks + 4; (int) p < (int) cm_CrimeEvidenceLinks + 0x4004; p += 8) {
-		if (*(int*) (p - 4) != slot_id) {
-			continue;
+		if (*(int*) (p - 4) == slot_id) {
+			pos = FindStraftatIndexById(*(int*) p);
+			if (pos != -1 && cm_CrimeRecords[pos].x25 > 0) {
+				found[n] = &cm_CrimeRecords[pos];
+				n++;
+			}
 		}
-		pos = FindStraftatIndexById(*(int*) p);
-		if (pos == -1) {
-			continue;
-		}
-		if (*(unsigned int*) ((char*) cm_CrimeRecords + pos * 0x2d + 0x25) <= 0) {
-			continue;
-		}
-		rec = &((unsigned char*) cm_CrimeRecords)[pos * 0x2d];
-		found[n] = (int) rec;
-		n++;
 	}
-	if (n > 0) {
-		p = (unsigned char*) found;
-		idx = 1;
-		while (idx - 1 < n) {
-			rec = (unsigned char*) *(int*) p;
+	if (n > 0 && entity != 0) {
+		for (k = 0; k < n; k++) {
+			rec = found[k];
 			flagcnt = 0;
 			if (rec != 0) {
-				group_id = *(int*) (rec + 0x16);
+				group_id = rec->x16;
 				total++;
 				cnt = 1;
-				if (*(int*) (rec + 0x25) == cnt) {
-					flagcnt = cnt;
+				if (rec->x25 == 1) {
+					flagcnt = 1;
 				}
-				for (i = idx; i < 0x200; i++) {
-					pp = (int*) found[i];
-					if (pp == 0) {
-						continue;
+				for (i = k + 1; i < 0x200; i++) {
+					other = found[i];
+					if (other != 0 && other->x16 == found[k]->x16) {
+						cnt++;
+						if (other->x25 == 1) {
+							flagcnt++;
+						}
+						found[i] = 0;
 					}
-					if (*(int*) ((unsigned char*) pp + 0x16) != *(int*) ((unsigned char*) *(int*) p + 0x16)) {
-						continue;
-					}
-					cnt++;
-					if (*(int*) ((unsigned char*) pp + 0x25) == 1) {
-						flagcnt++;
-					}
-					found[i] = 0;
 				}
 				if (cnt > flagCounts[0x1f]) {
-					vp = (int*) p;
-					*vp = 0;
+					found[k] = 0;
 					flagCounts[0x1f] = flagcnt;
 					totals[0x1f] = cnt;
 					groupIds[0x1f] = group_id;
 				}
 				else {
-					*(int*) p = 0;
+					found[k] = 0;
 				}
 				for (i = 0x1f; i > 0; i--) {
 					tmp = totals[i];
@@ -108,8 +95,6 @@ int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, u
 					}
 				}
 			}
-			idx++;
-			p += 4;
 		}
 	}
 	if (total > 0x20) {

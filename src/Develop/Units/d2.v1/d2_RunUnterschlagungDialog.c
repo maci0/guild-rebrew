@@ -32,32 +32,39 @@ int d2_CheckActionBlocker(int a, int b);
 #endif
 #define UNTERSCHLAGUNG_FORM "privillegien\\unterschlagung"
 
+typedef struct {
+	char kind;
+	char pad[3];
+	int total;
+	int unk[2];
+} INCOME;
+typedef struct {
+	u16 id;
+	u8 kind;
+	u8 pad;
+	int key;
+} ENT;
 /* ADDRESS: GOLDTL 0x005d6c50 */
+/* ADDRESS: GOLD 0x005ca9b0 */
 /* ADDRESS: GOLDDETL 0x005b84b0 */
 /* ADDRESS: GOLDDE 0x005ca860 */
 int d2_RunUnterschlagungDialog(char* entity, int* request)
 {
-	int actor = (int) entity;
-	int a1 = (int) request;
-	char frame[0x114];
-	u16* p;
-	int dlg;
+	char text[0x100];
+	ENT* q;
 	int v;
-	int h;
-	int h2;
-	u16* q;
+	ENT* p;
+	INCOME out = {0};
+	int amount;
+	int dlg;
+	ENT* en = (ENT*) entity;
+	int result = 0;
 
-	memset(frame + 5, 0, 15);
-
-	*(int*) (frame + 0) = 0;
-	h = *(int*) a1;
-	frame[4] = 0;
-
-	if (h == 3) {
-		p = (u16*) actor;
+	if (*request == 3) {
+		p = (ENT*) en;
 	}
-	else if (h == 4) {
-		q = *(u16**) (a1 + 0x21c);
+	else if (*request == 4) {
+		q = *(ENT**) ((char*) request + 0x21c);
 		if (q == 0) {
 			return 0x60;
 		}
@@ -66,50 +73,48 @@ int d2_RunUnterschlagungDialog(char* entity, int* request)
 	else {
 		return 0x60;
 	}
-	amt_ProcessPrivilegeIncome(*p, 0, frame + 4);
-	v = gm_RandomMod(0xb0) & 0xffff;
-	h2 = ((double) (v + 0x19) * flt_0_005 * *(int*) (frame + 0x8));
-	if (((u8*) actor)[2] != 6) {
-		if (*(int*) (actor + 0x194) < 4) {
+	amt_ProcessPrivilegeIncome(p->id, 0, &out);
+	amount = (double) ((gm_RandomMod(0xb0) & 0xffff) + 0x19) * flt_0_005 * out.total;
+	if (en->kind != 6) {
+		if (*(int*) ((char*) en + 0x194) < 4) {
 			return 0x20;
 		}
-		cm_RequestTransferCurrencyNoKill(*(int*) (4 + actor), -1, 0, h2);
-		cm_RequestModifyHealth(*(int*) (actor + 4), -4);
-		cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
-		return *(int*) (frame + 0);
+		cm_RequestTransferCurrencyNoKill(*(int*) ((char*) en + 4), -1, 0, amount);
+		cm_RequestModifyHealth(*(int*) ((char*) en + 4), -4);
+		cm_RequestChangeBits(p->key, 0x1c8, 4, 0x400000, 0);
 	}
-	dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
-	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(dlg);
-	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1dc2), *(u16*) actor);
-	d2_DialogButtonAction = -1;
-	for (;;) {
-		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == UNTERSCHLAGUNG_ACCEPT) {
-				if (d2_CheckActionBlocker(actor, 4) != 0) {
-					cm_RequestTransferCurrencyNoKill(*(int*) (actor + 4), -1, 0, h2);
-					cm_RequestModifyHealth(*(int*) (actor + 4), -4);
-					h = cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x400000, 0);
-					while (cm_GetCommandStatus(h) == 0) {
-						cm_StepCommandQueue();
+	else {
+		dlg = (int) d2_LoadForm(0, 0, UNTERSCHLAGUNG_FORM);
+		d2_SetOverlayAnimation(0, 0);
+		d2_CenterDialogWindows(dlg);
+		d2_SetForm(dlg, 1);
+		io_AppendText((char*) 0x1dc2, en->id);
+		d2_DialogButtonAction = -1;
+		do {
+			if (d2_DialogButtonAction != -1) {
+				if (d2_DialogButtonAction == UNTERSCHLAGUNG_ACCEPT) {
+					if (d2_CheckActionBlocker((int) en, 4) != 0) {
+						cm_RequestTransferCurrencyNoKill(*(int*) ((char*) en + 4), -1, 0, amount);
+						cm_RequestModifyHealth(*(int*) ((char*) en + 4), -4);
+						v = cm_RequestChangeBits(p->key, 0x1c8, 4, 0x400000, 0);
+						while (cm_GetCommandStatus(v) == 0) {
+							cm_StepCommandQueue();
+						}
+						io_FormatTextBuffer(text, 0x1dc3, amount);
+						d2_ShowModalMessageBox(text, 0);
+						result = 0x90;
+						d2_DialogCloseRequested = 1;
 					}
-					io_FormatTextBuffer(frame + 0x14, 0x1dc3, h2);
-					d2_ShowModalMessageBox(frame + 0x14, 0);
-					*(volatile int*) (frame + 0) = 0x90;
+				}
+				else if (d2_DialogButtonAction == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (d2_DialogButtonAction == 1) {
+			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-		}
-		if (io_RightButtonReleased != 0) {
-			d2_DialogCloseRequested = 1;
-		}
-		if (main_RunFrameLoop((void*) d2_RunUnterschlagungDialog, 0x657c7) == 0) {
-			d2_DestroyForm(dlg);
-			return *(int*) (frame + 0);
-		}
+		} while (main_RunFrameLoop((void*) d2_RunUnterschlagungDialog, 0x657c7) != 0);
+		d2_DestroyForm(dlg);
 	}
+	return result;
 }

@@ -10,80 +10,72 @@ void ReportMessage(const char* msg);
 /* ADDRESS: GOLDDE 0x0053e300 */
 HE_ACTION* he_fn_Handlung(void)
 {
-	unsigned char _mk_86 = 0xff;
-	HE_ACTION* base;
-	register char matched;
-	unsigned char kind;
-	HE_ACTION* e;
-	int id;
-	register unsigned short house;
-	int target;
+	char matched = 0;
+	HE_ACTION* base = 0;
 
-	matched ^= matched;
-	base = 0;
-	if (0) {
-	}
-	e = he_HandlungSearchCursor;
-	if (((he_LastEventSlot) >= 0) && ((he_LastEventSlot) < 0x400)) {
-		base = (HE_ACTION*) ((char*) he_ActionSlots + (he_LastEventSlot) * sizeof(HE_ACTION));
+	if (he_LastEventSlot >= 0 && he_LastEventSlot < 0x400) {
+		base = (HE_ACTION*) ((char*) he_ActionSlots + he_LastEventSlot * sizeof(HE_ACTION));
 	}
 	else {
 		ReportMessage("he_fn_Handlung(): invalid Handlungen_LAST");
 	}
-	if ((!e || e == base) || ((unsigned int) e > base)) {
+	if (!he_HandlungSearchCursor || he_HandlungSearchCursor == base || he_HandlungSearchCursor > base) {
 		return 0;
 	}
-	if (he_HandlungSearchInitFlag != 0) {
+	if (he_HandlungSearchInitFlag) {
 		he_HandlungSearchInitFlag = 0;
 	}
 	else {
-		e++;
-		he_HandlungSearchCursor = e;
+		he_HandlungSearchCursor++;
 	}
-	kind = *(he_HandlungFilterKind + 0);
-	id = he_HandlungFilterId;
-	house = he_HandlungFilterHouse;
-	target = he_HandlungFilterTarget;
-	for (;;) {
-		if (e->kind != 0) {
-			if ((kind != 0xff) && (kind != e->kind)) {
-				goto nomatch;
-			}
-			if (id != -1) {
-				if (*(int*) ((char*) e + 4) != id) {
-					goto nomatch;
-				}
-				matched = 1;
-			}
-			if (house != 0xffff) {
-				if (*(unsigned short*) ((char*) e + 8) != house) {
-					goto nomatch;
-				}
-				matched = 1;
-			}
-			if (target != -1) {
-				if (!(*(int*) ((char*) e + 0x10) == target)) {
-					goto nomatch;
+	while (1) {
+		if (he_HandlungSearchCursor->kind != 0) {
+			if (he_HandlungFilterKind[0] != 0xff) {
+				if (he_HandlungSearchCursor->kind == he_HandlungFilterKind[0]) {
+					matched = 1;
 				}
 				else {
-					break;
+					matched = 0;
+					goto next;
+				}
+			}
+			if (he_HandlungFilterId != -1) {
+				if (*(int*) ((char*) he_HandlungSearchCursor + 4) == he_HandlungFilterId) {
+					matched = 1;
+				}
+				else {
+					matched = 0;
+					goto next;
+				}
+			}
+			if (he_HandlungFilterHouse != 0xffff) {
+				if (*(unsigned short*) ((char*) he_HandlungSearchCursor + 8) == he_HandlungFilterHouse) {
+					matched = 1;
+				}
+				else {
+					matched = 0;
+					goto next;
+				}
+			}
+			if (he_HandlungFilterTarget != -1) {
+				if (*(int*) ((char*) he_HandlungSearchCursor + 0x10) == he_HandlungFilterTarget) {
+					matched = 1;
+				}
+				else {
+					matched = 0;
+					goto next;
 				}
 			}
 		}
 		if (matched) {
 			break;
 		}
-		goto next;
-	nomatch:
-		matched = 0;
 	next:
-		if ((unsigned int) e >= (unsigned int) base) {
-			e = 0;
-			he_HandlungSearchCursor = e;
+		if (he_HandlungSearchCursor >= base) {
+			he_HandlungSearchCursor = 0;
 			break;
 		}
-		e++;
-		he_HandlungSearchCursor = e;
+		he_HandlungSearchCursor++;
 	}
-	return e;
+	return he_HandlungSearchCursor;
 }

@@ -136,47 +136,51 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 void* gv_FindSlotEntryFiltered(int, char*, void*, void*, int);
-char gm_GetEntitySlotIndex(int, int*);
+int gm_GetEntitySlotIndex(int, int*);
 int d2_AddElementToWindow(int, int, int, int);
 int he_HasActiveGrabpflege(char*, int, int);
 void d2_UpdateWindowScroll(int);
 
-extern char* d2_Controls;
 extern int d2_GraveyardActiveSlotIcons[4];
 extern int d2_GraveSlotIconIds[4];
 extern char str_dollar_C[];
 
 typedef struct SlotItem {
-	int id;   /* 0x00 */
-	int flag; /* 0x04 */
+	int id;
+	int flag;
 } SlotItem;
 
 typedef struct DialogEntry {
-	int btn;            /* 0x00 */
-	SlotItem* item;     /* 0x04 */
-	int id;             /* 0x08 */
-	unsigned char kind; /* 0x0c */
+	int btn;
+	SlotItem* item;
+	int id;
+	unsigned char kind;
 	char pad_0d[3];
 } DialogEntry;
 
 typedef struct DialogState {
-	int handle; /* 0x00 */
-	int filter; /* 0x04 */
-	int slot;   /* 0x08 */
-	char pad_0c[0x08];
-	int owner; /* 0x14 */
-	char pad_18[0x18];
-	int type;                /* 0x30 */
-	DialogEntry entries[16]; /* 0x34 */
-	int selected;            /* 0x134 */
+	int handle;
+	int field_04;
+	int slot;
+	char pad_0c[8];
+	int owner;
+	char pad_18[24];
+	int type;
+	DialogEntry entries[16];
+	int selected;
 } DialogState;
 
-/* Block fill: zero (or, for the value variant, fill with the low byte of eax)
- * the ebx bytes at edi: bytewise up to a 4-byte boundary, then dwords, then
- * the tail. Inputs: edi destination, ebx byte count. Clobbers eax, ebx, ecx
- * and edi; the compiler saves the ebx and edi it sees used. Asm because the
- * original likely used an inline asm fill macro, and no MSVC 6 memset spelling
- * emits this sequence (docs/handwritten-asm.md). */
+typedef struct Control {
+	char pad_00[0x38];
+	int field_38;
+	int field_3c;
+	char pad_40[0x1c];
+	int field_5c;
+	char pad_60[0x170];
+	int field_1d0;
+	char pad_1d4[0x120];
+} Control;
+extern Control* d2_Controls;
 
 /* ADDRESS: GOLDTL 0x0058b1f0 */
 /* ADDRESS: GOLDDETL 0x00570eb0 */
@@ -184,66 +188,54 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 {
 	int saved;
 	int id1;
-	int count;
+	int id2;
 	int i;
-	int y;
-	int icon;
+	int count = 0;
 	SlotItem* item;
 	DialogEntry* de;
 
 	saved = 0;
-	if (type == (unsigned int) st->type) {
-		saved = *(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc);
+	if (type == st->type) {
+		saved = d2_Windows[st->slot].x258;
 	}
 	d2_SetForm(st->handle, 2);
-	io_AppendText((char*) ((int) str_dollar_C));
+	io_AppendText(str_dollar_C);
 	d2_SetForm(st->handle, 4);
-	io_AppendText((char*) ((int) str_dollar_C));
-	d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &count, &id1, (int*) &type);
-
-	item = gv_FindSlotEntryFiltered(0, building, 0, 0, st->type);
-	count = 0;
-	if (item != 0) {
-		y = 2;
-		de = st->entries;
-		do {
-			de->item = item;
-			de->id = item->id;
-			de->kind = gm_GetEntitySlotIndex(*(int*) (*(char* volatile*) &building + 0x65), (int*) item);
-			if (item->flag == -1) {
-				icon = d2_GraveSlotIconIds[st->type];
-			}
-			else {
-				icon = d2_GraveyardActiveSlotIcons[st->type];
-			}
-			de->btn = d2_AddElementToWindow(1, y, icon, st->slot);
-			if (he_HasActiveGrabpflege(*(char* volatile*) &building, item->id, de->kind)) {
-				d2_AddElementToWindow(0xf, y + 7, 0x7de, st->slot);
-			}
-			*(int*) ((char*) d2_Controls + 0x5c + de->btn * 0x2f4) = 1;
-			*(int*) ((char*) d2_Controls + 0x1d0 + de->btn * 0x2f4) = 3;
-			item = gv_FindSlotEntryFiltered(0, *(char* volatile*) &building, item, 0, st->type);
-			count++;
-			y += 0x35;
-			de++;
-		} while (item != 0);
+	io_AppendText(str_dollar_C);
+	d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &id2, &id1, (int*) &type);
+	for (item = gv_FindSlotEntryFiltered(0, building, 0, 0, st->type), count = 0; item != 0;
+		 item = gv_FindSlotEntryFiltered(0, building, item, 0, st->type), count++) {
+		st->entries[count].item = item;
+		st->entries[count].id = item->id;
+		st->entries[count].kind = gm_GetEntitySlotIndex(*(int*) (building + 0x65), (int*) item);
+		if (item->flag == -1) {
+			st->entries[count].btn =
+				d2_AddElementToWindow(1, count * 0x35 + 2, d2_GraveSlotIconIds[st->type], st->slot);
+		}
+		else {
+			st->entries[count].btn =
+				d2_AddElementToWindow(1, count * 0x35 + 2, d2_GraveyardActiveSlotIcons[st->type], st->slot);
+		}
+		if (he_HasActiveGrabpflege(building, item->id, st->entries[count].kind)) {
+			d2_AddElementToWindow(0xf, count * 0x35 + 9, 0x7de, st->slot);
+		}
+		d2_Controls[st->entries[count].btn].field_5c = 1;
+		d2_Controls[st->entries[count].btn].field_1d0 = 3;
 	}
 	if (st->selected >= count) {
 		st->selected = 0;
 	}
-	*(int*) ((char*) d2_Controls + 0x3c + st->selected * 0x2f4) = 1;
-	*(int*) ((char*) d2_Controls + 0x38 + st->entries[st->selected].btn * 0x2f4) = 1;
-	if (count < 0x10) {
-		for (i = count; i < 0x10; i++) {
-			de = &st->entries[i];
-			de->item = 0;
-			de->id = 0xff;
-			de->kind = 0xff;
-			de->btn = -1;
-		}
+	d2_Controls[st->selected].field_3c = 1;
+	d2_Controls[st->entries[st->selected].btn].field_38 = 1;
+	for (i = count; i < 16; i++) {
+		de = &st->entries[i];
+		de->item = 0;
+		de->id = 0xff;
+		de->kind = 0xff;
+		de->btn = -1;
 	}
-	*(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc) = saved;
-	*(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc + 0x1c) = 0x35;
+	d2_Windows[st->slot].x258 = saved;
+	d2_Windows[st->slot].x274 = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }
 #endif

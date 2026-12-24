@@ -229,7 +229,11 @@ void he_RunEventMessagebox(char* e)
 			}
 			goto test_dl;
 		}
+#if defined(REBREW_GOLD)
 		if (d2_DialogButtonAction != 0) {
+#else
+		if (d2_DialogButtonAction != 2) {
+#endif
 			if (d2_DialogButtonAction == 1) {
 				goto body1;
 			}

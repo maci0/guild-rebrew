@@ -9,10 +9,10 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
 
 extern unsigned int d3_CurrentTick;
 extern float flt_1em7;
-extern char* g_633448;
+extern char* d3_FrameVertexCount;
 extern int* g_fc2dc8;
 extern int g_fc2dcc;
-extern float g_fc5338;
+extern float d3_FrameMaxDepth;
 extern int g_fe73f8;
 
 /* SIZE 0x50 */
@@ -75,7 +75,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	int k;
 
 	mesh = *(char**) (object + 0x1cc);
-	if (mesh == 0 || object == g_633448) {
+	if (mesh == 0 || object == d3_FrameVertexCount) {
 		return 1;
 	}
 	((D3_MIRROR_FLAGS*) (object + 0x211))->visible = d3_IsMirroredObjectVisible(object, context);
@@ -213,7 +213,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 
 			for (; left > 0; left--, from++, to++) {
 				to->color = from->color;
-				g_fc5338 = max(g_fc5338, to->z);
+				d3_FrameMaxDepth = max(d3_FrameMaxDepth, to->z);
 			}
 		}
 		count = g_fe73f8 - g_fc2dcc;
@@ -233,8 +233,8 @@ char d3_RenderMirroredObject(char* object, char* context)
 			if (!(a->rhw < flt_1em7) && !(b->rhw < flt_1em7) && !(c->rhw < flt_1em7)) {
 				continue;
 			}
-			if (!(face->flags & 4) && !((a->screen_x - b->screen_x) * (a->screen_y - c->screen_y) <
-										(a->screen_y - b->screen_y) * (a->screen_x - c->screen_x))) {
+			if (!(face->flags & 4) && !((a->screen_x - b->screen_x) * (a->screen_y - face->vertices[2]->screen_y) <
+										(a->screen_y - face->vertices[1]->screen_y) * (a->screen_x - c->screen_x))) {
 				continue;
 			}
 			g_fc2dc8[1] = (int) face;

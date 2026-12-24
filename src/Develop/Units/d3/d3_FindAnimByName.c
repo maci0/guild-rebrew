@@ -46,6 +46,9 @@ char* d3_FindAnimByName(const char* name)
 
 extern char* d3_AnimListTail;
 
+#define MORPH_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MORPH_MAX(a, b) ((a) > (b) ? (a) : (b))
+
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
 /* ADDRESS: GOLDDE 0x00433f80 */
@@ -60,431 +63,361 @@ char* d3_CreateMorphAnimation(
 	int transition_ticks
 )
 {
-	char* source_frame_local = source_frame;
-	char* result = 0;
 	char* animation;
-	char* name_cursor_or_delta_buffer = 0;
-	int attachment_or_vertex_index;
-	int target_attachment_index;
-	char copied_character;
-	float invx;
-	float invy;
-	float invz;
-	int copy_len;
-	char* copy_src;
-	char* copy_dst;
+	float* points;
+	int i;
+	int j;
+	float min_v[4];
+	float max_v[4];
+	float range[4];
 
-	if (source_frame_local != 0 && source_mesh != 0 &&
+	animation = 0;
+	if (source_frame != 0 && source_mesh != 0 &&
 		(target_mesh != 0 || (target_attachment_animation != 0 && target_frame != 0)) && transition_ticks > 1) {
 		animation = m_alloc(0x16c, "d3_anim:CreateMorphAnim");
-		((D3_ANIM*) animation)->vertex_count = *(int*) (source_mesh + 0x44);
-		((D3_ANIM*) animation)->frame_count = 2;
-		name_cursor_or_delta_buffer = name;
-		do {
-			copied_character = *name_cursor_or_delta_buffer;
-			animation[name_cursor_or_delta_buffer - name] = copied_character;
-			name_cursor_or_delta_buffer++;
-		} while (copied_character != 0);
+		*(int*) (animation + 0x140) = *(int*) (source_mesh + 0x44);
+		*(int*) (animation + 0x148) = 2;
+		strcpy(animation, name);
 
-		((D3_ANIM*) animation)->frame_data =
-			m_alloc(((D3_ANIM*) animation)->frame_count * 0xc0, "d3_anim:CreateMorphAnimFrame");
-		*(int*) ((D3_ANIM*) animation)->frame_data = 0;
-		*(int*) (((D3_ANIM*) animation)->frame_data + 4) = transition_ticks * 3;
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x20) = *(int*) (source_frame_local + 0x20);
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x24) = *(int*) (source_frame_local + 0x24);
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x28) = *(int*) (source_frame_local + 0x28);
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x2c) = *(int*) (source_frame_local + 0x2c);
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x30) = *(int*) (source_frame_local + 0x30);
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0x34) = *(int*) (source_frame_local + 0x34);
-		if (*(int*) (source_frame_local + 0xbc) != 0) {
-			*(char**) (((D3_ANIM*) animation)->frame_data + 0xbc) =
-				m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, "d3_anim:CreateMorphAnimPoints0");
-			copy_src = *(char**) (source_frame_local + 0xbc);
-			copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0xbc);
-			copy_len = ((D3_ANIM*) animation)->vertex_count * 0xc;
-			{
-				int n;
-				char* src;
-				char* dst;
-				n = (int) copy_len;
-				src = (char*) copy_src;
-				dst = (char*) copy_dst;
+		*(char**) (animation + 0x15c) = m_alloc(*(int*) (animation + 0x148) * 0xc0, "d3_anim:CreateMorphAnimFrame");
+		**(int**) (animation + 0x15c) = 0;
+		*(int*) (*(int*) (animation + 0x15c) + 4) = transition_ticks * 3;
+		*(int*) (*(int*) (animation + 0x15c) + 0x20) = *(int*) (source_frame + 0x20);
+		*(int*) (*(int*) (animation + 0x15c) + 0x24) = *(int*) (source_frame + 0x24);
+		*(int*) (*(int*) (animation + 0x15c) + 0x28) = *(int*) (source_frame + 0x28);
+		*(int*) (*(int*) (animation + 0x15c) + 0x2c) = *(int*) (source_frame + 0x2c);
+		*(int*) (*(int*) (animation + 0x15c) + 0x30) = *(int*) (source_frame + 0x30);
+		*(int*) (*(int*) (animation + 0x15c) + 0x34) = *(int*) (source_frame + 0x34);
+		if (*(int*) (source_frame + 0xbc) != 0) {
+			int n;
+			char* src;
+			char* dst;
+			*(char**) (*(int*) (animation + 0x15c) + 0xbc) =
+				m_alloc(*(int*) (animation + 0x140) * 0xc, "d3_anim:CreateMorphAnimPoints0");
+			n = *(int*) (animation + 0x140) * 0xc;
+			src = *(char**) (source_frame + 0xbc);
+			dst = *(char**) (*(int*) (animation + 0x15c) + 0xbc);
 #ifdef NOASM
-				{
-					char* copy_dst_ = (char*) dst;
-					const char* copy_src_ = (const char*) src;
-					int copy_len_ = (int) n;
-
-					while (copy_len_-- > 0) {
-						*copy_dst_++ = *copy_src_++;
-					}
-				}
-#else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-				 * destination boundary, then dwords, then the tail. Inputs: edi
-				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-				 * edi. Asm because the original likely used an inline asm copy macro, and
-				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-				/* clang-format off */
-				__asm {
-					mov edi, dst         ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, n           ; ebx = byte count
-					lea ecx, [edi+edi*2] ; ecx = 3 * destination
-					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-					sub ebx, ecx         ; bytes left after the head
-					jle short L1         ; too short for the aligned path: do it all bytewise
-					rep movsb            ; copy one byte at a time
-					mov ecx, ebx         ; ecx = bytes after the head
-					and ebx, 3           ; ebx = tail bytes
-					shr ecx, 2           ; ecx = whole dwords
-					rep movsd            ; copy four bytes at a time
-				L1:
-					add ecx, ebx         ; ecx = remaining bytes
-					rep movsb            ; copy one byte at a time
-				}
-				/* clang-format on */
-#endif
-			}
-			*(char**) (((D3_ANIM*) animation)->frame_data + 0x17c) =
-				m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, "d3_anim:CreateMorphAnimPoints1");
-		}
-		if (*(int*) (source_frame_local + 0xb4) != 0) {
-			*(char**) (((D3_ANIM*) animation)->frame_data + 0xb4) =
-				m_alloc(((D3_ANIM*) animation)->vertex_count * 3, "d3_anim:CreateMorphAnimWPoints0");
-			copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0xb4);
-			copy_src = *(char**) (source_frame_local + 0xb4);
-			copy_len = ((D3_ANIM*) animation)->vertex_count * 3;
 			{
-				int n;
-				char* src;
-				char* dst;
-				n = (int) copy_len;
-				src = (char*) copy_src;
-				dst = (char*) copy_dst;
-#ifdef NOASM
-				{
-					char* copy_dst_ = (char*) dst;
-					const char* copy_src_ = (const char*) src;
-					int copy_len_ = (int) n;
+				char* copy_dst_ = (char*) dst;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
 
-					while (copy_len_-- > 0) {
-						*copy_dst_++ = *copy_src_++;
-					}
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
 				}
-#else
-				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-				 * destination boundary, then dwords, then the tail. Inputs: edi
-				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-				 * edi. Asm because the original likely used an inline asm copy macro, and
-				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-				/* clang-format off */
-				__asm {
-					mov edi, dst         ; edi = destination
-					mov esi, src         ; esi = source
-					mov ebx, n           ; ebx = byte count
-					lea ecx, [edi+edi*2] ; ecx = 3 * destination
-					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-					sub ebx, ecx         ; bytes left after the head
-					jle short L2         ; too short for the aligned path: do it all bytewise
-					rep movsb            ; copy one byte at a time
-					mov ecx, ebx         ; ecx = bytes after the head
-					and ebx, 3           ; ebx = tail bytes
-					shr ecx, 2           ; ecx = whole dwords
-					rep movsd            ; copy four bytes at a time
-				L2:
-					add ecx, ebx         ; ecx = remaining bytes
-					rep movsb            ; copy one byte at a time
-				}
-				/* clang-format on */
-#endif
 			}
-			*(int*) (((D3_ANIM*) animation)->frame_data + 8) = *(int*) (source_frame_local + 8);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xc) = *(int*) (source_frame_local + 0xc);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x10) = *(int*) (source_frame_local + 0x10);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x14) = *(int*) (source_frame_local + 0x14);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x18) = *(int*) (source_frame_local + 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x1c) = *(int*) (source_frame_local + 0x1c);
-			*(char**) (((D3_ANIM*) animation)->frame_data + 0x174) =
-				m_alloc(((D3_ANIM*) animation)->vertex_count * 3, "d3_anim:CreateMorphAnimWPoints1");
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+			*(char**) (*(int*) (animation + 0x15c) + 0x17c) =
+				m_alloc(*(int*) (animation + 0x140) * 0xc, "d3_anim:CreateMorphAnimPoints1");
 		}
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0xc0) = transition_ticks;
-		*(int*) (((D3_ANIM*) animation)->frame_data + 0xc4) = transition_ticks * 3;
-		((D3_ANIM*) animation)->attachment_count = *(int*) (source_attachment_animation + 0x144);
-		for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
-			 attachment_or_vertex_index++) {
-			copy_src = source_attachment_animation + 0x40 + attachment_or_vertex_index * 0x40;
-			copy_dst = animation + 0x40 + attachment_or_vertex_index * 0x40;
-			do {
-				copied_character = *copy_src;
-				*copy_dst = copied_character;
-				copy_src++;
-				copy_dst++;
-			} while (copied_character != 0);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x54 + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x54 + attachment_or_vertex_index * 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x58 + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x58 + attachment_or_vertex_index * 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x5c + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x5c + attachment_or_vertex_index * 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x60 + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x60 + attachment_or_vertex_index * 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x64 + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x64 + attachment_or_vertex_index * 0x18);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0x68 + attachment_or_vertex_index * 0x18) =
-				*(int*) (source_frame_local + 0x68 + attachment_or_vertex_index * 0x18);
+		if (*(int*) (source_frame + 0xb4) != 0) {
+			int n;
+			char* src;
+			char* dst;
+			*(char**) (*(int*) (animation + 0x15c) + 0xb4) =
+				m_alloc(*(int*) (animation + 0x140) * 3, "d3_anim:CreateMorphAnimWPoints0");
+			n = *(int*) (animation + 0x140) * 3;
+			src = *(char**) (source_frame + 0xb4);
+			dst = *(char**) (*(int*) (animation + 0x15c) + 0xb4);
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L2         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+			*(int*) (*(int*) (animation + 0x15c) + 8) = *(int*) (source_frame + 8);
+			*(int*) (*(int*) (animation + 0x15c) + 0xc) = *(int*) (source_frame + 0xc);
+			*(int*) (*(int*) (animation + 0x15c) + 0x10) = *(int*) (source_frame + 0x10);
+			*(int*) (*(int*) (animation + 0x15c) + 0x14) = *(int*) (source_frame + 0x14);
+			*(int*) (*(int*) (animation + 0x15c) + 0x18) = *(int*) (source_frame + 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x1c) = *(int*) (source_frame + 0x1c);
+			*(char**) (*(int*) (animation + 0x15c) + 0x174) =
+				m_alloc(*(int*) (animation + 0x140) * 3, "d3_anim:CreateMorphAnimWPoints1");
+		}
+		*(int*) (*(int*) (animation + 0x15c) + 0xc0) = transition_ticks;
+		*(int*) (*(int*) (animation + 0x15c) + 0xc4) = transition_ticks * 3;
+		*(int*) (animation + 0x144) = *(int*) (source_attachment_animation + 0x144);
+		for (i = 0; i < *(int*) (animation + 0x144); i++) {
+			strcpy(animation + 0x40 + i * 0x40, source_attachment_animation + 0x40 + i * 0x40);
+			*(int*) (*(int*) (animation + 0x15c) + 0x54 + i * 0x18) = *(int*) (source_frame + 0x54 + i * 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x58 + i * 0x18) = *(int*) (source_frame + 0x58 + i * 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x5c + i * 0x18) = *(int*) (source_frame + 0x5c + i * 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x60 + i * 0x18) = *(int*) (source_frame + 0x60 + i * 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x64 + i * 0x18) = *(int*) (source_frame + 0x64 + i * 0x18);
+			*(int*) (*(int*) (animation + 0x15c) + 0x68 + i * 0x18) = *(int*) (source_frame + 0x68 + i * 0x18);
 		}
 		if (target_mesh != 0) {
-			for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
-				 attachment_or_vertex_index++) {
-				for (target_attachment_index = 0; target_attachment_index < 4; target_attachment_index++) {
-					if (strcmp(
-							animation + 0x40 + attachment_or_vertex_index * 0x40,
-							target_mesh + 0x74 + target_attachment_index * 0x58
-						) == 0) {
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x114 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xb4 + target_attachment_index * 0x58);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x118 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xb8 + target_attachment_index * 0x58);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x11c + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xbc + target_attachment_index * 0x58);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x120 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xc0 + target_attachment_index * 0x58);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x124 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xc4 + target_attachment_index * 0x58);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x128 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_mesh + 0xc8 + target_attachment_index * 0x58);
+			for (i = 0; i < *(int*) (animation + 0x144); i++) {
+				for (j = 0; j < 4; j++) {
+					if (strcmp(animation + 0x40 + i * 0x40, target_mesh + 0x74 + j * 0x58) == 0) {
+						char* anim = animation;
+						*(int*) (*(int*) (anim + 0x15c) + 0x114 + i * 0x18) = *(int*) (target_mesh + 0xb4 + j * 0x58);
+						*(int*) (*(int*) (anim + 0x15c) + 0x118 + i * 0x18) = *(int*) (target_mesh + 0xb8 + j * 0x58);
+						*(int*) (*(int*) (anim + 0x15c) + 0x11c + i * 0x18) = *(int*) (target_mesh + 0xbc + j * 0x58);
+						*(int*) (*(int*) (anim + 0x15c) + 0x120 + i * 0x18) = *(int*) (target_mesh + 0xc0 + j * 0x58);
+						*(int*) (*(int*) (anim + 0x15c) + 0x124 + i * 0x18) = *(int*) (target_mesh + 0xc4 + j * 0x58);
+						*(int*) (*(int*) (anim + 0x15c) + 0x128 + i * 0x18) = *(int*) (target_mesh + 0xc8 + j * 0x58);
 					}
 				}
 			}
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xe0) =
+			*(float*) (*(int*) (animation + 0x15c) + 0xe0) =
 				*(float*) (target_mesh + 0x50) - *(float*) (source_mesh + 0x50);
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xe4) =
+			*(float*) (*(int*) (animation + 0x15c) + 0xe4) =
 				*(float*) (target_mesh + 0x54) - *(float*) (source_mesh + 0x54);
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xe8) =
+			*(float*) (*(int*) (animation + 0x15c) + 0xe8) =
 				*(float*) (target_mesh + 0x58) - *(float*) (source_mesh + 0x58);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xe4) = 0;
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xec) =
+			*(int*) (*(int*) (animation + 0x15c) + 0xe4) = 0;
+			*(float*) (*(int*) (animation + 0x15c) + 0xec) =
 				*(float*) (target_mesh + 0x5c) - *(float*) (source_mesh + 0x5c);
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xf0) =
+			*(float*) (*(int*) (animation + 0x15c) + 0xf0) =
 				*(float*) (target_mesh + 0x60) - *(float*) (source_mesh + 0x60);
-			*(float*) (((D3_ANIM*) animation)->frame_data + 0xf4) =
+			*(float*) (*(int*) (animation + 0x15c) + 0xf4) =
 				*(float*) (target_mesh + 0x64) - *(float*) (source_mesh + 0x64);
-			if (*(int*) (source_frame_local + 0xbc) != 0) {
-				for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;
-					 attachment_or_vertex_index++) {
-					*(float*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x17c) +
-							   attachment_or_vertex_index * 0xc) =
-						*(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18) -
-						*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18);
-					*(float*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x17c) + attachment_or_vertex_index * 0xc +
-							   4) = *(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 4) -
-									*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 4);
-					*(float*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x17c) + attachment_or_vertex_index * 0xc +
-							   8) = *(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 8) -
-									*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 8);
+			if (*(int*) (source_frame + 0xbc) != 0) {
+				for (i = 0; i < *(int*) (animation + 0x140); i++) {
+					*(float*) (*(int*) (*(int*) (animation + 0x15c) + 0x17c) + i * 0xc) =
+						*(float*) (*(int*) (target_mesh + 0x40) + i * 0x18) -
+						*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18);
+					*(float*) (*(int*) (*(int*) (animation + 0x15c) + 0x17c) + i * 0xc + 4) =
+						*(float*) (*(int*) (target_mesh + 0x40) + i * 0x18 + 4) -
+						*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18 + 4);
+					*(float*) (*(int*) (*(int*) (animation + 0x15c) + 0x17c) + i * 0xc + 8) =
+						*(float*) (*(int*) (target_mesh + 0x40) + i * 0x18 + 8) -
+						*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18 + 8);
 				}
 			}
-			if (*(int*) (source_frame_local + 0xb4) != 0) {
-				float low[4];
-				float high[4];
-				float range[4];
-				float offset[4];
-				char* deltas;
-
-				deltas = m_alloc(((D3_ANIM*) animation)->vertex_count << 4, "d3_anim:CreateMorph(TempWPoints)");
-				low[0] = 1e10f;
-				low[1] = 1e10f;
-				low[2] = 1e10f;
-				high[0] = -1e10f;
-				high[1] = -1e10f;
-				high[2] = -1e10f;
-				for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;
-					 attachment_or_vertex_index++) {
-					*(float*) (deltas + attachment_or_vertex_index * 0x10) =
-						*(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18) -
-						*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18);
-					*(float*) (deltas + attachment_or_vertex_index * 0x10 + 4) =
-						*(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 4) -
-						*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 4);
-					*(float*) (deltas + attachment_or_vertex_index * 0x10 + 8) =
-						*(float*) (*(int*) (target_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 8) -
-						*(float*) (*(int*) (source_mesh + 0x40) + attachment_or_vertex_index * 0x18 + 8);
-					low[0] = min(low[0], *(float*) (deltas + attachment_or_vertex_index * 0x10));
-					low[1] = min(low[1], *(float*) (deltas + attachment_or_vertex_index * 0x10 + 4));
-					low[2] = min(low[2], *(float*) (deltas + attachment_or_vertex_index * 0x10 + 8));
-					high[0] = max(high[0], *(float*) (deltas + attachment_or_vertex_index * 0x10));
-					high[1] = max(high[1], *(float*) (deltas + attachment_or_vertex_index * 0x10 + 4));
-					high[2] = max(high[2], *(float*) (deltas + attachment_or_vertex_index * 0x10 + 8));
+			if (*(int*) (source_frame + 0xb4) != 0) {
+				points = (float*) m_alloc(*(int*) (animation + 0x140) << 4, "d3_anim:CreateMorph(TempWPoints)");
+				min_v[0] = 1e10f;
+				min_v[1] = 1e10f;
+				min_v[2] = 1e10f;
+				max_v[0] = -1e10f;
+				max_v[1] = -1e10f;
+				max_v[2] = -1e10f;
+				for (i = 0; i < *(int*) (animation + 0x140); i++) {
+					points[i * 4 + 0] = *(float*) (*(int*) (target_mesh + 0x40) + i * 0x18) -
+										*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18);
+					points[i * 4 + 1] = *(float*) (*(int*) (target_mesh + 0x40) + i * 0x18 + 4) -
+										*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18 + 4);
+					points[i * 4 + 2] = *(float*) (*(int*) (target_mesh + 0x40) + i * 0x18 + 8) -
+										*(float*) (*(int*) (source_mesh + 0x40) + i * 0x18 + 8);
+					min_v[0] = MORPH_MIN(min_v[0], points[i * 4 + 0]);
+					min_v[1] = MORPH_MIN(min_v[1], points[i * 4 + 1]);
+					min_v[2] = MORPH_MIN(min_v[2], points[i * 4 + 2]);
+					max_v[0] = MORPH_MAX(max_v[0], points[i * 4 + 0]);
+					max_v[1] = MORPH_MAX(max_v[1], points[i * 4 + 1]);
+					max_v[2] = MORPH_MAX(max_v[2], points[i * 4 + 2]);
 				}
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xc8) = low[0];
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xcc) = low[1];
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xd0) = low[2];
-				range[0] = high[0] - low[0];
-				range[1] = high[1] - low[1];
-				range[2] = high[2] - low[2];
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xd4) = range[0] * 0.003921568859368563f;
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xd8) = range[1] * 0.003921568859368563f;
-				*(float*) (((D3_ANIM*) animation)->frame_data + 0xdc) = range[2] * 0.003921568859368563f;
-				for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->vertex_count;
-					 attachment_or_vertex_index++) {
-					invx = 1.0f / range[0];
-					invy = 1.0f / range[1];
-					invz = 1.0f / range[2];
-					offset[0] = *(float*) (deltas + attachment_or_vertex_index * 0x10) - low[0];
-					offset[1] = *(float*) (deltas + attachment_or_vertex_index * 0x10 + 4) - low[1];
-					offset[2] = *(float*) (deltas + attachment_or_vertex_index * 0x10 + 8) - low[2];
-					*(unsigned char*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x174) +
-									   attachment_or_vertex_index * 3) = (offset[0] * 255.0f) * invx;
-					*(unsigned char*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x174) +
-									   attachment_or_vertex_index * 3 + 1) = (offset[1] * 255.0f) * invy;
-					*(unsigned char*) (*(int*) (((D3_ANIM*) animation)->frame_data + 0x174) +
-									   attachment_or_vertex_index * 3 + 2) = (offset[2] * 255.0f) * invz;
+				*(float*) (*(int*) (animation + 0x15c) + 0xc8) = min_v[0];
+				*(float*) (*(int*) (animation + 0x15c) + 0xcc) = min_v[1];
+				*(float*) (*(int*) (animation + 0x15c) + 0xd0) = min_v[2];
+				range[0] = max_v[0] - min_v[0];
+				range[1] = max_v[1] - min_v[1];
+				range[2] = max_v[2] - min_v[2];
+				*(float*) (*(int*) (animation + 0x15c) + 0xd4) = range[0] * 0.003921568859368563f;
+				*(float*) (*(int*) (animation + 0x15c) + 0xd8) = range[1] * 0.003921568859368563f;
+				*(float*) (*(int*) (animation + 0x15c) + 0xdc) = range[2] * 0.003921568859368563f;
+				for (i = 0; i < *(int*) (animation + 0x140); i++) {
+					float delta[4];
+					float scaled;
+					delta[0] = points[i * 4 + 0] - min_v[0];
+					delta[1] = points[i * 4 + 1] - min_v[1];
+					delta[2] = points[i * 4 + 2] - min_v[2];
+					scaled = delta[0] * 255.0f;
+					scaled /= range[0];
+					*(unsigned char*) (*(int*) (*(int*) (animation + 0x15c) + 0x174) + i * 3) = scaled;
+					scaled = delta[1] * 255.0f;
+					scaled /= range[1];
+					*(unsigned char*) (*(int*) (*(int*) (animation + 0x15c) + 0x174) + i * 3 + 1) = scaled;
+					scaled = delta[2] * 255.0f;
+					scaled /= range[2];
+					*(unsigned char*) (*(int*) (*(int*) (animation + 0x15c) + 0x174) + i * 3 + 2) = scaled;
 				}
-				m_FreeTracked(deltas);
+				m_FreeTracked(points);
 			}
 		}
 		else {
-			for (attachment_or_vertex_index = 0; attachment_or_vertex_index < ((D3_ANIM*) animation)->attachment_count;
-				 attachment_or_vertex_index++) {
-				for (target_attachment_index = 0; target_attachment_index < 4; target_attachment_index++) {
-					if (strcmp(
-							animation + 0x40 + attachment_or_vertex_index * 0x40,
-							target_attachment_animation + 0x40 + target_attachment_index * 0x40
-						) == 0) {
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x114 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x54 + target_attachment_index * 0x18);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x118 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x58 + target_attachment_index * 0x18);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x11c + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x5c + target_attachment_index * 0x18);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x120 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x60 + target_attachment_index * 0x18);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x124 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x64 + target_attachment_index * 0x18);
-						*(int*) (((D3_ANIM*) animation)->frame_data + 0x128 + attachment_or_vertex_index * 0x18) =
-							*(int*) (target_frame + 0x68 + target_attachment_index * 0x18);
+			for (i = 0; i < *(int*) (animation + 0x144); i++) {
+				for (j = 0; j < 4; j++) {
+					if (strcmp(animation + 0x40 + i * 0x40, target_attachment_animation + 0x40 + j * 0x40) == 0) {
+						*(int*) (*(int*) (animation + 0x15c) + 0x114 + i * 0x18) =
+							*(int*) (target_frame + 0x54 + j * 0x18);
+						*(int*) (*(int*) (animation + 0x15c) + 0x118 + i * 0x18) =
+							*(int*) (target_frame + 0x58 + j * 0x18);
+						*(int*) (*(int*) (animation + 0x15c) + 0x11c + i * 0x18) =
+							*(int*) (target_frame + 0x5c + j * 0x18);
+						*(int*) (*(int*) (animation + 0x15c) + 0x120 + i * 0x18) =
+							*(int*) (target_frame + 0x60 + j * 0x18);
+						*(int*) (*(int*) (animation + 0x15c) + 0x124 + i * 0x18) =
+							*(int*) (target_frame + 0x64 + j * 0x18);
+						*(int*) (*(int*) (animation + 0x15c) + 0x128 + i * 0x18) =
+							*(int*) (target_frame + 0x68 + j * 0x18);
 					}
 				}
 			}
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xe0) = *(int*) (target_frame + 0x20);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xe4) = *(int*) (target_frame + 0x24);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xe8) = *(int*) (target_frame + 0x28);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xec) = *(int*) (target_frame + 0x2c);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xf0) = *(int*) (target_frame + 0x30);
-			*(int*) (((D3_ANIM*) animation)->frame_data + 0xf4) = *(int*) (target_frame + 0x34);
-			if (*(int*) (source_frame_local + 0xbc) != 0) {
-				copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0x17c);
-				copy_src = *(char**) (target_frame + 0xbc);
-				copy_len = ((D3_ANIM*) animation)->vertex_count * 0xc;
-				{
-					int n;
-					char* src;
-					char* dst;
-					n = (int) copy_len;
-					src = (char*) copy_src;
-					dst = (char*) copy_dst;
+			*(int*) (*(int*) (animation + 0x15c) + 0xe0) = *(int*) (target_frame + 0x20);
+			*(int*) (*(int*) (animation + 0x15c) + 0xe4) = *(int*) (target_frame + 0x24);
+			*(int*) (*(int*) (animation + 0x15c) + 0xe8) = *(int*) (target_frame + 0x28);
+			*(int*) (*(int*) (animation + 0x15c) + 0xec) = *(int*) (target_frame + 0x2c);
+			*(int*) (*(int*) (animation + 0x15c) + 0xf0) = *(int*) (target_frame + 0x30);
+			*(int*) (*(int*) (animation + 0x15c) + 0xf4) = *(int*) (target_frame + 0x34);
+			if (*(int*) (source_frame + 0xbc) != 0) {
+				int n;
+				char* src;
+				char* dst;
+				n = *(int*) (animation + 0x140) * 0xc;
+				src = *(char**) (target_frame + 0xbc);
+				dst = *(char**) (*(int*) (animation + 0x15c) + 0x17c);
 #ifdef NOASM
-					{
-						char* copy_dst_ = (char*) dst;
-						const char* copy_src_ = (const char*) src;
-						int copy_len_ = (int) n;
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
 
-						while (copy_len_-- > 0) {
-							*copy_dst_++ = *copy_src_++;
-						}
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
 					}
-#else
-					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-					 * destination boundary, then dwords, then the tail. Inputs: edi
-					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-					 * edi. Asm because the original likely used an inline asm copy macro, and
-					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-					/* clang-format off */
-					__asm {
-						mov edi, dst         ; edi = destination
-						mov esi, src         ; esi = source
-						mov ebx, n           ; ebx = byte count
-						lea ecx, [edi+edi*2] ; ecx = 3 * destination
-						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-						sub ebx, ecx         ; bytes left after the head
-						jle short L3         ; too short for the aligned path: do it all bytewise
-						rep movsb            ; copy one byte at a time
-						mov ecx, ebx         ; ecx = bytes after the head
-						and ebx, 3           ; ebx = tail bytes
-						shr ecx, 2           ; ecx = whole dwords
-						rep movsd            ; copy four bytes at a time
-					L3:
-						add ecx, ebx         ; ecx = remaining bytes
-						rep movsb            ; copy one byte at a time
-					}
-					/* clang-format on */
-#endif
 				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L3         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L3:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
 			}
-			if (*(int*) (source_frame_local + 0xb4) != 0) {
-				copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0x174);
-				copy_src = *(char**) (target_frame + 0xb4);
-				copy_len = ((D3_ANIM*) animation)->vertex_count * 3;
-				{
-					int n;
-					char* src;
-					char* dst;
-					n = (int) copy_len;
-					src = (char*) copy_src;
-					dst = (char*) copy_dst;
+			if (*(int*) (source_frame + 0xb4) != 0) {
+				int n;
+				char* src;
+				char* dst;
+				n = *(int*) (animation + 0x140) * 3;
+				src = *(char**) (target_frame + 0xb4);
+				dst = *(char**) (*(int*) (animation + 0x15c) + 0x174);
 #ifdef NOASM
-					{
-						char* copy_dst_ = (char*) dst;
-						const char* copy_src_ = (const char*) src;
-						int copy_len_ = (int) n;
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
 
-						while (copy_len_-- > 0) {
-							*copy_dst_++ = *copy_src_++;
-						}
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
 					}
-#else
-					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
-					 * destination boundary, then dwords, then the tail. Inputs: edi
-					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
-					 * edi. Asm because the original likely used an inline asm copy macro, and
-					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
-					/* clang-format off */
-					__asm {
-						mov edi, dst         ; edi = destination
-						mov esi, src         ; esi = source
-						mov ebx, n           ; ebx = byte count
-						lea ecx, [edi+edi*2] ; ecx = 3 * destination
-						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-						sub ebx, ecx         ; bytes left after the head
-						jle short L4         ; too short for the aligned path: do it all bytewise
-						rep movsb            ; copy one byte at a time
-						mov ecx, ebx         ; ecx = bytes after the head
-						and ebx, 3           ; ebx = tail bytes
-						shr ecx, 2           ; ecx = whole dwords
-						rep movsd            ; copy four bytes at a time
-					L4:
-						add ecx, ebx         ; ecx = remaining bytes
-						rep movsb            ; copy one byte at a time
-					}
-					/* clang-format on */
-#endif
 				}
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xc8) = *(int*) (target_frame + 8);
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xcc) = *(int*) (target_frame + 0xc);
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xd0) = *(int*) (target_frame + 0x10);
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xd4) = *(int*) (target_frame + 0x14);
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xd8) = *(int*) (target_frame + 0x18);
-				*(int*) (((D3_ANIM*) animation)->frame_data + 0xdc) = *(int*) (target_frame + 0x1c);
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L4         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L4:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+				*(int*) (*(int*) (animation + 0x15c) + 0xc8) = *(int*) (target_frame + 8);
+				*(int*) (*(int*) (animation + 0x15c) + 0xcc) = *(int*) (target_frame + 0xc);
+				*(int*) (*(int*) (animation + 0x15c) + 0xd0) = *(int*) (target_frame + 0x10);
+				*(int*) (*(int*) (animation + 0x15c) + 0xd4) = *(int*) (target_frame + 0x14);
+				*(int*) (*(int*) (animation + 0x15c) + 0xd8) = *(int*) (target_frame + 0x18);
+				*(int*) (*(int*) (animation + 0x15c) + 0xdc) = *(int*) (target_frame + 0x1c);
 			}
 		}
 		((D3_ANIM*) animation)->previous = d3_AnimListTail;
 		d3_AnimListTail = animation;
 		((D3_ANIM*) animation)->next = d3_AnimListSentinel;
 		*(char**) (((D3_ANIM*) animation)->previous + 0x160) = animation;
-		result = animation;
 	}
-	return result;
+	return animation;
 }
 
 #endif

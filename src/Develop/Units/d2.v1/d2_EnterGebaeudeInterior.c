@@ -28,7 +28,6 @@ void d3_HideSubtreeEntries(int slots);
 void d2_RunSteinbruchInteriorHud(int building);
 void d2_RunRaeuberInteriorHud(int building);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char d3_Universes[];
 #define FLOOR_MODE_ADDRESS ((int) &d3_TerrainDetailSetting)
 #define INTERIOR_RESET_ADDRESS ((int) &d3_LastSceneScriptTick)
 #define ACTIVE_SKY_ADDRESS ((int) &d3_ActiveSky)
@@ -42,15 +41,16 @@ void d3_SetFloorTextureResolution(unsigned int resolution);
 #endif
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x58cdd0: paired native operands (D18) */
-#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
-#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
+#define CONTEXT_SKY_BASE 0xfe8278
+#define CONTEXT_SLOT_FLAG_BASE ((int) &ch_SceneBusyTable)
 #elif defined(REBREW_GOLD)
-#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
-#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
+#define CONTEXT_SKY_BASE 0xfd7c58
+#define CONTEXT_SLOT_FLAG_BASE ((int) &ch_SceneBusyTable)
 #else
-#define CONTEXT_SKY_BASE ((int) &d3_Universes + 0xb8)
-#define CONTEXT_SLOT_FLAG_BASE ((int) &d3_Universes + 0x3d5)
+#define CONTEXT_SKY_BASE 0x1043378
+#define CONTEXT_SLOT_FLAG_BASE ((int) &ch_SceneBusyTable)
 #endif
+/* ADDRESS: GOLD 0x0059ef90 */
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDETL 0x0058cdd0 */
 /* ADDRESS: GOLDDE 0x0059ee40 */
@@ -70,13 +70,8 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	int camera;
 	int frame_depth;
 	struct {
-		int position_x;
-		int position_y;
-		int position_z;
-		int pad;
-		int rotation_x;
-		int rotation_y;
-		int rotation_z;
+		float position[4];
+		float rotation[3];
 	} saved;
 
 	buildingPtr = building;
@@ -92,12 +87,12 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	*(int*) INTERIOR_RESET_ADDRESS = 0;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
-	saved.position_x = *(int*) &d3_SavedCameraPos;
-	saved.position_y = *(int*) &d3_SavedCameraPosY;
-	saved.position_z = *(int*) &d3_SavedCameraPosZ;
-	saved.rotation_x = *(int*) &d3_CameraTargetRotation;
-	saved.rotation_y = *(int*) &d3_CameraTargetRotY;
-	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
+	saved.position[0] = *(float*) &d3_SavedCameraPos;
+	saved.position[1] = d3_SavedCameraPosY;
+	saved.position[2] = d3_SavedCameraPosZ;
+	saved.rotation[0] = *(float*) &d3_CameraTargetRotation;
+	saved.rotation[1] = d3_CameraTargetRotY;
+	saved.rotation[2] = d3_CameraTargetRotZ;
 	strcpy(ch_StepSampleName, "normal_s");
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;
@@ -125,14 +120,17 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 			if (*(unsigned char*) FLOOR_MODE_ADDRESS == 2) {
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
+#if defined(REBREW_GOLD)
+				d3_SetFloorTextureResolution(0x40);
+#endif
 			}
 			else {
 				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) =
 					(*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
-			}
 #if defined(REBREW_GOLD)
-			d3_SetFloorTextureResolution(0x40);
+				d3_SetFloorTextureResolution(0x40);
 #endif
+			}
 		}
 		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) sector_unit);
 		d3_SetupInteriorScene(*(int*) &d2_InteriorBuilding, sector_unit);
@@ -242,13 +240,10 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	d3_CameraVerticalStep = 0;
 	if (graphics_script_id != -1) {
 		graphics_script = evt_FindScriptById(graphics_script_id);
-	}
-	else {
-		graphics_script = 0;
-	}
-	if (graphics_script != 0) {
-		evt_RequestScriptExit(graphics_script);
-		evt_WaitForScriptExit(*(int*) (graphics_script + 0x100));
+		if (graphics_script != 0) {
+			evt_RequestScriptExit(graphics_script);
+			evt_WaitForScriptExit(*(int*) (graphics_script + 0x100));
+		}
 	}
 	if (*&d3_ActiveScene != 0) {
 		scene_ui = *(int*) (*&d3_ActiveScene + 0x3c8);
@@ -269,10 +264,10 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	ch_RenderSceneId = -1;
 	ch_RenderSectorId = -1;
 	d3_ResetWorldSceneState();
-	*(int*) &d3_SavedCameraPos = saved.position_x;
-	*(int*) &d3_SavedCameraPosY = saved.position_y;
-	*(int*) &d3_SavedCameraPosZ = saved.position_z;
-	*(int*) &d3_CameraTargetRotation = saved.rotation_x;
-	*(int*) &d3_CameraTargetRotY = saved.rotation_y;
-	*(int*) &d3_CameraTargetRotZ = saved.rotation_z;
+	*(float*) &d3_SavedCameraPos = saved.position[0];
+	d3_SavedCameraPosY = saved.position[1];
+	d3_SavedCameraPosZ = saved.position[2];
+	*(float*) &d3_CameraTargetRotation = saved.rotation[0];
+	d3_CameraTargetRotY = saved.rotation[1];
+	d3_CameraTargetRotZ = saved.rotation[2];
 }

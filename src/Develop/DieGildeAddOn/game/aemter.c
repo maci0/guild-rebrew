@@ -1,3 +1,4 @@
+extern char dbl_1_0_alt[];
 #include "DieGildeAddOn/game/aemter.h"
 
 #include "../../game_structs.h"
@@ -66,6 +67,7 @@ int amt_IsNextRoleStep(unsigned char* entity, int role);
 #endif
 
 #if !defined(REBREW_SERVER)
+extern char str_amt_fio_LoadAemter_count_read_is_i_expected[];
 extern char str_empty[];
 extern char* gm_CityEntity;
 
@@ -487,97 +489,53 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 int amt_ValidateOfficeApplication(unsigned char* arg)
 {
 	unsigned char* owner;
-	OFFICE_SLOT_VIEW* slot;
-	OFFICE_SLOT_VIEW* other;
-	OFFICE_ROLE_VIEW rec;
-	unsigned char c;
-	unsigned char want;
 	int i;
 	int j;
+	OFFICE_ROLE_VIEW rec;
 
-	other = (OFFICE_SLOT_VIEW*) g_office_slots;
 	owner = (unsigned char*) gm_LookupEntityRecordById(*(int*) arg);
-	if (owner == 0) {
-		goto fail;
+	if (owner == 0 || *(unsigned short*) owner == 0xffff || owner[0x168] != 0) {
+		return 0;
 	}
-	if (*(unsigned short*) owner == 0xffff) {
-		goto fail;
-	}
-	if (*(unsigned char*) (owner + 0x168) != 0) {
-		goto fail;
-	}
-	want = arg[4];
-	i = 0;
-	slot = other;
-	for (; (int) slot < (int) (((OFFICE_SLOT_VIEW*) g_office_slots) + 30); slot++, i++) {
-		if (slot->type == want) {
-			goto found;
+	for (i = 0; i < 30; i++) {
+		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].type == arg[4]) {
+			break;
 		}
 	}
-fail:
-	return 0;
-found:
-	if (i >= 0x1e) {
-		goto fail;
+	if (i >= 30) {
+		return 0;
 	}
-	c = arg[6];
-	if (c != ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag) {
-		goto fail;
+	if (arg[6] != ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag) {
+		return 0;
 	}
 	if (arg[5] != 0xff) {
-		want = arg[5];
-		j = 0;
-		other = (OFFICE_SLOT_VIEW*) g_office_slots;
-		for (; (int) other < (int) (((OFFICE_SLOT_VIEW*) g_office_slots) + 30); other++, j++) {
-			if (other->type == want) {
-				goto found2;
+		for (j = 0; j < 30; j++) {
+			if (((OFFICE_SLOT_VIEW*) g_office_slots)[j].type == arg[5]) {
+				break;
 			}
 		}
-		return 0;
-	found2:
-		if (j >= 0x1e) {
-			goto fail;
+		if (j >= 30) {
+			return 0;
 		}
 		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag != ((OFFICE_SLOT_VIEW*) g_office_slots)[j].tag) {
-			goto fail;
+			return 0;
 		}
 		rec = *(OFFICE_ROLE_VIEW*) &amt_OfficeRoleTemplates[((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag];
-		if (rec.f0 != c) {
-			goto fail;
+		if (rec.f0 != arg[6] || rec.f4 == 0 || ((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1 ||
+			((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3 || ((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4 ||
+			((OFFICE_SLOT_VIEW*) g_office_slots)[j].id != -1 || ((OFFICE_SLOT_VIEW*) g_office_slots)[j].count >= 4) {
+			return 0;
 		}
-		if (rec.f4 == 0) {
-			goto fail;
-		}
-		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1) {
-			goto fail;
-		}
-		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3) {
-			goto fail;
-		}
-		if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4) {
-			goto fail;
-		}
-		if (((OFFICE_SLOT_VIEW*) g_office_slots)[j].id != -1) {
-			goto fail;
-		}
-		if (((OFFICE_SLOT_VIEW*) g_office_slots)[j].count >= 4) {
-			goto fail;
-		}
-		*(unsigned char*) (owner + 0x168) = ((OFFICE_SLOT_VIEW*) g_office_slots)[i].tag;
+		owner[0x168] = arg[6];
 		((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
 		((OFFICE_SLOT_VIEW*) g_office_slots)[j].count++;
 		return 1;
 	}
-	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1) {
-		goto fail;
+	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].id != -1 || ((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3 ||
+		((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4) {
+		return 0;
 	}
-	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].state != 3) {
-		goto fail;
-	}
-	if (((OFFICE_SLOT_VIEW*) g_office_slots)[i].count >= 4) {
-		goto fail;
-	}
-	*(unsigned char*) (owner + 0x168) = c;
+	owner[0x168] = arg[6];
 	((OFFICE_SLOT_VIEW*) g_office_slots)[i].count++;
 	return 1;
 }
@@ -1445,84 +1403,192 @@ int amt_ClearEntityOffices(char* entity)
 /* ADDRESS: GOLDDETL 0x004d4f50 */
 int amt_ClearEntityOffices(char* obj)
 {
-	OFFICE_SLOT* slot;
-	unsigned short hour;
-	int i;
+	int a;
+	int v;
 	int ret;
-	int state;
+	unsigned short w;
 
-	hour = (unsigned short) gm_GameTimeHour;
-	ret = 0;
-	slot = (OFFICE_SLOT*) amt_OfficeSlots;
-	for (i = 0; i < 0x2a; i++) {
-		if (slot[i].mplayerid == *(int*) (obj + 4)) {
-			slot[i].mplayerid = -1;
-			slot[i].msetter = -1;
-			state = (hour > 0xb) ? 4 : 3;
-			slot[i].status = (char) state;
-			slot[i].pcount = 0;
-			ret |= 1;
-		}
-		else if (slot[i].msetter == *(int*) (obj + 4)) {
-			slot[i].msetter = -1;
-			slot[i].status = 1;
-		}
-	}
-	if (*(char*) (obj + 0x168) != 0) {
+#if defined(REBREW_GOLDDETL)
+	{
+		OFFICE_SLOT* slot;
+		unsigned short default_val;
+		int i;
+		int state_tmp;
+
+		default_val = (unsigned short) gm_GameTimeHour;
+		ret = 0;
+		slot = (OFFICE_SLOT*) amt_OfficeSlots;
 		for (i = 0; i < 0x2a; i++) {
-			if ((char) slot[i].mamt == *(char*) (obj + 0x168)) {
-				if (slot[i].pcount > 0) {
-					slot[i].pcount--;
-					ret |= 1;
+			if (slot[i].mplayerid == *(int*) (obj + 4)) {
+				slot[i].mplayerid = -1;
+				slot[i].msetter = -1;
+				state_tmp = (default_val > 0xb) ? 4 : 3;
+				slot[i].status = (char) state_tmp;
+				slot[i].pcount = 0;
+				ret |= 1;
+			}
+			else if (slot[i].msetter == *(int*) (obj + 4)) {
+				slot[i].msetter = -1;
+				slot[i].status = 1;
+			}
+		}
+		if (*(char*) (obj + 0x168) != 0) {
+			for (i = 0; i < 0x2a; i++) {
+				if ((char) slot[i].mamt == *(char*) (obj + 0x168)) {
+					if (slot[i].pcount > 0) {
+						slot[i].pcount--;
+						ret |= 1;
+					}
 				}
 			}
 		}
+		*(char*) (obj + 0x166) = 0;
+		*(char*) (obj + 0x169) = 0;
+		*(char*) (obj + 0x168) = 0;
+		return ret;
 	}
-	*(char*) (obj + 0x166) = 0;
-	*(char*) (obj + 0x169) = 0;
-	*(char*) (obj + 0x168) = 0;
+#endif
+	w = gm_GameTimeHour;
+	ret = 0;
+	a = ((int) amt_OfficeSlots + 0x14);
+	do {
+		v = *(int*) (obj + 4);
+		if (*(int*) (a - 0x10) == v) {
+			*(int*) (a - 0x10) = -1;
+			*(int*) (a - 8) = 0;
+			*(unsigned char*) (a - 4) = (unsigned char) ((w > 0xb) + 3);
+			ret |= 1;
+		}
+		else if (*(int*) a == v) {
+			*(unsigned char*) (a - 4) = 1;
+		}
+		else {
+			a += 0x18;
+			continue;
+		}
+		*(int*) a = -1;
+		a += 0x18;
+	} while (a < 0x9a9624);
+	if (*(unsigned char*) (obj + 0x168) != 0) {
+		a = ((int) amt_OfficeSlots + 0xc);
+		do {
+			if (*(unsigned char*) (a - 4) == *(unsigned char*) (obj + 0x168)) {
+				v = *(int*) a;
+				if (v > 0) {
+					*(int*) a = v - 1;
+					ret |= 1;
+				}
+			}
+			a += 0x18;
+		} while (a < 0x9a961c);
+	}
+	*(unsigned char*) (obj + 0x166) = 0;
+	*(unsigned char*) (obj + 0x169) = 0;
+	*(unsigned char*) (obj + 0x168) = 0;
 	return ret;
 }
 #endif
 
-#if !defined(REBREW_SERVER)
-/* ADDRESS: GOLD 0x004e6e20 */
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDETL)
+#define BASE_A ((int) amt_OfficeSlots + 0x14)
+#define END_A 0x9516e4
+#define BASE_B ((int) amt_OfficeSlots + 0xc)
+#define END_B 0x9516dc
+#else
+#define BASE_A ((int) amt_OfficeSlots + 0x14)
+#define END_A 0x9a9624
+#define BASE_B ((int) amt_OfficeSlots + 0xc)
+#define END_B 0x9a961c
+#endif
 /* ADDRESS: GOLDTL 0x004e89e0 */
 /* ADDRESS: GOLDDETL 0x004d4ff0 */
-/* ADDRESS: GOLDDE 0x004e6e20 */
 void amt_ReleaseEntityOffices(char* obj, int flag)
 {
-	OFFICE_SLOT* slot;
-	unsigned short hour;
-	int i;
-	int state;
+	int a;
+	int v;
+	unsigned short w;
 
-	hour = (unsigned short) gm_GameTimeHour;
-	slot = (OFFICE_SLOT*) amt_OfficeSlots;
-	for (i = 0; i < 0x2a; i++) {
-		if (slot[i].mplayerid == *(int*) (obj + 4) && flag != 0) {
-			slot[i].mplayerid = -1;
-			slot[i].msetter = -1;
-			state = (hour > 0xb) ? 4 : 3;
-			slot[i].status = (char) state;
-			slot[i].pcount = 0;
+	w = gm_GameTimeHour;
+	a = BASE_A;
+	do {
+		v = *(int*) (obj + 4);
+		if (*(int*) (a - 0x10) == v && flag != 0) {
+			*(int*) (a - 0x10) = -1;
+			*(int*) (a - 8) = 0;
+			*(unsigned char*) (a - 4) = (unsigned char) ((w > 0xb) + 3);
 		}
-		else if (slot[i].msetter == *(int*) (obj + 4)) {
-			slot[i].msetter = -1;
-			slot[i].status = 1;
+		else if (*(int*) a == v) {
+			*(unsigned char*) (a - 4) = 1;
 		}
-	}
-	if (*(char*) (obj + 0x168) != 0) {
-		for (i = 0; i < 0x2a; i++) {
-			if ((char) slot[i].mamt == *(char*) (obj + 0x168) && slot[i].pcount > 0) {
-				slot[i].pcount--;
+		else {
+			a += 0x18;
+			continue;
+		}
+		*(int*) a = -1;
+		a += 0x18;
+	} while (a < END_A);
+	if (*(unsigned char*) (obj + 0x168) != 0) {
+		a = BASE_B;
+		do {
+			if (*(unsigned char*) (a - 4) == *(unsigned char*) (obj + 0x168) && *(int*) a > 0) {
+				*(int*) a = *(int*) a - 1;
 			}
-		}
+			a += 0x18;
+		} while (a < END_B);
 	}
-	*(char*) (obj + 0x168) = 0;
+	*(unsigned char*) (obj + 0x168) = 0;
 	if (flag != 0) {
-		*(char*) (obj + 0x166) = 0;
-		*(char*) (obj + 0x169) = 0;
+		*(unsigned char*) (obj + 0x166) = 0;
+		*(unsigned char*) (obj + 0x169) = 0;
+	}
+}
+#undef BASE_A
+#undef END_A
+#undef BASE_B
+#undef END_B
+#endif
+
+#if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x004e6e20 */
+/* ADDRESS: GOLDDE 0x004e6e20 */
+void amt_ReleaseEntityOffices(GOLDUser* p, int who)
+{
+	int a;
+	int v;
+	unsigned short lim = GOLD_limit;
+
+	a = ((int) amt_OfficeSlots + 0x14);
+	do {
+		v = p->f04;
+		if (*(int*) (a - 0x10) == v && who) {
+			*(int*) (a - 0x10) = -1;
+			*(int*) (a - 8) = 0;
+			*(unsigned char*) (a - 4) = (unsigned char) ((lim > 11) + 3);
+		}
+		else if (*(int*) a == v) {
+			*(unsigned char*) (a - 4) = 1;
+		}
+		else {
+			a += 0x18;
+			continue;
+		}
+		*(int*) a = -1;
+		a += 0x18;
+	} while (a < 0x925524);
+	if (p->b168) {
+		a = ((int) amt_OfficeSlots + 0xc);
+		do {
+			if (*(unsigned char*) (a - 4) == (unsigned char) p->b168 && *(int*) a > 0) {
+				*(int*) a = *(int*) a - 1;
+			}
+			a += 0x18;
+		} while (a < 0x92551c);
+	}
+	p->b168 = 0;
+	if (who) {
+		p->b166 = 0;
+		p->b169 = 0;
 	}
 }
 #endif
@@ -4526,7 +4592,7 @@ found:
 		scale = (float) (gm_RandomFloat01() + 1.0f) * t * 0.4f + 1.2f;
 	}
 	else {
-		scale = 1.0 - ((float) (gm_RandomFloat01() + 1.0f) * t * 0.3f + 0.2);
+		scale = *(double*) &dbl_1_0_alt - ((float) (gm_RandomFloat01() + 1.0f) * t * 0.3f + 0.2);
 	}
 
 	e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, v20);
@@ -5087,7 +5153,7 @@ int amt_fio_LoadAemter(void* file, int version)
 		return 0;
 	}
 	if ((unsigned int) cnt != n) {
-		sprintf(buf, "amt_fio_LoadAemter(): count read is %i, expected %i", cnt, 0x2a);
+		sprintf(buf, str_amt_fio_LoadAemter_count_read_is_i_expected, cnt, 0x2a);
 		return 0;
 	}
 	for (i = 0; i < n; i++) {

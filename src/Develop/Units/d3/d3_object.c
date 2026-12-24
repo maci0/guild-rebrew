@@ -73,6 +73,11 @@ int d3_ClipVertexList(unsigned int* a0)
 	int inside;
 	int next_inside;
 	int channel;
+	int* r1;
+	int* r2;
+	int* r3;
+	int* r4;
+	int* r5;
 	float dc;
 
 	*(int*) &d3_ClipOutputCount = 0;
@@ -81,7 +86,7 @@ int d3_ClipVertexList(unsigned int* a0)
 	}
 	tmp = (D3_CLIP_VERTEX*) d3_ClipVertices;
 	pi = 0;
-	if (*a0 != 0) {
+	if (pi < *a0) {
 		pl = (float*) &a0[3];
 		do {
 			*(int*) &d3_ClipOutputCount = 0;
@@ -96,7 +101,7 @@ int d3_ClipVertexList(unsigned int* a0)
 				do {
 					v = cur[0];
 					n = cur[1];
-					dn = n->y * pl[0] + (n->z * pl[1] + n->x * pl[-1]);
+					dn = (n->y) * pl[0] + (n->x * (pl[-1]) + (n->z) * pl[1]);
 					next_inside = dn >= pl[2] ? 1 : 0;
 					if (inside) {
 						*out++ = v;
@@ -104,10 +109,10 @@ int d3_ClipVertexList(unsigned int* a0)
 					}
 					if (inside != next_inside) {
 						t = (pl[2] - dc) / (dn - dc);
-						delta[0] = n->x - v->x;
-						delta[1] = n->y - v->y;
-						delta[2] = n->z - v->z;
-						delta[3] = n->w - v->w;
+						delta[0] = (n->x) - (v->x);
+						delta[1] = (n->y) - v->y;
+						delta[2] = (n->z) - (v->z);
+						delta[3] = (n->w) - (v->w);
 						tmp->x = delta[0] * t + v->x;
 						tmp->y = delta[1] * t + v->y;
 						tmp->z = delta[2] * t + v->z;
@@ -118,15 +123,20 @@ int d3_ClipVertexList(unsigned int* a0)
 						delta[2] = (float) ((int) n->b42 - (int) v->b42);
 						delta[3] = (float) ((int) n->b43 - (int) v->b43);
 						alpha_delta = (float) ((int) n->b4f - (int) v->b4f);
-						d3_FloatToInt(&channel, delta[0] * t + v->b40);
+						r1 = &channel;
+						d3_FloatToInt(r1, delta[0] * t + v->b40);
 						tmp->b40 = (unsigned char) channel;
-						d3_FloatToInt(&channel, delta[1] * t + v->b41);
+						r2 = &channel;
+						d3_FloatToInt(r2, delta[1] * t + v->b41);
 						tmp->b41 = (unsigned char) channel;
-						d3_FloatToInt(&channel, delta[2] * t + v->b42);
+						r3 = &channel;
+						d3_FloatToInt(r3, delta[2] * t + v->b42);
 						tmp->b42 = (unsigned char) channel;
-						d3_FloatToInt(&channel, delta[3] * t + v->b43);
+						r4 = &channel;
+						d3_FloatToInt(r4, delta[3] * t + v->b43);
 						tmp->b43 = (unsigned char) channel;
-						d3_FloatToInt(&channel, alpha_delta * t + v->b4f);
+						r5 = &channel;
+						d3_FloatToInt(r5, alpha_delta * t + v->b4f);
 						tmp->b4f = (unsigned char) channel;
 						*out++ = tmp;
 						*(int*) &d3_ClipOutputCount = *(int*) &d3_ClipOutputCount + 1;
