@@ -6,6 +6,12 @@ extern int d3_FloorSourcePitch;
 extern int d3_FloorOutputPitch;
 extern int d3_FloorWeightPitch;
 
+/* Weights of the four source rows for one pixel. */
+/* SIZE 0x04 */
+typedef struct {
+	unsigned char row[4];
+} FLOOR_WEIGHTS;
+
 /* Writes a size by size tile of 16 bit pixels; equal source rows are copied without weights.
  * Advances the four source rows. */
 /* ADDRESS: GOLD 0x0043eab0 */
@@ -18,13 +24,9 @@ void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsig
 	unsigned char* d;
 	unsigned char* w;
 	unsigned short* out;
-	unsigned int weight;
+	FLOOR_WEIGHTS weight;
 	unsigned int x;
 	unsigned int y;
-	int w0;
-	int w1;
-	int w2;
-	int w3;
 	int red;
 	int green;
 	int blue;
@@ -51,17 +53,14 @@ void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsig
 		c = sources[2];
 		d = sources[3];
 		for (x = 0; x < size; x++) {
-			weight = *(unsigned int*) w;
+			weight = *(FLOOR_WEIGHTS*) w;
 			w += d3_FloorTexelBytes;
-			w0 = weight & 0xff;
-			w1 = (weight >> 8) & 0xff;
-			w2 = (weight >> 16) & 0xff;
-			w3 = (weight >> 24) & 0xff;
-			red = (a[2] * w0 + b[2] * w1 + c[2] * w2 + d[2] * w3) >> 8;
-			green = (a[1] * w0 + b[1] * w1 + c[1] * w2 + d[1] * w3) >> 8;
-			blue = (a[0] * w0 + b[0] * w1 + c[0] * w2 + d[0] * w3) >> 8;
-			*out++ = (unsigned short) d3_FloorRedTable[red & 0xff] + (unsigned short) d3_FloorGreenTable[green & 0xff] +
-					 (unsigned short) d3_FloorBlueTable[blue & 0xff];
+			red = a[2] * weight.row[0] + b[2] * weight.row[1] + c[2] * weight.row[2] + d[2] * weight.row[3];
+			green = a[1] * weight.row[0] + b[1] * weight.row[1] + c[1] * weight.row[2] + d[1] * weight.row[3];
+			blue = a[0] * weight.row[0] + b[0] * weight.row[1] + c[0] * weight.row[2] + d[0] * weight.row[3];
+			*out++ = (unsigned short) d3_FloorRedTable[(unsigned char) (red >> 8)] +
+					 (unsigned short) d3_FloorGreenTable[(unsigned char) (green >> 8)] +
+					 (unsigned short) d3_FloorBlueTable[(unsigned char) (blue >> 8)];
 			a += d3_FloorTexelBytes;
 			b += d3_FloorTexelBytes;
 			c += d3_FloorTexelBytes;
