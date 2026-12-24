@@ -9618,7 +9618,6 @@ d2_mission_dialogs.c.obj : error LNK2001: unresolved external symbol _gm_ActiveM
 d2_WaitHistoryMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
 d2_ShowMissionDialog.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
 command.c.obj : error LNK2001: unresolved external symbol _gm_ActiveMissionEntityId
-gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_EntityTurnEventHandlers
 gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_LocalPrngState
 gm_AllocAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_ActiveAmbientAnimalCount
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_ActiveAmbientAnimalCount

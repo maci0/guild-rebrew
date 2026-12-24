@@ -8689,7 +8689,6 @@ gm_UseSpecialObject.c.obj : error LNK2001: unresolved external symbol _gm_GameTi
 he_RunNightWatchmanAnnouncements.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeMinute
 main_LoadCitySelectionScene.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeMinute
 d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeMinute
-gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_EntityTurnEventHandlers
 gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_LocalPrngState
 gm_werbung_steps.c.obj : error LNK2001: unresolved external symbol _gm_EntityAgeField
 sim.c.obj : error LNK2001: unresolved external symbol _gm_EntityAgeField

@@ -235,7 +235,6 @@ VAR _hst_DueEventEndOffset, 0x67fcb0
 VAR _hst_DueEventReadOffset, 0x67fcb4
 VAR _hst_CommandTagFourcc, 0x68074d
 VAR _hst_CommandCallbacks, 0x680798
-VAR _gm_EntityTurnEventHandlers, 0x6811b8
 VAR _ch_AmbientLivestockNames, 0x6812d0
 VAR _s_6815c0, 0x6815c0
 VAR _s_6815c8, 0x6815c8
