@@ -318,12 +318,6 @@
     "reason": "Create handler of kind 0x47; its outcome is the first state of he_RunDuellCutscene (RUN:he_RunDuellCutscene)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c",
-    "verdict": "machine",
-    "machine": "action-einbruch",
-    "reason": "Create handler of kind 0x3f; its outcome is the first state of he_RunEinbruch (RUN:he_RunEinbruch)."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/he_StartElectionCampaign.c",
     "verdict": "part-of",
     "machine": "action-election-campaign",

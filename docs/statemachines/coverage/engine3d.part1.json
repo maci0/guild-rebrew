@@ -65,12 +65,6 @@
     "machine": "d3-binary-chunk-dispatch"
   },
   {
-    "file": "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c",
-    "verdict": "part-of",
-    "machine": "d3-anim-slot-playback",
-    "reason": "GOLD edition variant (0x00432750, SIZE_MISMATCH) of d3_UpdateSceneObjectAnimCallback, which d3-anim-slot-playback, d3-anim-slot-node-follow and d3-path-anim-playback model from GoldTL. The GOLD listing was read for this ledger: the slot flag tests (run bit 2 of +0x74, mode bits 1, 2, 8, 0x10, 0x20 of +0x6d, repeat byte +0x6c, anchor bit 0x40) and the track tests on +0x2d and +0x34 agree with those machines. GOLD only additions seen: an animated texture step for kind 4 models at the start and a call to 0x004535a0 at 0x00433afb when a slot or track outlived its expiry time. The float pose math was not compared."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ApplyBuildingTextureSet.c",
     "verdict": "stateless",
     "reason": "Selects the texture sets for all levels of a building prototype on one object; a loop over levels with name prefix filters, no retained state."

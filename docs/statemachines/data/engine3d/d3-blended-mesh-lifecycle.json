@@ -115,7 +115,7 @@
         "d3_CreateObjectMesh"
       ],
       "doc": "Attaching an animation creates the blend target in advance.",
-      "src": "d3_anim_frames.c:328"
+      "src": "d3_anim_frames.c:1218"
     },
     {
       "from": "none",
@@ -171,7 +171,7 @@
       "to": "created",
       "event": "attach",
       "doc": "The blend target already exists.",
-      "src": "d3_anim_frames.c:327"
+      "src": "d3_anim_frames.c:1217"
     },
     {
       "from": "created",

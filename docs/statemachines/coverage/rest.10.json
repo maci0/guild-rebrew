@@ -210,12 +210,6 @@
     "reason": "Formats an object's mesh pointer and LOD fields into a local buffer and discards it."
   },
   {
-    "file": "src/Develop/Units/d3/d3_FreeObjectAnimation.c",
-    "verdict": "part-of",
-    "machine": "d3-path-anim-playback",
-    "reason": "Frees the keyframe path at object+0x1d0 and its record buffer and clears the pointer, ending any path playback on that object."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_FreeObjectInflatedBanks.c",
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",

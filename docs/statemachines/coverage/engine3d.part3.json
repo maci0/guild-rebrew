@@ -15,11 +15,6 @@
     "machine": "d3-floor-detail-level"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
-    "verdict": "machine",
-    "machine": "d3-anim-slot-playback"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
     "verdict": "machine",
     "machine": "d3-object-lod-bounds-refresh"
@@ -87,9 +82,9 @@
   },
   {
     "file": "src/Develop/Units/d3/d3_anim_frames.c",
-    "verdict": "part-of",
+    "verdict": "machine",
     "machine": "d3-anim-slot-playback",
-    "reason": "Also part of d3-path-anim-playback: d3_CreateObjectAnimation replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c."
+    "reason": "d3_UpdateSceneObjectAnimCallback of all four clients; d3-anim-slot-node-follow and d3-path-anim-playback model its other halves. Part of d3-path-anim-playback: d3_CreateObjectAnimation replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c. d3_FreeObjectAnimation frees the keyframe path at object+0x1d0 and clears the pointer. d3_BuildAnimSplineTangents is stateless: it wraps key rotations and computes or clears key tangents."
   },
   {
     "file": "src/Develop/Units/d3/d3_debug_object_input.c",

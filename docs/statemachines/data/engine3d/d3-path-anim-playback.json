@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_UpdateSceneObjectAnimCallback",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+      "file": "src/Develop/Units/d3/d3_anim_frames.c",
       "module": "GOLDTL",
       "va": "0x00432480",
       "status": "SIZE_MISMATCH",

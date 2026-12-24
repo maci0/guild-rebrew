@@ -656,11 +656,6 @@
     "reason": "GOLD: writes 16 bit floor pixels as a weighted mix of four source textures, or a straight color lookup when all four sources are the same."
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c",
-    "verdict": "stateless",
-    "reason": "For a spline animation (bit 0x04) wraps key rotations and computes key tangents, zeroing the end tangents for open or one-shot paths."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c",
     "verdict": "stateless",
     "reason": "Builds an orthonormal basis matrix from a direction and a roll angle, falling back to other up vectors and then to identity when degenerate."
