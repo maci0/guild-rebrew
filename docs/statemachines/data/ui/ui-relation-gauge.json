@@ -310,6 +310,6 @@
   "notes": [
     "Texts 0x1a39 to 0x1a3c are 'Years as apprentice', 'Years as journeyman', 'Apprentice' and 'Journeyman' in the game's text data (key _MN_PERSONALBUCH_QUARTALE). In the building prototype data (A_Geb.dat) role_22f holds the journeyman job and role_230 the apprentice job of each building type, for example Journeyman Blacksmith 0x11 and Apprentice Blacksmith 0x12, Journeyman Thief 1 and Apprentice Thief 2. Person byte +0x164 is still unnamed.",
     "With full set, the two segmented bars show person bytes +0x83 and +0x82 with resource 0x4df at y + 0x64 and y + 0x74.",
-    "d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c. d2_ClearGauge is RELOC in all three editions."
+    "d2_UpdateGauge: GOLD 0x005aa340, GOLDDE 0x005aa1f0, GOLDTL 0x005b59c0 and GOLDDETL 0x005981c0. d2_CreateGauge: GOLD 0x005aa220, GOLDDE 0x005aa0d0, GOLDTL 0x005b58a0 and GOLDDETL 0x005980a0. d2_ClearGauge: GOLD 0x005aa600, GOLDDE 0x005aa4b0, GOLDTL 0x005b5c70 and GOLDDETL 0x00598470. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c."
   ]
 }

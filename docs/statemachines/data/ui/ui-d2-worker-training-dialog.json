@@ -352,6 +352,6 @@
     "The limit counter starts as kind 2 plus kind 3 trainings. For rows 0 and 1 a selected worker who is already in action 0x16 lowers the counter by one before the limit test; the guards here ignore that correction.",
     "The message txt_TextEntries[0x1a49] is shown only when the counter is 0 after the assignment loop.",
     "A disabled row has its control disabled by d2_SetElementEnabled; the click guards model that.",
-    "GOLDDETL address is 0x005a9840; GOLD has no entry in functions.tsv."
+    "Addresses: GOLD 0x005bbb50, GOLDDE 0x005bba00, GOLDTL 0x005c79a0 and GOLDDETL 0x005a9840."
   ]
 }

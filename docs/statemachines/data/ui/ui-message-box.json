@@ -443,6 +443,6 @@
   "notes": [
     "The frame loop mode is main_LoopFlags with bits 0x38 cleared, or 0x717c6 when flag 0x08 is set.",
     "Which button writes d2_DialogButtonAction 1 or 2 is decided by the button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and by the click handling in the frame loop.",
-    "functions.tsv lists d2_ShowMessageBox for GOLDTL (0x004e6eb0) and GOLDDETL (0x004d3650) only. The file keeps a REBREW_GOLD branch for the control kind test, but no GOLD address row exists for this function."
+    "d2_ShowMessageBox: GOLD 0x004e5470, GOLDDE 0x004e5470, GOLDTL 0x004e6eb0 and GOLDDETL 0x004d3650."
   ]
 }

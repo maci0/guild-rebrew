@@ -1,11 +1,11 @@
 {
   "id": "ui-d2-seance-contact-dialog",
-  "title": "Seance contact menu loop (GOLD)",
+  "title": "Seance contact menu loop",
   "level": 3,
   "parent": "ui-dialog-loop",
   "subsystem": "ui",
   "kind": "dispatcher",
-  "summary": "Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a click. It exists only in the GOLD edition.",
+  "summary": "Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a click.",
   "sources": [
     {
       "function": "d2_RunFriedhofSeanceMenu",
@@ -95,7 +95,7 @@
     }
   ],
   "notes": [
-    "functions.tsv has only a GOLD row (0x00587960, RELOC). The string at GOLD 0x62a83c reads contact_SEANCE in the GOLD listing. The text id comes from GOLD 0x144a764.",
-    "In GOLDTL and GOLDDETL the seance is reached through d2_RunFriedhofSeanceMenu, which is not covered by this machine."
+    "d2_RunFriedhofSeanceMenu: GOLD 0x00587960, GOLDDE 0x005876a0, GOLDTL 0x0058ff00 and GOLDDETL 0x00575bc0, 95 bytes each. The string at GOLD 0x62a83c reads contact_SEANCE in the GOLD listing. The text id comes from GOLD 0x144a764.",
+    "The seance itself is modelled in ui-d2-seance-action."
   ]
 }
