@@ -861,10 +861,13 @@ VFS_FILE* vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 	return f;
 }
 
-#if defined(REBREW_SERVER)
 /* Writes the path of file (or of dir itself, without its trailing '/', when
  * file is 0) relative to dir's ancestor stop into out; returns out, or 0
  * when dir is 0. */
+/* ADDRESS: GOLD 0x0042fa10 */
+/* ADDRESS: GOLDDE 0x0042fa10 */
+/* ADDRESS: GOLDTL 0x0042f240 */
+/* ADDRESS: GOLDDETL 0x00428d00 */
 char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
 	char tmp[0x100];
@@ -904,49 +907,6 @@ char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 	}
 	return out;
 }
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-/* ADDRESS: GOLDTL 0x0042f240 */
-/* ADDRESS: GOLDDETL 0x00428d00 */
-char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
-{
-	char tmp[0x100];
-	VFS_DIR* p;
-
-	if (dir == 0) {
-		return 0;
-	}
-	if (dir != stop) {
-		strcpy(out, dir->name);
-		if (file != 0) {
-			strcat(out, file->name);
-			p = dir;
-			while (p->parent != 0 && p->parent != stop) {
-				p = p->parent;
-				strcpy(tmp, p->name);
-				strcat(tmp, out);
-				strcpy(out, tmp);
-			}
-			return out;
-		}
-		else {
-			out[strlen(out) - 1] = 0;
-			p = dir;
-			while (p->parent != 0 && p->parent != stop) {
-				p = p->parent;
-				strcpy(tmp, p->name);
-				strcat(tmp, out);
-				strcpy(out, tmp);
-			}
-		}
-	}
-	else {
-		strcpy(out, file->name);
-	}
-	return out;
-}
-#endif
 
 #if defined(REBREW_SERVER)
 /* Writes the path of dir relative to its ancestor stop into out. */

@@ -485,6 +485,7 @@ function(rebrew_client_path_order sources)
       "Units/vfs/bio_rd_array_quick.c|Units/m_alloc/bio_rd_array_quick.c"
       "Units/vfs/bio_rd_block_quick.c|Units/m_alloc/bio_rd_block_quick.c"
       "Units/vfs/bio_rd_buffer.c|Units/m_alloc/bio_rd_buffer.c"
+      "Units/vfs/vfs.c|Units/vfs/vfs_BuildFilePath.c"
       "Units/vfs/vfs_CalcBmpAverageColor.c|Units/m_alloc/vfs_CalcBmpAverageColor.c"
       "Units/vfs/vfs_ResourceShutdownNoop.c|Units/d2.v1/vfs_ResourceShutdownNoop.c"
       "Units/vfs/vfs_ShutdownResources.c|Units/m_alloc/vfs_ShutdownResources.c"

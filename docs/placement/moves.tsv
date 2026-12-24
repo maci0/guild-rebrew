@@ -3629,3 +3629,4 @@ src/Develop/Units/Msx/msx_SetAmbientVolume.c	src/Develop/Units/Msx/msx.c	moved	p
 src/Develop/Units/Msx/msx_SetFadeDuration.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_SetFadeDuration	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
 src/Develop/Units/Msx/msx_UpdateTracks.c	src/Develop/Units/Msx/msx.c	moved	proven	msx_UpdateTracks	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
 src/Develop/Units/Msx/FadeMasterVolume.c	src/Develop/Units/Msx/msx.c	moved	proven	FadeMasterVolume	unit msx.c: run around the functions of the attested file, which hold the track table and its thread
+src/Develop/Units/vfs/vfs_BuildFilePath.c	src/Develop/Units/vfs/vfs.c	moved	proven	vfs_FormatFilePath	unit vfs.c: same function as in the other client and the server, whose log call cites vfs.c
