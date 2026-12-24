@@ -26,7 +26,6 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00511890 */
 void init_AssignBuildingNames(void)
 {
-	char line[0x100];
 	char tmp[0x200];
 	char tbl[12][0x40];
 	char msg[0x200];
@@ -41,27 +40,24 @@ void init_AssignBuildingNames(void)
 		}
 	}
 	for (e = gm_StartFilteredEntitySearch(1, 6); e; e = gm_FindNextFilteredEntity()) {
+		char line[0x100];
+
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == 0x1c) {
 			continue;
 		}
 		e[5] = str_empty[0];
 		cnt = 0;
-		i = 0;
-		while (i < 12) {
-			short type = *e;
-
-			if (*((BUILDING_NAME_ROW*) &txt_TextEntries[1166])[type].alias[i] == 0) {
-				i++;
+		for (i = 0; i < 12; i++) {
+			if (*((BUILDING_NAME_ROW*) &txt_TextEntries[1166])[*e].alias[i] == 0) {
 				continue;
 			}
-			strcpy(line, ((BUILDING_NAME_ROW*) &txt_TextEntries[1166])[type].alias[i]);
+			strcpy(line, ((BUILDING_NAME_ROW*) &txt_TextEntries[1166])[*e].alias[i]);
 			for (j = 0; j < 0x100; j++) {
 				if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp((char*) &lpGebaeudeINST[j * 0xa9] + 5, line) == 0) {
 					break;
 				}
 			}
 			if (j < 0x100) {
-				i++;
 				continue;
 			}
 			if (strlen(line) < 0x20) {
@@ -70,7 +66,6 @@ void init_AssignBuildingNames(void)
 			else {
 				sprintf(msg, BUILDING_NAME_FORMAT, line);
 			}
-			i++;
 		}
 		if (cnt) {
 			char* q;
