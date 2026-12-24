@@ -773,7 +773,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 		water_mask = m_alloc(floor->heightGridSide.s32 * floor->heightGridSide.s32, "d3_fl:Water(water_mask)");
 		for (y = 0; y < floor->heightGridSide.s32 - 4; y++) {
 			for (x = 0; x < floor->heightGridSide.s32 - 4; x++) {
-				index = y * floor->heightGridSide.s32 + x;
+				index = y * floor->heightGridSide.u32 + x;
 				if (floor->textureMap[index] == floor->waterTextureSlot.u8) {
 					found = 1;
 					cell_row = y / floor->floorCellSpan.s32;
@@ -789,21 +789,21 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						floor->chunks[cell_row - 1][cell_col - 1].has_water = 1;
 					}
 					water_mask[index] = 0xff;
-					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide.s32] = 0xff;
-					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide.s32] = 0xff;
+					water_mask[((x - 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
+					water_mask[((x + 1) & floor->gridWrapMask) + y * floor->heightGridSide.u32] = 0xff;
 					water_mask
-						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.s32 +
+						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
 						 ((x - 1) & floor->gridWrapMask)] = 0xff;
-					(water_mask + ((y - 1) & floor->gridWrapMask) * floor->heightGridSide.s32)[x] = 0xff;
+					(water_mask + ((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
 					water_mask
-						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.s32 +
+						[((y - 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
 						 ((x + 1) & floor->gridWrapMask)] = 0xff;
 					water_mask
-						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.s32 +
+						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
 						 ((x - 1) & floor->gridWrapMask)] = 0xff;
-					(water_mask + ((y + 1) & floor->gridWrapMask) * floor->heightGridSide.s32)[x] = 0xff;
+					(water_mask + ((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32)[x] = 0xff;
 					water_mask
-						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.s32 +
+						[((y + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
 						 ((x + 1) & floor->gridWrapMask)] = 0xff;
 				}
 			}
@@ -825,7 +825,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			for (row = 0; row < floor->heightGridSide.s32; row++) {
 				open = 0;
 				for (col = 0; col < floor->heightGridSide.s32; col++) {
-					index = row * floor->heightGridSide.s32 + col;
+					index = row * floor->heightGridSide.u32 + col;
 					if (floor->waterHeightMap.up[index] == 0xff && !open) {
 						open = 1;
 						start = col;
@@ -845,7 +845,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 							end_value = MAX(1, floor->heightMap.up[index - 1] - 2);
 						}
 						d3_InterpolateByteSpan(
-							floor->waterHeightMap.up + row * floor->heightGridSide.s32,
+							floor->waterHeightMap.up + row * floor->heightGridSide.u32,
 							start,
 							col - 1,
 							start_value,
@@ -854,11 +854,11 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					}
 				}
 				if (open) {
-					end_value = MAX(1, floor->heightMap.up[(row + 1) * floor->heightGridSide.s32 - 1] - 2);
+					end_value = MAX(1, floor->heightMap.up[(row + 1) * floor->heightGridSide.u32 - 1] - 2);
 					d3_InterpolateByteSpan(
-						floor->waterHeightMap.up + row * floor->heightGridSide.s32,
+						floor->waterHeightMap.up + row * floor->heightGridSide.u32,
 						start,
-						floor->heightGridSide.s32 - 1,
+						floor->heightGridSide.u32 - 1,
 						start_value,
 						end_value
 					);
@@ -866,15 +866,15 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			}
 			for (row = 0; row < floor->heightGridSide.s32; row++) {
 				for (col = 0; col < floor->heightGridSide.s32; col++) {
-					corners = floor->textureMap[row * floor->heightGridSide.s32 + col] == floor->waterTextureSlot.u8;
+					corners = floor->textureMap[row * floor->heightGridSide.u32 + col] == floor->waterTextureSlot.u8;
 					corners = (corners << 1) |
-							  (floor->textureMap[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.s32 + col] ==
+							  (floor->textureMap[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 + col] ==
 							   floor->waterTextureSlot.u8);
 					corners = (corners << 1) |
-							  (floor->textureMap[row * floor->heightGridSide.s32 + ((col + 1) & floor->gridWrapMask)] ==
+							  (floor->textureMap[row * floor->heightGridSide.u32 + ((col + 1) & floor->gridWrapMask)] ==
 							   floor->waterTextureSlot.u8);
 					corners = (corners << 1) | (floor->textureMap
-													[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.s32 +
+													[((row + 1) & floor->gridWrapMask) * floor->heightGridSide.u32 +
 													 ((col + 1) & floor->gridWrapMask)] == floor->waterTextureSlot.u8);
 					switch (corners) {
 					case 2:
@@ -882,14 +882,14 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 					case 6:
 					case 11:
 					case 13:
-						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.s32 + col] &= 0x7f;
+						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] &= 0x7f;
 						break;
 					case 1:
 					case 7:
 					case 8:
 					case 9:
 					case 14:
-						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.s32 + col] |= 0x80;
+						floor->fullResolutionSubdivision.up[row * floor->heightGridSide.u32 + col] |= 0x80;
 						break;
 					}
 				}
@@ -898,19 +898,19 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 			fill_bytes(regions, 0xff, floor->heightGridSide.s32 * floor->heightGridSide.s32);
 			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
 				for (x = 0; x < floor->heightGridSide.s32 - 1; x++) {
-					if (regions[y * floor->heightGridSide.s32 + x] == 0xff &&
-						floor->waterHeightMap.up[y * floor->heightGridSide.s32 + x] > 0 &&
-						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.s32 + x] > 0 &&
-						floor->waterHeightMap.up[y * floor->heightGridSide.s32 + x + 1] > 0 &&
-						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.s32 + x + 1] > 0) {
-						regions[y * floor->heightGridSide.s32 + x] = 0xfe;
+					if (regions[y * floor->heightGridSide.u32 + x] == 0xff &&
+						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x] > 0 &&
+						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x] > 0 &&
+						floor->waterHeightMap.up[y * floor->heightGridSide.u32 + x + 1] > 0 &&
+						floor->waterHeightMap.up[(y + 1) * floor->heightGridSide.u32 + x + 1] > 0) {
+						regions[y * floor->heightGridSide.u32 + x] = 0xfe;
 					}
 				}
 			}
 			for (y = 0; y < floor->heightGridSide.s32 - 1; y++) {
-				for (x = 0; x < floor->heightGridSide.s32 - 1; x++) {
-					if (regions[y * floor->heightGridSide.s32 + x] == 0xfe) {
-						d3_FillWaterRegion(regions, floor->heightGridSide.s32, x, y, 0xfe, floor->waterRegionCount++);
+				for (col = 0; col < floor->heightGridSide.s32 - 1; col++) {
+					if (regions[y * floor->heightGridSide.u32 + col] == 0xfe) {
+						d3_FillWaterRegion(regions, floor->heightGridSide.s32, col, y, 0xfe, floor->waterRegionCount++);
 					}
 				}
 			}
@@ -985,19 +985,19 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 						strip = chunk->water_rows;
 						vertex_count = 0;
 						face_count = 0;
-						last_y = row == 7 ? floor->heightGridSide.s32 - 4 : (row + 1) * floor->floorCellSpan.s32;
-						for (y = row * floor->floorCellSpan.s32; y <= last_y; y++) {
+						last_y = row == 7 ? floor->heightGridSide.u32 - 4 : (row + 1) * floor->floorCellSpan.u32;
+						for (y = row * floor->floorCellSpan.u32; y <= last_y; y++) {
 							inside = 0;
-							last_x = col == 7 ? floor->heightGridSide.s32 - 4 : (col + 1) * floor->floorCellSpan.s32;
-							for (x = col * floor->floorCellSpan.s32; x <= last_x; x++) {
+							last_x = col == 7 ? floor->heightGridSide.u32 - 4 : (col + 1) * floor->floorCellSpan.u32;
+							for (x = col * floor->floorCellSpan.u32; x <= last_x; x++) {
 								index =
-									(y & floor->gridWrapMask) * floor->heightGridSide.s32 + (x & floor->gridWrapMask);
+									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
 								if (!inside) {
 									if (floor->waterHeightMap.up[index] > 0 &&
 										((y < (row + 1) * floor->floorCellSpan.s32 &&
 										  x < (col + 1) * floor->floorCellSpan.s32 && regions[index] < 0xff) ||
 										 (y > row * floor->floorCellSpan.s32 &&
-										  regions[index - floor->heightGridSide.s32] < 0xff) ||
+										  regions[index - floor->heightGridSide.u32] < 0xff) ||
 										 (x > col * floor->floorCellSpan.s32 && regions[index - 1] < 0xff))) {
 										inside = 1;
 										strip->row = y;
@@ -1020,7 +1020,7 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 								}
 							}
 							if (inside) {
-								strip->last = (col + 1) * floor->floorCellSpan.s32;
+								strip->last = (col + 1) * floor->floorCellSpan.u32;
 								if (strip->first < strip->last) {
 									vertex_count += strip->last - strip->first + 1;
 									strip++;
@@ -1058,10 +1058,10 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 							fill0(chunk->water_faces, face_count * sizeof(D3_FLOOR_FACE));
 						}
 						face = chunk->water_faces;
-						for (y = row * floor->floorCellSpan.s32; y < (row + 1) * floor->floorCellSpan.s32; y++) {
-							for (x = col * floor->floorCellSpan.s32; x < (col + 1) * floor->floorCellSpan.s32; x++) {
+						for (y = row * floor->floorCellSpan.u32; y < (row + 1) * floor->floorCellSpan.s32; y++) {
+							for (x = col * floor->floorCellSpan.u32; x < (col + 1) * floor->floorCellSpan.s32; x++) {
 								index =
-									(y & floor->gridWrapMask) * floor->heightGridSide.s32 + (x & floor->gridWrapMask);
+									(y & floor->gridWrapMask) * floor->heightGridSide.u32 + (x & floor->gridWrapMask);
 								if (regions[index] < 0xff) {
 									WATER_FACE(face, x, y, x + 1, y + 1, x, y + 1, &d3_FloorWaterLowerUv);
 									face++;
@@ -1104,19 +1104,18 @@ void PrepareFloorWater(D3_FLOOR_GOLD* floor)
 	}
 	for (row = 0; row < 8; row++) {
 		for (col = 0; col < 8; col++) {
-			chunk = &floor->chunks[row][col];
-			if (!chunk->has_water) {
-				if (chunk->water_rows) {
-					m_FreeTracked(chunk->water_rows);
-					chunk->water_rows = 0;
+			if (!floor->chunks[row][col].has_water) {
+				if (floor->chunks[row][col].water_rows) {
+					m_FreeTracked(floor->chunks[row][col].water_rows);
+					floor->chunks[row][col].water_rows = 0;
 				}
-				if (chunk->water_vertices) {
-					m_FreeTracked(chunk->water_vertices);
-					chunk->water_vertices = 0;
+				if (floor->chunks[row][col].water_vertices) {
+					m_FreeTracked(floor->chunks[row][col].water_vertices);
+					floor->chunks[row][col].water_vertices = 0;
 				}
-				if (chunk->water_faces) {
-					m_FreeTracked(chunk->water_faces);
-					chunk->water_faces = 0;
+				if (floor->chunks[row][col].water_faces) {
+					m_FreeTracked(floor->chunks[row][col].water_faces);
+					floor->chunks[row][col].water_faces = 0;
 				}
 			}
 		}
