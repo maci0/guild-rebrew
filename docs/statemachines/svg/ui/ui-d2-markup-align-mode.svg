@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 706" width="521" height="706" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-align-mode" data-body="0 74 521 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521 706" width="521" height="706" role="img" aria-labelledby="t d" data-machine="ui-d2-markup-align-mode" data-key="3d863af97de6" data-body="0 74 521 632">
 <title id="t">Text markup alignment mode</title><desc id="d">The alignment that the markup renderer applies to the following text. It starts left aligned and is switched by the commands $L, $R, $B and $Z. The value is kept as flag bits 0, 0x40, 0x80 and 0x100.</desc>
 <style>
 .fa-bg{fill:#0a1130}

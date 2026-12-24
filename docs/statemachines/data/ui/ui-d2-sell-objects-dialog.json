@@ -8,7 +8,6 @@
  "summary": "Sums the price of up to 32 objects, offers 40 percent of it in a yes/no message box and on yes removes the objects and credits the local player.",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c",
    "function": "d2_SellObjectsDialog",
    "module": "GOLDTL",
    "va": "0x005b9cb0",
@@ -83,7 +82,7 @@
    "to": "rejected",
    "event": "call",
    "guard": "n > 0x20 || n == 0",
-   "src": "d2_SellObjectsDialog.c:23",
+   "src": "d2_SellObjectsDialog:8",
    "doc": "The list is empty or too long, so the request is ignored."
   },
   {
@@ -95,7 +94,7 @@
     "io_FormatTextBuffer",
     "d2_ShowModalMessageBox"
    ],
-   "src": "d2_SellObjectsDialog.c:27",
+   "src": "d2_SellObjectsDialog:12",
    "doc": "The game offers 40 percent of the combined object value and asks the player to confirm."
   },
   {
@@ -110,7 +109,7 @@
     "gm_RemoveClientEntityLink",
     "cm_RequestMoveCredits"
    ],
-   "src": "d2_SellObjectsDialog.c:49",
+   "src": "d2_SellObjectsDialog:34",
    "doc": "The player accepts: the objects are removed and the money is credited."
   },
   {
@@ -118,7 +117,7 @@
    "to": "done",
    "event": "answer",
    "guard": "!yes",
-   "src": "d2_SellObjectsDialog.c:49",
+   "src": "d2_SellObjectsDialog:34",
    "doc": "The player declines and keeps the objects."
   }
  ]

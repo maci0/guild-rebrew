@@ -76,28 +76,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung.c:35` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung.c:35` |
-| 2 | Selected (returns 0xa, 0x27 or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung.c:35` |
-| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartAmtsbewerbung.c:46` |
-| 4 | busy == 0? | automatic |  | Title level below 2? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung.c:48` |
-| 5 | Title level below 2? | automatic | `xd < 2` | Delegate: raise title | The title is too low, so the actor asks for a method that raises it (request type 0xd). |  |  | `ai_StartAmtsbewerbung.c:50` |
-| 6 | Title level below 2? | automatic |  | Hour >= 13? | The title is sufficient for an office. |  |  | `ai_StartAmtsbewerbung.c:107` |
-| 7 | Delegate: raise title | automatic | `sub_ret != 0` | Selected (returns 0xa, 0x27 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartAmtsbewerbung.c:102` |
-| 8 | Delegate: raise title | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartAmtsbewerbung.c:105` |
-| 9 | Hour >= 13? | automatic | `hour < 0xd` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAmtsbewerbung.c:107` |
-| 10 | Hour >= 13? | automatic |  | Byte +0x168 clear? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung.c:107` |
-| 11 | Byte +0x168 clear? | automatic | `x168 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAmtsbewerbung.c:110` |
-| 12 | Byte +0x168 clear? | automatic |  | At least 3 years to live? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung.c:110` |
-| 13 | At least 3 years to live? | automatic | `years_left < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_EstimateEntityDeathAge` | `ai_StartAmtsbewerbung.c:113` |
-| 14 | At least 3 years to live? | automatic |  | Office candidates? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectOfficeCandidates` | `ai_StartAmtsbewerbung.c:116` |
-| 15 | Office candidates? | automatic | `candidates != 0` | Office type in 1..0x1b? | At least one office is open to the actor. |  | `gm_RandomMod` | `ai_StartAmtsbewerbung.c:131` |
-| 16 | Office candidates? | automatic | `rnd4 != 0` | Rejected (returns 0) | No office is open and the one in four roll for the privilege fallback failed. | returns `0` | `gm_RandomMod` | `ai_StartAmtsbewerbung.c:119` |
-| 17 | Office candidates? | automatic |  | Privilege action 0x12 | No office is open and the roll allows the privilege fallback. |  |  | `ai_StartAmtsbewerbung.c:121` |
-| 18 | Privilege action 0x12 | automatic | `priv_ok` | Selected (returns 0xa, 0x27 or sub-method id) | The privilege action is possible. The actor will run method 0x27 (UseAmt) with it. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartAmtsbewerbung.c:127` |
-| 19 | Privilege action 0x12 | automatic |  | Rejected (returns 0) | The privilege action is not possible either. | returns `0` |  | `ai_StartAmtsbewerbung.c:138` |
-| 20 | Office type in 1..0x1b? | automatic | `office_type != 0 && office_type <= 0x1b` | Selected (returns 0xa, 0x27 or sub-method id) | The character will apply for the office that was drawn. out1 = {type 10, a office type}. | `ret = 10`<br>returns `10` |  | `ai_StartAmtsbewerbung.c:135` |
-| 21 | Office type in 1..0x1b? | automatic |  | Rejected (returns 0) | The drawn candidate is not a regular office. | returns `0` |  | `ai_StartAmtsbewerbung.c:138` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung:1` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung:1` |
+| 2 | Selected (returns 0xa, 0x27 or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartAmtsbewerbung:1` |
+| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartAmtsbewerbung:12` |
+| 4 | busy == 0? | automatic |  | Title level below 2? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:14` |
+| 5 | Title level below 2? | automatic | `xd < 2` | Delegate: raise title | The title is too low, so the actor asks for a method that raises it (request type 0xd). |  |  | `ai_StartAmtsbewerbung:16` |
+| 6 | Title level below 2? | automatic |  | Hour >= 13? | The title is sufficient for an office. |  |  | `ai_StartAmtsbewerbung:73` |
+| 7 | Delegate: raise title | automatic | `sub_ret != 0` | Selected (returns 0xa, 0x27 or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartAmtsbewerbung:68` |
+| 8 | Delegate: raise title | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` |  | `ai_StartAmtsbewerbung:71` |
+| 9 | Hour >= 13? | automatic | `hour < 0xd` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAmtsbewerbung:73` |
+| 10 | Hour >= 13? | automatic |  | Byte +0x168 clear? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:73` |
+| 11 | Byte +0x168 clear? | automatic | `x168 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartAmtsbewerbung:76` |
+| 12 | Byte +0x168 clear? | automatic |  | At least 3 years to live? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartAmtsbewerbung:76` |
+| 13 | At least 3 years to live? | automatic | `years_left < 3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_EstimateEntityDeathAge` | `ai_StartAmtsbewerbung:79` |
+| 14 | At least 3 years to live? | automatic |  | Office candidates? | This test is passed and the evaluation moves on to the next question. |  | `amt_SelectOfficeCandidates` | `ai_StartAmtsbewerbung:82` |
+| 15 | Office candidates? | automatic | `candidates != 0` | Office type in 1..0x1b? | At least one office is open to the actor. |  | `gm_RandomMod` | `ai_StartAmtsbewerbung:97` |
+| 16 | Office candidates? | automatic | `rnd4 != 0` | Rejected (returns 0) | No office is open and the one in four roll for the privilege fallback failed. | returns `0` | `gm_RandomMod` | `ai_StartAmtsbewerbung:85` |
+| 17 | Office candidates? | automatic |  | Privilege action 0x12 | No office is open and the roll allows the privilege fallback. |  |  | `ai_StartAmtsbewerbung:87` |
+| 18 | Privilege action 0x12 | automatic | `priv_ok` | Selected (returns 0xa, 0x27 or sub-method id) | The privilege action is possible. The actor will run method 0x27 (UseAmt) with it. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartAmtsbewerbung:93` |
+| 19 | Privilege action 0x12 | automatic |  | Rejected (returns 0) | The privilege action is not possible either. | returns `0` |  | `ai_StartAmtsbewerbung:104` |
+| 20 | Office type in 1..0x1b? | automatic | `office_type != 0 && office_type <= 0x1b` | Selected (returns 0xa, 0x27 or sub-method id) | The character will apply for the office that was drawn. out1 = {type 10, a office type}. | `ret = 10`<br>returns `10` |  | `ai_StartAmtsbewerbung:101` |
+| 21 | Office type in 1..0x1b? | automatic |  | Rejected (returns 0) | The drawn candidate is not a regular office. | returns `0` |  | `ai_StartAmtsbewerbung:104` |
 
 ## Events
 

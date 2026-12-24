@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1015 402" width="1015" height="402" role="img" aria-labelledby="t d" data-machine="runtime-debug-sit-toggle" data-body="0 74 1015 328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1015 402" width="1015" height="402" role="img" aria-labelledby="t d" data-machine="runtime-debug-sit-toggle" data-key="72ff09284170" data-body="0 74 1015 328">
 <title id="t">Debug sit toggle (A key)</title><desc id="d">The A debug key keeps a marker byte in the local player's entity slot and flips it between 0 and 0x0f on every press. With a person selected, the press also cancels that person's queued actions and makes the person stand up when seated or sit down when standing.</desc>
 <style>
 .fa-bg{fill:#0a1130}

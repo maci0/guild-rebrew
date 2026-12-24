@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind != 7 \|\| o2_kind != 0x12 \|\| !target_ok` | Rejected | Not a bribe order, or the person is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBestechung.c:28` |
-| 1 | any state | run |  | Bribe paid | The briber hands over the money. A human player reads who bribed them and how much (text 0x1751). | `ret = 9`<br>`favor_factor = bonus ? 6 : 4`<br>`notified = target_human`<br>returns `9` | `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_RequestChangeBits` `he_PostEntityMessage` | `ai_RunBestechung.c:38` |
+| 0 | any state | run | `o1_kind != 7 \|\| o2_kind != 0x12 \|\| !target_ok` | Rejected | Not a bribe order, or the person is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBestechung:9` |
+| 1 | any state | run |  | Bribe paid | The briber hands over the money. A human player reads who bribed them and how much (text 0x1751). | `ret = 9`<br>`favor_factor = bonus ? 6 : 4`<br>`notified = target_human`<br>returns `9` | `cm_RequestMoveCredits` `cm_RequestCopyEntityData` `cm_RequestChangeBits` `he_PostEntityMessage` | `ai_RunBestechung:19` |
 
 ## Events
 

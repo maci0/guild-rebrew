@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBestechung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBestechung.c",
       "module": "GOLDTL",
       "va": "0x00496810",
       "status": "RELOC",
@@ -238,7 +237,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung.c:20",
+      "src": "ai_StartBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -248,7 +247,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung.c:20",
+      "src": "ai_StartBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -258,7 +257,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBestechung.c:20",
+      "src": "ai_StartBestechung:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -266,13 +265,13 @@
       "to": "rejected",
       "guard": "mode != 0",
       "returns": "0",
-      "src": "ai_StartBestechung.c:37",
+      "src": "ai_StartBestechung:18",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-mode",
       "to": "c-home",
-      "src": "ai_StartBestechung.c:39",
+      "src": "ai_StartBestechung:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -280,7 +279,7 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Bribes are paid from a residence, and the character has none, so it first tries to get one. It asks the other methods with an empty request and f = 0.66 (0x3f28f5c3).",
-      "src": "ai_StartBestechung.c:47"
+      "src": "ai_StartBestechung:28"
     },
     {
       "from": "c-home",
@@ -290,7 +289,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung.c:51",
+      "src": "ai_StartBestechung:32",
       "doc": "Flag 0x400 at +0x1e8 is set (meaning not established) and the one in eight roll failed."
     },
     {
@@ -298,7 +297,7 @@
       "to": "rejected",
       "guard": "kind3 && !flag_2",
       "returns": "0",
-      "src": "ai_StartBestechung.c:55",
+      "src": "ai_StartBestechung:36",
       "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot bribe."
     },
     {
@@ -309,7 +308,7 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}.",
-      "src": "ai_StartBestechung.c:66"
+      "src": "ai_StartBestechung:47"
     },
     {
       "from": "c-home",
@@ -319,7 +318,7 @@
         "gm_RandomMod",
         "gm_QueryEntities"
       ],
-      "src": "ai_StartBestechung.c:69",
+      "src": "ai_StartBestechung:50",
       "doc": "The actor is equipped. A third of its treasury is the most it will offer."
     },
     {
@@ -332,7 +331,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartBestechung.c:169",
+      "src": "ai_StartBestechung:150",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -342,7 +341,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung.c:173",
+      "src": "ai_StartBestechung:154",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -352,7 +351,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ai_StartBestechung.c:149",
+      "src": "ai_StartBestechung:130",
       "doc": "The calling method named the person to bribe."
     },
     {
@@ -360,7 +359,7 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartBestechung.c:147",
+      "src": "ai_StartBestechung:128",
       "doc": "The caller passed a request this method does not understand."
     },
     {
@@ -371,7 +370,7 @@
         "amt_CollectOfficeCandidates",
         "gm_CalcEntityFavor"
       ],
-      "src": "ai_StartBestechung.c:75",
+      "src": "ai_StartBestechung:56",
       "doc": "The actor is applying for an office and looks at its competitors."
     },
     {
@@ -379,7 +378,7 @@
       "to": "rejected",
       "guard": "flags_1c000",
       "returns": "0",
-      "src": "ai_StartBestechung.c:98",
+      "src": "ai_StartBestechung:79",
       "doc": "Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe."
     },
     {
@@ -389,7 +388,7 @@
         "ai_SelectRankedCandidates",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBestechung.c:101",
+      "src": "ai_StartBestechung:82",
       "doc": "No application is running. A candidate is chosen from the actor's relations."
     },
     {
@@ -397,13 +396,13 @@
       "to": "rejected",
       "guard": "!rival_found",
       "returns": "0",
-      "src": "ai_StartBestechung.c:90",
+      "src": "ai_StartBestechung:71",
       "doc": "amt_CollectOfficeCandidates returned no candidate, or every candidate is the feud target or has a favor value of 100 or more, so the plan is dropped."
     },
     {
       "from": "c-rival",
       "to": "c-amount",
-      "src": "ai_StartBestechung.c:116",
+      "src": "ai_StartBestechung:97",
       "doc": "A competitor is chosen. Next is the amount."
     },
     {
@@ -411,13 +410,13 @@
       "to": "rejected",
       "guard": "!ranked_found",
       "returns": "0",
-      "src": "ai_StartBestechung.c:109",
+      "src": "ai_StartBestechung:90",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
       "from": "c-ranked",
       "to": "c-amount",
-      "src": "ai_StartBestechung.c:116",
+      "src": "ai_StartBestechung:97",
       "doc": "A candidate is chosen. Next is the amount."
     },
     {
@@ -428,7 +427,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "0",
-      "src": "ai_StartBestechung.c:131",
+      "src": "ai_StartBestechung:112",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -445,14 +444,14 @@
       ],
       "returns": "9",
       "doc": "The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}.",
-      "src": "ai_StartBestechung.c:137"
+      "src": "ai_StartBestechung:118"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_ok",
       "returns": "0",
-      "src": "ai_StartBestechung.c:151",
+      "src": "ai_StartBestechung:132",
       "doc": "The named person is gone or is the feud target."
     },
     {
@@ -468,7 +467,7 @@
         "gm_CalcPersonWealth"
       ],
       "returns": "9",
-      "src": "ai_StartBestechung.c:159",
+      "src": "ai_StartBestechung:140",
       "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget. No check against the treasury is made on this path: when 15% of the budget is below 3200 the amount is drawn between that value and 3200."
     }
   ],

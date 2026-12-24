@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gs_RemoveStraftat",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5940",
@@ -18,7 +17,6 @@
     },
     {
       "function": "cm_UpdateStraftatState",
-      "file": "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5d00",
@@ -26,7 +24,6 @@
     },
     {
       "function": "cm_PruneCompletedStraftaten",
-      "file": "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5830",
@@ -34,7 +31,6 @@
     },
     {
       "function": "cm_InitCrimeRecords",
-      "file": "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f6740",
@@ -42,7 +38,6 @@
     },
     {
       "function": "cm_ExAddStraftat",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9a10",
@@ -50,7 +45,6 @@
     },
     {
       "function": "cm_ExRemoveStraftat",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9c30",
@@ -58,7 +52,6 @@
     },
     {
       "function": "gs_ClearTargetStraftaten",
-      "file": "src/Develop/DieGildeAddOn/game/gs_ClearTargetStraftaten.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5e20",
@@ -66,7 +59,6 @@
     },
     {
       "function": "gs_ClearStraftatenByIds",
-      "file": "src/Develop/DieGildeAddOn/game/gs_ClearStraftatenByIds.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5f30",
@@ -74,7 +66,6 @@
     },
     {
       "function": "gs_RemoveEntityStraftaten",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveEntityStraftaten.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5c70",
@@ -82,7 +73,6 @@
     },
     {
       "function": "gs_CollectStraftatenByState",
-      "file": "src/Develop/DieGildeAddOn/game/gs_CollectStraftatenByState.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004f5740",
@@ -192,28 +182,28 @@
         "he_NotifyCrimeRecorded"
       ],
       "doc": "The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender.",
-      "src": "command.c:10680"
+      "src": "cm_ExAddStraftat:26"
     },
     {
       "from": "free",
       "to": "free",
       "event": "add",
       "doc": "All 512 records are in use, so the crime is not recorded.",
-      "src": "command.c:10675"
+      "src": "cm_ExAddStraftat:21"
     },
     {
       "from": "active",
       "to": "held",
       "event": "hold",
       "doc": "A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial.",
-      "src": "cm_UpdateStraftatState.c:34"
+      "src": "cm_UpdateStraftatState:16"
     },
     {
       "from": "held",
       "to": "active",
       "event": "unhold",
       "doc": "The trial released the crime without a verdict on it, so it is on file again.",
-      "src": "cm_UpdateStraftatState.c:46"
+      "src": "cm_UpdateStraftatState:28"
     },
     {
       "from": "active",
@@ -226,7 +216,7 @@
       ],
       "returns": "2",
       "doc": "Ageing: the crime loses one step of life and stays on file because some life is left.",
-      "src": "gs_RemoveStraftat.c:38"
+      "src": "gs_RemoveStraftat:15"
     },
     {
       "from": "active",
@@ -242,7 +232,7 @@
       ],
       "returns": "0",
       "doc": "The crime expired or the removal was forced. It is erased: the neighbourhood's crime level drops, all evidence for it is destroyed, and a local player who held evidence is told that it expired unless the removal was forced.",
-      "src": "gs_RemoveStraftat.c:60"
+      "src": "gs_RemoveStraftat:37"
     },
     {
       "from": "held",
@@ -255,7 +245,7 @@
       ],
       "returns": "2",
       "doc": "A crime that is being tried also ages, and stays while life is left.",
-      "src": "gs_RemoveStraftat.c:38"
+      "src": "gs_RemoveStraftat:15"
     },
     {
       "from": "held",
@@ -268,7 +258,7 @@
       ],
       "returns": "1",
       "doc": "The crime has run out of life but a trial holds it, so ageing cannot erase it. Only a forced removal can.",
-      "src": "gs_RemoveStraftat.c:41"
+      "src": "gs_RemoveStraftat:18"
     },
     {
       "from": "held",
@@ -283,7 +273,7 @@
       ],
       "returns": "0",
       "doc": "A forced removal erases the crime even during its trial, together with all evidence for it. Nobody is notified on a forced removal.",
-      "src": "gs_RemoveStraftat.c:60"
+      "src": "gs_RemoveStraftat:37"
     },
     {
       "from": "free",
@@ -294,7 +284,7 @@
       ],
       "returns": "3",
       "doc": "A free record has id -1, so no removal request can find it. The caller gets the code for an unknown crime id.",
-      "src": "gs_RemoveStraftat.c:32"
+      "src": "gs_RemoveStraftat:9"
     },
     {
       "from": "active",
@@ -304,7 +294,7 @@
         "cm_SendRemoveStraftat"
       ],
       "doc": "The sweep sends a non forced removal for every active crime, which ages it.",
-      "src": "cm_PruneCompletedStraftaten.c:20"
+      "src": "cm_PruneCompletedStraftaten:10"
     },
     {
       "from": "held",
@@ -312,7 +302,7 @@
       "event": "prune",
       "guard": "action_running",
       "doc": "The trial is still running, so the sweep leaves the crime alone.",
-      "src": "cm_PruneCompletedStraftaten.c:24"
+      "src": "cm_PruneCompletedStraftaten:14"
     },
     {
       "from": "held",
@@ -326,12 +316,12 @@
         "cm_SendRemoveStraftat"
       ],
       "doc": "The trial that held the crime is over, so the sweep has the crime erased with a forced removal.",
-      "src": "cm_PruneCompletedStraftaten.c:25"
+      "src": "cm_PruneCompletedStraftaten:15"
     }
   ],
   "notes": [
     "gs_RemoveStraftat lowers a positive count first. A nonzero count without force returns 2. Then a state other than 1 returns 1 unless the removal is forced and the state is not 0.",
-    "The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime.c:102, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.",
+    "The state value of a new record is copied from the add request with the other 0x2d bytes. Every new record starts as active (1): the only sender, gm_TryRecordCrime (GOLDTL 0x004f4f60), writes 1 to request field +0x25 before cm_SendAddStraftat (gm_TryRecordCrime:71, GoldTL 0x004f50ce), and cm_SendAddStraftat has no other caller in GoldTL (0x004f50da). The sweep and the pardon functions treat 1 as active.",
     "Forced removals: gs_ClearTargetStraftaten (pardons: gm_HandleAbbitte, ai_RunAblassKaufen, d2_RunAblassDialog, d2_OpenBeichteDialog) erases up to a given number of active crimes of one culprit. gs_ClearStraftatenByIds erases the crimes tried in cut_RunProzess. gs_RemoveEntityStraftaten erases every crime found by gm_FindStraftatId for one key. The first two tell up to 8 other players who held evidence that it expired.",
     "cm_ExRemoveStraftat maps the result: 0 sets the output byte to 1 and returns 0, the codes 1, 2 and 3 are returned unchanged.",
     "cm_PruneCompletedStraftaten waits for the last command after every 32 removals.",

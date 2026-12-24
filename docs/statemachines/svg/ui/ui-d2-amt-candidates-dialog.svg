@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 696" width="1170" height="696" role="img" aria-labelledby="t d" data-machine="ui-d2-amt-candidates-dialog" data-body="0 74 1170 622">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 696" width="1170" height="696" role="img" aria-labelledby="t d" data-machine="ui-d2-amt-candidates-dialog" data-key="832624ebd6b3" data-body="0 74 1170 622">
 <title id="t">Amt (office) candidates dialog</title><desc id="d">Shows up to eight holders or candidates of one office group as person cards with status texts. Holding the right button on a card redraws the grid from that person's point of view, releasing it switches back. The info element opens the office info dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

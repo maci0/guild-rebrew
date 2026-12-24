@@ -9,28 +9,24 @@
   "stateVar": "d2_LoadingScreenFormId",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c",
       "function": "d2_ShowLoadingScreen",
       "module": "GOLDTL",
       "va": "0x0053f4c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetProgressPercent.c",
       "function": "d2_SetProgressPercent",
       "module": "GOLDTL",
       "va": "0x0053f630",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowNetworkLoadStatus.c",
       "function": "d2_ShowNetworkLoadStatus",
       "module": "GOLDTL",
       "va": "0x00514570",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_FadeOutToBlack.c",
       "function": "main_FadeOutToBlack",
       "module": "GOLDTL",
       "va": "0x0053f720",
@@ -141,7 +137,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The screen is cleared, one of two loading pictures (0x78e or 0x791, chosen at random) becomes the backdrop, the network or single player loading form is placed near the bottom with an empty bar, and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen.c:115",
+      "src": "d2_ShowLoadingScreen:22",
       "guard": "load_ok"
     },
     {
@@ -163,7 +159,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen.c:115"
+      "src": "d2_ShowLoadingScreen:22"
     },
     {
       "from": "destroyed",
@@ -183,7 +179,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The next session load builds a fresh loading screen and overwrites the stale handle.",
-      "src": "d2_ShowLoadingScreen.c:115",
+      "src": "d2_ShowLoadingScreen:22",
       "guard": "load_ok"
     },
     {
@@ -205,7 +201,7 @@
         "tb_OpenFunction"
       ],
       "doc": "The loading form could not be loaded; the handle becomes -1 and later progress reports do nothing. The rest of the setup still runs with handle -1: the gauge is added, a frame is presented and the loading timer starts.",
-      "src": "d2_ShowLoadingScreen.c:115"
+      "src": "d2_ShowLoadingScreen:22"
     },
     {
       "from": "shown",
@@ -219,14 +215,14 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load.",
-      "src": "d2_SetProgressPercent.c:15"
+      "src": "d2_SetProgressPercent:5"
     },
     {
       "from": "none",
       "to": "none",
       "event": "progress",
       "doc": "Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0.",
-      "src": "d2_SetProgressPercent.c:15",
+      "src": "d2_SetProgressPercent:5",
       "calls": [
         "d2_SetElementValue",
         "d2_RenderAndPresentFrame"
@@ -240,7 +236,7 @@
       "to": "failed",
       "event": "progress",
       "doc": "With the -1 handle of a failed load the report is dropped.",
-      "src": "d2_SetProgressPercent.c:15"
+      "src": "d2_SetProgressPercent:5"
     },
     {
       "from": "destroyed",
@@ -251,7 +247,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to.",
-      "src": "d2_SetProgressPercent.c:15"
+      "src": "d2_SetProgressPercent:5"
     },
     {
       "from": "shown",
@@ -263,7 +259,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
-      "src": "d2_ShowNetworkLoadStatus.c:13"
+      "src": "d2_ShowNetworkLoadStatus:3"
     },
     {
       "from": "*",
@@ -275,7 +271,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
-      "src": "d2_ShowNetworkLoadStatus.c:13"
+      "src": "d2_ShowNetworkLoadStatus:3"
     },
     {
       "from": "shown",
@@ -292,7 +288,7 @@
         "d2_ClearSurface"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
-      "src": "main_FadeOutToBlack.c:70"
+      "src": "main_FadeOutToBlack:15"
     },
     {
       "from": "failed",
@@ -306,7 +302,7 @@
         "d2_ClearSurface"
       ],
       "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
-      "src": "main_FadeOutToBlack.c:70"
+      "src": "main_FadeOutToBlack:15"
     },
     {
       "from": "destroyed",
@@ -320,7 +316,7 @@
         "d2_ClearSurface"
       ],
       "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
-      "src": "main_FadeOutToBlack.c:70"
+      "src": "main_FadeOutToBlack:15"
     }
   ],
   "notes": [

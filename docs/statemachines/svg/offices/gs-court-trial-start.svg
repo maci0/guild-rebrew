@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 677 988" width="677" height="988" role="img" aria-labelledby="t d" data-machine="gs-court-trial-start" data-body="0 74 677 914">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 677 988" width="677" height="988" role="img" aria-labelledby="t d" data-machine="gs-court-trial-start" data-key="abd7a5c4b759" data-body="0 74 677 914">
 <title id="t">Start of a court trial (Prozess)</title><desc id="d">Turns an accusation into a trial request. It needs a court building, picks the judge, adds the holder of office 0x11 when neither party holds it, finds two further participants near the accuser and sends the trial message (type 0x2c) that starts the court cutscene.</desc>
 <style>
 .fa-bg{fill:#0a1130}

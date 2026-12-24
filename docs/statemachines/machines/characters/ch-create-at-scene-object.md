@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No character | create | `!object_found` | No character | The scene has no marker of that name, so no character is created. |  |  | `ch_CreateCharacterAtSceneObject.c:50` |
-| 1 | No character | create | `!create_ok` | No character | The marker exists but the character could not be created. |  | `d3_TransformPoint` `ch_CreateAtPosition` | `ch_CreateCharacterAtSceneObject.c:54` |
-| 2 | No character | create |  | Character created and placed | The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_FindSceneObject` `d3_TransformPoint` `ch_CreateAtPosition` `d3_TransformDirection` `d3_SignedPlanarAngle` `d3_SetObjectRotation` `ch_PlaceOnGround` `d3_InvalidateSubTreeFlags` `ch_PreloadCharacterMotions` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject.c:63` |
-| 3 | Character created and placed | create | `object_found && create_ok` | Character created and placed | Each successful call creates another character. | `walker_class = 4`<br>`active = 1` |  | `ch_CreateCharacterAtSceneObject.c:53` |
+| 0 | No character | create | `!object_found` | No character | The scene has no marker of that name, so no character is created. |  |  | `ch_CreateCharacterAtSceneObject:9` |
+| 1 | No character | create | `!create_ok` | No character | The marker exists but the character could not be created. |  | `d3_TransformPoint` `ch_CreateAtPosition` | `ch_CreateCharacterAtSceneObject:13` |
+| 2 | No character | create |  | Character created and placed | The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1. | `walker_class = 4`<br>`active = 1` | `d3_FindSceneObject` `d3_TransformPoint` `ch_CreateAtPosition` `d3_TransformDirection` `d3_SignedPlanarAngle` `d3_SetObjectRotation` `ch_PlaceOnGround` `d3_InvalidateSubTreeFlags` `ch_PreloadCharacterMotions` `RegisterStatusText` | `ch_CreateCharacterAtSceneObject:22` |
+| 3 | Character created and placed | create | `object_found && create_ok` | Character created and placed | Each successful call creates another character. | `walker_class = 4`<br>`active = 1` |  | `ch_CreateCharacterAtSceneObject:12` |
 
 ## Events
 
@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.
-- ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_character_motions.c:106).
+- ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_PreloadCharacterMotions:18).

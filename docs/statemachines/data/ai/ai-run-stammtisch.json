@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunStammtisch",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunStammtisch.c",
       "module": "GOLDTL",
       "va": "0x0049f5c0",
       "basis": "source"
@@ -102,7 +101,7 @@
       ],
       "returns": "0x35",
       "doc": "The character takes a seat at the table.",
-      "src": "ai_RunStammtisch.c:19"
+      "src": "ai_RunStammtisch:5"
     },
     {
       "from": "*",
@@ -120,7 +119,7 @@
       ],
       "returns": "0x35",
       "doc": "The character leaves the table.",
-      "src": "ai_RunStammtisch.c:29"
+      "src": "ai_RunStammtisch:15"
     },
     {
       "from": "*",
@@ -137,7 +136,7 @@
       ],
       "returns": "0x35",
       "doc": "The character considered the Stammtisch and keeps its current seat.",
-      "src": "ai_RunStammtisch.c:39"
+      "src": "ai_RunStammtisch:25"
     },
     {
       "from": "*",
@@ -149,7 +148,7 @@
       ],
       "returns": "0",
       "doc": "The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay.",
-      "src": "ai_RunStammtisch.c:43"
+      "src": "ai_RunStammtisch:29"
     }
   ],
   "notes": [

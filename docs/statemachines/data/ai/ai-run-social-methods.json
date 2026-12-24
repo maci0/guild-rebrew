@@ -9,42 +9,36 @@
   "sources": [
     {
       "function": "ai_RunDrohen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunDrohen.c",
       "module": "GOLDTL",
       "va": "0x0049ca60",
       "basis": "source"
     },
     {
       "function": "ai_RunPamphlete",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c",
       "module": "GOLDTL",
       "va": "0x0049ccb0",
       "basis": "source"
     },
     {
       "function": "ai_RunAnschwaerzen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c",
       "module": "GOLDTL",
       "va": "0x0049ce90",
       "basis": "source"
     },
     {
       "function": "ai_RunBeleidigen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBeleidigen.c",
       "module": "GOLDTL",
       "va": "0x0049d010",
       "basis": "source"
     },
     {
       "function": "ai_RunErpressen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunErpressen.c",
       "module": "GOLDTL",
       "va": "0x0049d160",
       "basis": "source"
     },
     {
       "function": "ai_RunUseAmt",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseAmt.c",
       "module": "GOLDTL",
       "va": "0x0049c7e0",
       "basis": "source"
@@ -138,7 +132,7 @@
       ],
       "returns": "0x28",
       "doc": "The character threatens (Drohen) the chosen person.",
-      "src": "ai_RunDrohen.c:9"
+      "src": "ai_RunDrohen:3"
     },
     {
       "from": "*",
@@ -152,7 +146,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunDrohen.c:9"
+      "src": "ai_RunDrohen:3"
     },
     {
       "from": "*",
@@ -169,7 +163,7 @@
       ],
       "returns": "0x29",
       "doc": "The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunPamphlete.c:12"
+      "src": "ai_RunPamphlete:3"
     },
     {
       "from": "*",
@@ -183,7 +177,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunPamphlete.c:12"
+      "src": "ai_RunPamphlete:3"
     },
     {
       "from": "*",
@@ -200,7 +194,7 @@
       ],
       "returns": "0x2a",
       "doc": "The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunAnschwaerzen.c:10"
+      "src": "ai_RunAnschwaerzen:3"
     },
     {
       "from": "*",
@@ -214,7 +208,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunAnschwaerzen.c:10"
+      "src": "ai_RunAnschwaerzen:3"
     },
     {
       "from": "*",
@@ -229,7 +223,7 @@
       ],
       "returns": "0x2b",
       "doc": "The character insults (Beleidigen) the chosen person in public, using privilege 8.",
-      "src": "ai_RunBeleidigen.c:9"
+      "src": "ai_RunBeleidigen:3"
     },
     {
       "from": "*",
@@ -243,7 +237,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunBeleidigen.c:9"
+      "src": "ai_RunBeleidigen:3"
     },
     {
       "from": "*",
@@ -258,7 +252,7 @@
       ],
       "returns": "0x2c",
       "doc": "The character blackmails (Erpressen) the chosen person, using privilege 4.",
-      "src": "ai_RunErpressen.c:9"
+      "src": "ai_RunErpressen:3"
     },
     {
       "from": "*",
@@ -272,7 +266,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunErpressen.c:9"
+      "src": "ai_RunErpressen:3"
     },
     {
       "from": "*",
@@ -287,7 +281,7 @@
       ],
       "returns": "0x27",
       "doc": "The office holder uses a power of its office (Amt).",
-      "src": "ai_RunUseAmt.c:9"
+      "src": "ai_RunUseAmt:3"
     },
     {
       "from": "*",
@@ -301,7 +295,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunUseAmt.c:9"
+      "src": "ai_RunUseAmt:3"
     }
   ],
   "notes": [

@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Counting down | step | `ticks <= 0` | Freed | The time set for this action is over, so it ends. The counter at +0xac is used up. |  | `he_FreeAction` | `he_StepActionTimer.c:19` |
-| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer.c:23` |
-| 2 | 0 Counting down | abort |  | -2 Abort requested | The action is aborted from outside, for example because its owner is gone. |  |  | `he_StepActionTimer.c:19` |
-| 3 | -2 Abort requested | step |  | Freed | The aborted action is removed. |  | `he_FreeAction` | `he_StepActionTimer.c:20` |
+| 0 | 0 Counting down | step | `ticks <= 0` | Freed | The time set for this action is over, so it ends. The counter at +0xac is used up. |  | `he_FreeAction` | `he_StepActionTimer:6` |
+| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer:10` |
+| 2 | 0 Counting down | abort |  | -2 Abort requested | The action is aborted from outside, for example because its owner is gone. |  |  | `he_StepActionTimer:6` |
+| 3 | -2 Abort requested | step |  | Freed | The aborted action is removed. |  | `he_FreeAction` | `he_StepActionTimer:7` |
 
 ## Events
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 ## Notes
 
 - Any other action_state value (including -1) makes the function return that value and do nothing. No code in this file writes such a value.
-- Registered in he_RegisterEventHandlers.c:203 as the run handler of kind 81 with he_StartRaubritter as start handler.
+- Registered in he_RegisterEventHandlers:67 as the run handler of kind 81 with he_StartRaubritter as start handler.
 - he_RunDueActions (RELOC) dispatches every used record whose due time has passed, on each of its calls; he_StepActionTimer writes no due time, so a due record is stepped on every pass.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 885 354" width="885" height="354" role="img" aria-labelledby="t d" data-machine="runtime-d3sndw-tables" data-body="0 74 885 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 885 354" width="885" height="354" role="img" aria-labelledby="t d" data-machine="runtime-d3sndw-tables" data-key="10201f6d9ae3" data-body="0 74 885 280">
 <title id="t">Water sound slot tables</title><desc id="d">d3sndw_Init allocates three tables with one entry per sound slot: a sine table over one full turn (d3snd_ProbeSinTable), a table of water ids (d3sndw_SlotWaterIds) and a table of slot states (d3sndw_SlotStates). d3sndw_Shutdown frees them. d3snd_UpdateAmbientSources uses them to look for water in a circle around the camera and play its ambient sound. The files sit under Units/m_alloc by address.</desc>
 <style>
 .fa-bg{fill:#0a1130}

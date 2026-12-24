@@ -8,7 +8,6 @@
   "summary": "d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on context 1 so context 0 can be disposed, loads the stream, builds the path grid supermap and binds building objects. Each step event is the next statement group of the one call.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "function": "d3_LoadSceneAndTerrain",
       "module": "GOLDTL",
       "va": "0x005222a0",
@@ -102,7 +101,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "d3_SelectSceneContext(1, 0).",
-      "src": "loadsave.c:2984"
+      "src": "d3_LoadSceneAndTerrain:5"
     },
     {
       "from": "park",
@@ -112,7 +111,7 @@
         "d3_DisposeSceneContext"
       ],
       "doc": "The previous world scene is destroyed before the new one is read.",
-      "src": "loadsave.c:2985"
+      "src": "d3_LoadSceneAndTerrain:6"
     },
     {
       "from": "disposed",
@@ -123,7 +122,7 @@
         "d3_LoadScene"
       ],
       "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
-      "src": "loadsave.c:2986"
+      "src": "d3_LoadSceneAndTerrain:7"
     },
     {
       "from": "loaded",
@@ -133,7 +132,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will.",
-      "src": "loadsave.c:2988"
+      "src": "d3_LoadSceneAndTerrain:9"
     },
     {
       "from": "reselected",
@@ -146,7 +145,7 @@
         "d3sm_CreateMap"
       ],
       "doc": "Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2.",
-      "src": "loadsave.c:2991"
+      "src": "d3_LoadSceneAndTerrain:12"
     },
     {
       "from": "pathgrid",
@@ -157,7 +156,7 @@
         "d3_TraverseSceneObjects"
       ],
       "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
-      "src": "loadsave.c:3001"
+      "src": "d3_LoadSceneAndTerrain:22"
     },
     {
       "from": "bound",
@@ -170,7 +169,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "The context that was current before the bind phase is selected again.",
-      "src": "loadsave.c:3007"
+      "src": "d3_LoadSceneAndTerrain:28"
     }
   ],
   "notes": [

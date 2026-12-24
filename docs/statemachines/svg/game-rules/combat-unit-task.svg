@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1354 1787" width="1354" height="1787" role="img" aria-labelledby="t d" data-machine="combat-unit-task" data-body="0 74 1354 1713">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1354 1787" width="1354" height="1787" role="img" aria-labelledby="t d" data-machine="combat-unit-task" data-key="9f003203425e" data-body="0 74 1354 1713">
 <title id="t">Tactical combat unit task</title><desc id="d">In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

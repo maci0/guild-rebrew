@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1890 1182" width="1890" height="1182" role="img" aria-labelledby="t d" data-machine="owner-building-round-pass" data-body="0 74 1890 1108">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1890 1182" width="1890" height="1182" role="img" aria-labelledby="t d" data-machine="owner-building-round-pass" data-key="0612fa81e64e" data-body="0 74 1890 1108">
 <title id="t">Round pass over the buildings of one owner</title><desc id="d">Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.</desc>
 <style>
 .fa-bg{fill:#0a1130}

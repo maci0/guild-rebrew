@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 360" width="714" height="360" role="img" aria-labelledby="t d" data-machine="d3-free-camera-input" data-body="0 74 714 286">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 360" width="714" height="360" role="img" aria-labelledby="t d" data-machine="d3-free-camera-input" data-key="863bbf71e68c" data-body="0 74 714 286">
 <title id="t">Scene editor free camera input</title><desc id="d">d3_UpdateFreeCameraInput lets the built-in scene editor move the selected debug node with the mouse. A left drag rotates it, a right drag moves it and the wheel pushes it along its view axis. During a drag the cursor is captured, and it is released when the buttons are up.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 728" width="1016" height="728" role="img" aria-labelledby="t d" data-machine="d3-particle-emitter-lifecycle" data-body="0 74 1016 654">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 728" width="1016" height="728" role="img" aria-labelledby="t d" data-machine="d3-particle-emitter-lifecycle" data-key="fc6075fdcd6e" data-body="0 74 1016 654">
 <title id="t">Particle emitter lifecycle</title><desc id="d">Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped). A finite emitter (bit 0x01 of the flag byte at +0xd5) is armed for one burst, spawns, and ends when its expired counter reaches the spawn limit: the callback then returns 0. An endless emitter keeps refilling dead particle slots on every update.</desc>
 <style>
 .fa-bg{fill:#0a1130}

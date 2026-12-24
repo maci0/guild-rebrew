@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { Machine } from "./schema";
 
@@ -124,8 +125,15 @@ function loadElk(): Elk {
   }
 }
 let elkInstance: Elk | undefined;
+const DRAWING_CODE = readFileSync(import.meta.path, "utf8");
 
-export async function renderSvg(m: Machine): Promise<string> {
+/** Changes with everything a drawing shows and with the code that draws it. */
+export function drawingKey(m: Machine): string {
+  const shown = { ...m, sources: undefined, variables: undefined, events: undefined, notes: undefined, findings: undefined, stateVar: undefined, transitions: m.transitions.map((t) => ({ ...t, src: undefined, doc: undefined })), states: m.states.map((s) => ({ ...s, doc: undefined })) };
+  return new Bun.CryptoHasher("sha256").update(DRAWING_CODE).update(JSON.stringify(shown)).digest("hex").slice(0, 12);
+}
+
+export async function renderSvg(m: Machine, key = drawingKey(m)): Promise<string> {
   elkInstance ??= loadElk();
   const elk = elkInstance;
   const nodes: ElkNode[] = [{ id: "__init", width: 16, height: 16 }];
@@ -197,7 +205,7 @@ export async function renderSvg(m: Machine): Promise<string> {
   const T = THEME;
   const out: string[] = [];
   out.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d" data-machine="${esc(m.id)}" data-body="0 ${headH} ${W} ${H - headH}">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d" data-machine="${esc(m.id)}" data-key="${key}" data-body="0 ${headH} ${W} ${H - headH}">`,
     `<title id="t">${esc(m.title)}</title><desc id="d">${esc(m.summary)}</desc>`,
     `<style>
 .fa-bg{fill:${T.bg}}

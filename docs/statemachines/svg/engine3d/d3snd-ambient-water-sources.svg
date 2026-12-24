@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 534" width="646" height="534" role="img" aria-labelledby="t d" data-machine="d3snd-ambient-water-sources" data-body="0 74 646 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 534" width="646" height="534" role="img" aria-labelledby="t d" data-machine="d3snd-ambient-water-sources" data-key="ef305b3c3b54" data-body="0 74 646 460">
 <title id="t">Ambient water sound sources</title><desc id="d">Finds water near the camera and plays up to two looping water sounds. The camera cell and rings of probe points around the camera (radius growing by 39.37 units per ring) are tested for water cells. Each kind of water (ids 1 to 3) has a sample, a base volume and a hearing range. Up to two different sources get a voice with volume by distance and camera height and pan by direction.</desc>
 <style>
 .fa-bg{fill:#0a1130}

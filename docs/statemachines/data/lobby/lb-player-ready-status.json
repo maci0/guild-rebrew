@@ -11,8 +11,7 @@
       "function": "lb_ExPlayerReadyStatus",
       "module": "SERVER",
       "va": "0x100146c0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -105,7 +104,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A player says that he is ready, or no longer ready.",
-      "src": "lobbycommands.c:61"
+      "src": "lb_ExPlayerReadyStatus:7"
     },
     {
       "from": "validate",
@@ -115,7 +114,7 @@
         "reply = 2"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:63"
+      "src": "lb_ExPlayerReadyStatus:9"
     },
     {
       "from": "validate",
@@ -125,7 +124,7 @@
         "reply = 2"
       ],
       "doc": "A player tried to set somebody else's ready mark. Players may only change their own.",
-      "src": "lobbycommands.c:68"
+      "src": "lb_ExPlayerReadyStatus:14"
     },
     {
       "from": "validate",
@@ -135,7 +134,7 @@
         "reply = 2"
       ],
       "doc": "The value is neither 'ready' nor 'not ready'. The server logs 'invalid client data'.",
-      "src": "lobbycommands.c:74"
+      "src": "lb_ExPlayerReadyStatus:20"
     },
     {
       "from": "validate",
@@ -148,25 +147,25 @@
         "srv_PutConnSCommand"
       ],
       "doc": "A valid request. The mark is stored and sent to every connection that is active and in the lobby.",
-      "src": "lobbycommands.c:78"
+      "src": "lb_ExPlayerReadyStatus:24"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:65"
+      "src": "lb_ExPlayerReadyStatus:11"
     },
     {
       "from": "stored",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:99"
+      "src": "lb_ExPlayerReadyStatus:45"
     }
   ],
   "notes": [
-    "The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lobbycommands.c:86-98).",
+    "The broadcast loop covers every slot with flags 0x1 and 0x200, the sender included (lb_ExPlayerReadyStatus:32-44).",
     "The source comment above the function describes it as sending the lobby configuration. The body does not do that."
   ]
 }

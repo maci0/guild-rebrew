@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 340" width="1450" height="340" role="img" aria-labelledby="t d" data-machine="ui-d2-geliebte-detail-dialog" data-body="0 74 1450 266">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 340" width="1450" height="340" role="img" aria-labelledby="t d" data-machine="ui-d2-geliebte-detail-dialog" data-key="16be5b84c2be" data-body="0 74 1450 266">
 <title id="t">Geliebte (lover) detail dialog</title><desc id="d">Card of one lover of the player with two buttons: end the affair, or use the lover to make a chosen person an enemy (_MN_GELIEBTE_VERFEINDEN, &quot;Create enmity&quot;). The dialog closes by itself when the affair Handlung or the lover no longer exists.</desc>
 <style>
 .fa-bg{fill:#0a1130}

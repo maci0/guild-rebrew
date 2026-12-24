@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "gm_UpdateWeatherAndSky",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
       "module": "GOLDTL",
       "va": "0x0052a3a0",
       "basis": "source"
     },
     {
       "function": "gm_InitWeatherWave",
-      "file": "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c",
       "module": "GOLDTL",
       "va": "0x005e8870",
       "basis": "source"
     },
     {
       "function": "gm_UpdateWeatherWave",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c",
       "module": "GOLDTL",
       "va": "0x005e8b10",
       "basis": "source"
@@ -118,21 +115,21 @@
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day without snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:98"
+      "src": "gm_UpdateWeatherAndSky:16"
     },
     {
       "from": "snow",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:98"
+      "src": "gm_UpdateWeatherAndSky:16"
     },
     {
       "from": "snow-rain",
       "to": "roll",
       "event": "new-day",
       "doc": "A new day begins after a day of snow mixed with rain, and its weather is rolled.",
-      "src": "gm_UpdateWeatherAndSky.c:98"
+      "src": "gm_UpdateWeatherAndSky:16"
     },
     {
       "from": "roll",
@@ -148,7 +145,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter, and the roll falls under half the weather chance of the town: snow mixed with rain.",
-      "src": "gm_UpdateWeatherAndSky.c:100"
+      "src": "gm_UpdateWeatherAndSky:18"
     },
     {
       "from": "roll",
@@ -164,7 +161,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Winter otherwise: plain snow.",
-      "src": "gm_UpdateWeatherAndSky.c:160"
+      "src": "gm_UpdateWeatherAndSky:78"
     },
     {
       "from": "roll",
@@ -179,7 +176,7 @@
         "gm_InitWeatherWave"
       ],
       "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
-      "src": "gm_UpdateWeatherAndSky.c:103"
+      "src": "gm_UpdateWeatherAndSky:21"
     },
     {
       "from": "rain-weather",
@@ -195,7 +192,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt.",
-      "src": "gm_UpdateWeatherAndSky.c:175"
+      "src": "gm_UpdateWeatherAndSky:93"
     },
     {
       "from": "snow",
@@ -211,7 +208,7 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored snow day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:160"
+      "src": "gm_UpdateWeatherAndSky:78"
     },
     {
       "from": "snow-rain",
@@ -228,13 +225,13 @@
         "d3_UpdateDaylightPhase"
       ],
       "doc": "The stored mixed day is applied again.",
-      "src": "gm_UpdateWeatherAndSky.c:166"
+      "src": "gm_UpdateWeatherAndSky:84"
     }
   ],
   "notes": [
     "Hourly strength: each hour has the weather chance (in percent) to get rand(chance * 10); values above 700 become 999 or 1000, above 500 become 499 or 500, above 250 become 149 or 150, the rest 0. The effect objects are created with the maximum of the 24 values.",
     "Every call also rebuilds the sky: layers Sky_Schoen_01, Sky_Schoen_02 and sky_dunkel_01, lightning timers cleared, daylight phase recomputed.",
     "gm_InitWeatherWave fills a 24 hour table of wind like parameters (amplitude, frequency, shift) with ranges per season, and gm_UpdateWeatherWave reads the row of the current hour each frame into three particle globals. Both are table fills and reads without a state variable, so they are covered here.",
-    "The day change system message (cm_ExSysMessage case 0, command.c:10386-10390) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent."
+    "The day change system message (cm_ExSysMessage case 0, cm_ExSysMessage:28-32) carries the day and a random seed: each machine calls srv_SeedRandom with that seed and then rolls the day itself, so all machines of a network game get the same weather without the roll being sent."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 862" width="1199" height="862" role="img" aria-labelledby="t d" data-machine="net-server-discovery" data-body="0 74 1199 788">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 862" width="1199" height="862" role="img" aria-labelledby="t d" data-machine="net-server-discovery" data-key="62bdc8fb5076" data-body="0 74 1199 788">
 <title id="t">LAN server discovery</title><desc id="d">How a client finds servers on the local network. A server in its lobby broadcasts a 0x6a byte session record to UDP port 0x3039 every 3 seconds. The server browser listens on that port for 3000 ms, keeps one entry per sender address and stops early when its list of 8 is full.</desc>
 <style>
 .fa-bg{fill:#0a1130}

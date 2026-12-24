@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 709" width="809" height="709" role="img" aria-labelledby="t d" data-machine="server-packet-dispatch" data-body="0 74 809 635">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 809 709" width="809" height="709" role="img" aria-labelledby="t d" data-machine="server-packet-dispatch" data-key="d4904c9a22b1" data-body="0 74 809 635">
 <title id="t">srv_LoadBuf packet routing</title><desc id="d">Routes each complete packet of a slot by the slot's flag bits. The bits are tested in a fixed order: hello expected, lobby mode, upload, needs savegame, awaits allocation, then the default arm that queues the command for the game.</desc>
 <style>
 .fa-bg{fill:#0a1130}

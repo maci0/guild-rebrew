@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1803 2290" width="1803" height="2290" role="img" aria-labelledby="t d" data-machine="privilege-dispatch" data-body="0 74 1803 2216">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1803 2290" width="1803" height="2290" role="img" aria-labelledby="t d" data-machine="privilege-dispatch" data-key="80e0ea89e4f1" data-body="0 74 1803 2216">
 <title id="t">Privileg handler dispatch</title><desc id="d">Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.</desc>
 <style>
 .fa-bg{fill:#0a1130}

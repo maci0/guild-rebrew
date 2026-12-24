@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Normal | override |  | Apply track or duck | A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off. | `saved = ambient`<br>`ambient = 0` |  | `msx_OverrideMusicTrack.c:16` |
-| 1 | 1 Override active | override |  | Apply track or duck | A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept. |  |  | `msx_OverrideMusicTrack.c:18` |
-| 2 | Apply track or duck | automatic | `music_on && has_track` | 1 Override active | The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack. | `override_track = 1` | `msx_StopTrack` `msx_StartTrack` | `msx_OverrideMusicTrack.c:23` |
-| 3 | Apply track or duck | automatic | `music_on` | 1 Override active | No piece was named: the running music is turned down to 40 percent over 2 seconds. | `duck = 40` | `msx_FadeMasterVolumeIfTrackActive` | `msx_OverrideMusicTrack.c:26` |
-| 4 | Apply track or duck | automatic |  | 1 Override active | Music is switched off in the options, so only the ambient sound was silenced. |  |  | `msx_OverrideMusicTrack.c:18` |
-| 5 | 1 Override active | restore | `music_on && !override_track` | 0 Normal | The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume.c:16` |
-| 6 | 1 Override active | restore |  | 0 Normal | The scene ends while its own piece is still the current music (or music is off): ambient sound comes back and the loudness is left alone. | `ambient = saved` |  | `msx_RestoreMusicVolume.c:13` |
-| 7 | 0 Normal | restore | `music_on && !override_track` | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled and fades the music back to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume.c:16` |
-| 8 | 0 Normal | restore |  | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled. | `ambient = saved` |  | `msx_RestoreMusicVolume.c:13` |
+| 0 | 0 Normal | override |  | Apply track or duck | A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off. | `saved = ambient`<br>`ambient = 0` |  | `msx_OverrideMusicTrack:6` |
+| 1 | 1 Override active | override |  | Apply track or duck | A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept. |  |  | `msx_OverrideMusicTrack:8` |
+| 2 | Apply track or duck | automatic | `music_on && has_track` | 1 Override active | The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack. | `override_track = 1` | `msx_StopTrack` `msx_StartTrack` | `msx_OverrideMusicTrack:13` |
+| 3 | Apply track or duck | automatic | `music_on` | 1 Override active | No piece was named: the running music is turned down to 40 percent over 2 seconds. | `duck = 40` | `msx_FadeMasterVolumeIfTrackActive` | `msx_OverrideMusicTrack:16` |
+| 4 | Apply track or duck | automatic |  | 1 Override active | Music is switched off in the options, so only the ambient sound was silenced. |  |  | `msx_OverrideMusicTrack:8` |
+| 5 | 1 Override active | restore | `music_on && !override_track` | 0 Normal | The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume:6` |
+| 6 | 1 Override active | restore |  | 0 Normal | The scene ends while its own piece is still the current music (or music is off): ambient sound comes back and the loudness is left alone. | `ambient = saved` |  | `msx_RestoreMusicVolume:3` |
+| 7 | 0 Normal | restore | `music_on && !override_track` | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled and fades the music back to full loudness over 3 seconds. | `ambient = saved`<br>`duck = 100` | `msx_FadeMasterVolumeIfTrackActive` | `msx_RestoreMusicVolume:6` |
+| 8 | 0 Normal | restore |  | 0 Normal | A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled. | `ambient = saved` |  | `msx_RestoreMusicVolume:3` |
 
 ## Events
 

@@ -6,7 +6,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00401ed0",
   "function": "SaveBMP24",
-  "file": "src/Develop/Units/vfs/SaveBMP24.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -16,7 +15,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00407760",
   "function": "ch_DownsamplePath",
-  "file": "src/Develop/DieGildeAddOn/game/ch_walk_ground.c",
   "reason": "Same calls and constants."
  },
  {
@@ -26,7 +24,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00414d20",
   "function": "d3_StartCameraFlight",
-  "file": "src/Develop/Units/d3/d3_StartCameraFlight.c",
   "reason": "Same calls and constants."
  },
  {
@@ -36,7 +33,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00415d70",
   "function": "d3_RenderRainLines",
-  "file": "src/Develop/Units/d3_tools/d3_RenderRainLines.c",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 128 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -46,7 +42,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00416060",
   "function": "d3_CreateSnowEffect",
-  "file": "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -56,7 +51,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00416a20",
   "function": "d3_RenderSnowLines",
-  "file": "src/Develop/Units/d3_tools/d3_RenderSnowLines.c",
   "reason": "Read in full: same count, wind and size ramps, same time step and draw loop. GOLD hands batches of 192 vertices straight to Direct3D, GOLDTL uses a vertex buffer."
  },
  {
@@ -66,7 +60,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00417180",
   "function": "d3_CreateObjectParticleEffect",
-  "file": "src/Develop/Units/d3/d3_CreateObjectParticleEffect.c",
   "reason": "Same calls and constants."
  },
  {
@@ -76,7 +69,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00417870",
   "function": "d3_UpdateBloodSprayParticles",
-  "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
   "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
  },
  {
@@ -93,7 +85,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0041e680",
   "function": "OpenMovieWindow",
-  "file": "src/Develop/Units/d2.v1/OpenMovieWindow.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -103,7 +94,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00427830",
   "function": "evt_ParseVarDecl",
-  "file": "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -128,7 +118,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0043ac00",
   "function": "d3_ReloadSceneResources",
-  "file": "src/Develop/Units/d3/d3_ReloadSceneResources.c",
   "reason": "Same calls and constants."
  },
  {
@@ -145,7 +134,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004488e0",
   "function": "d3_LoadObjectFile",
-  "file": "src/Develop/Units/d3/d3_LoadObjectFile.c",
   "reason": "Same calls and constants."
  },
  {
@@ -155,7 +143,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00449ba0",
   "function": "d3_AttachModelPart",
-  "file": "src/Develop/Units/d3/d3_AttachModelPart.c",
   "reason": "Read in full: same attach steps. GOLD also builds the vertex and face tables of the part inside this function."
  },
  {
@@ -165,7 +152,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044b480",
   "function": "d3_LoadAGF",
-  "file": "src/Develop/Units/d3/d3_LoadAGF.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -175,7 +161,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044c0c0",
   "function": "d3_GetModelRadius",
-  "file": "src/Develop/Units/d3/d3_GetModelRadius.c",
   "reason": "Same instructions. GOLD reads the radius pointer at +0x10 of the model, GOLDTL at +0x318."
  },
  {
@@ -185,7 +170,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044f250",
   "function": "d3_LoadFastChunk",
-  "file": "src/Develop/Units/d3/d3_LoadFastChunk.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -195,7 +179,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044fc70",
   "function": "d3_AddFLChunk",
-  "file": "src/Develop/Units/d3/d3_AddFLChunk.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -244,7 +227,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00452c60",
   "function": "d3_UpdateDirectedEmitter",
-  "file": "src/Develop/Units/d3/d3_particle_emitters.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.90."
  },
  {
@@ -254,7 +236,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00453470",
   "function": "d3_UpdateDriftEmitter",
-  "file": "src/Develop/Units/d3/d3_particle_emitters.c",
   "reason": "Update function of emitter kind 1 in both editions, set by the matching creators (GOLD 0x00457b20, GOLDTL 0x00454460)."
  },
  {
@@ -264,7 +245,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00453d80",
   "function": "d3_StepParticleEmitter",
-  "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
   "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
  },
  {
@@ -274,7 +254,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00455000",
   "function": "d3_RemoveObjectFromCellTree",
-  "file": "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c",
   "reason": "Same calls and constants."
  },
  {
@@ -291,7 +270,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00455c90",
   "function": "d3_SetupRightEdgeStep",
-  "file": "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c",
   "reason": "Same right edge step for the software triangle filler. Register use differs."
  },
  {
@@ -301,7 +279,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00456080",
   "function": "d3_RasterizeHeightTriangle",
-  "file": "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c",
   "reason": "Same calls and constants."
  },
  {
@@ -326,7 +303,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0045d3b0",
   "function": "d3_CloneTextureWithColorKey",
-  "file": "src/Develop/Units/d3/d3_CloneTextureWithColorKey.c",
   "reason": "Read in full: same copy with a colour key."
  },
  {
@@ -336,7 +312,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004659c0",
   "function": "d2_Show",
-  "file": "src/Develop/Units/d2.v1/d2_Show.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -346,7 +321,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00465e60",
   "function": "d2_ClearOwnerDirtyRects",
-  "file": "src/Develop/Units/d2.v1/d2_ClearOwnerDirtyRects.c",
   "reason": "Same loop over the repair list of one owner. GOLD also copies each rectangle back to the screen before it clears the entry."
  },
  {
@@ -372,7 +346,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004693b0",
   "function": "d2_CreateRadioGroup",
-  "file": "src/Develop/Units/d2.v1/d2_CreateRadioGroup.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -382,7 +355,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00471d80",
   "function": "d2_CenterForm",
-  "file": "src/Develop/Units/d2.v1/d2_form_controls.c",
   "reason": "Called at the same place by cut_RunCombatStartDialog in both editions."
  },
  {
@@ -392,7 +364,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00475c10",
   "function": "d2_LoadBmp24Surface",
-  "file": "src/Develop/Units/d2.v1/d2_bmp24_loader.c",
   "reason": "Read in full: same bitmap load into a surface."
  },
  {
@@ -402,7 +373,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00476620",
   "function": "d2_BlitSurfaceToSurface",
-  "file": "src/Develop/Units/d2.v1/d2_BlitSurfaceToSurface.c",
   "reason": "Same calls and constants."
  },
  {
@@ -412,7 +382,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004798c0",
   "function": "d2_AppendShapeToBank",
-  "file": "src/Develop/Units/d2.v1/d2_shape_bank.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -422,7 +391,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0047d240",
   "function": "ai_IsEntityTurnActive",
-  "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
   "reason": "Same calls and constants."
  },
  {
@@ -432,7 +400,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0048c5b0",
   "function": "ai_MeisterTradeFernEinkauf",
-  "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -442,7 +409,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00495a80",
   "function": "ai_StartBildung",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBildung.c",
   "reason": "Same calls and constants."
  },
  {
@@ -452,7 +418,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00495f80",
   "function": "ai_RunBildung",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunBildung.c",
   "reason": "Same calls and constants."
  },
  {
@@ -462,7 +427,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00497030",
   "function": "ai_StartBuyObjekt",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c",
   "reason": "Same calls and constants."
  },
  {
@@ -472,7 +436,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00497ec0",
   "function": "ai_StartWohnsitzBauen",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c",
   "reason": "Same calls and constants."
  },
  {
@@ -482,7 +445,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00498670",
   "function": "ai_StartBetriebBauen",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c",
   "reason": "Same calls and constants."
  },
  {
@@ -492,7 +454,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00499640",
   "function": "ai_StartBeatUp",
-  "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
   "reason": "Same calls and constants."
  },
  {
@@ -502,7 +463,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00499950",
   "function": "ai_RunBeatUp",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -512,7 +472,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049a590",
   "function": "ai_StartUseObjectAps",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c",
   "reason": "Same calls and constants."
  },
  {
@@ -522,7 +481,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049be10",
   "function": "ai_RunUseTrank",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
   "reason": "Same calls and constants."
  },
  {
@@ -532,7 +490,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049c590",
   "function": "ai_RunAblassKaufen",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunAblassKaufen.c",
   "reason": "Same calls and constants."
  },
  {
@@ -542,7 +499,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d300",
   "function": "ai_StartBuergermeister",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c",
   "reason": "Same calls and constants."
  },
  {
@@ -552,7 +508,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d930",
   "function": "ai_StartBuergermeisterRathaus",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterRathaus.c",
   "reason": "Same calls and constants."
  },
  {
@@ -562,7 +517,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049dd90",
   "function": "ai_StartBuergermeisterKerker",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterKerker.c",
   "reason": "Same calls and constants."
  },
  {
@@ -572,7 +526,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e1e0",
   "function": "ai_StartBaumeister",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBaumeister.c",
   "reason": "Same calls and constants."
  },
  {
@@ -582,7 +535,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049e900",
   "function": "ai_StartKreditNehmen",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartKreditNehmen.c",
   "reason": "Same calls and constants."
  },
  {
@@ -592,7 +544,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0049f6d0",
   "function": "ai_StartZunftPreismanipulation",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c",
   "reason": "Same calls and constants."
  },
  {
@@ -602,7 +553,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004a4d90",
   "function": "amt_ExecGebaeudeBauen",
-  "file": "src/Develop/DieGildeAddOn/game/amt_ExecGebaeudeBauen.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -612,7 +562,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004a4fb0",
   "function": "ai_FindMissingBuildingUpgrade",
-  "file": "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c",
   "reason": "Same calls and constants."
  },
  {
@@ -622,7 +571,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004a55c0",
   "function": "gm_FindEntityCandidatesInRange",
-  "file": "src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c",
   "reason": "Same calls and constants."
  },
  {
@@ -632,7 +580,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004a5e60",
   "function": "ai_FindEntityInFavorRange",
-  "file": "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c",
   "reason": "Same calls and constants."
  },
  {
@@ -642,7 +589,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004aa550",
   "function": "ai_DispatchPrivilege",
-  "file": "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x004aa554."
  },
  {
@@ -652,7 +598,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004acc00",
   "function": "ai_LoadHistoricalDfn",
-  "file": "src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -662,7 +607,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b1320",
   "function": "hst_AdjustMarketCategoryPrices",
-  "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -672,7 +616,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b3010",
   "function": "hst_ParseDate",
-  "file": "src/Develop/DieGildeAddOn/game/hst_ParseDate.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -682,7 +625,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b3490",
   "function": "hst_ShowDueTextScroll",
-  "file": "src/Develop/DieGildeAddOn/game/hst_ShowDueTextScroll.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -692,7 +634,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b3e10",
   "function": "gm_AllocMissionJob",
-  "file": "src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c",
   "reason": "Same calls and constants."
  },
  {
@@ -702,7 +643,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b43f0",
   "function": "d2_RunChooseHistoryLevelDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -712,7 +652,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b5b20",
   "function": "main_ExitToGameLoop",
-  "file": "src/Develop/DieGildeAddOn/game/main_ExitToGameLoop.c",
   "reason": "Same calls and constants."
  },
  {
@@ -722,7 +661,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b7f70",
   "function": "gm_HandleEntityMsg18",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg18.c",
   "reason": "Same calls and constants."
  },
  {
@@ -732,7 +670,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004b9030",
   "function": "gm_SabotageHandlungShipment",
-  "file": "src/Develop/DieGildeAddOn/game/gm_SabotageHandlungShipment.c",
   "reason": "Same calls and constants."
  },
  {
@@ -742,7 +679,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb0b0",
   "function": "gm_HandleEntityMsg38",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleEntityMsg38.c",
   "reason": "Same calls and constants."
  },
  {
@@ -752,7 +688,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb210",
   "function": "gm_HandleMsg39DebitWealth",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg39DebitWealth.c",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -762,7 +697,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bceb0",
   "function": "plt_UpdatePlantStages",
-  "file": "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c",
   "reason": "Same calls and constants."
  },
  {
@@ -772,7 +706,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bcf20",
   "function": "init_SetPflanzenMap",
-  "file": "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -782,7 +715,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bd4e0",
   "function": "rd_ConnectBuildingToSupermap",
-  "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -792,7 +724,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bec20",
   "function": "d2_ChooseRoutingGood",
-  "file": "src/Develop/Units/d2.v1/d2_ChooseRoutingGood.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -802,7 +733,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bfe00",
   "function": "d2_RunTradeRouteEditor",
-  "file": "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -812,7 +742,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c16c0",
   "function": "gm_UpdateAmbientAudio",
-  "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -822,7 +751,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c35f0",
   "function": "d3snd_PlayWorkerOrderVoice",
-  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayWorkerOrderVoice.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -832,7 +760,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c3800",
   "function": "d3snd_PlayShopFavorGreeting",
-  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c",
   "reason": "Same instructions. GOLD reads +0x200 of the shop record where GOLDTL reads +0x204; otherwise only the addresses of globals differ."
  },
  {
@@ -842,7 +769,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c6090",
   "function": "cm_RequestAssignWorker",
-  "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c",
   "reason": "Same calls and constants."
  },
  {
@@ -852,7 +778,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004c6c30",
   "function": "gv_EnqueueSlotCommand",
-  "file": "src/Develop/DieGildeAddOn/game/gv_EnqueueSlotCommand.c",
   "reason": "Same calls and constants."
  },
  {
@@ -862,7 +787,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004cdb10",
   "function": "cm_ClientExAllocAlchemist",
-  "file": "src/Develop/DieGildeAddOn/command/cm_ClientExAllocAlchemist.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
  },
  {
@@ -872,7 +796,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004cf450",
   "function": "cut_SpawnBombThrow",
-  "file": "src/Develop/DieGildeAddOn/game/cut_SpawnBombThrow.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -882,7 +805,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004d4700",
   "function": "ch_RunDeathFallAction",
-  "file": "src/Develop/DieGildeAddOn/game/ch_RunDeathFallAction.c",
   "reason": "Same instruction sequence: plays Koerperfaellt and spawns ub_Blutlache with a random yaw."
  },
  {
@@ -892,7 +814,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e1b00",
   "function": "cut_PlayHinrichtung",
-  "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",
   "reason": "Same 267 instructions; the GoldTL extent is 21 bytes longer only because it runs into the following fill."
  },
  {
@@ -902,7 +823,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e4730",
   "function": "cut_StartSceneCutscene",
-  "file": "src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions. GOLD has 499 bytes, GOLDTL 376."
  },
  {
@@ -912,7 +832,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e51d0",
   "function": "cut_RunTurnRound",
-  "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -922,7 +841,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e6eb0",
   "function": "d2_ShowMessageBox",
-  "file": "src/Develop/Units/d2.v1/d2_group.c",
   "reason": "The code also fits d2_ShowModalMessageBox. The order of the functions in both programs separates the two."
  },
  {
@@ -932,7 +850,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004ee290",
   "function": "ahm_ExAllocAlchemist",
-  "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -942,7 +859,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004f7120",
   "function": "gm_GetStraftatEvidenceOffer",
-  "file": "src/Develop/DieGildeAddOn/game/gm_law_entries.c",
   "reason": "Same calls and constants."
  },
  {
@@ -952,7 +868,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004fb650",
   "function": "gm_InitDisasterState",
-  "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
   "reason": "Same calls and constants."
  },
  {
@@ -962,7 +877,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004fdfe0",
   "function": "ch_AssignHeadIcon",
-  "file": "src/Develop/DieGildeAddOn/game/ch_AssignHeadIcon.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -972,7 +886,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00505d00",
   "function": "gm_CollectBuildingObjectSlots",
-  "file": "src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c",
   "reason": "Same calls and constants."
  },
  {
@@ -982,7 +895,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00506ab0",
   "function": "gm_KillSpieler",
-  "file": "src/Develop/DieGildeAddOn/game/spiel.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -992,7 +904,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00508280",
   "function": "gm_ApplyRandomDisease",
-  "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomDisease.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1002,7 +913,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00510820",
   "function": "d3_BindEntitySceneObject",
-  "file": "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1012,7 +922,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005109f0",
   "function": "gm_BindBuildingSceneObjects",
-  "file": "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1022,7 +931,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00510c90",
   "function": "init_LoadObjektScene",
-  "file": "src/Develop/DieGildeAddOn/game/init_LoadObjektScene.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1032,7 +940,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005156a0",
   "function": "d3_UpdateBuildingSlotVisibility",
-  "file": "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1049,7 +956,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00526120",
   "function": "d2_ShowModalMessageBox",
-  "file": "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c",
   "reason": "The code also fits d2_ShowMessageBox. The order of the functions in both programs separates the two."
  },
  {
@@ -1059,7 +965,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005263d0",
   "function": "d2_ShowGreenMessageBox",
-  "file": "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1069,7 +974,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00526660",
   "function": "d2_RunMessageBox",
-  "file": "src/Develop/Units/d2.v1/d2_RunMessageBox.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1079,7 +983,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00526920",
   "function": "d2_EnterBuildingObjekt",
-  "file": "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1089,7 +992,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00527f60",
   "function": "d2_RefreshTownView",
-  "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1099,7 +1001,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00536810",
   "function": "d2_RunChatConsole",
-  "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.73."
  },
  {
@@ -1109,7 +1010,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00538220",
   "function": "main_ShutdownEngine",
-  "file": "src/Develop/DieGildeAddOn/game/main_ShutdownEngine.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1119,7 +1019,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0053c560",
   "function": "d2_RunParentProfessionSelection",
-  "file": "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1129,7 +1028,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005438c0",
   "function": "main_RunGameLoop",
-  "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1139,7 +1037,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005455b0",
   "function": "d2_EvictOldestActionPopupSlot",
-  "file": "src/Develop/Units/d2.v1/d2_EvictOldestActionPopupSlot.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1149,7 +1046,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00545670",
   "function": "d2_CreateActionPopupSlot",
-  "file": "src/Develop/Units/d2.v1/d2_CreateActionPopupSlot.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1159,7 +1055,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00545780",
   "function": "d2_CloseActionPopup",
-  "file": "src/Develop/Units/d2.v1/d2_CloseActionPopup.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1169,7 +1064,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00549c50",
   "function": "gm_HandleAllianceCommand",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1179,7 +1073,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054a6a0",
   "function": "he_RunPredigt",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunPredigt.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1189,7 +1082,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b450",
   "function": "he_RunSkillDuelEvent",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1199,7 +1091,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b820",
   "function": "he_StartFest",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartFest.c",
   "reason": "The row starts with a 5 byte jump to he_FreeAction. The function itself starts at 0x005438f0."
  },
  {
@@ -1209,7 +1100,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054bc90",
   "function": "he_RunInvitation",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunInvitation.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1219,7 +1109,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054c240",
   "function": "he_StartPamphlet",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
   "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
  },
  {
@@ -1229,7 +1118,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0054fd60",
   "function": "he_RunDuellCutscene",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1239,7 +1127,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005505b0",
   "function": "he_RunEvent053",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1249,7 +1136,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005507a0",
   "function": "he_RunMeisterpruefungPrompt",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
  },
  {
@@ -1259,7 +1145,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00550be0",
   "function": "he_RunGambleBet",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunGambleBet.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.94."
  },
  {
@@ -1269,7 +1154,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00551d50",
   "function": "he_RunTalentBoost",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1279,7 +1163,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005522d0",
   "function": "he_RunPlagueEvent",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunPlagueEvent.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1289,7 +1172,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00552a60",
   "function": "he_RunTaschendieb",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunTaschendieb.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1299,7 +1181,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005530d0",
   "function": "he_StartSchutzgeldDialog",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartSchutzgeldDialog.c",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -1309,7 +1190,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00553110",
   "function": "he_RunSchutzgeldDialog",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
   "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2."
  },
  {
@@ -1319,7 +1199,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00553490",
   "function": "he_RunSchutzgeld",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x0054bbe8."
  },
  {
@@ -1329,7 +1208,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00554170",
   "function": "he_RunUmlandPatrol",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1339,7 +1217,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00556170",
   "function": "he_RunCityPopulationEvent",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c",
   "reason": "Same calls and constants. The jump table of its switch follows at 0x0054e9a0."
  },
  {
@@ -1349,7 +1226,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00557460",
   "function": "he_RunDunkleEcke",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x0054fd80."
  },
  {
@@ -1359,7 +1235,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00558220",
   "function": "he_RunUnkendunk",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1369,7 +1244,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00558d10",
   "function": "he_PickNextSensenmannTarget",
-  "file": "src/Develop/DieGildeAddOn/game/he_PickNextSensenmannTarget.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1379,7 +1253,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0055aca0",
   "function": "he_RunDailyCouncilEvent",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1389,7 +1262,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0055b020",
   "function": "d2_ShowTitleAward",
-  "file": "src/Develop/Units/d2.v1/d2_ShowTitleAward.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1399,7 +1271,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0056aef0",
   "function": "he_RunGebSpionage",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c",
   "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
  },
  {
@@ -1409,7 +1280,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00576c90",
   "function": "he_RunAssassinAction",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x0056f220."
  },
  {
@@ -1419,7 +1289,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005784d0",
   "function": "he_RunHeimsuchung",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunHeimsuchung.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x005703a0."
  },
  {
@@ -1429,7 +1298,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00578e10",
   "function": "he_StartDeathPact",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1439,7 +1307,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00578ed0",
   "function": "he_RunDeathPact",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPact.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1449,7 +1316,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005797a0",
   "function": "he_RunRohstoffsuchen",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1459,7 +1325,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0057a180",
   "function": "he_RunDeathPactCollection",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPactCollection.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1469,7 +1334,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0057a260",
   "function": "he_StartUpgraden",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartUpgraden.c",
   "reason": "Same instructions; only the addresses of globals differ."
  },
  {
@@ -1479,7 +1343,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0057b390",
   "function": "he_RunAction0x93",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x93.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1489,7 +1352,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0057e0a0",
   "function": "d2_StepTutorialStateMachine",
-  "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1499,7 +1361,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005936f0",
   "function": "d2_RunPlayerEditorDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1509,7 +1370,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005941e0",
   "function": "d2_RefreshNetLobbyChatLog",
-  "file": "src/Develop/Units/d2.v1/d2_profession_lobby_dialogs.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1519,7 +1379,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005944d0",
   "function": "d2_RunProduktionDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1529,7 +1388,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00594de0",
   "function": "d2_UpdateProduktionPanels",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1539,7 +1397,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00595330",
   "function": "d2_RenderProduktionStockRows",
-  "file": "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1549,7 +1406,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00595e20",
   "function": "d2_SyncWareProduktionSlotGrid",
-  "file": "src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1559,7 +1415,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005963f0",
   "function": "d2_RefreshWorkshopInventoryGrids",
-  "file": "src/Develop/Units/d2.v1/d2_RefreshWorkshopInventoryGrids.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1569,7 +1424,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00596b10",
   "function": "d2_LayoutProduktionSlotGrid",
-  "file": "src/Develop/Units/d2.v1/d2_LayoutProduktionSlotGrid.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1579,7 +1433,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00596d70",
   "function": "d2_UpdateProduktionSlotTile",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1589,7 +1442,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005974e0",
   "function": "d2_SyncProduktionSlotGrid",
-  "file": "src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1599,7 +1451,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005988b0",
   "function": "lc_GebaeudeAusrichten",
-  "file": "src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1609,7 +1460,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0059ba40",
   "function": "d2_RunProductionTradeDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1619,7 +1469,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0059c000",
   "function": "d2_RunMetalProduktionDialog",
-  "file": "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1629,7 +1478,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0059d020",
   "function": "d2_OpenUeberfallDialog",
-  "file": "src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c",
   "reason": "Same calls and constants."
  },
  {
@@ -1639,7 +1487,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0059e740",
   "function": "d2_ShowHandelSearch",
-  "file": "src/Develop/Units/d2.v1/d2_ShowHandelSearch.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1649,7 +1496,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a31b0",
   "function": "d2_ShowCityTradeInfoDialog",
-  "file": "src/Develop/Units/d2.v1/d2_ShowCityTradeInfoDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1659,7 +1505,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a3e10",
   "function": "d2_RunWeinkellerDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunWeinkellerDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1669,7 +1514,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a4090",
   "function": "d2_ChooseNewLoan",
-  "file": "src/Develop/Units/d2.v1/d2_ChooseNewLoan.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1679,7 +1523,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a4490",
   "function": "d2_ShowLoanDialog",
-  "file": "src/Develop/Units/d2.v1/d2_ShowLoanDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1689,7 +1532,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a4960",
   "function": "d2_RunBorrowerKrediteDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1699,7 +1541,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a51c0",
   "function": "d2_LayoutEntityList",
-  "file": "src/Develop/Units/d2.v1/d2_LayoutEntityList.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1709,7 +1550,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a5440",
   "function": "d2_PopulateInventoryGrid",
-  "file": "src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1719,7 +1559,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005a92c0",
   "function": "d2_RunBuergerrechtDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunBuergerrechtDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1729,7 +1568,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005abd60",
   "function": "d2_ShowKircheTop5",
-  "file": "src/Develop/Units/d2.v1/d2_ShowKircheTop5.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1739,7 +1577,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b6130",
   "function": "d2_UpdateWorkerOverlaySlots",
-  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1749,7 +1586,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b7880",
   "function": "d2_RunSoeldnerbuchDialog",
-  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1759,7 +1595,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005b88b0",
   "function": "d2_RunPersonalbuchDialog",
-  "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1769,7 +1604,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005bdc30",
   "function": "d2_RunCityScrollMapDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunCityScrollMapDialog.c",
   "reason": "Same calls in the same order. Some code differs between the editions."
  },
  {
@@ -1779,7 +1613,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005be140",
   "function": "d2_ShowLagerOptions",
-  "file": "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1789,7 +1622,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005bebe0",
   "function": "d2_RunTalenteDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1799,7 +1631,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005bf0d0",
   "function": "d2_RunSabotageDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSabotageDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1809,7 +1640,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005bf580",
   "function": "d2_RunSpionageDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
   "reason": "Same calls, constants and texts in the same order. The GUI element calls differ in layout only (element record stride and font field)."
  },
  {
@@ -1819,7 +1649,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005bfdf0",
   "function": "d2_ShowBeweiseDetails",
-  "file": "src/Develop/Units/d2.v1/d2_ShowBeweiseDetails.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1829,7 +1658,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c0020",
   "function": "d2_RunOwnBeweiseSichtenDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1839,7 +1667,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c02a0",
   "function": "d2_RunPaymentTargetDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
   "reason": "Same calls, constants and texts; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime."
  },
  {
@@ -1849,7 +1676,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c1110",
   "function": "d2_RunSchwarzesBrettDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1859,7 +1685,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c23b0",
   "function": "d2_ShowSellGebaeudeDialog",
-  "file": "src/Develop/Units/d2.v1/d2_ShowSellGebaeudeDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1869,7 +1694,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c2a40",
   "function": "d2_RunRoomUpgradeDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1879,7 +1703,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c35d0",
   "function": "d2_RunSellGebaeudeDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSellGebaeudeDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1889,7 +1712,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3820",
   "function": "d2_ShowTechTreeEffects",
-  "file": "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1899,7 +1721,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c3cc0",
   "function": "d2_RunFireExtinguishDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1909,7 +1730,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5310",
   "function": "ob_HandleBepflanzung",
-  "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1919,7 +1739,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5b10",
   "function": "d2_RunGelageDialog",
-  "file": "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1929,7 +1748,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c5e70",
   "function": "d2_UpdateActiveItemSlots",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1939,7 +1757,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c6a10",
   "function": "d2_UpdateTrainingRows",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1949,7 +1766,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c72f0",
   "function": "d2_RunEquipmentDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1959,7 +1775,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c79a0",
   "function": "d2_RunWorkerTrainingDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1969,7 +1784,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c80d0",
   "function": "d2_ClearPreviewTexture",
-  "file": "src/Develop/Units/d2.v1/d2_ClearPreviewTexture.c",
   "reason": "Called at the same place by gm_InitGameSession in both editions."
  },
  {
@@ -1979,7 +1793,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005c8400",
   "function": "d2_RunGeldInfoDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunGeldInfoDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1989,7 +1802,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005ca740",
   "function": "d2_DrawPersonCard",
-  "file": "src/Develop/Units/d2.v1/d2_DrawPersonCard.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1999,7 +1811,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005cadc0",
   "function": "d2_RunOfficeListDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2009,7 +1820,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005cd440",
   "function": "d2_OpenTargetPicker",
-  "file": "src/Develop/Units/d2.v1/d2_OpenTargetPicker.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2019,7 +1829,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005cf720",
   "function": "gm_MatchesTargetFilter",
-  "file": "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c",
   "reason": "Same calls and constants."
  },
  {
@@ -2029,7 +1838,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005cff20",
   "function": "d2_RunLawTargetSelectDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunLawTargetSelectDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2039,7 +1847,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005d2ec0",
   "function": "d2_RunWerbungSelectDialog",
-  "file": "src/Develop/DieGildeAddOn/game/gm_FindWerbungCandidates.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2049,7 +1856,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005d61d0",
   "function": "d2_ShowIntimidationDialog",
-  "file": "src/Develop/Units/d2.v1/d2_ShowIntimidationDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2059,7 +1865,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005d97f0",
   "function": "d2_RunProfessionSelectDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2069,7 +1874,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005da250",
   "function": "d2_RunBeweiseSichtenDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2079,7 +1883,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e3d20",
   "function": "ls_CaptureSavePreview",
-  "file": "src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c",
   "reason": "Called at the same place by ls_QuickSave and d2_RunPauseOptionsMenu in both editions."
  },
  {
@@ -2089,7 +1892,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e43f0",
   "function": "d2_RunPauseOptionsMenu",
-  "file": "src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2099,7 +1901,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e5a50",
   "function": "d2_RunBlutracheDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -2109,7 +1910,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e6d10",
   "function": "d2_UpdateCardGameBetGauge",
-  "file": "src/Develop/Units/d2.v1/d2_UpdateCardGameBetGauge.c",
   "reason": "Same calls and constants."
  },
  {
@@ -2119,7 +1919,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e6e00",
   "function": "d2_RunCardGameDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2129,7 +1928,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e7b70",
   "function": "d2_LayoutCardGameRow",
-  "file": "src/Develop/Units/d2.v1/d2_LayoutCardGameRow.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -2202,7 +2000,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004dcf50",
   "function": "cut_RunProzess",
-  "file": "src/Develop/DieGildeAddOn/game/cut_RunProzess.c",
   "reason": "Same calls, same constants and the same texts."
  },
  {
@@ -2212,7 +2009,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00564460",
   "function": "he_RunGebaeudeKaufangebot",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c",
   "reason": "Same calls, same constants and the same texts."
  },
  {
@@ -2222,7 +2018,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005af140",
   "function": "d2_RunKerkerZelleMenu",
-  "file": "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",
   "reason": "Same calls, same constants and the same texts."
  },
  {
@@ -2801,7 +2596,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x00415bb0",
   "function": "d3_UpdateBloodSprayParticles",
-  "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2879,7 +2673,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x0044df20",
   "function": "d3_GetModelRadius",
-  "file": "src/Develop/Units/d3/d3_GetModelRadius.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -2955,7 +2748,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x00457450",
   "function": "d3_StepParticleEmitter",
-  "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3105,7 +2897,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x00499f10",
   "function": "ai_RunBeatUp",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3187,7 +2978,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x004c2f30",
   "function": "d3snd_PlayShopFavorGreeting",
-  "file": "src/Develop/DieGildeAddOn/game/d3snd_PlayShopFavorGreeting.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3206,7 +2996,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x004ccf90",
   "function": "cm_ClientExAllocAlchemist",
-  "file": "src/Develop/DieGildeAddOn/command/cm_ClientExAllocAlchemist.c",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -3332,7 +3121,6 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00536810",
   "function": "d2_RunChatConsole",
-  "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
   "reason": "96% of the instruction sequence agrees with the GoldTL function; the German build places its code at other offsets."
  },
  {
@@ -3369,7 +3157,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x005442c0",
   "function": "he_StartPamphlet",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3388,7 +3175,6 @@
   "verdict": "twin",
   "twin": "GOLDDETL 0x00536bd0",
   "function": "he_RunMeisterpruefungPrompt",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
   "reason": "84% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
  },
  {
@@ -3433,7 +3219,6 @@
   "verdict": "twin",
   "twin": "GOLDDETL 0x00550ef0",
   "function": "he_RunGebSpionage",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c",
   "reason": "98% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
  },
  {
@@ -3452,7 +3237,6 @@
   "verdict": "twin",
   "twin": "GOLDDETL 0x00563e90",
   "function": "d2_StepTutorialStateMachine",
-  "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
   "reason": "96% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
  },
  {
@@ -3669,7 +3453,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x005b3c20",
   "function": "d2_RunSpionageDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
@@ -3697,7 +3480,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x005b4970",
   "function": "d2_RunPaymentTargetDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
   "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {

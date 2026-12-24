@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 410" width="670" height="410" role="img" aria-labelledby="t d" data-machine="ai-run-baumeister" data-body="0 74 670 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 410" width="670" height="410" role="img" aria-labelledby="t d" data-machine="ai-run-baumeister" data-key="2ffe3dd61477" data-body="0 74 670 336">
 <title id="t">Run: Baumeister (city builder office)</title><desc id="d">Executes method 0x2f for the holder of office 0x0a (Baumeister, city builder). The builder either upgrades an existing public building or has a new one built (the log tags name the Brunnen, a well), paid from the public treasury.</desc>
 <style>
 .fa-bg{fill:#0a1130}

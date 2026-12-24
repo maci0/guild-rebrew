@@ -8,42 +8,36 @@
   "summary": "Special crafts and places: the laboratory of the alchemist, the graveyard, planting plots and the helpers that live in the same source files.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ExAllocAlchemist",
       "module": "SERVER",
       "va": "0x1000bdf0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c",
       "function": "lc_UpdateBuildingVegetation",
       "module": "GOLDTL",
       "va": "0x005983d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c",
       "function": "ahm_GetCommandPayloadSize",
       "module": "GOLDTL",
       "va": "0x004c3a50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_PauseGameLoop",
       "module": "GOLDTL",
       "va": "0x005e4c50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
       "function": "gv_UpdateGraveyardPlots",
       "module": "GOLDTL",
       "va": "0x004f3ef0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_RunKerkerplanHotspot",
       "module": "GOLDTL",
       "va": "0x005acf90",

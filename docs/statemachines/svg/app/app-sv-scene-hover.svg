@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 759 747" width="759" height="747" role="img" aria-labelledby="t d" data-machine="app-sv-scene-hover" data-body="0 74 759 673">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 759 747" width="759" height="747" role="img" aria-labelledby="t d" data-machine="app-sv-scene-hover" data-key="16542f5d3382" data-body="0 74 759 673">
 <title id="t">Scene hover target and cursor (sv_UpdateSceneHover)</title><desc id="d">Each frame the object under the mouse in the 3D view is found and classified by its kind byte (+0x4b): 1 Objekt (item or fitting), 2 Gebaeude (building), 3 character. The result fills the hover pointers used by click handling, the tooltip text and the cursor shape (d2_CursorStateId).</desc>
 <style>
 .fa-bg{fill:#0a1130}

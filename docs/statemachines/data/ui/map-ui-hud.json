@@ -8,7 +8,6 @@
   "summary": "Town view and HUD: the 25 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
       "function": "d2_UpdateActionPopupFocus",
       "module": "GOLDTL",
       "va": "0x00545aa0",
@@ -16,13 +15,11 @@
     },
     {
       "function": "d2_EnterBuildingObjekt",
-      "file": "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c",
       "module": "GOLDTL",
       "va": "0x00526920",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c",
       "function": "d2_UpdateBuildingGroundplan",
       "module": "GOLDTL",
       "va": "0x005279f0",
@@ -30,49 +27,42 @@
     },
     {
       "function": "d2_EnterGebaeudeInterior",
-      "file": "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c",
       "module": "GOLDTL",
       "va": "0x005a80d0",
       "basis": "native"
     },
     {
       "function": "d2_HandleEntityChooser",
-      "file": "src/Develop/Units/d2.v1/d2_HandleEntityChooser.c",
       "module": "GOLDTL",
       "va": "0x00599f90",
       "basis": "source"
     },
     {
       "function": "d2_OpenEntityStatusPopup",
-      "file": "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c",
       "module": "GOLDTL",
       "va": "0x004cfab0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c",
       "function": "d2_UpdateFloatingStatTexts",
       "module": "GOLDTL",
       "va": "0x004cfca0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_hud_rect_slots.c",
       "function": "d2_AllocHudRectSlot",
       "module": "GOLDTL",
       "va": "0x00475290",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c",
       "function": "d2_UpdateHudVisibility",
       "module": "GOLDTL",
       "va": "0x005270c0",
@@ -80,28 +70,24 @@
     },
     {
       "function": "d2_OpenBuildingInfoPanel",
-      "file": "src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c",
       "module": "GOLDTL",
       "va": "0x0052e5a0",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c",
       "function": "d2_UpdateActiveItemSlots",
       "module": "GOLDTL",
       "va": "0x005c5e70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c",
       "function": "d2_UpdateProgressOverlay",
       "module": "GOLDTL",
       "va": "0x00526bf0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
       "function": "d2_HandleMarketSquareObjects",
       "module": "GOLD",
       "va": "0x0059a950",
@@ -109,77 +95,66 @@
     },
     {
       "function": "d2_HandleMarketSquareObjects",
-      "file": "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c",
       "module": "GOLDTL",
       "va": "0x005a3b30",
       "basis": "source"
     },
     {
       "function": "d2_EnterMenuScreen",
-      "file": "src/Develop/Units/d2.v1/d2_EnterMenuScreen.c",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
     },
     {
       "function": "d2_InitPlayerBar",
-      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLDTL",
       "va": "0x0052a0c0",
       "basis": "source"
     },
     {
       "function": "d2_InitPlayerBar",
-      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
       "module": "GOLD",
       "va": "0x00525260",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c",
       "function": "d2_UpdateQuickChatOverlay",
       "module": "GOLDTL",
       "va": "0x00536b10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c",
       "function": "d2_UpdateBuildingCameraAndUi",
       "module": "GOLDTL",
       "va": "0x00533090",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c",
       "function": "d2_UpdateSceneTooltip",
       "module": "GOLDTL",
       "va": "0x00590670",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c",
       "function": "d2_UpdateSelectionPanels",
       "module": "GOLDTL",
       "va": "0x0052f7b0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowStatusBanner.c",
       "function": "d2_ShowStatusBanner",
       "module": "GOLDTL",
       "va": "0x00533a40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c",
       "function": "d2_UpdateHoverTooltip",
       "module": "GOLDTL",
       "va": "0x00531d20",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
       "function": "d2_RunWorldHudLoop",
       "module": "GOLDTL",
       "va": "0x0059a340",

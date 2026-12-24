@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 676" width="841" height="676" role="img" aria-labelledby="t d" data-machine="ui-d2-lobby-chat-log" data-body="0 74 841 602">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 676" width="841" height="676" role="img" aria-labelledby="t d" data-machine="ui-d2-lobby-chat-log" data-key="c68f8c940204" data-body="0 74 841 602">
 <title id="t">Network lobby chat log ring</title><desc id="d">The network lobby keeps its last chat lines in lb_ChatLogRecords, a ring of 15 records of 0x6c bytes (chat text, sender name, target id and scene entry id). lb_AppendChatLog writes at lb_ChatLogWriteIndex, wraps it at 15 and counts up to 15 kept lines. d2_RefreshNetLobbyChatLog reads the ring through a cursor: lb_GetFirstChatRecord puts it on the first line and lb_GetNextChatRecord walks forward until it reaches the write index. lb_ResetChatLog empties the ring when the lobby opens.</desc>
 <style>
 .fa-bg{fill:#0a1130}

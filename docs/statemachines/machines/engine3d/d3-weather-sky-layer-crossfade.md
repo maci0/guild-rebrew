@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer and faded in. The new texture goes to the weather layer. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:97` |
-| 1 | Weather layer fading in | fade-done |  | Weather layer shown | The fade is complete. The weather layer hides the base layer, which is now free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend.c:125` |
-| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer and the weather layer is faded away. The new texture goes to the base layer d3_SkyLayers. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend.c:125` |
-| 3 | Weather layer fading out | fade-done |  | Base layer shown | The fade is complete. Only the base layer is visible and the weather layer is free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend.c:97` |
+| 0 | Base layer shown | update | `sky_active` | Weather layer fading in | A cloud picture matching the weather strength is put on the hidden weather layer and faded in. The new texture goes to the weather layer. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0xff` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:61` |
+| 1 | Weather layer fading in | fade-done |  | Weather layer shown | The fade is complete. The weather layer hides the base layer, which is now free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:89` |
+| 2 | Weather layer shown | update | `sky_active` | Weather layer fading out | A cloud picture matching the weather strength is put on the hidden base layer and the weather layer is faded away. The new texture goes to the base layer d3_SkyLayers. | `tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)`<br>`target = 0` | `gm_RandomMod` `strcmpi` `d3_SetSkyLayerTexture` `d3_SetSkyLayerTransition` | `d3_UpdateWeatherAndSkyBlend:89` |
+| 3 | Weather layer fading out | fade-done |  | Base layer shown | The fade is complete. Only the base layer is visible and the weather layer is free for the next picture. |  |  | `d3_UpdateWeatherAndSkyBlend:61` |
 
 ## Events
 

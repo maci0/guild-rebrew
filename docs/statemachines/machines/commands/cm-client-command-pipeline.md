@@ -50,14 +50,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queues not set up | reset |  | Idle between steps | A session starts. The queues are built and the client introduces itself to the server. |  | `cm_ResetCommandQueue` | `command.c:2094` |
-| 1 | Idle between steps | request |  | Queue outgoing packet | Game code asks for a change to the world. The request is stored and a handle is returned so the caller can ask later whether it worked. |  | `cm_EnqueueClientPacket` | `command.c:2478` |
-| 2 | Queue outgoing packet | next |  | Idle between steps | The request is stored. The caller continues and the world is still unchanged. |  |  | `command.c:2528` |
-| 3 | Idle between steps | step |  | 1 Flush outgoing | The game loop runs its regular network step. |  | `cm_FlushCommandQueue` | `cm_StepCommandQueue.c:13` |
-| 4 | 1 Flush outgoing | next |  | 2 Poll incoming | Sending is finished or the line is busy. Next the incoming side is read. |  | `cm_PollCommandQueue` | `cm_StepCommandQueue.c:14` |
-| 5 | 2 Poll incoming | next |  | 3 Execute ready commands | Everything received so far is in the execute queue. Next it is applied. |  | `cm_ExecCommand` | `cm_StepCommandQueue.c:15` |
-| 6 | 3 Execute ready commands | next |  | Idle between steps | The step is over. The world now reflects every command that came back. |  |  | `cm_StepCommandQueue.c:16` |
-| 7 | Idle between steps | reset |  | Idle between steps | A reset rebuilds the pool and repeats the handshake. The queues are ready again at once. |  | `cm_ResetCommandQueue` | `command.c:2095` |
+| 0 | Queues not set up | reset |  | Idle between steps | A session starts. The queues are built and the client introduces itself to the server. |  | `cm_ResetCommandQueue` | `cm_ResetCommandQueue:5` |
+| 1 | Idle between steps | request |  | Queue outgoing packet | Game code asks for a change to the world. The request is stored and a handle is returned so the caller can ask later whether it worked. |  | `cm_EnqueueClientPacket` | `cm_EnqueueClientPacket:1` |
+| 2 | Queue outgoing packet | next |  | Idle between steps | The request is stored. The caller continues and the world is still unchanged. |  |  | `cm_EnqueueClientPacket:51` |
+| 3 | Idle between steps | step |  | 1 Flush outgoing | The game loop runs its regular network step. |  | `cm_FlushCommandQueue` | `cm_StepCommandQueue:3` |
+| 4 | 1 Flush outgoing | next |  | 2 Poll incoming | Sending is finished or the line is busy. Next the incoming side is read. |  | `cm_PollCommandQueue` | `cm_StepCommandQueue:4` |
+| 5 | 2 Poll incoming | next |  | 3 Execute ready commands | Everything received so far is in the execute queue. Next it is applied. |  | `cm_ExecCommand` | `cm_StepCommandQueue:5` |
+| 6 | 3 Execute ready commands | next |  | Idle between steps | The step is over. The world now reflects every command that came back. |  |  | `cm_StepCommandQueue:6` |
+| 7 | Idle between steps | reset |  | Idle between steps | A reset rebuilds the pool and repeats the handshake. The queues are ready again at once. |  | `cm_ResetCommandQueue` | `cm_ResetCommandQueue:6` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 526" width="625" height="526" role="img" aria-labelledby="t d" data-machine="ai-run-graveyard-owner" data-body="0 74 625 452">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 526" width="625" height="526" role="img" aria-labelledby="t d" data-machine="ai-run-graveyard-owner" data-key="eaadc4b4f7d6" data-body="0 74 625 452">
 <title id="t">Run: graveyard owner powers</title><desc id="d">Executes method 0x3d for the owner of the graveyard. Field d of the first order selects one of four dark powers aimed at the building named in field c: Heimsuchung (haunting), necromancer fog, Hauch des Verfalls (breath of decay) or a death pact.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RunBerufsausbildung",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunBerufsausbildung.c",
       "module": "GOLDTL",
       "va": "0x004a0da0",
       "basis": "source"
@@ -89,7 +88,7 @@
       ],
       "returns": "0x3a",
       "doc": "The trainee is enrolled in the chosen trade.",
-      "src": "ai_RunBerufsausbildung.c:12"
+      "src": "ai_RunBerufsausbildung:5"
     },
     {
       "from": "*",
@@ -100,7 +99,7 @@
       ],
       "returns": "0",
       "doc": "The orders do not describe a trainee and a trade.",
-      "src": "ai_RunBerufsausbildung.c:23"
+      "src": "ai_RunBerufsausbildung:16"
     }
   ],
   "notes": [

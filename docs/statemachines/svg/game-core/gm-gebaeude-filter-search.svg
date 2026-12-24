@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 818" width="856" height="818" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-filter-search" data-body="0 74 856 744">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 818" width="856" height="818" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-filter-search" data-key="ad94b6ec6171" data-body="0 74 856 744">
 <title id="t">Building filter search iterator</title><desc id="d">One global iterator over the 0x100 building records. gm_StartFilteredEntitySearch resets the filter globals, parses tagged arguments and returns the first match. gm_FindNextFilteredEntity returns each further match. A new start overwrites a running search.</desc>
 <style>
 .fa-bg{fill:#0a1130}

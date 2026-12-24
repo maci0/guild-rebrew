@@ -8,7 +8,6 @@
   "summary": "Entry point of the Entfuehrung (kidnapping) action of a building. It refuses while the building already runs a kidnapping or still holds a prisoner, cancels stale holding actions, then opens the person picker and the kidnapping dialog.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
       "function": "d2_StartEntfuehrungDialog",
       "module": "GOLDTL",
       "va": "0x005ae960",
@@ -82,14 +81,14 @@
       "to": "check",
       "event": "start",
       "doc": "The action button was pressed.",
-      "src": "d2_StartEntfuehrungDialog.c:41"
+      "src": "d2_StartEntfuehrungDialog:8"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "blocked",
       "doc": "The owner of the building is blocked at the moment, so no kidnapping can be started. d2_CheckOwnerBlocked shows a message that says so.",
-      "src": "d2_StartEntfuehrungDialog.c:41"
+      "src": "d2_StartEntfuehrungDialog:8"
     },
     {
       "from": "check",
@@ -100,7 +99,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This building is already carrying out a kidnapping.",
-      "src": "d2_StartEntfuehrungDialog.c:45"
+      "src": "d2_StartEntfuehrungDialog:12"
     },
     {
       "from": "check",
@@ -113,13 +112,13 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This building still holds a captive. Holding actions of this building met earlier in the search whose victim is gone or no longer captive have already been cancelled with cm_SendSetHE; the cancellation is not undone.",
-      "src": "d2_StartEntfuehrungDialog.c:53"
+      "src": "d2_StartEntfuehrungDialog:20"
     },
     {
       "from": "refused",
       "to": "idle",
       "doc": "After the message the action ends.",
-      "src": "d2_StartEntfuehrungDialog.c:47"
+      "src": "d2_StartEntfuehrungDialog:14"
     },
     {
       "from": "check",
@@ -134,7 +133,7 @@
         "d2_RunEntfuehrungDialog"
       ],
       "doc": "Holding actions whose victim is no longer captive are cancelled on the server, the player bar is set up and the picker opens with title text 0x19b8.",
-      "src": "d2_StartEntfuehrungDialog.c:69"
+      "src": "d2_StartEntfuehrungDialog:36"
     },
     {
       "from": "picking",
@@ -145,7 +144,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The HUD is restored and camera and UI mode end.",
-      "src": "d2_StartEntfuehrungDialog.c:70"
+      "src": "d2_StartEntfuehrungDialog:37"
     }
   ],
   "notes": [

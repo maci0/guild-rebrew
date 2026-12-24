@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunCharacterDebugDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunCharacterDebugDialog.c",
       "module": "GOLDTL",
       "va": "0x005b4660",
       "status": "RELOC",
@@ -117,7 +116,7 @@
         "d2_CenterDialogWindows"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunCharacterDebugDialog.c:57"
+      "src": "d2_RunCharacterDebugDialog:35"
     },
     {
       "from": "open",
@@ -130,7 +129,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "The kill button takes 2000 health from the character, which is meant to kill it, and closes the box.",
-      "src": "d2_RunCharacterDebugDialog.c:68"
+      "src": "d2_RunCharacterDebugDialog:46"
     },
     {
       "from": "open",
@@ -140,7 +139,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "Hides and shows the form. No other call remains in the body.",
-      "src": "d2_RunCharacterDebugDialog.c:72"
+      "src": "d2_RunCharacterDebugDialog:50"
     },
     {
       "from": "open",
@@ -159,7 +158,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "Picker filter 0x5409 when the character's gender byte is nonzero, 0x540a when it is 0 (which value is male was not traced). Writes each partner's id into the other's field 0x5c.",
-      "src": "d2_RunCharacterDebugDialog.c:80"
+      "src": "d2_RunCharacterDebugDialog:58"
     },
     {
       "from": "open",
@@ -169,7 +168,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The character is already married or no partner was picked, so nothing is sent.",
-      "src": "d2_RunCharacterDebugDialog.c:77"
+      "src": "d2_RunCharacterDebugDialog:55"
     },
     {
       "from": "open",
@@ -183,7 +182,7 @@
         "cm_RequestAllocSpieler"
       ],
       "doc": "The married character gets a child request.",
-      "src": "d2_RunCharacterDebugDialog.c:108"
+      "src": "d2_RunCharacterDebugDialog:86"
     },
     {
       "from": "open",
@@ -193,7 +192,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "No spouse or no free child slot, so nothing is sent.",
-      "src": "d2_RunCharacterDebugDialog.c:96"
+      "src": "d2_RunCharacterDebugDialog:74"
     },
     {
       "from": "open",
@@ -203,12 +202,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunCharacterDebugDialog.c:116"
+      "src": "d2_RunCharacterDebugDialog:94"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "Only GOLDTL has a row for this function (0x005b4660).",
-    "The loop flags are main_LoopFlags with mask 0x38 cleared (line 56)."
+    "The loop flags are main_LoopFlags with mask 0x38 cleared (d2_RunCharacterDebugDialog:34)."
   ]
 }

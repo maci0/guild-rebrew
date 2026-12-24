@@ -9,14 +9,12 @@
   "stateVar": "cut_ClockExpired",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateClock.c",
       "function": "cut_UpdateClock",
       "module": "GOLDTL",
       "va": "0x004e4a60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
       "function": "cut_RunTurnRound",
       "module": "GOLDTL",
       "va": "0x004e51d0",
@@ -88,7 +86,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:10",
+      "src": "cut_UpdateClock:3",
       "doc": "The last moment of the turn has passed."
     },
     {
@@ -98,7 +96,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:11",
+      "src": "cut_UpdateClock:4",
       "doc": "Another moment passes."
     },
     {
@@ -108,7 +106,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:10",
+      "src": "cut_UpdateClock:3",
       "doc": "Time goes on although the turn is over."
     },
     {

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 794" width="1146" height="794" role="img" aria-labelledby="t d" data-machine="ui-d2-talente-dialog" data-body="0 74 1146 720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 794" width="1146" height="794" role="img" aria-labelledby="t d" data-machine="ui-d2-talente-dialog" data-key="d8e764552bb3" data-body="0 74 1146 720">
 <title id="t">Talente (talent training) dialog</title><desc id="d">Shows one of the five talents of the local player and offers to train it for action points. The cost comes from the talent value band, minus 1 when the matching privilege is held. Button 2 starts training only in the affordable state.</desc>
 <style>
 .fa-bg{fill:#0a1130}

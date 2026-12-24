@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 851 368" width="851" height="368" role="img" aria-labelledby="t d" data-machine="d3-scene-view-context" data-body="0 74 851 294">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 851 368" width="851" height="368" role="img" aria-labelledby="t d" data-machine="d3-scene-view-context" data-key="e76f945353a5" data-body="0 74 851 294">
 <title id="t">World and building view setup</title><desc id="d">The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the characters that belong to the building are shown.</desc>
 <style>
 .fa-bg{fill:#0a1130}

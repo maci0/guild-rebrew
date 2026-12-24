@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_d3d_device.h"
 #include "Develop/Units/d3/d3_floor_chunk.h"
 extern int d3s_ShadowsDrawn;
 extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
@@ -49,7 +50,6 @@ extern int g_fc2dcc;
 extern int g_fc7b60;
 extern int g_fe73f8;
 extern int g_fe75b0;
-extern unsigned char g_fe7671;
 
 /* ADDRESS: GOLD 0x0043a160 */
 /* ADDRESS: GOLDDE 0x0043a160 */
@@ -108,7 +108,7 @@ char d3_RenderSceneObject(char* object, void* context)
 					d3_FrameMaxDepth = depth;
 				}
 			}
-			if (((unsigned char) object[0x211] >> 2) & g_633450 & g_fe7671 & 1) {
+			if (((unsigned char) object[0x211] >> 2) & g_633450 & d3d_AppliedOptions.shadows & 1) {
 				SHADOWS_DRAWN = 0;
 				d3_UpdateObjectShadowMaps(object);
 				if (SHADOWS_DRAWN > 0) {
@@ -193,8 +193,8 @@ char d3_RenderSceneObject(char* object, void* context)
 			}
 			return 1;
 		}
-		if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) & g_fe7671 &
-			g_633450 & 1) {
+		if ((((unsigned char) object[0x213] >> 1) | lod_changed) & ((unsigned char) object[0x211] >> 2) &
+			d3d_AppliedOptions.shadows & g_633450 & 1) {
 			SHADOWS_DRAWN = 0;
 			if (lod_changed) {
 				d3_ProjectNodeShadows(object);

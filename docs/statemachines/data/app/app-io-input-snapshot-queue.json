@@ -8,7 +8,6 @@
   "summary": "A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). io_UpdateMouseClickState appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. io_PopQueuedInputState hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
       "function": "io_UpdateMouseClickState",
       "module": "GOLDTL",
       "va": "0x00411b80",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_PopQueuedInputState",
       "module": "GOLDTL",
       "va": "0x00412630",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_PopQueuedInputState",
       "module": "GOLD",
       "va": "0x00411440",
@@ -184,7 +181,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "No snapshot: the frame only gets its click, press and release edges cleared.",
-      "src": "io_input_state.c:101"
+      "src": "io_PopQueuedInputState:42"
     },
     {
       "from": "queued",
@@ -198,7 +195,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The oldest record is copied into the published mouse state and its pending flag is cleared.",
-      "src": "io_input_state.c:77"
+      "src": "io_PopQueuedInputState:18"
     },
     {
       "from": "full",
@@ -212,7 +209,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records.",
-      "src": "io_input_state.c:77"
+      "src": "io_PopQueuedInputState:18"
     },
     {
       "from": "after-pop",
@@ -223,20 +220,20 @@
         "hi = 0"
       ],
       "doc": "The game has seen every waiting mouse state; that was the last record.",
-      "src": "io_input_state.c:86"
+      "src": "io_PopQueuedInputState:27"
     },
     {
       "from": "after-pop",
       "to": "full",
       "guard": "hi == 31",
       "doc": "Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet.",
-      "src": "io_input_state.c:86"
+      "src": "io_PopQueuedInputState:27"
     },
     {
       "from": "after-pop",
       "to": "queued",
       "doc": "More records wait for later frames.",
-      "src": "io_input_state.c:86"
+      "src": "io_PopQueuedInputState:27"
     }
   ],
   "notes": [

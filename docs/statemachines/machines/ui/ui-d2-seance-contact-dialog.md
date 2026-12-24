@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player comes to the seance spot and can click it. | `started = 0` |  | `d2_RunFriedhofSeanceMenu.c:17` |
-| 1 | Menu loop | click-seance |  | Menu loop | The whole seance flow runs and the menu continues afterwards. | `started++` | `d2_RunSeanceAction` | `d2_RunFriedhofSeanceMenu.c:20` |
-| 2 | Menu loop | loop-end |  | Closed | The player leaves the spot. |  |  | `d2_RunFriedhofSeanceMenu.c:17` |
+| 0 | Not running | enter |  | Menu loop | The player comes to the seance spot and can click it. | `started = 0` |  | `d2_RunFriedhofSeanceMenu:5` |
+| 1 | Menu loop | click-seance |  | Menu loop | The whole seance flow runs and the menu continues afterwards. | `started++` | `d2_RunSeanceAction` | `d2_RunFriedhofSeanceMenu:8` |
+| 2 | Menu loop | loop-end |  | Closed | The player leaves the spot. |  |  | `d2_RunFriedhofSeanceMenu:5` |
 
 ## Events
 

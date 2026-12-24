@@ -8,35 +8,30 @@
   "summary": "The keyword switch of evt_ExecuteStatements. A keyword token carries the index of the word in the engine's keyword table: 0 do, 1 while, 2 if, 3 return, 4 else, 5 #include, 6 #singlestep, 7 #normalstep, 8 #multistep. Ids 1 to 8 have handlers. evt_ReadToken only produces ids 1 to 8: its keyword loop starts at the while slot (GOLDTL 0x0042681c, mov edi 0x14cb3b0), so do is never read as a keyword.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
       "function": "evt_ExecuteStatements",
       "module": "GOLDTL",
       "va": "0x004291c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
       "function": "evt_AllocScriptEngineBuffers",
       "module": "GOLDTL",
       "va": "0x00429920",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c",
       "function": "evt_ParseWhile",
       "module": "GOLDTL",
       "va": "0x00427070",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c",
       "function": "evt_TrySkipIfFalseBlock",
       "module": "GOLDTL",
       "va": "0x004275a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c",
       "function": "evt_ReturnFromFunction",
       "module": "GOLDTL",
       "va": "0x00427530",
@@ -127,7 +122,7 @@
       "id": "multistep",
       "label": "#multistep",
       "value": "8",
-      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript.c:42-45).",
+      "doc": "The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript:30-33).",
       "kind": "final"
     },
     {
@@ -146,7 +141,7 @@
         "evt_ParseWhile"
       ],
       "doc": "A while loop head selects evt_ParseWhile.",
-      "src": "evt_ExecuteStatements.c:78"
+      "src": "evt_ExecuteStatements:34"
     },
     {
       "from": "keyword",
@@ -156,7 +151,7 @@
         "evt_ParseIfHead"
       ],
       "doc": "An if statement selects evt_ParseIfHead.",
-      "src": "evt_ExecuteStatements.c:81"
+      "src": "evt_ExecuteStatements:37"
     },
     {
       "from": "keyword",
@@ -166,7 +161,7 @@
         "evt_ReturnFromFunction"
       ],
       "doc": "The script function is finished and hands its result to the caller. The keyword return selects evt_ReturnFromFunction.",
-      "src": "evt_ExecuteStatements.c:99"
+      "src": "evt_ExecuteStatements:55"
     },
     {
       "from": "keyword",
@@ -176,7 +171,7 @@
         "evt_TrySkipIfFalseBlock"
       ],
       "doc": "An else branch selects evt_TrySkipIfFalseBlock.",
-      "src": "evt_ExecuteStatements.c:84"
+      "src": "evt_ExecuteStatements:40"
     },
     {
       "from": "keyword",
@@ -186,7 +181,7 @@
         "evt_IncludeScript"
       ],
       "doc": "The #include directive pulls another script file in selects evt_IncludeScript.",
-      "src": "evt_ExecuteStatements.c:87"
+      "src": "evt_ExecuteStatements:43"
     },
     {
       "from": "keyword",
@@ -196,7 +191,7 @@
         "evt_SetScriptFlowState1"
       ],
       "doc": "The #singlestep directive selects evt_SetScriptFlowState1.",
-      "src": "evt_ExecuteStatements.c:90"
+      "src": "evt_ExecuteStatements:46"
     },
     {
       "from": "keyword",
@@ -206,7 +201,7 @@
         "evt_ClearScriptFlowState"
       ],
       "doc": "The #normalstep directive selects evt_ClearScriptFlowState.",
-      "src": "evt_ExecuteStatements.c:96"
+      "src": "evt_ExecuteStatements:52"
     },
     {
       "from": "keyword",
@@ -216,7 +211,7 @@
         "evt_SetScriptFlowState2"
       ],
       "doc": "The #multistep directive selects evt_SetScriptFlowState2.",
-      "src": "evt_ExecuteStatements.c:93"
+      "src": "evt_ExecuteStatements:49"
     },
     {
       "from": "keyword",
@@ -226,13 +221,13 @@
         "evt_RequestScriptExit"
       ],
       "doc": "Any keyword id outside 1 to 8 ends the script with an error. evt_ReadToken never produces such an id, so this branch is not reached from script text.",
-      "src": "evt_ExecuteStatements.c:101"
+      "src": "evt_ExecuteStatements:57"
     }
   ],
   "notes": [
     "The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.",
-    "Else condition slot: evt_TrySkipIfFalseBlock.c reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.",
+    "Else condition slot: evt_TrySkipIfFalseBlock reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.",
     "The keyword spellings were read from the binary (0x006796e8 to 0x00679735).",
-    "evt_ParseIfHead (evt_ReadToken.c:211, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0."
+    "evt_ParseIfHead (evt_ParseIfHead:1, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0."
   ]
 }

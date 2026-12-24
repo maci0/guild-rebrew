@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1358 354" width="1358" height="354" role="img" aria-labelledby="t d" data-machine="action-trade-cart-route-step" data-body="0 74 1358 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1358 354" width="1358" height="354" role="img" aria-labelledby="t d" data-machine="action-trade-cart-route-step" data-key="7d2f831aaafa" data-body="0 74 1358 280">
 <title id="t">Trade cart route step</title><desc id="d">Decides what one routed trade cart does on each supervisor sweep. The cart's route index (+0x2d) walks the route points in a ring. At point 0 the cart first dwells for a number of sweeps set by its step pattern. A cart at the door of its target building advances to the next point; otherwise it is sent a Transport action toward the target. A worn cart is sent to repair first.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 Waiting for the player | ev10-open |  | 9 View opened | The player opened the view the lesson talks about. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:19` |
-| 1 | 9 View opened | ev10-close |  | 4 Waiting for the player | The player closed the view without doing the step, so the lesson waits again. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:26` |
-| 2 | 9 View opened | ev7 | `sub_kind == 5` | 10 Goal reached | The player opened the tooltip of a person whose entity state byte is 5. The code does not check that the tooltip belongs to the ranking dialog; any person tooltip counts while the lesson is in state 9. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:42` |
-| 3 | 10 Goal reached | ev10-close |  | 11 Lesson finished | The player closed the view after doing the step, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:32` |
+| 0 | 4 Waiting for the player | ev10-open |  | 9 View opened | The player opened the view the lesson talks about. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep:6` |
+| 1 | 9 View opened | ev10-close |  | 4 Waiting for the player | The player closed the view without doing the step, so the lesson waits again. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep:13` |
+| 2 | 9 View opened | ev7 | `sub_kind == 5` | 10 Goal reached | The player opened the tooltip of a person whose entity state byte is 5. The code does not check that the tooltip belongs to the ranking dialog; any person tooltip counts while the lesson is in state 9. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep:29` |
+| 3 | 10 Goal reached | ev10-close |  | 11 Lesson finished | The player closed the view after doing the step, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep:19` |
 
 ## Events
 

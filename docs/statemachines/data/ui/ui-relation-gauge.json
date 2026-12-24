@@ -9,21 +9,18 @@
   "stateVar": "g->x1c (portrait element, gauge +0x1c; -1 while no person is bound)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_CreateGauge",
       "module": "GOLDTL",
       "va": "0x005b58a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_UpdateGauge",
       "module": "GOLDTL",
       "va": "0x005b59c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
       "function": "d2_ClearGauge",
       "module": "GOLDTL",
       "va": "0x005b5c70",
@@ -156,7 +153,7 @@
         "d2_ShowTxt"
       ],
       "doc": "An empty portrait frame appears with the text for nobody.",
-      "src": "d2_gauge_controls.c:178"
+      "src": "d2_CreateGauge:5"
     },
     {
       "from": "empty",
@@ -174,7 +171,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "A person is put into the frame: portrait, title and name appear, and the relation bar is added.",
-      "src": "d2_gauge_controls.c:214"
+      "src": "d2_UpdateGauge:7"
     },
     {
       "from": "bound",
@@ -192,7 +189,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "The place gets a person again. The old portrait and bar are not removed first, so they stay below the new ones.",
-      "src": "d2_gauge_controls.c:214"
+      "src": "d2_UpdateGauge:7"
     },
     {
       "from": "status-text",
@@ -210,7 +207,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The person has an amount (field +0x174) and the owner object holds the building's apprentice job: the line reads the number and text 0x1a39, 'Years as apprentice'.",
-      "src": "d2_gauge_controls.c:227"
+      "src": "d2_UpdateGauge:20"
     },
     {
       "from": "status-text",
@@ -227,7 +224,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_gauge_controls.c:230",
+      "src": "d2_UpdateGauge:23",
       "doc": "The person has an amount and the owner object holds the building's journeyman job: the line reads the number and text 0x1a3a, 'Years as journeyman'."
     },
     {
@@ -245,7 +242,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_gauge_controls.c:238",
+      "src": "d2_UpdateGauge:31",
       "doc": "The person has no amount and holds the apprentice job: text 0x1a3b, 'Apprentice', stands alone."
     },
     {
@@ -263,7 +260,7 @@
         "d2_DrawSegmentedBar",
         "d2_SetElementValue"
       ],
-      "src": "d2_gauge_controls.c:241",
+      "src": "d2_UpdateGauge:34",
       "doc": "The person has no amount and holds the journeyman job: text 0x1a3c, 'Journeyman', stands alone."
     },
     {
@@ -280,7 +277,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The role is neither of the two, so the status line repeats the person's title and name.",
-      "src": "d2_gauge_controls.c:232"
+      "src": "d2_UpdateGauge:25"
     },
     {
       "from": "status-text",
@@ -294,7 +291,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The person is marked (byte +0x164), so no status line is written.",
-      "src": "d2_gauge_controls.c:247"
+      "src": "d2_UpdateGauge:40"
     },
     {
       "from": "bound",
@@ -304,7 +301,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The portrait, the relation bar and every element in the two 6 entry id arrays are destroyed and their ids set to -1. The name and status labels keep their last text and byte +0x20 stays 1.",
-      "src": "d2_gauge_controls.c:271"
+      "src": "d2_ClearGauge:5"
     }
   ],
   "notes": [

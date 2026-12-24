@@ -70,9 +70,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Send attackers | Due time = now + 1 second. |  | `gm_AddTime` | `he_InitAngriff.c:10` |
-| 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x49 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:10220` |
+| 0 | Record allocated | create |  | 0 Send attackers | Due time = now + 1 second. |  | `gm_AddTime` | `he_InitAngriff:4` |
+| 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x49 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `cm_ExSetHE:19` |
 | 3 | 0 Send attackers | tick | `!buildings_found` | Record freed | Jumps to the shared he_FreeAction at 0x0056c8af. |  | `he_FreeAction` | `0x0056c02c` |
 | 4 | 0 Send attackers | tick |  | 1 Wait for arrival | For each of the 8 actor ids that is not -1: cancel its actions, walk to the target building, assign this record to its entity slot. Due time = now + 10 minutes. |  | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_AddTime` | `0x0056c0cf` |
 | 5 | 1 Wait for arrival | tick | `walking` | 1 Wait for arrival | Due time = now + 10 minutes. |  | `gm_AddTime` | `0x0056c190` |
@@ -120,9 +120,9 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAngriff was SIZE_MISMATCH at the time in all three clients. The machine was read from GoldTL 0x0056bfd0: the jump table at 0x0056c8c4 (index = action_state + 2, 8 entries), every write to +0x70 and every call were compared with he_RunAngriff.c.
+- he_RunAngriff was SIZE_MISMATCH at the time in all three clients. The machine was read from GoldTL 0x0056bfd0: the jump table at 0x0056c8c4 (index = action_state + 2, 8 entries), every write to +0x70 and every call were compared with he_RunAngriff.
 - The fight result itself (who wins the cutscene, loot after a fight) is not decided in this function. After the cutscene the handler only sends the attackers home.
-- Float constants of the roll, read from the GOLDTL image: prob = tech effect * [0x6640e8] (double 0.01) + [0x6629c8] (double 1.0) at 0x0056c21b; value = (byte 0x37 + [0x662c38] (double 100.0)) * 0.01 at 0x0056c279, or 10.0 (0x41200000) when gm_AllEntitiesControllable is set; the test at 0x0056c2b5 to 0x0056c2ce compares gm_RandomMod(0x4b) + value * [0x662cf8] (float 100.0) with prob * [0x665e88] (float 125.0) and takes the repelled branch unless the attack side is greater. This agrees with he_RunAngriff.c:126-140.
+- Float constants of the roll, read from the GOLDTL image: prob = tech effect * [0x6640e8] (double 0.01) + [0x6629c8] (double 1.0) at 0x0056c21b; value = (byte 0x37 + [0x662c38] (double 100.0)) * 0.01 at 0x0056c279, or 10.0 (0x41200000) when gm_AllEntitiesControllable is set; the test at 0x0056c2b5 to 0x0056c2ce compares gm_RandomMod(0x4b) + value * [0x662cf8] (float 100.0) with prob * [0x665e88] (float 125.0) and takes the repelled branch unless the attack side is greater. This agrees with he_RunAngriff:94-108.
 - GOLD 0x00563c60 and GoldDETL 0x00551fd0 were disassembled and compared with GOLDTL instruction by instruction, ignoring absolute addresses: both are identical. The 8-entry jump tables have the same targets relative to the function start.
-- When an attacker gets another assignment, he_AssignActionSlot does not free this record as its C body says (he_AssignActionSlot.c:240-240). The native jump table sends kind 73 to 0x00529424: once no actor is left it sends cm_SendSetHE(-1), so the abort event reaches this handler and state -1 runs the same send-home block as state 5 (0x0056c811). See also action-slot-assignment.
+- When an attacker gets another assignment, he_AssignActionSlot does not free this record as its C body says (he_AssignActionSlot:174). The native jump table sends kind 73 to 0x00529424: once no actor is left it sends cm_SendSetHE(-1), so the abort event reaches this handler and state -1 runs the same send-home block as state 5 (0x0056c811). See also action-slot-assignment.
 - All state changes are direct writes; no cm_SendSetHE and no replica check.

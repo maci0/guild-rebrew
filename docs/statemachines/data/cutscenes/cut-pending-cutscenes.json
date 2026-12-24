@@ -8,7 +8,6 @@
   "summary": "At the end of a round the game plays all cutscenes marked with flag 1 for the local player, one after another in the order in which they were created. Events the player does not take part in are dropped.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunPendingCutscenes.c",
       "function": "cut_RunPendingCutscenes",
       "module": "GOLDTL",
       "va": "0x004e6910",
@@ -86,7 +85,7 @@
       "calls": [
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:25",
+      "src": "cut_RunPendingCutscenes:9",
       "doc": "The round ends and waiting events are looked for."
     },
     {
@@ -98,7 +97,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "src": "cut_RunPendingCutscenes.c:36",
+      "src": "cut_RunPendingCutscenes:20",
       "doc": "Nothing is left to show."
     },
     {
@@ -109,7 +108,7 @@
         "cut_IsParticipant",
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:27",
+      "src": "cut_RunPendingCutscenes:11",
       "doc": "The player takes part in this event, so it is shown."
     },
     {
@@ -123,7 +122,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:33",
+      "src": "cut_RunPendingCutscenes:17",
       "doc": "The event concerns somebody else and is deleted unseen."
     },
     {
@@ -138,7 +137,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:31",
+      "src": "cut_RunPendingCutscenes:15",
       "doc": "The event is over, its entry is released and the next one follows."
     }
   ]

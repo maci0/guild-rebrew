@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started | enter |  | May the owner give orders? | The player chose the order. The game first checks that the owner may act. |  | `d2_CheckOwnerBlocked` | `d2_OpenRazziaDialog.c:30` |
-| 1 | May the owner give orders? | automatic | `owner_blocked \|\| !has_building` | Back in the room | The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the graveyard helper launcher still calls d3_EndCameraAndUiMode on this exit. |  | `d3_EndCameraAndUiMode` | `d2_OpenRazziaDialog.c:43` |
-| 2 | May the owner give orders? | automatic |  | Picker running | The player bar replaces the info panel and the picker opens. For the Razzia the map query asks for buildings (size 0x400, kind 7, mask 0x90010, title id 0x727). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` | `d2_OpenRazziaDialog.c:38` |
-| 3 | Picker running | picker-closed |  | Back in the room | The picker ended. The player bar is removed, the normal HUD returns and the worker selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_OpenRazziaDialog.c:39` |
+| 0 | Not started | enter |  | May the owner give orders? | The player chose the order. The game first checks that the owner may act. |  | `d2_CheckOwnerBlocked` | `d2_OpenRazziaDialog:5` |
+| 1 | May the owner give orders? | automatic | `owner_blocked \|\| !has_building` | Back in the room | The owner is blocked or, for the Razzia only, no building was given. Nothing opens. The Ueberfall and graveyard helper launchers do not test the building, and the graveyard helper launcher still calls d3_EndCameraAndUiMode on this exit. |  | `d3_EndCameraAndUiMode` | `d2_OpenRazziaDialog:18` |
+| 2 | May the owner give orders? | automatic |  | Picker running | The player bar replaces the info panel and the picker opens. For the Razzia the map query asks for buildings (size 0x400, kind 7, mask 0x90010, title id 0x727). |  | `d2_InitPlayerBar` `d2_RunCityScrollMapDialog` | `d2_OpenRazziaDialog:13` |
+| 3 | Picker running | picker-closed |  | Back in the room | The picker ended. The player bar is removed, the normal HUD returns and the worker selection is cleared. |  | `d2_RestoreHudAfterDialog` `sv_ClearObjectSelection` | `d2_OpenRazziaDialog:14` |
 
 ## Events
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_OpenRazziaDialog (lines 29-41): map mode 1 with callback d2_RunStadtwacheDispatchDialog.
-- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog.c:22-32): map mode 4 without a query, callback d2_ConfirmUeberfall.
-- d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog.c:22-31): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
-- Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog.c:35); d2_OpenUeberfallDialog.c:22 and d2_OpenFriedhofGehilfenDialog.c:22-31 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.
+- d2_OpenRazziaDialog:5-17: map mode 1 with callback d2_RunStadtwacheDispatchDialog.
+- d2_OpenUeberfallDialog (d2_OpenUeberfallDialog:3-13): map mode 4 without a query, callback d2_ConfirmUeberfall.
+- d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog:3-12): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD.
+- Exits differ per launcher: only d2_OpenRazziaDialog tests the building pointer (d2_OpenRazziaDialog:10); d2_OpenUeberfallDialog:3 and d2_OpenFriedhofGehilfenDialog:3-12 test only the owner, and the graveyard helper launcher calls d3_EndCameraAndUiMode on every exit, blocked or not. The check->closed transition lists that call for the graveyard variant.

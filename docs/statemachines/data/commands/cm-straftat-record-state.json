@@ -12,71 +12,61 @@
       "function": "cm_ExAddStraftat",
       "module": "GOLDTL",
       "va": "0x004c9a10",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_UpdateStraftatState",
       "module": "GOLDTL",
       "va": "0x004f5d00",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/cm_UpdateStraftatState.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExUpdateStraftatState",
       "module": "GOLDTL",
       "va": "0x004cbda0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_RequestUpdateStraftatState",
       "module": "GOLDTL",
       "va": "0x004c6040",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExRemoveStraftat",
       "module": "GOLDTL",
       "va": "0x004c9c30",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "gs_RemoveStraftat",
       "module": "GOLDTL",
       "va": "0x004f5940",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c"
+      "basis": "source"
     },
     {
       "function": "cm_InitCrimeRecords",
       "module": "GOLDTL",
       "va": "0x004f6740",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c"
+      "basis": "source"
     },
     {
       "function": "cm_FindFreeCrimeSlot",
       "module": "GOLDTL",
       "va": "0x004f57e0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c"
+      "basis": "source"
     },
     {
       "function": "cm_PruneCompletedStraftaten",
       "module": "GOLDTL",
       "va": "0x004f5830",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c"
+      "basis": "source"
     },
     {
       "function": "cm_SendAddStraftat",
       "module": "GOLDTL",
       "va": "0x004c5820",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -179,8 +169,8 @@
         "gm_AddNeighborhoodLawEffect",
         "gs_AddBeweis"
       ],
-      "doc": "Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (command.c:3843).",
-      "src": "command.c:10681"
+      "doc": "Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat:8).",
+      "src": "cm_ExAddStraftat:27"
     },
     {
       "from": "open",
@@ -190,7 +180,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_UpdateStraftatState.c:34",
+      "src": "cm_UpdateStraftatState:16",
       "doc": "A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it."
     },
     {
@@ -200,7 +190,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_UpdateStraftatState.c:33",
+      "src": "cm_UpdateStraftatState:15",
       "doc": "A trial starts but the accuser has no evidence for this crime. It stays open."
     },
     {
@@ -211,7 +201,7 @@
         "ret = 1"
       ],
       "doc": "The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1.",
-      "src": "cm_UpdateStraftatState.c:46"
+      "src": "cm_UpdateStraftatState:28"
     },
     {
       "from": "open",
@@ -222,7 +212,7 @@
         "count--",
         "ret = 2"
       ],
-      "src": "gs_RemoveStraftat.c:38",
+      "src": "gs_RemoveStraftat:15",
       "doc": "A round has ended and the crime is not yet old enough to expire. Its remaining lifetime drops by one and the record stays."
     },
     {
@@ -237,7 +227,7 @@
         "cm_SubtractCrimeGrid",
         "he_NotifyStraftatExpired"
       ],
-      "src": "gs_RemoveStraftat.c:60",
+      "src": "gs_RemoveStraftat:37",
       "doc": "The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless."
     },
     {
@@ -249,7 +239,7 @@
         "count--",
         "ret = 2"
       ],
-      "src": "gs_RemoveStraftat.c:38",
+      "src": "gs_RemoveStraftat:15",
       "doc": "A normal removal reaches a crime that a trial claimed. Its lifetime still drops by one, and while it is not used up the record stays."
     },
     {
@@ -261,7 +251,7 @@
         "count = 0",
         "ret = 1"
       ],
-      "src": "gs_RemoveStraftat.c:41",
+      "src": "gs_RemoveStraftat:18",
       "doc": "The lifetime of a claimed crime is used up, but a crime that is being tried cannot be removed in the normal way."
     },
     {
@@ -275,7 +265,7 @@
       "calls": [
         "cm_SubtractCrimeGrid"
       ],
-      "src": "gs_RemoveStraftat.c:60",
+      "src": "gs_RemoveStraftat:37",
       "doc": "The crime is removed by force although a trial claimed it, because the trial no longer exists."
     },
     {
@@ -286,7 +276,7 @@
         "ret = 3"
       ],
       "doc": "A removal names a crime that is already gone. No record with that id.",
-      "src": "gs_RemoveStraftat.c:32"
+      "src": "gs_RemoveStraftat:9"
     },
     {
       "from": "open",
@@ -295,7 +285,7 @@
       "actions": [
         "count = 0"
       ],
-      "src": "cm_InitCrimeRecords.c:21",
+      "src": "cm_InitCrimeRecords:10",
       "doc": "A new game starts with an empty crime list."
     },
     {
@@ -305,18 +295,18 @@
       "actions": [
         "count = 0"
       ],
-      "src": "cm_InitCrimeRecords.c:21",
+      "src": "cm_InitCrimeRecords:10",
       "doc": "A new game starts with an empty crime list."
     }
   ],
   "notes": [
-    "cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (command.c:10756-10767).",
-    "cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (command.c:12609-12611).",
-    "gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:200 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.",
+    "cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat:3-14).",
+    "cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState:5-7).",
+    "gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate:108 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.",
     "cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.",
-    "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:10668-10672).",
-    "When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:10674-10675, command.c:10745); the crime id counter has already advanced.",
-    "Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:45-59).",
+    "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (cm_ExAddStraftat:14-18).",
+    "When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (cm_ExAddStraftat:20-21, cm_ExAddStraftat:91); the crime id counter has already advanced.",
+    "Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat:22-36).",
     "Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices."
   ]
 }

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSocialActionsHud",
-      "file": "src/Develop/Units/d2.v1/d2_RunSocialActionsHud.c",
       "module": "GOLDTL",
       "va": "0x0059f9b0",
       "status": "RELOC",
@@ -93,7 +92,7 @@
         "opened = 0",
         "ui_mode_ended = 0"
       ],
-      "src": "d2_RunSocialActionsHud.c:18",
+      "src": "d2_RunSocialActionsHud:7",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -106,7 +105,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSocialActionsHud.c:25",
+      "src": "d2_RunSocialActionsHud:14",
       "calls": [
         "d2_ShowFestInvitation"
       ],
@@ -119,7 +118,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSocialActionsHud.c:28",
+      "src": "d2_RunSocialActionsHud:17",
       "calls": [
         "d2_RunTalenteDialog"
       ],
@@ -133,7 +132,7 @@
         "opened = 3",
         "ui_mode_ended = 1"
       ],
-      "src": "d2_RunSocialActionsHud.c:31",
+      "src": "d2_RunSocialActionsHud:20",
       "calls": [
         "d2_ShowAnschwaerzenDialog",
         "d3_EndCameraAndUiMode"
@@ -144,7 +143,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSocialActionsHud.c:19",
+      "src": "d2_RunSocialActionsHud:8",
       "doc": "The player leaves the social actions."
     }
   ],

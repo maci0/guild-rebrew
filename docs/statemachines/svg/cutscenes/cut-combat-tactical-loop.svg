@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 742" width="787" height="742" role="img" aria-labelledby="t d" data-machine="cut-combat-tactical-loop" data-body="0 74 787 668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 787 742" width="787" height="742" role="img" aria-labelledby="t d" data-machine="cut-combat-tactical-loop" data-key="8b653029b6a9" data-body="0 74 787 668">
 <title id="t">Battle screen loop</title><desc id="d">Runs the real-time part of a fight on the battle map. Every frame it updates the battle picture, lets computer-led parties give new orders about every 420 timer ticks, and on the hosting machine moves the fighters and looks for a winner. In single player games the space bar stops the fight.</desc>
 <style>
 .fa-bg{fill:#0a1130}

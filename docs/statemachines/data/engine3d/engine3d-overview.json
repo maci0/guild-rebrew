@@ -8,7 +8,6 @@
   "summary": "The 3D engine as the game uses it: frame rendering, scene objects, terrain and sky, effects, camera, sound positions, loading and the display device.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
       "function": "d3_BeginScenePass",
       "module": "GOLDTL",
       "va": "0x00437160",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d3_ReleaseAnim",
-      "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
       "module": "GOLDTL",
       "va": "0x00434760",
       "status": "RELOC",
@@ -25,28 +23,24 @@
     },
     {
       "function": "d3_UpdateDaylightPhase",
-      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
     },
     {
       "function": "d3_UpdateCannonProjectiles",
-      "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
       "module": "GOLDTL",
       "va": "0x004efde0",
       "basis": "source"
     },
     {
       "function": "d3snd_UpdateAmbientSources",
-      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
       "module": "GOLDTL",
       "va": "0x00419990",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/StartObjectTransformAnimation.c",
       "function": "StartObjectTransformAnimation",
       "module": "GOLDTL",
       "va": "0x00412d30",
@@ -54,7 +48,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
       "function": "d3_DispatchBinaryChunks",
       "module": "GOLDTL",
       "va": "0x0044d7e0",
@@ -62,7 +55,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_Init.c",
       "function": "d3_Init",
       "module": "GOLDTL",
       "va": "0x00439020",

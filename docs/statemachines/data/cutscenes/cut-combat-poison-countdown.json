@@ -9,14 +9,12 @@
   "stateVar": "unit +8",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
       "function": "cut_UpdateCombatEffects",
       "module": "GOLDTL",
       "va": "0x004d0070",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
       "function": "gm_ResolveDuelHit",
       "module": "GOLDTL",
       "va": "0x004d4950",
@@ -93,7 +91,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "gm_ResolveDuelHit.c:140",
+      "src": "gm_ResolveDuelHit:117",
       "doc": "The weapon wounds the fighter and its effect begins. A message tells the player."
     },
     {
@@ -144,7 +142,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "gm_ResolveDuelHit.c:140",
+      "src": "gm_ResolveDuelHit:117",
       "doc": "A second hit changes nothing while the first is fresh."
     },
     {
@@ -154,7 +152,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "gm_ResolveDuelHit.c:140",
+      "src": "gm_ResolveDuelHit:117",
       "doc": "A second hit starts the effect again."
     }
   ],

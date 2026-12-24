@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_RollWirtshausDice",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
       "module": "GOLDTL",
       "va": "0x004929e0",
       "basis": "source"
@@ -235,6 +234,6 @@
     "Skill thresholds and odds checked in GOLDTL: skill 2 is compared with the floats 0x6642f8 (0.8888), 0x6642f4 (0.5555) and 0x6642f0 (0.3333) and skill 0 with the doubles 0x664180 (0.66) and 0x6642e8 (0.44); each test (and eax,0x4100 / jne at 0x00492a78, 0x00492aa2, 0x00492acc, 0x00492c79, 0x00492c9b) takes the branch when skill is strictly greater. The bonus draws are gm_RandomMod(0x10) == 0 for 3 or 2 (0x00492a7f) and 2 or 1 (0x00492aa9), and gm_RandomMod(4) or gm_RandomMod(8) == 0 for 1 (0x00492ad3, 0x00492ad7). The skill tier is (int)(skill 2 * 100.0) / 20 capped at 4 (0x00492a1b..0x00492a45). All agree with the C body.",
     "Each die is the first face whose cumulative bound in the row for the skill tier is at least the random draw (test ah,0x41 / jnp at 0x00492b13). The table at GOLDTL 0x006641e8 holds, per tier, the chances of faces 1 to 6: tier 0 0.200 0.179 0.166 0.167 0.189 0.100; tier 1 0.190 0.166 0.166 0.168 0.177 0.133; tier 2 0.168 0.166 0.166 0.168 0.177 0.156; tier 3 0.146 0.165 0.178 0.155 0.178 0.178; tier 4 0.123 0.176 0.167 0.155 0.189 0.189. Higher skill moves weight from face 1 to face 6. Raw rows: 0.2/0.3787/0.5444/0.711/0.8999/1.0, 0.19/0.3565/0.5222/0.6898/0.8666/1.0, 0.1678/0.3343/0.5/0.6676/0.8444/1.0, 0.1456/0.311/0.4888/0.6442/0.8222/1.0, 0.1234/0.2998/0.4666/0.622/0.8111/1.0.",
     "Which sum the dice game rewards (high or target value) is defined by game-rules/dice-game-state; the nudges aim at the middle range.",
-    "If the player is neither seat of the game the function writes through the player pointer itself (ai_RollWirtshausDice.c:46)."
+    "If the player is neither seat of the game the function writes through the player pointer itself (ai_RollWirtshausDice:31)."
   ]
 }

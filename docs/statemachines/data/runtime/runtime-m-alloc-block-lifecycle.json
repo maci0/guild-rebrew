@@ -9,21 +9,18 @@
   "sources": [
     {
       "function": "m_alloc",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041db70",
       "basis": "source"
     },
     {
       "function": "m_FreeTracked",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041ddd0",
       "basis": "source"
     },
     {
       "function": "m_is_tracked",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041dd90",
       "basis": "source"
@@ -176,7 +173,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_alloc.c:514",
+      "src": "m_alloc:16",
       "doc": "The allocator is not set up (before client start or after exit), so the request yields no memory."
     },
     {
@@ -187,7 +184,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_alloc.c:524",
+      "src": "m_alloc:26",
       "doc": "A request for zero bytes yields no memory and is not counted."
     },
     {
@@ -205,7 +202,7 @@
         "sprintf"
       ],
       "doc": "Formats \"Out of Memory Error: Malloc - Failed %s for %u bytes\". The balance and the group's call counter were already raised.",
-      "src": "m_alloc.c:581"
+      "src": "m_alloc:83"
     },
     {
       "from": "free",
@@ -227,7 +224,7 @@
         "malloc"
       ],
       "doc": "Finds or creates the group node named by the tag prefix up to and including the first ':', zero fills the block, takes the first slot with a null pointer and updates global and group totals and peaks.",
-      "src": "m_alloc.c:656"
+      "src": "m_alloc:158"
     },
     {
       "from": "free",
@@ -242,7 +239,7 @@
         "malloc"
       ],
       "doc": "No free slot. The pointer is returned without being recorded.",
-      "src": "m_alloc.c:682"
+      "src": "m_alloc:184"
     },
     {
       "from": "tracked",
@@ -258,7 +255,7 @@
         "free"
       ],
       "doc": "The game no longer needs this memory and gives it back. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals.",
-      "src": "m_alloc.c:820"
+      "src": "m_FreeTracked:65"
     },
     {
       "from": "untracked",
@@ -268,7 +265,7 @@
         "balance--"
       ],
       "doc": "The pointer is not found in the slot table. The function returns without freeing.",
-      "src": "m_alloc.c:817"
+      "src": "m_FreeTracked:62"
     },
     {
       "from": "free",
@@ -277,8 +274,8 @@
       "actions": [
         "balance--"
       ],
-      "doc": "Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_alloc.c:805).",
-      "src": "m_alloc.c:817"
+      "doc": "Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_FreeTracked:50).",
+      "src": "m_FreeTracked:62"
     },
     {
       "from": "tracked",
@@ -287,7 +284,7 @@
       "actions": [
         "tracked = 1"
       ],
-      "src": "m_alloc.c:745",
+      "src": "m_is_tracked:18",
       "doc": "The pointer is known to the allocator, so callers may treat it as a valid game object handle."
     },
     {
@@ -297,7 +294,7 @@
       "actions": [
         "tracked = 0"
       ],
-      "src": "m_alloc.c:745",
+      "src": "m_is_tracked:18",
       "doc": "The pointer has no slot, so the allocator does not recognise it even though the memory is valid."
     },
     {
@@ -307,14 +304,14 @@
       "actions": [
         "tracked = 0"
       ],
-      "src": "m_alloc.c:745",
+      "src": "m_is_tracked:18",
       "doc": "The pointer was freed or never came from the allocator and is reported as unknown."
     }
   ],
   "notes": [
-    "m_is_tracked(0) returns 1 (m_alloc.c:747). Script commands such as SetEmitterFlags use it as their handle check.",
-    "A tag prefix of 16 or more characters formats the warning \"m_alloc_debug: GroupInformation too long: %s\" and is still copied into a 16 byte stack buffer (m_alloc.c:533).",
-    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc.c:684, m_alloc.c:778, m_alloc.c:797). SERVERDE keeps the log line but not the fatal errors.",
+    "m_is_tracked(0) returns 1 (m_is_tracked:20). Script commands such as SetEmitterFlags use it as their handle check.",
+    "A tag prefix of 16 or more characters formats the warning \"m_alloc_debug: GroupInformation too long: %s\" and is still copied into a 16 byte stack buffer (m_alloc:35).",
+    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc:186, m_FreeTracked:23, m_FreeTracked:42). SERVERDE keeps the log line but not the fatal errors.",
     "Group nodes are never removed before shutdown, so the groups variable only grows."
   ]
 }

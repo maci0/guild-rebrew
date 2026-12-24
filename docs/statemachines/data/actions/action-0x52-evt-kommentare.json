@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x52.c",
       "function": "he_RunAction0x52",
       "module": "GOLDTL",
       "va": "0x00550540",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitAction0x52.c",
       "function": "he_InitAction0x52",
       "module": "GOLDTL",
       "va": "0x005504f0",
@@ -65,14 +63,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x52.c:12",
+      "src": "he_RunAction0x52:7",
       "doc": "The 24 hours are over and the marker disappears. Code that looked for it (the hover tooltip) no longer finds it."
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x52 is not checked for a dead owner."
     },
     {
@@ -82,7 +80,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x52.c:12",
+      "src": "he_RunAction0x52:7",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

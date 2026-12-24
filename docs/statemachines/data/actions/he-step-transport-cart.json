@@ -8,7 +8,6 @@
   "stateVar": "action[0xd0]",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportCart.c",
       "function": "he_StepTransportCart",
       "module": "GOLDTL",
       "va": "0x0055d770",
@@ -102,7 +101,7 @@
         "cm_RequestMoveObjekt"
       ],
       "doc": "The cart leaves the origin: it starts driving and is booked out of the origin building. Starts the walk to the destination (tag \"Trans\"), moves the object from the origin into the transit Gebaeude (command id kept at +0xec).",
-      "src": "he_StepTransportCart.c:85"
+      "src": "he_StepTransportCart:26"
     },
     {
       "from": "d1",
@@ -127,7 +126,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, not while the trade panel is open for a warehouse destination and the selected building word is 0x92 to 0x97 or 0x2db, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3).",
-      "src": "he_StepTransportCart.c:104"
+      "src": "he_StepTransportCart:45"
     },
     {
       "from": "d1",
@@ -140,7 +139,7 @@
         "he_ApplyTransportSpeedModifiers"
       ],
       "doc": "The cart is still driving, busy with a character action, or the transporter is gone, so nothing is booked yet.",
-      "src": "he_StepTransportCart.c:104"
+      "src": "he_StepTransportCart:45"
     }
   ],
   "notes": [

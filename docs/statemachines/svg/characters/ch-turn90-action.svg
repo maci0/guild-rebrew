@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 594" width="706" height="594" role="img" aria-labelledby="t d" data-machine="ch-turn90-action" data-body="0 74 706 520">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 594" width="706" height="594" role="img" aria-labelledby="t d" data-machine="ch-turn90-action" data-key="47f80cf72483" data-body="0 74 706 520">
 <title id="t">Turn 90 action (kind 7)</title><desc id="d">Handler of action kind 7. It waits until the character has no clip or morph playing, then on its first run attaches a quarter turn clip chosen by the sign of the angle and starts a two key transform animation that rotates the character. Later runs remove the entry once the clip or the transform animation has finished; when the clip ends the stored target rotation is applied.</desc>
 <style>
 .fa-bg{fill:#0a1130}

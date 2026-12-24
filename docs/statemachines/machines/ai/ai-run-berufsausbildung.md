@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x17` | Training started | The trainee is enrolled in the chosen trade. | `ret = 0x3a`<br>`msg = 0x5e`<br>returns `0x3a` | `cm_SendCopyEntityData` | `ai_RunBerufsausbildung.c:12` |
-| 1 | any state | run |  | Rejected | The orders do not describe a trainee and a trade. | `ret = 0`<br>returns `0` |  | `ai_RunBerufsausbildung.c:23` |
+| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x17` | Training started | The trainee is enrolled in the chosen trade. | `ret = 0x3a`<br>`msg = 0x5e`<br>returns `0x3a` | `cm_SendCopyEntityData` | `ai_RunBerufsausbildung:5` |
+| 1 | any state | run |  | Rejected | The orders do not describe a trainee and a trade. | `ret = 0`<br>returns `0` |  | `ai_RunBerufsausbildung:16` |
 
 ## Events
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 388" width="657" height="388" role="img" aria-labelledby="t d" data-machine="ui-d2-erpressung-victim-dialog" data-body="0 74 657 314">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 388" width="657" height="388" role="img" aria-labelledby="t d" data-machine="ui-d2-erpressung-victim-dialog" data-key="7028c2ba004c" data-body="0 74 657 314">
 <title id="t">Erpressung (blackmail) confirmation dialog</title><desc id="d">The player has picked a victim and is asked whether to go through with the Erpressung (blackmail). d2_RunErpressungDialog calls this after the choice. Accepting rolls the evidence against a random number below 8: with enough evidence action 0x45, HE_ERPRESSUNG, starts with the player as blackmailer; otherwise the attempt costs favor and 2 action points. The form is privillegien\erpressung2. The machine id says victim, but the dialog belongs to the blackmailer.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 562" width="572" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-image-crossfade-gold" data-body="0 74 572 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 572 562" width="572" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-image-crossfade-gold" data-key="233ab6ddb5f5" data-body="0 74 572 488">
 <title id="t">Image cross fade element (GOLD)</title><desc id="d">GOLD only. A GUI element of kind 0x44 blends a picture over a saved background in steps of 8, holds the finished picture for a few more frames, then frees itself. No resource in the shipped GFX archive has kind 0x44, so the element is never created.</desc>
 <style>
 .fa-bg{fill:#0a1130}

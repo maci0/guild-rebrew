@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) obj)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunResourceSuchen.c",
       "function": "he_RunResourceSuchen",
       "module": "GOLDTL",
       "va": "0x00572a50",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartResourceSuchen.c",
       "function": "he_StartResourceSuchen",
       "module": "GOLDTL",
       "va": "0x005729e0",
@@ -126,14 +124,14 @@
         "gm_AddTime"
       ],
       "doc": "The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
-      "src": "he_StartResourceSuchen.c:22"
+      "src": "he_StartResourceSuchen:5"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "tick",
       "doc": "The first scheduler call does no work; the search only starts counting from the second call.",
-      "src": "he_RunResourceSuchen.c:42"
+      "src": "he_RunResourceSuchen:17"
     },
     {
       "from": "s1",
@@ -144,7 +142,7 @@
         "he_FreeAction"
       ],
       "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
-      "src": "he_RunResourceSuchen.c:125"
+      "src": "he_RunResourceSuchen:100"
     },
     {
       "from": "s1",
@@ -155,7 +153,7 @@
         "gm_CompareGameTime"
       ],
       "doc": "The workers are still searching. The due time is not reached.",
-      "src": "he_RunResourceSuchen.c:46"
+      "src": "he_RunResourceSuchen:21"
     },
     {
       "from": "s1",
@@ -166,7 +164,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "Building id at +0xac no longer resolves.",
-      "src": "he_RunResourceSuchen.c:51"
+      "src": "he_RunResourceSuchen:26"
     },
     {
       "from": "s1",
@@ -189,7 +187,7 @@
         "he_FreeAction"
       ],
       "doc": "Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8.",
-      "src": "he_RunResourceSuchen.c:63"
+      "src": "he_RunResourceSuchen:38"
     },
     {
       "from": "s1",
@@ -204,7 +202,7 @@
         "he_FreeAction"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
-      "src": "he_RunResourceSuchen.c:116"
+      "src": "he_RunResourceSuchen:91"
     },
     {
       "from": "sm1",
@@ -218,26 +216,26 @@
         "he_FreeAction"
       ],
       "doc": "The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed.",
-      "src": "he_RunResourceSuchen.c:128"
+      "src": "he_RunResourceSuchen:103"
     },
     {
       "from": "s0",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen.c:126"
+      "src": "he_RunResourceSuchen:101"
     },
     {
       "from": "s1",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen.c:126"
+      "src": "he_RunResourceSuchen:101"
     }
   ],
   "notes": [
     "The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.",
-    "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:54).",
+    "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen:29).",
     "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
     "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
     "he_StartResourceSuchen: GOLD 0x0056a600, GOLDDE 0x0056a360, GOLDTL 0x005729e0 and GOLDDETL 0x00558970. he_RunResourceSuchen: GOLD 0x0056a670, GOLDDE 0x0056a3d0, GOLDTL 0x00572a50 and GOLDDETL 0x005589e0."

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 756" width="1360" height="756" role="img" aria-labelledby="t d" data-machine="d3-object-supermap-flags" data-body="0 74 1360 682">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 756" width="1360" height="756" role="img" aria-labelledby="t d" data-machine="d3-object-supermap-flags" data-key="df14d92884c9" data-body="0 74 1360 682">
 <title id="t">Scene object supermap flags (GOLD)</title><desc id="d">In GOLD, byte +0x212 of a scene object carries a two-bit transient layer (bits 2 and 3) and a blocked bit (0x10). d3_ProjectObjectToSupermap leaves an object out of the supermap when its layer shares a bit with the supermap's layer mask (+0x30) and it is not blocked; d3_ExpandObjectBounds likewise counts only objects with layer 0 or the blocked bit. Scripts set both through the SetTransient and SetBlocked commands.</desc>
 <style>
 .fa-bg{fill:#0a1130}

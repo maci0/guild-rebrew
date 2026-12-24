@@ -9,7 +9,6 @@
   "stateVar": "0x01463590 (pixel pointer)",
   "sources": [
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_LockDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041dec0",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_LockDrawingBufferWithWait",
       "module": "GOLD",
       "va": "0x0041df80",
@@ -25,7 +23,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_UnlockDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041e050",
@@ -33,7 +30,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "d3_LockSurface",
       "module": "GOLD",
       "va": "0x0041de30",
@@ -117,7 +113,7 @@
         "ret = 1"
       ],
       "doc": "Memory buffer modes need no lock: the pointer is the engine's own frame buffer.",
-      "src": "Dd_vesa.c:2888"
+      "src": "dd_LockDrawingBuffer:8"
     },
     {
       "from": "unlocked",
@@ -128,7 +124,7 @@
         "ret = 1"
       ],
       "doc": "GDI mode: when a DIB section exists its pointer is used with negative pitch and row step, because Windows DIBs are stored bottom row first; otherwise the memory buffer is used.",
-      "src": "Dd_vesa.c:2893"
+      "src": "dd_LockDrawingBuffer:13"
     },
     {
       "from": "unlocked",
@@ -140,7 +136,7 @@
         "d3_LockSurface"
       ],
       "doc": "Surface modes: dd_LockDrawingBuffer calls dd_LockPrimarySurface, the WithWait variant calls d3_LockSurface with flags 0.",
-      "src": "Dd_vesa.c:2907"
+      "src": "dd_LockDrawingBuffer:27"
     },
     {
       "from": "unlocked",
@@ -150,7 +146,7 @@
         "ret = 0"
       ],
       "doc": "An unknown display mode cannot be locked.",
-      "src": "Dd_vesa.c:2911"
+      "src": "dd_LockDrawingBuffer:31"
     },
     {
       "from": "locking",
@@ -161,7 +157,7 @@
         "ret = 1"
       ],
       "doc": "The surface memory is mapped and its pointer stored.",
-      "src": "Dd_vesa.c:2909"
+      "src": "dd_LockDrawingBuffer:29"
     },
     {
       "from": "locking",
@@ -171,25 +167,25 @@
         "ret = 0"
       ],
       "doc": "The lock failed, so the caller must skip drawing this frame. The stored pointer is 0.",
-      "src": "Dd_vesa.c:2909"
+      "src": "dd_LockDrawingBuffer:29"
     },
     {
       "from": "locked",
       "to": "unlocked",
       "event": "unlock",
       "doc": "In modes 1 and 3 the surface is unlocked (vtable slot 32); in modes 0 to 4 the pixel pointer is then set to 0. For a mode above 4 nothing happens and the pointer stays.",
-      "src": "Dd_vesa.c:2964"
+      "src": "dd_UnlockDrawingBuffer:10"
     },
     {
       "from": "unlocked",
       "to": "unlocked",
       "event": "unlock",
       "doc": "With a null pixel pointer the unlock call does nothing.",
-      "src": "Dd_vesa.c:2959"
+      "src": "dd_UnlockDrawingBuffer:5"
     }
   ],
   "notes": [
-    "dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (Dd_vesa.c:2968, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.",
+    "dd_UnlockDrawingBuffer clears the pixel pointer for modes 0 to 4 (dd_UnlockDrawingBuffer:14, reached by fall-through from the surface unlock), so 'unlocked' is the stored value 0 in every valid mode.",
     "A second lock call while locked is not guarded by these functions.",
     "All four functions are RELOC in GOLD; no GoldTL or GOLDDETL address is recorded for them."
   ]

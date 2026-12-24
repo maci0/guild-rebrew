@@ -37,24 +37,24 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Nothing to send | `0` | initial | No command is on its way to the server. |  |
 | Sending |  | normal | A command is being written to the socket and may need several calls. |  |
-| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (net.c:919). |  |
+| Connection gone |  | final | The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend:6). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `net.c:922` |
-| 1 | Nothing to send | arm |  | Sending | The next request of the player's client is handed to the network unit. | `tx = 0` |  | `command.c:2294` |
-| 2 | Sending | call | `n == -1 && would_block` | Sending | The socket is full right now. The same bytes are tried again later. | `ret = 0` |  | `net.c:929` |
-| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `net.c:932` |
-| 4 | Sending | call | `tx + n == len` | Nothing to send | The whole command went out and is counted in the statistics. | `tx = 0`<br>`sent++`<br>`ret = 0` | `nt_RecordPacketStats` | `net.c:938` |
-| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `net.c:936` |
+| 0 | Nothing to send | call |  | Nothing to send | Nothing is queued for the server. | `ret = 0` |  | `nt_FlushSend:9` |
+| 1 | Nothing to send | arm |  | Sending | The next request of the player's client is handed to the network unit. | `tx = 0` |  | `cm_FlushCommandQueue:26` |
+| 2 | Sending | call | `n == -1 && would_block` | Sending | The socket is full right now. The same bytes are tried again later. | `ret = 0` |  | `nt_FlushSend:16` |
+| 3 | Sending | call | `n == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `nt_FlushSend:19` |
+| 4 | Sending | call | `tx + n == len` | Nothing to send | The whole command went out and is counted in the statistics. | `tx = 0`<br>`sent++`<br>`ret = 0` | `nt_RecordPacketStats` | `nt_FlushSend:25` |
+| 5 | Sending | call |  | Sending | Only part of the command went out. | `tx += n`<br>`ret = 0` |  | `nt_FlushSend:23` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `arm` | Command provided | cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (command.c:2294). |
+| `arm` | Command provided | cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (cm_FlushCommandQueue:26). |
 | `call` | nt_FlushSend() | Called from cm_FlushCommandQueue. |
 
 ## Variables
@@ -77,6 +77,6 @@ stateDiagram-v2
 
 ## Notes
 
-- cm_FlushCommandQueue (command.c:2269) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.
-- nt_SentBytes grows by every send result (net.c:937).
-- The server build's nt_Send (net.c:557) has the same flow and is discarded at link time.
+- cm_FlushCommandQueue (cm_FlushCommandQueue:1) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.
+- nt_SentBytes grows by every send result (nt_FlushSend:24).
+- The server build's nt_Send (nt_Send:1) has the same flow and is discarded at link time.

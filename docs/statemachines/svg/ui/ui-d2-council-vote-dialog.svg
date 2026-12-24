@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 586" width="422" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-council-vote-dialog" data-body="0 74 422 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 586" width="422" height="586" role="img" aria-labelledby="t d" data-machine="ui-d2-council-vote-dialog" data-key="33b9060590fd" data-body="0 74 422 512">
 <title id="t">Council vote dialog</title><desc id="d">Vote prompt during a council session cutscene. Three list items and a countdown gauge; when the gauge runs out the AI comparison of the two candidates is used as the vote.</desc>
 <style>
 .fa-bg{fill:#0a1130}

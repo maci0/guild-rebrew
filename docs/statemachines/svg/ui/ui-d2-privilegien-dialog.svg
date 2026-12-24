@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 614" width="1150" height="614" role="img" aria-labelledby="t d" data-machine="ui-d2-privilegien-dialog" data-body="0 74 1150 540">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 614" width="1150" height="614" role="img" aria-labelledby="t d" data-machine="ui-d2-privilegien-dialog" data-key="055dabc43a51" data-body="0 74 1150 540">
 <title id="t">Privilegien (office privileges) list</title><desc id="d">List of the privileges the local player may use. Mode 2 lists the player's own privileges; mode 10 lists those the player may use through another office holder who is under the player's influence (action 0x45). Clicking a privilege hides the list and runs that privilege through gm_CheckPrivilege.</desc>
 <style>
 .fa-bg{fill:#0a1130}

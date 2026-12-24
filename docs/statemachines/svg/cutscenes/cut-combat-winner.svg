@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" width="760" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-winner" data-body="0 74 760 438">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" width="760" height="512" role="img" aria-labelledby="t d" data-machine="cut-combat-winner" data-key="1f3a67cb9483" data-body="0 74 760 438">
 <title id="t">Deciding a battle</title><desc id="d">Finds the side that has lost a battle. A side loses when none of its fighters can stand, and the attacked side also loses when the aggressor holds every conquest point. The loser then gives up on all machines.</desc>
 <style>
 .fa-bg{fill:#0a1130}

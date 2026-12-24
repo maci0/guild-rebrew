@@ -8,21 +8,18 @@
   "summary": "Byte +0x85 of the character remembers the started byte (+0x6c) of the animation for which the action's completion callback already ran. ch_ExecuteAction calls the callback once per attached animation, when the animation frame reaches the entry's threshold.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/character.c",
       "function": "ch_ExecuteAction",
       "module": "GOLDTL",
       "va": "0x004054b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_AttachAni.c",
       "function": "ch_AttachAni",
       "module": "GOLDTL",
       "va": "0x00404dc0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_CheckAniMorph.c",
       "function": "ch_CheckAniMorph",
       "module": "GOLDDETL",
       "va": "0x00403af0",
@@ -101,7 +98,7 @@
       "actions": [
         "fired = 1"
       ],
-      "src": "character.c:275",
+      "src": "ch_ExecuteAction:17",
       "doc": "The animation reached the frame the action asked for, so the game calls the action's completion callback once."
     },
     {
@@ -111,7 +108,7 @@
       "actions": [
         "fired = 0"
       ],
-      "src": "character.c:271",
+      "src": "ch_ExecuteAction:13",
       "doc": "The animation has not reached the callback frame yet, or there is nothing to call, so nothing fires."
     },
     {
@@ -121,7 +118,7 @@
       "actions": [
         "fired = 0"
       ],
-      "src": "character.c:273",
+      "src": "ch_ExecuteAction:15",
       "doc": "The callback already ran for this animation, so the frame check is skipped."
     },
     {
@@ -131,7 +128,7 @@
       "actions": [
         "fired = 0"
       ],
-      "src": "ch_AttachAni.c:72",
+      "src": "ch_AttachAni:48",
       "doc": "A new animation was attached, so the callback may fire again for it."
     },
     {
@@ -141,7 +138,7 @@
       "actions": [
         "fired = 0"
       ],
-      "src": "ch_CheckAniMorph.c:151",
+      "src": "ch_CheckAniMorph:119",
       "doc": "A new animation replaced one whose callback never fired. The latch stays open."
     }
   ],

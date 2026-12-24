@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 653 590" width="653" height="590" role="img" aria-labelledby="t d" data-machine="server-save-relay" data-body="0 74 653 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 653 590" width="653" height="590" role="img" aria-labelledby="t d" data-machine="server-save-relay" data-key="718fb1992a71" data-body="0 74 653 516">
 <title id="t">Savegame relay to one client</title><desc id="d">For each slot with flag 4 the server sends the uploaded savegame: one command 8 with the total size, then one command 9 with 0x80 bytes per loop pass. The slot's offset in srv_DownloadState.slots tracks the progress. Flag 4 is cleared when the offset reaches the total size.</desc>
 <style>
 .fa-bg{fill:#0a1130}

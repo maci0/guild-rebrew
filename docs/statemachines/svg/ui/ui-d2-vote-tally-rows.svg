@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481 346" width="481" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-vote-tally-rows" data-body="0 74 481 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481 346" width="481" height="346" role="img" aria-labelledby="t d" data-machine="ui-d2-vote-tally-rows" data-key="14085c8785c4" data-body="0 74 481 272">
 <title id="t">Council vote tally rows</title><desc id="d">Three rows of vote markers in the council vote window. A reset writes the three row labels and clears the counters; each cast vote adds one marker (image 0x4df) to its row, 10 pixels right of the previous one.</desc>
 <style>
 .fa-bg{fill:#0a1130}

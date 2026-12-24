@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunSpecialOffices.c",
       "function": "he_RunSpecialOffices",
       "module": "GOLDTL",
       "va": "0x0057baa0",
@@ -77,7 +76,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Rulers whose term has run out are retired. The next step follows two hours later.",
-      "src": "he_RunSpecialOffices.c:25"
+      "src": "he_RunSpecialOffices:10"
     },
     {
       "from": "s1",
@@ -90,7 +89,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Historical office holders enter the game. The next step follows two hours later.",
-      "src": "he_RunSpecialOffices.c:30"
+      "src": "he_RunSpecialOffices:15"
     },
     {
       "from": "s2",
@@ -103,7 +102,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Special office candidates are nominated. sim_SetSyncParams(0x16, 0, 0) sets the due time to 22:00 of the same day.",
-      "src": "he_RunSpecialOffices.c:35"
+      "src": "he_RunSpecialOffices:20"
     },
     {
       "from": "s3",
@@ -116,7 +115,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The special office is vacated. sim_SetSyncParams(6, 5, 0) and the day increment set the due time to 06:05 of the next day.",
-      "src": "he_RunSpecialOffices.c:41"
+      "src": "he_RunSpecialOffices:26"
     },
     {
       "from": "s4",
@@ -129,7 +128,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Special offices are assigned. sim_SetSyncParams(0xa, 0, 0) sets the due time to 10:00 of the same day, where the cycle starts again.",
-      "src": "he_RunSpecialOffices.c:46"
+      "src": "he_RunSpecialOffices:31"
     }
   ],
   "notes": [

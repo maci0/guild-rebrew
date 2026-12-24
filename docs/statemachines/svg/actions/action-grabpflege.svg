@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 580" width="1137" height="580" role="img" aria-labelledby="t d" data-machine="action-grabpflege" data-body="0 74 1137 506">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 580" width="1137" height="580" role="img" aria-labelledby="t d" data-machine="action-grabpflege" data-key="e92250d84d32" data-body="0 74 1137 506">
 <title id="t">Grabpflege (grave care) action</title><desc id="d">Runs action kind 0x8d, Grabpflege (tend a grave on the Friedhof, the cemetery). While action_state is 0 and the cemetery is open, each call adds care progress for the elapsed minutes and reduces the time budget at +0xb8. When the budget is used up, the grave is full, or a participant is missing, the same call writes -1, books the progress, informs the house and frees the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

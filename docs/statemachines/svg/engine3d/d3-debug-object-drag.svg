@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 642" width="1104" height="642" role="img" aria-labelledby="t d" data-machine="d3-debug-object-drag" data-body="0 74 1104 568">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1104 642" width="1104" height="642" role="img" aria-labelledby="t d" data-machine="d3-debug-object-drag" data-key="a87cc71922f3" data-body="0 74 1104 568">
 <title id="t">Debug object mouse drag</title><desc id="d">Developer tool: with a debug node selected (d3_DebugSelectedNode), holding the left mouse button rotates it and holding the right button moves it, relative to the debug camera chosen by d3_DebugLightAxisMode. Each button has a drag flag. The first held frame only records the cursor, later frames apply the cursor delta. Releasing a button ends the drag and recomputes the scene lighting.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1115 736" width="1115" height="736" role="img" aria-labelledby="t d" data-machine="ui-d2-message-box" data-body="0 74 1115 662">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1115 736" width="1115" height="736" role="img" aria-labelledby="t d" data-machine="ui-d2-message-box" data-key="4b6f7f150e03" data-body="0 74 1115 662">
 <title id="t">Modal message box</title><desc id="d">Generic modal message box. The flag word picks the form, the frame mask, an optional progress gauge and an optional timeout. Button action 2 returns 1, button action 1 returns 0, a right click closes with the current result. A global lock stops a second box from opening while one runs.</desc>
 <style>
 .fa-bg{fill:#0a1130}

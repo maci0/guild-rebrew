@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1211 1434" width="1211" height="1434" role="img" aria-labelledby="t d" data-machine="gm-alloc-spieler-sequence" data-body="0 74 1211 1360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1211 1434" width="1211" height="1434" role="img" aria-labelledby="t d" data-machine="gm-alloc-spieler-sequence" data-key="05b8155cedea" data-body="0 74 1211 1360">
 <title id="t">gm_AllocSpieler creation sequence</title><desc id="d">Builds a new character in a slot. After the common fields, the path depends on the requested role: a preset citizen, a new dynasty head, a person generated from tables when no parent pair is known, or a child that inherits from mother and father.</desc>
 <style>
 .fa-bg{fill:#0a1130}

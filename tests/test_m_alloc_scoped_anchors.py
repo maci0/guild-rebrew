@@ -59,7 +59,7 @@ EXPECTED = {
             ("GOLDDE", "0x00414c60"),
         ]
     },
-    "Units/d3/d3e_RegisterSceneEvent.c": {
+    "Units/d3/d3_event.c": {
         "d3e_RegisterSceneEvent": [
             ("GOLD", "0x0043e820"),
             ("GOLDTL", "0x0043b660"),
@@ -222,7 +222,7 @@ EXPECTED = {
             ("GOLDTL", "0x00424270"),
         ]
     },
-    "DieGildeAddOn/game/rt_AllocRoutePoint.c": {
+    "DieGildeAddOn/auxillary/routes.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
@@ -368,7 +368,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     expectations = {
         "Units/d8_vesa/d8_vesa.c": ("#include <string.h>", "memmove("),
         "Units/d3_tools/d3_tools.c": ("#include <stdlib.h>", "rand()"),
-        "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
+        "Units/d3/d3_event.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
         "Units/script/script.c": ("#include <string.h>", "memset("),
         "DieGildeAddOn/game/hmt_CreateBinaryFile.c": (
@@ -376,7 +376,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
             "GetPrivateProfileStringA(",
         ),
         "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
-        "DieGildeAddOn/game/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+        "DieGildeAddOn/auxillary/routes.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
         text = (DEVELOP / name).read_text(encoding="latin-1")

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "ai_PlanGoodIngredients",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
       "module": "GOLDTL",
       "va": "0x004868d0",
       "status": "RELOC",
@@ -18,7 +17,6 @@
     },
     {
       "function": "ai_CollectBuildingGoodsPlan",
-      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
       "module": "GOLDTL",
       "va": "0x004849b0",
       "status": "RELOC",
@@ -26,7 +24,6 @@
     },
     {
       "function": "ai_CollectGoodsResources",
-      "file": "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c",
       "module": "GOLDTL",
       "va": "0x00485650",
       "status": "RELOC",
@@ -90,7 +87,7 @@
       "actions": [
         "rank = 0x21"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:117",
+      "src": "ai_CollectBuildingGoodsPlan:62",
       "doc": "A production building's request row starts at 0x21."
     },
     {
@@ -100,7 +97,7 @@
       "actions": [
         "rank = 0x81"
       ],
-      "src": "ai_CollectGoodsResources.c:64",
+      "src": "ai_CollectGoodsResources:29",
       "doc": "A weapon or armor request starts at 0x81, behind every production ingredient."
     },
     {
@@ -127,7 +124,7 @@
     }
   ],
   "notes": [
-    "The same minimum is applied to plan_index of a plan row that makes the ingredient (0x00486a2e). ai_CollectBuildingGoodsPlan.c:377 sets plan_index to the row's own rank before that.",
-    "state_30 has no consumer outside these functions. Of the 16 C files that use ai_ResourceRequests, only ai_CollectBuildingGoodsPlan, ai_CollectGoodsResources and ai_PlanGoodIngredients name state_30; ai_CalcMeisterLager.c:156 and ai_CalcMeisterDiebe.c:119 copy whole records into the debug snapshot ai_MeisterDebugState.lights. In the native code of the users (GOLDTL 0x0047e270, 0x0047ebc0, 0x0047f6b0, 0x004813b0, 0x00483480, 0x00483f20, 0x00489a70, 0x0048c5b0) the only absolute access to ai_ResourceRequests+0x30 (0x0100b0f0) is the reset at 0x00484b85. The rank only feeds the minimum in ai_PlanGoodIngredients and the debug view."
+    "The same minimum is applied to plan_index of a plan row that makes the ingredient (0x00486a2e). ai_CollectBuildingGoodsPlan:322 sets plan_index to the row's own rank before that.",
+    "state_30 has no consumer outside these functions. Of the 16 C files that use ai_ResourceRequests, only ai_CollectBuildingGoodsPlan, ai_CollectGoodsResources and ai_PlanGoodIngredients name state_30; ai_CalcMeisterLager:93 and ai_CalcMeisterDiebe:42 copy whole records into the debug snapshot ai_MeisterDebugState.lights. In the native code of the users (GOLDTL 0x0047e270, 0x0047ebc0, 0x0047f6b0, 0x004813b0, 0x00483480, 0x00483f20, 0x00489a70, 0x0048c5b0) the only absolute access to ai_ResourceRequests+0x30 (0x0100b0f0) is the reset at 0x00484b85. The rank only feeds the minimum in ai_PlanGoodIngredients and the debug view."
   ]
 }

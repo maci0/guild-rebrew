@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
       "function": "he_RunEvent053",
       "module": "GOLDTL",
       "va": "0x005505b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_InitEvent053.c",
       "function": "he_InitEvent053",
       "module": "GOLDTL",
       "va": "0x00550560",
@@ -84,7 +82,7 @@
         "cm_RequestTransferCurrencyNoKill",
         "he_FreeAction"
       ],
-      "src": "he_RunEvent053.c:86"
+      "src": "he_RunEvent053:53"
     },
     {
       "from": "cancelled",
@@ -93,7 +91,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent053.c:51",
+      "src": "he_RunEvent053:18",
       "doc": "The cancelled event is released without paying anyone."
     },
     {
@@ -101,13 +99,13 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2.",
-      "src": "he_RunEvent053.c:50"
+      "src": "he_RunEvent053:17"
     }
   ],
   "notes": [
     "Addresses: GOLD 0x00548600, GOLDDE 0x005483f0, GOLDTL 0x005505b0 and GOLDDETL 0x00536a10.",
     "A state of -1 is not special here: it runs the event like state 0.",
-    "he_InitEvent053 sets +0xb0 = -1, copies the 14-byte time at +0x44 to +0x52, adds gm_RandomMod(4) + 2 to the short at +0x56 and writes action_state = 0 (he_InitEvent053.c:12).",
+    "he_InitEvent053 sets +0xb0 = -1, copies the 14-byte time at +0x44 to +0x52, adds gm_RandomMod(4) + 2 to the short at +0x56 and writes action_state = 0 (he_InitEvent053:3).",
     "cm_RequestTransferCurrencyNoKill takes the receiver first. The call passes (slot entity id, -1, town, amount), so the dynasties receive the money and nobody is charged."
   ]
 }

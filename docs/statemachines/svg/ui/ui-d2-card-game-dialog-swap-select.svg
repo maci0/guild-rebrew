@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 755 752" width="755" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog-swap-select" data-body="0 74 755 678">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 755 752" width="755" height="752" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog-swap-select" data-key="181ae57d69e6" data-body="0 74 755 678">
 <title id="t">Card game dialog: exchange toggles</title><desc id="d">The two card toggle buttons of the exchange step. Clicking one inverts it and clears the other; the swap button is enabled while one is set.</desc>
 <style>
 .fa-bg{fill:#0a1130}

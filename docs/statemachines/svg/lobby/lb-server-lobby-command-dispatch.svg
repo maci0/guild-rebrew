@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 703" width="956" height="703" role="img" aria-labelledby="t d" data-machine="lb-server-lobby-command-dispatch" data-body="0 74 956 629">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 703" width="956" height="703" role="img" aria-labelledby="t d" data-machine="lb-server-lobby-command-dispatch" data-key="27e19868dcbf" data-body="0 74 956 629">
 <title id="t">Server lobby request dispatch (command 0x5f)</title><desc id="d">While a connection is in the lobby, the server passes every packet of type 0x5f to lb_ExLobbyServerCommand. The dword at +0x10 selects one of seven lobby requests: player list, ready status, join, leave, record change, entry query and chat.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_PlanGoodIngredients",
-      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
       "module": "GOLDTL",
       "va": "0x004868d0",
       "status": "RELOC",

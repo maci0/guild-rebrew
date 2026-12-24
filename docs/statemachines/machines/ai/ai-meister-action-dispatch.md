@@ -65,7 +65,7 @@ stateDiagram-v2
 | 6 | any state | dispatch | `kind == 0x8c` | Group job sent | Raw material search (Rohstoffsuchen, 0x8c): a group message with the goods id only. | `sent = 1`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `cm_SendCopyEntityData` | `0x004884a7` |
 | 7 | any state | dispatch | `!running` | New action started | No action for these goods is running, so a new one is requested. Kind 4 names the workshop and a source, kind 8 the workshop and a store, kind 3 both stores. | `sent = 1`<br>`calls++` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` | `0x004886a8` |
 | 8 | any state | dispatch |  | Workers attached | The action is running; idle workers are assigned to it up to the quota. | `sent = 0`<br>`assigned += min(free_workers, quota)`<br>`calls++` | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `he_AssignActionSlot` | `0x0048886b` |
-| 9 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions.c:32` |
+| 9 | any state | cancel |  | Workers withdrawn | For each running action of the kind whose goods plan lacks the keep bit (bit 8 for kinds 3 and 4, bit 0x10 for kind 8) the workers assigned to it are released. |  | `he_StartHandlungSearch` `he_fn_Handlung` `he_AssignActionSlot` | `ai_CancelBlockedActions:8` |
 
 ## Events
 
@@ -99,6 +99,6 @@ stateDiagram-v2
 
 - ai_DispatchMeisterAction: GOLD 0x004889e0, GOLDTL 0x00487f90, GOLDDETL 0x00476e60. Confirmed in the GOLDTL disassembly: the kind tests (0x28, 0x14, 0x15, 0x8c, then 4, 8, 3), the callee order in each branch, the writes to ctx[7] (+0x1c) and ctx[8] (+0x20), and the he_AssignActionSlot loop at the end.
 - Read from the C body only: the message field offsets. The quota formula (ctx[6] / ctx[5], plus ctx[6] % ctx[5] when ctx[5] > 1 and ctx[7] == 0) and the worker filter (same home building, alive byte +0x165, no current job +0x17c, located in the home building) were checked natively in the 0x14 and attach paths (0x00488272-0x004882c3, 0x004887ae-0x00488885). The attach path for kinds 3, 4 and 8 omits the location test (+0x184), so workers away from the building are attached too.
-- In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions.c:39). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.
+- In ai_CancelBlockedActions the C sets 'found' when the plan flag is NOT set (ai_CancelBlockedActions:15). The function is RELOC in GOLDTL and GOLDDETL. The in game meaning of plan bits 8 and 0x10 is described in the ai-master-production machines.
 - The job names come from the handlers of the action kinds, documented in the actions slice.
 - Callers by source search: ai_PlanMasterProduction, ai_RunResourceMaster, ai_RunWorkshopMaster, ai_StartMeisterProduction, ai_UpdateMeisterBuilding.

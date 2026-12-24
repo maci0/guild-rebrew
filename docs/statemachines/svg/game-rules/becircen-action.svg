@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 882" width="978" height="882" role="img" aria-labelledby="t d" data-machine="becircen-action" data-body="0 74 978 808">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 978 882" width="978" height="882" role="img" aria-labelledby="t d" data-machine="becircen-action" data-key="4a7f4e094f2b" data-body="0 74 978 808">
 <title id="t">Becircen action</title><desc id="d">Becircen (charm) raises a target's favor toward the actor for 1 to 5 points. NPCs apply it from the request. The player opens a target picker whose callback d2_ShowBecircenDialog finishes the action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

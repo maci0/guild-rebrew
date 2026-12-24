@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 558" width="611" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-message-filter-dialog" data-body="0 74 611 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 611 558" width="611" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-message-filter-dialog" data-key="1d8792187ef4" data-body="0 74 611 484">
 <title id="t">Message filter dialog</title><desc id="d">Modal dialog with nine check boxes for message types 0x605 to 0x60d. A right click or the Escape key closes it and writes every box to d2_ToggleMessageFilterFlag.</desc>
 <style>
 .fa-bg{fill:#0a1130}

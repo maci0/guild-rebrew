@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2255 2122" width="2255" height="2122" role="img" aria-labelledby="t d" data-machine="gebaeude-room-menus-low" data-body="0 74 2255 2048">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2255 2122" width="2255" height="2122" role="img" aria-labelledby="t d" data-machine="gebaeude-room-menus-low" data-key="4f4c8afb844a" data-body="0 74 2255 2048">
 <title id="t">Room menus, room types below 0x100</title><desc id="d">Half of the room type switch in gm_RunGebaeudeVisit: which interior menu opens for room types below 0x100 (residence rooms, tavern table, church, dungeon, guard rooms, workshops).</desc>
 <style>
 .fa-bg{fill:#0a1130}

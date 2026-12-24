@@ -9,28 +9,24 @@
   "stateVar": "srv_AllPlayersSynced, srv_NextSimulationTickTime",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sim.c",
       "function": "sim_AdvanceGameClock",
       "module": "SERVER",
       "va": "0x100155c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sim.c",
       "function": "sim_SetSyncParams",
       "module": "SERVER",
       "va": "0x10015690",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_ExSysMessage",
       "module": "SERVER",
       "va": "0x1000efb0",
@@ -214,7 +210,7 @@
       "to": "stopped",
       "event": "pass",
       "guard": "shutdown",
-      "src": "server.c:640",
+      "src": "ServerMainThread:423",
       "doc": "The host game asked the server to stop, and the thread ends."
     },
     {
@@ -222,21 +218,21 @@
       "to": "stopped",
       "event": "pass",
       "guard": "shutdown",
-      "src": "server.c:640",
+      "src": "ServerMainThread:423",
       "doc": "The host game asked the server to stop, and the thread ends."
     },
     {
       "from": "waiting",
       "to": "sync-check",
       "event": "pass",
-      "src": "server.c:649",
+      "src": "ServerMainThread:432",
       "doc": "A new pass starts while the clock is stopped."
     },
     {
       "from": "running",
       "to": "sync-check",
       "event": "pass",
-      "src": "server.c:649",
+      "src": "ServerMainThread:432",
       "doc": "A new pass starts while the clock runs."
     },
     {
@@ -246,14 +242,14 @@
       "actions": [
         "hold = 1"
       ],
-      "src": "server.c:665",
+      "src": "ServerMainThread:448",
       "doc": "Only some clients have reached the sync point, so the clock is held until the rest arrive."
     },
     {
       "from": "sync-check",
       "to": "failed",
       "guard": "any_sync_held && !put_ok",
-      "src": "server.c:678",
+      "src": "ServerMainThread:461",
       "doc": "A held sync command could not be returned to its client."
     },
     {
@@ -270,7 +266,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "Log \"Usefull Sync\". Flag 0x40 is cleared and the command stored at slot + 0x264154 is queued back to its own slot.",
-      "src": "server.c:675"
+      "src": "ServerMainThread:458"
     },
     {
       "from": "sync-check",
@@ -278,21 +274,21 @@
       "actions": [
         "hold = 0"
       ],
-      "src": "server.c:659",
+      "src": "ServerMainThread:442",
       "doc": "No client waits at a sync point."
     },
     {
       "from": "gate",
       "to": "io",
       "guard": "!synced && hold",
-      "src": "server.c:687",
+      "src": "ServerMainThread:470",
       "doc": "The clock stays stopped while some clients still wait at a sync point."
     },
     {
       "from": "gate",
       "to": "io",
       "guard": "!synced && !all_ready",
-      "src": "server.c:700",
+      "src": "ServerMainThread:483",
       "doc": "The clock stays stopped until every client reported ready for the round."
     },
     {
@@ -305,26 +301,26 @@
         "next_tick = now"
       ],
       "doc": "Flag 0x20 is cleared on every connected slot.",
-      "src": "server.c:704"
+      "src": "ServerMainThread:487"
     },
     {
       "from": "gate",
       "to": "io",
       "guard": "hold || next_tick > now",
-      "src": "server.c:713",
+      "src": "ServerMainThread:496",
       "doc": "It is not yet time for the next game minute, or clients wait at a sync point."
     },
     {
       "from": "gate",
       "to": "advance",
-      "src": "server.c:717",
+      "src": "ServerMainThread:500",
       "doc": "The tick interval has passed and one game minute goes by."
     },
     {
       "from": "advance",
       "to": "failed",
       "guard": "!put_ok",
-      "src": "server.c:737",
+      "src": "ServerMainThread:520",
       "doc": "The new clock time could not be queued to a client."
     },
     {
@@ -341,7 +337,7 @@
         "sim_SetSyncParams"
       ],
       "doc": "Round end. Every connected slot gets command 0x20 sub 2. The dword at +0x11 is 1 for the first connected slot and 0 for the others. gm_CurrentYear is incremented and sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0) sets the hour word to 6.",
-      "src": "server.c:744"
+      "src": "ServerMainThread:527"
     },
     {
       "from": "advance",
@@ -349,7 +345,7 @@
       "actions": [
         "next_tick += tick_ms"
       ],
-      "src": "server.c:774",
+      "src": "ServerMainThread:557",
       "doc": "A normal minute within the day. The next tick is scheduled."
     },
     {
@@ -361,7 +357,7 @@
         "ProcessSendData",
         "cm_ProcessCommandQueue"
       ],
-      "src": "server.c:777",
+      "src": "ServerMainThread:560",
       "doc": "Network transfer or command execution failed."
     },
     {
@@ -373,7 +369,7 @@
         "ProcessSendData",
         "cm_ProcessCommandQueue"
       ],
-      "src": "server.c:797",
+      "src": "ServerMainThread:580",
       "doc": "The pass ends with the clock running."
     },
     {
@@ -384,15 +380,15 @@
         "ProcessSendData",
         "cm_ProcessCommandQueue"
       ],
-      "src": "server.c:797",
+      "src": "ServerMainThread:580",
       "doc": "The pass ends with the clock stopped until all clients are ready."
     }
   ],
   "notes": [
-    "Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (command.c:10300, command.c:10304).",
+    "Flag 0x20 is set by system message sub command 1 and flag 0x40 by sub command 0xe (SERVER.cm_ExSysMessage:5, SERVER.cm_ExSysMessage:9).",
     "The tick time comparison is unsigned in the code. The simulator compares signed 32 bit values.",
     "After a round end srv_AllPlayersSynced is 0 again, so the next round starts only when every slot sent system message 1 again.",
-    "The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (command.c:10398). See ls-net-sync-flags in the loadsave slice.",
+    "The client reads the dword of command 0x20 sub 2 to set bit 8 or bit 0x10 of nt_NetSyncFlags (cm_ExSysMessage:40). See ls-net-sync-flags in the loadsave slice.",
     "SERVERDE sleeps 15 ms per pass."
   ]
 }

@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartRazzia.c",
       "function": "he_StartRazzia",
       "module": "GOLDTL",
       "va": "0x0054e2d0",
@@ -23,7 +22,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. Only records with this bit run the decision part of the handler."
+      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. Only records with this bit run the decision part of the handler."
     },
     {
       "name": "building_found",
@@ -51,7 +50,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -88,7 +87,7 @@
       "to": "seeded-0",
       "event": "create",
       "guard": "!host",
-      "src": "he_StartRazzia.c:30",
+      "src": "he_StartRazzia:3",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -104,7 +103,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartRazzia.c:31",
+      "src": "he_StartRazzia:4",
       "doc": "The target building no longer exists, so the handler asks for the raid to be cancelled."
     },
     {
@@ -119,7 +118,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartRazzia.c:36",
+      "src": "he_StartRazzia:9",
       "doc": "The target building exists and the raid is started."
     },
     {
@@ -132,12 +131,12 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartRazzia.c:36",
+      "src": "he_StartRazzia:9",
       "doc": "Because of the missing return a start request follows the cancel request."
     }
   ],
   "notes": [
     "Create handler registered for action kind 0x44; the per-step handler is he_RunRazzia, which owns the states after this decision.",
-    "Lines 30 to 37: the missing-building branch has no return, so both cm_SendSetHE(-1) and cm_SendSetHE(0) are sent, in that order. Which one he_RunRazzia sees last depends on command processing outside this file."
+    "he_StartRazzia:4-11: the missing-building branch has no return, so both cm_SendSetHE(-1) and cm_SendSetHE(0) are sent, in that order. Which one he_RunRazzia sees last depends on command processing outside this file."
   ]
 }

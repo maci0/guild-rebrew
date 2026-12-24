@@ -8,7 +8,6 @@
   "summary": "The loop at the heart of main_RunGameLoop. Each pass begins a round, finds the local player dynasty, synchronises the command queue, autosaves, runs the world HUD until the round end is requested, shows the round summary, and then runs the round end (clock to midnight, office elections, gm_RunRoundUpdate). It leaves when main_ExitGameLoopFlag is set, the frame loop refuses the handler, or 0x320 rounds have been counted.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
       "function": "main_RunGameLoop",
       "module": "GOLDTL",
       "va": "0x005438c0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RundenBeginn.c",
       "function": "main_RundenBeginn",
       "module": "GOLDTL",
       "va": "0x0053fc80",

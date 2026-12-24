@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3snd_UpdateVoiceQueue",
-      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateVoiceQueue.c",
       "module": "GOLDTL",
       "va": "0x004c0b40",
       "basis": "source"
@@ -122,7 +121,7 @@
         "queued = 1"
       ],
       "doc": "A sound is queued and becomes the head. The queue writer is not covered by this machine.",
-      "src": "d3snd_UpdateVoiceQueue.c:38"
+      "src": "d3snd_UpdateVoiceQueue:12"
     },
     {
       "from": "waiting",
@@ -132,7 +131,7 @@
         "queued++"
       ],
       "doc": "Another sound is queued behind the waiting head.",
-      "src": "d3snd_UpdateVoiceQueue.c:38"
+      "src": "d3snd_UpdateVoiceQueue:12"
     },
     {
       "from": "playing",
@@ -142,7 +141,7 @@
         "queued++"
       ],
       "doc": "Another sound is queued behind the playing head.",
-      "src": "d3snd_UpdateVoiceQueue.c:38"
+      "src": "d3snd_UpdateVoiceQueue:12"
     },
     {
       "from": "waiting",
@@ -157,7 +156,7 @@
         "sb_StartVoice"
       ],
       "doc": "A fanfare starts: the music is faded to silence over 2000 ms so the fanfare stands alone.",
-      "src": "d3snd_UpdateVoiceQueue.c:46"
+      "src": "d3snd_UpdateVoiceQueue:20"
     },
     {
       "from": "waiting",
@@ -168,7 +167,7 @@
         "sb_StartVoice"
       ],
       "doc": "The delay is over and the head sound starts.",
-      "src": "d3snd_UpdateVoiceQueue.c:50"
+      "src": "d3snd_UpdateVoiceQueue:24"
     },
     {
       "from": "waiting",
@@ -176,7 +175,7 @@
       "event": "update",
       "guard": "!paused && delay_over",
       "doc": "The head has no usable sample. It is marked as started so that it is removed on a later update.",
-      "src": "d3snd_UpdateVoiceQueue.c:55"
+      "src": "d3snd_UpdateVoiceQueue:29"
     },
     {
       "from": "playing",
@@ -191,14 +190,14 @@
         "m_FreeTracked"
       ],
       "doc": "The head sound has finished. Its voice is released and the entry freed.",
-      "src": "d3snd_UpdateVoiceQueue.c:66"
+      "src": "d3snd_UpdateVoiceQueue:40"
     },
     {
       "from": "pop",
       "to": "empty",
       "guard": "queued == 0",
       "doc": "The last waiting sound has been played and nothing follows.",
-      "src": "d3snd_UpdateVoiceQueue.c:71"
+      "src": "d3snd_UpdateVoiceQueue:45"
     },
     {
       "from": "pop",
@@ -214,7 +213,7 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms. Here it was the last entry, the state falls through to empty.",
-      "src": "d3snd_UpdateVoiceQueue.c:73"
+      "src": "d3snd_UpdateVoiceQueue:47"
     },
     {
       "from": "pop",
@@ -230,27 +229,27 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "The entry after a fanfare is a mouse click marker. It is dropped unplayed and the music fades back in over 2000 ms.",
-      "src": "d3snd_UpdateVoiceQueue.c:73"
+      "src": "d3snd_UpdateVoiceQueue:47"
     },
     {
       "from": "pop",
       "to": "waiting",
       "doc": "The next entry becomes the head and starts waiting for its own delay.",
-      "src": "d3snd_UpdateVoiceQueue.c:69"
+      "src": "d3snd_UpdateVoiceQueue:43"
     },
     {
       "from": "waiting",
       "to": "empty",
       "guard": "queued == 0",
       "doc": "Nothing is left in the list.",
-      "src": "d3snd_UpdateVoiceQueue.c:39"
+      "src": "d3snd_UpdateVoiceQueue:13"
     }
   ],
   "notes": [
-    "While d3snd_VoiceQueuePaused is set the function returns at once (line 34). It is written by d3snd_SetVoiceQueuePaused, not covered by this machine.",
+    "While d3snd_VoiceQueuePaused is set the function returns at once (d3snd_UpdateVoiceQueue:8). It is written by d3snd_SetVoiceQueuePaused, not covered by this machine.",
     "d3snd_FanfareActive is also cleared by d3snd_StopTrackedVoices (found by grep, not modeled).",
-    "The queue clock is gm_GameTicks * 13 (line 37).",
-    "The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterpruefungPassed (0x00565350, RELOC, line 155), he_RunTitleGrantEvent (lines 131 and 162), d2_ShowTitleAward (0x0055b020, RELOC, line 165) and d2_HandleTalentLevelDialog (0x00555a80, RELOC, line 121) queue MausclickLinks_s_01 with d3snd_QueueSound(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.",
+    "The queue clock is gm_GameTicks * 13 (d3snd_UpdateVoiceQueue:11).",
+    "The callers confirm the MausclickLinks entry as an end marker: he_RunMeisterpruefungPassed (0x00565350, RELOC, he_RunMeisterpruefungPassed:119), he_RunTitleGrantEvent:98,129, d2_ShowTitleAward (0x0055b020, RELOC, d2_ShowTitleAward:142) and d2_HandleTalentLevelDialog (0x00555a80, RELOC, d2_HandleTalentLevelDialog:78) queue MausclickLinks_s_01 with d3snd_QueueSound(-7, ...) as the last entry after a fanfare and the spoken announcement. The queue drops it unplayed, so the sample itself is never heard; nothing in the code says why this sample name was chosen.",
     "Gold 0x004c02e0 and GOLDDETL 0x004ae660 share the body."
   ]
 }

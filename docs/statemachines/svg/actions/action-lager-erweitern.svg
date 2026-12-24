@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 718" width="936" height="718" role="img" aria-labelledby="t d" data-machine="action-lager-erweitern" data-body="0 74 936 644">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 718" width="936" height="718" role="img" aria-labelledby="t d" data-machine="action-lager-erweitern" data-key="d9a0eb4030a6" data-body="0 74 936 644">
 <title id="t">Lager erweitern (warehouse extension) action</title><desc id="d">Runs the Lager erweitern (extend warehouse) action. After one setup call it adds one capacity unit to the warehouse object every 15 minutes until the counter at +0xb0 runs out, then reports completion to the owning house and frees the record. Kind 0x13 is HE_LAGER_ERWEITERN (extend the warehouse) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

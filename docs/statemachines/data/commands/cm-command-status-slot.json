@@ -12,50 +12,43 @@
       "function": "cm_EnqueueClientPacket",
       "module": "GOLDTL",
       "va": "0x004c4330",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExecCommand",
       "module": "GOLDTL",
       "va": "0x004c4b00",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_InitCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c3e30",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_GetCommandStatus",
       "module": "GOLDTL",
       "va": "0x004c4450",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_GetCommandResult",
       "module": "GOLDTL",
       "va": "0x004c4480",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_AreQueuedCommandsDone",
       "module": "GOLDTL",
       "va": "0x004c44c0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_FlushPendingDataPackets",
       "module": "GOLDTL",
       "va": "0x004c4090",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -158,7 +151,7 @@
       "from": "s1",
       "to": "s0",
       "event": "enqueue",
-      "src": "command.c:2510",
+      "src": "cm_EnqueueClientPacket:33",
       "doc": "A new request takes this handle."
     },
     {
@@ -166,7 +159,7 @@
       "to": "s0",
       "event": "enqueue",
       "doc": "The handle number comes round again after 0x8000 requests and is taken by a new request. Slots are reused after 0x8000 ticks.",
-      "src": "command.c:2510"
+      "src": "cm_EnqueueClientPacket:33"
     },
     {
       "from": "s0",
@@ -176,7 +169,7 @@
         "kind = 0",
         "has_result = 0"
       ],
-      "src": "command.c:3077",
+      "src": "cm_ExecCommand:83",
       "doc": "The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise."
     },
     {
@@ -188,14 +181,14 @@
         "has_result = result_kind != 0 && result_kind != 8"
       ],
       "doc": "The handler applied the change and reports success, with a pointer to what it created if anything. Each handler writes result[0] = 1 itself. The cited line is the simplest case, cm_ChkCommandType.",
-      "src": "command.c:6760"
+      "src": "cm_ChkCommandType:10"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "handler-fail",
       "doc": "The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1.",
-      "src": "command.c:3111"
+      "src": "cm_ExecCommand:117"
     },
     {
       "from": "s2",
@@ -205,14 +198,14 @@
         "kind = result_kind",
         "has_result = result_kind != 0"
       ],
-      "src": "command.c:11589",
+      "src": "cm_SetCharacterPosition:13",
       "doc": "The handler succeeded but writes status 2, kind and result itself, so the slot looks the same as a refusal and cm_AreQueuedCommandsDone reports -1. Handlers doing this: commands 0x2e, 0x30, 0x31, 0x32, 0x33, 0x34 (kind 7), 0x36, 0x37 and 0x3e (kind 1)."
     },
     {
       "from": "s0",
       "to": "s2",
       "event": "connection-closed",
-      "src": "command.c:3015",
+      "src": "cm_ExecCommand:21",
       "doc": "The connection broke while the request was under way. It will never be answered, so it counts as failed.",
       "actions": [
         "kind = 0",
@@ -224,20 +217,20 @@
       "to": "s2",
       "event": "connection-closed",
       "doc": "The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not.",
-      "src": "command.c:3024"
+      "src": "cm_ExecCommand:30"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "reset",
-      "src": "command.c:2161",
+      "src": "cm_InitCommandQueue:27",
       "doc": "A new session starts and old handles are cleared."
     },
     {
       "from": "s2",
       "to": "s1",
       "event": "reset",
-      "src": "command.c:2161",
+      "src": "cm_InitCommandQueue:27",
       "doc": "A new session starts and old failures are forgotten."
     }
   ],
@@ -245,6 +238,6 @@
     "cm_GetCommandStatus returns the status byte, or -1 for a handle outside 0 to 0x7fff. cm_GetCommandResult returns the pointer at +6, or 0.",
     "Result kinds were collected from the handlers in command.c and the client handler files.",
     "Status 2 is ambiguous for a reader: it is written before the handler runs and stays when the handler fails.",
-    "cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (command.c:2486-2499). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0."
+    "cm_EnqueueClientPacket returns -1 and takes no slot when the connection is closed, or when the packet buffer of the next handle is still in the send buffer or still queued (cm_EnqueueClientPacket:9-22). cm_FlushPendingDataPackets gives every 128 byte fragment of a long payload its own handle with status 0."
   ]
 }

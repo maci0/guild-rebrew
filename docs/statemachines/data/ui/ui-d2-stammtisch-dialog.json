@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunStammtischDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunStammtischDialog.c",
       "module": "GOLDTL",
       "va": "0x005a1e40",
       "status": "RELOC",
@@ -115,7 +114,7 @@
         "drawn = -1",
         "view = 0"
       ],
-      "src": "d2_RunStammtischDialog.c:154",
+      "src": "d2_RunStammtischDialog:13",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -133,7 +132,7 @@
         "drawn = seated",
         "view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)"
       ],
-      "src": "d2_RunStammtischDialog.c:187",
+      "src": "d2_RunStammtischDialog:46",
       "calls": [
         "d2_SetForm",
         "d2_ClearWindowChildren",
@@ -146,7 +145,7 @@
     {
       "from": "scan",
       "to": "open",
-      "src": "d2_RunStammtischDialog.c:216",
+      "src": "d2_RunStammtischDialog:75",
       "doc": "The same persons sit at the table as before; the picture is kept."
     },
     {
@@ -156,7 +155,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunStammtischDialog.c:217",
+      "src": "d2_RunStammtischDialog:76",
       "doc": "The player closes the table view with the right mouse button."
     },
     {
@@ -164,7 +163,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunStammtischDialog.c:220",
+      "src": "d2_RunStammtischDialog:79",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -174,7 +173,7 @@
       "from": "open",
       "to": "scan",
       "event": "frame",
-      "src": "d2_RunStammtischDialog.c:219",
+      "src": "d2_RunStammtischDialog:78",
       "doc": "The view stays open and the seats are checked again next frame."
     }
   ],

@@ -8,7 +8,6 @@
   "summary": "Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). With workers selected, a row click assigns them, at most 3 trainees in total. Without a selection, a row click selects the workers already in that activity.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c",
       "function": "d2_RunWorkerTrainingDialog",
       "module": "GOLDTL",
       "va": "0x005c79a0",

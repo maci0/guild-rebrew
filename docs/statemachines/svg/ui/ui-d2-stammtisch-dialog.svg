@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 724" width="549" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-stammtisch-dialog" data-body="0 74 549 650">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 724" width="549" height="724" role="img" aria-labelledby="t d" data-machine="ui-d2-stammtisch-dialog" data-key="de359fb2a5ff" data-body="0 74 549 650">
 <title id="t">Stammtisch dialog</title><desc id="d">Modal view of the Stammtisch (regulars' table) in the Wirtshaus (tavern). Every frame it resolves the four seat entity ids at objekt+7 and redraws the person cards only when the set of seated persons changed. It closes on a right click.</desc>
 <style>
 .fa-bg{fill:#0a1130}

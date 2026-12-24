@@ -10,21 +10,18 @@
   "sources": [
     {
       "function": "m_init",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041de50",
       "basis": "source"
     },
     {
       "function": "m_ShutdownAllocator",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041e0c0",
       "basis": "source"
     },
     {
       "function": "m_ReportGroupInfo",
-      "file": "src/Develop/Units/m_alloc/m_alloc.c",
       "module": "GOLDTL",
       "va": "0x0041df00",
       "basis": "source"
@@ -134,7 +131,7 @@
         "malloc"
       ],
       "doc": "The memory manager starts with empty books. Clears byte, block and peak counters, allocates and zeroes n * 16 bytes, names the root group \"_main_:\" and clears its counters and next pointer.",
-      "src": "m_alloc.c:849"
+      "src": "m_init:5"
     },
     {
       "from": "ready",
@@ -153,7 +150,7 @@
         "free"
       ],
       "doc": "Reports used and leftover counts, then walks all slots, formats \"-> Pointer not freed:%s\" with the block's tag and frees each live pointer.",
-      "src": "m_alloc.c:1089"
+      "src": "m_ShutdownAllocator:9"
     },
     {
       "from": "ready",
@@ -171,7 +168,7 @@
         "free"
       ],
       "doc": "Clean heap with reporting on: the group report runs and the slot walk finds nothing.",
-      "src": "m_alloc.c:1107"
+      "src": "m_ShutdownAllocator:27"
     },
     {
       "from": "ready",
@@ -187,13 +184,13 @@
         "free"
       ],
       "doc": "Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed.",
-      "src": "m_alloc.c:1105"
+      "src": "m_ShutdownAllocator:25"
     }
   ],
   "notes": [
     "m_init has no guard against a second call. It would replace the slot table without freeing the old one.",
-    "SERVER (not SERVERDE): m_alloc without m_init raises the fatal error \"m_alloc() called without prior call to m_init()!\" (m_alloc.c:516). The client returns 0 silently.",
-    "The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:983, m_alloc.c:1117).",
+    "SERVER (not SERVERDE): m_alloc without m_init raises the fatal error \"m_alloc() called without prior call to m_init()!\" (m_alloc:18). The client returns 0 silently.",
+    "The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_ReportGroupInfo:33, m_ShutdownAllocator:37).",
     "The group report lists each group as \"[name] w/ size (k) bytes in n block(s) (called n times)\" and skips groups whose name starts with '!' unless they still hold blocks."
   ]
 }

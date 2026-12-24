@@ -8,21 +8,18 @@
   "summary": "Handler of action kind 58 (0x3a). It allocates a zero filled buffer of 256 waypoints instead of searching a path, attaches the walk animation and then steps through the non-zero waypoints with its own inlined turn, footstep and speed code. Read from the native body.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
       "function": "ch_WalkOnPath58",
       "module": "GOLDTL",
       "va": "0x0040aa00",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
       "function": "ch_WalkOnPath58",
       "module": "GOLD",
       "va": "0x00409bd0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
       "function": "ch_WalkOnPath58",
       "module": "GOLDDETL",
       "va": "0x00409900",
@@ -359,7 +356,7 @@
     }
   ],
   "notes": [
-    "Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58.c agrees with it on every branch used here.",
+    "Native evidence: GOLDTL 0x0040aa00, 3370 bytes, read from the decompiler output and the disassembly. The C body in ch_WalkOnPath58 agrees with it on every branch used here.",
     "Nothing in this function writes a non-zero waypoint into the buffer at +0xf4, and no other writer was found in the reconstructed C. With an all-zero buffer the entry goes from walking to holding and stays there until it is cancelled. Whether another function fills the buffer is unverified.",
     "No writer of the block time stamp (+0x154) for kind 58 was found. ch_ReplanBlockedPath only accepts kind 0x2d.",
     "The missed waypoint check uses 1.2 times the segment length here, 1.4 in ch_WalkOnPathRotation.",

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_RebalanceCityStock",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c",
       "module": "GOLDTL",
       "va": "0x0048cdb0",
       "status": "RELOC",

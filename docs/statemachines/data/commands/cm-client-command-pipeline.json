@@ -11,22 +11,19 @@
       "function": "cm_StepCommandQueue",
       "module": "GOLDTL",
       "va": "0x00535960",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+      "basis": "source"
     },
     {
       "function": "cm_EnqueueClientPacket",
       "module": "GOLDTL",
       "va": "0x004c4330",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ResetCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c3d50",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [],
@@ -98,7 +95,7 @@
       "calls": [
         "cm_ResetCommandQueue"
       ],
-      "src": "command.c:2094",
+      "src": "cm_ResetCommandQueue:5",
       "doc": "A session starts. The queues are built and the client introduces itself to the server."
     },
     {
@@ -108,14 +105,14 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "command.c:2478",
+      "src": "cm_EnqueueClientPacket:1",
       "doc": "Game code asks for a change to the world. The request is stored and a handle is returned so the caller can ask later whether it worked."
     },
     {
       "from": "request",
       "to": "idle",
       "event": "next",
-      "src": "command.c:2528",
+      "src": "cm_EnqueueClientPacket:51",
       "doc": "The request is stored. The caller continues and the world is still unchanged."
     },
     {
@@ -125,7 +122,7 @@
       "calls": [
         "cm_FlushCommandQueue"
       ],
-      "src": "cm_StepCommandQueue.c:13",
+      "src": "cm_StepCommandQueue:3",
       "doc": "The game loop runs its regular network step."
     },
     {
@@ -135,7 +132,7 @@
       "calls": [
         "cm_PollCommandQueue"
       ],
-      "src": "cm_StepCommandQueue.c:14",
+      "src": "cm_StepCommandQueue:4",
       "doc": "Sending is finished or the line is busy. Next the incoming side is read."
     },
     {
@@ -145,14 +142,14 @@
       "calls": [
         "cm_ExecCommand"
       ],
-      "src": "cm_StepCommandQueue.c:15",
+      "src": "cm_StepCommandQueue:5",
       "doc": "Everything received so far is in the execute queue. Next it is applied."
     },
     {
       "from": "exec",
       "to": "idle",
       "event": "next",
-      "src": "cm_StepCommandQueue.c:16",
+      "src": "cm_StepCommandQueue:6",
       "doc": "The step is over. The world now reflects every command that came back."
     },
     {
@@ -163,7 +160,7 @@
         "cm_ResetCommandQueue"
       ],
       "doc": "A reset rebuilds the pool and repeats the handshake. The queues are ready again at once.",
-      "src": "command.c:2095"
+      "src": "cm_ResetCommandQueue:6"
     }
   ],
   "notes": [

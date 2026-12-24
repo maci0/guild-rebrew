@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 364" width="814" height="364" role="img" aria-labelledby="t d" data-machine="d3-object-kind-toggle" data-body="0 74 814 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 364" width="814" height="364" role="img" aria-labelledby="t d" data-machine="d3-object-kind-toggle" data-key="4b52b2f59142" data-body="0 74 814 290">
 <title id="t">Scene object hide and light kind toggle</title><desc id="d">A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectHighlightCallback also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.</desc>
 <style>
 .fa-bg{fill:#0a1130}

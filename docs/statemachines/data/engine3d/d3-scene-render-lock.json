@@ -9,35 +9,30 @@
   "sources": [
     {
       "function": "d3_RenderScene",
-      "file": "src/Develop/Units/d3/d3_RenderScene.c",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
     },
     {
       "function": "d3_RenderSceneCameras",
-      "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
       "module": "GOLDTL",
       "va": "0x004441c0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
       "function": "d3_UpdateObjectLighting",
-      "file": "src/Develop/Units/d3/d3_UpdateObjectLighting.c",
       "module": "GOLD",
       "va": "0x00453270",
       "basis": "native"
@@ -143,8 +138,8 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (d3_sky.c:531, :538).",
-      "src": "d3_sky.c:632"
+      "doc": "GOLD d3_UpdateAndRenderSky additionally increments the lock around its layers and decrements it after (GOLD.d3_UpdateAndRenderSky:43,50).",
+      "src": "d3_UpdateAndRenderSky:42"
     },
     {
       "from": "held",
@@ -154,7 +149,7 @@
         "sky_drawn = 0"
       ],
       "doc": "Nested deeper than one level: layers are advanced but not drawn.",
-      "src": "d3_sky.c:632"
+      "src": "d3_UpdateAndRenderSky:42"
     },
     {
       "from": "free",
@@ -163,7 +158,7 @@
       "actions": [
         "sky_drawn = 1"
       ],
-      "src": "d3_sky.c:530",
+      "src": "GOLD.d3_UpdateAndRenderSky:42",
       "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
     },
     {
@@ -211,7 +206,7 @@
     }
   ],
   "notes": [
-    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext in d3_anim_frames.c, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
+    "Other files not covered by this machine also change the counter (d3_AttachAnimationToContext, d3_UpdateScene, d3_LoadScene, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
     "scene-begin takes the lock only when d3_Initialized is set and a camera is active; otherwise d3_RenderScene returns before touching it (0x0043ad3c, 0x0043ad50). Those guards are modelled in d3-render-scene-frame.",
     "The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, read from bytes)."
   ]

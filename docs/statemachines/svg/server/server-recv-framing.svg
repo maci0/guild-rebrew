@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1562 752" width="1562" height="752" role="img" aria-labelledby="t d" data-machine="server-recv-framing" data-body="0 74 1562 678">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1562 752" width="1562" height="752" role="img" aria-labelledby="t d" data-machine="server-recv-framing" data-key="d56821cbaf52" data-body="0 74 1562 678">
 <title id="t">Server packet receive framing</title><desc id="d">Reassembles one command packet per connection from a non blocking socket. The first 3 bytes (type byte and 16 bit total length) are read first, then the rest. A complete packet sets flag 0x80 and stops further reads until srv_LoadBuf has handled it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

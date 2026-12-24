@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 1470" width="764" height="1470" role="img" aria-labelledby="t d" data-machine="ai-collect-building-goods-plan" data-body="0 74 764 1396">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 1470" width="764" height="1470" role="img" aria-labelledby="t d" data-machine="ai-collect-building-goods-plan" data-key="21dfc88101d9" data-body="0 74 764 1396">
 <title id="t">Goods plan table build</title><desc id="d">ai_CollectBuildingGoodsPlan rebuilds the two planning tables for one building on every call: ai_ProductionGoodsPlans (goods the building can make, 0x58 bytes each, at most 0x20 listed) and ai_ResourceRequests (their ingredients, 0x40 bytes each, at most 0x80). It then fills in stock, goods on the way, running jobs, profit and rank.</desc>
 <style>
 .fa-bg{fill:#0a1130}

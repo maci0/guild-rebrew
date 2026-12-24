@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 352" width="615" height="352" role="img" aria-labelledby="t d" data-machine="ai-run-kredit-nehmen" data-body="0 74 615 278">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 615 352" width="615" height="352" role="img" aria-labelledby="t d" data-machine="ai-run-kredit-nehmen" data-key="72b4e0bb8bc0" data-body="0 74 615 278">
 <title id="t">Run: Kredit nehmen (take a loan)</title><desc id="d">Executes method 0x33: the character takes a loan from a lender building. The credit action (message kind 0x23) carries principal, term and interest; the principal is paid out at once. The routine always returns 0, so the AI never books the loan as an executed method.</desc>
 <style>
 .fa-bg{fill:#0a1130}

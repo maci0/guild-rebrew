@@ -9,28 +9,24 @@
   "sources": [
     {
       "function": "d2_OpenJournalBook",
-      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "module": "GOLD",
       "va": "0x0052f390",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "function": "d2_OpenJournalBook",
       "module": "GOLDTL",
       "va": "0x00534c40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c",
       "function": "d2_UpdatePagedPanel",
       "module": "GOLDTL",
       "va": "0x005350d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "d2_UpdateDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050ee80",
@@ -38,7 +34,6 @@
     },
     {
       "function": "d2_RunMeisterListeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c",
       "module": "GOLDTL",
       "va": "0x005c89a0",
       "status": "RELOC",

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 364" width="970" height="364" role="img" aria-labelledby="t d" data-machine="cm-election-join-leave" data-body="0 74 970 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 364" width="970" height="364" role="img" aria-labelledby="t d" data-machine="cm-election-join-leave" data-key="5c0c6405c05e" data-body="0 74 970 290">
 <title id="t">Election candidate list (command 0x54)</title><desc id="d">Command 0x54 edits the four candidate slots of an office building's election object (prototype 0x12d). The action code is 'join', 'leav' or 'cler'. The group check and the handler repeat the same tests.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "stateVar": "d3_UniverseStateFlags",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_DeinitUniverse.c",
       "function": "d3_DeinitUniverse",
       "module": "GOLDTL",
       "va": "0x0043a9c0",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_InitUniverse.c",
       "function": "d3_InitUniverse",
       "module": "GOLDTL",
       "va": "0x0043aa30",
@@ -25,7 +23,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_DeinitUniverse.c",
       "function": "d3_DeinitUniverse",
       "module": "GOLD",
       "va": "0x0043db30",
@@ -33,7 +30,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_InitUniverse.c",
       "function": "d3_InitUniverse",
       "module": "GOLD",
       "va": "0x0043deb0",
@@ -41,7 +37,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ClearSceneState.c",
       "function": "d3_ClearSceneState",
       "module": "GOLDTL",
       "va": "0x00442e30",
@@ -49,7 +44,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_DisposeSceneContext",
       "module": "GOLDTL",
       "va": "0x004437a0",
@@ -142,8 +136,8 @@
         "d3_TraverseSceneObjects",
         "d3_FreeObjectInflatedBanks"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_DeinitUniverse.c:32-46). The argument is stored unmasked.",
-      "src": "d3_DeinitUniverse.c:46"
+      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_DeinitUniverse:15-29). The argument is stored unmasked.",
+      "src": "d3_DeinitUniverse:29"
     },
     {
       "from": "*",
@@ -161,8 +155,8 @@
         "d3_InflateObject",
         "d3sm_Rebuild"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:35-49). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse.c:50 to 51).",
-      "src": "d3_InitUniverse.c:49"
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse:30-31).",
+      "src": "d3_InitUniverse:29"
     },
     {
       "from": "*",
@@ -171,40 +165,40 @@
       "actions": [
         "f = 0"
       ],
-      "doc": "Also d3_interface.c:474.",
-      "src": "d3_ClearSceneState.c:163"
+      "doc": "Also d3_DisposeSceneContext:30.",
+      "src": "d3_ClearSceneState:99"
     },
     {
       "from": "route",
       "to": "s0",
       "guard": "f == 0",
       "doc": "Nothing is released any more; the scene can be drawn.",
-      "src": "d3_InitUniverse.c:49"
+      "src": "d3_InitUniverse:29"
     },
     {
       "from": "route",
       "to": "s1",
       "guard": "f == 1",
       "doc": "Only the object render banks are marked released.",
-      "src": "d3_DeinitUniverse.c:46"
+      "src": "d3_DeinitUniverse:29"
     },
     {
       "from": "route",
       "to": "s2",
       "guard": "f == 2",
       "doc": "Only the floor geometry is marked released.",
-      "src": "d3_DeinitUniverse.c:46"
+      "src": "d3_DeinitUniverse:29"
     },
     {
       "from": "route",
       "to": "s3",
       "guard": "f == 3",
       "doc": "Objects and floor are both marked released.",
-      "src": "d3_DeinitUniverse.c:46"
+      "src": "d3_DeinitUniverse:29"
     }
   ],
   "notes": [
-    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_interface.c:151 and :270).",
+    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:31,150).",
     "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
     "d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence."
   ]

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503 572" width="503" height="572" role="img" aria-labelledby="t d" data-machine="he-step-transport-cart" data-body="0 74 503 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 503 572" width="503" height="572" role="img" aria-labelledby="t d" data-machine="he-step-transport-cart" data-key="7e2a83e97676" data-body="0 74 503 498">
 <title id="t">Transport stepper, cart (type 2)</title><desc id="d">Travel stepper for carts. The departed flag at +0xd0 splits it into a departure call and arrival polling. On arrival it moves the cart object into the destination, posts the arrival message and requests state 3 of the transport action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -11,22 +11,19 @@
       "function": "cm_StepCommandQueue",
       "module": "GOLDTL",
       "va": "0x00535960",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+      "basis": "source"
     },
     {
       "function": "cm_ExecCommand",
       "module": "GOLDTL",
       "va": "0x004c4b00",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_ProcessCommandQueue",
       "module": "SERVER",
       "va": "0x1000aac0",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOnServer/server.c"
+      "basis": "source"
     }
   ],
   "variables": [],

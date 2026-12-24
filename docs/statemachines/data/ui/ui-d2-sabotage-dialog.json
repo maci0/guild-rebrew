@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSabotageDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSabotageDialog.c",
       "module": "GOLDTL",
       "va": "0x005bf0d0",
       "status": "RELOC",
@@ -172,21 +171,21 @@
         "result = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunSabotageDialog.c:52",
+      "src": "d2_RunSabotageDialog:15",
       "doc": "The request starts with no message shown and no order placed."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!target_ok",
-      "src": "d2_RunSabotageDialog.c:53",
+      "src": "d2_RunSabotageDialog:16",
       "doc": "There is no valid target or the building has no owner, so there is nobody to sabotage."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!can_pay",
-      "src": "d2_RunSabotageDialog.c:70",
+      "src": "d2_RunSabotageDialog:33",
       "calls": [
         "gm_CalcPersonWealth",
         "gm_CalculateGebaeudeValue",
@@ -202,7 +201,7 @@
       "actions": [
         "msgbox = 0x1702"
       ],
-      "src": "d2_RunSabotageDialog.c:79",
+      "src": "d2_RunSabotageDialog:42",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung",
@@ -217,7 +216,7 @@
       "actions": [
         "msgbox = 0x1703"
       ],
-      "src": "d2_RunSabotageDialog.c:86",
+      "src": "d2_RunSabotageDialog:49",
       "calls": [
         "he_HasNoActiveEvent04b",
         "d2_ShowModalMessageBox"
@@ -231,7 +230,7 @@
       "actions": [
         "msgbox = 0x1704"
       ],
-      "src": "d2_RunSabotageDialog.c:94",
+      "src": "d2_RunSabotageDialog:57",
       "calls": [
         "he_HasNoActiveAction0x2e",
         "d2_ShowModalMessageBox"
@@ -245,7 +244,7 @@
       "actions": [
         "msgbox = 0x1705"
       ],
-      "src": "d2_RunSabotageDialog.c:102",
+      "src": "d2_RunSabotageDialog:65",
       "calls": [
         "he_HasNoActiveAction0x62",
         "d2_ShowModalMessageBox"
@@ -259,7 +258,7 @@
       "actions": [
         "msgbox = 0x409f"
       ],
-      "src": "d2_RunSabotageDialog.c:107",
+      "src": "d2_RunSabotageDialog:70",
       "calls": [
         "he_HasNoActiveAction0x88",
         "d2_ShowModalMessageBox"
@@ -269,7 +268,7 @@
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunSabotageDialog.c:115",
+      "src": "d2_RunSabotageDialog:78",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -288,7 +287,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog.c:135",
+      "src": "d2_RunSabotageDialog:98",
       "doc": "The player backs out. No sabotage is ordered."
     },
     {
@@ -298,7 +297,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog.c:135",
+      "src": "d2_RunSabotageDialog:98",
       "doc": "The player closes the scroll. No sabotage is ordered."
     },
     {
@@ -310,7 +309,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunSabotageDialog.c:138",
+      "src": "d2_RunSabotageDialog:101",
       "calls": [
         "cm_SendLogAction",
         "cm_SendCopyEntityData",
@@ -325,7 +324,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSabotageDialog.c:134",
+      "src": "d2_RunSabotageDialog:97",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -335,7 +334,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSabotageDialog.c:134",
+      "src": "d2_RunSabotageDialog:97",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

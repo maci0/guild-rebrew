@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunDunkleEckeOwnerDialog",
-   "file": "src/Develop/Units/d2.v1/d2_RunDunkleEckeOwnerDialog.c",
    "module": "GOLDTL",
    "va": "0x005a2580",
    "status": "RELOC",
@@ -96,7 +95,7 @@
     "he_StartHandlungSearch"
    ],
    "doc": "The tavern owner looks at the offers.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:103"
+   "src": "d2_RunDunkleEckeOwnerDialog:30"
   },
   {
    "from": "shown",
@@ -108,7 +107,7 @@
     "d2_ShowWrappedText"
    ],
    "doc": "The cards and the button line are redrawn.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:136"
+   "src": "d2_RunDunkleEckeOwnerDialog:63"
   },
   {
    "from": "shown",
@@ -122,19 +121,19 @@
     "cm_SendCopyEntityData"
    ],
    "doc": "The owner orders a new search for evidence.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:216"
+   "src": "d2_RunDunkleEckeOwnerDialog:143"
   },
   {
    "from": "shown",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:229"
+   "src": "d2_RunDunkleEckeOwnerDialog:156"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The order button exists only when the guard holds (lines 164 to 170); otherwise its id stays -1.",
+  "The order button exists only when the guard holds (d2_RunDunkleEckeOwnerDialog:94-100); otherwise its id stays -1.",
   "The slots are polled every frame, so the list follows changes made elsewhere. GoldTL and GoldDETL only. Loop flags 0x677c7."
  ]
 }

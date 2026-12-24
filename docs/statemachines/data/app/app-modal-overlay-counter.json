@@ -8,7 +8,6 @@
   "summary": "d2_SceneOverlayModalCount (0x774670) blocks 3D rendering and the 2D present while it is positive. Each frame adds one when the handler result is 0 or the player is inside a building, and subtracts one at the end, so a frame that would show a half-built scene is skipped. Loaders set it higher to skip several frames.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
       "function": "main_RunGameLoop",
       "module": "GOLDTL",
       "va": "0x005438c0",
@@ -57,12 +55,12 @@
   "events": [
     {
       "id": "frame-begin",
-      "label": "Frame start (lines 249 and 312)",
+      "label": "Frame start (main_RunFrameLoop:58,128)",
       "doc": "A frame loop call starts and decides whether this frame may draw."
     },
     {
       "id": "frame-end",
-      "label": "Frame end (line 621)",
+      "label": "Frame end (main_RunFrameLoop:537)",
       "doc": "The frame loop call ends and one skipped frame is used up."
     },
     {
@@ -103,7 +101,7 @@
         "render = count == 0"
       ],
       "doc": "This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped.",
-      "src": "main_RunFrameLoop.c:346"
+      "src": "main_RunFrameLoop:128"
     },
     {
       "from": "*",
@@ -113,7 +111,7 @@
         "render = 1"
       ],
       "doc": "Nothing blocks this frame; it is drawn.",
-      "src": "main_RunFrameLoop.c:352"
+      "src": "main_RunFrameLoop:134"
     },
     {
       "from": "*",
@@ -123,20 +121,20 @@
         "count = count > 0 ? count - 1 : 0"
       ],
       "doc": "End of frame: one skipped frame is used up.",
-      "src": "main_RunFrameLoop.c:755"
+      "src": "main_RunFrameLoop:537"
     },
     {
       "from": "settle",
       "to": "clear",
       "guard": "count == 0",
       "doc": "No skipped frames remain; drawing resumes.",
-      "src": "main_RunFrameLoop.c:755"
+      "src": "main_RunFrameLoop:537"
     },
     {
       "from": "settle",
       "to": "blocking",
       "doc": "More frames are still to be skipped.",
-      "src": "main_RunFrameLoop.c:755"
+      "src": "main_RunFrameLoop:537"
     },
     {
       "from": "*",
@@ -152,6 +150,6 @@
   "notes": [
     "A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.",
     "init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.",
-    "Other writers, not modelled as events: gm_RunGebaeudeVisit.c:375 and d2_UpdateProgressOverlay.c:91 and 134 set 1, d2_RestoreHudAfterPause.c:36 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt.c:94 to 101 saves the count, sets it to 0 for a load and restores it."
+    "Other writers, not modelled as events: gm_RunGebaeudeVisit:277 and d2_UpdateProgressOverlay:42,85 set 1, d2_RestoreHudAfterPause:12 sets 3 (German clients) or 6 (English clients), and d2_EnterBuildingObjekt:53-60 saves the count, sets it to 0 for a load and restores it."
   ]
 }

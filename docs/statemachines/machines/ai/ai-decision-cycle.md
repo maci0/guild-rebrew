@@ -46,14 +46,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing to decide | decide |  | List people to act on | The character's turn reaches the decision part; the list of possible target persons is rebuilt. | `executed = 0` | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn.c:110` |
-| 1 | List people to act on | step | `busy` | Nothing to decide | A busy or jailed character cannot start anything this turn. |  |  | `ai_UpdateEntityTurn.c:112` |
-| 2 | List people to act on | step |  | Score and plan all methods | The character is free and looks for the most rewarding action. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn.c:112` |
-| 3 | Score and plan all methods | step | `pick == 0` | Nothing to decide | No method could produce a plan; the turn ends without an action. |  |  | `ai_UpdateEntityTurn.c:112` |
-| 4 | Score and plan all methods | step | `!changed` | Nothing to decide | The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time. |  |  | `ai_UpdateEntityTurn.c:113` |
-| 5 | Score and plan all methods | step |  | Execute the stored method | A new plan exists and is carried out now. |  | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:115` |
-| 6 | Execute the stored method | step | `run_ok` | Nothing to decide | The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1. | `executed = pick` |  | `ai_RunSelectedMethod.c:65` |
-| 7 | Execute the stored method | step |  | Nothing to decide | The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3. | `executed = 0` |  | `ai_RunSelectedMethod.c:74` |
+| 0 | Nothing to decide | decide |  | List people to act on | The character's turn reaches the decision part; the list of possible target persons is rebuilt. | `executed = 0` | `ai_BuildActionCandidates` | `ai_UpdateEntityTurn:73` |
+| 1 | List people to act on | step | `busy` | Nothing to decide | A busy or jailed character cannot start anything this turn. |  |  | `ai_UpdateEntityTurn:75` |
+| 2 | List people to act on | step |  | Score and plan all methods | The character is free and looks for the most rewarding action. |  | `ai_SelectEntityMethod` | `ai_UpdateEntityTurn:75` |
+| 3 | Score and plan all methods | step | `pick == 0` | Nothing to decide | No method could produce a plan; the turn ends without an action. |  |  | `ai_UpdateEntityTurn:75` |
+| 4 | Score and plan all methods | step | `!changed` | Nothing to decide | The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time. |  |  | `ai_UpdateEntityTurn:76` |
+| 5 | Score and plan all methods | step |  | Execute the stored method | A new plan exists and is carried out now. |  | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn:78` |
+| 6 | Execute the stored method | step | `run_ok` | Nothing to decide | The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1. | `executed = pick` |  | `ai_RunSelectedMethod:49` |
+| 7 | Execute the stored method | step |  | Nothing to decide | The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3. | `executed = 0` |  | `ai_RunSelectedMethod:58` |
 
 ## Events
 

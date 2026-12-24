@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunFriedhofSeanceMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c",
       "module": "GOLD",
       "va": "0x00587960",
       "status": "RELOC",
@@ -70,7 +69,7 @@
       "actions": [
         "started = 0"
       ],
-      "src": "d2_RunFriedhofSeanceMenu.c:17",
+      "src": "d2_RunFriedhofSeanceMenu:5",
       "doc": "The player comes to the seance spot and can click it."
     },
     {
@@ -80,7 +79,7 @@
       "actions": [
         "started++"
       ],
-      "src": "d2_RunFriedhofSeanceMenu.c:20",
+      "src": "d2_RunFriedhofSeanceMenu:8",
       "calls": [
         "d2_RunSeanceAction"
       ],
@@ -90,7 +89,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunFriedhofSeanceMenu.c:17",
+      "src": "d2_RunFriedhofSeanceMenu:5",
       "doc": "The player leaves the spot."
     }
   ],

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1066 774" width="1066" height="774" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-fog-dialog" data-body="0 74 1066 700">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1066 774" width="1066" height="774" role="img" aria-labelledby="t d" data-machine="ui-d2-friedhof-fog-dialog" data-key="dd2a15d136f6" data-body="0 74 1066 700">
 <title id="t">Friedhof (graveyard) fog order dialog</title><desc id="d">Orders action 0x90, the cemetery's &quot;fog of horror&quot;, from a graveyard: rejects when one is already running, lets the player pick a target building on the city map, then shows two three-step gauges, radius and intensity, whose product sets the cost. The order button sends the packet.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,28 +9,24 @@
   "stateVar": "cut_DuelTurnPhase",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c",
       "function": "cut_RunTurnRound",
       "module": "GOLDTL",
       "va": "0x004e51d0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_AreAllPlayersDone.c",
       "function": "cut_AreAllPlayersDone",
       "module": "GOLDTL",
       "va": "0x004e4fc0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_FindPrevActiveSlot.c",
       "function": "cut_FindPrevActiveSlot",
       "module": "GOLDTL",
       "va": "0x004e51a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_ResetEventSlots.c",
       "function": "cut_ResetEventSlots",
       "module": "GOLDTL",
       "va": "0x004e4f10",

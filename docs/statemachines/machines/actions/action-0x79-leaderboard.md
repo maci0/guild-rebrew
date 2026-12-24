@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create |  | 0 Broadcasting | The ranking event starts: the due time is today at 7:00 (hour field +0x56 set to 7, minute 0), so it runs at once when created later in the day. |  |  | `he_InitAction0x79Report.c:8` |
-| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:99` |
-| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:51` |
-| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_BroadcastLeaderboard.c:45` |
+| 0 | Being created | create |  | 0 Broadcasting | The ranking event starts: the due time is today at 7:00 (hour field +0x56 set to 7, minute 0), so it runs at once when created later in the day. |  |  | `he_InitAction0x79Report:3` |
+| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard:68` |
+| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard:20` |
+| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_BroadcastLeaderboard:14` |
 
 ## Events
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 ## Notes
 
 - The handler has no case for -1 or -2 and never calls he_FreeAction, so this record lives until the action table is reset. The framework can still write -2, after which every call does nothing.
-- nt_SendBroadcast sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop.c:271, nt_InitBroadcastSocket.c:43-58); on every other client the call does nothing. The only listener in the game is the server browser (nt_ListenForServerAnnouncements.c), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_BroadcastLeaderboard.c (trade or shop inventory page) is wrong.
-- The kind 0x79 handler pair is registered in he_RegisterEventHandlers.c (121, he_InitAction0x79Report, he_BroadcastLeaderboard).
+- nt_SendBroadcast sends a UDP datagram to 255.255.255.255 on port 0x3039 (12345) through nt_BroadcastSocket, which only the hosting client opens after it has started the server DLL (main_RunGameLoop:86, nt_InitBroadcastSocket:12-27); on every other client the call does nothing. The only listener in the game is the server browser (nt_ListenForServerAnnouncements), which drops every packet whose length word is not 0x6a or whose subtype is not 1 or 4, so the ranking packets (type 1, subtype 3 header of 0xcf bytes, subtype 2 rows of 0xb9 bytes) have no receiver in the client or server code. They are meant for an outside listener on the LAN. The header comment of he_BroadcastLeaderboard (trade or shop inventory page) is wrong.
+- The kind 0x79 handler pair is registered in he_RegisterEventHandlers (121, he_InitAction0x79Report, he_BroadcastLeaderboard).

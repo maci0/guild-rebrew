@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1719 1288" width="1719" height="1288" role="img" aria-labelledby="t d" data-machine="map-engine3d-frame" data-body="0 74 1719 1214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1719 1288" width="1719" height="1288" role="img" aria-labelledby="t d" data-machine="map-engine3d-frame" data-key="16819609677d" data-body="0 74 1719 1214">
 <title id="t">Frame and scene rendering</title><desc id="d">Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}

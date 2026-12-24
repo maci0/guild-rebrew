@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_UpdateDirectedEmitter",
-      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
       "module": "GOLDTL",
       "va": "0x00452c60",
       "basis": "source"
     },
     {
       "function": "d3_UpdateDriftEmitter",
-      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
       "module": "GOLDTL",
       "va": "0x00453470",
       "basis": "source"
@@ -88,7 +86,7 @@
       "actions": [
         "phase = rnd"
       ],
-      "src": "d3_particle_emitters.c:188",
+      "src": "d3_UpdateDirectedEmitter:50",
       "doc": "A new particle starts each of its waves at a random point, so particles do not pulse in step."
     },
     {
@@ -99,7 +97,7 @@
       "actions": [
         "phase = (phase + elapsed * rate) % 6283"
       ],
-      "src": "d3_particle_emitters.c:262",
+      "src": "d3_UpdateDirectedEmitter:124",
       "doc": "The wave completed a cycle and continues from the start of the next one."
     },
     {
@@ -109,12 +107,12 @@
       "actions": [
         "phase = phase + elapsed * rate"
       ],
-      "src": "d3_particle_emitters.c:258",
+      "src": "d3_UpdateDirectedEmitter:120",
       "doc": "Time passed, so the wave moves on."
     }
   ],
   "notes": [
     "fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.",
-    "The same statements appear for the drift emitter at d3_particle_emitters.c:511 to 518."
+    "The same statements appear for the drift emitter at d3_UpdateDriftEmitter:180-187."
   ]
 }

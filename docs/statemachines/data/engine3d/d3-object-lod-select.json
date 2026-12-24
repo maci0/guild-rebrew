@@ -9,35 +9,30 @@
   "sources": [
     {
       "function": "d3_SelectObjectLod",
-      "file": "src/Develop/Units/d3/d3_SelectObjectLod.c",
       "module": "GOLDTL",
       "va": "0x004382e0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateObjectLodMesh",
-      "file": "src/Develop/Units/d3/d3_UpdateObjectLodMesh.c",
       "module": "GOLD",
       "va": "0x0043d7c0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAllObjectLods",
-      "file": "src/Develop/Units/d3/d3_UpdateAllObjectLods.c",
       "module": "GOLD",
       "va": "0x0043d840",
       "basis": "source"
     },
     {
       "function": "d3_UpdateObjectLodAndLighting",
-      "file": "src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c",
       "module": "GOLD",
       "va": "0x00452ee0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateSceneObjectLodAndBounds",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
       "module": "GOLDTL",
       "va": "0x00438450",
       "status": "RELOC",
@@ -153,7 +148,7 @@
         "sel = (sel >= 0 && page_valid) ? sel : -1",
         "changed_flag = changed_flag || sel >= 0"
       ],
-      "src": "d3_SelectObjectLod.c:133",
+      "src": "d3_SelectObjectLod:57",
       "doc": "First selection for a fresh object: a level is picked by distance and the changed flag asks for the mesh to be set up."
     },
     {
@@ -164,7 +159,7 @@
         "sel = lod_count == 0 ? -1 : (lod_count == 1 ? 0 : ((forced == 0 && has_camera) ? min(dist_index, lod_count - 1) : max(0, min(lod_count - 1, forced - 1))))",
         "sel = (sel >= 0 && page_valid) ? sel : -1"
       ],
-      "src": "d3_SelectObjectLod.c:129",
+      "src": "d3_SelectObjectLod:53",
       "doc": "The object is re-evaluated; the pick is compared with the level in use right after."
     },
     {
@@ -175,7 +170,7 @@
         "sel = lod_count == 0 ? -1 : (lod_count == 1 ? 0 : ((forced == 0 && has_camera) ? min(dist_index, lod_count - 1) : max(0, min(lod_count - 1, forced - 1))))",
         "sel = (sel >= 0 && page_valid) ? sel : -1"
       ],
-      "src": "d3_SelectObjectLod.c:129",
+      "src": "d3_SelectObjectLod:53",
       "doc": "The object is re-evaluated while a level change is still waiting for the mesh update."
     },
     {
@@ -185,7 +180,7 @@
       "actions": [
         "changed_flag = 1"
       ],
-      "src": "d3_SelectObjectLod.c:133",
+      "src": "d3_SelectObjectLod:57",
       "doc": "The camera moved far enough that another detail level fits: the object is flagged so its mesh and lighting are refreshed."
     },
     {
@@ -193,7 +188,7 @@
       "to": "current",
       "guard": "sel == cur",
       "doc": "The pick returned to the stored page before a mesh update ran. The flag stays set.",
-      "src": "d3_SelectObjectLod.c:132"
+      "src": "d3_SelectObjectLod:56"
     },
     {
       "from": "no-page",
@@ -207,7 +202,7 @@
         "d3_SelectObjectLod",
         "d3_BuildViewMatrix"
       ],
-      "src": "d3_UpdateObjectLodMesh.c:18",
+      "src": "d3_UpdateObjectLodMesh:10",
       "doc": "The fresh object gets its first mesh page and its view matrix."
     },
     {
@@ -222,7 +217,7 @@
         "d3_SelectObjectLod",
         "d3_BuildViewMatrix"
       ],
-      "src": "d3_UpdateObjectLodMesh.c:18",
+      "src": "d3_UpdateObjectLodMesh:10",
       "doc": "The mesh update stores the newly selected page, so the object now shows the coarser or finer mesh."
     },
     {
@@ -234,7 +229,7 @@
         "d3_BuildViewMatrix"
       ],
       "doc": "Mesh callback +0x1f0 of the page runs and bit 2 of +0x210 is set whenever a page was returned.",
-      "src": "d3_UpdateObjectLodMesh.c:21"
+      "src": "d3_UpdateObjectLodMesh:13"
     },
     {
       "from": "no-page",
@@ -267,7 +262,7 @@
   ],
   "notes": [
     "The simulator fires select and update-mesh separately; in GOLD d3_UpdateObjectLodMesh calls d3_SelectObjectLod itself.",
-    "GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (line 67). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.",
+    "GOLD (0x0043a000) has no shortcut for a single LOD and also raises the flag when d3_LightingUpdatePending is set, even for an unchanged page (GOLD.d3_SelectObjectLod:53). GOLD LOD records are 0x198 bytes, GOLDTL 0x4a4.",
     "GOLD d3_UpdateObjectLodAndLighting and d3_UpdateObjectLighting store the selected page only when none is stored yet.",
     "GOLDTL stores the page at object +0x1cc in the two callers of d3_SelectObjectLod: d3_UpdateSceneObjectLodAndBounds (0x00438450, store at 0x004384b9 whenever a page is returned, read natively) and d3_AttachModelPart (0x00449ba0, RELOC, store at 0x00449d45 when a part is attached)."
   ]

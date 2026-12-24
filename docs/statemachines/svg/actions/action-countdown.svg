@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 700" width="740" height="700" role="img" aria-labelledby="t d" data-machine="action-countdown" data-body="0 74 740 626">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 700" width="740" height="700" role="img" aria-labelledby="t d" data-machine="action-countdown" data-key="b915e048dfb5" data-body="0 74 740 626">
 <title id="t">Countdown action, kind 0x80</title><desc id="d">A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state. The record stands for the days during which the guild seats lie fallow (history command GILDENSITZE_BRACH).</desc>
 <style>
 .fa-bg{fill:#0a1130}

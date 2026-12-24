@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 756" width="962" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-law-target-select-dialog" data-body="0 74 962 682">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 756" width="962" height="756" role="img" aria-labelledby="t d" data-machine="ui-d2-law-target-select-dialog" data-key="c1cf2d39d037" data-body="0 74 962 682">
 <title id="t">Law target select dialog</title><desc id="d">Modal picker in the form Gesetze\Auswahl2 that lists up to 16 entity slots tied to a building: its two owner words, then slots whose field +0x170 or +0x16c points at the building, depending on the building category. A row click either calls the caller's callback and rebuilds the rows, or closes and returns the slot pointer.</desc>
 <style>
 .fa-bg{fill:#0a1130}

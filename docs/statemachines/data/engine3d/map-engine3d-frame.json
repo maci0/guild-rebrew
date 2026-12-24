@@ -8,7 +8,6 @@
   "summary": "Frame and scene rendering: the 15 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
       "function": "d3_BeginScenePass",
       "module": "GOLDTL",
       "va": "0x00437160",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_BeginSelectionBox.c",
       "function": "d3_BeginSelectionBox",
       "module": "GOLDTL",
       "va": "0x00534520",
@@ -24,7 +22,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "dd_LockDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041dec0",
@@ -32,7 +29,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "function": "d3_ClearSoftwareViewport",
       "module": "GOLD",
       "va": "0x0041e100",
@@ -41,13 +37,11 @@
     },
     {
       "function": "d3d_BeginScene",
-      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x004385a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c",
       "function": "d3_PrepareObjectMaterialClipPlane",
       "module": "GOLD",
       "va": "0x004554a0",
@@ -56,20 +50,17 @@
     },
     {
       "function": "d3_SetFog",
-      "file": "src/Develop/Units/d3/d3_fog.c",
       "module": "GOLDTL",
       "va": "0x00438920",
       "basis": "source"
     },
     {
       "function": "d3_RenderScene",
-      "file": "src/Develop/Units/d3/d3_RenderScene.c",
       "module": "GOLDTL",
       "va": "0x0043ad20",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
       "function": "UpdateSceneLighting",
       "module": "GOLD",
       "va": "0x00453890",
@@ -78,14 +69,12 @@
     },
     {
       "function": "d3_HasAnySceneObjectSlot",
-      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
       "module": "GOLDTL",
       "va": "0x004463b0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateScene",
-      "file": "src/Develop/Units/d3/d3_UpdateScene.c",
       "module": "GOLDTL",
       "va": "0x0043b170",
       "status": "RELOC",
@@ -93,14 +82,12 @@
     },
     {
       "function": "d3_UpdateSelectionBoxCharacters",
-      "file": "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c",
       "module": "GOLDTL",
       "va": "0x005348a0",
       "basis": "source"
     },
     {
       "function": "d3_InitShadowSystem",
-      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
       "module": "GOLD",
       "va": "0x0045ad70",
       "status": "RELOC",
@@ -108,7 +95,6 @@
     },
     {
       "function": "d3sm_DrawMeshTriangles",
-      "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
       "module": "GOLDTL",
       "va": "0x0045a9d0",
       "status": "RELOC",
@@ -116,7 +102,6 @@
     },
     {
       "function": "d3_RenderSortedTrianglesHW",
-      "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c",
       "module": "GOLD",
       "va": "0x0043a7d0",
       "basis": "native"

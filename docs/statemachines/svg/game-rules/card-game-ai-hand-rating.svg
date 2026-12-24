@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 456" width="1016" height="456" role="img" aria-labelledby="t d" data-machine="card-game-ai-hand-rating" data-body="0 74 1016 382">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 456" width="1016" height="456" role="img" aria-labelledby="t d" data-machine="card-game-ai-hand-rating" data-key="347539b9eb3c" data-body="0 74 1016 382">
 <title id="t">Card game AI hand rating</title><desc id="d">gm_EvaluateCardGameBoard rates the hand of each of the two AI players (index 1 and 2) from the 24 slot card table and stores 0 to 3 in the player record. ai_EvaluateCardGameFold switches on this value.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,14 +9,12 @@
   "stateVar": "d2_QuadVertexBufferBound",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_BindQuadVertexBuffer.c",
       "function": "d2_BindQuadVertexBuffer",
       "module": "GOLDTL",
       "va": "0x0047c4e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ResetQuadDeviceState.c",
       "function": "d2_ResetQuadDeviceState",
       "module": "GOLDTL",
       "va": "0x0047c520",
@@ -71,14 +69,14 @@
         "IDirect3DDevice8::SetStreamSource",
         "IDirect3DDevice8::SetVertexShader"
       ],
-      "src": "d2_BindQuadVertexBuffer.c:21",
+      "src": "d2_BindQuadVertexBuffer:10",
       "doc": "The first 2D quad of a batch binds the buffer and the vertex format."
     },
     {
       "from": "bound",
       "to": "bound",
       "event": "bind",
-      "src": "d2_BindQuadVertexBuffer.c:14",
+      "src": "d2_BindQuadVertexBuffer:3",
       "doc": "Already bound, nothing is sent to the device."
     },
     {
@@ -92,14 +90,14 @@
         "IDirect3DDevice8::SetStreamSource",
         "IDirect3DDevice8::SetTexture"
       ],
-      "src": "d2_ResetQuadDeviceState.c:21",
+      "src": "d2_ResetQuadDeviceState:11",
       "doc": "Stream 0 and texture stage 0 are cleared so the 3D renderer starts from a clean device."
     },
     {
       "from": "unbound",
       "to": "unbound",
       "event": "reset",
-      "src": "d2_ResetQuadDeviceState.c:13",
+      "src": "d2_ResetQuadDeviceState:3",
       "doc": "Nothing is bound, nothing to clear."
     }
   ]

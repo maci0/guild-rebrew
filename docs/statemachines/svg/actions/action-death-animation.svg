@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1226" width="760" height="1226" role="img" aria-labelledby="t d" data-machine="action-death-animation" data-body="0 74 760 1152">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1226" width="760" height="1226" role="img" aria-labelledby="t d" data-machine="action-death-animation" data-key="bf22911cf077" data-body="0 74 760 1152">
 <title id="t">Player character death animation, action 0x71</title><desc id="d">Plays the death of a player character (he_AllocDiePlayer / he_RunDeathAnimation). The steps stop the character's script, wait until it has exited, clear the character's action and home, queue the animation bewegung/zu_boden_sinken (sink to the ground), wait one hour and then request the kill of the player. Kind 0x71 is HE_DIE_PLAYER (the player character dies) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}
