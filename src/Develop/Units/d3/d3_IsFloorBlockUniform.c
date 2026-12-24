@@ -36,56 +36,80 @@ char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
 
 void d3_RebuildFloorMeshes(char*);
 
+/* The start of the floor record, the same in Gold and T&L. */
+typedef struct {
+	int size; /* 0x00: squares per side */
+	int span; /* 0x04: squares per side of a tile */
+	unsigned char pad08[4];
+	int mask;                 /* 0x0c: size - 1 */
+	unsigned char* heights;   /* 0x10 */
+	unsigned char* textures;  /* 0x14 */
+	unsigned char* water;     /* 0x18: water heights, or 0 */
+	void* light;              /* 0x1c */
+	void* offsets;            /* 0x20 */
+	unsigned char* divide[3]; /* 0x24: one map per detail level */
+} D3_FLOOR_HEAD;
+#define HEAD(floor) ((D3_FLOOR_HEAD*) (floor))
+
+/* Height bounds inside a tile record. Native 441553/44161c: Gold tiles have 0x64 bytes, T&L tiles 0x1f4. */
+#if defined(REBREW_GOLD)
+#define TILE_BOUNDS_AT 0x13c
+#define TILE_SIZE 0x64
+#else
+#define TILE_BOUNDS_AT 0x28c
+#define TILE_SIZE 0x1f4
+#endif
+typedef struct {
+	unsigned char lowest;
+	unsigned char highest;
+	unsigned char pad02;
+	unsigned char previous_step; /* name from the Gold chunk, role in T&L unconfirmed */
+	unsigned char rest[TILE_SIZE - 4];
+} D3_TILE_BOUNDS;
+#define BOUNDS(floor) ((D3_TILE_BOUNDS(*)[8])((char*) (floor) + TILE_BOUNDS_AT))
+
 /* ADDRESS: GOLDTL 0x0043c2c0 */
 /* ADDRESS: GOLDDETL 0x00434e90 */
 /* ADDRESS: GOLD 0x00441300 */
 /* ADDRESS: GOLDDE 0x00441300 */
 void d3_BuildFloorGeometry(int* floor)
 {
-	unsigned char div[3];
-	int mask, x, y, i, level;
-	unsigned char* rec;
-	int x1, y1, row, size, off;
-	unsigned char mn, mx, c;
+	unsigned char steps[3];
+	int mask, size;
+	int x, y, i;
+	int k; /* detail level, then row of a tile */
+	int tile_x, tile_y;
+	unsigned char lowest, highest;
 
-	div[0] = 1;
-	div[1] = 2;
-	div[2] = 4;
-	mask = floor[3];
-	{
-		int r;
-		int yn;
-		int xn;
-		unsigned char* h;
+	steps[0] = 1;
+	steps[1] = 2;
+	steps[2] = 4;
+	mask = HEAD(floor)->mask;
+	size = HEAD(floor)->size;
+	for (y = 0; y < size; y++) {
+		for (x = 0; x < size; x++) {
+			int next_row = ((y + 1) & mask) * size;
 
-		size = floor[0];
-		for (y = 0; y < size; y++) {
-			r = y * size;
-			for (x = 0; x < size; x++) {
-				yn = ((y + 1) & mask) * size;
-				h = (unsigned char*) floor[4];
-				xn = (x + 1) & mask;
-				((unsigned char*) floor[9])[y * size + x] =
-					((abs(h[r + x] - h[yn + xn]) <=
-					  abs(((unsigned char*) floor[4])[y * size + xn] - ((unsigned char*) floor[4])[yn + x])) *
-						 2 |
-					 d3_IsFloorBlockUniform(floor, x, y, 1)) *
-					0x40;
-			}
+			HEAD(floor)->divide[0][y * size + x] =
+				((abs(HEAD(floor)->heights[y * size + x] - HEAD(floor)->heights[next_row + ((x + 1) & mask)]) <=
+				  abs(HEAD(floor)->heights[y * size + ((x + 1) & mask)] - HEAD(floor)->heights[next_row + x])) *
+					 2 |
+				 d3_IsFloorBlockUniform(floor, x, y, 1)) *
+				0x40;
 		}
 	}
-	for (level = 1; level < 3; level++) {
-		int step = div[level];
+	for (k = 1; k < 3; k++) {
+		int step = steps[k];
 
-		size = floor[0] / step;
+		size = HEAD(floor)->size / step;
 		for (y = 0; y < size; y++) {
 			for (x = 0; x < size; x++) {
-				((unsigned char*) floor[9 + level])[y * size + x] =
-					((abs(((unsigned char*) floor[4])[(floor[0] * y + x) * step] -
-						  ((unsigned char*)
-							   floor[4])[((y * step + step) & mask) * floor[0] + ((x * step + step) & mask)]) <=
-					  abs(((unsigned char*) floor[4])[floor[0] * step * y + ((x * step + step) & mask)] -
-						  ((unsigned char*) floor[4])[((y * step + step) & mask) * floor[0] + x * step])) *
+				HEAD(floor)->divide[k][y * size + x] =
+					((abs(HEAD(floor)->heights[(HEAD(floor)->size * y + x) * step] -
+						  HEAD(floor)
+							  ->heights[((y * step + step) & mask) * HEAD(floor)->size + ((x * step + step) & mask)]) <=
+					  abs(HEAD(floor)->heights[HEAD(floor)->size * step * y + ((x * step + step) & mask)] -
+						  HEAD(floor)->heights[((y * step + step) & mask) * HEAD(floor)->size + x * step])) *
 						 2 |
 					 d3_IsFloorBlockUniform(floor, x * step, y * step, step)) *
 					0x40;
@@ -93,47 +117,36 @@ void d3_BuildFloorGeometry(int* floor)
 		}
 	}
 	PrepareFloorWater((void*) floor);
-#if defined(REBREW_GOLD)
-	/* Native 441553/44161c: Gold stores its bounds in 0x64-byte tiles. */
-	rec = (unsigned char*) floor + 0x13c;
-#else
-	rec = (unsigned char*) floor + 0x28c;
-#endif
 	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
-			mx = 0;
-			mn = 0xff;
-			y1 = floor[1] * y;
-			x1 = floor[1] * x;
-			for (level = 0; level <= floor[1]; level++) {
-				row = ((y1 + level) & mask) * floor[0];
-				for (i = 0; i <= floor[1]; i++) {
-					off = ((x1 + i) & mask) + row;
-					c = ((unsigned char*) floor[4])[off];
-					mx = mx > c ? mx : c;
-					mn = mn < c ? mn : c;
-					if (floor[6] != 0) {
-						c = ((unsigned char*) floor[6])[off];
-						if (c > 0) {
-							mx = mx > c ? mx : c;
-							mn = mn < c ? mn : c;
+			highest = 0;
+			tile_x = x * HEAD(floor)->span;
+			lowest = 0xff;
+			tile_y = y * HEAD(floor)->span;
+			for (k = 0; k <= HEAD(floor)->span; k++) {
+				for (i = 0; i <= HEAD(floor)->span; i++) {
+					int at = ((tile_x + i) & mask) + ((tile_y + k) & mask) * HEAD(floor)->size;
+
+					highest = max(highest, HEAD(floor)->heights[at]);
+					lowest = min(lowest, HEAD(floor)->heights[at]);
+					if (HEAD(floor)->water) {
+						int water_at = ((tile_x + i) & mask) + ((tile_y + k) & mask) * HEAD(floor)->size;
+
+						if (HEAD(floor)->water[water_at] > 0) {
+							highest = max(highest, HEAD(floor)->water[water_at]);
+							lowest = min(lowest, HEAD(floor)->water[water_at]);
 						}
 					}
 				}
 			}
-			rec[1] = mx;
-			rec[0] = mn;
-			rec[3] = 0xff;
-#if defined(REBREW_GOLD)
-			rec += 0x64;
-#else
-			rec += 0x1f4;
-#endif
+			BOUNDS(floor)[y][x].highest = highest;
+			BOUNDS(floor)[y][x].lowest = lowest;
+			BOUNDS(floor)[y][x].previous_step = 0xff;
 		}
 	}
 #if !defined(REBREW_GOLD)
-	*(float*) ((char*) floor + 0x802c) = 0.05f;
-	*(float*) ((char*) floor + 0x8030) = 0.25f;
+	((D3_FLOOR_TL*) floor)->textureJitter = 0.05f;
+	((D3_FLOOR_TL*) floor)->textureStep = 0.25f;
 	d3_BuildTerrainTileMeshes((D3_FLOOR_TL*) floor);
 	d3_RebuildFloorMeshes((char*) floor);
 	((D3_FLOOR_TL*) floor)->renderFlags |= 1;
