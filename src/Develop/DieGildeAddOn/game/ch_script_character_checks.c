@@ -5,11 +5,13 @@ extern char evt_CurrentScript[];
 #include <string.h>
 void evt_LogScriptError(void*, int, char*);
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0040cf10 */
+/* ADDRESS: GOLD 0x0040d1e0 */
+/* ADDRESS: GOLDDE 0x0040d1e0 */
 int CharacterSitsDown(char** object)
 {
 	unsigned char* p;
+	int flags;
 
 	p = (unsigned char*) *object;
 	if (p == 0) {
@@ -20,12 +22,12 @@ int CharacterSitsDown(char** object)
 		);
 		return 0;
 	}
-	if ((p[0x8c] >> 4) & 1) {
+	flags = p[0x8c];
+	if (flags & 0x10) {
 		return 1;
 	}
 	return 0;
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040cf50 */
 /* ADDRESS: GOLD 0x0040d220 */

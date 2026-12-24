@@ -11,6 +11,8 @@ int atoi(char* s);
  * arguments; numeric tokens are converted, other tokens pass as text. */
 /* ADDRESS: GOLDTL 0x004284d0 */
 /* ADDRESS: GOLDDETL 0x00422f30 */
+/* ADDRESS: GOLD 0x00429c40 */
+/* ADDRESS: GOLDDE 0x00429c40 */
 void evt_RunScriptLine(char* o, char* line)
 {
 	char delim[2];

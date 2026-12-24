@@ -48,6 +48,8 @@ extern int* evt_CommandLineArgs;
 extern char evt_StringArguments[];
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDETL 0x004226a0 */
+/* ADDRESS: GOLD 0x004293b0 */
+/* ADDRESS: GOLDDE 0x004293b0 */
 void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 {
 	int frameIndex;

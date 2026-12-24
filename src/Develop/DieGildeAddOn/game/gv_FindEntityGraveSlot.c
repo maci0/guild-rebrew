@@ -9,8 +9,14 @@
 void* gv_FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
 int gm_SameEntityId(int* wanted, int* entry);
 #endif
+#ifdef REBREW_GOLD
+extern unsigned char* lpGebaeudeINST;
+#endif
 
+/* ADDRESS: GOLDTL 0x004f46e0 */
 /* ADDRESS: GOLDDETL 0x004e07a0 */
+/* ADDRESS: GOLD 0x004f25d0 */
+/* ADDRESS: GOLDDE 0x004f25d0 */
 int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot)
 {
 	unsigned char* rec;

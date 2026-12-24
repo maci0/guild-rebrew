@@ -7,11 +7,13 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void evt_LogScriptError(void*, int, char*);
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0040cd00 */
+/* ADDRESS: GOLD 0x0040cfd0 */
+/* ADDRESS: GOLDDE 0x0040cfd0 */
 int CharacterSitting(char** object)
 {
 	unsigned char* p;
+	int flags;
 
 	p = (unsigned char*) *object;
 	if (p == 0) {
@@ -22,12 +24,12 @@ int CharacterSitting(char** object)
 		);
 		return 0;
 	}
-	if ((p[0x8c] >> 4) & 1) {
+	flags = p[0x8c];
+	if (flags & 0x10) {
 		return 1;
 	}
 	return 0;
 }
-#endif
 
 /* ADDRESS: GOLDDETL 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */

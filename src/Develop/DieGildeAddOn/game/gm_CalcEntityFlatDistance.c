@@ -2,10 +2,11 @@
 #include <math.h>
 /* clang-format on */
 
-/* ADDRESS: GOLDTL 0x004cefb0 */
-
 /* Flat distance between a2's position and the position reached from a1. */
+/* ADDRESS: GOLDTL 0x004cefb0 */
 /* ADDRESS: GOLDDETL 0x004bc510 */
+/* ADDRESS: GOLD 0x004ce1b0 */
+/* ADDRESS: GOLDDE 0x004ce1b0 */
 float gm_CalcEntityFlatDistance(char* source, char* target)
 {
 	char* p;
