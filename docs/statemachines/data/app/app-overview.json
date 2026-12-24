@@ -8,7 +8,6 @@
   "summary": "The client process outside the game rules: start and end of the program, one frame, window messages, input, text formatting and interior scene loading.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
       "function": "WinMain",
       "module": "GOLDTL",
       "va": "0x00544c50",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
       "function": "io_AppendText",
       "module": "GOLDTL",
       "va": "0x00519190",
@@ -24,7 +22,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -32,7 +29,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",
       "function": "init_LoadGebaeudeScene",
       "module": "GOLDTL",
       "va": "0x005110d0",
@@ -40,7 +36,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
       "function": "main_WindowProc",
       "module": "GOLDTL",
       "va": "0x00538250",
@@ -48,7 +43,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_input_state.c",
       "function": "io_PopQueuedInputState",
       "module": "GOLDTL",
       "va": "0x00412630",
@@ -56,7 +50,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c",
       "function": "io_FormatEntityNameMarkup",
       "module": "GOLDTL",
       "va": "0x005186c0",
@@ -64,7 +57,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c",
       "function": "io_OpenRegistryKey",
       "module": "GOLDTL",
       "va": "0x004112b0",
@@ -72,7 +64,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c",
       "function": "io_FormatTextBuffer",
       "module": "GOLDTL",
       "va": "0x0051af00",
@@ -80,7 +71,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",
       "function": "main_RunRainierProtectionCheck",
       "module": "GOLDTL",
       "va": "0x00544a90",

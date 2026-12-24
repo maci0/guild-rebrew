@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1204 2579" width="1204" height="2579" role="img" aria-labelledby="t d" data-machine="cm-ex-sysmessage" data-body="0 74 1204 2505">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1204 2579" width="1204" height="2579" role="img" aria-labelledby="t d" data-machine="cm-ex-sysmessage" data-key="e878130f8168" data-body="0 74 1204 2505">
 <title id="t">System message dispatch (command 0x20)</title><desc id="d">Command 0x20 carries a one byte sub type at +0x10. The client handler switches over 21 sub types that set clocks, seeds, flags and view state. The server handler reacts to three of them and relays the rest unchanged.</desc>
 <style>
 .fa-bg{fill:#0a1130}

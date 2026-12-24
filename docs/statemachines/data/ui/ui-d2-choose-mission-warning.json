@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunChooseMissionWarning",
-   "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c",
    "module": "GOLDTL",
    "va": "0x0053cf30",
    "status": "RELOC",
@@ -113,7 +112,7 @@
     "gm_PickRandomMissionEntry"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseMissionWarning.c:23"
+   "src": "d2_RunChooseMissionWarning:6"
   },
   {
    "from": "c-players",
@@ -124,13 +123,13 @@
     "d2_CenterDialogWindows"
    ],
    "doc": "Several players take part, so the warning appears.",
-   "src": "d2_RunChooseMissionWarning.c:25"
+   "src": "d2_RunChooseMissionWarning:8"
   },
   {
    "from": "c-players",
    "to": "c-spec",
    "doc": "A single player needs no warning.",
-   "src": "d2_RunChooseMissionWarning.c:48"
+   "src": "d2_RunChooseMissionWarning:31"
   },
   {
    "from": "warning",
@@ -140,7 +139,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player accepts the mission for all players.",
-   "src": "d2_RunChooseMissionWarning.c:32"
+   "src": "d2_RunChooseMissionWarning:15"
   },
   {
    "from": "warning",
@@ -153,7 +152,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseMissionWarning.c:35"
+   "src": "d2_RunChooseMissionWarning:18"
   },
   {
    "from": "warning",
@@ -166,7 +165,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseMissionWarning.c:39"
+   "src": "d2_RunChooseMissionWarning:22"
   },
   {
    "from": "c-spec",
@@ -176,13 +175,13 @@
     "d2_ShowMissionSpecDialog"
    ],
    "doc": "A mission was drawn, so its description is shown.",
-   "src": "d2_RunChooseMissionWarning.c:49"
+   "src": "d2_RunChooseMissionWarning:32"
   },
   {
    "from": "c-spec",
    "to": "none",
    "doc": "No mission was drawn or the player declined.",
-   "src": "d2_RunChooseMissionWarning.c:51"
+   "src": "d2_RunChooseMissionWarning:34"
   }
  ],
  "notes": [

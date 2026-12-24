@@ -8,14 +8,12 @@
   "summary": "GoldTL command 0x62 calls the graveyard worker allocator and interprets its return value. It recognizes 0xffff as failure, while negative allocator errors fall through as successful slot indices.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_ExAllocGraveyardWorker",
       "module": "GOLDTL",
       "va": "0x004cda90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_ExAllocGraveyardWorker",
       "module": "GOLDTL",
       "va": "0x004f3310",

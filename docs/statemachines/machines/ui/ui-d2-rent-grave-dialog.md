@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Choosing | frame | `right_click` | Close requested | Right click closes without a choice. |  |  | `d2_RefreshRentAGraveOptions.c:160` |
-| 1 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && available` | Choosing | The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button. | `sel = clicked` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions.c:180` |
-| 2 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && !available` | Choosing | The clicked option is not offered by the graveyard, so option 0 is selected instead. In the menu variant d2_UpdateRentGraveOptions then moves the selection to the first enabled option above the current one when option 0 is disabled. | `sel = 0` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions.c:81` |
-| 3 | Choosing | frame | `!right_click && button` | Sub dialog open | The form is hidden and the sub dialog runs with sel. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:164` |
-| 4 | Sub dialog open | automatic | `confirmed` | Close requested | The sub dialog succeeded; the form is shown again and closes on the next frame. | `result = 1` | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:166` |
-| 5 | Sub dialog open | automatic | `!confirmed` | Choosing | The sub dialog was cancelled or failed; the form is shown again. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:170` |
-| 6 | Close requested | closed |  | Closed | The form is destroyed and d2_RunRentGraveDialog returns result. |  | `d2_DestroyForm` | `d2_RefreshRentAGraveOptions.c:186` |
+| 0 | Choosing | frame | `right_click` | Close requested | Right click closes without a choice. |  |  | `d2_RunRentGraveDialog:25` |
+| 1 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && available` | Choosing | The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button. | `sel = clicked` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RunRentGraveDialog:45` |
+| 2 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && !available` | Choosing | The clicked option is not offered by the graveyard, so option 0 is selected instead. In the menu variant d2_UpdateRentGraveOptions then moves the selection to the first enabled option above the current one when option 0 is disabled. | `sel = 0` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions:30` |
+| 3 | Choosing | frame | `!right_click && button` | Sub dialog open | The form is hidden and the sub dialog runs with sel. |  | `d2_SetFormVisibility` | `d2_RunRentGraveDialog:29` |
+| 4 | Sub dialog open | automatic | `confirmed` | Close requested | The sub dialog succeeded; the form is shown again and closes on the next frame. | `result = 1` | `d2_SetFormVisibility` | `d2_RunRentGraveDialog:31` |
+| 5 | Sub dialog open | automatic | `!confirmed` | Choosing | The sub dialog was cancelled or failed; the form is shown again. |  | `d2_SetFormVisibility` | `d2_RunRentGraveDialog:35` |
+| 6 | Close requested | closed |  | Closed | The form is destroyed and d2_RunRentGraveDialog returns result. |  | `d2_DestroyForm` | `d2_RunRentGraveDialog:51` |
 
 ## Events
 
@@ -85,5 +85,5 @@ stateDiagram-v2
 ## Notes
 
 - d2_OpenRentAGraveDialog keeps a second copy of the selection (selected) that it passes to d2_ConfirmRentAGrave; it is updated from sel after each rebuild, so both stay equal.
-- d2_UpdateRentGraveOptions takes the current option count a1 and disables options 0 to a1; options above it are enabled when gv_CheckSlotActive reports them active for the graveyard (flag byte +0x18 + option and dword +8 + 4 * option both nonzero, friedhof_logic.c:22, EXACT). Option 0 is therefore always disabled in this variant. It returns whether any option was enabled, which enables the action button.
+- d2_UpdateRentGraveOptions takes the current option count a1 and disables options 0 to a1; options above it are enabled when gv_CheckSlotActive reports them active for the graveyard (flag byte +0x18 + option and dword +8 + 4 * option both nonzero, gv_CheckSlotActive:1, EXACT). Option 0 is therefore always disabled in this variant. It returns whether any option was enabled, which enables the action button.
 - The option controls are recreated on every rebuild: the window is cleared with $C and four new elements (images from d2_GraveSlotIconIds, objects from d2_GraveSlotObjektIds) are added.

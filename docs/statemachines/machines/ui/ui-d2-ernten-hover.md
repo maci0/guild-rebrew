@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!hovered \|\| !is_plant` | No plant under the mouse | The mouse is not over a plant of this building. |  |  | `d2_HandleErnten.c:51` |
-| 1 | any state | frame | `workers_selected && (grown \|\| cheat_all) && click` | Harvest ordered | The player clicks a harvestable plant with workers selected. One message per selected worker is sent. | `orders++` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_HandleErnten.c:59` |
-| 2 | any state | frame | `grown` | Tooltip with the plant name | The mouse rests on a grown plant. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:89` |
-| 3 | any state | frame |  | Tooltip: not ready | The mouse rests on a plant that is still growing. |  | `d2_SetMouseTooltip` | `d2_HandleErnten.c:97` |
+| 0 | any state | frame | `!hovered \|\| !is_plant` | No plant under the mouse | The mouse is not over a plant of this building. |  |  | `d2_HandleErnten:6` |
+| 1 | any state | frame | `workers_selected && (grown \|\| cheat_all) && click` | Harvest ordered | The player clicks a harvestable plant with workers selected. One message per selected worker is sent. | `orders++` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_HandleErnten:14` |
+| 2 | any state | frame | `grown` | Tooltip with the plant name | The mouse rests on a grown plant. |  | `d2_SetMouseTooltip` | `d2_HandleErnten:44` |
+| 3 | any state | frame |  | Tooltip: not ready | The mouse rests on a plant that is still growing. |  | `d2_SetMouseTooltip` | `d2_HandleErnten:52` |
 
 ## Events
 
@@ -76,4 +76,4 @@ stateDiagram-v2
 
 - RELOC in GOLD (0x005b9f00), GOLDDETL (0x005a7c10) and GOLDTL (382 bytes).
 - The handler keeps no variable of its own. The states name what the player sees after each call.
-- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_RegisterActionHandlers.c:211 registers action 0x28 as he_StartErnten / he_UpdateErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).
+- Plant byte +0xd is the growth stage: plt_UpdatePlantStages (RELOC) raises it by one per call up to the plant prototype's byte +0x44, and he_RegisterActionHandlers:84 registers action 0x28 as he_StartErnten / he_UpdateErnten, the harvest. The tooltip format for a grown plant is txt_TextEntries[0x8f] (pointer 0x14a555c) with the plant's object name, the one for an unready plant txt_TextEntries[0x8e] (0x14a5558). In the game's text data 0x8f is '%s were fell' (key _BAUM_FAELLEN, tree felling) and 0x8e 'It still has a bit to grow...' (key _BAUM_ZU_JUNG).

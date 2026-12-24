@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 616 488" width="616" height="488" role="img" aria-labelledby="t d" data-machine="d3-building-scene-scripts" data-body="0 74 616 414">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 616 488" width="616" height="488" role="img" aria-labelledby="t d" data-machine="d3-building-scene-scripts" data-key="04aff1668990" data-body="0 74 616 414">
 <title id="t">Character work animation scripts in buildings</title><desc id="d">Inside a building every visible character can run one location script that animates what the character is doing: a job named after its current action, or meister (master at work), pause (break), faulenzen (idling), besucher (visitor) or bewohner (resident). d3_UpdateBuildingSceneScripts starts a free numbered variant of the script per character and asks it to exit when the character stops working there.</desc>
 <style>
 .fa-bg{fill:#0a1130}

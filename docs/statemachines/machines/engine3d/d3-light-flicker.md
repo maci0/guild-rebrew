@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `list_full` | same state | GOLDTL: d3_UpdateSceneLightFlickers tests the light list count before each light and updates none. Every light keeps its brightness of the last frame. GOLD has no such test. |  |  | `d3_light_flicker.c:84` |
+| 0 | any state | frame | `list_full` | same state | GOLDTL: d3_UpdateSceneLightFlickers tests the light list count before each light and updates none. Every light keeps its brightness of the last frame. GOLD has no such test. |  |  | `d3_UpdateSceneLightFlickers:5` |
 | 1 | Never flickered | frame | `now - start >= period` | Fading | The light comes alive: start and target are both rolled, so lights made together do not flicker alike. | `prev = 100 + roll_a * swing / 100`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f6c` |
 | 2 | Never flickered | frame |  | Never flickered | The game clock is still shorter than one period. The light fades between the values it was created with. | `value = (prev * (period - now) + next * now) / period` |  | `0x00451fdc` |
 | 3 | Fading | frame | `now - start >= period` | Fading | The target is reached. It becomes the new start and the next target is rolled. | `prev = next`<br>`next = 100 + roll_b * swing / 100`<br>`start = now`<br>`value = prev` | `rand` | `0x00451f94` |

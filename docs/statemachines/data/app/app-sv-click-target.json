@@ -8,7 +8,6 @@
   "summary": "Runs once per frame when the loop allows clicks (flag 0x10). A left click inside the 3D view on the hovered object is turned into one of several reactions: fly the camera to a spot, select a character, focus a building or an item, or drop the selection. The same path is taken without a click when the player has just entered a building and its entrance object must be activated.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
       "function": "sv_HandleObjects",
       "module": "GOLDTL",
       "va": "0x005305d0",
@@ -16,7 +15,6 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
       "function": "sv_ClearObjectSelection",
       "module": "GOLDTL",
       "va": "0x005305a0",

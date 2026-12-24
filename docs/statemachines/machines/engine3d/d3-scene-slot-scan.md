@@ -44,13 +44,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_VisitSceneObjects` | `d3_scene_slot_scan.c:60` |
-| 1 | any state | scan |  | No scan | There are only seven slots, so a higher index is answered with no at once. | `found = 0` |  | `d3_scene_slot_scan.c:63` |
-| 2 | Scanning | visit | `(kind == 5 \|\| kind == 6) && shaped && (d_pos \|\| e_pos)` | Found | For kinds 5 and 6 either of the two strength fields makes the slot live. | `found = 1` |  | `d3_scene_slot_scan.c:35` |
-| 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `d3_scene_slot_scan.c:44` |
-| 4 | Scanning | visit |  | Scanning | This object has no live slot n, or is of kind 8 or another kind. The walk goes on. |  |  | `d3_scene_slot_scan.c:52` |
-| 5 | Scanning | end |  | No scan | No object had a live slot. The answer is no. |  |  | `d3_scene_slot_scan.c:61` |
-| 6 | Found | end |  | No scan | An object has a live slot n, so the answer is yes. |  |  | `d3_scene_slot_scan.c:61` |
+| 0 | any state | scan | `n < 7` | Scanning | The answer is reset and the scene walk starts. | `found = 0` | `d3_VisitSceneObjects` | `d3_HasAnySceneObjectSlot:5` |
+| 1 | any state | scan |  | No scan | There are only seven slots, so a higher index is answered with no at once. | `found = 0` |  | `d3_HasAnySceneObjectSlot:8` |
+| 2 | Scanning | visit | `(kind == 5 \|\| kind == 6) && shaped && (d_pos \|\| e_pos)` | Found | For kinds 5 and 6 either of the two strength fields makes the slot live. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:11` |
+| 3 | Scanning | visit | `kind == 7 && shaped && d_pos` | Found | For kind 7 only the first strength field counts. | `found = 1` |  | `d3_CheckObjectHasActiveSlot:20` |
+| 4 | Scanning | visit |  | Scanning | This object has no live slot n, or is of kind 8 or another kind. The walk goes on. |  |  | `d3_CheckObjectHasActiveSlot:28` |
+| 5 | Scanning | end |  | No scan | No object had a live slot. The answer is no. |  |  | `d3_HasAnySceneObjectSlot:6` |
+| 6 | Found | end |  | No scan | An object has a live slot n, so the answer is yes. |  |  | `d3_HasAnySceneObjectSlot:6` |
 
 ## Events
 

@@ -9,7 +9,6 @@
   "stateVar": "description +0x40 (built), resource +0x68 bit 0x80 (cached)",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
       "function": "d3_BuildFloorTileTextures",
       "module": "GOLD",
       "va": "0x00446180",

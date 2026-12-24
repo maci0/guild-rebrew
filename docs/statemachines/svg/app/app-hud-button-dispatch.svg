@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1473 696" width="1473" height="696" role="img" aria-labelledby="t d" data-machine="app-hud-button-dispatch" data-body="0 74 1473 622">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1473 696" width="1473" height="696" role="img" aria-labelledby="t d" data-machine="app-hud-button-dispatch" data-key="ebce5eadeec6" data-body="0 74 1473 622">
 <title id="t">World HUD button dispatch</title><desc id="d">When a HUD control was activated (d2_DialogButtonAction != -1) the frame loop compares d2_CurrentElementId with the seven HUD button ids and opens the matching dialog. A player whose character is dead gets a status banner instead.</desc>
 <style>
 .fa-bg{fill:#0a1130}

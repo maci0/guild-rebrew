@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 748" width="1137" height="748" role="img" aria-labelledby="t d" data-machine="ui-d2-gegenspionage-dialog" data-body="0 74 1137 674">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 748" width="1137" height="748" role="img" aria-labelledby="t d" data-machine="ui-d2-gegenspionage-dialog" data-key="46da70f6f44d" data-body="0 74 1137 674">
 <title id="t">Sessel vertauschen (change seats) privilege</title><desc id="d">Office privilege &quot;change seats&quot; (form privillegien\sessel_vertauschen): the holders of the two office ranks below the actor swap their seats (see amt-office-swap). The sources call the function d2_RunGegenspionageDialog (counter espionage), which is misleading. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.</desc>
 <style>
 .fa-bg{fill:#0a1130}

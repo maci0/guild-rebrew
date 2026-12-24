@@ -8,28 +8,24 @@
   "summary": "Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.",
   "sources": [
     {
-      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_InitBroadcastSocket.c",
       "function": "nt_InitBroadcastSocket",
       "module": "GOLDTL",
       "va": "0x00402220",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_ListenForServerAnnouncements.c",
       "function": "nt_ListenForServerAnnouncements",
       "module": "GOLDTL",
       "va": "0x00402370",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "srv_LoadBuf",
       "module": "SERVER",
       "va": "0x1000a570",

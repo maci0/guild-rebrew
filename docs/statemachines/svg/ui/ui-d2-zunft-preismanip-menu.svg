@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1147 256" width="1147" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanip-menu" data-body="0 74 1147 182">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1147 256" width="1147" height="256" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanip-menu" data-key="519a07714142" data-body="0 74 1147 182">
 <title id="t">Zunft (guild) price manipulation menu</title><desc id="d">Frame loop that offers contact_ZUNFTLEVEL1 while gm_CheckZunftPreismanipulation accepts the local player and opens the price manipulation dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunDomizilKabinettDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunDomizilKabinettDialog.c",
       "module": "GOLDTL",
       "va": "0x0058acb0",
       "status": "RELOC",
@@ -86,7 +85,7 @@
         "d2_InitWindowBounds"
       ],
       "doc": "The player clicked something in the room while the cabinet was busy.",
-      "src": "d2_RunDomizilKabinettDialog.c:43"
+      "src": "d2_RunDomizilKabinettDialog:12"
     },
     {
       "from": "ask",
@@ -102,28 +101,28 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing.",
-      "src": "d2_RunDomizilKabinettDialog.c:61"
+      "src": "d2_RunDomizilKabinettDialog:30"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-ok",
       "doc": "The player cannot pay the cost, so the question stays.",
-      "src": "d2_RunDomizilKabinettDialog.c:61"
+      "src": "d2_RunDomizilKabinettDialog:30"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunDomizilKabinettDialog.c:77"
+      "src": "d2_RunDomizilKabinettDialog:46"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilKabinettDialog.c:56"
+      "src": "d2_RunDomizilKabinettDialog:25"
     }
   ],
   "notes": [

@@ -9,14 +9,12 @@
   "stateVar": "d2_RenderedFrameCounter",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_FrameTimerCallback.c",
       "function": "d2_FrameTimerCallback",
       "module": "GOLDTL",
       "va": "0x00470080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
       "function": "d2_RenderAllElements",
       "module": "GOLDTL",
       "va": "0x0046a110",
@@ -74,7 +72,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:916",
+      "src": "d2_RenderAllElements:377",
       "doc": "One more frame was drawn."
     },
     {
@@ -85,7 +83,7 @@
         "last = count",
         "count = 0"
       ],
-      "src": "d2_FrameTimerCallback.c:9",
+      "src": "d2_FrameTimerCallback:5",
       "doc": "The first period's count is published and the counter restarts."
     },
     {
@@ -95,7 +93,7 @@
       "actions": [
         "count++"
       ],
-      "src": "d2_RenderAllElements.c:916",
+      "src": "d2_RenderAllElements:377",
       "doc": "One more frame was drawn."
     },
     {
@@ -106,7 +104,7 @@
         "last = count",
         "count = 0"
       ],
-      "src": "d2_FrameTimerCallback.c:9",
+      "src": "d2_FrameTimerCallback:5",
       "doc": "The period's count is published and the counter restarts."
     }
   ],

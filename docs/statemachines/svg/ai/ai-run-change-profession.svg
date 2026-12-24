@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 307" width="513" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-change-profession" data-body="0 74 513 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 307" width="513" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-change-profession" data-key="b1bbba0efc3a" data-body="0 74 513 233">
 <title id="t">Run: change profession</title><desc id="d">Executes method 0x34: the character builds a business of a new trade and switches to it. On success its level is set from the order, it gains 8 action points and bit 0x1000000 of f_1c8 is set.</desc>
 <style>
 .fa-bg{fill:#0a1130}

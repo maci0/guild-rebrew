@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 1288" width="927" height="1288" role="img" aria-labelledby="t d" data-machine="voice-start" data-body="0 74 927 1214">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 927 1288" width="927" height="1288" role="img" aria-labelledby="t d" data-machine="voice-start" data-key="8881497c6fd4" data-body="0 74 927 1214">
 <title id="t">sb_StartVoice start sequence</title><desc id="d">sb_StartVoice makes sure the sample payload is loaded, picks the variation, selects the decoder by the entry type, hands the data to the sample handle, applies volume, pan and loop settings and starts the sample. Any failed step returns -1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

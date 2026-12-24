@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 632" width="880" height="632" role="img" aria-labelledby="t d" data-machine="ui-d2-server-browser" data-body="0 74 880 558">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 632" width="880" height="632" role="img" aria-labelledby="t d" data-machine="ui-d2-server-browser" data-key="350ac585d506" data-body="0 74 880 558">
 <title id="t">LAN server browser (multiplayer join)</title><desc id="d">Multiplayer screen that lists games announced on the local network. The list is refreshed at entry, every 1500 game ticks and on demand. Join stores the chosen host in the ini file and returns 1; the third button asks for a host address by hand.</desc>
 <style>
 .fa-bg{fill:#0a1130}

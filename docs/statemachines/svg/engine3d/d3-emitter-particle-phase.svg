@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 332" width="700" height="332" role="img" aria-labelledby="t d" data-machine="d3-emitter-particle-phase" data-body="0 74 700 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 332" width="700" height="332" role="img" aria-labelledby="t d" data-machine="d3-emitter-particle-phase" data-key="f2efc1c0cc81" data-body="0 74 700 258">
 <title id="t">Emitter particle phase oscillators</title><desc id="d">Each live particle carries five phase angles: opacityPhase, sizePhase and positionPhaseX, Y, Z. Each starts at a random angle in 0..2*pi, advances by elapsed ticks times its emitter rate on every update, and is folded back with fmod 2*pi. Their sines scale the opacity, point size and position offsets.</desc>
 <style>
 .fa-bg{fill:#0a1130}

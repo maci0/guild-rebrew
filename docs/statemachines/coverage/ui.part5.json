@@ -1,390 +1,397 @@
 [
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunSteinbruchInteriorHud.c",
+    "functions": ["d2_RunSteinbruchInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-steinbruch-interior-hud",
     "reason": "Primary source of ui-d2-steinbruch-interior-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunSteinmetzMenu.c",
+    "functions": ["d2_RunSteinmetzMenu"],
     "verdict": "machine",
     "machine": "ui-d2-steinmetz-menu",
     "reason": "Primary source of ui-d2-steinmetz-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunStraftatAccuseDialog.c",
+    "functions": ["d2_RunStraftatAccuseDialog"],
     "verdict": "machine",
     "machine": "ui-d2-straftat-accuse-dialog",
     "reason": "Primary source of ui-d2-straftat-accuse-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunStudiumDialog.c",
+    "functions": ["d2_RunStudiumDialog"],
     "verdict": "part-of",
     "machine": "ui-d2-studium-offer-dialog",
     "reason": "GOLD build of the Studium offer dialog; edition differences are in the notes of the machine."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunStudiumOfferDialog.c",
+    "functions": ["d2_RunStudiumOfferDialog"],
     "verdict": "machine",
     "machine": "ui-d2-studium-offer-dialog",
     "reason": "Primary source of ui-d2-studium-offer-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c",
+    "functions": ["d2_RunTagesordnungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-tagesordnung-dialog",
     "reason": "Primary source of ui-d2-tagesordnung-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c",
+    "functions": ["d2_RunTalenteDialog"],
     "verdict": "machine",
     "machine": "ui-d2-talente-dialog",
     "reason": "Primary source of ui-d2-talente-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTaschendiebstahlDialog.c",
+    "functions": ["d2_RunTaschendiebstahlDialog"],
     "verdict": "machine",
     "machine": "ui-d2-taschendiebstahl-dialog",
     "reason": "Primary source of ui-d2-taschendiebstahl-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c",
+    "functions": ["d2_RunTaufeDialog"],
     "verdict": "machine",
     "machine": "ui-d2-taufe-dialog",
     "reason": "Primary source of ui-d2-taufe-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c",
+    "functions": ["d2_RunTechTreeDialog"],
     "verdict": "machine",
     "machine": "ui-d2-tech-tree-dialog",
     "reason": "Primary source of ui-d2-tech-tree-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTheaterInteriorHud.c",
+    "functions": ["d2_RunTheaterInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-theater-interior-hud",
     "reason": "Primary source of ui-d2-theater-interior-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTheatreCutscenePicker.c",
+    "functions": ["d2_RunTheatreCutscenePicker"],
     "verdict": "machine",
     "machine": "ui-d2-theatre-cutscene-picker",
     "reason": "Primary source of ui-d2-theatre-cutscene-picker."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTischlereiInteriorHud.c",
+    "functions": ["d2_RunTischlereiInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-tischlerei-interior-hud",
     "reason": "Primary source of ui-d2-tischlerei-interior-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
+    "functions": ["d2_RunTradeInventoryPanel"],
     "verdict": "machine",
     "machine": "ui-d2-trade-inventory-panel",
     "reason": "Primary source of ui-d2-trade-inventory-panel, ui-d2-trade-inventory-transfer, ui-d2-trade-panel-mode."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
+    "functions": [
+      "d2_CreateRouteWareSlot",
+      "d2_DestroyElementTriple",
+      "d2_EditRoutePointDialog",
+      "d2_ResetElementTriple",
+      "d2_RunTradeRouteEditor",
+      "rt_CountRoutePoints"
+    ],
     "verdict": "machine",
     "machine": "ui-d2-trade-route-editor",
     "reason": "Primary source of ui-d2-trade-route-editor. Also holds rt_CountRoutePoints, which returns the number of points in a route point list."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTransportDialog.c",
+    "functions": ["d2_RunTransportDialog"],
     "verdict": "machine",
     "machine": "ui-d2-transport-dialog",
     "reason": "Primary source of ui-d2-transport-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c",
+    "functions": ["d2_RunTutorialOfficeStep"],
     "verdict": "machine",
     "machine": "ui-d2-tutorial-office-step",
     "reason": "Primary source of ui-d2-tutorial-office-step."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunTutorialSchmiedeHud.c",
+    "functions": ["d2_RunTutorialSchmiedeHud"],
     "verdict": "machine",
     "machine": "ui-d2-tutorial-schmiede-hud",
     "reason": "Primary source of ui-d2-tutorial-schmiede-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c",
+    "functions": ["d2_RunUnterschlagungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-unterschlagung-dialog",
     "reason": "Primary source of ui-d2-unterschlagung-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunUpgradeTechTreeHud.c",
+    "functions": ["d2_RunUpgradeTechTreeHud"],
     "verdict": "machine",
     "machine": "ui-d2-upgrade-tech-tree-hud",
     "reason": "Primary source of ui-d2-upgrade-tech-tree-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWacheInteriorHud.c",
+    "functions": ["d2_RunWacheInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-wache-interior-hud",
     "reason": "Primary source of ui-d2-wache-interior-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c",
+    "functions": ["d2_RunWachhofRegenMenu"],
     "verdict": "machine",
     "machine": "ui-d2-wachhof-regen-menu",
     "reason": "Primary source of ui-d2-wachhof-regen-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWachstubeMenu.c",
+    "functions": ["d2_RunWachstubeMenu"],
     "verdict": "machine",
     "machine": "ui-d2-wachstube-menu",
     "reason": "Primary source of ui-d2-wachstube-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWachstubeRegenMenu.c",
+    "functions": ["d2_RunWachstubeRegenMenu"],
     "verdict": "machine",
     "machine": "ui-d2-wachstube-regen-menu",
     "reason": "Primary source of ui-d2-wachstube-regen-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWechselGebuehrenDialog.c",
+    "functions": ["d2_RunWechselGebuehrenDialog"],
     "verdict": "machine",
     "machine": "ui-d2-wechsel-gebuehren-dialog",
     "reason": "Primary source of ui-d2-wechsel-gebuehren-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWeinkellerDialog.c",
+    "functions": ["d2_RunWeinkellerDialog"],
     "verdict": "machine",
     "machine": "ui-d2-weinkeller-dialog",
     "reason": "Primary source of ui-d2-weinkeller-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWeinschrankMenu.c",
+    "functions": ["d2_RunWeinschrankMenu"],
     "verdict": "machine",
     "machine": "ui-d2-weinschrank-menu",
     "reason": "Primary source of ui-d2-weinschrank-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c",
+    "functions": ["d2_RunWerbungDialog"],
     "verdict": "machine",
     "machine": "ui-d2-werbung-dialog",
     "reason": "Primary source of ui-d2-werbung-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWirtshausContactMenu.c",
+    "functions": ["d2_RunWirtshausContactMenu"],
     "verdict": "machine",
     "machine": "ui-d2-wirtshaus-contact-menu",
     "reason": "Primary source of ui-d2-wirtshaus-contact-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWirtshausTableMenu.c",
+    "functions": ["d2_RunWirtshausTableMenu"],
     "verdict": "machine",
     "machine": "ui-d2-wirtshaus-table-menu",
     "reason": "Primary source of ui-d2-wirtshaus-table-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c",
+    "functions": ["d2_RunWorkerTrainingDialog"],
     "verdict": "machine",
     "machine": "ui-d2-worker-training-dialog",
     "reason": "Primary source of ui-d2-worker-training-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c",
+    "functions": ["d2_RunWorkshopBookHud"],
     "verdict": "machine",
     "machine": "ui-d2-workshop-book-hud",
     "reason": "Primary source of ui-d2-workshop-book-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
+    "functions": ["d2_RunWorldHudLoop"],
     "verdict": "machine",
     "machine": "ui-d2-world-hud-loop",
     "reason": "Primary source of ui-d2-world-hud-loop, ui-d2-world-hud-smoke-phase. Also a source of ui-d2-enter-building-objekt."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c",
+    "functions": ["d2_RunZigeunerBlutracheDialog"],
     "verdict": "machine",
     "machine": "ui-d2-zigeuner-blutrache-dialog",
     "reason": "Primary source of ui-d2-zigeuner-blutrache-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZigeunerInteriorHud.c",
+    "functions": ["d2_RunZigeunerInteriorHud"],
     "verdict": "machine",
     "machine": "ui-d2-zigeuner-interior-hud",
     "reason": "Primary source of ui-d2-zigeuner-interior-hud."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZollamtMenu.c",
+    "functions": ["d2_RunZollamtMenu"],
     "verdict": "machine",
     "machine": "ui-d2-zollamt-menu",
     "reason": "Primary source of ui-d2-zollamt-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Dialog.c",
+    "functions": ["d2_RunZunftLevel2Dialog"],
     "verdict": "machine",
     "machine": "ui-d2-zunft-level2-dialog",
     "reason": "Primary source of ui-d2-zunft-level2-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Menu.c",
+    "functions": ["d2_RunZunftLevel2Menu"],
     "verdict": "machine",
     "machine": "ui-d2-zunft-level2-menu",
     "reason": "Primary source of ui-d2-zunft-level2-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZunftMenu.c",
+    "functions": ["d2_RunZunftMenu"],
     "verdict": "machine",
     "machine": "ui-d2-zunft-menu",
     "reason": "Primary source of ui-d2-zunft-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipMenu.c",
+    "functions": ["d2_RunZunftPreismanipMenu"],
     "verdict": "machine",
     "machine": "ui-d2-zunft-preismanip-menu",
     "reason": "Primary source of ui-d2-zunft-preismanip-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipulationDialog.c",
+    "functions": ["d2_RunZunftPreismanipulationDialog"],
     "verdict": "machine",
     "machine": "ui-d2-zunft-preismanipulation-dialog",
     "reason": "Primary source of ui-d2-zunft-preismanipulation-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c",
+    "functions": ["d2_SellObjectsDialog"],
     "verdict": "machine",
     "machine": "ui-d2-sell-objects-dialog",
     "reason": "Primary source of ui-d2-sell-objects-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetControlAnimationState.c",
+    "functions": ["d2_SetControlAnimationState"],
     "verdict": "machine",
     "machine": "ui-d2-control-animation-state",
     "reason": "Primary source of ui-d2-control-animation-state."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementFont.c",
+    "functions": ["d2_SetElementFont"],
     "verdict": "part-of",
     "machine": "ui-d2-set-element-value",
     "reason": "Sibling setter that uses the same control kind dispatch as d2_SetElementValue."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",
+    "functions": ["d2_SetElementValue"],
     "verdict": "machine",
     "machine": "ui-d2-set-element-value",
     "reason": "Primary source of ui-d2-set-element-value."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetMouseCursor.c",
+    "functions": ["d2_SetMouseCursor"],
     "verdict": "part-of",
     "machine": "ui-d2-overlay-animation",
     "reason": "Sets the cursor through the overlay animation slot modelled in the machine."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_SetOverlayAnimation.c",
+    "functions": ["d2_SetOverlayAnimation"],
     "verdict": "machine",
     "machine": "ui-d2-overlay-animation",
     "reason": "Primary source of ui-d2-overlay-animation."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowBlutracheDialog.c",
+    "functions": ["d2_ShowBlutracheDialog"],
     "verdict": "machine",
     "machine": "ui-d2-show-blutrache-dialog",
     "reason": "Primary source of ui-d2-show-blutrache-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c",
+    "functions": ["d2_ShowBuildingMenu"],
     "verdict": "machine",
     "machine": "ui-d2-building-menu",
     "reason": "Primary source of ui-d2-building-menu."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
+    "functions": ["d2_ShowCombatEndCutscene"],
     "verdict": "machine",
     "machine": "ui-d2-combat-end-cutscene",
     "reason": "Primary source of ui-d2-combat-end-cutscene."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c",
+    "functions": ["d2_ShowCombatSlotStatus"],
     "verdict": "machine",
     "machine": "ui-d2-combat-slot-status",
     "reason": "Primary source of ui-d2-combat-slot-status."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowExpelWorkerDialog.c",
+    "functions": ["d2_ShowExpelWorkerDialog"],
     "verdict": "machine",
     "machine": "ui-d2-expel-worker-dialog",
     "reason": "Primary source of ui-d2-expel-worker-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c",
+    "functions": ["d2_ShowFestInvitation"],
     "verdict": "machine",
     "machine": "ui-d2-fest-invitation",
     "reason": "Primary source of ui-d2-fest-invitation."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowFriedhofGehilfenDialog.c",
+    "functions": ["d2_ShowFriedhofGehilfenDialog"],
     "verdict": "machine",
     "machine": "ui-d2-friedhof-gehilfen-dialog",
     "reason": "Primary source of ui-d2-friedhof-gehilfen-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowGameOptions.c",
+    "functions": ["d2_ShowGameOptions"],
     "verdict": "machine",
     "machine": "ui-d2-game-options",
     "reason": "Primary source of ui-d2-game-options."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c",
+    "functions": ["d2_ShowGesetzDialog"],
     "verdict": "machine",
     "machine": "ui-d2-gesetz-dialog",
     "reason": "Primary source of ui-d2-gesetz-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowGraphicsOptions.c",
+    "functions": ["d2_ShowGraphicsOptions"],
     "verdict": "machine",
     "machine": "ui-d2-graphics-options",
     "reason": "Primary source of ui-d2-graphics-options."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c",
+    "functions": ["d2_ShowGreenMessageBox"],
     "verdict": "machine",
     "machine": "ui-d2-green-message-box",
     "reason": "Primary source of ui-d2-green-message-box."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c",
+    "functions": ["d2_ShowLagerOptions"],
     "verdict": "machine",
     "machine": "ui-d2-lager-options",
     "reason": "Primary source of ui-d2-lager-options."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowLoanDialog.c",
+    "functions": ["d2_ShowLoanDialog"],
     "verdict": "machine",
     "machine": "ui-d2-loan-dialog",
     "reason": "Primary source of ui-d2-loan-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c",
+    "functions": ["d2_ShowMissionDialog"],
     "verdict": "machine",
     "machine": "ui-d2-show-mission-dialog",
     "reason": "Primary source of ui-d2-show-mission-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c",
+    "functions": ["d2_ShowModalMessageBox"],
     "verdict": "machine",
     "machine": "ui-d2-modal-message-box",
     "reason": "Primary source of ui-d2-modal-message-box."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowNewCartDialog.c",
+    "functions": ["d2_ShowNewCartDialog"],
     "verdict": "machine",
     "machine": "ui-d2-new-cart-dialog",
     "reason": "Primary source of ui-d2-new-cart-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowPrivilegien.c",
+    "functions": ["d2_ShowPrivilegien"],
     "verdict": "machine",
     "machine": "ui-d2-privilegien-dialog",
     "reason": "Primary source of ui-d2-privilegien-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c",
+    "functions": ["d2_ShowServerBrowser"],
     "verdict": "machine",
     "machine": "ui-d2-server-browser",
     "reason": "Primary source of ui-d2-server-browser."

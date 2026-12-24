@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1749 694" width="1749" height="694" role="img" aria-labelledby="t d" data-machine="alchemy-command-dispatch" data-body="0 74 1749 620">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1749 694" width="1749" height="694" role="img" aria-labelledby="t d" data-machine="alchemy-command-dispatch" data-key="7d96b178cd9b" data-body="0 74 1749 620">
 <title id="t">Alchemy command dispatcher</title><desc id="d">ahm_DispatchCommand executes one alchemy command on the laboratory of the named alchemist. The tag at cfg+0x10 is a four character code that selects one of six handlers. The reply record starts as failed (2) and becomes done (1) when the handler reports a change.</desc>
 <style>
 .fa-bg{fill:#0a1130}

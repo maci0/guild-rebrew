@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 392" width="1520" height="392" role="img" aria-labelledby="t d" data-machine="ch-lowpoly-switch" data-body="0 74 1520 318">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 392" width="1520" height="392" role="img" aria-labelledby="t d" data-machine="ch-lowpoly-switch" data-key="c9d50c27a58e" data-body="0 74 1520 318">
 <title id="t">Low poly model switch</title><desc id="d">A character can carry a second, low poly model (+0x22c). ch_Updatelowpoly decides on every call which of the two models is shown: by the global low poly mode, the force flag, the camera distance in the city and whether the character is in the rendered sector.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 402" width="895" height="402" role="img" aria-labelledby="t d" data-machine="ui-d2-green-message-box" data-body="0 74 895 328">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 895 402" width="895" height="402" role="img" aria-labelledby="t d" data-machine="ui-d2-green-message-box" data-key="be3aa45fd3f1" data-body="0 74 895 328">
 <title id="t">Green message box</title><desc id="d">Modal message box. A reentrancy lock makes a nested call return 0 at once. Buttons form a radio group; button action 2 returns the selected index plus 1, button action 1 or the Escape key returns 0. Flag bits add a timeout gauge, an auto close after 500 game ticks and a keep on top mode.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1197 444" width="1197" height="444" role="img" aria-labelledby="t d" data-machine="ui-bmp-rle8-decode" data-body="0 74 1197 370">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1197 444" width="1197" height="444" role="img" aria-labelledby="t d" data-machine="ui-bmp-rle8-decode" data-key="8242d96a189f" data-body="0 74 1197 370">
 <title id="t">BMP pixel loader with RLE8 decoder</title><desc id="d">Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block. RLE8 files are decoded pair by pair: a nonzero first byte is a run, a zero first byte is an escape whose second byte selects end of line, end of bitmap, a position delta or a literal run. The rows can be flipped afterwards.</desc>
 <style>
 .fa-bg{fill:#0a1130}

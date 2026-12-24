@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2178 1110" width="2178" height="1110" role="img" aria-labelledby="t d" data-machine="voice-playback" data-body="0 74 2178 1036">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2178 1110" width="2178" height="1110" role="img" aria-labelledby="t d" data-machine="voice-playback" data-key="5b37e5962165" data-body="0 74 2178 1036">
 <title id="t">Sample voice playback</title><desc id="d">One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice is taken from the pool, started with or without a fade in, and ends by itself, by a fade out or by an immediate stop. sb_UpdateVoices drives the fades, the timed repeat and the end callback.</desc>
 <style>
 .fa-bg{fill:#0a1130}

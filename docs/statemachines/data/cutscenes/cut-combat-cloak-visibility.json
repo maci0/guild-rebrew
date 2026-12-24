@@ -8,7 +8,6 @@
   "summary": "A fighter who wears item 0x172 is hidden. His own side sees him half transparent. Enemies see him only when one of their people comes near, and then the more clearly the nearer that person is.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c",
       "function": "cut_UpdateCombatEffects",
       "module": "GOLDTL",
       "va": "0x004d0070",

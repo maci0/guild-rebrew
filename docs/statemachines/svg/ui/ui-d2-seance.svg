@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 660" width="1158" height="660" role="img" aria-labelledby="t d" data-machine="ui-d2-seance" data-body="0 74 1158 586">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 660" width="1158" height="660" role="img" aria-labelledby="t d" data-machine="ui-d2-seance" data-key="abb323cf02e8" data-body="0 74 1158 586">
 <title id="t">Seance formula playback</title><desc id="d">Shows the seance incantation before a result dialog. Eight formula lines are rolled, the crypt script is started, and the lines appear one by one. With sound ready each line follows its voice clip. Without sound a tick timer paces the lines and then closes the form.</desc>
 <style>
 .fa-bg{fill:#0a1130}

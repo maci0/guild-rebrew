@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 351" width="580" height="351" role="img" aria-labelledby="t d" data-machine="ui-d2-city-map-scroll-input" data-body="0 74 580 277">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 351" width="580" height="351" role="img" aria-labelledby="t d" data-machine="ui-d2-city-map-scroll-input" data-key="dd292ff0372d" data-body="0 74 580 277">
 <title id="t">City map scrolling and person lookup</title><desc id="d">Lets the player move around the city map by dragging, at the window edge or with the arrow keys, and open a person sheet by holding the right button on a building marker.</desc>
 <style>
 .fa-bg{fill:#0a1130}

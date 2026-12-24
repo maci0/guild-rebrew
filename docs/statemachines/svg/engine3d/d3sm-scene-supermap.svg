@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 427 406" width="427" height="406" role="img" aria-labelledby="t d" data-machine="d3sm-scene-supermap" data-body="0 74 427 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 427 406" width="427" height="406" role="img" aria-labelledby="t d" data-machine="d3sm-scene-supermap" data-key="c4f51b93a159" data-body="0 74 427 332">
 <title id="t">Scene path supermap on demand</title><desc id="d">Each scene context keeps its path supermap pointer at scene+0xb0. d3sm_GetSceneSuperMap (or d3sm_GetObjectSuperMap for the scene of an object) returns it and builds it on first use from the scene's floor with resolution scene+0xb4. A scene whose universe is not loaded is selected and initialised for the build and released again afterwards. A map built for the active scene other than the main universe is copied to the character path grid with ch_BackupGrid.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not shown | call |  | Box open | A message or question is put in front of the player and the game waits for the answer. | `locked = 1`<br>`result = 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowGreenMessageBox.c:61` |
-| 1 | Box open | call | `locked` | Nested call returned 0 | Only reachable from code that runs inside the box frame loop. |  |  | `d2_ShowGreenMessageBox.c:57` |
-| 2 | Box open | btn2 |  | Not shown | The player confirms. The caller gets the chosen button number, so any nonzero value means yes. | `result = sel + 1`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox.c:109` |
-| 3 | Box open | btn1 |  | Not shown | The player cancels with the cancel button or Escape; the caller gets 0, meaning no. | `result = 0`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox.c:103` |
-| 4 | Box open | rmb |  | Not shown | The result keeps its value, 0 unless a button fired in the same frame. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox.c:112` |
-| 5 | Box open | timeout | `(flags & 4) != 0` | Not shown | The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox.c:118` |
+| 0 | Not shown | call |  | Box open | A message or question is put in front of the player and the game waits for the answer. | `locked = 1`<br>`result = 0` | `d2_LoadForm` `io_AppendText` `d2_CenterDialogWindows` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_ShowGreenMessageBox:20` |
+| 1 | Box open | call | `locked` | Nested call returned 0 | Only reachable from code that runs inside the box frame loop. |  |  | `d2_ShowGreenMessageBox:16` |
+| 2 | Box open | btn2 |  | Not shown | The player confirms. The caller gets the chosen button number, so any nonzero value means yes. | `result = sel + 1`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:68` |
+| 3 | Box open | btn1 |  | Not shown | The player cancels with the cancel button or Escape; the caller gets 0, meaning no. | `result = 0`<br>`locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:62` |
+| 4 | Box open | rmb |  | Not shown | The result keeps its value, 0 unless a button fired in the same frame. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:71` |
+| 5 | Box open | timeout | `(flags & 4) != 0` | Not shown | The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself. | `locked = 0` | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_ShowGreenMessageBox:77` |
 
 ## Events
 

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartKreditNehmen",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartKreditNehmen.c",
       "module": "GOLDTL",
       "va": "0x0049e900",
       "status": "RELOC",
@@ -184,7 +183,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen.c:37",
+      "src": "ai_StartKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -194,7 +193,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen.c:37",
+      "src": "ai_StartKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -204,7 +203,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartKreditNehmen.c:37",
+      "src": "ai_StartKreditNehmen:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,13 +214,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:56",
+      "src": "ai_StartKreditNehmen:20",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-kind",
       "to": "c-code",
-      "src": "ai_StartKreditNehmen.c:56",
+      "src": "ai_StartKreditNehmen:20",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -229,13 +228,13 @@
       "to": "rejected",
       "guard": "code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11",
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:59",
+      "src": "ai_StartKreditNehmen:23",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-code",
       "to": "c-loans",
-      "src": "ai_StartKreditNehmen.c:59",
+      "src": "ai_StartKreditNehmen:23",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -248,20 +247,20 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:68",
+      "src": "ai_StartKreditNehmen:32",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-loans",
       "to": "c-path",
-      "src": "ai_StartKreditNehmen.c:71",
+      "src": "ai_StartKreditNehmen:35",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
       "from": "c-path",
       "to": "c-needy",
       "guard": "code == 0x33",
-      "src": "ai_StartKreditNehmen.c:72",
+      "src": "ai_StartKreditNehmen:36",
       "doc": "The actor decides on its own and looks for a workshop that needs money."
     },
     {
@@ -269,13 +268,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0x12",
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:141",
+      "src": "ai_StartKreditNehmen:105",
       "doc": "The caller did not pass a money shortfall record (type 0x12)."
     },
     {
       "from": "c-path",
       "to": "c-lender2",
-      "src": "ai_StartKreditNehmen.c:143",
+      "src": "ai_StartKreditNehmen:107",
       "doc": "The caller named a shortfall to be covered by a loan."
     },
     {
@@ -283,13 +282,13 @@
       "to": "rejected",
       "guard": "!needy_building",
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:91",
+      "src": "ai_StartKreditNehmen:55",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-needy",
       "to": "c-lender1",
-      "src": "ai_StartKreditNehmen.c:94",
+      "src": "ai_StartKreditNehmen:58",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -297,7 +296,7 @@
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:105",
+      "src": "ai_StartKreditNehmen:69",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -308,7 +307,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:110",
+      "src": "ai_StartKreditNehmen:74",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -322,15 +321,15 @@
         "gm_GetLawEntry"
       ],
       "returns": "0x33",
-      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at lines 136..140 never rejects.",
-      "src": "ai_StartKreditNehmen.c:131"
+      "doc": "Score per offer: (law 0xe value - 2) / rate * (days * scale) * principal. The bounds check at ai_StartKreditNehmen:90-94 never rejects.",
+      "src": "ai_StartKreditNehmen:95"
     },
     {
       "from": "c-lender2",
       "to": "rejected",
       "guard": "!lender_found",
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:154",
+      "src": "ai_StartKreditNehmen:118",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -341,7 +340,7 @@
         "gm_GenerateLoanOffers"
       ],
       "returns": "0",
-      "src": "ai_StartKreditNehmen.c:159",
+      "src": "ai_StartKreditNehmen:123",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -353,7 +352,7 @@
       ],
       "returns": "0",
       "doc": "Offers whose principal does not exceed the shortfall score -1.",
-      "src": "ai_StartKreditNehmen.c:181"
+      "src": "ai_StartKreditNehmen:145"
     },
     {
       "from": "c-lender2",
@@ -363,12 +362,12 @@
         "ret = 0x33"
       ],
       "returns": "0x33",
-      "src": "ai_StartKreditNehmen.c:183",
+      "src": "ai_StartKreditNehmen:147",
       "doc": "An offer covers the shortfall. The loan is requested without a target building."
     }
   ],
   "notes": [
     "ai_StartKreditNehmen: GOLD 0x0049eec0, GOLDDE 0x0049eec0, GOLDTL 0x0049e900 and GOLDDETL 0x0048d330.",
-    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (lines 136..147)."
+    "On the top-level path best_offer can stay -1 when no offer scores above 0; the code then reads offer_terms[-3..-1] (ai_StartKreditNehmen:90-101)."
   ]
 }

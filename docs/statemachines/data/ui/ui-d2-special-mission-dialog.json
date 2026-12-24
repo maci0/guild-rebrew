@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunSpecialMissionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c",
       "module": "GOLDTL",
       "va": "0x004b5a80",
       "status": "RELOC",
@@ -74,7 +73,7 @@
       "actions": [
         "close_requested = 0"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:26",
+      "src": "d2_RunSpecialMissionDialog:5",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -90,7 +89,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:36",
+      "src": "d2_RunSpecialMissionDialog:15",
       "doc": "The player dismisses the notice with the right mouse button."
     },
     {
@@ -100,7 +99,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSpecialMissionDialog.c:39",
+      "src": "d2_RunSpecialMissionDialog:18",
       "doc": "The player dismisses the notice with its button."
     },
     {
@@ -108,7 +107,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSpecialMissionDialog.c:43",
+      "src": "d2_RunSpecialMissionDialog:22",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -118,7 +117,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunSpecialMissionDialog.c:34",
+      "src": "d2_RunSpecialMissionDialog:13",
       "doc": "Nothing was decided this frame; the dialog stays on screen."
     }
   ],

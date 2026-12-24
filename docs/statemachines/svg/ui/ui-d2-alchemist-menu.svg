@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 901 964" width="901" height="964" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemist-menu" data-body="0 74 901 890">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 901 964" width="901" height="964" role="img" aria-labelledby="t d" data-machine="ui-d2-alchemist-menu" data-key="d8717ce3c984" data-body="0 74 901 890">
 <title id="t">Alchemist building hotspot menu</title><desc id="d">Interior loop of the alchemist building. Registers 3D hotspots depending on the selected entity UI flags and routes a clicked hotspot to its dialog. While the cabinet slot of the room is occupied every other click opens the Domizil cabinet dialog.</desc>
 <style>
 .fa-bg{fill:#0a1130}

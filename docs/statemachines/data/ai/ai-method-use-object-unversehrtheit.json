@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartUseObjectUnversehrtheit",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectUnversehrtheit.c",
       "module": "GOLDTL",
       "va": "0x0049ab50",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "ai_RunUseObjectUnversehrtheit",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectUnversehrtheit.c",
       "module": "GOLDTL",
       "va": "0x0049ace0",
       "status": "RELOC",
@@ -239,7 +237,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:37",
+      "src": "ai_StartUseObjectUnversehrtheit:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -250,7 +248,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:37",
+      "src": "ai_StartUseObjectUnversehrtheit:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -261,7 +259,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:37",
+      "src": "ai_StartUseObjectUnversehrtheit:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -272,7 +270,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:37",
+      "src": "ai_StartUseObjectUnversehrtheit:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -283,14 +281,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:37",
+      "src": "ai_StartUseObjectUnversehrtheit:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_RunUseObjectUnversehrtheit.c:21",
+      "src": "ai_RunUseObjectUnversehrtheit:1",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -298,13 +296,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:48",
+      "src": "ai_StartUseObjectUnversehrtheit:12",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-object",
-      "src": "ai_StartUseObjectUnversehrtheit.c:48",
+      "src": "ai_StartUseObjectUnversehrtheit:12",
       "doc": "The call comes from the top-level decision loop, so the actor goes on to choose an object."
     },
     {
@@ -314,7 +312,7 @@
       "actions": [
         "object_id = 0x17e"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:51",
+      "src": "ai_StartUseObjectUnversehrtheit:15",
       "doc": "The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use."
     },
     {
@@ -327,14 +325,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:54",
+      "src": "ai_StartUseObjectUnversehrtheit:18",
       "doc": "A one in three roll lets an actor without that field go for object 0x175."
     },
     {
       "from": "c-object",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:57",
+      "src": "ai_StartUseObjectUnversehrtheit:21",
       "doc": "The roll failed, so the actor does not think about health objects this turn."
     },
     {
@@ -346,7 +344,7 @@
       ],
       "returns": "0",
       "doc": "Inventory full without the object, or the object is blocked.",
-      "src": "ai_StartUseObjectUnversehrtheit.c:60"
+      "src": "ai_StartUseObjectUnversehrtheit:24"
     },
     {
       "from": "c-slots",
@@ -355,7 +353,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:61",
+      "src": "ai_StartUseObjectUnversehrtheit:25",
       "doc": "The actor does not own the object but has a free slot, so it plans to buy one."
     },
     {
@@ -365,7 +363,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectUnversehrtheit.c:76",
+      "src": "ai_StartUseObjectUnversehrtheit:40",
       "doc": "The actor owns a usable copy, so it plans to use it."
     },
     {
@@ -375,7 +373,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:93",
+      "src": "ai_StartUseObjectUnversehrtheit:57",
       "doc": "No free slot and nothing usable: the method is dropped."
     },
     {
@@ -389,7 +387,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "out1 = a, out2 = b. The returned sub-method runs instead of 0x1f.",
-      "src": "ai_StartUseObjectUnversehrtheit.c:69"
+      "src": "ai_StartUseObjectUnversehrtheit:33"
     },
     {
       "from": "c-buy",
@@ -398,7 +396,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:74",
+      "src": "ai_StartUseObjectUnversehrtheit:38",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -412,7 +410,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a.",
-      "src": "ai_StartUseObjectUnversehrtheit.c:84"
+      "src": "ai_StartUseObjectUnversehrtheit:48"
     },
     {
       "from": "c-use",
@@ -421,7 +419,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectUnversehrtheit.c:89",
+      "src": "ai_StartUseObjectUnversehrtheit:53",
       "doc": "No method takes the use request, so the plan is dropped for this turn."
     },
     {
@@ -432,7 +430,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit.c:29",
+      "src": "ai_RunUseObjectUnversehrtheit:9",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -444,7 +442,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit.c:32",
+      "src": "ai_RunUseObjectUnversehrtheit:12",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -454,7 +452,7 @@
         "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_RunUseObjectUnversehrtheit.c:32",
+      "src": "ai_RunUseObjectUnversehrtheit:12",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -465,7 +463,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseObjectUnversehrtheit.c:38",
+      "src": "ai_RunUseObjectUnversehrtheit:18",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -480,7 +478,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit.c:39",
+      "src": "ai_RunUseObjectUnversehrtheit:19",
       "doc": "The use succeeded with the result-text flag set (object 0x17e always, object 0x175 on a roll of at least 0.66), so the full effect value is recorded for the desire update."
     },
     {
@@ -495,7 +493,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit.c:43",
+      "src": "ai_RunUseObjectUnversehrtheit:23",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so the recovered handlers do not reach it; it would record the negated effect value."
     },
     {
@@ -509,11 +507,11 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1f",
-      "src": "ai_RunUseObjectUnversehrtheit.c:46",
+      "src": "ai_RunUseObjectUnversehrtheit:26",
       "doc": "Object 0x175 was used but its roll stayed below 0.66, so the flag is 0 and g_1009780 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
-    "The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at ai_StartUseObjectUnversehrtheit.c:84."
+    "The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at ai_StartUseObjectUnversehrtheit:48."
   ]
 }

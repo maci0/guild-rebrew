@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunProfessionSelectDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunProfessionSelectDialog.c",
       "module": "GOLDTL",
       "va": "0x005d97f0",
       "status": "RELOC",
@@ -167,20 +166,20 @@
         "cost = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunProfessionSelectDialog.c:94",
+      "src": "d2_RunProfessionSelectDialog:21",
       "doc": "The player asks to change a character's profession."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!type_is_6",
-      "src": "d2_RunProfessionSelectDialog.c:220",
+      "src": "d2_RunProfessionSelectDialog:147",
       "doc": "The character is not of the required type, so no dialog appears."
     },
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunProfessionSelectDialog.c:97",
+      "src": "d2_RunProfessionSelectDialog:24",
       "calls": [
         "d2_DispatchTutorialInput",
         "d2_LoadForm",
@@ -201,7 +200,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunProfessionSelectDialog.c:157",
+      "src": "d2_RunProfessionSelectDialog:84",
       "doc": "The player backs out with the right mouse button. The profession stays as it is."
     },
     {
@@ -209,7 +208,7 @@
       "to": "open",
       "event": "left-click",
       "guard": "busy",
-      "src": "d2_RunProfessionSelectDialog.c:161",
+      "src": "d2_RunProfessionSelectDialog:88",
       "calls": [
         "he_StartHandlungSearch",
         "io_FormatTextBuffer",
@@ -221,7 +220,7 @@
       "from": "open",
       "to": "click",
       "event": "left-click",
-      "src": "d2_RunProfessionSelectDialog.c:181",
+      "src": "d2_RunProfessionSelectDialog:108",
       "calls": [
         "d2_SetGroupVisibility"
       ],
@@ -231,7 +230,7 @@
       "from": "click",
       "to": "open",
       "guard": "!is_button",
-      "src": "d2_RunProfessionSelectDialog.c:187",
+      "src": "d2_RunProfessionSelectDialog:114",
       "calls": [
         "d2_SetGroupVisibility"
       ],
@@ -241,7 +240,7 @@
       "from": "click",
       "to": "open",
       "guard": "is_current || !can_pay",
-      "src": "d2_RunProfessionSelectDialog.c:191",
+      "src": "d2_RunProfessionSelectDialog:118",
       "calls": [
         "gm_CheckStatLevel",
         "d2_CheckActionBlocker",
@@ -252,7 +251,7 @@
     {
       "from": "click",
       "to": "confirm",
-      "src": "d2_RunProfessionSelectDialog.c:200",
+      "src": "d2_RunProfessionSelectDialog:127",
       "calls": [
         "gm_CheckStatLevel",
         "gm_GetRangeStatId",
@@ -270,7 +269,7 @@
         "result = 0x10",
         "close_requested = 1"
       ],
-      "src": "d2_RunProfessionSelectDialog.c:202",
+      "src": "d2_RunProfessionSelectDialog:129",
       "calls": [
         "cm_RequestSetEntityLevel",
         "cm_RequestModifyHealth",
@@ -281,7 +280,7 @@
     {
       "from": "confirm",
       "to": "open",
-      "src": "d2_RunProfessionSelectDialog.c:207",
+      "src": "d2_RunProfessionSelectDialog:134",
       "calls": [
         "d2_SetGroupVisibility"
       ],
@@ -292,7 +291,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunProfessionSelectDialog.c:156",
+      "src": "d2_RunProfessionSelectDialog:83",
       "calls": [
         "d2_DestroyForm",
         "d2_DispatchTutorialInput"
@@ -303,7 +302,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunProfessionSelectDialog.c:156",
+      "src": "d2_RunProfessionSelectDialog:83",
       "doc": "Nothing was decided this frame. The dialog stays up."
     }
   ],

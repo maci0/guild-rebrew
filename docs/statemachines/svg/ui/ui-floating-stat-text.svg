@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 558" width="781" height="558" role="img" aria-labelledby="t d" data-machine="ui-floating-stat-text" data-body="0 74 781 484">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 781 558" width="781" height="558" role="img" aria-labelledby="t d" data-machine="ui-floating-stat-text" data-key="b7e1e5440ea2" data-body="0 74 781 484">
 <title id="t">Floating stat text over a character</title><desc id="d">Sixteen slots hold numbers that float up over a character during fights and cutscenes. A slot is filled by d3_ScheduleActionTimer, gets a text element on the first update while the character is on screen, rises by half a pixel per update, and is released after 128 updates.</desc>
 <style>
 .fa-bg{fill:#0a1130}

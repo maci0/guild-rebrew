@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for free animation slots | tick | `busy` | Waiting for free animation slots | The character still plays or blends another animation, so standing up has to wait. |  |  | `ch_RunStandUpAnimation.c:17` |
-| 1 | Waiting for free animation slots | tick | `!sitting` | Entry removed | The character does not sit, so there is nothing to do. | `claimed = 1` | `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation.c:23` |
-| 2 | Waiting for free animation slots | tick | `!attach_ok` | Entry removed | The stand up clip could not be attached, so the action is dropped. | `claimed = 1` | `ch_AttachAni` `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation.c:29` |
-| 3 | Waiting for free animation slots | tick |  | Stand up clip running | The character begins to stand up, because the stand up clip could be attached. | `claimed = 1` | `ch_AttachAni` | `ch_RunStandUpAnimation.c:26` |
-| 4 | Stand up clip running | tick | `finish_ret == -1` | Entry removed | The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74. | `sitting = 0` | `ch_FinishAnimation` `ch_ClearSitting` `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation.c:37` |
-| 5 | Stand up clip running | tick |  | Stand up clip running | The stand up clip is still playing. |  | `ch_FinishAnimation` | `ch_RunStandUpAnimation.c:37` |
+| 0 | Waiting for free animation slots | tick | `busy` | Waiting for free animation slots | The character still plays or blends another animation, so standing up has to wait. |  |  | `ch_RunStandUpAnimation:8` |
+| 1 | Waiting for free animation slots | tick | `!sitting` | Entry removed | The character does not sit, so there is nothing to do. | `claimed = 1` | `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation:14` |
+| 2 | Waiting for free animation slots | tick | `!attach_ok` | Entry removed | The stand up clip could not be attached, so the action is dropped. | `claimed = 1` | `ch_AttachAni` `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation:20` |
+| 3 | Waiting for free animation slots | tick |  | Stand up clip running | The character begins to stand up, because the stand up clip could be attached. | `claimed = 1` | `ch_AttachAni` | `ch_RunStandUpAnimation:17` |
+| 4 | Stand up clip running | tick | `finish_ret == -1` | Entry removed | The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74. | `sitting = 0` | `ch_FinishAnimation` `ch_ClearSitting` `ch_RemoveQueueEntry` | `ch_RunStandUpAnimation:28` |
+| 5 | Stand up clip running | tick |  | Stand up clip running | The stand up clip is still playing. |  | `ch_FinishAnimation` | `ch_RunStandUpAnimation:28` |
 
 ## Events
 

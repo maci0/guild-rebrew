@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3snd_UpdateRainSoundTier",
-      "file": "src/Develop/DieGildeAddOn/game/d3snd_UpdateRainSoundTier.c",
       "module": "GOLDTL",
       "va": "0x004c0cd0",
       "basis": "source"
@@ -119,7 +118,7 @@
       "to": "classify",
       "event": "update",
       "doc": "The rain sound is re-evaluated for the current weather and camera height.",
-      "src": "d3snd_UpdateRainSoundTier.c:67"
+      "src": "d3snd_UpdateRainSoundTier:11"
     },
     {
       "from": "classify",
@@ -136,7 +135,7 @@
         "sb_StopVoice"
       ],
       "doc": "No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too.",
-      "src": "d3snd_UpdateRainSoundTier.c:421"
+      "src": "d3snd_UpdateRainSoundTier:365"
     },
     {
       "from": "classify",
@@ -152,7 +151,7 @@
         "sb_StopVoice"
       ],
       "doc": "It stopped raining, so all rain voices are stopped.",
-      "src": "d3snd_UpdateRainSoundTier.c:366"
+      "src": "d3snd_UpdateRainSoundTier:310"
     },
     {
       "from": "classify",
@@ -170,7 +169,7 @@
         "sb_StopVoice"
       ],
       "doc": "Downpour. Near volume = (2600 - height) * 88.9 / 2600, far volume = height * 88.9 / 2600, so the far loop takes over as the camera rises. A drip voice started here repeats every 1000 ms. An already running one keeps its interval.",
-      "src": "d3snd_UpdateRainSoundTier.c:78"
+      "src": "d3snd_UpdateRainSoundTier:22"
     },
     {
       "from": "classify",
@@ -188,7 +187,7 @@
         "sb_StopVoice"
       ],
       "doc": "Strong rain: the medium rain sounds give way to the heavy ones as more drops fall. Heavy share = count - 499, medium share = 500 minus that, both divided by 1300000 with the height factor. A new drip voice repeats every 2600 ms, a running one is set to 2000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:129"
+      "src": "d3snd_UpdateRainSoundTier:73"
     },
     {
       "from": "classify",
@@ -206,7 +205,7 @@
         "sb_StopVoice"
       ],
       "doc": "Moderate rain: the light rain sounds give way to the medium ones as more drops fall. Medium share = count - 149, light share = 350 minus that, divided by 910000 with the height factor. Drips repeat every 3000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:215"
+      "src": "d3snd_UpdateRainSoundTier:159"
     },
     {
       "from": "classify",
@@ -223,14 +222,14 @@
         "sb_StopVoice"
       ],
       "doc": "Drizzle. Volume grows with the drop count (divided by 387400 with the height factor). Drips repeat every 4000 ms.",
-      "src": "d3snd_UpdateRainSoundTier.c:308"
+      "src": "d3snd_UpdateRainSoundTier:252"
     }
   ],
   "notes": [
     "Sample names: LeichtNah_l_01, LeichtFern_l_01, MittelNah_l_01, MittelFern_l_01, StarkNah_l_01, StarkFern_l_01, Tropfen_s. Nah means near, Fern means far.",
-    "In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (line 287). sb_PlayVoice (RELOC) stores it as the voice loop count, but sb_StartVoice (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_AllocVoice clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.",
+    "In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (d3snd_UpdateRainSoundTier:232). sb_PlayVoice (RELOC) stores it as the voice loop count, but sb_StartVoice (0x00423670, RELOC) sets the Miles sample loop count to 1 and uses the repeat interval instead whenever the interval is nonzero and voice flag 4 is clear. sb_AllocVoice clears the flags and every drip call passes an interval (1000, 2600, 3000 or 4000 ms), so the argument has no audible effect.",
     "In the light to medium tier the volume variable used for an existing drip voice is the medium near volume, in the other tiers it is the dominant near volume.",
     "After the tier work the same call runs the wind gust check, see d3snd-wind-gust-timer.",
-    "The function also copies the current game time into four d3snd_RainLastUpdate* variables on every enabled call (lines 71 to 74). No reader was looked up."
+    "The function also copies the current game time into four d3snd_RainLastUpdate* variables on every enabled call (d3snd_UpdateRainSoundTier:15-18). No reader was looked up."
   ]
 }

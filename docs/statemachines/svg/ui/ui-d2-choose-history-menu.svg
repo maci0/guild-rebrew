@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1348 604" width="1348" height="604" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-menu" data-body="0 74 1348 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1348 604" width="1348" height="604" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-history-menu" data-key="dafc138db966" data-body="0 74 1348 530">
 <title id="t">Mission start menu</title><desc id="d">GoldTL only variant of the history wizard. The radio list selects a mission slot directly, then the player data wizard and the character creation dialogs run. Ends with a fade and a start script when accepted.</desc>
 <style>
 .fa-bg{fill:#0a1130}

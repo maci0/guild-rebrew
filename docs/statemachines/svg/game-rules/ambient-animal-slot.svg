@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 516" width="621" height="516" role="img" aria-labelledby="t d" data-machine="ambient-animal-slot" data-body="0 74 621 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 516" width="621" height="516" role="img" aria-labelledby="t d" data-machine="ambient-animal-slot" data-key="a5cc09f0e8f3" data-body="0 74 621 442">
 <title id="t">Ambient animal slot</title><desc id="d">Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks and updates one slot per call in rotation. An animal is marked for removal in winter or once it is old enough, and a marked animal is removed when it is not visible, in winter, or while more animals exist than the detail setting allows.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunOfficeListDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c",
       "module": "GOLDTL",
       "va": "0x005cadc0",
       "status": "RELOC",

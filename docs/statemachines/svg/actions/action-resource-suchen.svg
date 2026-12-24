@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 922" width="1012" height="922" role="img" aria-labelledby="t d" data-machine="action-resource-suchen" data-body="0 74 1012 848">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1012 922" width="1012" height="922" role="img" aria-labelledby="t d" data-machine="action-resource-suchen" data-key="99dcbf240c18" data-body="0 74 1012 848">
 <title id="t">Neue Vorkommen suchen (search for new deposits) action</title><desc id="d">Runs action kind 9 (registered with the name string str_Suchen). The start handler sets the due time 7 hours and 30 to 59 minutes after the request time. When it is due, the run handler looks in the storage object for an item of kind 0x17 with quantity 1, moves it and every recipe that can now be made out of the storage, credits a random amount of that item to the object at +0xb4, tells the building owner and frees the record. Kind 0x09 is HE_NEUE_VORKOMMEN_SUCHEN (search for new deposits) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

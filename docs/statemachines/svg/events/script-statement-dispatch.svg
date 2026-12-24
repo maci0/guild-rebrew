@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1676 571" width="1676" height="571" role="img" aria-labelledby="t d" data-machine="script-statement-dispatch" data-body="0 74 1676 497">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1676 571" width="1676" height="571" role="img" aria-labelledby="t d" data-machine="script-statement-dispatch" data-key="9984d7c79371" data-body="0 74 1676 497">
 <title id="t">Script statement interpreter</title><desc id="d">evt_ExecuteStatements is the interpreter loop. It reads tokens from the script text and acts on the token kind until a statement ends with a semicolon, a block closes, the text ends or the script stops running. One call normally executes one statement.</desc>
 <style>
 .fa-bg{fill:#0a1130}

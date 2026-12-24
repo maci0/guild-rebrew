@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunTischlereiInteriorHud.c",
       "function": "d2_RunTischlereiInteriorHud",
       "module": "GOLDTL",
       "va": "0x0059e5f0",
@@ -123,14 +122,14 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION_TISCHLER while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
-      "src": "d2_RunTischlereiInteriorHud.c:48"
+      "src": "d2_RunTischlereiInteriorHud:28"
     },
     {
       "from": "in-prod",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTischlereiInteriorHud.c:48"
+      "src": "d2_RunTischlereiInteriorHud:28"
     },
     {
       "from": "idle",
@@ -146,14 +145,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunTischlereiInteriorHud.c:51"
+      "src": "d2_RunTischlereiInteriorHud:31"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTischlereiInteriorHud.c:51"
+      "src": "d2_RunTischlereiInteriorHud:31"
     },
     {
       "from": "idle",
@@ -169,14 +168,14 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
-      "src": "d2_RunTischlereiInteriorHud.c:54"
+      "src": "d2_RunTischlereiInteriorHud:34"
     },
     {
       "from": "in-personal",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTischlereiInteriorHud.c:54"
+      "src": "d2_RunTischlereiInteriorHud:34"
     },
     {
       "from": "idle",
@@ -192,14 +191,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunTischlereiInteriorHud.c:57"
+      "src": "d2_RunTischlereiInteriorHud:37"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTischlereiInteriorHud.c:57"
+      "src": "d2_RunTischlereiInteriorHud:37"
     },
     {
       "from": "idle",
@@ -215,21 +214,21 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunTischlereiInteriorHud.c:60"
+      "src": "d2_RunTischlereiInteriorHud:40"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTischlereiInteriorHud.c:60"
+      "src": "d2_RunTischlereiInteriorHud:40"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunTischlereiInteriorHud.c:35"
+      "src": "d2_RunTischlereiInteriorHud:15"
     }
   ],
   "notes": [

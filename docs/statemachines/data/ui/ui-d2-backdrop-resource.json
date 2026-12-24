@@ -9,28 +9,24 @@
   "stateVar": "d2_BackdropSurface",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_SetBackdropResource.c",
       "function": "d2_SetBackdropResource",
       "module": "GOLDTL",
       "va": "0x00469e30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ClearBackdropResource.c",
       "function": "d2_ClearBackdropResource",
       "module": "GOLDTL",
       "va": "0x00469e70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ClearScreen.c",
       "function": "d2_ClearScreen",
       "module": "GOLDDETL",
       "va": "0x0045eb70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
       "function": "d2_RenderAllElements",
       "module": "GOLDTL",
       "va": "0x0046a110",
@@ -104,7 +100,7 @@
         "d2_AddRefcount"
       ],
       "doc": "The resource is resolved into the backdrop surface and its reference count is raised so it stays loaded.",
-      "src": "d2_SetBackdropResource.c:34"
+      "src": "d2_SetBackdropResource:6"
     },
     {
       "from": "shown",
@@ -119,7 +115,7 @@
         "d2_AddRefcount"
       ],
       "doc": "Switching pictures first releases the old one, then resolves and references the new one.",
-      "src": "d2_SetBackdropResource.c:31"
+      "src": "d2_SetBackdropResource:3"
     },
     {
       "from": "shown",
@@ -133,7 +129,7 @@
         "d2_SubRefcount"
       ],
       "doc": "The reference on the resource is given back and the surface pointer is cleared, so the next frame has no backdrop.",
-      "src": "d2_ClearBackdropResource.c:11"
+      "src": "d2_ClearBackdropResource:3"
     },
     {
       "from": "none",
@@ -143,7 +139,7 @@
         "res_id = -1"
       ],
       "doc": "Clearing without a backdrop changes nothing; d2_ClearScreen does not even call the release then.",
-      "src": "d2_ClearScreen.c:45"
+      "src": "d2_ClearScreen:7"
     },
     {
       "from": "shown",

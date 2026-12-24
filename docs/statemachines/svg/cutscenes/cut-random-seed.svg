@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1017 460" width="1017" height="460" role="img" aria-labelledby="t d" data-machine="cut-random-seed" data-body="0 74 1017 386">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1017 460" width="1017" height="460" role="img" aria-labelledby="t d" data-machine="cut-random-seed" data-key="72adf511d374" data-body="0 74 1017 386">
 <title id="t">Cutscene random seed</title><desc id="d">Cutscenes draw their random numbers from a private linear congruential generator, cut_RandomSeed, so that every machine in a network game computes the same fight, duel or trial. cut_ExecuteCutscene seeds it from the cutscene record, each draw advances it once, and the turn round and the fight save and restore it around player decisions.</desc>
 <style>
 .fa-bg{fill:#0a1130}

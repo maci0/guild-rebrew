@@ -9,7 +9,6 @@
   "stateVar": "d2_MarkedDialogControlCount",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c",
       "function": "d2_MarkDialogFormControls",
       "module": "GOLDTL",
       "va": "0x00533cf0",
@@ -38,12 +37,12 @@
     {
       "id": "mark",
       "label": "d2_MarkDialogFormControls(1)",
-      "doc": "Called from d2_UpdateProgressOverlay.c:107 and d2_EnterMenuScreen.c:33."
+      "doc": "Called from d2_UpdateProgressOverlay:58 and d2_EnterMenuScreen:16."
     },
     {
       "id": "restore",
       "label": "d2_MarkDialogFormControls(0)",
-      "doc": "Called from d2_UpdateProgressOverlay.c:130, d2_RestoreHudAfterPause.c:47 and d2_RestoreHudAfterPause.c:46."
+      "doc": "Called from d2_UpdateProgressOverlay:81, d2_RestoreHudAfterPause:23 and d2_RestoreHudAfterPause:22."
     }
   ],
   "initial": "none",
@@ -74,7 +73,7 @@
       "actions": [
         "marked = visible_controls"
       ],
-      "src": "d2_MarkDialogFormControls.c:91",
+      "src": "d2_MarkDialogFormControls:34",
       "doc": "The list is restarted and every matching control is hidden and remembered. Controls that were already hidden are not remembered, so a restore leaves them hidden."
     },
     {
@@ -85,28 +84,28 @@
       "actions": [
         "marked = 0"
       ],
-      "src": "d2_MarkDialogFormControls.c:91",
+      "src": "d2_MarkDialogFormControls:34",
       "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first mark hid everything, which drops the ids the first mark remembered."
     },
     {
       "from": "hidden",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:107",
+      "src": "d2_MarkDialogFormControls:50",
       "doc": "Every remembered control's hide flag is cleared."
     },
     {
       "from": "restored",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:107",
+      "src": "d2_MarkDialogFormControls:50",
       "doc": "The same ids are shown again; ids that now belong to other controls are shown too."
     },
     {
       "from": "none",
       "to": "none",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:107",
+      "src": "d2_MarkDialogFormControls:50",
       "doc": "Nothing is remembered."
     }
   ],

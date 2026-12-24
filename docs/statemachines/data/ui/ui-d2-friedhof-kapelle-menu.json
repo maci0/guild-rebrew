@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunFriedhofKapelleMenu",
-      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c",
       "module": "GOLDTL",
       "va": "0x0058fdc0",
       "status": "RELOC",
@@ -121,7 +120,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "menu",
@@ -132,7 +131,7 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu.c:58"
+      "src": "d2_RunFriedhofKapelleMenu:27"
     },
     {
       "from": "menu",
@@ -143,7 +142,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu.c:61"
+      "src": "d2_RunFriedhofKapelleMenu:30"
     },
     {
       "from": "menu",
@@ -154,7 +153,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu.c:64"
+      "src": "d2_RunFriedhofKapelleMenu:33"
     },
     {
       "from": "menu",
@@ -165,7 +164,7 @@
         "d2_RunPersonalbuchDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu.c:67"
+      "src": "d2_RunFriedhofKapelleMenu:36"
     },
     {
       "from": "menu",
@@ -176,49 +175,49 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofKapelleMenu.c:70"
+      "src": "d2_RunFriedhofKapelleMenu:39"
     },
     {
       "from": "in-produktion",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "in-transport",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "in-meisterbrief",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "in-gehilfenbuch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "in-lager",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFriedhofKapelleMenu.c:46"
+      "src": "d2_RunFriedhofKapelleMenu:15"
     }
   ],
   "notes": [

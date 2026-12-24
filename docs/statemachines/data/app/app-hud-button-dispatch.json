@@ -8,7 +8,6 @@
   "summary": "When a HUD control was activated (d2_DialogButtonAction != -1) the frame loop compares d2_CurrentElementId with the seven HUD button ids and opens the matching dialog. A player whose character is dead gets a status banner instead.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
       "function": "main_RunFrameLoop",
       "module": "GOLDTL",
       "va": "0x005373e0",
@@ -114,7 +113,7 @@
         "d2_ShowPrivilegien"
       ],
       "doc": "The player clicked the title button and sees the privileges of the current title.",
-      "src": "main_RunFrameLoop.c:650"
+      "src": "main_RunFrameLoop:432"
     },
     {
       "from": "idle",
@@ -125,7 +124,7 @@
         "d2_RunPlayerRankingDialog"
       ],
       "doc": "The player clicked the ranking button and sees how the dynasties compare.",
-      "src": "main_RunFrameLoop.c:670"
+      "src": "main_RunFrameLoop:452"
     },
     {
       "from": "idle",
@@ -136,7 +135,7 @@
         "d2_ShowInventoryDialog"
       ],
       "doc": "The player clicked the inventory button and sees the carried items.",
-      "src": "main_RunFrameLoop.c:673"
+      "src": "main_RunFrameLoop:455"
     },
     {
       "from": "idle",
@@ -147,7 +146,7 @@
         "d2_OpenPlayerStats"
       ],
       "doc": "The player clicked the statistics button and sees the own character's values.",
-      "src": "main_RunFrameLoop.c:676"
+      "src": "main_RunFrameLoop:458"
     },
     {
       "from": "idle",
@@ -158,7 +157,7 @@
         "d2_RunMessageFilterDialog"
       ],
       "doc": "The player clicked the filter button and chooses which messages are shown.",
-      "src": "main_RunFrameLoop.c:679"
+      "src": "main_RunFrameLoop:461"
     },
     {
       "from": "idle",
@@ -169,7 +168,7 @@
         "d2_RunStadtStatistikDialog"
       ],
       "doc": "The player clicked the town button and sees the town statistics.",
-      "src": "main_RunFrameLoop.c:682"
+      "src": "main_RunFrameLoop:464"
     },
     {
       "from": "idle",
@@ -180,7 +179,7 @@
         "d2_RunStammbaumDialog"
       ],
       "doc": "The player clicked the family tree button and sees the dynasty's ancestors and children.",
-      "src": "main_RunFrameLoop.c:686"
+      "src": "main_RunFrameLoop:468"
     },
     {
       "from": "idle",
@@ -191,66 +190,66 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing.",
-      "src": "main_RunFrameLoop.c:698"
+      "src": "main_RunFrameLoop:480"
     },
     {
       "from": "privileges",
       "to": "idle",
       "event": "done",
       "doc": "The privileges dialog was closed.",
-      "src": "main_RunFrameLoop.c:651"
+      "src": "main_RunFrameLoop:433"
     },
     {
       "from": "ranking",
       "to": "idle",
       "event": "done",
       "doc": "The ranking dialog was closed.",
-      "src": "main_RunFrameLoop.c:671"
+      "src": "main_RunFrameLoop:453"
     },
     {
       "from": "inventory",
       "to": "idle",
       "event": "done",
       "doc": "The inventory dialog was closed.",
-      "src": "main_RunFrameLoop.c:674"
+      "src": "main_RunFrameLoop:456"
     },
     {
       "from": "player-stats",
       "to": "idle",
       "event": "done",
       "doc": "The statistics dialog was closed.",
-      "src": "main_RunFrameLoop.c:677"
+      "src": "main_RunFrameLoop:459"
     },
     {
       "from": "message-filter",
       "to": "idle",
       "event": "done",
       "doc": "The message filter dialog was closed.",
-      "src": "main_RunFrameLoop.c:680"
+      "src": "main_RunFrameLoop:462"
     },
     {
       "from": "city-stats",
       "to": "idle",
       "event": "done",
       "doc": "The town statistics dialog was closed.",
-      "src": "main_RunFrameLoop.c:683"
+      "src": "main_RunFrameLoop:465"
     },
     {
       "from": "family-tree",
       "to": "idle",
       "event": "done",
       "doc": "The family tree dialog was closed.",
-      "src": "main_RunFrameLoop.c:687"
+      "src": "main_RunFrameLoop:469"
     },
     {
       "from": "banner",
       "to": "idle",
       "event": "done",
       "doc": "The banner was shown; the frame continues.",
-      "src": "main_RunFrameLoop.c:701"
+      "src": "main_RunFrameLoop:483"
     }
   ],
   "notes": [
-    "The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (line 526)."
+    "The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:424)."
   ]
 }

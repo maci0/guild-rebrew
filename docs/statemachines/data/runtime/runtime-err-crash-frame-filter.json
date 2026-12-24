@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "EmitCrashModuleLine",
-      "file": "src/Develop/Units/Error/Error.c",
       "module": "GOLDTL",
       "va": "0x0041d350",
       "basis": "source"
     },
     {
       "function": "GetDebugRecordByIndex",
-      "file": "src/Develop/Units/Error/Error.c",
       "module": "GOLDTL",
       "va": "0x0041d4d0",
       "basis": "source"
@@ -112,7 +110,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1011",
+      "src": "EmitCrashModuleLine:26",
       "doc": "The crash address belongs to no known game function (for example it lies in a Windows DLL), so nothing can be listed yet."
     },
     {
@@ -128,7 +126,7 @@
         "WriteFile"
       ],
       "doc": "st[4] = start address of the matched function. Line format: function name, a space and the module record name when present, CR LF.",
-      "src": "Error.c:1024"
+      "src": "EmitCrashModuleLine:39"
     },
     {
       "from": "tracking",
@@ -139,7 +137,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1011",
+      "src": "EmitCrashModuleLine:26",
       "doc": "The stack value points outside all known game functions and is skipped."
     },
     {
@@ -156,7 +154,7 @@
         "WriteFile"
       ],
       "doc": "Confirmed link: st[4] moves to this function and st[6] is incremented.",
-      "src": "Error.c:1027"
+      "src": "EmitCrashModuleLine:42"
     },
     {
       "from": "tracking",
@@ -172,7 +170,7 @@
         "WriteFile"
       ],
       "doc": "Unconfirmed link accepted against the budget: st[4] moves to this function.",
-      "src": "Error.c:1033"
+      "src": "EmitCrashModuleLine:48"
     },
     {
       "from": "tracking",
@@ -187,7 +185,7 @@
         "WriteFile"
       ],
       "doc": "Printed as uncertain. st[4] keeps its value.",
-      "src": "Error.c:1031"
+      "src": "EmitCrashModuleLine:46"
     },
     {
       "from": "tracking",
@@ -197,7 +195,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1039",
+      "src": "EmitCrashModuleLine:54",
       "doc": "The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log."
     }
   ],

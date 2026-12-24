@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `anchor_built \|\| marker_built` | Vegetation hidden | A building was found on the site, so the vegetation is hidden. | `shown = 0` | `d3_TransformPoint` `gm_StartFilteredEntitySearch` `CompareVector3WithinTolerance` `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation.c:44` |
-| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation.c:69` |
+| 0 | any state | update | `anchor_built \|\| marker_built` | Vegetation hidden | A building was found on the site, so the vegetation is hidden. | `shown = 0` | `d3_TransformPoint` `gm_StartFilteredEntitySearch` `CompareVector3WithinTolerance` `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation:21` |
+| 1 | any state | update |  | Vegetation shown | No building is on the site. The vegetation is shown as far as the detail setting allows: detail 2 shows every object, detail 1 only the first, detail 0 none. | `shown = detail == 2 ? 2 : min(detail, 1)` | `lc_SetVegetationVisible` | `lc_UpdateBuildingVegetation:46` |
 
 ## Events
 

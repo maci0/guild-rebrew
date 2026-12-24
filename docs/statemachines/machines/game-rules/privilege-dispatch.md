@@ -100,10 +100,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `gm_CheckPrivilege.c:130` |
-| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `gm_CheckPrivilege.c:132` |
-| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `gm_CheckPrivilege.c:135` |
-| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `gm_CheckPrivilege.c:138` |
+| 0 | Idle | check |  | Validate index and entity | The privilege menu, an AI routine or an office screen asks about one privilege of one person. |  |  | `gm_CheckPrivilege:1` |
+| 1 | Validate index and entity | automatic | `index >= 0x3a` | Idle | The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid. | `ret = 0x40` |  | `gm_CheckPrivilege:3` |
+| 2 | Validate index and entity | automatic | `entity_null` | Idle | No person was passed. The request is rejected as invalid with code 0x40. | `ret = 0x40` |  | `gm_CheckPrivilege:6` |
+| 3 | Validate index and entity | automatic | `entity_kind >= 0xa` | Idle | Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available. | `ret = 1` |  | `gm_CheckPrivilege:9` |
 | 4 | Validate index and entity | automatic | `index == 0` | Handler runs | Privilege 0 (table slot 0x00) is decided by gm_HandleCourtshipCommand. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleCourtshipCommand` | `0x00690478` |
 | 5 | Validate index and entity | automatic | `index == 1` | Handler runs | Privilege 1 (table slot 0x01) is decided by gm_HandleRankBelow3Privilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleRankBelow3Privilege` | `0x0069047c` |
 | 6 | Validate index and entity | automatic | `index == 2` | Handler runs | Privilege 2 (table slot 0x02) is decided by he_HandleMedicusRequest. It tests whether this person may use the privilege and may start its action. |  | `he_HandleMedicusRequest` | `0x00690480` |
@@ -162,7 +162,7 @@ stateDiagram-v2
 | 59 | Validate index and entity | automatic | `index == 55` | Handler runs | Privilege 55 (table slot 0x37) is decided by gm_HandleVerhoerMode2Privilege. It tests whether this person may use the privilege and may start its action. |  | `gm_HandleVerhoerMode2Privilege` | `0x00690554` |
 | 60 | Validate index and entity | automatic | `index == 56` | Handler runs | Privilege 56 (table slot 0x38) is decided by gm_HandlePrivilegeSlot56. It tests whether this person may use the privilege and may start its action. |  | `gm_HandlePrivilegeSlot56` | `0x00690558` |
 | 61 | Validate index and entity | automatic | `index == 57` | Handler runs | Privilege 57 (table slot 0x39) is decided by he_HandleExpelWorkersRequest. It tests whether this person may use the privilege and may start its action. |  | `he_HandleExpelWorkersRequest` | `0x0069055c` |
-| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `gm_CheckPrivilege.c:141` |
+| 62 | Handler runs | handler-returns |  | Idle | The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person. | `ret = handler_ret` |  | `gm_CheckPrivilege:12` |
 
 ## Events
 

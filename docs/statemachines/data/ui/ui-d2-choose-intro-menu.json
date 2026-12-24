@@ -9,7 +9,6 @@
  "sources": [
   {
    "function": "d2_RunChooseIntroMenu",
-   "file": "src/Develop/Units/d2.v1/d2_RunChooseIntroMenu.c",
    "module": "GOLDTL",
    "va": "0x0053e9a0",
    "status": "RELOC",
@@ -114,7 +113,7 @@
     "d2_SelectRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseIntroMenu.c:40"
+   "src": "d2_RunChooseIntroMenu:14"
   },
   {
    "from": "open",
@@ -125,7 +124,7 @@
     "ret = 1"
    ],
    "doc": "The player confirms the highlighted difficulty.",
-   "src": "d2_RunChooseIntroMenu.c:57"
+   "src": "d2_RunChooseIntroMenu:31"
   },
   {
    "from": "open",
@@ -136,34 +135,34 @@
     "ret = 1"
    ],
    "doc": "The player confirms the highlighted difficulty with Enter.",
-   "src": "d2_RunChooseIntroMenu.c:57"
+   "src": "d2_RunChooseIntroMenu:31"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseIntroMenu.c:76"
+   "src": "d2_RunChooseIntroMenu:50"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "key-esc",
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseIntroMenu.c:53"
+   "src": "d2_RunChooseIntroMenu:27"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseIntroMenu.c:53"
+   "src": "d2_RunChooseIntroMenu:27"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
   "The form is the same resource as the character intro dialog (str_menu_choosecharacter_intro).",
-  "Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (lines 60 to 81).",
+  "Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (d2_RunChooseIntroMenu:27-48).",
   "GOLD uses accept action 0."
  ]
 }

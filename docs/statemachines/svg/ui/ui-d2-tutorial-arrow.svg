@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711 678" width="711" height="678" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-arrow" data-body="0 74 711 604">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711 678" width="711" height="678" role="img" aria-labelledby="t d" data-machine="ui-d2-tutorial-arrow" data-key="bc67376e9218" data-body="0 74 711 604">
 <title id="t">Tutorial pointer arrow animation</title><desc id="d">Moves the arrow image that shows the player where to click during an interactive lesson. The arrow rests at a start point, glides along a cubic Bezier path to the target, rests there and jumps back. A lesson callback can pick which path is used.</desc>
 <style>
 .fa-bg{fill:#0a1130}

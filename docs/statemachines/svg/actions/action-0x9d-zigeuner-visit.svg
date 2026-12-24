@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 908" width="694" height="908" role="img" aria-labelledby="t d" data-machine="action-0x9d-zigeuner-visit" data-body="0 74 694 834">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 908" width="694" height="908" role="img" aria-labelledby="t d" data-machine="action-0x9d-zigeuner-visit" data-key="d8b370517aaf" data-body="0 74 694 834">
 <title id="t">Action 0x9d Zigeuner service</title><desc id="d">Runs kind 0x9d, registered by he_RegisterZigeunerHandlers (Zigeuner: the travelling fortune teller of the add-on). Creation records crime 0x1c against the target (+0xb0). The first dispatch delivers the chosen service (+0xac) with he_DispatchZigeunerEvent, the second, next day between 6:05 and 6:50, runs he_ChargeOrCurseZigeuner and ends the action.</desc>
 <style>
 .fa-bg{fill:#0a1130}

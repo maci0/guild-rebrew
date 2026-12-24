@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not locked | lock |  | Lock requested | The surface description size is set to 124 bytes and Lock is called. | `retries = 0`<br>`ret = 0` |  | `Dd_vesa.c:2827` |
-| 1 | Lock requested | lock-ok |  | Surface locked | The lock succeeded. Pixel depth in bits and bytes, the pitch in bytes and the pitch divided by a global unit are stored for the pixel routines. | `ret = 1` |  | `Dd_vesa.c:2836` |
-| 2 | Lock requested | lock-lost | `restore_ok` | Lock requested | The surface memory was lost and could be restored, so the lock is asked for again. | `retries++` |  | `Dd_vesa.c:2833` |
-| 3 | Lock requested | lock-lost |  | Lock failed | The surface was lost and cannot be restored yet, for example because the game is still in the background. |  |  | `Dd_vesa.c:2834` |
-| 4 | Lock requested | lock-error |  | Lock failed | Any other error ends the attempt at once. |  |  | `Dd_vesa.c:2834` |
+| 0 | Not locked | lock |  | Lock requested | The surface description size is set to 124 bytes and Lock is called. | `retries = 0`<br>`ret = 0` |  | `dd_LockPrimarySurface:11` |
+| 1 | Lock requested | lock-ok |  | Surface locked | The lock succeeded. Pixel depth in bits and bytes, the pitch in bytes and the pitch divided by a global unit are stored for the pixel routines. | `ret = 1` |  | `dd_LockPrimarySurface:20` |
+| 2 | Lock requested | lock-lost | `restore_ok` | Lock requested | The surface memory was lost and could be restored, so the lock is asked for again. | `retries++` |  | `dd_LockPrimarySurface:17` |
+| 3 | Lock requested | lock-lost |  | Lock failed | The surface was lost and cannot be restored yet, for example because the game is still in the background. |  |  | `dd_LockPrimarySurface:18` |
+| 4 | Lock requested | lock-error |  | Lock failed | Any other error ends the attempt at once. |  |  | `dd_LockPrimarySurface:18` |
 
 ## Events
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The loop has no retry limit. It ends when Lock succeeds, when Restore fails or when Lock fails for another reason.
-- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (Dd_vesa.c:2829, Dd_vesa.c:2833).
-- Only GOLD and GOLDDE have a row for the function. It is called by the software viewport clear and the surface lock (Dd_vesa.c:3260, Dd_vesa.c:2907).
+- Lock and Restore are virtual calls through slots 25 and 27 of the surface interface (dd_LockPrimarySurface:13, dd_LockPrimarySurface:17).
+- Only GOLD and GOLDDE have a row for the function. It is called by the software viewport clear and the surface lock (dd_PresentDrawingBuffer:24, dd_LockDrawingBuffer:27).

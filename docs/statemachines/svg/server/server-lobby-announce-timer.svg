@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 687 350" width="687" height="350" role="img" aria-labelledby="t d" data-machine="server-lobby-announce-timer" data-body="0 74 687 276">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 687 350" width="687" height="350" role="img" aria-labelledby="t d" data-machine="server-lobby-announce-timer" data-key="fc4c0c5bf0b8" data-body="0 74 687 276">
 <title id="t">Lobby announce timer</title><desc id="d">Decides when the lobby loop broadcasts the session record. A broadcast goes out when more than 3000 ms passed since the last one, and once more in the pass that completes the lobby.</desc>
 <style>
 .fa-bg{fill:#0a1130}

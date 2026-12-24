@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 322" width="1016" height="322" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-dispatch-counter" data-body="0 74 1016 248">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 322" width="1016" height="322" role="img" aria-labelledby="t d" data-machine="ai-meister-trade-dispatch-counter" data-key="88e134bf6c73" data-body="0 74 1016 248">
 <title id="t">Trade message gate and per tick counter</title><desc id="d">ai_DispatchedTradeCount counts the kind 0x0b trade messages the AI sent in the current game tick. All four trade functions check ai_MeisterTradeAbortFlag before sending, increment the counter after sending, and mark a message with the skip byte when the counted and running trade actions exceed the cap from ai_GetMaxActiveTradeActions.</desc>
 <style>
 .fa-bg{fill:#0a1130}

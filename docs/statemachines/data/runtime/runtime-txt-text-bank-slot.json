@@ -9,49 +9,42 @@
   "stateVar": "txt_TextBanks[i].name[0], txt_TextBanks[i].buffer (+0x68)",
   "sources": [
     {
-      "file": "src/Develop/Units/vfs/txt_loadTextFile.c",
       "function": "txt_loadTextFile",
       "module": "GOLDTL",
       "va": "0x0042d880",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_LoadTextPointerTable.c",
       "function": "txt_LoadTextPointerTable",
       "module": "GOLD",
       "va": "0x0042e530",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/vfs_text.c",
       "function": "txt_ReloadTextFile",
       "module": "GOLDTL",
       "va": "0x0042d6b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_ReleaseTextBank.c",
       "function": "txt_ReleaseTextBank",
       "module": "GOLDDETL",
       "va": "0x00427610",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_ReleaseTextBanks.c",
       "function": "txt_ReleaseTextBanks",
       "module": "GOLDTL",
       "va": "0x0042d5f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/txt_ResetHistoryTextBanks.c",
       "function": "txt_ResetHistoryTextBanks",
       "module": "GOLDTL",
       "va": "0x004b2070",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_LoadTextFileDefinition.c",
       "function": "txt_LoadTextFileDefinition",
       "module": "GOLDTL",
       "va": "0x0042bd20",
@@ -137,7 +130,7 @@
         "m_FreeTracked"
       ],
       "doc": "The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1.",
-      "src": "txt_loadTextFile.c:73"
+      "src": "txt_loadTextFile:49"
     },
     {
       "from": "free",
@@ -149,7 +142,7 @@
         "ReportMessage"
       ],
       "doc": "The file cannot be opened: \"Could not open textfile:<path>\" is reported and 0 is returned before the name is stored.",
-      "src": "txt_loadTextFile.c:64"
+      "src": "txt_loadTextFile:40"
     },
     {
       "from": "loaded",
@@ -160,7 +153,7 @@
         "m_FreeTracked"
       ],
       "doc": "The string buffer is freed and the pointer cleared; the rest of the slot is left as is.",
-      "src": "txt_ReleaseTextBank.c:19"
+      "src": "txt_ReleaseTextBank:10"
     },
     {
       "from": "released",
@@ -171,7 +164,7 @@
         "m_FreeTracked"
       ],
       "doc": "Releasing a bank that is already released passes the null buffer to m_FreeTracked again and changes nothing.",
-      "src": "txt_ReleaseTextBank.c:17"
+      "src": "txt_ReleaseTextBank:8"
     },
     {
       "from": "released",
@@ -189,7 +182,7 @@
         "m_FreeTracked"
       ],
       "doc": "The bank is read again from textbin_german\\<name>.res, whatever the configured language, and txt_TextEntries is pointed into a new buffer.",
-      "src": "vfs_text.c:73"
+      "src": "txt_ReloadTextFile:15"
     },
     {
       "from": "released",
@@ -201,8 +194,8 @@
         "sprintf",
         "vfs_Tfopen"
       ],
-      "doc": "The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText.c:49).",
-      "src": "vfs_text.c:75"
+      "doc": "The german .res file cannot be opened. The call returns 0 without a message and the bank stays without its buffer; hst_LoadHistoryText then sets hst_HistoryTextActive to 0 (hst_LoadHistoryText:18).",
+      "src": "txt_ReloadTextFile:17"
     },
     {
       "from": "loaded",
@@ -220,7 +213,7 @@
         "m_FreeTracked"
       ],
       "doc": "A reload of a bank that still has its buffer allocates a new buffer without freeing the old one.",
-      "src": "vfs_text.c:91"
+      "src": "txt_ReloadTextFile:33"
     },
     {
       "from": "loaded",
@@ -231,21 +224,21 @@
         "memset"
       ],
       "doc": "The buffer is freed and the whole 0x74 byte slot is cleared.",
-      "src": "txt_ReleaseTextBanks.c:17"
+      "src": "txt_ReleaseTextBanks:6"
     },
     {
       "from": "released",
       "to": "released",
       "event": "release-all",
       "doc": "Slots without a buffer are skipped, so a released bank keeps its name after the final cleanup.",
-      "src": "txt_ReleaseTextBanks.c:17"
+      "src": "txt_ReleaseTextBanks:6"
     }
   ],
   "notes": [
-    "txt_FindTextBank (vfs_text.c:42) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
-    "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine.c:283).",
+    "txt_FindTextBank (txt_FindTextBank:1) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
+    "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine:20).",
     "txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.",
     "txt_ReloadTextFile always uses the \"german\" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses \"german\".",
-    "txt_TextEntries (txt_text_entries.c) is the shared id to string pointer table that the slots fill."
+    "txt_TextEntries is the shared id to string pointer table that the slots fill."
   ]
 }

@@ -9,7 +9,6 @@
   "stateVar": "d2_Controls[id].kind (control +0x20), d2_Controls[id].value_004 (in use)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
       "function": "d2_DestroyElement",
       "module": "GOLDTL",
       "va": "0x0046b2b0",
@@ -126,14 +125,14 @@
         "selectionCleared = 0"
       ],
       "doc": "A dialog or HUD part created a control in this slot. That happens outside this function.",
-      "src": "d2_DestroyElement.c:186"
+      "src": "d2_DestroyElement:11"
     },
     {
       "from": "free",
       "to": "free",
       "event": "destroy",
       "doc": "The slot holds no control, so there is nothing to destroy.",
-      "src": "d2_DestroyElement.c:186"
+      "src": "d2_DestroyElement:11"
     },
     {
       "from": "in-use",
@@ -144,7 +143,7 @@
         "resourceReleased = 0",
         "selectionCleared = 0"
       ],
-      "src": "d2_DestroyElement.c:189",
+      "src": "d2_DestroyElement:14",
       "doc": "Slot in use: read the kind and enter the switch."
     },
     {
@@ -158,7 +157,7 @@
         "m_FreeTracked"
       ],
       "doc": "Text control: free the buffer at +0x88 when present.",
-      "src": "d2_DestroyElement.c:191"
+      "src": "d2_DestroyElement:16"
     },
     {
       "from": "by-kind",
@@ -171,7 +170,7 @@
         "d2_ClearAnimationSlot"
       ],
       "doc": "Animation control: release the animation slot in +0x88.",
-      "src": "d2_DestroyElement.c:196"
+      "src": "d2_DestroyElement:21"
     },
     {
       "from": "by-kind",
@@ -184,7 +183,7 @@
         "d2_DestroyWindow"
       ],
       "doc": "Window control: destroy the window with index +0x88.",
-      "src": "d2_DestroyElement.c:199"
+      "src": "d2_DestroyElement:24"
     },
     {
       "from": "by-kind",
@@ -198,7 +197,7 @@
         "d2_SubRefcount"
       ],
       "doc": "An input field is removed, and the player can no longer type into it. If its record d2_UiFields[+0x88] is the selected control, the selection is cleared. The record's definition reference is dropped unless it is -1, and the record is zeroed.",
-      "src": "d2_DestroyElement.c:202"
+      "src": "d2_DestroyElement:27"
     },
     {
       "from": "by-kind",
@@ -208,7 +207,7 @@
         "teardown = 5"
       ],
       "doc": "Text button: field +0x3c4 of the parent window is set to 0.",
-      "src": "d2_DestroyElement.c:213"
+      "src": "d2_DestroyElement:38"
     },
     {
       "from": "by-kind",
@@ -221,12 +220,12 @@
         "d2_ReleaseSurface"
       ],
       "doc": "Bitmap element: release the surface at +0x8c when present.",
-      "src": "d2_DestroyElement.c:219"
+      "src": "d2_DestroyElement:44"
     },
     {
       "from": "by-kind",
       "to": "common",
-      "src": "d2_DestroyElement.c:224",
+      "src": "d2_DestroyElement:49",
       "doc": "Any other kind has no special teardown."
     },
     {
@@ -241,12 +240,12 @@
         "d2_AddDirtyRect"
       ],
       "doc": "Kinds below 0x40 drop the resource reference at +0x08. With a parent window the id is removed from the child id list (+0x28, count +0x2c) and the count is decremented. When the owner at +0x50 has a nonzero field +0x198 the control rectangle is added as a dirty rect. The control is removed from d2_ZOrderStack. If the id was the highest allocated id that counter drops by one. The slot is zeroed and its id written back.",
-      "src": "d2_DestroyElement.c:227"
+      "src": "d2_DestroyElement:52"
     }
   ],
   "notes": [
     "The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.",
-    "The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (lines 80 to 88). When the id is found, the memmove copies (n - i) entries, one more than remain after it.",
+    "The child list search never fails safely: when the id is not in the parent's list the loop ends with i = n, the decrement makes it n - 1, and the code removes the last child id and decrements the count anyway (d2_DestroyElement:57-65). When the id is found, the memmove copies (n - i) entries, one more than remain after it.",
     "The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.",
     "Same code in GOLDDETL (0x0045e930). GOLD uses d2_DestroyElement (0x0046e700, RELOC, so its C body is proven), which has the same switch with three differences: kind 0x45 also has a teardown (d2_ReleaseSurface of the surface at +0x98), kind 0x47 frees a buffer at +0x7c with m_FreeTracked and clears it instead of releasing a surface at +0x8c, and the Z order stack holds 0x300 entries (last index 0x2ff, which the loop also cannot reach). The common part (resource reference for kinds below 0x40, child list removal, dirty rectangle, highest id update, slot clear) is the same."
   ]

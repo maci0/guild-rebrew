@@ -118,6 +118,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Transitions were read from the GOLDTL decompile at 0x00495a80; ai_StartBildung.c agrees with it.
+- Transitions were read from the GOLDTL decompile at 0x00495a80; ai_StartBildung agrees with it.
 - The point pool is the actor's action points at +0x194.
 - The loop also computes talent / city average ratios (gm_GetCitySkillAverage, 0xfc when the average is 0). They are not used for the choice.

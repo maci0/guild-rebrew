@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | adjust |  | Check request | A new share is requested for one product of the building. |  | `hp_FindProdSettingNode` | `gm_AdjustProductionShare.c:20` |
-| 1 | Check request | automatic | `key == 0` | Idle | No product was named. Nothing changes. |  |  | `gm_AdjustProductionShare.c:23` |
-| 2 | Check request | automatic | `requested > avail \|\| free_products < 2` | Idle | The request exceeds what the locked products leave over, or no second unlocked product exists to balance against. The slider change is ignored. |  |  | `gm_AdjustProductionShare.c:38` |
-| 3 | Check request | automatic | `!product_found \|\| requested == current` | Idle | The product is not made here or already has that share. |  |  | `gm_AdjustProductionShare.c:45` |
-| 4 | Check request | automatic | `requested > current` | Redistribute | The product gets more, so each point must be taken from another product (step -1). | `delta = requested - current` |  | `gm_AdjustProductionShare.c:48` |
-| 5 | Check request | automatic |  | Redistribute | The product gets less, so each point is handed to another product (step +1). | `delta = current - requested` |  | `gm_AdjustProductionShare.c:48` |
-| 6 | Redistribute | visit-slot | `can_take && delta == 1` | Idle | The last point is moved. The product receives its requested share and the cursor position is saved for the next call. | `delta = 0`<br>`cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare.c:61` |
-| 7 | Redistribute | visit-slot | `can_take` | Redistribute | One point is moved to or from the product under the cursor, then the cursor steps on. | `delta--`<br>`cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare.c:55` |
-| 8 | Redistribute | visit-slot |  | Redistribute | The slot under the cursor is empty, locked, the product itself or at its limit. It is skipped. | `cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare.c:59` |
+| 0 | Idle | adjust |  | Check request | A new share is requested for one product of the building. |  | `hp_FindProdSettingNode` | `gm_AdjustProductionShare:12` |
+| 1 | Check request | automatic | `key == 0` | Idle | No product was named. Nothing changes. |  |  | `gm_AdjustProductionShare:15` |
+| 2 | Check request | automatic | `requested > avail \|\| free_products < 2` | Idle | The request exceeds what the locked products leave over, or no second unlocked product exists to balance against. The slider change is ignored. |  |  | `gm_AdjustProductionShare:30` |
+| 3 | Check request | automatic | `!product_found \|\| requested == current` | Idle | The product is not made here or already has that share. |  |  | `gm_AdjustProductionShare:37` |
+| 4 | Check request | automatic | `requested > current` | Redistribute | The product gets more, so each point must be taken from another product (step -1). | `delta = requested - current` |  | `gm_AdjustProductionShare:40` |
+| 5 | Check request | automatic |  | Redistribute | The product gets less, so each point is handed to another product (step +1). | `delta = current - requested` |  | `gm_AdjustProductionShare:40` |
+| 6 | Redistribute | visit-slot | `can_take && delta == 1` | Idle | The last point is moved. The product receives its requested share and the cursor position is saved for the next call. | `delta = 0`<br>`cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare:53` |
+| 7 | Redistribute | visit-slot | `can_take` | Redistribute | One point is moved to or from the product under the cursor, then the cursor steps on. | `delta--`<br>`cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare:47` |
+| 8 | Redistribute | visit-slot |  | Redistribute | The slot under the cursor is empty, locked, the product itself or at its limit. It is skipped. | `cursor = (cursor + 1) % 7` |  | `gm_AdjustProductionShare:51` |
 
 ## Events
 
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The loop at lines 49 to 59 has no exit other than delta reaching 0. If no slot can take a point it does not terminate; the checks at line 36 make that unlikely but do not exclude it.
-- Callers are d2_RunProdSettingsDialog.c lines 140 and 217.
-- The product being set is not tested for its own lock flag. A locked product can be changed; its old share was already subtracted from avail, so its request is limited to 100 minus its own old share and the other locked products (lines 30 to 40).
+- The loop at gm_AdjustProductionShare:42-52 has no exit other than delta reaching 0. If no slot can take a point it does not terminate; the checks at gm_AdjustProductionShare:29 make that unlikely but do not exclude it.
+- Callers are d2_RunProdSettingsDialog:92,169.
+- The product being set is not tested for its own lock flag. A locked product can be changed; its old share was already subtracted from avail, so its request is limited to 100 minus its own old share and the other locked products (gm_AdjustProductionShare:23-33).
 - Addresses: GOLD 0x005a8860, GOLDDE 0x005a8710, GOLDTL 0x005b1ce0 and GOLDDETL 0x005966e0.

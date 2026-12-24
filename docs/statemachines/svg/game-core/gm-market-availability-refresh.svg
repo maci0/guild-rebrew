@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 1166" width="464" height="1166" role="img" aria-labelledby="t d" data-machine="gm-market-availability-refresh" data-body="0 74 464 1092">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464 1166" width="464" height="1166" role="img" aria-labelledby="t d" data-machine="gm-market-availability-refresh" data-key="0890c6d733e3" data-body="0 74 464 1092">
 <title id="t">Market availability refresh (gm_ObjectsAvailble)</title><desc id="d">Recomputes which of the 85 market slots of the active town are available. A slot is available when some building's production room holds the slot's product, or when it is one of the four ingredients of a product found that way (one level only, ingredients of ingredients are not marked). Missing product objects are then created in the market stalls and the stall counters are refreshed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

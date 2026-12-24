@@ -10,14 +10,12 @@
   "sources": [
     {
       "function": "he_InitSimulateWirtshaus",
-      "file": "src/Develop/DieGildeAddOn/game/he_InitSimulateWirtshaus.c",
       "module": "GOLDTL",
       "va": "0x00555440",
       "basis": "source"
     },
     {
       "function": "gm_SimulateWirtshaus",
-      "file": "src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c",
       "module": "GOLDTL",
       "va": "0x00555510",
       "basis": "native"
@@ -91,7 +89,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "he_InitSimulateWirtshaus.c:10",
+      "src": "he_InitSimulateWirtshaus:3",
       "doc": "The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0."
     },
     {

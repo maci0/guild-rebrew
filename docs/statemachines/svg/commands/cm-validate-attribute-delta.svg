@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1669 680" width="1669" height="680" role="img" aria-labelledby="t d" data-machine="cm-validate-attribute-delta" data-body="0 74 1669 606">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1669 680" width="1669" height="680" role="img" aria-labelledby="t d" data-machine="cm-validate-attribute-delta" data-key="8e4cd9e28d8a" data-body="0 74 1669 606">
 <title id="t">Group check for CHANGE_ATTRIBUTE</title><desc id="d">Precondition check for command 0x16 inside a group. Walks the same descriptor list as the handler and rejects writes to a Spieler record's id field and spouse links that point at a missing or already married partner.</desc>
 <style>
 .fa-bg{fill:#0a1130}

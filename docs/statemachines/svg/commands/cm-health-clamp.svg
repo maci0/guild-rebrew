@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 494" width="648" height="494" role="img" aria-labelledby="t d" data-machine="cm-health-clamp" data-body="0 74 648 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 494" width="648" height="494" role="img" aria-labelledby="t d" data-machine="cm-health-clamp" data-key="573a01c6d45b" data-body="0 74 648 420">
 <title id="t">Action point change with clamp (command 0x5a)</title><desc id="d">Command 0x5a adds a signed amount to a character's action points at +0x194 and clamps the result to 0..50. The names cmdt_MODIFY_HEALTH, cm_ExModifyHealth and cm_RequestModifyHealth say health, but the life of a character is a different value (gm_ApplyEntityHealthDelta). The server handlers for 0x5b and 0x5d do the same for a 0..0xff byte and for one of five stat bytes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

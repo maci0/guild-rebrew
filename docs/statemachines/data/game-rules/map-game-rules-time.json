@@ -9,20 +9,17 @@
   "sources": [
     {
       "function": "gm_UpdateAmbientAnimals",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
       "module": "GOLDTL",
       "va": "0x004bbd70",
       "basis": "source"
     },
     {
       "function": "gm_UpdateWeatherAndSky",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
       "module": "GOLDTL",
       "va": "0x0052a3a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c",
       "function": "gm_AdvanceGameClock",
       "module": "GOLDTL",
       "va": "0x00538060",
@@ -30,13 +27,11 @@
     },
     {
       "function": "gm_UpdateAmbientAudio",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
       "module": "GOLDTL",
       "va": "0x004c16c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
       "function": "gm_BeginPlayerTurn",
       "module": "GOLDTL",
       "va": "0x00540020",
@@ -44,28 +39,24 @@
     },
     {
       "function": "gm_DispatchEntityMessage",
-      "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
       "module": "GOLDTL",
       "va": "0x004bbbd0",
       "basis": "source"
     },
     {
       "function": "gm_RunRoundUpdate",
-      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
       "module": "GOLDTL",
       "va": "0x00543080",
       "basis": "source"
     },
     {
       "function": "gm_UpdateWorkerArrival",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c",
       "module": "GOLDTL",
       "va": "0x004833a0",
       "basis": "source"
     },
     {
       "function": "gm_TickStampedItems",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c",
       "module": "GOLDTL",
       "va": "0x005c6310",
       "basis": "source"

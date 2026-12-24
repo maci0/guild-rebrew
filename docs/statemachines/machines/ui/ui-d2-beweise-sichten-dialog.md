@@ -54,17 +54,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Player or AI | A character uses the privilege to review evidence it holds against others. |  |  | `d2_RunBeweiseSichtenDialog.c:199` |
-| 1 | Player or AI | automatic | `!is_player` | AI path | The character is computer controlled, so no dialog is shown. |  |  | `d2_RunBeweiseSichtenDialog.c:200` |
-| 2 | Player or AI | automatic |  | Card list open | The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` `io_FormatTextBuffer` `d2_DrawPersonCard` `d2_CreateRightAlignedText` `io_AppendText` | `d2_RunBeweiseSichtenDialog.c:214` |
-| 3 | AI path | automatic | `!actor_ok` | Returned | The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone. | `result = 0x60` |  | `d2_RunBeweiseSichtenDialog.c:201` |
-| 4 | AI path | automatic | `!target_ok` | Returned | The requested target does not exist or is in state 0xd. There is no case. | `result = 0x60` | `gm_LookupEntityRecordById` | `d2_RunBeweiseSichtenDialog.c:204` |
-| 5 | AI path | automatic | `evidence_count == 0` | Returned | The computer character holds no evidence against the target. There is no case. | `result = 0x60` | `gs_CollectEvidenceIndicesForTarget` | `d2_RunBeweiseSichtenDialog.c:208` |
-| 6 | AI path | automatic |  | Returned | The computer character has evidence. The court trial against the target starts at once. | `result = trial_result` | `gs_StartCourtTrial` | `d2_RunBeweiseSichtenDialog.c:212` |
-| 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog.c:267` |
-| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog.c:268` |
-| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog.c:256` |
-| 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog.c:271` |
+| 0 | Not running | enter |  | Player or AI | A character uses the privilege to review evidence it holds against others. |  |  | `d2_RunBeweiseSichtenDialog:17` |
+| 1 | Player or AI | automatic | `!is_player` | AI path | The character is computer controlled, so no dialog is shown. |  |  | `d2_RunBeweiseSichtenDialog:18` |
+| 2 | Player or AI | automatic |  | Card list open | The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `gm_LookupEntityRecordById` `d2_BuildPersonStatusDesc` `io_FormatTextBuffer` `d2_DrawPersonCard` `d2_CreateRightAlignedText` `io_AppendText` | `d2_RunBeweiseSichtenDialog:32` |
+| 3 | AI path | automatic | `!actor_ok` | Returned | The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone. | `result = 0x60` |  | `d2_RunBeweiseSichtenDialog:19` |
+| 4 | AI path | automatic | `!target_ok` | Returned | The requested target does not exist or is in state 0xd. There is no case. | `result = 0x60` | `gm_LookupEntityRecordById` | `d2_RunBeweiseSichtenDialog:22` |
+| 5 | AI path | automatic | `evidence_count == 0` | Returned | The computer character holds no evidence against the target. There is no case. | `result = 0x60` | `gs_CollectEvidenceIndicesForTarget` | `d2_RunBeweiseSichtenDialog:26` |
+| 6 | AI path | automatic |  | Returned | The computer character has evidence. The court trial against the target starts at once. | `result = trial_result` | `gs_StartCourtTrial` | `d2_RunBeweiseSichtenDialog:30` |
+| 7 | Card list open | card-click |  | Evidence details | The player clicks a person's card. The list of evidence against that person opens. |  | `d2_RunBeweiseDetailsTrialDialog` | `d2_RunBeweiseSichtenDialog:85` |
+| 8 | Evidence details | details-closed |  | Card list open | The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result. | `result = trial_result` |  | `d2_RunBeweiseSichtenDialog:86` |
+| 9 | Card list open | right-click |  | Card list open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunBeweiseSichtenDialog:74` |
+| 10 | Card list open | automatic | `close_requested` | Returned | The card list is removed from the screen and the handler returns its result. |  | `d2_DestroyForm` | `d2_RunBeweiseSichtenDialog:89` |
 
 ## Events
 
@@ -100,6 +100,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog.c:195-269) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (line 215), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (line 268).
+- d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:96-170) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:115), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:168).
 - The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.
-- GOLD body of the Alt variant: 0x005ce2f0, lines 101-186 of the same file.
+- GOLD body of the Alt variant: 0x005ce2f0.

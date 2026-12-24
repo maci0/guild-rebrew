@@ -55,17 +55,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `d2_ShowModalMessageBox` | `d2_ShowFriedhofGehilfenDialog.c:55` |
-| 1 | Message 0x4135: cannot hire | ok |  | Returned 0 without a form | The player closes the refusal message. |  |  | `d2_ShowFriedhofGehilfenDialog.c:59` |
-| 2 | Hire check | call | `canHire != 1` | Returned 0 without a form | Hiring is refused without an explanation. |  | `gv_CanHireGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog.c:54` |
-| 3 | Hire check | call |  | Form open | A helper can be hired and the offer scroll opens. |  | `d2_LoadForm` | `d2_ShowFriedhofGehilfenDialog.c:61` |
-| 4 | Form open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog.c:74` |
-| 5 | Form open | pick-yes | `!reqValid` | Form destroyed | The request has no valid target, so agreeing just closes the dialog. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog.c:79` |
-| 6 | Form open | pick-yes |  | Waiting for allocation command | The player agrees to hire the helper and the request is sent. |  | `gv_SendAllocGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog.c:83` |
-| 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `d2_ShowFriedhofGehilfenDialog.c:84` |
-| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_LoadGfxScript` `evt_CallScriptFunction` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog.c:87` |
-| 9 | Waiting for allocation command | wait-frame | `acked` | Form destroyed | The server answered but returned no new person, so the dialog just closes and still reports success. | `result = 1` | `cm_GetCommandResult` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog.c:93` |
-| 10 | Form open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog.c:97` |
+| 0 | Hire check | call | `canHire == 0` | Message 0x4135: cannot hire | Hiring is refused for a reason that can be explained, so a message with the detail value is shown. |  | `gv_CanHireGraveyardWorker` `d2_ShowModalMessageBox` | `d2_ShowFriedhofGehilfenDialog:18` |
+| 1 | Message 0x4135: cannot hire | ok |  | Returned 0 without a form | The player closes the refusal message. |  |  | `d2_ShowFriedhofGehilfenDialog:22` |
+| 2 | Hire check | call | `canHire != 1` | Returned 0 without a form | Hiring is refused without an explanation. |  | `gv_CanHireGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:17` |
+| 3 | Hire check | call |  | Form open | A helper can be hired and the offer scroll opens. |  | `d2_LoadForm` | `d2_ShowFriedhofGehilfenDialog:24` |
+| 4 | Form open | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:37` |
+| 5 | Form open | pick-yes | `!reqValid` | Form destroyed | The request has no valid target, so agreeing just closes the dialog. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:42` |
+| 6 | Form open | pick-yes |  | Waiting for allocation command | The player agrees to hire the helper and the request is sent. |  | `gv_SendAllocGraveyardWorker` | `d2_ShowFriedhofGehilfenDialog:46` |
+| 7 | Waiting for allocation command | wait-frame | `!acked` | Waiting for allocation command | The server has not confirmed the command yet, so the dialog keeps waiting. |  | `main_RunFrameLoop` | `d2_ShowFriedhofGehilfenDialog:47` |
+| 8 | Waiting for allocation command | wait-frame | `acked && haveResult` | Form destroyed | The helper was created. A graphics script is started with the new person id, presumably to make the helper appear. | `scriptRan = 1`<br>`result = 1` | `cm_GetCommandResult` `evt_LoadGfxScript` `evt_CallScriptFunction` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:50` |
+| 9 | Waiting for allocation command | wait-frame | `acked` | Form destroyed | The server answered but returned no new person, so the dialog just closes and still reports success. | `result = 1` | `cm_GetCommandResult` `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:56` |
+| 10 | Form open | pick-no |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_ShowFriedhofGehilfenDialog:60` |
 
 ## Events
 

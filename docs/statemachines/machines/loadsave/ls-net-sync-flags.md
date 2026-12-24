@@ -46,16 +46,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Cleared | server-flags | `payload != 4` | Role known | The server's start command tells the client whether to upload or to wait. | `flags \|= payload` |  | `command.c:6817` |
-| 1 | Cleared | server-flags |  | Go received | A go command arrives while no role bit is set. | `flags \|= payload` |  | `command.c:6817` |
-| 2 | Role known | server-flags | `payload == 4` | Go received | Every player is allocated and the server lets all clients start. | `flags \|= payload` |  | `command.c:6817` |
-| 3 | Role known | server-flags |  | Role known | Another role command only adds bits. | `flags \|= payload` |  | `command.c:6817` |
-| 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `command.c:6817` |
+| 0 | Cleared | server-flags | `payload != 4` | Role known | The server's start command tells the client whether to upload or to wait. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
+| 1 | Cleared | server-flags |  | Go received | A go command arrives while no role bit is set. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
+| 2 | Role known | server-flags | `payload == 4` | Go received | Every player is allocated and the server lets all clients start. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
+| 3 | Role known | server-flags |  | Role known | Another role command only adds bits. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
+| 4 | Go received | server-flags |  | Go received | Further flag commands only add bits. | `flags \|= payload` |  | `cm_OrCommandFlags:3` |
 | 5 | Go received | round-end | `leader` | Go received | This client is first in the server's list for the new round and gets bit 8. | `flags = (flags & 0xffffffef) \| 8` |  | `0x004c95dc` |
 | 6 | Go received | round-end |  | Go received | Another client is first. This client gets bit 0x10 instead of bit 8. | `flags = (flags & 0xfffffff7) \| 0x10` |  | `0x004c95f3` |
-| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:84` |
-| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame.c:84` |
-| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame.c:35` |
+| 7 | Go received | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
+| 8 | Role known | reset |  | Cleared | A new network start clears all bits. | `flags = 0` |  | `ls_StartNetworkGame:16` |
+| 9 | Cleared | reset |  | Cleared | The flags are already clear. | `flags = 0` |  | `ls_LoadNetworkGame:11` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate.c:199-255), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
+- Bit 8 marks the client that runs the shared world simulation for the whole session; a single player game (nt_ClientSocket == -1) takes the same paths. A scan of every GOLDTL reference to nt_NetSyncFlags (0x77494c) finds these duties: the round end world update in gm_RunRoundUpdate (0x543313; crime pruning, owner buildings, taxes, offices, daily actions, titles, economy, disasters, immigrants; other clients only call gm_AdvanceRoundCounters(2), gm_RunRoundUpdate:107-163), office elections and the office session cutscene in main_RunGameLoop (0x005445b9), the day start actions he_PostSimPersonal, he_RestartMarktSupervisor and he_RestartAction0xa6 (0x00544200), taking over cutscenes that have no host yet (cut_UpdateCutscenes 0x004e66b6) and sending system message 5 with its tick count before a history scroll (hst_ShowDueHistoryScroll 0x004b3aa0). The bit is set and cleared by cm_OrCommandFlags and by the round end system message (cm_ExSysMessage 0x004c95dc to 0x004c95ff).
 - The server's type 4 command reaches cm_OrCommandFlags: cm_ExecCommand dispatches through the table at GOLDTL 0x68a9e0 indexed by the command type byte (0x004c4d01 to 0x004c4d04), and entry 4 (0x68a9f0) holds 0x004c7600, cm_OrCommandFlags.
-- The round end message is sent by the server at hour 23 (server.c:744). See server-game-loop-tick.
+- The round end message is sent by the server at hour 23 (ServerMainThread:527). See server-game-loop-tick.

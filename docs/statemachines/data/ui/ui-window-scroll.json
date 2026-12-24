@@ -9,7 +9,6 @@
   "stateVar": "d2_Windows[win].vx (window +0x260), d2_Windows[win].vy (window +0x264)",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
       "function": "d2_UpdateWindowScroll",
       "module": "GOLDTL",
       "va": "0x0046c310",

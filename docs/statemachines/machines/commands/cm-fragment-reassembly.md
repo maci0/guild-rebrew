@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (command.c:3056). | `ret = 1` |  | `command.c:2375` |
-| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (command.c:2399). | `ret = 0` |  | `command.c:2386` |
-| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `command.c:2403` |
-| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `command.c:2940` |
-| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `command.c:2940` |
-| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `command.c:2403` |
-| 6 | Chain incomplete | check |  | Chain incomplete | Still not all pieces. The command stays in the queue for the next step. | `ret = 0` |  | `command.c:2386` |
-| 7 | Complete, no chain | reassemble |  | Ready for dispatch | The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0. |  |  | `command.c:2425` |
-| 8 | Complete, chain present | reassemble |  | Ready for dispatch | Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered. |  |  | `command.c:2443` |
+| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (cm_ExecCommand:62). | `ret = 1` |  | `cm_IsQueuedCommandComplete:8` |
+| 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (cm_IsQueuedCommandComplete:32). | `ret = 0` |  | `cm_IsQueuedCommandComplete:19` |
+| 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `cm_IsQueuedCommandComplete:36` |
+| 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `cm_EnqueueCommand:14` |
+| 4 | Chain incomplete | fragment |  | Chain incomplete | Another piece arrives while the command is waiting. | `present++` |  | `cm_EnqueueCommand:14` |
+| 5 | Chain incomplete | check | `present >= needed` | Complete, chain present | The last missing piece has arrived, so the command may run on this pass. | `ret = 1` |  | `cm_IsQueuedCommandComplete:36` |
+| 6 | Chain incomplete | check |  | Chain incomplete | Still not all pieces. The command stays in the queue for the next step. | `ret = 0` |  | `cm_IsQueuedCommandComplete:19` |
+| 7 | Complete, no chain | reassemble |  | Ready for dispatch | The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0. |  |  | `cm_ReassembleQueuedCommand:8` |
+| 8 | Complete, chain present | reassemble |  | Ready for dispatch | Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered. |  |  | `cm_ReassembleQueuedCommand:26` |
 
 ## Events
 

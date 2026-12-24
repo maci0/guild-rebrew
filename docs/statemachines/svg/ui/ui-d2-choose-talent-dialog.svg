@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 759 626" width="759" height="626" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-talent-dialog" data-body="0 74 759 552">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 759 626" width="759" height="626" role="img" aria-labelledby="t d" data-machine="ui-d2-choose-talent-dialog" data-key="8a5b31ad042b" data-body="0 74 759 552">
 <title id="t">New game: distribute talent points</title><desc id="d">Five talent bars with minus and plus buttons and a pool of 126 points in steps of 21. The accept item is enabled only when the pool is empty.</desc>
 <style>
 .fa-bg{fill:#0a1130}

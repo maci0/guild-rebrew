@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 742" width="621" height="742" role="img" aria-labelledby="t d" data-machine="he-run-taschendieb" data-body="0 74 621 668">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 621 742" width="621" height="742" role="img" aria-labelledby="t d" data-machine="he-run-taschendieb" data-key="5ee2bf6d25e0" data-body="0 74 621 668">
 <title id="t">Taschendieb (pickpocket) round</title><desc id="d">Runs action kind 97. Up to six thieves of a building roam the town for 0x1e0 minutes. Every six minutes one thief, chosen by a rotating cursor, may pick a pocket and walks to another building. After the time is over all thieves walk home, the loot is paid to the owner and the record is freed. action_state is recomputed from the elapsed time on every call. Kind 0x61 is HE_TASCHENDIEB (pickpocket) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

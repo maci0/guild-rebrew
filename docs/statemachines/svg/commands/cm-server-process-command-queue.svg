@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1404 979" width="1404" height="979" role="img" aria-labelledby="t d" data-machine="cm-server-process-command-queue" data-body="0 74 1404 905">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1404 979" width="1404" height="979" role="img" aria-labelledby="t d" data-machine="cm-server-process-command-queue" data-key="c0e02edbb393" data-body="0 74 1404 905">
 <title id="t">Server command queue processing</title><desc id="d">The server walks the incoming queue of each of its 8 connection slots. A packet that may run is moved to the slot's free list and dispatched. Success is relayed to every connected client, failure is reported to the sender only.</desc>
 <style>
 .fa-bg{fill:#0a1130}

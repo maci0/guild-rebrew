@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 332" width="492" height="332" role="img" aria-labelledby="t d" data-machine="d3-scene-frame-rate-counters" data-body="0 74 492 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 332" width="492" height="332" role="img" aria-labelledby="t d" data-machine="d3-scene-frame-rate-counters" data-key="792b1e554eb2" data-body="0 74 492 258">
 <title id="t">Scene frame rate counters</title><desc id="d">Two frame counters kept by d3_UpdateScene. Each counts updates and, once more than 60 ticks (long window) or more than 10 ticks (short window) have passed since its last reset, publishes frames * 1000 / (elapsed * tb_TimerDelay) and restarts.</desc>
 <style>
 .fa-bg{fill:#0a1130}

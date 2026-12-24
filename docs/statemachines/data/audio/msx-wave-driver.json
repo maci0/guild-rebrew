@@ -8,35 +8,30 @@
   "summary": "One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_OpenDigOutput.c",
       "function": "msx_OpenDigOutput",
       "module": "GOLDTL",
       "va": "0x0042a120",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c",
       "function": "msx_ReleaseWaveDriver",
       "module": "GOLDTL",
       "va": "0x0042a2d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
       "function": "msx_CloseAllWaveDrivers",
       "module": "GOLDTL",
       "va": "0x0042a350",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c",
       "function": "msx_ReleaseDigitalHandle",
       "module": "GOLDTL",
       "va": "0x0042a390",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_ReacquireWaveDriver.c",
       "function": "msx_ReacquireWaveDriver",
       "module": "GOLDTL",
       "va": "0x0042a410",
@@ -217,7 +212,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver.c:29",
+      "src": "msx_ReleaseWaveDriver:19",
       "doc": "The output device is closed and its record and handle tables are freed."
     },
     {
@@ -232,7 +227,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver.c:29",
+      "src": "msx_ReleaseWaveDriver:19",
       "doc": "The output device is closed while its sound card handle was given away. Record and tables are freed."
     },
     {
@@ -242,7 +237,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ReleaseWaveDriver.c:32",
+      "src": "msx_ReleaseWaveDriver:22",
       "doc": "Releasing a driver that is not registered fails with -1."
     },
     {
@@ -257,7 +252,7 @@
         "AIL_digital_handle_release"
       ],
       "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
-      "src": "msx_ReleaseDigitalHandle.c:16"
+      "src": "msx_ReleaseDigitalHandle:7"
     },
     {
       "from": "suspended",
@@ -268,7 +263,7 @@
         "AIL_digital_handle_reacquire"
       ],
       "doc": "The player is back in the game, so the sound card is taken back.",
-      "src": "msx_ReacquireWaveDriver.c:13"
+      "src": "msx_ReacquireWaveDriver:4"
     },
     {
       "from": "suspended",
@@ -280,7 +275,7 @@
         "PostMessageA"
       ],
       "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds.",
-      "src": "msx_ReacquireWaveDriver.c:14"
+      "src": "msx_ReacquireWaveDriver:5"
     }
   ],
   "notes": [
@@ -288,7 +283,7 @@
     "Release does not close streams or samples still registered for the driver. Their table blocks are freed.",
     "msx_SetSampleHandleLimit refuses a change when more than one driver is open.",
     "msx_OpenDigOutput was NEAR_MATCHING when this was read. Checked in the native code: init test 0x0042a134, free index test 0x0042a13c and 0x0042a145, record allocation 0x0042a14e, AIL_waveOutOpen 0x0042a1a7, failure free 0x0042a1b4 with return -1 at 0x0042a1c9, the first driver test 0x0042a1ca to 0x0042a1e6, the two table allocations 0x0042a207 and 0x0042a22b and the return at 0x0042a2c6.",
-    "The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput.c:32 to msx_OpenDigOutput.c:39).",
+    "The record is a PCM wave format: tag 1, channels, rate, bytes per second, block align, bits per sample (msx_OpenDigOutput:20 to msx_OpenDigOutput:27).",
     "The two table allocations (0x0042a207, 0x0042a22b) are not checked for failure: the native code stores the results and zero fills both blocks right away with rep stos (0x0042a24a, 0x0042a284). m_alloc returns 0 when the allocator is not set up or the size is 0; with a limit of 0 the fills write nothing and the tables stay null.",
     "Preference number 1 is DIG_MIXER_CHANNELS in the public Miles headers. The binary itself does not name it.",
     "Slot count checked in GOLDTL: msx_FindFreeWaveDriver 0x0042b100 loops while the index is below 0x10 over 0x006b7ed0, and msx_ReacquireAllWaveDrivers 0x0042a460 steps a pointer by 4 up to 0x006b7f10, so the table has 16 entries; msx.h declares msx_WaveDrivers[16]."

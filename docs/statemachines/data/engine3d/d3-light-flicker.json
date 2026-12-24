@@ -10,13 +10,11 @@
   "sources": [
     {
       "function": "d3_ApplyLightFlicker",
-      "file": "src/Develop/Units/d3/d3_ApplyLightFlicker.c",
       "module": "GOLD",
       "va": "0x00451f00",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c",
       "function": "d3_UpdateSceneOverlayObjects",
       "module": "GOLD",
       "va": "0x00452e00",
@@ -24,14 +22,12 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/d3/d3_light_flicker.c",
       "function": "d3_UpdateLightFlicker",
       "module": "GOLDTL",
       "va": "0x004508a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_light_flicker.c",
       "function": "d3_UpdateSceneLightFlickers",
       "module": "GOLDTL",
       "va": "0x004509c0",
@@ -166,7 +162,7 @@
       "event": "frame",
       "guard": "list_full",
       "doc": "GOLDTL: d3_UpdateSceneLightFlickers tests the light list count before each light and updates none. Every light keeps its brightness of the last frame. GOLD has no such test.",
-      "src": "d3_light_flicker.c:84"
+      "src": "d3_UpdateSceneLightFlickers:5"
     },
     {
       "from": "steady",

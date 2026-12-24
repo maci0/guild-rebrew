@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:276` |
-| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_object.c:179` |
-| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:258` |
-| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:258` |
-| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:306` |
-| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:306` |
+| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_UnlinkObject:1` |
+| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_RemoveObjectFromList:1` |
+| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_CleanupObjectDrawData:1` |
+| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_CleanupObjectDrawData:1` |
+| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_DestroyObject:4` |
+| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_DestroyObject:4` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_DestroyObject on a null pointer returns 0 and does nothing (line 272).
+- d3_DestroyObject on a null pointer returns 0 and does nothing (d3_DestroyObject:12).
 - d3_UnlinkObject reads object->eltern (parent) only when the object has no previous sibling. A root object always has one: d3_RegisterSceneObject (GOLDTL 0x00439aa0, RELOC) links every object of nonzero kind between the scene sentinels, so the parent is read only for children attached by d3_AttachSceneNode, which have one. d3_UnlinkObject has three callers (0x00442bea d3_DestroyObject, 0x004459fd d3_ReparentObject, 0x00448aae SaveGroup); the last two attach the object again at once. A null parent is therefore dereferenced only when an object is destroyed twice, or for a kind 0 object created without a parent, which d3_RegisterSceneObject does not link; whether any caller creates and destroys such an object was not checked.
 - d3_ReleaseObjectResources (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.
 - d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ReleaseObjectResources instead.

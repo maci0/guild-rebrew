@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 916" width="784" height="916" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-lifecycle" data-body="0 74 784 842">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 916" width="784" height="916" role="img" aria-labelledby="t d" data-machine="gm-gebaeude-lifecycle" data-key="fcb8cafae4ea" data-body="0 74 784 842">
 <title id="t">Gebaeude (building) record lifecycle</title><desc id="d">Life of one record in lpGebaeudeINST (0x100 records of 0xa9 bytes). Byte 0 is the building prototype index and is 0 while the record is free. gm_AllocGebaeude fills a free record, gm_AssignBuildingOwner binds it to a character slot, gm_FreeGebaeude releases it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

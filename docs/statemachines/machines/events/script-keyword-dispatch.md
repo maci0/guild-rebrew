@@ -62,22 +62,22 @@ stateDiagram-v2
 | #include | `5` | final | The #include directive pulls another script file in. evt_IncludeScript was not read. |  |
 | #singlestep | `6` | final | The #singlestep directive. From now on commands such as PlayAnimation make the script wait until the action is finished. |  |
 | #normalstep | `7` | final | The #normalstep directive. Commands start their action and the script continues with one statement per step. |  |
-| #multistep | `8` | final | The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript.c:42-45). |  |
+| #multistep | `8` | final | The #multistep directive. The script runs statement after statement inside a single step until it changes mode or stops; a command that sets the wait field does not end the step (evt_RunGfxScript:30-33). |  |
 | Unsupported keyword |  | final | The keyword has no handler. The log gets Keyword is not surported (spelling as in the game) and the script is asked to end. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Keyword token | automatic | `kw == 1` | While loop | A while loop head selects evt_ParseWhile. |  | `evt_ParseWhile` | `evt_ExecuteStatements.c:78` |
-| 1 | Keyword token | automatic | `kw == 2` | If | An if statement selects evt_ParseIfHead. |  | `evt_ParseIfHead` | `evt_ExecuteStatements.c:81` |
-| 2 | Keyword token | automatic | `kw == 3` | Return | The script function is finished and hands its result to the caller. The keyword return selects evt_ReturnFromFunction. |  | `evt_ReturnFromFunction` | `evt_ExecuteStatements.c:99` |
-| 3 | Keyword token | automatic | `kw == 4` | Else | An else branch selects evt_TrySkipIfFalseBlock. |  | `evt_TrySkipIfFalseBlock` | `evt_ExecuteStatements.c:84` |
-| 4 | Keyword token | automatic | `kw == 5` | #include | The #include directive pulls another script file in selects evt_IncludeScript. |  | `evt_IncludeScript` | `evt_ExecuteStatements.c:87` |
-| 5 | Keyword token | automatic | `kw == 6` | #singlestep | The #singlestep directive selects evt_SetScriptFlowState1. |  | `evt_SetScriptFlowState1` | `evt_ExecuteStatements.c:90` |
-| 6 | Keyword token | automatic | `kw == 7` | #normalstep | The #normalstep directive selects evt_ClearScriptFlowState. |  | `evt_ClearScriptFlowState` | `evt_ExecuteStatements.c:96` |
-| 7 | Keyword token | automatic | `kw == 8` | #multistep | The #multistep directive selects evt_SetScriptFlowState2. |  | `evt_SetScriptFlowState2` | `evt_ExecuteStatements.c:93` |
-| 8 | Keyword token | automatic |  | Unsupported keyword | Any keyword id outside 1 to 8 ends the script with an error. evt_ReadToken never produces such an id, so this branch is not reached from script text. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:101` |
+| 0 | Keyword token | automatic | `kw == 1` | While loop | A while loop head selects evt_ParseWhile. |  | `evt_ParseWhile` | `evt_ExecuteStatements:34` |
+| 1 | Keyword token | automatic | `kw == 2` | If | An if statement selects evt_ParseIfHead. |  | `evt_ParseIfHead` | `evt_ExecuteStatements:37` |
+| 2 | Keyword token | automatic | `kw == 3` | Return | The script function is finished and hands its result to the caller. The keyword return selects evt_ReturnFromFunction. |  | `evt_ReturnFromFunction` | `evt_ExecuteStatements:55` |
+| 3 | Keyword token | automatic | `kw == 4` | Else | An else branch selects evt_TrySkipIfFalseBlock. |  | `evt_TrySkipIfFalseBlock` | `evt_ExecuteStatements:40` |
+| 4 | Keyword token | automatic | `kw == 5` | #include | The #include directive pulls another script file in selects evt_IncludeScript. |  | `evt_IncludeScript` | `evt_ExecuteStatements:43` |
+| 5 | Keyword token | automatic | `kw == 6` | #singlestep | The #singlestep directive selects evt_SetScriptFlowState1. |  | `evt_SetScriptFlowState1` | `evt_ExecuteStatements:46` |
+| 6 | Keyword token | automatic | `kw == 7` | #normalstep | The #normalstep directive selects evt_ClearScriptFlowState. |  | `evt_ClearScriptFlowState` | `evt_ExecuteStatements:52` |
+| 7 | Keyword token | automatic | `kw == 8` | #multistep | The #multistep directive selects evt_SetScriptFlowState2. |  | `evt_SetScriptFlowState2` | `evt_ExecuteStatements:49` |
+| 8 | Keyword token | automatic |  | Unsupported keyword | Any keyword id outside 1 to 8 ends the script with an error. evt_ReadToken never produces such an id, so this branch is not reached from script text. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements:57` |
 
 ## Variables
 
@@ -98,6 +98,6 @@ stateDiagram-v2
 ## Notes
 
 - The keyword order comes from the table slots written by evt_AllocScriptEngineBuffers: do at the table base, then while, if, return, else, #include, #singlestep, #normalstep, #multistep at 0x10 byte steps (GOLDTL 0x014cb3a0 onward). The native body is a straight copy sequence without branches after the slot loop, and the last part (0x00429b82 to 0x00429cd3) was read in full.
-- Else condition slot: evt_TrySkipIfFalseBlock.c reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.
+- Else condition slot: evt_TrySkipIfFalseBlock reads x + count * 16 + 0x44 (GOLDTL 0x004275b6, mov esi [edx + eax + 0x44] with edx = count << 4); evt_ParseIfHead writes its entry at loop[count] = x + 0x30 + count * 16 before raising count, and the closing brace or semicolon lowers count again. Which construct last wrote slot count + 1 decides the else; a fresh frame has it 0 only if the frame memory was cleared, which was not traced.
 - The keyword spellings were read from the binary (0x006796e8 to 0x00679735).
-- evt_ParseIfHead (evt_ReadToken.c:211, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0.
+- evt_ParseIfHead (evt_ParseIfHead:1, GOLDTL 0x00427280, RELOC) logs Syntax error: '(' missing! and returns without a level when no '(' follows. Otherwise it evaluates the condition with evt_EvaluateExpression, writes a level entry with active 2, the keyword position and the condition, and marks it skip 0 when an opening brace (delimiter 8) follows and skip 1 when not. A ninth level logs Too many looplevel... and is dropped. A false condition skips the brace block with evt_SkipBlock, returns at once when another delimiter follows, and otherwise seeks the next semicolon, logging Syntax error: ';' missing! if there is none. It always returns 0.

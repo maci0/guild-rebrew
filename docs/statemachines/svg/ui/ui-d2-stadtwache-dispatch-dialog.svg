@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1141 668" width="1141" height="668" role="img" aria-labelledby="t d" data-machine="ui-d2-stadtwache-dispatch-dialog" data-body="0 74 1141 594">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1141 668" width="1141" height="668" role="img" aria-labelledby="t d" data-machine="ui-d2-stadtwache-dispatch-dialog" data-key="efed0506d6bf" data-body="0 74 1141 594">
 <title id="t">Stadtwache dispatch dialog</title><desc id="d">Modal confirm dialog that sends the selected Stadtwache (town guard) units to a target. It needs a target and at least one selected entity slot. Confirm sends a type 0x44 packet with up to 6 selected ids and returns 1. Cancel or a right click returns 0.</desc>
 <style>
 .fa-bg{fill:#0a1130}

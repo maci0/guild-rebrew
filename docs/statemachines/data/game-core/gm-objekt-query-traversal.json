@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "gm_NextEntityQueryMatch",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502850",
       "basis": "source"
@@ -82,14 +81,14 @@
         "depth++"
       ],
       "doc": "Only while gm_QueryActive is set: the start record's child list is pushed.",
-      "src": "spiel.c:2678"
+      "src": "gm_NextEntityQueryMatch:17"
     },
     {
       "from": "walking",
       "to": "walking",
       "event": "first",
       "doc": "The start object has no contents to remember, or nested search is off.",
-      "src": "spiel.c:2677"
+      "src": "gm_NextEntityQueryMatch:16"
     },
     {
       "from": "walking",
@@ -100,7 +99,7 @@
         "depth++"
       ],
       "doc": "Move to the sibling and push its child list head.",
-      "src": "spiel.c:2758"
+      "src": "gm_NextEntityQueryMatch:97"
     },
     {
       "from": "walking",
@@ -108,7 +107,7 @@
       "event": "advance",
       "guard": "has_sibling",
       "doc": "The lookup moves to the next object in the same container.",
-      "src": "spiel.c:2753"
+      "src": "gm_NextEntityQueryMatch:92"
     },
     {
       "from": "walking",
@@ -116,7 +115,7 @@
       "event": "advance",
       "guard": "include_children && depth > 0 && has_kids",
       "doc": "Sibling list ended: pop one child list head as the new cursor and push that record's own child list, so the depth is unchanged.",
-      "src": "spiel.c:2765"
+      "src": "gm_NextEntityQueryMatch:104"
     },
     {
       "from": "walking",
@@ -127,14 +126,14 @@
         "depth--"
       ],
       "doc": "Pop one child list head as the new cursor.",
-      "src": "spiel.c:2765"
+      "src": "gm_NextEntityQueryMatch:104"
     },
     {
       "from": "walking",
       "to": "ended",
       "event": "advance",
       "doc": "Cursor becomes 0 and the next call returns null.",
-      "src": "spiel.c:2754"
+      "src": "gm_NextEntityQueryMatch:93"
     },
     {
       "from": "ended",
@@ -144,7 +143,7 @@
         "depth = 0"
       ],
       "doc": "A new gm_QueryEntities call resets the depth to 0 and sets a new cursor.",
-      "src": "spiel.c:3214"
+      "src": "SERVER.gm_QueryEntities:24"
     }
   ],
   "notes": [

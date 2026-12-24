@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1352" width="1313" height="1352" role="img" aria-labelledby="t d" data-machine="ai-method-verfluchen" data-body="0 74 1313 1278">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1352" width="1313" height="1352" role="img" aria-labelledby="t d" data-machine="ai-method-verfluchen" data-key="af22105b61b9" data-body="0 74 1313 1278">
 <title id="t">AI method 0x45 Verfluchen</title><desc id="d">Computer player method 0x45: curse a rival (Verfluchen). The pick callback needs an owned building of category 0x1f that holds object 0x28a, picks a disliked rival and a curse strength the actor can pay. The run callback sets the cursed-this-turn flag, pays and sends action 0x9d.</desc>
 <style>
 .fa-bg{fill:#0a1130}

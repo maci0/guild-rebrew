@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 797 534" width="797" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-blutrache-order-dialog" data-body="0 74 797 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 797 534" width="797" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-blutrache-order-dialog" data-key="ecb38237e068" data-body="0 74 797 460">
 <title id="t">Betteln (begging tour) order dialog, action 0xa1</title><desc id="d">Two button dialog that sends up to four selected characters of the Zigeuner (travelling people) on a begging tour, packet type 0xa1. It opens from contact_BETTELN (begging) in their camp. The troupe performs at buildings and brings the money home. Without a selected character a message box appears and the dialog stays open. The function name d2_OpenBlutracheDialog (blood feud) does not fit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

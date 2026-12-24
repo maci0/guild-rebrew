@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_UpdateEntityAgingAndTraining",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c",
       "module": "GOLDTL",
       "va": "0x00541ff0",
       "basis": "source"
@@ -107,21 +106,21 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The hourly update reaches the character. For most kinds field +0x174 is set to 1 first; its meaning is not established.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:55"
+      "src": "gm_UpdateEntityAgingAndTraining:1"
     },
     {
       "from": "started",
       "to": "check",
       "event": "hour",
       "doc": "An hour has passed, and it is checked again whether the craftsman can take an exam.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:55"
+      "src": "gm_UpdateEntityAgingAndTraining:1"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "kind == 6 || kind == 7 || kind >= 10",
       "doc": "Dynasty characters (kind 6 and 7) are not promoted here and kinds 10 and above are skipped; kinds 6 and 7 only get field +0x174 set.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:112",
+      "src": "gm_UpdateEntityAgingAndTraining:58",
       "calls": [
         "cm_RequestChangeAttribute"
       ]
@@ -135,7 +134,7 @@
         "gm_CalcActionCompletionTime"
       ],
       "doc": "No trade, an exam already under way, the top grade reached, training not finished or no action points.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:87"
+      "src": "gm_UpdateEntityAgingAndTraining:33"
     },
     {
       "from": "check",
@@ -149,7 +148,7 @@
         "gm_ModifyHealth"
       ],
       "doc": "The exam action for the next grade is started.",
-      "src": "gm_UpdateEntityAgingAndTraining.c:92"
+      "src": "gm_UpdateEntityAgingAndTraining:38"
     }
   ],
   "notes": [

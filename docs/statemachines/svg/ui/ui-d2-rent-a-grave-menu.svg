@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 562" width="690" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-rent-a-grave-menu" data-body="0 74 690 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 562" width="690" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-rent-a-grave-menu" data-key="f75452c099ca" data-body="0 74 690 488">
 <title id="t">Graveyard rent menu loop</title><desc id="d">Modal two button row on an already open graveyard form. The first button opens the graveyard confirm dialog, the second opens the rent grave dialog. Either sub dialog closes the menu when it returns 1. A right click closes it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

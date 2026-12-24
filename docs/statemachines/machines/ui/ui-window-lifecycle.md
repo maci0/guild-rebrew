@@ -44,14 +44,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record unused | create |  | Claim record and resources | Some dialog or HUD part asks for a new window. A running counter of created windows is advanced. | `open_counter = open_counter >= 0x60 ? 1 : open_counter + 1` |  | `d2_CreateWindow.c:252` |
-| 1 | Claim record and resources | automatic | `!slot_free` | Record unused | All 96 window records are taken. The caller gets -1 and no window appears. | `ret = -1` |  | `d2_CreateWindow.c:262` |
+| 0 | Record unused | create |  | Claim record and resources | Some dialog or HUD part asks for a new window. A running counter of created windows is advanced. | `open_counter = open_counter >= 0x60 ? 1 : open_counter + 1` |  | `d2_CreateWindow:10` |
+| 1 | Claim record and resources | automatic | `!slot_free` | Record unused | All 96 window records are taken. The caller gets -1 and no window appears. | `ret = -1` |  | `d2_CreateWindow:20` |
 | 2 | Claim record and resources | automatic | `(flags & 0x11000) && !surface_ok` | Record unused | A background, overlay or effect surface could not be created. The call gives up and returns 0; the record keeps the fields already written but is not marked used. | `ret = 0` | `d2_CreateSurface` | `0x0046ea58` |
 | 3 | Claim record and resources | automatic |  | Window in use | The record is filled, a kind 0x40 control is allocated for it, child storage is reserved and optional icons (flag 8, flag 0x20) and text storage (flag 0x10) are added. The window becomes the current window and the return value is its record index (the control id is kept in record +0x27c). | `ret = 1` | `d2_AllocateElement` `m_alloc` `d2_AddElementToWindow` | `0x0046eb0d` |
-| 4 | Window in use | close |  | Record unused | The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:200 calls d2_DestroyWindow; GOLD d2_DestroyElement.c:77 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow.c:33` |
-| 5 | Record unused | close |  | Record unused | Closing a window that is not in use does nothing and reports 0. | `ret = 0` |  | `d2_CloseWindow.c:37` |
-| 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows.c:14` |
-| 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows.c:13` |
+| 4 | Window in use | close |  | Record unused | The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement:25 calls d2_DestroyWindow; GOLD GOLD.d2_DestroyElement:26 calls d2_DestroyElementWindow). | `ret = 1` | `d2_DestroyElement` `d2_DestroyWindow` | `d2_CloseWindow:6` |
+| 5 | Record unused | close |  | Record unused | Closing a window that is not in use does nothing and reports 0. | `ret = 0` |  | `d2_CloseWindow:10` |
+| 6 | Window in use | close-all |  | Record unused | Every used record is closed in index order, for example when a whole screen is torn down. |  | `d2_CloseWindow` | `d2_CloseAllWindows:8` |
+| 7 | Record unused | close-all |  | Record unused | All windows are being closed and this record is not in use, so it is skipped. |  |  | `d2_CloseAllWindows:7` |
 
 ## Events
 

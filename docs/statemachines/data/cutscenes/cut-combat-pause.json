@@ -9,7 +9,6 @@
   "stateVar": "cut_TacticalCombatPaused",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c",
       "function": "cut_RunTacticalCombat",
       "module": "GOLDTL",
       "va": "0x004d9f20",
@@ -70,7 +69,7 @@
         "ch_SetAnimationPaused",
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_RunTacticalCombat.c:92",
+      "src": "cut_RunTacticalCombat:26",
       "doc": "The player stops the fight."
     },
     {
@@ -82,7 +81,7 @@
         "ch_SetAnimationPaused",
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_RunTacticalCombat.c:92",
+      "src": "cut_RunTacticalCombat:26",
       "doc": "The player lets the fight go on."
     }
   ]

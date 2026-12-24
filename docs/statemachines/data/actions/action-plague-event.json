@@ -9,21 +9,18 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunPlagueEvent.c",
       "function": "he_RunPlagueEvent",
       "module": "GOLDTL",
       "va": "0x005522d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunPlagueSpread.c",
       "function": "he_RunPlagueSpread",
       "module": "GOLDTL",
       "va": "0x00551f90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AllocPlagueEvent.c",
       "function": "he_AllocPlagueEvent",
       "module": "GOLDTL",
       "va": "0x00552220",
@@ -183,7 +180,7 @@
       "to": "created",
       "event": "start",
       "guard": "suspended",
-      "src": "he_AllocPlagueEvent.c:16",
+      "src": "he_AllocPlagueEvent:5",
       "doc": "The record is on hold when it is created, so the plague is not set up. What sets the hold flag was not traced."
     },
     {
@@ -196,7 +193,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Only one plague at a time: cm_SendSetHE(-1).",
-      "src": "he_AllocPlagueEvent.c:22"
+      "src": "he_AllocPlagueEvent:11"
     },
     {
       "from": "created",
@@ -206,7 +203,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No other plague is active, so this one is set to break out at its start time. State 5, due time = start time (+0x44).",
-      "src": "he_AllocPlagueEvent.c:26"
+      "src": "he_AllocPlagueEvent:15"
     },
     {
       "from": "s5",
@@ -214,7 +211,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunPlagueEvent.c:68"
+      "src": "he_RunPlagueEvent:37"
     },
     {
       "from": "s0",
@@ -222,7 +219,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunPlagueEvent.c:68"
+      "src": "he_RunPlagueEvent:37"
     },
     {
       "from": "s1",
@@ -230,7 +227,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunPlagueEvent.c:68"
+      "src": "he_RunPlagueEvent:37"
     },
     {
       "from": "s2",
@@ -238,7 +235,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunPlagueEvent.c:68"
+      "src": "he_RunPlagueEvent:37"
     },
     {
       "from": "s3",
@@ -246,7 +243,7 @@
       "event": "tick",
       "guard": "suspended || cmd_pending",
       "doc": "Gate: suspended or command not finished.",
-      "src": "he_RunPlagueEvent.c:68"
+      "src": "he_RunPlagueEvent:37"
     },
     {
       "from": "s5",
@@ -263,7 +260,7 @@
         "he_BroadcastPlagueOutbreak"
       ],
       "doc": "The plague breaks out at a building and every player house is told. he_RunPlagueSpread sets f_b0 (random start slot, gm_RandomMod(0x100)) and f_b4 (slot step, ai_SmallCellSearchSteps[gm_RandomMod(0x10)]), sends message kind 0x78 code 9 to every player house, spawns four characters (type 0xe, model PEST) at the origin and stores the origin in f_d0. cm_SendSetHE(0), due in 1 minute.",
-      "src": "he_RunPlagueSpread.c:143"
+      "src": "he_RunPlagueSpread:81"
     },
     {
       "from": "s5",
@@ -275,7 +272,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No category 7 building: cm_SendSetHE(-1).",
-      "src": "he_RunPlagueSpread.c:150"
+      "src": "he_RunPlagueSpread:88"
     },
     {
       "from": "s0",
@@ -288,7 +285,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The four plague characters have been collected and can start their round. cm_SendSetHE(1), due in 1 minute.",
-      "src": "he_RunPlagueEvent.c:92"
+      "src": "he_RunPlagueEvent:61"
     },
     {
       "from": "s1",
@@ -299,7 +296,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunPlagueEvent.c:119",
+      "src": "he_RunPlagueEvent:88",
       "doc": "No owned building of a suitable kind is left to visit, so the plague ends early."
     },
     {
@@ -316,7 +313,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Sends the living characters to the building, stores its id in f_cc. Due in 5 minutes, or 0x14 when no character is left.",
-      "src": "he_RunPlagueEvent.c:134"
+      "src": "he_RunPlagueEvent:103"
     },
     {
       "from": "s2",
@@ -327,7 +324,7 @@
         "gm_ResolveEntityById",
         "cm_SendSetHE"
       ],
-      "src": "he_RunPlagueEvent.c:140",
+      "src": "he_RunPlagueEvent:109",
       "doc": "The building the group was walking to no longer exists, so the plague ends early."
     },
     {
@@ -341,7 +338,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Someone is still walking: state written as 2, cm_SendSetHE(2), check again in 5 minutes.",
-      "src": "he_RunPlagueEvent.c:146"
+      "src": "he_RunPlagueEvent:115"
     },
     {
       "from": "s2",
@@ -360,7 +357,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Infection step, then cm_SendSetHE(1).",
-      "src": "he_RunPlagueEvent.c:244"
+      "src": "he_RunPlagueEvent:213"
     },
     {
       "from": "s2",
@@ -381,7 +378,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Last stop: the group is sent back to the origin (f_d0). cm_SendSetHE(3), or cm_SendSetHE(-1) when the origin no longer resolves.",
-      "src": "he_RunPlagueEvent.c:241"
+      "src": "he_RunPlagueEvent:210"
     },
     {
       "from": "s3",
@@ -395,7 +392,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Origin gone or everyone is back: cm_SendSetHE(-1).",
-      "src": "he_RunPlagueEvent.c:262"
+      "src": "he_RunPlagueEvent:231"
     },
     {
       "from": "s3",
@@ -407,7 +404,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Some plague characters are still walking back to where the outbreak began. State written as 3, cm_SendSetHE(3), check again in 5 minutes.",
-      "src": "he_RunPlagueEvent.c:256"
+      "src": "he_RunPlagueEvent:225"
     },
     {
       "from": "cancelled",
@@ -423,41 +420,41 @@
         "he_FreeAction"
       ],
       "doc": "With flag mask 2 the four characters are cancelled and killed first.",
-      "src": "he_RunPlagueEvent.c:65"
+      "src": "he_RunPlagueEvent:34"
     },
     {
       "from": "s5",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPlagueEvent.c:55",
+      "src": "he_RunPlagueEvent:24",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPlagueEvent.c:55",
+      "src": "he_RunPlagueEvent:24",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPlagueEvent.c:55",
+      "src": "he_RunPlagueEvent:24",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPlagueEvent.c:55",
+      "src": "he_RunPlagueEvent:24",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s3",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPlagueEvent.c:55",
+      "src": "he_RunPlagueEvent:24",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

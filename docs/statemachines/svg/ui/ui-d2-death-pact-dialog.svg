@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 572" width="420" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-death-pact-dialog" data-body="0 74 420 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 572" width="420" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-death-pact-dialog" data-key="a66222113c00" data-body="0 74 420 498">
 <title id="t">Friedhof death pact dialog</title><desc id="d">Graveyard offer with an accept and a decline item. Accept looks for a flagged entity slot; without one a message box is shown and the dialog stays open, otherwise message type 0x8a is sent.</desc>
 <style>
 .fa-bg{fill:#0a1130}

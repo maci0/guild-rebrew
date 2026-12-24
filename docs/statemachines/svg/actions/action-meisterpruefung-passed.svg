@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 937" width="1184" height="937" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-passed" data-body="0 74 1184 863">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 937" width="1184" height="937" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-passed" data-key="911205695b88" data-body="0 74 1184 863">
 <title id="t">Meisterpruefung passed diploma (action 0x26)</title><desc id="d">Action kind 0x26. Runs only on the client of the owning house while the world HUD is shown and after the time at +0x44. Opens the diploma popup Berufe\Meisterpruefung_BESTANDEN, sets the character's new job level, tells the other player houses, plays the spoken diploma, then waits for the popup to be closed. Kind 0x26 is HE_MEISTER_BESTANDEN (master exam passed) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

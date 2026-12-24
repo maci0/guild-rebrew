@@ -8,7 +8,6 @@
   "summary": "d3_DisposeObject releases one scene object: it switches to the object's universe if needed, runs the object's own dispose callback, drops attached effects and animation, unlinks it, recurses into children and unflagged siblings and frees the memory. Each step event is the next phase of the one call.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_DisposeObject.c",
       "function": "d3_DisposeObject",
       "module": "GOLDTL",
       "va": "0x004398d0",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_object.c",
       "function": "d3_CleanupObjectDrawData",
       "module": "GOLDTL",
       "va": "0x00439d80",
@@ -24,7 +22,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_object.c",
       "function": "d3_ReleaseObjectResources",
       "module": "GOLD",
       "va": "0x0043cc90",
@@ -141,7 +138,7 @@
       "event": "dispose",
       "guard": "is_null",
       "doc": "A null pointer is ignored, which lets callers dispose optional objects without checking.",
-      "src": "d3_DisposeObject.c:134"
+      "src": "d3_DisposeObject:10"
     },
     {
       "from": "alive",
@@ -154,7 +151,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly.",
-      "src": "d3_DisposeObject.c:140"
+      "src": "d3_DisposeObject:16"
     },
     {
       "from": "in-universe",
@@ -164,7 +161,7 @@
         "m_FreeTracked"
       ],
       "doc": "The object's owner (for example a building binding) is told the object is going away, and its extension block is freed.",
-      "src": "d3_DisposeObject.c:145"
+      "src": "d3_DisposeObject:21"
     },
     {
       "from": "callbacks-run",
@@ -175,7 +172,7 @@
         "d3_FreeObjectAnimation"
       ],
       "doc": "Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set.",
-      "src": "d3_DisposeObject.c:155"
+      "src": "d3_DisposeObject:31"
     },
     {
       "from": "detached",
@@ -188,7 +185,7 @@
         "m_FreeTracked"
       ],
       "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching visit mask 0xc0. Mask 0x1 of zusatz_flag cleans the object's own aux slots. The +0x1e8 block is freed.",
-      "src": "d3_DisposeObject.c:164"
+      "src": "d3_DisposeObject:40"
     },
     {
       "from": "unlinked",
@@ -198,7 +195,7 @@
         "d3_DisposeObject"
       ],
       "doc": "Recursive calls for the child (has_child) and for the next sibling (has_free_sibling).",
-      "src": "d3_DisposeObject.c:177"
+      "src": "d3_DisposeObject:53"
     },
     {
       "from": "subtree-freed",
@@ -214,12 +211,12 @@
         "d3_SelectSceneContext"
       ],
       "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",
-      "src": "d3_DisposeObject.c:183"
+      "src": "d3_DisposeObject:59"
     }
   ],
   "notes": [
     "GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_FreeMeshObject by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.",
-    "d3_CleanupObjectDrawData releases every draw part and part 3: every client calls d3_ReleaseObjectResources (d3_object.c:262-266).",
+    "d3_CleanupObjectDrawData releases every draw part and part 3: every client calls d3_ReleaseObjectResources (d3_CleanupObjectDrawData:5-9).",
     "GOLD d3_ReleaseObjectResources resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c."
   ]
 }

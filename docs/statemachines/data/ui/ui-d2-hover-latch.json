@@ -9,7 +9,6 @@
   "stateVar": "d2_HoverLatchedFlag",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
       "function": "d2_UpdateMouseHoverAndScroll",
       "module": "GOLDTL",
       "va": "0x00473b10",
@@ -67,14 +66,14 @@
       "event": "frame",
       "guard": "over_control && right_held",
       "doc": "The player holds the right button over a control: it becomes the subject of the tooltip.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:248"
+      "src": "d2_UpdateMouseHoverAndScroll:23"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "The player only moves the mouse or is not over a control.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:245"
+      "src": "d2_UpdateMouseHoverAndScroll:20"
     },
     {
       "from": "latched",
@@ -82,7 +81,7 @@
       "event": "frame",
       "guard": "moved && over_control && right_held",
       "doc": "The player slid to another spot or control with the button still down, so the latch is taken again there.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:238"
+      "src": "d2_UpdateMouseHoverAndScroll:13"
     },
     {
       "from": "latched",
@@ -90,7 +89,7 @@
       "event": "frame",
       "guard": "moved",
       "doc": "The player moved away from the control or pressed the left button, so the question is dropped.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:238"
+      "src": "d2_UpdateMouseHoverAndScroll:13"
     },
     {
       "from": "latched",
@@ -101,14 +100,14 @@
         "io_ClearInputButtonFlags"
       ],
       "doc": "The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:256"
+      "src": "d2_UpdateMouseHoverAndScroll:31"
     },
     {
       "from": "latched",
       "to": "latched",
       "event": "frame",
       "doc": "The player keeps holding the button and the tooltip stays.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:253"
+      "src": "d2_UpdateMouseHoverAndScroll:28"
     }
   ],
   "notes": [

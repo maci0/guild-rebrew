@@ -9,14 +9,12 @@
   "stateVar": "gm_EntitySlotTable[index].assigned_action",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c",
       "function": "he_AssignActionSlot",
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x00529160"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_ExChangePlayerHe",
       "basis": "source",
       "module": "GOLDTL",

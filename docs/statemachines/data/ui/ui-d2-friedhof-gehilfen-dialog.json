@@ -8,7 +8,6 @@
   "summary": "Asks whether to hire a graveyard helper. Yes sends the allocation command, pumps frames until it has a status and then runs a gfx script with the new entity id.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowFriedhofGehilfenDialog.c",
       "function": "d2_ShowFriedhofGehilfenDialog",
       "module": "GOLDTL",
       "va": "0x0058d3f0",
@@ -143,14 +142,14 @@
         "gv_CanHireGraveyardWorker",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:55",
+      "src": "d2_ShowFriedhofGehilfenDialog:18",
       "doc": "Hiring is refused for a reason that can be explained, so a message with the detail value is shown."
     },
     {
       "from": "msg-no",
       "to": "rejected",
       "event": "ok",
-      "src": "d2_ShowFriedhofGehilfenDialog.c:59",
+      "src": "d2_ShowFriedhofGehilfenDialog:22",
       "doc": "The player closes the refusal message."
     },
     {
@@ -161,7 +160,7 @@
       "calls": [
         "gv_CanHireGraveyardWorker"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:54",
+      "src": "d2_ShowFriedhofGehilfenDialog:17",
       "doc": "Hiring is refused without an explanation."
     },
     {
@@ -171,7 +170,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:61",
+      "src": "d2_ShowFriedhofGehilfenDialog:24",
       "doc": "A helper can be hired and the offer scroll opens."
     },
     {
@@ -181,7 +180,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:74",
+      "src": "d2_ShowFriedhofGehilfenDialog:37",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -192,7 +191,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:79",
+      "src": "d2_ShowFriedhofGehilfenDialog:42",
       "doc": "The request has no valid target, so agreeing just closes the dialog."
     },
     {
@@ -202,7 +201,7 @@
       "calls": [
         "gv_SendAllocGraveyardWorker"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:83",
+      "src": "d2_ShowFriedhofGehilfenDialog:46",
       "doc": "The player agrees to hire the helper and the request is sent."
     },
     {
@@ -213,7 +212,7 @@
       "calls": [
         "main_RunFrameLoop"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:84",
+      "src": "d2_ShowFriedhofGehilfenDialog:47",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -231,7 +230,7 @@
         "evt_CallScriptFunction",
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:87",
+      "src": "d2_ShowFriedhofGehilfenDialog:50",
       "doc": "The helper was created. A graphics script is started with the new person id, presumably to make the helper appear."
     },
     {
@@ -246,7 +245,7 @@
         "cm_GetCommandResult",
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:93",
+      "src": "d2_ShowFriedhofGehilfenDialog:56",
       "doc": "The server answered but returned no new person, so the dialog just closes and still reports success."
     },
     {
@@ -256,7 +255,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_ShowFriedhofGehilfenDialog.c:97",
+      "src": "d2_ShowFriedhofGehilfenDialog:60",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

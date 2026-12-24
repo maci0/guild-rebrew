@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d2_RunChooseHistoryDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c",
       "module": "GOLDTL",
       "va": "0x0053dc20",
       "status": "RELOC",
@@ -422,7 +421,7 @@
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
     "After a failed parent selection the local again keeps the nonzero player result (0x0053df2d jumps past the clear at 0x0053dfac), but the resume frame reopens the player dialog, which overwrites again (0x0053deb1). How a nested dialog reacts to a close request set in the resume frame (Esc or right click) was not traced in main_RunFrameLoop.",
     "The retry paths read d2_CurrentElementId again before the mission dialog opens, so the speed flag is set from whatever control was clicked last.",
-    "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global (C lines 36 to 77).",
+    "GOLD and GoldDETL share the structure. GOLD uses accept action 0 and a byte sized scroll mode global.",
     "Loop flags 0xc6."
   ]
 }

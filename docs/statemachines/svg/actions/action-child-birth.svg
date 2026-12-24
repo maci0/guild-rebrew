@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1114 590" width="1114" height="590" role="img" aria-labelledby="t d" data-machine="action-child-birth" data-body="0 74 1114 516">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1114 590" width="1114" height="590" role="img" aria-labelledby="t d" data-machine="action-child-birth" data-key="3da726f1d23f" data-body="0 74 1114 516">
 <title id="t">Child birth cycle (kind 0x5d)</title><desc id="d">Runs the recurring pregnancy cycle of a married entity, kind 0x5d. In state 0 each dispatch raises a conception value (float at +0xac) and rolls against it; the chance shrinks with the number of living children and stops at 5. In state 1 a counter in the same float runs to 3, then a child is requested with cm_RequestAllocSpieler and the cycle restarts. The record ends when either spouse is missing or dead. Kind 0x5d is HE_NACHWUCHS (offspring) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

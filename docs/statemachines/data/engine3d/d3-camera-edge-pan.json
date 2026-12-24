@@ -9,7 +9,6 @@
   "stateVar": "d2_CursorStateId",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_PanCameraFromInput.c",
       "function": "d3_PanCameraFromInput",
       "module": "GOLDTL",
       "va": "0x0052b720",
@@ -266,7 +265,7 @@
   ],
   "notes": [
     "The cursor id is reset at 0x0052b742 only when it is 1 to 8, so other cursor shapes survive. The simulator treats every other id as state 0.",
-    "After the speed update the camera moves by speed * step * 1.1 in its own ground plane, scaled by 0.6 + 1.5 * height fraction, halved inside a building interior and quartered in a visited building, and clamped 20 cells inside the terrain border. That float part was read in C only (lines 221 to 290) and is not natively verified.",
+    "After the speed update the camera moves by speed * step * 1.1 in its own ground plane, scaled by 0.6 + 1.5 * height fraction, halved inside a building interior and quartered in a visited building, and clamped 20 cells inside the terrain border. That float part was read in C only (d3_PanCameraFromInput:178-247) and is not natively verified.",
     "The simulator uses integer speeds; the game uses floats and a float step."
   ]
 }

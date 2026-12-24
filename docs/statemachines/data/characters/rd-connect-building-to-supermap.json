@@ -8,14 +8,12 @@
   "summary": "rd_ConnectBuildingToSupermap draws a path from a new building to the city's walkable network. It builds a temporary path map, finds the building plot (Bauplatz), searches a path from each front corner of the plot, joins the two with a straight line, checks the door and finally paints the path cells into the city texture map. Every failure frees the temporary map and returns 0. Read from the native body.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
       "function": "rd_ConnectBuildingToSupermap",
       "module": "GOLDTL",
       "va": "0x004bd4e0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c",
       "function": "rd_ConnectBuildingToSupermap",
       "module": "GOLDDETL",
       "va": "0x004ab060",

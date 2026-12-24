@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 1388" width="898" height="1388" role="img" aria-labelledby="t d" data-machine="rd-object-reader" data-body="0 74 898 1314">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 898 1388" width="898" height="1388" role="img" aria-labelledby="t d" data-machine="rd-object-reader" data-key="94efdb3c53d9" data-body="0 74 898 1314">
 <title id="t">Scene object record reader (rd_object)</title><desc id="d">rd_object reads one object record from a scene stream and recurses into its child and sibling records. The object kind selects which field block follows the header. The stream version gates most optional fields.</desc>
 <style>
 .fa-bg{fill:#0a1130}

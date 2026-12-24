@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 406" width="671" height="406" role="img" aria-labelledby="t d" data-machine="action-courtship-steps" data-body="0 74 671 332">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 406" width="671" height="406" role="img" aria-labelledby="t d" data-machine="action-courtship-steps" data-key="5bdacd7021e0" data-body="0 74 671 332">
 <title id="t">Courtship step counter</title><desc id="d">Counter pair at +0xb8 (completed) and +0xb9 (required) of the courtship record. Each daily check may add steps; the courtship leaves state 0 once completed &gt;= required. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

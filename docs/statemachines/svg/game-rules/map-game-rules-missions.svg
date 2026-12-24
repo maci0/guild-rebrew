@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 873 460" width="873" height="460" role="img" aria-labelledby="t d" data-machine="map-game-rules-missions" data-body="0 74 873 386">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 873 460" width="873" height="460" role="img" aria-labelledby="t d" data-machine="map-game-rules-missions" data-key="41a85e961b6f" data-body="0 74 873 386">
 <title id="t">Missions, scripts and debug keys</title><desc id="d">Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over.</desc>
 <style>
 .fa-bg{fill:#0a1130}

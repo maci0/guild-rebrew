@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1249 1914" width="1249" height="1914" role="img" aria-labelledby="t d" data-machine="ai-run-use-special-object" data-body="0 74 1249 1840">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1249 1914" width="1249" height="1914" role="img" aria-labelledby="t d" data-machine="ai-run-use-special-object" data-key="d49f13c731fc" data-body="0 74 1249 1840">
 <title id="t">Run: use a special object (six methods)</title><desc id="d">Six run routines share one body: find the object named in the first order in the character's inventory, look up its special object definition, call gm_UseSpecialObject and scale the method's stored effect by the object's strength (field 3 of the definition). They differ in the method id returned, in whether a target from the second order is passed, and in the factor used when request field +0xc reads -1, a value no recovered code writes.</desc>
 <style>
 .fa-bg{fill:#0a1130}

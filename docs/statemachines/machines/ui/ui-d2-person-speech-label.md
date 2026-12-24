@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Label free | say | `!in_scene` | Label free | The person is not in the shown scene, so the line is dropped. |  |  | `d2_SetHoverTooltip.c:32` |
-| 1 | Label free | say | `!same_person` | Line shown | The person's line appears above their head. |  |  | `d2_SetHoverTooltip.c:59` |
-| 2 | Line shown | say | `same_person` | Line shown | The person is still speaking. Further clicks do not change the line. |  |  | `d2_SetHoverTooltip.c:36` |
-| 3 | Line shown | say | `all_used && in_scene` | Line shown | Every label is in use, so an older line makes room for the new one. |  |  | `d2_SetHoverTooltip.c:51` |
+| 0 | Label free | say | `!in_scene` | Label free | The person is not in the shown scene, so the line is dropped. |  |  | `d2_SetHoverTooltip:10` |
+| 1 | Label free | say | `!same_person` | Line shown | The person's line appears above their head. |  |  | `d2_SetHoverTooltip:37` |
+| 2 | Line shown | say | `same_person` | Line shown | The person is still speaking. Further clicks do not change the line. |  |  | `d2_SetHoverTooltip:14` |
+| 3 | Line shown | say | `all_used && in_scene` | Line shown | Every label is in use, so an older line makes room for the new one. |  |  | `d2_SetHoverTooltip:29` |
 | 4 | Line shown | frame | `expired` | Label free | The line has been up long enough and disappears. |  |  | `0x00532670` |
 | 5 | Line shown | frame | `on_screen` | Line shown | The line is drawn above the character. |  | `d3_GetObjectScreenRect` `d2_DrawWordWrappedText` | `0x00532729` |
 | 6 | Line shown | frame |  | Line shown | The character is out of view, so nothing is drawn while the time keeps running. |  |  | `0x005326b4` |
-| 7 | Line shown | person-gone |  | Label free | The character left the scene and takes the line along. |  | `d2_ClearHoverTooltipSlot` | `d2_SetHoverTooltip.c:63` |
+| 7 | Line shown | person-gone |  | Label free | The character left the scene and takes the line along. |  | `d2_ClearHoverTooltipSlot` | `d2_SetHoverTooltip:41` |
 
 ## Events
 
@@ -81,4 +81,4 @@ stateDiagram-v2
 
 - When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.
 - All of d2_RenderHoverTooltips (GOLDTL 0x00532650) was read and agrees with the C.
-- If every label was set in the current tick, the new line is dropped (line 55).
+- If every label was set in the current tick, the new line is dropped (d2_SetHoverTooltip:33).

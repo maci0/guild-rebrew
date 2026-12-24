@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 378" width="678" height="378" role="img" aria-labelledby="t d" data-machine="ai-run-selected-method" data-body="0 74 678 304">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 678 378" width="678" height="378" role="img" aria-labelledby="t d" data-machine="ai-run-selected-method" data-key="41cf9c96a395" data-body="0 74 678 304">
 <title id="t">Execute the stored method and book its effects</title><desc id="d">ai_RunSelectedMethod calls the run routine of the stored method. On success it lowers the character's drives by half of the effect values of the goal method and of the executed method, raises drive 0xd (TRAEGHEIT) by 500 (goal reached) or 250 (only a prerequisite done), and restores the executed method's working effect table. When the entity belongs to the same relationship as the published feud target, the outcome is added to its feud counter byte +0x215.</desc>
 <style>
 .fa-bg{fill:#0a1130}

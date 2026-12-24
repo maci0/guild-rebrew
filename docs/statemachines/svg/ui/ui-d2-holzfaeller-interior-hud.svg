@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 494" width="1335" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-holzfaeller-interior-hud" data-body="0 74 1335 420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1335 494" width="1335" height="494" role="img" aria-labelledby="t d" data-machine="ui-d2-holzfaeller-interior-hud" data-key="f707cdfbb11e" data-body="0 74 1335 420">
 <title id="t">Holzfaeller interior HUD</title><desc id="d">Room HUD of the Holzfaeller (woodcutter) hut: store, wood production, Gelage (feast for the workers), transport and two training objects. The harvest handling runs every frame and the planting button of the info panel is served here.</desc>
 <style>
 .fa-bg{fill:#0a1130}

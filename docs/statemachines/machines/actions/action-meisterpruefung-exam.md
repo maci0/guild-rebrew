@@ -52,19 +52,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Open popup | tick | `!started` | 0 Open popup | The offer is not shown yet because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam.c:58` |
-| 1 | 1 Wait for answer | tick | `!started` | 1 Wait for answer | The popup is not serviced because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam.c:58` |
-| 2 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungExam.c:70` |
-| 3 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is offered a share in a venture for 5 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungExam.c:76` |
-| 4 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within three hours. The offer is withdrawn and nothing is paid. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam.c:79` |
-| 5 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened. |  |  | `he_RunMeisterpruefungExam.c:85` |
-| 6 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungExam.c:88` |
-| 7 | 1 Wait for answer | tick | `button == 2` | Freed | The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later. | `paid = 1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam.c:91` |
-| 8 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines the offer. The popup closes and nothing else happens here. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam.c:111` |
-| 9 | 1 Wait for answer | tick |  | 1 Wait for answer | Other button values are ignored. |  |  | `he_RunMeisterpruefungExam.c:116` |
-| 10 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam.c:51` |
-| 11 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam.c:51` |
-| 12 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam.c:51` |
+| 0 | 0 Open popup | tick | `!started` | 0 Open popup | The offer is not shown yet because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam:14` |
+| 1 | 1 Wait for answer | tick | `!started` | 1 Wait for answer | The popup is not serviced because the start time at +0x44 has not come. |  |  | `he_RunMeisterpruefungExam:14` |
+| 2 | 0 Open popup | tick | `!popup_ok` | Freed | No popup could be opened, so the message is dropped and the action ends without asking the player. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `he_FreeAction` | `he_RunMeisterpruefungExam:26` |
+| 3 | 0 Open popup | tick | `popup_ok` | 1 Wait for answer | The player is offered a share in a venture for 5 percent of the house's wealth. |  | `gm_CalcPersonWealth` `d2_CreateActionPopupSlot` `d2_SetForm` `io_AppendText` | `he_RunMeisterpruefungExam:32` |
+| 4 | 1 Wait for answer | tick | `deadline_passed` | Freed | The player did not answer within three hours. The offer is withdrawn and nothing is paid. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:35` |
+| 5 | 1 Wait for answer | tick | `!slot_alive` | 0 Open popup | The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened. |  |  | `he_RunMeisterpruefungExam:41` |
+| 6 | 1 Wait for answer | tick | `!prompt_active \|\| button == -1` | 1 Wait for answer | The player has not answered this popup yet, or another popup has the input. The action keeps waiting. |  |  | `he_RunMeisterpruefungExam:44` |
+| 7 | 1 Wait for answer | tick | `button == 2` | Freed | The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later. | `paid = 1` | `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:47` |
+| 8 | 1 Wait for answer | tick | `button == 1` | Freed | The player declines the offer. The popup closes and nothing else happens here. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:67` |
+| 9 | 1 Wait for answer | tick |  | 1 Wait for answer | Other button values are ignored. |  |  | `he_RunMeisterpruefungExam:72` |
+| 10 | -1 / -2 Cancelled | tick |  | Freed | The ended action is cleaned up: an open popup is closed and the record is released. |  | `d2_CloseActionPopup` `he_FreeAction` | `he_RunMeisterpruefungExam:7` |
+| 11 | 0 Open popup | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam:7` |
+| 12 | 1 Wait for answer | cancel |  | -1 / -2 Cancelled | Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action. |  |  | `he_RunMeisterpruefungExam:7` |
 
 ## Events
 

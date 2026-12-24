@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunBeweiseSichtenDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
       "module": "GOLDTL",
       "va": "0x005da250",
       "status": "RELOC",
@@ -17,7 +16,6 @@
     },
     {
       "function": "d2_RunBeweiseSichtenAltDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenAltDialog.c",
       "module": "GOLDTL",
       "va": "0x005da820",
       "status": "RELOC",
@@ -141,14 +139,14 @@
       "to": "route",
       "event": "enter",
       "doc": "A character uses the privilege to review evidence it holds against others.",
-      "src": "d2_RunBeweiseSichtenDialog.c:199"
+      "src": "d2_RunBeweiseSichtenDialog:17"
     },
     {
       "from": "route",
       "to": "ai",
       "guard": "!is_player",
       "doc": "The character is computer controlled, so no dialog is shown.",
-      "src": "d2_RunBeweiseSichtenDialog.c:200"
+      "src": "d2_RunBeweiseSichtenDialog:18"
     },
     {
       "from": "route",
@@ -164,7 +162,7 @@
         "io_AppendText"
       ],
       "doc": "The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead.",
-      "src": "d2_RunBeweiseSichtenDialog.c:214"
+      "src": "d2_RunBeweiseSichtenDialog:32"
     },
     {
       "from": "ai",
@@ -174,7 +172,7 @@
         "result = 0x60"
       ],
       "doc": "The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone.",
-      "src": "d2_RunBeweiseSichtenDialog.c:201"
+      "src": "d2_RunBeweiseSichtenDialog:19"
     },
     {
       "from": "ai",
@@ -187,7 +185,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The requested target does not exist or is in state 0xd. There is no case.",
-      "src": "d2_RunBeweiseSichtenDialog.c:204"
+      "src": "d2_RunBeweiseSichtenDialog:22"
     },
     {
       "from": "ai",
@@ -200,7 +198,7 @@
         "gs_CollectEvidenceIndicesForTarget"
       ],
       "doc": "The computer character holds no evidence against the target. There is no case.",
-      "src": "d2_RunBeweiseSichtenDialog.c:208"
+      "src": "d2_RunBeweiseSichtenDialog:26"
     },
     {
       "from": "ai",
@@ -212,7 +210,7 @@
         "gs_StartCourtTrial"
       ],
       "doc": "The computer character has evidence. The court trial against the target starts at once.",
-      "src": "d2_RunBeweiseSichtenDialog.c:212"
+      "src": "d2_RunBeweiseSichtenDialog:30"
     },
     {
       "from": "open",
@@ -222,7 +220,7 @@
         "d2_RunBeweiseDetailsTrialDialog"
       ],
       "doc": "The player clicks a person's card. The list of evidence against that person opens.",
-      "src": "d2_RunBeweiseSichtenDialog.c:267"
+      "src": "d2_RunBeweiseSichtenDialog:85"
     },
     {
       "from": "details",
@@ -232,7 +230,7 @@
         "result = trial_result"
       ],
       "doc": "The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result.",
-      "src": "d2_RunBeweiseSichtenDialog.c:268"
+      "src": "d2_RunBeweiseSichtenDialog:86"
     },
     {
       "from": "open",
@@ -242,7 +240,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunBeweiseSichtenDialog.c:256"
+      "src": "d2_RunBeweiseSichtenDialog:74"
     },
     {
       "from": "open",
@@ -252,12 +250,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The card list is removed from the screen and the handler returns its result.",
-      "src": "d2_RunBeweiseSichtenDialog.c:271"
+      "src": "d2_RunBeweiseSichtenDialog:89"
     }
   ],
   "notes": [
-    "d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog.c:195-269) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (line 215), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (line 268).",
+    "d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog:96-170) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (d2_RunBeweiseSichtenAltDialog:115), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (d2_RunBeweiseSichtenAltDialog:168).",
     "The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.",
-    "GOLD body of the Alt variant: 0x005ce2f0, lines 101-186 of the same file."
+    "GOLD body of the Alt variant: 0x005ce2f0."
   ]
 }

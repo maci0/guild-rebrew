@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 420" width="497" height="420" role="img" aria-labelledby="t d" data-machine="app-io-registry-key" data-body="0 74 497 346">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 420" width="497" height="420" role="img" aria-labelledby="t d" data-machine="app-io-registry-key" data-key="410e2f71e3c6" data-body="0 74 497 346">
 <title id="t">Registry key handle for display settings</title><desc id="d">io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\&lt;sub&gt; under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.</desc>
 <style>
 .fa-bg{fill:#0a1130}

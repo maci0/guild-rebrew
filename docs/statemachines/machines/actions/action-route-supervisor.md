@@ -47,13 +47,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not created | create |  | 0 Supervising | The supervisor is set up once at game start with no command pending and its first sweep time. |  |  | `he_StartTradeCartRoutes.c:11` |
-| 1 | any state | cancel |  | -2 Cancelled | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0xa6 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | 0 Supervising | tick | `!in_world` | 0 Supervising | Nothing happens outside the world view. |  |  | `he_ProcessTradeCartRoute.c:163` |
-| 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_ProcessTradeCartRoute.c:166` |
-| 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_ProcessTradeCartRoute` `gm_NextEntityQueryMatch` `gm_AddTime` | `he_ProcessTradeCartRoute.c:175` |
-| 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_ProcessTradeCartRoute.c:163` |
-| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_ProcessTradeCartRoute.c:191` |
+| 0 | Not created | create |  | 0 Supervising | The supervisor is set up once at game start with no command pending and its first sweep time. |  |  | `he_StartTradeCartRoutes:3` |
+| 1 | any state | cancel |  | -2 Cancelled | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0xa6 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction:41` |
+| 2 | 0 Supervising | tick | `!in_world` | 0 Supervising | Nothing happens outside the world view. |  |  | `he_RunRouteSupervisor:6` |
+| 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_RunRouteSupervisor:9` |
+| 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_ProcessTradeCartRoute` `gm_NextEntityQueryMatch` `gm_AddTime` | `he_RunRouteSupervisor:18` |
+| 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_RunRouteSupervisor:6` |
+| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_RunRouteSupervisor:34` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunRouteSupervisor lives in he_ProcessTradeCartRoute.c: GOLD 0x005684c0, GOLDDE 0x00568220, GOLDTL 0x00570870 and GOLDDETL 0x00556830. he_StartTradeCartRoutes: GOLD 0x005681a0, GOLDDE 0x00567f00, GOLDTL 0x00570550 and GOLDDETL 0x00556510.
+- he_RunRouteSupervisor lives in he_ProcessTradeCartRoute: GOLD 0x005684c0, GOLDDE 0x00568220, GOLDTL 0x00570870 and GOLDDETL 0x00556830. he_StartTradeCartRoutes: GOLD 0x005681a0, GOLDDE 0x00567f00, GOLDTL 0x00570550 and GOLDDETL 0x00556510.
 - States below -2 and above 0 are ignored: the handler returns without freeing or sweeping.
 - The create handler (he_StartTradeCartRoutes, RELOC) copies gm_GameTime to the due time at +0x52, then stores 6 in the hour word at +0x56 and 0 in the minute field at +0x58 (layout from gm_CompareGameTime, EXACT, GOLDTL 0x00500cb0: day +0, hour +4, minute +6, second +0xa). The first due time is today at 06:00 with the current seconds, so a supervisor created after 06:00 is already due on the next tick and one created earlier waits until 06:00.

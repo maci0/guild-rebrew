@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "ai_RunDomizil",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunDomizil.c",
       "module": "GOLDTL",
       "va": "0x0048d910",
       "basis": "source"
     },
     {
       "function": "ai_RunSculpture",
-      "file": "src/Develop/DieGildeAddOn/game/ai_RunSculpture.c",
       "module": "GOLDTL",
       "va": "0x0048eaa0",
       "basis": "source"
@@ -107,7 +105,7 @@
       ],
       "returns": "0x40",
       "doc": "The dynasty extends its residence.",
-      "src": "ai_RunDomizil.c:23"
+      "src": "ai_RunDomizil:5"
     },
     {
       "from": "*",
@@ -123,7 +121,7 @@
       ],
       "returns": "0x40",
       "doc": "The dynasty builds its residence.",
-      "src": "ai_RunDomizil.c:45"
+      "src": "ai_RunDomizil:27"
     },
     {
       "from": "*",
@@ -135,7 +133,7 @@
       ],
       "returns": "0",
       "doc": "The residence cannot be built here.",
-      "src": "ai_RunDomizil.c:45",
+      "src": "ai_RunDomizil:27",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]
@@ -157,7 +155,7 @@
       ],
       "returns": "0x43",
       "doc": "The character has its sculpture enlarged and pays 30 percent of the type value. Action 0x1e (HE_GEB_UPGRADEN) is sent.",
-      "src": "ai_RunSculpture.c:23"
+      "src": "ai_RunSculpture:5"
     },
     {
       "from": "*",
@@ -173,7 +171,7 @@
       ],
       "returns": "0x43",
       "doc": "The character puts up a new sculpture on the chosen site. amt_ExecGebaeudeBauen placed it.",
-      "src": "ai_RunSculpture.c:45"
+      "src": "ai_RunSculpture:27"
     },
     {
       "from": "*",
@@ -185,7 +183,7 @@
       ],
       "returns": "0",
       "doc": "The sculpture cannot be placed here.",
-      "src": "ai_RunSculpture.c:45",
+      "src": "ai_RunSculpture:27",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]

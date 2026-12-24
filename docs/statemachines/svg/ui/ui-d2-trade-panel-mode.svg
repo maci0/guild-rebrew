@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 658" width="767" height="658" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-panel-mode" data-body="0 74 767 584">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 658" width="767" height="658" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-panel-mode" data-key="f424b0520317" data-body="0 74 767 584">
 <title id="t">Trade panel: who may move goods in which direction</title><desc id="d">Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.</desc>
 <style>
 .fa-bg{fill:#0a1130}

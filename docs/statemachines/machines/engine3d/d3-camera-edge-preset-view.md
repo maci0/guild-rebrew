@@ -83,7 +83,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `cooldown && edge == 0` | same state | The cursor is back inside the screen after a view change, which re-arms the edges. Without this the view would keep stepping while the cursor rests on an edge. | `cooldown = 0` |  | `0x0052af01` |
 | 1 | any state | frame | `cooldown` | same state | The cursor is still on an edge after a view change. Nothing happens until it has been moved back in. |  |  | `0x0052aea7` |
-| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:39` |
+| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `gm_ChangeBuildingRoom:25` |
 | 3 | Main view | frame | `edge == 1 && has_left` | Left view | The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b214` |
 | 4 | Main view | frame | `edge == 1` | Left view | The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched. |  |  | `0x0052af5a` |
 | 5 | Main view | frame | `edge == 2 && has_right` | Right view | The cursor touched the right edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b214` |
@@ -152,6 +152,6 @@ stateDiagram-v2
 
 - GOLD 0x00526030, GOLDDETL 0x00514090. Read from GOLDTL bytes: cooldown test at 0x0052aea7 and clear at 0x0052af01, horizontal index 0x00774688 read at 0x0052af2f and 0x0052af48 and written at 0x0052af5a, vertical step 0x0077468c zeroed at 0x0052af5f, read at 0x0052afda and written at 0x0052affb, horizontal index zeroed at 0x0052b002, the four empty view tests (CompareVector3WithinTolerance against zero with tolerance 0.2) and the tail from d3_FreeObjectAnimation at 0x0052b1e3 to the cooldown write at 0x0052b214.
 - A horizontal step clears the vertical step and a vertical step clears the horizontal index, so only the five states shown exist.
-- When the cursor y equals exactly the top or bottom limit the vertical branch runs without changing the step, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (C lines 127 to 130, native 0x0052afed to 0x0052b002). This case is not modelled.
+- When the cursor y equals exactly the top or bottom limit the vertical branch runs without changing the step, zeroes the horizontal index and replays the glide to the current vertical view, so a left or right view falls back to the main view (d3_UpdateCameraAtScreenEdges:56-68, native 0x0052afed to 0x0052b002). This case is not modelled.
 - d2_DrawCameraPanArrows and d2_DrawCameraScrollArrows read both indices to draw the edge arrows.
-- d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (lines 92 to 184).
+- d2_EnterObjektInterior saves both indices, sets them to 0 for the visit and restores them afterwards (d2_EnterObjektInterior:48-136).
