@@ -185047,13 +185047,14 @@ measured_at = "2026-12-24T18:40:03+00:00"
 ["GOLD.0x004c3180"]
 size = 760
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:22:00+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:01:10+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 name = "ahm_GetCommandPayloadSize"
 symbol = "_ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 similarity = 44.043321
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
 
 ["GOLD.0x004c3180".verification]
 source_hash = "faef208f36ecf1ee3cdc208bd508878f594807c0fa0debc07eac05aaac61bb42"
@@ -447210,13 +447211,14 @@ measured_at = "2026-12-24T18:40:12+00:00"
 ["GOLDDE.0x004c3180"]
 size = 760
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:01:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 name = "ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 symbol = "_ahm_GetCommandPayloadSize"
 similarity = 44.404332
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
 
 ["GOLDDE.0x004c3180".verification]
 source_hash = "a809e463cb9d25598ac873de2b6f783ea4dfab7343825c3aa5d33dc5d5a2d56f"
@@ -608386,13 +608388,14 @@ measured_at = "2026-12-24T18:40:27+00:00"
 ["GOLDDETL.0x004b1500"]
 size = 760
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-07T20:59:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:01:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 name = "ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 symbol = "_ahm_GetCommandPayloadSize"
 similarity = 40.39735
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
 
 ["GOLDDETL.0x004b1500".verification]
 source_hash = "faef208f36ecf1ee3cdc208bd508878f594807c0fa0debc07eac05aaac61bb42"
@@ -841943,13 +841946,14 @@ measured_at = "2026-12-24T18:39:46+00:00"
 ["GOLDTL.0x004c3a50"]
 size = 760
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T17:33:47+00:00"
-file = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:01:04+00:00"
+file = "src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c"
 symbol = "_ahm_GetCommandPayloadSize"
 kind = "FUNCTION"
 name = "ahm_GetCommandPayloadSize"
 similarity = 43.884892
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c"
 
 ["GOLDTL.0x004c3a50".verification]
 source_hash = "faef208f36ecf1ee3cdc208bd508878f594807c0fa0debc07eac05aaac61bb42"

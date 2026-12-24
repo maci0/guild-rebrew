@@ -9,6 +9,8 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int total_size;
 	int entry_size;
 
+	/* One return per command, as in the native code: shared labels give 671 bytes instead of 760. */
+	/* NOLINTBEGIN(bugprone-branch-clone) */
 	switch (*cmd_payload) {
 	case 0x3:
 		return 0x1c;
@@ -214,5 +216,6 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	default:
 		return 0x91;
 	}
+	/* NOLINTEND(bugprone-branch-clone) */
 	return total_size;
 }
