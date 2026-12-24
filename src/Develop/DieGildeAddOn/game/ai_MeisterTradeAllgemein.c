@@ -652,7 +652,10 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 				if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != id) {
 					continue;
 				}
-				zwischen = *p < price ? *p : price;
+				zwischen = *p;
+				if (price < zwischen) {
+					zwischen = price;
+				}
 				sprintf(
 					v.line,
 					(char*) ADDR_67E358,

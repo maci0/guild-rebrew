@@ -237,14 +237,11 @@ city:
 		*(int*) (msg + 0x58) = *(int*) (res + 1);
 		*(int*) (msg + 0x5c) = bld->entity_id.s32;
 		msg[0x89] = (unsigned char) (gm_RandomMod(4) + 2);
-		i = count;
-		if (i >= 4) {
-			i = 4;
-		}
+		i = (count < 4) ? count : 4;
 		j = 0;
 		if (i > 0) {
 			sel = 0xffff;
-			for (p = (char*) ENTITY_TABLE_BASE; i > j; p += 0x21c) {
+			for (p = (char*) ENTITY_TABLE_BASE; j < i; p += 0x21c) {
 				if ((int) (p + 0x165) >= (ENTITY_TABLE_END + 0x165)) {
 					break;
 				}
@@ -401,10 +398,7 @@ umland:
 		return;
 	}
 	*(int*) (msg + 0x7c) = *(int*) (it + 2);
-	i = count;
-	if (i >= 6) {
-		i = 6;
-	}
+	i = (count < 6) ? count : 6;
 	j = 0;
 	n = 0;
 	if (i > 0) {

@@ -118,9 +118,9 @@ void d2_RenderAllElements(void)
 		dy = ((D2_CONTROL_VIEW_GOLD*) ent)->y;
 		if ((!((D2_CONTROL_VIEW_GOLD*) ent)->f_40.s32 || !*(int*) (((D2_CONTROL_VIEW_GOLD*) ent)->f_40.p + 0x198)) &&
 			((D2_CONTROL_VIEW_GOLD*) ent)->used && !((D2_CONTROL_VIEW_GOLD*) ent)->f_38) {
+			top = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_top;
 			left = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_left;
 			right = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_right;
-			top = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_top;
 			bottom = ((D2_CONTROL_VIEW_GOLD*) ent)->clip_bottom;
 			child = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.p;
 			while (child) {
@@ -517,7 +517,7 @@ done_loop:
 		d2_TooltipTargetElemId = 0;
 		d2_TooltipTargetElement = 0;
 	}
-	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
+	if (tp_d2_SelectedControl && (*(unsigned char*) (tp_d2_SelectedControl + 0x28) & 0x80) &&
 		*(int*) (tp_d2_SelectedControl + 0x12c) != -1 &&
 		*(int*) (tp_d2_SelectedControl + 0x18) > *(int*) (tp_d2_SelectedControl + 0x1c) && io_LeftButtonDoubleClicked) {
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
@@ -596,8 +596,8 @@ void d2_RenderAllElements(int clearAll)
 		}
 		if (g_1052bec < d2_ScreenHeight - g_1052be4) {
 			u.clip[n].left = 0;
-			u.clip[n].top = g_1052bec + g_1052be4;
 			u.clip[n].right = d2_ViewportWidth;
+			u.clip[n].top = g_1052bec + g_1052be4;
 			u.clip[n].bottom = d2_ScreenHeight;
 			n++;
 		}

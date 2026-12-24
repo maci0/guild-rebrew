@@ -42540,3 +42540,11 @@ Decision owner: user. Since 1.59.0: pull requests #63 and #64 are on `main`. Mat
 - 2026-12-24. Type evidence of `d3.flight_keyframe` renewed for GOLD, and atlas references follow the batch. Decision owner: user (sweep, keep the atlas current). Reason: `d3_CreateFlightAnimation.c` changed outside the type. Verification: `rebrew types bind` compiled the size and offsets; `bun run check` reports 0 errors.
 - 2026-12-24. Reversal: the change of this batch to `vfs_Tfopen` is taken back; GOLD and GOLDDE return from 83.8 to 72.8 %. Decision owner: user (sweep; security and correctness first). Reason: the write path lost its jump to the shared end, so a file opened for writing no longer counted as an open stream and kept no gzip flag. The native code has the jump (GOLD `0x00430a29` to `0x00430870`). Evidence: rebuilding `server.dll` differed in the size of `.reloc`. The behaviour check had counted the lines as run, because their code ends in instructions that other paths share; rebrew-sr now reports such lines as untested. Verification: the other changed files of both batches were read again in full, without another finding; `server.dll` is identical to the reference again and all 316 rows are EXACT.
 - 2026-12-24. Status graphs refreshed by the pre-push hook after the second sweep batch. Decision owner: user (keep graphs current). Verification: generated from the stored verdicts by `scripts/refresh_readme_status.py`.
+
+## 2026-12-24 Third sweep batch
+
+- Change: 15 client files. In GOLD: `ch_ReplanBlockedPath` 82.0 to 86.5, `d2_ShowPersonalbuch` 70.8 to 72.8, `d2_RunStammbaumDialog` 73.9 to 75.8, `io_AppendText` 70.4 to 72.2, `ai_CalcMeisterDiebe` 66.7 to 68.0, and smaller gains in ten more functions.
+- Reason: rebrew-sr searches (0.112.0) on the VM fleet. Each change was read; hunks that changed behaviour, only paid through odd spelling or lowered another edition were left out.
+- Evidence: every row of the files measured before and after in every edition; none is lower and none has more differing instructions.
+- Rejected: two swapped instructions in the block fill of `d3_CreateOutline`, against the native order at GOLD `0x454906`; an infinite loop in `d2_ShowPersonalbuch`; another result without the end of `vfs_Tfopen`.
+- Decision owner: user (sweep, merge and push often).

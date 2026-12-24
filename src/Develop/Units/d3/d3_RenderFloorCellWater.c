@@ -240,7 +240,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	idx = *(int*) RENDERED_FACE_COUNT_VA + cell->waterFaceCount;
 	*(volatile int*) RENDERED_FACE_COUNT_VA = idx;
 	a = *(int*) FRAME_VERTEX_COUNT_VA + cell->waterVertexCount;
-	*(volatile int*) FRAME_VERTEX_COUNT_VA = a;
+	*(int*) FRAME_VERTEX_COUNT_VA = a;
 	rowbase = *(int*) RENDERED_VERTEX_COUNT_VA + cell->waterVertexCount;
 	*(int*) RENDERED_VERTEX_COUNT_VA = rowbase;
 	((IDev*) d3_Direct3DDevice8)->v->SetVertexShader(d3_Direct3DDevice8, 0x142);

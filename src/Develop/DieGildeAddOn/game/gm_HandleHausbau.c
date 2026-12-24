@@ -281,9 +281,9 @@ void gm_HandleHausbau(char* action_record)
 				position_delta_or_sphere_center[2] =
 					position_delta_or_sphere_center[2] - *(float*) (lot_geometry + 0x48);
 				candidate_distance = sqrt(
-					position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2] +
-					position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1] +
-					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0]
+					(position_delta_or_sphere_center[2] * position_delta_or_sphere_center[2]) +
+					position_delta_or_sphere_center[0] * position_delta_or_sphere_center[0] +
+					position_delta_or_sphere_center[1] * position_delta_or_sphere_center[1]
 				);
 				if (candidate_distance < nearest_distance_or_sphere_radius &&
 					d3_FindSceneObject(

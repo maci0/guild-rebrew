@@ -159,9 +159,9 @@ char dd_InitDisplayMode(
 	g_14635a0 = 0;
 	d3_ScreenWidth = width;
 	d3_ScreenHeight = height;
+	g_1463579 = 0;
 	g_1464fbc = 0;
 	g_1463578 = 0;
-	g_1463579 = 0;
 	DialogArgument1 = bits_per_pixel;
 	dd_Window = (HWND) window;
 	rounded_bits = bits_per_pixel;

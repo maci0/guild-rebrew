@@ -366,7 +366,7 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 		}
 		else {
 			bpp24 = 0;
-			if (bih.biBitCount != 8 || (bih.biCompression != 1 && bih.biCompression != 0)) {
+			if ((bih.biCompression != 1 && bih.biCompression != 0) || bih.biBitCount != 8) {
 				CloseVfsStream(f);
 			bad_ret:
 				return 0;

@@ -188,6 +188,7 @@ void d3_EndCameraAndUiMode(void);
 /* ADDRESS: GOLDDE 0x005aab80 */
 void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 {
+	int convert_units_to_amount;
 	FRAME f;
 	char* book;
 	char* besitzer;
@@ -520,12 +521,8 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				cm_SendTraceEnd((int) "pay_meister");
 			}
 			zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
-			cm_RequestMoveCredits(
-				-1,
-				G(ADDR_7F4CA4 + zeilen_treffer),
-				*(char*) ADDR_773D75,
-				gm_ConvertUnitsToAmount(betrag, *(char*) ADDR_773D75)
-			);
+			convert_units_to_amount = gm_ConvertUnitsToAmount(betrag, *(char*) ADDR_773D75);
+			cm_RequestMoveCredits(-1, G(ADDR_7F4CA4 + zeilen_treffer), *(char*) ADDR_773D75, convert_units_to_amount);
 		}
 	L6cb7:
 		if (d2_DialogButtonAction == -1) {
@@ -653,7 +650,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				}
 			}
 		} while (--f.mass_oder_besitzer != 0);
-		if (f.spalten_i > 0) {
+		if (0 < f.spalten_i) {
 			for (i = 0; i < f.spalten_i; i++) {
 				if (f.rows[i].a08 != f.rows2[i].a08 || f.rows[i].a24 != f.rows2[i].a24) {
 					d2_ClearGauge((int*) &f.rows[i]);
@@ -676,8 +673,8 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		f.zeile_i = i;
 		d2_PopulateBookActionGauge((int) entity, (int) &f.sel, 7, 0);
 		if (f.handle_1c != -1 && f.auswahl_i != -1 && f.rows[f.auswahl_i].a08 == 0) {
-			f.auswahl_i = -1;
 			f.handle_28 = -1;
+			f.auswahl_i = -1;
 			f.handle_1c = -1;
 			f.handle_20 = -1;
 			f.handle_34 = -1;
@@ -799,7 +796,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		}
 		else if (vergleich == f.handle_20 && f.auswahl_i != -1) {
 			mitarbeiter = (char*) f.rows[f.auswahl_i].a08;
-			if (G(mitarbeiter + 0x184) != 0 && G(G(mitarbeiter + 0x184) + 0x2c) != G(entity + 1)) {
+			if (G(mitarbeiter + 0x184) != 0 && G(entity + 1) != G(G(mitarbeiter + 0x184) + 0x2c)) {
 				io_FormatTextBuffer(f.txt124c, 0x42c4, *(unsigned short*) mitarbeiter);
 				d2_ShowModalMessageBox(f.txt124c, 4);
 			}
@@ -824,12 +821,12 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 						 0
 					 ) *
 					 ((double) *(int*) (entity + 0x3d) * 0.01));
-				if (mitarbeiter[9]) {
+				if (!(mitarbeiter[9])) {
 					io_FormatTextBuffer(
 						f.txt9fc,
-						0x1a29,
+						0x1a28,
 						*(unsigned short*) mitarbeiter,
-						(unsigned char) f.row[0x22f] + 0x230,
+						(unsigned char) f.row[0x22f] + 0x20d,
 						zwischen,
 						pos_x
 					);
@@ -837,9 +834,9 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				else {
 					io_FormatTextBuffer(
 						f.txt9fc,
-						0x1a28,
+						0x1a29,
 						*(unsigned short*) mitarbeiter,
-						(unsigned char) f.row[0x22f] + 0x20d,
+						(unsigned char) f.row[0x22f] + 0x230,
 						zwischen,
 						pos_x
 					);

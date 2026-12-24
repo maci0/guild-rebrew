@@ -627,10 +627,10 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		strncpy(obj->teile[i].name, hdr.teil[i].name, 0x3f);
 		obj->teile[i].name[0x3f] = 0;
 		obj->teile[i].wert[0] = hdr.teil[i].wert[0];
-		obj->teile[i].wert[1] = hdr.teil[i].wert[1];
 		obj->teile[i].wert[2] = hdr.teil[i].wert[2];
-		obj->teile[i].wert[3] = hdr.teil[i].wert[3];
+		obj->teile[i].wert[1] = hdr.teil[i].wert[1];
 		obj->teile[i].wert[5] = hdr.teil[i].wert[5];
+		obj->teile[i].wert[3] = hdr.teil[i].wert[3];
 		obj->teile[i].wert[4] = hdr.teil[i].wert[4];
 	}
 	FINALIZE_MESH(obj, 1);

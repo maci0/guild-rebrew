@@ -134,7 +134,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 				d2_BlitSurfaceToSurface(
 					w * 2,
-					(((double) fLen - (double) markPx) + 1.0 + 0.5),
+					((1.0 - (double) markPx) + (double) fLen) + 0.5,
 					w,
 					((double) markPx + 1.5),
 					elem[0x26],
@@ -240,10 +240,10 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			if ((flags & 0x48) == 0) {
 				d2_DrawSpriteFromSet(
 					((short*) elem)[8],
-					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16 +
-								(int) ((short*) elem)[9]) -
-					  (double) fillPx) -
-					 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1)),
+					((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16 +
+							   (int) ((short*) elem)[9]) -
+					 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1)) -
+						(double) fillPx,
 					surface,
 					bank,
 					3
@@ -468,9 +468,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
 			d2_SelectFont(((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1));
-			px =
-				(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
-				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
+			px = (((double) ((short*) elem)[8] + (double) fillPx) + (double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) -
+				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1);
 			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2);
 			d2_DrawWordWrappedText(
 				px,
@@ -484,9 +483,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		else {
 			d2_SelectFont(((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1));
-			px =
-				(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
-				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
+			px = (((double) ((short*) elem)[8] + (double) fillPx) + (double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) -
+				 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1);
 			py = ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;

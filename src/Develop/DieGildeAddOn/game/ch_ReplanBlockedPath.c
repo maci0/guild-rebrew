@@ -562,13 +562,15 @@ check_blocker_scan_result:
 				ch_DownsamplePath(character, CH_PATH_RESULT, grid_value_or_path_address, blocker_flags_or_supermap);
 			character_radius_or_path_count = 0;
 			context_action_or_path_work = linked_grid_y_or_path_count * 2;
-			while (character_radius_or_path_count < index_or_path_work) {
-				*(char*) (context_action_or_path_work + *(int*) (action_map_or_blocker_cursor + 0xf4)) =
-					preserved_path_tail[character_radius_or_path_count * 2];
-				character_radius_or_path_count += 1;
-				*(char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + 1 + context_action_or_path_work) =
-					preserved_path_tail[character_radius_or_path_count * 2 - 1];
-				context_action_or_path_work += 2;
+			if (character_radius_or_path_count < index_or_path_work) {
+				do {
+					*(char*) (context_action_or_path_work + *(int*) (action_map_or_blocker_cursor + 0xf4)) =
+						preserved_path_tail[character_radius_or_path_count * 2];
+					character_radius_or_path_count += 1;
+					*(char*) (*(int*) (action_map_or_blocker_cursor + 0xf4) + 1 + context_action_or_path_work) =
+						preserved_path_tail[character_radius_or_path_count * 2 - 1];
+					context_action_or_path_work += 2;
+				} while (character_radius_or_path_count < index_or_path_work);
 			}
 			*(unsigned int*) (action_map_or_blocker_cursor + 0xf0) = linked_grid_y_or_path_count + index_or_path_work;
 			*(unsigned int*) (action_map_or_blocker_cursor + 0xf8) = 0;

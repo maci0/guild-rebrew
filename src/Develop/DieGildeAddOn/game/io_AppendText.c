@@ -199,15 +199,7 @@ int io_AppendText(char* format_selector, ...)
 				else if (source == 0) {
 					source = txt_TextEntries[value];
 				}
-				if (inflection_mode == 0) {
-					if (strlen(source) + text_index > 0x17cb) {
-						return -1;
-					}
-					target = text_index - directive_length;
-					memmove(S.text + target + strlen(source), S.text + text_index, strlen(S.text) + 2 - text_index);
-					memcpy(S.text + target, source, strlen(source));
-				}
-				else {
+				if (inflection_mode != 0) {
 					for (digit_pos = text_index - directive_length - 1; digit_pos >= 0; digit_pos--) {
 						if (isdigit(S.text[digit_pos])) {
 							break;
@@ -275,6 +267,14 @@ int io_AppendText(char* format_selector, ...)
 					memmove(S.text + target + strlen(S.work), S.text + text_index, strlen(S.text) + 2 - text_index);
 					memcpy(S.text + target, S.work, strlen(S.work));
 					inflection_mode = 0;
+				}
+				else {
+					if (strlen(source) + text_index > 0x17cb) {
+						return -1;
+					}
+					target = text_index - directive_length;
+					memmove(S.text + target + strlen(source), S.text + text_index, strlen(S.text) + 2 - text_index);
+					memcpy(S.text + target, source, strlen(source));
 				}
 				text_index = target;
 				plural = 0;
@@ -502,8 +502,8 @@ int io_AppendText(char* format_selector, ...)
 					text_index++;
 				}
 				else {
-					ENTRY_CHILD = -1;
 					ENTRY_CHILD_COUNT++;
+					ENTRY_CHILD = -1;
 				}
 				break;
 			case 'X':
@@ -664,8 +664,8 @@ int io_AppendText(char* format_selector, ...)
 					source = (char*) value;
 				}
 				else {
-					variant = txt_EntryVariantKinds[value];
 					source = txt_TextEntries[value];
+					variant = txt_EntryVariantKinds[value];
 				}
 				if (digit != -1) {
 					source = io_SelectDelimitedString(source, digit, 4);

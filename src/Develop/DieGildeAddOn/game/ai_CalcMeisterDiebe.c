@@ -402,11 +402,8 @@ L176c:
 		nachricht.f58 = *(int*) (bester + 1);
 		nachricht.f5c = h->entity_id.s32;
 	}
-	ressourcen_zahl = treffer;
-	if (ressourcen_zahl >= 8) {
-		ressourcen_zahl = 8;
-	}
 	i = 0;
+	ressourcen_zahl = (treffer < 8) ? treffer : 8;
 	if (ressourcen_zahl > 0) {
 		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
 		do {
@@ -480,10 +477,7 @@ Lcae:
 		nachricht.f58 = *(int*) (bester + 1);
 		nachricht.f5c = h->entity_id.s32;
 	}
-	ressourcen_zahl = treffer;
-	if (ressourcen_zahl >= 8) {
-		ressourcen_zahl = 8;
-	}
+	ressourcen_zahl = (treffer < 8) ? treffer : 8;
 	i = 0;
 	if (ressourcen_zahl > 0) {
 		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
@@ -655,10 +649,7 @@ L2267:
 		nachricht.f36 = 1;
 		nachricht.f80 = *(int*) ((unsigned int) h->slot_index.u16 * 0x21c + ((int) gm_EntityIdField));
 	}
-	ressourcen_zahl = treffer;
-	if (ressourcen_zahl >= 8) {
-		ressourcen_zahl = 8;
-	}
+	ressourcen_zahl = (treffer < 8) ? treffer : 8;
 	i = 0;
 	if (ressourcen_zahl > 0) {
 		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;

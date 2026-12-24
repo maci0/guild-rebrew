@@ -194,8 +194,8 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		pos2.y = delta.y + emitter->pos.y;
 		pos2.z = delta.z + emitter->pos.z;
 		delta.x = dir2.x * 5.0f;
+		delta.z = dir2.z * 5.0;
 		delta.y = dir2.y * 5.0f;
-		delta.z = dir2.z * 5.0f;
 		pos.x += delta.x;
 		pos.y += delta.y;
 		pos.z += delta.z;
@@ -257,9 +257,9 @@ void d2_FireKanone(Emitter* emitter, char* building)
 		pos2.x += delta.x;
 		pos2.y += delta.y;
 		pos2.z += delta.z;
+		delta.z = dir2.z * 5.0f;
 		delta.x = dir2.x * 5.0f;
 		delta.y = dir2.y * 5.0f;
-		delta.z = dir2.z * 5.0f;
 		pos3.x += delta.x;
 		pos3.y += delta.y;
 		pos3.z += delta.z;

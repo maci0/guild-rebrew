@@ -607,6 +607,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					}
 					zeiger = (char*) gen_eltern;
 					for (kind_i = 2; kind_i; kind_i--, zeiger += 0x10) {
+						char text_buf[768];
 						if (*(short*) zeiger == -1) {
 							continue;
 						}
@@ -631,6 +632,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					}
 					zeiger = (char*) gen_kinder;
 					for (kind_i = 5; kind_i; kind_i--, zeiger += 0x10) {
+						char text_buf[768];
 						if (*(short*) zeiger == -1) {
 							continue;
 						}
