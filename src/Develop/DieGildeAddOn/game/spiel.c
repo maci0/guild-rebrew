@@ -1429,6 +1429,11 @@ int gm_InitGameData(char* dir)
 	return 0;
 }
 #endif
+#if !defined(REBREW_SERVER)
+/* The registers of gm_InitGameData depend on the number of names declared above it: new declarations go here. */
+void* ahm_GetWorkshopOwner(unsigned char* e);
+int gm_SumQueryEntryValues(int list, unsigned char town);
+#endif
 #include "spiel.h"
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x500c80, discarded): copies the game clock. The clock is the 14-byte block at
@@ -12172,6 +12177,28 @@ int gm_QueryEntitySum(int entity, unsigned int obj_type)
 	return total;
 }
 
+#if !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
+/* The value of the matches does not depend on the town index the callers pass. gm_SumContainerCredits has the
+ * same code; the linker keeps one of the two outside the English T&L client, the German editions the later one. */
+/* ADDRESS: GOLDTL 0x0050b810 */
+/* ADDRESS: GOLD 0x005086b0 */
+int gm_SumQueryEntryValues(int list, unsigned char town)
+{
+	OBJECT_INSTANCE* entry;
+	int total;
+
+	total = 0;
+	entry = (OBJECT_INSTANCE*) gm_QueryEntities(list, 1, 4, 9);
+	while (entry != 0) {
+		total = total + entry->quantity;
+		entry = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+	}
+	return total;
+}
+#endif
+#endif /* !REBREW_SERVER */
+
 /* Client-only store and manufacturer queries (discarded). */
 
 int gm_SumStoreCount(int store)
@@ -12190,7 +12217,7 @@ int gm_SumStoreCount(int store)
 	return total;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 float gm_GetManufacturerRating(int item)
 {
 	extern char gm_ObjektNr2MinimalHersteller[];
@@ -12209,8 +12236,120 @@ float gm_GetManufacturerRating(int item)
 	def = g_item_def_table + item * 0x41;
 	return sum * *(int*) (def + 0x22) / (int) *(unsigned short*) (def + 0x36);
 }
+#else
+/* ADDRESS: GOLDTL 0x0050b840 */
+/* ADDRESS: GOLDDETL 0x004f6880 */
+/* ADDRESS: GOLDDE 0x005086b0 */
+float gm_CalcGoodBaseValue(int goodId)
+{
+	float acc;
+	int i;
+	int buildingType;
+
+	buildingType = ((int*) ((int) gm_RelationDeltaMatrix + 0x90000))[goodId];
+	acc = 0.0f;
+	for (i = 0; i < 2; i++) {
+		acc += ((unsigned char*) lpGebaeudePROT)[buildingType * 0x24d + 0x233 + i] * 896.0f * 0.0013888888888888887;
+	}
+	return acc * ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_022 /
+		   ((OBJECT_PROTOTYPE*) lpObjektePROT)[goodId].value_036;
+}
 #endif
-#if defined(REBREW_SERVER) /* Gold 0x508820 is the GoldTL body (GOLD.eval_ObjektPreis2Credits.c), not this one */
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f6910 */
+/* ADDRESS: GOLDDE 0x00508740 */
+float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b)
+{
+	float r;
+	unsigned char* t;
+
+	r = flt_0_0;
+	t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k];
+	if (a != -1) {
+		r = (t[0x229 + a] * 896);
+	}
+	else if (b != -1) {
+		r = (t[0x233 + b] * 896);
+	}
+	if (p[2] == 6 || p[2] == 7) {
+		r = (r * (1.0 - (2 - gm_DifficultyLevel) * 0.25));
+	}
+	return r;
+}
+
+#pragma optimize("l", off)
+/* ADDRESS: GOLDTL 0x0050b980 */
+/* ADDRESS: GOLDDETL 0x004f69c0 */
+/* ADDRESS: GOLD 0x00508820 */
+/* ADDRESS: GOLDDE 0x005087f0 */
+float eval_ObjektPreis2Credits(int id, unsigned char percent)
+{
+	OBJECT_PROTOTYPE* r;
+	char buf[256];
+	float acc;
+	float price;
+	float q;
+	int divisor;
+	int buildingType;
+	int i;
+	unsigned short child;
+	char* childp;
+	BUILDING_PROTOTYPE* building;
+
+	r = &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
+	if (r->price_cache != 0) {
+		price = (float) (r->price_cache << 5) * percent * 0.01f;
+		if (r->subtype == 3) {
+			return price * 1.5f;
+		}
+		return price;
+	}
+
+	divisor = (int) r->value_036 + (r->value_036 == 0);
+	q = (float) r->value_022 / divisor;
+	buildingType = ((int*) ((int) gm_RelationDeltaMatrix + 0x90000))[id];
+	building = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[buildingType];
+	if (buildingType) {
+		acc = flt_0_0;
+		for (i = 0; i < 2; i++) {
+			acc += building->price_weight[i] * 896.0f * 0.0013888888888888887;
+		}
+	}
+	else {
+		acc = 4.0f;
+	}
+	price = q * (acc * 0.5);
+
+	if ((*(char*) &r->kind) == 0x17) {
+		return price * 2.2f;
+	}
+
+	for (i = 0, childp = (char*) r + 0x2e; i < 4; i++, childp += 2) {
+		child = *(unsigned short*) childp;
+		if (child == 0) {
+			break;
+		}
+		if (child != 0xffff) {
+			price = eval_ObjektPreis2Credits(child, percent) * *(unsigned short*) (childp - 8) / r->value_036 + price;
+		}
+		else {
+			sprintf(
+				buf,
+				"eval_ObjektPreis2Credits:Unterobjekt f\xfcr"
+				" '%s' nicht vorhanden!!!",
+				(int) txt_TextEntries[TXT_OBJEKT_NAMES + id * 2]
+			);
+		}
+	}
+	r->price_cache = (price * 0.06875f);
+	price = (float) percent * price;
+	price *= 0.01f;
+	return price * 2.2f;
+}
+#pragma optimize("", on)
+#endif /* !REBREW_SERVER */
+#if defined(REBREW_SERVER)
 #pragma optimize("a", on)
 /* ADDRESS: SERVERDE 0x10017d80 */
 double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
@@ -12351,18 +12490,31 @@ double eval_ObjektPreis2Credits(int entity_index, int price_percentage)
 }
 #pragma optimize("", on)
 #endif
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
-/* Client-only (TL 0x50bb50, discarded): the season's price of item id from the season's 0x55-entry
- * table in gm_MarketSlots (gm_FindSlotById's records), else its production value. */
+#if defined(REBREW_SERVER)
 #include "season_slots.h"
 #define gm_MarketStockTable ((char*) &gm_MarketSlots)
-#include "gm_GetSeasonPrice.c"
+#endif
+/* The price of item id in the market table of town a, else its production value. */
+/* ADDRESS: GOLDDETL 0x004f6b90 */
+/* ADDRESS: GOLDDE 0x005089c0 */
+float gm_GetSeasonPrice(int id, unsigned char a)
+{
+	int i;
+
+	for (i = 0; i < 0x55; i++) {
+		if (((MARKET_STOCK_SLOT*) (gm_MarketStockTable + a * 0x2a90))[i].objekt_id == id) {
+			return ((MARKET_STOCK_SLOT*) (gm_MarketStockTable + a * 0x2a90))[i].price;
+		}
+	}
+	return eval_ObjektPreis2Credits(id, 100);
+}
+#if defined(REBREW_SERVER)
 #undef gm_MarketStockTable
 #endif
 
 /* Client-only mood, store and building-level helpers (discarded). */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 float gm_GetHappinessFactor(int slot)
 {
 	unsigned char* e;
@@ -12380,9 +12532,28 @@ float gm_GetHappinessFactor(int slot)
 	}
 	return (float) (v * (1.0 / 1008.0) + 1.0);
 }
+#else
+/* ADDRESS: GOLDTL 0x0050bbb0 */
+/* ADDRESS: GOLDDETL 0x004f6bf0 */
+/* ADDRESS: GOLDDE 0x00508a20 */
+float gm_CalcLevelProductionBonus(int idx)
+{
+	char* p;
+	float v;
+
+	p = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[idx]);
+	if (p == 0) {
+		return 1.0f;
+	}
+	v = *&((ENTITY_RECORD_VIEW*) p)->levels[0];
+	if (v <= 42.0f) {
+		return 1.0f;
+	}
+	return (v * (1.0 / 1008.0) + 1.0);
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only (TL 0x50bc10, discarded): formats amount of item type in trade units as
  * "[-]1.234.567<0x11>", grouping thousands with dots. The client calls _itoa; itoa is its old name,
  * which OLDNAMES resolves after xtoa.obj loads for getqloc.obj. */
@@ -12451,9 +12622,91 @@ void gm_FormatPrice(int amount, unsigned char type, char* out)
 	}
 	sprintf(out, "0%c", 0x11);
 }
+#else
+/* ADDRESS: GOLDTL 0x0050bc10 */
+/* ADDRESS: GOLD 0x00508ab0 */
+/* ADDRESS: GOLDDETL 0x004f6c50 */
+/* ADDRESS: GOLDDE 0x00508a80 */
+void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
+{
+	int _cond_934;
+	register int _dummy_reg_87 = 0;
+	register int _dummy_reg_90 = 0;
+	char digits[0x40];
+	char text[0x80];
+	int scaled;
+	int n;
+	int p;
+	int i;
+	int written;
+
+	scaled = gm_AmountToUnits(abs(value), mode);
+	if (value < 0) {
+		if (scaled != 0) {
+			_cond_934 = (scaled >= 1000);
+			if (_cond_934) {
+
+				itoa(scaled, digits, 10);
+				written = -1;
+				n = strlen(digits);
+				p = strlen(digits) + (0.33333334f * (strlen(digits) - 1));
+
+				i = strlen(digits);
+				if (i >= 0) {
+					char* c;
+					c = text + p;
+					do {
+						*c = digits[i];
+						c--;
+						if (i != 0 && written > 0 && (written + 1) % 3 == 0) {
+							*c = '.';
+							c--;
+						}
+						written++;
+					} while (--i >= 0);
+				}
+				text[p] = 0;
+				sprintf(dst, "-%s%c", text, 0x11);
+				return;
+			}
+			sprintf(dst, "-%i%c", scaled, 0x11);
+			return;
+		}
+	}
+	else if (scaled >= 1000) {
+
+		itoa(scaled, digits, 10);
+		written = -1;
+		n = strlen(digits);
+		p = strlen(digits) + ((strlen(digits) - 1) * 0.33333334f);
+
+		i = strlen(digits);
+		if (i >= 0) {
+			char* c;
+			c = text + p;
+			do {
+				*c = digits[i];
+				c--;
+				if (i != 0 && written > 0 && (1 + written) % 3 == 0) {
+					*c = '.';
+					c--;
+				}
+				written++;
+			} while (--i >= 0);
+		}
+		text[p] = 0;
+		sprintf(dst, "%s%c", text, 0x11);
+		return;
+	}
+	else if (scaled != 0) {
+		sprintf(dst, "%i%c", scaled, 0x11);
+		return;
+	}
+	sprintf(dst, "0%c", 0x11);
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_ListBuildingStores(unsigned char* building, void** out)
 {
 	unsigned short* slot;
@@ -12473,9 +12726,39 @@ int gm_ListBuildingStores(unsigned char* building, void** out)
 	}
 	return n;
 }
+#else
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0050be50 */
+int gm_CollectBuildingComponents(unsigned char* building, void** out)
+{
+	int slot_offset = 0x23;
+	int mask;
+	unsigned short* slot;
+	unsigned char* base;
+	void* store;
+	int n;
+	int i;
+
+	n = 0;
+	base = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building[0]];
+
+	for (i = 0; i < 0x40; i++) {
+		slot = (unsigned short*) (base + slot_offset) + i;
+		if (*slot == 0) {
+			break;
+		}
+		mask = *slot & 0x7fff;
+		store = (void*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, mask);
+		if (store != 0) {
+			out[n++] = store;
+		}
+	}
+	return n;
+}
+#endif
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_ListProducts(unsigned char* building, int* out)
 {
 	unsigned char* type;
@@ -12499,9 +12782,36 @@ int gm_ListProducts(unsigned char* building, int* out)
 	}
 	return n;
 }
+#else
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0050bec0 */
+int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)
+{
+	BUILDING_PROTOTYPE* k;
+	int n;
+	int i;
+	int w;
+
+	n = 0;
+	k = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*s];
+	for (i = 0; i < 0x40; i++) {
+		if (k->components[i] == 0) {
+			break;
+		}
+		w = k->components[i] & 0x7fff;
+		if (*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[w].kind != 0x21) {
+			n++;
+		}
+		if (out != 0) {
+			out[n] = w;
+		}
+	}
+	return n;
+}
+#endif
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 {
 	unsigned char* type;
@@ -12538,16 +12848,263 @@ int gm_ListProductsAfter(unsigned char* building, unsigned short* key, int* out)
 	}
 	return n;
 }
+#else
+/* ADDRESS: GOLD 0x00508cf0 */
+/* ADDRESS: GOLDTL 0x0050bf30 */
+/* ADDRESS: GOLDDETL 0x004f6e90 */
+/* ADDRESS: GOLDDE 0x00508cc0 */
+int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out)
+{
+	BUILDING_PROTOTYPE* k;
+	OBJECT_PROTOTYPE* o;
+	int n;
+	int i;
+	int w;
+
+	n = 0;
+	k = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*s];
+	for (i = 0; i < k->component_count; i++) {
+		if ((unsigned short) (k->components[i] & 0x7fff) == *key) {
+			break;
+		}
+	}
+	if (i >= k->component_count) {
+		return 0;
+	}
+	for (i++; i < 0x40; i++) {
+		if (k->components[i] == 0) {
+			break;
+		}
+		w = k->components[i] & 0x7fff;
+		o = &((OBJECT_PROTOTYPE*) lpObjektePROT)[w];
+		if (*(char*) &o->kind == 2 || *(char*) &o->kind == 6) {
+			break;
+		}
+		if (*(char*) &o->kind != 0x21) {
+			n++;
+		}
+		if (out != 0) {
+			out[n] = w;
+		}
+	}
+	return n;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+/* ADDRESS: GOLDTL 0x0050bfe0 */
+/* ADDRESS: GOLDDETL 0x004f6f40 */
+/* ADDRESS: GOLDDE 0x00508d70 */
 int gm_GetEntityMood(char* entity)
 {
 	return (signed char) entity[0x5c];
 }
+
+#if !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* Scores an entity's slot chain: matching slot types 2 and 6, plus links of the
+ * queried chain that repeat with the same type, as a percentage. */
+/* ADDRESS: GOLDTL 0x0050bff0 */
+int gm_ScoreBuildingSlotChain(unsigned char* building)
+{
+	unsigned char* base;
+	unsigned short* slot;
+	unsigned short* s;
+	OBJECT_INSTANCE* p;
+	int chain_count;
+	int match_count;
+	int seen;
+	int i;
+	int repeats;
+	int k;
+	int want;
+	int handle;
+	unsigned int id;
+	unsigned int id2;
+	unsigned char* def;
+	unsigned char* def2;
+	double ratio, numerator;
+	chain_count = 0;
+	match_count = 0;
+	seen = 0;
+	i = 0;
+	base = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
+	slot = ((BUILDING_PROTOTYPE*) base)->components;
+	while (i < 0x40) {
+		if (*slot == 0) {
+			break;
+		}
+		id = *slot & 0x7fff;
+		def = (unsigned char*) g_item_def_table + id * 0x41;
+		if (seen != 0) {
+			chain_count += 1;
+		}
+		if (*def == 2 || *def == 6) {
+			seen = 1;
+			handle = (int) gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, id);
+			if (handle != 0) {
+				match_count += 1;
+				p = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) handle)->children, 1, 5);
+				while (p != 0) {
+					want = gm_MatchCraftedItemKind((unsigned short*) p);
+					repeats = 1;
+					for (k = i + 1; k < 0x40; k++) {
+						s = &((BUILDING_PROTOTYPE*) base)->components[k];
+						if (*s == 0) {
+							break;
+						}
+						id2 = *s & 0x7fff;
+						def2 = (unsigned char*) g_item_def_table + id2 * 0x41;
+						if (*def2 == 2 || *def2 == 6) {
+							break;
+						}
+						if (id2 == p->type.u16) {
+							match_count += repeats;
+							break;
+						}
+						if (want != 0 && *def2 == want) {
+							repeats += 1;
+						}
+					}
+					p = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+				}
+			}
+		}
+		i += 1;
+		slot += 1;
+	}
+	ratio = chain_count;
+	numerator = match_count;
+	ratio = numerator / ratio;
+	return (ratio * flt_100_0);
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+typedef struct {
+	char pad0[0xc];
+	int f0c;
+	int armor[2];
+	int weapon[6];
+	int f30;
+	int f34;
+	int f38;
+	int f3c;
+	int f40;
+	int f44;
+	int f48;
+	int f4c;
+	int f50;
+} BUILDING_BALANCE_INFO;
+
+/* ADDRESS: GOLD 0x00508db0 */
+/* ADDRESS: GOLDTL 0x0050c1b0 */
+/* ADDRESS: GOLDDETL 0x004f6f50 */
+/* ADDRESS: GOLDDE 0x00508d80 */
+int gm_CalcBuildingRoundBalance(BUILDING_RECORD* bld, int ownerIdx, char* out)
+{
+	unsigned char* row;
+	int slot;
+	int k;
+	ENTITY_RECORD* ent;
+	OBJECT_INSTANCE* entry;
+	int var;
+	int total;
+	int sum;
+	int found;
+	int i;
+	int val;
+
+	total = 0;
+	var = 0;
+	sum = 0;
+	memset(out, 0, 0x54);
+	row = (unsigned char*) ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) bld->type.u8]);
+	if (ownerIdx != bld->slot_index.u16) {
+		goto tail;
+	}
+	slot = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[ownerIdx];
+	if (*row == 0x1e) {
+		if (ahm_GetWorkshopOwner((unsigned char*) bld) != 0) {
+			val = ahm_CalcWorkshopOutputScore((char*) bld);
+			*(int*) (out + 0x18) = val;
+			total = val;
+		}
+		goto finalize;
+	}
+	for (k = 0; k < 0x300; k++) {
+		ent = &((ENTITY_RECORD*) gm_EntitySlotTable)[k];
+		if (ent->home_building_ptr != (char*) bld) {
+			continue;
+		}
+		found = 0;
+		for (i = 0; i < 6; i++) {
+			if (row[i + 0x223] != 0 && row[i + 0x223] == ent->stat_category && ent->entity_state != 0x14) {
+				val =
+					(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, i, -1) *
+					 ((double) bld->wage_percent * 0.01));
+				*(int*) (out + 0x18 + i * 4) += val;
+				total += val;
+				found = 1;
+			}
+		}
+		for (i = 0; i < 2; i++) {
+			if (row[i + 0x22f] != 0 && row[i + 0x22f] == ent->role_flags[0] && ent->entity_state != 0x14) {
+				val =
+					(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, i) *
+					 ((double) bld->wage_percent * 0.01));
+				*(int*) (out + 0x10 + i * 4) += val;
+				total += val;
+				found = 1;
+			}
+		}
+		if (found == 0 && ent->entity_state != 0x14) {
+			val =
+				(gm_GetTypeWageBase((unsigned char*) slot, bld->type.u8, -1, 0) * ((double) bld->wage_percent * 0.01));
+			*(int*) (out + 0x10) += val;
+			total += val;
+		}
+	}
+finalize:
+	*(int*) (out + 0xc) = total;
+	*(int*) (out + 0x48) = bld->round_activity_value;
+	sum += total;
+	if (*row == 5) {
+		*(int*) (out + 0x28) = bld->loan_interest_income;
+		var = bld->loan_interest_income;
+	}
+	if (*row == 7) {
+		entry = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0xe8);
+		if (entry != 0) {
+			val = gm_SumQueryEntryValues(entry->children, gm_ActiveTownIndex);
+			*(int*) (out + 0x30) += val;
+			var += *(int*) (out + 0x30);
+		}
+		entry = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 2, 6, 0, 0xf0);
+		if (entry != 0) {
+			val = gm_SumQueryEntryValues(entry->children, gm_ActiveTownIndex);
+			*(int*) (out + 0x3c) += val;
+			var += *(int*) (out + 0x3c);
+		}
+		*(int*) (out + 0x34) += bld->f_65.s32;
+		*(int*) (out + 0x38) += bld->f_69.s32;
+		var += *(int*) (out + 0x34) + *(int*) (out + 0x38);
+	}
+	else if (*row == 0x16) {
+		val = bld->f_6d;
+		*(int*) (out + 0x4c) = val;
+		var += val;
+	}
+tail:
+	*(int*) (out + 0x40) = sum;
+	*(int*) (out + 0x44) = var;
+	*(int*) (out + 0x50) = var - sum;
+	if (sum == 0 && var == 0) {
+		return 0;
+	}
+	return 1;
+}
+#endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER)
 int gm_ListGuildHouses(char* player, void** out)
 {
 	char* house;
@@ -12566,12 +13123,83 @@ int gm_ListGuildHouses(char* player, void** out)
 	}
 	return n;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f7230 */
+/* ADDRESS: GOLDDE 0x00509060 */
+int gm_CollectEntityCarts(char* a, void** out)
+{
+	int n;
+	OBJECT_INSTANCE* r;
+
+	n = 0;
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(n, 2, 7, 4, 0x1d);
+	while (r != 0 && n < 3) {
+		if (r->f_1c.s32 == *(int*) (a + 1)) {
+			if (out != 0) {
+				out[n] = r;
+			}
+			n++;
+		}
+		r = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+	}
+	return n;
+}
 #endif
 
 #if defined(REBREW_SERVERDE)
 #define lpGebaeudePROT g_entity_type_table
-#include "gm_GetBuildingProtLevel.c"
-#include "gm_HasLevelFor.c"
+#endif
+#if defined(REBREW_SERVERDE) || !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x0050c4e0 */
+/* ADDRESS: GOLDDETL 0x004f7280 */
+/* ADDRESS: GOLDDE 0x005090b0 */
+int gm_GetBuildingProtLevel(unsigned char* arg)
+{
+	BUILDING_PROTOTYPE* p;
+
+	p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*arg];
+	switch (p->category) {
+	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+	case 2:
+		return p->level;
+	case 4:
+	case 11:
+	case 12:
+	case 13:
+	case 16:
+	case 19:
+		return p->level;
+	case 5:
+	case 7:
+		return p->level;
+	}
+	return p->level;
+}
+
+/* ADDRESS: GOLDDETL 0x004f72f0 */
+/* ADDRESS: GOLDDE 0x00509120 */
+int gm_HasLevelFor(unsigned char* e, unsigned char* x)
+{
+	BUILDING_PROTOTYPE* t;
+	int n;
+	int lvl;
+
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]];
+	lvl = 0;
+	n = gm_GetBuildingProtLevel(x);
+	if (t->level == 1) {
+		lvl = 1;
+	}
+	else if (t->level == 2) {
+		lvl = 2;
+	}
+	else if (t->level == 3) {
+		lvl = 7;
+	}
+	return lvl >= n;
+}
+#endif
+#if defined(REBREW_SERVERDE)
 #undef lpGebaeudePROT
 #elif defined(REBREW_LEGACY_SERVER_LAYOUT)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -12618,7 +13246,7 @@ int gm_HasLevelFor(unsigned char* building, unsigned char* other)
 }
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only (TL 0x50c5d0, discarded): out[0] is a building's chain value (gm_WalkEntityChain of its
  * +0x27 link, capped at 2048000) times 0.07 for type kind 2 or 0.03 otherwise, at least 0; out[1] sums
  * the production value of each item in its market store (0x2a) times 0.3 of its count, at least 1. */
@@ -12664,9 +13292,54 @@ int gm_GetBuildingWorth(unsigned char* building, int* out)
 	out[1] = (int) sum;
 	return 0;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f7370 */
+/* ADDRESS: GOLDDE 0x005091a0 */
+int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
+{
+	BUILDING_PROTOTYPE* rec;
+	float v;
+	float sum;
+	char* q;
+	char* e;
+	int c;
+
+	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[o->type.u8];
+	v = flt_0_0;
+	if (o->slot_index.u16 != 0xffff) {
+		v = gm_CalcPersonWealth(o->slot_index.u16);
+		if (2048000.0f < v) {
+			v = 2048000.0f;
+		}
+	}
+	if (rec->category == 2) {
+		v *= 0.07f;
+	}
+	else {
+		v *= 0.03f;
+	}
+	if (flt_0_0 > v) {
+		v = flt_0_0;
+	}
+	out[0] = v;
+	sum = 0;
+	q = (char*) gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x2a);
+	if (q != 0) {
+		for (e = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5); e != 0;
+			 e = gm_NextEntityQueryMatch()) {
+			c = (gm_GetMsgField(q, e) * 0.3);
+			if (c < 1) {
+				c = 1;
+			}
+			sum += eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) e)->type.u16, 100) * c;
+		}
+	}
+	out[1] = sum;
+	return 0;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 {
 	unsigned char* type;
@@ -12687,9 +13360,32 @@ int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 	}
 	return sum;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f74b0 */
+/* ADDRESS: GOLDDE 0x005092e0 */
+int gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
+{
+	BUILDING_PROTOTYPE* t;
+	int sum;
+	int i;
+	int w;
+
+	sum = 0;
+	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[e[0]];
+	for (i = 0; i < 0x40; i++) {
+		w = t->components[i] & 0x7fff;
+		if (w != 0 && t->component_kind[i] == kind && gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, w)) {
+			sum += t->component_value[i];
+		}
+	}
+	if (flag) {
+		return (sum * (gm_GetEntityMood((char*) e) * 0.01) + 0.5);
+	}
+	return sum;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_SumTypePoints(int type_index, int kind)
 {
 	unsigned char* type;
@@ -12705,9 +13401,101 @@ int gm_SumTypePoints(int type_index, int kind)
 	}
 	return sum;
 }
+#else
+/* ADDRESS: GOLDTL 0x0050c7d0 */
+/* ADDRESS: GOLDDETL 0x004f7570 */
+/* ADDRESS: GOLDDE 0x005093a0 */
+int gm_SumBuildingComponentValues(int idx, int type)
+{
+	BUILDING_PROTOTYPE* e;
+	int sum;
+	int i;
+
+	sum = 0;
+	e = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
+	for (i = 0; i < 0x40; i++) {
+		if ((e->components[i] & 0x7fff) != 0 && e->component_kind[i] == type) {
+			sum += e->component_value[i];
+		}
+	}
+	return sum;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if !defined(REBREW_SERVER)
+#define MAXF(a, b) ((a) > (b) ? (a) : (b))
+#define MINF(a, b) ((a) < (b) ? (a) : (b))
+#define CLAMPF(v, lo, hi) MINF(MAXF((lo), (v)), (hi))
+/* Interpolates the sync time between two dated times: the start record's
+ * minute-of-day is scaled, the remainder is distributed over the days
+ * between the records, and the end record's minute-of-day is scaled too. */
+/* ADDRESS: GOLDTL 0x0050c830 */
+/* ADDRESS: GOLD 0x00509430 */
+/* ADDRESS: GOLDDETL 0x004f75d0 */
+/* ADDRESS: GOLDDE 0x00509400 */
+int gm_CalcElapsedWorkMinutes(GAME_TIMESTAMP* start, GAME_TIMESTAMP* end, char* building)
+{
+	float building_open_hour;
+	float building_close_hour;
+	double d;
+	GAME_TIMESTAMP t;
+	int idx;
+	int cursor_day;
+	int end_day;
+	int full_days_remaining;
+	int elapsed_work_minutes;
+
+	idx = gm_GetSeason((int*) start);
+	building_open_hour = gm_BuildingOpenHours[idx];
+	building_close_hour = gm_BuildingCloseHours[idx];
+	if ((gm_ClientModeFlags & 0x80) != 0) {
+		return gm_GetElapsedMinutes(start, end);
+	}
+	if (building != 0) {
+		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) building].category == 0x1d) {
+			return gm_GetElapsedMinutes(start, end);
+		}
+	}
+	if (gm_CompareGameTime(start, end) > 0) {
+		return 0;
+	}
+	t = *start;
+	cursor_day = t.unit_0;
+	end_day = end->unit_0;
+	if (cursor_day < end_day) {
+		elapsed_work_minutes =
+			(building_close_hour * 60.0f -
+			 (float) (int)
+				 CLAMPF((float) (t.minute + t.hour * 60), building_open_hour * 60.0f, building_close_hour * 60.0f));
+		++t.unit_0;
+		sim_SetSyncParams((int) &t, (int) building_open_hour, 0, 0);
+		cursor_day = t.unit_0;
+	}
+	else {
+		elapsed_work_minutes = 0;
+	}
+	if (cursor_day < end_day) {
+		d = building_close_hour * 60.0f - building_open_hour * 60.0f;
+		full_days_remaining = end_day - cursor_day;
+		do {
+			elapsed_work_minutes = ((double) elapsed_work_minutes + d);
+		} while (--full_days_remaining != 0);
+	}
+	{
+		int endMin;
+		endMin = end->hour * 60 + end->minute;
+		idx = (int) CLAMPF((float) endMin, building_open_hour * 60.0f, building_close_hour * 60.0f);
+	}
+	return elapsed_work_minutes -
+		   (int) CLAMPF((float) (t.minute + t.hour * 60), building_open_hour * 60.0f, building_close_hour * 60.0f) +
+		   idx;
+}
+#undef MAXF
+#undef MINF
+#undef CLAMPF
+#endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER)
 int gm_DaytimeMinutesBetween(char* from, char* to)
 {
 	int gm_CompareGameTime(char* a, char* b);
@@ -12757,13 +13545,68 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 	m = min(max(360.0f, m), 1380.0f);
 	return total - (int) m;
 }
+#else
+/* Work runs from 6:00 to 23:00. */
+#define WORK_MINUTE(m) (__min(__max(360.0f, (m)), 1380.0f))
+/* ADDRESS: GOLDTL 0x0050cad0 */
+/* ADDRESS: GOLDDETL 0x004f7870 */
+/* ADDRESS: GOLDDE 0x005096a0 */
+int gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
+{
+	pos14_7f4c00 cur;
+	int cursor_day;
+	int minutes;
+	int minute;
+	int cursor_minute;
+	int days;
+
+	if (gm_CompareGameTime((GAME_TIMESTAMP*) startTime, (GAME_TIMESTAMP*) endTime) > 0) {
+		return 0;
+	}
+	cur = *(pos14_7f4c00*) startTime;
+	cursor_day = cur.a;
+	days = endTime[0];
+	if (cursor_day < days) {
+		minute = *(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6);
+		minute = WORK_MINUTE(minute);
+		minutes = 1380.0f - minute;
+		cur.a = cursor_day + 1;
+		sim_SetSyncParams((int) &cur, 6, 0, 0);
+		cursor_day = cur.a;
+	}
+	else {
+		minutes = 0;
+	}
+	if (cursor_day < days) {
+		days -= cursor_day;
+		do {
+			minutes += 1020.0f;
+		} while (--days);
+	}
+	minute = *(unsigned short*) ((char*) endTime + 4) * 60 + *(int*) ((char*) endTime + 6);
+	minute = WORK_MINUTE(minute);
+	cursor_minute = *(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6);
+	cursor_minute = WORK_MINUTE(cursor_minute);
+	return (minutes - cursor_minute) + minute;
+}
+
+#if !defined(REBREW_SERVER)
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x0050ccd0 */
+int gm_GetDefaultStockResult(void)
+{
+	return 12;
+}
+#endif
+#endif /* !REBREW_SERVER */
+#undef WORK_MINUTE
 #endif
 
 /* Client-only: a building's stock (its market or tavern store, the items it
  * holds, their counts and capacities) for producers or consumers
  * (discarded). */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_GetBuildingStock(char* building, void* stock, int producers)
 {
 	typedef struct {
@@ -12819,9 +13662,64 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 	out->store = store;
 	return 1;
 }
+#else
+typedef struct {
+	int max;
+	int n;
+	int caps[16];
+	unsigned short ids[16];
+	int vals[16];
+	char pada8[0xb4 - 0xa8];
+	char* store;
+} BUILDING_STOCK; /* 0xb8 bytes */
+
+/* ADDRESS: GOLDDETL 0x004f7a70 */
+/* ADDRESS: GOLDDE 0x005098a0 */
+int gm_CollectBuildingStock(BUILDING_RECORD* o, BUILDING_STOCK* out, int producers)
+{
+	OBJECT_INSTANCE* b;
+	unsigned short* e;
+	char* rec;
+
+	memset(out, 0, sizeof(BUILDING_STOCK));
+	if (gm_QueryEntities(o->object_list_head.s32, 1, 0, 0xfd) == 0) {
+		return 0;
+	}
+	b = (OBJECT_INSTANCE*) gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x2a);
+	if (b == 0) {
+		b = (OBJECT_INSTANCE*) gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x116);
+		if (b == 0) {
+			return 0;
+		}
+	}
+	if (producers) {
+		if (b->type.u16 == 0x116) {
+			return 0;
+		}
+		out->max = (unsigned char) b->f_1c.c[0];
+	}
+	else {
+		out->max = (unsigned char) b->f_1c.c[1];
+		if (b->type.u16 == 0x116) {
+			out->max = out->max > (unsigned char) b->f_1c.c[0] ? out->max : (unsigned char) b->f_1c.c[0];
+		}
+	}
+	for (e = gm_QueryEntities(b->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+		rec = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*e]);
+		if (((*rec == 0x17 || *rec == 0x25) && producers) || (*rec != 0x17 && *rec != 0x25 && !producers) ||
+			b->type.u16 == 0x116) {
+			out->vals[out->n] = gm_GetMsgField((char*) b, (char*) e);
+			out->caps[out->n] = gm_GetStorageSlotCapacity((char*) b, *e);
+			out->ids[out->n] = *e;
+			out->n++;
+		}
+	}
+	out->store = (char*) b;
+	return 1;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 {
 	typedef struct {
@@ -12879,6 +13777,50 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 		}
 	}
 	out->store = store;
+	return 1;
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f7bb0 */
+/* ADDRESS: GOLDDE 0x005099e0 */
+int gm_CollectStockEntries(char* o, BUILDING_STOCK* out, int producers)
+{
+	char* b;
+	unsigned short* e;
+	char* rec;
+
+	memset(out, 0, sizeof(BUILDING_STOCK));
+	if (gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, 0xfd) == 0) {
+		return 0;
+	}
+	b = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x2a);
+	if (b == 0) {
+		b = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x116);
+		if (b == 0) {
+			return 0;
+		}
+	}
+	if (producers) {
+		if (((OBJECT_INSTANCE*) b)->type.u16 == 0x116) {
+			return 0;
+		}
+		out->max = (unsigned char) b[0x1c];
+	}
+	else {
+		out->max = (unsigned char) b[0x1d];
+		if (((OBJECT_INSTANCE*) b)->type.u16 == 0x116) {
+			out->max = out->max > (unsigned char) b[0x1c] ? out->max : (unsigned char) b[0x1c];
+		}
+	}
+	for (e = gm_QueryEntities(((OBJECT_INSTANCE*) b)->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+		rec = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*e]);
+		if ((*rec == 0x17 && producers) || (*rec != 0x17 && !producers)) {
+			out->vals[out->n] = gm_GetMsgField(b, (char*) e);
+			out->caps[out->n] = gm_GetStorageSlotCapacity(b, *e);
+			out->ids[out->n] = *e;
+			out->n++;
+		}
+	}
+	out->store = b;
 	return 1;
 }
 #endif
@@ -12985,6 +13927,43 @@ int gm_CalculateGebaeudeValue(char* obj, int production_scale)
 	}
 	return (int) ((production_scale * gm_ItemPricePercentToRatio) * total);
 }
+
+#if !defined(REBREW_SERVER)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+/* ADDRESS: GOLDDETL 0x004f8000 */
+/* ADDRESS: GOLDDE 0x00509e30 */
+int gm_SumQueryEntryValues(int list, unsigned char town)
+{
+	OBJECT_INSTANCE* entry;
+	int total;
+
+	total = 0;
+	entry = (OBJECT_INSTANCE*) gm_QueryEntities(list, 1, 4, 9);
+	while (entry != 0) {
+		total = total + entry->quantity;
+		entry = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+	}
+	return total;
+}
+#elif !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x0050d270 */
+int gm_SumContainerCredits(int containerId)
+{
+	int total;
+	OBJECT_INSTANCE* entry;
+
+	total = 0;
+	entry = (OBJECT_INSTANCE*) gm_QueryEntities(containerId, 1, 4, 9);
+	if (entry != 0) {
+		do {
+			total += entry->quantity;
+			entry = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
+		} while (entry != 0);
+	}
+	return total;
+}
+#endif
+#endif /* !REBREW_SERVER */
 
 #if defined(REBREW_SERVER)
 #define gm_EntitySlotTable ((char (*)[0x21c]) g_slot_table)
