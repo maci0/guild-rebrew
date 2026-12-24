@@ -12,8 +12,8 @@ Install the [host prerequisites](../docs/build.md#prerequisites), create the
 [Processor Pack image](../docs/build.md#prepare-compiler-images).
 
 Supply the pinned [Miles 6.1c archive](../references/mss-6.1c/README.md).
-GoldTL also needs `llvm-ar` and the local archives and supplementary objects
-listed in the [DirectX input guide](../docs/directx-inputs.md).
+Both T&L clients also need the libraries listed in the
+[DirectX](../docs/directx-inputs.md) and [Platform SDK](../docs/platform-sdk-inputs.md) guides.
 
 ## Placeholder stubs
 
@@ -28,13 +28,10 @@ leaves unresolved without them:
   variables that `specials.toml` gives a value.
 
 `aliases.toml` lists second C names of one native object with the name of its
-data row. GoldTL also links the C++
-`ctl_locale_stubs.cpp` object. These supply comparison definitions, including
+data row. These supply comparison definitions, including
 zero-filled globals and empty functions. Their declarations do not establish
 native types or allocation sizes. Regenerate the file when a real provider
-becomes available. GoldTL also uses `stubs/goldtl/readd-symbols.rsp` (762
-`/INCLUDE:` entries) to force archive symbols. That file does not establish
-original provider selection.
+becomes available. `res/` holds the resources, which are equal in all four originals.
 
 ## Build
 
@@ -55,10 +52,11 @@ client images there. The toolchain file selects the Processor Pack profile both
 client targets use.
 
 Gold uses `/ML` with LIBC; GoldTL uses `/MT` with LIBCMT. The configured backend runs
-CL, LINK, LIB, and the GoldTL resource compiler in the pinned images.
+CL, LINK, LIB and the resource compiler in the pinned images.
 [Toolchain setup](../docs/build.md#prepare-compiler-images)
 
-The scaffold's `/OPT:NOREF` retains selected contributions. Gold, GoldTL and
+The originals were linked with `/OPT:REF`, except GoldTL, whose `/DEBUG` implies
+`/OPT:NOREF`. GoldDETL is linked so; the Gold pair still keeps unused contributions. Gold, GoldTL and
 GoldDETL compile one `WinMain` body from
 `src/Develop/DieGildeAddOn/game/WinMain.c`, with edition address macros. Retention does not
 establish original providers or successful gameplay.

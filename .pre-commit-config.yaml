@@ -14,9 +14,7 @@ repos:
         name: clang-format
         entry: clang-format --style=file --dry-run --Werror
         language: system
-        # types_or: the one .cpp TU (stubs/goldtl/ctl_locale_stubs.cpp,
-        # C++-mangled names) read the same .clang-format as every .c;
-        # types: [c] never selected it.
+        # types: [c] would skip .cpp files.
         types_or: [c, c++]
         # Vendored library sources under references/ stay as upstream shipped them.
         exclude: '^references/'
@@ -26,8 +24,7 @@ repos:
         entry: scripts/clang-tidy-hook.sh
         args: [--staged]
         language: system
-        # types_or: same rationale as clang-format above -- the one .cpp
-        # TU was invisible to types: [c], so its enabled checks never ran.
+        # types_or: as for clang-format above.
         types_or: [c, c++]
         # Headers need their translation unit's declarations and flags.
         # The listed sources have no compile_commands.json entry (unbuilt, or
@@ -97,8 +94,7 @@ repos:
         # the checker script itself is a check input, select it too.
         # stubs/ is in the checker's default scan dirs (whole-tree --check
         # covers it), so a stubs-only // comment must select this hook too.
-        # .cpp is in the checker's scan suffixes (ctl_locale_stubs.cpp):
-        # selecting (c|h) alone left its // comments outside every gate.
+        # .cpp is in the checker's scan suffixes.
         # pass_filenames stays false so --check never sees the .toml path,
         # which _collect_files would scan as zero files and pass silently
         # (it now fails closed on a non-scannable wanted path instead).
@@ -119,7 +115,7 @@ repos:
         name: gate configs parse
         entry: uv run --no-sync --frozen python scripts/check_gate_configs.py
         language: system
-        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|docs/data-ownership-evidence\.json|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt|rsp)|stubs/[^/]+/res/[^/]+\.(rc|ico)|src/[^/]+\.json|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|references/(zlib|minizip|zlib-1\.1\.3)/.*|db/inventory-[^/]+\.json)$'
+        files: '^(\.clang-format|\.clang-tidy|\.cmake-format\.json|\.pre-commit-config\.yaml|\.gitignore|\.gitattributes|scripts/gate\.sh|scripts/check_gate_configs\.py|\.githooks/pre-push|pyproject\.toml|uv\.lock|Makefile|\.python-version|docs/checkpoint-exceptions\.txt|docs/data-ownership-evidence\.json|rebrew-[^/]+\.toml|rebrew-[^/]+\.d/.*\.toml|scripts/[^/]+\.toml|stubs/[^/]+\.txt|stubs/[^/]+/[^/]+\.(toml|json|txt)|stubs/res/[^/]+\.(rc|ico)|src/[^/]+\.json|src/.*\.def|layout/[^/]+/[^/]+|references/rebrew-libraries\.toml|references/vendor/[^/]+/.*\.(toml|patch)|references/vendor/[^/]+/pristine\.sha256|references/(zlib|minizip|zlib-1\.1\.3)/.*|db/inventory-[^/]+\.json)$'
 
     -   id: ty
         name: ty

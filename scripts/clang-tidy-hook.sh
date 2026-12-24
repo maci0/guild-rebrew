@@ -167,9 +167,6 @@ for name in filenames:
         continue
     suffix = source.suffix
     contexts = flags_by_source.get(header_context if source == root / "src/Develop/DieGildeAddOn/game/game_data.h" else source)
-    # The custom /TP rule in cmake/clients.cmake passes no includes or defines.
-    if source == root / "stubs/goldtl/ctl_locale_stubs.cpp":
-        contexts = {("", ())}
     if not contexts:
         print(f"{name}: no native compilation command. Configure the target build first.", file=sys.stderr)
         failed = True

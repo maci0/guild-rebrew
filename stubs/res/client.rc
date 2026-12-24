@@ -1,0 +1,5 @@
+/* Resources of the four clients: the 32x32 and 16x16 4bpp images, RT_ICON 1 and 2
+ * under RT_GROUP_ICON 101, in language 0x407. */
+LANGUAGE 7, 1
+
+101 ICON "client.ico"

@@ -245,9 +245,7 @@ def process_source(src: str, path_str: str, type_bound: bool = False) -> tuple[s
 
 
 DEFAULT_SCAN_DIRS = ("src", "stubs")
-# One .cpp TU (stubs/goldtl/ctl_locale_stubs.cpp) sits in the scan dirs
-# and its // comments were invisible while collection took only .c/.h:
-# the hook and clang-format already cover it, this tool must too.
+# The clang hooks cover .cpp too.
 SCAN_SUFFIXES = (".c", ".h", ".cpp")
 
 

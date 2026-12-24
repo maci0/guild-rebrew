@@ -199,9 +199,7 @@ def test_missing_wanted_path_fails_closed(tmp_path: Path) -> None:
 
 
 def test_cpp_tu_in_scan_suffixes(tmp_path: Path) -> None:
-    # stubs/goldtl/ctl_locale_stubs.cpp sits in the default scan dirs;
-    # collecting only .c/.h scanned zero files for it and passed a //
-    # comment clean in every mode (explicit, whole-tree, hook).
+    # Collecting only .c/.h would pass a // comment in a .cpp file.
     cpp_file = tmp_path / "probe.cpp"
     cpp_file.write_text("// hi\nint x;  \n", encoding="utf-8")
     res = _run_tool(["--check", "--json", "-j", "1", str(cpp_file)], cwd=tmp_path)

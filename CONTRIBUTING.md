@@ -21,7 +21,7 @@ under `original/` (docs/build.md#reference-inputs).
 
 Install `uv` first (see docs/build.md#prerequisites); `make setup` names
 missing tools (`uv`, pre-commit, git, clang-format/clang-tidy, shellcheck,
-cmake 3.21+, crane, unshare, `llvm-ar`, `7z`, `cabextract`, `wine`,
+cmake 3.21+, crane, unshare, `llvm-mc`, `7z`, `cabextract`, `wine`,
 `i686-w64-mingw32-gcc`).
 `curl` serves the SDK downloads in docs/build.md.
 

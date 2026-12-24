@@ -9,8 +9,7 @@
 # zero warnings on a spread of parseable TUs (plus the named probe), e.g.
 # src/Develop/Units/Msx/GetSampleHandle.c. The checks listed next were
 # named in an earlier probe; re-probed 2026-12-08 they are clean on the
-# named probes (GetSampleHandle.c, KillSampleBank.c,
-# stubs/goldtl/ctl_locale_stubs.cpp) but fire tree-wide on a 60-file
+# named probes (GetSampleHandle.c, KillSampleBank.c) but fire tree-wide on a 60-file
 # spread (e.g. performance-no-int-to-ptr 285, braces 41), so they stay
 # off until their sites are fixed:
 # readability-braces-around-statements,
@@ -22,8 +21,7 @@
 # the clang-format hook and `make fmt-c-check`, so the goto-fail class
 # is formatter-enforced on changed files even though this check cannot
 # run tree-wide.
-# Re-probed 2026-12-08 on GetSampleHandle.c, KillSampleBank.c and
-# stubs/goldtl/ctl_locale_stubs.cpp: cert-*/clang-analyzer-* and the
+# Re-probed 2026-12-08 on GetSampleHandle.c and KillSampleBank.c: cert-*/clang-analyzer-* and the
 # remaining bugprone/misc/performance groups stay off -- MSVC headers
 # and __int64 fail host-clang parse before findings on most TUs, so
 # enabling them would manufacture parse noise, not coverage.

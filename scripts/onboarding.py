@@ -80,8 +80,7 @@ def main() -> int:
         targets = tomllib.load(stream)["targets"]
     editions = EDITIONS if args.edition == "all" else (args.edition,)
     profiles = {targets[EDITIONS[edition][0]]["compiler"]["profile"] for edition in editions}
-    if {"server", "serverde"}.intersection(editions):
-        profiles.add("msvc-6.0-sp5-crt")
+    profiles.add("msvc-6.0-sp5-crt")  # LINK
     pins = dict(line.split() for line in Path("toolchain-images.lock").read_text().splitlines())
     selected = {profile: image for profile, image in pins.items() if profile in profiles}
     if profiles.difference(selected):
@@ -111,7 +110,6 @@ def main() -> int:
             "unshare",
             "cmake",
             "pkg-config",
-            "llvm-ar",
             "llvm-mc",
             "7z",
             "cabextract",

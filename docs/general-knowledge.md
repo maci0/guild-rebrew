@@ -49,7 +49,7 @@ count); the linker writes one per tool and build that contributed an object.
 | --- | --- | --- | --- | --- | --- |
 | `server.dll` (English) | 2003-12-15 | VC6 C, build 8966, plain code generator (37 objects) | LIBCMT (`/MT`) | VC6 `VC98\Lib` (Linker512 8034, 9 objects) | zlib 1.1.3, minizip `unzip.c` |
 | `server.dll` (German) | 2003-10-01 | VC6 Processor Pack C, build 9044 (37 objects) | LIBCMT (`/MT`) | Visual Studio .NET 2003 Platform SDK subset (Implib 7.10: 7 x 2179, 2 x 2067) | zlib 1.1.3, minizip `unzip.c` |
-| `Europa1400Gold_TL.exe` | 2004-01-09 | Processor Pack, build 9044 (154 objects) | LIBCMT (`/MT`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectX 8.1 SDK `d3dx8.lib` and import libraries, XP SP1 DDK D3DX8 objects, Miles 6.1c `mss32.lib`, zlib, minizip |
+| `Europa1400Gold_TL.exe` | 2004-01-09 | Processor Pack, build 9044 (154 objects) | LIBCMT (`/MT`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectX 8.1 SDK `d3dx8.lib`; `d3d8.lib`, `ddraw.lib`, `dinput8.lib`, `dxguid.lib` and `strmiids.lib` of VS .NET 2003; Miles 6.1c `mss32.lib`, zlib, minizip |
 | `GildeGold_TL.exe` (German) | 2003-10-01 | same Rich entries as `Europa1400Gold_TL.exe` | LIBCMT | same | same |
 | `Europa1400Gold.exe` | 2004-01-08 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectDraw and DirectInput import libraries (Implib 7.00 9210), Miles `mss32.lib`, zlib, minizip |
 | `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067), plus three VC6 import objects of build 9049 | same imported DLLs and functions as `Europa1400Gold.exe` |
@@ -68,7 +68,8 @@ committed, checksum 0, no DLL characteristics, line numbers and local symbols
 stripped. The DLLs keep relocations at base 0x10000000 and export `Exit` (1)
 and `Init` (2); the EXEs strip relocations at base 0x400000.
 `Europa1400Gold_TL.exe` alone has a debug directory. The clients have a 0x508-byte
-resource section; the T&L clients also have a `.data1` section (2,272 bytes).
+resource section with the same icon 101 in language 0x407; the T&L clients also have a
+`.data1` section (2,272 bytes, from the SSE objects of `d3dx8.lib`).
 
 ### CodeView record
 
@@ -88,6 +89,11 @@ symbols, names or types.
 - LINK writes age 1 when it creates a PDB and age 2 at the next link to it. The image
   was linked at 2004-01-09 16:09:22 UTC, so that was one relink after the PDB was
   created.
+- Two links reproduce the record byte for byte: the first with the clock at the
+  signature creates the PDB, the second at the image's link time updates it. LINK
+  resolves the path, so its Wine prefix needs a drive `D:`. The PDB format takes no
+  more than 1,024 objects (LNK1140), so our client cannot use `/DEBUG` before it has the
+  original's translation units.
 - LINK names a PDB after its output by default, so the program may have been built as
   `Europa1400Exp_TL.exe` and renamed for release.
 - We have no copy of the PDB. A file with this signature and age belongs to this image
@@ -102,16 +108,16 @@ symbols, names or types.
 | 0x30 Utc12_2_C | VC6 Processor Pack C | 9044 | German server, all clients; the German comparison link with `msvc-6.0-sp5-pp` writes 0x30/9044 x37. `mss32.lib` also holds one such object |
 | 0x0a Utc12_C, 0x0b Utc12_CPP | VC6 C and C++ | 8047 | runtime library objects (LIBCMT, LIBC) in every image; the German server has one more (its `_beginthread`) |
 | 0x0e Masm613 | MASM 6.13 | 7299 | runtime library assembler objects |
-| 0x0c AliasObj60 | alias objects | 7291 | runtime libraries |
+| 0x0c AliasObj60 | alias objects | 7291 | OLDNAMES, one per old runtime name the sources call (T&L clients x10) |
 | 0x01 Import0 | short import members | 0 | every image (English server 126, German server 127) |
 | 0x13 Linker512 | VC6 import libraries | 8034, 9049 | English server x9 (8034); `GildeGold.exe` x3 (9049, library not identified) |
 | 0x5d Implib710 | VS .NET 2003 import libraries | 2179, 2067 | German server and all clients; `user32.lib` is the only 2067 library ([inputs](platform-sdk-inputs.md)) |
-| 0x5f Utc1310_C | VC 7.1 C | 2179 | T&L clients x1: the one C object inside that `ws2_32.lib` |
+| 0x5f Utc1310_C | VC 7.1 C | 2179 | T&L clients x1: a `uuid.lib` member of the same SDK |
 | 0x06 Cvtres500 | CVTRES 5.00 | 1735 | clients (resources) |
-| 0x19 Implib700 | DirectX 8.1 SDK import libraries | 9210 | T&L clients x6 (`ddraw.lib`, `dinput8.lib`, `d3d8.lib` in `references/dxsdk8` carry 0x19/9210), Gold x4 |
-| 0x1d Utc13_CPP, 0x1c Utc13_C | VC 7.0 C++ and C | 9178 | T&L clients x81 and x4: `d3dx8.lib`, the XP SP1 DDK objects and `dinput8.lib` carry these stamps. Gold x1 and x3: provider not identified |
+| 0x19 Implib700 | VS .NET 2003 DirectX import libraries | 9210 | T&L clients x6 (`d3d8.lib`, `ddraw.lib`, `dinput8.lib`), Gold x4 |
+| 0x1d Utc13_CPP, 0x1c Utc13_C | VC 7.0 C++ and C | 9178 | T&L clients x81 and x4: 80 `d3dx8.lib` members and `dxguid.lib`; `strmiids.lib` and `dinput8.lib`. Gold x1 and x3: provider not identified |
 | 0x12 Masm614 | MASM 6.14 | 8444 | T&L clients x1, matching the one in `d3dx8.lib` |
-| 0x00 | unstamped objects | 0 | T&L clients x8, provider not identified |
+| 0x00 | unstamped objects | 0 | T&L clients x8: `d3dx8.lib` members |
 
 ### Import libraries
 
