@@ -11,6 +11,19 @@ void cm_RequestTransferCurrencyNoKill(
 extern Card_1007ce0 gm_CardGameSlots[24];
 typedef Card_1007ce0 Card;
 
+typedef struct {
+	int round;
+	char pad4[0x2c];
+	int action;
+} CardGameHand;
+/* SIZE 0x34 */
+
+typedef struct {
+	CardGameHand hands[3];
+	char pad9c[0x19];
+	unsigned char level;
+} CardGameState;
+
 /* ADDRESS: GOLDTL 0x004a7be0 */
 /* ADDRESS: GOLDDETL 0x00495f30 */
 /* ADDRESS: GOLDDE 0x004a7ac0 */
@@ -25,7 +38,6 @@ void gm_EvaluateCardGameBoard(void)
 	int g;
 	int j;
 	int c;
-	unsigned char* state;
 	int level;
 
 	bestColumn = 0;
@@ -61,16 +73,15 @@ void gm_EvaluateCardGameBoard(void)
 			}
 			counts[g] = c;
 		}
-		state = gm_CardGameState;
-		level = *(state + 0xb5);
-		if (level < 5 && duplicateRows <= 1 && maxRowCount < 2) {
-			*(int*) (state + 0x30 + i * 0x34) = 3;
+		level = ((CardGameState*) gm_CardGameState)->level;
+		if ((unsigned char) level < 5 && duplicateRows <= 1 && maxRowCount < 2) {
+			((CardGameState*) gm_CardGameState)->hands[i].action = 3;
 		}
-		else if (level == best) {
-			*(int*) (state + 0x30 + i * 0x34) = 2;
+		else if ((unsigned char) level == best) {
+			((CardGameState*) gm_CardGameState)->hands[i].action = 2;
 		}
 		else {
-			if (*(int*) state < 6 && level - best <= 1) {
+			if (((CardGameState*) gm_CardGameState)->hands[0].round < 6 && (unsigned char) level - best <= 1) {
 				for (c = 0; c < 6; c++) {
 					if (gm_CardGameSlots[bestColumn + c * 4].count != i &&
 						gm_CardGameSlots[bestColumn + c * 4].owner == 0) {
@@ -78,15 +89,15 @@ void gm_EvaluateCardGameBoard(void)
 					}
 				}
 				if (c == 6) {
-					*(int*) (state + 0x30 + i * 0x34) = 2;
+					((CardGameState*) gm_CardGameState)->hands[i].action = 2;
 					continue;
 				}
 			}
-			if (level == 5 && maxRowCount < 2) {
-				*(int*) (state + 0x30 + i * 0x34) = 0;
+			if ((unsigned char) level == 5 && maxRowCount < 2) {
+				((CardGameState*) gm_CardGameState)->hands[i].action = 0;
 			}
 			else {
-				*(int*) (state + 0x30 + i * 0x34) = 1;
+				((CardGameState*) gm_CardGameState)->hands[i].action = 1;
 			}
 		}
 	}
