@@ -206,9 +206,9 @@ void d3_UpdateBuildingSceneScripts(unsigned char* building)
 							strcpy(name, itemdef + 1);
 						}
 					}
-					sprintf(path, "%slocations\\%s\\%s%i_%s.esc", "x:\\engine\\gfx\\scripts\\", name, job, k, name);
+					sprintf(path, "%slocations\\%s\\%s%i_%s.esc", evt_ScriptPath, name, job, k, name);
 					if (!vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
-						sprintf(path, "%slocations\\%s\\%s0_%s.esc", "x:\\engine\\gfx\\scripts\\", name, job, name);
+						sprintf(path, "%slocations\\%s\\%s0_%s.esc", evt_ScriptPath, name, job, name);
 					}
 					if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
 						sprintf(sp, "sp_%i", *(int*) (ent + 4));
