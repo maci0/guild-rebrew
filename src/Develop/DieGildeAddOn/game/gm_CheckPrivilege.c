@@ -38,7 +38,7 @@ int gm_HandleUnterschlagungPrivilege(char*, int*);
 int gm_HandleBaumeisterPrivilege(unsigned char*, int*);
 int gm_HandleBuergermeisterPrivilege(unsigned char*, int*);
 int gm_HandleSeniorGegenspionagePrivilege(char*, int*);
-int lb_ExPlayerRecordBroadcast(unsigned int*, unsigned char*);
+int gm_HandleIncitingHatredPrivilege(unsigned int*, unsigned char*);
 int gm_HandleSpionageDurationPrivilege(unsigned char*, int*);
 int gm_HandleDrainTargetApPrivilege(char*, int*);
 int gm_ObjExpelWorker(char*, int*);
@@ -102,7 +102,7 @@ GM_PRIVILEGE_FN gm_PrivilegeHandlers[58] = {
 	gm_HandleBaumeisterPrivilege,
 	gm_HandleBuergermeisterPrivilege,
 	gm_HandleSeniorGegenspionagePrivilege,
-	lb_ExPlayerRecordBroadcast,
+	gm_HandleIncitingHatredPrivilege,
 	gm_HandleSpionageDurationPrivilege,
 	gm_HandleDrainTargetApPrivilege,
 	gm_ObjExpelWorker,
