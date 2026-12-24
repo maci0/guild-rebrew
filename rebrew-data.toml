@@ -3367,15 +3367,15 @@ built_va = "0x6b422c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f25b8"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_LocalPlayerSlot"
 kind = "GLOBAL"
 type = "unsigned short"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:31+00:00"
 size = 2
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
 
 ["GOLD.0x006f25b8".verification]
 status = "DISPLACED"
@@ -4155,16 +4155,16 @@ updated_by = "data"
 updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00a68c20"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 124
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68c20".verification]
 status = "DISPLACED"
@@ -4175,16 +4175,16 @@ built_va = "0x4673240"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68ca0"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
 size = 124
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68ca0".verification]
 status = "DISPLACED"
@@ -4195,16 +4195,16 @@ built_va = "0x46731a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68d2c"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_PacketDeltaBase"
 kind = "GLOBAL"
 type = "char*"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68d2c".verification]
 status = "DISPLACED"
@@ -7914,14 +7914,15 @@ built_va = "0x8800b4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774970"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_LocalPlayerSlot"
 kind = "GLOBAL"
 type = "unsigned short"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:31+00:00"
 size = 2
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
 
 ["GOLDTL.0x00774970".verification]
 status = "DISPLACED"
@@ -8442,15 +8443,16 @@ built_va = "0x9a5278"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed220"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 124
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed220".verification]
 status = "DISPLACED"
@@ -8461,15 +8463,16 @@ built_va = "0x9a52a0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed2a0"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
 size = 124
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed2a0".verification]
 status = "DISPLACED"
@@ -23312,17 +23315,17 @@ built_va = "0x1cf02f9"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68d40"]
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_IncomingPacketData"
 kind = "GLOBAL"
 type = "unsigned char[1024]"
 section = ".data"
 note = "Incomplete assembled incoming bytebuffer declaration;248/276/860-byte consumer views do not establish full allocation. Separate from outgoing g_aed32c. Owner/full extent/backing unresolved; Goal66 native reassembly and operand proof."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
 size = 1024
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x00a68d40".verification]
 status = "DISPLACED"
@@ -26185,12 +26188,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char*"
 name = "cm_PacketDeltaBase"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (11 of 20 .c files)."
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed32c".verification]
 status = "DISPLACED"
@@ -31805,9 +31809,10 @@ type = "unsigned char[1024]"
 section = ".data"
 storage_kind = "object"
 size = 1024
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:20+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x0075ec60"]
 kind = "GLOBAL"
@@ -35024,9 +35029,10 @@ type = "COMMAND_PACKET_DELTA"
 section = ".data"
 storage_kind = "object"
 size = 124
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDDETL.0x00a94de0"]
 kind = "GLOBAL"
@@ -35035,9 +35041,10 @@ type = "COMMAND_PACKET_DELTA"
 section = ".data"
 storage_kind = "object"
 size = 124
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94eec"]
 kind = "GLOBAL"
@@ -35046,9 +35053,10 @@ type = "char*"
 section = ".data"
 storage_kind = "object"
 size = 4
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94ee4"]
 kind = "GLOBAL"
@@ -35190,9 +35198,10 @@ type = "unsigned char[1024]"
 section = ".data"
 storage_kind = "object"
 size = 1024
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:18+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDDETL.0x00fb5760"]
 kind = "GLOBAL"
@@ -37213,10 +37222,11 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:20+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDTL.0x0100e74c"]
 type = "int"
@@ -57829,10 +57839,11 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:18+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDDETL.0x00fb628c"]
 type = "int"
@@ -84614,11 +84625,11 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68c08".verification]
 status = "DISPLACED"
@@ -84633,11 +84644,11 @@ type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d20".verification]
 status = "DISPLACED"
@@ -98044,20 +98055,22 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed320"]
 type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed330"]
 type = "int"
@@ -110335,20 +110348,22 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94ee0"]
 type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDDETL.0x00a94ef0"]
 type = "int"
@@ -128435,9 +128450,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed334"]
 storage_kind = "object"
@@ -128445,9 +128461,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d34"]
 storage_kind = "object"
@@ -128455,10 +128472,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d34".verification]
 status = "DISPLACED"
@@ -128474,10 +128491,10 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x00f81164".verification]
 status = "DISPLACED"
