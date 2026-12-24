@@ -33,12 +33,10 @@ typedef struct {
 	char pad30[D3_CONTEXT_SLOT_SIZE - 0x30];
 } D3_CONTEXT_SLOT;
 
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-
-extern int gm_SnowProbability;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 
 void gm_PackGameTime(int*, char*);
@@ -78,7 +76,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	gm_PackGameTime(now, buf);
 	mode = gm_QuerySeason(now);
 	gm_TownWeatherChance = ((int*) (gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
-	gm_SnowProbability = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
+	gm_HourlyWeatherSlots.snow_probability = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
 	if (flag != 0) {
 		if (mode == 3) {
 			gm_HourlyWeatherSlots.snow_mode = (gm_RandomMod(100) < gm_TownWeatherChance / 2) + 1;

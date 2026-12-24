@@ -4,6 +4,7 @@
 #include "Develop/client_types.h"
 
 typedef struct GM_HOURLY_WEATHER_SLOTS {
+	int snow_probability;
 	Tabs_7e43a8 samples;
 	int snow_mode;
 	int applied_weather_hour;

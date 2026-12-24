@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
-extern int gm_SnowProbability[];
 /* clang-format off */
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -37,8 +36,11 @@ void d3_UpdateLightningAndThunder(void)
 	}
 	if (d3_CurrentContextIndex == 0) {
 		if ((unsigned short) (*(int*) &gm_GameTimeHour) >= 0xb && (unsigned short) (*(int*) &gm_GameTimeHour) <= 0x11 &&
-			gm_SnowProbability[(unsigned short) (*(int*) &gm_GameTimeHour)] != 0 &&
-			gm_SnowProbability[(unsigned short) (*(int*) &gm_GameTimeHour) + 1] == 0 && gm_GameTimeMinute > 0x1e) {
+			gm_HourlyWeatherSlots.samples
+					.weather_effect_strength_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour) - 1] != 0 &&
+			gm_HourlyWeatherSlots.samples
+					.weather_effect_strength_by_hour[(unsigned short) (*(int*) &gm_GameTimeHour)] == 0 &&
+			gm_GameTimeMinute > 0x1e) {
 			if (gm_RandomMod(0x80) > 0x60 && (*(int*) &SonnenstrahlenObjekt) == 0) {
 				CreateSonnenstrahlen();
 			}

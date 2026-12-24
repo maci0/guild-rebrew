@@ -1370,7 +1370,6 @@ VAR _sv_SelectedObjekt, 0x7e431c
 VAR _sv_ActiveSceneCharacter, 0x7e4320
 VAR _d3_LastDaylightTimelinePos, 0x7e4380
 VAR _gm_TownWeatherChance, 0x7e43a0
-VAR _gm_SnowProbability, 0x7e43a4
 VAR _d3_SkyLayers, 0x7e4540
 VAR _d3_WeatherSkyLayer, 0x7e4544
 VAR _d3_CloudSkyLayer, 0x7e4548
