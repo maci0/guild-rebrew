@@ -47,6 +47,7 @@ order. The clients' units so far:
 | File | GOLD | GOLDTL | Limits |
 | --- | --- | --- | --- |
 | `Units/d3_tools/d3_tools.c` | 0x413b30 to 0x417142 | 0x415310 to 0x418637 | from the one-byte `d3_InflateObjectTree` to the sun rays and vertex buffers |
+| `Units/dd_vesa/Dd_vesa.c` | 0x418ce0 to 0x41ebb2 | none | from the 3D sound sources to the scaling of surfaces |
 | `Units/Msx/msx.c` | 0x423770 to 0x424502 | 0x41fa10 to 0x420892 | from the video list to `net.c` |
 | `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
 | `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |

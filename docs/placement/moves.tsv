@@ -3537,3 +3537,37 @@ src/Develop/Units/d3/d3_UpdateRain.c	src/Develop/Units/d3_tools/d3_tools.c	moved
 src/Develop/Units/d3/d3_UpdateParticleSystem.c	src/Develop/Units/d3_tools/d3_tools.c	moved	proven	d3_UpdateParticleSystem	unit d3_tools.c: run between functions with d3t: tags or citing d3_tools.c, and their edition twins
 src/Develop/Units/d3/d3_CreateObjectParticleEffect.c	src/Develop/Units/d3_tools/d3_tools.c	moved	proven	d3_CreateObjectParticleEffect	unit d3_tools.c: run between functions with d3t: tags or citing d3_tools.c, and their edition twins
 src/Develop/Units/d3/d3_UpdateLensFlareParticles.c	src/Develop/Units/d3_tools/d3_tools.c	moved	proven	d3_UpdateLensFlareParticles	unit d3_tools.c: run between functions with d3t: tags or citing d3_tools.c, and their edition twins
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_BuildGlyphIndexTable	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_RestoreAllSurfacesIfActive	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_ReleaseDisplayResources	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_EnumDriversCallback	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_ExtractDeviceCaps	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_GetBitDepthFlag	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_EnumDevicesCallback	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3_FormatGuid	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3_ParseGuid	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_SelectDeviceDialogProc	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_ShowDeviceSelectionDialog	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_SelectDirectDrawDriver	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_SetSoftwareClipRect	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_EnumVideoModesCallback	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_EnumerateDisplayModes	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_LockPrimarySurface	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3_LockSurface	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_LockDrawingBuffer	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_LockDrawingBufferWithWait	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_UnlockDrawingBuffer	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_FillSurfaceRect	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3_ClearSoftwareViewport	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_PresentDrawingBuffer	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d2_PackColorForPixelFormat	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	gfx_UnpackPixelRgb	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_ReleaseSurface	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3_UnlockSurface	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_DrawLine16	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_DrawLine	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_GetPixelMaskShifts	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_BuildPixelChannelTables	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_Dd_vesa.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_SetSurfaceStringTag	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/dd_vesa/dd_InitDisplayMode.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	dd_InitDisplayMode	unit Dd_vesa.c: run between functions citing Dd_vesa.c
+src/Develop/Units/d3/d3d_LogResultError.c	src/Develop/Units/dd_vesa/Dd_vesa.c	moved	proven	d3d_LogResultError	unit Dd_vesa.c: run between functions citing Dd_vesa.c

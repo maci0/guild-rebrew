@@ -5,7 +5,7 @@
 extern void* d3d_Device;
 extern int d3d_LastResult;
 
-int d3d_LogResultError(char* source, int line, char* expression);
+void d3d_LogResultError(char* source, int line, char* expression);
 void d3d_EndScene(void);
 void d3_PrecacheObjectTextures(char* object);
 #ifndef REBREW_SERVER
