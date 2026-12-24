@@ -22,11 +22,12 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	int left_top_vertex, left_bottom_vertex, right_top_vertex, right_bottom_vertex, y1, y2, start_scanline,
 		left_edge_ends_first, scanline_count;
 	unsigned char uses_8bit_rows;
+	int edge_height;
 
 	texture_limit_fixed = size << 16;
 	top_y_fixed = size << 16;
 	if ((((float**) face)[0][5] - ((float**) face)[2][5]) * (((float**) face)[0][4] - ((float**) face)[1][4]) <
-		(((float**) face)[0][5] - ((float**) face)[1][5]) * (((float**) face)[0][4] - ((float**) face)[2][4])) {
+		((((float**) face)[0][5] - ((float**) face)[1][5]) * (((float**) face)[0][4] - ((float**) face)[2][4]))) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}
@@ -53,39 +54,36 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 			}
 		}
 	}
-	texture_limit_fixed--;
 	for (i = 0; i < 3; i++) {
-		if (d3_RasterVertexX[i] < 0 || d3_RasterVertexX[i] > texture_limit_fixed || d3_RasterVertexY[i] < 0 ||
-			d3_RasterVertexY[i] > texture_limit_fixed) {
+		if (d3_RasterVertexX[i] < 0 || d3_RasterVertexX[i] > texture_limit_fixed - 1 || d3_RasterVertexY[i] < 0 ||
+			d3_RasterVertexY[i] > texture_limit_fixed - 1) {
 			goto exit_func;
 		}
 	}
 	t1 = NEXT_VERTEX_INDEX(top_vertex_index);
-	if (d3_RasterVertexY[t1] != top_y_fixed) {
-		if (d3_RasterVertexY[PREVIOUS_VERTEX_INDEX(top_vertex_index)] == top_y_fixed) {
-			left_top_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
-			left_bottom_vertex = PREVIOUS_VERTEX_INDEX(left_top_vertex);
-			right_top_vertex = top_vertex_index;
-			right_bottom_vertex = t1;
-		}
-		else {
-			left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
-			left_top_vertex = top_vertex_index;
-			right_top_vertex = top_vertex_index;
-			right_bottom_vertex = t1;
-		}
-	}
-	else {
+	if (d3_RasterVertexY[t1] == top_y_fixed) {
 		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
 		left_top_vertex = top_vertex_index;
 		right_top_vertex = t1;
 		right_bottom_vertex = NEXT_VERTEX_INDEX(t1);
 	}
-	if (d3_RasterVertexY[left_bottom_vertex] - d3_RasterVertexY[left_top_vertex] <= 0) {
+	else if (d3_RasterVertexY[PREVIOUS_VERTEX_INDEX(top_vertex_index)] == top_y_fixed) {
+		left_top_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(left_top_vertex);
+		right_top_vertex = top_vertex_index;
+		right_bottom_vertex = t1;
+	}
+	else {
+		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+		left_top_vertex = top_vertex_index;
+		right_top_vertex = top_vertex_index;
+		right_bottom_vertex = t1;
+	}
+	if ((edge_height = d3_RasterVertexY[left_bottom_vertex] - d3_RasterVertexY[left_top_vertex]) <= 0) {
 		goto exit_func;
 	}
 	d3_SetupShadowLeftEdgeStep(left_top_vertex, left_bottom_vertex);
-	if (d3_RasterVertexY[right_bottom_vertex] - d3_RasterVertexY[right_top_vertex] <= 0) {
+	if ((edge_height = d3_RasterVertexY[right_bottom_vertex] - d3_RasterVertexY[right_top_vertex]) <= 0) {
 		goto exit_func;
 	}
 	d3_SetupRightEdgeStep(right_top_vertex, right_bottom_vertex);

@@ -21,6 +21,9 @@ typedef struct {
 	unsigned char pad30;
 } TEXTURE_FLAGS;
 
+/* Flag bits of a texture slot, at 0x68. */
+#define SLOT_FLAGS(slot) ((TEXTURE_FLAGS*) &(slot)[0x1a])
+
 /* ADDRESS: GOLDDE 0x00461230 */
 int d3_CreateSceneTexture(
 	char* name,
@@ -36,7 +39,6 @@ int d3_CreateSceneTexture(
 {
 	int* p;
 	volatile char* outIdx;
-	TEXTURE_FLAGS* flags;
 	int bpp;
 	char buf[256];
 
@@ -47,12 +49,12 @@ int d3_CreateSceneTexture(
 	}
 	{
 		{
-			char* dst;
-			dst = (char*) ((void*) outIdx);
+			int len = 4;
+
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) dst;
-				int fill_len_ = 4;
+				char* fill_dst_ = outIdx;
+				int fill_len_ = len;
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -66,8 +68,8 @@ int d3_CreateSceneTexture(
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, dst         ; edi = destination
-				mov ebx, 4           ; ebx = byte count
+				mov edi, outIdx      ; edi = destination
+				mov ebx, len         ; ebx = byte count
 				xor eax, eax         ; fill value 0
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -88,21 +90,21 @@ int d3_CreateSceneTexture(
 		strncpy((char*) p, name, 0x3f);
 		p[0x1d] = texSize;
 		p[0x1e] = texSize;
-		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
-		p[0x1b] = colorKey;
-		flags = (TEXTURE_FLAGS*) &p[0x1a];
 		p[0x11] = 0;
+		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
 		p[0x18] = 0;
+		p[0x1b] = colorKey;
 		p[0x19] = 0;
 		p[0x17] = 0;
 		p[0x16] = 0;
 		p[0x15] = 0;
-		flags->locked = flagBit0;
-		flags->frame_delay = frameDelay;
-		flags->pad01 = 0;
-		flags->alternate_format = (mipFlag != 0 && *(int*) ((int) &d3d_UsedTexFormat + 0x4) == 0) ? 0 : 1;
-		flags->mipmapped = noMipmaps == 0;
-		bpp = flags->alternate_format ? *(int*) ((int) &d3d_UsedTexFormat + 0x28) : *(int*) ((int) &d3d_UsedTexFormat);
+		SLOT_FLAGS(p)->locked = flagBit0;
+		SLOT_FLAGS(p)->frame_delay = frameDelay;
+		SLOT_FLAGS(p)->pad01 = 0;
+		SLOT_FLAGS(p)->alternate_format = (mipFlag != 0 && *(int*) ((int) &d3d_UsedTexFormat + 0x4) == 0) ? 0 : 1;
+		SLOT_FLAGS(p)->mipmapped = noMipmaps == 0;
+		bpp = SLOT_FLAGS(p)->alternate_format ? *(int*) ((int) &d3d_UsedTexFormat + 0x28)
+											  : *(int*) ((int) &d3d_UsedTexFormat);
 		bpp &= 0xff;
 		p[0x10] = 1;
 		((char*) p)[0x7c] = (char) bpp;

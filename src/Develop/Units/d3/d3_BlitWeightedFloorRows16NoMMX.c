@@ -38,8 +38,8 @@ void d3_BlitWeightedFloorRows16NoMMX(char* output, unsigned char* weights, unsig
 						 (unsigned short) d3_FloorBlueTable[a[0]];
 				a += d3_FloorTexelBytes;
 			}
-			sources[0] += d3_FloorSourcePitch;
 			output += d3_FloorOutputPitch;
+			sources[0] += d3_FloorSourcePitch;
 		}
 		return;
 	}

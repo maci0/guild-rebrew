@@ -70643,10 +70643,10 @@ file = "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c"
 name = "d3_BlitWeightedFloorRows16NoMMX"
 symbol = "_d3_BlitWeightedFloorRows16NoMMX"
 kind = "FUNCTION"
-similarity = 38.072289
+similarity = 40.481927
 
 ["GOLD.0x0043eab0".verification]
-source_hash = "ffd0de35f43ddd2647cea2d55411349ad465080261577a8d4005cac22c83d159"
+source_hash = "7e2a782ac00567af09a9252f36b15dc61f4ab1d6ef3ae5725e38a71e92214c54"
 reference_hash = "6f9a0d5dcdb53c9e16f3f3f4f38e2e256682863d695cb167e710faf70611e0d4"
 reference_size = "704"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -70657,15 +70657,15 @@ module = "GOLD"
 va = "0x43eab0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1d6c43b4343b1c07f47f77abcd4584bdffb9b8af6e024d1b4b8d2c388e01c4a4"
-aligned_pairs = 79
+input_hash = "2cfd7c4400101096fb5ddb31ed7f8ebc476317c69bf16a729e068274e8c4a13c"
+aligned_pairs = 84
 target_instructions = 214
 candidate_instructions = 201
 hunks = 36
-similarity = 38.072289
+similarity = 40.481927
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T08:39:19+00:00"
+measured_at = "2026-12-24T11:46:19+00:00"
 
 [["GOLD.0x0043eab0".binding_history]]
 action = "retire"
@@ -92662,10 +92662,10 @@ file = "src/Develop/Units/d3/d3_RasterizeShadowTriangle.c"
 name = "d3_RasterizeShadowTriangle"
 symbol = "_d3_RasterizeShadowTriangle"
 kind = "FUNCTION"
-similarity = 75.177304
+similarity = 85.106382
 
 ["GOLD.0x0045a870".verification]
-source_hash = "7086a5d1385fd56107211e8d7f4e019d3482b9596986778937c61120ce0a0b56"
+source_hash = "2395e3fc57517d573cbb8b0d1bb0473a2ab785500bdf8a065424db7274366da4"
 reference_hash = "ebd881f7f0de6774d5ada2996640917522566806c2fd53865f4aa639ce8479c5"
 reference_size = "735"
 headers_hash = "7b4fea313a632da0a80d3bb2993aa031089cf73ed2aae3ea5b7e19ca9dff0c75"
@@ -92676,15 +92676,15 @@ module = "GOLD"
 va = "0x45a870"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1687dce2ce3e03eafcd719d94c6cdd43cc2d553cbf64b41b99a3126af86bed8d"
-aligned_pairs = 159
+input_hash = "0102b3fb87ca9d21e29754182d2dd5abc187a63768ebb84b073f2e4bbaea2509"
+aligned_pairs = 180
 target_instructions = 212
 candidate_instructions = 211
-hunks = 32
-similarity = 75.177304
+hunks = 20
+similarity = 85.106382
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T08:47:42+00:00"
+measured_at = "2026-12-24T11:46:37+00:00"
 
 [["GOLD.0x0045a870".binding_history]]
 action = "retire"
@@ -99679,37 +99679,37 @@ updated_by = "test"
 
 ["GOLD.0x00461220"]
 size = 377
-status = "STUB"
+status = "RELOC"
 blocker = "The body falls short of the native texture setup; graded similarity 85%, the candidate matches fewer than 3/5 of the bytes in place."
 updated_by = "test"
-updated_at = "2026-12-23T13:14:43+00:00"
+updated_at = "2026-12-24T11:46:28+00:00"
 file = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
 name = "d3_CreateSceneTexture"
 symbol = "_d3_CreateSceneTexture"
 kind = "FUNCTION"
-similarity = 85.017421
+similarity = 100.0
 
 ["GOLD.0x00461220".verification]
-source_hash = "27d7a178f60e0a21015722fd7533b2ae9e400352cf7eb71e346ffa57207473c0"
+source_hash = "a834fb17893bd78ebd200ff6d13e74a834b5cf5ea9f638f452d77b735d6bad36"
 reference_hash = "ff72b59295d16b2da644510fec284cd563b9e5976c459c235713530f3cb47aa5"
 reference_size = "377"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "f4a49f8e6f4918ecd80f33e87065e7a40011f37cb117b66ba05c4d51cf918fbc"
+compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x461220"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "674a1505e6433d923c1e798f6b3c3835751fcb421b577b896b2c3bfce2df91df"
-aligned_pairs = 122
+input_hash = "3e24907e74f93a53fa4d442a45cfd919d68191f2c8c7b61a65cc90845dff24c0"
+aligned_pairs = 143
 target_instructions = 143
-candidate_instructions = 144
-hunks = 17
-similarity = 85.017421
-status = "STUB"
+candidate_instructions = 143
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-23T13:14:43+00:00"
+measured_at = "2026-12-24T11:48:23+00:00"
 
 [["GOLD.0x00461220".binding_history]]
 action = "retire"
@@ -99795,6 +99795,11 @@ new_status = "STUB"
 changed_at = "2026-12-23T13:14:43.876814+00:00"
 updated_by = "test"
 
+[["GOLD.0x00461220".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-24T11:46:28.969218+00:00"
+updated_by = "test"
 ["GOLD.0x004613a0"]
 size = 258
 status = "SIZE_MISMATCH"
@@ -133958,10 +133963,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 name = "ai_MeisterTradeAllgemein"
 symbol = "_ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
-similarity = 78.348369
+similarity = 78.375564
 
 ["GOLD.0x0048bc70".verification]
-source_hash = "2efc236ba8cba00a9970b06a45307c3added3b78f885b0be3d2d8e888441f91f"
+source_hash = "6a57515d2a238142d1ee76c09962e09fdb252bb67ac936aa6853cf918371609b"
 reference_hash = "e9215f86943ee5dd186821183daec0593d79bda04f55011f32474879657f8f60"
 reference_size = "4993"
 headers_hash = "e71500d6060dbd9e379269283c08c3a301e2bc4205e031223c1de0f422befbf3"
@@ -133972,15 +133977,15 @@ module = "GOLD"
 va = "0x48bc70"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dcd3a6dc84dd5141543e2a35493ab5098efbb929783a321d005e7c9bfa875d9b"
+input_hash = "cec31e0eb4aeed9071dd3575232441227f5eb93c3409fbb501f3d0ed0ebaa41f"
 aligned_pairs = 1129
 target_instructions = 1446
-candidate_instructions = 1436
+candidate_instructions = 1435
 hunks = 193
-similarity = 78.348369
+similarity = 78.375564
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T09:14:55+00:00"
+measured_at = "2026-12-24T11:46:05+00:00"
 
 [["GOLD.0x0048bc70".binding_history]]
 action = "retire"
@@ -400063,10 +400068,10 @@ file = "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c"
 name = "d3_BlitWeightedFloorRows16NoMMX"
 kind = "FUNCTION"
 symbol = "_d3_BlitWeightedFloorRows16NoMMX"
-similarity = 38.072289
+similarity = 40.481927
 
 ["GOLDDE.0x0043eab0".verification]
-source_hash = "ffd0de35f43ddd2647cea2d55411349ad465080261577a8d4005cac22c83d159"
+source_hash = "7e2a782ac00567af09a9252f36b15dc61f4ab1d6ef3ae5725e38a71e92214c54"
 reference_hash = "6f9a0d5dcdb53c9e16f3f3f4f38e2e256682863d695cb167e710faf70611e0d4"
 reference_size = "704"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -400077,15 +400082,15 @@ module = "GOLDDE"
 va = "0x43eab0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "fd7bd0dc489d7ebbc9a83d8772134ef5882f23b525ca3bc4ff06920435ce143f"
-aligned_pairs = 79
+input_hash = "6b129aa4db889defbfc0e78e7c8d9ecd7f87f00d83a0a07eedebd8655a3fab0a"
+aligned_pairs = 84
 target_instructions = 214
 candidate_instructions = 201
 hunks = 36
-similarity = 38.072289
+similarity = 40.481927
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T08:39:23+00:00"
+measured_at = "2026-12-24T11:46:23+00:00"
 
 [["GOLDDE.0x0043eab0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -409157,10 +409162,10 @@ file = "src/Develop/Units/d3/d3_RasterizeShadowTriangle.c"
 name = "d3_RasterizeShadowTriangle"
 kind = "FUNCTION"
 symbol = "_d3_RasterizeShadowTriangle"
-similarity = 75.177304
+similarity = 85.106382
 
 ["GOLDDE.0x0045a880".verification]
-source_hash = "7086a5d1385fd56107211e8d7f4e019d3482b9596986778937c61120ce0a0b56"
+source_hash = "2395e3fc57517d573cbb8b0d1bb0473a2ab785500bdf8a065424db7274366da4"
 reference_hash = "d271edee4df12cbfef0e7b8cd47a8b37bc174bee1a95a7e52173f42c80d387e7"
 reference_size = "735"
 headers_hash = "7b4fea313a632da0a80d3bb2993aa031089cf73ed2aae3ea5b7e19ca9dff0c75"
@@ -409171,15 +409176,15 @@ module = "GOLDDE"
 va = "0x45a880"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "50fbe8bdb8d55788762df2cd7c0b034640d3e7156245f5eb16634871ca94b2c5"
-aligned_pairs = 159
+input_hash = "7ce25728c67730dd1000aff692bc377e6900ce966660eb65050599a23e8a78c2"
+aligned_pairs = 180
 target_instructions = 212
 candidate_instructions = 211
-hunks = 32
-similarity = 75.177304
+hunks = 20
+similarity = 85.106382
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T08:47:46+00:00"
+measured_at = "2026-12-24T11:46:41+00:00"
 
 ["GOLDDE.0x0045ab60"]
 size = 45
@@ -411796,37 +411801,37 @@ measured_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x00461230"]
 size = 377
-status = "STUB"
+status = "RELOC"
 blocker = "The body falls short of the native texture setup; graded similarity 85%, the candidate matches fewer than 3/5 of the bytes in place."
 updated_by = "test"
-updated_at = "2026-12-23T13:15:09+00:00"
+updated_at = "2026-12-24T11:46:32+00:00"
 file = "src/Develop/Units/d3/d3_CreateSceneTexture.c"
 name = "d3_CreateSceneTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateSceneTexture"
-similarity = 85.017421
+similarity = 100.0
 
 ["GOLDDE.0x00461230".verification]
-source_hash = "27d7a178f60e0a21015722fd7533b2ae9e400352cf7eb71e346ffa57207473c0"
+source_hash = "a834fb17893bd78ebd200ff6d13e74a834b5cf5ea9f638f452d77b735d6bad36"
 reference_hash = "e4a9a976441bb12379b0cb798e314e4286ce273e1a26a0d989ac145fcbee6288"
 reference_size = "377"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "f4a49f8e6f4918ecd80f33e87065e7a40011f37cb117b66ba05c4d51cf918fbc"
+compiler_hash = "5c0ed04e0a3a4fcb22da7359bee188f69b945c4305b6b04409b7d9b24e4800a4"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x461230"
 context_hash = ""
-defines = "REBREW_GOLDREBREW_GOLDDE"
-input_hash = "b5cfadb7b90e6f2096cf492869a8087f4139b8aa0b2ce1ce89bbe4767c869182"
-aligned_pairs = 122
+defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
+input_hash = "d262bf304357c008259429d93eb38d4216714eb76a2ef6588196a31803c740d8"
+aligned_pairs = 143
 target_instructions = 143
-candidate_instructions = 144
-hunks = 17
-similarity = 85.017421
-status = "STUB"
+candidate_instructions = 143
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-23T13:15:09+00:00"
+measured_at = "2026-12-24T11:48:27+00:00"
 
 [["GOLDDE.0x00461230".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -411846,6 +411851,11 @@ new_status = "STUB"
 changed_at = "2026-12-23T13:15:09.995688+00:00"
 updated_by = "test"
 
+[["GOLDDE.0x00461230".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-24T11:46:32.699133+00:00"
+updated_by = "test"
 ["GOLDDE.0x004613b0"]
 size = 258
 status = "SIZE_MISMATCH"
@@ -423997,10 +424007,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 name = "ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
 symbol = "_ai_MeisterTradeAllgemein"
-similarity = 78.348369
+similarity = 78.375564
 
 ["GOLDDE.0x0048bc80".verification]
-source_hash = "2efc236ba8cba00a9970b06a45307c3added3b78f885b0be3d2d8e888441f91f"
+source_hash = "6a57515d2a238142d1ee76c09962e09fdb252bb67ac936aa6853cf918371609b"
 reference_hash = "ba450d55c8ffae9a3a3c0a1df41e200ef4190b73b2cd4369884de2f2444af67f"
 reference_size = "4993"
 headers_hash = "e71500d6060dbd9e379269283c08c3a301e2bc4205e031223c1de0f422befbf3"
@@ -424011,15 +424021,15 @@ module = "GOLDDE"
 va = "0x48bc80"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "429b37fd686b01103ac9fa2fed6d195a5751fad4ca977f3ac3e3aee1c7ac5e90"
+input_hash = "2d952a48171e8b04eac47a11dfecb2d4031d2f09a7ca959e5cbd8041879c7118"
 aligned_pairs = 1129
 target_instructions = 1446
-candidate_instructions = 1436
+candidate_instructions = 1435
 hunks = 193
-similarity = 78.348369
+similarity = 78.375564
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T09:15:00+00:00"
+measured_at = "2026-12-24T11:46:09+00:00"
 
 ["GOLDDE.0x0048d010"]
 size = 2046
@@ -583566,10 +583576,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 name = "ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
 symbol = "_ai_MeisterTradeAllgemein"
-similarity = 78.348369
+similarity = 78.375564
 
 ["GOLDDETL.0x0047a0f0".verification]
-source_hash = "2efc236ba8cba00a9970b06a45307c3added3b78f885b0be3d2d8e888441f91f"
+source_hash = "6a57515d2a238142d1ee76c09962e09fdb252bb67ac936aa6853cf918371609b"
 reference_hash = "05f4017613c9adaad2318d6cc23fc864ee1d34f97e1bb64df2188f8b341b14a8"
 reference_size = "4993"
 headers_hash = "e71500d6060dbd9e379269283c08c3a301e2bc4205e031223c1de0f422befbf3"
@@ -583580,15 +583590,15 @@ module = "GOLDDETL"
 va = "0x47a0f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "7629045b263d7c8d6a2240211a79a7e468f5302381abe7ca4f17e1960f21efb4"
+input_hash = "bafdccc503442c33ab6e7641ab4f1c8f0c08348e1a25779cd2dbd911cbfc744a"
 aligned_pairs = 1129
 target_instructions = 1446
-candidate_instructions = 1436
+candidate_instructions = 1435
 hunks = 193
-similarity = 78.348369
+similarity = 78.375564
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T09:15:05+00:00"
+measured_at = "2026-12-24T11:46:13+00:00"
 
 ["GOLDDETL.0x0047b480"]
 size = 2046
@@ -810267,10 +810277,10 @@ name = "ai_MeisterTradeAllgemein"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 symbol = "_ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
-similarity = 78.348369
+similarity = 78.375564
 
 ["GOLDTL.0x0048b220".verification]
-source_hash = "2efc236ba8cba00a9970b06a45307c3added3b78f885b0be3d2d8e888441f91f"
+source_hash = "6a57515d2a238142d1ee76c09962e09fdb252bb67ac936aa6853cf918371609b"
 reference_hash = "8bc486642c358ad0f07184c79383e48d0ead2827bc9c75cc6924a0a218011bf5"
 reference_size = "4993"
 headers_hash = "e71500d6060dbd9e379269283c08c3a301e2bc4205e031223c1de0f422befbf3"
@@ -810281,15 +810291,15 @@ module = "GOLDTL"
 va = "0x48b220"
 context_hash = ""
 defines = "(none)"
-input_hash = "846f8f9db0a8fc6194255d28285c505a0993b1cba0cbca60c16f4270aedefd11"
+input_hash = "f18d5a813a0340e6716c9e70d95bcf6b1cd503bd9342f5265ef43625b763b4d0"
 aligned_pairs = 1129
 target_instructions = 1446
-candidate_instructions = 1436
+candidate_instructions = 1435
 hunks = 193
-similarity = 78.348369
+similarity = 78.375564
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T09:14:49+00:00"
+measured_at = "2026-12-24T11:46:01+00:00"
 
 [["GOLDTL.0x0048b220".status_history]]
 old_status = "STUB"
@@ -1370849,11 +1370859,11 @@ source_hash = "9976d2ab465e7f0d9e856f8269ef04f948d6ae2b85efdb0e30f644cd15f0a337"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSceneTexture.c".d3_CreateSceneTexture.GOLD]
-source_hash = "daf313bfd0bfe4aa3c9c9a4d27b79914eac53b228729fba6da03ebd3bbba1302"
+source_hash = "f6c3dab7753b3488d08f72a0a190a29530a97f853f99eb951da46bf29f49bd4e"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461259, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSceneTexture.c".d3_CreateSceneTexture.GOLDDE]
-source_hash = "daf313bfd0bfe4aa3c9c9a4d27b79914eac53b228729fba6da03ebd3bbba1302"
+source_hash = "f6c3dab7753b3488d08f72a0a190a29530a97f853f99eb951da46bf29f49bd4e"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x461269, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_FindAnimByName.c".d3_CreateMorphAnimation.GOLD]
@@ -1370873,11 +1370883,11 @@ source_hash = "e733aed415608b41910914dbfad46736f26d38dde3235f5a201f269d009d7731"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43fb2a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_GetTerrainSurfaceType.c".d3_ResampleTerrainSupermap.GOLD]
-source_hash = "6a1100d1ef339526e5520175e59b6af2d29117739f5935aea35acf2ea31316b2"
+source_hash = "6a2ab858486f5718c5d0144fa456eedb8a6c5963dbb1cd6d6f9a526b790148eb"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45dd39, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_GetTerrainSurfaceType.c".d3_ResampleTerrainSupermap.GOLDDE]
-source_hash = "6a1100d1ef339526e5520175e59b6af2d29117739f5935aea35acf2ea31316b2"
+source_hash = "6a2ab858486f5718c5d0144fa456eedb8a6c5963dbb1cd6d6f9a526b790148eb"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45dd49, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_InitFloorTileCache.c".d3_InitFloorTileCache.GOLD]
@@ -1370921,11 +1370931,11 @@ source_hash = "32a7d19ba0825ca9c3c81264c339c8b2c7ffd678476bf76a7c60b1205a02f34c"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4418a8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".d3_LoadFloorPatchFromSpec.GOLD]
-source_hash = "962b50830064666571123e1f61309c1dffdcde2775c8720adb8af1b0c1d0d721"
+source_hash = "da27bec9acdd3455c230ac0635e706c0dc14ffbf3543d3a37704b3a624b2b87d"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".d3_LoadFloorPatchFromSpec.GOLDDE]
-source_hash = "962b50830064666571123e1f61309c1dffdcde2775c8720adb8af1b0c1d0d721"
+source_hash = "da27bec9acdd3455c230ac0635e706c0dc14ffbf3543d3a37704b3a624b2b87d"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDriversCallback.GOLD]
@@ -1371291,11 +1371301,11 @@ evidence = "This edition does not compile the assembly: both fills are in the RE
 source_hash = "0ef4ffee898b7b2b351c835837dc878c47bcd32b3214516fb852493848766176"
 evidence = "This edition does not compile the assembly: both fills are in the REBREW_GOLD branch of the shared definition. The native T&L body has no block fill and its branch is C only."
 [source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_CreateOutline.GOLD]
-source_hash = "602e8763da024862747f44aac75c4c80d0d3fb9cbf4617ced9d082db7e0096fd"
+source_hash = "aaec6b8dcebb3584cbbcce8e97333737c8e2800b23a1d8bfa5012c75cebd2880"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45490e, 0x454b3c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_CreateOutline.GOLDDE]
-source_hash = "602e8763da024862747f44aac75c4c80d0d3fb9cbf4617ced9d082db7e0096fd"
+source_hash = "aaec6b8dcebb3584cbbcce8e97333737c8e2800b23a1d8bfa5012c75cebd2880"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x45491e, 0x454b4c, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c".d3_AllocMaterialClipBuffer.GOLD]
 source_hash = "f80bd818f783b6e6b86b25e0c99ac95373da113e5f2650030e4b6b387e383e0a"

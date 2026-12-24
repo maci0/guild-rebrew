@@ -293,14 +293,9 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					if (price <= gm_GetStorageSlotCapacity(anfrage, lauf->id) * 3 / 4) {
 						continue;
 					}
-					zwischen = price / 4;
-					if (zwischen < 5) {
-						zwischen = 5;
-					}
+					zwischen = ((price / 4) < 5) ? 5 : (price / 4);
+					price = (zwischen < price) ? zwischen : price;
 					lauf->qty44 = zwischen;
-					if (zwischen < price) {
-						price = zwischen;
-					}
 					lauf->qty44 = price;
 					if (((char*) besitzer) == *(char**) TRADE_MARKET) {
 						sprintf(
