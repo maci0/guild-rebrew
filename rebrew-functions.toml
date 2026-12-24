@@ -79037,13 +79037,14 @@ updated_by = "test"
 size = 3432
 status = "RELOC"
 note = "Goal72 rd_object name attested by directly referenced native diagnostic; recursive four-argument scene-object reader, pointer/NULL result. Kuna omits main switch; no C adopted. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "test"
-updated_at = "2026-12-23T10:02:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/rd_object.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:39:58+00:00"
+file = "src/Develop/Units/d3/rd_object.c"
 name = "rd_object"
 symbol = "_rd_object"
 kind = "FUNCTION"
 similarity = 96.655017
+moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
 
 ["GOLD.0x0044abb0".verification]
 source_hash = "b0342c7c91750442dccb1678cfbb9b5bce48479820e1b7b94a81838f33c506fe"
@@ -180015,12 +180016,13 @@ kind = "FUNCTION"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T20:41:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 symbol = "_m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 name = "m_UnlinkAndFreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
 
 ["GOLD.0x004bd9b0".verification]
 source_hash = "bae7e5e94a034748adea63ab846fe1e745b65ace20eaf9c4ca1f16fbbf0b1520"
@@ -184307,13 +184309,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c2510"]
 size = 590
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:09:16+00:00"
-file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 name = "d3snd_PrepareVoiceSample"
 symbol = "_d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 
 ["GOLD.0x004c2510".verification]
 source_hash = "35af8a3c183c5acd85c558742c60ec05c852b5ec8d5bf817ad310bcbe6b5a719"
@@ -404372,13 +404375,14 @@ measured_at = "2026-12-22T17:24:05+00:00"
 ["GOLDDE.0x0044abb0"]
 size = 3432
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T10:47:12+00:00"
-file = "src/Develop/DieGildeAddOn/game/rd_object.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:39:58+00:00"
+file = "src/Develop/Units/d3/rd_object.c"
 name = "rd_object"
 kind = "FUNCTION"
 symbol = "_rd_object"
 similarity = 96.655017
+moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
 
 ["GOLDDE.0x0044abb0".verification]
 source_hash = "b0342c7c91750442dccb1678cfbb9b5bce48479820e1b7b94a81838f33c506fe"
@@ -445132,13 +445136,14 @@ measured_at = "2026-12-22T22:04:15+00:00"
 ["GOLDDE.0x004bd9b0"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 name = "m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 symbol = "_m_UnlinkAndFreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
 
 ["GOLDDE.0x004bd9b0".verification]
 source_hash = "bae7e5e94a034748adea63ab846fe1e745b65ace20eaf9c4ca1f16fbbf0b1520"
@@ -446641,13 +446646,14 @@ measured_at = "2026-12-24T18:36:44+00:00"
 ["GOLDDE.0x004c2510"]
 size = 590
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:09:37+00:00"
-file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 name = "d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
 symbol = "_d3snd_PrepareVoiceSample"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 
 ["GOLDDE.0x004c2510".verification]
 source_hash = "35af8a3c183c5acd85c558742c60ec05c852b5ec8d5bf817ad310bcbe6b5a719"
@@ -564360,13 +564366,14 @@ measured_at = "2026-12-19T08:03:20+00:00"
 ["GOLDDETL.0x0043e890"]
 size = 3348
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/DieGildeAddOn/game/rd_object.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:39:58+00:00"
+file = "src/Develop/Units/d3/rd_object.c"
 name = "rd_object"
 kind = "FUNCTION"
 symbol = "_rd_object"
 similarity = 96.629213
+moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
 
 ["GOLDDETL.0x0043e890".verification]
 source_hash = "b0342c7c91750442dccb1678cfbb9b5bce48479820e1b7b94a81838f33c506fe"
@@ -606005,13 +606012,14 @@ measured_at = "2026-12-22T22:04:31+00:00"
 ["GOLDDETL.0x004abdd0"]
 size = 45
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 name = "m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 symbol = "_m_UnlinkAndFreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
 
 ["GOLDDETL.0x004abdd0".verification]
 source_hash = "bae7e5e94a034748adea63ab846fe1e745b65ace20eaf9c4ca1f16fbbf0b1520"
@@ -607611,13 +607619,14 @@ measured_at = "2026-12-24T18:36:50+00:00"
 ["GOLDDETL.0x004b0890"]
 size = 590
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:09:50+00:00"
-file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 name = "d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
 symbol = "_d3snd_PrepareVoiceSample"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 
 ["GOLDDETL.0x004b0890".verification]
 source_hash = "35af8a3c183c5acd85c558742c60ec05c852b5ec8d5bf817ad310bcbe6b5a719"
@@ -766594,12 +766603,13 @@ size = 3348
 status = "RELOC"
 note = "Goal72 rd_object name attested by directly referenced native diagnostic; recursive four-argument scene-object reader, pointer/NULL result. Kuna omits main switch; no C adopted. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_at = "2026-12-24T20:39:58+00:00"
 name = "rd_object"
-file = "src/Develop/DieGildeAddOn/game/rd_object.c"
+file = "src/Develop/Units/d3/rd_object.c"
 symbol = "_rd_object"
 kind = "FUNCTION"
 similarity = 96.728016
+moved_from = "src/Develop/DieGildeAddOn/game/rd_object.c"
 
 ["GOLDTL.0x00447110".verification]
 source_hash = "b0342c7c91750442dccb1678cfbb9b5bce48479820e1b7b94a81838f33c506fe"
@@ -838842,12 +838852,13 @@ measured_at = "2026-12-22T22:03:29+00:00"
 size = 45
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
+updated_at = "2026-12-24T20:41:07+00:00"
+file = "src/Develop/DieGildeAddOn/game/m_UnlinkAndFreeNode.c"
 symbol = "_m_UnlinkAndFreeNode"
 kind = "FUNCTION"
 name = "m_UnlinkAndFreeNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c"
 
 ["GOLDTL.0x004be250".verification]
 source_hash = "bae7e5e94a034748adea63ab846fe1e745b65ace20eaf9c4ca1f16fbbf0b1520"
@@ -840898,13 +840909,14 @@ measured_at = "2026-12-24T18:36:20+00:00"
 ["GOLDTL.0x004c2de0"]
 size = 590
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T06:09:00+00:00"
-file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:41:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PrepareVoiceSample.c"
 symbol = "_d3snd_PrepareVoiceSample"
 name = "d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 
 ["GOLDTL.0x004c2de0".verification]
 source_hash = "35af8a3c183c5acd85c558742c60ec05c852b5ec8d5bf817ad310bcbe6b5a719"
