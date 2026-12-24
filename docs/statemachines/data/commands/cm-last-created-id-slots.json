@@ -20,7 +20,7 @@
       "module": "GOLDTL",
       "va": "0x004c4dc0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_free_entity.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_ExAllocSpieler",
@@ -132,8 +132,8 @@
       "actions": [
         "last_spieler = new_id"
       ],
-      "doc": "A new person was created. Later commands can call it -2. Also command.c:3643 (client Spieler) and command.c:7177 (character).",
-      "src": "command.c:3591"
+      "doc": "A new person was created. Later commands can call it -2. Also command.c:9325 (client Spieler) and command.c:13934 (character).",
+      "src": "command.c:9244"
     },
     {
       "from": "*",
@@ -142,8 +142,8 @@
       "actions": [
         "last_gebaeude = new_id"
       ],
-      "doc": "A new building or room was created. Later commands can call it -3. Also command.c:7278 (cm_ExCreateGeb).",
-      "src": "command.c:3524"
+      "doc": "A new building or room was created. Later commands can call it -3. Also command.c:14155 (cm_ExCreateGeb).",
+      "src": "command.c:9194"
     },
     {
       "from": "*",
@@ -152,8 +152,8 @@
       "actions": [
         "last_objekt = new_id"
       ],
-      "doc": "A new object was created. Later commands can call it -4. Also command.c:4280 (object created at the destination by cm_ExSellObjekt), command.c:6617 (sermon topic object) and command.c:7954 (war event object).",
-      "src": "command.c:5064"
+      "doc": "A new object was created. Later commands can call it -4. Also command.c:9764 (object created at the destination by cm_ExSellObjekt), command.c:13049 (sermon topic object) and command.c:15046 (war event object).",
+      "src": "command.c:10982"
     },
     {
       "from": "empty",
@@ -162,7 +162,7 @@
       "actions": [
         "resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field"
       ],
-      "src": "command.c:1993",
+      "src": "command.c:2177",
       "doc": "A command refers to a record by placeholder before anything was created. It gets a stale value."
     },
     {
@@ -172,13 +172,13 @@
       "actions": [
         "resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field"
       ],
-      "src": "command.c:1993",
+      "src": "command.c:2177",
       "doc": "A command refers to 'the one just created' and gets the real id. Ordinary ids pass through."
     }
   ],
   "notes": [
-    "The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1994-2001).",
-    "The client twin uses three globals instead (cm_free_entity.c:13-25).",
+    "The server indexes the slot by packet byte 3, the sender's connection slot (command.c:2178-2185).",
+    "The client twin uses three globals instead (command.c:3235-3247).",
     "cm_DistributeStartingWares relies on this: it sends the credit transfer for a new figure with target -2 right after the allocation request.",
     "The server slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset. The client keeps its three globals in the saved command queue: ls_LoadCommandQueue sets cm_LastEntityId to 0 and then reads all three from the save (GOLDTL 0x00525563 to 0x0052559d)."
   ]

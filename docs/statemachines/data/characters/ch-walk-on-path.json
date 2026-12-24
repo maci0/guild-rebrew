@@ -478,7 +478,7 @@
   "notes": [
     "No reconstructed C file sets flags 0x20 or 0x40 of +0x160. They are modeled as external events.",
     "ch_WalkOnPath.c:138 to 174 handle +0x104 == 0 after the start attempt: without an animation the entry is removed, with a foreign animation the call returns. ch_BuildWalkPath zeroes +0x70, so this was not reached in the paths traced here.",
-    "Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and the two constants g_6629b4 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.",
+    "Walk animation speed (+0x60) per call: speed_scale * +0x1a0 * +0x1a4 * factor, factor 1.7 or 1.9 for slow walkers (flag 0x8 at +4) and 2.2 or 2.5 otherwise; the larger factor applies on cell types 6 and 0xb. Cell types 0 and 0xd leave the speed unchanged.",
     "The speed ramp +0x1a4 grows by 0.01 per call up to 1.0. ch_ReplanBlockedPath lowers it near blockers.",
     "ch_SceneDebugSwitch makes every removal path set flag 0x8 on the character.",
     "GOLD reads the model field at +0x200 where GOLDTL and GOLDDETL read +0x204."

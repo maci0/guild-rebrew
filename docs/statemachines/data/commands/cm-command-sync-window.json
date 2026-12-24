@@ -13,21 +13,21 @@
       "module": "GOLDTL",
       "va": "0x004c44a0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_BeginCommandSync.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_EndCommandSync",
       "module": "GOLDTL",
       "va": "0x004c44b0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_EndCommandSync.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_AreQueuedCommandsDone",
       "module": "GOLDTL",
       "va": "0x004c44c0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_AreQueuedCommandsDone.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     }
   ],
   "variables": [
@@ -124,7 +124,7 @@
         "pending = 0",
         "failed = 0"
       ],
-      "src": "cm_BeginCommandSync.c:11",
+      "src": "command.c:2562",
       "doc": "Game code starts a batch of commands and wants to know when all of them are done."
     },
     {
@@ -135,7 +135,7 @@
         "pending = 0",
         "failed = 0"
       ],
-      "src": "cm_BeginCommandSync.c:11",
+      "src": "command.c:2562",
       "doc": "A caller starts the next batch."
     },
     {
@@ -146,7 +146,7 @@
         "pending = 0",
         "failed = 0"
       ],
-      "src": "cm_BeginCommandSync.c:11",
+      "src": "command.c:2562",
       "doc": "A caller starts a new batch after a failed one."
     },
     {
@@ -156,14 +156,14 @@
       "actions": [
         "pending++"
       ],
-      "src": "cm_EnqueueClientPacket.c:57",
+      "src": "command.c:2510",
       "doc": "A command is queued inside the batch."
     },
     {
       "from": "open",
       "to": "sealed",
       "event": "end",
-      "src": "cm_EndCommandSync.c:11",
+      "src": "command.c:2572",
       "doc": "The caller has queued everything and closes the batch."
     },
     {
@@ -174,7 +174,7 @@
       "actions": [
         "pending--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:148",
+      "src": "command.c:3077",
       "doc": "One command of the batch came back and was applied."
     },
     {
@@ -186,7 +186,7 @@
         "pending--",
         "failed = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:149",
+      "src": "command.c:3078",
       "doc": "One command of the batch came back refused."
     },
     {
@@ -197,7 +197,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_AreQueuedCommandsDone.c:23",
+      "src": "command.c:2593",
       "doc": "The caller asks and is told to keep waiting."
     },
     {
@@ -208,7 +208,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "cm_AreQueuedCommandsDone.c:26",
+      "src": "command.c:2596",
       "doc": "The caller asks. Everything is back but something was refused."
     },
     {
@@ -218,7 +218,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_AreQueuedCommandsDone.c:33",
+      "src": "command.c:2603",
       "doc": "The caller asks. Everything is back and was applied."
     }
   ],

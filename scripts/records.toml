@@ -382,7 +382,6 @@ seed_params = [
 # - ai_CalcMeisterLager.c: GoldTL/GoldDETL 715->710 register allocation drift
 # - spiel.c: known MSVC 6.0 typedef-sensitive TU across server/client builds
 skip_files = [
-    "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
     "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/game/gm_ChangePlayerIdentityImpl.c",
@@ -486,7 +485,6 @@ seed_params = [
     "gv_FindLowestCostSlot:0",
     "gv_SaveGraveyardField:1",
     "gv_UpgradeField:0",
-    "gv_fio_SaveGraveyardData:1",
     "he_ApplyBuildingAura:0",
     "he_NotifyDomizilAccident:2",
     "he_NotifyDomizilEvent:2",
@@ -678,7 +676,7 @@ table_struct_types = []
 producer_functions = [
     "gv_FindSlotEntryFiltered",
     "gv_GetSlotEntry",
-    "gv_FindWorkerSlot",
+    "gv_LookupWorkerSlot",
 ]
 
 [records.gv_slot_entry.field_records]
@@ -940,7 +938,7 @@ producer_functions = [
     "d3_FindSceneObjectByPtrOrName",
     "d3_FindSceneObjectByName",
     "d3_CreateSceneModelObject",
-    "d3_GetSceneEntry",
+    "lb_GetPlayerRecord",
 ]
 seed_params = [
     "d3_AccumulateAnimDelta:0",

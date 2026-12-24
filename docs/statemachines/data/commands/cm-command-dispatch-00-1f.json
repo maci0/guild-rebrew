@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x004c4b00",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "client command table (data, 106 handler pointers)",
@@ -285,14 +285,14 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2057"
+      "src": "command.c:2228"
     },
     {
       "from": "c00",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -314,14 +314,14 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2058"
+      "src": "command.c:2229"
     },
     {
       "from": "c01",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -343,14 +343,14 @@
         "cm_RejectCommand"
       ],
       "doc": "The server reports failure for this packet, so it goes back to its sender only and no other player sees it.",
-      "src": "command.c:2059"
+      "src": "command.c:2230"
     },
     {
       "from": "c02",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -372,14 +372,14 @@
         "cm_ChkCommandType"
       ],
       "doc": "cm_ChkCommandType returns 1 for type 0x03 and logs \"Invalid Commandtype in Execution\". The server then sends the packet back to its sender only, as type 0x02, instead of relaying it.",
-      "src": "command.c:2060"
+      "src": "command.c:2231"
     },
     {
       "from": "c03",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -401,14 +401,14 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2061"
+      "src": "command.c:2232"
     },
     {
       "from": "c04",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -430,14 +430,14 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2062"
+      "src": "command.c:2233"
     },
     {
       "from": "c05",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -459,14 +459,14 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2063"
+      "src": "command.c:2233"
     },
     {
       "from": "c06",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -488,14 +488,14 @@
         "cm_ChkCommandType"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChkCommandType only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2064"
+      "src": "command.c:2233"
     },
     {
       "from": "c07",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -517,14 +517,14 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2065"
+      "src": "command.c:2233"
     },
     {
       "from": "c08",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -546,14 +546,14 @@
         "cm_MarkAndReturn"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_MarkAndReturn only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2066"
+      "src": "command.c:2233"
     },
     {
       "from": "c09",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -575,14 +575,14 @@
         "cm_ExAllocRaum"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocRaum), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Raum (room) or Gebaeude (building) record. The new id is remembered so later commands of the same batch can refer to it as -3.",
-      "src": "command.c:2067"
+      "src": "command.c:2233"
     },
     {
       "from": "c0a",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -604,14 +604,14 @@
         "cm_ExAllocSpieler"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Spieler record, the game's word for any person: dynasty member, worker or townsman. The new id is remembered as -2.",
-      "src": "command.c:2068"
+      "src": "command.c:2233"
     },
     {
       "from": "c0b",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -633,14 +633,14 @@
         "cm_ExAllocClientSpieler"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocClientSpieler), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates the Spieler record of a connected human player's own character.",
-      "src": "command.c:2069"
+      "src": "command.c:2233"
     },
     {
       "from": "c0c",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -666,14 +666,14 @@
         "gm_ChangePlayerIdentityImpl"
       ],
       "doc": "The server applies the change to its own copy of the world with gm_ChangePlayerIdentityImpl. The handler returns success even when that fails (it only logs \"cm_ExChangePlayerIdentity() failed\"), so the packet is always relayed.",
-      "src": "command.c:2070"
+      "src": "command.c:2233"
     },
     {
       "from": "c0d",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -695,14 +695,14 @@
         "cm_ExFree"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a building (gm_FreeGebaeude on the client, gm_CleanupBuildingEntity on the server) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
-      "src": "command.c:2071"
+      "src": "command.c:2233"
     },
     {
       "from": "c0e",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -724,14 +724,14 @@
         "cm_ExMoveCredits"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExMoveCredits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money: takes the amount from the paying owner and gives it to the receiving owner. Fails when the payer does not have enough.",
-      "src": "command.c:2072"
+      "src": "command.c:2233"
     },
     {
       "from": "c0f",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -753,14 +753,14 @@
         "cm_ExTransferCurrencyNoKill"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExTransferCurrencyNoKill), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves money like 0x0f but subtracts with gm_SubObjectNoKill, which keeps the payer's money record alive when it reaches zero.",
-      "src": "command.c:2073"
+      "src": "command.c:2233"
     },
     {
       "from": "c10",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -782,14 +782,14 @@
         "cm_ExSellObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSellObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Sells or hands over wares: moves a number of items from one owner to another and pays the price the other way.",
-      "src": "command.c:2074"
+      "src": "command.c:2233"
     },
     {
       "from": "c11",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -811,14 +811,14 @@
         "cm_ExProdObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExProdObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Runs one production step in a workshop storage: consumes raw materials and adds the product.",
-      "src": "command.c:2075"
+      "src": "command.c:2233"
     },
     {
       "from": "c12",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -840,14 +840,14 @@
         "cm_ExMoveObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExMoveObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an item from one storage or inventory slot to another.",
-      "src": "command.c:2076"
+      "src": "command.c:2233"
     },
     {
       "from": "c13",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -869,14 +869,14 @@
         "cm_ExClearLagerslot"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExClearLagerslot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Empties one Lagerslot (storage slot).",
-      "src": "command.c:2077"
+      "src": "command.c:2233"
     },
     {
       "from": "c14",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -898,14 +898,14 @@
         "cm_ExAllocObjekt"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocObjekt), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an Objekt (item or ware) in an owner's possession. The new id is remembered as -4.",
-      "src": "command.c:2078"
+      "src": "command.c:2233"
     },
     {
       "from": "c15",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -927,14 +927,14 @@
         "cm_ExChangeAttribute"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds signed amounts to numeric fields of a person, building or object, for example skill points or a marriage link.",
-      "src": "command.c:2079"
+      "src": "command.c:2233"
     },
     {
       "from": "c16",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -956,14 +956,14 @@
         "cm_ExSetAttribute"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSetAttribute), filling in ids or random seeds where clients must agree, and relays it only if that worked. Overwrites numeric fields of a person, building or object with given values.",
-      "src": "command.c:2080"
+      "src": "command.c:2233"
     },
     {
       "from": "c17",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -985,14 +985,14 @@
         "cm_ExChangeDesire"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeDesire), filling in ids or random seeds where clients must agree, and relays it only if that worked. Raises or lowers a character's desires (needs that drive AI behaviour), clamped to 0..1000.",
-      "src": "command.c:2081"
+      "src": "command.c:2233"
     },
     {
       "from": "c18",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1014,14 +1014,14 @@
         "cm_ExChangeBits"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeBits), filling in ids or random seeds where clients must agree, and relays it only if that worked. Clears and sets flag bits of a record, for example the 'has a lover' flag of a person.",
-      "src": "command.c:2082"
+      "src": "command.c:2233"
     },
     {
       "from": "c19",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1043,14 +1043,14 @@
         "cm_ExChangeFloat"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExChangeFloat), filling in ids or random seeds where clients must agree, and relays it only if that worked. Adds an amount to a floating point field of a record.",
-      "src": "command.c:2083"
+      "src": "command.c:2233"
     },
     {
       "from": "c1a",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1072,14 +1072,14 @@
         "cm_ExCopyEntityData"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExCopyEntityData), filling in ids or random seeds where clients must agree, and relays it only if that worked. Changes how much characters like each other: one sympathy value, a whole column, or the periodic decay of all values.",
-      "src": "command.c:2084"
+      "src": "command.c:2233"
     },
     {
       "from": "c1b",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1101,14 +1101,14 @@
         "cm_ExSetHE"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSetHE), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a Handlung, the record of an ongoing action or event (a trial, a journey, a job). The server numbers it.",
-      "src": "command.c:2085"
+      "src": "command.c:2233"
     },
     {
       "from": "c1c",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1130,14 +1130,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2086"
+      "src": "command.c:2233"
     },
     {
       "from": "c1d",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1159,14 +1159,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2087"
+      "src": "command.c:2233"
     },
     {
       "from": "c1e",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -1189,14 +1189,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2088"
+      "src": "command.c:2233"
     },
     {
       "from": "c1f",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     }
   ],
   "notes": [

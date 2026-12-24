@@ -13,8 +13,8 @@ static char str_d3fl_TileRegions[] = "d3fl:TileRegions";
 char* d3_FindTextureByName(const char* name);
 #if !defined(REBREW_GOLD)
 int d3_LoadOrReuseTexture(char* name, unsigned int style, unsigned int flags, unsigned int control);
+void d3_LoadTextureSurface(void* obj);
 #endif
-void d3_LoadTextureSurfaceTl(void* obj);
 void d3_AddRefTexture(void* tex, char all);
 
 extern int d3_Direct3DDevice8;
@@ -429,7 +429,7 @@ void PrepareFloorWater(D3_FLOOR_TL* floor)
 						style.alpha = 0xac;
 						texture = (WATER_TEXTURE*) d3_LoadOrReuseTexture("EF_WASS_06A_2T_W_AN0", style.value, 0, 0);
 						if (texture) {
-							d3_LoadTextureSurfaceTl(texture);
+							d3_LoadTextureSurface(texture);
 						}
 					}
 					for (row = first; row < floor->waterRegionCount; row++) {

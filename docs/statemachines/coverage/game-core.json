@@ -6,12 +6,6 @@
     "reason": "Primary source of 26 machines: world tables (gm-world-tables-lifecycle, gm-open-load-sequence), objects (gm-objekt-lifecycle, gm-alloc-objekt-type-init, gm-alloc-karren-spawn, gm-objekt-query-iterator, gm-objekt-query-filter-args, gm-objekt-query-traversal, gm-market-availability-refresh), buildings (gm-gebaeude-lifecycle, gm-alloc-gebaeude-sequence, gm-alloc-gebaeude-room-mode, gm-alloc-raum-sequence, gm-alloc-gebaeude-type-init, gm-cleanup-gebaeude-type, gm-assign-building-owner, gm-gebaeude-filter-search, gm-gebaeude-filter-args), characters (gm-spieler-slot-lifecycle, gm-alloc-spieler-sequence, gm-family-id-counters, gm-kill-spieler, gm-spieler-residence-link, gm-change-player-identity) and the season part of gm-game-clock. The remaining switches are pure lookups and are listed in the notes of gm-world-tables-lifecycle."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AllocGebaeude.c",
-    "verdict": "machine",
-    "machine": "gm-alloc-gebaeude-sequence",
-    "reason": "Client body of gm_AllocGebaeude. Checked against the GOLDTL bytes at 0x005043d0. Also feeds gm-alloc-gebaeude-type-init and gm-alloc-gebaeude-room-mode."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/spiel_data.c",
     "verdict": "part-of",
     "machine": "gm-open-load-sequence",
@@ -33,11 +27,5 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_CanEvaluateMaster.c",
     "verdict": "stateless",
     "reason": "One predicate over a character slot (role 1 or 2, has occupation and home building, owner not role 7, shard test in network games). Reads only, nothing persists and nothing is dispatched."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
-    "verdict": "part-of",
-    "machine": "gm-alloc-spieler-sequence",
-    "reason": "Client twin of gm_AllocSpieler. Control flow checked from the GOLDTL bytes at 0x0050a7e0, see the machine notes for the unverified remainder."
   }
 ]

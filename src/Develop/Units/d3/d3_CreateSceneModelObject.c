@@ -92,7 +92,7 @@ MODEL_SCENE_OBJ* d3_SpawnObject(int kind, int id);
 void d3_AttachSceneNode(MODEL_SCENE_OBJ* parent, MODEL_SCENE_OBJ* o);
 void d3_LoadModel(int a, int b);
 void d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
-void d3_LoadTextureSurfaceTl(int* t);
+void d3_LoadTextureSurface(int* t);
 void d3_SetNodePosition(MODEL_SCENE_OBJ* o, int a);
 void d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
 void d3_RegisterSceneObject(MODEL_SCENE_OBJ* o);
@@ -126,7 +126,7 @@ MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b
 				t = ov->slots[i].tex;
 				for (; n > 0; n--) {
 					if (*t != 0) {
-						d3_LoadTextureSurfaceTl(*t);
+						d3_LoadTextureSurface(*t);
 					}
 					t++;
 				}

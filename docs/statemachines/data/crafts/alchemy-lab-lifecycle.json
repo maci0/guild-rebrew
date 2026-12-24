@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_HandleFireCommand",
       "module": "GOLDTL",
       "va": "0x004eec60",
@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "ahm_DispatchCommand",
       "module": "GOLDTL",
       "va": "0x004cdb90",
@@ -44,7 +44,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_DispatchAlchemistCommand",
       "module": "GOLDTL",
       "va": "0x004ee220",
@@ -136,7 +136,7 @@
         "ret = 0xffff"
       ],
       "doc": "The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff.",
-      "src": "alchemistry_logic.c:349"
+      "src": "alchemistry_logic.c:1187"
     },
     {
       "from": "vacant",
@@ -160,7 +160,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist.",
-      "src": "alchemistry_logic.c:599"
+      "src": "alchemistry_logic.c:1437"
     },
     {
       "from": "staffed",
@@ -172,7 +172,7 @@
         "ret = 1"
       ],
       "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here.",
-      "src": "alchemistry_logic.c:591"
+      "src": "alchemistry_logic.c:1429"
     },
     {
       "from": "staffed",
@@ -182,7 +182,7 @@
         "ret = 0xffff"
       ],
       "doc": "The hire fails and the current alchemist stays.",
-      "src": "alchemistry_logic.c:349"
+      "src": "alchemistry_logic.c:1187"
     },
     {
       "from": "staffed",
@@ -192,7 +192,7 @@
         "ret = 0"
       ],
       "doc": "A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect. An unknown command tag returns -3 and leaves the reply byte at 2.",
-      "src": "ahm_DispatchCommand.c:33"
+      "src": "command.c:15234"
     },
     {
       "from": "vacant",
@@ -202,7 +202,7 @@
         "ret = -2"
       ],
       "doc": "Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist).",
-      "src": "ahm_DispatchCommand.c:30"
+      "src": "command.c:15231"
     },
     {
       "from": "staffed",
@@ -232,7 +232,7 @@
         "m_alloc"
       ],
       "doc": "Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record.",
-      "src": "alchemistry_logic.c:1000"
+      "src": "alchemistry_logic.c:2093"
     }
   ],
   "notes": [

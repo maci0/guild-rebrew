@@ -335,12 +335,6 @@
     "machine": "ch-character-slot-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExSwapEntityModel.c",
-    "verdict": "part-of",
-    "machine": "cm-command-dispatch-20-3f",
-    "reason": "Command handler that replaces a character's scene model with a new one at the same position and rotation and updates its model name fields."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_AccumulateAnimDelta.c",
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
@@ -481,21 +475,10 @@
     "reason": "Deinitialises the universe stored at 0x772f48 if there is one; despite the name it applies no flags."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ApplyGammaRamp.c",
-    "verdict": "stateless",
-    "reason": "Builds the three channel gamma ramp from the gamma exponent, contrast and brightness settings and sends it to the Direct3D device."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ApplyLightingVectorsToObject.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Copies one of four lighting vector presets into an object's mesh lights, chosen by gm_HourlyWeatherSlots.snow_mode (summer or winter) and the object's flag bit 0x04 at +0x215."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ApplyMatchingSceneBindings.c",
-    "verdict": "part-of",
-    "machine": "d3-bind-entity-scene-object",
-    "reason": "GOLD scene visitor that binds an object to every used entity record whose id matches the object's +0x200 id."
   },
   {
     "file": "src/Develop/Units/d3/d3_ApplyMaterialVertexColors.c",
@@ -561,12 +544,6 @@
     "verdict": "part-of",
     "machine": "d3-anim-slot-playback",
     "reason": "For each of the three animation slots, records up to four indices of animation tracks whose names match child nodes of the object (-1 first)."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_BindBuildingSceneObjects.c",
-    "verdict": "part-of",
-    "machine": "d3-bind-entity-scene-object",
-    "reason": "Scene visitor that binds an object to every used building record whose entity id matches the object's +0x204 id."
   },
   {
     "file": "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c",
@@ -736,27 +713,10 @@
     "reason": "Zeroes the overlay coordinates of each used aux slot of an object with the aux flag; also run on every object when the interior supermap is rebuilt."
   },
   {
-    "file": "src/Develop/Units/d3/d3_ClearDisplayAdapterList.c",
-    "verdict": "part-of",
-    "machine": "d3-display-adapter-enumeration",
-    "reason": "Removes display adapters until d3_DisplayAdapterCount is 0."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c",
     "verdict": "part-of",
     "machine": "d3-object-teardown",
     "reason": "Scene visitor that releases every aux slot of an object bound to a given id and clears the slot's id and coordinates."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ClearSceneDirtyFlag.c",
-    "verdict": "stateless",
-    "reason": "Zeroes the int at 0x9baa04; no other source file reads or writes that address."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c",
-    "verdict": "part-of",
-    "machine": "d3-load-scene-and-terrain",
-    "reason": "Scene visitor that clears the active bit 0 of an object's +0x217 flags during scene loading."
   },
   {
     "file": "src/Develop/Units/d3/d3_ClearSceneObjectCache.c",
@@ -890,11 +850,6 @@
     "reason": "Scene visitor that lists up to 32 sp_WIMPEL (pennant) nodes."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CompareDisplayModes.c",
-    "verdict": "stateless",
-    "reason": "qsort comparator ordering display modes by width, height and then color depth."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CompareLightWeightDesc.c",
     "verdict": "stateless",
     "reason": "qsort comparator ordering lights by weight, largest first."
@@ -1003,18 +958,6 @@
     "reason": "Creates the owner's pennants on the flag dummies of a building whose owner is of kind 5, 6 or 7."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c",
-    "verdict": "part-of",
-    "machine": "d3-explosion-particles",
-    "reason": "Creates an \"Explosion\" particle system at a position and gives each particle an outward start velocity on a sphere shell, every sixth one slower."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_CreateLensFlareEmitter.c",
-    "verdict": "part-of",
-    "machine": "d3-lens-flare-particles",
-    "reason": "Creates the \"Ref-Map-Linse\" lens flare particle system with its update callback, initialises its particles and places it at a fixed offset."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CreateMapTableTowerMarker.c",
     "verdict": "stateless",
     "reason": "Places an sp_STADTTURM tower marker on the map table between its two corner dummies at a scaled town position and starts its pennant animation."
@@ -1056,12 +999,6 @@
     "verdict": "part-of",
     "machine": "cut-hinrichtung",
     "reason": "Unless cut_SkipMode is set, creates the cutscene rain effect and stores it in d3_ActiveRain."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_CreateSmokeEmitter.c",
-    "verdict": "part-of",
-    "machine": "d3-mine-explosion",
-    "reason": "Creates a \"Rauch\" particle system and seeds each particle with a jittered direction, rise factors, a randomised color and a staggered start tick."
   },
   {
     "file": "src/Develop/Units/d3/d3_DeactivateObjectAnimation.c",
@@ -1142,11 +1079,6 @@
     "file": "src/Develop/Units/d3/d3_DrawObjectShadowPatches.c",
     "verdict": "stateless",
     "reason": "Draws up to four shadow patches of an object from their vertex and index buffers and adds their counts to the render statistics."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_DrawOverlayText.c",
-    "verdict": "stateless",
-    "reason": "Draws text with the overlay font at a screen position in the given RGB color between BeginScene and EndScene; no caller in the reconstruction."
   },
   {
     "file": "src/Develop/Units/d3/d3_DrawSelectionBox.c",

@@ -5,8 +5,8 @@
   "parent": "map-engine3d-frame",
   "subsystem": "engine3d",
   "kind": "flags",
-  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code.",
-  "stateVar": "g_633432 (fog), g_5f9448 (depth)",
+  "summary": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in d3d_AlternateBlend (fog) and d3d_BlendDisablesZWrite (depth) for d3d_SetBlendAndAlphaState.",
+  "stateVar": "d3d_AlternateBlend (fog), d3d_BlendDisablesZWrite (depth)",
   "sources": [
     {
       "function": "d3d_BeginScene",
@@ -36,21 +36,21 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "g_63342e: depth writes are disabled globally."
+      "doc": "d3d_balpha: alpha blending is on, so depth writes stay off."
     },
     {
       "name": "fog",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "g_633432, the remembered fog switch."
+      "doc": "d3d_AlternateBlend, the remembered fog switch. d3d_SetBlendAndAlphaState turns fog off for additive blending and on again for normal blending only when it is set."
     },
     {
       "name": "depth",
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "g_5f9448, the remembered depth switch."
+      "doc": "d3d_BlendDisablesZWrite, the remembered depth switch. When it is set, d3d_SetBlendAndAlphaState turns depth writes off as blending starts and on again as it ends."
     },
     {
       "name": "zwrite",
@@ -107,7 +107,7 @@
         "SetRenderState",
         "d3d_LogResultError"
       ],
-      "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0.",
+      "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode d3d_UsedCard.info.zmode.",
       "src": "d3_d3d.c:2929"
     },
     {
@@ -171,6 +171,6 @@
     "Every call also clears texture stage 0 and sets the alpha test: reference 0xbf (state 0x18) and function 5, greater (state 0x19). Pixels with alpha of 191 or less are discarded where alpha testing is enabled.",
     "Render state numbers follow the DirectX 6 enum: 7 ZENABLE, 0xe ZWRITEENABLE, 0x18 ALPHAREF, 0x19 ALPHAFUNC, 0x1c FOGENABLE, 0x22 FOGCOLOR. The vtable slots (9, 38, 22) are read as BeginScene, SetTexture, SetRenderState of IDirect3DDevice3. The interface was not confirmed from a type definition.",
     "Each failing call is logged through d3d_LogResultError with original line numbers 0x4cb to 0x4d5.",
-    "Readers of g_633432 and g_5f9448 are not covered by this machine."
+    "d3d_SetBlendAndAlphaState, the reader of d3d_AlternateBlend and d3d_BlendDisablesZWrite, is not covered by this machine."
   ]
 }

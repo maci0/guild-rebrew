@@ -1,9 +1,11 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char g_1040960[];
+extern char d3_SceneRenderListHeadSentinel[];
 
+/* ADDRESS: GOLD 0x004556d0 */
 /* ADDRESS: GOLDDETL 0x00447c50 */
+/* ADDRESS: GOLDDE 0x004556e0 */
 void d3_UnlinkFromRenderList(char* node)
 {
 	char* owner;
@@ -13,7 +15,7 @@ void d3_UnlinkFromRenderList(char* node)
 #else
 	owner = *(char**) (node + 0x2f4);
 #endif
-	if (*(char**) (node + 0x318) == g_1040960) {
+	if (*(char**) (node + 0x318) == d3_SceneRenderListHeadSentinel) {
 		*(char**) (owner + 0xa4) = *(char**) (node + 0x314);
 	}
 	else {

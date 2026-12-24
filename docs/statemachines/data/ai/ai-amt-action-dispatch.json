@@ -41,7 +41,7 @@
         "29": "0x1d gm_HandleGegenspionagePrivilege, text 0x1db6 \"Counter-espionage\"",
         "33": "0x21 gm_HandleUnterschlagungPrivilege, text 0x1dc1 \"Embezzle money\"",
         "36": "0x24 gm_HandleSeniorGegenspionagePrivilege, text 0x1dc8 \"Change seats\"",
-        "37": "0x25 handler at 0x004f9300 (named lb_ExPlayerRecordBroadcast), text 0x1dce \"Generate hatred between 2 people\"",
+        "37": "0x25 gm_HandleIncitingHatredPrivilege, text 0x1dce \"Generate hatred between 2 people\"",
         "39": "0x27 gm_HandleDrainTargetApPrivilege, text 0x1dd6 \"Interrogate someone\"",
         "40": "0x28 gm_ObjExpelWorker, text 0x1ddb \"Expel a worker\"",
         "41": "0x29 gm_DispatchBekehrenAction, text 0x1de0 \"Convert the people\"",

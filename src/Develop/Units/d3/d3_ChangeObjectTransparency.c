@@ -9,7 +9,7 @@ typedef struct {
 
 typedef struct Tex Tex;
 void* d3_DetachAndReleaseTexture(Tex* t, char all);
-int d3_CloneTextureWithColorKey(int h, V43a3f0 c, int flag);
+int d3_CloneTextureIfOpaque(int h, V43a3f0 c, int flag);
 
 void* m_alloc(unsigned int size, const char* file_and_line);
 void m_FreeTracked(void*);
@@ -72,7 +72,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 				}
 				if (j == n) {
 					tbl[j * 2] = tex;
-					tbl[j * 2 + 1] = d3_CloneTextureWithColorKey(tex, c, 1);
+					tbl[j * 2 + 1] = d3_CloneTextureIfOpaque(tex, c, 1);
 					n++;
 				}
 				*(int*) (*(char**) (b + 4) + i * 0x28 + 0x14) = tbl[j * 2 + 1];
@@ -113,7 +113,7 @@ void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 	if (v->r == 0xff && !v->f0) {
 		a[0x215] |= 0x20;
 		for (i = 0; i < *(int*) (*(char**) (b + 0x318) + 0x1e4); i++) {
-			x = d3_CloneTextureWithColorKey((*(int**) (b + 0x31c))[i], c, 1);
+			x = d3_CloneTextureIfOpaque((*(int**) (b + 0x31c))[i], c, 1);
 			(*(int**) (b + 0x31c))[*(int*) (*(char**) (b + 0x318) + 0x1e4) + i] = x;
 			(*(int**) (b + 0x31c))[i] = x;
 		}

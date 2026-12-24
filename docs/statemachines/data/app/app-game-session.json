@@ -396,7 +396,7 @@
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
-      "doc": "Message g_14ac5d0: no connection.",
+      "doc": "Message txt_TextEntries[0x1cac]: no connection.",
       "src": "0x00543cb6"
     },
     {
@@ -474,7 +474,7 @@
         "gm_ShutdownGameRuntime",
         "main_FadeOutToBlack"
       ],
-      "doc": "The savegame could not be loaded. The player sees message g_14ac630 and returns to the menu. main_LoopFlags = 0x46086.",
+      "doc": "The savegame could not be loaded. The player sees message txt_TextEntries[0x1cc4] and returns to the menu. main_LoopFlags = 0x46086.",
       "src": "0x00543d31"
     },
     {

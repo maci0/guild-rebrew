@@ -1,10 +1,5 @@
 [
   {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateRockDebrisParticles.c",
-    "verdict": "machine",
-    "machine": "d3-rock-debris-particles"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateScene.c",
     "verdict": "machine",
     "machine": "d3-scene-update-cycle"
@@ -33,16 +28,6 @@
     "file": "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c",
     "verdict": "machine",
     "machine": "d3-selection-box-character-flag"
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateSmokeParticles.c",
-    "verdict": "machine",
-    "machine": "d3-smoke-particle-window"
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateSnowFlakes.c",
-    "verdict": "part-of",
-    "machine": "d3-snow-effect"
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c",
@@ -108,11 +93,6 @@
     "machine": "d3-shadow-texture-cache-slot"
   },
   {
-    "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-    "verdict": "lookup",
-    "reason": "Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
-  },
-  {
     "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
     "verdict": "machine",
     "machine": "d3sm-mesh-draw-gate"
@@ -146,26 +126,6 @@
     "file": "src/Develop/Units/d3/d3_CreateParticleEmitter.c",
     "verdict": "machine",
     "machine": "d3-particle-emitter-lifecycle"
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_CreateSnowEffect.c",
-    "verdict": "machine",
-    "machine": "d3-snow-effect"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
-    "verdict": "machine",
-    "machine": "d3-display-adapter-enumeration"
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c",
-    "verdict": "machine",
-    "machine": "d3-rain-effect-options"
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c",
-    "verdict": "machine",
-    "machine": "d3-snow-effect-options"
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateParticleTimeAndAlpha.c",

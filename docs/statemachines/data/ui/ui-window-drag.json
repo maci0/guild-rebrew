@@ -106,7 +106,7 @@
       "role": "output",
       "type": "int",
       "init": 799,
-      "doc": "io_MouseRightBound (g_6772bc)."
+      "doc": "io_MouseRightBound."
     },
     {
       "name": "boundTop",
@@ -120,14 +120,14 @@
       "role": "output",
       "type": "int",
       "init": 599,
-      "doc": "io_MouseBottomBound (g_6772c0)."
+      "doc": "io_MouseBottomBound."
     },
     {
       "name": "osBypass",
       "role": "output",
       "type": "bool",
       "init": 1,
-      "doc": "CursorOsBypass (g_6772c4). 0 during the drag, 1 after it."
+      "doc": "CursorOsBypass. 0 during the drag, 1 after it."
     },
     {
       "name": "ret",

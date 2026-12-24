@@ -12,9 +12,7 @@ function(rebrew_add_client target output source_var)
   add_executable(${target} WIN32 ${${source_var}})
   target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c
                                     src/Develop/DieGildeAddOn/auxillary/plant_pairs.c
-                                    src/Develop/DieGildeAddOn/game/game_float_constants.c
                                     src/Develop/DieGildeAddOn/game/spiel_data.c
-                                    src/Develop/DieGildeAddOn/game/type_adjustments.c
                                     src/Develop/Units/vfs/readonly_strings.c
                                     src/Develop/DieGildeAddOn/game/client_initial_state.c
                                     src/Develop/Units/d2.v1/d2_initial_state.c
@@ -109,21 +107,18 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
+    src/Develop/DieGildeAddOn/command/cm_ExReplaceCharacterModel.c)
   # Keep the shared scene reader before the shadow map builder in Gold.
   rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Rebuild.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
-  # Unassigned; keep it at the former slot before d3_GetSceneById.
+  # Unassigned; keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowCenteredText.c
-    src/Develop/Units/d3/d3_GetSceneEntry.c)
+    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
     src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c)
-  # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
-  rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
-    src/Develop/Units/net/nt_FormatPacketStats.c)
   # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
   rebrew_gold_source_before(src/Develop/Units/net/net.c
     src/Develop/Units/net/nt_SendBroadcast.c)
@@ -148,24 +143,16 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_InflateObject.c)
   # GOLD.* edition twins folded into shared files; keep each contribution
   # at the former GOLD.* slot (apply later slots first).
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c
-    src/Develop/DieGildeAddOn/loadsave/loadsave.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunCourtship.c
     src/Develop/DieGildeAddOn/game/he_StepSensenmannMove.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/loadsave/ls_RebindSavedSceneRefs.c
-    src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c
-    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c
-    src/Develop/DieGildeAddOn/game/gm_CollectBuildingObjectSlots.c)
+    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c
     src/Develop/DieGildeAddOn/game/gm_AllocMissionJob.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c
     src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleSystem.c
     src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c
-    src/Develop/Units/d3/d3_CreateParticleSystem.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
     src/Develop/Units/d2.v1/d2_RunMissionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c
@@ -199,13 +186,9 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c
     src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c)
   rebrew_gold_source_before(src/Develop/Units/d3/UpdateSceneLighting.c
-    src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c)
+    src/Develop/DieGildeAddOn/game/amt_GetSpecialOfficeId.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
     src/Develop/Units/d3/UpdateSceneLighting.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c
-    src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_SetRainEffectOptions.c
-    src/Develop/Units/d3_tools/d3_SetSnowEffectOptions.c)
   # d2 GOLD cluster, later slots first, ending at PlayVideo.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c
     src/Develop/Units/d2.v1/PlayVideo.c)
@@ -248,10 +231,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c
     src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_RankPlayers.c
-    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c
-    src/Develop/DieGildeAddOn/game/gm_RankPlayers.c)
+    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c
     src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c
@@ -264,7 +245,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c)
   # Gold Dd_vesa functions left Units/d3 fragments; keep the merged TU at the
   # former d3_ClearSoftwareViewport slot.
-  rebrew_gold_source_before(src/Develop/Units/dd_vesa/dd_Dd_vesa.c
+  rebrew_gold_source_before(src/Develop/Units/dd_vesa/Dd_vesa.c
     src/Develop/Units/d3/d3_CloneObject.c)
   # Gold copies folded into the T&L files; each keeps the former Gold slot.
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c
@@ -294,7 +275,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c
     src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c
-    src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c)
+    src/Develop/DieGildeAddOn/game/gm_FreeHistoricalTable.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/evt_EnterFunction.c
     src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/KillSampleBank.c
@@ -305,10 +286,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/cut_WaitForPendingScripts.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c
     src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c
-    src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c
-    src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Destroy.c
     src/Develop/Units/d3/d3sm_FindNearestValidCell.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c
@@ -316,7 +293,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c
     src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c
-    src/Develop/DieGildeAddOn/game/gm_SumBuildingComponentValues.c)
+    src/Develop/DieGildeAddOn/game/gm_SummarizeBuildingOwnership.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c
     src/Develop/DieGildeAddOn/game/gm_InitStartingBuildingsAndWorkers.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c
@@ -334,7 +311,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DetachEntitySceneSubtree.c
     src/Develop/Units/d3/d3_ReleaseAnim.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCityScene.c
-    src/Develop/Units/d3/d3_LookupSceneEntry.c)
+    src/Develop/Units/d3/d3_MarkSceneObjectForQuadtree.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneRain.c
     src/Develop/Units/d3/d3_CreateSceneCameras.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectFackelObjects.c
@@ -347,8 +324,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_ShowTutorialInlineForm.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c
     src/Develop/Units/d2.v1/d2_SetForm.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CloseDependencyDiagram.c
-    src/Develop/Units/d2.v1/d2_DestroyElementWindow.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c
     src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/sb_LoadSampleBank.c
@@ -356,18 +331,18 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/Msx/sb_StartVoice.c
     src/Develop/Units/Msx/sb_IsSampleType2.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_ResumeSample.c
-    src/Develop/Units/Msx/msx_UpdateTracks.c)
+    src/Develop/Units/Msx/msx_sample_accessors.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
     src/Develop/Units/d3/d3_SetViewport.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
-    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_CreateMap.c
     src/Develop/Units/d3/d3sm_Destroy.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneModelObject.c
     src/Develop/Units/d3/d3_SpawnObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
     src/Develop/Units/d3/d3_SetObjectColorBytes.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/gv_SpawnIfPending.c
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SaveScene.c
+    src/Develop/Units/d3/d3_anim_frames.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseModelIfUsed.c
     src/Develop/Units/d3/d3_RegisterSceneObject.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadFlInfoChunks.c
     src/Develop/Units/d3/d3_ReadBgiHeaderValue.c)
@@ -380,7 +355,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadScene.c
     src/Develop/Units/d3/d3_LoadCityScene.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCachedModel.c
-    src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c)
+    src/Develop/Units/d3/d3_LoadObjectAnim.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetContextIndex.c
     src/Develop/Units/d3/d3_GetScenePresetCount.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeMeshObject.c
@@ -388,7 +363,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectEnemyWareNode.c
     src/Develop/Units/d3/d3_CollectObjectCallback.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearAuxSlotState.c
-    src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c)
+    src/Develop/Units/d3/d3_ClearSceneObjectCache.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c
     src/Develop/Units/d3/d3_CalcObjectWorldBounds.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyObjectAnimation.c
@@ -434,7 +409,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitPlayerBar.c
     src/Develop/Units/d2.v1/d2_OpenPlayerStats.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PositionControl.c
-    src/Develop/Units/d2.v1/d2_NextTextLogRecord.c)
+    src/Develop/Units/d2.v1/d2_OnKanoneSlotUpdate.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c
     src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c
@@ -481,10 +456,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/d3_CreateEntityFlagPennant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ReplaceObjectModel.c
     src/Develop/Units/d3/d3_RestoreItemStates.c)
-  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_DestroySnowEffect.c
-    src/Develop/Units/d3/d3_ReplaceObjectModel.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_InitUniverse.c
-    src/Develop/Units/d3_tools/d3_DestroySnowEffect.c)
+    src/Develop/Units/d3/d3_ReplaceObjectModel.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetLabelText.c
     src/Develop/Units/d2.v1/d2_ShowTutorialOptionsDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c
@@ -548,21 +521,25 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenJournalBook.c
     src/Develop/Units/d3/d3_CloseBookPagerDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateRightAlignedText.c
-    src/Develop/Units/d3/d3_GetSceneEntry.c)
+    src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Rebuild.c
     src/Develop/Units/d3/d3sm_CreateMap.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_QuantizeImagePixels.c
     src/Develop/Units/d3/d3_InitGateNodeFlags.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleEmitter.c
-    src/Develop/Units/d3_tools/d3_CreateExplosionEmitter.c)
+    src/Develop/Units/d3/d3_CreateFlightAnimation.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BlendSceneLightingPreset.c
     src/Develop/Units/d3/d3_BlendObjectMorphVertices.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateWindow.c
     src/Develop/Units/d2.v1/d2_StartScreenFade.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateEntityFlagPennant.c
     src/Develop/DieGildeAddOn/game/gm_GetGedichtCount.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadSceneAndTerrain.c
-    src/Develop/Units/d3/d3_LoadScene.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/d3snd_QueueSoundIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_RandFloat.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_MainDuell.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

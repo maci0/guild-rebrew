@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "gm_GenerateLoanOffers",
-      "file": "src/Develop/DieGildeAddOn/game/gm_GenerateLoanOffers.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050d6d0",
       "basis": "source"
@@ -116,7 +116,7 @@
         "gm_CalcEntityFavor"
       ],
       "doc": "Three offers are rolled from the borrower's wealth (30, 45 or 60 percent by privilege) and half the lender's cash, at a quarter, half and full size, with 2 to 7 days and interest from the lender's rate; they are stored for later players.",
-      "src": "gm_GenerateLoanOffers.c:164"
+      "src": "spiel.c:14535"
     },
     {
       "from": "none",
@@ -133,7 +133,7 @@
       "event": "player-asks",
       "returns": "3",
       "doc": "The stored offer is returned unchanged; when its principal is not below the lender's cash it is reported as -1 for this call only.",
-      "src": "gm_GenerateLoanOffers.c:98"
+      "src": "spiel.c:14471"
     },
     {
       "from": "open",
@@ -155,7 +155,7 @@
       "event": "player-asks",
       "returns": "3",
       "doc": "A taken slot counts as a stored offer, so no new offers are rolled while any slot is set.",
-      "src": "gm_GenerateLoanOffers.c:108"
+      "src": "spiel.c:14481"
     }
   ],
   "notes": [

@@ -296,7 +296,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5918",
+      "src": "command.c:12168",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -312,7 +312,7 @@
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
-      "doc": "With flags & 2: removes the assassin character if it exists and posts the stored end message (g_14b5304) to the owner.",
+      "doc": "With flags & 2: removes the assassin character if it exists and posts the stored end message (txt_TextEntries[0x3ff9]) to the owner.",
       "src": "he_RunAssassinAction.c:298"
     },
     {

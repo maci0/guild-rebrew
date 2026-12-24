@@ -15,12 +15,6 @@
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c",
-    "verdict": "machine",
-    "machine": "plant-slot-command",
-    "reason": "Primary source of plant-slot-command."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c",
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"

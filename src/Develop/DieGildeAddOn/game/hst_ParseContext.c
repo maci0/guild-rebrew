@@ -5,12 +5,13 @@
 #include <string.h>
 /* clang-format on */
 
-typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
+/* The handlers read their arguments through views of their own. */
+typedef int (*HST_HANDLER)();
+
+extern char hst_ContextSelectors[3][5];
+extern HST_HANDLER hst_ContextHandlers[15];
 
 /* Attested name: hst_ParseContext (its log strings) */
-/* Four five-byte selector tags follow the context names, then the handlers. */
-#define HST_SELECTOR_NAMES hst_ContextNames[15]
-#define HST_HANDLERS (hst_ContextNames[15] + 0x20)
 
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLD 0x004b21c0 */
@@ -34,7 +35,7 @@ int hst_ParseContext(char* line, int* arg, int* out)
 		return 0;
 	}
 	for (i = 0; i < 3; i++) {
-		if (*(int*) text == *(int*) &HST_SELECTOR_NAMES[i * 5]) {
+		if (*(int*) text == *(int*) hst_ContextSelectors[i]) {
 			sel = i;
 		}
 	}
@@ -108,9 +109,54 @@ int hst_ParseContext(char* line, int* arg, int* out)
 		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
 		return 0;
 	}
-	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);
+	index = hst_ContextHandlers[index](sel, out, id, text, arg);
 	if (index == 0 && out != 0) {
 		*out = index;
 	}
 	return index;
 }
+
+int hst_HandleBuergermeister(int, int*, int, char*, void*);
+int hst_HandleBischof(int, int*, int, char*, void*);
+int hst_HandleRndGildenmeister(int, int*, int, char*, void*);
+int hst_HandleRndAmtstraegerin(int, int*, int, char*, void*);
+int hst_HandleRndAmtstraeger(int, int*, int, char*, void*);
+int hst_HandleRndAmtsperson(int, int*, int, char*, void*);
+int hst_SelectRichestPerson(int, int*, int, char*, void*);
+int hst_HandleBestesWirtshaus(int, int, int, char*, int);
+int hst_HandleGeld(int, int, int, char*, int);
+int hst_HandleStadtkasse(int, int, int, char*, int);
+int hst_HandleRndKirchenberuf(int, int*, int, char*, void*);
+int hst_HandleRndReich(int, int*, int, char*, void*);
+int hst_HandleRndNpcEinwohner(int, int, int, char*, int);
+int hst_HandleRndHandelsherr(int, int*, int, char*, void*);
+int hst_HandleRndSpieler(int, int*, int, char*, void*);
+
+/* ADDRESS: GOLDTL 0x00680738 */
+/* ADDRESS: GOLDDETL 0x0062ad88 */
+/* ADDRESS: GOLD 0x00601ad0 */
+/* ADDRESS: GOLDDE 0x00601af0 */
+char hst_ContextSelectors[3][5] = {"_NEW", "_USE", "_REL"};
+
+/* In the order of hst_ContextNames. */
+/* ADDRESS: GOLDTL 0x00680758 */
+/* ADDRESS: GOLDDETL 0x0062ada8 */
+/* ADDRESS: GOLD 0x00601af0 */
+/* ADDRESS: GOLDDE 0x00601b10 */
+HST_HANDLER hst_ContextHandlers[15] = {
+	hst_HandleBuergermeister,
+	hst_HandleBischof,
+	hst_HandleRndGildenmeister,
+	hst_HandleRndAmtstraegerin,
+	hst_HandleRndAmtstraeger,
+	hst_HandleRndAmtsperson,
+	hst_SelectRichestPerson,
+	hst_HandleBestesWirtshaus,
+	hst_HandleGeld,
+	hst_HandleStadtkasse,
+	hst_HandleRndKirchenberuf,
+	hst_HandleRndReich,
+	hst_HandleRndNpcEinwohner,
+	hst_HandleRndHandelsherr,
+	hst_HandleRndSpieler,
+};

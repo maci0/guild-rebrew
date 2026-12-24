@@ -60,7 +60,7 @@
       "values": {
         "0": "none",
         "1": "text 0x1a91",
-        "2": "g_14abd04 text",
+        "2": "txt_TextEntries[0x1a79] text",
         "3": "text 0x1a89"
       },
       "doc": "Message box shown by a failed precheck."
@@ -178,7 +178,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (g_14abd04) is shown."
+      "doc": "No entity record carries the selection byte +0x188, so no man of the camp is picked to carry out the order. A fixed message (txt_TextEntries[0x1a79]) is shown."
     },
     {
       "from": "precheck",

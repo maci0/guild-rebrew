@@ -101,7 +101,7 @@
         "ret = 0"
       ],
       "doc": "The surface does not exist or was never created. The caller must not draw.",
-      "src": "GFX.c:1003"
+      "src": "GFX.c:1007"
     },
     {
       "from": "unlocked",
@@ -123,7 +123,7 @@
         "ret = 0"
       ],
       "doc": "The device refuses the lock of a plain surface, for example because it is lost. The caller must not draw.",
-      "src": "GFX.c:1016"
+      "src": "GFX.c:1020"
     },
     {
       "from": "unlocked",
@@ -154,7 +154,7 @@
         "ret = 1"
       ],
       "doc": "The surface is already locked. The call succeeds without locking twice, so one unlock is enough.",
-      "src": "GFX.c:1006"
+      "src": "GFX.c:1010"
     },
     {
       "from": "locked",
@@ -174,10 +174,10 @@
         "ret = 0"
       ],
       "doc": "Nothing is locked, so there is nothing to release.",
-      "src": "GFX.c:1048"
+      "src": "GFX.c:1052"
     }
   ],
   "notes": [
-    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GFX.c:960-993, GOLD RELOC)."
+    "Line numbers of d2_LockSurface are for the GOLDTL body (lines 115-141). The GOLD body above it uses DirectDraw Lock with an error report, keeps the lock flag at +0x34, has no open test and no failure path: a failed Lock is only logged and the surface is still marked locked with ret 1 (GFX.c:964-997, GOLD RELOC)."
   ]
 }

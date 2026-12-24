@@ -121,7 +121,7 @@ int cm_SendChainRecordLookup(
 );
 void cm_SendChangeDesire(void);
 void cm_SendChangePlayerIdentity(int player_id, int identity_id);
-int cm_SendChatMessage(int channel, char* text);
+int lb_SendChatMessage(int channel, char* text);
 void cm_SendCommandQueueInit(void);
 void cm_SendCreateAction0x38(int actor_id, int target_id);
 int cm_SendCutCommand55(void* entity, int kind, void* data);

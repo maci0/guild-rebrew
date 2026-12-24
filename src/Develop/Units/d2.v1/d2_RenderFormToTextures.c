@@ -228,7 +228,7 @@ void d2_RenderFormToTextures(int slot)
 				case 0x45:
 					d2_SetClipRect(obj->clip_left, obj->clip_top, obj->clip_right, obj->clip_bottom);
 					if (obj->parent != 0) {
-						d2_SetSurfaceClipRectGold(
+						d2_SetSurfaceClipRect(
 							obj->clip_left,
 							obj->clip_top,
 							((GOLD_GUI_WINDOW*) obj->parent)->width,
@@ -240,7 +240,7 @@ void d2_RenderFormToTextures(int slot)
 					if (obj->parent == 0) {
 						d2_QueueDirtyRect(obj->x, obj->y - 4, obj->width, obj->height + 8, form);
 					}
-					d2_SetSurfaceClipRectGold(0, 0, ((int*) surf)[1], ((int*) surf)[2], (char*) surf);
+					d2_SetSurfaceClipRect(0, 0, ((int*) surf)[1], ((int*) surf)[2], (char*) surf);
 					break;
 				}
 			}

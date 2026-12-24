@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c",
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_RequestApplyColorComponent",
       "module": "GOLDTL",
       "va": "0x004ee6d0",
@@ -94,7 +94,7 @@
         "ret = 0"
       ],
       "doc": "An essence command reaches its handler.",
-      "src": "alchemistry_logic.c:644"
+      "src": "alchemistry_logic.c:1505"
     },
     {
       "from": "sw",
@@ -105,7 +105,7 @@
         "ret = 1"
       ],
       "doc": "Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half.",
-      "src": "alchemistry_logic.c:647"
+      "src": "alchemistry_logic.c:1508"
     },
     {
       "from": "sw",
@@ -116,7 +116,7 @@
         "ret = 1"
       ],
       "doc": "Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress.",
-      "src": "alchemistry_logic.c:651"
+      "src": "alchemistry_logic.c:1512"
     },
     {
       "from": "sw",
@@ -127,7 +127,7 @@
         "ret = 1"
       ],
       "doc": "Essence 2 is set. It decides how many of the six recipe slots may be used.",
-      "src": "alchemistry_logic.c:655"
+      "src": "alchemistry_logic.c:1516"
     },
     {
       "from": "sw",
@@ -138,7 +138,7 @@
         "ret = 1"
       ],
       "doc": "Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square.",
-      "src": "alchemistry_logic.c:659"
+      "src": "alchemistry_logic.c:1520"
     },
     {
       "from": "sw",
@@ -147,7 +147,7 @@
         "ret = 0"
       ],
       "doc": "An index outside 0 to 3 is ignored.",
-      "src": "alchemistry_logic.c:662"
+      "src": "alchemistry_logic.c:1523"
     }
   ],
   "notes": [

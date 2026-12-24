@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x004c4b00",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "client command table (data, 106 handler pointers)",
@@ -153,14 +153,14 @@
         "cm_DispatchProduction"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_DispatchProduction), filling in ids or random seeds where clients must agree, and relays it only if that worked. Graveyard sub command: bury someone, rent a grave plot, extend, set holder, activate a section, update condition.",
-      "src": "command.c:2153"
+      "src": "command.c:2233"
     },
     {
       "from": "c60",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -182,14 +182,14 @@
         "cm_DispatchMoveSlot"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_DispatchMoveSlot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an entry between graveyard slots through gv_MoveSlotEntry.",
-      "src": "command.c:2154"
+      "src": "command.c:2233"
     },
     {
       "from": "c61",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -211,14 +211,14 @@
         "cm_ExAllocGraveyardWorker"
       ],
       "doc": "The server applies the command, fills in the id and random seed, then relays it when its handler reports success. The handler only recognizes 0xffff as failure.",
-      "src": "command.c:2155"
+      "src": "command.c:2233"
     },
     {
       "from": "c62",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -240,14 +240,14 @@
         "cm_ExAllocAlchemist"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExAllocAlchemist), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an alchemist.",
-      "src": "command.c:2156"
+      "src": "command.c:2233"
     },
     {
       "from": "c63",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -269,14 +269,14 @@
         "cm_ExSimSpecialAction"
       ],
       "doc": "The server first applies the command to its own copy of the world (cm_ExSimSpecialAction), filling in ids or random seeds where clients must agree, and relays it only if that worked. Alchemist sub command selected by a four character code.",
-      "src": "command.c:2157"
+      "src": "command.c:2233"
     },
     {
       "from": "c64",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -298,14 +298,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2158"
+      "src": "command.c:2233"
     },
     {
       "from": "c65",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -327,14 +327,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2159"
+      "src": "command.c:2233"
     },
     {
       "from": "c66",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -356,14 +356,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2160"
+      "src": "command.c:2233"
     },
     {
       "from": "c67",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -385,14 +385,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2161"
+      "src": "command.c:2233"
     },
     {
       "from": "c68",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     },
     {
       "from": "idle",
@@ -414,14 +414,14 @@
         "cm_ChainNoop"
       ],
       "doc": "The server keeps no state for this command. Its handler cm_ChainNoop only reports success, and the packet is relayed to every player.",
-      "src": "command.c:2162"
+      "src": "command.c:2233"
     },
     {
       "from": "c69",
       "to": "idle",
       "event": "return",
       "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "command.c:3117"
     }
   ],
   "notes": [

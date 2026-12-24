@@ -73,7 +73,7 @@
         "2": "d2_ShowLagerOptions",
         "3": "d2_RunDomizilKabinettDialog",
         "4": "d2_RunProduktionDialog",
-        "5": "message box g_14b59d0[progress]",
+        "5": "message box txt_TextEntries[0x41ac + progress]",
         "6": "d2_ShowAlchemyFormulaBook",
         "7": "d2_RunAlchemistryWorkshopDialog",
         "8": "d2_RunAlchemyDialog"

@@ -200,9 +200,11 @@ export function moveRefs(text: string, changes: Map<string, FileChange>, edited:
   });
 }
 
-function git(...args: string[]): string {
+/** Runs git in the repository. `git grep` exits 1 when nothing matches: that is an empty result. */
+export function git(...args: string[]): string {
   const r = spawnSync("git", ["-C", ROOT, ...args], { encoding: "utf8", timeout: 60_000, maxBuffer: 1 << 28 });
-  if (r.status !== 0) throw new Error(`git ${args[0]}: ${r.error?.message ?? r.stderr.trim()}`);
+  const empty = args[0] === "grep" && r.status === 1 && !r.stderr;
+  if (r.status !== 0 && !empty) throw new Error(`git ${args[0]}: ${r.error?.message ?? r.stderr.trim()}`);
   return r.stdout;
 }
 

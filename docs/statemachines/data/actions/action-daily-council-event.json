@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2704); the slot then counts as resolved, which the model ignores (slot1 = 1 always)."
+      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:3122); the slot then counts as resolved, which the model ignores (slot1 = 1 always)."
     },
     {
       "name": "status1",
@@ -209,7 +209,7 @@
       "from": "*",
       "to": "sm1",
       "event": "set-he-cancel",
-      "src": "command.c:5917",
+      "src": "command.c:12168",
       "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
     },
     {
@@ -325,6 +325,6 @@
   "notes": [
     "he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.",
     "The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.",
-    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (aemter.c:2600, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
+    "0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (aemter.c:3018, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b."
   ]
 }

@@ -16,7 +16,7 @@
       "va": "0x00529160"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerHe.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_ExChangePlayerHe",
       "basis": "source",
       "module": "GOLDTL",

@@ -178,7 +178,7 @@
     {
       "id": "placing",
       "label": "Placing ghost",
-      "doc": "The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at g_14ab2e4 and is red. On the first pass it also gets transparency key 0xdd.",
+      "doc": "The ghost follows the mouse over the terrain; near a free site it snaps onto it facing the site's direction, shows no banner and is green, otherwise it shows the banner text at txt_TextEntries[0x17f1] and is red. On the first pass it also gets transparency key 0xdd.",
       "src": "0x00598f69"
     },
     {
@@ -213,7 +213,7 @@
       "id": "no-sites",
       "label": "No free site",
       "kind": "final",
-      "doc": "No unused construction site exists for this building; the message box text at g_14ab2e0 is shown and 0 is returned.",
+      "doc": "No unused construction site exists for this building; the message box text at txt_TextEntries[0x17f0] is shown and 0 is returned.",
       "src": "0x00599332"
     },
     {
@@ -420,7 +420,7 @@
         "d3_BuildEulerRotationMatrix",
         "main_RunFrameLoop"
       ],
-      "doc": "No free site near the mouse: the ghost is red and the banner shows the text at g_14ab2e4.",
+      "doc": "No free site near the mouse: the ghost is red and the banner shows the text at txt_TextEntries[0x17f1].",
       "src": "0x00598ff5"
     },
     {

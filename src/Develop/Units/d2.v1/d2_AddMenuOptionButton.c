@@ -1,34 +1,17 @@
-#ifdef REBREW_GOLD
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
-void d2_SetElementWidth(int element, int breite);
-extern struct GuiEnt* d2_Controls;
+/* clang-format off */
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+/* clang-format on */
+
 /* ADDRESS: GOLD 0x005d7090 */
-/* ADDRESS: GOLDDE 0x005d6f40 */
-int d2_AddMenuOptionButton(int a, int b, int c)
-{
-	int r;
-	int off;
-
-	r = d2_AddWindowTextButton(0x20, a * 46 + 10, 0xbf, b, c);
-	off = r * 187 * 4;
-	*(int*) ((char*) *(int*) &d2_Controls + off + 0x5c) = 1;
-	d2_SetElementWidth(r, 0x12c);
-	return r;
-}
-#else
-extern char d2_Controls[];
-
-int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
-void d2_SetElementWidth(int, int);
-
 /* ADDRESS: GOLDDETL 0x005c5060 */
-int d2_AddMenuOptionButton(int menu_option_index, int text_resource_id, int window_id)
+/* ADDRESS: GOLDDE 0x005d6f40 */
+int d2_AddMenuOptionButton(int option, int text, int window)
 {
-	int control_index;
+	int control;
 
-	control_index = d2_AddWindowTextButton(0x20, menu_option_index * 46 + 10, 0xbf, text_resource_id, window_id);
-	*(int*) (*(char**) &d2_Controls + control_index * 0x2f4 + 0x6c) = 1;
-	d2_SetElementWidth(control_index, 300);
-	return control_index;
+	control = d2_AddWindowTextButton(0x20, option * 46 + 10, 0xbf, text, window);
+	((D2_GUI_CONTROL*) d2_Controls)[control].value_06c = 1;
+	d2_SetElementWidth(control, 300);
+	return control;
 }
-#endif

@@ -318,6 +318,6 @@
     "The part in io_UpdateMouseClickState was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.",
     "Gold names the pop function io_PollInputSnapshots (0x411440, io_PollInputSnapshots.c). It does the same work on Gold addresses.",
     "io_SetMouseCursorPos writes one position into the polled state, the device state and the published state and, unless CursorOsBypass is set, moves the Windows cursor too.",
-    "io_PollDirectInputMouse exists only in GoldTL (0x4123a0). It reports DirectInput errors as text (\"Access to Input Device Lost\", \"Device not aquired\" and others) and sets g_6772c4 (CursorOsBypass) to 1."
+    "io_PollDirectInputMouse exists only in GoldTL (0x4123a0). It reports DirectInput errors as text (\"Access to Input Device Lost\", \"Device not aquired\" and others) and sets CursorOsBypass to 1."
   ]
 }

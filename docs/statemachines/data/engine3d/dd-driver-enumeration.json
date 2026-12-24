@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "dd_EnumDriversCallback",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041bf80",
       "status": "RELOC",
@@ -18,7 +18,7 @@
     },
     {
       "function": "dd_SelectDirectDrawDriver",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041cfb0",
       "basis": "source"
@@ -107,7 +107,7 @@
         "count = 0",
         "cont = 1"
       ],
-      "src": "dd_Dd_vesa.c:1157",
+      "src": "Dd_vesa.c:2052",
       "doc": "The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails."
     }
   ],

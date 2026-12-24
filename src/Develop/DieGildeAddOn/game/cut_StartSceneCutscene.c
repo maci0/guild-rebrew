@@ -9,7 +9,6 @@
 #define FLOOR_FLAGS renderFlags.u8
 #define CUT_BACK_SURFACE (*(int*) &d2_GoldUiDrawingSurface)
 void d3_SetFloorTextureResolution(unsigned int resolution);
-void d3_SetFloorRenderMode(int floor, unsigned char mode, unsigned char flag);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int main_RunFrameLoop(void* owner, int flags);
 #else

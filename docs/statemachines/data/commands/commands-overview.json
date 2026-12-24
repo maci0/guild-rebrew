@@ -19,7 +19,7 @@
       "module": "GOLDTL",
       "va": "0x004c4b00",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_ProcessCommandQueue",

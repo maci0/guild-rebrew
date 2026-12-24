@@ -107,7 +107,7 @@
     {
       "id": "input",
       "label": "Pump messages and queued input",
-      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and io_PopQueuedInputState. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner g_14a5544.",
+      "doc": "The frame starts by taking in what Windows and the player did since the last one. main_LoopFlags = flags, then main_PumpWindowMessages and io_PopQueuedInputState. A new handler also clears the input state, so an old click does not reach a new window. A local player whose character is dead and who is in a kind 8 cutscene is taken back to the base depth, which closes all open windows, and sees banner txt_TextEntries[0x89].",
       "machine": "app-io-input-frame-poll"
     },
     {

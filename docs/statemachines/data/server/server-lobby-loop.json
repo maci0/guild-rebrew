@@ -176,7 +176,7 @@
       "to": "left-by-shutdown",
       "event": "pass",
       "guard": "shutdown",
-      "src": "server.c:307",
+      "src": "server.c:290",
       "doc": "The host game asked for a stop, so the lobby wait is cut short."
     },
     {
@@ -186,7 +186,7 @@
       "calls": [
         "srv_AcceptConnections"
       ],
-      "src": "server.c:310",
+      "src": "server.c:293",
       "doc": "The server counts the players present and lets one more client in."
     },
     {
@@ -196,7 +196,7 @@
       "actions": [
         "phase_complete = 1"
       ],
-      "src": "server.c:321",
+      "src": "server.c:304",
       "doc": "The table is full and everyone ticked ready, so the lobby can close."
     },
     {
@@ -205,7 +205,7 @@
       "actions": [
         "phase_complete = 0"
       ],
-      "src": "server.c:326",
+      "src": "server.c:309",
       "doc": "Players are still missing or not ready."
     },
     {
@@ -219,13 +219,13 @@
       "calls": [
         "SendBroadcastPacket"
       ],
-      "src": "server.c:341",
+      "src": "server.c:324",
       "doc": "The session record is broadcast so that searching clients see the game and its player count."
     },
     {
       "from": "announce-check",
       "to": "io",
-      "src": "server.c:341",
+      "src": "server.c:324",
       "doc": "No broadcast is due in this pass."
     },
     {
@@ -236,7 +236,7 @@
         "srv_LoadBuf",
         "ProcessSendData"
       ],
-      "src": "server.c:347",
+      "src": "server.c:330",
       "doc": "A client connection failed, which ends the server."
     },
     {
@@ -246,14 +246,14 @@
         "srv_LoadBuf",
         "ProcessSendData"
       ],
-      "src": "server.c:367",
+      "src": "server.c:350",
       "doc": "Lobby traffic was handled without errors."
     },
     {
       "from": "reap",
       "to": "host-ended",
       "guard": "leave_flag && leaver_is_host",
-      "src": "server.c:370",
+      "src": "server.c:353",
       "doc": "The host left, so the session ends for everybody."
     },
     {
@@ -267,32 +267,32 @@
       "calls": [
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:379",
+      "src": "server.c:362",
       "doc": "A normal player left and its seat is freed."
     },
     {
       "from": "reap",
       "to": "sleep",
-      "src": "server.c:382",
+      "src": "server.c:365",
       "doc": "Nobody wants to leave the lobby."
     },
     {
       "from": "sleep",
       "to": "done",
       "guard": "phase_complete",
-      "src": "server.c:306",
+      "src": "server.c:289",
       "doc": "The lobby is complete and the server moves on to starting the game."
     },
     {
       "from": "sleep",
       "to": "loop-top",
-      "src": "server.c:384",
+      "src": "server.c:367",
       "doc": "The server rests briefly before the next poll."
     }
   ],
   "notes": [
-    "The comparison at server.c:321 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.",
+    "The comparison at server.c:304 is equality. With more connected slots than srv_MaxPlayers the loop cannot end.",
     "The leave check and the sleep still run in the pass that sets phase_complete.",
-    "The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, server.c:1071), so the host test comes first and nobody else is closed when the host leaves."
+    "The leave check walks all 8 slots in one pass and closes every slot with flag 0x1000 that lacks 0x400, so several players can be dropped in the same pass; closed_slots counts one. Only slot 0 gets 0x400 (srv_AcceptConnections, server.c:1054), so the host test comes first and nobody else is closed when the host leaves."
   ]
 }

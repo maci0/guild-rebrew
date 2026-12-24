@@ -22,10 +22,9 @@ typedef struct {
 	int crime_record_id;
 } CRIME_EVIDENCE_LINK_RECORD;
 
-/* SIZE 0x24 */
-typedef Slot_68ff80 Slot;
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-extern Slot_68ff80 g_68ff80[29];
+extern GM_LAW_ENTRY gm_LawEntries[29];
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
@@ -51,7 +50,7 @@ int ls_SaveCrimeRecords(int fp)
 		return 0;
 	}
 	for (i = 0; i < 29; i++) {
-		if (vfs_fwrite(&g_68ff80[i].v, 4, 1, fp) == 0) {
+		if (vfs_fwrite(&gm_LawEntries[i].value, 4, 1, fp) == 0) {
 			return 0;
 		}
 	}

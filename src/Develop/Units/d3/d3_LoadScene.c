@@ -9,7 +9,7 @@ extern unsigned char g_6339e4;
 extern int d3_ActiveScene;
 extern char* d3_MegaCamera;
 extern int d3_CurrentFloor;
-extern float g_633b1c;
+extern float d3_SceneLightingVec;
 extern float g_633b20;
 extern float g_633b24;
 void* vfs_Tfopen(const char*, const char*, void*);
@@ -88,7 +88,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		d3_SceneAmbientColor.z = vec.z;
 		if (version >= 0x3a6c00b5) {
 			vfs_ReadVec3(s, &vec);
-			g_633b1c = vec.x;
+			d3_SceneLightingVec = vec.x;
 			g_633b20 = vec.y;
 			g_633b24 = vec.z;
 		}
@@ -264,7 +264,7 @@ void vfs_ReadVec3(void* stream, void* dst);
 void ReportMessage(const char* msg);
 void d3_SetNodePosition(char* object, int* vector);
 void d3_SetObjectRotation(char* object, int* vector);
-char* d3_NextVisibleSceneNode(char* object);
+char* d3_GetNextSceneNode(char* object);
 void d3_DisposeObject(char* object);
 void d3_RegisterSceneObject(char* object);
 char* d3_CloneObject(char* object);
@@ -412,7 +412,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 			d3_CurrentFloor = (int) d3_int_io_LoadFloor(s, version);
 		}
 		obj = d3_ObjectListHead;
-		while (obj != d3_SceneObjectSentinel) {
+		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 3 && _strcmpi(name, obj) == 0) {
 				d3_MegaCamera = obj;
 				if ((obj[0x214] & 0x40) != 0) {
@@ -436,7 +436,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	}
 	if (version < 0x3a6c00b1 && d3_CurrentFloor != 0) {
 		obj = d3_ObjectListHead;
-		while (obj != d3_SceneObjectSentinel) {
+		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 7) {
 				clone = d3_CloneObject(obj);
 				clone[0x215] |= 4;
@@ -444,7 +444,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 				d3_RegisterSceneObject(clone);
 				break;
 			}
-			obj = d3_NextVisibleSceneNode(obj);
+			obj = d3_GetNextSceneNode(obj);
 		}
 	}
 	if (d3_CurrentFloor == 0) {
@@ -467,7 +467,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 	if (d3_CurrentFloor != 0) {
 		*(char**) (universe + 0xac) = (char*) d3_CurrentFloor;
 	}
-	d3_ReloadSceneTextureSurfaces(progress);
+	d3_ReloadAllTextures(progress);
 	d3_SceneRenderLock--;
 	if (filename != 0) {
 		strncpy((char*) d3_ActiveScene, filename, 0x7f);

@@ -16,7 +16,7 @@
     },
     {
       "function": "d3_SpawnRockDebrisEffect",
-      "file": "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c",
+      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x004185a0",
       "basis": "source"
@@ -95,7 +95,7 @@
         "d3_CreateParticleSystem"
       ],
       "doc": "An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here.",
-      "src": "d3_SpawnRockDebrisEffect.c:39"
+      "src": "d3_tools.c:2251"
     },
     {
       "from": "running",

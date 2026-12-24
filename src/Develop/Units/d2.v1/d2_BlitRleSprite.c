@@ -10,16 +10,37 @@ extern int d2_RleSpriteRows;
 extern unsigned short* shp_ColorRemapTable16;
 extern unsigned int shp_FillColor32;
 extern unsigned int shp_HalfPixelMask32;
+#else
+extern int d2_ClipTop;
+extern int d2_ClipBottom;
+extern int d2_RenderSurfaceWidth;
+extern int d2_RleSpriteDataOffset;
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
+extern unsigned short shp_HalfPixelMask16;
+
+extern int d2_RleSpriteRowSkip;
+extern int d2_RleSpriteRows;
+extern unsigned int shp_HalfPixelMask32;
+#endif
 
 /* Draws an RLE shape on a 16-bit surface, clipped to d2_ClipTop and
  * d2_ClipBottom, in the draw mode stored at header byte 0xd: 0 copy,
  * 1 and 4 50% blend, 2 shadow, 3 colour remap, 5 solid fill. The
  * original is one inline assembly block inside a compiler frame
  * (docs/handwritten-asm.md). NOASM builds a C version. */
+/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+ * destination boundary, then dwords, then the tail. Inputs: edi destination,
+ * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
+ * saves the ebx, esi and edi it sees used. Asm because the original likely
+ * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+ * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x0047cef0 */
 /* ADDRESS: GOLDDE 0x0047cf00 */
-void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
+/* ADDRESS: GOLDTL 0x0047a320 */
+void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 {
+#ifdef REBREW_GOLD
 #ifdef NOASM
 	unsigned int* dst;
 	unsigned short* src;
@@ -36,13 +57,13 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 	int off;
 	unsigned int uoff;
 	unsigned short tmpS;
-	tmp = ((unsigned short*) shape)[5];
+	tmp = ((unsigned short*) sprite)[5];
 	sh = (unsigned short) tmp;
 	if (y + tmp <= d2_ClipTop || y >= d2_ClipBottom) {
 		return;
 	}
-	dst = (unsigned int*) dstBase;
-	rowStep = d2_RenderSurfaceWidth - ((short*) shape)[3];
+	dst = (unsigned int*) dst_bits;
+	rowStep = d2_RenderSurfaceWidth - ((short*) sprite)[3];
 	rowStep <<= 1;
 	d2_RleSpriteRowSkip = rowStep;
 	d2_RleSpriteRows = tmp;
@@ -54,16 +75,16 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 	clipTop -= y;
 	curY = y;
 	if (clipTop > 0) {
-		off = *(int*) ((char*) shape + 0x2a);
+		off = *(int*) ((char*) sprite + 0x2a);
 		tmp = clipTop;
 		tmp <<= 2;
 		off += tmp;
-		d2_RleSpriteDataOffset = *(int*) ((char*) shape + off);
+		d2_RleSpriteDataOffset = *(int*) ((char*) sprite + off);
 		d2_RleSpriteRows -= clipTop;
 		curY = d2_ClipTop;
 	}
 	over = y;
-	over += ((unsigned short*) shape)[5];
+	over += ((unsigned short*) sprite)[5];
 	over -= d2_ClipBottom;
 	if (over > 0) {
 		d2_RleSpriteRows -= over;
@@ -79,10 +100,10 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 	if (rows == 0) {
 		return;
 	}
-	d2_LastDrawnShapeWidth = ((unsigned short*) shape)[3];
+	d2_LastDrawnShapeWidth = ((unsigned short*) sprite)[3];
 	d2_LastDrawnShapeHeight = sh;
-	mode = ((char*) shape)[0xd];
-	src = (unsigned short*) ((char*) shape + d2_RleSpriteDataOffset);
+	mode = ((char*) sprite)[0xd];
+	src = (unsigned short*) ((char*) sprite + d2_RleSpriteDataOffset);
 	if (mode == 1) {
 		do {
 			spans = *(int*) src;
@@ -279,8 +300,8 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 		push ebp
 		mov eax, x                                ; eax = x
 		mov edx, y                                ; edx = y
-		mov ebx, dstBase                          ; ebx = surface base
-		mov ecx, shape                            ; ecx = shape header
+		mov ebx, dst_bits                         ; ebx = surface base
+		mov ecx, sprite                           ; ecx = shape header
 		mov edi, ebx                              ; edi = destination pointer
 		mov esi, ecx                              ; esi = shape header
 		shl eax, 1                                ; x in bytes (2 bytes per pixel)
@@ -584,29 +605,7 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 	}
 	/* clang-format on */
 #endif
-}
 #else
-extern int d2_ClipTop;
-extern int d2_ClipBottom;
-extern int d2_RenderSurfaceWidth;
-extern int d2_RleSpriteDataOffset;
-extern short d2_LastDrawnShapeWidth;
-extern short d2_LastDrawnShapeHeight;
-extern unsigned short shp_HalfPixelMask16;
-
-extern int d2_RleSpriteRowSkip;
-extern int d2_RleSpriteRows;
-extern unsigned int shp_HalfPixelMask32;
-
-/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
- * destination boundary, then dwords, then the tail. Inputs: edi destination,
- * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
- * saves the ebx, esi and edi it sees used. Asm because the original likely
- * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
- * sequence (docs/handwritten-asm.md). */
-/* ADDRESS: GOLDTL 0x0047a320 */
-void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
-{
 #ifdef NOASM
 	char* shape = (char*) sprite;
 	char* dst;
@@ -908,5 +907,5 @@ void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 	}
 	/* clang-format on */
 #endif
-}
 #endif
+}

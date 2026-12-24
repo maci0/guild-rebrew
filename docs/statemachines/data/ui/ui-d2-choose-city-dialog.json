@@ -52,12 +52,12 @@
     },
     {
       "id": "click-ok",
-      "label": "First row button (text g_14b5e50)",
+      "label": "First row button (text txt_TextEntries[0x42cc])",
       "doc": "The player presses the OK entry."
     },
     {
       "id": "click-opponents",
-      "label": "Second row button (text g_14b5e54)",
+      "label": "Second row button (text txt_TextEntries[0x42cd])",
       "doc": "The player clicks this control of the dialog."
     },
     {

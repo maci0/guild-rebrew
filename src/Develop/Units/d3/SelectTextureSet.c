@@ -1,5 +1,6 @@
 #include <stdio.h>
 #if defined(REBREW_GOLD)
+#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -88,7 +89,7 @@ typedef struct {
 } Ent;
 
 Tex* d3_LoadOrReuseTexture(Cell* name, int style, int flags, int control);
-void d3_LoadTextureSurfaceTl(Tex* texture);
+void d3_LoadTextureSurface(Tex* texture);
 void d3_ReleaseTexture(Tex*);
 
 #endif
@@ -137,7 +138,7 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 			if (d->name[0] != 0) {
 				t = o->tex[i];
 				if (t != 0) {
-					d3_EncodeTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
+					d3_PackTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
 					r = d3_LoadOrReuseTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
 					if (r != 0) {
 						found = 0;
@@ -205,7 +206,7 @@ char SelectTextureSet(Ent* e, Obj* o, unsigned char lod, char refresh)
 					r = d3_LoadOrReuseTexture(d, t->x58, flags, control);
 					if (r != 0) {
 						if (refresh) {
-							d3_LoadTextureSurfaceTl(r);
+							d3_LoadTextureSurface(r);
 						}
 						o->tex[i] = r;
 						o->tex[m->count + i] = r;

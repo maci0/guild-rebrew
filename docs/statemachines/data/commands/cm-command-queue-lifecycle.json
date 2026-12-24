@@ -12,42 +12,42 @@
       "module": "GOLDTL",
       "va": "0x004c3e30",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_ResetCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c3d50",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_ResetCommandQueue.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_SendCommandQueueInit",
       "module": "GOLDTL",
       "va": "0x004c3f70",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_SendCommandQueueInit.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_RecvSceneInitPacket",
       "module": "GOLDTL",
       "va": "0x004c3fa0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_RecvSceneInitPacket.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_WaitForQueuedCommand",
       "module": "GOLDTL",
       "va": "0x004c49a0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_WaitForQueuedCommand.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_EnqueueCommand",
       "module": "GOLDTL",
       "va": "0x004c49f0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     }
   ],
   "variables": [
@@ -134,7 +134,7 @@
       "from": "unset",
       "to": "pooled",
       "event": "init",
-      "src": "cm_InitCommandQueue.c:15",
+      "src": "command.c:2139",
       "doc": "Program start prepares the command memory once."
     },
     {
@@ -145,7 +145,7 @@
         "cm_SendCommandQueueInit"
       ],
       "doc": "A session starts without the separate init call. Reset repeats the pool setup itself.",
-      "src": "cm_ResetCommandQueue.c:56"
+      "src": "command.c:2120"
     },
     {
       "from": "pooled",
@@ -154,7 +154,7 @@
       "calls": [
         "cm_SendCommandQueueInit"
       ],
-      "src": "cm_ResetCommandQueue.c:56",
+      "src": "command.c:2120",
       "doc": "A session starts: the client introduces itself to the server."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "cm_WaitForQueuedCommand"
       ],
-      "src": "cm_RecvSceneInitPacket.c:16",
+      "src": "command.c:2235",
       "doc": "The scene setup asks for the server's answer and waits for it."
     },
     {
@@ -172,10 +172,10 @@
       "to": "running",
       "guard": "reply == 1",
       "calls": [
-        "d3_InitSceneState",
+        "lb_InitLobby",
         "cm_RecycleCommandQueueNode"
       ],
-      "src": "cm_RecvSceneInitPacket.c:23",
+      "src": "command.c:2242",
       "doc": "The server answered with the right magic number. The scene state is initialised from the reply and play can begin."
     },
     {
@@ -185,21 +185,21 @@
       "calls": [
         "nt_CloseClientConnection"
       ],
-      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (cm_RecvSceneInitPacket.c:17 and :20). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too.",
-      "src": "cm_ResetCommandQueue.c:58"
+      "doc": "No valid answer came. The client gives up on this server. cm_RecvSceneInitPacket returned 1 (command.c:2236 and :2239). A type 3 reply with the wrong magic is left in the execute queue, and cm_NextLocalTickDeadline is set to gm_GameTicks on this path too.",
+      "src": "command.c:2122"
     },
     {
       "from": "running",
       "to": "handshake-sent",
       "event": "reset",
-      "src": "cm_ResetCommandQueue.c:30",
+      "src": "command.c:2094",
       "doc": "A new session starts while one is running, for example when a new game is joined."
     },
     {
       "from": "closed",
       "to": "handshake-sent",
       "event": "reset",
-      "src": "cm_ResetCommandQueue.c:30",
+      "src": "command.c:2094",
       "doc": "After a lost connection a new session starts from the introduction again."
     },
     {
@@ -210,20 +210,20 @@
         "nt_CloseClientConnection"
       ],
       "doc": "So many commands are waiting that no memory is left for another one. The client treats this as fatal and drops the connection. cm_EnqueueCommand found the free list empty while a socket is open.",
-      "src": "cm_EnqueueCommand.c:24",
+      "src": "command.c:2935",
       "guard": "online"
     },
     {
       "from": "running",
       "to": "running",
       "event": "pool-exhausted",
-      "src": "cm_EnqueueCommand.c:26",
+      "src": "command.c:2937",
       "doc": "Without a server connection the received command is dropped: cm_EnqueueCommand returns 1 and nothing is closed, so that command never runs."
     }
   ],
   "notes": [
-    "cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (cm_ResetCommandQueue.c:30).",
+    "cm_ResetCommandQueue also sets cm_SessionQuitEntityId to -1 (command.c:2094).",
     "cm_WaitForQueuedCommand only flushes and polls while it waits. It scans the execute queue for the first node of the wanted type and does not run handlers.",
-    "The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1325-1341)."
+    "The server answers a type 3 packet by filling +0x14 with the connection id and +0x18 with 1 for the host or 2 for a guest (server.c:1309-1325)."
   ]
 }

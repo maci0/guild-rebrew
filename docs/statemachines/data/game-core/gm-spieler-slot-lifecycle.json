@@ -17,7 +17,7 @@
     },
     {
       "function": "gm_AllocClientSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x0050a7e0",
       "status": "RELOC",
@@ -165,7 +165,7 @@
         "alive = 100"
       ],
       "doc": "The first slot with id 0xffff is taken for the new person.",
-      "src": "spiel.c:5874"
+      "src": "spiel.c:10924"
     },
     {
       "from": "dead-held",
@@ -175,7 +175,7 @@
         "alive = 100"
       ],
       "doc": "No free slot is left, so the first dead person's slot is recycled. The population counter is lowered and raised again.",
-      "src": "spiel.c:5880"
+      "src": "spiel.c:10930"
     },
     {
       "from": "allocating",
@@ -185,7 +185,7 @@
         "ret = 0xffff"
       ],
       "doc": "A seventeenth human dynasty cannot be registered. The caller gets 0xffff although the slot stays filled, a leak in the original code.",
-      "src": "spiel.c:6210"
+      "src": "spiel.c:11260"
     },
     {
       "from": "allocating",
@@ -194,7 +194,7 @@
         "ret = 1"
       ],
       "doc": "The person is complete and the caller gets the slot index.",
-      "src": "spiel.c:6458"
+      "src": "spiel.c:11508"
     },
     {
       "from": "alive",
@@ -209,7 +209,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The person dies. Offices are cleared, the year of death is stored, belongings are dropped, and the record stays for the family tree.",
-      "src": "spiel.c:4028"
+      "src": "spiel.c:6879"
     },
     {
       "from": "alive",
@@ -224,7 +224,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The person is deleted outright. Every other slot forgets it as parent, spouse or child.",
-      "src": "spiel.c:4035"
+      "src": "spiel.c:6886"
     },
     {
       "from": "dead-held",
@@ -235,28 +235,28 @@
         "count--"
       ],
       "doc": "A dead person's record is finally erased.",
-      "src": "spiel.c:4035"
+      "src": "spiel.c:6886"
     },
     {
       "from": "dead-held",
       "to": "dead-held",
       "event": "kill",
       "doc": "Killing a dead person again with mode 0 only drops belongings once more.",
-      "src": "spiel.c:4034"
+      "src": "spiel.c:6885"
     },
     {
       "from": "free",
       "to": "free",
       "event": "kill",
       "doc": "Killing an empty slot leaves it free by its id 0xffff. Its role byte is not 0xf, so the death step runs and sets it to 0xf; with mode 1 or 2 the slot is then wiped again, with mode 0 it keeps role 0xf. The population counter is not touched because the id is already 0xffff.",
-      "src": "spiel.c:4036"
+      "src": "spiel.c:6887"
     },
     {
       "from": "alive",
       "to": "swapped",
       "event": "swap-identity",
       "doc": "This slot belongs to the heir. The dying head's record is moved in here with role 9.",
-      "src": "spiel.c:5765"
+      "src": "spiel.c:10814"
     },
     {
       "from": "swapped",
@@ -268,7 +268,7 @@
         "gm_KillSpieler"
       ],
       "doc": "The old head, now in the heir's former slot, is killed with its data kept.",
-      "src": "spiel.c:5828"
+      "src": "spiel.c:10877"
     },
     {
       "from": "alive",
@@ -279,7 +279,7 @@
         "count = 0"
       ],
       "doc": "Opening a world removes everybody and resets the dynasty counters.",
-      "src": "spiel.c:4213"
+      "src": "spiel.c:7062"
     },
     {
       "from": "dead-held",
@@ -289,7 +289,7 @@
         "count = 0"
       ],
       "doc": "Opening a world removes the dead as well.",
-      "src": "spiel.c:4213"
+      "src": "spiel.c:7062"
     },
     {
       "from": "free",
@@ -299,7 +299,7 @@
         "count = 0"
       ],
       "doc": "Empty slots are rewritten as empty and the population counter is zeroed.",
-      "src": "spiel.c:4223"
+      "src": "spiel.c:7072"
     }
   ],
   "notes": [

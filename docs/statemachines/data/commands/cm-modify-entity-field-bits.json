@@ -12,7 +12,7 @@
       "module": "GOLDTL",
       "va": "0x004c8cb0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_ChkChangeBits",
@@ -143,7 +143,7 @@
       "from": "idle",
       "to": "checking",
       "event": "check",
-      "src": "command.c:3063",
+      "src": "command.c:8763",
       "doc": "A flag change inside a group is tested in advance."
     },
     {
@@ -153,7 +153,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:3065",
+      "src": "command.c:8764",
       "doc": "The person, building or object whose flags should change does not exist."
     },
     {
@@ -163,8 +163,8 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:3042). Geliebte means lover.",
-      "src": "command.c:3070"
+      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:8757). Geliebte means lover.",
+      "src": "command.c:8769"
     },
     {
       "from": "checking",
@@ -172,14 +172,14 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:3072",
+      "src": "command.c:8771",
       "doc": "Nothing speaks against the change."
     },
     {
       "from": "idle",
       "to": "apply",
       "event": "exec",
-      "src": "cm_ExModifyEntityFieldBits.c:19",
+      "src": "command.c:9510",
       "doc": "A flag command arrives for execution."
     },
     {
@@ -189,7 +189,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:21",
+      "src": "command.c:9512",
       "doc": "The person, building or object whose flags should change does not exist."
     },
     {
@@ -199,7 +199,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:26",
+      "src": "command.c:9517",
       "doc": "The flags sit in a one byte field."
     },
     {
@@ -209,7 +209,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:30",
+      "src": "command.c:9521",
       "doc": "The field is two bytes wide."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:34",
+      "src": "command.c:9525",
       "doc": "The field is four bytes wide."
     },
     {
@@ -228,53 +228,53 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:39",
+      "src": "command.c:9530",
       "doc": "The size is none of 1, 2 or 4."
     },
     {
       "from": "check-ok",
       "to": "idle",
       "event": "return",
-      "src": "command.c:3072",
+      "src": "command.c:8771",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "command.c:3070",
+      "src": "command.c:8769",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "w1",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:42",
+      "src": "command.c:9533",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "w2",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:42",
+      "src": "command.c:9533",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "w4",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:42",
+      "src": "command.c:9533",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "none",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:42",
+      "src": "command.c:9533",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "Server twins: cm_ChkChangeBits at command.c:3016 and cm_ExChangeBits at command.c:5481."
+    "Server twins: cm_ChkChangeBits at command.c:8719 and cm_ExChangeBits at command.c:11458."
   ]
 }

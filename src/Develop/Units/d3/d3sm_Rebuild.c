@@ -60,11 +60,33 @@ void d3_RasterizeHeightTriangle(
 	int cells,
 	int steps
 );
+#else
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+typedef struct {
+	float mn[4];
+	float mx[4];
+} D3SM_BBOX;
+
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+void d3sm_AccumulateObjectBounds(void);
+void d3sm_DrawMeshTriangles(void);
+void d3_RelabelMatchingCells(int*, int, int);
+#endif
 
 /* ADDRESS: GOLD 0x0045e610 */
 /* ADDRESS: GOLDDE 0x0045e620 */
+/* ADDRESS: GOLDTL 0x0045b290 */
+/* ADDRESS: GOLDDETL 0x00450350 */
 void d3sm_Rebuild(int* m, unsigned char* t)
 {
+#ifdef REBREW_GOLD
 	D3SM_BBOX box;
 	float pts[8][4];
 	float camera_position[4];
@@ -371,30 +393,7 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 	d3_SetNodePosition((char*) d3_ActiveCamera, camera_position);
 	d3_SetObjectRotation((char*) d3_ActiveCamera, camera_rotation);
 	d3_SceneRenderLock--;
-}
 #else
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
-
-#include <string.h>
-
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-
-typedef struct {
-	float mn[4];
-	float mx[4];
-} D3SM_BBOX;
-
-void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
-void d3sm_AccumulateObjectBounds(void);
-void d3sm_DrawMeshTriangles(void);
-void d3_RelabelMatchingCells(int*, int, int);
-
-/* ADDRESS: GOLDTL 0x0045b290 */
-/* ADDRESS: GOLDDETL 0x00450350 */
-void d3sm_Rebuild(int* m, unsigned char* t)
-{
 	D3SM_BBOX box;
 	float pts[8][4];
 	float* f;
@@ -602,5 +601,5 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 			((int*) m[9])[(m[8] * (i + 1) - 1) * 7] = 0xd;
 		}
 	}
-}
 #endif
+}

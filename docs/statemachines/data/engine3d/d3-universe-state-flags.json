@@ -171,8 +171,8 @@
       "actions": [
         "f = 0"
       ],
-      "doc": "Also d3_interface.c:760.",
-      "src": "d3_ClearSceneState.c:169"
+      "doc": "Also d3_interface.c:761.",
+      "src": "d3_ClearSceneState.c:168"
     },
     {
       "from": "route",
@@ -204,7 +204,7 @@
     }
   ],
   "notes": [
-    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_interface.c:463 and :579).",
+    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_interface.c:462 and :578).",
     "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
     "d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence."
   ]

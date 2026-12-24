@@ -130,7 +130,7 @@
         "backend = 0"
       ],
       "doc": "No file was given, so nothing can be read (null stream).",
-      "src": "vfs.c:2233"
+      "src": "vfs.c:2193"
     },
     {
       "from": "idle",
@@ -142,7 +142,7 @@
         "backend = 0"
       ],
       "doc": "The stream was opened for writing and cannot be read.",
-      "src": "vfs.c:2237"
+      "src": "vfs.c:2197"
     },
     {
       "from": "idle",
@@ -154,7 +154,7 @@
         "backend = 0"
       ],
       "doc": "A file stream without a handle is rejected.",
-      "src": "vfs.c:2242"
+      "src": "vfs.c:2202"
     },
     {
       "from": "idle",
@@ -166,7 +166,7 @@
         "backend = 0"
       ],
       "doc": "Nothing to read: a zero size request, or a raw memory stream that is used up. The caller sees end of data.",
-      "src": "vfs.c:2255"
+      "src": "vfs.c:2215"
     },
     {
       "from": "idle",
@@ -178,7 +178,7 @@
         "backend = 0"
       ],
       "doc": "A null destination is rejected.",
-      "src": "vfs.c:2259"
+      "src": "vfs.c:2219"
     },
     {
       "from": "idle",
@@ -188,7 +188,7 @@
         "probed = 0"
       ],
       "doc": "The request is in order; next the kind of file decides how it is read.",
-      "src": "vfs.c:2262"
+      "src": "vfs.c:2222"
     },
     {
       "from": "select",
@@ -202,7 +202,7 @@
         "inflate"
       ],
       "doc": "Compressed memory stream: zlib inflates into the destination and the result is the number of bytes produced.",
-      "src": "vfs.c:2266"
+      "src": "vfs.c:2226"
     },
     {
       "from": "select",
@@ -213,7 +213,7 @@
         "ret = min(total, avail)"
       ],
       "doc": "Raw memory stream: bytes are copied out of the buffer, at most as many as are left.",
-      "src": "vfs.c:2271"
+      "src": "vfs.c:2231"
     },
     {
       "from": "select",
@@ -228,7 +228,7 @@
         "unzReadCurrentFile"
       ],
       "doc": "Archive member. On its first read of 2 bytes or more the data is checked for the gzip magic and a text \"vfs: gz-compressed file ... in zip found!\" is formatted when it matches. The first-read bit is cleared.",
-      "src": "vfs.c:2323"
+      "src": "vfs.c:2283"
     },
     {
       "from": "select",
@@ -242,7 +242,7 @@
         "gzread"
       ],
       "doc": "A file on disk is read and unpacked by the gzip layer.",
-      "src": "vfs.c:2340"
+      "src": "vfs.c:2300"
     },
     {
       "from": "select",
@@ -255,11 +255,11 @@
         "fread"
       ],
       "doc": "Plain C file. The result is the item count returned by fread.",
-      "src": "vfs.c:2343"
+      "src": "vfs.c:2303"
     }
   ],
   "notes": [
     "The gzip-in-zip text is not logged in the client build. A gzip file stored inside an archive is delivered still compressed.",
-    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2251)."
+    "For a raw memory stream the request is clamped to the bytes left before the zero test (vfs.c:2211)."
   ]
 }

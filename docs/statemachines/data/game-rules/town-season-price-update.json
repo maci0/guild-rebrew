@@ -9,21 +9,21 @@
   "sources": [
     {
       "function": "gm_UpdateTownSeasonPrices",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005020e0",
       "basis": "native"
     },
     {
       "function": "gm_UpdateAllTownSeasonPrices",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005016c0",
       "basis": "source"
     },
     {
       "function": "gm_UpdateMarketStockSlots",
-      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005017a0",
       "basis": "native"

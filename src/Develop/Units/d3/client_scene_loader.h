@@ -17,7 +17,7 @@ typedef struct SCENE_PROGRESS_CONTEXT {
 void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
 char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #else
-void d3_ReloadSceneTextureSurfaces(SCENE_PROGRESS progress);
+void d3_ReloadAllTextures(SCENE_PROGRESS progress);
 void d3_ConfigureSceneRenderQuality(
 	unsigned char floor_mipmapping,
 	int unused,

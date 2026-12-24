@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "plt_ExecutePlantSlotCommand",
       "module": "GOLDTL",
       "va": "0x004ca0c0",
@@ -185,7 +185,7 @@
       "calls": [
         "init_SetPflanzenMap"
       ],
-      "doc": "A worker claims an empty garden cell before anything grows on it. A free slot is allocated but line 63 skips the stage write, so +0xd stays 0xff while id, cell and object are set. plt_ExecutePlantSlotCommand.c:107 then stores the owner.",
+      "doc": "A worker claims an empty garden cell before anything grows on it. A free slot is allocated but line 63 skips the stage write, so +0xd stays 0xff while id, cell and object are set. command.c:11168 then stores the owner.",
       "src": "plt_SetPlantMapSlot.c:83"
     },
     {
@@ -290,7 +290,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "doc": "A worker claims a plant that nobody else is working on. plt_ExecutePlantSlotCommand.c:56 returns 1 before this call when the slot already has an owner.",
+      "doc": "A worker claims a plant that nobody else is working on. command.c:11117 returns 1 before this call when the slot already has an owner.",
       "src": "plt_SetPlantMapSlot.c:83"
     },
     {
@@ -324,7 +324,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_ExecutePlantSlotCommand.c:75",
+      "src": "command.c:11136",
       "doc": "The worker that held the growing plant lets go of it. The plant shows its normal model again and can be claimed by another worker."
     },
     {
@@ -341,7 +341,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_ExecutePlantSlotCommand.c:75",
+      "src": "command.c:11136",
       "doc": "The worker that held the fully grown plant lets go of it. The plant shows its normal model again."
     },
     {
@@ -396,7 +396,7 @@
   "notes": [
     "The owner field is modelled as a variable, not as states, because it is independent of the growth stage.",
     "plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_CheckZoneAvailability returns 1, which needs the cell unused (plant.c:181), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.",
-    "Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_AllocGebaeude.c:284-284, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState.c:183 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.",
+    "Two more writers set the stage outside these transitions: building creation for type 0x1e (spiel.c:4945-4945, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and loadsave.c:3262 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.",
     "has_object assumes d3_LoadObjectFile succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).",
     "d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.",
     "GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. The SERVER and SERVERDE builds have no 3D object: plt_SetPlantMap in plant.c performs the same slot search and the same stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.",

@@ -159,14 +159,14 @@
       "event": "load-save",
       "guard": "saved_pending",
       "doc": "The savegame continues the list where it stopped.",
-      "src": "ls_LoadHighOfficeTargets.c:15"
+      "src": "ls_LoadHighOfficeTargets.c:16"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "load-save",
       "doc": "The savegame holds -1 as pending id or could not be read, so no further historical person appears.",
-      "src": "ls_LoadHighOfficeTargets.c:11"
+      "src": "ls_LoadHighOfficeTargets.c:12"
     },
     {
       "from": "*",

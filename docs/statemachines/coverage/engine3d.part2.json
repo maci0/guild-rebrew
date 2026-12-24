@@ -82,12 +82,6 @@
     "machine": "d3-object-spawn"
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_SpawnRockDebrisEffect.c",
-    "verdict": "part-of",
-    "machine": "d3-particle-effect-lifecycle",
-    "reason": "Creation path of the effect lifecycle: creates the Erdbrocken_an0 system and sets its burst request."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_StartAnimWeightBlend.c",
     "verdict": "machine",
     "machine": "d3-anim-weight-blend-start"
@@ -167,7 +161,7 @@
     "reason": "Moves each blood drip along its velocity and wraps it back to height 100 when it passes below 0; a continuous loop without modes and it always returns the same value."
   },
   {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateBloodSprayParticles.c",
+    "file": "src/Develop/Units/d3_tools/d3_tools.c",
     "verdict": "machine",
     "machine": "d3-blood-spray-particles"
   },
@@ -260,19 +254,9 @@
     "machine": "d3-daylight-phase"
   },
   {
-    "file": "src/Develop/Units/d3/d3_UpdateEntityStageMeshes.c",
-    "verdict": "lookup",
-    "reason": "Maps the five level values of an entity to mesh ids by a fixed formula and shows the matching sub meshes of the selected building."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateEntityTextureVariant.c",
     "verdict": "lookup",
     "reason": "Maps the entity id to a texture variant index (modulo the variant count) and applies it."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateExplosionParticles.c",
-    "verdict": "machine",
-    "machine": "d3-explosion-particles"
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c",
@@ -299,11 +283,6 @@
     "file": "src/Develop/Units/d3/d3_UpdateFrustumCellVisibility.c",
     "verdict": "machine",
     "machine": "d3-frustum-cell-visibility"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c",
-    "verdict": "machine",
-    "machine": "d3-lens-flare-particles"
   },
   {
     "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
@@ -364,22 +343,6 @@
     "verdict": "part-of",
     "machine": "d3-shadow-map-slot",
     "reason": "GOLD caller that fires the slot update for every active light."
-  },
-  {
-    "file": "src/Develop/Units/d3_tools/d3_UpdateParticleEmitter.c",
-    "verdict": "machine",
-    "machine": "d3-spark-particle-respawn"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateParticleSystem.c",
-    "verdict": "machine",
-    "machine": "d3-bounce-particle-system"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_UpdateRain.c",
-    "verdict": "part-of",
-    "machine": "d3-rain-effect-options",
-    "reason": "Called only by d3_RenderRainLines (0x00415e7c), which draws the rain of d3-rain-effect-options. Read natively at 0x00415710: moves each drop with wind and camera motion and wraps it into -1 to 1; no state outside the rain record. Not a particle effect callback."
   },
   {
     "file": "src/Develop/Units/d3/d3_StopCameraFlight.c",

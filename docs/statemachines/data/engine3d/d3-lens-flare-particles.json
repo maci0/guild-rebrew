@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d3_UpdateLensFlareParticles",
-      "file": "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c",
+      "file": "src/Develop/Units/d3_tools/d3_tools.c",
       "module": "GOLDTL",
       "va": "0x004172e0",
       "basis": "native"

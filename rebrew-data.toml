@@ -143,16 +143,16 @@ built_va = "0x76306c"
 placement_method = "link-symbol"
 measured_at = "2026-12-21T08:32:18+00:00"
 ["GOLD.0x005eb2b0"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "imp_closesocket"
 kind = "GLOBAL"
 type = "void (__stdcall *)(int)"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x005eb2b0".verification]
 status = "DISPLACED"
@@ -163,16 +163,16 @@ built_va = "0x748880"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eb2b8"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "imp_WSACleanup"
 kind = "GLOBAL"
 type = "void (__stdcall *)(void)"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x005eb2b8".verification]
 status = "DISPLACED"
@@ -183,16 +183,16 @@ built_va = "0x74887c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eb2c8"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "imp_shutdown"
 kind = "GLOBAL"
 type = "void (__stdcall *)(int, int)"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 storage_kind = "import"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x005eb2c8".verification]
 status = "DISPLACED"
@@ -769,15 +769,16 @@ built_va = "0x5b3ed0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005ee8e0"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-19T05:39:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:15+00:00"
 storage_kind = "literal"
 size = 8
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLD.0x005ee8e0".verification]
 status = "DISPLACED"
@@ -1979,14 +1980,14 @@ built_va = "0x5bf59c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00611238"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
 name = "gm_LawEntries"
 kind = "GLOBAL"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+size = 1044
 
 ["GOLD.0x00611238".verification]
 status = "DISPLACED"
@@ -2015,14 +2016,14 @@ built_va = "0x5e3740"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00611748"]
-file = ""
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 name = "gm_PrivilegeHandlers"
 kind = "GLOBAL"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+size = 232
 
 ["GOLD.0x00611748".verification]
 status = "DISPLACED"
@@ -2033,13 +2034,13 @@ built_va = "0x6b70a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00617448"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
 type = "unsigned short[352]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:37:01+00:00"
+updated_at = "2026-12-24T21:06:38+00:00"
 size = 704
 
 ["GOLD.0x00617448".verification]
@@ -2393,16 +2394,16 @@ built_va = "0x769338"
 placement_method = "backing-offset"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633160"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "nt_WsaInitialized"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 4
 storage_kind = "object"
-status = "DISPLACED"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x00633160".verification]
 status = "DISPLACED"
@@ -3133,16 +3134,16 @@ built_va = "0x61f7a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f0de0"]
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DrawSlots"
 kind = "GLOBAL"
 type = "ALCHEMY_DRAW_SLOT[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:55+00:00"
 size = 72
 note = "Three 0x18-byte draw records; linked placeholder is 12 bytes and native owner is unresolved."
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLD.0x006f0de0".verification]
 status = "DISPLACED"
@@ -3365,15 +3366,15 @@ built_va = "0x6b422c"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f25b8"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_LocalPlayerSlot"
 kind = "GLOBAL"
 type = "unsigned short"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:31+00:00"
 size = 2
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
 
 ["GOLD.0x006f25b8".verification]
 status = "DISPLACED"
@@ -3899,15 +3900,15 @@ built_va = "0x7471a1"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x007e5360"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:07+00:00"
 size = 589824
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLD.0x007e5360".verification]
 status = "DISPLACED"
@@ -4128,14 +4129,14 @@ built_va = "0x74718b"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x009364e0"]
-file = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
-name = "d3_SceneEntries"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+name = "lb_PlayerRecords"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
+moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
 
 ["GOLD.0x009364e0".verification]
 status = "DISPLACED"
@@ -4153,16 +4154,16 @@ updated_by = "data"
 updated_at = "2026-12-08T03:38:52+00:00"
 
 ["GOLD.0x00a68c20"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 124
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68c20".verification]
 status = "DISPLACED"
@@ -4173,16 +4174,16 @@ built_va = "0x4673240"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68ca0"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
 size = 124
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68ca0".verification]
 status = "DISPLACED"
@@ -4193,16 +4194,16 @@ built_va = "0x46731a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68d2c"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_PacketDeltaBase"
 kind = "GLOBAL"
 type = "char*"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 4
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68d2c".verification]
 status = "DISPLACED"
@@ -4752,15 +4753,16 @@ built_va = "0x7699a0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460ae0"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "nt_Connection"
 kind = "GLOBAL"
 type = "NT_CONNECTION"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 24
 storage_kind = "object"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x01460ae0".verification]
 status = "DISPLACED"
@@ -4771,16 +4773,17 @@ built_va = "0x7692ac"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01460af0"]
-file = "src/Develop/Units/net/nt_CloseClientConnection.c"
+file = "src/Develop/Units/net/net.c"
 name = "nt_ConnectionClosed"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T21:26:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:53:37+00:00"
 size = 4
 storage_kind = "alias"
 backing = "nt_Connection"
+moved_from = "src/Develop/Units/net/nt_CloseClientConnection.c"
 
 ["GOLD.0x01460af0".verification]
 status = "DISPLACED"
@@ -5621,15 +5624,16 @@ built_va = "0x877c30"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00665b88"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
 type = "double"
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-19T05:39:31+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:15+00:00"
 storage_kind = "literal"
 size = 8
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 
 ["GOLDTL.0x00665b88".verification]
 status = "DISPLACED"
@@ -6131,14 +6135,15 @@ built_va = "0x8781ee"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067db50"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "ai_DifficultyFactor"
 kind = "GLOBAL"
 type = "float"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:21:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
 
 ["GOLDTL.0x0067db50".verification]
 status = "DISPLACED"
@@ -6149,14 +6154,15 @@ built_va = "0x691de0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067db54"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "ai_DifficultyRate"
 kind = "GLOBAL"
 type = "float"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:21:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c"
 
 ["GOLDTL.0x0067db54".verification]
 status = "DISPLACED"
@@ -6262,14 +6268,15 @@ built_va = "0x696cb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068ae64"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "str_cm_RequestChrMoveToUniverse_dummyname"
 kind = "GLOBAL"
 type = "char[56]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:55:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:24:10+00:00"
 size = 56
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c"
 
 ["GOLDTL.0x0068ae64".verification]
 status = "DISPLACED"
@@ -6280,15 +6287,16 @@ built_va = "0x6a1eb8"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068aec4"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "str_cm_LoadBuf"
 kind = "GLOBAL"
 type = "char[11]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T06:28:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 storage_kind = "object"
 size = 11
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x0068aec4".verification]
 status = "DISPLACED"
@@ -6537,13 +6545,13 @@ built_va = "0x6a7928"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00696178"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plant_pairs.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
 type = "unsigned short[352]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T06:36:54+00:00"
+updated_at = "2026-12-24T21:06:40+00:00"
 size = 704
 
 ["GOLDTL.0x00696178".verification]
@@ -6978,14 +6986,15 @@ built_va = "0x6d982c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006b5de0"]
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3_Direct3DDevice8"
 kind = "GLOBAL"
 type = "void *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDTL.0x006b5de0".verification]
 status = "DISPLACED"
@@ -7637,15 +7646,15 @@ built_va = "0x87fe14"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772f40"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendUpdateCutsceneEntitySlot.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cut_ActiveCutscene"
 kind = "GLOBAL"
 type = "int *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T16:45:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:26:29+00:00"
 size = 4
-moved_from = "src/Develop/DieGildeAddOn/command/cm_scoped_tu_merged.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendUpdateCutsceneEntitySlot.c"
 storage_kind = "object"
 
 ["GOLDTL.0x00772f40".verification]
@@ -7657,16 +7666,16 @@ built_va = "0x87fe18"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00772f90"]
-file = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 name = "ahm_DrawSlots"
 kind = "GLOBAL"
 type = "ALCHEMY_DRAW_SLOT[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-05T20:17:17+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:55+00:00"
 size = 72
 note = "Three 0x18-byte draw records; linked placeholder is 12 bytes and native owner is unresolved."
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_GetDrawSlot.c"
 
 ["GOLDTL.0x00772f90".verification]
 status = "DISPLACED"
@@ -7695,15 +7704,16 @@ built_va = "0x87fea4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00773d38"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LastCrimeId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T16:45:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:23:06+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c"
 
 ["GOLDTL.0x00773d38".verification]
 status = "DISPLACED"
@@ -7912,14 +7922,15 @@ built_va = "0x8800b4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774970"]
-file = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_LocalPlayerSlot"
 kind = "GLOBAL"
 type = "unsigned short"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:31+00:00"
 size = 2
+moved_from = "src/Develop/DieGildeAddOn/command/cm_SendQuitGameCommand.c"
 
 ["GOLDTL.0x00774970".verification]
 status = "DISPLACED"
@@ -8137,17 +8148,18 @@ built_va = "0x882b0c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007f4c00"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestUpdateGameTime.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "gm_GameTime"
 kind = "GLOBAL"
 type = "pos14_7f4c00"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T03:09:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:22:58+00:00"
 storage_kind = "object"
 link_symbol = "_g_current_year"
 note = "Declaration-only packed calendar view; native delimiter operands read its first four bytes as an integer year. _g_current_year is the inferred shared C scalar-view spelling, independently resolved against native operands; not another allocation. The existing 14-byte declaration does not establish the complete backing extent or storage owner; both remain unresolved."
 size = 14
+moved_from = "src/Develop/DieGildeAddOn/command/cm_RequestUpdateGameTime.c"
 
 ["GOLDTL.0x007f4c00".verification]
 status = "DISPLACED"
@@ -8279,14 +8291,15 @@ built_va = "0x882bc0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00869480"]
-file = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 name = "gm_EntityRelationMatrix"
 kind = "GLOBAL"
 type = "char[0x300][0x300]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:07+00:00"
 size = 589824
+moved_from = "src/Develop/DieGildeAddOn/game/gm_GetEntityRelation.c"
 
 ["GOLDTL.0x00869480".verification]
 status = "DISPLACED"
@@ -8405,13 +8418,14 @@ built_va = "0x9a5160"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x009baae0"]
-file = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
-name = "d3_SceneEntries"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+name = "lb_PlayerRecords"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:25:16+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T20:58:03+00:00"
+moved_from = "src/Develop/Units/d3/d3_FindFreeSceneEntry.c"
 
 ["GOLDTL.0x009baae0".verification]
 status = "DISPLACED"
@@ -8422,14 +8436,15 @@ built_va = "0x9a5264"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x009badd0"]
-file = "src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c"
+file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"
 name = "lb_LocalClientId"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:58+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/lb_RequestLeaveLobby.c"
 
 ["GOLDTL.0x009badd0".verification]
 status = "DISPLACED"
@@ -8440,15 +8455,16 @@ built_va = "0x9a5278"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed220"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 124
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed220".verification]
 status = "DISPLACED"
@@ -8459,15 +8475,16 @@ built_va = "0x9a52a0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed2a0"]
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
 type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
 size = 124
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed2a0".verification]
 status = "DISPLACED"
@@ -8478,16 +8495,17 @@ built_va = "0x9a52a3"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed328"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBufSize"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 note = "Inferred: receives the load command length right after cm_LoadBuf is allocated."
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x00aed328".verification]
 status = "VERIFIED"
@@ -8496,15 +8514,16 @@ input_hash = "b076bf865f43b57f1bf9d65d6c19113a5442ecaac7d9a49ef742ee636d2123c2"
 definition_hash = "c377e96d75603aeaefd5ce0aed137b5dabd0ed39fd8d1e203710b9fb377779c3"
 measured_at = "2026-10-27T19:30:02+00:00"
 ["GOLDTL.0x00fb5740"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBuf"
 kind = "GLOBAL"
 type = "char *"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x00fb5740".verification]
 status = "DISPLACED"
@@ -8515,15 +8534,16 @@ built_va = "0xc2a270"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x01005820"]
-file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_LoadBufOffset"
 kind = "GLOBAL"
 type = "unsigned int"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:27:34+00:00"
 size = 4
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 
 ["GOLDTL.0x01005820".verification]
 status = "DISPLACED"
@@ -8932,14 +8952,15 @@ built_va = "0x8743fc"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014ce820"]
-file = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 name = "d3d_PresentParams"
 kind = "GLOBAL"
 type = "int[13]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T22:52:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 52
+moved_from = "src/Develop/Units/d3/d3_ResetGraphicsDevice.c"
 
 ["GOLDTL.0x014ce820".verification]
 status = "DISPLACED"
@@ -23308,17 +23329,17 @@ built_va = "0x1cf02f9"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00a68d40"]
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_IncomingPacketData"
 kind = "GLOBAL"
 type = "unsigned char[1024]"
 section = ".data"
 note = "Incomplete assembled incoming bytebuffer declaration;248/276/860-byte consumer views do not establish full allocation. Separate from outgoing g_aed32c. Owner/full extent/backing unresolved; Goal66 native reassembly and operand proof."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
 size = 1024
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x00a68d40".verification]
 status = "DISPLACED"
@@ -23332,13 +23353,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 type = "unsigned char"
 name = "gm_ClientModeFlags"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 kind = "GLOBAL"
 note = "Existing provisional byte access view, inferred client flags role. This handler tests mask 0x04; other consumers access wider views. No complete allocation or storage-owner claim. Goal66 full native operand proof."
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:19+00:00"
+updated_at = "2026-12-24T19:29:32+00:00"
 size = 1
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c"
 
 ["GOLDTL.0x007747b0".verification]
 status = "DISPLACED"
@@ -23352,13 +23373,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned char"
 name = "gm_ClientModeFlags"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 kind = "GLOBAL"
 note = "Existing provisional byte access view, inferred client flags role. This handler tests mask 0x04; other consumers access wider views. No complete allocation or storage-owner claim. Goal66 full native operand proof."
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:19+00:00"
+updated_at = "2026-12-24T19:29:32+00:00"
 size = 1
-moved_from = "src/Develop/DieGildeAddOn/command/command_c/cm_ExCreateCutsceneEntry.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateCutsceneEntry.c"
 
 ["GOLD.0x006f23f8".verification]
 status = "DISPLACED"
@@ -23589,7 +23610,7 @@ built_va = "0x61f840"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006311fc"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DriverCombo"
 kind = "DATA"
 type = "HWND"
@@ -23598,8 +23619,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x006311fc".verification]
 status = "DISPLACED"
@@ -23610,7 +23631,7 @@ built_va = "0x6216c0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006311f8"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DeviceCombo"
 kind = "DATA"
 type = "HWND"
@@ -23619,8 +23640,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x006311f8".verification]
 status = "DISPLACED"
@@ -23631,7 +23652,7 @@ built_va = "0x6216b0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f3c48"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LastDriver"
 kind = "DATA"
 type = "int"
@@ -23640,8 +23661,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005f3c48".verification]
 status = "DISPLACED"
@@ -23652,7 +23673,7 @@ built_va = "0x6216d0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01464fa8"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DeviceCount"
 kind = "DATA"
 type = "int"
@@ -23661,8 +23682,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x01464fa8".verification]
 status = "DISPLACED"
@@ -23673,7 +23694,7 @@ built_va = "0x6216b4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014635b0"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DriverCount"
 kind = "DATA"
 type = "int"
@@ -23682,8 +23703,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x014635b0".verification]
 status = "DISPLACED"
@@ -23694,7 +23715,7 @@ built_va = "0x6216c4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0146356c"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ComResult"
 kind = "DATA"
 type = "int"
@@ -23703,8 +23724,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0146356c".verification]
 status = "DISPLACED"
@@ -23715,15 +23736,15 @@ built_va = "0x6216a8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014635e0"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_Devices"
 kind = "DATA"
 type = "DD_DEVICE[8]"
 note = "Declaration-only native operand view; no C definition or storage owner established. Complete array allocation extent unknown; element stride is evidenced separately. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-24T10:24:43+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 size = 6592
 
 ["GOLD.0x014635e0".verification]
@@ -23735,15 +23756,15 @@ built_va = "0x6216b8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01465100"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_Drivers"
 kind = "DATA"
 type = "DD_DRIVER[]"
 note = "Declaration-only native operand view; no C definition or storage owner established. Complete array allocation extent unknown; element stride is evidenced separately. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x01465100".verification]
 status = "DISPLACED"
@@ -23754,7 +23775,7 @@ built_va = "0x6216c8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014483bc"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DialogCaption"
 kind = "DATA"
 type = "char *"
@@ -23763,9 +23784,9 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe1fc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x014483bc".verification]
 status = "DISPLACED"
@@ -23776,7 +23797,7 @@ built_va = "0x6216bc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014483c0"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_StaticText68"
 kind = "DATA"
 type = "char *"
@@ -23785,9 +23806,9 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe200. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x014483c0".verification]
 status = "DISPLACED"
@@ -23798,7 +23819,7 @@ built_va = "0x6216d4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014483c4"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_StaticText69"
 kind = "DATA"
 type = "char *"
@@ -23807,9 +23828,9 @@ storage_kind = "alias"
 note = "Declaration-only native operand view; no C definition or storage owner established. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership. Native text-pointer table view: backing txt_TextEntries, byte offset 0xe204. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 section = ".data"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
+updated_at = "2026-12-24T20:23:03+00:00"
 backing = "txt_TextEntries"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x014483c4".verification]
 status = "DISPLACED"
@@ -23820,7 +23841,7 @@ built_va = "0x6216d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eeed0"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "IID_IDirectDraw4"
 kind = "DATA"
 type = "const GUID"
@@ -23829,8 +23850,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005eeed0".verification]
 status = "DISPLACED"
@@ -23841,7 +23862,7 @@ built_va = "0x1cf0a04"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005eeec0"]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "IID_IDirect3D3"
 kind = "DATA"
 type = "const GUID"
@@ -23850,8 +23871,8 @@ storage_kind = "object"
 note = "Declaration-only native operand view; no C definition or storage owner established. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".rdata"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:20+00:00"
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+updated_at = "2026-12-24T20:23:03+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x005eeec0".verification]
 status = "DISPLACED"
@@ -24482,10 +24503,11 @@ type = "float[3]"
 name = "d3_GammaBrightness"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads zero at this VA; scaffold definition carries the measured values."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006b5df8".verification]
 status = "DISPLACED"
@@ -24500,10 +24522,11 @@ type = "float[3]"
 name = "d3_GammaContrast"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777b0".verification]
 status = "DISPLACED"
@@ -24518,10 +24541,11 @@ type = "float[3]"
 name = "d3_GammaExponent"
 size = 12
 section = ".data"
-file = "src/Develop/Units/d3/d3_SetGammaParams.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Reference .data reads 1.0f,1.0f,1.0f at this VA."
-updated_by = "rename"
-updated_at = "2026-11-28T12:09:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
+moved_from = "src/Develop/Units/d3/d3_SetGammaParams.c"
 
 ["GOLDTL.0x006777bc".verification]
 status = "DISPLACED"
@@ -24756,11 +24780,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "CRITICAL_SECTION"
 name = "msx_TrackLock"
 section = ".bss"
-file = "src/Develop/Units/Msx/msx_thread.c"
+file = "src/Develop/Units/Msx/msx.c"
 note = "Type conflict canonicalized: majority .c declaration 'CRITICAL_SECTION' (4 of 6 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T16:00:34+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:05:44+00:00"
 size = 24
+moved_from = "src/Develop/Units/Msx/msx_thread.c"
 
 ["GOLDTL.0x014cc5a0".verification]
 status = "DISPLACED"
@@ -25378,11 +25403,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned long"
 name = "d3_LastReleaseRefCount"
 section = ".bss"
-file = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
+file = "src/Develop/Units/d8_vesa/d8_vesa.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned long' (13 of 15 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:27:46+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/d3_ReleaseGraphicsInterfaces.c"
 
 ["GOLDTL.0x014ce728".verification]
 status = "DISPLACED"
@@ -26181,12 +26207,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char*"
 name = "cm_PacketDeltaBase"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (11 of 20 .c files)."
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed32c".verification]
 status = "DISPLACED"
@@ -26456,8 +26483,10 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (8 of 11 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T20:20:38+00:00"
 size = 4
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDTL.0x007e4538".verification]
 status = "DISPLACED"
@@ -26508,12 +26537,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Pair_99f800[0x800]"
 name = "cm_CrimeEvidenceLinks"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 note = "Type conflict canonicalized: majority .c declaration 'Pair_99f800[0x800]' (13 of 14 .c files)."
-updated_by = "data"
-updated_at = "2026-12-14T06:45:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:29:39+00:00"
 size = 16384
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c"
 
 ["GOLDTL.0x0099f800".verification]
 status = "DISPLACED"
@@ -26545,11 +26575,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "d2_QuickChatLastTick"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ex_handlers.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:31:15+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ex_handlers.c"
 
 ["GOLDTL.0x006a2c1c".verification]
 status = "DISPLACED"
@@ -26727,11 +26758,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ALCHEMY_PLAYER_PROTOTYPE *"
 name = "ahm_PlayerPrototypes"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 note = "Type conflict canonicalized: majority .c declaration 'Draw772 *' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:45+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c"
 
 ["GOLDTL.0x00772fdc".verification]
 status = "DISPLACED"
@@ -26745,11 +26777,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "ALCHEMY_RECIPE_PROTOTYPE *"
 name = "ahm_RecipePrototypes"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
+file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec772fe4 *' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:36:50+00:00"
 size = 4
+moved_from = "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c"
 
 ["GOLDTL.0x00772fe4".verification]
 status = "DISPLACED"
@@ -26821,11 +26854,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Deal[256]"
 name = "he_EventDeals"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'Deal[256]' (3 of 4 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T09:59:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:04:58+00:00"
 size = 41984
+moved_from = "src/Develop/DieGildeAddOn/game/gm_BuildDealSummary.c"
 
 ["GOLDTL.0x007d2020".verification]
 status = "DISPLACED"
@@ -26839,10 +26873,10 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Rec34_7f3f00[]"
 name = "d2_DependencyDiagramNodes"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/d2_CalculateDependencyDepth.c"
+file = "src/Develop/DieGildeAddOn/game/spiel.c"
 note = "Type conflict canonicalized: majority .c declaration 'Rec34_7f3f00[]' (2 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T16:01:13+00:00"
+updated_at = "2026-12-24T21:06:40+00:00"
 size = 3328
 
 ["GOLDTL.0x007f3f00".verification]
@@ -26877,12 +26911,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char"
 name = "ls_SaveSlotIndex"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 note = "Type conflict canonicalized: majority .c declaration 'char' (4 of 5 .c files)."
 updated_by = "rehome"
-updated_at = "2026-12-21T08:25:37+00:00"
+updated_at = "2026-12-24T20:39:14+00:00"
 size = 1
-moved_from = "src/Develop/Units/vfs/ls_WriteSaveHeader.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
 
 ["GOLDTL.0x00773de8".verification]
 status = "DISPLACED"
@@ -26896,12 +26930,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "Tabs_7e43a8"
 name = "gm_HourlyWeatherSamples"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherAndSlots.c"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 note = "Type conflict canonicalized: majority .c declaration 'Tabs_7e43a8' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-24T20:02:10+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:39:17+00:00"
 size = 392
-moved_from = "src/Develop/Units/vfs/ls_SaveWeatherAndSlots.c"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherAndSlots.c"
 storage_kind = "alias"
 backing = "gm_HourlyWeatherSlots"
 
@@ -26917,12 +26951,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "pos14_7f4c00"
 name = "gm_SyncGameTime"
 section = ".data"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 note = "Type conflict canonicalized: majority .c declaration 'pos14_7f4c00' (3 of 4 .c files)."
-updated_by = "data"
-updated_at = "2026-12-19T03:09:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:39:10+00:00"
 size = 14
 storage_kind = "object"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 
 ["GOLDTL.0x007e1f70".verification]
 status = "DISPLACED"
@@ -26996,8 +27031,10 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (7 of 8 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T20:20:38+00:00"
 size = 4
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDTL.0x007e453c".verification]
 status = "DISPLACED"
@@ -31806,9 +31843,10 @@ type = "unsigned char[1024]"
 section = ".data"
 storage_kind = "object"
 size = 1024
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:20+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x0075ec60"]
 kind = "GLOBAL"
@@ -32482,9 +32520,10 @@ name = "d3_SnowEffect"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLD.0x0076061c".verification]
 status = "DISPLACED"
@@ -32500,9 +32539,10 @@ name = "d3_RainEffect"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLD.0x00760618".verification]
 status = "DISPLACED"
@@ -35025,9 +35065,10 @@ type = "COMMAND_PACKET_DELTA"
 section = ".data"
 storage_kind = "object"
 size = 124
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDDETL.0x00a94de0"]
 kind = "GLOBAL"
@@ -35036,9 +35077,10 @@ type = "COMMAND_PACKET_DELTA"
 section = ".data"
 storage_kind = "object"
 size = 124
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94eec"]
 kind = "GLOBAL"
@@ -35047,9 +35089,10 @@ type = "char*"
 section = ".data"
 storage_kind = "object"
 size = 4
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94ee4"]
 kind = "GLOBAL"
@@ -35191,9 +35234,10 @@ type = "unsigned char[1024]"
 section = ".data"
 storage_kind = "object"
 size = 1024
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:18+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDDETL.0x00fb5760"]
 kind = "GLOBAL"
@@ -35224,9 +35268,11 @@ updated_at = "2026-12-08T01:17:43+00:00"
 
 ["GOLDDETL.0x009626a0"]
 kind = "GLOBAL"
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 type = "char[]"
 section = ".data"
+updated_by = "data"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x00962990"]
 kind = "GLOBAL"
@@ -36192,7 +36238,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDETL.0x0078c7d8"]
 kind = "GLOBAL"
@@ -36201,7 +36249,9 @@ type = "int"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDETL.0x00615a20"]
 kind = "GLOBAL"
@@ -37215,10 +37265,11 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:20+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDTL.0x0100e74c"]
 type = "int"
@@ -41338,12 +41389,13 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:25+00:00"
 
 ["GOLDTL.0x00680738"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:25+00:00"
+updated_at = "2026-12-24T21:30:34+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDTL.0x00681140"]
 type = "char[10]"
@@ -57840,10 +57892,11 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:49:18+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDDETL.0x00fb628c"]
 type = "int"
@@ -61515,12 +61568,13 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:47+00:00"
 
 ["GOLDDETL.0x0062ad88"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:47+00:00"
+updated_at = "2026-12-24T21:30:36+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDETL.0x0062b790"]
 type = "char[10]"
@@ -69140,13 +69194,14 @@ built_va = "0x6205fc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005fb920"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLD.0x005fb920".verification]
 status = "DISPLACED"
@@ -70186,13 +70241,13 @@ built_va = "0x1cef579"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00602550"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLD.0x00602550".verification]
 status = "DISPLACED"
@@ -74444,9 +74499,9 @@ type = "pagefn[5]"
 name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLD.0x006291a0".verification]
 status = "DISPLACED"
@@ -77922,9 +77977,9 @@ type = "TabRec_5ccca0[8]"
 name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLD.0x0062d148".verification]
 status = "DISPLACED"
@@ -80490,12 +80545,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x006f0cdc"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x006f0cdc".verification]
 status = "DISPLACED"
@@ -83931,9 +83985,10 @@ type = "unsigned char *"
 name = "d3_WeatherSkyLayer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLD.0x00760624".verification]
 status = "DISPLACED"
@@ -83948,9 +84003,10 @@ type = "unsigned char *"
 name = "d3_CloudSkyLayer"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:20:19+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLD.0x00760628".verification]
 status = "DISPLACED"
@@ -84491,12 +84547,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00936400"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x00936400".verification]
 status = "DISPLACED"
@@ -84508,12 +84563,11 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00936404"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:57:55+00:00"
 
 ["GOLD.0x00936404".verification]
 status = "DISPLACED"
@@ -84631,11 +84685,11 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68c08".verification]
 status = "DISPLACED"
@@ -84650,11 +84704,11 @@ type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d20".verification]
 status = "DISPLACED"
@@ -89072,12 +89126,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067a590"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDTL.0x0067a59c"]
 type = "char[30]"
@@ -89160,12 +89216,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067b800"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDTL.0x0067b854"]
 type = "char[26]"
@@ -89833,12 +89890,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDTL.0x006811b8"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDTL.0x006812d0"]
 type = "char[8][32]"
@@ -92287,7 +92345,8 @@ name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDTL.0x006a8204"]
 type = "char *[]"
@@ -94183,7 +94242,8 @@ name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDTL.0x006ac9a4"]
 type = "char[15]"
@@ -95893,11 +95953,11 @@ storage_kind = "object"
 
 ["GOLDTL.0x00772e8c"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x00772e94"]
 type = "int"
@@ -97996,19 +98056,19 @@ storage_kind = "object"
 
 ["GOLDTL.0x009baa00"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x009baa04"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:03+00:00"
 
 ["GOLDTL.0x009baa20"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -98066,20 +98126,22 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed320"]
 type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed330"]
 type = "int"
@@ -101698,12 +101760,14 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x00625170"]
-type = "void *"
+type = "int"
 name = "d3e_EventHandlerResolver"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDDETL.0x0062517c"]
 type = "char[30]"
@@ -101770,12 +101834,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x006260b8"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDDETL.0x0062610c"]
 type = "char[26]"
@@ -102434,12 +102499,13 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDETL.0x0062b808"]
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 name = "gm_EntityTurnEventHandlers"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDDETL.0x0062b920"]
 type = "char[8][32]"
@@ -104864,7 +104930,8 @@ name = "d2_TutorialChapterInitFns"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDETL.0x006525c4"]
 type = "char[14]"
@@ -106592,7 +106659,8 @@ name = "d2_SelectionDialogTabs"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDDETL.0x006564ec"]
 type = "char[15]"
@@ -108206,11 +108274,11 @@ storage_kind = "object"
 
 ["GOLDDETL.0x0071c1ac"]
 type = "int"
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x0071c1b4"]
 type = "int"
@@ -110041,7 +110109,9 @@ name = "d3_WeatherSkyLayer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDETL.0x0078c7e8"]
 type = "unsigned char *"
@@ -110049,7 +110119,9 @@ name = "d3_CloudSkyLayer"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:20:31+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDETL.0x0078c800"]
 type = "s_7e46c0[32]"
@@ -110288,19 +110360,19 @@ storage_kind = "object"
 
 ["GOLDDETL.0x009625c0"]
 type = "int"
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x009625c4"]
 type = "int"
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:58:00+00:00"
 
 ["GOLDDETL.0x009625e0"]
 type = "LB_LOBBY_PLAYER_ID_TABLE"
@@ -110366,20 +110438,22 @@ type = "unsigned int"
 name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:01+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDETL.0x00a94ee0"]
 type = "unsigned int"
 name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
 storage_kind = "object"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDDETL.0x00a94ef0"]
 type = "int"
@@ -128466,9 +128540,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:25+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed334"]
 storage_kind = "object"
@@ -128476,9 +128551,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "data"
-updated_at = "2026-12-05T10:10:28+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d34"]
 storage_kind = "object"
@@ -128486,10 +128562,10 @@ type = "int*"
 name = "cm_SecondaryPacketSource"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d34".verification]
 status = "DISPLACED"
@@ -128505,10 +128581,10 @@ type = "int"
 name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
-file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:19:21+00:00"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLD.0x00f81164".verification]
 status = "DISPLACED"
@@ -128826,16 +128902,15 @@ updated_by = "data"
 updated_at = "2026-12-14T12:23:49+00:00"
 
 ["GOLD.0x009367e0"]
-file = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_CommandQueuePool"
 type = "struct CMD_FREE_NODE[8192]"
 size = 1253376
 section = ".data"
 storage_kind = "object"
-moved_from = "0x9367d8"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+moved_from = "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:17:53+00:00"
 
 ["GOLD.0x009367e0".verification]
 status = "DISPLACED"
@@ -145229,11 +145304,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005fb920"]
 name = "d3e_EventHandlerResolver"
-type = "void *"
+type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_GetEventNoneHandler.c"
+kind = "DATA"
 
 ["GOLDDE.0x005fb92c"]
 name = "str_d3e_RegisterEvent_eventtable"
@@ -146731,11 +146808,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00602570"]
 name = "gm_EntityTurnEventHandlers"
-type = "fcn_004bbbd0_handler[69]"
+type = "GM_ENTITY_MESSAGE_HANDLER[69]"
 size = 276
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c"
 
 ["GOLDDE.0x00602688"]
 name = "ch_AmbientLivestockNames"
@@ -147989,11 +148067,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00611258"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
 
 ["GOLDDE.0x0061166c"]
 name = "str_Hm_das_ist_doch_nicht_verboten"
@@ -148022,11 +148102,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00611768"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
 
 ["GOLDDE.0x00611850"]
 name = "str_Z_s_N"
@@ -150611,7 +150693,8 @@ type = "pagefn[5]"
 size = 20
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartTutorial.c"
 
 ["GOLDDE.0x00629304"]
 name = "str_tutorial_main"
@@ -152467,7 +152550,8 @@ type = "TabRec_5ccca0[8]"
 size = 160
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c"
 
 ["GOLDDE.0x0062d1ec"]
 name = "str_1N5"
@@ -155222,12 +155306,12 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x006f0cdc"]
-name = "d2_ChatLogReadCursor"
+name = "lb_ChatLogReadCursor"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x006f0ce0"]
 name = "cut_HoveredCombatObject"
@@ -158193,7 +158277,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDE.0x0076061c"]
 name = "d3_SnowEffect"
@@ -158202,7 +158288,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDE.0x00760624"]
 name = "d3_WeatherSkyLayer"
@@ -158210,7 +158298,9 @@ type = "unsigned char *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDE.0x00760628"]
 name = "d3_CloudSkyLayer"
@@ -158218,7 +158308,9 @@ type = "unsigned char *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:20:24+00:00"
+storage_kind = "alias"
+backing = "d3_SkyLayers"
 
 ["GOLDDE.0x00760638"]
 name = "main_LoopFlags"
@@ -158871,20 +158963,20 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00936400"]
-name = "d3_LobbySceneState"
+name = "lb_SessionState"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936404"]
-name = "d3_LobbySceneDirty"
+name = "lb_LobbyChanged"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936420"]
 name = "lb_LobbyPlayerIdTable"
@@ -158905,12 +158997,12 @@ storage_kind = "alias"
 backing = "d2_BrowserSelectedHost"
 
 ["GOLDDE.0x009364e0"]
-name = "d3_SceneEntries"
+name = "lb_PlayerRecords"
 type = "char[]"
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:57:57+00:00"
 
 ["GOLDDE.0x00936798"]
 name = "d3_SceneEntriesEnd"
@@ -161980,13 +162072,14 @@ updated_by = "data"
 updated_at = "2026-12-23T08:10:46+00:00"
 
 ["GOLD.0x00601ad0"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:46+00:00"
+updated_at = "2026-12-24T21:30:38+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLD.0x005fb5b4"]
 type = "int"
@@ -162106,13 +162199,14 @@ updated_by = "data"
 updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x00601af0"]
-type = "char[5]"
-name = "str_NEW"
-size = 5
+type = "char[3][5]"
+name = "hst_ContextSelectors"
+size = 15
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T08:10:47+00:00"
+updated_at = "2026-12-24T21:30:40+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
 
 ["GOLDDE.0x005fb5b4"]
 type = "int"
@@ -163421,10 +163515,10 @@ updated_at = "2026-12-23T17:40:03+00:00"
 
 ["GOLD.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:03+00:00"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x0063373c"]
 type = "unsigned char"
@@ -163514,10 +163608,10 @@ updated_at = "2026-12-23T17:40:31+00:00"
 
 ["GOLDDE.0x00633b1c"]
 type = "VECTOR3"
-name = "g_633b1c"
+name = "d3_SceneLightingVec"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-23T17:40:31+00:00"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x0063373c"]
 type = "unsigned char"
@@ -163758,7 +163852,8 @@ type = "void*"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLD.0x005fbcfc"]
 name = "g_5fbcfc"
@@ -163815,6 +163910,10 @@ type = "char[]"
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:33+00:00"
 
 ["GOLD.0x0061a64c"]
 name = "gm_FilterBuildingType"
@@ -164277,16 +164376,20 @@ updated_at = "2026-12-23T22:52:44+00:00"
 ["GOLD.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:48+00:00"
 
 ["GOLD.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -164305,9 +164408,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00633f08"]
 name = "g_633f08"
@@ -166555,11 +166660,13 @@ type = "int"
 size = 4
 
 ["GOLD.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:35+00:00"
 
 ["GOLD.0x00fb95a0"]
 name = "g_fb95a0"
@@ -169886,16 +169993,30 @@ type = "char[]"
 
 ["GOLDTL.0x0068ff68"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x0068ff80"]
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:28+00:00"
 
 ["GOLDTL.0x00690478"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
 
 ["GOLDTL.0x006995bc"]
 name = "g_6995bc"
@@ -171848,8 +171969,10 @@ type = "void *"
 size = 4
 
 ["GOLDTL.0x01040960"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01040c78"]
 name = "g_1040c78"
@@ -171866,8 +171989,10 @@ type = "int"
 size = 4
 
 ["GOLDTL.0x01042340"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:41+00:00"
 
 ["GOLDTL.0x01042574"]
 name = "d3_ViewportTop"
@@ -174763,7 +174888,8 @@ type = "void*"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_InitFloorTileCache.c"
 
 ["GOLDDE.0x005fbcfc"]
 name = "g_5fbcfc"
@@ -174820,6 +174946,10 @@ type = "char[]"
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:35+00:00"
 
 ["GOLDDE.0x0061a66c"]
 name = "gm_FilterBuildingType"
@@ -175264,16 +175394,20 @@ updated_at = "2026-12-23T22:53:48+00:00"
 ["GOLDDE.0x00633b20"]
 name = "g_633b20"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633b24"]
 name = "g_633b24"
 storage_kind = "alias"
-backing = "g_633b1c"
+backing = "d3_SceneLightingVec"
 type = "float"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:51+00:00"
 
 ["GOLDDE.0x00633dc4"]
 name = "d3s_ShadowCellCount"
@@ -175292,9 +175426,11 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x00633df8"]
-name = "g_633df8"
+name = "d3_InteriorSupermap"
 type = "int"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00633f08"]
 name = "g_633f08"
@@ -177534,11 +177670,13 @@ type = "int"
 size = 4
 
 ["GOLDDE.0x00fb9598"]
-name = "g_fb9598"
+name = "d3_SceneRenderListTail"
 storage_kind = "alias"
 backing = "d3_SceneRenderListTailSentinel"
 type = "char *"
 size = 4
+updated_by = "data"
+updated_at = "2026-12-24T20:51:38+00:00"
 
 ["GOLDDE.0x00fb95a0"]
 name = "g_fb95a0"
@@ -180837,16 +180975,30 @@ type = "char[]"
 
 ["GOLDDETL.0x0063a4e8"]
 name = "gm_LawEntries"
-type = "char[]"
+type = "GM_LAW_ENTRY[29]"
+size = 1044
+file = "src/Develop/DieGildeAddOn/game/law_table.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x0063a500"]
 name = "g_68ff80"
 type = "int[29]"
 size = 116
+storage_kind = "alias"
+backing = "gm_LawEntries"
+updated_by = "data"
+updated_at = "2026-12-24T20:59:31+00:00"
 
 ["GOLDDETL.0x0063a9f8"]
 name = "gm_PrivilegeHandlers"
-type = "char[]"
+type = "GM_PRIVILEGE_FN[58]"
+size = 232
+file = "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
 
 ["GOLDDETL.0x006406f8"]
 name = "plt_PairTable"
@@ -182932,8 +183084,10 @@ type = "void *"
 size = 4
 
 ["GOLDDETL.0x00fe5da0"]
-name = "g_1040960"
+name = "d3_SceneRenderListHeadSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe60b8"]
 name = "g_1040c78"
@@ -182950,8 +183104,10 @@ type = "int"
 size = 4
 
 ["GOLDDETL.0x00fe7640"]
-name = "d3_SceneObjectSentinel"
+name = "d3_SceneRootSentinel"
 type = "char[]"
+updated_by = "data"
+updated_at = "2026-12-24T20:51:44+00:00"
 
 ["GOLDDETL.0x00fe7874"]
 name = "d3_ViewportTop"
@@ -185839,12 +185995,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:12+00:00"
 
 ["GOLDTL.0x00680798"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:12+00:00"
+updated_at = "2026-12-24T20:59:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDTL.0x006a2938"]
 type = "float[56]"
@@ -186301,20 +186458,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:31+00:00"
 
 ["GOLD.0x005fc890"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLD.0x00601b30"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:35+00:00"
+updated_at = "2026-12-24T20:59:33+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLD.0x00631148"]
 type = "char[52]"
@@ -186761,40 +186920,44 @@ type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips8"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466640"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowDither"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466aa0"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips16"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466f00"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips32"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x014681c0"]
 type = "unsigned char[256]"
@@ -186829,12 +186992,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:16+00:00"
 
 ["GOLDDETL.0x0062ade8"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:16+00:00"
+updated_at = "2026-12-24T20:59:31+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDDETL.0x0064ce70"]
 type = "float[56]"
@@ -187210,20 +187374,22 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:34+00:00"
 
 ["GOLDDE.0x005fc890"]
-type = "unsigned char[84]"
+type = "D3_CHUNK_ENTRY[7]"
 name = "d3_FlInfoChunkTable"
 size = 84
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
 
 ["GOLDDE.0x00601b50"]
-type = "void*[62]"
+type = "void*[27]"
 name = "hst_CommandCallbacks"
-size = 248
+size = 108
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:39+00:00"
+updated_at = "2026-12-24T20:59:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 
 ["GOLDDE.0x00623be0"]
 type = "float[56]"
@@ -187696,40 +187862,44 @@ type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips8"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466640"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowDither"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466aa0"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips16"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466f00"]
 type = "SNOW_SURFACE_DESC[9]"
 name = "d3_SnowMips32"
 size = 1116
 section = ".bss"
-updated_by = "data"
-updated_at = "2026-12-24T20:02:07+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:46:54+00:00"
 storage_kind = "object"
-file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
+file = "src/Develop/Units/d3_tools/d3_tools.c"
+moved_from = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x014681c0"]
 type = "unsigned char[256]"
@@ -188037,3 +188207,218 @@ file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
 updated_by = "data"
 updated_at = "2026-12-24T12:01:52+00:00"
 section = ".data"
+["GOLDTL.0x0067b668"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
+
+["GOLDTL.0x0067b728"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
+
+["GOLDTL.0x0067b74c"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
+
+["GOLDTL.0x0067b788"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
+
+["GOLDTL.0x0067b7d0"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:42+00:00"
+section = ".data"
+
+["GOLDDETL.0x00625f20"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
+
+["GOLDDETL.0x00625fe0"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
+
+["GOLDDETL.0x00626004"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
+
+["GOLDDETL.0x00626040"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
+
+["GOLDDETL.0x00626088"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:44+00:00"
+section = ".data"
+
+["GOLD.0x005fc6f8"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
+
+["GOLD.0x005fc7b8"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
+
+["GOLD.0x005fc7dc"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
+
+["GOLD.0x005fc818"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
+
+["GOLD.0x005fc860"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:46+00:00"
+section = ".data"
+
+["GOLDDE.0x005fc6f8"]
+type = "D3_CHUNK_ENTRY[16]"
+name = "d3_MaterialChunkTable"
+size = 192
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
+
+["GOLDDE.0x005fc7b8"]
+type = "D3_CHUNK_ENTRY[3]"
+name = "d3_MaterialListChunkTable"
+size = 36
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
+
+["GOLDDE.0x005fc7dc"]
+type = "D3_CHUNK_ENTRY[5]"
+name = "d3_FaceChunkTable"
+size = 60
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
+
+["GOLDDE.0x005fc818"]
+type = "D3_CHUNK_ENTRY[6]"
+name = "d3_MeshChunkTable"
+size = 72
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
+
+["GOLDDE.0x005fc860"]
+type = "D3_CHUNK_ENTRY[4]"
+name = "d3_ObjectChunkTable"
+size = 48
+file = "src/Develop/Units/d3/d3_fl_info_chunks.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:24:48+00:00"
+section = ".data"
+
+["GOLDTL.0x00680758"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:34+00:00"
+
+["GOLDDETL.0x0062ada8"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:36+00:00"
+
+["GOLD.0x00601af0"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:38+00:00"
+
+["GOLDDE.0x00601b10"]
+type = "HST_HANDLER[15]"
+name = "hst_ContextHandlers"
+size = 60
+section = ".data"
+file = "src/Develop/DieGildeAddOn/game/hst_ParseContext.c"
+updated_by = "data"
+updated_at = "2026-12-24T21:30:40+00:00"

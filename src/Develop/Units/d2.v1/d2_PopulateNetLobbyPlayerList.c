@@ -58,7 +58,7 @@ void d2_PopulateNetLobbyPlayerList(void)
 	d2_SetForm(d2_NetLobbyForm, 1);
 	io_AppendText((char*) ((int) "$C"));
 	for (i = 0; i < 8; i++) {
-		p = d3_GetSceneEntry(lb_LobbyPlayerList[i + 1]);
+		p = lb_GetPlayerRecord(lb_LobbyPlayerList[i + 1]);
 		if (p != 0) {
 			h = d2_AddElementToWindow(5, y, ((D3_OBJECT_VIEW_TL*) p)->f_c + 0x59a, d2_CurrentWindowId);
 			sprintf(

@@ -11,7 +11,7 @@ extern int d3_RenderVertexBufferCapacity;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char g_1040960[];
+extern char d3_SceneRenderListHeadSentinel[];
 extern int g_1040954;
 extern int g_1040c78;
 extern int d3_RenderVertexBufferCursor;
@@ -28,7 +28,7 @@ void d3_InitRenderVertexBuffer(void)
 	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
 	g_1040954 = 0;
 	g_1040c78 = 0;
-	d3_SceneRenderListTail = g_1040960;
+	d3_SceneRenderListTail = d3_SceneRenderListHeadSentinel;
 	d3_RenderVertexStride = stride;
 	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->unk_00[23])(
 		(d3_Direct3DDevice8),

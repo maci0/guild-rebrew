@@ -71,7 +71,7 @@
         "he_StartHandlungSearch",
         "d2_SetLabelText"
       ],
-      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
       "src": "d2_gauge_controls.c:308"
     },
     {
@@ -106,7 +106,7 @@
         "he_StartHandlungSearch",
         "d2_SetLabelText"
       ],
-      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
       "src": "d2_gauge_controls.c:308"
     },
     {
@@ -141,7 +141,7 @@
         "he_StartHandlungSearch",
         "d2_SetLabelText"
       ],
-      "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
+      "doc": "The building has a running action of the asked type with this slot in use. The label shows the text txt_TextEntries[0x1a24], 'Is being sought.', instead of a name.",
       "src": "d2_gauge_controls.c:308"
     },
     {

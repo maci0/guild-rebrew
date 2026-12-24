@@ -6,9 +6,6 @@
 #if defined(REBREW_GOLD)
 
 extern float g_5eb788;
-extern float g_5ebb94;
-extern const float d3_BasisUpY;
-extern float g_5ebb9c;
 extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
 /* ADDRESS: GOLDDE 0x004539f0 */
@@ -44,7 +41,7 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	cr[0] = second[2] * first[1] - second[1] * first[2];
 	cr[1] = second[0] * first[2] - second[2] * first[0];
 	cr[2] = second[1] * first[0] - second[0] * first[1];
-	orientation = g_5ebb94 * cr[0] + d3_BasisUpY * cr[1] + g_5ebb9c * cr[2];
+	orientation = d3_BasisUpX * cr[0] + d3_BasisUpY * cr[1] + d3_BasisUpZ * cr[2];
 	if (orientation > g_5eb788) {
 		return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
 	}

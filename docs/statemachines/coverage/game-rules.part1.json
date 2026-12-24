@@ -44,11 +44,6 @@
     "machine": "game-clock-advance"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceGameTime.c",
-    "verdict": "stateless",
-    "reason": "Thin wrapper that forwards its arguments to gm_AddTime. It keeps nothing."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceHistoricalEntry.c",
     "verdict": "machine",
     "machine": "historical-entry-cursor"
@@ -75,11 +70,6 @@
     "machine": "faith-law-tick"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
-    "verdict": "machine",
-    "machine": "entity-defect-flags"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
     "verdict": "machine",
     "machine": "player-turn-begin",
@@ -102,16 +92,6 @@
     "reason": "Returns a strength figure computed from fields of one entity record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcEntityFavor.c",
-    "verdict": "stateless",
-    "reason": "Computes the favor between two entities from their records and relation data on each call. It stores nothing."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CanBuildBuildingType.c",
-    "verdict": "lookup",
-    "reason": "Yes or no query: tests title, counts and prerequisites for a building type and player."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
     "verdict": "part-of",
     "machine": "gebaeude-visit",
@@ -131,12 +111,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
     "verdict": "machine",
     "machine": "cannon-shot-solution"
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
-    "verdict": "machine",
-    "machine": "character-entity-create",
-    "reason": "Primary source of character-entity-create. Also a source of entity-kind-lifecycle."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_DamageRandomBuilding.c",
@@ -222,48 +196,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatLawName.c",
     "verdict": "lookup",
     "reason": "Text formatter: writes the name of a law into a buffer."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c",
-    "verdict": "part-of",
-    "machine": "gm-gebaeude-lifecycle",
-    "reason": "Release step of the building record."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingCategorySlot.c",
-    "verdict": "lookup",
-    "reason": "Maps a building type to its category slot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingProtLevel.c",
-    "verdict": "lookup",
-    "reason": "Returns the prototype level of a building."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntitySkill.c",
-    "verdict": "part-of",
-    "machine": "entity-defect-flags",
-    "reason": "Reads the defect levels as skill penalties; otherwise a pure skill computation."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c",
-    "verdict": "lookup",
-    "reason": "Query that returns the bit word of interface options valid for an object and actor from building category, owner and object. Native GOLDTL 0x00506380 checked: no global writes. The bit meanings were not verified."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetGuildHall.c",
-    "verdict": "lookup",
-    "reason": "Returns the guild hall record for a building slot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c",
-    "verdict": "lookup",
-    "reason": "Maps a skill to the two attributes that train it."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetRangeStatId.c",
-    "verdict": "lookup",
-    "reason": "Maps a range and base to a statistic id."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c",

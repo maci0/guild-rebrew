@@ -1211,12 +1211,6 @@
     "reason": "Draws a string glyph by glyph in the current font with highlight, dimmed or shadow flags and stores the drawn text width and height."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DrawDependencyLine.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-dependency-diagram-open",
-    "reason": "Draws one connector line of the dependency diagram in its fixed colour."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawDimmedSpriteFrame.c",
     "verdict": "stateless",
     "reason": "Draws one sprite of a set tinted mid grey (0x80)."

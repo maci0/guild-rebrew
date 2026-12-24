@@ -161,6 +161,6 @@
     }
   ],
   "notes": [
-    "The message is txt_TextEntries[0x42f8] (global g_14b5f00), 'You have already a family grave in another graveyard.' in the game's text data (key _GRAVEYARD_ALREADY_OWN_GRAVE). The branch is reached only when gv_FindEntityGraveSlot (GOLDTL 0x004f46e0, RELOC) finds a slot of the player in another building of category 0x1d among the 256 building instances, after the lookup in this building found none."
+    "The message is txt_TextEntries[0x42f8], 'You have already a family grave in another graveyard.' in the game's text data (key _GRAVEYARD_ALREADY_OWN_GRAVE). The branch is reached only when gv_FindEntityGraveSlot (GOLDTL 0x004f46e0, RELOC) finds a slot of the player in another building of category 0x1d among the 256 building instances, after the lookup in this building found none."
   ]
 }

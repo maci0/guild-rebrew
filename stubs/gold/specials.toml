@@ -711,7 +711,7 @@ impl = ""
 [specials.gm_LoadCityIniData]
 impl = ""
 
-[specials.d3_ApplyLobbySceneUpdate]
+[specials.lb_ExLobbyClientCommand]
 impl = ""
 
 [specials.he_RegisterActionHandlers]
@@ -2293,6 +2293,6 @@ impl = """
 char gm_SlotTableKindView[3072] = {0};
 """
 
-# Source now defines d3_CloneTextureWithColorKey; drop the Gold comparison stub.
-[specials.d3_CloneTextureWithColorKey]
+# Source now defines d3_CloneTextureIfOpaque; drop the Gold comparison stub.
+[specials.d3_CloneTextureIfOpaque]
 impl = ""

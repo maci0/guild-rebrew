@@ -165,7 +165,7 @@
         "d2_RunMessageBox",
         "main_ExitToFrameHandler"
       ],
-      "doc": "The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",
+      "doc": "The day is over: the player sees message box txt_TextEntries[0x81] (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",
       "src": "main_RunFrameLoop.c:710"
     },
     {

@@ -150,7 +150,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1165",
+      "src": "server.c:1148",
       "doc": "Nothing arrived and the client still has time."
     },
     {
@@ -165,7 +165,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "Log \"Connection timed out.\".",
-      "src": "server.c:1168"
+      "src": "server.c:1151"
     },
     {
       "from": "header",
@@ -175,7 +175,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1174",
+      "src": "server.c:1157",
       "doc": "No data is available right now."
     },
     {
@@ -190,7 +190,7 @@
         "srv_LogWinsockError",
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:1177",
+      "src": "server.c:1160",
       "doc": "The socket reported a real error and the client is dropped."
     },
     {
@@ -202,7 +202,7 @@
         "rx += n1",
         "ret = 0"
       ],
-      "src": "server.c:1187",
+      "src": "server.c:1170",
       "doc": "Only part of the three byte header arrived."
     },
     {
@@ -212,7 +212,7 @@
       "actions": [
         "rx += n1"
       ],
-      "src": "server.c:1186",
+      "src": "server.c:1169",
       "doc": "The header is complete, so the packet length is known and the body is read in the same call."
     },
     {
@@ -232,7 +232,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1198",
+      "src": "server.c:1181",
       "doc": "No body data arrived and the client still has time."
     },
     {
@@ -246,7 +246,7 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "Log \"Connection timed out.\".",
-      "src": "server.c:1201"
+      "src": "server.c:1184"
     },
     {
       "from": "body-recv",
@@ -255,7 +255,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1207",
+      "src": "server.c:1190",
       "doc": "No body data is available right now."
     },
     {
@@ -269,7 +269,7 @@
         "srv_LogWinsockError",
         "cm_ClosePlayerConnection"
       ],
-      "src": "server.c:1210",
+      "src": "server.c:1193",
       "doc": "The socket reported a real error and the client is dropped."
     },
     {
@@ -281,8 +281,8 @@
         "pending = 1",
         "ret = 0"
       ],
-      "doc": "The deadline is refreshed to GetTickCount() + 0x493e0 first (server.c:1216).",
-      "src": "server.c:1217"
+      "doc": "The deadline is refreshed to GetTickCount() + 0x493e0 first (server.c:1199).",
+      "src": "server.c:1200"
     },
     {
       "from": "body-recv",
@@ -291,7 +291,7 @@
         "rx += n2",
         "ret = 0"
       ],
-      "src": "server.c:1215",
+      "src": "server.c:1198",
       "doc": "Part of the body arrived and the rest is awaited."
     },
     {
@@ -301,7 +301,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "server.c:1151",
+      "src": "server.c:1134",
       "doc": "The packet waits to be handled, so nothing more is read."
     },
     {
@@ -311,13 +311,13 @@
       "actions": [
         "pending = 0"
       ],
-      "src": "server.c:1349",
+      "src": "server.c:1333",
       "doc": "The packet was handled and the next one can be read."
     }
   ],
   "notes": [
     "The receive buffer is at conn + 0x18. The length word is read at conn + 0x19 before any bound check, so the function trusts the peer's length.",
-    "The body path on re-entry (0x1000a3be, C line server.c:1183) was checked in the disassembly of server.dll: mov eax,[esp+0xc] loads the conn pointer and add word [esi+0x14a],ax adds it to the offset. A packet whose body does not arrive in the same call as its header therefore continues with a changed offset: the low 16 bits of the slot address are added (the slots start at 0x101deb00 with stride 0x264264, so 0xeb00, 0x2d64, 0x6fc8, 0xb22c, 0xf490, 0x36f4, 0x7958 and 0xbbbc for slots 0 to 7; a relocated DLL keeps these bits because images load on 64 KB boundaries), wrapping at 0x10000. The next recv asks for the length word minus the new offset as a 32 bit difference (server.c:1190-1195, sub ecx,eax at 0x1000a3e7). When that is negative the call gets a negative length; when it is positive the rest of the body lands at the shifted position, and the packet is marked complete only if the offset later equals the length word exactly. What Winsock returns for a negative length is outside the program.",
+    "The body path on re-entry (0x1000a3be, C line server.c:1166) was checked in the disassembly of server.dll: mov eax,[esp+0xc] loads the conn pointer and add word [esi+0x14a],ax adds it to the offset. A packet whose body does not arrive in the same call as its header therefore continues with a changed offset: the low 16 bits of the slot address are added (the slots start at 0x101deb00 with stride 0x264264, so 0xeb00, 0x2d64, 0x6fc8, 0xb22c, 0xf490, 0x36f4, 0x7958 and 0xbbbc for slots 0 to 7; a relocated DLL keeps these bits because images load on 64 KB boundaries), wrapping at 0x10000. The next recv asks for the length word minus the new offset as a 32 bit difference (server.c:1173-1178, sub ecx,eax at 0x1000a3e7). When that is negative the call gets a negative length; when it is positive the rest of the body lands at the shifted position, and the packet is marked complete only if the offset later equals the length word exactly. What Winsock returns for a negative length is outside the program.",
     "recv returning 0 is treated as no data until the 300000 ms deadline passes.",
     "The header recv does not refresh the deadline. Only a body recv that returned data does."
   ]

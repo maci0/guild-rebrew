@@ -52,6 +52,6 @@ void d3_ConfigureSceneRenderQuality(
 	d3_SetFloorMipmapping(floor_mipmapping);
 	if (d3_TextureMipSkip != texture_mip_skip) {
 		d3_TextureMipSkip = texture_mip_skip;
-		d3_ReloadSceneTextureSurfaces(progress);
+		d3_ReloadAllTextures(progress);
 	}
 }

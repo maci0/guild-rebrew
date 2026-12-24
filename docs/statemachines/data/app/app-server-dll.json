@@ -101,7 +101,7 @@
     {
       "id": "failed",
       "label": "Failed",
-      "doc": "The host's game server could not be started. The player sees message g_14ac5cc (flags 0x100) and the session ends. main_LoopFlags = 0x66087.",
+      "doc": "The host's game server could not be started. The player sees message txt_TextEntries[0x1cab] (flags 0x100) and the session ends. main_LoopFlags = 0x66087.",
       "kind": "final"
     },
     {

@@ -89,7 +89,7 @@
     {
       "id": "create",
       "label": "CreateSonnenstrahlen()",
-      "doc": "d3_UpdateLightningAndThunder (line 58) asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when the weather table gm_SnowProbability is nonzero for this hour and zero for the next, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts."
+      "doc": "d3_UpdateLightningAndThunder (line 58) asks for sun rays in the town scene (context 0) between 11 and 17 o'clock after minute 30, when gm_HourlyWeatherSlots.samples.weather_effect_strength_by_hour is nonzero for the previous hour and zero for this hour, no ray object exists and gm_RandomMod(128) is above 96. A new ray model is created at the camera and the fade in starts."
     },
     {
       "id": "stop",

@@ -111,7 +111,7 @@
       "from": "cached",
       "to": "stale",
       "event": "invalidate",
-      "src": "d3_InvalidateNodeRenderCacheCallback.c:22",
+      "src": "d3_InvalidateNodeRenderCacheCallback.c:26",
       "doc": "Mask 0x40 (camera matrix) is always cleared and mask 4 of +0x214 set. Mask 0x20 (world matrix) is cleared only when the second argument is nonzero, as d3_InvalidateSubTreeFlags passes it for a moved or rotated object."
     }
   ],

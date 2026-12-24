@@ -243,11 +243,6 @@
     "machine": "ui-d2-poker-dialog-open"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c",
-    "verdict": "machine",
-    "machine": "ui-d2-dependency-diagram-open"
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c",
     "verdict": "machine",
     "machine": "ui-d2-entity-status-popup-open"

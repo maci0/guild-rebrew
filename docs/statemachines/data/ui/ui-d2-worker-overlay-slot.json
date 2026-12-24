@@ -81,7 +81,7 @@
     {
       "id": "link",
       "label": "Overlay element exists",
-      "doc": "Element 5 at (0, 0x5a + i * 0x78), font 0x56, control field +0x5c = 1, flags +0x1d0 = 3, associated object = the place. Its text is set from g_14abc14 every refresh."
+      "doc": "Element 5 at (0, 0x5a + i * 0x78), font 0x56, control field +0x5c = 1, flags +0x1d0 = 3, associated object = the place. Its text is set from txt_TextEntries[0x1a3d] every refresh."
     }
   ],
   "transitions": [

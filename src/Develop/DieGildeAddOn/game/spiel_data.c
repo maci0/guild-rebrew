@@ -410,3 +410,8 @@ int gm_ItemAmountPerTradeUnit[16] = {
 	0x20,
 };
 #endif
+
+/* The native servers link 37 C objects. The constants are COMDATs that common-data-order.txt
+ * places, so they need no objects of their own. */
+#include "game_float_constants.c"
+#include "type_adjustments.c"

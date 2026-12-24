@@ -259,6 +259,6 @@
   ],
   "notes": [
     "msx_CloseWaveStreams closes every stream of one driver and msx_CloseAllStreams every stream of every driver. Both return -1 when any close fails.",
-    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:24) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx_ShutdownDrivers.c:13), but not before releasing the ambient driver."
+    "msx_ReleaseWaveDriver (msx_ReleaseWaveDriver.c:24) frees a driver's whole stream table after AIL_waveOutClose without calling msx_CloseStream, so handles still in the table are dropped without AIL_close_stream. msx_ShutdownDrivers calls msx_CloseAllStreams before releasing the track driver (msx.c:77), but not before releasing the ambient driver."
   ]
 }

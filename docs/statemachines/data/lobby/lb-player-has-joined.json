@@ -130,7 +130,7 @@
       "to": "validate",
       "event": "request",
       "doc": "A newly connected player wants to join the lobby.",
-      "src": "lobbycommands.c:122"
+      "src": "lobbycommands.c:123"
     },
     {
       "from": "validate",
@@ -140,7 +140,7 @@
         "reply = 2"
       ],
       "doc": "The game is already running. Nobody can join a running game through the lobby.",
-      "src": "lobbycommands.c:124"
+      "src": "lobbycommands.c:125"
     },
     {
       "from": "validate",
@@ -150,7 +150,7 @@
         "reply = 2"
       ],
       "doc": "This connection has joined before. A second join is refused.",
-      "src": "lobbycommands.c:129"
+      "src": "lobbycommands.c:130"
     },
     {
       "from": "validate",
@@ -163,20 +163,20 @@
         "cm_ClosePlayerConnection"
       ],
       "doc": "The lobby has no free seat. The server logs 'Game is full' and drops the connection.",
-      "src": "lobbycommands.c:145"
+      "src": "lobbycommands.c:146"
     },
     {
       "from": "validate",
       "to": "slot",
       "doc": "The newcomer may join. Its slot index is checked next.",
-      "src": "lobbycommands.c:155"
+      "src": "lobbycommands.c:156"
     },
     {
       "from": "slot",
       "to": "reassigned",
       "guard": "slot_taken",
-      "doc": "Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lobbycommands.c:198-232).",
-      "src": "lobbycommands.c:202"
+      "doc": "Somebody already has this colour slot. The server picks a new index from the connection positions of the other lobby members (lobbycommands.c:199-233).",
+      "src": "lobbycommands.c:203"
     },
     {
       "from": "slot",
@@ -188,7 +188,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The wanted slot is free. The record is stored as sent.",
-      "src": "lobbycommands.c:237"
+      "src": "lobbycommands.c:238"
     },
     {
       "from": "reassigned",
@@ -201,34 +201,34 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The record is stored with the new slot index and announced.",
-      "src": "lobbycommands.c:237"
+      "src": "lobbycommands.c:238"
     },
     {
       "from": "joined",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:253"
+      "src": "lobbycommands.c:254"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:126"
+      "src": "lobbycommands.c:127"
     },
     {
       "from": "full",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:152"
+      "src": "lobbycommands.c:153"
     }
   ],
   "notes": [
     "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
-    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:158 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
-    "The replacement search (lobbycommands.c:159-196 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.",
+    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:159 in SERVERDE, :199 in SERVER), so a new player always starts as not ready.",
+    "The replacement search (lobbycommands.c:160-197 in SERVERDE, :198-232 in SERVER) fills arr[k] for connection position k, not for slot index k: arr[k] is 1 when connection k is another lobby member whose slot index is 0 to 7. The newcomer gets the first k with arr[k] == 0. Its own position is never marked, so a value is always found, but it need not be an unused slot index. SERVER is EXACT, so this is the shipped behaviour.",
     "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
   ]
 }

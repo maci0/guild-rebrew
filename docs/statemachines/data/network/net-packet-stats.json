@@ -9,21 +9,21 @@
   "stateVar": "nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_packet_stats.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ResetPacketStats",
       "module": "GOLDTL",
       "va": "0x00420b70",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_packet_stats.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_RecordPacketStats",
       "module": "GOLDTL",
       "va": "0x00420ba0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_FormatPacketStats.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_FormatPacketStats",
       "module": "GOLDTL",
       "va": "0x00420bf0",
@@ -119,7 +119,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "nt_packet_stats.c:24"
+      "src": "net.c:617"
     },
     {
       "from": "cleared",
@@ -131,7 +131,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "nt_packet_stats.c:24"
+      "src": "net.c:617"
     },
     {
       "from": "counting",
@@ -143,7 +143,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "nt_packet_stats.c:24"
+      "src": "net.c:617"
     },
     {
       "from": "counting",
@@ -155,7 +155,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "nt_packet_stats.c:24"
+      "src": "net.c:617"
     },
     {
       "from": "counting",
@@ -168,14 +168,14 @@
         "sent_bytes = 0"
       ],
       "doc": "A new connection attempt or the start of a new round wipes the table and the four totals.",
-      "src": "nt_packet_stats.c:11"
+      "src": "net.c:604"
     },
     {
       "from": "cleared",
       "to": "cleared",
       "event": "reset",
       "doc": "The statistics are already empty, so nothing changes.",
-      "src": "nt_packet_stats.c:11"
+      "src": "net.c:604"
     }
   ],
   "notes": [

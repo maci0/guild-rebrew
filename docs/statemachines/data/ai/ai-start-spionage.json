@@ -36,7 +36,7 @@
       "role": "input",
       "type": "int",
       "init": 500,
-      "doc": "(0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * g_664188 + 1)."
+      "doc": "(0.005 * wealth(actor) + 0.005 * wealth(target)) * (gm_RandomMod(3) * 0.33 + 1)."
     },
     {
       "name": "treasury",

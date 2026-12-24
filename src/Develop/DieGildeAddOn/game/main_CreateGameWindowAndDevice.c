@@ -181,7 +181,7 @@ int main_CreateGameWindowAndDevice(int mode)
 				io_InitDirectInputMouse(main_GameWindow, *(int*) main_AppInstance, 6);
 			}
 			gm_ApplyGameSettings();
-			d3_SetTextureDir((int) "textures/");
+			d3_SetTextureRootPath((int) "textures/");
 			strcpy(d3_AnimationBaseDir, "animations/");
 			d3_SetAnimDir((int) "objects/");
 			strcpy(d3_GroupsPath, "groups/");

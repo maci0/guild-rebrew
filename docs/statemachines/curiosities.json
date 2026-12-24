@@ -1705,8 +1705,8 @@
     "evidence": [
       "GOLDTL 0x004ce000",
       "GOLDTL 0x004ce040",
-      "d2_GetCurrentTextLogRecord.c:11",
-      "d2_NextTextLogRecord.c:19"
+      "lobbycommands.c:641",
+      "lobbycommands.c:665"
     ],
     "basis": "source"
   },

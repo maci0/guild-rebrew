@@ -1,47 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_AppendCommandSyncField.c",
-    "verdict": "part-of",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Append variant that stores given values in the attribute packet."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldDelta.c",
-    "verdict": "part-of",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Append variant that stores current minus previous value."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c",
-    "verdict": "machine",
-    "machine": "cm-apply-field-delta",
-    "reason": "Client handler of command 0x16: descriptor loop with a switch on element width."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_BeginCommandSync.c",
-    "verdict": "part-of",
-    "machine": "cm-command-sync-window",
-    "reason": "Opens the batch completion window."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c",
-    "verdict": "machine",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Starts the attribute packet builder."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c",
-    "verdict": "machine",
-    "machine": "cm-desire-delta-packet",
-    "reason": "Starts the desire packet builder."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ClientExEmployWorker.c",
-    "verdict": "machine",
-    "machine": "cm-employ-worker",
-    "reason": "Client handler of command 0x3d."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/command/cm_DispatchCartTransfer.c",
     "verdict": "machine",
     "machine": "cm-cart-transfer",
@@ -54,82 +12,10 @@
     "reason": "Two command batches with wait loops at game start."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_EndCommandSync.c",
-    "verdict": "part-of",
-    "machine": "cm-command-sync-window",
-    "reason": "Seals the batch completion window."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c",
-    "verdict": "machine",
-    "machine": "cm-enqueue-client-packet",
-    "reason": "Queues an outgoing packet and sets its status slot. Also sets the pending state of cm-command-status-slot."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExDispatchCutsceneAction.c",
-    "verdict": "machine",
-    "machine": "cm-ex-dispatch-cutscene-action",
-    "reason": "Client handler of command 0x55: switch over seven actor actions."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c",
-    "verdict": "machine",
-    "machine": "cm-modify-entity-field-bits",
-    "reason": "Client handler of command 0x19: switch on field width."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c",
-    "verdict": "part-of",
-    "machine": "cm-straftat-record-state",
-    "reason": "Client handler of command 0x23: passes the result of gs_RemoveStraftat through. Also a source of gs-straftat-record-state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c",
-    "verdict": "machine",
-    "machine": "cm-relation-matrix-update",
-    "reason": "Client handler of command 0x1b, read from the GOLDTL binary."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c",
-    "verdict": "part-of",
-    "machine": "cm-raw-payload-staging",
-    "reason": "Cuts the staged payload into type 7 fragments and empties the buffer."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_InitCommandQueue.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Builds the node pool and clears the status slots."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/cm_InitCrimeRecords.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
     "reason": "Sets every crime record to the free state. Also a source of gs-straftat-record-state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c",
-    "verdict": "machine",
-    "machine": "cm-exec-command",
-    "reason": "Holds cm_ExecCommand, the client queue walker, and the fragment completeness test (cm-fragment-reassembly)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c",
-    "verdict": "machine",
-    "machine": "cm-poll-command-queue",
-    "reason": "Receive loop of the network step. Also a source of net-client-recv, which it gives the receive buffer."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateStraftatState.c",
-    "verdict": "part-of",
-    "machine": "cm-straftat-record-state",
-    "reason": "Builds command 0x3c, the claim or release request."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ResetCommandQueue.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Resets the queues, sends the handshake and closes the connection on a bad reply."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cm_RunApsSparen.c",
@@ -145,12 +31,6 @@
     "file": "src/Develop/DieGildeAddOn/game/cm_RunDummyUnversehrtheit.c",
     "verdict": "stateless",
     "reason": "The function body is 'return 1'. No input, no branch, no stored state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_StageRawPacketPayload.c",
-    "verdict": "machine",
-    "machine": "cm-raw-payload-staging",
-    "reason": "Stages one payload; the buffer is empty or staged."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cm_StartUseTrank.c",
@@ -170,52 +50,10 @@
     "reason": "Claims crime records for a trial or releases them. Also a source of gs-straftat-record-state."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c",
-    "verdict": "machine",
-    "machine": "cm-validate-attribute-delta",
-    "reason": "Client group check of command 0x16."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_graveyard_war_commands.c",
-    "verdict": "machine",
-    "machine": "cm-graveyard-command-dispatch",
-    "reason": "Client handlers of commands 0x60 (sub command switch) and 0x5e (cm-war-event-upsert)."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/command/command.c",
     "verdict": "machine",
     "machine": "cm-command-dispatch",
     "reason": "Server command table, group check table and all server handlers. Further machines from this file: the four cm-command-dispatch range pages, cm-chain-check-dispatch, cm-command-group-check, cm-ex-sysmessage, cm-game-speed, cm-sell-objekt, cm-prod-objekt, cm-election-join-leave, cm-election-or-trade, cm-cutscene-entity-lock, cm-last-created-id-slots, cm-server-id-assignment, cm-residence-occupancy, cm-building-upgrade-level, cm-health-clamp, cm-sim-special-action-dispatch. Also a source of action-record-lifecycle (cm_ExSetHE writes action_state), gm-spieler-reserved-flag (cm_ExEmployWorker clears bit 0x2000 of +0x1c8), gs-straftat-record-state and server-game-loop-tick (cm_ExSysMessage)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_AppendDesireDelta.c",
-    "verdict": "part-of",
-    "machine": "cm-desire-delta-packet",
-    "reason": "Not a candidate of this slice. Used as source for cm-desire-delta-packet (cm_AppendDesireDelta)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_AppendPacketFieldValue.c",
-    "verdict": "part-of",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Not a candidate of this slice. Used as source for cm-attribute-delta-packet (cm_AppendPacketFieldValue)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_AreQueuedCommandsDone.c",
-    "verdict": "part-of",
-    "machine": "cm-command-status-slot",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-status-slot, cm-command-sync-window (cm_AreQueuedCommandsDone)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-queue-lifecycle, cm-flush-command-queue, cm-poll-command-queue (cm_EnqueueCommand)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateStraftatState.c",
-    "verdict": "part-of",
-    "machine": "cm-straftat-record-state",
-    "reason": "Not a candidate of this slice. Used as source for cm-straftat-record-state (cm_ExUpdateStraftatState)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cm_FindFreeCrimeSlot.c",
@@ -224,99 +62,9 @@
     "reason": "Not a candidate of this slice. Used as source for cm-straftat-record-state (cm_FindFreeCrimeSlot)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/cm_GetCommandResult.c",
-    "verdict": "part-of",
-    "machine": "cm-command-status-slot",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-status-slot (cm_GetCommandResult)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_GetCommandStatus.c",
-    "verdict": "part-of",
-    "machine": "cm-command-status-slot",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-status-slot (cm_GetCommandStatus)."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/cm_PruneCompletedStraftaten.c",
     "verdict": "part-of",
     "machine": "cm-straftat-record-state",
     "reason": "Used as source for cm-straftat-record-state (cm_PruneCompletedStraftaten) and gs-straftat-record-state."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c",
-    "verdict": "part-of",
-    "machine": "cm-fragment-reassembly",
-    "reason": "Not a candidate of this slice. Used as source for cm-fragment-reassembly (cm_ReassembleQueuedCommand)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_RecvSceneInitPacket.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-queue-lifecycle (cm_RecvSceneInitPacket)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_RecycleCommandQueueNode.c",
-    "verdict": "part-of",
-    "machine": "cm-exec-command",
-    "reason": "Not a candidate of this slice. Used as source for cm-exec-command (cm_RecycleCommandQueueNode)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c",
-    "verdict": "part-of",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Not a candidate of this slice. Used as source for cm-attribute-delta-packet (cm_RequestChangeAttribute)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_RequestIncreaseGameSpeed.c",
-    "verdict": "part-of",
-    "machine": "cm-game-speed",
-    "reason": "Not a candidate of this slice. Used as source for cm-game-speed (cm_RequestIncreaseGameSpeed)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c",
-    "verdict": "part-of",
-    "machine": "cm-straftat-record-state",
-    "reason": "Not a candidate of this slice. Used as source for cm-straftat-record-state (cm_SendAddStraftat)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendChangeDesire.c",
-    "verdict": "part-of",
-    "machine": "cm-desire-delta-packet",
-    "reason": "Not a candidate of this slice. Used as source for cm-desire-delta-packet (cm_SendChangeDesire)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendCommandQueueInit.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-queue-lifecycle (cm_SendCommandQueueInit)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendDecreaseGameSpeed.c",
-    "verdict": "part-of",
-    "machine": "cm-game-speed",
-    "reason": "Not a candidate of this slice. Used as source for cm-game-speed (cm_SendDecreaseGameSpeed)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_SendSetAttribute.c",
-    "verdict": "part-of",
-    "machine": "cm-attribute-delta-packet",
-    "reason": "Not a candidate of this slice. Used as source for cm-attribute-delta-packet (cm_SendSetAttribute)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_WaitForQueuedCommand.c",
-    "verdict": "part-of",
-    "machine": "cm-command-queue-lifecycle",
-    "reason": "Not a candidate of this slice. Used as source for cm-command-queue-lifecycle (cm_WaitForQueuedCommand)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c",
-    "verdict": "part-of",
-    "machine": "cm-flush-command-queue",
-    "reason": "Used as source for cm-flush-command-queue and cm-game-speed (cm_FlushCommandQueue, cm_SetGameSpeedSetting). cm_FlushCommandQueue also gives net-client-send its send buffer."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/command/cm_free_entity.c",
-    "verdict": "part-of",
-    "machine": "cm-last-created-id-slots",
-    "reason": "Not a candidate of this slice. Used as source for cm-last-created-id-slots (cm_ResolveSpecialEntityId)."
   }
 ]

@@ -48,7 +48,7 @@
 0x0046be40  # d2_RebuildQuadVertexBuffer thunk (GOLDDETL) -> jmp 0x46b440
 0x0045d1a0  # d2_RemoveElement thunk (GOLDDETL) -> jmp 0x45e930
 0x00416940  # d3_FreeRenderVertexBuffers thunk (GOLDDETL) -> jmp 0x416440
-0x004bb940  # d3_GetSceneEntry thunk (GOLDDETL) -> jmp 0x4bb6e0
+0x004bb940  # lb_GetPlayerRecord thunk (GOLDDETL) -> jmp 0x4bb6e0
 0x004164c0  # d3_InitRenderVertexBuffers thunk (GOLDDETL) -> jmp 0x416480
 0x004073e0  # ch_FreeMap thunk (GOLDDETL) -> jmp 0x41b8c0
 0x0050a050  # ls_SaveAvatarStatesThunk (GOLDDETL) -> jmp 0x4db3b0

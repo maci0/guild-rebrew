@@ -54,7 +54,7 @@ int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned
 
 extern int g_633dc4;
 extern int g_633dc8;
-extern void* g_633df8;
+extern void* d3_InteriorSupermap;
 extern int g_fb91dc;
 extern void* g_fb9218;
 extern int g_fb9220;
@@ -219,9 +219,9 @@ void d3_ShutdownShadowSystem(void)
 	m_FreeTracked(g_fb9258);
 	g_fb9258 = 0;
 	d3s_FreeCache();
-	if (g_633df8 != 0) {
-		d3sm_Destroy(g_633df8);
-		g_633df8 = 0;
+	if (d3_InteriorSupermap != 0) {
+		d3sm_Destroy(d3_InteriorSupermap);
+		d3_InteriorSupermap = 0;
 	}
 }
 

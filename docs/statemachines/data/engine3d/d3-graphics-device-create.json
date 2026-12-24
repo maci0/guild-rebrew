@@ -9,7 +9,7 @@
   "stateVar": "d3_Direct3DDevice8",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_CreateGraphicsDevice.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_CreateGraphicsDevice",
       "module": "GOLDTL",
       "va": "0x0041a970",
@@ -17,7 +17,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_LoadSavedDisplayConfig.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_LoadSavedDisplayConfig",
       "module": "GOLDTL",
       "va": "0x0041b290",
@@ -25,7 +25,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ShowDisplaySetupDialog.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_ShowDisplaySetupDialog",
       "module": "GOLDTL",
       "va": "0x0041ad80",

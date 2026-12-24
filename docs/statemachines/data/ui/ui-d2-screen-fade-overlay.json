@@ -137,7 +137,7 @@
       "guard": "!slot_free",
       "returns": "0",
       "doc": "All 32 slots are taken, so the screen changes without a fade and the caller gets a null pointer.",
-      "src": "d2_StartScreenFade.c:93"
+      "src": "d2_StartScreenFade.c:49"
     },
     {
       "from": "none",
@@ -151,7 +151,7 @@
         "d3_LoadTextureWithDefaultTint"
       ],
       "doc": "The overlay is created with its texture (often BLACK) and starts to fade.",
-      "src": "d2_StartScreenFade.c:96"
+      "src": "d2_StartScreenFade.c:52"
     },
     {
       "from": "fading",

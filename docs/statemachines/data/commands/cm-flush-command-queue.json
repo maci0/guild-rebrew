@@ -13,14 +13,14 @@
       "module": "GOLDTL",
       "va": "0x004c3ff0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     },
     {
       "function": "cm_EnqueueCommand",
       "module": "GOLDTL",
       "va": "0x004c49f0",
       "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
     }
   ],
   "variables": [
@@ -113,7 +113,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_client_request_packets.c:40",
+      "src": "command.c:2272",
       "doc": "The player has issued nothing since the last step."
     },
     {
@@ -121,14 +121,14 @@
       "to": "local-loop",
       "event": "flush",
       "guard": "!online",
-      "src": "cm_client_request_packets.c:42",
+      "src": "command.c:2274",
       "doc": "There are requests and no server connection."
     },
     {
       "from": "idle",
       "to": "net-loop",
       "event": "flush",
-      "src": "cm_client_request_packets.c:54",
+      "src": "command.c:2286",
       "doc": "There are requests and a server connection."
     },
     {
@@ -138,7 +138,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_client_request_packets.c:49",
+      "src": "command.c:2281",
       "doc": "All requests have been looped back."
     },
     {
@@ -148,7 +148,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_client_request_packets.c:45",
+      "src": "command.c:2277",
       "doc": "Command memory ran out in the middle of the loop."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "cm_EnqueueCommand"
       ],
-      "src": "cm_client_request_packets.c:47",
+      "src": "command.c:2279",
       "doc": "One request is copied into the execute queue as if the server had approved it."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_client_request_packets.c:67",
+      "src": "command.c:2299",
       "doc": "All requests have been handed to the network."
     },
     {
@@ -183,7 +183,7 @@
       "calls": [
         "nt_FlushSend"
       ],
-      "src": "cm_client_request_packets.c:58",
+      "src": "command.c:2290",
       "doc": "The previous packet has not fully left. Sending more would overwrite it."
     },
     {
@@ -195,21 +195,21 @@
       "calls": [
         "nt_FlushSend"
       ],
-      "src": "cm_client_request_packets.c:61",
+      "src": "command.c:2293",
       "doc": "The next request becomes the packet in transmission."
     },
     {
       "from": "send-blocked",
       "to": "idle",
       "event": "return",
-      "src": "cm_client_request_packets.c:58",
+      "src": "command.c:2290",
       "doc": "The caller continues. The unsent requests keep their order."
     },
     {
       "from": "pool-exhausted",
       "to": "idle",
       "event": "return",
-      "src": "cm_client_request_packets.c:53",
+      "src": "command.c:2285",
       "doc": "The caller is told that the queue is full."
     }
   ],

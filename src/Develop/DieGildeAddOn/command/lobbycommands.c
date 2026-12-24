@@ -1,3 +1,4 @@
+#if defined(REBREW_SERVER)
 extern unsigned char
 	srv_ConnectionSlots[22566276]; /* 9 slots of stride 0x264264; owner bss_late.c, ends at srv_MaxPlayers */
 #include "../../Units/Error/error.h"
@@ -293,13 +294,6 @@ int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 	return 0;
 }
 
-extern char str_fmt_s[];
-void io_FormatTextBuffer(void*, int, int);
-int d2_ShowIncitingHatredDialog(char*, char*);
-
-/* arg1 = packet (byte +2 kind, +0x166, +0x1c8 flags), arg2 = player record
- * (state +0, payload +0x14, entity +0x21c). */
-#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10013640 */
 int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 {
@@ -372,54 +366,6 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	}
 	return 0;
 }
-#else
-/* ADDRESS: GOLD 0x004f6f10 */
-/* ADDRESS: GOLDDETL 0x004e50e0 */
-/* ADDRESS: GOLDDE 0x004f6f10 */
-int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
-{
-	int state;
-	int ent;
-
-	state = *(int*) msg;
-	if (state == 3 || state == 1) {
-		if (*((char*) player + 2) == 6) {
-			io_FormatTextBuffer((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
-		}
-		if (*((char*) player + 0x166) != 0x18) {
-			return 1;
-		}
-		if (*(int*) ((char*) player + 0x1c8) & 0x200) {
-			return 9;
-		}
-		if (*(int*) msg == 3) {
-			d2_ShowIncitingHatredDialog((char*) player, (char*) msg);
-		}
-		return 2;
-	}
-	if (state == 4 || state == 2) {
-		ent = 0;
-		if (*(int*) ((char*) player + 0x1c8) & 0x100) {
-			ent = *(int*) ((char*) msg + 0x21c);
-			if (ent != 0) {
-				if (*(unsigned char*) (ent + 0x166) != 0x18) {
-					return 1;
-				}
-				if (state == 4) {
-					d2_ShowIncitingHatredDialog((char*) player, (char*) msg);
-					return 0xa;
-				}
-				if (*((char*) player + 2) == 6) {
-					io_FormatTextBuffer((char*) msg + 0x14, (int) str_fmt_s, 0x1dce);
-				}
-				return 0xa;
-			}
-		}
-		return 1;
-	}
-	return 1;
-}
-#endif
 
 /* Handles a sync command from a player. If the player's command
  * flags indicate an invalid state, logs it and replies with a
@@ -545,3 +491,487 @@ int lb_ExLobbyServerCommand(unsigned int* player, unsigned char* msg)
 	}
 	return 1;
 }
+
+#else
+
+/* The client side of the lobby. */
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/text_log_record.h"
+#include "Develop/Units/d3/d3_object.h"
+
+#include <stdio.h>
+#include <string.h>
+
+#pragma intrinsic(memcpy, memset)
+
+/* A lobby player: client id, ready flag, title at +0x12, name at +0x22. */
+#pragma pack(push, 1)
+typedef struct {
+	int v[21];
+	short w;
+	char b;
+} LB_PLAYER_RECORD;
+/* SIZE 0x57 */
+#pragma pack(pop)
+
+/* Body of lobby command 6. */
+typedef struct {
+	int sender_id;
+	int channel;
+	char text[0x40];
+} LB_CHAT_BODY;
+/* SIZE 0x48 */
+
+/* Lobby packet 0x5f with command 1 (ready). */
+typedef struct {
+	int client_id;
+	int ready;
+} LB_READY_BODY;
+
+typedef struct {
+	char kind;
+	char pad1[0xf];
+	int subcommand;
+	LB_READY_BODY info;
+	char pad1c[0x80];
+} LB_READY_PACKET;
+
+/* Lobby packet 0x5f with command 3 (leave). */
+typedef struct {
+	char kind;
+	char pad1[0xf];
+	int subcommand;
+	int client_id;
+	char pad18[0x84];
+} LB_LEAVE_PACKET;
+
+/* Lobby packet 0x5f with command 6 (chat). */
+typedef struct {
+	char kind;
+	char pad1[0xf];
+	int subcommand;
+	LB_CHAT_BODY info;
+	char pad5c[0x40];
+} LB_CHAT_PACKET;
+/* SIZE 0x9c */
+
+extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
+extern int lb_ChatLogWriteIndex;
+extern int lb_ChatLogCount;
+extern int lb_ChatLogReadCursor;
+extern int lb_LobbySessionParam;
+extern int g_9baa08;
+extern unsigned char g_9baa96;
+extern int g_9baadc;
+LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
+
+/* ADDRESS: GOLD 0x004cd350 */
+/* ADDRESS: GOLDTL 0x004cded0 */
+/* ADDRESS: GOLDDETL 0x004bb6b0 */
+/* ADDRESS: GOLDDE 0x004cd350 */
+char* lb_FindFreePlayerRecord(void)
+{
+	int i;
+	int a;
+
+	for (i = 0, a = (int) lb_PlayerRecords; a < (int) lb_PlayerRecords + 0x2b8; a += 0x57, i++) {
+		if (*(int*) a == 0) {
+			return (char*) ((int) lb_PlayerRecords + i * 87);
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004cd380 */
+/* ADDRESS: GOLDTL 0x004cdf00 */
+/* ADDRESS: GOLDDETL 0x004bb6e0 */
+/* ADDRESS: GOLDDE 0x004cd380 */
+char* lb_FindPlayerRecord(int id)
+{
+	int i;
+	int address;
+
+	if (id == 0) {
+		return 0;
+	}
+	for (i = 0, address = (int) lb_PlayerRecords; address < (int) (lb_PlayerRecords + 0x2b8); address += 0x57, i++) {
+		if (*(int*) address == id) {
+			return lb_PlayerRecords + i * 87;
+		}
+	}
+	return lb_FindFreePlayerRecord();
+}
+
+/* ADDRESS: GOLD 0x004cd3c0 */
+/* ADDRESS: GOLDTL 0x004cdf40 */
+/* ADDRESS: GOLDDETL 0x004bb720 */
+/* ADDRESS: GOLDDE 0x004cd3c0 */
+void lb_AppendChatLog(int a, int b, char* s)
+{
+	char* r;
+
+	r = lb_GetPlayerRecord(a);
+	if (r != 0) {
+		sprintf(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "%s %s", r + 0x12, r + 0x22);
+	}
+	else {
+		strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "???????");
+	}
+	lb_ChatLogRecords[lb_ChatLogWriteIndex].scene_entry_id = a;
+	lb_ChatLogRecords[lb_ChatLogWriteIndex].b = b;
+	strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].name, s);
+	lb_ChatLogWriteIndex++;
+	if (lb_ChatLogWriteIndex >= 15) {
+		lb_ChatLogWriteIndex = 0;
+	}
+	if (lb_ChatLogCount < 15) {
+		lb_ChatLogCount++;
+	}
+}
+
+/* ADDRESS: GOLD 0x004cd480 */
+/* ADDRESS: GOLDTL 0x004ce000 */
+/* ADDRESS: GOLDDETL 0x004bb7e0 */
+/* ADDRESS: GOLDDE 0x004cd480 */
+char* lb_GetFirstChatRecord(void)
+{
+	if (lb_ChatLogCount != 0) {
+		lb_ChatLogReadCursor = lb_ChatLogWriteIndex - lb_ChatLogCount;
+		if (lb_ChatLogReadCursor < 0) {
+			lb_ChatLogReadCursor = lb_ChatLogWriteIndex + 1;
+		}
+		return (char*) lb_ChatLogRecords + lb_ChatLogReadCursor * 0x6c;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004cd4c0 */
+/* ADDRESS: GOLDTL 0x004ce040 */
+/* ADDRESS: GOLDDETL 0x004bb820 */
+/* ADDRESS: GOLDDE 0x004cd4c0 */
+char* lb_GetNextChatRecord(void)
+{
+	int n;
+	int m;
+
+	n = lb_ChatLogReadCursor;
+	m = lb_ChatLogWriteIndex;
+	if (n == m) {
+		return 0;
+	}
+	n++;
+	lb_ChatLogReadCursor = n;
+	if (n == m) {
+		return 0;
+	}
+	if (n == 0xf) {
+		n = 0;
+		lb_ChatLogReadCursor = n;
+	}
+	return (char*) lb_ChatLogRecords + n * 108;
+}
+
+/* ADDRESS: GOLD 0x004cd500 */
+/* ADDRESS: GOLDTL 0x004ce080 */
+/* ADDRESS: GOLDDETL 0x004bb860 */
+/* ADDRESS: GOLDDE 0x004cd500 */
+void lb_ResetChatLog(void)
+{
+	lb_ChatLogWriteIndex = 0;
+	lb_ChatLogCount = 0;
+}
+
+/* ADDRESS: GOLD 0x004cd510 */
+/* ADDRESS: GOLDTL 0x004ce090 */
+/* ADDRESS: GOLDDETL 0x004bb870 */
+/* ADDRESS: GOLDDE 0x004cd510 */
+int lb_AreAllPlayersReady(void)
+{
+	unsigned int need;
+	unsigned int cnt;
+	int i;
+	char* r;
+
+	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+	if (g_9baadc == 0x3f) {
+		need = g_9baa96;
+	}
+	else {
+		need = g_9baa96;
+	}
+	if (lb_LobbyPlayerIdTable.count < need) {
+		return 0;
+	}
+	cnt = 0;
+	for (i = 0; i < 8; i++) {
+		if (lb_LobbyPlayerIdTable.ids[i] != 0) {
+			r = lb_GetPlayerRecord(lb_LobbyPlayerIdTable.ids[i]);
+			if (r == 0) {
+				return 0;
+			}
+			if (*(int*) (r + 4) == 1) {
+				cnt++;
+			}
+		}
+	}
+	return cnt == need;
+}
+
+/* ADDRESS: GOLD 0x004cd580 */
+/* ADDRESS: GOLDTL 0x004ce100 */
+/* ADDRESS: GOLDDETL 0x004bb8e0 */
+/* ADDRESS: GOLDDE 0x004cd580 */
+void lb_InitLobby(int clientId, int sessionParam)
+{
+	memset(&lb_LobbyPlayerIdTable, 0, 0x24);
+	memset(lb_PlayerRecords, 0, 0x2b8);
+	lb_SessionState = 1;
+	lb_LocalClientId = clientId;
+	lb_LobbySessionParam = sessionParam;
+	g_9baa08 = 0;
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x004ce150 */
+void lb_ResetLobby(void)
+{
+	memset((void*) &lb_LobbyPlayerIdTable, 0, 36);
+	memset(lb_PlayerRecords, 0, 0x2b8);
+	lb_SessionState = 0;
+	lb_LocalClientId = 0;
+	lb_LobbySessionParam = 0;
+}
+#endif
+
+/* ADDRESS: GOLD 0x004cd5d0 */
+/* ADDRESS: GOLDTL 0x004ce180 */
+/* ADDRESS: GOLDDETL 0x004bb930 */
+/* ADDRESS: GOLDDE 0x004cd5d0 */
+LB_LOBBY_PLAYER_ID_TABLE* lb_GetPlayerList(void)
+{
+	return &lb_LobbyPlayerIdTable;
+}
+
+/* ADDRESS: GOLD 0x004cd5e0 */
+/* ADDRESS: GOLDTL 0x004ce190 */
+/* ADDRESS: GOLDDETL 0x004bb940 */
+/* ADDRESS: GOLDDE 0x004cd5e0 */
+char* lb_GetPlayerRecord(int clientId)
+{
+	return lb_FindPlayerRecord(clientId);
+}
+
+/* ADDRESS: GOLD 0x004cd5f0 */
+/* ADDRESS: GOLDTL 0x004ce1a0 */
+/* ADDRESS: GOLDDETL 0x004bb950 */
+/* ADDRESS: GOLDDE 0x004cd5f0 */
+char* lb_GetLocalPlayerRecord(void)
+{
+	return lb_FindPlayerRecord(lb_LocalClientId);
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x004ce1b0 */
+void lb_ClearChangedFlag(void)
+{
+	lb_LobbyChanged = 0;
+}
+#endif
+
+/* ADDRESS: GOLD 0x004cd600 */
+/* ADDRESS: GOLDTL 0x004ce1c0 */
+/* ADDRESS: GOLDDETL 0x004bb960 */
+/* ADDRESS: GOLDDE 0x004cd600 */
+void* lb_GetSessionState(void)
+{
+	return (void*) &lb_SessionState;
+}
+
+/* ADDRESS: GOLD 0x004cd610 */
+/* ADDRESS: GOLDTL 0x004ce1d0 */
+/* ADDRESS: GOLDDETL 0x004bb970 */
+/* ADDRESS: GOLDDE 0x004cd610 */
+void lb_RequestPlayerList(void)
+{
+	char buf[0x9c];
+
+	memset(buf + 0x10, 0, 0x80);
+	*(int*) (buf + 0x10) = 0;
+	buf[0] = 0x5f;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004cd650 */
+/* ADDRESS: GOLDTL 0x004ce210 */
+/* ADDRESS: GOLDDETL 0x004bb9b0 */
+/* ADDRESS: GOLDDE 0x004cd650 */
+int lb_RequestToggleReady(int ready)
+{
+	LB_READY_BODY info;
+	LB_READY_PACKET packet;
+
+	memset(&packet.subcommand, 0, 0x80);
+	info.client_id = lb_LocalClientId;
+	packet.kind = 0x5f;
+	packet.subcommand = 1;
+	info.ready = ready;
+	packet.info = info;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &packet);
+}
+
+/* ADDRESS: GOLD 0x004cd6a0 */
+/* ADDRESS: GOLDTL 0x004ce260 */
+/* ADDRESS: GOLDDETL 0x004bba00 */
+/* ADDRESS: GOLDDE 0x004cd6a0 */
+void lb_RequestLeaveLobby(int unused)
+{
+	LB_LEAVE_PACKET packet;
+
+	memset(&packet.subcommand, 0, 0x80);
+	packet.kind = 0x5f;
+	packet.subcommand = 3;
+	packet.client_id = lb_LocalClientId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &packet);
+}
+
+/* ADDRESS: GOLD 0x004cd6e0 */
+/* ADDRESS: GOLDTL 0x004ce2a0 */
+/* ADDRESS: GOLDDETL 0x004bba40 */
+/* ADDRESS: GOLDDE 0x004cd6e0 */
+int lb_SendChatMessage(int channel, char* text)
+{
+	LB_CHAT_BODY info;
+	LB_CHAT_PACKET packet;
+
+	memset(&packet.subcommand, 0, 0x80);
+	info.sender_id = lb_LocalClientId;
+	packet.kind = 0x5f;
+	info.channel = channel;
+	strncpy(info.text, text, 0x3f);
+	info.text[0x3f] = 0;
+	packet.subcommand = 6;
+	packet.info = info;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &packet);
+}
+
+/* ADDRESS: GOLD 0x004cd760 */
+/* ADDRESS: GOLDTL 0x004ce320 */
+/* ADDRESS: GOLDDETL 0x004bbac0 */
+/* ADDRESS: GOLDDE 0x004cd760 */
+void lb_SendPlayerJoined(int* payload)
+{
+	char buf[0x9c];
+
+	memset(buf + 0x10, 0, 0x80);
+	buf[0] = 0x5f;
+	*payload = lb_LocalClientId;
+	*(int*) (buf + 0x10) = 2;
+	memcpy(buf + 0x14, payload, 0x57);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004cd7c0 */
+/* ADDRESS: GOLDTL 0x004ce380 */
+/* ADDRESS: GOLDDETL 0x004bbb20 */
+/* ADDRESS: GOLDDE 0x004cd7c0 */
+void lb_SendPlayerRecord(void* payload)
+{
+	char buf[0x9c];
+
+	memset(buf + 0x10, 0, 0x80);
+	buf[0] = 0x5f;
+	*(int*) payload = lb_LocalClientId;
+	*(int*) (buf + 0x10) = 4;
+	memcpy(buf + 0x14, payload, 0x57);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004cd820 */
+/* ADDRESS: GOLDTL 0x004ce3e0 */
+/* ADDRESS: GOLDDETL 0x004bbb80 */
+/* ADDRESS: GOLDDE 0x004cd820 */
+void lb_RequestPlayerRecord(int clientId)
+{
+	char buf[0x9c];
+
+	memset(buf + 0x10, 0, 0x80);
+	buf[0] = 0x5f;
+	*(int*) (buf + 0x10) = 5;
+	*(int*) (buf + 0x14) = clientId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004cd870 */
+/* ADDRESS: GOLDTL 0x004ce430 */
+/* ADDRESS: GOLDDETL 0x004bbbd0 */
+/* ADDRESS: GOLDDE 0x004cd870 */
+int lb_ExLobbyClientCommand(char* rec, char* out)
+{
+	LB_CHAT_BODY tmp;
+	int* r;
+
+	if (out != 0) {
+		out[0] = 2;
+	}
+	switch (*(int*) (rec + 0x10)) {
+	case 0:
+		lb_LobbyPlayerIdTable = *(LB_LOBBY_PLAYER_ID_TABLE*) (rec + 0x14);
+		break;
+	case 1:
+		r = (int*) lb_FindPlayerRecord(*(int*) (rec + 0x14));
+		if (r == 0) {
+			return -2;
+		}
+		*(LB_READY_BODY*) r = *(LB_READY_BODY*) (rec + 0x14);
+		break;
+	case 2:
+		r = (int*) lb_FindFreePlayerRecord();
+		if (r == 0) {
+			return -1;
+		}
+		*(LB_PLAYER_RECORD*) r = *(LB_PLAYER_RECORD*) (rec + 0x14);
+		break;
+	case 3:
+		r = (int*) lb_FindPlayerRecord(*(int*) (rec + 0x14));
+		if (r == 0) {
+			return -2;
+		}
+		if (*(int*) (rec + 0x18) == 1) {
+			g_9baa08 = 1;
+		}
+		memset(r, 0, sizeof(LB_PLAYER_RECORD));
+		break;
+	/* NOLINTNEXTLINE(bugprone-branch-clone): commands 4 and 5 have the same native code */
+	case 4:
+		r = (int*) lb_FindPlayerRecord(*(int*) (rec + 0x14));
+		if (r == 0) {
+			return -2;
+		}
+		*(LB_PLAYER_RECORD*) r = *(LB_PLAYER_RECORD*) (rec + 0x14);
+		break;
+	case 5:
+		r = (int*) lb_FindPlayerRecord(*(int*) (rec + 0x14));
+		if (r == 0) {
+			return -2;
+		}
+		*(LB_PLAYER_RECORD*) r = *(LB_PLAYER_RECORD*) (rec + 0x14);
+		break;
+	case 6:
+		tmp = *(LB_CHAT_BODY*) (rec + 0x14);
+		lb_AppendChatLog(tmp.sender_id, tmp.channel, tmp.text);
+		break;
+	default:
+		return 1;
+	}
+	if (out != 0) {
+		out[0] = 1;
+	}
+	lb_LobbyChanged = 1;
+	return 0;
+}
+
+#endif

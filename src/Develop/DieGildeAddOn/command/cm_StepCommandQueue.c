@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
-/* cm_PollCommandQueue defined in cm_PollCommandQueue.c; cm_ExecCommand in
- * cm_IsQueuedCommandComplete.c. No canonical header declares them. */
+/* Both are defined in command.c. No canonical header declares them. */
 int cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
 

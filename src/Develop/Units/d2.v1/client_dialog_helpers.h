@@ -15,10 +15,10 @@
  *  - cm_RequestTransferCurrencyNoKill is declared returning int in some files and void in
  *    others; int is kept.
  *  - gm_GetSeasonTreasury is defined as (char* entity, char season) in
- *    GOLDTL.gm_GetSeasonTreasury.c:7 and declared (char*, char) in
- *    GOLDTL.PrepareBuergerrecht.c:3 and GOLDTL.he_BuyTransportCargoAtStop.c:21, but
- *    call sites treat the entity as a short* record and the season as
- *    an unsigned char (GOLDTL.ai_StartRepairBuilding.c:6 (0x004976e0), GOLDTL.ai_StartAblassKaufen.c:11).
+ *    game/spiel.c and declared (char*, char) in PrepareBuergerrecht.c and
+ *    he_BuyTransportCargoAtStop.c, but call sites treat the entity as a short*
+ *    record and the season as an unsigned char (ai_StartRepairBuilding.c,
+ *    ai_StartAblassKaufen.c).
  *    The short pointer form with unsigned char is kept.
  *  - ai_StartKreditNehmen (GoldTL 0x0049e900) is defined (int, short*, char*, char*, char*) in
  *    GOLDTL.ai_StartKreditNehmen.c:10 (0x0049e900) and declared with other shapes at
@@ -236,7 +236,7 @@ void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot);
 #endif
 
 void d2_InitTutCh2RathausStep(void* mode);
-void d2_ResetTextLog(void);
+void lb_ResetChatLog(void);
 void d2_RunMeisterpruefungDialog(void);
 int d2_RunStadtwacheDispatchDialog(int unused, char* param);
 int d2_UpdateTutCh2Action110Step(int* msg);

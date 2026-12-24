@@ -257,7 +257,7 @@
         "layer = 3"
       ],
       "doc": "Parts of a type 0x1f building go on both transient layers.",
-      "src": "d3_ClassifyBuildingSceneObject.c:33"
+      "src": "d3_ClassifyBuildingSceneObject.c:13"
     },
     {
       "from": "solid",
@@ -268,7 +268,7 @@
         "layer = 1"
       ],
       "doc": "Building parts of other prototypes, and gb_ parts without a prototype whose name has no _TOR_, go on layer 1 (mask 0x8 cleared, mask 0x4 set).",
-      "src": "d3_ClassifyBuildingSceneObject.c:24"
+      "src": "d3_ClassifyBuildingSceneObject.c:13"
     },
     {
       "from": "transient",
@@ -279,7 +279,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The callback overwrites an existing layer the same way: layer 3 for type 0x1f building parts, layer 1 for the rest.",
-      "src": "d3_ClassifyBuildingSceneObject.c:24"
+      "src": "d3_ClassifyBuildingSceneObject.c:13"
     },
     {
       "from": "blocked",
@@ -290,7 +290,7 @@
         "layer = is_wall_proto ? 3 : 1"
       ],
       "doc": "The layer is set as for any building part; the blocked bit is kept, so the object stays in the supermap.",
-      "src": "d3_ClassifyBuildingSceneObject.c:24"
+      "src": "d3_ClassifyBuildingSceneObject.c:13"
     },
     {
       "from": "transient",

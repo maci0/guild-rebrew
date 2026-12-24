@@ -61,7 +61,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char d3_SceneObjectHeadSentinel;
-extern char g_1040960[];
+extern char d3_SceneRenderListHeadSentinel[];
 
 Ent* d3_SpawnObject(int, const char*);
 void d3_SetNodePosition(Ent*, Vec3*);
@@ -91,7 +91,7 @@ char d3_InitSceneLevel(Level* lv)
 	d3_SetObjectRotation(e, &lv->rot);
 	e->level = lv;
 	e->flags |= 3;
-	e->next = &(*d3_SceneObjectSentinel);
+	e->next = &(*d3_SceneRootSentinel);
 	e->prev = &d3_SceneObjectHeadSentinel;
 	lv->amb.x = 200.0f;
 	lv->amb.y = 200.0f;
@@ -100,7 +100,7 @@ char d3_InitSceneLevel(Level* lv)
 	lv->e84 = e;
 	lv->e80 = e;
 	lv->xa4 = &(*d3_SceneRenderListTailSentinel);
-	lv->xa8 = &(*g_1040960);
+	lv->xa8 = &(*d3_SceneRenderListHeadSentinel);
 	lv->x3d8 = 0;
 	lv->xac = 0;
 	lv->xb8 = 0;

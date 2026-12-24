@@ -8,11 +8,11 @@ unsigned int ls_LoadBuildingEntityState(void* stream);
 int ls_LoadDynamicEntities(void* stream);
 int ls_LoadEntities(void* stream);
 int ls_LoadTownData(void* stream);
-int ls_LoadRelationships(void* stream);
+int ls_LoadGameMatrices(void* stream);
 int ls_LoadGraveyardData(void* stream, unsigned char* field);
 #ifndef REBREW_SERVER
 char d3_ClearSceneObjectActiveFlag(unsigned char* obj);
-int ls_LoadHighOfficeTargets(void* stream);
+int ls_LoadHighOfficeTargets(void*, int); /* stream, file version */
 int ls_ReloadAvatarStatesWrapper(void* stream);
 int ls_LoadSavegame(char* cpath);
 #endif
@@ -38,7 +38,6 @@ int ls_LoadClientBuildingEntityState(void* stream);
 int ls_LoadCommandQueue(void* fp);
 int ls_LoadCrimeRecords(void* f);
 int ls_LoadCutscenes(void* fp);
-int ls_LoadGameMatrices(void* x);
 int ls_LoadHistoryState(void* file);
 int ls_LoadProdSettings(void* fh);
 int ls_LoadMissionJobs(void* stream);

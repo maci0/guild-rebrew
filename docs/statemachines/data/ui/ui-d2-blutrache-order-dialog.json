@@ -45,7 +45,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "Message box g_14b5ac8 (no character selected) was shown."
+      "doc": "Message box txt_TextEntries[0x41ea] (no character selected) was shown."
     }
   ],
   "events": [

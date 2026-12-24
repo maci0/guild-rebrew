@@ -11,7 +11,6 @@ preserve_order_files = [
     "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
     "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
     "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
-    "src/Develop/DieGildeAddOn/game/gm_InitializeGameTables.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
     "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",

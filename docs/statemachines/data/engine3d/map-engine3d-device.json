@@ -24,7 +24,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_CreateGraphicsDevice.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "function": "d3_CreateGraphicsDevice",
       "module": "GOLDTL",
       "va": "0x0041a970",
@@ -33,14 +33,14 @@
     },
     {
       "function": "dd_SelectDeviceDialogProc",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c830",
       "basis": "source"
     },
     {
       "function": "d3_EnumerateDisplayAdapters",
-      "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
+      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041a380",
       "status": "RELOC",
@@ -54,7 +54,7 @@
     },
     {
       "function": "dd_ReleaseDisplayResources",
-      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041be00",
       "basis": "source"
@@ -74,8 +74,8 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
-      "function": "d3_ApplyLobbySceneUpdate",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c",
+      "function": "lb_ExLobbyClientCommand",
       "module": "GOLDTL",
       "va": "0x004ce430",
       "status": "RELOC",
@@ -204,7 +204,7 @@
     {
       "id": "d3-gold-hardware-rendering",
       "label": "Gold hardware rendering switch",
-      "doc": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (g_63345c) and the caller asks for it.",
+      "doc": "Gold only. The byte at 0x00633450 says whether the scene is drawn through the Direct3D device (1) or by the software path (0). d3_SetHardwareRendering turns it on only when a render device exists (d3_HardwareAvailable) and the caller asks for it.",
       "machine": "d3-gold-hardware-rendering"
     },
     {
@@ -216,7 +216,7 @@
     {
       "id": "d3-lobby-scene-update",
       "label": "Lobby scene table updates",
-      "doc": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
+      "doc": "Multiplayer lobby state: lb_ExLobbyClientCommand applies one network record to the lobby tables (player id table, 0x57 byte player records, chat log) and marks them dirty for redraw. lb_InitLobby clears the tables.",
       "machine": "d3-lobby-scene-update"
     },
     {

@@ -132,7 +132,6 @@ void d2_SetControlText(int id, char* text);
 int d2_AddWindowText(int x, int y, char* text, int win);
 int d2_AddWindowTextButton(int x, int y, int image, char* text, int win);
 int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int index);
-void d2_EqualizeWindowButtonWidths(int win);
 void d2_SetFieldTextId(int field, int text);
 
 #define MARKUP_WINDOWS ((D2_MARKUP_WINDOW*) d2_Windows)

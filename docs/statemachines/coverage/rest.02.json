@@ -361,11 +361,6 @@
     "reason": "Produces count world points near a position by picking random supermap cells within plus or minus 4 and snapping each to a walkable cell, falling back to the start cell."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/ch_GetQueueEntryIndex.c",
-    "verdict": "stateless",
-    "reason": "Converts an action pool pointer to its index (stride 0x194), null to -1; used when saving queues."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_HideAttachedCharacter.c",
     "verdict": "stateless",
     "reason": "Completion callback that hides the character model of the entity's linked record at +0x17c."
@@ -792,12 +787,6 @@
     "reason": "True when the id is among the cutscene's participants and still names a living entity."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c",
-    "verdict": "part-of",
-    "machine": "cut-execute-cutscene",
-    "reason": "Gold wrapper that loads a localized sample bank unless cut_SkipMode is set."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/cut_NotifyCombatCutscene.c",
     "verdict": "part-of",
     "machine": "cut-combat-cutscene",
@@ -845,12 +834,6 @@
     "machine": "cut-hochzeit-cutscene"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c",
-    "verdict": "part-of",
-    "machine": "cut-execute-cutscene",
-    "reason": "Gold wrapper that plays a sound effect unless cut_SkipMode is set."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c",
     "verdict": "part-of",
     "machine": "cut-combat-start-dialog",
@@ -861,12 +844,6 @@
     "verdict": "part-of",
     "machine": "cm-ex-dispatch-cutscene-action",
     "reason": "Cutscene command step that queues a level 5 animation action (kind 0x2e) on the fighter's character with ch_HideAttachedCharacter as completion callback, so the fighter vanishes when the clip ends."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/cut_QueueSound.c",
-    "verdict": "part-of",
-    "machine": "cut-execute-cutscene",
-    "reason": "Gold wrapper that queues a sound unless cut_SkipMode is set."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_RandFloat.c",
@@ -889,12 +866,6 @@
     "verdict": "part-of",
     "machine": "cut-hochzeit-cutscene",
     "reason": "Exit and abort step of the wedding cutscene: fades out, stops the voice, frees the sample bank and form, stops the running script, plays hochzeit-exit.esc to its end and runs the common cutscene cleanup."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/cut_RemoveCutsceneCommand.c",
-    "verdict": "part-of",
-    "machine": "cut-pending-cutscenes",
-    "reason": "Command handler that removes a planned cutscene: clears the cutscene id of every participant still pointing at it, frees the queue entry and reports success."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_ResetCharacterSlots.c",
@@ -942,12 +913,6 @@
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
     "reason": "Creates a spectator at dummy <prefix>_<nn> using the entity's head set model or a random citizen model, stores it in cut_CutsceneSpectators[idx] and names it sp_<id>; no caller in the source tree."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/cut_SyncEntityTransform.c",
-    "verdict": "part-of",
-    "machine": "cm-ex-dispatch-cutscene-action",
-    "reason": "Snaps a fighter's model to the position and rotation in a cutscene command when they differ by more than 8 units and stores the sent state value in the entity's field +0x24."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/cut_TriggerUnitCollapse.c",

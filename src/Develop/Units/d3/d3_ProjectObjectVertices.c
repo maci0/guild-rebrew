@@ -6,7 +6,6 @@ extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
 extern float d3_ProjectionScaleY;
-extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
 extern float d3_ViewportCenterY;

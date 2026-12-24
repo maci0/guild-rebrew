@@ -9,21 +9,21 @@
   "stateVar": "nt_ClientSocket, nt_ConnectionClosed, nt_WsaInitialized",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_ConnectTcp",
       "module": "GOLDTL",
       "va": "0x00420db0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_CloseClientConnection.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_CloseClientConnection",
       "module": "GOLDTL",
       "va": "0x00421050",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_Recv.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_Recv",
       "module": "GOLDTL",
       "va": "0x004210a0",
@@ -31,7 +31,7 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/Units/net/nt_FlushSend.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_FlushSend",
       "module": "GOLDTL",
       "va": "0x00421290",
@@ -125,7 +125,7 @@
         "closed_flag = 0"
       ],
       "doc": "Single player start: the connection state is reset and no socket is opened.",
-      "src": "nt_ConnectTcp.c:85"
+      "src": "net.c:713"
     },
     {
       "from": "offline",
@@ -141,7 +141,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "The server answered and the client is now part of the network session.",
-      "src": "nt_ConnectTcp.c:156"
+      "src": "net.c:784"
     },
     {
       "from": "offline",
@@ -152,7 +152,7 @@
         "wsa = 0"
       ],
       "doc": "The server could not be reached. The game continues without a socket and the caller gets -1.",
-      "src": "nt_ConnectTcp.c:160"
+      "src": "net.c:788"
     },
     {
       "from": "lost",
@@ -162,7 +162,7 @@
         "closed_flag = 0"
       ],
       "doc": "A new single player start clears the lost mark.",
-      "src": "nt_ConnectTcp.c:85"
+      "src": "net.c:713"
     },
     {
       "from": "lost",
@@ -178,7 +178,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "A new session connects after an earlier one was lost.",
-      "src": "nt_ConnectTcp.c:156"
+      "src": "net.c:784"
     },
     {
       "from": "lost",
@@ -189,7 +189,7 @@
         "wsa = 0"
       ],
       "doc": "The new connection attempt failed. The lost mark is cleared all the same.",
-      "src": "nt_ConnectTcp.c:160"
+      "src": "net.c:788"
     },
     {
       "from": "connected",
@@ -219,7 +219,7 @@
         "nt_LogWinsockError",
         "nt_CloseClientConnection"
       ],
-      "doc": "The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at nt_FlushSend.c:33.",
+      "doc": "The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at net.c:932.",
       "src": "0x0042117a"
     },
     {
@@ -232,7 +232,7 @@
         "wsa = 0"
       ],
       "doc": "The game leaves the session on purpose: shutdown(2), closesocket, WSACleanup.",
-      "src": "nt_CloseClientConnection.c:13"
+      "src": "net.c:803"
     },
     {
       "from": "offline",
@@ -242,7 +242,7 @@
         "wsa = 0"
       ],
       "doc": "Without a socket only WSACleanup runs.",
-      "src": "nt_CloseClientConnection.c:19"
+      "src": "net.c:809"
     },
     {
       "from": "lost",
@@ -252,12 +252,12 @@
         "wsa = 0"
       ],
       "doc": "A second close only calls WSACleanup again.",
-      "src": "nt_CloseClientConnection.c:19"
+      "src": "net.c:809"
     }
   ],
   "notes": [
-    "nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:79).",
-    "Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:82, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:21.",
+    "nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (net.c:707).",
+    "Readers of nt_ConnectionClosed outside this unit: command.c:3011, command.c:2486, command.c:2325, hst_ShowDueHistoryScroll.c:21.",
     "GOLD builds the connect function as nt_ConnectTcp (nt_ConnectTcp.c, 0x00424990, RELOC) and the receive function as nt_Recv. GOLDDETL nt_ConnectTcp (0x0041dc80) and GOLD nt_ConnectTcp (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_LogWinsockError in GOLD) and only the trailing padding differs.",
     "net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1)."
   ]

@@ -52,7 +52,7 @@
     },
     {
       "function": "gm_AllocClientSpieler",
-      "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLD",
       "va": "0x00507690",
       "basis": "native"

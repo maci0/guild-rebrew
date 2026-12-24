@@ -58,8 +58,8 @@ int d2_AddElementToWindow(int, int, int, int);
 char* d2_GetControlValue(int);
 void d2_DestroyForm(int);
 void d2_UpdateRadioGroup(int);
-int d3_GetSceneEntry(int);
-int cm_RequestClearSceneEntries(void);
+int lb_GetPlayerRecord(int);
+int lb_RequestPlayerList(void);
 int lb_GetPlayerList(void);
 void cm_StepCommandQueue(void);
 int main_RunFrameLoop(int (*)(void), int);
@@ -203,7 +203,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	for (p = 1; p < 9; p++) {
 		ent = (int*) lb_LobbyPlayerList[p];
 		if (ent != 0) {
-			n = d3_GetSceneEntry((int) ent);
+			n = lb_GetPlayerRecord((int) ent);
 			if (n != 0) {
 				if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
 					D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;
@@ -218,7 +218,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	for (;;) {
 		if (tp_d3_SceneState[1] != 0) {
 			tp_d3_SceneState[1] = 0;
-			p = cm_RequestClearSceneEntries();
+			p = lb_RequestPlayerList();
 			while (!cm_GetCommandStatus(p)) {
 				cm_StepCommandQueue();
 			}
@@ -229,7 +229,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			for (p = 1; p < 9; p++) {
 				ent = (int*) lb_LobbyPlayerList[p];
 				if (ent != 0) {
-					n = d3_GetSceneEntry((int) ent);
+					n = lb_GetPlayerRecord((int) ent);
 					if (n != 0) {
 						if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
 							D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;

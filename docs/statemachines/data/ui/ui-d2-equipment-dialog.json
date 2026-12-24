@@ -112,7 +112,7 @@
       "id": "refused",
       "label": "Not opened",
       "kind": "final",
-      "doc": "The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message g_14aba98 says that no store exists."
+      "doc": "The dialog does not open. Either d2_CheckOwnerBlocked has shown its message 0x78 (the master takes care of it) or message txt_TextEntries[0x19de] says that no store exists."
     },
     {
       "id": "clean",
@@ -150,7 +150,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The owner is blocked, or there is no store and message g_14aba98 says so.",
+      "doc": "The owner is blocked, or there is no store and message txt_TextEntries[0x19de] says so.",
       "src": "d2_RunEquipmentDialog.c:90"
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The ticked item is not a weapon; message g_14aba94.",
+      "doc": "The ticked item is not a weapon; message txt_TextEntries[0x19dd].",
       "src": "d2_RunEquipmentDialog.c:168"
     },
     {
@@ -205,7 +205,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "The worker already carries a weapon; message g_14aba9c. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
+      "doc": "The worker already carries a weapon; message txt_TextEntries[0x19df]. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
       "src": "d2_RunEquipmentDialog.c:141"
     },
     {
@@ -216,7 +216,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "doc": "This kind of worker may not carry the item; message g_14abaa0.",
+      "doc": "This kind of worker may not carry the item; message txt_TextEntries[0x19e0].",
       "src": "d2_RunEquipmentDialog.c:164"
     },
     {

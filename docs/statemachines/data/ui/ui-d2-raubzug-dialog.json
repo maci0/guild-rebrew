@@ -62,7 +62,7 @@
       "values": {
         "0": "none",
         "1": "text 0x1a92, target under protection money",
-        "2": "g_14abd04, nobody selected"
+        "2": "txt_TextEntries[0x1a79], nobody selected"
       },
       "doc": "Which message box the player was shown instead of, or after, the order."
     }

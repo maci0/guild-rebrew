@@ -2080,19 +2080,8 @@ void d2_DrawSurfaceRect(int x, int y, int w, int h, unsigned char r, unsigned ch
 }
 #endif
 
-#ifdef REBREW_GOLD
 /* ADDRESS: GOLD 0x00479cc0 */
 /* ADDRESS: GOLDDE 0x00479cd0 */
-void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, GFX_SURFACE* e)
-{
-	if (e != 0) {
-		e->clip_left = a;
-		e->clip_top = b;
-		e->clip_right = a + c;
-		e->clip_bottom = b + d;
-	}
-}
-#else
 /* ADDRESS: GOLDTL 0x00477070 */
 /* ADDRESS: GOLDDETL 0x00468e40 */
 void d2_SetSurfaceClipRect(int x, int y, int w, int h, GFX_SURFACE* surf)
@@ -2104,6 +2093,8 @@ void d2_SetSurfaceClipRect(int x, int y, int w, int h, GFX_SURFACE* surf)
 		surf->clip_bottom = y + h;
 	}
 }
+
+#ifndef REBREW_GOLD
 
 /* Reads the size and pixel format of the wrapped texture back into the
  * surface record. A separate inline function: with `tex` a parameter and the

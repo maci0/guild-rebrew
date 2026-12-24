@@ -370,11 +370,6 @@
     "reason": "Formats one city map list entry through io_FormatTextBuffer with the fixed format string at 0x61166c."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_FormatCurrencyString.c",
-    "verdict": "stateless",
-    "reason": "Converts an amount to the display unit and prints it with dot thousands separators, a minus sign for negative values and the currency glyph 0x11."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_FormatPriceText.c",
     "verdict": "stateless",
     "reason": "Formats a price with the %1G currency format."
@@ -416,12 +411,6 @@
     "file": "src/Develop/Units/d2.v1/d2_GetControlValue.c",
     "verdict": "stateless",
     "reason": "Getter for a control's value by kind: field text, number or pointer for kind 0x41 by its edit flags, the toggle value for toggles, the position for sliders (kind 0x45), else -1."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_GetCurrentTextLogRecord.c",
-    "verdict": "machine",
-    "machine": "ui-d2-lobby-chat-log",
-    "reason": "Puts the chat log read cursor on the oldest kept record (write index minus count, or write index + 1 after wrap-around) and returns that record, or 0 when the log is empty."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_GetFieldData.c",
@@ -740,11 +729,6 @@
     "reason": "On device loss calls the lost-device method (vtable +0x1c) of the render-to-surface object when one exists."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_PackColorForPixelFormat.c",
-    "verdict": "lookup",
-    "reason": "Packs r, g, b into the pixel word of the current render format (0x17 RGB565, 0x18 RGB555, 0x15 and 0x16 32 bit with or without alpha), or 0xffffffff for other formats."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_PauseTutorialUpdates.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
@@ -976,18 +960,6 @@
     "verdict": "part-of",
     "machine": "ui-dialog-button-action",
     "reason": "Sets d2_DialogButtonAction to -1, clears the input state and the last key scancode so a dialog starts without a pending click or key."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_ResetTextLog.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-lobby-chat-log",
-    "reason": "Empties the lobby chat ring by zeroing lb_ChatLogWriteIndex and lb_ChatLogCount; called when d2_RunNetLobbySetup opens."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_NextTextLogRecord.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-lobby-chat-log",
-    "reason": "Advances the chat read cursor, wrapping 15 to 0, and returns the next ring record or 0 once the cursor reaches the write index."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ResetUiInputAndBounds.c",

@@ -16,7 +16,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "function": "d2_BuildDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050e830",

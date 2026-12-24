@@ -1,12 +1,6 @@
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-typedef struct {
-	int id;
-	char pad4[0x20];
-} CRIME_SLOT_STUB;
-/* SIZE 0x24 */
-
 #pragma pack(push, 1)
 typedef struct {
 	int id;
@@ -28,9 +22,9 @@ typedef struct {
 	int crime_record_id;
 } CRIME_PAIR;
 
-#include "Develop/client_types.h"
-extern Slot_68ff80 g_68ff80[29];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/client_types.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
@@ -59,7 +53,7 @@ int ls_LoadCrimeRecords(void* stream)
 		return 0;
 	}
 	for (entryIndex = 0; entryIndex < 0x1d; entryIndex++) {
-		if (ls_ReadVfsDataChecked(&((CRIME_SLOT_STUB*) g_68ff80)[entryIndex].id, 4, 1, stream) == 0) {
+		if (ls_ReadVfsDataChecked(&((GM_LAW_ENTRY*) gm_LawEntries)[entryIndex].value, 4, 1, stream) == 0) {
 			return 0;
 		}
 	}

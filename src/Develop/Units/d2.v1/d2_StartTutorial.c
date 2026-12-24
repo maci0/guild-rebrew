@@ -89,3 +89,21 @@ int d2_StartTutorial(void)
 	d2_TutorialPaused = 1;
 	return 0;
 }
+
+int* d2_CreateTutorialChapter1(void);
+int* d2_CreateTutorialChapter2(void);
+void* d2_CreateTutorialChapter3(void);
+int* d2_CreateTutorialChapter4(void);
+int* d2_CreateTutorialChapter5(void);
+
+/* ADDRESS: GOLDTL 0x006a81f0 */
+/* ADDRESS: GOLDDETL 0x00652460 */
+/* ADDRESS: GOLD 0x006291a0 */
+/* ADDRESS: GOLDDE 0x006291a0 */
+pagefn d2_TutorialChapterInitFns[5] = {
+	(pagefn) d2_CreateTutorialChapter1,
+	(pagefn) d2_CreateTutorialChapter2,
+	(pagefn) d2_CreateTutorialChapter3,
+	(pagefn) d2_CreateTutorialChapter4,
+	(pagefn) d2_CreateTutorialChapter5,
+};

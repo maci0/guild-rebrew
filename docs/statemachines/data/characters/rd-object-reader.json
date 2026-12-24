@@ -8,7 +8,7 @@
   "summary": "rd_object reads one object record from a scene stream and recurses into its child and sibling records. The object kind selects which field block follows the header. The stream version gates most optional fields.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/rd_object.c",
+      "file": "src/Develop/Units/d3/rd_object.c",
       "function": "rd_object",
       "module": "GOLDTL",
       "va": "0x00447110",

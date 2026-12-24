@@ -35,14 +35,67 @@ Strongest first. A weaker kind never overrides a stronger one.
    Check every client that has the function. A run boundary without a witness on
    both sides proves nothing: record "folder by run, unit open".
 4. Callers, private data and string literals shared with a proven unit.
-   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`.
-   A tag names the module, not its folder.
+   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`,
+   `d3_sky:` in `d3_sky.c`, `d3_ts:` in `ts_texture.c`. A tag names the module,
+   not its folder.
 5. The name prefix. Most names are inferred. When kinds 1 to 4 contradict the
    prefix, the file follows them and the name becomes a rename proposal.
+
+A unit with a proven run is one file with the attested name, functions in native
+order. The clients' units so far:
+
+| File | GOLD | GOLDTL | Limits |
+| --- | --- | --- | --- |
+| `Units/d3_tools/d3_tools.c` | 0x413b30 to 0x417142 | 0x415310 to 0x418637 | from the one-byte `d3_InflateObjectTree` to the sun rays and vertex buffers |
+| `Units/dd_vesa/Dd_vesa.c` | 0x418ce0 to 0x41ebb2 | none | from the 3D sound sources to the scaling of surfaces |
+| `Units/d8_vesa/d8_vesa.c` | none | 0x41a2a0 to 0x41bcc9 | from the 3D sound sources to the octree quantization |
+| `Units/Msx/msx.c` | 0x423770 to 0x424502 | 0x41fa10 to 0x420892 | from the video list to `net.c` |
+| `Units/net/net.c` | 0x424510 to 0x424f27 | 0x4208a0 to 0x421347 | from the citing function to the path search |
+| `Units/d3/ts_texture.c` | 0x45f600 to 0x4616bf | 0x45bda0 to 0x45d3ec | from the texture surfaces to the zlib objects |
+| `Units/d3/d3_interface.c`, `Units/d3/d3_sky.c`, `Units/d2.v1/GFX.c` | | | [moves.tsv](placement/moves.tsv) |
+
+Attested `.C` names are written `.c`, because CMake compiles `.C` as C++.
 
 A file with one function carries the function's name. When the Gold and the T&L
 editions need different bodies, one file holds both under `REBREW_GOLD`.
 Each move has a row in [moves.tsv](placement/moves.tsv).
+
+### Bodies in the same file
+
+MSVC 6 can compile a call differently when the body of the called function
+stands earlier in the same file, for example by keeping a value in a register
+across the call. A caller that matches only with the body above it shares the
+file with that function, and native order puts everything between the two into
+the same unit.
+
+For `spiel.c`, 70 of the 73 bodies with a later caller were moved behind their
+callers one at a time (three do not compile there). These callers then change
+their code in all four clients:
+
+| Caller | Needs the body of | GOLDTL | GOLD |
+| --- | --- | --- | --- |
+| `gm_CalcActionCompletionTime` | `gm_AddTime` | 0x507540, 0x500bb0 | 0x504510, 0x4fe140 |
+| `gm_CalcActionCompletionTime` | `gm_GetElapsedMinutes` | 0x507540, 0x500d20 | 0x504510, 0x4fe280 |
+| `gm_CalcPersonBirthDate` | `gm_PackGameTime` | 0x509120, 0x500d60 | 0x5060d0, 0x4fe2c0 |
+| `gm_AllocObjekt` | `gm_ResolveEntityById` | 0x502fe0, 0x5015e0 | 0x500190, 0x4fea50 |
+| `gm_SubObjectNoKill` | `gm_ResolveEntityById` | 0x503930, 0x5015e0 | 0x500ae0, 0x4fea50 |
+| `gm_TransferDynastyEstate` | `gm_GetOppositeStatIndex` | 0x509620, 0x507d10 | 0x5064d0, 0x504ce0 |
+| `gm_TransferEntityBuildings` | `gm_FindNextFilteredEntity` | 0x5099e0, 0x503e80 | 0x506890, 0x501030 |
+| `gm_TransferEntityBuildings` | `gm_GetBuildingTypeCategory` | 0x5099e0, 0x504bd0 | 0x506890, 0x501d80 |
+| `gm_GetFreeStorageSlotCapacity` | `gm_GetStorageSlotCapacity` | 0x50e170, 0x50dfd0 | 0x50acf0, 0x50ab50 |
+| `d2_BuildDependencyDiagram` | `d2_CalculateDependencyDepth` | 0x50e830, 0x50e780 | 0x50b3a0, 0x50b2f0 |
+| `d2_UpdateDependencyDiagram` | `gm_GetElapsedMinutes` | 0x50ee80, 0x500d20 | 0x50b9f0, 0x4fe280 |
+| `gm_GetHireWage` | `gm_MapBuildingCatToGuildSlot` | 0x5101e0, 0x507910 | 0x50cd40, 0x5048e0 |
+| `gm_CalcBuildingProductivity` | `gm_FindBuildingOwner` | 0x510260, 0x50dc90 | 0x50cdc0, 0x50a810 |
+
+The pairs tie `spiel.c` together from 0x500bb0 to 0x510260 in GOLDTL and from
+0x4fe140 to 0x50cdc0 in GOLD. The four building extension counts follow
+directly, up to 0x510550 and 0x50d0b0; no pair stands behind them.
+
+A body can also have to stay out of sight. The server function
+`gm_DaytimeMinutesBetween` has its 515 bytes only without the body of
+`sim_SetSyncParams` in `spiel.c` (506 with it), so that function stays at the
+end of `sim.c`.
 
 ## Subsystem directories
 
@@ -76,7 +129,7 @@ and last function proven for it, so they are lower bounds:
 | 0x4bcb80 to 0x4bccf0 | `DieGildeAddOn/auxillary/` | `plant.c` |
 | 0x4bcf20 to 0x4c3a10 | `DieGildeAddOn/game/`, unit open | routes, roads, music and voice selection between `plant.c` and `command.c` |
 | 0x4c4d30 to 0x4cda90 | `DieGildeAddOn/command/` | `command.c` |
-| 0x4e7f20 to 0x50e1f0 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
+| 0x4e7f20 to 0x510260 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
 | 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
 | 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
 
@@ -86,8 +139,58 @@ no string gives their folder. Their files stay in `DieGildeAddOn/game/`:
 messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680) and `evt` (`evt:`, `evt_t:`,
 GOLD 0x4273d0 to 0x42b720).
 
+A folder `ai` under `DieGildeAddOn/` is the same kind of question as folders for
+`ch`, `ecmd` and `evt`. The project owner decides all four, and no file moves
+before that. For `ai`:
+
+- The first run of the game part (GOLDTL 0x47cf30 to 0x4bcb20) holds 314 of the
+  318 `ai_` functions, in GOLD and GOLDDE 308 of 311, in GOLDDETL 306 of 311.
+- It stands before `auxillary/plant.c`. The folders follow each other in
+  alphabetical order, so its folder sorts before `auxillary`, as `ai` does.
+- `ai_` is attested by messages such as `ai_CalcAngriff(): Meister %s ...`.
+- `ahm_ResetEntityState` stands inside the run in the clients (GOLDTL 0x47ddf0).
+  In `server.dll`, which links by file name, it stands between `aemter.c` and
+  `alchemistry_logic.c` (0x1000bd50), so its file name sorts between the two.
+- Against it: no string gives a path or a file name, and the run also holds 211
+  `gm_` and 56 `hst_` functions in GOLDTL.
+
 Files with a `d2_` or `d3_` name whose functions stand in the game part are still
 in `Units/d2.v1/` and `Units/d3/` by their prefix.
+
+In the engine part of the clients the folders up to `vfs` also follow each other
+in alphabetical order. The stretches between attested units have no folder name
+in any string, so their files stay where they are:
+
+| Stretch, GOLD | Content | Between |
+| --- | --- | --- |
+| 0x417150 to 0x418ce0 | sun rays, sources of 3D sound (`d3snd_`, `d3sndw_`) | `d3_tools.c` and `Dd_vesa.c` |
+| 0x41ebc0 to 0x4214a0 | scaling, conversion and octree quantization of surfaces | `Dd_vesa.c` and `Error.c` |
+| 0x422c90 to 0x423770 | video window | `m_alloc.c` and `msx.c` |
+| 0x424f30 to 0x425bc0 | path search | `net.c` and the sample banks |
+| 0x425bc0 to 0x4273d0 | sample banks and voices (`sb_`, `d3snd_`) | the path search and `evt` |
+| 0x42b720 to 0x42c3a0 | Miles sound system calls (`msx_`) | `evt` and the texts |
+| 0x42c3b0 to 0x42e7b0 | texts (`txt_`) | the Miles calls and the timers |
+| 0x42e7b0 to 0x42eca0 | timers (`tb_`), trace buffer (`tr_`), random numbers | the texts and `vfs.c` |
+
+Behind `vfs.c` come the animation functions (0x4315c0 to 0x4359f0) and
+`d3_d3d.c`, so the animation functions are a unit of `Units/d3/` whose file name
+sorts before `d3_d3d.c`. No string names it.
+
+### Units of the game part
+
+The clients link their objects in the order of folder, then file name:
+`auxillary\plant`, `command\command`, `command\lobbycommands`, `game\aemter`,
+`game\alchemistry_logic`, `game\friedhof_logic`, `game\sim`, `game\spiel`,
+`loadsave\loadsave`. The server links by file name alone.
+
+- `command.c` is GOLDTL 0x4c3d50 to 0x4cde70, `lobbycommands.c` 0x4cded0 to
+  0x4ce590.
+- `ahm_GetCommandPayloadSize` is not in `command.c`: with its body there, two
+  callers lose their match in all four clients.
+- An object places its initialised variables first, then the string literals that
+  it is the first to use. A variable behind a literal therefore starts a new
+  object. The reverse proves nothing, and the "variable" must not be a literal
+  copied into a local array.
 
 ### Prefixes
 
@@ -115,9 +218,9 @@ its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
-| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
+| none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/d3_tools.c` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
-| `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
+| none: `d3_ClearDisplayAdapterList` to `d3_PresentFrame` (GOLDTL 0x41a2a0 to 0x41bcc9) | `Units/d8_vesa/d8_vesa.c` | Direct3D 8 counterpart of `Dd_vesa.c`: a message of `dd_Line` names `d8_vesa.c`, the registry key is `d8_vesa`; folder inferred |
 
 Files whose function is unnamed, and prefixes without a subsystem (`tb_`, `client_`,
 `gold_`, `z_`), stay in `Unassigned/`. Files a server row names are not

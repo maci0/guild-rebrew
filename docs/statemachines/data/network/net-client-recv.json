@@ -9,7 +9,7 @@
   "stateVar": "nt_RecvBuffer, nt_RecvOffset, nt_LastRecvSequence",
   "sources": [
     {
-      "file": "src/Develop/Units/net/nt_Recv.c",
+      "file": "src/Develop/Units/net/net.c",
       "function": "nt_Recv",
       "module": "GOLDTL",
       "va": "0x004210a0",
@@ -17,7 +17,7 @@
       "status": "RELOC"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "cm_PollCommandQueue",
       "module": "GOLDTL",
       "va": "0x004c4940",
@@ -132,7 +132,7 @@
     {
       "id": "arm",
       "label": "Buffer provided",
-      "doc": "cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:29)."
+      "doc": "cm_PollCommandQueue sets nt_RecvBuffer to its command slot (command.c:2890)."
     },
     {
       "id": "call",
@@ -196,7 +196,7 @@
         "rx = 0"
       ],
       "doc": "The command layer wants the next server command.",
-      "src": "cm_PollCommandQueue.c:29"
+      "src": "command.c:2890"
     },
     {
       "from": "header",

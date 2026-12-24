@@ -65,12 +65,12 @@
     {
       "id": "press-first",
       "label": "First button pressed",
-      "doc": "The player picks the first graveyard action. Its button text is not named in this file. d2_CurrentElementId equals ids[0], text g_14b5780."
+      "doc": "The player picks the first graveyard action. Its button text is not named in this file. d2_CurrentElementId equals ids[0], text txt_TextEntries[0x4118]."
     },
     {
       "id": "press-second",
       "label": "Second button pressed",
-      "doc": "The player picks the second action, renting a grave. d2_CurrentElementId equals ids[1], text g_14b5784."
+      "doc": "The player picks the second action, renting a grave. d2_CurrentElementId equals ids[1], text txt_TextEntries[0x4119]."
     },
     {
       "id": "frame",

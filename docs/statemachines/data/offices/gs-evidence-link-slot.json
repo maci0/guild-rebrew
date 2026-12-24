@@ -34,7 +34,7 @@
     },
     {
       "function": "cm_ExLinkEvidence",
-      "file": "src/Develop/DieGildeAddOn/command/cm_ExLinkEvidence.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9c70",
@@ -42,7 +42,7 @@
     },
     {
       "function": "cm_ExClearEvidenceLink",
-      "file": "src/Develop/DieGildeAddOn/command/cm_ExClearEvidenceLink.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004c9cb0",
@@ -195,14 +195,14 @@
       "to": "free",
       "event": "evidence-spent",
       "doc": "The first pair with this owner and crime id is released. The crime record itself stays.",
-      "src": "cm_ExClearEvidenceLink.c:14"
+      "src": "command.c:10801"
     },
     {
       "from": "linked",
       "to": "free",
       "event": "culprit-killed",
       "doc": "The evidence disappears together with the crimes of the dead culprit.",
-      "src": "spiel.c:4140"
+      "src": "spiel.c:6989"
     },
     {
       "from": "*",

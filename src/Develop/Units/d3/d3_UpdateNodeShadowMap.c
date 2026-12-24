@@ -472,7 +472,7 @@ D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
 	unsigned int flags,
 	unsigned int control
 );
-void d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* texture);
+void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture);
 int d3_RenderProjectedShadow(
 	char* a0,
 	char* p2,
@@ -556,7 +556,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				t = d3_LoadOrReuseTexture("Schatten", c, 0, 0);
 				rec->f0 = t;
 				if (t != 0 && t->f50 == 0) {
-					d3_LoadTextureSurfaceTl(t);
+					d3_LoadTextureSurface(t);
 				}
 #endif
 			}

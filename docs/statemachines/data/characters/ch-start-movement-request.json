@@ -8,7 +8,7 @@
   "summary": "ch_StartMovement builds the client packet 0x35 that asks the server to move an entity. For mode 0 without a target it first resolves the target from the destination record and falls back to mode 1 when nothing is found.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_StartMovement.c",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "function": "ch_StartMovement",
       "module": "GOLDTL",
       "va": "0x004c5da0",
@@ -116,7 +116,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ch_StartMovement.c:65",
+      "src": "command.c:4208",
       "doc": "The person's entity record has byte +8 cleared, so the order is dropped and nothing is sent. The meaning of that byte is not verified. A person without any record is not rejected here."
     },
     {
@@ -128,7 +128,7 @@
         "gm_LookupEntityRecordById",
         "gm_SearchTable67"
       ],
-      "src": "ch_StartMovement.c:67",
+      "src": "command.c:4210",
       "doc": "The order names a destination without a target, so the target is looked up first."
     },
     {
@@ -144,7 +144,7 @@
         "gm_LookupEntityRecordById",
         "cm_EnqueueClientPacket"
       ],
-      "src": "ch_StartMovement.c:89",
+      "src": "command.c:4232",
       "doc": "The order is complete and is sent to the server as it is."
     },
     {
@@ -163,7 +163,7 @@
         "cm_EnqueueClientPacket"
       ],
       "doc": "The person is sent to the exact object found at its destination. The target comes from gm_QueryEntities(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise.",
-      "src": "ch_StartMovement.c:73"
+      "src": "command.c:4216"
     },
     {
       "from": "resolve",
@@ -176,13 +176,13 @@
       "calls": [
         "cm_EnqueueClientPacket"
       ],
-      "src": "ch_StartMovement.c:85",
+      "src": "command.c:4228",
       "doc": "No target was found for the destination, so the order is sent in the plain move mode."
     }
   ],
   "notes": [
     "Packet layout (0x99 bytes): type 0x35, who, key, target, mode, name[0x20], text[0x20].",
-    "The name is copied up to its terminator with no length limit (ch_StartMovement.c:54), so a name of 0x20 bytes or more runs past name[] into the following packet bytes.",
+    "The name is copied up to its terminator with no length limit (command.c:4197), so a name of 0x20 bytes or more runs past name[] into the following packet bytes.",
     "The server side handling of packet 0x35 is outside this slice."
   ]
 }

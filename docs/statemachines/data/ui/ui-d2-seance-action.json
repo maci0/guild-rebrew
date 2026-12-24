@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d2_CreateRentAGraveDialog(dlg, g_14b5650) returned nonzero."
+      "doc": "d2_CreateRentAGraveDialog(dlg, txt_TextEntries[0x40cc]) returned nonzero."
     },
     {
       "name": "kind",
@@ -74,7 +74,7 @@
       "role": "output",
       "type": "bool",
       "init": 0,
-      "doc": "The message box with text g_14b5674 was shown because no grave slot exists."
+      "doc": "The message box with text txt_TextEntries[0x40d5] was shown because no grave slot exists."
     }
   ],
   "events": [
