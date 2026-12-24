@@ -224215,12 +224215,13 @@ kind = "FUNCTION"
 size = 87
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-06T05:11:43+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_GetEntitySlotIndex"
 symbol = "_gm_GetEntitySlotIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c"
 
 ["GOLD.0x004ef6b0".verification]
 source_hash = "79c311b1629c706e1215417bc4c8faacb815b1b88e045258d58940bc6ba2b03c"
@@ -224325,12 +224326,13 @@ kind = "FUNCTION"
 size = 33
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsSameField.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_MatchEntityGraveyardSlot"
 symbol = "_gv_MatchEntityGraveyardSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsSameField.c"
 
 ["GOLD.0x004ef710".verification]
 source_hash = "7c68cd88182e4d0b39a8131cab584a8b2db095ffe967abd3ecb8c04712779b5b"
@@ -224423,12 +224425,13 @@ kind = "FUNCTION"
 size = 24
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_SameEntityId"
 symbol = "_gm_SameEntityId"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
 
 ["GOLD.0x004ef740".verification]
 source_hash = "6c46b483bb8111c508c5c49361e67988373afd96a3a9521f60710bf91d8c0c00"
@@ -224620,13 +224623,14 @@ kind = "FUNCTION"
 ["GOLD.0x004ef770"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-12T17:42:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_IsSlotEntryValid"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotEntryValid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
 
 ["GOLD.0x004ef770".verification]
 source_hash = "1c26cbee769cb581621306af71fd0a58146d0ca02788b3b56189a9f52d3fd1e2"
@@ -224653,13 +224657,14 @@ measured_at = "2026-12-24T20:27:36+00:00"
 ["GOLD.0x004ef780"]
 size = 52
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_MatchSlotEntryId"
 kind = "FUNCTION"
 symbol = "_gm_MatchSlotEntryId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
 
 ["GOLD.0x004ef780".verification]
 source_hash = "784ccb23003f7222331e9dc17646f501de02191b3d30b9aa80ab9449948170f0"
@@ -224792,12 +224797,13 @@ updated_by = "test"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_LookupWorkerSlot"
 kind = "FUNCTION"
 name = "gv_LookupWorkerSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
 
 ["GOLD.0x004ef900".verification]
 source_hash = "4afcdb0e2034b3557135997ffe72b6a313dd3ce2858d956091da87462224ff12"
@@ -224837,12 +224843,13 @@ updated_by = "test"
 size = 130
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:28:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_PickRandomFieldEntry"
 kind = "FUNCTION"
 name = "gv_PickRandomFieldEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
 
 ["GOLD.0x004ef930".verification]
 source_hash = "36bee97168f44b6e6b0288560ae733b110dd6d3c7246144613d6f826fe4a701c"
@@ -224881,13 +224888,14 @@ updated_by = "test"
 ["GOLD.0x004ef9c0"]
 size = 586
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:28:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_AssignBuildingResidents"
 symbol = "_gm_AssignBuildingResidents"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
 
 ["GOLD.0x004ef9c0".verification]
 source_hash = "3850bf94d1a092689745cc1514798e080afe8cea9bfaf7dabaf94b46f4acc829"
@@ -225059,13 +225067,13 @@ updated_by = "test"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_FreeFieldAllocs"
 kind = "FUNCTION"
 name = "gv_FreeFieldAllocs"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
 
 ["GOLD.0x004f0180".verification]
 source_hash = "39e298a314191f2f2e38cf0ebcec8728642c0af6f719575756f13aaf007b09c7"
@@ -225093,12 +225101,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestAddCandidateToOfficePool"
 kind = "FUNCTION"
 name = "gv_RequestAddCandidateToOfficePool"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
 
 ["GOLD.0x004f01d0".verification]
 source_hash = "ee49fe035364edee7d1f7ccd3f12adcb8c5b1371b7633c4de04b4c9ef130a56f"
@@ -225244,12 +225253,13 @@ updated_by = "test"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestRentGrave"
 kind = "FUNCTION"
 name = "gv_RequestRentGrave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
 
 ["GOLD.0x004f0430".verification]
 source_hash = "2679f5d342421bb2ac34fb2dd3c6fe7c0c6d80bea54b42724ab6b940767314c2"
@@ -225276,13 +225286,14 @@ measured_at = "2026-12-24T20:27:36+00:00"
 ["GOLD.0x004f0490"]
 size = 620
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T09:24:34+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RentGravePlot"
 symbol = "_gv_RentGravePlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLD.0x004f0490".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -225452,12 +225463,13 @@ kind = "FUNCTION"
 size = 104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendExtendProductionTime"
 kind = "FUNCTION"
 name = "gv_SendExtendProductionTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
 
 ["GOLD.0x004f0700".verification]
 source_hash = "fc959e74462f9a7aa30edc7dd8232af4d70bd7608bcb52ff28a4e435ad3ccfca"
@@ -225596,12 +225608,13 @@ kind = "FUNCTION"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendSetGraveOwner"
 kind = "FUNCTION"
 name = "gv_SendSetGraveOwner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
 
 ["GOLD.0x004f0900".verification]
 source_hash = "3f7cbaa3db27c5c037b8cbffcf241aad7b37a74bf6d372dea348178360c4148f"
@@ -225662,12 +225675,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestActivateSection"
 kind = "FUNCTION"
 name = "gv_RequestActivateSection"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
 
 ["GOLD.0x004f0a90".verification]
 source_hash = "9ff71ad6630013e783ab3f312da9428a8b17e4e1e1f150da3fd89c1dfaa1a2a1"
@@ -225740,12 +225754,13 @@ updated_by = "test"
 size = 94
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestUpdateProductionProgress"
 kind = "FUNCTION"
 name = "gv_RequestUpdateProductionProgress"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
 
 ["GOLD.0x004f0c20".verification]
 source_hash = "90211a00b05c24a2ad4cd4583032f5b17fd659debf03eaa9055b3322bfffe095"
@@ -225884,12 +225899,13 @@ kind = "FUNCTION"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendSpawnEntities"
 kind = "FUNCTION"
 name = "gv_SendSpawnEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
 
 ["GOLD.0x004f0d70".verification]
 source_hash = "01b5dc7237515c9307feea914036577e19e85ecc93568a95ac7594f6f277c298"
@@ -226034,12 +226050,13 @@ kind = "FUNCTION"
 size = 71
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendMoveSlotEntry"
 kind = "FUNCTION"
 name = "gv_SendMoveSlotEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
 
 ["GOLD.0x004f0e80".verification]
 source_hash = "8e13fd1aae69d0ab9672d90ff7ba6a8a0575efaad1db93edcae3b3987a4d3268"
@@ -226204,12 +226221,13 @@ kind = "FUNCTION"
 size = 132
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 name = "gv_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
 
 ["GOLD.0x004f1170".verification]
 source_hash = "9b4fba029cba2e021929f46a2abc6d6f34b32b50b8fddc9c19503c92c19413ad"
@@ -226342,12 +226360,13 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_AssignGraveyardField"
 kind = "FUNCTION"
 name = "gv_AssignGraveyardField"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
 
 ["GOLD.0x004f15e0".verification]
 source_hash = "92ec2c1ed5a4eece272083d9a61a191f5ead581f33edb481ce4bb9f7157b8fe1"
@@ -226386,13 +226405,14 @@ updated_by = "verify"
 ["GOLD.0x004f1660"]
 size = 144
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-28T14:55:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gm_DecayServantHealth"
 kind = "FUNCTION"
 name = "gm_DecayServantHealth"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
 
 ["GOLD.0x004f1660".verification]
 source_hash = "03e3a33faebbfd6a2fb1c8b9a8c3bf05dffa60342adf43b89a6c75401e69301b"
@@ -226420,12 +226440,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 253
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_CalcDecayReduction"
 kind = "FUNCTION"
 name = "gv_CalcDecayReduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
 
 ["GOLD.0x004f16f0".verification]
 source_hash = "5c31c5a99950445b02cff8097f8301363c13c2e36e2850790f1227b1e865e81e"
@@ -226453,13 +226474,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 685
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SaveGraveyardField"
 kind = "FUNCTION"
 name = "gv_SaveGraveyardField"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/gv_SaveGraveyardField.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
 
 ["GOLD.0x004f17f0".verification]
 source_hash = "f678448214f61c6e3e98e005599c77e7895950f39d1449bbdedf0f43e067669f"
@@ -226486,13 +226507,14 @@ measured_at = "2026-12-24T20:27:36+00:00"
 ["GOLD.0x004f1aa0"]
 size = 682
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-13T09:11:38+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_ls_LoadGraveyardData"
 kind = "FUNCTION"
 name = "ls_LoadGraveyardData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLD.0x004f1aa0".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
@@ -226912,12 +226934,13 @@ measured_at = "2026-12-24T20:27:36+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-05T07:06:15+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_at = "2026-12-24T20:37:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CalcScaledWealthValue.c"
 name = "gm_CalcScaledWealthValue"
 symbol = "_gm_CalcScaledWealthValue"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLD.0x004f24a0".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -467837,13 +467860,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef6b0"]
 size = 87
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_GetEntitySlotIndex"
 kind = "FUNCTION"
 symbol = "_gm_GetEntitySlotIndex"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_GetEntryIndexByKind.c"
 
 ["GOLDDE.0x004ef6b0".verification]
 source_hash = "79c311b1629c706e1215417bc4c8faacb815b1b88e045258d58940bc6ba2b03c"
@@ -467870,13 +467894,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef710"]
 size = 33
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_IsSameField.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_MatchEntityGraveyardSlot"
 kind = "FUNCTION"
 symbol = "_gv_MatchEntityGraveyardSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_IsSameField.c"
 
 ["GOLDDE.0x004ef710".verification]
 source_hash = "7c68cd88182e4d0b39a8131cab584a8b2db095ffe967abd3ecb8c04712779b5b"
@@ -467903,13 +467928,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef740"]
 size = 24
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_SameEntityId"
 kind = "FUNCTION"
 symbol = "_gm_SameEntityId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
 
 ["GOLDDE.0x004ef740".verification]
 source_hash = "6c46b483bb8111c508c5c49361e67988373afd96a3a9521f60710bf91d8c0c00"
@@ -467970,13 +467996,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef770"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_IsSlotEntryValid"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotEntryValid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
 
 ["GOLDDE.0x004ef770".verification]
 source_hash = "1c26cbee769cb581621306af71fd0a58146d0ca02788b3b56189a9f52d3fd1e2"
@@ -468003,13 +468030,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef780"]
 size = 52
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:31+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_MatchSlotEntryId"
 kind = "FUNCTION"
 symbol = "_gm_MatchSlotEntryId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
 
 ["GOLDDE.0x004ef780".verification]
 source_hash = "784ccb23003f7222331e9dc17646f501de02191b3d30b9aa80ab9449948170f0"
@@ -468069,13 +468097,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef900"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_LookupWorkerSlot"
 kind = "FUNCTION"
 symbol = "_gv_LookupWorkerSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
 
 ["GOLDDE.0x004ef900".verification]
 source_hash = "4afcdb0e2034b3557135997ffe72b6a313dd3ce2858d956091da87462224ff12"
@@ -468102,13 +468131,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef930"]
 size = 130
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_PickRandomFieldEntry"
 kind = "FUNCTION"
 symbol = "_gv_PickRandomFieldEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
 
 ["GOLDDE.0x004ef930".verification]
 source_hash = "36bee97168f44b6e6b0288560ae733b110dd6d3c7246144613d6f826fe4a701c"
@@ -468135,13 +468165,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004ef9c0"]
 size = 586
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_AssignBuildingResidents"
 kind = "FUNCTION"
 symbol = "_gm_AssignBuildingResidents"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
 
 ["GOLDDE.0x004ef9c0".verification]
 source_hash = "3850bf94d1a092689745cc1514798e080afe8cea9bfaf7dabaf94b46f4acc829"
@@ -468235,13 +468266,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:46+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_FreeFieldAllocs"
 kind = "FUNCTION"
 symbol = "_gv_FreeFieldAllocs"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
 
 ["GOLDDE.0x004f0180".verification]
 source_hash = "39e298a314191f2f2e38cf0ebcec8728642c0af6f719575756f13aaf007b09c7"
@@ -468268,13 +468299,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f01d0"]
 size = 101
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestAddCandidateToOfficePool"
 kind = "FUNCTION"
 symbol = "_gv_RequestAddCandidateToOfficePool"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
 
 ["GOLDDE.0x004f01d0".verification]
 source_hash = "ee49fe035364edee7d1f7ccd3f12adcb8c5b1371b7633c4de04b4c9ef130a56f"
@@ -468341,13 +468373,14 @@ updated_by = "test"
 ["GOLDDE.0x004f0430"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestRentGrave"
 kind = "FUNCTION"
 symbol = "_gv_RequestRentGrave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
 
 ["GOLDDE.0x004f0430".verification]
 source_hash = "2679f5d342421bb2ac34fb2dd3c6fe7c0c6d80bea54b42724ab6b940767314c2"
@@ -468374,13 +468407,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0490"]
 size = 620
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RentGravePlot"
 kind = "FUNCTION"
 symbol = "_gv_RentGravePlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDDE.0x004f0490".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -468407,13 +468441,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0700"]
 size = 104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendExtendProductionTime"
 kind = "FUNCTION"
 symbol = "_gv_SendExtendProductionTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
 
 ["GOLDDE.0x004f0700".verification]
 source_hash = "fc959e74462f9a7aa30edc7dd8232af4d70bd7608bcb52ff28a4e435ad3ccfca"
@@ -468473,13 +468508,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0900"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendSetGraveOwner"
 kind = "FUNCTION"
 symbol = "_gv_SendSetGraveOwner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
 
 ["GOLDDE.0x004f0900".verification]
 source_hash = "3f7cbaa3db27c5c037b8cbffcf241aad7b37a74bf6d372dea348178360c4148f"
@@ -468539,13 +468575,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0a90"]
 size = 93
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestActivateSection"
 kind = "FUNCTION"
 symbol = "_gv_RequestActivateSection"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
 
 ["GOLDDE.0x004f0a90".verification]
 source_hash = "9ff71ad6630013e783ab3f312da9428a8b17e4e1e1f150da3fd89c1dfaa1a2a1"
@@ -468605,13 +468642,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0c20"]
 size = 94
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestUpdateProductionProgress"
 kind = "FUNCTION"
 symbol = "_gv_RequestUpdateProductionProgress"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
 
 ["GOLDDE.0x004f0c20".verification]
 source_hash = "90211a00b05c24a2ad4cd4583032f5b17fd659debf03eaa9055b3322bfffe095"
@@ -468671,13 +468709,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0d70"]
 size = 81
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendSpawnEntities"
 kind = "FUNCTION"
 symbol = "_gv_SendSpawnEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
 
 ["GOLDDE.0x004f0d70".verification]
 source_hash = "01b5dc7237515c9307feea914036577e19e85ecc93568a95ac7594f6f277c298"
@@ -468737,13 +468776,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f0e80"]
 size = 71
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendMoveSlotEntry"
 kind = "FUNCTION"
 symbol = "_gv_SendMoveSlotEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
 
 ["GOLDDE.0x004f0e80".verification]
 source_hash = "8e13fd1aae69d0ab9672d90ff7ba6a8a0575efaad1db93edcae3b3987a4d3268"
@@ -468803,13 +468843,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f1170"]
 size = 132
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 symbol = "_gv_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
 
 ["GOLDDE.0x004f1170".verification]
 source_hash = "9b4fba029cba2e021929f46a2abc6d6f34b32b50b8fddc9c19503c92c19413ad"
@@ -468875,13 +468916,14 @@ updated_by = "test"
 ["GOLDDE.0x004f15e0"]
 size = 121
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_AssignGraveyardField"
 kind = "FUNCTION"
 symbol = "_gv_AssignGraveyardField"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
 
 ["GOLDDE.0x004f15e0".verification]
 source_hash = "92ec2c1ed5a4eece272083d9a61a191f5ead581f33edb481ce4bb9f7157b8fe1"
@@ -468908,13 +468950,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f1660"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_DecayServantHealth"
 kind = "FUNCTION"
 symbol = "_gm_DecayServantHealth"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
 
 ["GOLDDE.0x004f1660".verification]
 source_hash = "03e3a33faebbfd6a2fb1c8b9a8c3bf05dffa60342adf43b89a6c75401e69301b"
@@ -468941,13 +468984,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f16f0"]
 size = 253
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_CalcDecayReduction"
 kind = "FUNCTION"
 symbol = "_gv_CalcDecayReduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
 
 ["GOLDDE.0x004f16f0".verification]
 source_hash = "5c31c5a99950445b02cff8097f8301363c13c2e36e2850790f1227b1e865e81e"
@@ -468975,13 +469019,13 @@ measured_at = "2026-12-24T20:29:34+00:00"
 size = 685
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SaveGraveyardField"
 kind = "FUNCTION"
 symbol = "_gv_SaveGraveyardField"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/gv_SaveGraveyardField.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
 
 ["GOLDDE.0x004f17f0".verification]
 source_hash = "f678448214f61c6e3e98e005599c77e7895950f39d1449bbdedf0f43e067669f"
@@ -469008,13 +469052,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f1aa0"]
 size = 682
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "ls_LoadGraveyardData"
 kind = "FUNCTION"
 symbol = "_ls_LoadGraveyardData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDDE.0x004f1aa0".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
@@ -469212,13 +469257,14 @@ measured_at = "2026-12-24T20:29:34+00:00"
 ["GOLDDE.0x004f24a0"]
 size = 147
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:28+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CalcScaledWealthValue.c"
 name = "gm_CalcScaledWealthValue"
 kind = "FUNCTION"
 symbol = "_gm_CalcScaledWealthValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDDE.0x004f24a0".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -629520,13 +629566,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dd8e0"]
 size = 33
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_MatchEntityGraveyardSlot"
 kind = "FUNCTION"
 symbol = "_gv_MatchEntityGraveyardSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c"
 
 ["GOLDDETL.0x004dd8e0".verification]
 source_hash = "bc83678b8c70c5586bf130f151fd8fdee81d6db013e303f79a2832fe42acb911"
@@ -629553,13 +629600,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dd910"]
 size = 24
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_SameEntityId"
 kind = "FUNCTION"
 symbol = "_gm_SameEntityId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
 
 ["GOLDDETL.0x004dd910".verification]
 source_hash = "6c46b483bb8111c508c5c49361e67988373afd96a3a9521f60710bf91d8c0c00"
@@ -629620,13 +629668,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dd940"]
 size = 14
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_IsSlotEntryValid"
 kind = "FUNCTION"
 symbol = "_gm_IsSlotEntryValid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
 
 ["GOLDDETL.0x004dd940".verification]
 source_hash = "1c26cbee769cb581621306af71fd0a58146d0ca02788b3b56189a9f52d3fd1e2"
@@ -629653,13 +629702,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dd950"]
 size = 52
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_MatchSlotEntryId"
 kind = "FUNCTION"
 symbol = "_gm_MatchSlotEntryId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
 
 ["GOLDDETL.0x004dd950".verification]
 source_hash = "784ccb23003f7222331e9dc17646f501de02191b3d30b9aa80ab9449948170f0"
@@ -629725,13 +629775,14 @@ updated_by = "test"
 ["GOLDDETL.0x004ddad0"]
 size = 43
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_LookupWorkerSlot"
 kind = "FUNCTION"
 symbol = "_gv_LookupWorkerSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
 
 ["GOLDDETL.0x004ddad0".verification]
 source_hash = "4afcdb0e2034b3557135997ffe72b6a313dd3ce2858d956091da87462224ff12"
@@ -629759,12 +629810,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 130
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:28:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_PickRandomFieldEntry"
 kind = "FUNCTION"
 symbol = "_gv_PickRandomFieldEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
 
 ["GOLDDETL.0x004ddb00".verification]
 source_hash = "36bee97168f44b6e6b0288560ae733b110dd6d3c7246144613d6f826fe4a701c"
@@ -629791,13 +629843,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004ddb90"]
 size = 586
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_AssignBuildingResidents"
 kind = "FUNCTION"
 symbol = "_gm_AssignBuildingResidents"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
 
 ["GOLDDETL.0x004ddb90".verification]
 source_hash = "3850bf94d1a092689745cc1514798e080afe8cea9bfaf7dabaf94b46f4acc829"
@@ -629891,13 +629944,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:52+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_FreeFieldAllocs"
 kind = "FUNCTION"
 symbol = "_gv_FreeFieldAllocs"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
 
 ["GOLDDETL.0x004de350".verification]
 source_hash = "39e298a314191f2f2e38cf0ebcec8728642c0af6f719575756f13aaf007b09c7"
@@ -629924,13 +629977,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004de3a0"]
 size = 101
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestAddCandidateToOfficePool"
 kind = "FUNCTION"
 symbol = "_gv_RequestAddCandidateToOfficePool"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
 
 ["GOLDDETL.0x004de3a0".verification]
 source_hash = "ee49fe035364edee7d1f7ccd3f12adcb8c5b1371b7633c4de04b4c9ef130a56f"
@@ -629997,13 +630051,14 @@ updated_by = "test"
 ["GOLDDETL.0x004de600"]
 size = 96
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestRentGrave"
 kind = "FUNCTION"
 symbol = "_gv_RequestRentGrave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
 
 ["GOLDDETL.0x004de600".verification]
 source_hash = "2679f5d342421bb2ac34fb2dd3c6fe7c0c6d80bea54b42724ab6b940767314c2"
@@ -630030,13 +630085,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004de660"]
 size = 620
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RentGravePlot"
 kind = "FUNCTION"
 symbol = "_gv_RentGravePlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDDETL.0x004de660".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -630063,13 +630119,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004de8d0"]
 size = 104
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendExtendProductionTime"
 kind = "FUNCTION"
 symbol = "_gv_SendExtendProductionTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
 
 ["GOLDDETL.0x004de8d0".verification]
 source_hash = "fc959e74462f9a7aa30edc7dd8232af4d70bd7608bcb52ff28a4e435ad3ccfca"
@@ -630135,13 +630192,14 @@ updated_by = "test"
 ["GOLDDETL.0x004dead0"]
 size = 106
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendSetGraveOwner"
 kind = "FUNCTION"
 symbol = "_gv_SendSetGraveOwner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
 
 ["GOLDDETL.0x004dead0".verification]
 source_hash = "3f7cbaa3db27c5c037b8cbffcf241aad7b37a74bf6d372dea348178360c4148f"
@@ -630201,13 +630259,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dec60"]
 size = 93
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestActivateSection"
 kind = "FUNCTION"
 symbol = "_gv_RequestActivateSection"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
 
 ["GOLDDETL.0x004dec60".verification]
 source_hash = "9ff71ad6630013e783ab3f312da9428a8b17e4e1e1f150da3fd89c1dfaa1a2a1"
@@ -630267,13 +630326,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dedf0"]
 size = 94
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_RequestUpdateProductionProgress"
 kind = "FUNCTION"
 symbol = "_gv_RequestUpdateProductionProgress"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
 
 ["GOLDDETL.0x004dedf0".verification]
 source_hash = "90211a00b05c24a2ad4cd4583032f5b17fd659debf03eaa9055b3322bfffe095"
@@ -630339,13 +630399,14 @@ updated_by = "test"
 ["GOLDDETL.0x004def40"]
 size = 81
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendSpawnEntities"
 kind = "FUNCTION"
 symbol = "_gv_SendSpawnEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
 
 ["GOLDDETL.0x004def40".verification]
 source_hash = "01b5dc7237515c9307feea914036577e19e85ecc93568a95ac7594f6f277c298"
@@ -630411,13 +630472,14 @@ updated_by = "test"
 ["GOLDDETL.0x004df050"]
 size = 71
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendMoveSlotEntry"
 kind = "FUNCTION"
 symbol = "_gv_SendMoveSlotEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
 
 ["GOLDDETL.0x004df050".verification]
 source_hash = "8e13fd1aae69d0ab9672d90ff7ba6a8a0575efaad1db93edcae3b3987a4d3268"
@@ -630483,13 +630545,14 @@ updated_by = "test"
 ["GOLDDETL.0x004df340"]
 size = 132
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 symbol = "_gv_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
 
 ["GOLDDETL.0x004df340".verification]
 source_hash = "9b4fba029cba2e021929f46a2abc6d6f34b32b50b8fddc9c19503c92c19413ad"
@@ -630561,13 +630624,14 @@ updated_by = "test"
 ["GOLDDETL.0x004df7b0"]
 size = 121
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_AssignGraveyardField"
 kind = "FUNCTION"
 symbol = "_gv_AssignGraveyardField"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
 
 ["GOLDDETL.0x004df7b0".verification]
 source_hash = "92ec2c1ed5a4eece272083d9a61a191f5ead581f33edb481ce4bb9f7157b8fe1"
@@ -630594,13 +630658,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004df830"]
 size = 144
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_DecayServantHealth"
 kind = "FUNCTION"
 symbol = "_gm_DecayServantHealth"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
 
 ["GOLDDETL.0x004df830".verification]
 source_hash = "03e3a33faebbfd6a2fb1c8b9a8c3bf05dffa60342adf43b89a6c75401e69301b"
@@ -630627,13 +630692,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004df8c0"]
 size = 253
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_CalcDecayReduction"
 kind = "FUNCTION"
 symbol = "_gv_CalcDecayReduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
 
 ["GOLDDETL.0x004df8c0".verification]
 source_hash = "5c31c5a99950445b02cff8097f8301363c13c2e36e2850790f1227b1e865e81e"
@@ -630661,13 +630727,13 @@ measured_at = "2026-12-24T20:29:54+00:00"
 size = 685
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gv_SaveGraveyardField"
 kind = "FUNCTION"
 symbol = "_gv_SaveGraveyardField"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/gv_SaveGraveyardField.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
 
 ["GOLDDETL.0x004df9c0".verification]
 source_hash = "f678448214f61c6e3e98e005599c77e7895950f39d1449bbdedf0f43e067669f"
@@ -630694,13 +630760,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004dfc70"]
 size = 682
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "ls_LoadGraveyardData"
 kind = "FUNCTION"
 symbol = "_ls_LoadGraveyardData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDDETL.0x004dfc70".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
@@ -630898,13 +630965,14 @@ measured_at = "2026-12-24T20:29:54+00:00"
 ["GOLDDETL.0x004e0670"]
 size = 147
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-05T07:06:40+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:35+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CalcScaledWealthValue.c"
 name = "gm_CalcScaledWealthValue"
 kind = "FUNCTION"
 symbol = "_gm_CalcScaledWealthValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDDETL.0x004e0670".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -869169,12 +869237,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 33
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_MatchEntityGraveyardSlot"
 kind = "FUNCTION"
 name = "gv_MatchEntityGraveyardSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_MatchEntityGraveyardSlot.c"
 
 ["GOLDTL.0x004f17f0".verification]
 source_hash = "bc83678b8c70c5586bf130f151fd8fdee81d6db013e303f79a2832fe42acb911"
@@ -869202,12 +869271,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 24
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gm_SameEntityId"
 kind = "FUNCTION"
 name = "gm_SameEntityId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_SameEntityId.c"
 
 ["GOLDTL.0x004f1820".verification]
 source_hash = "6c46b483bb8111c508c5c49361e67988373afd96a3a9521f60710bf91d8c0c00"
@@ -869269,12 +869339,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 14
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 kind = "FUNCTION"
 name = "gm_IsSlotEntryValid"
 symbol = "_gm_IsSlotEntryValid"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_IsSlotEntryValid.c"
 
 ["GOLDTL.0x004f1850".verification]
 source_hash = "1c26cbee769cb581621306af71fd0a58146d0ca02788b3b56189a9f52d3fd1e2"
@@ -869366,13 +869437,14 @@ symbol = "_fcn_004f1850"
 ["GOLDTL.0x004f1860"]
 size = 44
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:19:53+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_HasActiveCandidateSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 name = "gm_HasActiveCandidateSlot"
 kind = "FUNCTION"
 symbol = "_gm_HasActiveCandidateSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_HasActiveCandidateSlot.c"
 
 ["GOLDTL.0x004f1860".verification]
 source_hash = "39643d0d7f7f28a9a2dadfcac936bc07c542bcb4fdb12d168730bd1682f10883"
@@ -869406,12 +869478,13 @@ updated_by = "test"
 size = 52
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gm_MatchSlotEntryId"
 kind = "FUNCTION"
 name = "gm_MatchSlotEntryId"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_MatchSlotEntryId.c"
 
 ["GOLDTL.0x004f1890".verification]
 source_hash = "784ccb23003f7222331e9dc17646f501de02191b3d30b9aa80ab9449948170f0"
@@ -869536,12 +869609,13 @@ kind = "FUNCTION"
 size = 43
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_LookupWorkerSlot"
 kind = "FUNCTION"
 name = "gv_LookupWorkerSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_LookupWorkerSlot.c"
 
 ["GOLDTL.0x004f1a10".verification]
 source_hash = "4afcdb0e2034b3557135997ffe72b6a313dd3ce2858d956091da87462224ff12"
@@ -869581,12 +869655,13 @@ updated_by = "verify"
 size = 130
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:28:49+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_PickRandomFieldEntry"
 kind = "FUNCTION"
 name = "gv_PickRandomFieldEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_PickRandomFieldEntry.c"
 
 ["GOLDTL.0x004f1a40".verification]
 source_hash = "36bee97168f44b6e6b0288560ae733b110dd6d3c7246144613d6f826fe4a701c"
@@ -869614,12 +869689,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 586
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gm_AssignBuildingResidents"
 name = "gm_AssignBuildingResidents"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c"
 
 ["GOLDTL.0x004f1ad0".verification]
 source_hash = "3850bf94d1a092689745cc1514798e080afe8cea9bfaf7dabaf94b46f4acc829"
@@ -869749,13 +869825,13 @@ updated_by = "test"
 size = 66
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:17:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_FreeFieldAllocs"
 kind = "FUNCTION"
 name = "gv_FreeFieldAllocs"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/friedhof_logic_c/gv_FreeFieldAllocs.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_FreeFieldAllocs.c"
 
 ["GOLDTL.0x004f2290".verification]
 source_hash = "39e298a314191f2f2e38cf0ebcec8728642c0af6f719575756f13aaf007b09c7"
@@ -869783,12 +869859,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestAddCandidateToOfficePool"
 kind = "FUNCTION"
 name = "gv_RequestAddCandidateToOfficePool"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestAddCandidateToOfficePool.c"
 
 ["GOLDTL.0x004f22e0".verification]
 source_hash = "ee49fe035364edee7d1f7ccd3f12adcb8c5b1371b7633c4de04b4c9ef130a56f"
@@ -869874,12 +869951,13 @@ updated_by = "test"
 size = 96
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestRentGrave"
 kind = "FUNCTION"
 name = "gv_RequestRentGrave"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestRentGrave.c"
 
 ["GOLDTL.0x004f2540".verification]
 source_hash = "2679f5d342421bb2ac34fb2dd3c6fe7c0c6d80bea54b42724ab6b940767314c2"
@@ -869906,13 +869984,14 @@ measured_at = "2026-12-24T20:27:54+00:00"
 ["GOLDTL.0x004f25a0"]
 size = 620
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-27T13:47:06+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RentGravePlot"
 kind = "FUNCTION"
 name = "gv_RentGravePlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDTL.0x004f25a0".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -869940,12 +870019,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendExtendProductionTime"
 kind = "FUNCTION"
 name = "gv_SendExtendProductionTime"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c"
 
 ["GOLDTL.0x004f2810".verification]
 source_hash = "fc959e74462f9a7aa30edc7dd8232af4d70bd7608bcb52ff28a4e435ad3ccfca"
@@ -870036,12 +870116,13 @@ updated_by = "test"
 size = 106
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendSetGraveOwner"
 kind = "FUNCTION"
 name = "gv_SendSetGraveOwner"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c"
 
 ["GOLDTL.0x004f2a10".verification]
 source_hash = "3f7cbaa3db27c5c037b8cbffcf241aad7b37a74bf6d372dea348178360c4148f"
@@ -870102,12 +870183,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 93
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestActivateSection"
 kind = "FUNCTION"
 name = "gv_RequestActivateSection"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestActivateSection.c"
 
 ["GOLDTL.0x004f2ba0".verification]
 source_hash = "9ff71ad6630013e783ab3f312da9428a8b17e4e1e1f150da3fd89c1dfaa1a2a1"
@@ -870180,12 +870262,13 @@ updated_by = "test"
 size = 94
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_RequestUpdateProductionProgress"
 kind = "FUNCTION"
 name = "gv_RequestUpdateProductionProgress"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_RequestUpdateProductionProgress.c"
 
 ["GOLDTL.0x004f2d30".verification]
 source_hash = "90211a00b05c24a2ad4cd4583032f5b17fd659debf03eaa9055b3322bfffe095"
@@ -870307,12 +870390,13 @@ kind = "FUNCTION"
 size = 81
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendSpawnEntities"
 kind = "FUNCTION"
 name = "gv_SendSpawnEntities"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c"
 
 ["GOLDTL.0x004f2e80".verification]
 source_hash = "01b5dc7237515c9307feea914036577e19e85ecc93568a95ac7594f6f277c298"
@@ -870415,12 +870499,13 @@ updated_by = "test"
 size = 71
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendMoveSlotEntry"
 kind = "FUNCTION"
 name = "gv_SendMoveSlotEntry"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendMoveSlotEntry.c"
 
 ["GOLDTL.0x004f2f90".verification]
 source_hash = "8e13fd1aae69d0ab9672d90ff7ba6a8a0575efaad1db93edcae3b3987a4d3268"
@@ -870511,12 +870596,13 @@ updated_by = "test"
 size = 132
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SendAllocGraveyardWorker"
 kind = "FUNCTION"
 name = "gv_SendAllocGraveyardWorker"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SendAllocGraveyardWorker.c"
 
 ["GOLDTL.0x004f3280".verification]
 source_hash = "9b4fba029cba2e021929f46a2abc6d6f34b32b50b8fddc9c19503c92c19413ad"
@@ -870601,12 +870687,13 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_AssignGraveyardField"
 kind = "FUNCTION"
 name = "gv_AssignGraveyardField"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_AssignGraveyardField.c"
 
 ["GOLDTL.0x004f36f0".verification]
 source_hash = "92ec2c1ed5a4eece272083d9a61a191f5ead581f33edb481ce4bb9f7157b8fe1"
@@ -870633,13 +870720,14 @@ measured_at = "2026-12-24T20:27:54+00:00"
 ["GOLDTL.0x004f3770"]
 size = 144
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-28T14:55:05+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gm_DecayServantHealth"
 kind = "FUNCTION"
 name = "gm_DecayServantHealth"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_DecayGravediggerHealth.c"
 
 ["GOLDTL.0x004f3770".verification]
 source_hash = "03e3a33faebbfd6a2fb1c8b9a8c3bf05dffa60342adf43b89a6c75401e69301b"
@@ -870667,12 +870755,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 253
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_CalcDecayReduction"
 kind = "FUNCTION"
 name = "gv_CalcDecayReduction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gv_CalcDecayReduction.c"
 
 ["GOLDTL.0x004f3800".verification]
 source_hash = "5c31c5a99950445b02cff8097f8301363c13c2e36e2850790f1227b1e865e81e"
@@ -870700,13 +870789,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 685
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_gv_SaveGraveyardField"
 kind = "FUNCTION"
 name = "gv_SaveGraveyardField"
 similarity = 100.0
-moved_from = "src/Develop/Units/vfs/gv_SaveGraveyardField.c"
+moved_from = "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c"
 
 ["GOLDTL.0x004f3900".verification]
 source_hash = "f678448214f61c6e3e98e005599c77e7895950f39d1449bbdedf0f43e067669f"
@@ -870733,13 +870822,14 @@ measured_at = "2026-12-24T20:27:54+00:00"
 ["GOLDTL.0x004f3bb0"]
 size = 682
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-21T18:46:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_ls_LoadGraveyardData"
 kind = "FUNCTION"
 name = "ls_LoadGraveyardData"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDTL.0x004f3bb0".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
@@ -871004,12 +871094,13 @@ measured_at = "2026-12-24T20:27:54+00:00"
 size = 147
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-05T07:06:10+00:00"
-file = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
+updated_at = "2026-12-24T20:37:43+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_CalcScaledWealthValue.c"
 symbol = "_gm_CalcScaledWealthValue"
 kind = "FUNCTION"
 name = "gm_CalcScaledWealthValue"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/spiel_client_004f.c"
 
 ["GOLDTL.0x004f45b0".verification]
 source_hash = "ee9b6b201652bdb9deaefb7b2012bf798d883d334878b6ca81c42bd4564d99de"
@@ -1232706,12 +1232797,13 @@ updated_by = "verify"
 ["SERVER.0x10012000"]
 size = 728
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-24T18:51:24+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:49+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_ls_LoadGraveyardData"
 kind = "FUNCTION"
 name = "ls_LoadGraveyardData"
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["SERVER.0x10012000".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
@@ -1364118,13 +1364210,14 @@ updated_by = "verify"
 ["SERVERDE.0x10010d70"]
 size = 682
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:08+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:37:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/friedhof_logic.c"
 symbol = "_ls_LoadGraveyardData"
 name = "ls_LoadGraveyardData"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["SERVERDE.0x10010d70".verification]
 source_hash = "16ed34f29de9c92bc8646d5fdb3ea7a10850a560ea8b7393a7cdd8731e6100bb"
