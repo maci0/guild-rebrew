@@ -98,6 +98,7 @@ int io_AppendText(char* format_selector, ...)
 	int e;
 	int result;
 	int directive_length;
+	char* person;
 	int* form;
 	int saved;
 	char directive;
@@ -637,8 +638,8 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'G':
 				text_index++;
-				article = NEXT_ARG(char*);
-				value = *(unsigned char*) article * 14 + 0x48e;
+				person = NEXT_ARG(char*);
+				value = *(unsigned char*) person * 14 + 0x48e;
 				if (value > 0x4800) {
 					source = (char*) value;
 				}
@@ -653,8 +654,8 @@ int io_AppendText(char* format_selector, ...)
 				if (source == 0) {
 					source = txt_TextEntries[value];
 				}
-				if (article[5] != 0) {
-					sprintf(name_buf, "%s >%s<", source, article + 5);
+				if (person[5] != 0) {
+					sprintf(name_buf, "%s >%s<", source, person + 5);
 				}
 				else {
 					strcpy(name_buf, source);
