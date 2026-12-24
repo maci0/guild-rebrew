@@ -111,6 +111,6 @@
   ],
   "notes": [
     "ch_GetCameraView in the same file maps a view index 0 to 3 to a fixed camera offset and rotation, lowered by 15 units for a sitting character. It is a lookup and not part of this machine.",
-    "GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC, ch_animation_camera.c), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one."
+    "GOLD has the same function under the name ch_SetAnimationPaused (0x00404c20, 94 bytes, RELOC), directly before ch_GetCameraView (0x00404c80); its body is identical to the GOLDTL one."
   ]
 }

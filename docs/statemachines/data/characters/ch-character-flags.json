@@ -307,7 +307,7 @@
       "calls": [
         "ch_CreateMesh"
       ],
-      "src": "character_c/ch_CreateMesh.c:144",
+      "src": "ch_CreateMesh:89",
       "doc": "A new character starts with idle animations allowed and all other bits clear."
     },
     {
@@ -330,7 +330,7 @@
       "actions": [
         "pending_pos = 0"
       ],
-      "src": "character_c/ch_UpdatePendingPositions.c:97",
+      "src": "ch_UpdatePendingPositions:28",
       "doc": "The push was applied, so nothing is waiting any more."
     },
     {
@@ -470,7 +470,7 @@
       "actions": [
         "lowpoly_failed = 1"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:353",
+      "src": "ch_Updatelowpoly:103",
       "doc": "The simple model gets no walk clip for the rest of this character's life."
     },
     {

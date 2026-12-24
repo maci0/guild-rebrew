@@ -178,6 +178,6 @@
     "d3_LightingUpdatePending (GOLD 0x00633b14, still named g_633b14 in d3_ResetSceneState) is cleared only by GOLD d3_ResetSceneState (store at 0x0043e1c6), whose single caller is the end of d3_UpdateScene (0x0043e662). It is read by d3_SelectObjectLod (0x0043a130) and by d3_RenderSceneObject (0x0043a291), which calls d3_UpdateObjectLighting for each drawn object while it is set.",
     "The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).",
     "d3_UpdateFloorLighting (GOLD 0x00441860): its early return when the floor render flags +0x1c70 have mask 2 set or the floor has no light mask (+0x1c null) is checked in native code (0x0044186a-0x0044187c). The rest was read in C only: it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.",
-    "The Direct3D 8 editions have a separate UpdateSceneLighting (DieGildeAddOn/game/UpdateSceneLighting.c) not covered by this machine."
+    "The Direct3D 8 editions have a separate UpdateSceneLighting, not covered by this machine."
   ]
 }

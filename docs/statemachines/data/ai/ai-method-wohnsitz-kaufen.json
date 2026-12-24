@@ -342,7 +342,7 @@
     }
   ],
   "notes": [
-    "ai_StartWohnsitzKaufen was SIZE_MISMATCH when this was read. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with ai_wohnsitz_kaufen.c.",
+    "ai_StartWohnsitzKaufen was SIZE_MISMATCH when this was read. Its transitions were read from the GOLDTL disassembly at 0x00497990 (1232 bytes); the branches agree with the C body.",
     "Native evidence for the loan test: fcompp at 0x00497cc3 with mask 0x4100 jumps to the 0 return unless (B - v) / v * -0.5 + 0.25 is greater than (B - A) / B. The factors are read from 0x00664178, 0x00664158 and 0x006628bc, at the places where the C file uses flt_0_66, flt_neg_0_5 and flt_0_25. Read from the GOLDTL image they are 0.66, -0.5 and 0.25. The divisions were checked at 0x00497c8e to 0x00497cb3: (B - A) / B against (B - v) / v, as in the C file.",
     "The privilege answers are cleared for slots 0 up to the level byte (prototype +0x247) of the building at entity +0x170 minus one, so a household only buys a house of a higher level than its current home.",
     "For a served request the search compares the building's prototype category with the requested type value (0x00497da9), while the own decision checks category 2 and the building kind 4 to 7. Native has the same comparison as the C file.",

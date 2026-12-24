@@ -159,7 +159,7 @@
         "d3_ReleaseLightSlot"
       ],
       "doc": "No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0).",
-      "src": "src/Develop/Units/d3/d3_ReleaseLightSlot.c:32"
+      "src": "d3_ReleaseLightSlot:18"
     },
     {
       "from": "ready",
@@ -176,7 +176,7 @@
         "d3_AcquireSlot170"
       ],
       "doc": "A cannon claims the free slot; its id is stored and the flags stay 0.",
-      "src": "src/Develop/Units/d3/d3_AcquireSlot170.c:31"
+      "src": "d3_AcquireSlot170:21"
     }
   ],
   "notes": [

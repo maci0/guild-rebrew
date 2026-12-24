@@ -86,14 +86,14 @@
       "from": "synced",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:94",
+      "src": "ch_UpdateAttachedModelPosition:24",
       "doc": "The character moved away from the position the model was last placed for."
     },
     {
       "from": "stale",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:94",
+      "src": "ch_UpdateAttachedModelPosition:24",
       "doc": "The character moved again before the model caught up."
     },
     {
@@ -104,7 +104,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:96",
+      "src": "ch_UpdateAttachedModelPosition:26",
       "doc": "The character did not move and no forced update was asked for, so the model stays."
     },
     {
@@ -115,7 +115,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:91",
+      "src": "ch_UpdateAttachedModelPosition:21",
       "doc": "The character pulls nothing, so there is no model to move."
     },
     {
@@ -132,7 +132,7 @@
         "d3_SetObjectRotation",
         "d3sm_3D2SuperMap"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:134",
+      "src": "ch_UpdateAttachedModelPosition:64",
       "doc": "The model is placed behind the character on flat ground and keeps its height."
     },
     {
@@ -150,7 +150,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:153",
+      "src": "ch_UpdateAttachedModelPosition:76",
       "doc": "A forced update places the model and snaps it to the floor height at once."
     },
     {
@@ -168,7 +168,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:156",
+      "src": "ch_UpdateAttachedModelPosition:86",
       "doc": "The model is placed behind the character and its height eases toward the floor."
     },
     {
@@ -184,7 +184,7 @@
         "d3_SetObjectRotation",
         "d3sm_3D2SuperMap"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:159",
+      "src": "ch_UpdateAttachedModelPosition:89",
       "doc": "The model's place is outside the map grid, so it is moved without a height correction."
     }
   ],

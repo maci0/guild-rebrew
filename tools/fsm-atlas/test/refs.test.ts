@@ -126,7 +126,7 @@ test("a reference as an editor shows it becomes one to the function", () => {
   const unit = tree({ "src/spiel.c": [...open, "", ...close] }, inUnit);
   const r = none();
   const convert = (text: string): string => moveText("page", text, unit, new Map(), new Map(), r);
-  expect(convert("spiel.c:5-7,13 and spiel.c:4")).toBe("gm_Open:5-7, gm_Close:3 and gm_Open:4");
+  expect(convert("spiel.c:5-7,13 and src/spiel.c:4")).toBe("gm_Open:5-7, gm_Close:3 and gm_Open:4");
   // A number after a reference is not a line.
   expect(convert("spiel.c:4, 256 colors, spiel.c:13 (opcode 1) and 98")).toBe("gm_Open:4, 256 colors, gm_Close:3 (opcode 1) and 98");
   expect(convert("see gm_Open.c, spiel.c and other.c")).toBe("see gm_Open, spiel.c and other.c");

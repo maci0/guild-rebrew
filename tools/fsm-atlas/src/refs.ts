@@ -12,8 +12,8 @@ const OPEN = join(ATLAS, "refs-open.json");
 
 const NAME = `(?:(?:${MODULES.join("|")})\\.)?[A-Za-z_]\\w*`;
 const REF = new RegExp(`(?<![\\w.:/])(${NAME}):(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?)*)(?![\\w%]|:\\d|\\.\\d)`, "g");
-// `file.c:12` or `file.c:12-20,31` as an author reads it in an editor.
-const FILE_REF = /(?<![\w./])(\w+\.[ch]):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)/g;
+// `file.c:12` or `src/game/file.c:12-20,31` as an author reads it in an editor.
+const FILE_REF = /(?<![\w./])(?:\w+\/)*(\w+\.[ch]):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)/g;
 const GAME_NAME = /^[a-z][a-z0-9]*_[A-Z]\w*$/;
 
 // What refs.json keeps of a definition: the address that identifies its function, one

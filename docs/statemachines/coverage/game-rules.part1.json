@@ -25,7 +25,7 @@
     "functions": ["UpdateSceneLighting"],
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
-    "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD uses GOLD.d3_UpdateSceneLighting.c (d3-gold-scene-lighting-update)."
+    "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD has a body of its own (d3-gold-scene-lighting-update)."
   },
   {
     "functions": ["gm_AdjustProductionShare"],

@@ -107,7 +107,7 @@
       "to": "none",
       "event": "update",
       "guard": "mode == 0 && hidden",
-      "src": "character_c/ch_Updatelowpoly.c:382",
+      "src": "ch_Updatelowpoly:132",
       "doc": "Simple models are switched off and the character is hidden, so nothing is drawn."
     },
     {
@@ -118,7 +118,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:383",
+      "src": "ch_Updatelowpoly:132",
       "doc": "Simple models are switched off, so the detailed model is always used."
     },
     {
@@ -130,14 +130,14 @@
         "d3_SetObjectVisible"
       ],
       "doc": "The hidden flag is not checked on this path.",
-      "src": "character_c/ch_Updatelowpoly.c:268"
+      "src": "ch_Updatelowpoly:18"
     },
     {
       "from": "*",
       "to": "none",
       "event": "update",
       "guard": "in_city && mode == 1 && camera_near && hidden",
-      "src": "character_c/ch_Updatelowpoly.c:322",
+      "src": "ch_Updatelowpoly:72",
       "doc": "The camera is close in the city but the character is hidden, so nothing is drawn."
     },
     {
@@ -148,7 +148,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:323",
+      "src": "ch_Updatelowpoly:72",
       "doc": "The camera is close to the character in the city, so the detailed model is used."
     },
     {
@@ -162,7 +162,7 @@
         "d3_SetObjectRotation"
       ],
       "doc": "The low poly node follows the position (tolerance 2.0) and rotation (tolerance 0.05) of the high poly node.",
-      "src": "character_c/ch_Updatelowpoly.c:296"
+      "src": "ch_Updatelowpoly:46"
     },
     {
       "from": "*",
@@ -172,7 +172,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:301",
+      "src": "ch_Updatelowpoly:51",
       "doc": "The character is in the city but hidden or outside the drawn sector, so both models are off."
     },
     {
@@ -183,7 +183,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:372",
+      "src": "ch_Updatelowpoly:122",
       "doc": "The character is in a drawn indoor scene, so the detailed model is used."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d3_SetObjectVisible"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:377",
+      "src": "ch_Updatelowpoly:127",
       "doc": "The character is hidden or outside the drawn scene, so both models are off."
     }
   ],
