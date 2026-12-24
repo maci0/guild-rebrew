@@ -1,4 +1,3 @@
-#include <string.h>
 extern int d3_RasterRightX;
 extern int d3_RasterRowWidth;
 extern int d3_ShadowRasterColor;
@@ -11,69 +10,72 @@ extern int d3_RasterRightXStep;
 extern int d3_RasterRowOffset;
 extern int d3_RasterLeftX;
 
-#define LEFT_X (d3_RasterLeftX)
-#define RIGHT_X (d3_RasterRightX)
-#define WIDTH (d3_RasterRowWidth)
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
-#define ADD32(a, b) ((int) ((unsigned int) (a) + (unsigned int) (b)))
-
-extern int d3_RasterLeftX;
 
 /* Inferred: fills successive triangle spans in the selected 8/16-bit target. */
 /* ADDRESS: GOLD 0x0045a730 */
 /* ADDRESS: GOLDDE 0x0045a740 */
 void d3_FillFlatTriangleRows(int rows)
 {
-	unsigned short* output;
-	int left, width, i, count;
-	unsigned char* output8;
-	int color;
+	int left;
+	int count;
 
 	if (d3_ShadowRows8Bit) {
-		count = rows;
-		if (count > 0) {
-			do {
-				left = CEIL16(d3_RasterLeftX);
-				width = ADD32(CEIL16(RIGHT_X), -left);
-				WIDTH = width;
-				if (width > 0) {
-					output8 = *(unsigned char**) &d3_RasterRowOffset + left;
-					color = d3_ShadowRasterColor;
-					i = WIDTH;
-					while (i > 0) {
-						*output8++ = color;
-						--i;
-					}
+		for (count = rows; count > 0; count--) {
+			left = CEIL16(d3_RasterLeftX);
+			d3_RasterRowWidth = CEIL16(d3_RasterRightX) - left;
+			if (d3_RasterRowWidth > 0) {
+				unsigned char* dst = *(unsigned char**) &d3_RasterRowOffset + left;
+#ifdef NOASM
+				int k;
+
+				for (k = 0; k < d3_RasterRowWidth; k++) {
+					dst[k] = (unsigned char) d3_ShadowRasterColor;
 				}
-				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
-				RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
-				*(unsigned char**) &d3_RasterRowOffset += dd_SurfacePitch;
-			} while (--count);
+#else
+				/* clang-format off */
+				/* Fills the span bytewise. */
+				__asm {
+					mov edi, dst                  ; edi = first pixel
+					mov ecx, d3_RasterRowWidth    ; ecx = pixels in the span
+					mov eax, d3_ShadowRasterColor ; al = colour
+					rep stosb                     ; fill one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
+			d3_RasterLeftX += d3_RasterLeftXStep;
+			d3_RasterRightX += d3_RasterRightXStep;
+			d3_RasterRowOffset += dd_SurfacePitch;
 		}
 	}
 	else {
-		count = rows;
-		if (count > 0) {
-			output = d3_RasterOutput16;
-			do {
-				left = CEIL16(d3_RasterLeftX);
-				width = ADD32(CEIL16(RIGHT_X), -left);
-				WIDTH = width;
-				if (width > 0) {
-					output += left;
-					color = d3_ShadowRasterColor;
-					i = WIDTH;
-					while (i > 0) {
-						*output++ = color;
-						--i;
-					}
-					output = d3_RasterOutput16;
+		for (count = rows; count > 0; count--) {
+			left = CEIL16(d3_RasterLeftX);
+			d3_RasterRowWidth = CEIL16(d3_RasterRightX) - left;
+			if (d3_RasterRowWidth > 0) {
+				unsigned short* dst = d3_RasterOutput16 + left;
+#ifdef NOASM
+				int k;
+
+				for (k = 0; k < d3_RasterRowWidth; k++) {
+					dst[k] = (unsigned short) d3_ShadowRasterColor;
 				}
-				output = (dd_SurfacePitchPixels) + output;
-				RIGHT_X = ADD32(RIGHT_X, d3_RasterRightXStep);
-				d3_RasterLeftX = ADD32(d3_RasterLeftX, d3_RasterLeftXStep);
-				d3_RasterOutput16 = output;
-			} while (--count);
+#else
+				/* clang-format off */
+				/* Fills the span one 16-bit pixel at a time. */
+				__asm {
+					mov edi, dst                  ; edi = first pixel
+					mov ecx, d3_RasterRowWidth    ; ecx = pixels in the span
+					mov eax, d3_ShadowRasterColor ; ax = colour
+					rep stosw                     ; fill one word at a time
+				}
+				/* clang-format on */
+#endif
+			}
+			d3_RasterLeftX += d3_RasterLeftXStep;
+			d3_RasterRightX += d3_RasterRightXStep;
+			d3_RasterOutput16 += dd_SurfacePitchPixels;
 		}
 	}
 }
