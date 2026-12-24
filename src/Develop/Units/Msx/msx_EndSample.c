@@ -6,6 +6,8 @@ typedef void(__stdcall* AIL_END_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDETL 0x00425080 */
 /* ADDRESS: GOLDTL 0x0042a880 */
+/* ADDRESS: GOLD 0x0042bd90 */
+/* ADDRESS: GOLDDE 0x0042bd90 */
 int msx_EndSample(int sampleHandle)
 {
 	int r = 0;

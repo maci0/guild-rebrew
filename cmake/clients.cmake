@@ -507,6 +507,26 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_BlitRleShape8.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRawShape16.c
     src/Develop/Units/d2.v1/d2_BlitRleSprite.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_FindStreamIndex.c
+    src/Develop/Units/Msx/msx_sample_accessors.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_FindSampleHandleIndex.c
+    src/Develop/Units/Msx/msx_FindStreamIndex.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_GetStreamLengthMs.c
+    src/Develop/Units/Msx/msx_FindSampleHandleIndex.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_SetStreamMsPosition.c
+    src/Develop/Units/Msx/msx_GetStreamLengthMs.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_SetStreamLoopCount.c
+    src/Develop/Units/Msx/msx_SetStreamMsPosition.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_SetStreamVolume.c
+    src/Develop/Units/Msx/msx_SetStreamLoopCount.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_PauseStream.c
+    src/Develop/Units/Msx/msx_SetStreamVolume.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_StartStream.c
+    src/Develop/Units/Msx/msx_PauseStream.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_EndSample.c
+    src/Develop/Units/Msx/msx_StartStream.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/msx_InitSample.c
+    src/Develop/Units/Msx/msx_EndSample.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

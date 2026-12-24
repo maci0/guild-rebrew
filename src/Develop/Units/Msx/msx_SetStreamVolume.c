@@ -6,6 +6,8 @@ typedef int(__stdcall* f)(int, int);
 
 /* ADDRESS: GOLDDETL 0x00425340 */
 /* ADDRESS: GOLDTL 0x0042ae10 */
+/* ADDRESS: GOLD 0x0042c050 */
+/* ADDRESS: GOLDDE 0x0042c050 */
 int msx_SetStreamVolume(int streamHandle, int volume)
 {
 	int r = 0;

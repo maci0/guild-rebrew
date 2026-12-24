@@ -52755,12 +52755,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_InitSample.c"
 name = "msx_InitSample"
 symbol = "_msx_InitSample"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042bd00".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53056,12 +53057,13 @@ kind = "FUNCTION"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_EndSample.c"
 name = "msx_EndSample"
 symbol = "_msx_EndSample"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042bd90".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53154,12 +53156,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleVolume"
 symbol = "_msx_SetSampleVolume"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042bdc0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53252,12 +53255,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSamplePan"
 symbol = "_msx_SetSamplePan"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042be00".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53350,12 +53354,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleLoopCount"
 symbol = "_msx_SetSampleLoopCount"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042be40".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53580,12 +53585,13 @@ measured_at = "2026-12-12T00:56:27+00:00"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_StartStream.c"
 name = "msx_StartStream"
 symbol = "_msx_StartStream"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042bfe0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53678,12 +53684,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_PauseStream.c"
 name = "msx_PauseStream"
 symbol = "_msx_PauseStream"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c010".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53776,12 +53783,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamVolume.c"
 name = "msx_SetStreamVolume"
 symbol = "_msx_SetStreamVolume"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c050".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53874,12 +53882,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamLoopCount.c"
 name = "msx_SetStreamLoopCount"
 symbol = "_msx_SetStreamLoopCount"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c090".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -53972,12 +53981,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamMsPosition.c"
 name = "msx_SetStreamMsPosition"
 symbol = "_msx_SetStreamMsPosition"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c0d0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -54201,12 +54211,13 @@ kind = "FUNCTION"
 size = 54
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_GetStreamLengthMs.c"
 name = "msx_GetStreamLengthMs"
 symbol = "_msx_GetStreamLengthMs"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c180".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -54579,12 +54590,13 @@ kind = "FUNCTION"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_FindSampleHandleIndex.c"
 name = "msx_FindSampleHandleIndex"
 symbol = "_msx_FindSampleHandleIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c280".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -54683,12 +54695,13 @@ kind = "FUNCTION"
 size = 59
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T14:30:49+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_at = "2026-12-24T19:36:20+00:00"
+file = "src/Develop/Units/Msx/msx_FindStreamIndex.c"
 name = "msx_FindStreamIndex"
 symbol = "_msx_FindStreamIndex"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLD.0x0042c2c0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -393878,13 +393891,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0042bd00"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_InitSample.c"
 name = "msx_InitSample"
 kind = "FUNCTION"
 symbol = "_msx_InitSample"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042bd00".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -393978,13 +393992,14 @@ measured_at = "2026-12-22T17:21:17+00:00"
 ["GOLDDE.0x0042bd90"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_EndSample.c"
 name = "msx_EndSample"
 kind = "FUNCTION"
 symbol = "_msx_EndSample"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042bd90".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394011,13 +394026,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042bdc0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleVolume"
 kind = "FUNCTION"
 symbol = "_msx_SetSampleVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042bdc0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394044,13 +394060,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042be00"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSamplePan"
 kind = "FUNCTION"
 symbol = "_msx_SetSamplePan"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042be00".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394077,13 +394094,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042be40"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_sample_accessors.c"
 name = "msx_SetSampleLoopCount"
 kind = "FUNCTION"
 symbol = "_msx_SetSampleLoopCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042be40".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394242,13 +394260,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0042bfe0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_StartStream.c"
 name = "msx_StartStream"
 kind = "FUNCTION"
 symbol = "_msx_StartStream"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042bfe0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394275,13 +394294,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042c010"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_PauseStream.c"
 name = "msx_PauseStream"
 kind = "FUNCTION"
 symbol = "_msx_PauseStream"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c010".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394308,13 +394328,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042c050"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamVolume.c"
 name = "msx_SetStreamVolume"
 kind = "FUNCTION"
 symbol = "_msx_SetStreamVolume"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c050".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394341,13 +394362,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042c090"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamLoopCount.c"
 name = "msx_SetStreamLoopCount"
 kind = "FUNCTION"
 symbol = "_msx_SetStreamLoopCount"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c090".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394374,13 +394396,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042c0d0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_SetStreamMsPosition.c"
 name = "msx_SetStreamMsPosition"
 kind = "FUNCTION"
 symbol = "_msx_SetStreamMsPosition"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c0d0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394473,13 +394496,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0042c180"]
 size = 54
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_GetStreamLengthMs.c"
 name = "msx_GetStreamLengthMs"
 kind = "FUNCTION"
 symbol = "_msx_GetStreamLengthMs"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c180".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394638,13 +394662,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0042c280"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_FindSampleHandleIndex.c"
 name = "msx_FindSampleHandleIndex"
 kind = "FUNCTION"
 symbol = "_msx_FindSampleHandleIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c280".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"
@@ -394671,13 +394696,14 @@ measured_at = "2026-12-22T17:21:37+00:00"
 ["GOLDDE.0x0042c2c0"]
 size = 59
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/Msx/msx_handle_ops.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:36:35+00:00"
+file = "src/Develop/Units/Msx/msx_FindStreamIndex.c"
 name = "msx_FindStreamIndex"
 kind = "FUNCTION"
 symbol = "_msx_FindStreamIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/Msx/msx_handle_ops.c"
 
 ["GOLDDE.0x0042c2c0".verification]
 source_hash = "5b0b89987a04553737478a3eeac3bbd11863b627bf974dda4c433ed2d2173b5f"

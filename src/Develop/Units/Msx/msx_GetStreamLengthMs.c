@@ -6,6 +6,8 @@ typedef int(__stdcall* f)(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00425470 */
 /* ADDRESS: GOLDTL 0x0042b080 */
+/* ADDRESS: GOLD 0x0042c180 */
+/* ADDRESS: GOLDDE 0x0042c180 */
 int msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
 {
 	int result = 0;

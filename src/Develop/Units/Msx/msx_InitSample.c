@@ -6,6 +6,8 @@ typedef void(__stdcall* AIL_INIT_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLDDETL 0x00424ff0 */
 /* ADDRESS: GOLDTL 0x0042a7c0 */
+/* ADDRESS: GOLD 0x0042bd00 */
+/* ADDRESS: GOLDDE 0x0042bd00 */
 int msx_InitSample(int sampleHandle)
 {
 	int r = 0;
