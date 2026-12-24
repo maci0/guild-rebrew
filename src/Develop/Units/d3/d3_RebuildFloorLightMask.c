@@ -105,13 +105,14 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 			float normal[4];
 			float direction[4];
 			float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
-			int x, y;
+			int x, y, wrap;
 
 			strength = *(float*) (search.light + 0x94) * 0.5f;
 			self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
 			self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
 			self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
 			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+			wrap = size - 1;
 			heights = self->heightMap.up;
 			slope_x_scale = self->negativeCellStep;
 			slope_x_scale *= self->heightUnitScale.f32;
@@ -125,10 +126,8 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 			slope_y_scale += slope_y_scale;
 			for (y = 0; y < size; y++) {
 				for (x = 0; x < size; x++) {
-					dx = (heights[y * size + ((x + 1) & (size - 1))] - heights[y * size + ((x - 1) & (size - 1))]) *
-						 slope_x_scale;
-					dy = (heights[((y + 1) & (size - 1)) * size + x] - heights[((y - 1) & (size - 1)) * size + x]) *
-						 slope_y_scale;
+					dx = (heights[y * size + ((x + 1) & wrap)] - heights[y * size + ((x - 1) & wrap)]) * slope_x_scale;
+					dy = (heights[((y + 1) & wrap) * size + x] - heights[((y - 1) & wrap) * size + x]) * slope_y_scale;
 					scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
 					normal[0] = dx * scale;
 					normal[1] = up * scale;
@@ -152,15 +151,16 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 		int x, y, step, size;
 		unsigned char *output, *cell;
 
+		value = 0;
 		steps[0] = 1;
 		steps[1] = 2;
 		steps[2] = 4;
-		for (value = 0; value < 3; value++) {
+		for (; value < 3; value++) {
 			step = steps[value];
 			size = self->heightGridSide.s32 / step;
 			output = ((unsigned char**) &self->fullResolutionSubdivision)[value];
-			for (y = 0; y < size - 1; y++, output += size) {
-				for (x = 0, cell = output; x < size - 1; x++, cell++) {
+			for (y = 0; y < size - 1; y++) {
+				for (x = 0, cell = output + y * size; x < size - 1; x++, cell++) {
 					int corner = (self->heightGridSide.s32 * y + x) * step;
 					unsigned char c0 = self->lightMask.up[corner] >> 7;
 					unsigned char c1 = self->lightMask.up[corner + step] >> 7;
@@ -172,10 +172,10 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 					if ((!c0 && c1 && c2 && c3) || (c0 && !c1 && !c2 && !c3)) {
 						*cell |= 0x80;
 					}
-					else if (
-						(c0 && !c1 && c2 && c3) || (!c0 && c1 && !c2 && !c3) || (c0 && c1 && !c2 && c3) ||
-						(!c0 && !c1 && c2 && !c3)
-					) {
+					else if ((c0 && !c1 && c2 && c3) || (!c0 && c1 && !c2 && !c3)) {
+						*cell &= 0x7f;
+					}
+					else if ((c0 && c1 && !c2 && c3) || (!c0 && !c1 && c2 && !c3)) {
 						*cell &= 0x7f;
 					}
 					else if ((c0 && c1 && c2 && !c3) || (!c0 && !c1 && !c2 && c3)) {
