@@ -104,7 +104,7 @@
         "d3_TraverseSceneObjects"
       ],
       "doc": "d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1), then every object matching mask 0xc0 gets d3_ClearAuxSlotState.",
-      "src": "GOLDTL.d3_SelectSceneContext.c:322"
+      "src": "d3_interface.c:687"
     },
     {
       "from": "absent",
@@ -129,7 +129,7 @@
       "to": "absent",
       "event": "context-switch",
       "calls": [
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed.",
       "src": "d3_interface.c:692"
@@ -179,7 +179,7 @@
       "to": "absent",
       "event": "scene-load",
       "calls": [
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "The loaded scene has a floor, so the map is freed.",
       "src": "d3_LoadScene.c:460"
@@ -189,13 +189,13 @@
       "to": "absent",
       "event": "release-cache",
       "calls": [
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "Engine shutdown releases the shadow cache and frees the map.",
       "src": "d3s_ReleaseCache.c:37"
     }
   ],
   "notes": [
-    "GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_InitUniverse.c:40)."
+    "GOLD keeps the same test in d3_InitUniverse with d3_InteriorSupermap and d3sm_Rebuild (d3_InitUniverse.c:40)."
   ]
 }

@@ -74,7 +74,7 @@
       "to": "inactive",
       "event": "update",
       "guard": "!in_window",
-      "src": "d3_UpdateSmokeParticles.c:62",
+      "src": "d3_tools.c:1993",
       "doc": "The puff has not started yet or its time is over, so it is not drawn."
     },
     {
@@ -82,14 +82,14 @@
       "to": "rising",
       "event": "update",
       "guard": "progress < peak",
-      "src": "d3_UpdateSmokeParticles.c:54",
+      "src": "d3_tools.c:1985",
       "doc": "Early in its time the puff thickens while it drifts away from the source."
     },
     {
       "from": "*",
       "to": "decaying",
       "event": "update",
-      "src": "d3_UpdateSmokeParticles.c:57",
+      "src": "d3_tools.c:1988",
       "doc": "Past its peak the puff thins out until its time ends."
     }
   ],

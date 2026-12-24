@@ -102,7 +102,7 @@
       "to": "transparent",
       "event": "change",
       "calls": [
-        "d3_CloneTextureWithColorKey",
+        "d3_CloneTextureIfOpaque",
         "d3_ApplyMaterialVertexColors"
       ],
       "src": "d3_ChangeObjectTransparency.c:113",

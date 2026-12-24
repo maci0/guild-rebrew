@@ -28,7 +28,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d2_InsideBuildingActive and d2_EnteredBuildingObjekt are set for this building."
+      "doc": "d2_InsideBuildingActive and d2_EnteredBuilding.objekt are set for this building."
     },
     {
       "name": "pending_is_current",

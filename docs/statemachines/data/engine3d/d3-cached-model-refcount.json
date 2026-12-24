@@ -69,7 +69,7 @@
     {
       "id": "release",
       "label": "model->release (+0x1ec)",
-      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by gv_SpawnIfPending (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
+      "doc": "d3_ReleaseAGFMesh is called through the callback, by d3_ReleaseObjectResources for an object's model or by the list drain in d3_ResetScene and d3_Shutdown, and directly by d3_ReleaseModelIfUsed (tail jump at GOLDTL 0x0044c456, only when the count is above 0) when the animal model queue is emptied."
     },
     {
       "id": "attach",
@@ -103,7 +103,7 @@
         "d3_LoadCachedModel",
         "d3_LoadAGF"
       ],
-      "doc": "The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_LODMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way.",
+      "doc": "The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_ModelDetailMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way.",
       "src": "d3_AcquireModel.c:75"
     },
     {

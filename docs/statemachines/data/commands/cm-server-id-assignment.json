@@ -136,7 +136,7 @@
         "packet_id = server_next",
         "server_next++"
       ],
-      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:12068), cutscene id with timeGetTime stamp (command.c:12717), object ids from gm_NextObjectId (for example command.c:9136, 9231, 10978, 13049).",
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:12068), cutscene id with timeGetTime stamp (command.c:12717), object ids from gm_NextEntityId (for example command.c:9136, 9231, 10978, 13049).",
       "src": "command.c:12611"
     },
     {

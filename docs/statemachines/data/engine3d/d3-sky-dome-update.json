@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_RenderSky",
+      "function": "d3_UpdateAndRenderSky",
       "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d4f0",
@@ -29,7 +29,7 @@
       "basis": "native"
     },
     {
-      "function": "d3_ResetSkyDomeVertices",
+      "function": "d3_ResetSkyDomeNormals",
       "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLD",
       "va": "0x0045d680",
@@ -92,7 +92,7 @@
   "events": [
     {
       "id": "invalidate",
-      "label": "GOLD d3_ResetSkyDomeVertices()",
+      "label": "GOLD d3_ResetSkyDomeNormals()",
       "doc": "Marks the dome mesh for a rebuild."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d3_UpdateAndRenderSky.c:81",
+      "src": "d3_sky.c:608",
       "doc": "The dome mesh is still valid: only advance the cloud and weather layers."
     },
     {
@@ -198,14 +198,14 @@
       "calls": [
         "d3_RenderSkyLayer"
       ],
-      "src": "d3_UpdateAndRenderSky.c:103",
+      "src": "d3_sky.c:630",
       "doc": "The dome has geometry and the pass is not nested too deep: draw the sky layers back to front."
     },
     {
       "from": "layers",
       "to": "idle",
       "event": "step",
-      "src": "d3_UpdateAndRenderSky.c:103",
+      "src": "d3_sky.c:630",
       "doc": "The dome has no vertices or the call is nested inside another pass: the layers were advanced but are not drawn."
     },
     {
@@ -213,12 +213,12 @@
       "to": "idle",
       "event": "step",
       "doc": "Render state 0x88 back to 1; Z mode restored to W buffer, Z buffer or off from d3_LightingEnabled and d3_WBufferEnabled.",
-      "src": "d3_UpdateAndRenderSky.c:121"
+      "src": "d3_sky.c:647"
     }
   ],
   "notes": [
-    "GOLD d3_RenderSky (0x0045d4f0, RELOC) has the same stages but additionally requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.",
-    "The invalidate event was read from GOLD bytes (d3_ResetSkyDomeVertices): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
+    "GOLD d3_UpdateAndRenderSky (0x0045d4f0, RELOC) has the same stages but additionally requires the device (0x00633418) and hardware flag (0x00633450), wraps the layers in d3d_BeginScene and d3d_EndScene and increments d3_SceneRenderLock while drawing.",
+    "The invalidate event was read from GOLD bytes (d3_ResetSkyDomeNormals): it writes -1 to the vertex count at +0xaa8 and, when its flag argument is nonzero, refills the 6 by 8 grid of screen positions and yaw angles. No GOLDTL address is listed for that function; the GOLDTL dome keeps its count at +0xc.",
     "d3_RenderSkyLayer was read in the GOLDTL bytes up to the vertex loop: the argument checks at entry, the return of 1 for a layer with alpha 0 at 0x00458e4b, the texture and d3_SetRenderMaterialState calls, and the colour choice at 0x00458e8e. Flag bit 0 of layer+0x26 scales the dome colour bytes +8 to +0xa by the shade byte +0xb (shift right 8); otherwise the vertex colour is the layer alpha (+0x2a) over the dome colour. The vertex fill loop and the draw call were not compared instruction by instruction; they change no state of this machine.",
     "d3_RebuildSkyDomeMesh is not covered by this machine."
   ]

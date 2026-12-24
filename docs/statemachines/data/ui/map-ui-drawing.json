@@ -59,7 +59,7 @@
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c",
-      "function": "d2_AddSlotDirtyRect",
+      "function": "d2_AddDirtyRect",
       "module": "GOLD",
       "va": "0x00468ea0",
       "basis": "source"

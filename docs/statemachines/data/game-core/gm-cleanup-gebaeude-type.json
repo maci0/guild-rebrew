@@ -1,6 +1,6 @@
 {
   "id": "gm-cleanup-gebaeude-type",
-  "title": "gm_CleanupBuildingEntity type dispatcher",
+  "title": "gm_FreeGebaeude type dispatcher",
   "level": 4,
   "parent": "gm-gebaeude-lifecycle",
   "subsystem": "game-core",
@@ -8,7 +8,7 @@
   "summary": "Releases the type specific heap data of a building, then removes every reference to the building from the character slots, frees its object list and marks the record free.",
   "sources": [
     {
-      "function": "gm_CleanupBuildingEntity",
+      "function": "gm_FreeGebaeude",
       "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10017240",
@@ -43,7 +43,7 @@
   "events": [
     {
       "id": "dispatch",
-      "label": "gm_CleanupBuildingEntity(building)",
+      "label": "gm_FreeGebaeude(building)",
       "doc": "A building is torn down or the world is reset."
     }
   ],
@@ -64,7 +64,7 @@
       "id": "c-48",
       "label": "0x48..0x4a free graveyard data",
       "value": "0x48",
-      "doc": "The graves disappear with the graveyard. Calls gv_Free3Fields(+0x65)."
+      "doc": "The graves disappear with the graveyard. Calls d3sm_Destroy(+0x65)."
     },
     {
       "id": "c-4b",
@@ -135,7 +135,7 @@
       "event": "dispatch",
       "guard": "type >= 0x48 && type <= 0x4a",
       "calls": [
-        "gv_Free3Fields"
+        "d3sm_Destroy"
       ],
       "doc": "A graveyard gives back its grave field data.",
       "src": "spiel.c:4494"

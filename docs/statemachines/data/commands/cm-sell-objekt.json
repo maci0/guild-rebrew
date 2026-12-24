@@ -298,7 +298,7 @@
       "from": "src",
       "to": "dst",
       "calls": [
-        "gm_GetFieldByType",
+        "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById",
         "gm_ResolveParentEntity",
         "gm_ff_Objekt",
@@ -352,7 +352,7 @@
       "from": "dst",
       "to": "limits",
       "calls": [
-        "gm_GetFieldByType",
+        "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById",
         "gm_eval_SlotVoll",
         "gm_ResolveParentEntity",

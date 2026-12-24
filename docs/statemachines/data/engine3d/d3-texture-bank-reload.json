@@ -8,7 +8,7 @@
   "summary": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.",
   "sources": [
     {
-      "function": "d3_ReloadSceneTextureSurfaces",
+      "function": "d3_ReloadAllTextures",
       "file": "src/Develop/Units/d3/ts_texture.c",
       "module": "GOLDTL",
       "va": "0x0045cfa0",
@@ -71,7 +71,7 @@
   "events": [
     {
       "id": "reload",
-      "label": "d3_ReloadSceneTextureSurfaces(cb) / d3_ReloadAllTextures(selector, cb)",
+      "label": "d3_ReloadAllTextures(cb), GOLD (selector, cb)",
       "doc": "A scene load or a changed graphics option requires all texture surfaces to be created again."
     },
     {
@@ -157,9 +157,9 @@
         "done++"
       ],
       "calls": [
-        "d3_LoadTextureSurfaceTl"
+        "d3_LoadTextureSurface"
       ],
-      "src": "d3_ReloadSceneTextureSurfaces.c:43",
+      "src": "ts_texture.c:1905",
       "doc": "More slots remain: reload the next one and advance the loading bar."
     },
     {
@@ -171,7 +171,7 @@
         "reset_state = 0"
       ],
       "calls": [
-        "d3_LoadTextureSurfaceTl"
+        "d3_LoadTextureSurface"
       ],
       "src": "ts_texture.c:1912",
       "doc": "The last slot is reloaded: the bank is usable again."

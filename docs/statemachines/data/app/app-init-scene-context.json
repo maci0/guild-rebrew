@@ -154,7 +154,7 @@
         "main_RunFrameLoop",
         "d3_SelectSceneContext",
         "d3_LoadScene",
-        "gv_Free3Fields",
+        "d3sm_Destroy",
         "d3sm_GetSceneSuperMap",
         "d3sm_Rebuild",
         "d3_TraverseSceneObjects",

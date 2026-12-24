@@ -223,7 +223,7 @@
         "gm_ResolveEntityById",
         "gm_AllocateObjectSlot"
       ],
-      "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextObjectId, which is then incremented.",
+      "doc": "List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented.",
       "src": "spiel.c:3598"
     },
     {

@@ -105,7 +105,7 @@
     {
       "id": "base-defaults",
       "label": "Common defaults",
-      "doc": "id = next id (gm_NextObjectId on the servers, gm_NextEntityId on the clients), counter incremented. +0x25 and +0x27 = owner. +0x39 = 0x7d00, +0x3d = 100, +0x41 = 2, +0x45 = 100, +0x49 = 1.0f, +0x5c = 100, +0x95 = -1, +0xa5 = -1, +0x99 |= 1. +0x65..+0x94 zeroed. The client header names these ai_budget_allowance, wage_percent, work_intensity_level, goods_price_percent, trade_price_multiplier, condition_percent and smoke_script_id."
+      "doc": "id = next id (gm_NextEntityId), counter incremented. +0x25 and +0x27 = owner. +0x39 = 0x7d00, +0x3d = 100, +0x41 = 2, +0x45 = 100, +0x49 = 1.0f, +0x5c = 100, +0x95 = -1, +0xa5 = -1, +0x99 |= 1. +0x65..+0x94 zeroed. The client header names these ai_budget_allowance, wage_percent, work_intensity_level, goods_price_percent, trade_price_multiplier, condition_percent and smoke_script_id."
     },
     {
       "id": "pick-name",

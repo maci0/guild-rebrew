@@ -381,7 +381,7 @@
       "event": "next",
       "calls": [
         "d3_ReadObjectEvents",
-        "d3_LoadTextureSurfaceTl"
+        "d3_LoadTextureSurface"
       ],
       "doc": "Events are read from version 0x3a6c00a7. The pick mask is 0 for typed objects whose scene kind is not 2, 3 or 4 and -1 otherwise. With the resources argument set, the textures of up to three LODs are loaded.",
       "src": "rd_object.c:817"

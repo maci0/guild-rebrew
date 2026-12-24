@@ -683,7 +683,7 @@
       "calls": [
         "cm_ExFreeEntity"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a building (gm_FreeGebaeude on the client, gm_CleanupBuildingEntity on the server) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Deletes a building (gm_FreeGebaeude) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
       "src": "0x0068aa18"
     },
     {
@@ -694,7 +694,7 @@
       "calls": [
         "cm_ExFree"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a building (gm_FreeGebaeude on the client, gm_CleanupBuildingEntity on the server) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
+      "doc": "The server first applies the command to its own copy of the world (cm_ExFree), filling in ids or random seeds where clients must agree, and relays it only if that worked. Deletes a building (gm_FreeGebaeude) or a person (gm_KillSpieler) by id; an Objekt id is refused.",
       "src": "command.c:2233"
     },
     {

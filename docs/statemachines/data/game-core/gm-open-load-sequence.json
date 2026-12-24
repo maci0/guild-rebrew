@@ -57,7 +57,7 @@
     {
       "id": "seed-markets",
       "label": "Seed town markets",
-      "doc": "Log lines 'gm_Open(): enter' and 'gm_Open(): Staedte'. For each of the 5 town market tables (0x2a90 bytes each): copy two header words from the town seed block, set two counters to 1000 and copy gm_MarketDefaults (0x2a80 bytes, 85 slots of 0x80)."
+      "doc": "Log lines 'gm_Open(): enter' and 'gm_Open(): Staedte'. For each of the 5 town market tables (0x2a90 bytes each): copy two header words from the town seed block, set two counters to 1000 and copy gm_ProducerInitDataTable (0x2a80 bytes, 85 slots of 0x80)."
     },
     {
       "id": "alloc-geb-prot",

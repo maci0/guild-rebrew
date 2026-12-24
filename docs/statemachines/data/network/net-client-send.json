@@ -137,7 +137,7 @@
         "ret = 0"
       ],
       "doc": "The socket is full right now. The same bytes are tried again later.",
-      "src": "nt_FlushSend.c:30"
+      "src": "net.c:929"
     },
     {
       "from": "sending",
@@ -168,7 +168,7 @@
         "nt_RecordPacketStats"
       ],
       "doc": "The whole command went out and is counted in the statistics.",
-      "src": "nt_FlushSend.c:39"
+      "src": "net.c:938"
     },
     {
       "from": "sending",
@@ -184,7 +184,7 @@
   ],
   "notes": [
     "cm_FlushCommandQueue (command.c:2269) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
-    "nt_SentBytes grows by every send result (nt_FlushSend.c:38).",
+    "nt_SentBytes grows by every send result (net.c:937).",
     "The server build's nt_Send (net.c:557) has the same flow and is discarded at link time."
   ]
 }

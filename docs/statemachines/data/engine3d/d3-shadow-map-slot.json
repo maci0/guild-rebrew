@@ -115,7 +115,7 @@
       "guard": "eligible && free_slot && blob",
       "calls": [
         "d3_LoadOrReuseTexture",
-        "d3_LoadTextureSurfaceTl"
+        "d3_LoadTextureSurface"
       ],
       "src": "d3_UpdateNodeShadowMap.c:556",
       "doc": "A simple object (character or small prop) gets the shared round blob shadow texture named Schatten instead of its own rendered shadow. The stored light direction starts at zero, so when the texture is ready the shadow is rendered and submitted in the same update."

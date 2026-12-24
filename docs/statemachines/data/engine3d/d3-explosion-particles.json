@@ -85,7 +85,7 @@
       ],
       "returns": "0",
       "doc": "The current tick has reached start time plus duration, which ends the explosion.",
-      "src": "d3_UpdateExplosionParticles.c:60"
+      "src": "d3_tools.c:1881"
     }
   ],
   "notes": [

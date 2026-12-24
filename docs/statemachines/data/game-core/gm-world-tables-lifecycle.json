@@ -136,7 +136,7 @@
         "ret = 0",
         "tables = 4"
       ],
-      "doc": "Everything loaded. Before the tables are allocated the market seed block of every town is reset (amounts 1000 and a copy of gm_MarketDefaults). After A_Geb.dat and A_Obj.dat are read, gm_InitObjektHersteller and gm_KillAllSpieler run, the count of producible goods is added to byte +0x21 of each of the 0x58 building prototypes and the RNG is seeded from the timer. The world can now hold buildings, goods and characters.",
+      "doc": "Everything loaded. Before the tables are allocated the market seed block of every town is reset (amounts 1000 and a copy of gm_ProducerInitDataTable). After A_Geb.dat and A_Obj.dat are read, gm_InitObjektHersteller and gm_KillAllSpieler run, the count of producible goods is added to byte +0x21 of each of the 0x58 building prototypes and the RNG is seeded from the timer. The world can now hold buildings, goods and characters.",
       "src": "spiel.c:1331",
       "calls": [
         "m_alloc",
@@ -164,7 +164,7 @@
       "to": "open",
       "event": "reset-buildings",
       "calls": [
-        "gm_CleanupBuildingEntity"
+        "gm_FreeGebaeude"
       ],
       "doc": "All buildings are removed while the prototypes stay loaded, as before loading a saved game.",
       "src": "spiel.c:1462"
@@ -190,7 +190,7 @@
       ],
       "calls": [
         "gm_StartFilteredEntitySearch",
-        "gm_CleanupBuildingEntity",
+        "gm_FreeGebaeude",
         "m_FreeTracked"
       ],
       "doc": "Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer.",

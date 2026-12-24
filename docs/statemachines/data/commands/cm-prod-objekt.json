@@ -202,7 +202,7 @@
         "qty = min(want, min(by_materials, by_space))"
       ],
       "calls": [
-        "gm_GetFieldByType",
+        "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById",
         "gm_ResolveParentEntity",
         "gm_ff_Objekt",

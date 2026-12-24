@@ -110,7 +110,7 @@
       "from": "absent",
       "to": "alloc",
       "event": "create",
-      "src": "d3_CreateSnowEffect.c:74",
+      "src": "d3_tools.c:755",
       "doc": "The game creates the snowfall with an initial number of flakes."
     },
     {
@@ -145,7 +145,7 @@
         "m_alloc",
         "rand",
         "d3_LoadOrReuseTexture",
-        "d3_LoadTextureSurfaceTl"
+        "d3_LoadTextureSurface"
       ],
       "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
       "src": "d3_tools.c:760"
@@ -154,7 +154,7 @@
       "from": "alive",
       "to": "alive",
       "event": "set-options",
-      "src": "d3_SetSnowEffectOptions.c:61",
+      "src": "d3_tools.c:943",
       "doc": "The weather code changes how much snow falls and how the wind pushes it."
     },
     {
