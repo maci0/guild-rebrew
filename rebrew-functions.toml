@@ -76165,13 +76165,14 @@ updated_by = "test"
 ["GOLD.0x004478e0"]
 size = 1400
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:53:30+00:00"
-file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_SelectSceneContext"
 symbol = "_d3_SelectSceneContext"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
 ["GOLD.0x004478e0".verification]
 source_hash = "0b7257d6d11ffca7a7224bf91c4b7ca409dc46a1bd62f3b7beeff8581442e5f5"
@@ -76276,13 +76277,14 @@ updated_by = "test"
 ["GOLD.0x00447e60"]
 size = 264
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:40:29+00:00"
-file = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_DisposeSceneContext"
 symbol = "_d3_DisposeSceneContext"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
 ["GOLD.0x00447e60".verification]
 source_hash = "b7e077fae46c07dc54235fd28b4a1bf0ef82f55e78245c56cc7466ab8b5d5849"
@@ -76382,12 +76384,13 @@ updated_by = "test"
 size = 95
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_RefreshObjectEffects.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_RefreshObjectEffects"
 symbol = "_d3_RefreshObjectEffects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RefreshObjectEffects.c"
 
 ["GOLD.0x00447f70".verification]
 source_hash = "da38ef890e0b2705d357f8ccf57288d7e8c9ae913b9944f46cfdbbe809ebacf0"
@@ -76479,13 +76482,14 @@ kind = "FUNCTION"
 ["GOLD.0x00447fd0"]
 size = 516
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T22:40:39+00:00"
-file = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_MoveObjectToScene"
 symbol = "_d3_MoveObjectToScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
 ["GOLD.0x00447fd0".verification]
 source_hash = "7a3a112402946bd05e9e0ccaf7b6b49e8250f93b0adb98791c5f4cfe793dc809"
@@ -76579,12 +76583,13 @@ kind = "FUNCTION"
 size = 18
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_ReleaseSceneResource"
 symbol = "_d3_ReleaseSceneResource"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
 
 ["GOLD.0x004481e0".verification]
 source_hash = "62da05cb43e9df66edfefda0a1454c2b6a0a4c96d5fa177fc30c3e54c1ce2fba"
@@ -76677,12 +76682,13 @@ kind = "FUNCTION"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneResource.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_CreateSceneResource"
 symbol = "_d3_CreateSceneResource"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
 ["GOLD.0x00448200".verification]
 source_hash = "616071117a2e30ce0916282347800ca2a25026724a77f477ddbbe3cdd68b4714"
@@ -76786,13 +76792,14 @@ kind = "FUNCTION"
 ["GOLD.0x00448270"]
 size = 711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T01:53:42+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneResource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_DrawRotatedTextureQuad"
 symbol = "_d3_DrawRotatedTextureQuad"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
 ["GOLD.0x00448270".verification]
 source_hash = "616071117a2e30ce0916282347800ca2a25026724a77f477ddbbe3cdd68b4714"
@@ -402716,13 +402723,14 @@ measured_at = "2026-12-22T17:23:04+00:00"
 ["GOLDDE.0x004478e0"]
 size = 1400
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:24:28+00:00"
-file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_SelectSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_SelectSceneContext"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
 ["GOLDDE.0x004478e0".verification]
 source_hash = "0b7257d6d11ffca7a7224bf91c4b7ca409dc46a1bd62f3b7beeff8581442e5f5"
@@ -402755,13 +402763,14 @@ updated_by = "test"
 ["GOLDDE.0x00447e60"]
 size = 264
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_DisposeSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_DisposeSceneContext"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
 ["GOLDDE.0x00447e60".verification]
 source_hash = "b7e077fae46c07dc54235fd28b4a1bf0ef82f55e78245c56cc7466ab8b5d5849"
@@ -402788,13 +402797,14 @@ measured_at = "2026-12-22T17:23:28+00:00"
 ["GOLDDE.0x00447f70"]
 size = 95
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_RefreshObjectEffects.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_RefreshObjectEffects"
 kind = "FUNCTION"
 symbol = "_d3_RefreshObjectEffects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RefreshObjectEffects.c"
 
 ["GOLDDE.0x00447f70".verification]
 source_hash = "da38ef890e0b2705d357f8ccf57288d7e8c9ae913b9944f46cfdbbe809ebacf0"
@@ -402821,13 +402831,14 @@ measured_at = "2026-12-22T17:23:34+00:00"
 ["GOLDDE.0x00447fd0"]
 size = 516
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_MoveObjectToScene"
 kind = "FUNCTION"
 symbol = "_d3_MoveObjectToScene"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
 ["GOLDDE.0x00447fd0".verification]
 source_hash = "7a3a112402946bd05e9e0ccaf7b6b49e8250f93b0adb98791c5f4cfe793dc809"
@@ -402854,13 +402865,14 @@ measured_at = "2026-12-22T17:24:00+00:00"
 ["GOLDDE.0x004481e0"]
 size = 18
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_ReleaseSceneResource"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseSceneResource"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResource.c"
 
 ["GOLDDE.0x004481e0".verification]
 source_hash = "62da05cb43e9df66edfefda0a1454c2b6a0a4c96d5fa177fc30c3e54c1ce2fba"
@@ -402887,13 +402899,14 @@ measured_at = "2026-12-22T17:23:42+00:00"
 ["GOLDDE.0x00448200"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneResource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_CreateSceneResource"
 kind = "FUNCTION"
 symbol = "_d3_CreateSceneResource"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
 ["GOLDDE.0x00448200".verification]
 source_hash = "616071117a2e30ce0916282347800ca2a25026724a77f477ddbbe3cdd68b4714"
@@ -402920,13 +402933,14 @@ measured_at = "2026-12-24T12:02:45+00:00"
 ["GOLDDE.0x00448270"]
 size = 711
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T04:24:26+00:00"
-file = "src/Develop/Units/d3/d3_CreateSceneResource.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_DrawRotatedTextureQuad"
 kind = "FUNCTION"
 symbol = "_d3_DrawRotatedTextureQuad"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CreateSceneResource.c"
 
 ["GOLDDE.0x00448270".verification]
 source_hash = "616071117a2e30ce0916282347800ca2a25026724a77f477ddbbe3cdd68b4714"
@@ -562504,13 +562518,13 @@ size = 1223
 status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 updated_by = "rehome"
-updated_at = "2026-12-24T19:01:41+00:00"
-file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_SelectSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_SelectSceneContext"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
+moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
 ["GOLDDETL.0x0043b720".verification]
 source_hash = "ef65e340867a216ad79d84ed32cf8ea3d6d2eddb0a811e9ea89e9b28aa3a07c7"
@@ -562537,13 +562551,14 @@ measured_at = "2026-12-22T19:59:23+00:00"
 ["GOLDDETL.0x0043bbf0"]
 size = 269
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_DisposeSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_DisposeSceneContext"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
 ["GOLDDETL.0x0043bbf0".verification]
 source_hash = "b7e077fae46c07dc54235fd28b4a1bf0ef82f55e78245c56cc7466ab8b5d5849"
@@ -562570,13 +562585,14 @@ measured_at = "2026-12-22T17:23:44+00:00"
 ["GOLDDETL.0x0043bd00"]
 size = 74
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_TransferObjectSceneCallback"
 kind = "FUNCTION"
 symbol = "_d3_TransferObjectSceneCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
 
 ["GOLDDETL.0x0043bd00".verification]
 source_hash = "0b0a5661c8eabcc4d4ad56e711680dd21472a69203fd626c8b1c595bd992b222"
@@ -562603,13 +562619,14 @@ measured_at = "2026-12-22T22:06:58+00:00"
 ["GOLDDETL.0x0043bd50"]
 size = 507
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 name = "d3_MoveObjectToScene"
 kind = "FUNCTION"
 symbol = "_d3_MoveObjectToScene"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
 ["GOLDDETL.0x0043bd50".verification]
 source_hash = "7a3a112402946bd05e9e0ccaf7b6b49e8250f93b0adb98791c5f4cfe793dc809"
@@ -763665,13 +763682,13 @@ status = "RELOC"
 blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 note = "Goal70 native-only role mapping: Universe state selection and save/restore. Rejects signed indices >=64, short-circuits the same current index, snapshots current universe lists/terrain/render state into the indexed row, restores the selected row and global pointer/index, and updates camera/shadow/cache state. Negative indices are not rejected by the entry guard; no lower-bound validation is invented. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1223 bytes, inventory span 1232 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x4478e0 (1400 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
 updated_by = "rehome"
-updated_at = "2026-12-24T19:01:41+00:00"
+updated_at = "2026-12-24T19:07:29+00:00"
 name = "d3_SelectSceneContext"
-file = "src/Develop/Units/d3/d3_SelectSceneContext.c"
+file = "src/Develop/Units/d3/d3_interface.c"
 symbol = "_d3_SelectSceneContext"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c"
+moved_from = "src/Develop/Units/d3/d3_SelectSceneContext.c"
 
 ["GOLDTL.0x004432d0".verification]
 source_hash = "ef65e340867a216ad79d84ed32cf8ea3d6d2eddb0a811e9ea89e9b28aa3a07c7"
@@ -763711,12 +763728,13 @@ updated_by = "test"
 size = 269
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 symbol = "_d3_DisposeSceneContext"
 kind = "FUNCTION"
 name = "d3_DisposeSceneContext"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DisposeSceneContext.c"
 
 ["GOLDTL.0x004437a0".verification]
 source_hash = "b7e077fae46c07dc54235fd28b4a1bf0ef82f55e78245c56cc7466ab8b5d5849"
@@ -763756,12 +763774,13 @@ updated_by = "verify"
 size = 74
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 symbol = "_d3_TransferObjectSceneCallback"
 kind = "FUNCTION"
 name = "d3_TransferObjectSceneCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransferObjectSceneCallback.c"
 
 ["GOLDTL.0x004438b0".verification]
 source_hash = "0b0a5661c8eabcc4d4ad56e711680dd21472a69203fd626c8b1c595bd992b222"
@@ -763789,12 +763808,13 @@ measured_at = "2026-12-22T22:06:37+00:00"
 size = 507
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
+updated_at = "2026-12-24T19:07:29+00:00"
+file = "src/Develop/Units/d3/d3_interface.c"
 symbol = "_d3_MoveObjectToScene"
 kind = "FUNCTION"
 name = "d3_MoveObjectToScene"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MoveObjectToScene.c"
 
 ["GOLDTL.0x00443900".verification]
 source_hash = "7a3a112402946bd05e9e0ccaf7b6b49e8250f93b0adb98791c5f4cfe793dc809"
@@ -1372650,14 +1372670,6 @@ evidence = "Shared definition with GOLDTL. Gold inline cores in the function bod
 source_hash = "8ab7d0451be723c7dc9fd14e3814ee03f84bf861e852fc2cd505cb3e6f94334b"
 evidence = "The German GildeGold.exe body at 0x004b2ed0 equals Gold 0x004b2ed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4b2f19, 0x4b2f48, 0x4b3011, 0x4b3059, 0x4b30a1, 0x4b3130, 0x4b3224, 0x4b3259. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
 
-[source.definitions."src/Develop/Units/d3/d3_SelectSceneContext.c".d3_SelectSceneContext.GOLD]
-source_hash = "6e8ce74aaef23d57a6612c6fc0e1deef1e1131b9d26861ee1562a5af9f5acb5f"
-evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
-
-[source.definitions."src/Develop/Units/d3/d3_SelectSceneContext.c".d3_SelectSceneContext.GOLDDE]
-source_hash = "6e8ce74aaef23d57a6612c6fc0e1deef1e1131b9d26861ee1562a5af9f5acb5f"
-evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
-
 [source.definitions."src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c".d3_SetIdentityMatrix4x4.GOLD]
 source_hash = "fa749daf6d42fa97108493b670f33c78c3e9b1df01a4fc6d12bf0c615f99787f"
 evidence = "native 0x45450d..0x45452f is the reviewed fixed-EBX fill core (destination from [ebp+8], count from [ebp-4]; LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX then rep stosb/stosd/stosb), which MSVC6 memset never emits; same reviewed inline fill exception as fcn_00424420 and fcn_00423e10"
@@ -1373344,14 +1373356,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3_CreateHardwareTexture.c".d3_CreateHardwareTexture.GOLDDE]
 source_hash = "981c7422ec5ff20c71c5198c1df93fc8ee36f06ac2df2bc9ab48088fbdee2c50"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4613f2, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateSceneResource.c".d3_DrawRotatedTextureQuad.GOLD]
-source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d3/d3_CreateSceneResource.c".d3_DrawRotatedTextureQuad.GOLDDE]
-source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSceneTexture.c".d3_CreateSceneTexture.GOLD]
 source_hash = "0bd9f3352c181da239e0ba132f351b4ef67779a79ea92586115d15d147883c65"
@@ -1374054,6 +1374058,22 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3/d3_LoadOrReuseTexture.c".d3_LoadOrReuseTexture.GOLDDE]
 source_hash = "300c881f4badb40c073b291446ea338e776c72a9bddb86ee599ab727252581b8"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x46073a, 0x460928, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLD]
+source_hash = "6e8ce74aaef23d57a6612c6fc0e1deef1e1131b9d26861ee1562a5af9f5acb5f"
+evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_SelectSceneContext.GOLDDE]
+source_hash = "6e8ce74aaef23d57a6612c6fc0e1deef1e1131b9d26861ee1562a5af9f5acb5f"
+evidence = "The German GildeGold.exe body at 0x004478e0 equals Gold 0x004478e0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x447a47, 0x447ab0, 0x447c78, 0x447cb0. The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after the Wave 106 Batch 4 statement edits in 80aaeb99f: no __asm instruction changed. Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed, the fixed addresses are now symbols."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLD]
+source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_interface.c".d3_DrawRotatedTextureQuad.GOLDDE]
+source_hash = "58d52095804e51c1946f0ed8b753f0c7e4be7c43f14d7554ff0bcfbd393b36d3"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x448345, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy). Rechecked 2026-12-23 after merging PR #56: the C around the block changed; no __asm instruction changed."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

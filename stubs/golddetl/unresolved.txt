@@ -525,7 +525,7 @@ d3_RenderProjectedShadow.c.obj : error LNK2001: unresolved external symbol _d3_I
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_MegaCamera
 d3_LoadScene.c.obj : error LNK2001: unresolved external symbol _d3_CurrentLightingPreset
 d3_RenderFloorCellWater.c.obj : error LNK2001: unresolved external symbol _d3_SceneLightingVec
-d3_DisposeSceneContext.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
+d3_interface.c.obj : error LNK2001: unresolved external symbol _d3_UniverseStateFlags
 d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTailSentinel
 d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
