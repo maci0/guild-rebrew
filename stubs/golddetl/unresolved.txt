@@ -831,7 +831,6 @@ gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_Sky
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_SkyLayer0ParamBlend
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_SkyLayers
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _gm_TownWeatherChance
-gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _gm_SnowProbability
 gm_UseSpecialObject.c.obj : error LNK2001: unresolved external symbol _g_7f4c0a
 gm_UseSpecialObject.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeMinute
 gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_EntityTurnEventHandlers

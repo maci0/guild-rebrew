@@ -11801,8 +11801,6 @@ gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_Sky
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _d3_SkyLayers
 d3_UpdateWeatherAndSkyBlend.c.obj : error LNK2001: unresolved external symbol _d3_SkyLayers
 gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _gm_TownWeatherChance
-gm_UpdateWeatherAndSky.c.obj : error LNK2001: unresolved external symbol _gm_SnowProbability
-d3_UpdateLightningAndThunder.c.obj : error LNK2001: unresolved external symbol _gm_SnowProbability
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_WinterAmbientColorPresets
 d3_ApplySceneLightingPreset.c.obj : error LNK2001: unresolved external symbol _d3_SummerAmbientColorPresets
 gm_UpdateDaylightSchedule.c.obj : error LNK2001: unresolved external symbol _gm_DaylightScheduleTable
