@@ -800,7 +800,7 @@ extern float d3_DefaultMaterialDiffuseG;
 extern float d3_DefaultMaterialDiffuseR;
 extern int d3_DefaultMipLevels;
 extern float d3_DefaultParticleColor[4];
-extern int d3_DefaultRenderStateFlags;
+extern int d3_DefaultRenderStateFlags[];
 extern int d3_DirLightCount;
 extern float d3_DirLightPowerScale;
 extern void* d3_Direct3D8;

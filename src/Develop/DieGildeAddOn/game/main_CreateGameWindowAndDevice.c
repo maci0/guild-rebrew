@@ -167,8 +167,8 @@ int main_CreateGameWindowAndDevice(int mode)
 		g.far_plane = 12000.0f;
 		d3_ModelDetailMode = 2;
 		g.focal_length = 512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth);
-		((unsigned char*) &d3_DefaultRenderStateFlags)[1] =
-			(((unsigned char*) &d3_DefaultRenderStateFlags)[1] & 0xf9) | 1;
+		((unsigned char*) d3_DefaultRenderStateFlags)[1] =
+			(((unsigned char*) d3_DefaultRenderStateFlags)[1] & 0xf9) | 1;
 		if (d3_Init(&g, main_GameWindow, *(int*) main_AppInstance)) {
 			d3_CreateSceneCameras();
 			while (ShowCursor(0) > 0)

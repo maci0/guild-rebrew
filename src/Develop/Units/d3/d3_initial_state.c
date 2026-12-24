@@ -56,10 +56,11 @@ char d3snd_AmbientSampleNames[6][25] =
 const unsigned int d3_TextureFramePeriods[10] = {15, 13, 11, 9, 8, 7, 5, 3, 2, 1};
 int d3snd_SourceCount = 10;
 unsigned int d3_AnimCacheBudget = 0x400000;
+/* Flag bits, fill mode and, in Gold, the largest mip filter (D3D_RENDER_OPTIONS). */
 #ifdef REBREW_GOLD
-int d3_DefaultRenderStateFlags = 350;
+int d3_DefaultRenderStateFlags[3] = {350, 3, 2};
 #else
-int d3_DefaultRenderStateFlags = 7;
+int d3_DefaultRenderStateFlags[2] = {7, 3};
 #endif
 int d3_ActiveFogPaletteIndex = -1;
 float d3_FogDistanceScale = 1.0f;
