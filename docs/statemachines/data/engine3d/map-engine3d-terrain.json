@@ -9,27 +9,23 @@
   "sources": [
     {
       "function": "d3_UpdateDaylightPhase",
-      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
       "module": "GOLDTL",
       "va": "0x0052a960",
       "basis": "source"
     },
     {
       "function": "d3_ApplyLightFlicker",
-      "file": "src/Develop/Units/d3/d3_ApplyLightFlicker.c",
       "module": "GOLD",
       "va": "0x00451f00",
       "basis": "native"
     },
     {
       "function": "d3_SelectFloorChunkLod",
-      "file": "src/Develop/Units/d3/d3_SelectFloorChunkLod.c",
       "module": "GOLDTL",
       "va": "0x0043bc30",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_BuildFloorTileTextures.c",
       "function": "d3_BuildFloorTileTextures",
       "module": "GOLD",
       "va": "0x00446180",
@@ -38,28 +34,24 @@
     },
     {
       "function": "d3_UpdateWeatherAndSkyBlend",
-      "file": "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c",
       "module": "GOLD",
       "va": "0x005301d0",
       "basis": "source"
     },
     {
       "function": "d3sm_GetSceneSuperMap",
-      "file": "src/Develop/Units/d3/d3sm_supermaps.c",
       "module": "GOLDTL",
       "va": "0x004026f0",
       "basis": "source"
     },
     {
       "function": "d3_UpdateAndRenderSky",
-      "file": "src/Develop/Units/d3/d3_sky.c",
       "module": "GOLDTL",
       "va": "0x00459530",
       "basis": "source"
     },
     {
       "function": "d3_UpdateSunRays",
-      "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
       "module": "GOLDTL",
       "va": "0x00418860",
       "status": "RELOC",
@@ -67,14 +59,12 @@
     },
     {
       "function": "d3_UpdateSceneDetailLevel",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneDetailLevel.c",
       "module": "GOLDTL",
       "va": "0x00516de0",
       "basis": "source"
     },
     {
       "function": "d3sm_GetCellMaterial",
-      "file": "src/Develop/Units/d3/d3sm_GetCellMaterial.c",
       "module": "GOLDTL",
       "va": "0x0045a2e0",
       "status": "RELOC",
@@ -82,7 +72,6 @@
     },
     {
       "function": "d3_UpdateTerrainSeasonTextures",
-      "file": "src/Develop/Units/d3/d3_UpdateTerrainSeasonTextures.c",
       "module": "GOLDTL",
       "va": "0x00516040",
       "basis": "source"

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 350" width="576" height="350" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-slot-tile" data-body="0 74 576 276">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 350" width="576" height="350" role="img" aria-labelledby="t d" data-machine="ui-d2-produktion-slot-tile" data-key="ef01f4d86b1d" data-body="0 74 576 276">
 <title id="t">Produktion slot tile elements</title><desc id="d">Lifetime of the GUI elements of one stock tile in the Produktion (production) and trade grids. While the slot holds an item type the missing elements are created and refreshed; when the type is 0 every element is destroyed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

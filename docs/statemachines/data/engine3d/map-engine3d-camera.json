@@ -8,7 +8,6 @@
   "summary": "Camera and view: the 6 machines of this part of the game and what activates them. The player or a script moves the camera, and the matching machine takes over.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/StartObjectTransformAnimation.c",
       "function": "StartObjectTransformAnimation",
       "module": "GOLDTL",
       "va": "0x00412d30",
@@ -16,7 +15,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_AdjustCameraHeight.c",
       "function": "d3_AdjustCameraHeight",
       "module": "GOLDTL",
       "va": "0x0052ad70",
@@ -24,7 +22,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
       "function": "d3_HandleDebugCameraHotkeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
@@ -33,13 +30,11 @@
     },
     {
       "function": "d3_UpdateCameraController",
-      "file": "src/Develop/Units/d3/d3_UpdateCameraController.c",
       "module": "GOLDTL",
       "va": "0x0052c9b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_interface.c",
       "function": "d3_SelectSceneContext",
       "module": "GOLDTL",
       "va": "0x004432d0",
@@ -48,7 +43,6 @@
     },
     {
       "function": "d3_ResetWorldSceneState",
-      "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
       "module": "GOLDTL",
       "va": "0x00516f60",
       "basis": "source"

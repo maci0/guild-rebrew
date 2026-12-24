@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a0.c",
       "function": "he_UpdateEvent0a0",
       "module": "GOLDTL",
       "va": "0x0057cbc0",
@@ -84,7 +83,7 @@
       "to": "s0",
       "event": "step",
       "guard": "!cmd_done",
-      "src": "he_UpdateEvent0a0.c:42",
+      "src": "he_UpdateEvent0a0:14",
       "doc": "The previous state change has not been confirmed by the server yet, so the show does not start."
     },
     {
@@ -103,14 +102,14 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found.",
-      "src": "he_UpdateEvent0a0.c:82"
+      "src": "he_UpdateEvent0a0:54"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "step",
       "guard": "!cmd_done || hold",
-      "src": "he_UpdateEvent0a0.c:42",
+      "src": "he_UpdateEvent0a0:14",
       "doc": "The state change is still unconfirmed or the record is on hold: the bonus waits."
     },
     {
@@ -122,14 +121,14 @@
         "cm_SendSetHE"
       ],
       "doc": "The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1).",
-      "src": "he_UpdateEvent0a0.c:87"
+      "src": "he_UpdateEvent0a0:59"
     },
     {
       "from": "end",
       "to": "end",
       "event": "step",
       "guard": "!cmd_done",
-      "src": "he_UpdateEvent0a0.c:42",
+      "src": "he_UpdateEvent0a0:14",
       "doc": "The end request has not been confirmed yet."
     },
     {
@@ -139,18 +138,18 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a0.c:45",
+      "src": "he_UpdateEvent0a0:17",
       "doc": "The performance is over and its record is removed."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateEvent0a0.c:44",
+      "src": "he_UpdateEvent0a0:16",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],
   "notes": [
-    "Start handler he_InitEvent0a0 (he_RegisterZigeunerHandlers.c:23) belongs to another part."
+    "Start handler he_InitEvent0a0 (he_RegisterZigeunerHandlers:6) belongs to another part."
   ]
 }

@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 Empty | fill | `spawn` | Command id stored | Line 83 for +0xb4, line 84 for +0xb8. |  | `amt_SpawnOfficeCandidate` | `he_RunDailyCouncilEvent.c:85` |
-| 1 | Command id stored | poll | `status == 1` | -1 Empty | Lines 90-94 for +0xb4, 106-110 for +0xb8. | `applied++` | `cm_GetCommandResult` `amt_PurchaseOfficeApplication` | `he_RunDailyCouncilEvent.c:96` |
-| 2 | Command id stored | poll | `status == 2` | -1 Empty | Failed spawn: slot cleared without an application (line 97, line 113). |  |  | `he_RunDailyCouncilEvent.c:99` |
-| 3 | Command id stored | poll | `status == 0` | Command id stored | Still running: the slot keeps its id and the event stays in state 1. |  |  | `he_RunDailyCouncilEvent.c:91` |
+| 0 | -1 Empty | fill | `spawn` | Command id stored | he_RunDailyCouncilEvent:42 for +0xb4, he_RunDailyCouncilEvent:43 for +0xb8. |  | `amt_SpawnOfficeCandidate` | `he_RunDailyCouncilEvent:42` |
+| 1 | Command id stored | poll | `status == 1` | -1 Empty | he_RunDailyCouncilEvent:49-53 for +0xb4, 106-110 for +0xb8. | `applied++` | `cm_GetCommandResult` `amt_PurchaseOfficeApplication` | `he_RunDailyCouncilEvent:53` |
+| 2 | Command id stored | poll | `status == 2` | -1 Empty | Failed spawn: slot cleared without an application (he_RunDailyCouncilEvent:56, he_RunDailyCouncilEvent:72). |  |  | `he_RunDailyCouncilEvent:56` |
+| 3 | Command id stored | poll | `status == 0` | Command id stored | Still running: the slot keeps its id and the event stays in state 1. |  |  | `he_RunDailyCouncilEvent:48` |
 
 ## Events
 
@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `spawn` | input | bool | 1 |  | Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:3122) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty. |
+| `spawn` | input | bool | 1 |  | Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (amt_SpawnOfficeCandidate:8) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty. |
 | `status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus(slot). |
 | `applied` | output | int | 0 |  | amt_PurchaseOfficeApplication calls made for this slot. |
 

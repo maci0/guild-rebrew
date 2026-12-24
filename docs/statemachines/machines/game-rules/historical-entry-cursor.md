@@ -44,21 +44,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Next entry pending | advance | `found && !is_last` | Next entry pending | The pending person becomes the current one and the next list entry becomes pending. |  |  | `gm_AdvanceHistoricalEntry.c:22` |
-| 1 | Next entry pending | advance | `found && is_last` | List exhausted | The last person of the list becomes the current one. Nothing is pending any more. |  |  | `gm_AdvanceHistoricalEntry.c:25` |
-| 2 | Next entry pending | advance |  | Next entry pending | The pending id is not in the list, so nothing changes. |  |  | `gm_AdvanceHistoricalEntry.c:18` |
-| 3 | List exhausted | advance |  | List exhausted | With pending id -1 no entry matches and the cursor stays where it is. |  |  | `gm_AdvanceHistoricalEntry.c:18` |
-| 4 | any state | reset |  | Next entry pending | The first historical person of each list becomes pending; nobody is current yet after the table load. |  |  | `gm_historical_table.c:27` |
-| 5 | any state | load-save | `saved_pending` | Next entry pending | The savegame continues the list where it stopped. |  |  | `ls_LoadHighOfficeTargets.c:16` |
-| 6 | any state | load-save |  | List exhausted | The savegame holds -1 as pending id or could not be read, so no further historical person appears. |  |  | `ls_LoadHighOfficeTargets.c:12` |
-| 7 | any state | load-failed |  | List exhausted | The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there. |  |  | `gm_historical_table.c:25` |
-| 8 | any state | free |  | List exhausted | The lists are gone, so the cursor is cleared. |  |  | `gm_FreeHistoricalTable.c:30` |
+| 0 | Next entry pending | advance | `found && !is_last` | Next entry pending | The pending person becomes the current one and the next list entry becomes pending. |  |  | `gm_AdvanceHistoricalEntry:9` |
+| 1 | Next entry pending | advance | `found && is_last` | List exhausted | The last person of the list becomes the current one. Nothing is pending any more. |  |  | `gm_AdvanceHistoricalEntry:12` |
+| 2 | Next entry pending | advance |  | Next entry pending | The pending id is not in the list, so nothing changes. |  |  | `gm_AdvanceHistoricalEntry:5` |
+| 3 | List exhausted | advance |  | List exhausted | With pending id -1 no entry matches and the cursor stays where it is. |  |  | `gm_AdvanceHistoricalEntry:5` |
+| 4 | any state | reset |  | Next entry pending | The first historical person of each list becomes pending; nobody is current yet after the table load. |  |  | `gm_LoadHistoricalTable:12` |
+| 5 | any state | load-save | `saved_pending` | Next entry pending | The savegame continues the list where it stopped. |  |  | `ls_LoadHighOfficeTargets:9` |
+| 6 | any state | load-save |  | List exhausted | The savegame holds -1 as pending id or could not be read, so no further historical person appears. |  |  | `ls_LoadHighOfficeTargets:5` |
+| 7 | any state | load-failed |  | List exhausted | The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there. |  |  | `gm_LoadHistoricalTable:10` |
+| 8 | any state | free |  | List exhausted | The lists are gone, so the cursor is cleared. |  |  | `gm_FreeHistoricalTable:15` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity (lines 131 and 146). |
+| `advance` | gm_AdvanceHistoricalEntry() | A historical person was just created by amt_InitRulerEntity:74,89. |
 | `reset` | gm_LoadHistoricalTable() or gm_ResetHistoricalCursors() | The historical lists are loaded successfully at start-up, or a new game is started from the main menu or the status button: both pending ids are set to the first key of their list. |
 | `load-save` | ls_LoadHighOfficeTargets(stream) | A savegame is loaded: the current and pending ids of both cursors are read from it. A read error sets all of them to -1. |
 | `load-failed` | historical table load fails | ai_LoadHistoricalDfn returns nonzero at start-up. |
@@ -85,6 +85,6 @@ stateDiagram-v2
 
 ## Notes
 
-- gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (lines 17 to 26 of its file).
+- gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (gm_AdvanceRulerHistoricalEntry:5-14).
 - In Gold the two functions are named gm_AdvanceHistoricalEntry (0x004adec0) and gm_AdvanceRulerHistoricalEntry (0x004ade60). The globals pair them: Primary uses count 0x00600f40, list 0x00600f48 and ids 0x006f0710/0x006f0714, laid out like the GoldTL office cursor (0x0067fba8, 0x0067fbb0, 0x007728c0/0x007728c4), while Secondary uses 0x00600f44, 0x00600f4c and 0x006f0718/0x006f071c like the GoldTL ruler cursor (0x0067fbac, 0x0067fbb4, 0x007728c8/0x007728cc). Primary is the office cursor, Secondary the ruler cursor.
-- The first pending id is written by gm_LoadHistoricalTable (gm_historical_table.c:27-28, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (d2_AddStatusTextButton.c:642, d2_AddStatusTextButton.c:254), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders.c:31-40).
+- The first pending id is written by gm_LoadHistoricalTable (gm_LoadHistoricalTable:12-13, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue:178, GOLD.main_Menue:179), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders:16-25).

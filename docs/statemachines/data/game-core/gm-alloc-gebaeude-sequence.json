@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x100174d0",
       "basis": "source"
     },
     {
       "function": "gm_AllocGebaeude",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x005043d0",
       "status": "RELOC",
@@ -24,21 +22,18 @@
     },
     {
       "function": "gm_SetBuildingWorkerLimits",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00504300",
       "basis": "source"
     },
     {
       "function": "gm_AllocBuildingDefaults",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10017330",
       "basis": "source"
     },
     {
       "function": "gm_SetupEntityQuery",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00504b30",
       "basis": "source"
@@ -157,7 +152,7 @@
         "ret = 0"
       ],
       "doc": "The building cannot be created because the tables are missing or the building table is full.",
-      "src": "spiel.c:5004"
+      "src": "gm_AllocGebaeude:278"
     },
     {
       "from": "find-slot",
@@ -167,7 +162,7 @@
         "gm_SearchStruct"
       ],
       "doc": "A free record was found and becomes the new building.",
-      "src": "spiel.c:5008"
+      "src": "gm_AllocGebaeude:282"
     },
     {
       "from": "base-defaults",
@@ -178,7 +173,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "The client calls hp_AddProdSetting here when the owner slot's state byte is 6 (0x005044c6).",
-      "src": "spiel.c:4781"
+      "src": "gm_AllocGebaeude:55"
     },
     {
       "from": "base-defaults",
@@ -186,7 +181,7 @@
       "event": "step",
       "guard": "!is_client",
       "doc": "Servers have no display names, so they go straight to creating the building's contents.",
-      "src": "spiel.c:5037"
+      "src": "gm_AllocGebaeude:311"
     },
     {
       "from": "pick-name",
@@ -196,7 +191,7 @@
         "gm_RandomMod"
       ],
       "doc": "The building has its display name, a random unused one from the prototype's list when there is one.",
-      "src": "spiel.c:4859"
+      "src": "gm_AllocGebaeude:133"
     },
     {
       "from": "components",
@@ -207,7 +202,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "All rooms and loose objects exist. Next the game records which object represents the building's interior.",
-      "src": "spiel.c:5114"
+      "src": "gm_AllocGebaeude:388"
     },
     {
       "from": "interior-object",
@@ -223,14 +218,14 @@
         "gm_CheckEntityType"
       ],
       "doc": "The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here.",
-      "src": "spiel.c:5149"
+      "src": "gm_AllocGebaeude:423"
     },
     {
       "from": "type-init",
       "to": "limits-and-goods",
       "event": "step",
       "doc": "The kind specific fields are set.",
-      "src": "spiel.c:5166"
+      "src": "gm_AllocGebaeude:440"
     },
     {
       "from": "limits-and-goods",
@@ -246,12 +241,12 @@
         "gm_InitBuildingStartingGoods"
       ],
       "doc": "Worker and storage limits are copied from the prototype and the building receives its starting goods.",
-      "src": "spiel.c:5253"
+      "src": "gm_AllocGebaeude:527"
     }
   ],
   "notes": [
     "The GOLDTL bytes of gm_AllocGebaeude at 0x005043d0 were read: the call order (gm_SearchStruct, hp_AddProdSetting, gm_RandomMod, gm_AllocObjekt, gm_AllocRaum, gm_QueryEntities, gm_NextEntityQueryMatch, gm_SetupEntityQuery, gm_CheckEntityType, the switch, gm_SetBuildingWorkerLimits, gm_GetBuildingTypeCategory, gm_InitBuildingStartingGoods) and the field stores agree with the C body. The name loop between 0x005044fb and 0x0050469b was checked only for its calls and strings, not instruction by instruction.",
     "gm_AllocGebaeude: GOLD 0x00501580, GOLDDE 0x00501580, GOLDTL 0x005043d0, GOLDDETL 0x004ef750, SERVER 0x100174d0 and SERVERDE 0x10015c30.",
-    "gm_SetupEntityQuery returns object 0xfd for indoor types, object 0x54 for prototype category 4, else the first kind 2 object that is not 0xfd (spiel.c:5337)."
+    "gm_SetupEntityQuery returns object 0xfd for indoor types, object 0x54 for prototype category 4, else the first kind 2 object that is not 0xfd (gm_SetupEntityQuery:1)."
   ]
 }

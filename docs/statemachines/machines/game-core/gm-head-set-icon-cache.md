@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | head[0] = 255 | lookup |  | Searching icon names | The first portrait request for this set starts the search. ch_AssignHeadIcon builds one name per head, or the shorter _HEAD<i>_ICON.bmp form for the zigeunermeister set. |  |  | `ch_AssignHeadIcon.c:209` |
-| 1 | head[0] = 255 | resolve |  | Searching icon names | Head set selection starts the search. This routine tries the long name first and the short name second for every head. |  |  | `gm_ResolveHeadSetIcons.c:24` |
-| 2 | Searching icon names | automatic | `found_count > 0` | head[0] < 255 | At least the first head icon exists, so the set is marked as resolved with its found icons. | `head0 = 0`<br>`n = found_count` |  | `ch_AssignHeadIcon.c:228` |
-| 3 | Searching icon names | automatic | `found_count == 0` | head[0] = 255 | The first head icon is missing, so the set stays unresolved and is searched again next time; a portrait request then gets the default portrait 0x639 (ch_AssignHeadIcon.c:244). | `head0 = 255`<br>`n = 0`<br>`icon = 0x639` |  | `ch_AssignHeadIcon.c:222` |
-| 4 | head[0] < 255 | lookup | `n > 0` | head[0] < 255 | The person gets one of the cached faces, chosen by his seed. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index. | `icon = 0x639 + seed % n` |  | `ch_AssignHeadIcon.c:240` |
-| 5 | head[0] < 255 | resolve |  | head[0] < 255 | The icons are already known, so nothing is searched. |  |  | `gm_ResolveHeadSetIcons.c:25` |
+| 0 | head[0] = 255 | lookup |  | Searching icon names | The first portrait request for this set starts the search. ch_AssignHeadIcon builds one name per head, or the shorter _HEAD<i>_ICON.bmp form for the zigeunermeister set. |  |  | `ch_AssignHeadIcon:57` |
+| 1 | head[0] = 255 | resolve |  | Searching icon names | Head set selection starts the search. This routine tries the long name first and the short name second for every head. |  |  | `gm_ResolveHeadSetIcons:11` |
+| 2 | Searching icon names | automatic | `found_count > 0` | head[0] < 255 | At least the first head icon exists, so the set is marked as resolved with its found icons. | `head0 = 0`<br>`n = found_count` |  | `ch_AssignHeadIcon:76` |
+| 3 | Searching icon names | automatic | `found_count == 0` | head[0] = 255 | The first head icon is missing, so the set stays unresolved and is searched again next time; a portrait request then gets the default portrait 0x639 (ch_AssignHeadIcon:92). | `head0 = 255`<br>`n = 0`<br>`icon = 0x639` |  | `ch_AssignHeadIcon:70` |
+| 4 | head[0] < 255 | lookup | `n > 0` | head[0] < 255 | The person gets one of the cached faces, chosen by his seed. The model shows table index head[seed % n]; the action uses the slot number as a stand-in for that index. | `icon = 0x639 + seed % n` |  | `ch_AssignHeadIcon:88` |
+| 5 | head[0] < 255 | resolve |  | head[0] < 255 | The icons are already known, so nothing is searched. |  |  | `gm_ResolveHeadSetIcons:12` |
 
 ## Events
 
@@ -75,11 +75,11 @@ stateDiagram-v2
 
 ## Notes
 
-- The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon.c:218-232, gm_ResolveHeadSetIcons.c:34-55). Heads 1 to 3 are resolved in the same call; only head 0 decides whether the next call returns early.
-- ch_AssignHeadIcon sets head[0] = 0 before the loop (line 94) and then overwrites it with 255 or the found index, so 0 is never left as a marker.
-- After a lookup that ends unresolved, ch_AssignHeadIcon still counts leading slots that are not 255 (lines 112-116); with head[0] = 255 that count is 0 and the figure gets icon 0x639 (line 122).
-- ch_AssignHeadIcon has a second path, used when the figure has a model and gm_HeadIconEntries exists: it searches the model's mesh names for kopf or head and uses <mesh>_ICON.bmp directly (lines 42-76); that path does not touch the head set cache. If no mesh icon matches, the figure gets 0x639 (line 122) and the head set is not consulted. A model in the first universe (d3_Universes) returns without setting an icon.
-- The initial 255 values come from the static tables gm_WorkerMaleHeadSets, gm_WorkerFemaleHeadSets, gm_MaleHeadSets, gm_FemaleHeadSets and gm_SpyHeadSets in client_tables.c.
+- The searching state resolves in the same call; in the code the outcome is just the value left in head[0] after the loop over four heads (ch_AssignHeadIcon:66-80, gm_ResolveHeadSetIcons:21-42). Heads 1 to 3 are resolved in the same call; only head 0 decides whether the next call returns early.
+- ch_AssignHeadIcon sets head[0] = 0 before the loop (ch_AssignHeadIcon:64) and then overwrites it with 255 or the found index, so 0 is never left as a marker.
+- After a lookup that ends unresolved, ch_AssignHeadIcon still counts leading slots that are not 255 (ch_AssignHeadIcon:82-86); with head[0] = 255 that count is 0 and the figure gets icon 0x639 (ch_AssignHeadIcon:92).
+- ch_AssignHeadIcon has a second path, used when the figure has a model and gm_HeadIconEntries exists: it searches the model's mesh names for kopf or head and uses <mesh>_ICON.bmp directly (ch_AssignHeadIcon:12-46); that path does not touch the head set cache. If no mesh icon matches, the figure gets 0x639 (ch_AssignHeadIcon:92) and the head set is not consulted. A model in the first universe (d3_Universes) returns without setting an icon.
+- The initial 255 values come from the static tables gm_WorkerMaleHeadSets, gm_WorkerFemaleHeadSets, gm_MaleHeadSets, gm_FemaleHeadSets and gm_SpyHeadSets.
 - The two routines build the icon names differently: ch_AssignHeadIcon uses only the short form for zigeunermeister and only the long form otherwise; gm_ResolveHeadSetIcons tries the long form and then the short form for every set.
 - The icon = 0x639 action on the searching to unresolved exit belongs to the lookup path only; gm_ResolveHeadSetIcons writes no portrait.
 - head0 = 0 in the simulator stands for any found icon index; the real value is the index in gm_HeadIconEntries.

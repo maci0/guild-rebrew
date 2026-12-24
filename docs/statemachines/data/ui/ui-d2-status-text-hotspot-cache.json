@@ -9,28 +9,24 @@
   "stateVar": "d2_StatusTextObjectCache[i].obj",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/RegisterStatusText.c",
       "function": "RegisterStatusText",
       "module": "GOLDTL",
       "va": "0x005338d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c",
       "function": "d2_ClearStatusTextSlots",
       "module": "GOLDTL",
       "va": "0x005338a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ClearSceneObjectCache.c",
       "function": "d3_ClearSceneObjectCache",
       "module": "GOLDTL",
       "va": "0x00533880",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_DrawBuildingUpgradeLabels.c",
       "function": "d2_DrawBuildingUpgradeLabels",
       "module": "GOLDTL",
       "va": "0x00532900",
@@ -107,7 +103,7 @@
       "actions": [
         "pickable = 1"
       ],
-      "src": "RegisterStatusText.c:37",
+      "src": "RegisterStatusText:9",
       "doc": "A name already registered is only made pickable again; its old text and cursor stay."
     },
     {
@@ -121,7 +117,7 @@
       "calls": [
         "d3_FindSceneObjectByName"
       ],
-      "src": "RegisterStatusText.c:60",
+      "src": "RegisterStatusText:32",
       "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
     },
     {
@@ -129,7 +125,7 @@
       "to": "empty",
       "event": "register",
       "guard": "!free_slot || !found",
-      "src": "RegisterStatusText.c:48",
+      "src": "RegisterStatusText:20",
       "doc": "With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0."
     },
     {
@@ -139,14 +135,14 @@
       "actions": [
         "pickable = 0"
       ],
-      "src": "d2_ClearStatusTextSlots.c:30",
+      "src": "d2_ClearStatusTextSlots:7",
       "doc": "Leaving the interior makes the object inert again and frees the slot."
     },
     {
       "from": "bound",
       "to": "empty",
       "event": "clear-cache",
-      "src": "d3_ClearSceneObjectCache.c:23",
+      "src": "d3_ClearSceneObjectCache:6",
       "doc": "The slot is emptied together with the scene; the object's pick mask is not reset."
     }
   ],

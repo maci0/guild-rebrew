@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1116 1278" width="1116" height="1278" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-level3" data-body="0 74 1116 1204">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1116 1278" width="1116" height="1278" role="img" aria-labelledby="t d" data-machine="ai-method-zunft-level3" data-key="b53f26561d84" data-body="0 74 1116 1204">
 <title id="t">AI method 0x38 Zunft Level 3</title><desc id="d">Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,7 +8,6 @@
  "summary": "Storage dialog of a business. It shows the stock grid and offers two upgrades: more storage slots (8000 per step, action 0x12, chosen per axis in a room plan dialog) and a larger capacity (0x3200 after a confirmation, action 0x13). Running upgrade actions are counted so the limits of the building type are respected.",
  "sources": [
   {
-   "file": "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c",
    "function": "d2_ShowLagerOptions",
    "module": "GOLDTL",
    "va": "0x005be140",

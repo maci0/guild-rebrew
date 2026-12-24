@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 332" width="556" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-quick-chat-overlay" data-body="0 74 556 258">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 556 332" width="556" height="332" role="img" aria-labelledby="t d" data-machine="ui-d2-quick-chat-overlay" data-key="1740e25f0f88" data-body="0 74 556 258">
 <title id="t">Quick chat line overlay</title><desc id="d">Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open.</desc>
 <style>
 .fa-bg{fill:#0a1130}

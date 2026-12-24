@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 706" width="814" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung" data-body="0 74 814 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 814 706" width="814" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung" data-key="bdc6560e8c04" data-body="0 74 814 632">
 <title id="t">Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)</title><desc id="d">The lease of a grave plot is ending and its holder is asked whether to renew it. Action kind 0x92, registered with the Friedhof (graveyard) handlers. The code calls it Meisterpruefung (master craftsman exam), but it has nothing to do with that exam; only the popup Berufe\Messagebox_Meisterpruefung is shared. The popup shows text 0x411c and waits for a button or for the deadline at +0x52. Button 2 renews the lease through gv_SendExtendProductionTime. Button 1 or the deadline gives the plot back: gv_SendSetGraveOwner with no owner. The round update in graveyard-plot-round-update creates the request.</desc>
 <style>
 .fa-bg{fill:#0a1130}

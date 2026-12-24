@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654 752" width="654" height="752" role="img" aria-labelledby="t d" data-machine="he-run-sell-gebaeude-objekt" data-body="0 74 654 678">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654 752" width="654" height="752" role="img" aria-labelledby="t d" data-machine="he-run-sell-gebaeude-objekt" data-key="6bd6e3845896" data-body="0 74 654 678">
 <title id="t">Building room upgrade (Gebaeude = building), kind 0x1f</title><desc id="d">A building gets a new fitting or room upgrade five hours after the player orders it. Runs action kind 0x1f, HE_GEB_RAUM_UPGRADEN (upgrade a building room) in he_ActionNames. The create handler marks the building busy (state flag 0x80), state 0 gives the building one object of the ordered type (+0xb0) through cm_SendSellObjekt and clears the flag, state 1 reports the new object to the owner and frees the record. The C function name says sell because the delivery uses the sell command.</desc>
 <style>
 .fa-bg{fill:#0a1130}

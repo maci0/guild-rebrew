@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x27.c",
       "function": "he_RunAction0x27",
       "module": "GOLDTL",
       "va": "0x00565880",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x27.c",
       "function": "he_StartAction0x27",
       "module": "GOLDTL",
       "va": "0x00565800",
@@ -92,7 +90,7 @@
         "gm_GetBuildingTechEffect",
         "gm_AddTime"
       ],
-      "src": "he_StartAction0x27.c:24",
+      "src": "he_StartAction0x27:8",
       "doc": "The messenger sets off. The money will arrive in 24 hours."
     },
     {
@@ -102,7 +100,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartAction0x27.c:29",
+      "src": "he_StartAction0x27:13",
       "doc": "The building that should receive the money does not exist, so no messenger is sent."
     },
     {
@@ -119,7 +117,7 @@
         "cm_SendSellObjekt",
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x27.c:29",
+      "src": "he_RunAction0x27:8",
       "doc": "The messenger arrives: the owner reads how much money came from which town and the amount is booked."
     },
     {
@@ -130,13 +128,13 @@
         "he_FreeAction"
       ],
       "doc": "Building gone: free without delivery.",
-      "src": "he_RunAction0x27.c:54"
+      "src": "he_RunAction0x27:33"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x27 is not checked for a dead owner."
     },
     {
@@ -146,11 +144,11 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x27.c:58",
+      "src": "he_RunAction0x27:37",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
-    "State -1 is handled like -2 (line 56) but no writer of -1 for this kind was found."
+    "State -1 is handled like -2 (he_RunAction0x27:36) but no writer of -1 for this kind was found."
   ]
 }

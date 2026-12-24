@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 4 Waiting for the visit | enter | `match` | 10 Inside, countdown | The player entered the place the lesson asks for. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep.c:14` |
-| 1 | any state | leave | `match` | 11 Lesson finished | The player left the place. This ends the lesson from any state. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep.c:24` |
+| 0 | 4 Waiting for the visit | enter | `match` | 10 Inside, countdown | The player entered the place the lesson asks for. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:5` |
+| 1 | any state | leave | `match` | 11 Lesson finished | The player left the place. This ends the lesson from any state. | `ret = 1` |  | `d2_UpdateTutCh2Cat0dStep:15` |
 
 ## Events
 
@@ -65,6 +65,6 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_UpdateTutCh2Node13Step.c:10 and :17 are the same two writes for room type 0x13.
+- d2_UpdateTutCh2Node13Step:5,12 are the same two writes for room type 0x13.
 - Event ids are confirmed by their raisers: 0x19 in d2_UpdateBuildingGroundplan (room click), 0x1a and 0x1c in d2_UpdateBuildingCameraAndUi (right click leaves room or building). Of the 60 GOLDTL calls to d2_DispatchTutorialInput, the only raiser of 0x1b is d2_RunSchmiedeInteriorHud (RELOC), (0x1b, building, 0, 0) at 0x0059c822 when the smithy interior HUD opens; the same function also raises 0x1c at 0x0059c987 when its loop ends.
 - An enter event in a state other than 4 falls through to the leave test in the C, which cannot match because the event id differs.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 607" width="931" height="607" role="img" aria-labelledby="t d" data-machine="ui-d2-bank-contact-menu" data-body="0 74 931 533">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 931 607" width="931" height="607" role="img" aria-labelledby="t d" data-machine="ui-d2-bank-contact-menu" data-key="2f4000eea19d" data-body="0 74 931 533">
 <title id="t">Bank hotspot menu</title><desc id="d">Interior loop of the bank. Registers the exchange and loan hotspots, plus Meisterbrief and wealth overview with UI flag 0x200, and routes clicks. Exchange and loan open the owner dialogs in the player's own bank and the customer dialogs elsewhere.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "stateVar": "d2_CardGameBetGaugeId",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateCardGameBetGauge.c",
       "function": "d2_UpdateCardGameBetGauge",
       "module": "GOLDTL",
       "va": "0x005e6d10",
@@ -58,7 +57,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The gauge is created and set to the minimum bet.",
-      "src": "d2_UpdateCardGameBetGauge.c:74"
+      "src": "d2_UpdateCardGameBetGauge:6"
     },
     {
       "from": "exists",
@@ -69,21 +68,21 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "The existing gauge is made visible.",
-      "src": "d2_UpdateCardGameBetGauge.c:93"
+      "src": "d2_UpdateCardGameBetGauge:25"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "The bet slider is not needed and does not exist yet. A call with 0 does nothing.",
-      "src": "d2_UpdateCardGameBetGauge.c:71"
+      "src": "d2_UpdateCardGameBetGauge:3"
     },
     {
       "from": "exists",
       "to": "exists",
       "event": "update",
       "doc": "A call with 0 does nothing; this function never hides the gauge.",
-      "src": "d2_UpdateCardGameBetGauge.c:71"
+      "src": "d2_UpdateCardGameBetGauge:3"
     }
   ],
   "notes": [

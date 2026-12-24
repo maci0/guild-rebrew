@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1114 874" width="1114" height="874" role="img" aria-labelledby="t d" data-machine="gm-change-player-identity" data-body="0 74 1114 800">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1114 874" width="1114" height="874" role="img" aria-labelledby="t d" data-machine="gm-change-player-identity" data-key="61d52aeb9864" data-body="0 74 1114 800">
 <title id="t">Heir takes over (gm_ChangePlayerIdentityImpl)</title><desc id="d">Swaps two characters so that the heir continues in the slot, id and role of the old dynasty head. The old head's data moves to the heir's former slot with the heir's id, gets role 9 and is killed with its data kept.</desc>
 <style>
 .fa-bg{fill:#0a1130}

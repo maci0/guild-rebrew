@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| 2 Stand-ins on (option 0) | `2` | normal | Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:278); the exact visual difference was not read. |  |
+| 2 Stand-ins on (option 0) | `2` | normal | Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly:28); the exact visual difference was not read. |  |
 | 1 Stand-ins on (option 1) | `1` | normal | Every character has a low poly stand-in, in the variant ch_Updatelowpoly selects for value 1. |  |
 | 0 Stand-ins off (option 2) | `0` | initial | Characters are always drawn with their full model; ch_CreateMesh and ch_Updatelowpoly skip the low poly path. |  |
 
@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | set | `mode == 0` | 2 Stand-ins on (option 0) | Lowest character detail: each character without a stand-in gets one built in its own scene context. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode.c:40` |
-| 1 | any state | set | `mode == 1` | 1 Stand-ins on (option 1) | Medium character detail: stand-ins are built the same way, only the stored mode differs. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode.c:40` |
-| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectSceneContext` `d3_RemoveObjectAnim` `d3_DestroyObject` | `ch_SetLowPolyMode.c:33` |
+| 0 | any state | set | `mode == 0` | 2 Stand-ins on (option 0) | Lowest character detail: each character without a stand-in gets one built in its own scene context. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
+| 1 | any state | set | `mode == 1` | 1 Stand-ins on (option 1) | Medium character detail: stand-ins are built the same way, only the stored mode differs. |  | `d3_SelectSceneContext` `ch_LeaveLowPolyUnchanged` `ch_Updatelowpoly` | `ch_SetLowPolyMode:20` |
+| 2 | any state | set | `mode == 2` | 0 Stand-ins off (option 2) | Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed. |  | `d3_SelectSceneContext` `d3_RemoveObjectAnim` `d3_DestroyObject` | `ch_SetLowPolyMode:13` |
 | 3 | 2 Stand-ins on (option 0) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 2` |  | `0x004e5cbf` |
 | 4 | 1 Stand-ins on (option 1) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 1` |  | `0x004e5cbf` |
 | 5 | 0 Stand-ins off (option 2) | cutscene-start |  | 0 Stand-ins off (option 2) | Cutscene characters are drawn without low poly stand-ins; the current mode is kept for later. | `saved = 0` |  | `0x004e5cbf` |
@@ -81,5 +81,5 @@ stateDiagram-v2
 ## Notes
 
 - The function loops over all 0x300 character slots, selects each character's scene context quietly and restores the previous context at the end.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene.c:226) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene.c:314), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene:151) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene:239), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.

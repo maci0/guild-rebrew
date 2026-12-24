@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1690 1238" width="1690" height="1238" role="img" aria-labelledby="t d" data-machine="cm-sell-objekt" data-body="0 74 1690 1164">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1690 1238" width="1690" height="1238" role="img" aria-labelledby="t d" data-machine="cm-sell-objekt" data-key="4771cc640295" data-body="0 74 1690 1164">
 <title id="t">Object sale and transfer (command 0x11)</title><desc id="d">Command 0x11 moves a number of objects of one prototype from a source owner to a target owner and, when a unit price is given, moves credits the other way. Either side may be -1 for 'none'. The handler validates the source, then the target, then the sale limit and capacity, and only then changes anything.</desc>
 <style>
 .fa-bg{fill:#0a1130}

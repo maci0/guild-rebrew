@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1364 1010" width="1364" height="1010" role="img" aria-labelledby="t d" data-machine="ai-start-buergermeister-rathaus" data-body="0 74 1364 936">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1364 1010" width="1364" height="1010" role="img" aria-labelledby="t d" data-machine="ai-start-buergermeister-rathaus" data-key="8ab9c12c0b19" data-body="0 74 1364 936">
 <title id="t">AI method 0x31 Buergermeister Rathaus (pick)</title><desc id="d">Pick callback of computer player method 0x31: the mayor (Buergermeister, office code 0xf) maintains the town hall (Rathaus). Same order as the Kerker callback: repair, missing upgrade, then extension from type 0x24 to 0x25 or 0x25 to 0x26, paid from object 0x115 of the building.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 562" width="972" height="562" role="img" aria-labelledby="t d" data-machine="app-io-mouse-event-dispatch" data-body="0 74 972 488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 972 562" width="972" height="562" role="img" aria-labelledby="t d" data-machine="app-io-mouse-event-dispatch" data-key="27a8f9fcd2ab" data-body="0 74 972 488">
 <title id="t">DirectInput mouse event dispatch</title><desc id="d">io_PollMouseInput reads buffered DirectInput mouse events one at a time and switches on the data offset: 0 and 4 are X and Y movement, 8 is the wheel, 12, 13 and 14 are the three buttons. Before each event the one-shot edge fields of the device-side state are cleared, so every event stands alone.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459 1292" width="459" height="1292" role="img" aria-labelledby="t d" data-machine="gm-kill-spieler" data-body="0 74 459 1218">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 459 1292" width="459" height="1292" role="img" aria-labelledby="t d" data-machine="gm-kill-spieler" data-key="106acd6689d6" data-body="0 74 459 1218">
 <title id="t">gm_KillSpieler steps</title><desc id="d">What happens when a character dies or is deleted. The first part marks the death and cleans up what the person held. The removeMode argument then decides whether the record stays for the family tree or is erased together with every reference to it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

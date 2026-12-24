@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "d3_UpdateSceneObjectLodAndBounds",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
       "module": "GOLDTL",
       "va": "0x00438450",
       "status": "RELOC",

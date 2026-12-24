@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x4b.c",
       "function": "he_StartAction0x4b",
       "module": "GOLDTL",
       "va": "0x005502d0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x4b.c",
       "function": "he_HandleAction0x4b",
       "module": "GOLDTL",
       "va": "0x005503f0",
@@ -36,7 +34,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); command.c:9830-9833 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (command.c:3071-3076). Without a network socket (command.c:9821) the bit stays as requested. The handlers post messages and send state changes only when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45:13); cm_ExCreateEvent:19-22 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_ExecCommand:77-82). Without a network socket (cm_ExCreateEvent:10) the bit stays as requested. The handlers post messages and send state changes only when it is set."
     },
     {
       "name": "cmd_done",
@@ -130,7 +128,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "This peer only mirrors the action. It announces nothing and waits for the driving peer.",
-      "src": "he_StartAction0x4b.c:21"
+      "src": "he_StartAction0x4b:8"
     },
     {
       "from": "unborn",
@@ -143,7 +141,7 @@
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters does not exist, so the action is called off before anything is announced.",
-      "src": "he_StartAction0x4b.c:29"
+      "src": "he_StartAction0x4b:16"
     },
     {
       "from": "unborn",
@@ -161,7 +159,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0).",
-      "src": "he_StartAction0x4b.c:34"
+      "src": "he_StartAction0x4b:21"
     },
     {
       "from": "unborn",
@@ -172,13 +170,13 @@
         "cm_SendSetHE"
       ],
       "doc": "The action is scheduled 24 hours ahead without an announcement from this peer.",
-      "src": "he_StartAction0x4b.c:39"
+      "src": "he_StartAction0x4b:26"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owning character no longer exists or has died, so the framework calls the action off before the handler runs."
     },
     {
@@ -187,7 +185,7 @@
       "event": "tick",
       "guard": "!cmd_done",
       "doc": "Waits for the pending command.",
-      "src": "he_HandleAction0x4b.c:14"
+      "src": "he_HandleAction0x4b:3"
     },
     {
       "from": "s0",
@@ -199,14 +197,14 @@
         "cm_SendSetHE"
       ],
       "doc": "The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler.",
-      "src": "he_HandleAction0x4b.c:21"
+      "src": "he_HandleAction0x4b:10"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "tick",
       "doc": "Without flags & 2 the handler does nothing and the record stays due.",
-      "src": "he_HandleAction0x4b.c:21"
+      "src": "he_HandleAction0x4b:10"
     },
     {
       "from": "sm1",
@@ -214,7 +212,7 @@
       "event": "tick",
       "guard": "!cmd_done",
       "doc": "The command gate is checked before the state switch.",
-      "src": "he_HandleAction0x4b.c:14"
+      "src": "he_HandleAction0x4b:3"
     },
     {
       "from": "sm1",
@@ -223,7 +221,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x4b.c:29",
+      "src": "he_HandleAction0x4b:18",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -231,7 +229,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_HandleAction0x4b.c:14",
+      "src": "he_HandleAction0x4b:3",
       "doc": "A command sent earlier has not been confirmed yet, so the handler waits and changes nothing."
     },
     {
@@ -241,12 +239,12 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x4b.c:29",
+      "src": "he_HandleAction0x4b:18",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     }
   ],
   "notes": [
-    "The name comes from he_ActionNames (client_tables.c:1161), index 75. The message uses the string str_NACHRICHTEN_HS_20.",
+    "The name comes from he_ActionNames (he_ActionNames:1), index 75. The message uses the string str_NACHRICHTEN_HS_20.",
     "The dispatch handler tests flags & 2, not flags & 4. A record without flags & 2 stays in state 0 until cm_ExSetHE delivers -1 from the driving peer or the framework writes -2.",
     "cm_SendSetHE takes effect through cm_ExSetHE after the command round trip; the machine applies it at once.",
     "Create handler registered for action kind 0x4b; the per-step handler is he_HandleAction0x4b, which owns the states after this decision."

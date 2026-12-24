@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 572" width="628" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-load-network-game-dialog" data-body="0 74 628 498">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 572" width="628" height="572" role="img" aria-labelledby="t d" data-machine="ui-d2-load-network-game-dialog" data-key="96e6e61959e9" data-body="0 74 628 498">
 <title id="t">Load network game dialog</title><desc id="d">Modal list of network save games from gamedata/network. A left click on a used slot selects it. Inside a running game a confirmation box must be accepted first. The chosen file name is copied to ls_NetworkSavePath and the function returns 1.</desc>
 <style>
 .fa-bg{fill:#0a1130}

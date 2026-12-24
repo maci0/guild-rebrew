@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1582 1318" width="1582" height="1318" role="img" aria-labelledby="t d" data-machine="runtime-d2-debug-hotkey-dispatch" data-body="0 74 1582 1244">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1582 1318" width="1582" height="1318" role="img" aria-labelledby="t d" data-machine="runtime-d2-debug-hotkey-dispatch" data-key="dbfc41bbbe2f" data-body="0 74 1582 1244">
 <title id="t">Debug hotkey dispatch</title><desc id="d">Developer cheat keys of the client. While the cached debug mode is 2, gm_DispatchDebugMode calls d2_DispatchDebugHotkey, which switches on the last keyboard scancode and runs one of 14 test actions on the local player, the selected person or the selected building. The file sits under Units/m_alloc by address, it is game UI code.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -8,21 +8,18 @@
   "summary": "Handler of action kind 48 (0x30). It waits until the character has no clip and no morph, plays the stand up clip named in the entry and clears the sitting flag when the clip ended. ch_CancelActionQueue queues it with sitzend/aufstehen for a sitting character.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_RunStandUpAnimation.c",
       "function": "ch_RunStandUpAnimation",
       "module": "GOLDTL",
       "va": "0x004065c0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_QueueStandUpAnimation.c",
       "function": "ch_QueueStandUpAnimation",
       "module": "GOLDTL",
       "va": "0x00406670",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_ClearSitting.c",
       "function": "ch_ClearSitting",
       "module": "GOLDTL",
       "va": "0x00406560",
@@ -104,7 +101,7 @@
       "to": "waiting",
       "event": "tick",
       "guard": "busy",
-      "src": "ch_RunStandUpAnimation.c:17",
+      "src": "ch_RunStandUpAnimation:8",
       "doc": "The character still plays or blends another animation, so standing up has to wait."
     },
     {
@@ -118,7 +115,7 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunStandUpAnimation.c:23",
+      "src": "ch_RunStandUpAnimation:14",
       "doc": "The character does not sit, so there is nothing to do."
     },
     {
@@ -133,7 +130,7 @@
         "ch_AttachAni",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunStandUpAnimation.c:29",
+      "src": "ch_RunStandUpAnimation:20",
       "doc": "The stand up clip could not be attached, so the action is dropped."
     },
     {
@@ -146,7 +143,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_RunStandUpAnimation.c:26",
+      "src": "ch_RunStandUpAnimation:17",
       "doc": "The character begins to stand up, because the stand up clip could be attached."
     },
     {
@@ -163,7 +160,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74.",
-      "src": "ch_RunStandUpAnimation.c:37"
+      "src": "ch_RunStandUpAnimation:28"
     },
     {
       "from": "playing",
@@ -172,7 +169,7 @@
       "calls": [
         "ch_FinishAnimation"
       ],
-      "src": "ch_RunStandUpAnimation.c:37",
+      "src": "ch_RunStandUpAnimation:28",
       "doc": "The stand up clip is still playing."
     }
   ],

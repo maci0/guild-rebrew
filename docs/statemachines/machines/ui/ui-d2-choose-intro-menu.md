@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_RunChooseIntroMenu.c:40` |
-| 1 | Levels shown | click-accept |  | Returned 1 | The player confirms the highlighted difficulty. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:57` |
-| 2 | Levels shown | key-enter |  | Returned 1 | The player confirms the highlighted difficulty with Enter. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:57` |
-| 3 | Levels shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseIntroMenu.c:76` |
-| 4 | Levels shown | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseIntroMenu.c:53` |
-| 5 | Levels shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseIntroMenu.c:53` |
+| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_RunChooseIntroMenu:14` |
+| 1 | Levels shown | click-accept |  | Returned 1 | The player confirms the highlighted difficulty. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu:31` |
+| 2 | Levels shown | key-enter |  | Returned 1 | The player confirms the highlighted difficulty with Enter. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu:31` |
+| 3 | Levels shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseIntroMenu:50` |
+| 4 | Levels shown | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseIntroMenu:27` |
+| 5 | Levels shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseIntroMenu:27` |
 
 ## Events
 
@@ -82,5 +82,5 @@ stateDiagram-v2
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
 - The form is the same resource as the character intro dialog (str_menu_choosecharacter_intro).
-- Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (lines 60 to 81).
+- Accept in the same frame as Esc wins: result is set to 0 first and to 1 afterwards (d2_RunChooseIntroMenu:27-48).
 - GOLD uses accept action 0.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 706" width="820" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-notice-prompt" data-body="0 74 820 632">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 706" width="820" height="706" role="img" aria-labelledby="t d" data-machine="action-meisterpruefung-notice-prompt" data-key="31a6d0beef29" data-body="0 74 820 632">
 <title id="t">Question for the kind 0x7f offer (action 126)</title><desc id="d">Asks a player whether to take the offer made by an action of kind 0x7f (machine action-0x7f-offer): money in exchange for health. Runs action kind 126 (0x7e), which has no name in he_ActionNames. It opens the popup Berufe\Messagebox_Meisterpruefung with text 0x10b9 (city name and house) and waits up to the deadline at +0x52 (creation + 2 hours). Accept looks up the kind 0x7f record by its serial with he_StartHandlungSearch(2, 2, house, 1, f_b0) and sets its f_b0 to 1. What the offer is about in the game is unknown. The Meisterpruefung (master's exam) in the function and popup names does not fit: kinds 0x24 to 0x26 run that exam.</desc>
 <style>
 .fa-bg{fill:#0a1130}

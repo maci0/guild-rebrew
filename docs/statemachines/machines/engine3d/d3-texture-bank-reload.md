@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bank in use | reload | `slots > 0` | Reloading surfaces | There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `ts_texture.c:1900` |
-| 1 | Bank in use | reload |  | Bank in use | No texture qualifies for a reload: the call ends at once. | `reset_state = 0` |  | `ts_texture.c:1911` |
-| 2 | Bank cleared | reload | `slots > 0` | Reloading surfaces | Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `ts_texture.c:1900` |
-| 3 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `ts_texture.c:1911` |
-| 4 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurface` | `ts_texture.c:1904` |
-| 5 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurface` | `ts_texture.c:1911` |
+| 0 | Bank in use | reload | `slots > 0` | Reloading surfaces | There are textures in use: start reloading them one by one, with the total reported so the loading bar can be scaled. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadAllTextures:17` |
+| 1 | Bank in use | reload |  | Bank in use | No texture qualifies for a reload: the call ends at once. | `reset_state = 0` |  | `d3_ReloadAllTextures:28` |
+| 2 | Bank cleared | reload | `slots > 0` | Reloading surfaces | Textures were registered again after the wipe (by scene loading, outside this machine), so their surfaces are reloaded one by one. | `done = 0`<br>`total = has_callback ? slots : 0` |  | `d3_ReloadAllTextures:17` |
+| 3 | Bank cleared | reload |  | Bank cleared | No slot qualifies in a cleared bank. | `reset_state = 0` |  | `d3_ReloadAllTextures:28` |
+| 4 | Reloading surfaces | next | `done + 1 < slots` | Reloading surfaces | More slots remain: reload the next one and advance the loading bar. | `done++` | `d3_LoadTextureSurface` | `d3_ReloadAllTextures:21` |
+| 5 | Reloading surfaces | next |  | Bank in use | The last slot is reloaded: the bank is usable again. | `done++`<br>`reset_state = 0` | `d3_LoadTextureSurface` | `d3_ReloadAllTextures:28` |
 | 6 | Bank in use | shutdown |  | Bank cleared | Every texture reference is released and the bank is wiped, as done when the 3D engine shuts down. | `reset_state = 0` | `d3_ReleaseTexture` | `0x0045c1c8` |
 
 ## Events

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1315 932" width="1315" height="932" role="img" aria-labelledby="t d" data-machine="ui-d2-production-trade-dialog" data-body="0 74 1315 858">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1315 932" width="1315" height="932" role="img" aria-labelledby="t d" data-machine="ui-d2-production-trade-dialog" data-key="7f9ef494e380" data-body="0 74 1315 858">
 <title id="t">Production trade dialog</title><desc id="d">Modal dialog (form Handel\Handel_PRODUKTION) that assigns workers of a building to type 3 actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the workers already on that ware, with workers selected a row button assigns them to that ware. A right click first clears the selection and only closes the dialog when nothing is selected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "gm_QueryEntities",
-      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "SERVER",
       "va": "0x10016460",
       "basis": "source"
@@ -160,7 +159,7 @@
         "id_filter = value & 0xffff"
       ],
       "doc": "The caller restricts the search to one object type.",
-      "src": "spiel.c:3223"
+      "src": "SERVER.gm_QueryEntities:33"
     },
     {
       "from": "parse",
@@ -171,7 +170,7 @@
         "inst_filter = value"
       ],
       "doc": "The caller looks for one object by instance id.",
-      "src": "spiel.c:3227"
+      "src": "SERVER.gm_QueryEntities:37"
     },
     {
       "from": "parse",
@@ -179,7 +178,7 @@
       "event": "arg",
       "guard": "tag == 2",
       "doc": "The caller passes the unused tag 2.",
-      "src": "spiel.c:3231"
+      "src": "SERVER.gm_QueryEntities:41"
     },
     {
       "from": "parse",
@@ -190,7 +189,7 @@
         "slot_filter = value & 0xffff"
       ],
       "doc": "The caller restricts the search to one character slot's objects.",
-      "src": "spiel.c:3233"
+      "src": "SERVER.gm_QueryEntities:43"
     },
     {
       "from": "parse",
@@ -201,7 +200,7 @@
         "kind_filter = value & 0xff"
       ],
       "doc": "The caller restricts the search to one kind of object.",
-      "src": "spiel.c:3237"
+      "src": "SERVER.gm_QueryEntities:47"
     },
     {
       "from": "parse",
@@ -212,7 +211,7 @@
         "allow_any = 1"
       ],
       "doc": "The caller wants everything in the container.",
-      "src": "spiel.c:3241"
+      "src": "SERVER.gm_QueryEntities:51"
     },
     {
       "from": "parse",
@@ -223,7 +222,7 @@
         "children = 1"
       ],
       "doc": "The caller wants nested objects too.",
-      "src": "spiel.c:3244"
+      "src": "SERVER.gm_QueryEntities:54"
     },
     {
       "from": "parse",
@@ -234,72 +233,72 @@
         "scan_array = 1"
       ],
       "doc": "The caller wants to scan all objects in the game.",
-      "src": "spiel.c:3247"
+      "src": "SERVER.gm_QueryEntities:57"
     },
     {
       "from": "parse",
       "to": "ignored",
       "event": "arg",
       "doc": "The caller passed an unknown search condition (tag above 7), which is ignored.",
-      "src": "spiel.c:3250"
+      "src": "SERVER.gm_QueryEntities:60"
     },
     {
       "from": "t0",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3226"
+      "src": "SERVER.gm_QueryEntities:36"
     },
     {
       "from": "t1",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3230"
+      "src": "SERVER.gm_QueryEntities:40"
     },
     {
       "from": "t2",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3232"
+      "src": "SERVER.gm_QueryEntities:42"
     },
     {
       "from": "t3",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3236"
+      "src": "SERVER.gm_QueryEntities:46"
     },
     {
       "from": "t4",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3240"
+      "src": "SERVER.gm_QueryEntities:50"
     },
     {
       "from": "t5",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3243"
+      "src": "SERVER.gm_QueryEntities:53"
     },
     {
       "from": "t6",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3246"
+      "src": "SERVER.gm_QueryEntities:56"
     },
     {
       "from": "t7",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3249"
+      "src": "SERVER.gm_QueryEntities:59"
     },
     {
       "from": "ignored",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:3251"
+      "src": "SERVER.gm_QueryEntities:61"
     }
   ],
   "notes": [
-    "Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (spiel.c:3255). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.",
-    "Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (spiel.c:3198)."
+    "Tags 6 and 7 together make gm_QueryEntities log 'Invalid Combination of Flags' and return 0 (SERVER.gm_QueryEntities:65). The client branch of gm_QueryEntities in spiel.c parses the same tags and returns 0 without the log.",
+    "Without the object prototype table the function returns 0 before the reset, so the filters of the previous query stay set (SERVER.gm_QueryEntities:8)."
   ]
 }

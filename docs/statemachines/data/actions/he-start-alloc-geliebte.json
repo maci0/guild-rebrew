@@ -9,7 +9,6 @@
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
       "function": "he_StartAllocGeliebte",
       "module": "GOLDTL",
       "va": "0x00556a20",
@@ -51,7 +50,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest:69)."
     }
   ],
   "initial": "created",
@@ -92,7 +91,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "he_StartAllocGeliebte.c:24",
+      "src": "he_StartAllocGeliebte:9",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -108,7 +107,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:31",
+      "src": "he_StartAllocGeliebte:16",
       "doc": "The chosen character no longer exists."
     },
     {
@@ -124,7 +123,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:35",
+      "src": "he_StartAllocGeliebte:20",
       "doc": "The chosen character is already somebody's lover."
     },
     {
@@ -143,13 +142,13 @@
         "cm_SendTraceEnd",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAllocGeliebte.c:39",
+      "src": "he_StartAllocGeliebte:24",
       "doc": "The affair starts: the target is flagged as a lover and their opinion of the owner rises by 0x32."
     }
   ],
   "notes": [
     "Create handler registered for action kind 0x6f; the per-step handler is he_RunAction0x6f, which owns the states after this decision.",
-    "The owner record (f_ac) is used at line 39 without a null check.",
+    "The owner record (f_ac) is used at he_StartAllocGeliebte:26 without a null check.",
     "Addresses: GOLD 0x0054e9c0, GOLDDE 0x0054e770, GOLDTL 0x00556a20 and GOLDDETL 0x0053cdd0."
   ]
 }

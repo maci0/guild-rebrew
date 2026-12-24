@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 526" width="827" height="526" role="img" aria-labelledby="t d" data-machine="ui-window-lifecycle" data-body="0 74 827 452">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 526" width="827" height="526" role="img" aria-labelledby="t d" data-machine="ui-window-lifecycle" data-key="4d524271835f" data-body="0 74 827 452">
 <title id="t">GUI window slot lifecycle</title><desc id="d">A window is one of 96 records in d2_Windows plus one control of kind 0x40 that represents it. d2_CreateWindow claims the first unused record, allocates the surfaces the flags ask for and makes the window current. d2_CloseWindow destroys the representing control, which releases the record.</desc>
 <style>
 .fa-bg{fill:#0a1130}

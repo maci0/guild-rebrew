@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1711 421" width="1711" height="421" role="img" aria-labelledby="t d" data-machine="ui-gfx-create-surface" data-body="0 74 1711 347">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1711 421" width="1711" height="421" role="img" aria-labelledby="t d" data-machine="ui-gfx-create-surface" data-key="f57799f01257" data-body="0 74 1711 347">
 <title id="t">Surface creation by storage flags and pixel format</title><desc id="d">Allocates a 0x40 byte surface record from a template and gives it pixel storage. The flags argument routes the call: plain heap memory, an existing DirectDraw surface that the template already carries, or a new DirectDraw offscreen surface whose pixel format comes from the screen or from the requested bit depth.</desc>
 <style>
 .fa-bg{fill:#0a1130}

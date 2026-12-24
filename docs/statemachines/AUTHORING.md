@@ -19,7 +19,7 @@ Validate with `bun run tools/fsm-atlas/src/cli.ts validate <slice>`.
 | `flags` | Independent bits or toggles that gate behavior |
 
 Model only what the code or the native bytes show. Every state and transition
-needs a `src` reference (`file.c:line`, or `0xVA` for native evidence).
+needs a `src` [reference](#references), or `0xVA` for native evidence.
 A pure value mapping (a switch that only returns a constant per case) is a
 `lookup`, not a machine.
 
@@ -42,19 +42,55 @@ says what. Do not restate the expression in words.
 | `subsystem` | the slice directory name |
 | `summary` | what the machine controls and when it advances |
 | `stateVar` | C expression holding the state, if one exists |
-| `sources[]` | `function`, `file`, `module`, `va`, `basis` (`source` or `native`) |
+| `sources[]` | `function`, `module`, `va`, `basis` (`source` or `native`); the build takes the file from the function's row |
 | `variables[]` | `name`, `role` (`input`, `internal`, `output`), `type` (`int`, `bool`), `init`, optional `min`, `max`, `values` (value to label), `doc` |
 | `events[]` | `id`, `label`, `doc`; the stimuli a user can fire in the simulator |
 | `initial` | id of the start state |
 | `states[]` | `id`, `label`, optional `value` (native constant), `doc`, `kind` (`normal`, `final`, `choice`), `machine` (id of a child machine that details this state), `entry` (actions) |
 | `transitions[]` | `from` (`*` = any non-final state), `to` (`*` only together with `from` `*`: the event is handled and the state stays), optional `event`, `guard`, `actions`, `calls`, `returns`, `doc`, `src` |
 | `notes[]` | edition differences, open questions, unverified parts |
-| `findings[]` | places where native code behaves differently from the recovered C body, with file, line and address; remove one once the C is fixed (see "Behaviour fixes" in `AGENTS.md`) |
+| `findings[]` | places where native code behaves differently from the recovered C body, with reference and address; remove one once the C is fixed (see "Behaviour fixes" in `AGENTS.md`) |
 
 `basis` is `source` when the function's C body is the evidence, `native` when
 the transition was read from disassembly because the C body is absent or
 incomplete (status `SIZE_MISMATCH`, `STUB`, `NEAR_MATCHING` or empty). Native
 sources need `module` and `va`.
+
+## References
+
+A reference names a definition and counts lines from its first line, which is
+line 1:
+
+| Form | Meaning |
+| --- | --- |
+| `gm_Open:12` | line 12 of the function `gm_Open` |
+| `gm_Open:12-20,31` | a range and a line; no spaces |
+| `GOLD.gm_Open:12` | the body of one program, when `gm_Open` alone means another one |
+| `gm_Prices:3` | a table, macro or type |
+
+A plain name means the body of the first program that has one: GOLDTL, GOLDDETL,
+GOLD, GOLDDE, SERVER, SERVERDE. The file is never part of a reference, so moving
+functions between files, merging files into a unit or moving a table to a header
+changes no atlas data.
+
+`bun run refs` (in `tools/fsm-atlas`) brings the references up to the sources in
+the working tree:
+
+- It turns `file.c:12`, as an editor shows it, into a reference to the
+  definition there. Write that form in new text and run the command.
+- Where a cited body changed, each line follows its statement. The command
+  prints lines whose statement was edited; read those.
+- A line without one clear place becomes `gm_Open:?` and is listed in
+  `refs-open.json` with its old text. Write the right line in its place.
+- A function that has a new name at its old address gets that name in all
+  definitions.
+- `refs.json` keeps the address, a hash of each line and the cited lines of
+  every cited body. Commit it with the definitions; do not edit it.
+
+`bun run src/cli.ts where gm_Open:12` prints the file, line and text of a
+reference, and `where file.c:12` the reference of a line.
+`bun run check` fails on a reference that names no definition or a line past its
+end, and warns while cited bodies differ from `refs.json`.
 
 ## Simulation semantics
 
@@ -77,27 +113,22 @@ states link to children through `machine`.
 
 ## Coverage ledger
 
-`coverage/<slice>.json` (or `<slice>.partN.json`) holds exactly one row per
-C file under `src/Develop/`: `{"file", "verdict", "machine", "reason"}`.
+`coverage/<slice>.json` (or `<slice>.partN.json`) rules on every function of the
+C files under `src/Develop/`. A row is
+`{"functions": [...], "verdict", "machine", "reason"}`; each function is in
+exactly one row. A row can also name data tables.
 
 | `verdict` | Meaning | Required |
 | --- | --- | --- |
-| `machine` | the file is a primary source of that machine | `machine` |
-| `part-of` | the file contributes guards, actions or helpers to it | `machine` |
+| `machine` | the functions are a primary source of that machine | `machine` |
+| `part-of` | the functions contribute guards, actions or helpers to it | `machine` |
 | `lookup` | the control flow is a pure mapping | `reason` |
 | `stateless` | no state persists between calls and nothing is dispatched | `reason` |
 
-`bun run tools/fsm-atlas/src/cli.ts scan` lists the likely state machine files:
-those with a `switch`, a write to a state-like identifier, or a step-like
-function name. The publish workflow fails while one of them has no row; other
-files without a row only lower the percentage.
-
-C edits move lines. `bun run refs` (in `tools/fsm-atlas`) shifts every
-`file.c:line` reference from the commit in `refs-rev.txt` to `HEAD`, gives
-renamed files their new path, and lists references whose line was edited; check
-those by hand. A deleted file passes its ledger row and sources to the file that
-holds its functions now. When both have a row, the stronger ruling stays, and a
-dropped row of another machine is listed.
+`bun run tools/fsm-atlas/src/cli.ts scan` lists the likely state machine
+functions: those with a `switch`, a write to a state-like identifier, or a
+step-like name. The publish workflow fails while one of them has no row; other
+functions without a row only lower the percentage.
 
 `native.json` rules on functions of the shipped programs that have no source
 file, keyed by `module` and `va`. It also accepts `twin` (the same function in
@@ -122,7 +153,7 @@ Curiosities page of the site. Each entry has:
 | `category` | `exploit` (a player can use it for an advantage), `bug` (logic error with a visible effect), `dead` (code or content the shipped game never reaches) or `odd` (strange or funny design) |
 | `machine` | id of the machine to open in the simulator; optional `machines` lists more |
 | `text` | one to three sentences: what happens in the game, then why in the code |
-| `evidence` | list of references a reader can check: `file.c:line`, `MODULE 0xVA` |
+| `evidence` | list of [references](#references) a reader can check, or `MODULE 0xVA` |
 | `basis` | `native` (read in the shipped program), `source` (C with status EXACT or RELOC), `observed` (seen in a running or replayed game) |
 
 Open the cited code before adding an entry: native code, or a C body whose

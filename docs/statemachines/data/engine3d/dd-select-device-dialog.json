@@ -10,7 +10,6 @@
   "sources": [
     {
       "function": "dd_SelectDeviceDialogProc",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c830",
       "basis": "source"
@@ -119,7 +118,7 @@
         "BringWindowToTop"
       ],
       "doc": "The devices of the existing Direct3D object are listed. The last device with mask 4 of its flag byte clear is preselected.",
-      "src": "Dd_vesa.c:1923"
+      "src": "dd_SelectDeviceDialogProc:94"
     },
     {
       "from": "created",
@@ -132,7 +131,7 @@
         "BringWindowToTop"
       ],
       "doc": "All enumerated drivers are listed as description (name), the first is selected, and a driver change for index 0 is sent to the dialog itself to fill the device list (the driver-changed transition). dd_LastDriver starts at -1 in the image and nothing resets it, so on a later opening whose previous choice was driver 0 that message returns at once and the device list stays empty until the player picks another driver.",
-      "src": "Dd_vesa.c:1959"
+      "src": "dd_SelectDeviceDialogProc:130"
     },
     {
       "from": "choosing",
@@ -150,7 +149,7 @@
         "SendMessageA"
       ],
       "doc": "Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released.",
-      "src": "Dd_vesa.c:1851"
+      "src": "dd_SelectDeviceDialogProc:22"
     },
     {
       "from": "choosing",
@@ -160,7 +159,7 @@
         "PostMessageA"
       ],
       "doc": "OK only posts a close request to the dialog.",
-      "src": "Dd_vesa.c:1911"
+      "src": "dd_SelectDeviceDialogProc:82"
     },
     {
       "from": "choosing-device",
@@ -170,7 +169,7 @@
         "PostMessageA"
       ],
       "doc": "OK only posts a close request to the dialog.",
-      "src": "Dd_vesa.c:1911"
+      "src": "dd_SelectDeviceDialogProc:82"
     },
     {
       "from": "choosing",
@@ -189,7 +188,7 @@
         "EndDialog"
       ],
       "doc": "The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros.",
-      "src": "Dd_vesa.c:1981"
+      "src": "dd_SelectDeviceDialogProc:152"
     },
     {
       "from": "choosing-device",
@@ -208,7 +207,7 @@
         "EndDialog"
       ],
       "doc": "Only the device GUID is stored as d3d_Guid. The driver entry is left alone.",
-      "src": "Dd_vesa.c:1995"
+      "src": "dd_SelectDeviceDialogProc:166"
     },
     {
       "from": "*",
@@ -219,12 +218,12 @@
         "EndDialog"
       ],
       "doc": "Key handle 0: the dialog closes without writing. io_OpenRegistryKey never returns 0 (failure is -1), so this path is not reached in practice.",
-      "src": "Dd_vesa.c:2011"
+      "src": "dd_SelectDeviceDialogProc:182"
     }
   ],
   "notes": [
-    "The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (line 161). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.",
-    "A driver change to the already listed driver returns at once (line 106).",
+    "The device preselection picks the last listed device whose flag byte (+0x30d) has bit 0x04 clear (dd_SelectDeviceDialogProc:74). dd_EnumDevicesCallback sets that bit for devices taken from the software description and clears it for hardware devices (GOLD 0x0041c6a5 and 0x0041c58a); dd_ExtractDeviceCaps keeps it. So the dialog preselects the last hardware accelerated device.",
+    "A driver change to the already listed driver returns at once (dd_SelectDeviceDialogProc:19).",
     "Error strings name the original file D:\\develop\\Units\\dd_vesa\\Dd_vesa.c, lines 889 to 947.",
     "The TL builds use Direct3D 8 and have no such dialog. See d3-display-adapter-enumeration.",
     "The driver list comes from dd-driver-enumeration."

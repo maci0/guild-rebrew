@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1430 machines, 7846 states, 16687 transitions. 4194 of 4194 source files and native functions ruled on (100.0%).
+1430 machines, 7846 states, 16687 transitions. 5753 of 5753 functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -118,7 +118,8 @@ flowchart LR
 
 ```sh
 cd tools/fsm-atlas && bun install --frozen-lockfile
-bun run check    # definitions valid, every file ruled on
+bun run refs     # references follow the C sources
+bun run check    # definitions and references valid, every function ruled on
 bun run build    # Markdown, SVG, coverage and tools/fsm-atlas/dist/
 ```
 

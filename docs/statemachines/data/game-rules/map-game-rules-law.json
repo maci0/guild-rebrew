@@ -9,20 +9,17 @@
   "sources": [
     {
       "function": "gm_TryRecordCrime",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
       "module": "GOLDTL",
       "va": "0x004f4f60",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c",
       "function": "gm_HandleLoesegeld",
       "module": "GOLDTL",
       "va": "0x00569a90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
       "function": "gm_CheckPrivilege",
       "module": "GOLDTL",
       "va": "0x004fa5b0",

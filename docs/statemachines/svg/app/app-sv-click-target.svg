@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1412 534" width="1412" height="534" role="img" aria-labelledby="t d" data-machine="app-sv-click-target" data-body="0 74 1412 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1412 534" width="1412" height="534" role="img" aria-labelledby="t d" data-machine="app-sv-click-target" data-key="e6eccd5dc7e9" data-body="0 74 1412 460">
 <title id="t">Scene click handling (sv_HandleObjects)</title><desc id="d">Runs once per frame when the loop allows clicks (flag 0x10). A left click inside the 3D view on the hovered object is turned into one of several reactions: fly the camera to a spot, select a character, focus a building or an item, or drop the selection. The same path is taken without a click when the player has just entered a building and its entrance object must be activated.</desc>
 <style>
 .fa-bg{fill:#0a1130}

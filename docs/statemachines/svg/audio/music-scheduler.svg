@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1315 576" width="1315" height="576" role="img" aria-labelledby="t d" data-machine="music-scheduler" data-body="0 74 1315 502">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1315 576" width="1315" height="576" role="img" aria-labelledby="t d" data-machine="music-scheduler" data-key="a5e524d1efd3" data-body="0 74 1315 502">
 <title id="t">Background music scheduler</title><desc id="d">Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame while msx_MusicEnabled is set and frame flag mask 0x40000 is given. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.</desc>
 <style>
 .fa-bg{fill:#0a1130}

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 876" width="894" height="876" role="img" aria-labelledby="t d" data-machine="graveyard-round-update" data-body="0 74 894 802">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 876" width="894" height="876" role="img" aria-labelledby="t d" data-machine="graveyard-round-update" data-key="f4ed67634bb4" data-body="0 74 894 802">
 <title id="t">Graveyard (Friedhof) plot upkeep pass</title><desc id="d">gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.</desc>
 <style>
 .fa-bg{fill:#0a1130}

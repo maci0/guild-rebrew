@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "ai_StartBlutrache",
-      "file": "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c",
       "module": "GOLDTL",
       "va": "0x004ab500",
       "status": "RELOC",
@@ -166,7 +165,7 @@
     {
       "id": "c-join",
       "label": "Any ally selected?",
-      "doc": "An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at line 225).",
+      "doc": "An ally is kept when its cost plus the running total is >= the actor's action points (+0x194) (comparison as written at ai_StartBlutrache:90).",
       "kind": "choice"
     },
     {
@@ -184,7 +183,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBlutrache.c:136",
+      "src": "ai_StartBlutrache:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -194,7 +193,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBlutrache.c:136",
+      "src": "ai_StartBlutrache:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -204,7 +203,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBlutrache.c:136",
+      "src": "ai_StartBlutrache:1",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,13 +214,13 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:167",
+      "src": "ai_StartBlutrache:32",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-building",
-      "src": "ai_StartBlutrache.c:167",
+      "src": "ai_StartBlutrache:32",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -233,7 +232,7 @@
         "gm_CountBuildingExtensions"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:189",
+      "src": "ai_StartBlutrache:54",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -243,7 +242,7 @@
         "gm_QueryEntities",
         "gm_CountBuildingExtensions"
       ],
-      "src": "ai_StartBlutrache.c:189",
+      "src": "ai_StartBlutrache:54",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -255,7 +254,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:193",
+      "src": "ai_StartBlutrache:58",
       "doc": "No entity passes the filter and the score limit, so the plan is dropped."
     },
     {
@@ -265,7 +264,7 @@
         "ai_SelectRankedCandidates",
         "gm_RandomMod"
       ],
-      "src": "ai_StartBlutrache.c:193",
+      "src": "ai_StartBlutrache:58",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -276,7 +275,7 @@
         "amt_GetRoleLevel"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:205",
+      "src": "ai_StartBlutrache:70",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -285,7 +284,7 @@
       "calls": [
         "amt_GetRoleLevel"
       ],
-      "src": "ai_StartBlutrache.c:205",
+      "src": "ai_StartBlutrache:70",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -296,7 +295,7 @@
         "ai_CollectEligibleEntities"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:217",
+      "src": "ai_StartBlutrache:82",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -305,7 +304,7 @@
       "calls": [
         "ai_CollectEligibleEntities"
       ],
-      "src": "ai_StartBlutrache.c:217",
+      "src": "ai_StartBlutrache:82",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -316,7 +315,7 @@
         "amt_GetRoleLevel"
       ],
       "returns": "0",
-      "src": "ai_StartBlutrache.c:230",
+      "src": "ai_StartBlutrache:95",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -330,11 +329,11 @@
         "amt_GetRoleLevel"
       ],
       "doc": "The character will declare the blood feud together with the allies it found. primary = {type 7, +4 target id, +0xc ally 1, +8 ally 2, +0x10 total cost}; additional +0xc ally 3, +8 ally 4.",
-      "src": "ai_StartBlutrache.c:233"
+      "src": "ai_StartBlutrache:98"
     }
   ],
   "notes": [
-    "Line numbers refer to the GOLDTL and GOLDDETL body (lines 136..247). The GOLD body (lines 23..127) is the same logic with g_entity_ptr, g_entity_type_table and ai_GatherEligibleEntities in place of lpGebaeudeINST, lpGebaeudePROT and ai_CollectEligibleEntities.",
-    "Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache.c:50)."
+    "GOLD.ai_StartBlutrache is the same logic with g_entity_ptr and g_entity_type_table in place of lpGebaeudeINST and lpGebaeudePROT.",
+    "Mask 8 at +0x1cc is the Blutrache counterpart of mask 0x10 used by Verfluchen. ai_RunBlutrache sets it (cm_RequestChangeBits(..., 0x1cc, 4, 8, 0), ai_RunBlutrache:38)."
   ]
 }

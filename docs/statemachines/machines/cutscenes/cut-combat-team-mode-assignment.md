@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting | plan | `men > 0` | Drawing tasks | The party gathers its men. | `left = men` | `cut_GetCombatActionWeights` | `cut_AssignCombatTeamOrders.c:56` |
-| 1 | Waiting | plan |  | Orders given | There is nobody left to command. |  |  | `cut_AssignCombatTeamOrders.c:56` |
-| 2 | Drawing tasks | next | `left > 0 && (was_attacking \|\| roll > 25)` | Drawing tasks | The best man takes the task and is out of the choice for the next one. | `left = left - 1`<br>`assigned++` | `cut_ScoreCombatUnitMode` | `cut_AssignCombatTeamOrders.c:77` |
-| 3 | Drawing tasks | next | `left > 0` | Drawing tasks | The best man keeps his old task, so this draw is wasted. | `left = left - 1` | `cut_ScoreCombatUnitMode` | `cut_AssignCombatTeamOrders.c:81` |
-| 4 | Drawing tasks | automatic | `left <= 0` | Giving orders | All draws are used up. |  |  | `cut_AssignCombatTeamOrders.c:84` |
-| 5 | Giving orders | next |  | Orders given | Every man of the party has been told what to do. |  | `cut_AssignCombatUnitOrder` | `cut_AssignCombatTeamOrders.c:86` |
+| 0 | Waiting | plan | `men > 0` | Drawing tasks | The party gathers its men. | `left = men` | `cut_GetCombatActionWeights` | `cut_AssignCombatTeamOrders:43` |
+| 1 | Waiting | plan |  | Orders given | There is nobody left to command. |  |  | `cut_AssignCombatTeamOrders:43` |
+| 2 | Drawing tasks | next | `left > 0 && (was_attacking \|\| roll > 25)` | Drawing tasks | The best man takes the task and is out of the choice for the next one. | `left = left - 1`<br>`assigned++` | `cut_ScoreCombatUnitMode` | `cut_AssignCombatTeamOrders:64` |
+| 3 | Drawing tasks | next | `left > 0` | Drawing tasks | The best man keeps his old task, so this draw is wasted. | `left = left - 1` | `cut_ScoreCombatUnitMode` | `cut_AssignCombatTeamOrders:68` |
+| 4 | Drawing tasks | automatic | `left <= 0` | Giving orders | All draws are used up. |  |  | `cut_AssignCombatTeamOrders:71` |
+| 5 | Giving orders | next |  | Orders given | Every man of the party has been told what to do. |  | `cut_AssignCombatUnitOrder` | `cut_AssignCombatTeamOrders:73` |
 
 ## Events
 
@@ -83,4 +83,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Suitability (cut_ScoreCombatUnitMode.c): strong men attack, weak men and men without ammunition loot, men already conquering keep conquering, and wounded men guard or escape.
+- Suitability (cut_ScoreCombatUnitMode): strong men attack, weak men and men without ammunition loot, men already conquering keep conquering, and wounded men guard or escape.

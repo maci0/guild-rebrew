@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2519 1500" width="2519" height="1500" role="img" aria-labelledby="t d" data-machine="action-courtship" data-body="0 74 2519 1426">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2519 1500" width="2519" height="1500" role="img" aria-labelledby="t d" data-machine="action-courtship" data-key="6ac1bbbdcfc0" data-body="0 74 2519 1426">
 <title id="t">Werbung (courtship) action 0x41</title><desc id="d">Courtship (Werbung) of one character for another. Once per day at 08:00 the handler checks eligibility and advances a step counter. When the counter reaches the required steps the couple is engaged (mutual partner ids, bit 0x40000), then the wedding cutscene is scheduled and the record cancels itself after the cutscene time. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

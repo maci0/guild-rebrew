@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 968" width="664" height="968" role="img" aria-labelledby="t d" data-machine="ui-d2-show-blutrache-dialog" data-body="0 74 664 894">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 968" width="664" height="968" role="img" aria-labelledby="t d" data-machine="ui-d2-show-blutrache-dialog" data-key="0eabd6d4a2ce" data-body="0 74 664 894">
 <title id="t">Theaterstueck (theatre performance) booking dialog, action 0xa0</title><desc id="d">The player books a Theaterstueck (stage play) in the circus tent of the Zigeuner (travelling people). A slider picks one of the building's plays, which costs 2 to 4 action points and starts action 0xa0. While a performance is already booked or running for the building, a progress gauge replaces the slider and both buttons are disabled. The view refreshes every 0x8c game ticks or when the slider moves. The function name d2_ShowBlutracheDialog (blood feud) does not fit.</desc>
 <style>
 .fa-bg{fill:#0a1130}

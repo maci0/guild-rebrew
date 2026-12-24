@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "amt_SendOfficeCommand",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8240",
@@ -17,7 +16,6 @@
     },
     {
       "function": "amt_VacateOfficeSlot",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e81a0",
@@ -25,7 +23,6 @@
     },
     {
       "function": "amt_AssignEntityOfficeDefault",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e81c0",
@@ -33,7 +30,6 @@
     },
     {
       "function": "amt_AssignOfficeHolder",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e8210",
@@ -41,7 +37,6 @@
     },
     {
       "function": "amt_ValidateOfficeRequest",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004e82d0",
@@ -49,7 +44,6 @@
     },
     {
       "function": "amt_ValidateCommand",
-      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
       "basis": "source",
       "module": "SERVER",
       "va": "0x1000b440",
@@ -57,7 +51,6 @@
     },
     {
       "function": "cm_ClientExExecuteOffice",
-      "file": "src/Develop/DieGildeAddOn/command/command.c",
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004cc450",
@@ -189,7 +182,7 @@
       "to": "lookup",
       "event": "send",
       "doc": "A caller starts an office change for one office id.",
-      "src": "aemter.c:1023"
+      "src": "amt_SendOfficeCommand:16"
     },
     {
       "from": "lookup",
@@ -200,7 +193,7 @@
       ],
       "returns": "-1",
       "doc": "The office id is unknown, so no command is sent and the caller gets -1.",
-      "src": "aemter.c:1029"
+      "src": "amt_SendOfficeCommand:22"
     },
     {
       "from": "lookup",
@@ -212,7 +205,7 @@
         "cm_SendExecuteOffice"
       ],
       "doc": "The 11 byte request is handed to the command layer and the caller gets a handle to poll.",
-      "src": "aemter.c:1036"
+      "src": "amt_SendOfficeCommand:29"
     },
     {
       "from": "queued",
@@ -222,14 +215,14 @@
         "amt_ValidateOfficeRequest"
       ],
       "doc": "The command reaches its validation step.",
-      "src": "aemter.c:1086"
+      "src": "amt_ValidateOfficeRequest:1"
     },
     {
       "from": "checking",
       "to": "applying",
       "guard": "mode == 0xff",
       "doc": "System commands are always valid.",
-      "src": "aemter.c:1090"
+      "src": "amt_ValidateOfficeRequest:5"
     },
     {
       "from": "checking",
@@ -239,7 +232,7 @@
         "reply = 2"
       ],
       "doc": "A user command needs a held slot without a pending motion.",
-      "src": "aemter.c:1101"
+      "src": "amt_ValidateOfficeRequest:16"
     },
     {
       "from": "checking",
@@ -249,13 +242,13 @@
         "reply = 2"
       ],
       "doc": "A character named in the request no longer exists, so the change is refused.",
-      "src": "aemter.c:1107"
+      "src": "amt_ValidateOfficeRequest:22"
     },
     {
       "from": "checking",
       "to": "applying",
       "doc": "A player's dismissal motion against a held, unchallenged office is accepted for execution.",
-      "src": "aemter.c:1113"
+      "src": "amt_ValidateOfficeRequest:28"
     },
     {
       "from": "applying",
@@ -269,7 +262,7 @@
         "amt_ApplyOfficeAssignment"
       ],
       "doc": "The office or a person named in the command does not exist, so nobody gets or loses an office. amt_ApplyOfficeAssignment returned 0.",
-      "src": "command.c:13086"
+      "src": "cm_ClientExExecuteOffice:4"
     },
     {
       "from": "applying",
@@ -282,13 +275,13 @@
         "amt_ApplyOfficeAssignment"
       ],
       "doc": "The change was carried out and the sender is told that it succeeded.",
-      "src": "command.c:13086"
+      "src": "cm_ClientExExecuteOffice:4"
     }
   ],
   "notes": [
     "Wrappers: amt_VacateOfficeSlot(id) sends status 3 with mode 0xff. amt_AssignOfficeHolder(id, character, mode) sends status 1. amt_AssignEntityOfficeDefault(holder, challenger) looks up the holder's slot and sends status 2 with mode 1, which is the dismissal motion.",
     "Senders that need the result loop on cm_GetCommandStatus(handle) and call cm_StepCommandQueue until the status is nonzero. This pattern appears in amt_ResolveOfficeApplications, amt_ProcessOfficeElections, amt_SyncAllOfficeSlots, amt_UpdateAllOffices and amt_InitOfficeHolders.",
-    "cm_ValidateGeneric (command/command.c:6402) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (aemter.c:1043).",
+    "cm_ValidateGeneric (cm_ValidateGeneric:3) is the client validation entry that calls amt_ValidateOfficeRequest. The server uses amt_ValidateCommand with the same tests (amt_ValidateCommand:1).",
     "In the validation the mode test comes first, so a system command is accepted even for an unknown slot id. The apply step then fails on the slot lookup."
   ]
 }

@@ -9,7 +9,6 @@
   "stateVar": "d3_ModelDetailMode",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_ReadRegistryConfig.c",
       "function": "d3_ReadRegistryConfig",
       "module": "GOLDTL",
       "va": "0x0044c940",
@@ -17,7 +16,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
       "function": "d3_ApplyGraphicsOptions",
       "module": "GOLDTL",
       "va": "0x005e22a0",
@@ -112,7 +110,7 @@
         "mode = 1"
       ],
       "doc": "The registry asks for distance based switching.",
-      "src": "d3_ReadRegistryConfig.c:117"
+      "src": "d3_ReadRegistryConfig:75"
     },
     {
       "from": "*",
@@ -123,7 +121,7 @@
         "mode = 2"
       ],
       "doc": "The registry asks for low detail models.",
-      "src": "d3_ReadRegistryConfig.c:120"
+      "src": "d3_ReadRegistryConfig:78"
     },
     {
       "from": "*",
@@ -134,7 +132,7 @@
         "mode = 4"
       ],
       "doc": "The registry asks for high detail models.",
-      "src": "d3_ReadRegistryConfig.c:123"
+      "src": "d3_ReadRegistryConfig:81"
     },
     {
       "from": "*",
@@ -150,7 +148,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:229"
+      "src": "d3_ApplyGraphicsOptions:33"
     },
     {
       "from": "*",
@@ -166,7 +164,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:232"
+      "src": "d3_ApplyGraphicsOptions:36"
     },
     {
       "from": "*",
@@ -181,13 +179,13 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "Any other option value leaves the local default 0, which is stored like the others.",
-      "src": "d3_ApplyGraphicsOptions.c:234"
+      "src": "d3_ApplyGraphicsOptions:38"
     }
   ],
   "notes": [
-    "The start value 2 comes from main_CreateGameWindowAndDevice.c:317 (seen by grep only; that file is not part of this slice part).",
+    "The start value 2 comes from main_CreateGameWindowAndDevice:84 (seen by grep only; that file is not part of this slice part).",
     "A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.",
-    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName.c:20; no writer of that bit was found in the files read here.",
+    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName:6; no writer of that bit was found in the files read here.",
     "d3_ReadRegistryConfig has only a GOLDTL address."
   ]
 }

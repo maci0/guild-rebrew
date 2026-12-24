@@ -8,14 +8,12 @@
   "summary": "Called from main_RunFrameLoop on each frame whose flags have bit 0 set while main_ExitGameLoopFlag is 0. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
       "function": "he_RunQueuedActions",
       "module": "GOLDTL",
       "va": "0x00546d90",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
       "function": "he_CancelInvalidBuildingAction",
       "module": "GOLDTL",
       "va": "0x00546be0",
@@ -69,7 +67,7 @@
     {
       "id": "frame",
       "label": "he_RunQueuedActions()",
-      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:329), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0."
+      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop:111), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0."
     },
     {
       "id": "next",
@@ -106,21 +104,21 @@
         "dispatched = 0"
       ],
       "doc": "A new frame starts a fresh pass over the active action list.",
-      "src": "he_RunQueuedActions.c:14"
+      "src": "he_RunQueuedActions:6"
     },
     {
       "from": "check",
       "to": "scan",
       "guard": "i <= max_index && i < 0x100",
       "doc": "There are more entries to look at in this frame.",
-      "src": "he_RunQueuedActions.c:14"
+      "src": "he_RunQueuedActions:6"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "!(i <= max_index && i < 0x100)",
       "doc": "All used entries have been visited; the pass ends until the next frame.",
-      "src": "he_RunQueuedActions.c:14"
+      "src": "he_RunQueuedActions:6"
     },
     {
       "from": "scan",
@@ -136,7 +134,7 @@
         "he_EventDispatchHandlers[kind]"
       ],
       "doc": "The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called with the record.",
-      "src": "he_RunQueuedActions.c:18"
+      "src": "he_RunQueuedActions:10"
     },
     {
       "from": "scan",
@@ -147,11 +145,11 @@
         "i++"
       ],
       "doc": "Empty entry or kind out of range: skipped.",
-      "src": "he_RunQueuedActions.c:16"
+      "src": "he_RunQueuedActions:8"
     }
   ],
   "notes": [
-    "he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest.c:93) and cleared by he_FreeAction (he_FreeAction.c:51); both belong to other machines of this slice.",
+    "he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest:48) and cleared by he_FreeAction (he_FreeAction:26); both belong to other machines of this slice.",
     "Addresses: GOLD 0x0053f050, GOLDDE 0x0053edf0, GOLDTL 0x00546d90 and GOLDDETL 0x0052d410, 71 bytes each."
   ]
 }

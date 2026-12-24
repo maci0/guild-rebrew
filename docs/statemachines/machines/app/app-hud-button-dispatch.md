@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting | button-action | `alive && button == 1` | Privilegien (privileges) | The player clicked the title button and sees the privileges of the current title. |  | `d2_ShowPrivilegien` | `main_RunFrameLoop.c:650` |
-| 1 | Waiting | button-action | `alive && button == 2` | Player ranking | The player clicked the ranking button and sees how the dynasties compare. |  | `d2_RunPlayerRankingDialog` | `main_RunFrameLoop.c:670` |
-| 2 | Waiting | button-action | `alive && button == 3` | Inventory | The player clicked the inventory button and sees the carried items. |  | `d2_ShowInventoryDialog` | `main_RunFrameLoop.c:673` |
-| 3 | Waiting | button-action | `alive && button == 4` | Player statistics | The player clicked the statistics button and sees the own character's values. |  | `d2_OpenPlayerStats` | `main_RunFrameLoop.c:676` |
-| 4 | Waiting | button-action | `alive && button == 5` | Message filter | The player clicked the filter button and chooses which messages are shown. |  | `d2_RunMessageFilterDialog` | `main_RunFrameLoop.c:679` |
-| 5 | Waiting | button-action | `alive && button == 6` | Stadtstatistik (town statistics) | The player clicked the town button and sees the town statistics. |  | `d2_RunStadtStatistikDialog` | `main_RunFrameLoop.c:682` |
-| 6 | Waiting | button-action | `alive && button == 7` | Stammbaum (family tree) | The player clicked the family tree button and sees the dynasty's ancestors and children. |  | `d2_RunStammbaumDialog` | `main_RunFrameLoop.c:686` |
-| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner 0x89 'You are about to die...' | There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop.c:698` |
-| 8 | Privilegien (privileges) | done |  | Waiting | The privileges dialog was closed. |  |  | `main_RunFrameLoop.c:651` |
-| 9 | Player ranking | done |  | Waiting | The ranking dialog was closed. |  |  | `main_RunFrameLoop.c:671` |
-| 10 | Inventory | done |  | Waiting | The inventory dialog was closed. |  |  | `main_RunFrameLoop.c:674` |
-| 11 | Player statistics | done |  | Waiting | The statistics dialog was closed. |  |  | `main_RunFrameLoop.c:677` |
-| 12 | Message filter | done |  | Waiting | The message filter dialog was closed. |  |  | `main_RunFrameLoop.c:680` |
-| 13 | Stadtstatistik (town statistics) | done |  | Waiting | The town statistics dialog was closed. |  |  | `main_RunFrameLoop.c:683` |
-| 14 | Stammbaum (family tree) | done |  | Waiting | The family tree dialog was closed. |  |  | `main_RunFrameLoop.c:687` |
-| 15 | Status banner 0x89 'You are about to die...' | done |  | Waiting | The banner was shown; the frame continues. |  |  | `main_RunFrameLoop.c:701` |
+| 0 | Waiting | button-action | `alive && button == 1` | Privilegien (privileges) | The player clicked the title button and sees the privileges of the current title. |  | `d2_ShowPrivilegien` | `main_RunFrameLoop:432` |
+| 1 | Waiting | button-action | `alive && button == 2` | Player ranking | The player clicked the ranking button and sees how the dynasties compare. |  | `d2_RunPlayerRankingDialog` | `main_RunFrameLoop:452` |
+| 2 | Waiting | button-action | `alive && button == 3` | Inventory | The player clicked the inventory button and sees the carried items. |  | `d2_ShowInventoryDialog` | `main_RunFrameLoop:455` |
+| 3 | Waiting | button-action | `alive && button == 4` | Player statistics | The player clicked the statistics button and sees the own character's values. |  | `d2_OpenPlayerStats` | `main_RunFrameLoop:458` |
+| 4 | Waiting | button-action | `alive && button == 5` | Message filter | The player clicked the filter button and chooses which messages are shown. |  | `d2_RunMessageFilterDialog` | `main_RunFrameLoop:461` |
+| 5 | Waiting | button-action | `alive && button == 6` | Stadtstatistik (town statistics) | The player clicked the town button and sees the town statistics. |  | `d2_RunStadtStatistikDialog` | `main_RunFrameLoop:464` |
+| 6 | Waiting | button-action | `alive && button == 7` | Stammbaum (family tree) | The player clicked the family tree button and sees the dynasty's ancestors and children. |  | `d2_RunStammbaumDialog` | `main_RunFrameLoop:468` |
+| 7 | Waiting | button-action | `!alive && button != 0 && button != 5` | Status banner 0x89 'You are about to die...' | There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing. |  | `d2_ShowStatusBanner` | `main_RunFrameLoop:480` |
+| 8 | Privilegien (privileges) | done |  | Waiting | The privileges dialog was closed. |  |  | `main_RunFrameLoop:433` |
+| 9 | Player ranking | done |  | Waiting | The ranking dialog was closed. |  |  | `main_RunFrameLoop:453` |
+| 10 | Inventory | done |  | Waiting | The inventory dialog was closed. |  |  | `main_RunFrameLoop:456` |
+| 11 | Player statistics | done |  | Waiting | The statistics dialog was closed. |  |  | `main_RunFrameLoop:459` |
+| 12 | Message filter | done |  | Waiting | The message filter dialog was closed. |  |  | `main_RunFrameLoop:462` |
+| 13 | Stadtstatistik (town statistics) | done |  | Waiting | The town statistics dialog was closed. |  |  | `main_RunFrameLoop:465` |
+| 14 | Stammbaum (family tree) | done |  | Waiting | The family tree dialog was closed. |  |  | `main_RunFrameLoop:469` |
+| 15 | Status banner 0x89 'You are about to die...' | done |  | Waiting | The banner was shown; the frame continues. |  |  | `main_RunFrameLoop:483` |
 
 ## Events
 
@@ -104,4 +104,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (line 526).
+- The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (main_RunFrameLoop:424).

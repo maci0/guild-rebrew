@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 733 380" width="733" height="380" role="img" aria-labelledby="t d" data-machine="ui-video-window-proc" data-body="0 74 733 306">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 733 380" width="733" height="380" role="img" aria-labelledby="t d" data-machine="ui-video-window-proc" data-key="223cbd15e94c" data-body="0 74 733 306">
 <title id="t">Video window message dispatch</title><desc id="d">Window procedure of the movie playback window. It closes the video when the window is destroyed, when Space or Escape is pressed, or when the playback graph reports completion through message 0x9021.</desc>
 <style>
 .fa-bg{fill:#0a1130}

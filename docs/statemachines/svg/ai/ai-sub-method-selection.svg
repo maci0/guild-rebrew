@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1277 548" width="1277" height="548" role="img" aria-labelledby="t d" data-machine="ai-sub-method-selection" data-body="0 74 1277 474">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1277 548" width="1277" height="548" role="img" aria-labelledby="t d" data-machine="ai-sub-method-selection" data-key="046c34414e1a" data-body="0 74 1277 474">
 <title id="t">Prerequisite method selection (ai_SelectBestMethod)</title><desc id="d">A start routine that lacks something (an item, a building, money) describes the need in two order records and calls ai_SelectBestMethod. The function asks every other method whether it can satisfy that need and returns the method to execute first. The stack of active methods prevents a method from being asked while it is itself waiting for a prerequisite, which stops endless recursion.</desc>
 <style>
 .fa-bg{fill:#0a1130}

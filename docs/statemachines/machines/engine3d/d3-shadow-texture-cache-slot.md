@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3_BindShadowMapTexture` `d3_CreateTexture` | `d3_shadow_textures.c:127` |
-| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_shadow_textures.c:131` |
-| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3_BindShadowMapTexture` `d3_ReleaseTexture` `d3_CreateTexture` | `d3_shadow_textures.c:143` |
+| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3_BindShadowMapTexture` `d3_CreateTexture` | `d3_AcquireCachedShadowTexture:16` |
+| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_AcquireCachedShadowTexture:20` |
+| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3_BindShadowMapTexture` `d3_ReleaseTexture` `d3_CreateTexture` | `d3_AcquireCachedShadowTexture:32` |
 
 ## Events
 
@@ -67,9 +67,9 @@ stateDiagram-v2
 
 ## Notes
 
-- Binding (line 47) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.
-- If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (line 126).
+- Binding (d3_BindShadowMapTexture:1) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.
+- If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (d3_AcquireCachedShadowTexture:35).
 - The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.
-- The texture is recreated only when size or flag differ (line 61). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
-- The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap.c line 194.
+- The texture is recreated only when size or flag differ (d3_BindShadowMapTexture:15). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
+- The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap:93.
 - max_age has a placeholder initial value. The real one is set by d3s_CreateCache.

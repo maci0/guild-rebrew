@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 396" width="576" height="396" role="img" aria-labelledby="t d" data-machine="ai-run-market-purchase" data-body="0 74 576 322">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 396" width="576" height="396" role="img" aria-labelledby="t d" data-machine="ai-run-market-purchase" data-key="616324af6793" data-body="0 74 576 322">
 <title id="t">Run: Objekt kaufen (market) and Raum kaufen</title><desc id="d">Executes methods 0x0c (buy goods on the market for the character) and 0x0e (buy a room extension for a building). Both send one purchase at the current season price.</desc>
 <style>
 .fa-bg{fill:#0a1130}

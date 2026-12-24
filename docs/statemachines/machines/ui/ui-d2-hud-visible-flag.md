@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | HUD visible | set | `!show` | HUD hidden | Every existing HUD element is hidden, including the event bar toggle button. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:37` |
-| 1 | HUD hidden | set | `show` | HUD visible | Every existing HUD element is shown again. The event bar toggle button is not touched on show. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:37` |
-| 2 | HUD visible | set | `show` | HUD visible | The visibility is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:37` |
-| 3 | HUD hidden | set |  | HUD hidden | The hidden state is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility.c:37` |
+| 0 | HUD visible | set | `!show` | HUD hidden | Every existing HUD element is hidden, including the event bar toggle button. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility:5` |
+| 1 | HUD hidden | set | `show` | HUD visible | Every existing HUD element is shown again. The event bar toggle button is not touched on show. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility:5` |
+| 2 | HUD visible | set | `show` | HUD visible | The visibility is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility:5` |
+| 3 | HUD hidden | set |  | HUD hidden | The hidden state is applied again to all parts. |  | `d2_SetFormVisibility` `d2_SetEventLeisteVisibility` `d2_SetSlotVisibility` | `d2_UpdateHudVisibility:5` |
 
 ## Events
 
@@ -64,4 +64,4 @@ stateDiagram-v2
 ## Notes
 
 - The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.
-- GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility.c:33): it stores show in d2_HudVisibleFlag, calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.
+- GOLD has the same logic in d2_UpdateHudVisibility (GOLD 0x00522140, RELOC, d2_UpdateHudVisibility:1): it stores show in d2_HudVisibleFlag, calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.

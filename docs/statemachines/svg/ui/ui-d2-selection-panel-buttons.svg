@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1034 626" width="1034" height="626" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-panel-buttons" data-body="0 74 1034 552">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1034 626" width="1034" height="626" role="img" aria-labelledby="t d" data-machine="ui-d2-selection-panel-buttons" data-key="7a098dd2a317" data-body="0 74 1034 552">
 <title id="t">Selection info panel buttons</title><desc id="d">Click routing for the three action buttons of the selection info panel: the top button (options or tech tree), the inventory button and the target picker button. Each handler is a nested modal call. The function also sets the enabled state of the inventory button every frame.</desc>
 <style>
 .fa-bg{fill:#0a1130}

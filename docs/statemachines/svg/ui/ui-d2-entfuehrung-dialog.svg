@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 674" width="714" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-entfuehrung-dialog" data-body="0 74 714 600">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 674" width="714" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-entfuehrung-dialog" data-key="9e3a98ec65fa" data-body="0 74 714 600">
 <title id="t">Entfuehrung (kidnapping) dialog</title><desc id="d">Diebesgilde action that kidnaps a person. After several checks a confirm dialog opens; confirming needs at least one available henchman, costs 3 action points and records a crime.</desc>
 <style>
 .fa-bg{fill:#0a1130}

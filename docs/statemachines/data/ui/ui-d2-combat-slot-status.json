@@ -9,7 +9,6 @@
   "stateVar": "rec->f_4",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c",
       "function": "d2_ShowCombatSlotStatus",
       "module": "GOLDTL",
       "va": "0x004cfe60",
@@ -100,7 +99,7 @@
       "to": "none",
       "event": "call",
       "guard": "!haveSlot",
-      "src": "d2_ShowCombatSlotStatus.c:28",
+      "src": "d2_ShowCombatSlotStatus:16",
       "doc": "No combat slot could be found or created for this fighter, so there is nothing to report."
     },
     {
@@ -114,7 +113,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:32",
+      "src": "d2_ShowCombatSlotStatus:20",
       "doc": "The fighter is in slot state 1 and the matching one line status is shown."
     },
     {
@@ -131,7 +130,7 @@
         "d3_SetObjectColorRgb",
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:36",
+      "src": "d2_ShowCombatSlotStatus:24",
       "doc": "The fighter is engaged with an opponent; the banner names both and the opponent is highlighted in red."
     },
     {
@@ -145,7 +144,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:55",
+      "src": "d2_ShowCombatSlotStatus:43",
       "doc": "The fighter is in slot state 3 and the matching status line is shown."
     },
     {
@@ -159,18 +158,18 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "d2_ShowCombatSlotStatus.c:59",
+      "src": "d2_ShowCombatSlotStatus:47",
       "doc": "The fighter is in slot state 4 and the matching status line is shown."
     },
     {
       "from": "entry",
       "to": "none",
       "event": "call",
-      "src": "d2_ShowCombatSlotStatus.c:31",
+      "src": "d2_ShowCombatSlotStatus:19",
       "doc": "The slot is in a state that has no banner text (0 or above 4)."
     }
   ],
   "notes": [
-    "This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder.c:96 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder.c:73 to 111 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder.c:49 (escape), 4 from cut_AssignConquerTarget.c:45 (conquer object), 7 from cut_AssignGuardOrder.c:46 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0."
+    "This function only reads the slot state. The writers are the order functions, which send the new slot through cm_SendUpdateCutsceneEntitySlot (all RELOC): 1 from cut_DispatchTacticalOrder:54 (move to the clicked grid cell, f_10 and f_14 hold the cell), 2 from cut_AssignTargetOrder:43-81 (attack, f_10 holds the target id), 3 from gm_IssueEscapeOrder:26 (escape), 4 from cut_AssignConquerTarget:20 (conquer object), 7 from cut_AssignGuardOrder:23 (guard, no banner). gm_FindOrCreateEntitySlot (EXACT) creates slots with 0."
   ]
 }

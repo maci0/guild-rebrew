@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 410" width="758" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-unit-weapon-icon" data-body="0 74 758 336">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 410" width="758" height="410" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-unit-weapon-icon" data-key="d20dd94a39ec" data-body="0 74 758 336">
 <title id="t">Combat unit card weapon icon</title><desc id="d">Lifetime of the weapon icon element on a combat unit card. The refresh compares the icon's resource id with the unit's current weapon and replaces the element when the weapon changed.</desc>
 <style>
 .fa-bg{fill:#0a1130}

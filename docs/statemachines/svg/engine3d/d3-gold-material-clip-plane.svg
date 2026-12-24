@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 849 346" width="849" height="346" role="img" aria-labelledby="t d" data-machine="d3-gold-material-clip-plane" data-body="0 74 849 272">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 849 346" width="849" height="346" role="img" aria-labelledby="t d" data-machine="d3-gold-material-clip-plane" data-key="c3710449c3f6" data-body="0 74 849 272">
 <title id="t">Per-frame clip plane object (GOLD)</title><desc id="d">GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 (a mirror) as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

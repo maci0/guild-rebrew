@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 516" width="768" height="516" role="img" aria-labelledby="t d" data-machine="d3-text-block-parser" data-body="0 74 768 442">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 516" width="768" height="516" role="img" aria-labelledby="t d" data-machine="d3-text-block-parser" data-key="561a0e0b2dee" data-body="0 74 768 442">
 <title id="t">Text model block parser</title><desc id="d">d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces.</desc>
 <style>
 .fa-bg{fill:#0a1130}

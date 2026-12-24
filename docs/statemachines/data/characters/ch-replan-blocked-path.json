@@ -8,21 +8,18 @@
   "summary": "ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
       "function": "ch_ReplanBlockedPath",
       "module": "GOLDTL",
       "va": "0x00408540",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
       "function": "ch_ReplanBlockedPath",
       "module": "GOLD",
       "va": "0x004079b0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
       "function": "ch_ReplanBlockedPath",
       "module": "GOLDDETL",
       "va": "0x004076e0",

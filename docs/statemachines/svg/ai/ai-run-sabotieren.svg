@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 581 307" width="581" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-sabotieren" data-body="0 74 581 233">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 581 307" width="581" height="307" role="img" aria-labelledby="t d" data-machine="ai-run-sabotieren" data-key="e4b151336716" data-body="0 74 581 233">
 <title id="t">Run: Sabotieren (sabotage a building)</title><desc id="d">Executes method 0x17: the character orders a sabotage of a rival's building. Action message 0x19 names the actor, the building it acts from (its current building at +0x170, or -1 when it is in none), the target and a strength value.</desc>
 <style>
 .fa-bg{fill:#0a1130}

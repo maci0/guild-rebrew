@@ -9,7 +9,6 @@
   "sources": [
     {
       "function": "d2_RunHighOfficePrivilegeDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c",
       "module": "GOLDTL",
       "va": "0x005aac20",
       "status": "RELOC",
@@ -28,7 +27,7 @@
         "0": "no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3",
         "-2": "fewer than 8 points at entity +0x194"
       },
-      "doc": "amt_CheckHighOfficeEligibility for the local player (aemter.c:4714, RELOC)."
+      "doc": "amt_CheckHighOfficeEligibility for the local player (amt_CheckHighOfficeEligibility:1, RELOC)."
     },
     {
       "name": "grade",
@@ -106,7 +105,7 @@
         "amt_CheckHighOfficeEligibility"
       ],
       "doc": "The player uses the privilege action.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:38"
+      "src": "d2_RunHighOfficePrivilegeDialog:7"
     },
     {
       "from": "c-elig",
@@ -116,7 +115,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The standard 'action failed' message is shown.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:41"
+      "src": "d2_RunHighOfficePrivilegeDialog:10"
     },
     {
       "from": "c-elig",
@@ -126,13 +125,13 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "d2_CheckActionBlocker(player, 8) shows text 0x74 in a message box when the player has fewer than 8 points at +0x194 (result -2). For result 0 with 8 or more points nothing is shown and the function returns.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:44"
+      "src": "d2_RunHighOfficePrivilegeDialog:13"
     },
     {
       "from": "c-elig",
       "to": "c-grade",
       "doc": "The player may use the privilege. The guild master title now decides which dialog opens.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:47"
+      "src": "d2_RunHighOfficePrivilegeDialog:16"
     },
     {
       "from": "c-grade",
@@ -142,7 +141,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "This master may dismiss an office holder.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:53"
+      "src": "d2_RunHighOfficePrivilegeDialog:22"
     },
     {
       "from": "c-grade",
@@ -152,7 +151,7 @@
         "d2_RunAmtChamberMenu"
       ],
       "doc": "These masters may sow discord in an office chamber.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:56"
+      "src": "d2_RunHighOfficePrivilegeDialog:25"
     },
     {
       "from": "c-grade",
@@ -162,7 +161,7 @@
         "d2_RunAmtChamberMenu"
       ],
       "doc": "This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:59"
+      "src": "d2_RunHighOfficePrivilegeDialog:28"
     },
     {
       "from": "c-grade",
@@ -171,7 +170,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Any other grade has no privilege; only the camera mode is ended. Not reachable in practice: eligibility 1 requires a grade from 0x1e to 0x21.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:61"
+      "src": "d2_RunHighOfficePrivilegeDialog:30"
     },
     {
       "from": "in-dismissal",
@@ -181,7 +180,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:61"
+      "src": "d2_RunHighOfficePrivilegeDialog:30"
     },
     {
       "from": "in-discord",
@@ -191,7 +190,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:61"
+      "src": "d2_RunHighOfficePrivilegeDialog:30"
     },
     {
       "from": "in-feud",
@@ -201,11 +200,11 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The privilege dialog has returned; camera and UI mode end and control goes back to the caller.",
-      "src": "d2_RunHighOfficePrivilegeDialog.c:61"
+      "src": "d2_RunHighOfficePrivilegeDialog:30"
     }
   ],
   "notes": [
-    "Guild offices 0x1e, 0x1f, 0x20 and 0x21 belong to building classes 0x17, 0x18, 0x19 and 0x1a in that order (gm_GetBuildingTypeCategory groups these four classes as category 5, spiel.c:5396); the Gildenkasse dialog uses the same pairing.",
+    "Guild offices 0x1e, 0x1f, 0x20 and 0x21 belong to building classes 0x17, 0x18, 0x19 and 0x1a in that order (gm_GetBuildingTypeCategory groups these four classes as category 5, gm_GetBuildingTypeCategory:32); the Gildenkasse dialog uses the same pairing.",
     "The English names dismissal, discord and feud come from the callee names. Dismissal and discord fit the effect; the feud dialog raises the relation to the office holders instead (see amt-zunft-office-action)."
   ]
 }

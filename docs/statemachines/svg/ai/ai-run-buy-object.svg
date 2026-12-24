@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 415" width="708" height="415" role="img" aria-labelledby="t d" data-machine="ai-run-buy-object" data-body="0 74 708 341">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 415" width="708" height="415" role="img" aria-labelledby="t d" data-machine="ai-run-buy-object" data-key="8ff108de0137" data-body="0 74 708 341">
 <title id="t">Run: Objekt kaufen (buy an item for someone)</title><desc id="d">Executes method 0x0b, the generic prerequisite 'get me this item'. The second order says for whom (an inventory record, a building or a person), the first which goods type and how many. When the purchase was requested by the guild upgrade method (field d == 0x39) the price is paid from the buyer's home treasury and the routine answers as method 0x39.</desc>
 <style>
 .fa-bg{fill:#0a1130}

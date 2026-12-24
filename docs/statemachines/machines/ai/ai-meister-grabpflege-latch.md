@@ -77,5 +77,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege.c:36..95.
-- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction.c:280.
+- The transitions were read from the GOLDTL decompile at 0x004831f0, which agrees with ai_StartGrabpflege:11-70.
+- Despite its name this routine is not a method pick callback. Its only caller is ai_PlanMasterProduction:239.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 770" width="1175" height="770" role="img" aria-labelledby="t d" data-machine="action-0x35-pamphlet" data-body="0 74 1175 696">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1175 770" width="1175" height="770" role="img" aria-labelledby="t d" data-machine="action-0x35-pamphlet" data-key="428c75829e93" data-body="0 74 1175 696">
 <title id="t">Action 0x35 (HE_PAMPHLET) smear campaign</title><desc id="d">Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc. For 24 hours it walks the entity table (768 slots, at most 16 per dispatch, one dispatch per hour after the first) and lowers each living person's favor toward the target by an amount that grows with the owner's advantage in skill 4. When the 24 hours are over it ends.</desc>
 <style>
 .fa-bg{fill:#0a1130}

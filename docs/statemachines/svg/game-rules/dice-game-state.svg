@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581 816" width="1581" height="816" role="img" aria-labelledby="t d" data-machine="dice-game-state" data-body="0 74 1581 742">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1581 816" width="1581" height="816" role="img" aria-labelledby="t d" data-machine="dice-game-state" data-key="d08a7698f17b" data-body="0 74 1581 742">
 <title id="t">Tavern dice game state</title><desc id="d">Decides whose turn it is and who wins the Wirtshaus (tavern) dice game. Each call of gm_UpdateDiceGameState looks at both sides (dice thrown, status) and moves game field +8 to the next turn or to a result.</desc>
 <style>
 .fa-bg{fill:#0a1130}

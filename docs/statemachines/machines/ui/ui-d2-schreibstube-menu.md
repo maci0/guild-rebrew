@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The scriptorium menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSchreibstubeMenu.c:34` |
-| 1 | Menu loop | click-personalbuch | `ui_flag_200` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 1` | `d2_ShowPersonalbuch` | `d2_RunSchreibstubeMenu.c:46` |
-| 2 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the workshop. | `opened = 2` | `d2_ShowLagerOptions` | `d2_RunSchreibstubeMenu.c:49` |
-| 3 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the scriptorium writes. | `opened = 3` | `d2_RunProduktionDialog` | `d2_RunSchreibstubeMenu.c:52` |
-| 4 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 4` | `d2_OpenTransportPanel` | `d2_RunSchreibstubeMenu.c:55` |
-| 5 | Menu loop | click-meisterbrief | `ui_flag_200` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSchreibstubeMenu.c:58` |
-| 6 | Menu loop | loop-end |  | Closed | The player leaves the scriptorium menu. |  |  | `d2_RunSchreibstubeMenu.c:35` |
+| 0 | Not running | enter |  | Menu loop | The scriptorium menu starts with an empty hot spot list. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunSchreibstubeMenu:14` |
+| 1 | Menu loop | click-personalbuch | `ui_flag_200` | Menu loop | Opens the Personalbuch to manage the workers. | `opened = 1` | `d2_ShowPersonalbuch` | `d2_RunSchreibstubeMenu:26` |
+| 2 | Menu loop | click-lager | `ui_flag_200` | Menu loop | Opens the storage options of the workshop. | `opened = 2` | `d2_ShowLagerOptions` | `d2_RunSchreibstubeMenu:29` |
+| 3 | Menu loop | click-produktion | `ui_flag_200` | Menu loop | Opens the production dialog to plan what the scriptorium writes. | `opened = 3` | `d2_RunProduktionDialog` | `d2_RunSchreibstubeMenu:32` |
+| 4 | Menu loop | click-transport | `ui_flag_200` | Menu loop | Opens the transport panel to send goods by cart. | `opened = 4` | `d2_OpenTransportPanel` | `d2_RunSchreibstubeMenu:35` |
+| 5 | Menu loop | click-meisterbrief | `ui_flag_200` | Menu loop | Opens the Meisterbrief dialog. | `opened = 5` | `d2_OpenMeisterbriefDialog` | `d2_RunSchreibstubeMenu:38` |
+| 6 | Menu loop | loop-end |  | Closed | The player leaves the scriptorium menu. |  |  | `d2_RunSchreibstubeMenu:15` |
 
 ## Events
 

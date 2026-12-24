@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1108 780" width="1108" height="780" role="img" aria-labelledby="t d" data-machine="ui-element-lifecycle" data-body="0 74 1108 706">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1108 780" width="1108" height="780" role="img" aria-labelledby="t d" data-machine="ui-element-lifecycle" data-key="6ffb09c91a73" data-body="0 74 1108 706">
 <title id="t">GUI control slot lifecycle by kind</title><desc id="d">Controls live in the d2_Controls table. Creation resolves a resource id to its data and kind and fills kind specific fields. Destruction releases what the kind owns, removes the control from its parent list and from the z order, marks its rectangle dirty and clears the slot.</desc>
 <style>
 .fa-bg{fill:#0a1130}

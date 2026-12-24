@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Scanning methods | next | `index < 73 && !eligible` | Scanning methods | Empty slot, the method just used, a method this character type may not use, or one without a rate routine: skipped. | `index++` |  | `ai_SelectEntityMethod.c:71` |
-| 1 | Scanning methods | next | `index < 73 && !rated` | Scanning methods | The method does nothing for the character's current drives: skipped. | `index++` |  | `ai_SelectEntityMethod.c:91` |
-| 2 | Scanning methods | next | `index < 73 && s1 < best1 && s2 < best2` | Scanning methods | The method scores below both running bests, so its start routine is not even asked. | `index++` |  | `ai_SelectEntityMethod.c:95` |
-| 3 | Scanning methods | next | `index < 73 && plan == 0` | Scanning methods | The method would be attractive but its start routine found no way to do it now (no money, no target, cooldown). | `index++` |  | `ai_SelectEntityMethod.c:100` |
-| 4 | Scanning methods | next | `index < 73` | Scanning methods | The method has a plan and becomes the new best in one or both channels. | `goal1 = s1 >= best1 ? index : goal1`<br>`step1 = s1 >= best1 ? plan : step1`<br>`goal2 = s2 >= best2 ? index : goal2`<br>`step2 = s2 >= best2 ? plan : step2`<br>`best1 = max(best1, s1)`<br>`best2 = max(best2, s2)`<br>`index++` |  | `ai_SelectEntityMethod.c:103` |
-| 5 | Scanning methods | finish | `best1 != 0 && best1 >= best2` | Stored: best direct effect | The direct effect channel has a real winner; the character commits to it. | `current_method = goal1`<br>`saved_method = step1`<br>returns `saved_method` |  | `ai_SelectEntityMethod.c:122` |
-| 6 | Scanning methods | finish |  | Stored: best other effect | Otherwise the character commits to the best 'other effects' plan, or to nothing. | `current_method = goal2`<br>`saved_method = step2`<br>returns `saved_method` |  | `ai_SelectEntityMethod.c:128` |
-| 7 | Stored: best direct effect | next |  | Scanning methods | The next turn starts a fresh scan. | `index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`goal1 = 0`<br>`step1 = 0`<br>`goal2 = 0`<br>`step2 = 0` |  | `ai_SelectEntityMethod.c:57` |
-| 8 | Stored: best other effect | next |  | Scanning methods | The next turn starts a fresh scan. | `index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`goal1 = 0`<br>`step1 = 0`<br>`goal2 = 0`<br>`step2 = 0` |  | `ai_SelectEntityMethod.c:57` |
+| 0 | Scanning methods | next | `index < 73 && !eligible` | Scanning methods | Empty slot, the method just used, a method this character type may not use, or one without a rate routine: skipped. | `index++` |  | `ai_SelectEntityMethod:37` |
+| 1 | Scanning methods | next | `index < 73 && !rated` | Scanning methods | The method does nothing for the character's current drives: skipped. | `index++` |  | `ai_SelectEntityMethod:57` |
+| 2 | Scanning methods | next | `index < 73 && s1 < best1 && s2 < best2` | Scanning methods | The method scores below both running bests, so its start routine is not even asked. | `index++` |  | `ai_SelectEntityMethod:61` |
+| 3 | Scanning methods | next | `index < 73 && plan == 0` | Scanning methods | The method would be attractive but its start routine found no way to do it now (no money, no target, cooldown). | `index++` |  | `ai_SelectEntityMethod:66` |
+| 4 | Scanning methods | next | `index < 73` | Scanning methods | The method has a plan and becomes the new best in one or both channels. | `goal1 = s1 >= best1 ? index : goal1`<br>`step1 = s1 >= best1 ? plan : step1`<br>`goal2 = s2 >= best2 ? index : goal2`<br>`step2 = s2 >= best2 ? plan : step2`<br>`best1 = max(best1, s1)`<br>`best2 = max(best2, s2)`<br>`index++` |  | `ai_SelectEntityMethod:69` |
+| 5 | Scanning methods | finish | `best1 != 0 && best1 >= best2` | Stored: best direct effect | The direct effect channel has a real winner; the character commits to it. | `current_method = goal1`<br>`saved_method = step1`<br>returns `saved_method` |  | `ai_SelectEntityMethod:88` |
+| 6 | Scanning methods | finish |  | Stored: best other effect | Otherwise the character commits to the best 'other effects' plan, or to nothing. | `current_method = goal2`<br>`saved_method = step2`<br>returns `saved_method` |  | `ai_SelectEntityMethod:94` |
+| 7 | Stored: best direct effect | next |  | Scanning methods | The next turn starts a fresh scan. | `index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`goal1 = 0`<br>`step1 = 0`<br>`goal2 = 0`<br>`step2 = 0` |  | `ai_SelectEntityMethod:23` |
+| 8 | Stored: best other effect | next |  | Scanning methods | The next turn starts a fresh scan. | `index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`goal1 = 0`<br>`step1 = 0`<br>`goal2 = 0`<br>`step2 = 0` |  | `ai_SelectEntityMethod:23` |
 
 ## Events
 
@@ -92,5 +92,5 @@ stateDiagram-v2
 
 - The stored goal is the method kind byte, the model uses the table index; both are equal for registered methods as far as the registration code shows (am_Methods[type]).
 - ai_ComputeBaseActionScore: a method whose flags match the character's eligibility mask divides its effects by 40 (effect on the current drive) or 50 (other drives); other methods use 50 and 100 and must have a positive effect on the current drive to be rated at all.
-- Line 91 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod: GOLD 0x004957c0, GOLDDE 0x004957d0, GOLDTL 0x00495180 and GOLDDETL 0x00483c40.
+- ai_SelectEntityMethod:58 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod: GOLD 0x004957c0, GOLDDE 0x004957d0, GOLDTL 0x00495180 and GOLDDETL 0x00483c40.
 - Start routines may call ai_SelectBestMethod to plan a prerequisite; see ai-sub-method-selection.

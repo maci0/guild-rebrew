@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 600" width="1188" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-lager-options" data-body="0 74 1188 526">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1188 600" width="1188" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-lager-options" data-key="0830e92a1a74" data-body="0 74 1188 526">
 <title id="t">Lageroptionen (storage options) dialog</title><desc id="d">Storage dialog of a business. It shows the stock grid and offers two upgrades: more storage slots (8000 per step, action 0x12, chosen per axis in a room plan dialog) and a larger capacity (0x3200 after a confirmation, action 0x13). Running upgrade actions are counted so the limits of the building type are respected.</desc>
 <style>
 .fa-bg{fill:#0a1130}

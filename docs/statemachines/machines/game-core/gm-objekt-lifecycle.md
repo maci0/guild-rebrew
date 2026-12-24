@@ -54,22 +54,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free | alloc | `!parent_found` | Free | Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason. | `ret = 0` |  | `spiel.c:3537` |
-| 1 | Free | alloc | `!slot_free` | Free | Servers log 'Kein Platz mehr'. | `ret = 0` |  | `spiel.c:3563` |
-| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `spiel.c:3594` |
-| 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:3844` |
-| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:4032` |
-| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `spiel.c:3801` |
-| 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `spiel.c:3846` |
-| 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `spiel.c:3976` |
-| 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `spiel.c:3979` |
-| 9 | Linked | sub |  | Free | The last units are taken and the entry disappears from the store. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:3981` |
-| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:4037` |
-| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `spiel.c:4035` |
-| 12 | Linked | remove |  | Free | Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list. | `amount = 0`<br>`count--` | `gm_FreeObjectListRecursive` `gm_ClearObjektResources` | `spiel.c:3340` |
-| 13 | Linked | free-list |  | Unlinked, type kept | The parent's whole inventory is dropped. The record is unlinked but not yet marked free. |  | `gm_ClearObjektResources` | `spiel.c:3423` |
-| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `spiel.c:1505` |
-| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `spiel.c:1508` |
+| 0 | Free | alloc | `!parent_found` | Free | Also when the parent id is -1 or lpObjektePROT is null. Servers log the reason. | `ret = 0` |  | `gm_AllocObjekt:57` |
+| 1 | Free | alloc | `!slot_free` | Free | Servers log 'Kein Platz mehr'. | `ret = 0` |  | `gm_AllocObjekt:83` |
+| 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextEntityId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `gm_AllocObjekt:114` |
+| 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `SERVER.gm_AddObjekt:32` |
+| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `gm_SubObjectNoKill:33` |
+| 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `gm_AllocObjekt:321` |
+| 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `SERVER.gm_AddObjekt:34` |
+| 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `SERVER.gm_SubObjekt:28` |
+| 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `SERVER.gm_SubObjekt:31` |
+| 9 | Linked | sub |  | Free | The last units are taken and the entry disappears from the store. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `SERVER.gm_SubObjekt:33` |
+| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `gm_SubObjectNoKill:38` |
+| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `gm_SubObjectNoKill:36` |
+| 12 | Linked | remove |  | Free | Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list. | `amount = 0`<br>`count--` | `gm_FreeObjectListRecursive` `gm_ClearObjektResources` | `gm_RemoveObjectByType:35` |
+| 13 | Linked | free-list |  | Unlinked, type kept | The parent's whole inventory is dropped. The record is unlinked but not yet marked free. |  | `gm_ClearObjektResources` | `gm_FreeObjectListRecursive:12` |
+| 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:25` |
+| 15 | Unlinked, type kept | wipe |  | Free | A record whose parent no longer resolves is cleared directly. The final memset zeroes the whole table in any case. | `amount = 0`<br>`count--` |  | `gm_CleanupObjectEntities:28` |
 
 ## Events
 

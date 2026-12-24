@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 770" width="537" height="770" role="img" aria-labelledby="t d" data-machine="d3-anim-cache" data-body="0 74 537 696">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 770" width="537" height="770" role="img" aria-labelledby="t d" data-machine="d3-anim-cache" data-key="99cac62fdd63" data-body="0 74 537 696">
 <title id="t">Animation cache</title><desc id="d">Life of one loaded .baf animation in the global animation list. Attaching it to an object slot adds a reference and stamps the use tick. When the last reference goes, d3_ReleaseAnim keeps the animation cached as long as all unreferenced animations fit d3_AnimCacheBudget; otherwise d3_ReleaseUnusedAnimations frees the least recently used ones, and if that cannot make room the animation itself is unlinked and freed. Scene reset and shutdown free every animation.</desc>
 <style>
 .fa-bg{fill:#0a1130}

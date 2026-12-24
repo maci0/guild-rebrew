@@ -9,14 +9,12 @@
   "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x42EntityMsg.c",
       "function": "he_RunAction0x42EntityMsg",
       "module": "GOLDTL",
       "va": "0x0054d810",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_StartRandomEvent.c",
       "function": "he_StartRandomEvent",
       "module": "GOLDTL",
       "va": "0x0054d7b0",
@@ -77,14 +75,14 @@
         "gm_DispatchEntityMessage",
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x42EntityMsg.c:12",
+      "src": "he_RunAction0x42EntityMsg:4",
       "doc": "The time picked for the random event has come. The prepared message is delivered to its entity and the record is removed."
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:75",
+      "src": "he_CancelInvalidBuildingAction:41",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x42 is not checked for a dead owner."
     },
     {
@@ -94,7 +92,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x42EntityMsg.c:14",
+      "src": "he_RunAction0x42EntityMsg:6",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

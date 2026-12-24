@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 354" width="620" height="354" role="img" aria-labelledby="t d" data-machine="cm-raw-payload-staging" data-body="0 74 620 280">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 354" width="620" height="354" role="img" aria-labelledby="t d" data-machine="cm-raw-payload-staging" data-key="63133a5aa622" data-body="0 74 620 280">
 <title id="t">Raw payload staging buffer</title><desc id="d">Holds one variable length payload of up to 0x3fe bytes for the next queued command. The buffer is either empty or staged. Queuing the next command turns it into a chain of type 7 fragment packets and empties it.</desc>
 <style>
 .fa-bg{fill:#0a1130}

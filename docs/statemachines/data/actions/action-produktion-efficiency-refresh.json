@@ -9,7 +9,6 @@
   "stateVar": "e[0xd0] (unsigned byte)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RunProduktion.c",
       "function": "he_RunProduktion",
       "module": "GOLDTL",
       "va": "0x00571870",

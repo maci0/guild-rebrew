@@ -9,14 +9,12 @@
   "stateVar": "last_announce_tick (local of ServerMainThread)",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOnServer/server.c",
       "function": "ServerMainThread",
       "module": "SERVER",
       "va": "0x100093a0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/broadcast.c",
       "function": "SendBroadcastPacket",
       "module": "SERVER",
       "va": "0x10001130",
@@ -103,14 +101,14 @@
       "calls": [
         "SendBroadcastPacket"
       ],
-      "src": "server.c:324",
+      "src": "ServerMainThread:107",
       "doc": "The server shouts its session record on the local network so that searching clients can list the game."
     },
     {
       "from": "waiting",
       "to": "waiting",
       "event": "pass",
-      "src": "server.c:324",
+      "src": "ServerMainThread:107",
       "doc": "The last broadcast is recent enough."
     },
     {
@@ -126,20 +124,20 @@
       "calls": [
         "SendBroadcastPacket"
       ],
-      "src": "server.c:324",
+      "src": "ServerMainThread:107",
       "doc": "Another broadcast is due right away."
     },
     {
       "from": "sent",
       "to": "waiting",
       "event": "pass",
-      "src": "server.c:324",
+      "src": "ServerMainThread:107",
       "doc": "The server waits for the next three second mark."
     }
   ],
   "notes": [
     "last_announce_tick starts at 0, so the first pass broadcasts when timeGetTime() is above 3000.",
     "The subtraction is unsigned in the code. The simulator uses signed 32 bit arithmetic.",
-    "SendBroadcastPacket opens a UDP socket, sends and closes it on every call (broadcast.c:13)."
+    "SendBroadcastPacket opens a UDP socket, sends and closes it on every call (SendBroadcastPacket:1)."
   ]
 }

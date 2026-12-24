@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "d3_ReleaseAnim",
-      "file": "src/Develop/Units/d3/d3_ReleaseAnim.c",
       "module": "GOLDTL",
       "va": "0x00434760",
       "status": "RELOC",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/PreloadAnim.c",
       "function": "PreloadAnim",
       "module": "GOLDTL",
       "va": "0x0040eed0",
@@ -25,14 +23,12 @@
     },
     {
       "function": "d3_UpdateConquerFlag",
-      "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
       "module": "GOLDTL",
       "va": "0x004d87f0",
       "basis": "native"
     },
     {
       "function": "d3_GetObjectMesh",
-      "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
       "module": "GOLDTL",
       "va": "0x00436930",
       "status": "RELOC",
@@ -40,14 +36,12 @@
     },
     {
       "function": "d3_UpdateBuildStageMeshes",
-      "file": "src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c",
       "module": "GOLDTL",
       "va": "0x00573e10",
       "basis": "source"
     },
     {
       "function": "d3_HandleDebugObjectInput",
-      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
       "module": "GOLDTL",
       "va": "0x00449630",
       "status": "RELOC",
@@ -55,21 +49,18 @@
     },
     {
       "function": "d3_UpdateSceneObjectLodAndBounds",
-      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
       "module": "GOLDTL",
       "va": "0x00438450",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ChangeObjectTransparency.c",
       "function": "d3_ChangeObjectTransparency",
       "module": "GOLDTL",
       "va": "0x0043a3f0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/anm_animal_queue.c",
       "function": "anm_QueueAnimalModel",
       "module": "GOLDTL",
       "va": "0x004bcab0",
@@ -77,14 +68,12 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3e_RegisterSceneEvent.c",
       "function": "d3e_RegisterSceneEvent",
       "module": "GOLDTL",
       "va": "0x0043b660",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
       "function": "d3_BindEntitySceneObject",
       "module": "GOLDTL",
       "va": "0x00510820",
@@ -92,7 +81,6 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_DisposeObject.c",
       "function": "d3_DisposeObject",
       "module": "GOLDTL",
       "va": "0x004398d0",
@@ -101,28 +89,24 @@
     },
     {
       "function": "d3_SetObjectVisible",
-      "file": "src/Develop/Units/d3/d3_SetObjectVisible.c",
       "module": "GOLDDETL",
       "va": "0x0043b050",
       "basis": "source"
     },
     {
       "function": "d3_SpawnObject",
-      "file": "src/Develop/Units/d3/d3_SpawnObject.c",
       "module": "GOLDTL",
       "va": "0x00439750",
       "basis": "source"
     },
     {
       "function": "ecmd_SetTransient",
-      "file": "src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c",
       "module": "GOLD",
       "va": "0x0040ef40",
       "basis": "source"
     },
     {
       "function": "d3_UnlinkObject",
-      "file": "src/Develop/Units/d3/d3_object.c",
       "module": "GOLDTL",
       "va": "0x0043a0a0",
       "basis": "source"

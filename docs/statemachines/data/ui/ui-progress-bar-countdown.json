@@ -9,7 +9,6 @@
   "stateVar": "d2_ProgressBarStartTick, d2_ProgressBarTotalDuration",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_group.c",
       "function": "d2_UpdateProgressBar",
       "module": "GOLDTL",
       "va": "0x004e6e20",
@@ -100,7 +99,7 @@
         "d2_SetElementValue"
       ],
       "doc": "A timed prompt starts and the player sees a full time bar. Stores the tick and the duration, disables the bar element for input and shows 100.",
-      "src": "d2_group.c:50"
+      "src": "d2_UpdateProgressBar:7"
     },
     {
       "from": "running",
@@ -113,7 +112,7 @@
       "calls": [
         "d2_SetElementValue"
       ],
-      "src": "d2_group.c:60",
+      "src": "d2_UpdateProgressBar:17",
       "doc": "The elapsed ticks reached the duration: the poll returns 0."
     },
     {
@@ -127,7 +126,7 @@
         "d2_SetElementValue"
       ],
       "doc": "pct = (1 - elapsed / duration) * 100, truncated, not below 0.",
-      "src": "d2_group.c:56"
+      "src": "d2_UpdateProgressBar:13"
     },
     {
       "from": "expired",
@@ -139,7 +138,7 @@
       "calls": [
         "d2_SetElementValue"
       ],
-      "src": "d2_group.c:60",
+      "src": "d2_UpdateProgressBar:17",
       "doc": "Later polls keep returning 0."
     },
     {
@@ -150,7 +149,7 @@
         "d2_SetElementValue"
       ],
       "doc": "A poll without a reset computes from the previous countdown's globals.",
-      "src": "d2_group.c:56"
+      "src": "d2_UpdateProgressBar:13"
     }
   ],
   "notes": [

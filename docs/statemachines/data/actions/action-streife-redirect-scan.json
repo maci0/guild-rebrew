@@ -9,7 +9,6 @@
   "stateVar": "local scan state in he_RedirectStreifeSelection",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_RedirectStreifeSelection.c",
       "function": "he_RedirectStreifeSelection",
       "module": "GOLDTL",
       "va": "0x00531320",

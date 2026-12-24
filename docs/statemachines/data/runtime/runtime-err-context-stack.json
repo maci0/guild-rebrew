@@ -10,35 +10,30 @@
   "sources": [
     {
       "function": "tr_AllocTraceBuffer",
-      "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
       "module": "GOLDTL",
       "va": "0x0042dfb0",
       "basis": "source"
     },
     {
       "function": "tr_FreeStartupBuffer",
-      "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
       "module": "GOLDTL",
       "va": "0x0042e0e0",
       "basis": "source"
     },
     {
       "function": "PushErrorContext",
-      "file": "src/Develop/Units/Error/ErrorContext.c",
       "module": "GOLDTL",
       "va": "0x0042e120",
       "basis": "source"
     },
     {
       "function": "PopErrorContext",
-      "file": "src/Develop/Units/Error/ErrorContext.c",
       "module": "GOLDTL",
       "va": "0x0042e180",
       "basis": "source"
     },
     {
       "function": "DumpErrorContext",
-      "file": "src/Develop/Units/Error/ErrorContext.c",
       "module": "GOLDTL",
       "va": "0x0042e220",
       "basis": "source"
@@ -154,7 +149,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:24",
+      "src": "tr_AllocTraceBuffer:10",
       "doc": "A request for zero frames is refused."
     },
     {
@@ -166,7 +161,7 @@
         "ret = -3",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:31",
+      "src": "tr_AllocTraceBuffer:17",
       "doc": "The allocator has no memory for the frames, so the game runs without a context stack."
     },
     {
@@ -183,7 +178,7 @@
         "m_alloc"
       ],
       "doc": "Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74.",
-      "src": "tr_AllocTraceBuffer.c:34"
+      "src": "tr_AllocTraceBuffer:20"
     },
     {
       "from": "ready",
@@ -194,7 +189,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:24",
+      "src": "tr_AllocTraceBuffer:10",
       "doc": "A request for zero frames is refused, also when a stack already exists."
     },
     {
@@ -205,7 +200,7 @@
         "ret = -2",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:27",
+      "src": "tr_AllocTraceBuffer:13",
       "doc": "A second allocation is refused. The existing stack stays in use."
     },
     {
@@ -216,7 +211,7 @@
         "trap = 1"
       ],
       "doc": "Top and end are both 0, so the full check fires.",
-      "src": "ErrorContext.c:9"
+      "src": "PushErrorContext:3"
     },
     {
       "from": "ready",
@@ -226,7 +221,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:9",
+      "src": "PushErrorContext:3",
       "doc": "More than the reserved number of notes are open at once. This is a programming error and stops in the debugger."
     },
     {
@@ -238,7 +233,7 @@
         "trap = 0"
       ],
       "doc": "The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e.",
-      "src": "ErrorContext.c:30"
+      "src": "PushErrorContext:24"
     },
     {
       "from": "unallocated",
@@ -247,7 +242,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:99",
+      "src": "PopErrorContext:21",
       "doc": "A pop without any stack is a programming error and stops in the debugger."
     },
     {
@@ -260,7 +255,7 @@
         "trap = 0"
       ],
       "doc": "The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame.",
-      "src": "ErrorContext.c:82"
+      "src": "PopErrorContext:4"
     },
     {
       "from": "ready",
@@ -269,7 +264,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:99",
+      "src": "PopErrorContext:21",
       "doc": "A pop without a matching push is a programming error and stops in the debugger."
     },
     {
@@ -280,7 +275,7 @@
         "dumped = 0",
         "trap = 0"
       ],
-      "src": "ErrorContext.c:112",
+      "src": "DumpErrorContext:6",
       "doc": "With no stack there is nothing to write to the tracker log."
     },
     {
@@ -295,7 +290,7 @@
         "LogMessageInternal"
       ],
       "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
-      "src": "ErrorContext.c:114"
+      "src": "DumpErrorContext:8"
     },
     {
       "from": "unallocated",
@@ -304,7 +299,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "tr_AllocTraceBuffer.c:92",
+      "src": "tr_AllocTraceBuffer:78",
       "doc": "Freeing a stack that was never allocated is a programming error and stops in the debugger."
     },
     {
@@ -319,7 +314,7 @@
       "calls": [
         "m_FreeTracked"
       ],
-      "src": "tr_AllocTraceBuffer.c:128",
+      "src": "tr_FreeStartupBuffer:4",
       "doc": "At client exit all notes are closed, so the stack memory is returned to the allocator."
     },
     {
@@ -330,11 +325,11 @@
         "trap = 1"
       ],
       "doc": "Frames are still pushed (base < top). Nothing is freed.",
-      "src": "tr_AllocTraceBuffer.c:92"
+      "src": "tr_AllocTraceBuffer:78"
     }
   ],
   "notes": [
-    "Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (error.h:26).",
-    "tr_AllocTraceBuffer.c is filed under Units/m_alloc by address. It belongs to the error context code."
+    "Only GOLDTL has rows for PushErrorContext, PopErrorContext and DumpErrorContext. The servers compile no stack (in error.h).",
+    "tr_AllocTraceBuffer is filed under Units/m_alloc by address. It belongs to the error context code."
   ]
 }

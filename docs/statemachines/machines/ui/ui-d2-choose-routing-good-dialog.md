@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Icons shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_AddElementToWindow` | `d2_RunChooseRoutingGoodDialog.c:76` |
-| 1 | Icons shown | click-good |  | Good picked | The player picks a good for the route. | `ret = good` |  | `d2_RunChooseRoutingGoodDialog.c:105` |
-| 2 | Icons shown | click-empty |  | Icons shown | The empty entry carries value 0, so it does not close the dialog. | `ret = 0` |  | `d2_RunChooseRoutingGoodDialog.c:105` |
-| 3 | Good picked | frame |  | Returned | The pick is taken over and the picker closes. |  |  | `d2_RunChooseRoutingGoodDialog.c:98` |
-| 4 | Icons shown | click-ok |  | Returned | The player closes the picker without a good. |  |  | `d2_RunChooseRoutingGoodDialog.c:99` |
-| 5 | Icons shown | right-click |  | Returned | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseRoutingGoodDialog.c:98` |
+| 0 | Not open | open |  | Icons shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_AddElementToWindow` | `d2_RunChooseRoutingGoodDialog:29` |
+| 1 | Icons shown | click-good |  | Good picked | The player picks a good for the route. | `ret = good` |  | `d2_RunChooseRoutingGoodDialog:58` |
+| 2 | Icons shown | click-empty |  | Icons shown | The empty entry carries value 0, so it does not close the dialog. | `ret = 0` |  | `d2_RunChooseRoutingGoodDialog:58` |
+| 3 | Good picked | frame |  | Returned | The pick is taken over and the picker closes. |  |  | `d2_RunChooseRoutingGoodDialog:51` |
+| 4 | Icons shown | click-ok |  | Returned | The player closes the picker without a good. |  |  | `d2_RunChooseRoutingGoodDialog:52` |
+| 5 | Icons shown | right-click |  | Returned | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseRoutingGoodDialog:51` |
 
 ## Events
 
@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (lines 52 and 82).
-- GOLD loads the form from an absolute address and uses other control field offsets (lines 15 to 29).
+- At most 10 entry ids fit the local array (nine goods plus the empty entry); the code does not bound the count (d2_RunChooseRoutingGoodDialog:4,34).
+- GOLD loads the form from an absolute address and uses other control field offsets.
 - Loop flags 0x657c7.

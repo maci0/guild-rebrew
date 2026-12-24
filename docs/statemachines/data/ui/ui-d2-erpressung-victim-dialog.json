@@ -8,7 +8,6 @@
   "summary": "The player has picked a victim and is asked whether to go through with the Erpressung (blackmail). d2_RunErpressungDialog calls this after the choice. Accepting rolls the evidence against a random number below 8: with enough evidence action 0x45, HE_ERPRESSUNG, starts with the player as blackmailer; otherwise the attempt costs favor and 2 action points. The form is privillegien\\erpressung2. The machine id says victim, but the dialog belongs to the blackmailer.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c",
       "function": "gm_HandleErpressung",
       "module": "GOLDTL",
       "va": "0x005d5670",
@@ -94,7 +93,7 @@
         "io_AppendText"
       ],
       "doc": "The player's evidence against the victim is collected and the dialog is shown.",
-      "src": "gm_HandleErpressung.c:75"
+      "src": "gm_HandleErpressung:19"
     },
     {
       "from": "open",
@@ -116,7 +115,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence holds: action 0x45 is sent with the player as blackmailer (+0xac) and the picked person as victim (+0xb0), and the client waits for it. When the player's flag 0x100 is set, text 0x1d5a tells how long the hold lasts (now + 96 hours).",
-      "src": "gm_HandleErpressung.c:94"
+      "src": "gm_HandleErpressung:38"
     },
     {
       "from": "open",
@@ -134,7 +133,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence is too weak: the favor between the two drops by 26, the player loses 2 action points and text 0x1d59 reports the failure.",
-      "src": "gm_HandleErpressung.c:121"
+      "src": "gm_HandleErpressung:65"
     },
     {
       "from": "open",
@@ -147,7 +146,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player takes the second answer and nothing happens.",
-      "src": "gm_HandleErpressung.c:129"
+      "src": "gm_HandleErpressung:73"
     },
     {
       "from": "open",
@@ -157,12 +156,12 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is dismissed without a decision.",
-      "src": "gm_HandleErpressung.c:134"
+      "src": "gm_HandleErpressung:78"
     }
   ],
   "notes": [
     "The roles follow from the packet: sender and +0x58 are the first argument, +0x5c the second, and he_StartDuellChallenge gives the first one the blackmailer's flag 0x100.",
-    "A null argument, or a blackmailer (first argument) whose entity state byte +2 is not 6 or 7, returns 0 without a dialog (lines 70 to 75).",
+    "A null argument, or a blackmailer (first argument) whose entity state byte +2 is not 6 or 7, returns 0 without a dialog (gm_HandleErpressung:13-18).",
     "ui-d2-erpressung-dialog is the victim list that opens this dialog (d2_RunErpressungDialog).",
     "GOLD uses button action 0 for the first answer and a literal form name address."
   ]

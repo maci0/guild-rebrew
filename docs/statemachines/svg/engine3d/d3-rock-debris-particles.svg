@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 534" width="686" height="534" role="img" aria-labelledby="t d" data-machine="d3-rock-debris-particles" data-body="0 74 686 460">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 686 534" width="686" height="534" role="img" aria-labelledby="t d" data-machine="d3-rock-debris-particles" data-key="ede82d6d1d02" data-body="0 74 686 460">
 <title id="t">Rock debris particles</title><desc id="d">One debris particle of the rock effect updated by d3_UpdateRockDebrisParticles. A burst request (bit 0x01 of emitter+0x20) launches every inactive particle. A flying particle falls under gravity, bounces on the floor height with damped velocity, comes to rest once its vertical speed after a bounce is below 0.2, and loses alpha every update until it is switched off.</desc>
 <style>
 .fa-bg{fill:#0a1130}

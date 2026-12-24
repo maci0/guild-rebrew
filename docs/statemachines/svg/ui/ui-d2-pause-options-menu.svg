@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1093 767" width="1093" height="767" role="img" aria-labelledby="t d" data-machine="ui-d2-pause-options-menu" data-body="0 74 1093 693">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1093 767" width="1093" height="767" role="img" aria-labelledby="t d" data-machine="ui-d2-pause-options-menu" data-key="c6ecb6b1b45a" data-body="0 74 1093 693">
 <title id="t">Pause options menu</title><desc id="d">In game pause menu (form menu_options). It builds seven option buttons, pauses the timer in single player and mutes the ambient sound, then routes button clicks to the load, save, options and quit paths. Right click, Escape or the resume button close it. Load and confirmed quit leave the game loop through main_ExitToFrameHandler.</desc>
 <style>
 .fa-bg{fill:#0a1130}

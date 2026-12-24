@@ -9,35 +9,30 @@
   "stateVar": "ahm_PlayerPrototypeDrawIdx, ahm_DrawSlots[i].is_active",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_DealPlayerPrototypes",
       "module": "GOLDTL",
       "va": "0x004ec9e0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ResetAlchemyState",
       "module": "GOLDTL",
       "va": "0x004ecaa0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ShufflePlayerPrototypes",
       "module": "GOLDTL",
       "va": "0x004ecb40",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_ClearDrawSlot",
       "module": "GOLDTL",
       "va": "0x004ee080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
       "function": "ahm_DispatchAlchemistCommand",
       "module": "GOLDTL",
       "va": "0x004ee220",
@@ -135,7 +130,7 @@
       "event": "turn",
       "guard": "count == 0",
       "doc": "Without candidate prototypes nothing is dealt.",
-      "src": "alchemistry_logic.c:287"
+      "src": "ahm_DealPlayerPrototypes:6"
     },
     {
       "from": "*",
@@ -147,7 +142,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list.",
-      "src": "alchemistry_logic.c:291"
+      "src": "ahm_DealPlayerPrototypes:10"
     },
     {
       "from": "*",
@@ -158,7 +153,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25.",
-      "src": "alchemistry_logic.c:292"
+      "src": "ahm_DealPlayerPrototypes:11"
     },
     {
       "from": "reshuffle",
@@ -174,7 +169,7 @@
         "gm_RandomMod"
       ],
       "doc": "A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew.",
-      "src": "alchemistry_logic.c:319"
+      "src": "ahm_ResetAlchemyState:13"
     },
     {
       "from": "offer",
@@ -190,7 +185,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer.",
-      "src": "alchemistry_logic.c:1020"
+      "src": "ahm_ClearDrawSlot:7"
     },
     {
       "from": "offer",
@@ -206,14 +201,14 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The last candidate on offer is hired.",
-      "src": "alchemistry_logic.c:1020"
+      "src": "ahm_ClearDrawSlot:7"
     },
     {
       "from": "offer",
       "to": "offer",
       "event": "hire",
       "doc": "The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays.",
-      "src": "alchemistry_logic.c:1107"
+      "src": "ahm_DispatchAlchemistCommand:8"
     },
     {
       "from": "none",
@@ -224,7 +219,7 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save.",
-      "src": "alchemistry_logic.c:312"
+      "src": "ahm_ResetAlchemyState:6"
     },
     {
       "from": "offer",
@@ -235,11 +230,11 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save.",
-      "src": "alchemistry_logic.c:312"
+      "src": "ahm_ResetAlchemyState:6"
     }
   ],
   "notes": [
-    "d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder.c) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 \"Do you want to engage >%s %s<?\", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.",
+    "d2_DispatchAlchemyOrder (GOLDTL 0x00584f00, RELOC, d2_DispatchAlchemyOrder) hires only when all of these hold: gm_CheckEntityStock finds the cost in the local player's town currency (else it shows text 0x75), ahm_GetWorkshopOwner returns 0 (else the busy message), the player confirms text 0x4044 \"Do you want to engage >%s %s<?\", ahm_DispatchAlchemistCommand sends the command and cm_GetCommandStatus returns 1. Then it clears the draw slot and moves the cost from the player with cm_RequestMoveCredits.",
     "The shuffle swaps two random list positions 2 * count times.",
     "ahm_PickRandomUnknownRecipe (same file) picks a recipe the alchemist does not know yet by walking the recipe table with a random step. It keeps no state."
   ]

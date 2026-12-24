@@ -8,7 +8,6 @@
   "summary": "Frame around every cutscene. It decides whether the local player sees the scene or only its result is computed, freezes the world, opens the text window, calls the handler of the event type, and puts the world back afterwards.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c",
       "function": "cut_ExecuteCutscene",
       "module": "GOLDTL",
       "va": "0x004e5a00",
@@ -263,8 +262,8 @@
     }
   ],
   "notes": [
-    "The shipped code at 0x004e5b86 (cut_ExecuteCutscene.c:204) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.",
-    "The handler table is filled in src/Develop/DieGildeAddOn/game/cut_registry.c:67 to 107.",
+    "The shipped code at 0x004e5b86 (cut_ExecuteCutscene:129) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.",
+    "The handler table is filled in cut_InitCutsceneRegistry:9-49.",
     "cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision."
   ]
 }

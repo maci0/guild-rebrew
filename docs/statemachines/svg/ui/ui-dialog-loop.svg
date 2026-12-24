@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1060" width="1313" height="1060" role="img" aria-labelledby="t d" data-machine="ui-dialog-loop" data-body="0 74 1313 986">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1313 1060" width="1313" height="1060" role="img" aria-labelledby="t d" data-machine="ui-dialog-loop" data-key="a744043b5243" data-body="0 74 1313 986">
 <title id="t">Modal dialog run loop</title><desc id="d">Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.</desc>
 <style>
 .fa-bg{fill:#0a1130}

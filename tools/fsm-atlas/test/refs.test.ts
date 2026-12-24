@@ -1,185 +1,164 @@
 import { expect, test } from "bun:test";
-import { enclosingFunction, followLine, foldedPaths, git, mapInFunction, mergeRows, moveLine, movePaths, moveRefs, parseDiff, renamedPaths } from "../src/refs";
+import { type Report, checkRefs, followLines, hashBody, ledgerByFunction, ledgerText, lockOf, moveText, movesOf, similarity } from "../src/refs";
+import { type Builds, Sources } from "../src/source";
 
-const changes = parseDiff(
-  [
-    "diff --git a/src/x/foo.c b/src/x/foo.c",
-    "--- a/src/x/foo.c",
-    "+++ b/src/x/foo.c",
-    "@@ -5,0 +6,2 @@ f",
-    "@@ -10,3 +12 @@ f",
-    "diff --git a/src/x/gone.c b/src/x/gone.c",
-    "deleted file mode 100644",
-    "--- a/src/x/gone.c",
-    "+++ /dev/null",
-    "@@ -1,9 +0,0 @@",
-    "diff --git a/src/x/fresh.c b/src/x/fresh.c",
-    "new file mode 100644",
-    "--- /dev/null",
-    "+++ b/src/x/fresh.c",
-    "@@ -0,0 +1,40 @@",
-    "diff --git a/src/x/moved.c b/src/y/moved.c",
-    "similarity index 100%",
-    "rename from src/x/moved.c",
-    "rename to src/y/moved.c",
-    "diff --git a/src/x/old_name.c b/src/x/new_name.c",
-    "similarity index 90%",
-    "rename from src/x/old_name.c",
-    "rename to src/x/new_name.c",
-    "--- a/src/x/old_name.c",
-    "+++ b/src/x/new_name.c",
-    "@@ -3,0 +4,1 @@",
-  ].join("\n"),
-);
-const foo = changes.get("foo.c") ?? [];
-
-test("lines move by the insertions and deletions before them", () => {
-  expect([1, 5, 6, 9, 13].map((n) => moveLine(foo, n).line)).toEqual([1, 5, 8, 11, 13]);
-  expect(moveLine(foo, 13).edited).toBe(false);
-});
-
-test("a reference to an edited line is kept inside the new text and reported", () => {
-  expect(moveLine(foo, 12)).toEqual({ line: 12, edited: true });
-  const edited: string[] = [];
-  expect(moveRefs("see foo.c:11 and bar.c:11", changes, edited)).toBe("see foo.c:12 and bar.c:11");
-  expect(edited).toEqual(["foo.c:11 -> 12"]);
-});
-
-test("a reference into a deleted head of a file keeps a line number", () => {
-  expect(moveLine([{ oldStart: 1, oldCount: 4, newStart: 0, newCount: 0 }], 3)).toEqual({ line: 1, edited: true });
-});
-
-test("ranges and lists move, other editions and addresses do not", () => {
-  expect(moveRefs("foo.c:6-9, 13 (0x00401234)", changes)).toBe("foo.c:8-11, 13 (0x00401234)");
-  expect(moveRefs("GOLD.foo.c:6", changes)).toBe("GOLD.foo.c:6");
-  expect(moveRefs("see foo.c:6..9. Then foo.c:6, 13.5 s", changes)).toBe("see foo.c:8..11. Then foo.c:8, 13.5 s");
-  expect(moveRefs("foo.c:6 to 9 and 13 match", changes)).toBe("foo.c:8 to 11 and 13 match");
-});
-
-test("a reference into a deleted file is kept and reported", () => {
-  const edited: string[] = [];
-  expect(moveRefs("gone.c:4", changes, edited)).toBe("gone.c:4");
-  expect(edited).toEqual(["gone.c:4 (the file was deleted)"]);
-});
-
-test("an added file shifts no other file's references", () => {
-  expect(changes.has("fresh.c")).toBe(false);
-  expect(moveRefs("foo.c:13", changes)).toBe("foo.c:13");
-});
-
-test("references follow moves and renames", () => {
-  expect(moveRefs("moved.c:7", changes)).toBe("moved.c:7");
-  expect(moveRefs("old_name.c:2, 9", changes)).toBe("new_name.c:2, 10");
-});
-
-test("a whole quoted path follows its rename, other text does not", () => {
-  const paths = renamedPaths("similarity index 100%\nrename from src/x/moved.c\nrename to src/y/moved.c\ndiff --git a/src/x/foo.c b/src/x/foo.c\n");
-  expect(movePaths('{ "file": "src/x/moved.c", "doc": "see src/x/moved.c" }', paths)).toBe('{ "file": "src/y/moved.c", "doc": "see src/x/moved.c" }');
-  expect(movePaths('"src/x/foo.c"', paths)).toBe('"src/x/foo.c"');
-});
-
-test("a name shared by several changed files is not moved", () => {
-  const twin = parseDiff(
-    ["diff --git a/a/dup.c b/a/dup.c", "@@ -1,0 +2,3 @@", "diff --git a/b/dup.c b/b/dup.c", "@@ -1,0 +2,1 @@"].join("\n"),
+const builds: Builds = new Map([
+  ["GOLDTL", new Set<string>()],
+  ["GOLDDETL", new Set(["REBREW_GOLDDETL"])],
+  ["GOLD", new Set(["REBREW_GOLD"])],
+]);
+type Rows = Record<string, [name: string, file: string]>;
+const tree = (files: Record<string, string[]>, rows: Rows = {}): Sources =>
+  new Sources(
+    Object.entries(files).map(([path, lines]): [string, string] => [path, lines.join("\n")]),
+    builds,
+    Object.fromEntries(Object.entries(rows).map(([key, [name, file]]) => [key, { kind: "FUNCTION", name, file, status: "RELOC" }])),
   );
-  const edited: string[] = [];
-  expect(moveRefs("dup.c:9", twin, edited)).toBe("dup.c:9");
-  expect(edited).toEqual(["dup.c:9 (several changed files have this name)"]);
+const none = (): Report => ({ edited: [], open: [], errors: [] });
+
+/** What a page written for one state of the sources says after `bun run refs` in another. */
+function follow(page: string, before: Sources, after: Sources): Report & { text: string } {
+  const lock = lockOf([page], before);
+  const report = none();
+  return { text: moveText("page", page, after, lock, movesOf(lock, after), report), ...report };
+}
+
+const open = ["int gm_Open(int a)", "{", "\tint n;", "\tn = a + 1;", "\tif (n > 4) {", "\t\treturn 0;", "\t}", "\treturn n;", "}"];
+const close = ["void gm_Close(void)", "{", "\tgm_State = 0;", "}"];
+const TL: Rows = { "GOLDTL.0x00401000": ["gm_Open", "src/gm_Open.c"], "GOLDTL.0x00402000": ["gm_Close", "src/gm_Close.c"] };
+const inUnit: Rows = { "GOLDTL.0x00401000": ["gm_Open", "src/spiel.c"], "GOLDTL.0x00402000": ["gm_Close", "src/spiel.c"] };
+const apart = tree({ "src/gm_Open.c": open, "src/gm_Close.c": close }, TL);
+
+test("a function that moves into a unit changes no reference", () => {
+  const page = "Tests n (gm_Open:5-7), then gm_Close:3. See gm_Close:1,3 and [gm_Open:8].";
+  const unit = tree({ "src/spiel.c": ["/* head */", "#include <windows.h>", ...close, "", "static int gm_State;", ...open] }, inUnit);
+  expect(follow(page, apart, unit)).toEqual({ text: page, edited: [], open: [], errors: [] });
+  const other = tree({ "src/spiel.c": [...open, "", ...close] }, inUnit);
+  expect(follow(page, unit, other).text).toBe(page);
 });
 
-test("a reference into a deleted file follows its function when relocated", () => {
-  const gone = parseDiff(["diff --git a/x/merged.c b/x/merged.c", "deleted file mode 100644", "@@ -1,9 +0,0 @@"].join("\n"));
-  const change = gone.get("merged.c");
-  if (!change) throw new Error("missing");
-  change.relocate = (line) => (line > 2 ? { file: "host.c", line: line + 100 } : undefined);
-  const edited: string[] = [];
-  expect(moveRefs("merged.c:4-6 and merged.c:1", gone, edited)).toBe("host.c:104-106 and merged.c:1");
-  expect(edited).toEqual(["merged.c:4-6 -> host.c:104-106 (the file was deleted; moved with its function)", "merged.c:1 (the file was deleted)"]);
+test("several programs' bodies in one unit keep their own references", () => {
+  const gold = ["int gm_Open(int a)", "{", "\treturn a;", "}"];
+  const files = { "src/gm_Open.c": [...open], "src/gold.c": ["#ifdef REBREW_GOLD", ...gold, "#endif"] };
+  const before = tree(files, { "GOLDTL.0x00401000": ["gm_Open", "src/gm_Open.c"], "GOLD.0x00403000": ["gm_Open", "src/gold.c"] });
+  const after = tree({ "src/spiel.c": ["#ifdef REBREW_GOLD", ...gold, "#else", ...open, "#endif"] }, { "GOLDTL.0x00401000": ["gm_Open", "src/spiel.c"], "GOLD.0x00403000": ["gm_Open", "src/spiel.c"] });
+  const page = "gm_Open:6 and GOLD.gm_Open:3";
+  expect(follow(page, before, after)).toEqual({ text: page, edited: [], open: [], errors: [] });
 });
 
-test("the enclosing function is the nearest definition above the line", () => {
-  const c = ["#include <x.h>", "static int helper(int a)", "{", "\tif (a) {", "\t\treturn foo(a);", "\t}", "}", "void __cdecl d3_Lock(char* p,", "\tint n)", "{", "\treturn;"].join("\n");
-  expect(enclosingFunction(c, 5)).toEqual({ name: "helper", line: 2 });
-  expect(enclosingFunction(c, 11)).toEqual({ name: "d3_Lock", line: 8 });
-  expect(enclosingFunction(c, 1)).toBeUndefined();
+test("two bodies that become one take one name, and no line goes to a directive", () => {
+  const gold = ["int gm_Pick(int index)", "{", "\tif (index >= 0x40) {", "\t\treturn 0;", "\t}", "\treturn index;", "}"];
+  const tl = ["int gm_Pick(int index)", "{", "\tif (index >= 0x80) {", "\t\treturn 0;", "\t}", "\treturn index;", "}"];
+  const rows = (tlFile: string, goldFile: string): Rows => ({ "GOLDTL.0x00401000": ["gm_Pick", tlFile], "GOLD.0x00403000": ["gm_Pick", goldFile] });
+  const before = tree({ "src/a.c": tl, "src/b.c": ["#ifdef REBREW_GOLD", ...gold, "#endif"] }, rows("src/a.c", "src/b.c"));
+  const one = ["int gm_Pick(int index)", "{", "#ifdef REBREW_GOLD", "\tif (index >= 0x40) {", "#else", "\tif (index >= 0x80) {", "#endif", "\t\treturn 0;", "\t}", "\treturn index;", "}"];
+  const after = tree({ "src/a.c": one }, rows("src/a.c", "src/a.c"));
+  expect(follow("gm_Pick:3,6 and GOLD.gm_Pick:3,4", before, after)).toEqual({ text: "gm_Pick:6,10 and gm_Pick:4,8", edited: [], open: [], errors: [] });
 });
 
-test("a line keeps its statement when its function moves and is reformatted", () => {
-  const oldText = ["int f(int a)", "{", "\tint b;", "\tb = a  +  1;", "\treturn b;", "}"].join("\n");
-  const newText = ["/* other */", "}", "", "int f(int a)", "{", "\tint b;", "", "\tb = a + 1;", "\treturn b;", "}"].join("\n");
-  expect(mapInFunction(oldText, 1, newText, 4, 4)).toBe(8);
-  expect(mapInFunction(oldText, 1, newText, 4, 5)).toBe(9);
+test("a function with a new name is found by its address", () => {
+  const renamed = tree({ "src/spiel.c": ["int gm_OpenHouse(int a)", ...open.slice(1)] }, { "GOLDTL.0x00401000": ["gm_OpenHouse", "src/spiel.c"] });
+  const r = follow("gm_Open returns 0 (gm_Open:6). gm_OpenDoor stays.", apart, renamed);
+  expect(r.text).toBe("gm_OpenHouse returns 0 (gm_OpenHouse:6). gm_OpenDoor stays.");
 });
 
-test("a line rewritten in the moved function is not relocated", () => {
-  const oldText = ["int f(int a)", "{", "\treturn a;", "}"].join("\n");
-  const newText = ["int f(int a)", "{", "\treturn a * 2;", "}"].join("\n");
-  expect(mapInFunction(oldText, 1, newText, 1, 3)).toBeUndefined();
-  expect(mapInFunction(oldText, 1, newText, 1, 2)).toBe(2);
+test("a table or macro is followed to a header", () => {
+  const table = ["int gm_Prices[2] = {", "\t5,", "\t9,", "};"];
+  const macro = ["#define gm_Limit(a) \\", "\t((a) < 4)"];
+  const page = "gm_Prices:3 and gm_Limit:2";
+  expect(follow(page, tree({ "src/a.c": [...macro, ...table] }), tree({ "src/a.c": ["int x;"], "src/a.h": ["", ...table, ...macro] })).text).toBe(page);
 });
 
-test("a line stays with its function or table when that moves inside a file", () => {
-  const table = ["int (*tab[2])(int x) = {", "\tf,", "\tg,", "};"];
-  const f = ["int f(int a)", "{", "\treturn a;", "}"];
-  const g = ["int g(int a)", "{", "\tif (a)", "\t\treturn a;", "\treturn 1;", "}"];
-  const old = [...f, ...g, ...table].join("\n");
-  const now = [...table, ...g, ...f].join("\n");
-  const homes: Record<string, number> = { tab: 1, g: 5, f: 11 };
-  const follow = (line: number, to: number, edited: boolean) =>
-    followLine(old, line, (name) => (name in homes ? [{ path: "s/h.c", line: homes[name] }] : []), () => now, { path: "s/h.c", line: to, edited });
-  expect(enclosingFunction(old, 12)).toEqual({ name: "tab", line: 11 });
-  // Unchanged text that the diff paired with another function, a replaced line, a table row.
-  expect(follow(3, 8, false)).toEqual({ file: "h.c", line: 13 });
-  expect(follow(9, 9, true)).toEqual({ file: "h.c", line: 9 });
-  expect(follow(13, 1, true)).toEqual({ file: "h.c", line: 3 });
-  // The hunks' answer lies in the same function: nothing to correct.
-  expect(follow(9, 9, false)).toBeUndefined();
+const body = (...lines: string[]): string[] => ["void f(char* obj)", "{", ...lines, "}"];
+const place = (before: string[], after: string[], line: number): number | undefined => followLines(hashBody(before), after, new Map([[line, before[line - 1]]])).get(line)?.line;
+
+test("a statement whose variables got other names keeps its line", () => {
+  const before = body("\tslots = d3_AnimSlots;", "\tfor (i = 0; i < 4; i++) {", "\t\tslots[i].frame = 0;", "\t}");
+  const after = body("", "\t/* ADDRESS: GOLD 0x00401000 */", "\tanims = d3_AnimSlots;", "\tfor (i = 0; i < 4; i++) {", "\t\tanims[i].frame = 0;", "\t}");
+  expect(place(before, after, 3)).toBe(5);
+  expect(place(before, after, 5)).toBe(7);
+  const highlight = body("\tif (*(int*) (obj + 0x1cc) != 0) {", "\t\td3_SetHighlight(obj, 1);", "\t}");
+  const object = ["void f(char* object)", "{", "\tif (*(int*) (object + 0x1cc) != 0) {", "\t\td3_SetHighlight(object, 1);", "\t}", "}"];
+  expect(place(highlight, object, 4)).toBe(4);
 });
 
-test("a line whose statement is gone keeps the hunks' place and is reported", () => {
-  const hunks = parseDiff(["diff --git a/x/h.c b/x/h.c", "@@ -3 +3 @@"].join("\n"));
-  const change = hunks.get("h.c");
-  if (!change) throw new Error("missing");
-  change.relocate = (line) => (line === 9 ? { file: "k.c", line: 40 } : undefined);
-  const edited: string[] = [];
-  expect(moveRefs("h.c:3, h.c:9 and h.c:3-9", hunks, edited)).toBe("h.c:3, k.c:40 and h.c:3-9");
-  expect(edited).toEqual(["h.c:3 -> 3", "h.c:3 -> 3"]);
+test("a cast more or less does not change a statement", () => {
+  expect(similarity("return *(int*) &d3_Mode;", "return d3_Mode;")).toBe(1);
+  expect(similarity("free((void*) list);", "free(list);")).toBe(1);
+  expect(similarity("a = b + 1;", "return gm_Count;")).toBeLessThan(0.3);
 });
 
-test("a function that is gone from the tree has no hits, other git errors stop", () => {
-  const file = "tools/fsm-atlas/package.json";
-  expect(git("grep", "-n", "no such text", "HEAD", "--", file)).toBe("");
-  expect(git("grep", "-c", "fsm-atlas", "HEAD", "--", file)).not.toBe("");
-  expect(() => git("grep", "-n", "text", "no-such-revision", "--", file)).toThrow("git grep");
+test("a line goes to nothing rather than to a guess", () => {
+  const before = body("\tgm_Count = gm_Count + 1;", "\tgm_Send(1);");
+  // The statement is gone, or two new ones look like it.
+  expect(place(before, body("\tgm_Send(1);"), 3)).toBeUndefined();
+  expect(place(before, body("\tgm_Count = gm_Count + 2;", "\tgm_Count = gm_Count + 3;", "\tgm_Send(1);"), 3)).toBeUndefined();
+  // One of two equal blocks is gone: which one is not known.
+  const twice = body("\tif (a) {", "\t\treturn;", "\t}", "\tif (b) {", "\t\treturn;", "\t}");
+  expect(place(twice, body("\tif (c) {", "\t\treturn;", "\t}"), 4)).toBeUndefined();
 });
 
-test("a deleted file follows its functions to the file that took most of them", () => {
-  const there = new Set(["src/new.c", "src/other.c", "src/back.c"]);
-  const rows = {
-    "GOLD.0x1": { file: "src/new.c", moved_from: "src/old.c" },
-    "GOLD.0x2": { file: "src/other.c", moved_from: "src/old.c" },
-    "GOLDDE.0x1": { file: "src/new.c", moved_from: "src/old.c" },
-    "GOLD.0x3": { file: "src/new.c", moved_from: "src/back.c" },
-    "GOLD.0x4": { file: "src/lost.c", moved_from: "src/gone.c" },
-    format: 3,
-  };
-  expect([...foldedPaths(rows, (p) => there.has(p))]).toEqual([["src/old.c", "src/new.c"]]);
+test("equal lines are told apart by what stands around them", () => {
+  const before = body("\tif (a) {", "\t\treturn;", "\t}", "\tgm_Send(1);", "\tif (b) {", "\t\treturn;", "\t}");
+  const after = body("\tif (c) {", "\t\treturn;", "\t}", ...before.slice(2, -1));
+  expect(place(before, after, 4)).toBe(7);
+  expect(place(before, after, 8)).toBe(11);
 });
 
-test("rows of folded files merge: the stronger ruling, then the file's own", () => {
-  const first = [
-    { file: "old_a.c", verdict: "part-of", machine: "m1" },
-    { file: "old_b.c", verdict: "part-of", machine: "m2" },
-    { file: "old_c.c", verdict: "lookup" },
-  ];
-  const second = [
-    { file: "a.c", verdict: "stateless" },
-    { file: "b.c", verdict: "part-of", machine: "m3" },
-  ];
-  const folded = new Map([["old_a.c", "a.c"], ["old_b.c", "b.c"], ["old_c.c", "c.c"]]);
-  const review: string[] = [];
-  const out = mergeRows(new Map([["x", first], ["y", second]]), folded, review);
-  expect(out.get("x")).toEqual([{ ...first[0], file: "a.c" }, { ...first[2], file: "c.c" }]);
-  expect(out.get("y")).toEqual([second[1]]);
-  expect(review).toEqual(["b.c: ruled by m3, dropped m2"]);
+test("a statement that changed places inside its function is followed", () => {
+  const before = body("\tgm_First = 1;", "\tgm_Second = 2;", "\tgm_Third = 3;");
+  const after = body("\tgm_Second = 2;", "\tgm_Third = 3;", "\tgm_First = 1;");
+  expect(place(before, after, 3)).toBe(5);
+});
+
+test("a lost line and a range that turned around are marked and listed", () => {
+  const before = body("\tgm_First = 1;", "\tgm_Second = 2;", "\tgm_Third = 3;");
+  const rows: Rows = { "GOLDTL.0x00401000": ["f", "src/a.c"] };
+  const page = "f:3, f:4 and f:3-5";
+  const lost = follow(page, tree({ "src/a.c": before }, rows), tree({ "src/a.c": body("\tgm_Second = 2;", "\tgm_Third = 3;") }, rows));
+  expect(lost.text).toBe("f:?, f:3 and f:?");
+  expect(lost.open).toEqual([{ page: "page", was: "3", ref: "f:?", text: "gm_First = 1;" }, { page: "page", was: "3-5", ref: "f:?", text: "gm_First = 1;" }]);
+  const turned = follow(page, tree({ "src/a.c": before }, rows), tree({ "src/a.c": body("\tgm_Second = 2;", "\tgm_Third = 3;", "\tgm_First = 1;") }, rows));
+  expect(turned.text).toBe("f:5, f:3 and f:?");
+});
+
+test("a reference as an editor shows it becomes one to the function", () => {
+  const unit = tree({ "src/spiel.c": [...open, "", ...close] }, inUnit);
+  const r = none();
+  const convert = (text: string): string => moveText("page", text, unit, new Map(), new Map(), r);
+  expect(convert("spiel.c:5-7,13 and src/spiel.c:4")).toBe("gm_Open:5-7, gm_Close:3 and gm_Open:4");
+  // A number after a reference is not a line.
+  expect(convert("spiel.c:4, 256 colors, spiel.c:13 (opcode 1) and 98")).toBe("gm_Open:4, 256 colors, gm_Close:3 (opcode 1) and 98");
+  expect(convert("see gm_Open.c, spiel.c and other.c")).toBe("see gm_Open, spiel.c and other.c");
+  expect(r.errors).toEqual([]);
+  expect(convert("spiel.c:10, gone.c:3, spiel.c:8-13")).toBe("spiel.c:10, gone.c:3, spiel.c:8-13");
+  expect(r.errors.map((e) => e.split(": ")[2].split(";")[0])).toEqual(["not inside one definition", "no such file", "not inside one definition"]);
+});
+
+test("times, addresses and other colons are no references", () => {
+  const text = "At 18:00, 0x00401000:4, http://x:80, note:3 and a ratio of 1:2.";
+  expect(moveText("page", text, apart, new Map(), new Map(), none())).toBe(text);
+  expect(checkRefs(new Map([["page", text]]), apart, new Map())).toEqual({ errors: [], warnings: [] });
+});
+
+test("the check names references that cannot be right", () => {
+  const page = "gm_Open:4 gm_Open:12 gm_Close:3-2 gm_Gone:3 spiel.c:3";
+  const { errors } = checkRefs(new Map([["page", page]]), apart, lockOf([page], apart));
+  expect(errors.map((e) => e.split(": ").slice(1, 2)[0])).toEqual(["gm_Open:12", "gm_Close:3-2", "gm_Gone:3", "spiel.c:3"]);
+  const changed = tree({ "src/gm_Open.c": [...open.slice(0, 3), "\tn = 2;", ...open.slice(4)] }, { "GOLDTL.0x00401000": ["gm_Open", "src/gm_Open.c"] });
+  expect(checkRefs(new Map([["page", "gm_Open:4"]]), changed, lockOf(["gm_Open:4"], apart)).warnings[0]).toContain("1 cited definitions changed");
+});
+
+test("ledger rows of files become rows of their functions", () => {
+  const unit = tree({ "src/spiel.c": [...open, ...close], "src/gm_Open.c": open, "src/tab.c": ["int gm_Prices[2] = {", "\t5,", "\t9,", "};"] }, { ...inUnit, "GOLD.0x00403000": ["gm_Open", "src/gm_Open.c"] });
+  const report = none();
+  const files = new Map([
+    ["a", [{ file: "src/spiel.c", verdict: "part-of", machine: "m1" }, { file: "src/tab.c", verdict: "lookup" }]],
+    ["b", [{ file: "src/gm_Open.c", verdict: "stateless" }, { functions: ["gm_Send"], verdict: "stateless" }]],
+  ]);
+  const rows = ledgerByFunction(files, unit, report);
+  expect(rows.get("a")).toEqual([{ functions: ["gm_Close"], verdict: "part-of", machine: "m1" }, { functions: ["gm_Prices"], verdict: "lookup" }]);
+  expect(rows.get("b")).toEqual([{ functions: ["gm_Open"], verdict: "stateless" }, { functions: ["gm_Send"], verdict: "stateless" }]);
+  expect(report.edited).toEqual(["coverage: gm_Open: ruled by stateless, not m1"]);
+  expect(ledgerText([{ functions: ["gm_A", "gm_B"], verdict: "lookup" }])).toBe('[\n  {\n    "functions": ["gm_A", "gm_B"],\n    "verdict": "lookup"\n  }\n]\n');
 });

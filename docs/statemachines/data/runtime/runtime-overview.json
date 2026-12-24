@@ -9,14 +9,12 @@
   "sources": [
     {
       "function": "dd_BeginLines",
-      "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
       "module": "GOLDTL",
       "va": "0x0041b5b0",
       "basis": "source"
     },
     {
       "function": "d2_DispatchDebugHotkey",
-      "file": "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c",
       "module": "GOLDTL",
       "va": "0x00535ec0",
       "status": "RELOC",
@@ -24,14 +22,12 @@
     },
     {
       "function": "main_InitRuntime",
-      "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
       "module": "GOLDTL",
       "va": "0x00538710",
       "basis": "source"
     },
     {
       "function": "PrepareFloorWater",
-      "file": "src/Develop/Units/d3/PrepareFloorWater.c",
       "module": "GOLDTL",
       "va": "0x0043db70",
       "status": "RELOC",
@@ -39,7 +35,6 @@
     },
     {
       "function": "dd_EnumDevicesCallback",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c460",
       "status": "RELOC",
@@ -47,14 +42,12 @@
     },
     {
       "function": "dd_LockPrimarySurface",
-      "file": "src/Develop/Units/dd_vesa/Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041ddb0",
       "basis": "source"
     },
     {
       "function": "txt_OpenText",
-      "file": "src/Develop/Units/vfs/txt_OpenText.c",
       "module": "GOLDTL",
       "va": "0x0042bf20",
       "status": "RELOC",
@@ -62,35 +55,30 @@
     },
     {
       "function": "main_CreateGameWindowAndDevice",
-      "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
       "module": "GOLDTL",
       "va": "0x00538850",
       "basis": "source"
     },
     {
       "function": "ls_WaitAndLoadNetSave",
-      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
       "module": "GOLDTL",
       "va": "0x00525b40",
       "basis": "source"
     },
     {
       "function": "SetEmitterFlags",
-      "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
       "module": "GOLDTL",
       "va": "0x004104e0",
       "basis": "source"
     },
     {
       "function": "sbs_Compile",
-      "file": "src/Develop/Units/Msx/sbs_Compile.c",
       "module": "GOLDTL",
       "va": "0x004248a0",
       "status": "RELOC",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/vfs/txt_loadTextFile.c",
       "function": "txt_loadTextFile",
       "module": "GOLDTL",
       "va": "0x0042d880",
@@ -98,14 +86,12 @@
     },
     {
       "function": "d3sndw_Init",
-      "file": "src/Develop/Units/d3/d3sndw_Init.c",
       "module": "GOLDTL",
       "va": "0x00419480",
       "basis": "source"
     },
     {
       "function": "hp_UpdateProdSetting",
-      "file": "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c",
       "module": "GOLDTL",
       "va": "0x005b1980",
       "basis": "source"

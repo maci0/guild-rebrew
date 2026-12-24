@@ -9,7 +9,6 @@
   "stateVar": "sv_ClickedObjekt",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipMenu.c",
       "function": "d2_RunZunftPreismanipMenu",
       "module": "GOLDTL",
       "va": "0x005aaed0",
@@ -81,21 +80,21 @@
         "d2_RunZunftPreismanipulationDialog"
       ],
       "doc": "The player clicked contact_ZUNFTLEVEL1 while it is offered, so the game opens d2_RunZunftPreismanipulationDialog on top of the room view.",
-      "src": "d2_RunZunftPreismanipMenu.c:31"
+      "src": "d2_RunZunftPreismanipMenu:13"
     },
     {
       "from": "in-level1",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZunftPreismanipMenu.c:31"
+      "src": "d2_RunZunftPreismanipMenu:13"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZunftPreismanipMenu.c:25"
+      "src": "d2_RunZunftPreismanipMenu:7"
     }
   ],
   "notes": [

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789 604" width="789" height="604" role="img" aria-labelledby="t d" data-machine="ui-d2-kredit-geber-dialog" data-body="0 74 789 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 789 604" width="789" height="604" role="img" aria-labelledby="t d" data-machine="ui-d2-kredit-geber-dialog" data-key="c04c15633fd0" data-body="0 74 789 530">
 <title id="t">Kreditgeber dialog</title><desc id="d">Modal lender dialog of the Geldleihe (money lender). A dirty flag makes the loop rebuild the borrower list. The bottom button opens the Kreditfreigabe (credit release) dialog, a borrower row opens that borrower's loans and marks the list dirty again.</desc>
 <style>
 .fa-bg{fill:#0a1130}

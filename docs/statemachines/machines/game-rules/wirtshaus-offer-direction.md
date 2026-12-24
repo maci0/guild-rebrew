@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  | `gm_GetEntityTableEntry` | `gm_ResolveWirtshausOffer.c:48` |
-| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_GetEntityTableEntry` `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` | `gm_ResolveWirtshausOffer.c:53` |
-| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer.c:68` |
-| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer.c:75` |
+| 0 | No deal | offer | `!valid` | No deal | The request is not a player's deal of a known kind and nothing is offered. |  | `gm_GetEntityTableEntry` | `gm_ResolveWirtshausOffer:10` |
+| 1 | No deal | offer |  | Decide direction | A guest is picked and the price is set from the player's wealth (at least 10000 units, damped by log10) times a quarter of the deal kind, with 10 percent tax. |  | `gm_GetEntityTableEntry` `gm_PickWirtshausGuest` `gm_CalcPersonWealth` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` | `gm_ResolveWirtshausOffer:15` |
+| 2 | Decide direction | automatic | `roll > bias` | No deal | The player sells to the guest. The bias rises, so the next deal is more likely to be a purchase. | `player_sells = 1`<br>`bias = bias + 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer:30` |
+| 3 | Decide direction | automatic |  | No deal | The player buys from the guest. The bias falls, so the next deal is more likely to be a sale. | `player_sells = 0`<br>`bias = bias - 20` | `gm_RandomFloat01` | `gm_ResolveWirtshausOffer:37` |
 
 ## Events
 
@@ -66,4 +66,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The real step is 0.2 plus a random 0 to 0.11 in both directions (lines 74 and 81).
+- The real step is 0.2 plus a random 0 to 0.11 in both directions (gm_ResolveWirtshausOffer:35,42).

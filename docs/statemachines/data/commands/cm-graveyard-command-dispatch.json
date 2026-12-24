@@ -11,15 +11,13 @@
       "function": "cm_DispatchGraveyardCommand",
       "module": "GOLDTL",
       "va": "0x004cd990",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     },
     {
       "function": "cm_DispatchProduction",
       "module": "SERVER",
       "va": "0x10010260",
-      "basis": "source",
-      "file": "src/Develop/DieGildeAddOn/command/command.c"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -128,7 +126,7 @@
       "calls": [
         "gv_BuryInGrave"
       ],
-      "src": "command.c:14877",
+      "src": "cm_DispatchGraveyardCommand:19",
       "doc": "Client: A dead character is buried in a grave. Meaning taken from the callee name."
     },
     {
@@ -139,7 +137,7 @@
       "calls": [
         "AssignProductionSlot"
       ],
-      "src": "command.c:15087",
+      "src": "cm_DispatchProduction:14",
       "doc": "Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -149,7 +147,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -160,7 +158,7 @@
       "calls": [
         "gv_RentGravePlot"
       ],
-      "src": "command.c:14880",
+      "src": "cm_DispatchGraveyardCommand:22",
       "doc": "Client: A grave plot is rented. Meaning taken from the callee name."
     },
     {
@@ -171,7 +169,7 @@
       "calls": [
         "gv_HireProductionWorker"
       ],
-      "src": "command.c:15090",
+      "src": "cm_DispatchProduction:17",
       "doc": "Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -181,7 +179,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -192,7 +190,7 @@
       "calls": [
         "gv_ExtendProductionTime"
       ],
-      "src": "command.c:14883",
+      "src": "cm_DispatchGraveyardCommand:25",
       "doc": "Client: A rental or production period is extended. The exact object is not established. Meaning taken from the callee name."
     },
     {
@@ -203,7 +201,7 @@
       "calls": [
         "gv_ExtendProductionTime"
       ],
-      "src": "command.c:15093",
+      "src": "cm_DispatchProduction:20",
       "doc": "Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -213,7 +211,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -224,7 +222,7 @@
       "calls": [
         "gv_SetGraveHolder"
       ],
-      "src": "command.c:14886",
+      "src": "cm_DispatchGraveyardCommand:28",
       "doc": "Client: The holder of a grave is set. Meaning taken from the callee name."
     },
     {
@@ -235,7 +233,7 @@
       "calls": [
         "gv_SetGraveHolder"
       ],
-      "src": "command.c:15096",
+      "src": "cm_DispatchProduction:23",
       "doc": "Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -245,7 +243,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -256,7 +254,7 @@
       "calls": [
         "gv_ActivateSection"
       ],
-      "src": "command.c:14889",
+      "src": "cm_DispatchGraveyardCommand:31",
       "doc": "Client: A section of the graveyard is opened for use. Meaning taken from the callee name."
     },
     {
@@ -267,7 +265,7 @@
       "calls": [
         "gv_ActivateSection"
       ],
-      "src": "command.c:15099",
+      "src": "cm_DispatchProduction:26",
       "doc": "Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -277,7 +275,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -288,7 +286,7 @@
       "calls": [
         "gv_UpdateGraveCondition"
       ],
-      "src": "command.c:14892",
+      "src": "cm_DispatchGraveyardCommand:34",
       "doc": "Client: The condition of a grave is updated (upkeep or decay). Meaning taken from the callee name."
     },
     {
@@ -299,7 +297,7 @@
       "calls": [
         "gv_UpdateGraveCondition"
       ],
-      "src": "command.c:15102",
+      "src": "cm_DispatchProduction:29",
       "doc": "Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1."
     },
     {
@@ -309,7 +307,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -320,7 +318,7 @@
       "calls": [
         "gv_ValidateEntityAction"
       ],
-      "src": "command.c:14895",
+      "src": "cm_DispatchGraveyardCommand:37",
       "doc": "Client: An action on a graveyard entity is validated. Its purpose beyond the name is unknown. Meaning taken from the callee name."
     },
     {
@@ -331,7 +329,7 @@
       "calls": [
         "gv_ValidateEntityAction"
       ],
-      "src": "command.c:15105",
+      "src": "cm_DispatchProduction:32",
       "doc": "Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -341,7 +339,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "command.c:14901",
+      "src": "cm_DispatchGraveyardCommand:43",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -352,7 +350,7 @@
       "actions": [
         "status = 2"
       ],
-      "src": "command.c:14899",
+      "src": "cm_DispatchGraveyardCommand:41",
       "doc": "The client does not know this sub command."
     },
     {
@@ -360,21 +358,21 @@
       "to": "invalid",
       "event": "exec-server",
       "guard": "sub > 6",
-      "src": "command.c:15109",
+      "src": "cm_DispatchProduction:36",
       "doc": "The server does not know this sub command."
     },
     {
       "from": "invalid",
       "to": "idle",
       "event": "return",
-      "src": "command.c:14899",
+      "src": "cm_DispatchGraveyardCommand:41",
       "doc": "No callee runs. The handler returns -1 and the client status stays at the preset 2."
     }
   ],
   "notes": [
     "The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.",
-    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (command.c:14869-14874). Server: writes gm_NextEntityId to +0x27 and rand() to +0x2b (command.c:15082-15084).",
-    "All four clients have cm_DispatchGraveyardCommand in slot 0x60 with the same code and the same seven callees (command.c:14859): GOLD and GOLDDE 0x004cce10, GOLDTL 0x004cd990, GOLDDETL 0x004bb170.",
+    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_DispatchGraveyardCommand:11-16). Server: writes gm_NextEntityId to +0x27 and rand() to +0x2b (cm_DispatchProduction:9-11).",
+    "All four clients have cm_DispatchGraveyardCommand in slot 0x60 with the same code and the same seven callees (cm_DispatchGraveyardCommand:1): GOLD and GOLDDE 0x004cce10, GOLDTL 0x004cd990, GOLDDETL 0x004bb170.",
     "The graveyard callees themselves belong to another slice."
   ]
 }

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1239 858" width="1239" height="858" role="img" aria-labelledby="t d" data-machine="action-hausbrand" data-body="0 74 1239 784">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1239 858" width="1239" height="858" role="img" aria-labelledby="t d" data-machine="action-hausbrand" data-key="36da160149e0" data-body="0 74 1239 784">
 <title id="t">Hausbrand (house fire) action</title><desc id="d">Runs action kind 0x4f, Hausbrand (a building burns). State 0 lights one fire stage per call (three effect scripts, sounds, and on stage 1 the residents run for water) and then moves to state 1. State 1 burns: on the instance with flags bit 2 each call lowers the building condition and the fire budget at +0xb0 and steers the helpers. The fire ends through cm_SendSetHE(-1); the ending state sends helpers back, stops scripts and sound and frees the record. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.</desc>
 <style>
 .fa-bg{fill:#0a1130}

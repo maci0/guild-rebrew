@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 604" width="659" height="604" role="img" aria-labelledby="t d" data-machine="dd-gold-frame-present" data-body="0 74 659 530">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 659 604" width="659" height="604" role="img" aria-labelledby="t d" data-machine="dd-gold-frame-present" data-key="b960d7a9b908" data-body="0 74 659 530">
 <title id="t">Frame clear and present cycle (GOLD)</title><desc id="d">A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.</desc>
 <style>
 .fa-bg{fill:#0a1130}

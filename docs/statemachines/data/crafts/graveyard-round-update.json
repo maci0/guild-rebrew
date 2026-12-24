@@ -8,21 +8,18 @@
   "summary": "gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings. It visits every valid grave plot, lets its condition decay, settles rent that is due, then tops up the graveyard's occupants and tells a human owner about renewed and neglected plots.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
       "function": "gv_UpdateGraveyardPlots",
       "module": "GOLDTL",
       "va": "0x004f3ef0",
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
       "function": "gv_SendSpawnEntities",
       "module": "GOLDTL",
       "va": "0x004f2e80",
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/he_NotifyContractDefault.c",
       "function": "he_NotifyContractDefault",
       "module": "GOLDTL",
       "va": "0x005b2c60",

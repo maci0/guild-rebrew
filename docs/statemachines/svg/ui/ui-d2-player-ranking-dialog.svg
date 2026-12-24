@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 710" width="585" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-player-ranking-dialog" data-body="0 74 585 636">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 710" width="585" height="710" role="img" aria-labelledby="t d" data-machine="ui-d2-player-ranking-dialog" data-key="0cff8ff5ae21" data-body="0 74 585 636">
 <title id="t">Player ranking dialog</title><desc id="d">Modal read only ranking of the players from gm_RankPlayers. It needs at least one ranked player and tutorial permission 4. The form and row spacing depend on the player count. A right click closes it. Tutorial input 10 is dispatched on open and on close.</desc>
 <style>
 .fa-bg{fill:#0a1130}

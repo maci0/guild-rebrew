@@ -9,28 +9,24 @@
   "stateVar": "msx_Initialized",
   "sources": [
     {
-      "file": "src/Develop/Units/Msx/msx_InitAIL.c",
       "function": "msx_InitAIL",
       "module": "GOLDTL",
       "va": "0x0042a080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_ShutdownAIL.c",
       "function": "msx_ShutdownAIL",
       "module": "GOLDTL",
       "va": "0x0042a0b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
       "function": "msx_CloseAllWaveDrivers",
       "module": "GOLDTL",
       "va": "0x0042a350",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
       "function": "msx_CloseAllStreams",
       "module": "GOLDTL",
       "va": "0x0042ad00",
@@ -92,7 +88,7 @@
         "AIL_startup",
         "AIL_last_error"
       ],
-      "src": "msx_InitAIL.c:20",
+      "src": "msx_InitAIL:9",
       "doc": "The sound library is started once at game start."
     },
     {
@@ -102,7 +98,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_InitAIL.c:23",
+      "src": "msx_InitAIL:12",
       "doc": "A second start request is refused because the library already runs."
     },
     {
@@ -118,7 +114,7 @@
         "msx_CloseAllWaveDrivers",
         "AIL_shutdown"
       ],
-      "src": "msx_ShutdownAIL.c:20",
+      "src": "msx_ShutdownAIL:10",
       "doc": "All streams, samples and wave drivers are closed and the library is shut down."
     },
     {
@@ -128,7 +124,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ShutdownAIL.c:23",
+      "src": "msx_ShutdownAIL:13",
       "doc": "A shutdown without a running library is refused."
     },
     {
@@ -139,7 +135,7 @@
         "ret = -1"
       ],
       "doc": "Example: msx_StartStream. All handle wrappers share this test.",
-      "src": "msx_StartStream.c:24"
+      "src": "msx_StartStream:14"
     },
     {
       "from": "up",
@@ -149,7 +145,7 @@
         "ret = 0"
       ],
       "doc": "The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
-      "src": "msx_StartStream.c:17"
+      "src": "msx_StartStream:7"
     }
   ],
   "notes": [

@@ -9,7 +9,6 @@
   "stateVar": "d2_QuickChatFormId",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c",
       "function": "d2_UpdateQuickChatOverlay",
       "module": "GOLDTL",
       "va": "0x00536b10",
@@ -65,7 +64,7 @@
         "io_AppendText"
       ],
       "doc": "A fresh chat line exists: the box is loaded and filled.",
-      "src": "d2_UpdateQuickChatOverlay.c:43"
+      "src": "d2_UpdateQuickChatOverlay:7"
     },
     {
       "from": "shown",
@@ -77,7 +76,7 @@
         "io_AppendText"
       ],
       "doc": "The box is refilled with the current buffer.",
-      "src": "d2_UpdateQuickChatOverlay.c:49"
+      "src": "d2_UpdateQuickChatOverlay:13"
     },
     {
       "from": "shown",
@@ -87,19 +86,19 @@
         "d2_DestroyForm"
       ],
       "doc": "The line is old or the console was opened: the box is destroyed.",
-      "src": "d2_UpdateQuickChatOverlay.c:57"
+      "src": "d2_UpdateQuickChatOverlay:21"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "No chat line arrived in the last moments or the full chat console is open, so no box appears.",
-      "src": "d2_UpdateQuickChatOverlay.c:54"
+      "src": "d2_UpdateQuickChatOverlay:18"
     }
   ],
   "notes": [
     "The window slot is freed with d2_DestroyForm in every client.",
     "d2_QuickChatLastTick starts at -1 (never).",
-    "Writers of d2_QuickChatLastTick: command.c:13425 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:69 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame."
+    "Writers of d2_QuickChatLastTick: cm_ExBroadcastChatMessage:28 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole:19 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame."
   ]
 }

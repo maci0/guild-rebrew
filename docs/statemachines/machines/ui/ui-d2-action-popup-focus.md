@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | A popup is open | update | `enabled && other_selected` | A popup is open | The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and the clock is paused if the new popup is of a pausing kind. | `timer_paused = pausing_kind` | `d2_SetFormVisibility` `d2_BringFormToFront` | `d2_UpdateActionPopupFocus.c:51` |
-| 1 | A popup is open | update | `enabled && active_deselected` | No popup open | The player deselected the open popup's button. Its form is hidden and a paused clock runs again. | `timer_paused = 0` | `d2_SetFormVisibility` | `d2_UpdateActionPopupFocus.c:40` |
-| 2 | No popup open | update | `enabled && other_selected` | A popup is open | The player selected a popup button. Its form is shown in front and the clock is paused for pausing kinds. | `timer_paused = pausing_kind` | `d2_SetFormVisibility` `d2_BringFormToFront` | `d2_UpdateActionPopupFocus.c:51` |
-| 3 | No popup open | update |  | No popup open | The player has selected no popup button, so all popups stay closed. |  |  | `d2_UpdateActionPopupFocus.c:37` |
-| 4 | A popup is open | update |  | A popup is open | The open popup stays as it is. |  |  | `d2_UpdateActionPopupFocus.c:37` |
+| 0 | A popup is open | update | `enabled && other_selected` | A popup is open | The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and the clock is paused if the new popup is of a pausing kind. | `timer_paused = pausing_kind` | `d2_SetFormVisibility` `d2_BringFormToFront` | `d2_UpdateActionPopupFocus:20` |
+| 1 | A popup is open | update | `enabled && active_deselected` | No popup open | The player deselected the open popup's button. Its form is hidden and a paused clock runs again. | `timer_paused = 0` | `d2_SetFormVisibility` | `d2_UpdateActionPopupFocus:9` |
+| 2 | No popup open | update | `enabled && other_selected` | A popup is open | The player selected a popup button. Its form is shown in front and the clock is paused for pausing kinds. | `timer_paused = pausing_kind` | `d2_SetFormVisibility` `d2_BringFormToFront` | `d2_UpdateActionPopupFocus:20` |
+| 3 | No popup open | update |  | No popup open | The player has selected no popup button, so all popups stay closed. |  |  | `d2_UpdateActionPopupFocus:6` |
+| 4 | A popup is open | update |  | A popup is open | The open popup stays as it is. |  |  | `d2_UpdateActionPopupFocus:6` |
 
 ## Events
 

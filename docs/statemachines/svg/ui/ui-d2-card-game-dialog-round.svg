@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 2070" width="792" height="2070" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog-round" data-body="0 74 792 1996">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 2070" width="792" height="2070" role="img" aria-labelledby="t d" data-machine="ui-d2-card-game-dialog-round" data-key="9769dfcaa096" data-body="0 74 792 1996">
 <title id="t">Card game dialog: per round state handling</title><desc id="d">What the card game dialog does in each state of the round sequencer. Display states advance on their own in the next frame; betting and exchange states wait for a button.</desc>
 <style>
 .fa-bg{fill:#0a1130}

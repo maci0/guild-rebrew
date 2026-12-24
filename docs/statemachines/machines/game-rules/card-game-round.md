@@ -66,17 +66,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | step |  | 1 Ante and deal | Opens the round. The return flags tell the dialog to wait for the player to set the stake (0x21, the player opens) or to continue with a guest's stake (0x10). | `ret = xb0 ? 0x10 : 0x21` |  | `gm_StepCardGameRound.c:18` |
-| 1 | 1 Ante and deal | step |  | 2 First prompt | Collects every player's ante, deals the opening cards, scores the board and lets each player choose a bet. The dialog continues without waiting. | `ret = 0` | `gm_CollectCardGameAnte` `gm_DealInitialCards` `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound.c:21` |
-| 2 | 2 First prompt | step |  | 3 Fourth card | Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input. | `ret = (xb0 ? 0 : 0x20) \| 9` |  | `gm_StepCardGameRound.c:28` |
-| 3 | 3 Fourth card | step |  | 4 Second bet | Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot. | `ret = 0` | `gm_EvaluateCardGameBoard` `ai_EvaluateCardGameFold` `gm_DealFourthCard` `gm_CollectCardGameBets` | `gm_StepCardGameRound.c:31` |
-| 4 | 4 Second bet | step |  | 5 Collect bets | Scores the board again and has every player choose a bet, then asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound.c:38` |
-| 5 | 5 Collect bets | step |  | 6 AI turn | Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot. | `ret = 0x1c` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound.c:43` |
-| 6 | 6 AI turn | step |  | 7 Fifth card | Runs the computer players' turn and asks the dialog to continue. | `ret = 0x10` | `ai_PlayCardGameTurn` | `gm_StepCardGameRound.c:48` |
-| 7 | 7 Fifth card | step |  | 8 Final evaluation | Deals the fifth card. The dialog continues without waiting. | `ret = 0` | `gm_DealFifthCard` | `gm_StepCardGameRound.c:52` |
-| 8 | 8 Final evaluation | step |  | 9 Final bets | Scores the final board and asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` | `gm_StepCardGameRound.c:56` |
-| 9 | 9 Final bets | step |  | 10 Settle | Lets computer players fold and collects the last bets. | `ret = 0` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound.c:60` |
-| 10 | 10 Settle | step |  | 11 Round over | Pays out the pot and reports the round as settled. | `ret = 0x10` | `gm_SettleCardGameRound` | `gm_StepCardGameRound.c:65` |
+| 0 | 0 Start | step |  | 1 Ante and deal | Opens the round. The return flags tell the dialog to wait for the player to set the stake (0x21, the player opens) or to continue with a guest's stake (0x10). | `ret = xb0 ? 0x10 : 0x21` |  | `gm_StepCardGameRound:5` |
+| 1 | 1 Ante and deal | step |  | 2 First prompt | Collects every player's ante, deals the opening cards, scores the board and lets each player choose a bet. The dialog continues without waiting. | `ret = 0` | `gm_CollectCardGameAnte` `gm_DealInitialCards` `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound:8` |
+| 2 | 2 First prompt | step |  | 3 Fourth card | Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input. | `ret = (xb0 ? 0 : 0x20) \| 9` |  | `gm_StepCardGameRound:15` |
+| 3 | 3 Fourth card | step |  | 4 Second bet | Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot. | `ret = 0` | `gm_EvaluateCardGameBoard` `ai_EvaluateCardGameFold` `gm_DealFourthCard` `gm_CollectCardGameBets` | `gm_StepCardGameRound:18` |
+| 4 | 4 Second bet | step |  | 5 Collect bets | Scores the board again and has every player choose a bet, then asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` `gm_PickCardGameBet` | `gm_StepCardGameRound:25` |
+| 5 | 5 Collect bets | step |  | 6 AI turn | Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot. | `ret = 0x1c` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound:30` |
+| 6 | 6 AI turn | step |  | 7 Fifth card | Runs the computer players' turn and asks the dialog to continue. | `ret = 0x10` | `ai_PlayCardGameTurn` | `gm_StepCardGameRound:35` |
+| 7 | 7 Fifth card | step |  | 8 Final evaluation | Deals the fifth card. The dialog continues without waiting. | `ret = 0` | `gm_DealFifthCard` | `gm_StepCardGameRound:39` |
+| 8 | 8 Final evaluation | step |  | 9 Final bets | Scores the final board and asks the dialog to present it. | `ret = (xb0 ? 0 : 0x20) \| 9` | `gm_EvaluateCardGameBoard` | `gm_StepCardGameRound:43` |
+| 9 | 9 Final bets | step |  | 10 Settle | Lets computer players fold and collects the last bets. | `ret = 0` | `ai_EvaluateCardGameFold` `gm_CollectCardGameBets` | `gm_StepCardGameRound:47` |
+| 10 | 10 Settle | step |  | 11 Round over | Pays out the pot and reports the round as settled. | `ret = 0x10` | `gm_SettleCardGameRound` | `gm_StepCardGameRound:52` |
 
 ## Events
 

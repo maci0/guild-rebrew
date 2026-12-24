@@ -48,13 +48,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_DeinitUniverse.c:32-46). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse.c:46` |
-| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse.c:35-49). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse.c:50 to 51). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse.c:49` |
-| 2 | any state | clear |  | 0 Everything live | Also d3_interface.c:474. | `f = 0` |  | `d3_ClearSceneState.c:163` |
-| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse.c:49` |
-| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse.c:46` |
-| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeinitUniverse.c:46` |
-| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeinitUniverse.c:46` |
+| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_DeinitUniverse:15-29). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse:29` |
+| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_InitUniverse:15-29). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild, d3_InitUniverse:30-31). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse:29` |
+| 2 | any state | clear |  | 0 Everything live | Also d3_DisposeSceneContext:30. | `f = 0` |  | `d3_ClearSceneState:99` |
+| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse:29` |
+| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse:29` |
+| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeinitUniverse:29` |
+| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeinitUniverse:29` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_interface.c:151 and :270).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext:31,150).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0) is only referenced as a callee. Its body was not used as evidence.
