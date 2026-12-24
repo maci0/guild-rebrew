@@ -435,8 +435,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_CenterWindowAxes.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_MeasureTextWidth.c
     src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c)
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleSprite.c
-    src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetElementFont.c
     src/Develop/Units/d2.v1/d2_AttemptThiefRescue.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetSlotVisibility.c
@@ -472,7 +470,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c
     src/Develop/Units/d2.v1/d2_BlitRleShape8.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRawShape16.c
-    src/Develop/Units/d2.v1/d2_BlitRleSprite.c)
+    src/Develop/Units/d2.v1/shp_blit.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_FindStreamIndex.c
     src/Develop/Units/Msx/msx_sample_accessors.c)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_FindSampleHandleIndex.c

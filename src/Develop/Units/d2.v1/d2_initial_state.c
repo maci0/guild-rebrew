@@ -114,9 +114,4 @@ int d2_GoldSelectionHoverAnchorY = -1;
 unsigned int shp_KeyColorRedMask = 0xff0000;
 unsigned char shp_KeyColorBlue[3] = {255};
 int d2_RenderSurfaceWidth = 800;
-#ifdef REBREW_GOLD
-int d2_RleSpriteDataOffset = 50;
-#else
-int d2_RleSpriteDataOffset;
-#endif
 #endif

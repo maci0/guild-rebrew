@@ -43631,10 +43631,11 @@ storage_kind = "object"
 type = "int"
 name = "d2_RleSpriteDataOffset"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:36:02+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
+storage_kind = "object"
 
 ["GOLDTL.0x010405f8"]
 type = "unsigned char"
@@ -139209,17 +139210,21 @@ updated_at = "2026-12-17T18:48:41+00:00"
 type = "int"
 name = "d2_RleSpriteRowSkip"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-17T23:57:58+00:00"
+updated_at = "2026-12-24T23:36:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDTL.0x0100eb68"]
 type = "int"
 name = "d2_RleSpriteRows"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-17T23:57:58+00:00"
+updated_at = "2026-12-24T23:36:02+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDTL.0x0100f1b0"]
 type = "unsigned int"
@@ -139244,48 +139249,59 @@ name = "d2_RleSpriteDataOffset"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:35:57+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
+storage_kind = "object"
 
 ["GOLD.0x00f8a108"]
 type = "int"
 name = "d2_RleClipCurX"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-18T00:06:10+00:00"
+updated_at = "2026-12-24T23:35:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLD.0x00f8a10c"]
 type = "int"
 name = "d2_RleClipY"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-18T00:06:10+00:00"
+updated_at = "2026-12-24T23:35:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLD.0x00f8a110"]
 type = "int"
 name = "d2_RleClipStartX"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-18T00:06:10+00:00"
+updated_at = "2026-12-24T23:35:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLD.0x00f8a114"]
 type = "int"
 name = "d2_RleSpriteRowSkip"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-18T00:06:10+00:00"
+updated_at = "2026-12-24T23:35:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLD.0x00f8a118"]
 type = "int"
 name = "d2_RleSpriteRows"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-18T00:06:10+00:00"
+updated_at = "2026-12-24T23:35:57+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLD.0x00f8a634"]
 type = "int"
@@ -147099,8 +147115,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:36:00+00:00"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005fef04"]
 name = "ai_DifficultyFactor"
@@ -160847,41 +160864,51 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "d2_RleClipCurX"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDDE.0x00f8a10c"]
 name = "d2_RleClipY"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDDE.0x00f8a110"]
 name = "d2_RleClipStartX"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDDE.0x00f8a114"]
 name = "d2_RleSpriteRowSkip"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDDE.0x00f8a118"]
 name = "d2_RleSpriteRows"
 type = "int"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:36:00+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/shp_blit.c"
 
 ["GOLDDE.0x00f8a11c"]
 name = "shp_HalfPixelMask16"
