@@ -161092,13 +161092,14 @@ kind = "FUNCTION"
 ["GOLD.0x004ab3e0"]
 size = 720
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T19:10:27+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartBlutrache"
 symbol = "_ai_StartBlutrache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
 
 ["GOLD.0x004ab3e0".verification]
 source_hash = "3b09fef3e42d2f147cdecd05cca793aa46bcb4661c71c4c2a185b0718b9d2650"
@@ -161181,13 +161182,14 @@ updated_by = "test"
 ["GOLD.0x004ab6b0"]
 size = 312
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T03:55:33+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunBlutrache"
 symbol = "_ai_RunBlutrache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
 
 [["GOLD.0x004ab6b0".binding_history]]
 action = "rebind"
@@ -161278,13 +161280,14 @@ updated_by = "test"
 ["GOLD.0x004ab7f0"]
 size = 512
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:54:21+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartVerfluchen"
 symbol = "_ai_StartVerfluchen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
 
 ["GOLD.0x004ab7f0".verification]
 source_hash = "070a256513fcdc07d8c51049cbc22f0d265d02f86d648e6a7a0dbd52dc1aded2"
@@ -161384,13 +161387,13 @@ updated_by = "test"
 size = 194
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T04:26:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_RunVerfluchen"
 name = "ai_RunVerfluchen"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c"
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
 
 ["GOLD.0x004ab9f0".verification]
 source_hash = "d2e67d623a6cf0e9fb3e6a41e58aca87fd7cd36a899d5ec2a878e1b429803208"
@@ -161423,13 +161426,14 @@ updated_by = "test"
 ["GOLD.0x004abac0"]
 size = 407
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:25:48+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartTheater"
 symbol = "_ai_StartTheater"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
 
 ["GOLD.0x004abac0".verification]
 source_hash = "60a8d47d97357716ca736c42e5fc144c1d8c37468bde82a6252b9f6994ba0453"
@@ -161527,13 +161531,14 @@ kind = "FUNCTION"
 ["GOLD.0x004abc60"]
 size = 151
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunTheater"
 symbol = "_ai_RunTheater"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
 
 ["GOLD.0x004abc60".verification]
 source_hash = "c15e549a179b5c7ae48d182fddc5c0340f2a1a8db1c780bfb5f69e234bc24a20"
@@ -161625,13 +161630,14 @@ kind = "FUNCTION"
 ["GOLD.0x004abd00"]
 size = 352
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:25:17+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartEhrerbietung"
 symbol = "_ai_StartEhrerbietung"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
 
 ["GOLD.0x004abd00".verification]
 source_hash = "441917751c96e4dc22763a14395b21dcc4d0a8a9d0122436d1eabfa203faebf4"
@@ -161723,13 +161729,14 @@ kind = "FUNCTION"
 ["GOLD.0x004abe60"]
 size = 105
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:01+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunEhrerbietung"
 kind = "FUNCTION"
 symbol = "_ai_RunEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
 
 ["GOLD.0x004abe60".verification]
 source_hash = "7a5fe5e0504f594de3a463f7dffe1e4dbec823616029157d659cc721b455c46b"
@@ -161756,13 +161763,14 @@ measured_at = "2026-12-24T20:27:33+00:00"
 ["GOLD.0x004abed0"]
 size = 620
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-29T05:00:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:14+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RegisterSocialMethods"
 symbol = "_ai_RegisterSocialMethods"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
 
 ["GOLD.0x004abed0".verification]
 source_hash = "93dc7c6cf7c36a04655ae28cbe200d8c864b71e99a222a42127845976aa09eb3"
@@ -436690,13 +436698,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004ab3e0"]
 size = 720
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartBlutrache"
 kind = "FUNCTION"
 symbol = "_ai_StartBlutrache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
 
 ["GOLDDE.0x004ab3e0".verification]
 source_hash = "3b09fef3e42d2f147cdecd05cca793aa46bcb4661c71c4c2a185b0718b9d2650"
@@ -436723,13 +436732,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004ab6b0"]
 size = 312
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunBlutrache"
 kind = "FUNCTION"
 symbol = "_ai_RunBlutrache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
 
 ["GOLDDE.0x004ab6b0".verification]
 source_hash = "9cbcba6deceaf49af50ed1469cc181233111f73a472f47d7932993e176593633"
@@ -436756,13 +436766,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004ab7f0"]
 size = 512
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartVerfluchen"
 kind = "FUNCTION"
 symbol = "_ai_StartVerfluchen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
 
 ["GOLDDE.0x004ab7f0".verification]
 source_hash = "070a256513fcdc07d8c51049cbc22f0d265d02f86d648e6a7a0dbd52dc1aded2"
@@ -436789,13 +436800,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004ab9f0"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunVerfluchen"
 kind = "FUNCTION"
 symbol = "_ai_RunVerfluchen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
 
 ["GOLDDE.0x004ab9f0".verification]
 source_hash = "d2e67d623a6cf0e9fb3e6a41e58aca87fd7cd36a899d5ec2a878e1b429803208"
@@ -436822,13 +436834,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004abac0"]
 size = 407
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartTheater"
 kind = "FUNCTION"
 symbol = "_ai_StartTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
 
 ["GOLDDE.0x004abac0".verification]
 source_hash = "60a8d47d97357716ca736c42e5fc144c1d8c37468bde82a6252b9f6994ba0453"
@@ -436855,13 +436868,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004abc60"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunTheater"
 kind = "FUNCTION"
 symbol = "_ai_RunTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
 
 ["GOLDDE.0x004abc60".verification]
 source_hash = "c15e549a179b5c7ae48d182fddc5c0340f2a1a8db1c780bfb5f69e234bc24a20"
@@ -436888,13 +436902,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004abd00"]
 size = 352
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartEhrerbietung"
 kind = "FUNCTION"
 symbol = "_ai_StartEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
 
 ["GOLDDE.0x004abd00".verification]
 source_hash = "441917751c96e4dc22763a14395b21dcc4d0a8a9d0122436d1eabfa203faebf4"
@@ -436921,13 +436936,14 @@ measured_at = "2026-12-24T22:16:23+00:00"
 ["GOLDDE.0x004abe60"]
 size = 105
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:22+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunEhrerbietung"
 kind = "FUNCTION"
 symbol = "_ai_RunEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
 
 ["GOLDDE.0x004abe60".verification]
 source_hash = "7a5fe5e0504f594de3a463f7dffe1e4dbec823616029157d659cc721b455c46b"
@@ -436954,13 +436970,14 @@ measured_at = "2026-12-24T20:29:32+00:00"
 ["GOLDDE.0x004abed0"]
 size = 620
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:24+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RegisterSocialMethods"
 kind = "FUNCTION"
 symbol = "_ai_RegisterSocialMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
 
 ["GOLDDE.0x004abed0".verification]
 source_hash = "93dc7c6cf7c36a04655ae28cbe200d8c864b71e99a222a42127845976aa09eb3"
@@ -597827,13 +597844,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x00499840"]
 size = 720
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T19:10:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartBlutrache"
 kind = "FUNCTION"
 symbol = "_ai_StartBlutrache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
 
 ["GOLDDETL.0x00499840".verification]
 source_hash = "3b09fef3e42d2f147cdecd05cca793aa46bcb4661c71c4c2a185b0718b9d2650"
@@ -597872,13 +597890,14 @@ updated_by = "test"
 ["GOLDDETL.0x00499b10"]
 size = 312
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunBlutrache"
 kind = "FUNCTION"
 symbol = "_ai_RunBlutrache"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
 
 ["GOLDDETL.0x00499b10".verification]
 source_hash = "9cbcba6deceaf49af50ed1469cc181233111f73a472f47d7932993e176593633"
@@ -597905,13 +597924,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x00499c50"]
 size = 512
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartVerfluchen"
 kind = "FUNCTION"
 symbol = "_ai_StartVerfluchen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
 
 ["GOLDDETL.0x00499c50".verification]
 source_hash = "070a256513fcdc07d8c51049cbc22f0d265d02f86d648e6a7a0dbd52dc1aded2"
@@ -597938,13 +597958,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 ["GOLDDETL.0x00499e50"]
 size = 194
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunVerfluchen"
 kind = "FUNCTION"
 symbol = "_ai_RunVerfluchen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
 
 ["GOLDDETL.0x00499e50".verification]
 source_hash = "d2e67d623a6cf0e9fb3e6a41e58aca87fd7cd36a899d5ec2a878e1b429803208"
@@ -597971,13 +597992,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x00499f20"]
 size = 407
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartTheater"
 kind = "FUNCTION"
 symbol = "_ai_StartTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
 
 ["GOLDDETL.0x00499f20".verification]
 source_hash = "60a8d47d97357716ca736c42e5fc144c1d8c37468bde82a6252b9f6994ba0453"
@@ -598004,13 +598026,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049a0c0"]
 size = 151
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunTheater"
 kind = "FUNCTION"
 symbol = "_ai_RunTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
 
 ["GOLDDETL.0x0049a0c0".verification]
 source_hash = "c15e549a179b5c7ae48d182fddc5c0340f2a1a8db1c780bfb5f69e234bc24a20"
@@ -598037,13 +598060,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049a160"]
 size = 352
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_StartEhrerbietung"
 kind = "FUNCTION"
 symbol = "_ai_StartEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
 
 ["GOLDDETL.0x0049a160".verification]
 source_hash = "441917751c96e4dc22763a14395b21dcc4d0a8a9d0122436d1eabfa203faebf4"
@@ -598070,13 +598094,14 @@ measured_at = "2026-12-24T22:16:39+00:00"
 ["GOLDDETL.0x0049a2c0"]
 size = 105
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunEhrerbietung"
 kind = "FUNCTION"
 symbol = "_ai_RunEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
 
 ["GOLDDETL.0x0049a2c0".verification]
 source_hash = "7a5fe5e0504f594de3a463f7dffe1e4dbec823616029157d659cc721b455c46b"
@@ -598104,13 +598129,14 @@ measured_at = "2026-12-24T20:29:53+00:00"
 size = 620
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:33+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RegisterSocialMethods"
 kind = "FUNCTION"
 symbol = "_ai_RegisterSocialMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
 
 ["GOLDDETL.0x0049a330".verification]
 source_hash = "93dc7c6cf7c36a04655ae28cbe200d8c864b71e99a222a42127845976aa09eb3"
@@ -828831,13 +828857,14 @@ updated_by = "test"
 ["GOLDTL.0x004ab500"]
 size = 720
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T19:10:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_StartBlutrache"
 name = "ai_StartBlutrache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
 
 ["GOLDTL.0x004ab500".verification]
 source_hash = "3b09fef3e42d2f147cdecd05cca793aa46bcb4661c71c4c2a185b0718b9d2650"
@@ -828882,13 +828909,14 @@ updated_by = "test"
 ["GOLDTL.0x004ab7d0"]
 size = 312
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-11-07T22:03:41+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_RunBlutrache"
 name = "ai_RunBlutrache"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c"
 
 ["GOLDTL.0x004ab7d0".verification]
 source_hash = "9cbcba6deceaf49af50ed1469cc181233111f73a472f47d7932993e176593633"
@@ -828928,12 +828956,13 @@ updated_by = "test"
 size = 512
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_StartVerfluchen"
 kind = "FUNCTION"
 name = "ai_StartVerfluchen"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c"
 
 ["GOLDTL.0x004ab910".verification]
 source_hash = "070a256513fcdc07d8c51049cbc22f0d265d02f86d648e6a7a0dbd52dc1aded2"
@@ -828961,12 +828990,13 @@ measured_at = "2026-12-24T20:27:52+00:00"
 size = 194
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 name = "ai_RunVerfluchen"
 symbol = "_ai_RunVerfluchen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c"
 
 ["GOLDTL.0x004abb10".verification]
 source_hash = "d2e67d623a6cf0e9fb3e6a41e58aca87fd7cd36a899d5ec2a878e1b429803208"
@@ -829000,12 +829030,13 @@ updated_by = "test"
 size = 407
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_StartTheater"
 kind = "FUNCTION"
 name = "ai_StartTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartTheater.c"
 
 ["GOLDTL.0x004abbe0".verification]
 source_hash = "60a8d47d97357716ca736c42e5fc144c1d8c37468bde82a6252b9f6994ba0453"
@@ -829045,12 +829076,13 @@ updated_by = "verify"
 size = 151
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_RunTheater"
 kind = "FUNCTION"
 name = "ai_RunTheater"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunTheater.c"
 
 ["GOLDTL.0x004abd80".verification]
 source_hash = "c15e549a179b5c7ae48d182fddc5c0340f2a1a8db1c780bfb5f69e234bc24a20"
@@ -829078,12 +829110,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 352
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_StartEhrerbietung"
 kind = "FUNCTION"
 name = "ai_StartEhrerbietung"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c"
 
 ["GOLDTL.0x004abe20".verification]
 source_hash = "441917751c96e4dc22763a14395b21dcc4d0a8a9d0122436d1eabfa203faebf4"
@@ -829111,12 +829144,13 @@ measured_at = "2026-12-24T22:15:06+00:00"
 size = 105
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_RunEhrerbietung"
 name = "ai_RunEhrerbietung"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c"
 
 ["GOLDTL.0x004abf80".verification]
 source_hash = "7a5fe5e0504f594de3a463f7dffe1e4dbec823616029157d659cc721b455c46b"
@@ -829151,12 +829185,13 @@ size = 620
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
+updated_at = "2026-12-24T23:42:06+00:00"
+file = "src/Develop/DieGildeAddOn/ai/ai_sozial.c"
 symbol = "_ai_RegisterSocialMethods"
 kind = "FUNCTION"
 name = "ai_RegisterSocialMethods"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c"
 
 ["GOLDTL.0x004abff0".verification]
 source_hash = "93dc7c6cf7c36a04655ae28cbe200d8c864b71e99a222a42127845976aa09eb3"
@@ -1376285,14 +1376320,6 @@ evidence = "Reviewed 2026-12-16. Inferred original inline fill at 0x485947 throu
 source_hash = "8bd0e42d320851aa850491c81407267b893ab435077fe3d7807b7cb714838ae5"
 evidence = "The German GildeGold.exe body at 0x00497490 equals Gold 0x00497480 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4974df. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c".ai_RegisterSocialMethods.GOLD]
-source_hash = "8c036177ef985c7dc2c18d8bd0547d0040ec373109ba8e4eb7a2ad313dc0217d"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/ai_RegisterSocialMethods.c".ai_RegisterSocialMethods.GOLDDE]
-source_hash = "8c036177ef985c7dc2c18d8bd0547d0040ec373109ba8e4eb7a2ad313dc0217d"
-evidence = "The German GildeGold.exe body at 0x004abed0 equals Gold 0x004abed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c".hst_SelectRichestPerson.GOLD]
 source_hash = "8badcf5ccdd89d0b78f7def3981bb9b06dd63e55337339f65cbd57091794d3b1"
 evidence = "The GOLD reference at 0x004aef10 matches the GOLDTL body byte for byte under the shared definition, including the inline block-fill __asm; the GOLDTL target records the reviewed original-assembly evidence for the same definition (see its documented assembly). Whole function is NOT assembly: only the small fill block, per the wave2 decision on the align-up fill/copy prelude. The later formatting change leaves the reviewed instruction block intact."
@@ -1377939,6 +1377966,15 @@ evidence = "Native Gold 0x0051b020 carries a single int3 (0xCC) at 0x0051b1dd af
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/loadsave.c".ls_SaveFiguresAndAnimQueue.GOLDDE]
 source_hash = "6771d2deb2be683b43c8d1fcd565b6a8146eff9b765253ed3a373556e1185449"
 evidence = "The German GildeGold.exe body at 0x0051aff0 equals Gold 0x0051b020 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies. Rehashed 2026-12-21 after a formatting-only change."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLD]
+source_hash = "8c036177ef985c7dc2c18d8bd0547d0040ec373109ba8e4eb7a2ad313dc0217d"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
+
+[source.definitions."src/Develop/DieGildeAddOn/ai/ai_sozial.c".ai_RegisterSocialMethods.GOLDDE]
+source_hash = "8c036177ef985c7dc2c18d8bd0547d0040ec373109ba8e4eb7a2ad313dc0217d"
+evidence = "The German GildeGold.exe body at 0x004abed0 equals Gold 0x004abed0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4abef4, 0x4abf8c, 0x4ac02c, 0x4ac0b3. The reviewed GOLD evidence for this definition applies."
+
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
