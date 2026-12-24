@@ -168,7 +168,6 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 	int* vertex_map;
 	D3_FLOOR_MESH* mesh;
 	int* attributes;
-	unsigned short* indices;
 	int x, y, i, texture;
 	int mask, best_mask, best_score, score, bits;
 	int unique_squares, blend_squares, top, bottom;
@@ -325,6 +324,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 				}
 				if (unique_squares > 0) {
 					int vertices, count, rows, cols;
+					unsigned short* indices;
 
 					vertices = unique_squares * 4;
 					fill_bytes(vertex_map, -1, (floor->floorCellSpan + 1) * (floor->floorCellSpan + 1) * sizeof(int));
@@ -436,6 +436,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 				}
 				if (blend_squares > 0) {
 					int vertices, count, rows, cols;
+					unsigned short* indices;
 
 					vertices = blend_squares * 4;
 					mesh->blended = 0;
