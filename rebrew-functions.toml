@@ -27655,13 +27655,14 @@ measured_at = "2026-12-22T23:56:57+00:00"
 size = 407
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:12:32+00:00"
-file = "src/Develop/Units/d3/d3_AttachObjectAnim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 name = "d3_ApplyObjectAnimation"
 symbol = "_d3_ApplyObjectAnimation"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AttachObjectAnim.c"
 
 ["GOLD.0x00411960".verification]
 source_hash = "3b93b7b334095dd4d33b198c8a4f6789d45d97992c1cf0d5b0ad218a76664049"
@@ -28112,12 +28113,13 @@ updated_by = "test"
 size = 39
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:13:36+00:00"
-file = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
+updated_at = "2026-12-24T19:14:54+00:00"
+file = "src/Develop/Units/d3/d3_GetContextIndex.c"
 symbol = "_d3_GetContextIndex"
 kind = "FUNCTION"
 name = "d3_GetContextIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
 
 ["GOLD.0x00411be0".verification]
 source_hash = "2f3cb4b2666474c57b24bf91192d32d813129d16e544725443b5e4a78cc20fac"
@@ -28393,12 +28395,13 @@ updated_by = "test"
 size = 334
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_CalcObjectBoundingSphere.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 symbol = "_d3_ComputeObjectBoundingSphere"
 kind = "FUNCTION"
 name = "d3_ComputeObjectBoundingSphere"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcObjectBoundingSphere.c"
 
 ["GOLD.0x00411eb0".verification]
 source_hash = "5bb2df1fc4e7e3ef011107d3729a897f3a282b1026b4730e0c085bf2e411193c"
@@ -29532,12 +29535,13 @@ kind = "FUNCTION"
 size = 198
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectColor.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
 name = "d3_SetObjectColorRgb"
 symbol = "_d3_SetObjectColorRgb"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetObjectColor.c"
 
 ["GOLD.0x00413550".verification]
 source_hash = "0c5c73ad506b051af9796ae6e28f276948656d9a0a264713f09fae6bc50a3703"
@@ -30811,13 +30815,13 @@ updated_by = "test"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:15+00:00"
-file = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 name = "d3_DestroySnowEffect"
 symbol = "_d3_DestroySnowEffect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReleaseSceneTexturesAndFree.c"
+moved_from = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
 
 ["GOLD.0x00414b50".verification]
 source_hash = "ff14871d0e1f89e0268c8661a99986751526c7f1d2b0177c7a227355b1ea802a"
@@ -32346,12 +32350,13 @@ updated_by = "test"
 size = 90
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_DestroySonnenstrahlen.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
 name = "d3_DestroySunRayObject"
 symbol = "_d3_DestroySunRayObject"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySonnenstrahlen.c"
 
 ["GOLD.0x00417560".verification]
 source_hash = "d7ff47d46922a711073a6b5495d4cf68d31937e3e828e7cb201bd536c3ddf657"
@@ -64224,12 +64229,13 @@ kind = "FUNCTION"
 size = 288
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 name = "d3_VisitSceneObjects"
 symbol = "_d3_VisitSceneObjects"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
 
 ["GOLD.0x00438d40".verification]
 source_hash = "9e9a8b09dc271861caaf96a0fee1a24262180e7ed6fd109a46de53ff4c257042"
@@ -65994,12 +66000,13 @@ kind = "FUNCTION"
 size = 52
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/d3/d3_InvalidateObjectState.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_InvalidateNodeRenderCacheCallback.c"
 name = "d3_InvalidateNodeRenderCacheCallback"
 symbol = "_d3_InvalidateNodeRenderCacheCallback"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InvalidateObjectState.c"
 
 ["GOLD.0x0043b670".verification]
 source_hash = "6cb653b2898820340596fc8e43a78e7512480e1c0e60108f360673d00f398ac3"
@@ -66563,13 +66570,13 @@ kind = "FUNCTION"
 size = 538
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_SetViewportProjectionParams.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_SetViewport.c"
 name = "d3_SetViewport"
 symbol = "_d3_SetViewport"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_SetViewportProjectionParams.c"
+moved_from = "src/Develop/Units/d3/d3_SetViewportProjectionParams.c"
 
 ["GOLD.0x0043b950".verification]
 source_hash = "1676f4cf3c80b8c66997c5a82ad4afd0e4821529eb49e52232652c204d078810"
@@ -66778,14 +66785,14 @@ kind = "FUNCTION"
 ["GOLD.0x0043bc20"]
 size = 1564
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:49:53+00:00"
-file = "src/Develop/Units/d3/GOLD.d3_Init.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:14:40+00:00"
+file = "src/Develop/Units/d3/d3_Init.c"
 name = "d3_Init"
 symbol = "_d3_Init"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_Init.c"
+moved_from = "src/Develop/Units/d3/GOLD.d3_Init.c"
 
 ["GOLD.0x0043bc20".verification]
 source_hash = "60b244f485f0d4df646f01f73eb2cbfe0450a3cb27d830d69c29197fa999211b"
@@ -69460,13 +69467,13 @@ updated_by = "test"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_RefreshSceneForFlags.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_InitUniverse.c"
 name = "d3_InitUniverse"
 symbol = "_d3_InitUniverse"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_RefreshSceneForFlags.c"
+moved_from = "src/Develop/Units/d3/d3_RefreshSceneForFlags.c"
 
 ["GOLD.0x0043deb0".verification]
 source_hash = "ab7f11355be1870ddf9ceb9c1ac40fd2e23518b295fdfa70f937eea954fce9ea"
@@ -69839,12 +69846,13 @@ kind = "FUNCTION"
 size = 107
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c"
 name = "d3_ToggleObjectHighlightCallback"
 symbol = "_d3_ToggleObjectHighlightCallback"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c"
 
 ["GOLD.0x0043e110".verification]
 source_hash = "f32322505dc8d0d20cc52b13dca7b238ead0d30e001cfeb3fdd44cc7da7c905f"
@@ -75214,13 +75222,14 @@ kind = "FUNCTION"
 ["GOLD.0x00446e10"]
 size = 280
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-10T13:07:46+00:00"
-file = "src/Develop/Units/d3/d3_SpawnModelObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
 name = "d3_CreateSceneModelObject"
 symbol = "_d3_CreateSceneModelObject"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnModelObject.c"
 
 ["GOLD.0x00446e10".verification]
 source_hash = "248621ea2b038f360c14451984848c76e8e3e7a3fe72ca1b54e25114a972dd68"
@@ -75654,13 +75663,13 @@ kind = "FUNCTION"
 size = 163
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_ReloadObjectModel.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
 name = "d3_ReplaceObjectModel"
 symbol = "_d3_ReplaceObjectModel"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_ReloadObjectModel.c"
+moved_from = "src/Develop/Units/d3/d3_ReloadObjectModel.c"
 
 ["GOLD.0x00447340".verification]
 source_hash = "7e3a3c2f479cce9f3312b2c0ddd7453ebb2ca7026ac72b82d214c5569c119298"
@@ -76180,12 +76189,13 @@ kind = "FUNCTION"
 size = 113
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_PrecacheSceneTextures.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
 symbol = "_d3_PrecacheAllSceneTextures"
 name = "d3_PrecacheAllSceneTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PrecacheSceneTextures.c"
 
 ["GOLD.0x00447860".verification]
 source_hash = "cb19ccc4f5b38915e0b702929672407041c0a5e68a880a22089b8189a072604b"
@@ -79195,13 +79205,14 @@ updated_by = "test"
 size = 1417
 status = "RELOC"
 note = "Complete Gold scene-loader C body1428/native1417, SIZE_MISMATCH. Corrected clone helper to one pointer; earlier node push is deferred cleanup, not argument2. Native ret0x44c3e8 excludes7 alignment NOPs. Catalog13 VALIDATED,44 CONFLICT,6 UNRESOLVED from63 COFF slots; actual instructions diverge, so masked operands are not proof. Pointer-global and primitive reader contracts remain open. .scratch/goal83-gold-scene/contracts-root/"
-updated_by = "test"
-updated_at = "2026-12-10T17:41:57+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneStream.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_LoadScene.c"
 name = "d3_LoadScene"
 symbol = "_d3_LoadScene"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneStream.c"
 
 ["GOLD.0x0044be60".verification]
 source_hash = "7f7fd2bf4a8a927e693907d4a7fb1b1869f33a57dc3713eb214b1ea93d4464bf"
@@ -80479,13 +80490,14 @@ updated_by = "test"
 ["GOLD.0x0044df40"]
 size = 307
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T08:58:54+00:00"
-file = "src/Develop/Units/d3/d3_LoadModelTemplate.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_LoadCachedModel.c"
 name = "d3_LoadCachedModel"
 symbol = "_d3_LoadCachedModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadModelTemplate.c"
 
 ["GOLD.0x0044df40".verification]
 source_hash = "f4256b9ec0b9c91d1e10df6ee2ba94abcb7935cc9904bfd00422f45ec64fc1fd"
@@ -80683,12 +80695,13 @@ kind = "FUNCTION"
 size = 297
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_AcquireModelTemplate.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_AcquireModel.c"
 symbol = "_d3_AcquireModel"
 name = "d3_AcquireModel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AcquireModelTemplate.c"
 
 ["GOLD.0x0044e190".verification]
 source_hash = "0a6dd7ac06d3a7aa3046cca6d7ac267baf5ef6b9332b9be16c59fb31593d9380"
@@ -80722,12 +80735,13 @@ updated_by = "test"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/gv_SpawnIfPending.c"
 name = "gv_SpawnIfPending"
 symbol = "_gv_SpawnIfPending"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c"
 
 ["GOLD.0x0044e2c0".verification]
 source_hash = "888bb3b37b8449825f5bba5deb990cd58b2034f0d7e3f131019261412b93bed2"
@@ -84818,12 +84832,13 @@ updated_by = "test"
 size = 70
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_ReadBgiChunk.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_LoadFlInfoChunks.c"
 name = "d3_LoadFlInfoChunks"
 symbol = "_d3_LoadFlInfoChunks"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReadBgiChunk.c"
 
 ["GOLD.0x0044f860".verification]
 source_hash = "cbdb69887f914fb8d3683c2a79162a3f50766ec1d1cc3099538cc0e78cc31a5d"
@@ -85446,12 +85461,13 @@ measured_at = "2026-12-12T00:56:28+00:00"
 size = 203
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_CalcModelSaveSize.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 symbol = "_d3_CalcMeshBinarySize"
 kind = "FUNCTION"
 name = "d3_CalcMeshBinarySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcModelSaveSize.c"
 
 ["GOLD.0x00451170".verification]
 source_hash = "7df4da98be652b67c4a5769e12bd10fbac39d8d86c1dfcd85340f5a1a8dfef83"
@@ -89403,12 +89419,13 @@ kind = "FUNCTION"
 size = 200
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_DestroyEffect.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_FreeMeshObject.c"
 name = "d3_FreeMeshObject"
 symbol = "_d3_FreeMeshObject"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroyEffect.c"
 
 ["GOLD.0x00455750".verification]
 source_hash = "4c5b6232dd770d47166d3b8d8000cbefd2ed082207fa545d0a545b2b87742c6b"
@@ -90237,13 +90254,13 @@ kind = "FUNCTION"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:08:58+00:00"
-file = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 symbol = "_d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 name = "d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CollectQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
 
 ["GOLD.0x00457c80".verification]
 source_hash = "d6d416a5f10cb2ff8336e18ceb9483ccde16d1e8106d31ef0458aa630aaf150b"
@@ -91131,12 +91148,13 @@ updated_by = "test"
 size = 229
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_TransformPointToView.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_TransformPointToRef.c"
 name = "d3_TransformPointToRef"
 symbol = "_d3_TransformPointToRef"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformPointToView.c"
 
 ["GOLD.0x00458b10".verification]
 source_hash = "657e0ef1f9a73349779e211c36b35b191af61750af766a08bd2608a941eb36f2"
@@ -94658,12 +94676,13 @@ kind = "FUNCTION"
 size = 90
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ClearObjectOverlayCoords.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
 name = "d3_ClearAuxSlotState"
 symbol = "_d3_ClearAuxSlotState"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearObjectOverlayCoords.c"
 
 ["GOLD.0x0045cdf0".verification]
 source_hash = "bf51c3ab16a298bd78dcee84557865853afee683a5cfca1ef65bde10e2de3229"
@@ -95082,13 +95101,14 @@ updated_by = "test"
 ["GOLD.0x0045d680"]
 size = 358
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:19:21+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 name = "d3_ResetSkyDomeNormals"
 symbol = "_d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
 
 ["GOLD.0x0045d680".verification]
 source_hash = "877f375ded876379614821e8f5e3f9f280a383b2c2f4753ef0e919d0c60019fb"
@@ -95493,12 +95513,13 @@ kind = "FUNCTION"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:47:26+00:00"
-file = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 name = "d3_SetSkyLayerTexture"
 symbol = "_d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
 
 ["GOLD.0x0045d9e0".verification]
 source_hash = "396628c8deca990bed8ef75579a662c3d53cf53fed3694973960ec7426b3bdec"
@@ -95690,12 +95711,13 @@ kind = "FUNCTION"
 size = 50
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_DestroySky.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 name = "d3_FreeSkyDome"
 symbol = "_d3_FreeSkyDome"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySky.c"
 
 ["GOLD.0x0045da90".verification]
 source_hash = "9200c9bf684ee310b6d137b46b77ce19b393184fe6110816df601e68a9a1c943"
@@ -96496,12 +96518,13 @@ updated_by = "test"
 size = 174
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/d3/d3sm_Create.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3sm_CreateMap.c"
 name = "d3sm_CreateMap"
 symbol = "_d3sm_CreateMap"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3sm_Create.c"
 
 ["GOLD.0x0045eea0".verification]
 source_hash = "1f0c9fe36c776171b1e19ed565d10cc747327ae78b25ba47dda69561bd4b7925"
@@ -98080,12 +98103,13 @@ size = 318
 status = "RELOC"
 note = "Goal83 canonical native resource destructor contract is void(SCENE_RESOURCE*); native318-byte body remains unimplemented. Definition is an argument-aware void placeholder, not matched C. Inferred resource type/fields have stride0x80; no storage owner established. .scratch/goal83-resource-thunk/REPORT.md and Goal73 native evidence."
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 name = "d3_ReleaseTexture"
 symbol = "_d3_ReleaseTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
 
 ["GOLD.0x0045fbb0".verification]
 source_hash = "96977c3939d352cf132dce199bb7e27ffe188a4099c4de0504edef520f2c5456"
@@ -110324,13 +110348,14 @@ kind = "FUNCTION"
 ["GOLD.0x0046a950"]
 size = 147
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:38:51+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddWindowSlider.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_AddWindowValueGauge.c"
 name = "d2_AddWindowValueGauge"
 symbol = "_d2_AddWindowValueGauge"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddWindowSlider.c"
 
 ["GOLD.0x0046a950".verification]
 source_hash = "aab37b1d2a3d0373992eaa81e331d4675c0f74c33afd6bce93c4269c86e2004d"
@@ -110540,12 +110565,13 @@ updated_by = "test"
 size = 47
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementLabel.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeLabel.c"
 name = "d2_SetValueGaugeLabel"
 symbol = "_d2_SetValueGaugeLabel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementLabel.c"
 
 ["GOLD.0x0046bc60".verification]
 source_hash = "8b7edc14fa917558f7d9ca2d4eab7179c016ee4d390fccd57cddc6abea838042"
@@ -110638,12 +110664,13 @@ kind = "FUNCTION"
 size = 131
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeStepLabels.c"
 name = "d2_SetValueGaugeStepLabels"
 symbol = "_d2_SetValueGaugeStepLabels"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c"
 
 ["GOLD.0x0046bc90".verification]
 source_hash = "2fe207ec1d17a3242cd6c145d0147372d212bb0ee35004e84b3e9d787147835d"
@@ -110776,12 +110803,13 @@ measured_at = "2026-12-12T00:56:28+00:00"
 size = 34
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeFlags.c"
 name = "d2_SetValueGaugeFlags"
 symbol = "_d2_SetValueGaugeFlags"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c"
 
 ["GOLD.0x0046bdc0".verification]
 source_hash = "8b8a2f35c94fdcb6f75d569fc6810b2e92b03519767a1ae8f0cf9f9b4aead677"
@@ -111372,13 +111400,14 @@ kind = "FUNCTION"
 ["GOLD.0x0046c280"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:57:04+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
 symbol = "_d2_CreateBitmapElement"
 name = "d2_CreateBitmapElement"
 kind = "FUNCTION"
-file = "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c"
+file = "src/Develop/Units/d2.v1/d2_CreateBitmapElement.c"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c"
 
 ["GOLD.0x0046c280".verification]
 source_hash = "f90174adc4a97f2349493b042cbe1c708ddf08f84e96ee26ed6caaeb3a03477f"
@@ -112637,12 +112666,13 @@ updated_by = "test"
 size = 21
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateElementAt.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateElement.c"
 symbol = "_d2_CreateElement"
 kind = "FUNCTION"
 name = "d2_CreateElement"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateElementAt.c"
 
 ["GOLD.0x0046cd70".verification]
 source_hash = "7567765e21c02915b90c3c2d17b0c6a2d678347e4d7d629992260b1a6082a901"
@@ -112670,12 +112700,13 @@ measured_at = "2026-12-22T19:57:08+00:00"
 size = 557
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_MoveElement.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_PositionControl.c"
 name = "d2_PositionControl"
 symbol = "_d2_PositionControl"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_MoveElement.c"
 
 [["GOLD.0x0046cd90".binding_history]]
 action = "rebind"
@@ -112718,12 +112749,13 @@ measured_at = "2026-12-23T12:24:37+00:00"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetBackdropResource.c"
 name = "d2_SetBackdropResource"
 symbol = "_d2_SetBackdropResource"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c"
 
 ["GOLD.0x0046cfc0".verification]
 source_hash = "c7f29ed682bd4574edfc616ec297caba68064ad6ecdc4e41d0fcc3b5d64d7176"
@@ -113931,13 +113963,14 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x0046e140"]
 size = 49
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:24+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderAndPresentFrame.c"
 name = "d2_RenderAndPresentFrame"
 symbol = "_d2_RenderAndPresentFrame"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c"
 
 ["GOLD.0x0046e140".verification]
 source_hash = "cf9d87dde6c5eb0e82badbcb8f422731171426783f5e474de175777acba73409"
@@ -114356,13 +114389,14 @@ updated_by = "test"
 ["GOLD.0x0046e700"]
 size = 640
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:17:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_DestroyElement.c"
 name = "d2_DestroyElement"
 symbol = "_d2_DestroyElement"
 kind = "FUNCTION"
 similarity = 93.980582
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c"
 
 ["GOLD.0x0046e700".verification]
 source_hash = "ebba9add79f2bb97a824f0333c95a3cbd5b3c66a99055954201b75ff0988960e"
@@ -114473,13 +114507,14 @@ updated_by = "test"
 ["GOLD.0x0046e980"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-07T04:52:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ClearScreen.c"
 name = "d2_ClearScreen"
 symbol = "_d2_ClearScreen"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c"
 
 ["GOLD.0x0046e980".verification]
 source_hash = "a03e91a54fee8e3a29ff8f0963f1d4affc4ceeea10f9c0f03c41473e33b91c4e"
@@ -114583,13 +114618,14 @@ kind = "FUNCTION"
 ["GOLD.0x0046ea00"]
 size = 182
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T09:10:53+00:00"
-file = "src/Develop/Units/d2.v1/d2_CalcTextWidth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_MeasureTextWidth.c"
 name = "d2_MeasureTextWidth"
 symbol = "_d2_MeasureTextWidth"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CalcTextWidth.c"
 
 ["GOLD.0x0046ea00".verification]
 source_hash = "e9c6da6229bad4a871ce0bf2cfe8aeda41d07a9dba74ce09e91d0224f9b3964c"
@@ -115483,12 +115519,13 @@ updated_by = "test"
 size = 142
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c"
 name = "d2_SetBackgroundTexture"
 symbol = "_d2_SetBackgroundTexture"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c"
 
 ["GOLD.0x004721d0".verification]
 source_hash = "e3aa1070c15b8816583c23ea3c4c9a333a2c2231252f7237bb3f609bcf2ab5e5"
@@ -116730,13 +116767,13 @@ updated_by = "test"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetControlTextByIndex.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetLabelText.c"
 name = "d2_SetLabelText"
 symbol = "_d2_SetLabelText"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_SetControlTextByIndex.c"
+moved_from = "src/Develop/Units/d2.v1/d2_SetControlTextByIndex.c"
 
 ["GOLD.0x004734c0".verification]
 source_hash = "84a7b02692ec7b1c67d1d3b9347f36eeae415612e2e2e0cf4a80041ce6902ed2"
@@ -117525,12 +117562,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetFormTextures.c"
 name = "d2_SetFormTextures"
 symbol = "_d2_SetFormTextures"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c"
 
 ["GOLD.0x00474c90".verification]
 source_hash = "43401e9087e9737f9cbe46e202ecc9164228ea9be7e4854240ad02a6eb577c20"
@@ -117968,12 +118006,13 @@ updated_by = "test"
 size = 187
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetFormVisible.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 symbol = "_d2_SetGroupVisibility"
 kind = "FUNCTION"
 name = "d2_SetGroupVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetFormVisible.c"
 
 ["GOLD.0x004754c0".verification]
 source_hash = "a1d7a5feb377a241493bdb27f1a1debd53c1734077384d1eab09708fd90735a8"
@@ -118106,12 +118145,13 @@ updated_by = "test"
 size = 165
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_CenterTopLevelWindows.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_CenterDialogWindows.c"
 symbol = "_d2_CenterDialogWindows"
 kind = "FUNCTION"
 name = "d2_CenterDialogWindows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CenterTopLevelWindows.c"
 
 ["GOLD.0x004755f0".verification]
 source_hash = "2b9303311002eb1f7714aeba82aad9138b5da45b1ca7a60a24bc8fd821752745"
@@ -118522,12 +118562,13 @@ updated_by = "test"
 size = 143
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_DestroyForm.c"
 name = "d2_DestroyForm"
 symbol = "_d2_DestroyForm"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c"
 
 ["GOLD.0x004758e0".verification]
 source_hash = "7ef31cd8f11f411c8890ab4b71875d819df74473c349f4178fed66bc3b69ff39"
@@ -118759,12 +118800,13 @@ kind = "FUNCTION"
 size = 212
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetSlotVisibility.c"
 name = "d2_SetSlotVisibility"
 symbol = "_d2_SetSlotVisibility"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c"
 
 ["GOLD.0x00475a90".verification]
 source_hash = "44d5ebfe7af965221523f360119fad0a8c50dfddf112a964e4789dc19488ec0d"
@@ -119220,12 +119262,13 @@ kind = "FUNCTION"
 size = 57
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetElementEnabled.c"
 name = "d2_SetElementEnabled"
 symbol = "_d2_SetElementEnabled"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c"
 
 ["GOLD.0x00475e30".verification]
 source_hash = "ebf4cde309ddc2db7348de3b7264ee4c95a2a1e7a8b34ec25462d4f8180303dd"
@@ -119625,13 +119668,14 @@ measured_at = "2026-12-22T19:58:14+00:00"
 size = 57
 status = "RELOC"
 source = "naked"
-updated_by = "test"
-updated_at = "2026-12-22T15:47:58+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_GetFormWindow.c"
 name = "d2_GetFormWindow"
 symbol = "_d2_GetFormWindow"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c"
 
 ["GOLD.0x00475fe0".verification]
 source_hash = "4f49908a97b90784eaddf142cdac6fe16430d683fead7b8b1d7749951ab7a1f9"
@@ -119729,13 +119773,14 @@ updated_by = "test"
 ["GOLD.0x00476020"]
 size = 115
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-06T16:38:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetCurrentFont.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SelectFont.c"
 name = "d2_SelectFont"
 symbol = "_d2_SelectFont"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetCurrentFont.c"
 
 ["GOLD.0x00476020".verification]
 source_hash = "59cd885d40c96ba8e1e9c459df762fa3e11185293947d4031a4df0102e90d16a"
@@ -119835,12 +119880,13 @@ updated_by = "test"
 size = 87
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AssignElementFont.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetElementFont.c"
 name = "d2_SetElementFont"
 symbol = "_d2_SetElementFont"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AssignElementFont.c"
 
 ["GOLD.0x004760a0".verification]
 source_hash = "eea0b69b86e0749c08cc4f432bba3c56cc26feb20ecb6e8bc8a6e49123c2e0e1"
@@ -120456,12 +120502,13 @@ kind = "FUNCTION"
 size = 137
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:57:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
+updated_at = "2026-12-24T19:14:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartScreenFade.c"
 symbol = "_d2_StartScreenFade"
 kind = "FUNCTION"
 name = "d2_StartScreenFade"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
 
 ["GOLD.0x004767c0".verification]
 source_hash = "798299478c5d71f03124f930443bbfd4eceb00e6f6f7636bd1c3cbf5d0f6a9f7"
@@ -120489,12 +120536,13 @@ measured_at = "2026-12-23T12:21:53+00:00"
 size = 55
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c"
 name = "d2_ReleaseOverlaySprite"
 symbol = "_d2_ReleaseOverlaySprite"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c"
 
 ["GOLD.0x00476850".verification]
 source_hash = "61b65e462f9768d8ae3490c4cd6c4eb3e4ec624a7d7753046cc1081cad8399cb"
@@ -123628,13 +123676,14 @@ updated_by = "test"
 ["GOLD.0x00478fb0"]
 size = 91
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T20:13:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 name = "d2_ReleaseSurface"
 symbol = "_d2_ReleaseSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
 
 ["GOLD.0x00478fb0".verification]
 source_hash = "ce3fedf523cc21f4a734453ec1fca29929a28d54d081201f967519902d037a9e"
@@ -123843,12 +123892,13 @@ kind = "FUNCTION"
 size = 53
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 name = "d2_UnlockSurface"
 symbol = "_d2_UnlockSurface"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
 
 ["GOLD.0x004790d0".verification]
 source_hash = "228875f3297c6dee5ab81c4622f68a779108f72d7c4df53fe58e89d8d53b75a7"
@@ -127376,13 +127426,14 @@ kind = "FUNCTION"
 ["GOLD.0x0047c6e0"]
 size = 128
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-02T19:39:22+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_DrawSpriteFromSet.c"
 name = "d2_DrawSpriteFromSet"
 symbol = "_d2_DrawSpriteFromSet"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c"
 
 ["GOLD.0x0047c6e0".verification]
 source_hash = "988565d75cacec5688a4af632c996a9e2a18c809e9bba20d24a705eace577a23"
@@ -127725,12 +127776,13 @@ updated_by = "test"
 size = 37
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetSolidColor16.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetActiveTextColor.c"
 symbol = "_d2_SetActiveTextColor"
 kind = "FUNCTION"
 name = "d2_SetActiveTextColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetSolidColor16.c"
 
 ["GOLD.0x0047ca00".verification]
 source_hash = "c041e6724eb1586785ad87420bfb76f8340c4d814e29a0d429fc0dcabc53d7c7"
@@ -128232,13 +128284,14 @@ updated_by = "test"
 ["GOLD.0x0047cd10"]
 size = 140
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:08:46+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:13:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 name = "d2_AllocAnimationSlot"
 symbol = "_d2_AllocAnimationSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
 
 ["GOLD.0x0047cd10".verification]
 source_hash = "f63087ff00273a650288f3f74a007ffec9d71171ddf54577860c4896f225f2f6"
@@ -128448,13 +128501,14 @@ kind = "FUNCTION"
 size = 33
 status = "RELOC"
 source = "naked"
-updated_by = "test"
-updated_at = "2026-12-23T19:55:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ClearAnimationSlot.c"
 name = "d2_ClearAnimationSlot"
 symbol = "_d2_ClearAnimationSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c"
 
 ["GOLD.0x0047ce20".verification]
 source_hash = "6413537845b09f66136f4b1070510b9f993871ac3ba010b8a2c6544c3452af40"
@@ -169646,13 +169700,13 @@ kind = "FUNCTION"
 size = 273
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
 name = "d2_ShowMissionBriefingDialog"
 symbol = "_d2_ShowMissionBriefingDialog"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c"
 
 ["GOLD.0x004b3d50".verification]
 source_hash = "43d9c95d032624ff4306c02faaa9e5810722d3d64f4d365166feea8aa7d4fb61"
@@ -171810,12 +171864,13 @@ measured_at = "2026-12-23T12:37:28+00:00"
 size = 245
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
 symbol = "_d2_ShowMissionSpecDialog"
 name = "d2_ShowMissionSpecDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c"
 
 ["GOLD.0x004b5360".verification]
 source_hash = "e22955f2f112080137d20033b5d45bd3ae8d5c80bb5cde5d9457d203bbc55360"
@@ -171954,12 +172009,13 @@ updated_by = "test"
 size = 155
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 symbol = "_d2_RunSpecialMissionDialog"
 kind = "FUNCTION"
 name = "d2_RunSpecialMissionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c"
 
 ["GOLD.0x004b58b0".verification]
 source_hash = "5a8ab75aeda6fccec9064b1e333e7940f183113a155c2fdce86fd37d219fbfcc"
@@ -200362,13 +200418,14 @@ measured_at = "2026-12-12T00:56:30+00:00"
 ["GOLD.0x004cec00"]
 size = 41
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:22:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 symbol = "_d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 name = "d2_CloseAllEntityStatusPopups"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
 
 ["GOLD.0x004cec00".verification]
 source_hash = "a006e8ab09744552d0d163a08241b65a004ed63ec0ae6a6891a863fd57a5de44"
@@ -203531,12 +203588,13 @@ measured_at = "2026-12-22T23:57:10+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 name = "d3_CollectEnemyWareNode"
 symbol = "_d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
 
 ["GOLD.0x004d2550".verification]
 source_hash = "7b0f3ae9ed25e952cba398c7b5b2fa48f173cd364a8081aa58259ffb3d545148"
@@ -254329,12 +254387,13 @@ kind = "FUNCTION"
 size = 141
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c"
 symbol = "_d3_ClassifyBuildingSceneObject"
 kind = "FUNCTION"
 name = "d3_ClassifyBuildingSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c"
 
 ["GOLD.0x00511730".verification]
 source_hash = "c4ae04bfa7841e55b0c8126249a6d4f909d888bd99075172ca0aaa233e8810cb"
@@ -255319,12 +255378,13 @@ size = 61
 status = "RELOC"
 source = "naked"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d3/d3_MarkGateNodes.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_InitGateNodeFlags.c"
 name = "d3_InitGateNodeFlags"
 symbol = "_d3_InitGateNodeFlags"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MarkGateNodes.c"
 
 ["GOLD.0x005127b0".verification]
 source_hash = "88383fd539809cb15ee1a041731111f22882e040b95fb37d7518f58e2af74276"
@@ -260646,12 +260706,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 101
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_ResetUiInputAndBounds.c"
 name = "d2_ResetUiInputAndBounds"
 symbol = "_d2_ResetUiInputAndBounds"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c"
 
 ["GOLD.0x00520f50".verification]
 source_hash = "30cea132e528eb6f8777a8d057a3427778099ad970b46a1157c505b88c1fef5b"
@@ -261569,13 +261630,14 @@ updated_by = "test"
 ["GOLD.0x00521eb0"]
 size = 464
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:24:50+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
 symbol = "_d2_InitHudPanels"
 name = "d2_InitHudPanels"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
 
 ["GOLD.0x00521eb0".verification]
 source_hash = "591e4668b162a4e99f20e8cb76b26029c832c242ed29ef22781360022d010bb8"
@@ -261642,12 +261704,13 @@ measured_at = "2026-12-12T00:56:31+00:00"
 size = 379
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetHudVisibility.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c"
 symbol = "_d2_UpdateHudVisibility"
 kind = "FUNCTION"
 name = "d2_UpdateHudVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetHudVisibility.c"
 
 ["GOLD.0x00522140".verification]
 source_hash = "8fbdfff6cab1b7f90d281b8a314ea2354ad0fe81f2315b7471ff494fde3e263c"
@@ -262161,13 +262224,14 @@ updated_by = "test"
 ["GOLD.0x00524050"]
 size = 229
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-03T00:45:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RestoreHudPanels.c"
 name = "d2_RestoreHudPanels"
 symbol = "_d2_RestoreHudPanels"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c"
 
 ["GOLD.0x00524050".verification]
 source_hash = "9f2b05597a58565e10463aa183be837cdf868199e1a8abf27a72eaccf4cd539e"
@@ -262833,12 +262897,13 @@ updated_by = "test"
 size = 532
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitPlayerBar.c"
 symbol = "_d2_InitPlayerBar"
 kind = "FUNCTION"
 name = "d2_InitPlayerBar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c"
 
 ["GOLD.0x00525260".verification]
 source_hash = "3e3165dcd258297fb2a107f10b7598c8f76a7cbc0d9d1ed8a9f6599999ecd04f"
@@ -268608,12 +268673,13 @@ updated_by = "test"
 size = 386
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_DrawPanelFrame.c"
 symbol = "_d2_DrawPanelFrame"
 kind = "FUNCTION"
 name = "d2_DrawPanelFrame"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
 
 ["GOLD.0x0052e700".verification]
 source_hash = "86c26f1fb465df37764aba2bb1f032a7422dc6d02dac5d587b57bbf61d6ad450"
@@ -268641,12 +268707,13 @@ measured_at = "2026-12-22T19:57:31+00:00"
 size = 461
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddSpinControl.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateWindowScrollbar.c"
 symbol = "_d2_CreateWindowScrollbar"
 kind = "FUNCTION"
 name = "d2_CreateWindowScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddSpinControl.c"
 
 ["GOLD.0x0052e890".verification]
 source_hash = "eb9ce2646bee96ded3096ba9cd09a8bfc290ae715787ca0235002ebcdd5d57ac"
@@ -268674,12 +268741,13 @@ measured_at = "2026-12-23T12:18:48+00:00"
 size = 110
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitWindowBounds.c"
 name = "d2_InitWindowBounds"
 symbol = "_d2_InitWindowBounds"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c"
 
 ["GOLD.0x0052ea60".verification]
 source_hash = "783f054da9f60b5c95f489860fda69d405fbece30ef75188f6bf6264a8022f81"
@@ -272176,12 +272244,13 @@ updated_by = "test"
 size = 370
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 symbol = "_d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 name = "d2_StartLocalSessionSetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
 
 ["GOLD.0x00532960".verification]
 source_hash = "cd428b6b8ee744f4e1543bcdc7aae7a99aaefe7823f58aeabb9e49c023188cd0"
@@ -302999,13 +303068,14 @@ measured_at = "2026-12-12T00:56:32+00:00"
 size = 196
 status = "RELOC"
 source = "naked"
-updated_by = "rename"
-updated_at = "2026-12-15T12:17:28+00:00"
-file = "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c"
 symbol = "_d2_IsPrivilegeMessageEnabled"
 name = "d2_IsPrivilegeMessageEnabled"
 kind = "FUNCTION"
 similarity = 73.015873
+moved_from = "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c"
 
 ["GOLD.0x00575900".verification]
 source_hash = "4189317251b4dac3d7df79e816dbd5eddec91f2f60d14f948c1e5e791862be3f"
@@ -311113,12 +311183,13 @@ updated_by = "test"
 size = 1549
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-08T05:46:42+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c"
 symbol = "_d2_RunRohstoffsuchenDialog"
 name = "d2_RunRohstoffsuchenDialog"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c"
 
 ["GOLD.0x00585030".verification]
 source_hash = "00666c1da0f65c5d137de03ebef406cb9760f5820d4215ab175115ee301ef03f"
@@ -321829,12 +321900,13 @@ measured_at = "2026-12-12T00:56:32+00:00"
 size = 734
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c"
 symbol = "_d2_HandleMarketSquareObjects"
 kind = "FUNCTION"
 name = "d2_HandleMarketSquareObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c"
 
 ["GOLD.0x0059a950".verification]
 source_hash = "dea990788aed9c3f4fbb57ca28cd030fdd8b9b909eb417bfeaafb8f231e98d64"
@@ -333913,13 +333985,14 @@ kind = "FUNCTION"
 size = 11961
 status = "RELOC"
 note = "Goal63 native role counterpart of GOLDTL.0x005ba910. Trade/transport inventory panel controller. Native/Kuna and diagnostic/resource anchors support this pairing; structural score 99.770286 alone does not establish it. Original source/provider/operand proof remains open. See docs/naming_conventions.md (Goal63). No source binding or verification status is claimed; SIZE preserves the native inventory span."
-updated_by = "test"
-updated_at = "2026-12-22T06:17:40+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeTransportPanel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 name = "d2_RunTradeInventoryPanel"
 symbol = "_d2_RunTradeInventoryPanel"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeTransportPanel.c"
 
 ["GOLD.0x005af320".verification]
 source_hash = "6dac747acb5ce0c47130dc14708e5111a53fc89ec63456e14ba5d9b06930761e"
@@ -339021,12 +339094,13 @@ kind = "FUNCTION"
 size = 171
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddTrainingDialogRow.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateItemRowControls.c"
 symbol = "_d2_CreateItemRowControls"
 kind = "FUNCTION"
 name = "d2_CreateItemRowControls"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddTrainingDialogRow.c"
 
 ["GOLD.0x005bbaa0".verification]
 source_hash = "42b4734d3008c4a89915a16427b73184ac9b8b0179ece8b8e8d2760ee4f03d20"
@@ -352660,13 +352734,13 @@ kind = "FUNCTION"
 size = 588
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunIntroCutsceneGate.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c"
 name = "d3_ApplyGraphicsOptions"
 symbol = "_d3_ApplyGraphicsOptions"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunIntroCutsceneGate.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunIntroCutsceneGate.c"
 
 ["GOLD.0x005d5d90".verification]
 source_hash = "7cbd3bb23718030408a681180143cbfd750ed3c8e7afc8f4a7cdc5e0336b6867"
@@ -353082,12 +353156,13 @@ updated_by = "test"
 size = 84
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:04:16+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddDialogChoiceButton.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_AddMenuOptionButton.c"
 name = "d2_AddMenuOptionButton"
 symbol = "_d2_AddMenuOptionButton"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddDialogChoiceButton.c"
 
 ["GOLD.0x005d7090".verification]
 source_hash = "947668e43d6389303619c4dd5b8b37f234823f92673262535e5cff71f230af4c"
@@ -353280,13 +353355,13 @@ kind = "FUNCTION"
 size = 216
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:03:05+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c"
+updated_at = "2026-12-24T19:15:05+00:00"
+file = "src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c"
 name = "d2_RestoreHudAfterPause"
 symbol = "_d2_RestoreHudAfterPause"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunTownViewReturn.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c"
 
 ["GOLD.0x005d71d0".verification]
 source_hash = "593dd1aed25d3efdd35f963e2e8db6ce1c36065350697872fa0f94cb3eb0d4dd"
@@ -383505,13 +383580,14 @@ measured_at = "2026-12-22T23:57:17+00:00"
 size = 407
 status = "RELOC"
 blocker = "Inline __asm block-fill prelude at 0x4119d4 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it."
-updated_by = "blocker"
-updated_at = "2026-12-21T08:50:44+00:00"
-file = "src/Develop/Units/d3/d3_AttachObjectAnim.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 name = "d3_ApplyObjectAnimation"
 kind = "FUNCTION"
 symbol = "_d3_ApplyObjectAnimation"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AttachObjectAnim.c"
 
 ["GOLDDE.0x00411960".verification]
 source_hash = "3b93b7b334095dd4d33b198c8a4f6789d45d97992c1cf0d5b0ad218a76664049"
@@ -383637,13 +383713,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00411be0"]
 size = 39
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:14:54+00:00"
+file = "src/Develop/Units/d3/d3_GetContextIndex.c"
 name = "d3_GetContextIndex"
 kind = "FUNCTION"
 symbol = "_d3_GetContextIndex"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_GetSceneContextIndex.c"
 
 ["GOLDDE.0x00411be0".verification]
 source_hash = "2f3cb4b2666474c57b24bf91192d32d813129d16e544725443b5e4a78cc20fac"
@@ -383769,13 +383846,14 @@ measured_at = "2026-12-23T17:22:50+00:00"
 ["GOLDDE.0x00411eb0"]
 size = 334
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CalcObjectBoundingSphere.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c"
 name = "d3_ComputeObjectBoundingSphere"
 kind = "FUNCTION"
 symbol = "_d3_ComputeObjectBoundingSphere"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcObjectBoundingSphere.c"
 
 ["GOLDDE.0x00411eb0".verification]
 source_hash = "5bb2df1fc4e7e3ef011107d3729a897f3a282b1026b4730e0c085bf2e411193c"
@@ -384165,13 +384243,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00413550"]
 size = 198
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SetObjectColor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_SetObjectColorRgb.c"
 name = "d3_SetObjectColorRgb"
 kind = "FUNCTION"
 symbol = "_d3_SetObjectColorRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SetObjectColor.c"
 
 ["GOLDDE.0x00413550".verification]
 source_hash = "0c5c73ad506b051af9796ae6e28f276948656d9a0a264713f09fae6bc50a3703"
@@ -384608,13 +384687,13 @@ updated_by = "test"
 size = 261
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:14:15+00:00"
-file = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3_tools/d3_DestroySnowEffect.c"
 name = "d3_DestroySnowEffect"
 kind = "FUNCTION"
 symbol = "_d3_DestroySnowEffect"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ReleaseSceneTexturesAndFree.c"
+moved_from = "src/Develop/Units/d3_tools/d3_ReleaseSceneTexturesAndFree.c"
 
 ["GOLDDE.0x00414b50".verification]
 source_hash = "ff14871d0e1f89e0268c8661a99986751526c7f1d2b0177c7a227355b1ea802a"
@@ -385340,13 +385419,14 @@ updated_by = "test"
 ["GOLDDE.0x00417560"]
 size = 90
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DestroySonnenstrahlen.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_DestroySunRayObject.c"
 name = "d3_DestroySunRayObject"
 kind = "FUNCTION"
 symbol = "_d3_DestroySunRayObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySonnenstrahlen.c"
 
 ["GOLDDE.0x00417560".verification]
 source_hash = "d7ff47d46922a711073a6b5495d4cf68d31937e3e828e7cb201bd536c3ddf657"
@@ -398370,13 +398450,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00438d40"]
 size = 288
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_VisitSceneObjects.c"
 name = "d3_VisitSceneObjects"
 kind = "FUNCTION"
 symbol = "_d3_VisitSceneObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_VisitSceneObjectsUntilStopped.c"
 
 ["GOLDDE.0x00438d40".verification]
 source_hash = "9e9a8b09dc271861caaf96a0fee1a24262180e7ed6fd109a46de53ff4c257042"
@@ -399006,13 +399087,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0043b670"]
 size = 52
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_InvalidateObjectState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_InvalidateNodeRenderCacheCallback.c"
 name = "d3_InvalidateNodeRenderCacheCallback"
 kind = "FUNCTION"
 symbol = "_d3_InvalidateNodeRenderCacheCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_InvalidateObjectState.c"
 
 ["GOLDDE.0x0043b670".verification]
 source_hash = "6cb653b2898820340596fc8e43a78e7512480e1c0e60108f360673d00f398ac3"
@@ -399271,13 +399353,13 @@ measured_at = "2026-12-21T08:26:19+00:00"
 size = 538
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_SetViewportProjectionParams.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_SetViewport.c"
 name = "d3_SetViewport"
 kind = "FUNCTION"
 symbol = "_d3_SetViewport"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_SetViewportProjectionParams.c"
+moved_from = "src/Develop/Units/d3/d3_SetViewportProjectionParams.c"
 
 ["GOLDDE.0x0043b950".verification]
 source_hash = "1676f4cf3c80b8c66997c5a82ad4afd0e4821529eb49e52232652c204d078810"
@@ -399337,13 +399419,14 @@ measured_at = "2026-12-22T23:57:43+00:00"
 ["GOLDDE.0x0043bc20"]
 size = 1564
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:41:44+00:00"
-file = "src/Develop/Units/d3/GOLD.d3_Init.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:14:40+00:00"
+file = "src/Develop/Units/d3/d3_Init.c"
 name = "d3_Init"
 kind = "FUNCTION"
 symbol = "_d3_Init"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/GOLD.d3_Init.c"
 
 ["GOLDDE.0x0043bc20".verification]
 source_hash = "60b244f485f0d4df646f01f73eb2cbfe0450a3cb27d830d69c29197fa999211b"
@@ -400321,13 +400404,13 @@ updated_by = "test"
 size = 167
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_RefreshSceneForFlags.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_InitUniverse.c"
 name = "d3_InitUniverse"
 kind = "FUNCTION"
 symbol = "_d3_InitUniverse"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_RefreshSceneForFlags.c"
+moved_from = "src/Develop/Units/d3/d3_RefreshSceneForFlags.c"
 
 ["GOLDDE.0x0043deb0".verification]
 source_hash = "ab7f11355be1870ddf9ceb9c1ac40fd2e23518b295fdfa70f937eea954fce9ea"
@@ -400421,13 +400504,14 @@ measured_at = "2026-12-22T23:57:41+00:00"
 ["GOLDDE.0x0043e110"]
 size = 107
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c"
 name = "d3_ToggleObjectHighlightCallback"
 kind = "FUNCTION"
 symbol = "_d3_ToggleObjectHighlightCallback"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ToggleObjectLightNodes.c"
 
 ["GOLDDE.0x0043e110".verification]
 source_hash = "f32322505dc8d0d20cc52b13dca7b238ead0d30e001cfeb3fdd44cc7da7c905f"
@@ -402497,13 +402581,14 @@ measured_at = "2026-12-23T17:37:44+00:00"
 ["GOLDDE.0x00446e10"]
 size = 280
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_SpawnModelObject.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_CreateSceneModelObject.c"
 name = "d3_CreateSceneModelObject"
 kind = "FUNCTION"
 symbol = "_d3_CreateSceneModelObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_SpawnModelObject.c"
 
 ["GOLDDE.0x00446e10".verification]
 source_hash = "248621ea2b038f360c14451984848c76e8e3e7a3fe72ca1b54e25114a972dd68"
@@ -402697,13 +402782,13 @@ measured_at = "2026-12-22T17:24:12+00:00"
 size = 163
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_ReloadObjectModel.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ReplaceObjectModel.c"
 name = "d3_ReplaceObjectModel"
 kind = "FUNCTION"
 symbol = "_d3_ReplaceObjectModel"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d3_ReloadObjectModel.c"
+moved_from = "src/Develop/Units/d3/d3_ReloadObjectModel.c"
 
 ["GOLDDE.0x00447340".verification]
 source_hash = "7e3a3c2f479cce9f3312b2c0ddd7453ebb2ca7026ac72b82d214c5569c119298"
@@ -402848,13 +402933,14 @@ measured_at = "2026-12-22T19:59:32+00:00"
 ["GOLDDE.0x00447860"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_PrecacheSceneTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
 name = "d3_PrecacheAllSceneTextures"
 kind = "FUNCTION"
 symbol = "_d3_PrecacheAllSceneTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_PrecacheSceneTextures.c"
 
 ["GOLDDE.0x00447860".verification]
 source_hash = "cb19ccc4f5b38915e0b702929672407041c0a5e68a880a22089b8189a072604b"
@@ -404039,13 +404125,14 @@ updated_by = "test"
 ["GOLDDE.0x0044be60"]
 size = 1417
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_LoadSceneStream.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_LoadScene.c"
 name = "d3_LoadScene"
 kind = "FUNCTION"
 symbol = "_d3_LoadScene"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadSceneStream.c"
 
 ["GOLDDE.0x0044be60".verification]
 source_hash = "7f7fd2bf4a8a927e693907d4a7fb1b1869f33a57dc3713eb214b1ea93d4464bf"
@@ -404542,13 +404629,14 @@ updated_by = "test"
 ["GOLDDE.0x0044df40"]
 size = 307
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:29:27+00:00"
-file = "src/Develop/Units/d3/d3_LoadModelTemplate.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_LoadCachedModel.c"
 name = "d3_LoadCachedModel"
 kind = "FUNCTION"
 symbol = "_d3_LoadCachedModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_LoadModelTemplate.c"
 
 ["GOLDDE.0x0044df40".verification]
 source_hash = "f4256b9ec0b9c91d1e10df6ee2ba94abcb7935cc9904bfd00422f45ec64fc1fd"
@@ -404614,13 +404702,14 @@ measured_at = "2026-12-22T23:58:29+00:00"
 ["GOLDDE.0x0044e190"]
 size = 297
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_AcquireModelTemplate.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_AcquireModel.c"
 name = "d3_AcquireModel"
 kind = "FUNCTION"
 symbol = "_d3_AcquireModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_AcquireModelTemplate.c"
 
 ["GOLDDE.0x0044e190".verification]
 source_hash = "0a6dd7ac06d3a7aa3046cca6d7ac267baf5ef6b9332b9be16c59fb31593d9380"
@@ -404647,13 +404736,14 @@ measured_at = "2026-12-22T17:22:59+00:00"
 ["GOLDDE.0x0044e2c0"]
 size = 28
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/gv_SpawnIfPending.c"
 name = "gv_SpawnIfPending"
 kind = "FUNCTION"
 symbol = "_gv_SpawnIfPending"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RefreshObjectMeshIfPresent.c"
 
 ["GOLDDE.0x0044e2c0".verification]
 source_hash = "888bb3b37b8449825f5bba5deb990cd58b2034f0d7e3f131019261412b93bed2"
@@ -406700,13 +406790,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0044f870"]
 size = 70
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReadBgiChunk.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_LoadFlInfoChunks.c"
 name = "d3_LoadFlInfoChunks"
 kind = "FUNCTION"
 symbol = "_d3_LoadFlInfoChunks"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReadBgiChunk.c"
 
 ["GOLDDE.0x0044f870".verification]
 source_hash = "cbdb69887f914fb8d3683c2a79162a3f50766ec1d1cc3099538cc0e78cc31a5d"
@@ -406945,13 +407036,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00451180"]
 size = 203
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_CalcModelSaveSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_CalcMeshBinarySize.c"
 name = "d3_CalcMeshBinarySize"
 kind = "FUNCTION"
 symbol = "_d3_CalcMeshBinarySize"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CalcModelSaveSize.c"
 
 ["GOLDDE.0x00451180".verification]
 source_hash = "7df4da98be652b67c4a5769e12bd10fbac39d8d86c1dfcd85340f5a1a8dfef83"
@@ -408524,13 +408616,14 @@ measured_at = "2026-12-22T13:31:48+00:00"
 ["GOLDDE.0x00455760"]
 size = 200
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DestroyEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_FreeMeshObject.c"
 name = "d3_FreeMeshObject"
 kind = "FUNCTION"
 symbol = "_d3_FreeMeshObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroyEffect.c"
 
 ["GOLDDE.0x00455760".verification]
 source_hash = "4c5b6232dd770d47166d3b8d8000cbefd2ed082207fa545d0a545b2b87742c6b"
@@ -408893,13 +408986,13 @@ measured_at = "2026-12-21T08:59:16+00:00"
 size = 97
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c"
 name = "d3_CollectActiveMeshObjects"
 kind = "FUNCTION"
 symbol = "_d3_CollectActiveMeshObjects"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/d3_CollectQuadtreeNode.c"
+moved_from = "src/Develop/Units/d3/d3_CollectQuadtreeNode.c"
 
 ["GOLDDE.0x00457c90".verification]
 source_hash = "d6d416a5f10cb2ff8336e18ceb9483ccde16d1e8106d31ef0458aa630aaf150b"
@@ -409364,13 +409457,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00458b20"]
 size = 229
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_TransformPointToView.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_TransformPointToRef.c"
 name = "d3_TransformPointToRef"
 kind = "FUNCTION"
 symbol = "_d3_TransformPointToRef"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_TransformPointToView.c"
 
 ["GOLDDE.0x00458b20".verification]
 source_hash = "657e0ef1f9a73349779e211c36b35b191af61750af766a08bd2608a941eb36f2"
@@ -410726,13 +410820,14 @@ measured_at = "2026-12-22T17:22:50+00:00"
 ["GOLDDE.0x0045ce00"]
 size = 90
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ClearObjectOverlayCoords.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ClearAuxSlotState.c"
 name = "d3_ClearAuxSlotState"
 kind = "FUNCTION"
 symbol = "_d3_ClearAuxSlotState"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ClearObjectOverlayCoords.c"
 
 ["GOLDDE.0x0045ce00".verification]
 source_hash = "bf51c3ab16a298bd78dcee84557865853afee683a5cfca1ef65bde10e2de3229"
@@ -410876,13 +410971,14 @@ updated_by = "test"
 ["GOLDDE.0x0045d690"]
 size = 358
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T22:19:32+00:00"
-file = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ResetSkyDomeNormals.c"
 name = "d3_ResetSkyDomeNormals"
 kind = "FUNCTION"
 symbol = "_d3_ResetSkyDomeNormals"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ResetSkyDomeVertices.c"
 
 ["GOLDDE.0x0045d690".verification]
 source_hash = "877f375ded876379614821e8f5e3f9f280a383b2c2f4753ef0e919d0c60019fb"
@@ -411053,13 +411149,14 @@ measured_at = "2026-12-22T17:23:47+00:00"
 ["GOLDDE.0x0045d9f0"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_SetSkyLayerTexture.c"
 name = "d3_SetSkyLayerTexture"
 kind = "FUNCTION"
 symbol = "_d3_SetSkyLayerTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReplaceOwnerTexture.c"
 
 ["GOLDDE.0x0045d9f0".verification]
 source_hash = "396628c8deca990bed8ef75579a662c3d53cf53fed3694973960ec7426b3bdec"
@@ -411120,13 +411217,14 @@ measured_at = "2026-12-22T22:06:28+00:00"
 ["GOLDDE.0x0045daa0"]
 size = 50
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_DestroySky.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_FreeSkyDome.c"
 name = "d3_FreeSkyDome"
 kind = "FUNCTION"
 symbol = "_d3_FreeSkyDome"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_DestroySky.c"
 
 ["GOLDDE.0x0045daa0".verification]
 source_hash = "9200c9bf684ee310b6d137b46b77ce19b393184fe6110816df601e68a9a1c943"
@@ -411440,13 +411538,14 @@ updated_by = "test"
 ["GOLDDE.0x0045eeb0"]
 size = 174
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3sm_Create.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3sm_CreateMap.c"
 name = "d3sm_CreateMap"
 kind = "FUNCTION"
 symbol = "_d3sm_CreateMap"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3sm_Create.c"
 
 ["GOLDDE.0x0045eeb0".verification]
 source_hash = "1f0c9fe36c776171b1e19ed565d10cc747327ae78b25ba47dda69561bd4b7925"
@@ -412019,13 +412118,14 @@ measured_at = "2026-12-22T22:05:58+00:00"
 ["GOLDDE.0x0045fbc0"]
 size = 318
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ReleaseTexture.c"
 name = "d3_ReleaseTexture"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ReleaseSceneResourceRef.c"
 
 ["GOLDDE.0x0045fbc0".verification]
 source_hash = "96977c3939d352cf132dce199bb7e27ffe188a4099c4de0504edef520f2c5456"
@@ -416393,13 +416493,14 @@ measured_at = "2026-12-23T12:22:43+00:00"
 ["GOLDDE.0x0046a960"]
 size = 147
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddWindowSlider.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_AddWindowValueGauge.c"
 name = "d2_AddWindowValueGauge"
 kind = "FUNCTION"
 symbol = "_d2_AddWindowValueGauge"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddWindowSlider.c"
 
 ["GOLDDE.0x0046a960".verification]
 source_hash = "aab37b1d2a3d0373992eaa81e331d4675c0f74c33afd6bce93c4269c86e2004d"
@@ -416470,13 +416571,14 @@ updated_by = "test"
 ["GOLDDE.0x0046bc70"]
 size = 47
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementLabel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeLabel.c"
 name = "d2_SetValueGaugeLabel"
 kind = "FUNCTION"
 symbol = "_d2_SetValueGaugeLabel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementLabel.c"
 
 ["GOLDDE.0x0046bc70".verification]
 source_hash = "8b7edc14fa917558f7d9ca2d4eab7179c016ee4d390fccd57cddc6abea838042"
@@ -416503,13 +416605,14 @@ measured_at = "2026-12-23T12:33:06+00:00"
 ["GOLDDE.0x0046bca0"]
 size = 131
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeStepLabels.c"
 name = "d2_SetValueGaugeStepLabels"
 kind = "FUNCTION"
 symbol = "_d2_SetValueGaugeStepLabels"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementPipeStrings.c"
 
 ["GOLDDE.0x0046bca0".verification]
 source_hash = "2fe207ec1d17a3242cd6c145d0147372d212bb0ee35004e84b3e9d787147835d"
@@ -416569,13 +416672,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0046bdd0"]
 size = 34
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetValueGaugeFlags.c"
 name = "d2_SetValueGaugeFlags"
 kind = "FUNCTION"
 symbol = "_d2_SetValueGaugeFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementScrollLimit.c"
 
 ["GOLDDE.0x0046bdd0".verification]
 source_hash = "8b8a2f35c94fdcb6f75d569fc6810b2e92b03519767a1ae8f0cf9f9b4aead677"
@@ -416784,13 +416888,14 @@ measured_at = "2026-12-23T12:34:33+00:00"
 ["GOLDDE.0x0046c290"]
 size = 248
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T23:57:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateBitmapElement.c"
 name = "d2_CreateBitmapElement"
 kind = "FUNCTION"
 symbol = "_d2_CreateBitmapElement"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c"
 
 ["GOLDDE.0x0046c290".verification]
 source_hash = "f90174adc4a97f2349493b042cbe1c708ddf08f84e96ee26ed6caaeb3a03477f"
@@ -417252,13 +417357,14 @@ measured_at = "2026-12-23T12:21:02+00:00"
 ["GOLDDE.0x0046cd80"]
 size = 21
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateElementAt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateElement.c"
 name = "d2_CreateElement"
 kind = "FUNCTION"
 symbol = "_d2_CreateElement"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateElementAt.c"
 
 ["GOLDDE.0x0046cd80".verification]
 source_hash = "7567765e21c02915b90c3c2d17b0c6a2d678347e4d7d629992260b1a6082a901"
@@ -417285,13 +417391,14 @@ measured_at = "2026-12-22T19:57:28+00:00"
 ["GOLDDE.0x0046cda0"]
 size = 557
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_MoveElement.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_PositionControl.c"
 name = "d2_PositionControl"
 kind = "FUNCTION"
 symbol = "_d2_PositionControl"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_MoveElement.c"
 
 ["GOLDDE.0x0046cda0".verification]
 source_hash = "8491801551ba8fe24cfbf6a727158eecf0f0982c15bd55bbbac23763eb18ced2"
@@ -417318,13 +417425,14 @@ measured_at = "2026-12-23T12:24:57+00:00"
 ["GOLDDE.0x0046cfd0"]
 size = 102
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetBackdropResource.c"
 name = "d2_SetBackdropResource"
 kind = "FUNCTION"
 symbol = "_d2_SetBackdropResource"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawSpritesWithSurfaceRestore.c"
 
 ["GOLDDE.0x0046cfd0".verification]
 source_hash = "c7f29ed682bd4574edfc616ec297caba68064ad6ecdc4e41d0fcc3b5d64d7176"
@@ -417461,13 +417569,14 @@ updated_by = "test"
 ["GOLDDE.0x0046e150"]
 size = 49
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:34+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderAndPresentFrame.c"
 name = "d2_RenderAndPresentFrame"
 kind = "FUNCTION"
 symbol = "_d2_RenderAndPresentFrame"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c"
 
 ["GOLDDE.0x0046e150".verification]
 source_hash = "cf9d87dde6c5eb0e82badbcb8f422731171426783f5e474de175777acba73409"
@@ -417605,13 +417714,14 @@ measured_at = "2026-12-23T12:23:29+00:00"
 ["GOLDDE.0x0046e710"]
 size = 640
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_DestroyElement.c"
 name = "d2_DestroyElement"
 kind = "FUNCTION"
 symbol = "_d2_DestroyElement"
 similarity = 93.980582
+moved_from = "src/Develop/Units/d2.v1/d2_DestroyGuiElement.c"
 
 ["GOLDDE.0x0046e710".verification]
 source_hash = "ebba9add79f2bb97a824f0333c95a3cbd5b3c66a99055954201b75ff0988960e"
@@ -417638,13 +417748,14 @@ measured_at = "2026-12-22T19:57:53+00:00"
 ["GOLDDE.0x0046e990"]
 size = 113
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ClearScreen.c"
 name = "d2_ClearScreen"
 kind = "FUNCTION"
 symbol = "_d2_ClearScreen"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetDisplaySurface.c"
 
 ["GOLDDE.0x0046e990".verification]
 source_hash = "a03e91a54fee8e3a29ff8f0963f1d4affc4ceeea10f9c0f03c41473e33b91c4e"
@@ -417671,13 +417782,14 @@ measured_at = "2026-12-22T19:58:28+00:00"
 ["GOLDDE.0x0046ea10"]
 size = 182
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CalcTextWidth.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_MeasureTextWidth.c"
 name = "d2_MeasureTextWidth"
 kind = "FUNCTION"
 symbol = "_d2_MeasureTextWidth"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CalcTextWidth.c"
 
 ["GOLDDE.0x0046ea10".verification]
 source_hash = "e9c6da6229bad4a871ce0bf2cfe8aeda41d07a9dba74ce09e91d0224f9b3964c"
@@ -418041,13 +418153,14 @@ updated_by = "test"
 ["GOLDDE.0x004721e0"]
 size = 142
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c"
 name = "d2_SetBackgroundTexture"
 kind = "FUNCTION"
 symbol = "_d2_SetBackgroundTexture"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_LoadBackgroundTexture.c"
 
 ["GOLDDE.0x004721e0".verification]
 source_hash = "e3aa1070c15b8816583c23ea3c4c9a333a2c2231252f7237bb3f609bcf2ab5e5"
@@ -418588,13 +418701,13 @@ measured_at = "2026-12-23T12:19:46+00:00"
 size = 98
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetControlTextByIndex.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetLabelText.c"
 name = "d2_SetLabelText"
 kind = "FUNCTION"
 symbol = "_d2_SetLabelText"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_SetControlTextByIndex.c"
+moved_from = "src/Develop/Units/d2.v1/d2_SetControlTextByIndex.c"
 
 ["GOLDDE.0x004734d0".verification]
 source_hash = "84a7b02692ec7b1c67d1d3b9347f36eeae415612e2e2e0cf4a80041ce6902ed2"
@@ -418929,13 +419042,14 @@ measured_at = "2026-12-23T12:23:03+00:00"
 ["GOLDDE.0x00474ca0"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetFormTextures.c"
 name = "d2_SetFormTextures"
 kind = "FUNCTION"
 symbol = "_d2_SetFormTextures"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c"
 
 ["GOLDDE.0x00474ca0".verification]
 source_hash = "43401e9087e9737f9cbe46e202ecc9164228ea9be7e4854240ad02a6eb577c20"
@@ -419085,13 +419199,14 @@ updated_by = "test"
 ["GOLDDE.0x004754d0"]
 size = 187
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetFormVisible.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetGroupVisibility.c"
 name = "d2_SetGroupVisibility"
 kind = "FUNCTION"
 symbol = "_d2_SetGroupVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetFormVisible.c"
 
 ["GOLDDE.0x004754d0".verification]
 source_hash = "a1d7a5feb377a241493bdb27f1a1debd53c1734077384d1eab09708fd90735a8"
@@ -419151,13 +419266,14 @@ measured_at = "2026-12-23T12:33:39+00:00"
 ["GOLDDE.0x00475600"]
 size = 165
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CenterTopLevelWindows.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CenterDialogWindows.c"
 name = "d2_CenterDialogWindows"
 kind = "FUNCTION"
 symbol = "_d2_CenterDialogWindows"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CenterTopLevelWindows.c"
 
 ["GOLDDE.0x00475600".verification]
 source_hash = "2b9303311002eb1f7714aeba82aad9138b5da45b1ca7a60a24bc8fd821752745"
@@ -419321,13 +419437,14 @@ measured_at = "2026-12-23T12:27:12+00:00"
 ["GOLDDE.0x004758f0"]
 size = 143
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_DestroyForm.c"
 name = "d2_DestroyForm"
 kind = "FUNCTION"
 symbol = "_d2_DestroyForm"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeWindowSlot.c"
 
 ["GOLDDE.0x004758f0".verification]
 source_hash = "7ef31cd8f11f411c8890ab4b71875d819df74473c349f4178fed66bc3b69ff39"
@@ -419420,13 +419537,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00475aa0"]
 size = 212
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetSlotVisibility.c"
 name = "d2_SetSlotVisibility"
 kind = "FUNCTION"
 symbol = "_d2_SetSlotVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c"
 
 ["GOLDDE.0x00475aa0".verification]
 source_hash = "44d5ebfe7af965221523f360119fad0a8c50dfddf112a964e4789dc19488ec0d"
@@ -419552,13 +419670,14 @@ measured_at = "2026-12-23T12:34:53+00:00"
 ["GOLDDE.0x00475e40"]
 size = 57
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetElementEnabled.c"
 name = "d2_SetElementEnabled"
 kind = "FUNCTION"
 symbol = "_d2_SetElementEnabled"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetElementEnabledVisibility.c"
 
 ["GOLDDE.0x00475e40".verification]
 source_hash = "ebf4cde309ddc2db7348de3b7264ee4c95a2a1e7a8b34ec25462d4f8180303dd"
@@ -419684,13 +419803,14 @@ measured_at = "2026-12-22T19:58:29+00:00"
 ["GOLDDE.0x00475ff0"]
 size = 57
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:48:15+00:00"
-file = "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_GetFormWindow.c"
 name = "d2_GetFormWindow"
 kind = "FUNCTION"
 symbol = "_d2_GetFormWindow"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_GetWindowChildByIndex.c"
 
 ["GOLDDE.0x00475ff0".verification]
 source_hash = "4f49908a97b90784eaddf142cdac6fe16430d683fead7b8b1d7749951ab7a1f9"
@@ -419723,13 +419843,14 @@ updated_by = "test"
 ["GOLDDE.0x00476030"]
 size = 115
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetCurrentFont.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SelectFont.c"
 name = "d2_SelectFont"
 kind = "FUNCTION"
 symbol = "_d2_SelectFont"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetCurrentFont.c"
 
 ["GOLDDE.0x00476030".verification]
 source_hash = "59cd885d40c96ba8e1e9c459df762fa3e11185293947d4031a4df0102e90d16a"
@@ -419756,13 +419877,14 @@ measured_at = "2026-12-22T19:58:49+00:00"
 ["GOLDDE.0x004760b0"]
 size = 87
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_AssignElementFont.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetElementFont.c"
 name = "d2_SetElementFont"
 kind = "FUNCTION"
 symbol = "_d2_SetElementFont"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AssignElementFont.c"
 
 ["GOLDDE.0x004760b0".verification]
 source_hash = "eea0b69b86e0749c08cc4f432bba3c56cc26feb20ecb6e8bc8a6e49123c2e0e1"
@@ -419954,13 +420076,14 @@ measured_at = "2026-12-22T19:58:21+00:00"
 ["GOLDDE.0x004767d0"]
 size = 137
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:14:23+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartScreenFade.c"
 name = "d2_StartScreenFade"
 kind = "FUNCTION"
 symbol = "_d2_StartScreenFade"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
 
 ["GOLDDE.0x004767d0".verification]
 source_hash = "798299478c5d71f03124f930443bbfd4eceb00e6f6f7636bd1c3cbf5d0f6a9f7"
@@ -419987,13 +420110,14 @@ measured_at = "2026-12-23T12:22:15+00:00"
 ["GOLDDE.0x00476860"]
 size = 55
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c"
 name = "d2_ReleaseOverlaySprite"
 kind = "FUNCTION"
 symbol = "_d2_ReleaseOverlaySprite"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeOverlaySprite.c"
 
 ["GOLDDE.0x00476860".verification]
 source_hash = "61b65e462f9768d8ae3490c4cd6c4eb3e4ec624a7d7753046cc1081cad8399cb"
@@ -421170,13 +421294,14 @@ updated_by = "test"
 ["GOLDDE.0x00478fc0"]
 size = 91
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ReleaseSurface.c"
 name = "d2_ReleaseSurface"
 kind = "FUNCTION"
 symbol = "_d2_ReleaseSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DestroySurface.c"
 
 ["GOLDDE.0x00478fc0".verification]
 source_hash = "ce3fedf523cc21f4a734453ec1fca29929a28d54d081201f967519902d037a9e"
@@ -421236,13 +421361,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x004790e0"]
 size = 53
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_UnlockSurface.c"
 name = "d2_UnlockSurface"
 kind = "FUNCTION"
 symbol = "_d2_UnlockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c"
 
 ["GOLDDE.0x004790e0".verification]
 source_hash = "228875f3297c6dee5ab81c4622f68a779108f72d7c4df53fe58e89d8d53b75a7"
@@ -422474,13 +422600,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0047c6f0"]
 size = 128
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_DrawSpriteFromSet.c"
 name = "d2_DrawSpriteFromSet"
 kind = "FUNCTION"
 symbol = "_d2_DrawSpriteFromSet"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawShapeFrame.c"
 
 ["GOLDDE.0x0047c6f0".verification]
 source_hash = "988565d75cacec5688a4af632c996a9e2a18c809e9bba20d24a705eace577a23"
@@ -422606,13 +422733,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x0047ca10"]
 size = 37
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetSolidColor16.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetActiveTextColor.c"
 name = "d2_SetActiveTextColor"
 kind = "FUNCTION"
 symbol = "_d2_SetActiveTextColor"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetSolidColor16.c"
 
 ["GOLDDE.0x0047ca10".verification]
 source_hash = "c041e6724eb1586785ad87420bfb76f8340c4d814e29a0d429fc0dcabc53d7c7"
@@ -422822,13 +422950,14 @@ updated_by = "test"
 ["GOLDDE.0x0047cd20"]
 size = 140
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T17:09:06+00:00"
-file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:13:59+00:00"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimationSlot.c"
 name = "d2_AllocAnimationSlot"
 kind = "FUNCTION"
 symbol = "_d2_AllocAnimationSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
 
 ["GOLDDE.0x0047cd20".verification]
 source_hash = "f63087ff00273a650288f3f74a007ffec9d71171ddf54577860c4896f225f2f6"
@@ -422894,13 +423023,14 @@ measured_at = "2026-12-22T19:57:22+00:00"
 ["GOLDDE.0x0047ce30"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T19:56:35+00:00"
-file = "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ClearAnimationSlot.c"
 name = "d2_ClearAnimationSlot"
 kind = "FUNCTION"
 symbol = "_d2_ClearAnimationSlot"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_FreeAnimationSlot.c"
 
 ["GOLDDE.0x0047ce30".verification]
 source_hash = "6413537845b09f66136f4b1070510b9f993871ac3ba010b8a2c6544c3452af40"
@@ -439602,13 +439732,13 @@ measured_at = "2026-12-24T18:38:51+00:00"
 size = 273
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c"
 name = "d2_ShowMissionBriefingDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowMissionBriefingDialog"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c"
 
 ["GOLDDE.0x004b3d50".verification]
 source_hash = "43d9c95d032624ff4306c02faaa9e5810722d3d64f4d365166feea8aa7d4fb61"
@@ -440695,13 +440825,14 @@ measured_at = "2026-12-23T12:37:48+00:00"
 ["GOLDDE.0x004b5360"]
 size = 245
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c"
 name = "d2_ShowMissionSpecDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowMissionSpecDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionBriefing.c"
 
 ["GOLDDE.0x004b5360".verification]
 source_hash = "e22955f2f112080137d20033b5d45bd3ae8d5c80bb5cde5d9457d203bbc55360"
@@ -440761,13 +440892,14 @@ measured_at = "2026-12-22T22:05:50+00:00"
 ["GOLDDE.0x004b58b0"]
 size = 155
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c"
 name = "d2_RunSpecialMissionDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunSpecialMissionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowMissionDeclineDialog.c"
 
 ["GOLDDE.0x004b58b0".verification]
 source_hash = "5a8ab75aeda6fccec9064b1e333e7940f183113a155c2fdce86fd37d219fbfcc"
@@ -455964,13 +456096,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004cec00"]
 size = 41
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:22:41+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c"
 name = "d2_CloseAllEntityStatusPopups"
 kind = "FUNCTION"
 symbol = "_d2_CloseAllEntityStatusPopups"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearHudWinSlots.c"
 
 ["GOLDDE.0x004cec00".verification]
 source_hash = "a006e8ab09744552d0d163a08241b65a004ed63ec0ae6a6891a863fd57a5de44"
@@ -457394,13 +457527,14 @@ measured_at = "2026-12-22T23:57:30+00:00"
 ["GOLDDE.0x004d2550"]
 size = 75
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_CollectEnemyWareNode.c"
 name = "d3_CollectEnemyWareNode"
 kind = "FUNCTION"
 symbol = "_d3_CollectEnemyWareNode"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_CollectMismatchedWareObjects.c"
 
 ["GOLDDE.0x004d2550".verification]
 source_hash = "7b0f3ae9ed25e952cba398c7b5b2fa48f173cd364a8081aa58259ffb3d545148"
@@ -482509,13 +482643,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00511700"]
 size = 141
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c"
 name = "d3_ClassifyBuildingSceneObject"
 kind = "FUNCTION"
 symbol = "_d3_ClassifyBuildingSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c"
 
 ["GOLDDE.0x00511700".verification]
 source_hash = "c4ae04bfa7841e55b0c8126249a6d4f909d888bd99075172ca0aaa233e8810cb"
@@ -482996,13 +483131,14 @@ updated_by = "test"
 ["GOLDDE.0x00512780"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d3/d3_MarkGateNodes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_InitGateNodeFlags.c"
 name = "d3_InitGateNodeFlags"
 kind = "FUNCTION"
 symbol = "_d3_InitGateNodeFlags"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_MarkGateNodes.c"
 
 ["GOLDDE.0x00512780".verification]
 source_hash = "88383fd539809cb15ee1a041731111f22882e040b95fb37d7518f58e2af74276"
@@ -485512,13 +485648,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00520f20"]
 size = 101
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_ResetUiInputAndBounds.c"
 name = "d2_ResetUiInputAndBounds"
 kind = "FUNCTION"
 symbol = "_d2_ResetUiInputAndBounds"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ResetScreenInputState.c"
 
 ["GOLDDE.0x00520f20".verification]
 source_hash = "30cea132e528eb6f8777a8d057a3427778099ad970b46a1157c505b88c1fef5b"
@@ -485914,13 +486051,14 @@ measured_at = "2026-12-23T12:40:13+00:00"
 ["GOLDDE.0x00521e70"]
 size = 464
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitHudPanels.c"
 name = "d2_InitHudPanels"
 kind = "FUNCTION"
 symbol = "_d2_InitHudPanels"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
 
 ["GOLDDE.0x00521e70".verification]
 source_hash = "591e4668b162a4e99f20e8cb76b26029c832c242ed29ef22781360022d010bb8"
@@ -485980,13 +486118,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00522100"]
 size = 379
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_SetHudVisibility.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c"
 name = "d2_UpdateHudVisibility"
 kind = "FUNCTION"
 symbol = "_d2_UpdateHudVisibility"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_SetHudVisibility.c"
 
 ["GOLDDE.0x00522100".verification]
 source_hash = "8fbdfff6cab1b7f90d281b8a314ea2354ad0fe81f2315b7471ff494fde3e263c"
@@ -486236,13 +486375,14 @@ updated_by = "test"
 ["GOLDDE.0x00524010"]
 size = 229
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RestoreHudPanels.c"
 name = "d2_RestoreHudPanels"
 kind = "FUNCTION"
 symbol = "_d2_RestoreHudPanels"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ShowTownOverviewOverlay.c"
 
 ["GOLDDE.0x00524010".verification]
 source_hash = "9f2b05597a58565e10463aa183be837cdf868199e1a8abf27a72eaccf4cd539e"
@@ -486579,13 +486719,14 @@ updated_by = "test"
 ["GOLDDE.0x00525220"]
 size = 532
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitPlayerBar.c"
 name = "d2_InitPlayerBar"
 kind = "FUNCTION"
 symbol = "_d2_InitPlayerBar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c"
 
 ["GOLDDE.0x00525220".verification]
 source_hash = "3e3165dcd258297fb2a107f10b7598c8f76a7cbc0d9d1ed8a9f6599999ecd04f"
@@ -488991,13 +489132,14 @@ measured_at = "2026-12-23T12:25:12+00:00"
 ["GOLDDE.0x0052e6d0"]
 size = 386
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_DrawPanelFrame.c"
 name = "d2_DrawPanelFrame"
 kind = "FUNCTION"
 symbol = "_d2_DrawPanelFrame"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
 
 ["GOLDDE.0x0052e6d0".verification]
 source_hash = "86c26f1fb465df37764aba2bb1f032a7422dc6d02dac5d587b57bbf61d6ad450"
@@ -489024,13 +489166,14 @@ measured_at = "2026-12-22T19:57:50+00:00"
 ["GOLDDE.0x0052e860"]
 size = 461
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddSpinControl.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateWindowScrollbar.c"
 name = "d2_CreateWindowScrollbar"
 kind = "FUNCTION"
 symbol = "_d2_CreateWindowScrollbar"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddSpinControl.c"
 
 ["GOLDDE.0x0052e860".verification]
 source_hash = "eb9ce2646bee96ded3096ba9cd09a8bfc290ae715787ca0235002ebcdd5d57ac"
@@ -489057,13 +489200,14 @@ measured_at = "2026-12-23T12:19:09+00:00"
 ["GOLDDE.0x0052ea30"]
 size = 110
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_InitWindowBounds.c"
 name = "d2_InitWindowBounds"
 kind = "FUNCTION"
 symbol = "_d2_InitWindowBounds"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c"
 
 ["GOLDDE.0x0052ea30".verification]
 source_hash = "783f054da9f60b5c95f489860fda69d405fbece30ef75188f6bf6264a8022f81"
@@ -490689,13 +490833,14 @@ measured_at = "2026-12-23T12:21:58+00:00"
 ["GOLDDE.0x005328f0"]
 size = 370
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c"
 name = "d2_StartLocalSessionSetup"
 kind = "FUNCTION"
 symbol = "_d2_StartLocalSessionSetup"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_HostNetworkGame.c"
 
 ["GOLDDE.0x005328f0".verification]
 source_hash = "cd428b6b8ee744f4e1543bcdc7aae7a99aaefe7823f58aeabb9e49c023188cd0"
@@ -507326,13 +507471,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x00575640"]
 size = 196
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c"
 name = "d2_IsPrivilegeMessageEnabled"
 kind = "FUNCTION"
 symbol = "_d2_IsPrivilegeMessageEnabled"
 similarity = 71.317829
+moved_from = "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c"
 
 ["GOLDDE.0x00575640".verification]
 source_hash = "4189317251b4dac3d7df79e816dbd5eddec91f2f60d14f948c1e5e791862be3f"
@@ -511821,13 +511967,14 @@ measured_at = "2026-12-22T22:05:21+00:00"
 ["GOLDDE.0x00584d70"]
 size = 1549
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c"
 name = "d2_RunRohstoffsuchenDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunRohstoffsuchenDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c"
 
 ["GOLDDE.0x00584d70".verification]
 source_hash = "00666c1da0f65c5d137de03ebef406cb9760f5820d4215ab175115ee301ef03f"
@@ -517132,13 +517279,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x0059a800"]
 size = 734
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c"
 name = "d2_HandleMarketSquareObjects"
 kind = "FUNCTION"
 symbol = "_d2_HandleMarketSquareObjects"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c"
 
 ["GOLDDE.0x0059a800".verification]
 source_hash = "dea990788aed9c3f4fbb57ca28cd030fdd8b9b909eb417bfeaafb8f231e98d64"
@@ -523016,13 +523164,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x005af1d0"]
 size = 11961
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:48:54+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTradeTransportPanel.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 name = "d2_RunTradeInventoryPanel"
 kind = "FUNCTION"
 symbol = "_d2_RunTradeInventoryPanel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_RunTradeTransportPanel.c"
 
 ["GOLDDE.0x005af1d0".verification]
 source_hash = "6dac747acb5ce0c47130dc14708e5111a53fc89ec63456e14ba5d9b06930761e"
@@ -524730,13 +524879,14 @@ measured_at = "2026-12-23T12:30:21+00:00"
 ["GOLDDE.0x005bb950"]
 size = 171
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddTrainingDialogRow.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_CreateItemRowControls.c"
 name = "d2_CreateItemRowControls"
 kind = "FUNCTION"
 symbol = "_d2_CreateItemRowControls"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddTrainingDialogRow.c"
 
 ["GOLDDE.0x005bb950".verification]
 source_hash = "42b4734d3008c4a89915a16427b73184ac9b8b0179ece8b8e8d2760ee4f03d20"
@@ -530569,13 +530719,13 @@ measured_at = "2026-12-22T15:48:01+00:00"
 size = 588
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-21T08:54:27+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunIntroCutsceneGate.c"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c"
 name = "d3_ApplyGraphicsOptions"
 kind = "FUNCTION"
 symbol = "_d3_ApplyGraphicsOptions"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunIntroCutsceneGate.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunIntroCutsceneGate.c"
 
 ["GOLDDE.0x005d5c40".verification]
 source_hash = "7cbd3bb23718030408a681180143cbfd750ed3c8e7afc8f4a7cdc5e0336b6867"
@@ -530768,13 +530918,14 @@ measured_at = "2026-12-23T12:37:13+00:00"
 ["GOLDDE.0x005d6f40"]
 size = 84
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
-file = "src/Develop/Units/d2.v1/d2_AddDialogChoiceButton.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_AddMenuOptionButton.c"
 name = "d2_AddMenuOptionButton"
 kind = "FUNCTION"
 symbol = "_d2_AddMenuOptionButton"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_AddDialogChoiceButton.c"
 
 ["GOLDDE.0x005d6f40".verification]
 source_hash = "947668e43d6389303619c4dd5b8b37f234823f92673262535e5cff71f230af4c"
@@ -530835,14 +530986,14 @@ measured_at = "2026-12-22T19:58:29+00:00"
 ["GOLDDE.0x005d7080"]
 size = 216
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:48:51+00:00"
-file = "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:11+00:00"
+file = "src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c"
 name = "d2_RestoreHudAfterPause"
 kind = "FUNCTION"
 symbol = "_d2_RestoreHudAfterPause"
 similarity = 100.0
-moved_from = "src/Develop/Unassigned/d2_RunTownViewReturn.c"
+moved_from = "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c"
 
 ["GOLDDE.0x005d7080".verification]
 source_hash = "593dd1aed25d3efdd35f963e2e8db6ce1c36065350697872fa0f94cb3eb0d4dd"
@@ -560005,13 +560156,14 @@ measured_at = "2026-12-24T11:37:00+00:00"
 ["GOLDDETL.0x004329b0"]
 size = 136
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
-file = "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:20+00:00"
+file = "src/Develop/Units/d3/d3_RegisterSceneObject.c"
 name = "d3_RegisterSceneObject"
 kind = "FUNCTION"
 symbol = "_d3_RegisterSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c"
 
 ["GOLDDETL.0x004329b0".verification]
 source_hash = "fa9be3a96ba969e4a7a6f8680b0bb0e151dda6c9508453750b363225153345bf"
@@ -734681,12 +734833,13 @@ updated_by = "verify"
 size = 1
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-file = "src/Develop/Units/d3/d3_ObjectNoopStub.c"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d3/d3_InflateObjectTree.c"
 name = "d3_InflateObjectTree"
 kind = "FUNCTION"
 symbol = "_d3_InflateObjectTree"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_ObjectNoopStub.c"
 
 ["GOLDTL.0x00415300".verification]
 source_hash = "31dba43d70e5cda16a6f6015780abea7f009274da830fee18025f31392406c4b"
@@ -759796,12 +759949,13 @@ measured_at = "2026-12-24T11:36:47+00:00"
 size = 136
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d3/d3_RegisterSceneObject.c"
 symbol = "_d3_RegisterSceneObject"
 kind = "FUNCTION"
 name = "d3_RegisterSceneObject"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_RegisterSceneObjectTl.c"
 
 ["GOLDTL.0x00439aa0".verification]
 source_hash = "fa9be3a96ba969e4a7a6f8680b0bb0e151dda6c9508453750b363225153345bf"
@@ -806209,13 +806363,14 @@ measured_at = "2026-12-12T00:55:24+00:00"
 ["GOLDTL.0x004774e0"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:22:35+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearLastSpriteSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
 symbol = "_d2_BlitRleShape16Clipped"
 kind = "FUNCTION"
 name = "d2_BlitRleShape16Clipped"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearLastSpriteSize.c"
 
 ["GOLDTL.0x004774e0".verification]
 source_hash = "0b88f1cfbfae9097c839cb72012e881dd8b3dc6164bd9f4345b65387b283990a"
@@ -806248,13 +806403,14 @@ updated_by = "test"
 ["GOLDTL.0x004774f0"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:23:09+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearDrawnSpriteSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
 symbol = "_d2_BlitRleShapePal16"
 kind = "FUNCTION"
 name = "d2_BlitRleShapePal16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearDrawnSpriteSize.c"
 
 ["GOLDTL.0x004774f0".verification]
 source_hash = "035bc303a2fc5e313925d1c96107785f1845dca70bc6bdd03cd9ecdeb8433f08"
@@ -806287,13 +806443,14 @@ updated_by = "test"
 ["GOLDTL.0x00477500"]
 size = 15
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:22:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_ClearDrawnShapeSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_BlitRleShape8.c"
 symbol = "_d2_BlitRleShape8"
 kind = "FUNCTION"
 name = "d2_BlitRleShape8"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ClearDrawnShapeSize.c"
 
 ["GOLDTL.0x00477500".verification]
 source_hash = "4136a8c0936154aa9f95f2607f626952bf1bbd1ed973d2a437d206a114572ee3"
@@ -807007,13 +807164,14 @@ updated_by = "test"
 ["GOLDTL.0x00478fa0"]
 size = 27
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T13:25:33+00:00"
-file = "src/Develop/Units/d2.v1/d2_StoreShapeSize.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:15:27+00:00"
+file = "src/Develop/Units/d2.v1/d2_BlitRawShape16.c"
 symbol = "_d2_BlitRawShape16"
 kind = "FUNCTION"
 name = "d2_BlitRawShape16"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_StoreShapeSize.c"
 
 ["GOLDTL.0x00478fa0".verification]
 source_hash = "bf04ccc6ce248e7a840d77bfa74237838aa844bf02d5b8ce9bfdd74382f18df7"
@@ -1373508,14 +1373666,6 @@ evidence = "Inference: very likely original inline assembly. The native body sit
 source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
 evidence = "The German GildeGold.exe body at 0x0047d960 equals Gold 0x0047d950 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/Units/d3/GOLD.d3_Init.c".d3_Init.GOLD]
-source_hash = "f3acd4373e12c57df71f5c6402c26f0a169e3830b54006938f007f661392c0d6"
-evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same structure as GoldTL d3_Init 0x439020: a 0x60-byte copy at 0x43bc37 (fixed EBX count from [ebp-4]=0x60, lea ecx,[edi+edi*2]; and ecx,3; rep movsb/movsd/movsb) and a 0xf800-byte zero fill at 0x43c115 (count homed in the cfg parameter slot, lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Byte agreement is not claimed; the function measures SIZE_MISMATCH. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
-
-[source.definitions."src/Develop/Units/d3/GOLD.d3_Init.c".d3_Init.GOLDDE]
-source_hash = "f3acd4373e12c57df71f5c6402c26f0a169e3830b54006938f007f661392c0d6"
-evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
-
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
 source_hash = "7eb1dfcb6488cbd804ed237b5b929aa1192d7d8061943b2f5c9aef06aed6086e"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged. Rehashed 2026-12-21 after a formatting-only change. Rechecked 2026-12-22 after rebrew-sr sweep round 7 statement edits in this file: no __asm instruction changed."
@@ -1374532,6 +1374682,14 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/DieGildeAddOn/game/hp_prod_settings.c".hp_AddProdSetting.GOLDDE]
 source_hash = "22e0de30ea11a596d2b9cf433082a8c54b3eeee00f89c661b72f18c65976ae3d"
 evidence = "The German GildeGold.exe body at 0x005a8560 equals Gold 0x005a86b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a85b8, 0x5a865e. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLD]
+source_hash = "f3acd4373e12c57df71f5c6402c26f0a169e3830b54006938f007f661392c0d6"
+evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same structure as GoldTL d3_Init 0x439020: a 0x60-byte copy at 0x43bc37 (fixed EBX count from [ebp-4]=0x60, lea ecx,[edi+edi*2]; and ecx,3; rep movsb/movsd/movsb) and a 0xf800-byte zero fill at 0x43c115 (count homed in the cfg parameter slot, lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Byte agreement is not claimed; the function measures SIZE_MISMATCH. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
+
+[source.definitions."src/Develop/Units/d3/d3_Init.c".d3_Init.GOLDDE]
+source_hash = "f3acd4373e12c57df71f5c6402c26f0a169e3830b54006938f007f661392c0d6"
+evidence = "The German GildeGold.exe body at 0x0043bc20 equals Gold 0x0043bc20 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX copy/fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x43bc49, 0x43c140. The reviewed GOLD evidence for this definition applies. Rechecked 2026-12-22 after the Wave 106 Batch 2 branch inversion and store reorder in 4a1417671: no __asm instruction changed."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."

@@ -1,3 +1,21 @@
+#ifdef REBREW_GOLD
+#include "Develop/Units/d3/d3_object.h"
+
+/* ADDRESS: GOLD 0x004790d0 */
+/* ADDRESS: GOLDDE 0x004790e0 */
+int d2_UnlockSurface(void* obj)
+{
+	if (*(int*) ((char*) obj + 0x34) == 0) {
+		return 0;
+	}
+	if (*(void**) ((char*) obj + 0x20) != 0) {
+		d3_UnlockSurface(*(void**) ((char*) obj + 0x20));
+		*(int*) ((char*) obj + 0x1c) = 0;
+	}
+	*(int*) ((char*) obj + 0x34) = 0;
+	return 1;
+}
+#else
 typedef struct d2_UnlockSurface_com d2_UnlockSurface_com;
 typedef struct {
 	char pad0[0x28];
@@ -44,3 +62,4 @@ int d2_UnlockSurface(d2_UnlockSurface_obj* o)
 	o->f3c = 0;
 	return 1;
 }
+#endif

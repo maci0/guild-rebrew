@@ -96,10 +96,10 @@ if(REBREW_BUILD_GOLD)
   rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
-  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitHudPanels.c
     src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
-    src/Develop/Units/d2.v1/d2_OpenTradeSearch.c)
+    src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
@@ -186,10 +186,10 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/auxillary/plant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c
     src/Develop/Units/d3/GetObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/d3/GOLD.d3_Init.c
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_Init.c
     src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c
-    src/Develop/Units/d3/GOLD.d3_Init.c)
+    src/Develop/Units/d3/d3_Init.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c
     src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c)
   rebrew_gold_source_before(src/Develop/Units/d3/UpdateSceneLighting.c
@@ -336,7 +336,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BindAnimTrackNodes.c
     src/Develop/Units/d3/d3_BlendLightSet.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c
-    src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c)
+    src/Develop/Units/d2.v1/d2_SetFormTextures.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c
     src/Develop/Units/d2.v1/d2_ShowTutorialInlineForm.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ResumeTutorialUpdates.c
@@ -352,9 +352,161 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/Msx/msx_ResumeSample.c
     src/Develop/Units/Msx/msx_UpdateTracks.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_DeinitUniverse.c
-    src/Develop/Units/d3/d3_SetViewportProjectionParams.c)
+    src/Develop/Units/d3/d3_SetViewport.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_GetSceneEntry.c
     src/Develop/Units/d3/d3_ProjectPointsToScreen.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3sm_CreateMap.c
+    src/Develop/Units/d3/d3sm_Destroy.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UnlockSurface.c
+    src/Develop/Units/d3/d3_UpdateAllObjectLods.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateSceneModelObject.c
+    src/Develop/Units/d3/d3_SpawnObject.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetObjectColorRgb.c
+    src/Develop/Units/d3/d3_SetObjectColorBytes.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetSkyLayerTexture.c
+    src/Develop/Units/d3/d3_ResetActionTimers.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReleaseTexture.c
+    src/Develop/Units/d3/d3_ReleaseSceneSlotById.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/gv_SpawnIfPending.c
+    src/Develop/Units/d3/d3_RegisterSceneObject.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadFlInfoChunks.c
+    src/Develop/Units/d3/d3_ReadBgiHeaderValue.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c
+    src/Develop/Units/d3/d3_PreloadLowPolyAnims.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c
+    src/Develop/Units/d3/d3_MarkSceneObjectForQuadtree.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_InitGateNodeFlags.c
+    src/Develop/Units/d3/d3_ClassifyBuildingSceneObject.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadScene.c
+    src/Develop/Units/d3/d3_LoadCityScene.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_LoadCachedModel.c
+    src/Develop/Units/d3/d3_LoadObjectAnimFromFile.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_GetContextIndex.c
+    src/Develop/Units/d3/d3_GetScenePresetCount.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeSkyDome.c
+    src/Develop/Units/d3/d3_DestroySkyLayer.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_FreeMeshObject.c
+    src/Develop/Units/d3/d3_DestroyEntityWimpelNodes.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CollectEnemyWareNode.c
+    src/Develop/Units/d3/d3_CollectObjectCallback.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearAuxSlotState.c
+    src/Develop/Units/d3/d3_ClearSceneObjectActiveFlag.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ComputeObjectBoundingSphere.c
+    src/Develop/Units/d3/d3_CalcObjectWorldBounds.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyObjectAnimation.c
+    src/Develop/Units/d3/d3_AttachSceneNode.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitWindowBounds.c
+    src/Develop/Units/d2.v1/d2_WaitHistoryMissionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderAndPresentFrame.c
+    src/Develop/Units/d2.v1/d2_UpdateViewportCenter.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c
+    src/Develop/Units/d2.v1/d2_UpdateMatchAttitudeBars.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetFormTextures.c
+    src/Develop/Units/d2.v1/d2_UpdateHoverSlotDialogs.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c
+    src/Develop/Units/d2.v1/d2_TickFadeOverlays.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RestoreHudPanels.c
+    src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c
+    src/Develop/Units/d2.v1/d2_ShowMissionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowMissionSpecDialog.c
+    src/Develop/Units/d2.v1/d2_RunSpecialMissionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetActiveTextColor.c
+    src/Develop/Units/d2.v1/d2_SetTextColor.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c
+    src/Develop/Units/d2.v1/d2_SetMouseTooltip.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetValueGaugeFlags.c
+    src/Develop/Units/d2.v1/d2_SetElementValue.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetValueGaugeStepLabels.c
+    src/Develop/Units/d2.v1/d2_SetElementScale.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetValueGaugeLabel.c
+    src/Develop/Units/d2.v1/d2_SetValueGaugeStepLabels.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetElementEnabled.c
+    src/Develop/Units/d2.v1/d2_SetValueGaugeLabel.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SelectFont.c
+    src/Develop/Units/d2.v1/d2_SetDisplayCounter.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c
+    src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ResetUiInputAndBounds.c
+    src/Develop/Units/d2.v1/d2_ResetSelectedControl.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ClearScreen.c
+    src/Develop/Units/d2.v1/d2_ResetKanoneHitTable.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c
+    src/Develop/Units/d2.v1/d2_OpenTransportPanel.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitPlayerBar.c
+    src/Develop/Units/d2.v1/d2_OpenPlayerStats.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PositionControl.c
+    src/Develop/Units/d2.v1/d2_NextTextLogRecord.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetBackgroundTexture.c
+    src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c
+    src/Develop/Units/d2.v1/d2_InitCombatHud.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_GetFormWindow.c
+    src/Develop/Units/d2.v1/d2_GetWindowListItem.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DestroyForm.c
+    src/Develop/Units/d2.v1/d2_GetBardPoemTextId.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c
+    src/Develop/Units/d2.v1/d2_FreeSpriteRemapLut.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ClearAnimationSlot.c
+    src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawPanelFrame.c
+    src/Develop/Units/d2.v1/d2_DrawWordWrappedText.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetBackdropResource.c
+    src/Develop/Units/d2.v1/d2_DrawStatusBannerText.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawSpriteFromSet.c
+    src/Develop/Units/d2.v1/d2_DrawShapeFrameDispatch.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ReleaseSurface.c
+    src/Develop/Units/d2.v1/d2_DispatchAlchemyOrder.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DestroyElement.c
+    src/Develop/Units/d2.v1/d2_DestroyHudForm.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_StartScreenFade.c
+    src/Develop/Units/d2.v1/d2_CreatePersonTooltip.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CloseAllEntityStatusPopups.c
+    src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CenterDialogWindows.c
+    src/Develop/Units/d2.v1/d2_CenterWindowAxes.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_MeasureTextWidth.c
+    src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleSprite.c
+    src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetElementFont.c
+    src/Develop/Units/d2.v1/d2_AttemptThiefRescue.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetSlotVisibility.c
+    src/Develop/Units/d2.v1/d2_SetElementFont.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddWindowValueGauge.c
+    src/Develop/Units/d2.v1/d2_AddWindowTextButton.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateItemRowControls.c
+    src/Develop/Units/d2.v1/d2_AddWindowChild.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateWindowScrollbar.c
+    src/Develop/Units/d2.v1/d2_AddStatusTextButton.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddMenuOptionButton.c
+    src/Develop/Units/d2.v1/d2_AddDisplayCounter.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetViewport.c
+    src/Develop/Units/d3/d3_VisitBuildingScene651c0.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ReplaceObjectModel.c
+    src/Develop/Units/d3/d3_RestoreItemStates.c)
+  rebrew_gold_source_before(src/Develop/Units/d3_tools/d3_DestroySnowEffect.c
+    src/Develop/Units/d3/d3_ReplaceObjectModel.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_InitUniverse.c
+    src/Develop/Units/d3_tools/d3_DestroySnowEffect.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SetLabelText.c
+    src/Develop/Units/d2.v1/d2_ShowTutorialOptionsDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RestoreHudAfterPause.c
+    src/Develop/Units/d2.v1/d2_SetLabelText.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowMissionBriefingDialog.c
+    src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ApplyGraphicsOptions.c
+    src/Develop/Units/d2.v1/d2_ShowSceneSelection.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_InflateObjectTree.c
+    src/Develop/Units/d3/d3_InheritSceneNodeData.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c
+    src/Develop/Units/d2.v1/d2_BlitShape.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShape8.c
+    src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c
+    src/Develop/Units/d2.v1/d2_BlitRleShape8.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRawShape16.c
+    src/Develop/Units/d2.v1/d2_BlitRleSprite.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

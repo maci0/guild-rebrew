@@ -536,7 +536,7 @@ d3_CreateParticleSystem.c.obj : error LNK2001: unresolved external symbol _d3_Sc
 d3_UnlinkFromRenderList.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListTail
 d3_TraverseSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderListHead
 d3_SaveScene.c.obj : error LNK2001: unresolved external symbol _d3_SceneObjectSentinel
-d3_RegisterSceneObjectTl.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
+d3_RegisterSceneObject.c.obj : error LNK2001: unresolved external symbol _d3_SceneRootSentinelTail
 d3_VisitSceneObjects.c.obj : error LNK2001: unresolved external symbol _d3_ObjectListHead
 d3_RenderProjectedShadow.c.obj : error LNK2001: unresolved external symbol _d3_ShadowTextureSize
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d3_LastReleaseRefCount

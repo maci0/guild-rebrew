@@ -1,3 +1,4 @@
+#ifdef REBREW_GOLD
 /* d3_InflateObjectTree -- d3_InflateObject(a); for(p=a[0x1fc]; p; p=p[0x1f0]) d3_InflateObjectTree(p). */
 
 int d3_InflateObject(void*);
@@ -13,3 +14,9 @@ void d3_InflateObjectTree(void* a)
 		p = *(char**) (p + 0x1f0);
 	}
 }
+#else
+/* ADDRESS: GOLDTL 0x00415300 */
+void d3_InflateObjectTree(void)
+{
+}
+#endif
