@@ -1923,7 +1923,6 @@ VAR _txt_FullLabelNames, 0x12da060
 VAR _txt_TextBanks, 0x1442080
 VAR _txt_TextBankBuffers, 0x14420e8
 VAR _txt_LabelDepths, 0x1445a80
-VAR _g_14a5310, 0x144a270
 VAR _txt_SellBuildingConfirmMsg, 0x1450198
 VAR _g_14abbb0, 0x1450b10
 VAR _txt_FireWorkerConfirmMsg, 0x1450b58

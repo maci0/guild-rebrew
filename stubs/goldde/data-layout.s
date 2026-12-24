@@ -2166,7 +2166,6 @@ VAR _txt_FullLabelNames, 0x12c9fa0
 VAR _txt_TextBanks, 0x1431fc0
 VAR _txt_TextBankBuffers, 0x1432028
 VAR _txt_LabelDepths, 0x14359c0
-VAR _g_14a5310, 0x143a1b0
 VAR _txt_TextEntries, 0x143a1c0
 VAR _g_14400d8, 0x14400d8
 VAR _g_14abbb0, 0x1440a50
