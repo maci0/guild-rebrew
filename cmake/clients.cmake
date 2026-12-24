@@ -501,6 +501,12 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/d2_BlitRleShape8.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_BlitRawShape16.c
     src/Develop/Units/d2.v1/d2_BlitRleSprite.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/d3snd_QueueSoundIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_RandFloat.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_PlunderBuildingCarts.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c
+    src/Develop/DieGildeAddOn/game/cut_MainDuell.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

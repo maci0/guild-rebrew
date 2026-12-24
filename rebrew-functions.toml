@@ -211782,12 +211782,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 17
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T08:58:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c"
+updated_at = "2026-12-24T20:03:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c"
 name = "sb_LoadLocalizedSampleBankIfAllowed"
 symbol = "_sb_LoadLocalizedSampleBankIfAllowed"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c"
 
 ["GOLD.0x004e3270".verification]
 source_hash = "928d359df1b774937193697c5b9d8b3b01a3af2b3962dffffec8b7eaa79324d8"
@@ -211978,12 +211979,13 @@ kind = "FUNCTION"
 size = 17
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T08:58:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c"
+updated_at = "2026-12-24T20:03:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c"
 name = "d3snd_PlaySoundEffectIfAllowed"
 symbol = "_d3snd_PlaySoundEffectIfAllowed"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c"
 
 ["GOLD.0x004e32b0".verification]
 source_hash = "4cb40e1d4736c98cb5e7e3f65a68a4c27342a096f8d25ca662c2773f7335e189"
@@ -212076,12 +212078,13 @@ kind = "FUNCTION"
 size = 17
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-06T08:58:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_QueueSound.c"
+updated_at = "2026-12-24T20:03:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_QueueSoundIfAllowed.c"
 name = "d3snd_QueueSoundIfAllowed"
 symbol = "_d3snd_QueueSoundIfAllowed"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueSound.c"
 
 ["GOLD.0x004e32d0".verification]
 source_hash = "9b31079b22d1c5bb50cda1ad35a8f00db553814724098efe0849bfb5b112cd2f"
@@ -461503,13 +461506,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004e3270"]
 size = 17
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:03:25+00:00"
+file = "src/Develop/DieGildeAddOn/game/sb_LoadLocalizedSampleBankIfAllowed.c"
 name = "sb_LoadLocalizedSampleBankIfAllowed"
 kind = "FUNCTION"
 symbol = "_sb_LoadLocalizedSampleBankIfAllowed"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_LoadLocalizedSampleBank.c"
 
 ["GOLDDE.0x004e3270".verification]
 source_hash = "928d359df1b774937193697c5b9d8b3b01a3af2b3962dffffec8b7eaa79324d8"
@@ -461569,13 +461573,14 @@ measured_at = "2026-12-21T08:26:20+00:00"
 ["GOLDDE.0x004e32b0"]
 size = 17
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:03:25+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_PlaySoundEffectIfAllowed.c"
 name = "d3snd_PlaySoundEffectIfAllowed"
 kind = "FUNCTION"
 symbol = "_d3snd_PlaySoundEffectIfAllowed"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_PlaySoundEffect.c"
 
 ["GOLDDE.0x004e32b0".verification]
 source_hash = "4cb40e1d4736c98cb5e7e3f65a68a4c27342a096f8d25ca662c2773f7335e189"
@@ -461602,13 +461607,14 @@ measured_at = "2026-12-22T17:20:01+00:00"
 ["GOLDDE.0x004e32d0"]
 size = 17
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/cut_QueueSound.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:03:25+00:00"
+file = "src/Develop/DieGildeAddOn/game/d3snd_QueueSoundIfAllowed.c"
 name = "d3snd_QueueSoundIfAllowed"
 kind = "FUNCTION"
 symbol = "_d3snd_QueueSoundIfAllowed"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/cut_QueueSound.c"
 
 ["GOLDDE.0x004e32d0".verification]
 source_hash = "9b31079b22d1c5bb50cda1ad35a8f00db553814724098efe0849bfb5b112cd2f"
