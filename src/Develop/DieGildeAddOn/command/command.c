@@ -1903,6 +1903,7 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
@@ -1922,6 +1923,8 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/route_point.h"
@@ -1974,6 +1977,9 @@ extern void* gm_SearchTable67(int);
 int gm_CheckEntityType(char*);
 char* gm_SetupEntityQuery(char*);
 int amt_ValidateOfficeRequest(char*);
+int d2_IsPrivilegeMessageEnabled(int);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(char*);
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -6943,6 +6949,60 @@ int cm_ExAllocSpieler(int cmd, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004c7790 */
+/* ADDRESS: GOLDDETL 0x004b4f70 */
+/* ADDRESS: GOLDDE 0x004c6bf0 */
+/* ADDRESS: GOLD 0x004c6bf0 */
+int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
+{
+	int v;
+	int r;
+	int arg;
+
+	if (nt_ClientSocket != -1) {
+		gm_NextEntityId = packet->entity_id;
+	}
+	else {
+		packet->random_seed = rand();
+	}
+	srv_SeedRandom(packet->random_seed);
+	v = packet->location_id;
+	if (v == -1) {
+		arg = 0;
+	}
+	else {
+		v = cm_ResolveSpecialEntityId((char*) packet, v);
+		packet->location_id = v;
+		arg = (int) gm_StartFilteredEntitySearch(1, 1, v);
+		if (arg == 0) {
+			return 1;
+		}
+	}
+	r = (unsigned short) ((int (*)(int, int, int, unsigned short, int, int, int, int)) gm_AllocClientSpieler)(
+		packet->player_type,
+		packet->mother_id,
+		packet->father_id,
+		packet->parent_id,
+		arg,
+		packet->stat_a,
+		packet->stat_b,
+		packet->flags
+	);
+	if (r == 0xffff) {
+		return 1;
+	}
+	r = r * 540;
+	cm_LastEntityId = *(int*) (gm_EntitySlotTable + r + 4);
+	if (reply != 0) {
+		reply[0] = 1;
+		reply[1] = 1;
+		*(char**) (reply + 6) = gm_EntitySlotTable + r;
+	}
+	return 0;
+}
+#endif
+
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ExAllocClientSpieler(int cmd, char* result)
 {
@@ -7005,6 +7065,81 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 	return 0;
 }
 #endif
+
+#if !defined(REBREW_SERVER)
+/* The native call passes the age as a word; game_data.h declares an int. */
+#define CM_ALLOC_CLIENT_SPIELER                                                                                        \
+	((unsigned short (*)(unsigned int, int, int, unsigned short, int, unsigned int, unsigned int, unsigned int))       \
+		 gm_AllocClientSpieler)
+/* ADDRESS: GOLD 0x004c6cd0 */
+/* ADDRESS: GOLDTL 0x004c7870 */
+/* ADDRESS: GOLDDETL 0x004b5050 */
+/* ADDRESS: GOLDDE 0x004c6cd0 */
+int cm_ExAllocClientSpieler(CM_ALLOC_CLIENT_SPIELER_CMD* cmd, char* result)
+{
+	unsigned int entity;
+	ENTITY_TABLE_ENTRY* entry;
+	char* r2;
+	int off;
+	CM_ALLOC_CLIENT_SPIELER_CMD* c;
+	unsigned int kind;
+
+	{
+		c = cmd;
+
+		if (nt_ClientSocket != -1) {
+			gm_NextEntityId = c->entity_id;
+		}
+		else {
+			c->f_45 = rand();
+		}
+		srv_SeedRandom(*(int*) (((char*) c) + 0x22));
+		if (result) {
+			kind = 6;
+		}
+		else {
+			kind = 7;
+		}
+		entity = CM_ALLOC_CLIENT_SPIELER(
+			kind,
+			c->mother_id,
+			c->father_id,
+			c->look.u16,
+			0,
+			(unsigned char) c->face,
+			0,
+			(unsigned char) c->hair
+		);
+	}
+	entity = entity & 0xffff;
+	if (entity == 0xffff) {
+		return 1;
+	}
+	off = entity * 0x21c;
+	cm_LastEntityId = *(int*) (gm_EntitySlotTable + off + 4);
+	strncpy(gm_EntitySlotTable + off + 0x30, cmd->name, sizeof(cmd->name));
+	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((gm_EntitySlotTable + off));
+	if (entry != 0) {
+		entry->f_0 = *(unsigned short*) (gm_EntitySlotTable + off + 0x50);
+		strncpy((char*) entry + 2, cmd->family_name, sizeof(cmd->family_name));
+		strncpy(gm_EntitySlotTable + off + 0x40, cmd->family_name, sizeof(cmd->family_name));
+		r2 = (char*) gm_LookupEntityRecordById(*(int*) (gm_EntitySlotTable + off + 0x60));
+		if (r2 != 0) {
+			strncpy(r2 + 0x40, cmd->family_name, sizeof(cmd->family_name));
+		}
+		entry->f_88.f32 = -1.0f;
+	}
+	*(int*) (gm_EntitySlotTable + off + 0x54) = cmd->random_seed;
+	*(unsigned char*) (gm_EntitySlotTable + off + 0xc) = cmd->body.u8;
+	if (result != (char*) 0) {
+		result[0] = 1;
+		result[1] = 1;
+		*(char**) (result + 6) = gm_EntitySlotTable + off;
+	}
+	return 0;
+}
+#endif
+
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* ADDRESS: SERVERDE 0x1000c810 */
 int cm_ExChangePlayerIdentity(int cmd, char* result)
@@ -7109,6 +7244,84 @@ int cm_ExFreeEntity(void* e, char* flag)
 	}
 	if (flag != 0) {
 		*flag = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c6f60 */
+/* ADDRESS: GOLDTL 0x004c7b00 */
+/* ADDRESS: GOLDDETL 0x004b52e0 */
+/* ADDRESS: GOLDDE 0x004c6f60 */
+int cm_ClientExMoveCredits(unsigned char* command, char* result)
+{
+	int v;
+
+	if (nt_ClientSocket != -1) {
+		gm_NextEntityId = *(int*) (command + 0x18);
+	}
+	if (*(int*) (command + 0x14) != -1) {
+		v = cm_ResolveSpecialEntityId((char*) command, *(int*) (command + 0x14));
+		*(int*) (command + 0x14) = v;
+		if (gm_SubObjekt(v, *(unsigned short*) (gm_TownTable + command[0x1c] * 756 + 0x54), *(int*) (command + 0x1d)) ==
+			0) {
+			return 1;
+		}
+	}
+	if (*(int*) (command + 0x10) != -1) {
+		v = cm_ResolveSpecialEntityId((char*) command, *(int*) (command + 0x10));
+		*(int*) (command + 0x10) = v;
+		if ((int) gm_AddObjekt(
+				v,
+				*(unsigned short*) (gm_TownTable + command[0x1c] * 756 + 0x54),
+				*(int*) (command + 0x1d)
+			) == 0) {
+			return 1;
+		}
+	}
+	if (result != 0) {
+		result[0] = 1;
+	}
+	return 0;
+}
+
+#pragma pack(push, 1)
+typedef struct CM_TRANSFER_CURRENCY_CMD {
+	char packet_header[0x10];
+	int destination_entity_id;
+	int source_entity_id;
+	int next_entity_id;
+	unsigned char slot_kind;
+	int amount;
+} CM_TRANSFER_CURRENCY_CMD;
+#pragma pack(pop)
+/* ADDRESS: GOLDTL 0x004c7bb0 */
+/* ADDRESS: GOLDDETL 0x004b5390 */
+/* ADDRESS: GOLDDE 0x004c7010 */
+/* ADDRESS: GOLD 0x004c7010 */
+int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* packet, char* result)
+{
+	int entity_id;
+	unsigned int object_type;
+
+	if (*&nt_ClientSocket != -1) {
+		gm_NextEntityId = packet->next_entity_id;
+	}
+	entity_id = packet->source_entity_id;
+	if (entity_id != -1) {
+		entity_id = cm_ResolveSpecialEntityId((char*) packet, entity_id);
+		packet->source_entity_id = entity_id;
+		object_type = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) packet->slot_kind * 0x2f4);
+		gm_SubObjectNoKill(entity_id, object_type, packet->amount);
+	}
+	entity_id = packet->destination_entity_id;
+	if (entity_id != -1) {
+		entity_id = cm_ResolveSpecialEntityId((char*) packet, entity_id);
+		packet->destination_entity_id = entity_id;
+		object_type = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) packet->slot_kind * 0x2f4);
+		gm_AddObjekt(entity_id, object_type, packet->amount);
+	}
+	if (result != 0) {
+		*result = 1;
 	}
 	return 0;
 }
@@ -8271,6 +8484,146 @@ int cm_ExProdObjekt(int msg, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c78c0 */
+/* ADDRESS: GOLDTL 0x004c8460 */
+/* ADDRESS: GOLDDETL 0x004b5c40 */
+/* ADDRESS: GOLDDE 0x004c78c0 */
+int cm_ExProdObjekt(int msg, char* result)
+{
+	CM_PRODUCTION_ORDER_CMD* packet;
+	int quantity;
+	int loop_count;
+	ushort* obj_entry;
+	char* recipe;
+	int production_cap;
+	ushort* material_iter;
+	long production_value;
+	ENTITY_TABLE_ENTRY* player_entry;
+	OBJECT_INSTANCE* lager;
+	char* recipe_def;
+	short* owner;
+	char* recipe_shift;
+	uint recipe_idx;
+
+	packet = (CM_PRODUCTION_ORDER_CMD*) msg;
+	if (nt_ClientSocket != -1) {
+		gm_NextEntityId = packet->next_entity_id;
+	}
+	quantity = cm_ResolveSpecialEntityId((char*) msg, packet->building_id);
+	packet->building_id = quantity;
+	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
+	if (quantity == 0) {
+		return 1;
+	}
+	if ((lager->type.s16 != 0x2a) && (lager->type.s16 != 0x116)) {
+		return 1;
+	}
+	owner = gm_ResolveParentEntity((short*) lager);
+	if (owner == (short*) 0) {
+		return 1;
+	}
+	recipe_idx = packet->item_id;
+	quantity = packet->amount;
+	recipe_shift = g_item_def_table + (recipe_idx << 6);
+	recipe_def = recipe_shift + recipe_idx;
+	material_iter = (ushort*) (recipe_def + 0x26);
+	for (loop_count = 0; loop_count < 4; loop_count++) {
+		if (material_iter[4] != 0) {
+			obj_entry = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) material_iter[4]);
+			if (obj_entry != (ushort*) 0) {
+				recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
+				if (quantity >= (int) recipe / (int) (uint) *material_iter) {
+					recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
+					quantity = (int) recipe / (int) (uint) *material_iter;
+				}
+			}
+			else {
+				quantity = 0;
+			}
+		}
+		material_iter = material_iter + 1;
+	}
+	recipe = recipe_def;
+	production_cap =
+		gm_eval_SlotVoll((char*) lager, (uint) packet->item_id, (uint) * (ushort*) (recipe_def + 0x36) * quantity);
+	production_cap = production_cap / (int) (uint) * (ushort*) (recipe + 0x36);
+	if (quantity >= production_cap) {
+		quantity = production_cap;
+	}
+	if (quantity == 0) {
+		if (result != (char*) 0) {
+			result[1] = '\b';
+		}
+		return 1;
+	}
+	production_cap = 0;
+	material_iter = (ushort*) (recipe_def + 0x2e);
+	for (; production_cap < 4; production_cap++, material_iter++) {
+		if (*material_iter != 0) {
+			obj_entry = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) *material_iter);
+			if (obj_entry == (ushort*) 0) {
+				if (result != (char*) 0) {
+					result[1] = '\b';
+				}
+				return 1;
+			}
+			*(uint*) (obj_entry + 7) = *(int*) (obj_entry + 7) - (uint) material_iter[-4] * quantity;
+			recipe = gm_FindSlotById(gm_ActiveTownIndex, *material_iter);
+			if (recipe != (char*) 0) {
+				*(uint*) (recipe + 0x14) = *(int*) (recipe + 0x14) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
+			}
+			if (*(int*) (obj_entry + 7) == 0) {
+				gm_RemoveObjectByType((void**) (((short*) lager) + 10), *material_iter);
+			}
+		}
+	}
+	material_iter = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) packet->item_id);
+	recipe = recipe_def;
+	if (material_iter != (ushort*) 0) {
+		*(uint*) (material_iter + 7) = *(int*) (material_iter + 7) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
+	}
+	else {
+		material_iter = (ushort*) gm_AllocObjekt(
+			lager->entity_id.s32,
+			(uint) packet->item_id,
+			(uint) * (ushort*) (recipe_def + 0x36) * quantity
+		);
+		if (material_iter == (ushort*) 0) {
+			if (result != (char*) 0) {
+				result[1] = '\x06';
+			}
+			return 1;
+		}
+		if (lager->type.s16 == 0x2a) {
+			*(int*) (material_iter + 7) = *(int*) (material_iter + 7) + 1;
+		}
+		if (((*recipe == '\x17') || (*recipe == '%')) && ((lager->type.s16 == 0x2a || (lager->type.s16 == 0x116))) &&
+			(((char) owner[1] == '\x06' || ((char) owner[1] == '\a')))) {
+			*(int*) (material_iter + 0xe) = 4;
+		}
+	}
+	production_value = (eval_ObjektPreis2Credits((uint) packet->item_id, 100) * quantity);
+	production_cap = gm_EntityAccumulate(lager);
+	if (production_cap != 0) {
+		*(int*) (production_cap + 0x4d) = *(int*) (production_cap + 0x4d) + (int) production_value;
+	}
+	recipe = gm_FindSlotById(gm_ActiveTownIndex, packet->item_id);
+	if (recipe != (char*) 0) {
+		*(uint*) (recipe + 0x10) = *(int*) (recipe + 0x10) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
+	}
+	player_entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) owner);
+	if (player_entry != 0) {
+		player_entry->f_24 = player_entry->f_24 + (int) production_value;
+	}
+	if ((result != (char*) 0) && ((*result = '\x01', packet->building_id != -1))) {
+		result[1] = '\x03';
+		*(ushort**) (result + 6) = material_iter;
+	}
+	return 0;
+}
+#endif
+
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int cm_ExMoveObjekt(int cmd, char* result)
 {
@@ -8363,6 +8716,210 @@ int cm_ExMoveObjekt(int cmd, char* result)
 		*result = '\x01';
 	}
 
+	return 0;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c7c30 */
+/* ADDRESS: GOLDTL 0x004c87d0 */
+/* ADDRESS: GOLDDETL 0x004b5fb0 */
+/* ADDRESS: GOLDDE 0x004c7c30 */
+int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
+{
+	char* dyn;
+	char* stat;
+	OBJECT_INSTANCE* exist;
+	char** src;
+	char** dst;
+	OBJECT_INSTANCE* prev;
+	int key;
+
+	command->source_owner_id = cm_ResolveSpecialEntityId((char*) command, command->source_owner_id);
+	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->source_owner_id) == 0) {
+		return 1;
+	}
+	if (dyn != 0) {
+		src = (char**) (dyn + 0x5d);
+	}
+	else if (exist != 0) {
+		src = (char**) &exist->children;
+	}
+	else {
+		src = (char**) (stat + 0x178);
+	}
+	command->destination_owner_id = cm_ResolveSpecialEntityId((char*) command, command->destination_owner_id);
+	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->destination_owner_id) ==
+		0) {
+		return 1;
+	}
+	if (dyn != 0) {
+		dst = (char**) (dyn + 0x5d);
+	}
+	else if (exist != 0) {
+		dst = (char**) &exist->children;
+	}
+	else {
+		dst = (char**) (stat + 0x178);
+	}
+	key = cm_ResolveSpecialEntityId((char*) command, command->object_id);
+	command->object_id = key;
+	prev = 0;
+	for (exist = (OBJECT_INSTANCE*) *src; exist != 0; exist = (OBJECT_INSTANCE*) exist->next) {
+		if (exist->entity_id.s32 == key) {
+			if (prev == 0) {
+				*src = exist->next;
+			}
+			else {
+				prev->next = exist->next;
+			}
+			break;
+		}
+		prev = exist;
+	}
+	if (exist == 0) {
+		return 1;
+	}
+	exist->parent_entity_id.s32 = command->destination_owner_id;
+	exist->next = *dst;
+	*dst = (char*) exist;
+	if (result != 0) {
+		result[0] = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c7d80 */
+/* ADDRESS: GOLDTL 0x004c8920 */
+/* ADDRESS: GOLDDETL 0x004b6100 */
+/* ADDRESS: GOLDDE 0x004c7d80 */
+int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
+{
+	OBJECT_INSTANCE* container_object;
+	OBJECT_INSTANCE* stored_object;
+
+	request->entity_id = cm_ResolveSpecialEntityId((char*) request, request->entity_id);
+	if (gm_ResolveEntityById(0, (void**) (&container_object), 0, request->entity_id) == 0) {
+		return 1;
+	}
+	if (container_object->type.s16 != 0x2a && container_object->type.s16 != 0x116) {
+		return 1;
+	}
+	stored_object = (OBJECT_INSTANCE*) gm_QueryEntities(container_object->children, 1, 0, request->item_id);
+	if (stored_object == 0) {
+		return 1;
+	}
+	if (stored_object->quantity != 1) {
+		return 1;
+	}
+	gm_RemoveObjectByType((void**) &container_object->children, request->item_id);
+	if (result != 0) {
+		*result = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004c89c0 */
+/* ADDRESS: GOLDDETL 0x004b61a0 */
+/* ADDRESS: GOLDDE 0x004c7e20 */
+/* ADDRESS: GOLD 0x004c7e20 */
+int cm_ExAllocObjektCmd(char* packet, char* response)
+{
+	char* object;
+	int parentId;
+
+	if (*&nt_ClientSocket != -1) {
+		gm_NextEntityId = *(int*) (packet + 0x35);
+	}
+	parentId = cm_ResolveSpecialEntityId(packet, *(int*) (packet + 0x10));
+	*(int*) (packet + 0x10) = parentId;
+	object = gm_AllocObjekt(parentId, *(unsigned short*) (packet + 0x14), 1);
+	if (object == 0) {
+		return 1;
+	}
+	*(int*) cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
+	memcpy(object + 0x1c, packet + 0x16, 0x1f);
+	if (response != 0) {
+		*response = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDDETL 0x004b6210 */
+/* ADDRESS: GOLD 0x004c7e90 */
+/* ADDRESS: GOLDTL 0x004c8a30 */
+/* ADDRESS: GOLDDE 0x004c7e90 */
+int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
+{
+	char* object_record;
+	char* entity_slot;
+	int resolved_entity_id;
+	unsigned int i;
+	unsigned char* field_descriptor;
+	char* base;
+	char* destination;
+	int type;
+	int value_count;
+	unsigned int value_index;
+	unsigned int field_offset;
+
+	resolved_entity_id = cm_ResolveSpecialEntityId((char*) msg, *(int*) (msg + 0x10));
+	{
+		char* building_record;
+
+		if (gm_ResolveEntityById(
+				(void**) (&building_record),
+				(void**) (&object_record),
+				(void**) (&entity_slot),
+				resolved_entity_id
+			) == 0) {
+			return 1;
+		}
+		*(int*) (msg + 0x10) = resolved_entity_id;
+		if (building_record != 0) {
+			base = building_record;
+		}
+		else if (object_record != 0) {
+			base = object_record;
+		}
+		else {
+			base = entity_slot;
+		}
+	}
+	field_descriptor = msg + 0x15;
+	for (i = 0; i < msg[0x14]; i++) {
+		type = (signed char) *field_descriptor++;
+		value_count = (signed char) *field_descriptor++;
+		field_offset = *(unsigned short*) field_descriptor;
+		field_descriptor += 2;
+		destination = base + field_offset;
+		switch (type) {
+		case 1:
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*destination += *field_descriptor;
+				field_descriptor++;
+				destination++;
+			}
+			break;
+		case 2:
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*(short*) destination += *(short*) field_descriptor;
+				field_descriptor += 2;
+				destination += 2;
+			}
+			break;
+		case 4:
+			for (value_index = 0; value_index < (unsigned int) value_count; value_index++) {
+				*(int*) destination += *(int*) field_descriptor;
+				field_descriptor += 4;
+				destination += 4;
+			}
+			break;
+		}
+	}
+	if (done != 0) {
+		*done = 1;
+	}
 	return 0;
 }
 #endif
@@ -8844,6 +9401,48 @@ int cm_ExChangeDesire(char* x, char* out)
 #undef MAX
 #endif
 
+#if !defined(REBREW_SERVER)
+/* command.h declares cm_ResolveSpecialEntityId(int, int) under
+ * #ifndef REBREW_SERVER; this TU's (char*, int) view matches its call
+ * site and stays valid for server compilation. */
+/* ADDRESS: GOLD 0x004c8110 */
+/* ADDRESS: GOLDTL 0x004c8cb0 */
+/* ADDRESS: GOLDDETL 0x004b6490 */
+/* ADDRESS: GOLDDE 0x004c8110 */
+int cm_ExModifyEntityFieldBits(char* x, char* out)
+{
+	char* e1;
+	char* e2;
+	char* e3;
+	char* p;
+
+	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId(x, *(int*) (x + 0x10));
+	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x10)) == 0) {
+		return 1;
+	}
+	p = e1 != 0 ? e1 : (e2 != 0 ? e2 : e3);
+	p += *(int*) (x + 0x14);
+	switch (*(int*) (x + 0x18)) {
+	case 1:
+		*p &= ~x[0x20];
+		*p |= x[0x1c];
+		break;
+	case 2:
+		*(short*) p &= ~*(short*) (x + 0x20);
+		*(short*) p |= *(short*) (x + 0x1c);
+		break;
+	case 4:
+		*(int*) p &= ~*(int*) (x + 0x20);
+		*(int*) p |= *(int*) (x + 0x1c);
+		break;
+	}
+	if (out != 0) {
+		*out = 1;
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: modifies a bit-field on an entity.  Resolves
  * the entity, then sets/clears bits at the command-specified offset
  * with the given size (1/2/4 bytes), mask and value.
@@ -8937,6 +9536,238 @@ int cm_ClientExChangeFloat(char* m, char* out)
 	*(float*) p += *(float*) (m + 0x18);
 	if (out != 0) {
 		*out = 1;
+	}
+	return 0;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* Relation-matrix command body at +0x10: source/target ids, delta, kind,
+ * float factor and mode. Offsets and widths are the indexed reads below. */
+#pragma pack(push, 1)
+typedef struct {
+	char command_prefix[0x10];
+	int source_id;
+	int target_id;
+	int delta;
+	int kind;
+	float factor;
+	int mode;
+} CM_RELATION_MATRIX_CMD;
+#pragma pack(pop)
+#define REL_MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define REL_MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define REL_FLOOR(a, b) (((a) >= (b)) ? (a) : (b))
+/* Updates one slot's relation matrix for the given update kind and mode.
+ * Native body: 889 bytes at 0x004c8de0. */
+/* ADDRESS: GOLD 0x004c8240 */
+/* ADDRESS: GOLDTL 0x004c8de0 */
+/* ADDRESS: GOLDDETL 0x004b65c0 */
+/* ADDRESS: GOLDDE 0x004c8240 */
+int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
+{
+	CM_RELATION_MATRIX_CMD* cmd;
+	char* target_delta_cell;
+	int row_index;
+	int column_index;
+	int source_entity_id;
+	int target_entity_id;
+	unsigned int lookup_slot_index;
+	unsigned int target_slot_index;
+	unsigned int mode;
+	int kind;
+	int excluded_entity_id;
+	int relation_value;
+	int upper_threshold;
+	int lower_threshold;
+	int upper_adjustment;
+	int lower_adjustment;
+
+	cmd = (CM_RELATION_MATRIX_CMD*) packet_words;
+	source_entity_id = cm_ResolveSpecialEntityId((char*) cmd, cmd->source_id);
+	cmd->source_id = source_entity_id;
+	target_entity_id = cm_ResolveSpecialEntityId((char*) cmd, cmd->target_id);
+	cmd->target_id = target_entity_id;
+	kind = cmd->kind;
+
+	if (kind == 4) {
+		mode = (unsigned int) cmd->mode <= 0 ? 0 : (unsigned int) cmd->mode >= 4 ? 4 : cmd->mode;
+		/* NOLINTNEXTLINE(bugprone-branch-clone): the native code has these equal branches */
+		if (mode <= 0) {
+			upper_threshold = 0x64;
+			lower_threshold = -0x4b;
+			upper_adjustment = -5;
+			lower_adjustment = 0xb;
+		}
+		else if (mode == 4) {
+			upper_threshold = 0x28;
+			lower_threshold = -0x73;
+			upper_adjustment = -0x14;
+			lower_adjustment = 3;
+		}
+		else if (mode == 3) {
+			upper_threshold = 0x37;
+			lower_threshold = -0x69;
+			upper_adjustment = -0x10;
+			lower_adjustment = 5;
+		}
+		else if (mode == 2) {
+			upper_threshold = 0x46;
+			lower_threshold = -0x5f;
+			upper_adjustment = -0xc;
+			lower_adjustment = 7;
+		}
+		else if (mode == 1) {
+			upper_threshold = 0x55;
+			lower_threshold = -0x55;
+			upper_adjustment = -8;
+			lower_adjustment = 9;
+		}
+		else {
+			upper_threshold = 0x64;
+			lower_threshold = -0x4b;
+			upper_adjustment = -5;
+			lower_adjustment = 0xb;
+		}
+		for (row_index = 0; row_index < 0x300; row_index++) {
+			for (column_index = 0; column_index < 0x300; column_index++) {
+				relation_value = (signed char) gm_EntityRelationMatrix[row_index][column_index];
+				if (row_index != column_index &&
+					((ENTITY_RECORD*) gm_EntitySlotTable)[row_index].entity_index != 0xffff &&
+					((ENTITY_RECORD*) gm_EntitySlotTable)[column_index].entity_index != 0xffff) {
+					if (relation_value > upper_threshold) {
+						relation_value += upper_adjustment;
+					}
+					else if (relation_value < lower_threshold) {
+						relation_value += lower_adjustment;
+					}
+					relation_value = REL_MIN(REL_MAX(relation_value, -0x7f), 0x7f);
+					gm_EntityRelationMatrix[row_index][column_index] = (signed char) relation_value;
+				}
+			}
+		}
+	}
+	else {
+		for (lookup_slot_index = 0; lookup_slot_index < 0x300; lookup_slot_index++) {
+			if (((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].entity_id == target_entity_id) {
+				break;
+			}
+		}
+		if (lookup_slot_index >= 0x300 ||
+			((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].entity_index == 0xffff) {
+			return 1;
+		}
+		if (kind == 3) {
+			excluded_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].relationship_id;
+			for (row_index = 0; row_index < 0x300; row_index++) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[row_index].entity_id != excluded_entity_id) {
+					gm_RelationDeltaMatrix[row_index][lookup_slot_index] =
+						(int) ((float) gm_RelationDeltaMatrix[row_index][lookup_slot_index] * cmd->factor);
+				}
+			}
+		}
+		else {
+			target_slot_index = lookup_slot_index;
+			for (lookup_slot_index = 0; lookup_slot_index < 0x300; lookup_slot_index++) {
+				if (((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].entity_id == source_entity_id) {
+					break;
+				}
+			}
+			if (lookup_slot_index >= 0x300 ||
+				((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].entity_index == 0xffff) {
+				return 1;
+			}
+			if (kind == 2) {
+				relation_value = (signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index];
+				gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index] = 0;
+				relation_value += cmd->delta;
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
+				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
+			}
+			else if (kind == 1) {
+				relation_value =
+					(signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] + cmd->delta;
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
+				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
+				if (cmd->delta >= 0) {
+					relation_value = relation_value / 2;
+				}
+				relation_value += (signed char) gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index];
+				gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index] =
+					(signed char) REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
+			}
+			else if (kind == 0) {
+				relation_value =
+					(signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] + cmd->delta;
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
+				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
+			}
+		}
+	}
+	if (changed != 0) {
+		*changed = 1;
+	}
+	return 0;
+}
+
+typedef Msg_aed340 CM_EVENT_REQUEST;
+/* SIZE 0xf8 */
+/* The text follows the request. */
+#define cm_MessageBoxText ((char*) &cm_IncomingPacketData[sizeof(CM_EVENT_REQUEST)])
+char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
+/* ADDRESS: GOLDTL 0x004c9160 */
+/* ADDRESS: GOLD 0x004c85c0 */
+/* ADDRESS: GOLDDETL 0x004b6940 */
+/* ADDRESS: GOLDDE 0x004c85c0 */
+int cm_ExCreateEvent(char* packet, char* reply)
+{
+	CM_EVENT_REQUEST m;
+	char* o;
+	char* w;
+	char* s2;
+
+	m = *(CM_EVENT_REQUEST*) cm_IncomingPacketData;
+	o = (char*) gm_LookupEntityRecordById(m.who);
+	if (nt_ClientSocket != -1) {
+		if (m.flags & 1) {
+			if (o == 0) {
+				return 1;
+			}
+			if (o[2] == 7 || (o[2] != 6 && reply == 0)) {
+				return 1;
+			}
+		}
+		if (reply == 0 && (m.flags & 2)) {
+			m.flags &= ~2;
+			m.flags |= 4;
+		}
+		he_NextEventSerial = *(int*) (packet + 0x10);
+	}
+	if (m.type == 0x11 && d2_IsPrivilegeMessageEnabled(m.f58) != 0) {
+		return 0;
+	}
+	w = he_CreateEventFromRequest(&m);
+	if (w == 0) {
+		return 1;
+	}
+	if (*w == 0x11) {
+		if (w[0xf0] & 0x10) {
+			s2 = cm_MessageBoxText + strlen(cm_MessageBoxText) + 1;
+			*(char**) (w + 0x7c) = (char*) m_alloc(strlen(s2) + strlen(cm_MessageBoxText) + 2, "messagebox");
+			strcpy(*(char**) (w + 0x7c), cm_MessageBoxText);
+			strcpy(*(char**) (w + 0x7c) + strlen(cm_MessageBoxText) + 1, s2);
+			*(int*) (w + 0x80) = strlen(s2) + strlen(cm_MessageBoxText) + 2;
+		}
+		else {
+			*(char**) (w + 0x7c) = (char*) m_alloc(strlen(cm_MessageBoxText) + 1, "messagebox");
+			strcpy(*(char**) (w + 0x7c), cm_MessageBoxText);
+			*(int*) (w + 0x80) = strlen(*(char**) (w + 0x7c)) + 1;
+		}
+	}
+	if (reply != 0) {
+		reply[0] = 1;
+		reply[1] = 4;
+		*(char**) (reply + 6) = w;
 	}
 	return 0;
 }
@@ -9307,6 +10138,66 @@ int cm_ExSetHE(char* cmd, char* result)
 }
 #endif
 
+#if !defined(REBREW_SERVER)
+#pragma intrinsic(memset)
+/* ADDRESS: GOLD 0x004c88a0 */
+/* ADDRESS: GOLDTL 0x004c9440 */
+/* ADDRESS: GOLDDETL 0x004b6c20 */
+/* ADDRESS: GOLDDE 0x004c88a0 */
+int cm_ExAdvanceGameTick(char* packet, char* result)
+{
+	int slot_index;
+	ENTITY_RECORD_VIEW* slot;
+
+	if (gm_CompareGameTime(
+			(pos14_7f4c00*) &(*(GAME_TIMESTAMP*) &gm_GameTime),
+			(pos14_7f4c00*) (GAME_TIMESTAMP*) (packet + 0x10)
+		) < 0) {
+		(*(GAME_TIMESTAMP*) &gm_GameTime) = *(GAME_TIMESTAMP*) (packet + 0x10);
+		if (he_ActionsTickEnabled != 0) {
+			he_RunDueActions();
+		}
+		if (gm_PopulationTickEnabled != 0) {
+			gm_StepCityPopulation();
+			if ((*(GAME_TIMESTAMP*) &gm_GameTime).minute % 6 == 0) {
+				gm_CollectPopulationStats();
+			}
+		}
+		if (ai_TickEnabled != 0) {
+			ai_UpdateAllEntityDrives();
+		}
+		memset(&ai_MeisterDebugState, 0, sizeof(ai_MeisterDebugState));
+		if (ai_TickEnabled != 0) {
+			ai_DispatchedTradeCount = 0;
+			for (slot_index = 0; slot_index < 0x300; slot_index++) {
+				slot = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slot_index];
+				if (slot->entity_index != 0xffff) {
+					ai_EvaluateMeister((char*) slot);
+				}
+			}
+			ai_StepEntityTurns();
+		}
+		gm_TickStampedItems();
+		gm_UpdateGraveyardFlags();
+	}
+	if (result != 0) {
+		*result = 1;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004c9530 */
+/* ADDRESS: GOLDDETL 0x004b6d10 */
+int cm_ExExitToMainFrame(int unused, char* out)
+{
+	main_ExitToFrameHandler((int) main_RunGameLoop);
+	if (out != 0) {
+		*out = 1;
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: sets synchronization flags on a player slot.
  * Handles three flag types: 0x01 (sets flag 0x20), 0x0e (sets
  * flag 0x40), 0x12 (sets game speed from cm_GameSpeedTickMs). */
@@ -9567,6 +10458,36 @@ int cm_ExSysMessage(char* pkt, char* out)
 
 #endif
 
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c8de0 */
+/* ADDRESS: GOLDTL 0x004c9980 */
+/* ADDRESS: GOLDDETL 0x004b7160 */
+/* ADDRESS: GOLDDE 0x004c8de0 */
+int cm_ExRemoveSpieler(char* x, char* out)
+{
+	ENTITY_SLOT* e;
+	int ok;
+
+	ok = 0;
+	if (out != 0) {
+		*out = 2;
+	}
+	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (x + 0x10));
+	if (e != 0) {
+		ok = 1;
+		((void (*)(int, int, int, int)) he_AssignActionSlot)(0, 0, e->entity_index.u16, 0);
+		if (e->character_instance.p != 0 && *(int*) (e->character_instance.p + 0x28) != -1) {
+			evt_RequestScriptExit(evt_FindScriptById(*(int*) (e->character_instance.p + 0x28)));
+		}
+		gm_KillSpieler(e->entity_index.u16, *(int*) (x + 0x14));
+	}
+	if (out != 0 && ok != 0) {
+		*out = 1;
+	}
+	return 0;
+}
+#endif
+
 /* Execution handler: removes/kills a player entity (Spieler).
  * Deallocates the player and cleans up associated resources. */
 
@@ -9733,6 +10654,28 @@ int cm_ExAddStraftat(char* src, char* out)
 		return 0;
 	}
 	return -1;
+}
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c9090 */
+/* ADDRESS: GOLDTL 0x004c9c30 */
+/* ADDRESS: GOLDDETL 0x004b7410 */
+/* ADDRESS: GOLDDE 0x004c9090 */
+int cm_ExRemoveStraftat(char* request, char* output)
+{
+	switch (gs_RemoveStraftat(*(int*) (request + 0x10), *(int*) (request + 0x14))) {
+	case 1:
+		return 1;
+	case 2:
+		return 2;
+	case 3:
+		return 3;
+	}
+	if (output != 0) {
+		*output = 1;
+	}
+	return 0;
 }
 #endif
 

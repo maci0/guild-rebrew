@@ -191995,13 +191995,14 @@ measured_at = "2026-12-22T21:59:36+00:00"
 ["GOLD.0x004c6bf0"]
 size = 210
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:21+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
 
 ["GOLD.0x004c6bf0".verification]
 source_hash = "5ad533a1e4c3679bec3369163e9ef698da4ed3281de573e675c692dfac7685f7"
@@ -192040,13 +192041,14 @@ updated_by = "test"
 ["GOLD.0x004c6cd0"]
 size = 314
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:01:46+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocClientSpieler"
 symbol = "_cm_ExAllocClientSpieler"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
 
 ["GOLD.0x004c6cd0".verification]
 source_hash = "edca5191cb4f35fdcb03bf12336f2c1dcbe2d0ac93cd9f062e2138539389efce"
@@ -192284,13 +192286,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c6f60"]
 size = 174
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:01:00+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ClientExMoveCredits"
 symbol = "_cm_ClientExMoveCredits"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
 
 ["GOLD.0x004c6f60".verification]
 source_hash = "31e9bd3219e40c3292a4fa1c6922588456d0aecfc60f62402b23a63c48b39133"
@@ -192382,13 +192385,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c7010"]
 size = 152
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:04+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExTransferCurrency"
 kind = "FUNCTION"
 symbol = "_cm_ExTransferCurrency"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
 
 ["GOLD.0x004c7010".verification]
 source_hash = "e149af162b11b77d37e7ea92e25238ad225f08e6ab5965570bab0e8b13df4db7"
@@ -192520,13 +192524,14 @@ updated_by = "test"
 ["GOLD.0x004c78c0"]
 size = 876
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T02:49:17+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExProdObjekt"
 symbol = "_cm_ExProdObjekt"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
 
 ["GOLD.0x004c78c0".verification]
 source_hash = "ae5083d424527180269ba55e6c9817d261f57bde9726fbc5e8783576107e419d"
@@ -192630,13 +192635,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c7c30"]
 size = 324
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:02:17+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExMoveObjekt"
 symbol = "_cm_ExMoveObjekt"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
 
 ["GOLD.0x004c7c30".verification]
 source_hash = "715b04ead3ec1b210e0aafe7d77eb375d625a12b5529ad1d480d7230d60e108f"
@@ -192729,12 +192735,13 @@ kind = "FUNCTION"
 size = 159
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:09:10+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExClearStorageSlot"
 symbol = "_cm_ExClearStorageSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
 
 ["GOLD.0x004c7d80".verification]
 source_hash = "3ffad76850c034c233e60dee4f78ada28a1e8c42bd74d004d499d6f122285e91"
@@ -192838,13 +192845,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c7e20"]
 size = 107
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:00+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocObjektCmd"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocObjektCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
 
 ["GOLD.0x004c7e20".verification]
 source_hash = "abd20df6b74ad6818d72a926487e69f9816fec6902c74de3ed89d37a43b6a04e"
@@ -192872,12 +192880,13 @@ measured_at = "2026-12-22T21:59:46+00:00"
 size = 217
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:44:06+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ApplyFieldDeltaPacket"
 symbol = "_cm_ApplyFieldDeltaPacket"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
 
 ["GOLD.0x004c7e90".verification]
 source_hash = "e22541dcd4a3e707b6a9b05587bbabfd063f9595754ec32fdd84ef03a548c278"
@@ -193049,12 +193058,13 @@ updated_by = "verify"
 size = 183
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:14:22+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExModifyEntityFieldBits"
 kind = "FUNCTION"
 name = "cm_ExModifyEntityFieldBits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
 
 ["GOLD.0x004c8110".verification]
 source_hash = "db2c8a31d299eb0b5046cec93e3c7ac4018cf49ea9e7759d8afee278051626b0"
@@ -193180,13 +193190,14 @@ kind = "FUNCTION"
 ["GOLD.0x004c8240"]
 size = 889
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:58:49+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExUpdateRelationMatrix"
 kind = "FUNCTION"
 symbol = "_cm_ExUpdateRelationMatrix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 
 ["GOLD.0x004c8240".verification]
 source_hash = "ff5327bf9923d7d6ccb39a7b58660adb40694cc45106e72e7d2cdc8b1fea4531"
@@ -193213,13 +193224,14 @@ measured_at = "2026-12-22T21:59:30+00:00"
 ["GOLD.0x004c85c0"]
 size = 478
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T23:54:28+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExCreateEvent"
 symbol = "_cm_ExCreateEvent"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
 
 ["GOLD.0x004c85c0".verification]
 source_hash = "c36bcd9c401d4cf6d06962853bdd569ba9b8f36ee6f5e85c7e08d3ebe2183ca6"
@@ -193372,12 +193384,13 @@ measured_at = "2026-12-24T11:23:30+00:00"
 size = 230
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAdvanceGameTick"
 kind = "FUNCTION"
 name = "cm_ExAdvanceGameTick"
 similarity = 89.230769
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
 
 ["GOLD.0x004c88a0".verification]
 source_hash = "a9be33177de867f7397f4bab5e5adaf2937eb7e9a5cbc78c092991ee96a58997"
@@ -193555,12 +193568,13 @@ updated_by = "test"
 size = 140
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:09+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExRemoveSpieler"
 kind = "FUNCTION"
 name = "cm_ExRemoveSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
 
 ["GOLD.0x004c8de0".verification]
 source_hash = "86cee6aacf3d4d8ec068752e7ad644baead390a680e0c06fdf9c13a77266d15d"
@@ -193687,12 +193701,13 @@ kind = "FUNCTION"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
+updated_at = "2026-12-24T19:28:16+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExRemoveStraftat"
 kind = "FUNCTION"
 name = "cm_ExRemoveStraftat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
 
 ["GOLD.0x004c9090".verification]
 source_hash = "61ff61ce48eccaa576188daa8f7f708d20915f77dfcd49cfd9a660f06d987c44"
@@ -451547,13 +451562,14 @@ measured_at = "2026-12-22T21:59:55+00:00"
 ["GOLDDE.0x004c6bf0"]
 size = 210
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:31+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
 
 ["GOLDDE.0x004c6bf0".verification]
 source_hash = "5ad533a1e4c3679bec3369163e9ef698da4ed3281de573e675c692dfac7685f7"
@@ -451592,13 +451608,14 @@ updated_by = "test"
 ["GOLDDE.0x004c6cd0"]
 size = 314
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocClientSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocClientSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
 
 ["GOLDDE.0x004c6cd0".verification]
 source_hash = "edca5191cb4f35fdcb03bf12336f2c1dcbe2d0ac93cd9f062e2138539389efce"
@@ -451704,13 +451721,14 @@ measured_at = "2026-12-22T21:59:56+00:00"
 ["GOLDDE.0x004c6f60"]
 size = 174
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ClientExMoveCredits"
 kind = "FUNCTION"
 symbol = "_cm_ClientExMoveCredits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
 
 ["GOLDDE.0x004c6f60".verification]
 source_hash = "31e9bd3219e40c3292a4fa1c6922588456d0aecfc60f62402b23a63c48b39133"
@@ -451737,13 +451755,14 @@ measured_at = "2026-12-22T20:58:55+00:00"
 ["GOLDDE.0x004c7010"]
 size = 152
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExTransferCurrency"
 kind = "FUNCTION"
 symbol = "_cm_ExTransferCurrency"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
 
 ["GOLDDE.0x004c7010".verification]
 source_hash = "e149af162b11b77d37e7ea92e25238ad225f08e6ab5965570bab0e8b13df4db7"
@@ -451809,13 +451828,14 @@ updated_by = "test"
 ["GOLDDE.0x004c78c0"]
 size = 876
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExProdObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ExProdObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
 
 ["GOLDDE.0x004c78c0".verification]
 source_hash = "ae5083d424527180269ba55e6c9817d261f57bde9726fbc5e8783576107e419d"
@@ -451842,13 +451862,14 @@ measured_at = "2026-12-22T21:59:57+00:00"
 ["GOLDDE.0x004c7c30"]
 size = 324
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExMoveObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ExMoveObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
 
 ["GOLDDE.0x004c7c30".verification]
 source_hash = "715b04ead3ec1b210e0aafe7d77eb375d625a12b5529ad1d480d7230d60e108f"
@@ -451875,13 +451896,14 @@ measured_at = "2026-12-22T21:59:52+00:00"
 ["GOLDDE.0x004c7d80"]
 size = 159
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExClearStorageSlot"
 kind = "FUNCTION"
 symbol = "_cm_ExClearStorageSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
 
 ["GOLDDE.0x004c7d80".verification]
 source_hash = "3ffad76850c034c233e60dee4f78ada28a1e8c42bd74d004d499d6f122285e91"
@@ -451908,13 +451930,14 @@ measured_at = "2026-12-22T22:00:09+00:00"
 ["GOLDDE.0x004c7e20"]
 size = 107
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:22+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocObjektCmd"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocObjektCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
 
 ["GOLDDE.0x004c7e20".verification]
 source_hash = "abd20df6b74ad6818d72a926487e69f9816fec6902c74de3ed89d37a43b6a04e"
@@ -451941,13 +451964,14 @@ measured_at = "2026-12-22T22:00:05+00:00"
 ["GOLDDE.0x004c7e90"]
 size = 217
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ApplyFieldDeltaPacket"
 kind = "FUNCTION"
 symbol = "_cm_ApplyFieldDeltaPacket"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
 
 ["GOLDDE.0x004c7e90".verification]
 source_hash = "e22541dcd4a3e707b6a9b05587bbabfd063f9595754ec32fdd84ef03a548c278"
@@ -452040,13 +452064,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c8110"]
 size = 183
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExModifyEntityFieldBits"
 kind = "FUNCTION"
 symbol = "_cm_ExModifyEntityFieldBits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
 
 ["GOLDDE.0x004c8110".verification]
 source_hash = "903285631559118ad9ead38f1d4e751e501b67b70ae222a722df960905711805"
@@ -452106,13 +452131,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c8240"]
 size = 889
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T15:59:08+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExUpdateRelationMatrix"
 kind = "FUNCTION"
 symbol = "_cm_ExUpdateRelationMatrix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 
 ["GOLDDE.0x004c8240".verification]
 source_hash = "ff5327bf9923d7d6ccb39a7b58660adb40694cc45106e72e7d2cdc8b1fea4531"
@@ -452139,13 +452165,14 @@ measured_at = "2026-12-22T21:59:50+00:00"
 ["GOLDDE.0x004c85c0"]
 size = 478
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExCreateEvent"
 kind = "FUNCTION"
 symbol = "_cm_ExCreateEvent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
 
 ["GOLDDE.0x004c85c0".verification]
 source_hash = "c36bcd9c401d4cf6d06962853bdd569ba9b8f36ee6f5e85c7e08d3ebe2183ca6"
@@ -452205,13 +452232,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c88a0"]
 size = 230
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAdvanceGameTick"
 kind = "FUNCTION"
 symbol = "_cm_ExAdvanceGameTick"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
 
 ["GOLDDE.0x004c88a0".verification]
 source_hash = "cd85db45c1064263bc5cf7a7a80918cd9a000b66d451d93d4adc2a8d78b1a164"
@@ -452322,13 +452350,14 @@ updated_by = "test"
 ["GOLDDE.0x004c8de0"]
 size = 140
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExRemoveSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExRemoveSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
 
 ["GOLDDE.0x004c8de0".verification]
 source_hash = "39860775e26a5f28353c0f642b5e9ba1bfa76661cc9d372f8422120d68e3188f"
@@ -452388,13 +452417,14 @@ measured_at = "2026-12-24T11:23:36+00:00"
 ["GOLDDE.0x004c9090"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:23+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExRemoveStraftat"
 kind = "FUNCTION"
 symbol = "_cm_ExRemoveStraftat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
 
 ["GOLDDE.0x004c9090".verification]
 source_hash = "de4ffa553ce8c898fa9345a0d2634425ce6ba8f68118bae917760453eb1ebcc5"
@@ -612624,13 +612654,14 @@ measured_at = "2026-12-22T22:00:15+00:00"
 ["GOLDDETL.0x004b4f70"]
 size = 210
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:41+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
 
 ["GOLDDETL.0x004b4f70".verification]
 source_hash = "5ad533a1e4c3679bec3369163e9ef698da4ed3281de573e675c692dfac7685f7"
@@ -612670,12 +612701,13 @@ updated_by = "test"
 size = 314
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:48+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocClientSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocClientSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
 
 ["GOLDDETL.0x004b5050".verification]
 source_hash = "edca5191cb4f35fdcb03bf12336f2c1dcbe2d0ac93cd9f062e2138539389efce"
@@ -612783,12 +612815,13 @@ measured_at = "2026-12-22T22:00:11+00:00"
 size = 174
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T05:17:35+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ClientExMoveCredits"
 kind = "FUNCTION"
 symbol = "_cm_ClientExMoveCredits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
 
 ["GOLDDETL.0x004b52e0".verification]
 source_hash = "31e9bd3219e40c3292a4fa1c6922588456d0aecfc60f62402b23a63c48b39133"
@@ -612816,12 +612849,13 @@ measured_at = "2026-12-22T20:59:13+00:00"
 size = 152
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:24+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExTransferCurrency"
 kind = "FUNCTION"
 symbol = "_cm_ExTransferCurrency"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
 
 ["GOLDDETL.0x004b5390".verification]
 source_hash = "e149af162b11b77d37e7ea92e25238ad225f08e6ab5965570bab0e8b13df4db7"
@@ -612887,13 +612921,14 @@ updated_by = "test"
 ["GOLDDETL.0x004b5c40"]
 size = 876
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExProdObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ExProdObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
 
 ["GOLDDETL.0x004b5c40".verification]
 source_hash = "ae5083d424527180269ba55e6c9817d261f57bde9726fbc5e8783576107e419d"
@@ -612921,12 +612956,13 @@ measured_at = "2026-12-22T22:00:17+00:00"
 size = 324
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExMoveObjekt"
 kind = "FUNCTION"
 symbol = "_cm_ExMoveObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
 
 ["GOLDDETL.0x004b5fb0".verification]
 source_hash = "715b04ead3ec1b210e0aafe7d77eb375d625a12b5529ad1d480d7230d60e108f"
@@ -612954,12 +612990,13 @@ measured_at = "2026-12-22T22:00:13+00:00"
 size = 159
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:09:10+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExClearStorageSlot"
 kind = "FUNCTION"
 symbol = "_cm_ExClearStorageSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
 
 ["GOLDDETL.0x004b6100".verification]
 source_hash = "3ffad76850c034c233e60dee4f78ada28a1e8c42bd74d004d499d6f122285e91"
@@ -612987,12 +613024,13 @@ measured_at = "2026-12-22T22:00:37+00:00"
 size = 107
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:03:47+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocObjektCmd"
 kind = "FUNCTION"
 symbol = "_cm_ExAllocObjektCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
 
 ["GOLDDETL.0x004b61a0".verification]
 source_hash = "abd20df6b74ad6818d72a926487e69f9816fec6902c74de3ed89d37a43b6a04e"
@@ -613020,12 +613058,13 @@ measured_at = "2026-12-22T22:00:21+00:00"
 size = 217
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:44:06+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ApplyFieldDeltaPacket"
 kind = "FUNCTION"
 symbol = "_cm_ApplyFieldDeltaPacket"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
 
 ["GOLDDETL.0x004b6210".verification]
 source_hash = "e22541dcd4a3e707b6a9b05587bbabfd063f9595754ec32fdd84ef03a548c278"
@@ -613119,12 +613158,13 @@ measured_at = "2026-12-24T11:23:45+00:00"
 size = 183
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:14:22+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExModifyEntityFieldBits"
 kind = "FUNCTION"
 symbol = "_cm_ExModifyEntityFieldBits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
 
 ["GOLDDETL.0x004b6490".verification]
 source_hash = "db2c8a31d299eb0b5046cec93e3c7ac4018cf49ea9e7759d8afee278051626b0"
@@ -613185,13 +613225,14 @@ measured_at = "2026-12-24T11:23:45+00:00"
 ["GOLDDETL.0x004b65c0"]
 size = 889
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T09:47:30+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExUpdateRelationMatrix"
 kind = "FUNCTION"
 symbol = "_cm_ExUpdateRelationMatrix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 
 ["GOLDDETL.0x004b65c0".verification]
 source_hash = "ff5327bf9923d7d6ccb39a7b58660adb40694cc45106e72e7d2cdc8b1fea4531"
@@ -613231,12 +613272,13 @@ updated_by = "test"
 size = 478
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:28:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExCreateEvent"
 kind = "FUNCTION"
 symbol = "_cm_ExCreateEvent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
 
 ["GOLDDETL.0x004b6940".verification]
 source_hash = "c36bcd9c401d4cf6d06962853bdd569ba9b8f36ee6f5e85c7e08d3ebe2183ca6"
@@ -613297,13 +613339,14 @@ measured_at = "2026-12-24T11:23:45+00:00"
 ["GOLDDETL.0x004b6c20"]
 size = 230
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAdvanceGameTick"
 kind = "FUNCTION"
 symbol = "_cm_ExAdvanceGameTick"
 similarity = 89.230769
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
 
 ["GOLDDETL.0x004b6c20".verification]
 source_hash = "a9be33177de867f7397f4bab5e5adaf2937eb7e9a5cbc78c092991ee96a58997"
@@ -613330,13 +613373,14 @@ measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004b6d10"]
 size = 27
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExExitToMainFrame.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExExitToMainFrame"
 kind = "FUNCTION"
 symbol = "_cm_ExExitToMainFrame"
 similarity = 88.888888
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExExitToMainFrame.c"
 
 ["GOLDDETL.0x004b6d10".verification]
 source_hash = "235b9544fd06e00394596808c7d6816b739bef175ad2dcba06a29ef66f84541f"
@@ -613403,12 +613447,13 @@ updated_by = "test"
 size = 140
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:09+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExRemoveSpieler"
 kind = "FUNCTION"
 symbol = "_cm_ExRemoveSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
 
 ["GOLDDETL.0x004b7160".verification]
 source_hash = "86cee6aacf3d4d8ec068752e7ad644baead390a680e0c06fdf9c13a77266d15d"
@@ -613474,13 +613519,14 @@ updated_by = "test"
 ["GOLDDETL.0x004b7410"]
 size = 61
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:29+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExRemoveStraftat"
 kind = "FUNCTION"
 symbol = "_cm_ExRemoveStraftat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
 
 ["GOLDDETL.0x004b7410".verification]
 source_hash = "61ff61ce48eccaa576188daa8f7f708d20915f77dfcd49cfd9a660f06d987c44"
@@ -846722,13 +846768,14 @@ measured_at = "2026-12-22T21:59:12+00:00"
 ["GOLDTL.0x004c7790"]
 size = 210
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:11+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAllocSpieler"
 name = "cm_ExAllocSpieler"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocSpieler.c"
 
 ["GOLDTL.0x004c7790".verification]
 source_hash = "5ad533a1e4c3679bec3369163e9ef698da4ed3281de573e675c692dfac7685f7"
@@ -846794,12 +846841,13 @@ kind = "FUNCTION"
 size = 314
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:48+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAllocClientSpieler"
 kind = "FUNCTION"
 name = "cm_ExAllocClientSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocClientSpieler.c"
 
 ["GOLDTL.0x004c7870".verification]
 source_hash = "edca5191cb4f35fdcb03bf12336f2c1dcbe2d0ac93cd9f062e2138539389efce"
@@ -846919,12 +846967,13 @@ updated_by = "test"
 size = 174
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T05:17:35+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ClientExMoveCredits"
 kind = "FUNCTION"
 name = "cm_ClientExMoveCredits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ClientExMoveCredits.c"
 
 ["GOLDTL.0x004c7b00".verification]
 source_hash = "31e9bd3219e40c3292a4fa1c6922588456d0aecfc60f62402b23a63c48b39133"
@@ -846953,12 +847002,13 @@ size = 152
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:24+00:00"
+updated_at = "2026-12-24T19:28:11+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExTransferCurrency"
 symbol = "_cm_ExTransferCurrency"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExTransferCurrency.c"
 
 [["GOLDTL.0x004c7bb0".status_history]]
 old_status = "MISSING_SIZE"
@@ -847079,12 +847129,13 @@ updated_by = "test"
 size = 876
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExProdObjekt"
 kind = "FUNCTION"
 name = "cm_ExProdObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExProdObjekt.c"
 
 ["GOLDTL.0x004c8460".verification]
 source_hash = "ae5083d424527180269ba55e6c9817d261f57bde9726fbc5e8783576107e419d"
@@ -847112,12 +847163,13 @@ measured_at = "2026-12-22T21:59:18+00:00"
 size = 324
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:26:56+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExMoveObjekt"
 kind = "FUNCTION"
 name = "cm_ExMoveObjekt"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExMoveObjekt.c"
 
 ["GOLDTL.0x004c87d0".verification]
 source_hash = "715b04ead3ec1b210e0aafe7d77eb375d625a12b5529ad1d480d7230d60e108f"
@@ -847145,12 +847197,13 @@ measured_at = "2026-12-22T21:59:18+00:00"
 size = 159
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:09:10+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExClearStorageSlot"
 kind = "FUNCTION"
 name = "cm_ExClearStorageSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExClearStorageSlot.c"
 
 ["GOLDTL.0x004c8920".verification]
 source_hash = "3ffad76850c034c233e60dee4f78ada28a1e8c42bd74d004d499d6f122285e91"
@@ -847191,12 +847244,13 @@ size = 107
 status = "RELOC"
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 updated_by = "rehome"
-updated_at = "2026-12-02T06:03:47+00:00"
+updated_at = "2026-12-24T19:28:11+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExAllocObjektCmd"
 symbol = "_cm_ExAllocObjektCmd"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAllocObjektCmd.c"
 
 [["GOLDTL.0x004c89c0".status_history]]
 old_status = "MISSING_SIZE"
@@ -847298,12 +847352,13 @@ measured_at = "2026-10-26T06:06:01+00:00"
 size = 217
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T02:44:06+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ApplyFieldDeltaPacket"
 kind = "FUNCTION"
 name = "cm_ApplyFieldDeltaPacket"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
 
 ["GOLDTL.0x004c8a30".verification]
 source_hash = "e22541dcd4a3e707b6a9b05587bbabfd063f9595754ec32fdd84ef03a548c278"
@@ -847397,12 +847452,13 @@ measured_at = "2026-12-24T11:23:22+00:00"
 size = 183
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-02T06:14:22+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExModifyEntityFieldBits"
 kind = "FUNCTION"
 name = "cm_ExModifyEntityFieldBits"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
 
 ["GOLDTL.0x004c8cb0".verification]
 source_hash = "db2c8a31d299eb0b5046cec93e3c7ac4018cf49ea9e7759d8afee278051626b0"
@@ -847464,13 +847520,14 @@ measured_at = "2026-12-24T11:23:22+00:00"
 size = 889
 status = "RELOC"
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
-updated_by = "test"
-updated_at = "2026-12-20T16:02:11+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:28:11+00:00"
 kind = "FUNCTION"
-file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 name = "cm_ExUpdateRelationMatrix"
 symbol = "_cm_ExUpdateRelationMatrix"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 
 [["GOLDTL.0x004c8de0".status_history]]
 old_status = "MISSING_SIZE"
@@ -847522,12 +847579,13 @@ measured_at = "2026-12-22T21:59:06+00:00"
 size = 478
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-30T08:28:38+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExCreateEvent"
 kind = "FUNCTION"
 name = "cm_ExCreateEvent"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExCreateEvent.c"
 
 ["GOLDTL.0x004c9160".verification]
 source_hash = "c36bcd9c401d4cf6d06962853bdd569ba9b8f36ee6f5e85c7e08d3ebe2183ca6"
@@ -847664,12 +847722,13 @@ measured_at = "2026-10-26T06:06:01+00:00"
 size = 230
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExAdvanceGameTick"
 kind = "FUNCTION"
 name = "cm_ExAdvanceGameTick"
 similarity = 89.230769
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c"
 
 ["GOLDTL.0x004c9440".verification]
 source_hash = "a9be33177de867f7397f4bab5e5adaf2937eb7e9a5cbc78c092991ee96a58997"
@@ -847697,12 +847756,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExExitToMainFrame.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExExitToMainFrame"
 kind = "FUNCTION"
 name = "cm_ExExitToMainFrame"
 similarity = 88.888888
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExExitToMainFrame.c"
 
 ["GOLDTL.0x004c9530".verification]
 source_hash = "235b9544fd06e00394596808c7d6816b739bef175ad2dcba06a29ef66f84541f"
@@ -847775,12 +847835,13 @@ updated_by = "test"
 size = 140
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:30:09+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExRemoveSpieler"
 kind = "FUNCTION"
 name = "cm_ExRemoveSpieler"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveSpieler.c"
 
 ["GOLDTL.0x004c9980".verification]
 source_hash = "86cee6aacf3d4d8ec068752e7ad644baead390a680e0c06fdf9c13a77266d15d"
@@ -847854,12 +847915,13 @@ updated_by = "test"
 size = 61
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
+updated_at = "2026-12-24T19:28:11+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExRemoveStraftat"
 kind = "FUNCTION"
 name = "cm_ExRemoveStraftat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
 
 ["GOLDTL.0x004c9c30".verification]
 source_hash = "61ff61ce48eccaa576188daa8f7f708d20915f77dfcd49cfd9a660f06d987c44"
