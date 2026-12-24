@@ -1094188,36 +1094188,32 @@ kind = "FUNCTION"
 
 ["SERVER.0x1000b1c0"]
 size = 205
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateOfficeCandidate"
 kind = "FUNCTION"
 name = "amt_ValidateOfficeCandidate"
-similarity = 100.0
 
 ["SERVER.0x1000b1c0".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "76b9919219b9ff3bd6d00d6ab62c7e100539e3a7101782cc10246a6f2c1a2434"
 reference_size = "205"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b1c0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "b35b3dce43889a80d435c1605dc939132acd140c59aa0c0acb0b259c8efe0b49"
-aligned_pairs = 70
-target_instructions = 70
-candidate_instructions = 70
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "34afe7352ba799f81390185c2f6b93bf89a5bbe37997afa1b820aa7fff782bda"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:18+00:00"
 
 [["SERVER.0x1000b1c0".status_history]]
 old_status = "RELOC"
@@ -1095460,38 +1095456,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.507543+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b1c0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:18.610990+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b290"]
 size = 425
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateAndAssignOffice"
 kind = "FUNCTION"
 name = "amt_ValidateAndAssignOffice"
-similarity = 100.0
 
 ["SERVER.0x1000b290".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "7c30cc3359eee9958a0c9e7b372eec275ff05f25d1ecfb368cf67475abd419ca"
 reference_size = "425"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b290"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "c7fb56b60fa83f9bc73d5c3f3cdf54620a5f2e5f7d0d670d394c43962ebf4848"
-aligned_pairs = 127
-target_instructions = 127
-candidate_instructions = 127
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "e8280c7a19ee51975e7b93581cae09dea88f59f75508624b33efc19e78e3f301"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:18+00:00"
 
 [["SERVER.0x1000b290".status_history]]
 old_status = "RELOC"
@@ -1096734,38 +1096732,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.525792+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b290".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:18.863063+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b440"]
 size = 133
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateCommand"
 kind = "FUNCTION"
 name = "amt_ValidateCommand"
-similarity = 100.0
 
 ["SERVER.0x1000b440".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "af88b6c17e3642c10c3adbcfe68927a103f56f7e0c931a28e677adcc04e0f0cd"
 reference_size = "133"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b440"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "1ea43c49f3d2b3763710cbd29aaec4c04d2a3780af6d4ae90e87f238dfa32f57"
-aligned_pairs = 56
-target_instructions = 56
-candidate_instructions = 56
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "e4498016740050f061c3e9e246231c82a56d68d512a29147aed2d949fc352e2a"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:18+00:00"
 
 [["SERVER.0x1000b440".status_history]]
 old_status = "RELOC"
@@ -1098008,40 +1098008,42 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.543401+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b440".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:18.889891+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b4d0"]
 size = 836
-status = "RELOC"
+status = "EXACT"
 note = "Iterates through a fixed validation table at g_office_table looking for a matching command_type. Once found, verifies conditions including checking if entity_ids in the payload actually map to existing objects using gm_LookupEntityRecordById. Returns 1 if valid, 0 if invalid."
 analysis = "Iterates through a fixed validation table at g_office_table looking for a matching command_type. Once found, verifies conditions including checking if entity_ids in the payload actually map to existing objects using gm_LookupEntityRecordById. Returns 1 if valid, 0 if invalid."
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ApplyOfficeAssignment"
 kind = "FUNCTION"
 name = "amt_ApplyOfficeAssignment"
-similarity = 100.0
 
 ["SERVER.0x1000b4d0".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "9c84cf31ae84410022cdd9326e8d39ac824e45c278d1a6f2ca2d5d8852dac81a"
 reference_size = "836"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b4d0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "72a36ab1d28c92131c59937db1e7e79f60315c04092e1c83a8b0fd3d4fe96dd0"
-aligned_pairs = 258
-target_instructions = 258
-candidate_instructions = 258
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "94cfdc2db91c18bbf77982bea88ef0e96a34764d924ea6def631f7a071bad723"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:18+00:00"
 
 [["SERVER.0x1000b4d0".status_history]]
 old_status = "RELOC"
@@ -1099284,38 +1099286,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.561933+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b4d0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:18.932207+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b820"]
 size = 42
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:18+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_SetType26OfficeHolder"
 kind = "FUNCTION"
 name = "amt_SetType26OfficeHolder"
-similarity = 100.0
 
 ["SERVER.0x1000b820".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "66c26c453f97d6a6ae34a3692cd508020f29ec4364e82aec90988aa3a6e2d125"
 reference_size = "42"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b820"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "5bb56b12badc056fe8321689cb8b1b1fb88e2e22a296048b9ea9999ffbaab5ce"
-aligned_pairs = 13
-target_instructions = 13
-candidate_instructions = 13
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "200fdb687bbee699336be5c25697872a4b59e31367394b605cb9532fbec0ae4e"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:18+00:00"
 
 [["SERVER.0x1000b820".status_history]]
 old_status = "RELOC"
@@ -1100558,38 +1100562,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.580590+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b820".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:18.985860+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b850"]
 size = 42
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_SetOfficeType0x27Handle"
 kind = "FUNCTION"
 name = "amt_SetOfficeType0x27Handle"
-similarity = 100.0
 
 ["SERVER.0x1000b850".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "6297831a90e80ffa632b517ceb18956d1adcb122ceb46a4761065f4e798676ac"
 reference_size = "42"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b850"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "ef7b46fe8eb93260682eb0793bf13a232716e1e3b01ac88a3ac7c3d09aa0125c"
-aligned_pairs = 13
-target_instructions = 13
-candidate_instructions = 13
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "f4d999889747fdf812d06c52c07a38a0abe6320f9b1e46015b045c15d379bf77"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:19+00:00"
 
 [["SERVER.0x1000b850".status_history]]
 old_status = "RELOC"
@@ -1101832,38 +1101838,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.598619+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b850".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:19.011071+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b880"]
 size = 263
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_SwapOfficeHolders"
 kind = "FUNCTION"
 name = "amt_SwapOfficeHolders"
-similarity = 100.0
 
 ["SERVER.0x1000b880".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "090b6403ee0c0a76b4d598161d901869b8923a6d90f360ffda4cec2f1527131f"
 reference_size = "263"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b880"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "0fbcf2662418e8925a77ff5278da5210615abf96ac50765544fac2189180ab80"
-aligned_pairs = 119
-target_instructions = 119
-candidate_instructions = 119
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "6010564c80fc64bd5f4e620f808d0e29f488e70ca9753669b28a224d8a503e30"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:19+00:00"
 
 [["SERVER.0x1000b880".status_history]]
 old_status = "RELOC"
@@ -1103106,38 +1103114,40 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.617529+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b880".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:19.035392+00:00"
+updated_by = "verify"
 ["SERVER.0x1000b990"]
 size = 157
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ClearEntityOffices"
 kind = "FUNCTION"
 name = "amt_ClearEntityOffices"
-similarity = 100.0
 
 ["SERVER.0x1000b990".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "9059600c4467abfcbc3644daf92cca854e7f586a230501ee5a1cbc322a6efc2b"
 reference_size = "157"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000b990"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "18a12d65cbd7447311965aa24ada16e8e09d87741de5288b172fff3dd7a724ee"
-aligned_pairs = 49
-target_instructions = 49
-candidate_instructions = 49
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "e93fc6fbcb44fcee07a65013e2ce4caf455d1728abac12b0558efcddf0511642"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:19+00:00"
 
 [["SERVER.0x1000b990".status_history]]
 old_status = "RELOC"
@@ -1104380,40 +1104390,42 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.636301+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000b990".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:19.074955+00:00"
+updated_by = "verify"
 ["SERVER.0x1000ba30"]
 size = 179
-status = "RELOC"
+status = "EXACT"
 note = "Iterates through the command execution tracker table at g_office_secondary_id_base to detach or update a specific entity's links and pending sequence numbers. Used when an entity changes state abruptly or is being removed."
 analysis = "Iterates through the command execution tracker table at g_office_secondary_id_base to detach or update a specific entity's links and pending sequence numbers. Used when an entity changes state abruptly or is being removed."
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ReleaseEntityOffices"
 kind = "FUNCTION"
 name = "amt_ReleaseEntityOffices"
-similarity = 100.0
 
 ["SERVER.0x1000ba30".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "14eca5117166eeb4d20c89a721a7290544d1cdc51c57db2cf5b0d90e3a142455"
 reference_size = "179"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000ba30"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "19eb81add23a87ad50af726f769886eb8295b7c66cc4dc9c35fed6a9a7f27950"
-aligned_pairs = 56
-target_instructions = 56
-candidate_instructions = 56
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "e3d2da9a0ce8422ba37f6858344e5e20cffb1793955ff1d28ae4f225561fdb60"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:19+00:00"
 
 [["SERVER.0x1000ba30".status_history]]
 old_status = "RELOC"
@@ -1105656,39 +1105668,41 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.653426+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000ba30".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:19.114843+00:00"
+updated_by = "verify"
 ["SERVER.0x1000baf0"]
 size = 606
-status = "RELOC"
+status = "EXACT"
 ghidra = "LoadOfficeData"
-updated_by = "test"
-updated_at = "2026-12-24T10:14:08+00:00"
+updated_by = "verify"
+updated_at = "2026-12-24T10:24:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_fio_LoadAemter"
 kind = "FUNCTION"
 name = "amt_fio_LoadAemter"
-similarity = 100.0
 
 ["SERVER.0x1000baf0".verification]
 source_hash = "ee12ace0fce92f241b1c2498eecc5b61fdd5679519e47ab73b4f01a06e4a98df"
 reference_hash = "6b4a5e9aa7251ccf221881b4874486c68566f2a7020bf9b59a430d4c22dc63c3"
 reference_size = "606"
 headers_hash = "cdc9b54df7c1f4f613603fb9186a28627b127c357896920b7ca1003d3e4537e3"
-compiler_hash = "5c418b92af4eb09100c55bdae558877c7e1068166997d124335cac2a9efdae44"
+compiler_hash = "24dfec2ce7c30f2246a7554b770b6d8bf1aabed53b9c157992fcf3bd3b2afb27"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "SERVER"
 va = "0x1000baf0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "147f86efaa0f6254a2e13159c86aa738c46c5f5db4ab2c9f122d3f0b955d8d29"
-aligned_pairs = 214
-target_instructions = 214
-candidate_instructions = 214
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-24T10:14:08+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "31a3f724d4764f236eb7a3da67ed5a920557f86b61d8846572bc5ba12f1b04f9"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-24T10:24:19+00:00"
 
 [["SERVER.0x1000baf0".status_history]]
 old_status = "RELOC"
@@ -1106931,6 +1106945,12 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-24T10:14:08.744729+00:00"
 updated_by = "test"
+
+[["SERVER.0x1000baf0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-24T10:24:19.156910+00:00"
+updated_by = "verify"
 ["SERVER.0x1000bd50"]
 size = 66
 status = "EXACT"
