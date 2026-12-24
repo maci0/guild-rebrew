@@ -396,9 +396,8 @@ int d2_LoadForm(FORM_COORD x, FORM_COORD y, char* name)
 				param = (unsigned char) current->control_param[j];
 				wide = (current->control_param[j] >> 8) & 0xff;
 				high = (current->control_param[j] >> 16) & 0xff;
-				control = ((
-					int (*)(int, int, int, int, unsigned char, int)
-				) d2_AddWindowInputIcon)(current->control_x[j], current->control_y[j], wide, high, param, window_id);
+				control =
+					d2_AddWindowInputIcon(current->control_x[j], current->control_y[j], wide, high, param, window_id);
 				CONTROLS[control].value_050 = (int) &FORMS[slot];
 			}
 			else if (current->control_kind[j] == 'E') {
