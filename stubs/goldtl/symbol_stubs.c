@@ -20,7 +20,6 @@ int GUID_YAxis = 0;
 int GUID_ZAxis = 0;
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
-int cut_CmdEntryTable[1] = {0};
 int cut_ServerNextCutsceneId = 0;
 int g_1038580 = 0;
 unsigned g_1052be4 = 0;
