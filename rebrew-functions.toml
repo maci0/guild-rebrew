@@ -580520,13 +580520,14 @@ measured_at = "2026-12-12T00:57:37+00:00"
 ["GOLDDETL.0x00469560"]
 size = 410
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T03:29:36+00:00"
-file = "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:15:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_BuildShapeBank.c"
 name = "d2_ComputeShapeSheetSizes"
 kind = "FUNCTION"
 symbol = "_d2_ComputeShapeSheetSizes"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c"
 
 ["GOLDDETL.0x00469560".verification]
 source_hash = "7bf51caec93a816630efca47bcb22c5f986403de83aea1d99ed128307b964236"
@@ -806523,13 +806524,14 @@ updated_by = "test"
 ["GOLDTL.0x0047a570"]
 size = 410
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-19T03:29:31+00:00"
-file = "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T17:15:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_BuildShapeBank.c"
 symbol = "_d2_ComputeShapeSheetSizes"
 name = "d2_ComputeShapeSheetSizes"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c"
 
 ["GOLDTL.0x0047a570".verification]
 source_hash = "7bf51caec93a816630efca47bcb22c5f986403de83aea1d99ed128307b964236"
