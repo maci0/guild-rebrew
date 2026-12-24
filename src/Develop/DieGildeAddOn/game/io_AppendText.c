@@ -104,6 +104,7 @@ int io_AppendText(char* format_selector, ...)
 	char directive;
 	char c;
 	int next;
+	int digit_count;
 
 	text_index = 0;
 	redraw = 0;
@@ -202,7 +203,6 @@ int io_AppendText(char* format_selector, ...)
 					memmove(text + target + strlen(source), text + text_index, strlen(text) + 2 - text_index);
 					memcpy(text + target, source, strlen(source));
 					text_index = target;
-					plural = 0;
 				}
 				else {
 					for (e = text_index - directive_length - 1; e >= 0; e--) {
@@ -283,8 +283,8 @@ int io_AppendText(char* format_selector, ...)
 					memcpy(text + target, work, strlen(work));
 					text_index = target;
 					inflection_mode = 0;
-					plural = 0;
 				}
+				plural = 0;
 				break;
 			case 'l':
 			case 't':
@@ -412,9 +412,9 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'I':
 				if (digit != -1) {
-					arg_cursor += 4;
+					value = NEXT_ARG(int);
 					sprintf(scratch_buf, "%0%ii", digit);
-					sprintf(work, scratch_buf, *(int*) (arg_cursor - 4));
+					sprintf(work, scratch_buf, value);
 					memmove(text + text_index - 3 + strlen(work), text + text_index, strlen(text) + 1 - text_index);
 					memcpy(text + text_index - 2, work, strlen(work));
 				}
@@ -510,9 +510,9 @@ int io_AppendText(char* format_selector, ...)
 				if (result <= 0 || result >= 9) {
 					result = -1;
 				}
-				source = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
-				if (strlen(source) + strlen(text) < 0x17cf) {
-					strncat(source, text, text_index);
+				article = CURRENT_WINDOW(char*, IO_WINDOW_TEXT);
+				if (strlen(article) + strlen(text) < 0x17cf) {
+					strncat(article, text, text_index);
 					strcat(CURRENT_WINDOW(char*, IO_WINDOW_TEXT), " ");
 					CURRENT_WINDOW(IO_WINDOW_FIELD, IO_WINDOW_STATE) = 2;
 				}
@@ -599,36 +599,36 @@ int io_AppendText(char* format_selector, ...)
 				break;
 			case 'r':
 				if (directive == 'r') {
-					result = 0;
+					article = 0;
 					memset(random_count, 0, sizeof(random_count));
 					value = text[text_index + 1] - '1';
 					if (value >= 0 && value <= 9) {
-						result = value + 9;
+						article = (char*) (value + 9);
 					}
-					target = text_index + 3;
-					while (isdigit(text[target++])) {
+					digit_count = text_index + 3;
+					while (isdigit(text[digit_count++])) {
 					}
-					target = target - text_index - 4;
-					strncpy(random_count, text + text_index + 3, target);
+					digit_count = digit_count - text_index - 4;
+					strncpy(random_count, text + text_index + 3, digit_count);
 					value = atoi(random_count);
 					for (k = (int) format_selector; k < txt_EntryCount; k++) {
-						if (txt_EntryVariantKinds[k] == result) {
+						if (txt_EntryVariantKinds[k] == (int) article) {
 							break;
 						}
 					}
-					if (k < txt_EntryCount) {
-						source = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
-						if (source != 0) {
-							memmove(
-								text + strlen(source) + (text_index - target - 5),
-								text + text_index,
-								strlen(text) + (target - text_index) + 5
-							);
-							memcpy(text + text_index - 1, source, strlen(source));
-						}
+					if (k >= txt_EntryCount) {
+						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
 					}
 					else {
-						ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
+						article = txt_TextEntries[(gm_RandomMod(value) & 0xffff) + k];
+						if (article != 0) {
+							memmove(
+								text + strlen(article) + (text_index - digit_count - 5),
+								text + text_index,
+								strlen(text) + (digit_count - text_index) + 5
+							);
+							memcpy(text + text_index - 1, article, strlen(article));
+						}
 					}
 				}
 				break;
