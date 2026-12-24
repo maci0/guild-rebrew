@@ -22,6 +22,8 @@ extern char* txt_TextEntries[];
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
@@ -87,6 +89,21 @@ typedef struct {
 } AHM_ALLOC_ALCHEMIST_MSG;
 
 int cm_SendAllocAlchemist(AHM_ALLOC_ALCHEMIST_MSG* message);
+
+/* SIZE 0x18 */
+typedef struct {
+	int tag;
+	int entity_id;
+	int arg;
+	int unk_0c;
+	union {
+		int s32;
+		float f32;
+	} value;
+	int unk_14;
+} AHM_COMMAND_MSG;
+
+int cm_RequestAhmCommand(AHM_COMMAND_MSG* message);
 #endif
 int ahm_CountActiveSlots(char* entity);
 
@@ -1456,6 +1473,29 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	return *(unsigned short*) slot;
 }
 
+#if !defined(REBREW_SERVER)
+/* The clamp is the min/max macro expansion: its compare order lays out the
+ * 0.0f and 1.0f arms as in the reference. */
+/* ADDRESS: GOLDTL 0x004ee6d0 */
+/* ADDRESS: GOLD 0x004ec940 */
+/* ADDRESS: GOLDDETL 0x004dab10 */
+/* ADDRESS: GOLDDE 0x004ec940 */
+int ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_APPLY_COLOR_COMPONENT;
+	m.entity_id = obj->entity_id.s32;
+	m.arg = arg;
+	m.value.f32 = MINV(MAXV(factor, 0.0f), 1.0f);
+	return cm_RequestAhmCommand(&m);
+}
+#endif
+
 /* ADDRESS: GOLDDETL 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
 /* ADDRESS: GOLDDE 0x004eca00 */
@@ -1483,6 +1523,35 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
 		return 0;
 	}
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004ee830 */
+/* ADDRESS: GOLD 0x004ecaa0 */
+/* ADDRESS: GOLDDETL 0x004dac70 */
+/* ADDRESS: GOLDDE 0x004ecaa0 */
+int ahm_UnlockSlotRecipe(char* p, int id)
+{
+	AHM_COMMAND_MSG m;
+	ALCHEMY_RECIPE_PROTOTYPE* recipe;
+
+	if (!ahm_CheckFlag(p)) {
+		return -1;
+	}
+	if (!ahm_HasRecipeSlotCapacity(p)) {
+		return -1;
+	}
+	recipe = ahm_FindRecipePrototypeByKey(id);
+	if (recipe == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_ALLOCATE_ENTITY_SLOT;
+	m.entity_id = ((ENTITY_SLOT*) p)->entity_id.s32;
+	m.arg = recipe->recipe_object_id;
+	m.value.s32 = recipe->score_bonus_attr1_bits;
+	return cm_RequestAhmCommand(&m);
+}
+#endif
 
 /* Allocates an entity slot in the alchemy system. Finds a
  * free slot in the entity table and initializes it with the
@@ -1539,6 +1608,26 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 	}
 	return 0;
 }
+
+#if !defined(REBREW_GOLD)
+/* ADDRESS: GOLDTL 0x004ee950 */
+int ahm_RequestSlotClearMatch(char* entity, int recipeId)
+{
+	AHM_COMMAND_MSG m;
+
+	if (!ahm_CheckFlag(entity)) {
+		return -1;
+	}
+	if (!ahm_FindRecipeSlot(entity, recipeId)) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_SLOT_CLEAR_MATCH;
+	m.entity_id = *(int*) (entity + 4);
+	m.arg = recipeId;
+	return cm_RequestAhmCommand(&m);
+}
+#endif
 #endif
 
 /* ADDRESS: GOLDDETL 0x004dad90 */
@@ -1570,6 +1659,144 @@ found:
 	*(int*) (target + i * 8 + 0x10) = 0;
 	return 1;
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004eea30 */
+/* ADDRESS: GOLD 0x004ecc30 */
+/* ADDRESS: GOLDDETL 0x004dae00 */
+/* ADDRESS: GOLDDE 0x004ecc30 */
+int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
+{
+	AHM_COMMAND_MSG m;
+	int positive;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	if (ahm_FindRecipeSlot((char*) obj, id) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
+	m.entity_id = obj->entity_id.s32;
+	m.arg = id;
+	if ((positive = fraction > 0.0f) && fraction < 1.0f) {
+		m.value.f32 = fraction;
+	}
+	else if (!positive) {
+		m.value.f32 = 0.0f;
+	}
+	else {
+		m.value.f32 = 1.0f;
+	}
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eeb10 */
+/* ADDRESS: GOLD 0x004ecd10 */
+/* ADDRESS: GOLDDETL 0x004daee0 */
+/* ADDRESS: GOLDDE 0x004ecd10 */
+int ahm_SetMatchingSlotValue(int* incoming_value, char* matching_slots)
+{
+	int slot_index;
+
+	for (slot_index = 0; slot_index < 6; slot_index++) {
+		if (*(int*) (matching_slots + 0xc + slot_index * 8) == incoming_value[2]) {
+			*(int*) (matching_slots + 0x10 + slot_index * 8) = incoming_value[4];
+			return 1;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x004eeb50 */
+/* ADDRESS: GOLD 0x004ecd50 */
+/* ADDRESS: GOLDDETL 0x004daf20 */
+/* ADDRESS: GOLDDE 0x004ecd50 */
+int ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(object) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_ACCUMULATE_CLAMPED_VALUE;
+	m.entity_id = object->entity_id.s32;
+	m.value.s32 = value;
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eebb0 */
+/* ADDRESS: GOLD 0x004ecdb0 */
+/* ADDRESS: GOLDDETL 0x004daf80 */
+/* ADDRESS: GOLDDE 0x004ecdb0 */
+int ahm_AccumulateClampedValue(void* a, void* b)
+{
+	float clamped_sum;
+
+	clamped_sum = *(float*) ((char*) a + 0x10) + *(float*) ((char*) b + 4);
+	clamped_sum = (clamped_sum > 0.0f ? clamped_sum : 0.0f) < 1.0f ? (clamped_sum > 0.0f ? clamped_sum : 0.0f) : 1.0f;
+	*(float*) ((char*) b + 4) = clamped_sum;
+	return 1;
+}
+
+/* ADDRESS: GOLDTL 0x004eec10 */
+/* ADDRESS: GOLD 0x004ece10 */
+/* ADDRESS: GOLDDETL 0x004dafe0 */
+/* ADDRESS: GOLDDE 0x004ece10 */
+int ahm_SendFireCommand(char* obj)
+{
+	AHM_COMMAND_MSG m;
+
+	if (ahm_CheckFlag(obj) == 0) {
+		return -1;
+	}
+	memset(&m, 0, sizeof(m));
+	m.tag = ahm_FIRE;
+	m.entity_id = *(int*) (obj + 4);
+	return cm_RequestAhmCommand(&m);
+}
+
+/* ADDRESS: GOLDTL 0x004eec60 */
+/* ADDRESS: GOLD 0x004ece60 */
+/* ADDRESS: GOLDDETL 0x004db030 */
+/* ADDRESS: GOLDDE 0x004ece60 */
+int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
+{
+	ENTITY_SLOT* entity;
+	unsigned short* query;
+	unsigned int* slot;
+	int count;
+
+	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*ids);
+	if (entity != 0) {
+		query = gm_QueryEntities(((BUILDING_RECORD*) parent)->object_list_head.s32, 2, 6, 0, 0xff);
+		entity->current_building.s32 = 0;
+		entity->home_building.s32 = 0;
+		slot = (unsigned int*) (ids + 3);
+		count = 6;
+		do {
+			if (*slot != 0) {
+				if (query != 0) {
+					gm_RemoveObjectByType((int*) ((char*) query + 0x14), *slot);
+				}
+				slot[0] = 0;
+				slot[1] = 0;
+			}
+			slot += 2;
+			count--;
+		} while (count != 0);
+		memset(ids, 0, 0xf * 4);
+		gm_KillSpieler(entity->entity_index.u16, 1);
+		return 1;
+	}
+	return 0;
+}
+#endif
+
+/* cm_ExSimSpecialAction calls the next three.  Its client copy is unused, so the
+ * client links drop them; the clients run the three bodies above. */
 
 /* Searches for a value and sets it in the target. Used for
  * alchemy recipe ingredient matching and assignment. */
@@ -1679,7 +1906,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 /* Allocates and initializes the alchemy info structure for
  * a building. Sets up recipe slots and ingredient storage. */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER) /* the client body has no log calls */
 /* Client-only (TL 0x4eed10, discarded): writes the alchemist record of a building that ahm_AllocAhmInfo
  * sets up, or an empty record with id -1. */
 int ahm_fio_SaveAhmInfo(void* file, char* obj)
@@ -1774,6 +2001,51 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 				"ahm_fio_SaveAhmInfo(): Can't save slot value",
 				1
 			);
+			return 0;
+		}
+	}
+	return 1;
+}
+#else
+/* ADDRESS: GOLDTL 0x004eed10 */
+/* ADDRESS: GOLD 0x004ecf10 */
+/* ADDRESS: GOLDDETL 0x004db0e0 */
+/* ADDRESS: GOLDDE 0x004ecf10 */
+int ahm_fio_SaveAhmInfo(void* file, BUILDING_RECORD* obj)
+{
+	char buf[0x3c];
+	char* data;
+	int i;
+
+	data = obj->f_65.p;
+	memset(buf, 0, 0x3c);
+	*(int*) buf = -1;
+	if (data == 0) {
+		data = buf;
+	}
+	if (vfs_fwrite(data, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 4, 4, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 8, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 9, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 0xa, 1, 1, file) <= 0) {
+		return 0;
+	}
+	if (vfs_fwrite(data + 0xb, 1, 1, file) <= 0) {
+		return 0;
+	}
+	for (i = 0; i < 6; i++) {
+		if (vfs_fwrite(data + 0xc + i * 8, 4, 1, file) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite(data + 0x10 + i * 8, 4, 1, file) <= 0) {
 			return 0;
 		}
 	}
