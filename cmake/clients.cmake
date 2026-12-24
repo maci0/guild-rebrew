@@ -293,8 +293,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/cut_WaitForPendingScripts.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c
     src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c
-    src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c
     src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Destroy.c
