@@ -236,11 +236,16 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 					else if (*(int*) (*(int*) (ziel_objekt + 0x184) + 0x128) == 0 && aufgabe->c0c) {
 						d3_GridPointToWorld((int) szenen_basis, aufgabe->f14, aufgabe->f18, welt_vec);
-						bereit = CompareVector3WithinTolerance(
-									 welt_vec,
-									 (float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
-									 120.0f
-								 ) != 0;
+						if (CompareVector3WithinTolerance(
+								welt_vec,
+								(float*) (ENTITY_OBJECT(ziel_objekt) + 0x4c),
+								120.0f
+							)) {
+							bereit = 1;
+						}
+						else {
+							bereit = 0;
+						}
 					}
 				}
 				if (bereit != *((unsigned char*) aufgabe + 0x1d) ||
@@ -250,7 +255,7 @@ void gm_UpdateTaskProgress(char* kontext)
 						int treffer;
 
 						if (waffe->f_58 == 2) {
-							treffer = bereit;
+							treffer = 1;
 						}
 						else {
 							int trupp = *(int*) (ziel_objekt + 0x16c);
