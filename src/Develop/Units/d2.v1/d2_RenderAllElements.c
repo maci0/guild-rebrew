@@ -145,24 +145,28 @@ void d2_RenderAllElements(void)
 				bx = 0;
 				by = 0;
 				if ((win->window_flags & 4) && !e->f_6e) {
+					SHP_SHAPE_HEADER* shape;
+
 					bank = d2_GetResourceData(*(int*) &win->unk_270[8]);
-					by = ((SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 4))->f_a.u16;
-					bx = ((SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 6))->f_6.u16;
+					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 4);
+					by = shape->f_a.u16;
+					shape = (SHP_SHAPE_HEADER*) d2_GetResourceBankEntry((int) bank, 6);
+					bx = shape->f_6.u16;
 				}
 				/* Stays unset for an element without a parent; the text clip below tests it. */
-				if (left <= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_left + bx) {
-					left = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_left + bx;
-				}
-				if (right >= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_right - bx) {
-					right = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_right - bx;
-				}
-				if (top <= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_top + by) {
-					top = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_top + by;
-				}
-				if (bottom >= ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_bottom - by) {
-					bottom = ((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id].clip_bottom - by;
-				}
 				frame = &((D2_CONTROL_VIEW_GOLD*) d2_Controls)[win->id];
+				if (left <= frame->clip_left + bx) {
+					left = frame->clip_left + bx;
+				}
+				if (right >= frame->clip_right - bx) {
+					right = frame->clip_right - bx;
+				}
+				if (top <= frame->clip_top + by) {
+					top = frame->clip_top + by;
+				}
+				if (bottom >= frame->clip_bottom - by) {
+					bottom = frame->clip_bottom - by;
+				}
 			}
 			if (d2_TooltipTargetElement &&
 				(e->parent.s32 != d2_TooltipTargetElemId || !*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
