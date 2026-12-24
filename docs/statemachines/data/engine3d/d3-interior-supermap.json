@@ -122,7 +122,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "Another indoor scene became visible; the existing shadow map is rebuilt for its objects.",
-      "src": "d3_interface.c:435"
+      "src": "d3_interface.c:684"
     },
     {
       "from": "present",

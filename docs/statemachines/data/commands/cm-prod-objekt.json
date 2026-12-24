@@ -284,7 +284,7 @@
       "from": "done",
       "to": "idle",
       "event": "return",
-      "src": "command.c:8714",
+      "src": "command.c:8574",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -296,7 +296,7 @@
     }
   ],
   "notes": [
-    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8462-8481).",
+    "The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:8462-8489).",
     "An allocation failure happens after the materials were consumed.",
     "Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice."
   ]

@@ -255,7 +255,7 @@
         "cm_ChkSetGebBesitzer"
       ],
       "doc": "The server tests this member before anything in the group runs. The building must exist and have flag mask 2 set in its byte +0x5a before it changes hands. The new owner is not checked.",
-      "src": "command.c:5622"
+      "src": "command.c:5308"
     },
     {
       "from": "idle",

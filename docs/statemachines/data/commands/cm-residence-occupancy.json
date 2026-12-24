@@ -145,7 +145,7 @@
     }
   ],
   "notes": [
-    "Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:12401-12408) or the resident id is unknown and not -1 ('Could not find player_id', command.c:12412-12413). These failures are not modelled as transitions.",
+    "Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:12401-12408) or the resident id is unknown and not -1 ('Could not find player_id', command.c:12412-12419). These failures are not modelled as transitions.",
     "A character who moves into the residence he already has is counted in and then out again (command.c:12434 and command.c:12440), so the count does not change; when that house is full he is refused.",
     "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:12437-12440).",
     "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:12412 and command.c:12437).",
