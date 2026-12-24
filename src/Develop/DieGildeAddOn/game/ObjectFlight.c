@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* evt_CurrentScript;
 int evt_LogScriptError(void*, int, char*);
 #if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
@@ -7,12 +8,7 @@ void d3_CreateFlightAnimation(int, int, int, int*);
 
 #if defined(REBREW_GOLD)
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define OBJECT_FLIGHT_TASK 0x21f8
-#define OBJECT_FLIGHT_SCRIPT 0x21d4
 #define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObject((char*) (a), (b), (char*) (c), (char*) (d)))
-#else
-#define OBJECT_FLIGHT_TASK 0x2200
-#define OBJECT_FLIGHT_SCRIPT 0x21dc
 #endif
 
 /* ADDRESS: GOLDTL 0x0040f7c0 */
@@ -35,19 +31,19 @@ int ObjectFlight(
 	int flight_handler;
 	int* current_script;
 
-	waiting_script_task = *(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_TASK);
+	waiting_script_task = (int) evt_WaitingScriptTask;
 	flight_handler = (int) ObjectFlight;
 	if (waiting_script_task != 0 && *(int*) (waiting_script_task + 0x44) == flight_handler) {
-		if (*(int*) &*(int*) &d3_CameraAnimating == 0 && *(int*) ((int) &d3_CameraAnimating + 0x4) == 0) {
+		if (d3_CameraAnimating == 0 && d3_ActiveCameraAnimation == 0) {
 			return 0;
 		}
-		*(int*) (*(int*) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT) + 0xc60) = flight_handler;
+		*(int*) (evt_CurrentScript + 0xc60) = flight_handler;
 		return 0;
 	}
-	current_script = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
+	current_script = (int*) evt_CurrentScript;
 	if (*(int*) ((int) current_script + 0xc84) == 1) {
 		*(int*) ((int) current_script + 0xc60) = flight_handler;
-		current_script = *(int**) ((int) &d3_CameraAnimating + OBJECT_FLIGHT_SCRIPT);
+		current_script = (int*) evt_CurrentScript;
 	}
 	if (*animated_object == 0) {
 		evt_LogScriptError(
