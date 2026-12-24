@@ -263,7 +263,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 				scale = (float) y0;
 				VEC_SCALE(b, scale, d3_FloorAxisY);
 				VEC_ADD(a, a, b);
-				VEC_ADD(base, d3_FloorOrigin, a);
+				base[0] = d3_FloorOrigin[0] + a[0];
+				base[1] = d3_FloorOrigin[1] + a[1];
+				base[2] = d3_FloorOrigin[2] + a[2];
 				count = span / step + 1;
 				nx = col == 7 ? count - 4 / step : count;
 				ny = row == 7 ? count - 4 / step : count;
