@@ -1,6 +1,7 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/dd_vesa/dd_device.h"
 #endif
+#include <math.h>
 #include <string.h>
 extern int d3_RasterHeightParam;
 
@@ -419,158 +420,161 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	return built;
 }
 
+/* records of the shadow mesh: one point per grid corner, one uv triple per triangle */
+typedef struct ShadowDecalPos {
+	float x;
+	float y;
+	float z;
+	float pad0c[3];
+} ShadowDecalPos;
+typedef struct ShadowDecalVert {
+	char pad00[0x40];
+	unsigned int color0;
+	unsigned int color1;
+	ShadowDecalPos* pos;
+	int pad4c;
+} ShadowDecalVert;
+typedef struct ShadowDecalFaceUv {
+	struct {
+		float u;
+		float v;
+	} corner[3];
+} ShadowDecalFaceUv;
+typedef struct ShadowDecalFace {
+	ShadowDecalVert* v[3];
+	int pad0c;
+	ShadowDecalFaceUv* uv;
+	int tex;
+	float f18;
+	int pad1c[2];
+	unsigned char pad24[2];
+	unsigned char flag0 : 1;
+	unsigned char steep : 1;
+	unsigned char flags2 : 6;
+	unsigned char pad27;
+} ShadowDecalFace;
+typedef struct ShadowDecalMesh {
+	ShadowDecalVert* verts;
+	ShadowDecalFace* faces;
+	unsigned int vertCount;
+	unsigned int faceCount;
+} ShadowDecalMesh;
+typedef struct ShadowDecalUv {
+	float u;
+	float du;
+	float v;
+	float dv;
+} ShadowDecalUv;
+
+/* bounds is x0, x1, z0, z1; every grid corner in it becomes a point, every cell two triangles */
 /* ADDRESS: GOLDDE 0x0045b510 */
 char d3_BuildShadowGridMesh(
 	int* bounds,
 	int stride,
-	unsigned char* heightmap,
+	unsigned char* heights,
 	float* origin,
 	float* step,
-	float* uv,
-	int* outMesh,
+	ShadowDecalUv* uv,
+	ShadowDecalMesh* mesh,
 	int tex,
 	unsigned int color
 )
 {
-	int x0, x1, y, cols, rows;
-	int vertBase;
-	int* face;
-	float* pos;
-	float* uvOut;
+	ShadowDecalVert* verts;
+	ShadowDecalVert* vert;
+	ShadowDecalFace* face;
+	ShadowDecalPos* pos;
+	ShadowDecalFaceUv* faceUv;
+	int cols;
+	int rows;
+	int rowVerts;
+	int x;
+	int z;
 	float bias;
-	float curZ, curX, curV, curU;
-	double diff;
-	unsigned char* rowPtr;
-	char* vertCur;
-	int x, r, c, rowStride, hb;
-	int vRow0, vRow1, cVert0, cVert1;
-	float h0, h1, h2, h3;
-	float biasY;
-	int steep;
-	int posBase, uvBase;
-	int vertBaseDup, posBaseDup, uvBaseDup;
+	float start[4];
+	float px;
+	float u;
+	float v;
+	float y0;
+	float y1;
+	float y2;
 
-	x1 = bounds[1];
-	x0 = bounds[0];
-	cols = x1 - x0;
-	y = bounds[2];
-	rows = bounds[3] - y;
-	face = (int*) (outMesh[1] + outMesh[3] * 0x28);
-	posBase = *(int*) ((char*) d3s_ShadowDecalVectorB + 0x18);
-	posBaseDup = posBase;
-	vertBase = outMesh[0] + outMesh[2] * 0x50;
-	vertBaseDup = vertBase;
-	pos = (float*) (posBaseDup + d3s_BuildingPointCount * 0x18);
-	uvBase = *(int*) &d3s_BuildingPolyBuffer;
-	uvBaseDup = uvBase;
-	uvOut = (float*) (uvBaseDup + d3s_BuildingPolyCount * 0x18);
-	bias = (d3_WBufferEnabled != 0) ? 2.0f : 1.0f;
-	biasY = bias + origin[1];
-	curZ = (float) y * step[2] + origin[2];
-	if (y <= bounds[3]) {
-		rowPtr = heightmap + y * stride;
-		vertCur = (char*) vertBaseDup;
-		do {
-			curX = (float) x0 * step[0] + origin[0];
-			x = bounds[0];
-			if (x <= bounds[1]) {
-				do {
-					hb = 0;
-					hb = rowPtr[x];
-					vertCur += 0x50;
-					pos[0] = curX;
-					pos[1] = ((float) hb + bias) * step[1] + biasY;
-					pos[2] = curZ;
-					*(unsigned int*) (vertCur - 0xc) = color;
-					*(float**) (vertCur - 8) = pos;
-					pos += 6;
-					(d3s_BuildingPointCount)++;
-					outMesh[2]++;
-					curX += step[0];
-					x++;
-				} while (x <= bounds[1]);
-			}
-			rowPtr += stride;
-			curZ += step[2];
-			y++;
-		} while (y <= bounds[3]);
+	cols = bounds[1] - bounds[0];
+	rows = bounds[3] - bounds[2];
+	face = &mesh->faces[mesh->faceCount];
+	vert = &mesh->verts[mesh->vertCount];
+	pos = &((ShadowDecalPos*) g_fb9258)[d3s_BuildingPointCount];
+	verts = vert;
+	faceUv = &((ShadowDecalFaceUv*) d3s_BuildingPolyBuffer)[d3s_BuildingPolyCount];
+	bias = d3_WBufferEnabled ? 2.0f : 1.0f;
+
+	start[0] = (float) bounds[0] * step[0] + origin[0];
+	start[1] = bias + origin[1];
+	start[2] = (float) bounds[2] * step[2] + origin[2];
+	for (z = bounds[2]; z <= bounds[3]; z++) {
+		px = start[0];
+		for (x = bounds[0]; x <= bounds[1]; x++) {
+			pos->y = ((float) heights[z * stride + x] + bias) * step[1] + start[1];
+			pos->x = px;
+			pos->z = start[2];
+			vert->color1 = color;
+			vert->pos = pos;
+			vert++;
+			pos++;
+			d3s_BuildingPointCount++;
+			mesh->vertCount++;
+			px += step[0];
+		}
+		start[2] += step[2];
 	}
-	curV = uv[2];
-	if (rows > 0) {
-		vRow0 = vertBase + 0x98;
-		rowStride = (cols * 5 + 5) * 0x10;
-		vRow1 = vertBase + rowStride + 0x98;
-		r = rows;
-		do {
-			curU = uv[0];
-			if (cols > 0) {
-				cVert0 = vRow0;
-				cVert1 = vRow1;
-				c = cols;
-				do {
-					face[0] = cVert0 - 0x98;
-					h0 = *(float*) (*(int*) (cVert0 - 0x50) + 4);
-					face[1] = cVert0 - 0x48;
-					h1 = *(float*) (*(int*) cVert0 + 4);
-					face[2] = cVert1 - 0x98;
-					h2 = *(float*) (*(int*) (cVert1 - 0x50) + 4);
-					face[4] = (int) uvOut;
-					face[5] = tex;
-					*(float*) &face[6] = -1.0f;
-					diff = (double) h0 - (double) h1;
-					steep = diff > 25.0 || diff < -25.0;
-					if (!steep) {
-						diff = (double) h0 - (double) h2;
-						steep = diff > 25.0 || diff < -25.0;
-					}
-					((unsigned char*) face)[0x26] =
-						((((steep << 1) ^ ((unsigned char*) face)[0x26]) & 2) ^ ((unsigned char*) face)[0x26]);
-					uvOut[0] = curU;
-					uvOut[1] = curV;
-					uvOut[2] = curU + uv[1];
-					uvOut[3] = curV;
-					uvOut[4] = curU;
-					uvOut[5] = curV + uv[3];
-					(d3s_BuildingPolyCount)++;
-					outMesh[3]++;
-					face += 10;
-					uvOut += 6;
-					face[0] = cVert0 - 0x48;
-					face[1] = cVert1 - 0x48;
-					h3 = *(float*) (*(int*) cVert1 + 4);
-					face[4] = (int) &uvOut[0];
-					*(float*) &face[6] = -1.0f;
-					face[5] = tex;
-					face[2] = cVert1 - 0x98;
-					diff = (double) h3 - (double) h1;
-					steep = diff > 25.0 || diff < -25.0;
-					if (!steep) {
-						diff = (double) h3 - (double) h2;
-						steep = diff > 25.0 || diff < -25.0;
-					}
-					((unsigned char*) face)[0x26] =
-						((((steep << 1) ^ ((unsigned char*) face)[0x26]) & 2) ^ ((unsigned char*) face)[0x26]);
-					uvOut[0] = curU + uv[1];
-					uvOut[1] = curV;
-					uvOut[2] = curU + uv[1];
-					uvOut[3] = curV + uv[3];
-					uvOut[4] = curU;
-					uvOut[5] = curV + uv[3];
-					(d3s_BuildingPolyCount)++;
-					outMesh[3]++;
-					curU += uv[1];
-					cVert0 += 0x50;
-					cVert1 += 0x50;
-					uvOut += 6;
-					face += 10;
-					c--;
-				} while (c != 0);
-			}
-			vRow1 += rowStride;
-			vRow0 += rowStride;
-			curV += uv[3];
-			r--;
-		} while (r != 0);
+
+	rowVerts = cols + 1;
+	v = uv->v;
+	for (z = 0; z < rows; z++) {
+		u = uv->u;
+		for (x = 0; x < cols; x++) {
+			face->v[0] = &verts[z * rowVerts + x];
+			y0 = verts[z * rowVerts + x].pos->y;
+			face->v[1] = &verts[z * rowVerts + x + 1];
+			y1 = verts[z * rowVerts + x + 1].pos->y;
+			face->v[2] = &verts[(z + 1) * rowVerts + x];
+			y2 = verts[(z + 1) * rowVerts + x].pos->y;
+			face->uv = faceUv;
+			face->tex = tex;
+			face->f18 = -1.0f;
+			face->steep = fabs(y0 - y1) > 25.0 || fabs(y0 - y2) > 25.0;
+			faceUv->corner[0].u = u;
+			faceUv->corner[0].v = v;
+			faceUv->corner[1].u = u + uv->du;
+			faceUv->corner[1].v = v;
+			faceUv->corner[2].u = u;
+			faceUv->corner[2].v = v + uv->dv;
+			face++;
+			faceUv++;
+			d3s_BuildingPolyCount++;
+			mesh->faceCount++;
+
+			face->v[0] = &verts[z * rowVerts + x + 1];
+			face->v[1] = &verts[(z + 1) * rowVerts + x + 1];
+			y0 = verts[(z + 1) * rowVerts + x + 1].pos->y;
+			face->v[2] = &verts[(z + 1) * rowVerts + x];
+			face->uv = faceUv;
+			face->tex = tex;
+			face->f18 = -1.0f;
+			face->steep = fabs(y0 - y1) > 25.0 || fabs(y0 - y2) > 25.0;
+			faceUv->corner[0].u = u + uv->du;
+			faceUv->corner[0].v = v;
+			faceUv->corner[1].u = u + uv->du;
+			faceUv->corner[1].v = v + uv->dv;
+			faceUv->corner[2].u = u;
+			faceUv->corner[2].v = v + uv->dv;
+			face++;
+			faceUv++;
+			d3s_BuildingPolyCount++;
+			mesh->faceCount++;
+			u += uv->du;
+		}
+		v += uv->dv;
 	}
 	return 1;
 }
@@ -579,38 +583,6 @@ char d3_BuildShadowGridMesh(
 /* ADDRESS: GOLDDE 0x0045b8d0 */
 char d3_SubmitShadowDecal(int* decal, void* lodMap)
 {
-	typedef struct ShadowDecalPos {
-		float x;
-		float y;
-		float z;
-		float pad0c[3];
-	} ShadowDecalPos;
-	typedef struct ShadowDecalVert {
-		char pad00[0x40];
-		unsigned int color0;
-		unsigned int color1;
-		ShadowDecalPos* pos;
-		int pad4c;
-	} ShadowDecalVert;
-	typedef struct ShadowDecalFace {
-		ShadowDecalVert* v[3];
-		int pad0c;
-		int* param;
-		int tex;
-		int pad18[4];
-	} ShadowDecalFace;
-	typedef struct ShadowDecalMesh {
-		ShadowDecalVert* verts;
-		ShadowDecalFace* faces;
-		unsigned int vertCount;
-		unsigned int faceCount;
-	} ShadowDecalMesh;
-	typedef struct ShadowDecalUv {
-		float u;
-		float du;
-		float v;
-		float dv;
-	} ShadowDecalUv;
 	typedef struct ShadowDecal {
 		int tex;
 		char* light;
@@ -723,8 +695,8 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 							heights,
 							s->origin,
 							s->step,
-							(float*) &uv,
-							(int*) mesh,
+							&uv,
+							mesh,
 							tex,
 							*(unsigned int*) c
 						);
@@ -742,13 +714,13 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		face->v[0] = vert;
 		face->v[1] = vert + 1;
 		face->v[2] = vert + 2;
-		face->param = &d3_RasterHeightParam;
+		face->uv = (ShadowDecalFaceUv*) &d3_RasterHeightParam;
 		face->tex = tex;
 		face++;
 		face->v[0] = vert + 1;
 		face->v[1] = vert + 3;
 		face->v[2] = vert + 2;
-		face->param = &g_fb9240;
+		face->uv = (ShadowDecalFaceUv*) &g_fb9240;
 		face->tex = tex;
 		mesh->faceCount += 2;
 
