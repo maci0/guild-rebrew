@@ -54,7 +54,8 @@ int gm_ApplyLawChange(char* msg)
 	return 1;
 }
 
-extern char g_9a3825[];
+/* The state field of the first crime record. */
+#define CRIME_STATE_FIELD ((int) cm_CrimeRecords + 0x25)
 
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
@@ -67,7 +68,7 @@ int gm_SumStraftatSeverity(int entityId)
 	int cursor;
 
 	sum = 0;
-	for (cursor = (int) g_9a3825; cursor < (int) (g_9a3825 + 0x5a00); cursor += 0x2d) {
+	for (cursor = CRIME_STATE_FIELD; cursor < CRIME_STATE_FIELD + 0x5a00; cursor += 0x2d) {
 		if (*(int*) (cursor - 0xf) == entityId && *(int*) cursor == 1) {
 			gm_GetLawEntry(*(unsigned char*) (cursor - 9), &buf);
 			sum += buf.severity;

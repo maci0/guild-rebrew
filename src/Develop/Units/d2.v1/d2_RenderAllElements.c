@@ -73,8 +73,9 @@ void d2_StepFadeOverlay(void* s);
 #else
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-extern unsigned g_1052be4;
-extern unsigned g_1052bec;
+/* Top edge and height of the 3D view. */
+#define VIEW_TOP (((unsigned*) d3_D3DViewport)[1])
+#define VIEW_HEIGHT (((unsigned*) d3_D3DViewport)[3])
 extern int d2_RenderedFrameCounter;
 extern char* d2_CurrentFontBank;
 extern int d2_ZOrderStack;
@@ -590,17 +591,17 @@ void d2_RenderAllElements(int clearAll)
 		D2_RENDER_CLIP_RECT borders[2];
 
 		n = 0;
-		if (g_1052be4 > 0) {
+		if (VIEW_TOP > 0) {
 			borders[0].left = 0;
 			borders[0].right = d2_ViewportWidth;
 			borders[0].top = 0;
-			borders[0].bottom = g_1052be4;
+			borders[0].bottom = VIEW_TOP;
 			n = 1;
 		}
-		if (g_1052bec < d2_ScreenHeight - g_1052be4) {
+		if (VIEW_HEIGHT < d2_ScreenHeight - VIEW_TOP) {
 			borders[n].left = 0;
 			borders[n].right = d2_ViewportWidth;
-			borders[n].top = g_1052bec + g_1052be4;
+			borders[n].top = VIEW_HEIGHT + VIEW_TOP;
 			borders[n].bottom = d2_ScreenHeight;
 			n++;
 		}

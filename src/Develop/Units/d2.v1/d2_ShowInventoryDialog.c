@@ -11,7 +11,6 @@ typedef D2_ITEM_BUTTON Btn;
 
 /* SIZE 0x3cc */
 
-extern int d2_InventoryPanelWindowId;
 #ifndef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
