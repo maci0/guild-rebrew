@@ -1855,7 +1855,6 @@ d3_InvalidateDeviceResources.c.obj : error LNK2001: unresolved external symbol _
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052a40
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _g_1052ba4
 d3_LoadAnimStream.c.obj : error LNK2001: unresolved external symbol _d3_AnimationBaseDir
-d3_LoadFlInfoChunks.c.obj : error LNK2001: unresolved external symbol _d3_FlInfoChunkTable
 d3_LoadSceneAndTerrain.c.obj : error LNK2001: unresolved external symbol _d3_FloorDetailStep
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_774748

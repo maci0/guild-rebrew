@@ -154,7 +154,6 @@ VAR _d3_ActiveFogPaletteIndex, 0x625540
 VAR _d3_FogDistanceScale, 0x625544
 VAR _d3_ModelDetailMode, 0x625700
 VAR _d3_AnimationBaseDir, 0x625708
-VAR _d3_FlInfoChunkTable, 0x6260b8
 VAR _d3_DefaultMaterialDiffuseR, 0x6264a4
 VAR _d3_DefaultMaterialDiffuseG, 0x6264a8
 VAR _d3_DefaultMaterialDiffuseB, 0x6264ac

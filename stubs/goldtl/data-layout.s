@@ -166,7 +166,6 @@ VAR _d3_DebugMouseAxisXEnabled, 0x67ab48
 VAR _d3_DebugMouseAxisYEnabled, 0x67ab49
 VAR _d3_ModelDetailMode, 0x67ac90
 VAR _d3_AnimationBaseDir, 0x67ac98
-VAR _d3_FlInfoChunkTable, 0x67b800
 VAR _d3_DefaultMaterialDiffuseR, 0x67bbec
 VAR _d3_DefaultMaterialDiffuseG, 0x67bbf0
 VAR _d3_DefaultMaterialDiffuseB, 0x67bbf4

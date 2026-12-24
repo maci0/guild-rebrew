@@ -11941,7 +11941,6 @@ d3_RasterizeHeightTriangle.c.obj : error LNK2001: unresolved external symbol _d3
 d3_RasterizeShadowTriangle.c.obj : error LNK2001: unresolved external symbol _d3_RasterVertexX
 d3_SetupLeftEdgeStep.c.obj : error LNK2001: unresolved external symbol _d3_RasterVertexX
 d3_SetupRightEdgeStep.c.obj : error LNK2001: unresolved external symbol _d3_RasterVertexX
-d3_LoadFlInfoChunks.c.obj : error LNK2001: unresolved external symbol _d3_FlInfoChunkTable
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogInvRange
 d3_RebuildFloorTextureLayer.c.obj : error LNK2001: unresolved external symbol _d3_FogInvRange
 d3_RenderFloor.c.obj : error LNK2001: unresolved external symbol _d3_FogInvRange
