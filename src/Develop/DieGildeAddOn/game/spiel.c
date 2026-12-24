@@ -42,6 +42,7 @@ extern unsigned char* gm_FilterCursor;
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 #include "Develop/DieGildeAddOn/game/character_stat_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
@@ -64,6 +65,7 @@ extern unsigned char* gm_FilterCursor;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
+extern int d2_BuildingUiRefreshNeeded;
 extern int gm_AllEntitiesControllable;
 extern int gm_DynastySequenceCounter;
 extern unsigned char gm_QueryFilterFlag1;
@@ -76,6 +78,8 @@ extern int gm_QueryMatchCount;
 extern int gm_QueryResultCount;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
+int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
+int cm_AppendPacketFieldDelta(unsigned char type, unsigned char count, unsigned short offset, void* data);
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
 char* cm_GetCommandResult(int);
 void cm_RequestChangeAttribute(void);
@@ -88,8 +92,10 @@ void cm_SendSetGebBesitzer(int, int, int);
 void cm_StepCommandQueue(void);
 char* gm_FindCityItemHolder(int id);
 void* gm_FindKind47ByOwner(int owner);
+char* gm_GetGuildHall(int guild);
 int gm_GetBuildingUiFlags(void* player, void* building, void* object);
 float gm_GetSeasonPrice(int id, unsigned char town_index);
+int gm_HasActiveSpecialObject(char* entity, int object_id);
 int gm_MapBuildingCatToGuildSlot(int kind);
 void gm_PlayerActionCleanupNoop(unsigned short*);
 void gv_FreeFieldAllocs(int* fields);
@@ -7970,12 +7976,68 @@ float gm_CalcActionCompletionTime(int entity_slot_index, int* completion_time)
 	}
 	return 1.0f;
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f2960 */
+/* ADDRESS: GOLDDE 0x00504790 */
+void gm_SetEntityLevel(int id, int nk)
+{
+	unsigned char* o;
+	int a;
+	int b;
+
+	if (nk != ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[0x164]) {
+		*(int*) ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id] + 0x174) = 0;
+	}
+	o = (unsigned char*) gm_GetEntityTableEntry((char*) ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+	if (o != 0 && (((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[2] == 6 ||
+				   ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[2] == 7 ||
+				   ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[2] == 5)) {
+		a = gm_MapEntityStatRange(((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[0x164]);
+		o[a + 0x74] = ((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[0x164];
+		b = gm_MapEntityStatRange(nk);
+		if (nk < o[b + 0x74] || o[b + 0x74] == 0) {
+			o[b + 0x74] = nk;
+		}
+		d2_BuildingUiRefreshNeeded = 1;
+	}
+	((unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id])[0x164] = nk;
+}
+
+/* ADDRESS: GOLD 0x00504840 */
+/* ADDRESS: GOLDTL 0x00507870 */
+/* ADDRESS: GOLDDETL 0x004f2a10 */
+/* ADDRESS: GOLDDE 0x00504840 */
+int gm_ApplyPromotionRoleChange(ENTITY_SLOT* e)
+{
+	int v;
+
+	v = 0;
+	if (e->home_building.p != 0 && *e->home_building.p == 0x20) {
+		v = 0xc;
+	}
+	else if (e->home_building.p != 0 && *e->home_building.p == 0x1f) {
+		v = 0xb;
+	}
+	else {
+		v = e->role_id.u8 - 1;
+	}
+	cm_BeginPacketFieldDelta((char*) e, e->entity_id.s32);
+	cm_AppendCommandSyncField(1, 1, 0x165, (char*) &v);
+	cm_SendSetAttribute();
+	v = 0;
+	cm_BeginPacketFieldDelta((char*) e, e->entity_id.s32);
+	cm_AppendCommandSyncField(4, 1, 0x174, (char*) &v);
+	cm_SendSetAttribute();
+	return -1;
+}
+#endif /* !REBREW_SERVER */
 #undef ENTITY_VIEW
 #endif /* !REBREW_SERVER */
 
 /* Client-only building-kind and guild-hall helpers (discarded). */
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_GetKindStatRange(int kind)
 {
 	switch (kind) {
@@ -8014,19 +8076,101 @@ int gm_GetKindStatRange(int kind)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4123, "gm_GetKindStatRange(): range not found", 1);
 	return 0;
 }
+#else
+/* ADDRESS: GOLD 0x005048e0 */
+/* ADDRESS: GOLDTL 0x00507910 */
+/* ADDRESS: GOLDDETL 0x004f2ab0 */
+/* ADDRESS: GOLDDE 0x005048e0 */
+int gm_MapBuildingCatToGuildSlot(int k)
+{
+	switch (k) {
+	case 4:
+		return 0xb;
+	case 5:
+		return 9;
+	case 7:
+		return 7;
+	case 8:
+		return 6;
+	case 9:
+		return 8;
+	case 14:
+		return 5;
+	case 16:
+		return 0xc;
+	case 18:
+		return 1;
+	case 19:
+		return 0xa;
+	case 20:
+		return 2;
+	case 21:
+		return 3;
+	case 22:
+		return 4;
+	case 29:
+		return 0xd;
+	case 31:
+		return 0xe;
+	case 32:
+		return 0xf;
+	}
+	return 0;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x5079f0, discarded): 1 when the guild has a guild hall. */
+/* ADDRESS: GOLDDETL 0x004f2b90 */
+/* ADDRESS: GOLDDE 0x005049c0 */
 int gm_HasGuildHall(int guild)
 {
 	char* gm_GetGuildHall(int guild);
 
 	return gm_GetGuildHall(guild) != 0;
 }
-#endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f2bb0 */
+/* ADDRESS: GOLDDE 0x005049e0 */
+void* gm_FindBuildingTreasury(unsigned char* e)
+{
+	void* r;
+	int t;
+	unsigned char c;
+	char* o;
+
+	r = 0;
+	t = gm_GetBuildingTypeCategory(e[0]);
+	if (t == 5) {
+		c = ((unsigned char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])[0x169];
+		if (c == 0x1e) {
+			o = gm_GetGuildHall(2);
+		}
+		else if (c == 0x1f) {
+			o = gm_GetGuildHall(3);
+		}
+		else if (c == 0x20) {
+			o = gm_GetGuildHall(4);
+		}
+		else if (c == 0x21) {
+			o = gm_GetGuildHall(5);
+		}
+		else {
+			o = 0;
+		}
+		if (o != 0) {
+			r = (char*) gm_QueryEntities(((BUILDING_RECORD*) o)->object_list_head.s32, 2, 6, 0, 0x142);
+		}
+	}
+	else if (t == 3) {
+		o = gm_GetGuildHall(1);
+		r = (char*) gm_QueryEntities(((BUILDING_RECORD*) o)->object_list_head.s32, 2, 6, 0, 0x115);
+	}
+	return r;
+}
+#endif /* !REBREW_SERVER */
+
+#if defined(REBREW_SERVER)
 void gm_RingGuildHallBell(int guild)
 {
 	char* gm_GetGuildHall(int guild);
@@ -8038,6 +8182,21 @@ void gm_RingGuildHallBell(int guild)
 	}
 	else {
 		gm_QueryEntities(*(int*) (hall + 0x5d), 2, 6, 0, 0x142);
+	}
+}
+#else
+/* ADDRESS: GOLDDETL 0x004f2c50 */
+/* ADDRESS: GOLDDE 0x00504a80 */
+char* gm_FindPublicTreasury(int building_slot)
+{
+	char* building;
+
+	building = gm_GetGuildHall(building_slot);
+	if (building_slot == 1) {
+		return (char*) gm_QueryEntities(((BUILDING_RECORD*) building)->object_list_head.s32, 2, 6, 0, 0x115);
+	}
+	else {
+		return (char*) gm_QueryEntities(((BUILDING_RECORD*) building)->object_list_head.s32, 2, 6, 0, 0x142);
 	}
 }
 #endif
@@ -8167,7 +8326,7 @@ int gm_MapEntityStatRange(int stat_id)
 	}
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 /* Client-only: the stat range of an item pair id (discarded). */
 int gm_MapItemPairRange(unsigned int item)
 {
@@ -8219,6 +8378,61 @@ int gm_MapItemPairRange(unsigned int item)
 	}
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 4326, "gm_MapItemPairRange(): pair not found", 1);
+	return 0;
+}
+#else
+/* ADDRESS: GOLD 0x00504c00 */
+/* ADDRESS: GOLDTL 0x00507c30 */
+/* ADDRESS: GOLDDETL 0x004f2dd0 */
+/* ADDRESS: GOLDDE 0x00504c00 */
+int gm_MapEntityToCategorySlot(unsigned int k)
+{
+	switch (k) {
+	case 0:
+		return 0;
+	case 1:
+	case 2:
+		return 0xb;
+	case 3:
+	case 4:
+		return 0x7;
+	case 5:
+	case 6:
+		return 0x6;
+	case 7:
+	case 8:
+		return 0x8;
+	case 13:
+	case 14:
+		return 0x5;
+	case 15:
+	case 16:
+		return 0xc;
+	case 17:
+	case 18:
+		return 0x1;
+	case 19:
+	case 20:
+		return 0xa;
+	case 21:
+	case 22:
+		return 0x2;
+	case 23:
+	case 24:
+		return 0x3;
+	case 25:
+	case 26:
+		return 0x4;
+	case 27:
+	case 28:
+		return 0xd;
+	case 31:
+	case 32:
+		return 0xe;
+	case 33:
+	case 34:
+		return 0xf;
+	}
 	return 0;
 }
 #endif
@@ -8305,13 +8519,150 @@ int gm_GetOppositeStatIndex(int stat_id)
 	return result;
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDDETL 0x004f2fd0 */
+/* ADDRESS: GOLDDE 0x00504e00 */
+int gm_GetScaledEntitySkill(char* entity, int index)
+{
+	return (gm_GetEntitySkill(entity, index) * 252.0f);
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
+/* ADDRESS: GOLDTL 0x00507e50 */
+float gm_GetEntitySkillSquared(char* entity, int index)
+{
+	float t;
+
+	t = gm_GetEntitySkill(entity, index);
+	return t * t;
+}
+#endif
+
+/* ADDRESS: GOLDTL 0x00507e70 */
+/* ADDRESS: GOLDDETL 0x004f2ff0 */
+/* ADDRESS: GOLDDE 0x00504e20 */
+float gm_CalcSkillDuelScore(char* attacker, char* defender, int skill_index)
+{
+	float attacker_skill;
+	float defender_skill;
+	float duel_score_component;
+
+	attacker_skill = gm_GetEntitySkill(attacker, skill_index);
+	defender_skill = gm_GetEntitySkill(defender, skill_index);
+	duel_score_component = (attacker_skill - defender_skill * defender_skill) * 0.6f + 0.4f;
+	return (duel_score_component + ((attacker_skill * attacker_skill - defender_skill) * 0.4f + 0.6f)) * 0.5f;
+}
+#endif /* !REBREW_SERVER */
+
 /* Client-only: blends two weights 60/40 both ways and averages (discarded). */
+/* ADDRESS: GOLDTL 0x00507ed0 */
+/* ADDRESS: GOLDDETL 0x004f3050 */
+/* ADDRESS: GOLDDE 0x00504e80 */
 float gm_BlendWeights(float a, float b)
 {
 	return (((a - b * b) * 0.6f + 0.4f) + ((a * a - b) * 0.4f + 0.6f)) * 0.5f;
 }
-#endif
+
+#if !defined(REBREW_SERVER)
+#define MIN(a, b) ((b) < (a) ? (b) : (a))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+/* SIZE 0x1d0 */
+typedef struct {
+	unsigned short id;
+	char pad2[0x2c - 2];
+	unsigned int skills;
+	char pad30[0x80 - 0x30];
+	unsigned char level[5];
+	char pad85[0x1cc - 0x85];
+	unsigned int flags;
+} ENTITY_SKILL_VIEW;
+
+/* ADDRESS: GOLDTL 0x00507f10 */
+/* ADDRESS: GOLDDETL 0x004f3090 */
+/* ADDRESS: GOLDDE 0x00504ec0 */
+float gm_GetEntitySkill(char* entity, int skill_index)
+{
+	ENTITY_SKILL_VIEW* entity_view;
+	float skill_value;
+	float bonus;
+	float penalty;
+	HE_ACTION_RECORD* modifier;
+
+	entity_view = (ENTITY_SKILL_VIEW*) entity;
+	penalty = 0.0f;
+	if (entity_view == 0 || skill_index >= 5) {
+		return -1.0f;
+	}
+	skill_value = entity_view->level[skill_index] * 0.003968254f;
+	if (skill_index != 1) {
+		bonus = 0.0f;
+		for (modifier = he_StartHandlungSearch(2, 2, entity_view->id, 0, 0x82); modifier != 0;
+			 modifier = he_fn_Handlung()) {
+			if (modifier->f_ac.u8[0] == skill_index) {
+				bonus += *(float*) &modifier->f_b0;
+			}
+			else if (modifier->f_ac.u8[1] == skill_index) {
+				bonus += modifier->f_b4.f32;
+			}
+		}
+		if (gm_HasActiveSpecialObject(entity, 0x2c4) == 1) {
+			bonus *= 0.5f;
+		}
+		skill_value += bonus;
+	}
+	if (skill_index == 3) {
+		skill_value += gm_HasActiveSpecialObject(entity, 0x15a) * 0.16666667f;
+	}
+	switch (skill_index) {
+	case 0:
+		penalty =
+			((entity_view->skills >> 20) & 7) * 0.0555f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
+		break;
+	case 1:
+		penalty = ((entity_view->skills >> 8) & 0xf) * 0.03333333432674408;
+		penalty += ((entity_view->skills >> 20) & 7) * 0.0555f;
+		break;
+	case 2:
+		penalty = ((entity_view->skills >> 17) & 7) * 0.055500001654028894;
+		penalty += ((entity_view->skills >> 25) & 0xf) * 0.03333333432674408;
+		break;
+	case 3:
+		penalty = ((entity_view->skills >> 8) & 0xf) * 0.03333333432674408;
+		penalty += ((entity_view->skills >> 25) & 0xf) * 0.03333333432674408;
+		break;
+	case 4:
+		penalty =
+			((entity_view->skills >> 12) & 3) * 0.16666667f + ((entity_view->skills >> 4) & 0xf) * 0.03333333432674408;
+		break;
+	}
+	skill_value -= penalty;
+	if (skill_index == 4) {
+		if (entity_view->flags & 0x400) {
+			skill_value += 0.5f;
+		}
+	}
+	else if (skill_index == 3) {
+		if (entity_view->flags & 0x200) {
+			skill_value += 0.5f;
+		}
+	}
+	else if (skill_index == 2) {
+		if (entity_view->flags & 0x800) {
+			skill_value += 0.5f;
+		}
+	}
+	skill_value = MAX(MIN(skill_value, 1.0f), 0.0f);
+	if (he_HasNoActiveAction0x9b(entity) == 0) {
+		if (gm_HasActiveSpecialObject(entity, 0x2c4) == 0) {
+			return skill_value * 0.5f;
+		}
+		return skill_value * 0.75f;
+	}
+	return skill_value;
+}
+#undef MIN
+#undef MAX
+#endif /* !REBREW_SERVER */
 
 /* Client-only (TL 0x508220, discarded): copies the 12-byte record of kind (0..9) from the table at
  * gm_SeasonHoursAndAfflictionKinds + 8, record 0 and result 0 for kind 10 and above. The client's copy of the table
@@ -8320,7 +8671,7 @@ typedef struct {
 	unsigned int v[3];
 } KIND_REC;
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVER)
 int gm_GetKindRecord(int kind, KIND_REC* out)
 {
 	extern unsigned int gm_SeasonHoursAndAfflictionKinds[38];
@@ -8332,11 +8683,593 @@ int gm_GetKindRecord(int kind, KIND_REC* out)
 	*out = ((KIND_REC*) (gm_SeasonHoursAndAfflictionKinds + 8))[kind];
 	return 1;
 }
+#else
+/* ADDRESS: GOLDDETL 0x004f33a0 */
+/* ADDRESS: GOLDDE 0x005051d0 */
+int gm_GetKindRecord(int idx, SeasonKindRecord* out)
+{
+	if (idx >= 10) {
+		*out = gm_SeasonKindRecords[0];
+		return 0;
+	}
+	*out = gm_SeasonKindRecords[idx];
+	return 1;
+}
 #endif
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if !defined(REBREW_SERVER)
+typedef struct {
+	unsigned int b0 : 4;
+	unsigned int b4 : 4;
+	unsigned int b8 : 4;
+	unsigned int b12 : 2;
+	unsigned int b14 : 3;
+	unsigned int b17 : 3;
+	unsigned int b20 : 3;
+	unsigned int b23 : 2;
+	unsigned int b25 : 4;
+} DISEASE_FLAGS;
+
+/* ADDRESS: GOLD 0x00505230 */
+/* ADDRESS: GOLDTL 0x00508280 */
+/* ADDRESS: GOLDDETL 0x004f3400 */
+/* ADDRESS: GOLDDE 0x00505230 */
+int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut)
+{
+	DISEASE_FLAGS flags;
+	int avail[8];
+	SeasonKindRecord s;
+	DISEASE_FLAGS v;
+	int n;
+	int i;
+	int id;
+	int r;
+	int cost;
+	float f;
+
+	avail[0] = 0;
+	avail[1] = 0;
+	avail[2] = 0;
+	avail[3] = 0;
+	avail[4] = 0;
+	avail[5] = 0;
+	avail[6] = 0;
+	avail[7] = 0;
+	flags = *(DISEASE_FLAGS*) (entity + 0x2c);
+	if (flags.b4 == 0) {
+		avail[0] = 1;
+	}
+	if (flags.b8 == 0) {
+		avail[1] = 1;
+	}
+	if (flags.b12 == 0) {
+		avail[2] = 1;
+	}
+	if (flags.b14 == 0) {
+		avail[3] = 1;
+	}
+	if (flags.b17 == 0) {
+		avail[4] = 1;
+	}
+	if (flags.b20 == 0) {
+		avail[5] = 1;
+	}
+	if (flags.b23 == 0) {
+		avail[6] = 1;
+	}
+	if (flags.b25 == 0) {
+		avail[7] = 1;
+	}
+	i = gm_RandomMod(8) & 0xffff;
+	n = 8;
+	do {
+		if (avail[i] == 1) {
+			goto found;
+		}
+		n--;
+		i = (i + 1) % 8;
+	} while (n != 0);
+fail:
+	return 0;
+found:
+	if (i == -1) {
+		goto fail;
+	}
+	if (i >= 8) {
+		goto fail;
+	}
+	flags = *(DISEASE_FLAGS*) (entity + 0x2c);
+	id = i + 2;
+	if (gm_GetKindRecord(id, &s) == 0) {
+		goto fail;
+	}
+	r = gm_RandomMod(s.flags);
+	cost = ((float) r * s.value);
+	if (selectionOut != 0) {
+		*selectionOut = r != 0 ? id : 0;
+	}
+	if (r == 0) {
+		goto fail;
+	}
+	if (id == 2) {
+		flags.b4 = r;
+	}
+	else if (id == 3) {
+		flags.b8 = r;
+	}
+	else if (id == 4) {
+		flags.b12 = r;
+	}
+	else if (id == 5) {
+		flags.b14 = r;
+	}
+	else if (id == 6) {
+		flags.b17 = r;
+	}
+	else if (id == 7) {
+		flags.b20 = r;
+	}
+	else if (id == 8) {
+		flags.b23 = r;
+	}
+	else if (id == 9) {
+		flags.b25 = r;
+	}
+	v = flags;
+	cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &v);
+	cm_RequestChangeAttribute();
+	f = gm_ApplyEntityHealthDelta(*(unsigned short*) entity, -cost);
+	if (valueOut != 0) {
+		*valueOut = f;
+	}
+	return 1;
+}
+
+/* ADDRESS: GOLDDETL 0x004f3610 */
+/* ADDRESS: GOLDDE 0x00505440 */
+float gm_ApplyPlagueInfection(char* p)
+{
+	SeasonKindRecord s;
+	int r;
+	int flags;
+	int nf;
+
+	flags = *(int*) (p + 0x2c);
+	if (flags & 0xf) {
+		return flt_0_0;
+	}
+	if (!gm_GetKindRecord(1, &s)) {
+		return flt_0_0;
+	}
+	r = gm_RandomMod(s.flags);
+	if (r == 0) {
+		return flt_0_0;
+	}
+	nf = ((r ^ flags) & 0xf) ^ flags;
+	cm_BeginPacketFieldDelta(p, *(int*) (p + 4));
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &nf);
+	cm_RequestChangeAttribute();
+	return gm_ApplyEntityHealthDelta(*(unsigned short*) p, -(int) (r * s.value));
+}
+
+typedef struct ENTITY_DEFECT_WORD {
+	unsigned int reserved_low : 4;
+	unsigned int mode2 : 4;
+	unsigned int mode3 : 4;
+	unsigned int mode4 : 2;
+	unsigned int mode5 : 3;
+	unsigned int reserved_high : 15;
+} ENTITY_DEFECT_WORD;
+
+/* ADDRESS: GOLDTL 0x00508540 */
+/* ADDRESS: GOLDDETL 0x004f36c0 */
+/* ADDRESS: GOLDDE 0x005054f0 */
+int gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
+{
+	int avail[4];
+	int sel[4];
+	int r;
+	int left;
+	int mode;
+	int flags;
+	ENTITY_DEFECT_WORD encoded;
+	int value;
+	int amount;
+
+	avail[0] = 0;
+	avail[1] = 0;
+	avail[2] = 0;
+	avail[3] = 0;
+	sel[0] = 2;
+	sel[1] = 3;
+	sel[2] = 4;
+	sel[3] = 5;
+	flags = rec[0xb];
+	if ((flags & 0xf0) == 0) {
+		avail[0] = 1;
+	}
+	if ((flags & 0xf00) == 0) {
+		avail[1] = 1;
+	}
+	if ((flags & 0x3000) == 0) {
+		avail[2] = 1;
+	}
+	if ((flags & 0x1c000) == 0) {
+		avail[3] = 1;
+	}
+	r = gm_RandomMod(4);
+	left = 4;
+	do {
+		if (avail[r] == 1) {
+			break;
+		}
+		left--;
+		r = (r + 1) % 4;
+		if (left == 0) {
+			return 0;
+		}
+	} while (1);
+	if (r == -1) {
+		return 0;
+	}
+	mode = sel[r];
+	if (gm_GetKindRecord(mode, (SeasonKindRecord*) avail) == 0) {
+		return 0;
+	}
+	r = gm_RandomMod(((double) (unsigned int) avail[2] * 0.5));
+	if (r == 0) {
+		return 0;
+	}
+	amount = ((float) r * *(float*) &avail[1]);
+	memcpy(&encoded, rec + 0xb, sizeof(encoded));
+	if (mode == 2) {
+		encoded.mode2 = r;
+	}
+	else if (mode == 3) {
+		encoded.mode3 = r;
+	}
+	else if (mode == 4) {
+		encoded.mode4 = r;
+	}
+	else if (mode == 5) {
+		encoded.mode5 = r;
+	}
+	memcpy(&value, &encoded, sizeof(value));
+	cm_BeginPacketFieldDelta((char*) rec, rec[1]);
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &value);
+	cm_RequestChangeAttribute();
+	gm_ApplyEntityHealthDelta(*(short*) rec, -amount);
+	return mode;
+}
+
+typedef struct {
+	unsigned int b0 : 14;
+	unsigned int b14 : 3;
+	unsigned int b17 : 3;
+	unsigned int b20 : 3;
+	unsigned int b23 : 2;
+} AFFLICTION_FLAGS;
+
+/* Picks the first free animation slot from a random start, updates the four
+ * packed flags fields for the chosen slot and hands the record to the pool. */
+/* ADDRESS: GOLDTL 0x005086f0 */
+/* ADDRESS: GOLDDETL 0x004f3870 */
+/* ADDRESS: GOLDDE 0x005056a0 */
+unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext)
+{
+	int ids[4];
+	int avail[4];
+	AFFLICTION_FLAGS flags;
+	AFFLICTION_FLAGS v;
+	int id;
+	int i;
+	int n;
+	int value;
+
+	avail[0] = 0;
+	avail[1] = 0;
+	avail[2] = 0;
+	avail[3] = 0;
+	ids[0] = 5;
+	ids[1] = 6;
+	ids[2] = 7;
+	ids[3] = 8;
+	flags = *(AFFLICTION_FLAGS*) ((char*) objectContext + 0x2c);
+	if (flags.b14 == 0) {
+		avail[0] = 1;
+	}
+	if (flags.b17 == 0) {
+		avail[1] = 1;
+	}
+	if (flags.b20 == 0) {
+		avail[2] = 1;
+	}
+	if (flags.b23 == 0) {
+		avail[3] = 1;
+	}
+	i = gm_RandomMod(4) & 0xffff;
+	n = 4;
+	while (1) {
+		if (avail[i] == 1) {
+			break;
+		}
+		n--;
+		i = (i + 1) % 4;
+		if (n == 0) {
+			return 0;
+		}
+	}
+	if (i == -1) {
+		return 0;
+	}
+	id = ids[i];
+	if (gm_GetKindRecord(id, (SeasonKindRecord*) avail) == 0) {
+		return 0;
+	}
+	value = gm_RandomMod(((double) (unsigned int) avail[2] * 0.5)) & 0xffff;
+	if (value == 0) {
+		return 0;
+	}
+	n = ((float) value * *(float*) &avail[1]);
+	flags = *(AFFLICTION_FLAGS*) ((char*) objectContext + 0x2c);
+	/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+	if (id == 5) {
+		flags.b23 = value;
+	}
+	else if (id == 6) {
+		flags.b17 = value;
+	}
+	else if (id == 7) {
+		flags.b20 = value;
+	}
+	else if (id == 8) {
+		flags.b23 = value;
+	}
+	v = flags;
+	cm_BeginPacketFieldDelta((char*) objectContext, ((ENTITY_SLOT*) objectContext)->entity_id.s32);
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &v);
+	cm_RequestChangeAttribute();
+	gm_ApplyEntityHealthDelta(*objectContext, -n);
+	return id;
+}
+
+/* ADDRESS: GOLDDETL 0x004f3a10 */
+/* ADDRESS: GOLDDE 0x00505840 */
+int gm_CureRandomAffliction(char* o)
+{
+	int has[8];
+	unsigned int flags;
+	unsigned int f;
+	int result;
+	int i;
+	int k;
+	int idx;
+
+	result = 0;
+	has[0] = 0;
+	has[1] = 0;
+	has[2] = 0;
+	has[3] = 0;
+	has[4] = 0;
+	has[5] = 0;
+	has[6] = 0;
+	has[7] = 0;
+	if ((*(unsigned int*) (o + 0x2c) & 0xf0) > 0) {
+		has[0] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0xf00) > 0) {
+		has[1] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0x3000) > 0) {
+		has[2] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0x1c000) > 0) {
+		has[3] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0xe0000) > 0) {
+		has[4] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0x700000) > 0) {
+		has[5] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0x1800000) > 0) {
+		has[6] = 1;
+	}
+	if ((*(unsigned int*) (o + 0x2c) & 0x1e000000) > 0) {
+		has[7] = 1;
+	}
+	i = gm_RandomMod(8);
+	idx = -1;
+	for (k = 8; k != 0;) {
+		if (has[i] == 1) {
+			idx = i;
+			break;
+		}
+		k--;
+		i = (i + 1) % 8;
+	}
+	if (idx == -1) {
+		return 0;
+	}
+	f = *(unsigned int*) (o + 0x2c);
+	if (idx == 0) {
+		f &= ~0xf0;
+		result = 2;
+	}
+	else if (idx == 1) {
+		f &= ~0xf00;
+		result = 3;
+	}
+	else if (idx == 2) {
+		f &= ~0x3000;
+		result = 4;
+	}
+	else if (idx == 3) {
+		f &= ~0x1c000;
+		result = 5;
+	}
+	else if (idx == 4) {
+		f &= ~0xe0000;
+		result = 6;
+	}
+	else if (idx == 5) {
+		f &= ~0x700000;
+		result = 7;
+	}
+	else if (idx == 6) {
+		f &= ~0x1800000;
+		result = 8;
+	}
+	else if (idx == 7) {
+		f &= ~0x1e000000;
+		result = 9;
+	}
+	flags = f;
+	cm_BeginPacketFieldDelta(o, *(int*) (o + 4));
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
+	cm_RequestChangeAttribute();
+	return result;
+}
+
+/* ADDRESS: GOLDDETL 0x004f3ba0 */
+/* ADDRESS: GOLDDE 0x005059d0 */
+int gm_ConsumeRandomEntitySlotBit(ENTITY_SLOT* o)
+{
+	int has[4];
+	unsigned int flags;
+	unsigned int f;
+	int result;
+	int i;
+	int k;
+	int idx;
+
+	result = 0;
+	has[0] = 0;
+	has[1] = 0;
+	has[2] = 0;
+	has[3] = 0;
+	if ((o->affliction_flags.u32 & 0xf0) > 0) {
+		has[0] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0xf00) > 0) {
+		has[1] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0x3000) > 0) {
+		has[2] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0x1c000) > 0) {
+		has[3] = 1;
+	}
+	i = gm_RandomMod(4);
+	idx = -1;
+	for (k = 4; k != 0;) {
+		if (has[i] == 1) {
+			idx = i;
+			break;
+		}
+		k--;
+		i = (i + 1) % 4;
+	}
+	if (idx == -1) {
+		return 0;
+	}
+	f = o->affliction_flags.u32;
+	if (idx == 0) {
+		f &= ~0xf0;
+		result = 2;
+	}
+	else if (idx == 1) {
+		f &= ~0xf00;
+		result = 3;
+	}
+	else if (idx == 2) {
+		f &= ~0x3000;
+		result = 4;
+	}
+	else if (idx == 3) {
+		f &= ~0x1c000;
+		result = 5;
+	}
+	flags = f;
+	cm_BeginPacketFieldDelta((char*) o, o->entity_id.s32);
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
+	cm_RequestChangeAttribute();
+	return result;
+}
+
+/* ADDRESS: GOLDDETL 0x004f3ca0 */
+/* ADDRESS: GOLDDE 0x00505ad0 */
+int gm_ClearRandomSicknessBit(ENTITY_SLOT* o)
+{
+	int has[4];
+	unsigned int flags;
+	unsigned int f;
+	int result;
+	int i;
+	int k;
+	int idx;
+
+	result = 0;
+	has[0] = 0;
+	has[1] = 0;
+	has[2] = 0;
+	has[3] = 0;
+	if ((o->affliction_flags.u32 & 0xe0000) > 0) {
+		has[0] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0x700000) > 0) {
+		has[1] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0x1800000) > 0) {
+		has[2] = 1;
+	}
+	if ((o->affliction_flags.u32 & 0xf00) > 0) {
+		has[3] = 1;
+	}
+	i = gm_RandomMod(4);
+	idx = -1;
+	for (k = 4; k != 0;) {
+		if (has[i] == 1) {
+			idx = i;
+			break;
+		}
+		k--;
+		i = (i + 1) % 4;
+	}
+	if (idx == -1) {
+		return 0;
+	}
+	f = o->affliction_flags.u32;
+	if (idx == 0) {
+		f &= ~0xe0000;
+		result = 6;
+	}
+	else if (idx == 1) {
+		f &= ~0x700000;
+		result = 7;
+	}
+	else if (idx == 2) {
+		f &= ~0x1800000;
+		result = 8;
+	}
+	else if (idx == 3) {
+		f &= ~0xf00;
+		result = 3;
+	}
+	flags = f;
+	cm_BeginPacketFieldDelta((char*) o, o->entity_id.s32);
+	cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
+	cm_RequestChangeAttribute();
+	return result;
+}
+#endif /* !REBREW_SERVER */
+
 /* Client-only (TL 0x508c30, discarded): fills arr with 0..n-1 and swaps n/2 + max(n/4, 1) random
  * distinct pairs. */
+/* ADDRESS: GOLDTL 0x00508c30 */
+/* ADDRESS: GOLDDETL 0x004f3db0 */
+/* ADDRESS: GOLDDE 0x00505be0 */
 void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 {
 	unsigned char i;
@@ -8366,7 +9299,6 @@ void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 		}
 	}
 }
-#endif
 
 /* Generates a random stat modifier. Produces a random
  * delta value for stat variation during entity creation
@@ -8892,7 +9824,6 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	void cm_SendCopyEntityData(void*);
 	int gm_SumTreasury(char*);
 	int gm_CalcPersonWealth(unsigned short);
-	int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, void*);
 	void cm_RequestChangeAttribute(void);
 	void io_FormatTextBuffer(char*, int, ...);
 	void he_PostEntityMessage(int, int, int, int, int, char*);
@@ -11999,6 +12930,23 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 		}
 	}
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x0050cd40 */
+/* ADDRESS: GOLDTL 0x005101e0 */
+/* ADDRESS: GOLDDETL 0x004faeb0 */
+/* ADDRESS: GOLDDE 0x0050cd40 */
+float gm_GetHireWage(unsigned char* p, int k, int a, int b)
+{
+	int c;
+
+	c = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[k].category);
+	if (c != 10 && c != 11 && c != 12) {
+		return gm_GetTypeWageBase(p, k, a, b) * 3.0f;
+	}
+	return gm_GetTypeWageBase(p, k, a, b) * 9.0f;
+}
+#endif /* !REBREW_SERVER */
 #undef DIAGRAM_FORM_STRIDE
 #undef INIT_DEP_WIN
 #endif /* !REBREW_SERVER */
