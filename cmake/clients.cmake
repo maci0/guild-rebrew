@@ -156,8 +156,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/ai_LoadHistoricalDfn.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleSystem.c
     src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c
-    src/Develop/Units/d3/d3_CreateParticleSystem.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
     src/Develop/Units/d2.v1/d2_RunMissionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c
@@ -299,8 +297,6 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c
     src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c
-    src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3sm_Destroy.c
     src/Develop/Units/d3/d3sm_FindNearestValidCell.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c

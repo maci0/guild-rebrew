@@ -1900,12 +1900,16 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_alloc_client_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_participant_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_credits_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_move_object_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_production_order_cmd.h"
 #include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
+#include "Develop/DieGildeAddOn/game/client_table_names.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/route_point.h"
@@ -1920,10 +1924,14 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/net/net.h"
 #include "Develop/client_types.h"
 
+#include <stdlib.h>
 #include <string.h>
 #endif
 
@@ -1931,6 +1939,7 @@ void nt_Disconnect(void);
 void cm_RequestSysMessage(char kind, char* data);
 extern int cm_StagedRawPacketLen;
 extern void main_RunGameLoop(int skipBuildingInit);
+int gm_CompareGameTime(pos14_7f4c00* first_time, pos14_7f4c00* second_time);
 #endif
 
 #if !defined(REBREW_SERVER)
@@ -3583,9 +3592,283 @@ void cm_SendCopyEntityData(char* packet)
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
+#define RAW_PACKET_ALLOC_TAG "tmp"
+#define RAW_PACKET_ALLOC_TAG "tmp"
+/* ADDRESS: GOLD 0x004c4bc0 */
+/* ADDRESS: GOLDTL 0x004c5580 */
+/* ADDRESS: GOLDDETL 0x004b2f40 */
+/* ADDRESS: GOLDDE 0x004c4bc0 */
+int cm_SendRawEntityPacket(char* rec, int size, char* src)
+{
+	char tmp[0x9c];
+	char* p;
+
+	tmp[0] = 0x1c;
+	if (gm_LookupEntityRecordById(*(int*) (rec + 8)) == 0) {
+		return -1;
+	}
+	p = m_alloc(size + 0xf8, RAW_PACKET_ALLOC_TAG);
+	memcpy(p, rec, 0xf8);
+	memcpy(p + 0xf8, src, size);
+	cm_StageRawPacketPayload(size + 0xf8, p);
+	m_FreeTracked(p);
+	return cm_EnqueueClientPacket((struct pkt99*) tmp);
+}
+
 #endif
 
 #if !defined(REBREW_SERVER)
+typedef struct {
+	short words[7];
+} stamp14;
+/* ADDRESS: GOLD 0x004c4c60 */
+/* ADDRESS: GOLDTL 0x004c5620 */
+/* ADDRESS: GOLDDETL 0x004b2fe0 */
+/* ADDRESS: GOLDDE 0x004c4c60 */
+int cm_SendSetHE(char mode, unsigned char* action_record)
+{
+	char packet[0x9c];
+
+	packet[0] = 0x1d;
+	*(int*) (packet + 0x10) = *(int*) (action_record + 4);
+	*(stamp14*) (packet + 0x14) = *(stamp14*) (action_record + 0x44);
+	*(stamp14*) (packet + 0x22) = *(stamp14*) (action_record + 0x52);
+	*(stamp14*) (packet + 0x30) = *(stamp14*) (action_record + 0x60);
+	packet[0x3e] = mode;
+	strcpy(packet + 0x3f, he_ActionNames[*action_record]);
+	cm_StageRawPacketPayload(0xa0, action_record + 0xac);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE)
+#define CM_GAME_CLOCK ((pos14_7f4c00*) &gm_CurrentYear)
+#else
+#define CM_GAME_CLOCK (&gm_GameTime)
+#endif
+/* ADDRESS: GOLD 0x004c4d40 */
+/* ADDRESS: GOLDTL 0x004c5700 */
+/* ADDRESS: GOLDDETL 0x004b30c0 */
+/* ADDRESS: GOLDDE 0x004c4d40 */
+int cm_RequestUpdateGameTime(pos14_7f4c00* stamp)
+{
+	char buf[0x9c];
+
+	if (gm_CompareGameTime(stamp, CM_GAME_CLOCK) == 0) {
+		return -1;
+	}
+	buf[0] = 0x1e;
+	*(int*) (buf + 0x10) = stamp->a;
+	*(int*) (buf + 0x14) = stamp->b;
+	*(int*) (buf + 0x18) = stamp->c;
+	*(short*) (buf + 0x1c) = stamp->d;
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x004c5770 */
+void cm_RequestExitToFrameLoop(void)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x1f;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+#pragma intrinsic(memcpy, memset)
+/* ADDRESS: GOLD 0x004c4db0 */
+/* ADDRESS: GOLDTL 0x004c5790 */
+/* ADDRESS: GOLDDETL 0x004b3130 */
+/* ADDRESS: GOLDDE 0x004c4db0 */
+void cm_RequestSysMessage(char kind, char* data)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_SYS_MESSAGE;
+	buf[0x10] = kind;
+	if (data != 0) {
+		memcpy(buf + 0x11, data, 0x7c);
+	}
+	cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c4e00 */
+/* ADDRESS: GOLDTL 0x004c57e0 */
+/* ADDRESS: GOLDDETL 0x004b3180 */
+/* ADDRESS: GOLDDE 0x004c4e00 */
+void cm_RequestKillSpieler(int entityId, int flag)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_KILL_SPIELER;
+	*(int*) (buf + 0x10) = entityId;
+	*(int*) (buf + 0x14) = flag;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+#endif
+
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE)
+extern int cm_NextCrimeId;
+#define cm_LastCrimeId cm_NextCrimeId
+#endif
+/* ADDRESS: GOLD 0x004c4e40 */
+/* ADDRESS: GOLDTL 0x004c5820 */
+/* ADDRESS: GOLDDETL 0x004b31c0 */
+/* ADDRESS: GOLDDE 0x004c4e40 */
+int cm_SendAddStraftat(void* crimeRecord)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ADD_STRAFTAT;
+	memcpy(buf + 0x10, crimeRecord, 0x2d);
+	*(int*) (buf + 0x10) = cm_LastCrimeId;
+	*(int*) (buf + 0x35) = 1;
+	*(int*) (buf + 0x39) = rand();
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+#if defined(REBREW_SERVERDE)
+#undef cm_LastCrimeId
+#endif
+
+#endif
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLD 0x004c4e90 */
+/* ADDRESS: GOLDTL 0x004c5870 */
+/* ADDRESS: GOLDDETL 0x004b3210 */
+/* ADDRESS: GOLDDE 0x004c4e90 */
+int cm_SendRemoveStraftat(int crime_id, int entity_id)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x23;
+	*(int*) (buf + 0x10) = crime_id;
+	*(int*) (buf + 0x14) = entity_id;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4ed0 */
+/* ADDRESS: GOLDTL 0x004c58b0 */
+/* ADDRESS: GOLDDETL 0x004b3250 */
+/* ADDRESS: GOLDDE 0x004c4ed0 */
+void cm_RequestLinkEvidence(int evidenceKey, int ownerId)
+{
+	char buf[0x9c];
+	CM_LINK_EVIDENCE_CMD* packet;
+
+	packet = (CM_LINK_EVIDENCE_CMD*) buf;
+	packet->command_id = 0x24;
+	packet->owner_id = ownerId;
+	packet->key = evidenceKey;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4f10 */
+/* ADDRESS: GOLDTL 0x004c58f0 */
+/* ADDRESS: GOLDDETL 0x004b3290 */
+/* ADDRESS: GOLDDE 0x004c4f10 */
+void cm_RequestClearEvidenceLink(int key, int owner, int unused)
+{
+	CM_CLEAR_EVIDENCE_LINK_CMD buf;
+
+	buf.owner_id = owner;
+	buf.pad_0[0] = 0x25;
+	buf.key = key;
+	*(int*) buf.pad_18 = unused;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) &buf);
+}
+
+/* ADDRESS: GOLD 0x004c4f50 */
+/* ADDRESS: GOLDTL 0x004c5930 */
+/* ADDRESS: GOLDDETL 0x004b32d0 */
+/* ADDRESS: GOLDDE 0x004c4f50 */
+int cm_RequestSendCutInfo(int playerId, int cutsceneId)
+{
+	char buf[0x19c];
+
+	buf[0] = 0x26;
+	*(int*) (buf + 0x10) = playerId;
+	*(int*) (buf + 0x14) = cutsceneId;
+	sprintf(buf + 0x9c, "cm_RequestSendCutInfo(): PlayerId:%i Time:%i", playerId, gm_GameTicks);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c5980 */
+/* ADDRESS: GOLDDETL 0x004b3320 */
+/* ADDRESS: GOLD 0x004c4fa0 */
+/* ADDRESS: GOLDDE 0x004c4fa0 */
+int cm_EnqueueStagedPacket(void* data)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_ALLOC_CUTSCENE;
+	cm_StageRawPacketPayload(0x114, data);
+	return cm_EnqueueClientPacket((struct pkt99*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c59b0 */
+void cm_RequestCreateCutscene(void* source)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x28;
+	cm_StageRawPacketPayload(0x114, source);
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c59e0 */
+int cm_RequestAddCutsceneParticipant(int cutscene_id, int participant_id)
+{
+	char buf[0x9c];
+
+	buf[0] = 0x29;
+	*(int*) (buf + 0x10) = cutscene_id;
+	*(int*) (buf + 0x14) = participant_id;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c4fd0 */
+/* ADDRESS: GOLDTL 0x004c5a20 */
+/* ADDRESS: GOLDDETL 0x004b3350 */
+/* ADDRESS: GOLDDE 0x004c4fd0 */
+void cm_RequestRemoveCutsceneParticipant(int cutsceneId, int participantId)
+{
+	char buf[0x9c];
+	CM_CUTSCENE_PARTICIPANT_CMD* buf_record = (CM_CUTSCENE_PARTICIPANT_CMD*) buf;
+
+	buf[0] = 0x2a;
+	buf_record->cutscene_id = cutsceneId;
+	buf_record->participant_id = participantId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5010 */
+/* ADDRESS: GOLDTL 0x004c5a60 */
+/* ADDRESS: GOLDDETL 0x004b3390 */
+/* ADDRESS: GOLDDE 0x004c5010 */
+void cm_SendRemoveLinkedObject(int entityId, int slotKind, int nodeId)
+{
+	char buf[0x9c];
+
+	buf[0] = cmdt_REMOVE_LINKED_OBJECT;
+	*(int*) (buf + 0x10) = entityId;
+	*(int*) (buf + 0x14) = slotKind;
+	*(int*) (buf + 0x18) = nodeId;
+	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
 /* ADDRESS: GOLD 0x004c5260 */
 /* ADDRESS: GOLDTL 0x004c5d20 */
 /* ADDRESS: GOLDDETL 0x004b35e0 */
@@ -3769,16 +4052,6 @@ int cm_ValidateGeneric();
 int cm_ChkElectionOrTrade();
 int cm_ChkJoinLeaveElection();
 int cm_ChkCutsceneReady();
-
-#if defined(REBREW_SERVERDE)
-/* Keep the German server packet implementations in their native translation-unit order. */
-/* clang-format off */
-#include "cm_SendRawEntityPacket.c"
-#include "cm_RequestUpdateGameTime.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_RequestSysMessage.c"
-#include "cm_SendAddStraftat.c"
-/* clang-format on */
-#endif
 
 #if defined(REBREW_SERVER)
 int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
