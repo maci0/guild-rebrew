@@ -21,6 +21,8 @@ HEAD_SET gm_PortraitHeadSets[8];
 
 /* ADDRESS: GOLDTL 0x004fda30 */
 /* ADDRESS: GOLDDETL 0x004e9560 */
+/* ADDRESS: GOLD 0x004fb390 */
+/* ADDRESS: GOLDDE 0x004fb390 */
 HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 {
 	HEAD_SET* headSet;

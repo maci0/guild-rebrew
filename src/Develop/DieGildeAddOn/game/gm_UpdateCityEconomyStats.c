@@ -4,10 +4,14 @@
 /* clang-format on */
 extern char gm_LastCityPopTime[];
 
-typedef struct { unsigned short words[7]; } CityTime14;
+typedef struct {
+	unsigned short words[7];
+} CityTime14;
 
 /* ADDRESS: GOLDTL 0x004fb4e0 */
 /* ADDRESS: GOLDDETL 0x004e71f0 */
+/* ADDRESS: GOLD 0x004f9020 */
+/* ADDRESS: GOLDDE 0x004f9020 */
 void gm_UpdateCityEconomyStats(char* a)
 {
 	int count;

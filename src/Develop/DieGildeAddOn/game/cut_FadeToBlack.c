@@ -1,10 +1,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#ifdef REBREW_GOLD
+extern int cut_SkipMode;
+#endif
+
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(int, int);
 
+/* ADDRESS: GOLDTL 0x004e48b0 */
 /* ADDRESS: GOLDDETL 0x004d1250 */
+/* ADDRESS: GOLD 0x004e3060 */
+/* ADDRESS: GOLDDE 0x004e3060 */
 void cut_FadeToBlack(void)
 {
 	if (cut_SkipMode == 0) {

@@ -3532,7 +3532,7 @@ built_va = "0x61fd44"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x007603a0"]
-file = "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c"
+file = "src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c"
 name = "ch_ContextCharacters"
 kind = "GLOBAL"
 type = "char*[32]"
@@ -3540,8 +3540,9 @@ size = 128
 section = ".data"
 storage_kind = "object"
 note = "Declaration-only 32-pointer output-table view in the physical .data zero-filled virtual tail. Gold 0x004d0a30 clears all 128 bytes, fills at most 31 entries, and independently agrees with seven native users. Storage owner and containing backing allocation unresolved; no C definition/native linker symbol invented. Evidence: .scratch/goal-tl-callee-identities/{Gold-list-audit,Gold-output-users}.json."
-updated_by = "data"
-updated_at = "2026-12-19T03:16:16+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c"
 
 ["GOLD.0x007603a0".verification]
 status = "DISPLACED"
@@ -4107,7 +4108,7 @@ built_va = "0x61f780"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00930600"]
-file = "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c"
+file = "src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c"
 name = "gm_SmallEntityTable"
 kind = "GLOBAL"
 type = "char[17280]"
@@ -4115,8 +4116,9 @@ size = 17280
 section = ".data"
 storage_kind = "object"
 note = "Declaration-only accessed view: Gold 0x004d0a30 scans exactly 32 records with 0x21c stride; native endpoints 0x930784 and 0x934b04 include the 0x184 reference field. Physical .data zero-filled virtual tail. Native storage owner and containing backing allocation remain unresolved; no C storage is added. Different from the TL 768-slot world table. Complete typed/native proof: .scratch/goal-tl-callee-identities/Gold-list-audit.json."
-updated_by = "data"
-updated_at = "2026-12-19T03:16:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:10+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c"
 
 ["GOLD.0x00930600".verification]
 status = "DISPLACED"
@@ -161838,44 +161840,48 @@ updated_by = "data"
 updated_at = "2026-12-23T02:01:16+00:00"
 
 ["GOLD.0x006f1bb0"]
-file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 name = "gm_HeadSetRotationIdx"
 kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T07:39:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:18+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
 
 ["GOLDDE.0x006f1bb0"]
-file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 name = "gm_HeadSetRotationIdx"
 kind = "DATA"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T07:39:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:18+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
 
 ["GOLD.0x0091ac40"]
-file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 name = "gm_PortraitHeadSets"
 kind = "DATA"
 type = "HEAD_SET[8]"
 size = 544
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T07:39:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:18+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
 
 ["GOLDDE.0x0091ac40"]
-file = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
 name = "gm_PortraitHeadSets"
 kind = "DATA"
 type = "HEAD_SET[8]"
 size = 544
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-23T07:39:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-24T18:21:18+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c"
 
 ["GOLD.0x00935a00"]
 type = "Slot4cf450[32]"

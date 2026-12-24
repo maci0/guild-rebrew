@@ -34,7 +34,16 @@ char* m_alloc(int, char*);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 void m_FreeTracked(void*);
 
+#if defined(REBREW_GOLD)
+/* Native Gold script table, scratch debug lines and script ID counter. */
+#define evt_NormalizeDebugOffsets ((int*) ((char*) evt_GfxScriptStack + 0x80))
+#endif
+
+/* Inferred name: loads and normalizes a VFS script resource. */
+/* ADDRESS: GOLDTL 0x00426d50 */
 /* ADDRESS: GOLDDETL 0x00421820 */
+/* ADDRESS: GOLD 0x00428530 */
+/* ADDRESS: GOLDDE 0x00428530 */
 Script* evt_LoadScript(char* name)
 {
 	void* f;
@@ -51,8 +60,9 @@ Script* evt_LoadScript(char* name)
 		ReportMessage(msg);
 		return 0;
 	}
+	sc = (Script*) evt_ScriptSlots;
 	for (i = 0; i < 0x80; i++) {
-		if (((Script*) evt_ScriptSlots)[i].name[0] == 0) {
+		if (sc[i].name[0] == 0) {
 			break;
 		}
 	}
@@ -66,7 +76,7 @@ Script* evt_LoadScript(char* name)
 		return 0;
 	}
 	evt_LoadedScriptLen = i;
-	sc = &((Script*) evt_ScriptSlots)[i];
+	sc = &sc[i];
 	tmp = m_alloc(0xfa01, "ect_LoadScript:tmp");
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
 	memset(out, 0, 0xfa01);

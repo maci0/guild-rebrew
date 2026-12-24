@@ -258,6 +258,49 @@ if(REBREW_BUILD_GOLD)
   # former d3_ClearSoftwareViewport slot.
   rebrew_gold_source_before(src/Develop/Units/dd_vesa/dd_Dd_vesa.c
     src/Develop/Units/d3/d3_CloneObject.c)
+  # Gold copies folded into the T&L files; each keeps the former Gold slot.
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c
+    src/Develop/Units/vfs/txt_LoadTextDefinitionList.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_CollectTransporterDummies.c
+    src/Develop/Units/d3/d3_CollectUnusedSceneObjects.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/main_ClearStartupBuffer.c
+    src/Develop/Units/d2.v1/d2_ClearOverlaySprites.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/main_GetLanguage.c
+    src/Develop/Units/Error/Error.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ch_FreeMap.c
+    src/Develop/DieGildeAddOn/game/main_GetLanguage.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_GetGedichtCount.c
+    src/Develop/DieGildeAddOn/game/ch_FreeMap.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/main_PumpWindowMessages.c
+    src/Develop/DieGildeAddOn/game/main_ExitToFrameHandler.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_StartLagerErweitern.c
+    src/Develop/DieGildeAddOn/game/he_ScheduleDelayedAction.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_StartNecromancerFog.c
+    src/Develop/DieGildeAddOn/game/he_ClearActivePlayerActions.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gv_FindEntityGraveSlot.c
+    src/Develop/DieGildeAddOn/game/gv_FindLowestCostSlot.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c
+    src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c
+    src/Develop/DieGildeAddOn/game/gm_LookupSlot170ByKey.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CalcEntityFlatDistance.c
+    src/Develop/DieGildeAddOn/game/gm_GetCitySkillAverage.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c
+    src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/evt_EnterFunction.c
+    src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c)
+  rebrew_gold_source_before(src/Develop/Units/Msx/KillSampleBank.c
+    src/Develop/DieGildeAddOn/game/ecmd_LoadScene.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/StopScript.c
+    src/Develop/DieGildeAddOn/game/ecmd_GetSubObjectHandle.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_FadeToBlack.c
+    src/Develop/DieGildeAddOn/game/cut_WaitForPendingScripts.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/cut_RefreshCombatContextCharacters.c
+    src/Develop/DieGildeAddOn/game/ch_CopyMapBounds.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c
+    src/Develop/DieGildeAddOn/game/amt_TriggerOfficeActionByType.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c
+    src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

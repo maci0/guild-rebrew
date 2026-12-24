@@ -5,6 +5,8 @@
 
 /* ADDRESS: GOLDTL 0x004bbd50 */
 /* ADDRESS: GOLDDETL 0x004a9ca0 */
+/* ADDRESS: GOLD 0x004bb840 */
+/* ADDRESS: GOLDDE 0x004bb840 */
 void gm_FreeAmbientAnimalSlots(void)
 {
 	if (gm_AmbientAnimals != 0) {

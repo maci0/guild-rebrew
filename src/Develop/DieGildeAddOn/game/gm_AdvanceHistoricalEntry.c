@@ -9,6 +9,8 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 
 /* ADDRESS: GOLDTL 0x004adfe0 */
 /* ADDRESS: GOLDDETL 0x0049c320 */
+/* ADDRESS: GOLD 0x004adec0 */
+/* ADDRESS: GOLDDE 0x004adec0 */
 void gm_AdvanceHistoricalEntry(void)
 {
 	int i;
