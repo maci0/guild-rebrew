@@ -84,7 +84,7 @@ void hst_ParseText_Real(int out, int src)
 		c = *scan;
 		if (c == '[') {
 			if (open != 0) {
-				sprintf(msg, (char*) ((int) &hst_HistoryTextBase + 0xe88), src - hst_HistoryTextBase);
+				sprintf(msg, "hst_ParseText_Real() failed: Syntax Error in Label %i", src - hst_HistoryTextBase);
 				return;
 			}
 			open = scan;
@@ -92,7 +92,7 @@ void hst_ParseText_Real(int out, int src)
 		}
 		else if (c == '#') {
 			if (open == 0 || hash != 0) {
-				sprintf(msg, (char*) ((int) &hst_HistoryTextBase + 0xe88), src - hst_HistoryTextBase);
+				sprintf(msg, "hst_ParseText_Real() failed: Syntax Error in Label %i", src - hst_HistoryTextBase);
 				return;
 			}
 			hash = scan;
@@ -100,7 +100,7 @@ void hst_ParseText_Real(int out, int src)
 		}
 		else if (c == ']') {
 			if (open == 0 || hash == 0) {
-				sprintf(msg, (char*) ((int) &hst_HistoryTextBase + 0xe88), src - hst_HistoryTextBase);
+				sprintf(msg, "hst_ParseText_Real() failed: Syntax Error in Label %i", src - hst_HistoryTextBase);
 				return;
 			}
 			memmove(hash, scan + 1, strlen(scan + 1) + 1);
