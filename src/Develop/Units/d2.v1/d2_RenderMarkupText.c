@@ -1,1195 +1,888 @@
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/client_types.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
+
+/* The two client generations share one source: the Gold clients keep window and control geometry in words, the
+ * T&L clients in ints. */
+#if defined(REBREW_GOLD)
+#define MARKUP_BUTTON_IMAGE "_BUTTON_RED"
+#define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 0x2e))
+#define MARKUP_DEFAULT_FONT d2_DefaultFontId
+#define MARKUP_SPECIAL_ICON 0
+#define MARKUP_EQUALIZE_BUTTONS d2_EqualizeWindowButtonWidths
+/* The definitions take ints; the callers pass words. */
+#define MARKUP_ADD_TEXT ((int (*)(short, short, char*, int)) d2_AppendWindowText)
+#define MARKUP_RESIZE ((void (*)(short, short, int)) d2_ResizeWindow)
+#define MARKUP_SET_FIELD_TEXT d2_SetFieldEntryText
+#else
+#define MARKUP_BUTTON_IMAGE "_IMG"
+#define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 8))
+#define MARKUP_DEFAULT_FONT d2_DefaultFont
+#define MARKUP_SPECIAL_ICON 2
+#define MARKUP_EQUALIZE_BUTTONS d2_NormalizeWindowButtonWidths
+#define MARKUP_ADD_TEXT d2_AddWindowText
+#define MARKUP_RESIZE d2_ResizeWindow
+#define MARKUP_SET_FIELD_TEXT d2_SetFieldTextId
+#endif
+
+#define MARKUP_WINDOW_FRAMED 0x4
+#define MARKUP_WINDOW_TITLE 0x8
+#define MARKUP_WINDOW_SCROLLBAR 0x20
+#define MARKUP_WINDOW_FIT_WIDTH 0x2000
+#define MARKUP_WINDOW_FIT_HEIGHT 0x4000
+#define MARKUP_COLOR_ENABLED 0x40
+#define MARKUP_MAX_RUNS 0x20
+
+/* SIZE 0x3 */
+typedef struct {
+	unsigned char red;
+	unsigned char green;
+	unsigned char blue;
+} D2_MARKUP_COLOR;
+
+/* SIZE 0x3c4 in the Gold clients, 0x3cc in the T&L clients */
+typedef struct {
+	int index;
+	D2_COORD x;
+	D2_COORD y;
+	D2_COORD width;
+	D2_COORD height;
+	int flags;
+	D2_COORD margin_left;
+	D2_COORD margin_right;
+	D2_COORD margin_top;
+	D2_COORD margin_bottom;
+	int* children;
+	D2_COORD count;
+	char unk_30[0xc];
+	char* text;
+	int state;
+	int unk_44[2];
+	int lines[0x7f];
+	int line_start;
+	int line_end;
+	int unk_250;
+	int limit;
+	int scroll;
+	char unk_25c[0x20];
+	int control;
+	char unk_280[0xc];
+	D2_COORD font;
+	int active;
+	int images[0x42];
+	char unk_39c[0x28];
+	int button_count;
+#if defined(REBREW_GOLD)
+	int unk_3c8[3];
+#else
+	int unk_3c8;
+#endif
+} D2_MARKUP_WINDOW;
+
+/* SIZE 0x10c */
+typedef struct {
+	char text[0x100];
+	D2_MARKUP_COLOR color;
+	int style;
+	D2_COORD width;
+} D2_MARKUP_TOKEN;
+
+/* SIZE 0x160 */
+typedef struct {
+	int unk_00[4];
+	int width;
+	char unk_14[0x18];
+	char text[0x108];
+	int control;
+	int font;
+	char unk_13c[0xc];
+	int id;
+	int label;
+	int digit;
+	char* cursor;
+	char unk_158[0x8];
+} D2_MARKUP_FIELD;
+
 extern char d2_InputFields[];
 extern char d2_MarkupTokens[];
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_MarkupRunCount;
 extern int d2_MarkupTextColor;
 extern int d2_WinIconsResourceId;
-extern char txt_TextRecords[][0x50];
-extern char* txt_TextEntries[];
-extern int crt_CtypeTablePtr;
-extern int crt_MbCurMax;
+extern int d2_MiscResourceId;
+extern int d2_HeadlineGoldBigResourceId;
 extern int d2_SuppressTextOutput;
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_SharedTempX;
+extern int d2_SharedTempY;
+extern int d2_DefaultFontSpaceWidth;
+extern char* d2_CurrentFontBank;
+extern char* txt_TextEntries[];
 
 int d2_FindResourceByName(const char* name);
 int d2_SelectFont(int font);
-int d2_MeasureTextWidth(const char* text, int font);
-void d2_PositionControl(short x, short y, int slot);
-void d2_SetClipRect(int left, int top, int right, int bottom);
-void d2_EqualizeWindowButtonWidths(int a1);
-int d2_AddElementToWindow(short x, short y, int image, int window);
-void d2_SetControlText(int img, char* text);
-int d2_AddWindowTextButton(int x, int y, int image, int table, int win);
-int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int index);
-int _isctype(int c, int type);
-
-/* These native entries have no active Gold source binding. */
-#define MARKUP_RESIZE ((void (*)(short, short, int)) d2_ResizeWindow)
-#define MARKUP_INPUT_ICON ((int (*)(int, int, int, int, int, int)) d2_AddWindowInputIcon)
-#define MARKUP_ITEMS ((D2_CONTROL_GOLD*) d2_Controls)
-#define MARKUP_MOVE d2_PositionControl
-#define MARKUP_FONT d2_SelectFont
-#define MARKUP_MEASURE d2_MeasureTextWidth
-#define MARKUP_BUTTON d2_AddWindowTextButton
-#define MARKUP_FIELD_TEXT d2_SetFieldEntryText
-#define MARKUP_APPEND(x, y, img, win) d2_AppendWindowText((x), (y), (char*) (img), (win))
-#define MARKUP_EDIT_TEXT(img, text) d2_SetEditControlText((img), (char*) (text))
-#define MARKUP_EQUALIZE d2_EqualizeWindowButtonWidths
-#define MARKUP_WINDOW(win) ((win) * 0x3c4 + ((int) d2_Windows))
-#define MARKUP_POS(slot, gold, tl) (*(short*) ((slot) + (gold)))
-#define MARKUP_COUNT(slot) (*(short*) ((slot) + 0x1c))
-#define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].gold)
-#define MARKUP_COORD(p, gold, tl) (*(short*) ((p) + (gold)))
-#define MARKUP_RECORD_WIDTH *(short*)
-#define MARKUP_DECORATION(y, x, surface)                                                                               \
-	d2_DrawSpriteFromSet((y), (x), (surface), d2_GetResourceData(d2_WinIconsResourceId), 5)
-#define MARKUP_X d2_SharedTempX
-#define MARKUP_Y d2_SharedTempY
-#define MARKUP_HEIGHT d2_FontHeight
-#define MARKUP_BANK d2_CurrentFontBank
-#define MARKUP_SCREEN_HEIGHT d2_ScreenHeight
-#define MARKUP_SCREEN_WIDTH d2_ViewportWidth
-#define MARKUP_GAP d2_DefaultFontSpaceWidth
-#define MARKUP_DEFAULT_FONT d2_DefaultFontId
-#define MARKUP_ICON_ID d2_MiscResourceId
-#define MARKUP_CTYPE (crt_CtypeTablePtr)
-#define MARKUP_MB_CUR_MAX (crt_MbCurMax)
-#define MARKUP_FILE_TABLE (*(int*) &d2_FileObjTable)
-#define MARKUP_RUNS (d2_MarkupRunCount)
-#define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
-#define MARKUP_COLOR (d2_MarkupTextColor)
-#define MARKUP_TEXT ((int) d2_MarkupTokens)
-#define MARKUP_TEXT_END ((int) d2_MarkupTokens + 0x2)
-#define MARKUP_RGB ((int) d2_MarkupTokens + 0x100)
-#define MARKUP_BLUE ((int) d2_MarkupTokens + 0x102)
-#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
-#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
-#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#define MARKUP_TAB_TEXT ((int) "M")
-#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
-#define MARKUP_IMAGE_TABLE ((int) "")
-#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
-#define MARKUP_FIELD_TEXT_BUFFER ((int) d2_InputFields + 0x2c)
-#define MARKUP_FIELD_CONTROL ((int) &d2_InputFields + 0x134)
-#define MARKUP_FIELD_FONT ((int) &d2_InputFields + 0x138)
-#define MARKUP_FIELD_ID ((int) &d2_InputFields + 0x148)
-#define MARKUP_FIELD_LABEL ((int) &d2_InputFields + 0x14c)
-#define MARKUP_FIELD_INDEX ((int) &d2_InputFields + 0x150)
-#define MARKUP_FIELD_CURSOR ((int) &d2_InputFields + 0x154)
-#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
-#define MARKUP_FONT_NAME "_FONT"
-#define MARKUP_IMAGE_NAME "_BUTTON_RED"
-#define MARKUP_FLAGS_OFFSET 0xc
-#define MARKUP_SOURCE_OFFSET 0x2c
-#define MARKUP_STATE_OFFSET 0x30
-#define MARKUP_CHILDREN_OFFSET 0x18
-#define MARKUP_SCROLL_OFFSET 0x248
-#define MARKUP_LIMIT_OFFSET 0x244
-#define MARKUP_LINE_START_OFFSET 0x238
-#define MARKUP_LINE_END_OFFSET 0x23c
-#define MARKUP_LINES_OFFSET 0x3c
-#define MARKUP_IMAGE_OFFSET 0x284
-#define MARKUP_NEXT_IMAGE_OFFSET 0x288
-#define MARKUP_CONTROL_ID_OFFSET 0x26c
-#define MARKUP_SEEN_COUNT_OFFSET 0x3b4
-#define MARKUP_SHORT_4 0x4
-#define MARKUP_SHORT_8 0x6
-#define MARKUP_SHORT_C 0x8
-#define MARKUP_SHORT_10 0xa
-#define MARKUP_FONT_HEIGHT_OFFSET 0x2e
-#define MARKUP_SPECIAL_ICON 0
-#define MARKUP_SKIP_ITEM(img) (*(int*) ((char*) &MARKUP_ITEMS[img] + 0x68))
-#define MARKUP_ITEM_CURSOR(img) (*(int*) ((char*) &MARKUP_ITEMS[img] + 0x7c))
-#define MARKUP_SKIP_OFFSET 0x68
-#define MARKUP_CHILD_INDEX childIndex
-#else
-#define d2_Controls d2_gui_legacy_pointer_declaration
-#define d2_GetResourceData d2_gui_legacy_resource_declaration
-#define d2_FileObjTable d2_gui_legacy_772500_declaration
-#include "Develop/Units/d2.v1/d2_gui.h"
-#undef d2_Controls
-#undef d2_GetResourceData
-#undef d2_FileObjTable
-extern char* d2_Controls;
-extern int d2_SharedTempX;
-extern int d2_SharedTempY;
-extern int d2_DefaultFontSpaceWidth;
-extern int d2_WinIconsResourceId;
-extern int d2_MiscResourceId;
-extern int d2_HeadlineGoldBigResourceId;
-extern int crt_CtypeTablePtr;
-extern int crt_MbCurMax;
-extern int d2_FileObjTable;
-extern char* d2_CurrentFontBank;
-extern int d2_MarkupRunCount;
-extern int d2_SuppressTextOutput;
-extern int d2_MarkupTextColor;
-
-int d2_FindResourceByName(char* name);
-void d2_SelectFont(int font);
 int d2_MeasureTextWidth(char* text, int font);
-void d2_PositionControl(int x, int y, int slot);
+void d2_PositionControl(D2_COORD x, D2_COORD y, int id);
 void d2_SetClipRect(int left, int top, int right, int bottom);
-void d2_DrawSpriteFromSet(int x, int y, int a0, int text);
-int d2_SetFieldTextId(int a, int b);
-int d2_AddElementToWindow(int x, int y, int img, int a1);
-void d2_SetControlText(int img, char* text);
-int d2_AddWindowText(int x, int y, int img, int a1);
-int d2_AddWindowTextButton(int x, int y, int resourceId, int text, int windowId);
-int _isctype(int c, int type);
-int d2_GetResourceData(int table, int index);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int image, int window);
+void d2_SetControlText(int id, char* text);
+int d2_AddWindowText(int x, int y, char* text, int win);
+int d2_AddWindowTextButton(int x, int y, int image, char* text, int win);
+int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int index);
+void d2_EqualizeWindowButtonWidths(int win);
+void d2_SetFieldTextId(int field, int text);
 
-#define MARKUP_RESIZE d2_ResizeWindow
-#define MARKUP_INPUT_ICON d2_AddWindowInputIcon
-#define MARKUP_ITEMS ((D2_CONTROL_TL*) d2_Controls)
-#define MARKUP_MOVE d2_PositionControl
-#define MARKUP_FONT d2_SelectFont
-#define MARKUP_MEASURE d2_MeasureTextWidth
-#define MARKUP_BUTTON d2_AddWindowTextButton
-#define MARKUP_FIELD_TEXT d2_SetFieldTextId
-#define MARKUP_APPEND(x, y, img, win) d2_AddWindowText((y), (x), (img), (win))
-#define MARKUP_EDIT_TEXT d2_SetEditControlText
-#define MARKUP_EQUALIZE d2_NormalizeWindowButtonWidths
-#define MARKUP_WINDOW(win) ((win) * 0x3cc + ((int) d2_Windows))
-#define MARKUP_POS(slot, gold, tl) (*(int*) ((slot) + (tl)))
-#define MARKUP_COUNT(slot) (*(int*) ((slot) + 0x2c))
-#define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].tl)
-#define MARKUP_COORD(p, gold, tl) (*(int*) ((p) + (tl)))
-#define MARKUP_RECORD_WIDTH *(int*)
-#define MARKUP_X d2_SharedTempX
-#define MARKUP_Y d2_SharedTempY
-#define MARKUP_HEIGHT d2_FontHeight
-#define MARKUP_BANK d2_CurrentFontBank
-#define MARKUP_SCREEN_HEIGHT d2_ScreenHeight
-#define MARKUP_SCREEN_WIDTH d2_ViewportWidth
-#define MARKUP_GAP d2_DefaultFontSpaceWidth
-#define MARKUP_DEFAULT_FONT d2_DefaultFont
-#define MARKUP_ICON_ID d2_MiscResourceId
-#define MARKUP_CTYPE crt_CtypeTablePtr
-#define MARKUP_MB_CUR_MAX crt_MbCurMax
-#define MARKUP_FILE_TABLE d2_FileObjTable
-#define MARKUP_RUNS d2_MarkupRunCount
-#define MARKUP_SKIP_DRAW d2_SuppressTextOutput
-#define MARKUP_COLOR d2_MarkupTextColor
-#define MARKUP_TEXT ((int) d2_MarkupTokens)
-#define MARKUP_TEXT_END ((int) txt_TextRecords + 0x19ae2)
-#define MARKUP_RGB ((int) txt_TextRecords + 0x19be0)
-#define MARKUP_BLUE ((int) txt_TextRecords + 0x19be2)
-#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
-#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
-#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#define MARKUP_TAB_TEXT ADDR_67D52C
-#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
-#define MARKUP_IMAGE_TABLE ((int) "")
-#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
-#define MARKUP_FIELD_TEXT_BUFFER ((int) txt_TextRecords + 0x3526c)
-#define MARKUP_FIELD_CONTROL ((int) &d2_InputFields + 0x134)
-#define MARKUP_FIELD_FONT ((int) txt_TextRecords + 0x35378)
-#define MARKUP_FIELD_ID ((int) &d2_InputFields + 0x148)
-#define MARKUP_FIELD_LABEL ((int) &d2_InputFields + 0x14c)
-#define MARKUP_FIELD_INDEX ((int) &d2_InputFields + 0x150)
-#define MARKUP_FIELD_CURSOR ((int) &d2_InputFields + 0x154)
-#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
-#define MARKUP_FONT_NAME "_FONT"
-#define MARKUP_IMAGE_NAME "_IMG"
-#define MARKUP_FLAGS_OFFSET 0x14
-#define MARKUP_SOURCE_OFFSET 0x3c
-#define MARKUP_STATE_OFFSET 0x40
-#define MARKUP_CHILDREN_OFFSET 0x28
-#define MARKUP_SCROLL_OFFSET 0x258
-#define MARKUP_LIMIT_OFFSET 0x254
-#define MARKUP_LINE_START_OFFSET 0x248
-#define MARKUP_LINE_END_OFFSET 0x24c
-#define MARKUP_LINES_OFFSET 0x4c
-#define MARKUP_IMAGE_OFFSET 0x294
-#define MARKUP_NEXT_IMAGE_OFFSET 0x298
-#define MARKUP_CONTROL_ID_OFFSET 0x27c
-#define MARKUP_SEEN_COUNT_OFFSET 0x3c4
-#define MARKUP_SHORT_4 0x4
-#define MARKUP_SHORT_8 0x8
-#define MARKUP_SHORT_C 0xc
-#define MARKUP_SHORT_10 0x10
-#define MARKUP_FONT_HEIGHT_OFFSET 8
-#define MARKUP_SPECIAL_ICON 2
-#define MARKUP_SKIP_ITEM(img) (MARKUP_ITEMS[img].value_078)
-#define MARKUP_ITEM_CURSOR(img) (MARKUP_ITEMS[img].payload.fields.value_08c)
-#define MARKUP_SKIP_OFFSET 0x78
-#define MARKUP_CHILD_INDEX zwischen
-#endif
+#define MARKUP_WINDOWS ((D2_MARKUP_WINDOW*) d2_Windows)
+#define MARKUP_CONTROLS ((D2_GUI_CONTROL*) d2_Controls)
+#define MARKUP_TOKENS ((D2_MARKUP_TOKEN*) d2_MarkupTokens)
+#define MARKUP_FIELDS ((D2_MARKUP_FIELD*) d2_InputFields)
+#define MARKUP_IMAGES ((D2_BILD_GROESSE*) d2_FileObjTable)
 
-/* Emits the run accumulated so far with the pen at (px, MARKUP_Y). */
-#define DRAW_RUN(last, px) d2_RenderMarkupLine(px, MARKUP_Y, run_arg, fenster, last, color, xr, yr)
+/* Emits the runs collected so far; last is 0 for a wrapped line. */
+#define DRAW_RUNS(last)                                                                                                \
+	d2_RenderMarkupLine(d2_SharedTempX, d2_SharedTempY, surface, window, last, align, line_left, line_right)
 
-/* Renders one element's text record: walks the text string, expands the
- * '%'/'$' markup through the switch below, word-wraps the token into the
- * glyph buffer and emits the runs through the draw helpers. */
+/* Lays out a window's text: expands the '%' and '$' markup, wraps the words into the run buffer and draws each
+ * line. The block fills are inline assembly because no MSVC 6 memset spelling emits their sequence
+ * (docs/handwritten-asm.md). */
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
-#define ADDR_67D52C ((int) "M")
 #endif
-#if defined(REBREW_GOLDDETL)
-#undef MARKUP_WINDOW
-#define MARKUP_WINDOW(win) ((win) * 0x3cc + ((int) d2_Windows))
-#undef MARKUP_TEXT
-#define MARKUP_TEXT ((int) d2_MarkupTokens)
-#undef MARKUP_TEXT_END
-#define MARKUP_TEXT_END ((int) d2_MarkupTokens + 0x2)
-#undef MARKUP_RGB
-#define MARKUP_RGB ((int) d2_MarkupTokens + 0x100)
-#undef MARKUP_BLUE
-#define MARKUP_BLUE ((int) d2_MarkupTokens + 0x102)
-#undef MARKUP_STYLE
-#define MARKUP_STYLE ((int) d2_MarkupTokens + 0x104)
-#undef MARKUP_WIDTH
-#define MARKUP_WIDTH ((int) d2_MarkupTokens + 0x108)
-#undef MARKUP_UNKNOWN_COMMAND
-#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
-#undef MARKUP_MISSING_BRACKET
-#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
-#undef MARKUP_IMAGE_TABLE
-#define MARKUP_IMAGE_TABLE ((int) "")
-#undef MARKUP_FIELD_WIDTH
-#define MARKUP_FIELD_WIDTH ((int) d2_InputFields + 0x10)
-#undef MARKUP_FIELD_TEXT_BUFFER
-#define MARKUP_FIELD_TEXT_BUFFER ((int) d2_InputFields + 0x2c)
-#undef MARKUP_FIELD_CONTROL
-#define MARKUP_FIELD_CONTROL ((int) d2_InputFields + 0x134)
-#undef MARKUP_FIELD_FONT
-#define MARKUP_FIELD_FONT ((int) d2_InputFields + 0x138)
-#undef MARKUP_FIELD_ID
-#define MARKUP_FIELD_ID ((int) d2_InputFields + 0x148)
-#undef MARKUP_FIELD_LABEL
-#define MARKUP_FIELD_LABEL ((int) d2_InputFields + 0x14c)
-#undef MARKUP_FIELD_INDEX
-#define MARKUP_FIELD_INDEX ((int) d2_InputFields + 0x150)
-#undef MARKUP_FIELD_CURSOR
-#define MARKUP_FIELD_CURSOR ((int) d2_InputFields + 0x154)
-#undef MARKUP_TEXT_IDS
-#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
-#endif
-
-#if defined(REBREW_GOLD)
-extern int d2_SharedTempX;
-extern int d2_SharedTempY;
-extern int d2_FontHeight;
-extern char* d2_CurrentFontBank;
-extern int d2_DefaultFontSpaceWidth;
-extern int d2_DefaultFontId;
-extern int d2_MiscResourceId;
-#endif
-
 /* ADDRESS: GOLDTL 0x0046c5a0 */
 /* ADDRESS: GOLDDETL 0x0045fc20 */
 /* ADDRESS: GOLDDE 0x0046fba0 */
-void d2_RenderMarkupText(int run_arg, int fenster)
+void d2_RenderMarkupText(int surface, int window)
 {
-	int i;
-	int nImg;
-	int img;
-	int xr;
-	int yr;
-	int nLine;
-	int color;
-	int zwischen;
-	int len;
-	int extra;
-	int span;
-	unsigned char tail[3];
+	D2_MARKUP_WINDOW* win;
+	int pos;
+	int image;
 	int slot;
+	int line_left;
+	int line_right;
+	int line;
+	int align;
+	int line_step;
+	int text_length;
+	int escaped;
 	int content_top;
-	int textLen;
-	int wordLen;
-#if defined(REBREW_GOLD)
-	int childIndex;
-#endif
-	unsigned char pal[9][3];
-	int maxW;
-	int skip_percent_delimiter;
-	int inline_text_button_seen;
-	int saved_clip_left;
 	int content_bottom;
-	int saved_clip_bottom;
-	int saved_clip_top;
-	int saved_clip_right;
-	struct {
-		char err[0x100];
-		char dup[0x200];
-		char cmd[0x100];
-		char scratch[0x100];
-		char buf[0x80];
-		char arg[0x100];
-	} bufs;
-	char* t;
-	char* s;
-	char* e;
-	char* p;
-	char tailCh;
+	int max_width;
+	int buttons_seen;
+	int clip_left;
+	int clip_top;
+	int clip_right;
+	int clip_bottom;
+	int width;
+	int word_length;
+	D2_MARKUP_COLOR color;
+	char tail[0x100];
+	char caption[0x200];
+	char whole[0x100];
+	char message[0x100];
+	char label[0x80];
+	char word[0x100];
 
-	nImg = 0;
-	extra = 0;
-	inline_text_button_seen = 0;
-	nLine = 0;
-	color = 0;
-	skip_percent_delimiter = 0;
-	slot = MARKUP_WINDOW(fenster);
-	if (MARKUP_POS(slot, 0x27c, 0x28c)) {
-		MARKUP_FONT(MARKUP_POS(slot, 0x27c, 0x28c));
+	image = 0;
+	line_step = 0;
+	buttons_seen = 0;
+	line = 0;
+	align = 0;
+	escaped = 0;
+	win = &MARKUP_WINDOWS[window];
+	if (win->font) {
+		d2_SelectFont(win->font);
 	}
 	else {
-		MARKUP_FONT(d2_FindResourceByName(MARKUP_FONT_NAME));
+		d2_SelectFont(d2_FindResourceByName("_FONT"));
 	}
-	MARKUP_COLOR = 0;
-	if (!*(int*) (slot + MARKUP_SOURCE_OFFSET)) {
+	d2_MarkupTextColor = 0;
+	if (!win->text) {
 		return;
 	}
+	line_left = win->margin_left + win->x;
+	line_right = win->width - win->margin_right + win->x;
+	content_top = win->margin_top + win->y;
 #if defined(REBREW_GOLD)
-	xr = MARKUP_POS(slot, 0x10, 0x18) + MARKUP_POS(slot, 4, 4);
-	yr = MARKUP_POS(slot, 8, 0xc) - MARKUP_POS(slot, 0x12, 0x1c) + MARKUP_POS(slot, 4, 4);
-	content_top = MARKUP_POS(slot, 0x14, 0x20) + MARKUP_POS(slot, 6, 8);
-	content_bottom = MARKUP_POS(slot, 0xa, 0x10) - MARKUP_POS(slot, 0x16, 0x24) + content_top;
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 4) {
-		xr += 3;
-		yr -= 3;
+	content_bottom = win->height - win->margin_bottom + content_top;
+	if (win->flags & MARKUP_WINDOW_FRAMED) {
+		line_left += 3;
+		line_right -= 3;
 		content_top += 3;
 		content_bottom -= 3;
 	}
-	maxW = MARKUP_POS(slot, 8, 0xc);
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 8) {
-		content_top = MARKUP_POS(slot, 6, 8) + 0xc;
+	max_width = win->width;
+	if (win->flags & MARKUP_WINDOW_TITLE) {
+		content_top = win->y + 0xc;
 	}
-	saved_clip_left = d2_ClipLeft;
-	saved_clip_top = d2_ClipTop;
-	saved_clip_right = d2_ClipRight;
-	saved_clip_bottom = d2_ClipBottom;
 #else
-	xr = MARKUP_POS(slot, 0x10, 0x18) + MARKUP_POS(slot, 0x4, 0x4);
-	yr = (MARKUP_POS(slot, 0x8, 0xc) - MARKUP_POS(slot, 0x12, 0x1c)) + MARKUP_POS(slot, 0x4, 0x4);
-	content_top = MARKUP_POS(slot, 0x14, 0x20) + MARKUP_POS(slot, 0x6, 0x8);
-	maxW = MARKUP_POS(slot, 0x8, 0xc);
-	content_bottom = (MARKUP_POS(slot, 0xa, 0x10) - MARKUP_POS(slot, 0x16, 0x24)) + content_top;
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) {
-		yr = (MARKUP_POS(slot, 0x8, 0xc) + MARKUP_POS(slot, 0x4, 0x4)) - 0xc;
+	max_width = win->width;
+	content_bottom = win->height - win->margin_bottom + content_top;
+	if (win->flags & MARKUP_WINDOW_TITLE) {
+		content_top = win->y + 0xc;
 	}
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 8) {
-		content_top = MARKUP_POS(slot, 0x6, 0x8) + 0xc;
+	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+		line_right = win->width + win->x - 0xc;
 	}
-	saved_clip_right = d2_ClipRight;
-	saved_clip_left = d2_ClipLeft;
-	saved_clip_top = d2_ClipTop;
 #endif
-	MARKUP_Y = content_top - *(int*) (slot + MARKUP_SCROLL_OFFSET);
-#if !defined(REBREW_GOLD)
-	saved_clip_bottom = d2_ClipBottom;
-#endif
-	i = 0;
-	MARKUP_X = xr;
-	MARKUP_HEIGHT = *(unsigned short*) (MARKUP_BANK + MARKUP_FONT_HEIGHT_OFFSET);
-	t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
-	MARKUP_RUNS = 0;
-	textLen = strlen(t);
-	while (i < textLen) {
-		if (!*(t + i)) {
-			break;
-		}
-		zwischen = MARKUP_RUNS;
-		*(int*) (zwischen * 0x10c + MARKUP_STYLE) = 0;
-		for (;;) {
-			int chk;
-			int d;
-			char ch;
+	clip_left = d2_ClipLeft;
+	clip_top = d2_ClipTop;
+	clip_right = d2_ClipRight;
+	clip_bottom = d2_ClipBottom;
+	d2_SharedTempY = content_top - win->scroll;
+	d2_SharedTempX = line_left;
+	d2_FontHeight = MARKUP_FONT_HEIGHT(d2_CurrentFontBank);
+	d2_MarkupRunCount = 0;
+	pos = 0;
+	text_length = strlen(win->text);
+	while (pos < text_length && win->text[pos]) {
+		MARKUP_TOKENS[d2_MarkupRunCount].style = 0;
+		while (win->text[pos] == '%' || win->text[pos] == '$') {
+			int digit;
+			int step;
 
-			t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
-			ch = *(t + i);
-			if (ch != '%' && ch != '$') {
-				break;
-			}
-			i += 1;
-			if (1 < MARKUP_MB_CUR_MAX) {
-				chk = _isctype(*(t + i), 4);
+			pos++;
+			if (isdigit(win->text[pos])) {
+				digit = win->text[pos] - '0';
+				pos++;
 			}
 			else {
-				chk = *(unsigned char*) (MARKUP_CTYPE + *(t + i) * 2) & 4;
+				digit = -1;
 			}
-			if (chk) {
-				d = *(t + i) - '0';
-				i += 1;
-			}
-			else {
-				d = -1;
-			}
-			p = t + i;
-			switch (*(p)) {
+			switch (win->text[pos]) {
 			case 'A':
-				DRAW_RUN(1, MARKUP_X);
-				d = (short) (*(p - 1) - '0');
-				span = (d > 0 && d < 9) ? MARKUP_HEIGHT * d : MARKUP_HEIGHT;
-				if (extra) {
-					span = extra;
-					extra = 0;
-				}
-				MARKUP_X = xr;
-				MARKUP_Y += span;
-				i += 1;
-				MARKUP_COLOR = 0;
-				nLine += 1;
-				continue;
-			case 'N':
-				if (*(p - 1) != '$') {
-					continue;
-				}
-				DRAW_RUN(1, MARKUP_X);
-				span = MARKUP_HEIGHT * 3 / 2;
-				if (extra) {
-					span = extra;
-					extra = 0;
-				}
-				MARKUP_COLOR = 0;
-			next_line:
-				MARKUP_X = xr;
-				MARKUP_Y += span;
-				i += 1;
-				nLine += 1;
-				continue;
-			case 'Y':
-				if (*(p - 1) != '$') {
-					continue;
-				}
-				DRAW_RUN(1, MARKUP_X);
-				span = MARKUP_HEIGHT / 2;
-				if (extra) {
-					span = extra;
-					extra = 0;
-				}
-				goto next_line;
-			case 'i':
-				if ((p[1] == 'a') || (p[1] == 'n')) {
-					img = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-					inline_text_button_seen = 1;
-					if (img == -1) {
-						img = MARKUP_BUTTON(
-							MARKUP_X - MARKUP_POS(slot, 0x4, 0x4),
-							MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8),
-							d2_FindResourceByName(MARKUP_IMAGE_NAME),
-							MARKUP_IMAGE_TABLE,
-							fenster
-						);
-						if (p[2] == '[') {
-							char* zp;
-							int zn;
-
-							s = p + 3;
-							zn = 0x200;
-							zp = bufs.dup;
-							/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-							{
-								char* fill_dst_ = (char*) (zp);
-								int fill_len_ = (int) (zn);
-
-								while (fill_len_-- > 0) {
-									*fill_dst_++ = 0;
-								}
-							}
-#else
-							/* Block fill: zero (or, for the value variant,
-							 * fill with the low byte of eax) the ebx bytes at
-							 * edi: bytewise up to a 4-byte boundary, then
-							 * dwords, then the tail. Inputs: edi destination,
-							 * ebx byte count. Clobbers eax, ebx, ecx and edi;
-							 * the compiler saves the ebx and edi it sees used.
-							 * Asm because the original likely used an inline
-							 * asm fill macro, and no MSVC 6 memset spelling
-							 * emits this sequence (docs/handwritten-asm.md). */
-							/* clang-format off */
-							__asm {
-								mov edi, zp          ; edi = destination
-								mov ebx, zn          ; ebx = byte count
-								xor eax, eax         ; fill value 0
-								lea ecx, [edi+edi*2] ; ecx = 3 * destination
-								and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-								sub ebx, ecx         ; bytes left after the head
-								jle short Lz1        ; too short for the aligned path: do it all bytewise
-								rep stosb            ; fill one byte at a time
-								mov ecx, ebx         ; ecx = bytes after the head
-								and ebx, 3           ; ebx = tail bytes
-								shr ecx, 2           ; ecx = whole dwords
-								rep stosd            ; fill four bytes at a time
-							Lz1:
-								add ecx, ebx         ; ecx = remaining bytes
-								rep stosb            ; fill one byte at a time
-							}
-							/* clang-format on */
-#endif
-							e = strchr(s, ']');
-							if (!e) {
-								sprintf(bufs.scratch, (char*) MARKUP_MISSING_BRACKET);
-								continue;
-							}
-							strncpy(bufs.dup, s, (e - s));
-							d2_SetControlText(img, bufs.dup);
-							if (!e[1]) {
-								p[2] = 0;
-							}
-							else {
-								memmove(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
-							}
-						}
-						if (p[1] == 'n') {
-							MARKUP_ITEM_FIELD(img, flags_1c0, flags_1d0) |= 0x10;
-						}
-						*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-						zwischen = MARKUP_ITEMS[img].width;
-						*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = img;
-						MARKUP_X += zwischen;
-						len = MARKUP_ITEMS[img].height;
-						extra = len + 7;
-					}
-					else {
-						extra = MARKUP_ITEMS[img].height + 7;
-					}
-					i += 2;
-					nImg += 1;
-					continue;
-				}
-				img = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-				if (img == -1) {
-					i += 2;
-					nImg += 1;
-					continue;
-				}
-				zwischen = MARKUP_X;
-				len = *(int*) (slot + MARKUP_SCROLL_OFFSET) + MARKUP_Y;
-				if (img == MARKUP_SPECIAL_ICON || (MARKUP_ICON_ID == img) || (MARKUP_ICON_ID + 1 == img)) {
-					len += 2;
-				}
-				d = *(short*) (MARKUP_FILE_TABLE + img * 84 + 0x50);
-				if (d + MARKUP_X <= yr) {
-					e = (char*) zwischen;
+				DRAW_RUNS(1);
+				digit = win->text[pos - 1] - '0';
+				if (digit > 0 && digit < 9) {
+					step = d2_FontHeight * digit;
 				}
 				else {
-					len += MARKUP_HEIGHT;
-					e = (char*) xr;
+					step = d2_FontHeight;
 				}
-				if (d > MARKUP_POS(slot, 0x8, 0xc)) {
-					i += 1;
-#if !defined(REBREW_GOLD)
-					nImg += 1;
-#endif
-					continue;
+				if (line_step) {
+					step = line_step;
+					line_step = 0;
 				}
-				if (MARKUP_X > xr) {
-					e += 6;
+				d2_SharedTempX = line_left;
+				d2_SharedTempY += step;
+				d2_MarkupTextColor = 0;
+				pos++;
+				line++;
+				break;
+			case 'N':
+				if (win->text[pos - 1] == '$') {
+					DRAW_RUNS(1);
+					d2_SharedTempX = line_left;
+					step = d2_FontHeight * 3 / 2;
+					if (line_step) {
+						step = line_step;
+						line_step = 0;
+					}
+					d2_MarkupTextColor = 0;
+					d2_SharedTempY += step;
+					pos++;
+					line++;
 				}
-#if defined(REBREW_GOLD)
-				img = d2_AddElementToWindow(
-					((short) e - *(short*) (slot + MARKUP_SHORT_4)),
-					(len - *(short*) (slot + MARKUP_SHORT_8)),
-					img,
-					fenster
-				);
-#else
-				img = d2_AddElementToWindow(
-					(short) (len - *(short*) (slot + MARKUP_SHORT_8)),
-					(short) ((short) e - *(short*) (slot + MARKUP_SHORT_4)),
-					img,
-					fenster
-				);
-#endif
-				if (img == -1) {
-#if defined(REBREW_GOLD)
-					goto image_done;
-#else
-					*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-					MARKUP_X += MARKUP_ITEMS[img].width;
-					nImg += 1;
-					i += 2;
-					continue;
-#endif
+				break;
+			case 'Y':
+				if (win->text[pos - 1] == '$') {
+					DRAW_RUNS(1);
+					d2_SharedTempX = line_left;
+					step = d2_FontHeight / 2;
+					if (line_step) {
+						step = line_step;
+						line_step = 0;
+					}
+					d2_SharedTempY += step;
+					pos++;
+					line++;
 				}
-				if (p[1] == 'c') {
-					MARKUP_ITEM_FIELD(img, value_04c, value_05c) = 0;
-					MARKUP_ITEM_FIELD(img, value_048, value_058) = 1;
-				}
-				else if (p[1] == 'i') {
-					MARKUP_ITEM_FIELD(img, value_04c, value_05c) = 0;
-					MARKUP_ITEM_FIELD(img, value_048, value_058) = 0;
-				}
-				else if (p[1] == 'b') {
-					MARKUP_ITEM_FIELD(img, value_04c, value_05c) = 1;
-					MARKUP_ITEM_FIELD(img, value_048, value_058) = 0;
-				}
-				else if ((p[1] == 't') || (p[1] == 'a') || (p[1] == 'n')) {
-					if (p[2] == '[') {
-						char* zp;
-						int zn;
+				break;
+			case 'i':
+				if (win->text[pos + 1] != 'a' && win->text[pos + 1] != 'n') {
+					slot = win->images[image];
+					if (slot != -1) {
+						int x;
+						int y;
 
-						s = p + 3;
-						zn = 0x80;
-						zp = bufs.buf;
-						/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-#ifdef NOASM
-						{
-							char* fill_dst_ = (char*) (zp);
-							int fill_len_ = (int) (zn);
-
-							while (fill_len_-- > 0) {
-								*fill_dst_++ = 0;
+						x = d2_SharedTempX;
+						y = win->scroll + d2_SharedTempY;
+						if (slot == MARKUP_SPECIAL_ICON || slot == d2_MiscResourceId || slot == d2_MiscResourceId + 1) {
+							y += 2;
+						}
+						if (MARKUP_IMAGES[slot].breite + d2_SharedTempX > line_right) {
+							x = line_left;
+							y += d2_FontHeight;
+						}
+						if (MARKUP_IMAGES[slot].breite <= win->width) {
+							if (d2_SharedTempX > line_left) {
+								x += 6;
 							}
-						}
+							slot = d2_AddElementToWindow((short) (x - win->x), (short) (y - win->y), slot, window);
+							if (slot != -1) {
+								if (win->text[pos + 1] == 'c') {
+									MARKUP_CONTROLS[slot].value_05c = 0;
+									MARKUP_CONTROLS[slot].value_058 = 1;
+								}
+								else if (win->text[pos + 1] == 'i') {
+									MARKUP_CONTROLS[slot].value_05c = 0;
+									MARKUP_CONTROLS[slot].value_058 = 0;
+								}
+								else if (win->text[pos + 1] == 'b') {
+									MARKUP_CONTROLS[slot].value_05c = 1;
+									MARKUP_CONTROLS[slot].value_058 = 0;
+								}
+								else if (
+									win->text[pos + 1] == 't' || win->text[pos + 1] == 'a' || win->text[pos + 1] == 'n'
+								) {
+									if (win->text[pos + 2] == '[') {
+										char* start;
+										char* end;
+
+										{
+											char* fill;
+											int fill_size;
+
+											fill_size = 0x80;
+											fill = label;
+#ifdef NOASM
+											memset(fill, 0, fill_size);
 #else
-						/* Block fill: zero (or, for the value variant, fill
-						 * with the low byte of eax) the ebx bytes at edi:
-						 * bytewise up to a 4-byte boundary, then dwords, then
-						 * the tail. Inputs: edi destination, ebx byte count.
-						 * Clobbers eax, ebx, ecx and edi; the compiler saves
-						 * the ebx and edi it sees used. Asm because the
-						 * original likely used an inline asm fill macro, and
-						 * no MSVC 6 memset spelling emits this sequence
-						 * (docs/handwritten-asm.md). */
-						/* clang-format off */
-						__asm {
-							mov edi, zp          ; edi = destination
-							mov ebx, zn          ; ebx = byte count
-							xor eax, eax         ; fill value 0
-							lea ecx, [edi+edi*2] ; ecx = 3 * destination
-							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-							sub ebx, ecx         ; bytes left after the head
-							jle short Lz2        ; too short for the aligned path: do it all bytewise
-							rep stosb            ; fill one byte at a time
-							mov ecx, ebx         ; ecx = bytes after the head
-							and ebx, 3           ; ebx = tail bytes
-							shr ecx, 2           ; ecx = whole dwords
-							rep stosd            ; fill four bytes at a time
-						Lz2:
-							add ecx, ebx         ; ecx = remaining bytes
-							rep stosb            ; fill one byte at a time
-						}
-						/* clang-format on */
+											/* clang-format off */
+										__asm {
+											mov edi, fill        ; edi = destination
+											mov ebx, fill_size   ; ebx = byte count
+											xor eax, eax         ; fill value 0
+											lea ecx, [edi+edi*2] ; ecx = 3 * destination
+											and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+											sub ebx, ecx         ; bytes left after the head
+											jle short Lz1        ; too short for the aligned path: do it all bytewise
+											rep stosb            ; fill one byte at a time
+											mov ecx, ebx         ; ecx = bytes after the head
+											and ebx, 3           ; ebx = tail bytes
+											shr ecx, 2           ; ecx = whole dwords
+											rep stosd            ; fill four bytes at a time
+										Lz1:
+											add ecx, ebx         ; ecx = remaining bytes
+											rep stosb            ; fill one byte at a time
+										}
+										/* clang-format on */
 #endif
-						MARKUP_ITEM_FIELD(img, value_04c, value_05c) = 1;
-						MARKUP_ITEMS[img].font = MARKUP_POS(slot, 0x27c, 0x28c);
-						MARKUP_ITEM_FIELD(img, flags_1c0, flags_1d0) = 3;
-						e = strchr(s, ']');
-						if (!e) {
-							sprintf(bufs.scratch, (char*) MARKUP_MISSING_BRACKET);
-							continue;
-						}
-						strncpy(bufs.buf, s, (e - s));
-						d2_SetControlText(img, bufs.buf);
-						if (!e[1]) {
-							p[2] = 0;
+										}
+										MARKUP_CONTROLS[slot].value_05c = 1;
+										MARKUP_CONTROLS[slot].font = win->font;
+										MARKUP_CONTROLS[slot].flags_1d0 = 3;
+										start = &win->text[pos + 3];
+										end = strchr(start, ']');
+										if (!end) {
+											sprintf(message, "Missing ']'");
+											break;
+										}
+										strncpy(label, start, end - start);
+										d2_SetControlText(slot, label);
+										if (!end[1]) {
+											win->text[pos + 2] = 0;
+										}
+										else {
+											memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
+										}
+									}
+								}
+							}
+							win->images[image] = -1;
+							d2_SharedTempX += MARKUP_CONTROLS[slot].width;
 						}
 						else {
-							memmove(t + i + 2, e + 1, (int) strlen(e + 1) + 1);
+							pos++;
+							break;
 						}
 					}
-				}
-#if defined(REBREW_GOLD)
-			image_done:;
-#endif
-				*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-				i += 2;
-				MARKUP_X += MARKUP_ITEMS[img].width;
-				nImg += 1;
-				continue;
-			case 'C':
-				memmove(t, p + 1, (int) strlen(p + 1) + 1);
-#if defined(REBREW_GOLD)
-				MARKUP_Y = content_top - *(int*) (slot + MARKUP_SCROLL_OFFSET);
-#else
-				MARKUP_Y = *(int*) (slot + 0x38) - *(int*) (slot + MARKUP_SCROLL_OFFSET);
-#endif
-				MARKUP_X = xr;
-				i = 0;
-				*(int*) (slot + MARKUP_STATE_OFFSET) = 0;
-				continue;
-			case 'm':
-				if (p[1] != 't') {
-					s = (char*) nImg;
-					i += 1;
-					nImg = (int) s;
-					if (*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) != -1) {
-						nImg += 1;
-						continue;
-					}
-					if (MARKUP_X > xr) {
-						MARKUP_X += 6;
-					}
-					img = MARKUP_INPUT_ICON(
-						MARKUP_X - MARKUP_POS(slot, 0x4, 0x4),
-						MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8),
-						0x10,
-						MARKUP_HEIGHT,
-						0x82,
-						fenster
-					);
-					*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = MARKUP_ITEM_FIELD(img, value_078, value_088);
-#if defined(REBREW_GOLD)
-					MARKUP_X += *(int*) (MARKUP_ITEMS[img].value_078 * 0x160 + MARKUP_FIELD_WIDTH) + 6;
-#else
-					MARKUP_X += *(int*) (img * 0x160 + MARKUP_FIELD_WIDTH) + 6;
-#endif
-					nImg += 1;
-					continue;
-				}
-				i += 2;
-				if (*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) == -1) {
-					nImg += 1;
-					continue;
-				}
-				img = MARKUP_INPUT_ICON(
-					MARKUP_X - MARKUP_POS(slot, 0x4, 0x4),
-					MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8),
-					8,
-					MARKUP_HEIGHT,
-					0x10,
-					fenster
-				);
-				MARKUP_SKIP_ITEM(img) = 1;
-				zwischen = MARKUP_ITEM_FIELD(img, value_078, value_088);
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_ID) = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-				len = *(int*) (slot + nImg * 4 + MARKUP_NEXT_IMAGE_OFFSET);
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_INDEX) = nImg;
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_LABEL) = len;
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_CURSOR) = *(int*) (slot + MARKUP_SOURCE_OFFSET) + i;
-				MARKUP_FIELD_TEXT(zwischen, len);
-				*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-				*(int*) (slot + nImg * 4 + MARKUP_NEXT_IMAGE_OFFSET) = zwischen;
-				textLen = strlen(*(char**) (slot + MARKUP_SOURCE_OFFSET));
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_CURSOR) = *(int*) (slot + MARKUP_SOURCE_OFFSET) + i;
-				MARKUP_MOVE(MARKUP_X, MARKUP_Y, *(int*) (zwischen * 0x160 + MARKUP_FIELD_CONTROL));
-				nImg += 2;
-				continue;
-			case 'l':
-				i += 1;
-				img = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-				if (img == -1) {
-					nImg += 1;
-					continue;
-				}
-				img = MARKUP_APPEND(
-					(short) ((short) MARKUP_X - *(short*) (slot + MARKUP_SHORT_4)),
-					(short) ((short) MARKUP_Y - *(short*) (slot + MARKUP_SHORT_8)),
-					img,
-					fenster
-				);
-				MARKUP_SKIP_ITEM(img) = 1;
-				MARKUP_ITEM_CURSOR(img) = *(int*) (slot + MARKUP_SOURCE_OFFSET) + i;
-				MARKUP_EDIT_TEXT(img, *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET));
-				*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-				textLen = strlen(*(char**) (slot + MARKUP_SOURCE_OFFSET));
-#if !defined(REBREW_GOLD)
-				MARKUP_X = xr;
-#endif
-				nImg += 1;
-				continue;
-			case 'M':
-				memmove(t + i - 1, p + 1, (int) strlen(t) + 1 - i);
-				zwischen = MARKUP_RUNS;
-				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) "$M";
-				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = "$M"[2];
-				MARKUP_RUNS = zwischen + 1;
-				MARKUP_RECORD_WIDTH(zwischen * 0x10c + MARKUP_WIDTH) = 0;
-				continue;
-			case 't':
-				if (*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) == -1) {
-					i += 1;
-					nImg += 1;
-					continue;
-				}
-				if (!((*(p - 1) == '%' && d == -1) || (*(p - 2) == '%' && d != -1))) {
-					i += 1;
-					nImg += 1;
-					continue;
-				}
-				if (MARKUP_X > xr) {
-					MARKUP_X += 6;
-				}
-				img = MARKUP_INPUT_ICON(
-					MARKUP_X - MARKUP_POS(slot, 0x4, 0x4),
-					MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8),
-					0,
-					MARKUP_HEIGHT,
-					1,
-					fenster
-				);
-				zwischen = MARKUP_ITEM_FIELD(img, value_078, value_088);
-				len = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-				s = (char*) (zwischen * 0x160 + MARKUP_FIELD_TEXT_BUFFER);
-				if (len > 0x4800) {
-					strcpy(s, (char*) len);
 				}
 				else {
-					strcpy(s, (char*) *(int*) (len * 4 + MARKUP_TEXT_IDS));
-				}
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_WIDTH) =
-					MARKUP_MEASURE(s, *(int*) (zwischen * 0x160 + MARKUP_FIELD_FONT));
-				len = *(int*) (zwischen * 0x160 + MARKUP_FIELD_CONTROL);
-				MARKUP_ITEMS[len].width = *(int*) (zwischen * 0x160 + MARKUP_FIELD_WIDTH);
-				*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-				i += 1;
-				nImg += 1;
-				continue;
-			case 'T':
-				if (d == -1) {
-					d = 1;
-				}
-				span = MARKUP_MEASURE((char*) MARKUP_TAB_TEXT, MARKUP_POS(slot, 0x27c, 0x28c)) * d;
-				span = xr + span + span * 2;
-				if (span <= MARKUP_X) {
-					i += 1;
-					continue;
-				}
-				MARKUP_X = span;
-				if (span > yr) {
-					DRAW_RUN(1, span);
-					MARKUP_X = xr;
-					MARKUP_Y += MARKUP_HEIGHT;
-				}
-				zwischen = MARKUP_RUNS;
-				*(unsigned short*) (zwischen * 0x10c + MARKUP_TEXT) = *(unsigned short*) "$T";
-				*(char*) (zwischen * 0x10c + MARKUP_TEXT_END) = "$T"[2];
-				MARKUP_RECORD_WIDTH(zwischen * 0x10c + MARKUP_WIDTH) = span;
-				MARKUP_RUNS = zwischen + 1;
-				i += 1;
-				continue;
-			case '>':
-				if (d == -1) {
-					d = 0;
-				}
-				DRAW_RUN(1, MARKUP_X);
-				span = MARKUP_MEASURE((char*) MARKUP_TAB_TEXT, MARKUP_POS(slot, 0x27c, 0x28c)) * d;
-				xr = (MARKUP_POS(slot, 0x4, 0x4) + MARKUP_POS(slot, 0x10, 0x18)) + span * 2;
-				MARKUP_X = xr;
-				i += 1;
-				continue;
-			case '<':
-				if (d == -1) {
-					d = 0;
-				}
-				DRAW_RUN(1, MARKUP_X);
-				span = MARKUP_MEASURE((char*) MARKUP_TAB_TEXT, MARKUP_POS(slot, 0x27c, 0x28c)) * d;
-				yr = ((MARKUP_POS(slot, 0x4, 0x4) - MARKUP_POS(slot, 0x12, 0x1c)) - span * 2) +
-					 MARKUP_POS(slot, 0x8, 0xc);
-				i += 1;
-				continue;
-			case '[':
-				zwischen = MARKUP_RUNS;
-				span = zwischen * 0x10c;
-				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) "$[";
-				tailCh = "$["[2];
-			colon_run:
-				*(char*) (span + MARKUP_TEXT_END) = tailCh;
-#if defined(REBREW_GOLD)
-				zwischen += 1;
-				MARKUP_RECORD_WIDTH(span + MARKUP_WIDTH) = 0;
+					buttons_seen = 1;
+					slot = win->images[image];
+					if (slot == -1) {
+						int x;
+
+						x = d2_SharedTempX;
+						slot = d2_FindResourceByName(MARKUP_BUTTON_IMAGE);
+						slot = d2_AddWindowTextButton(x - win->x, d2_SharedTempY - win->y, slot, "", window);
+						if (win->text[pos + 2] == '[') {
+							char* start;
+							char* end;
+
+							{
+								char* fill;
+								int fill_size;
+
+								fill_size = 0x200;
+								fill = caption;
+#ifdef NOASM
+								memset(fill, 0, fill_size);
 #else
-				len = (d2_CurrentFont - MARKUP_DEFAULT_FONT) + d2_HeadlineGoldBigResourceId * 2;
-				zwischen += 1;
-				len = len * 21;
-				MARKUP_RECORD_WIDTH(span + MARKUP_WIDTH) = *(short*) (MARKUP_FILE_TABLE + len * 4 + 0x50);
-#endif
-				i += 1;
-				MARKUP_RUNS = zwischen;
-				continue;
-			case ']':
-				zwischen = MARKUP_RUNS;
-				span = zwischen * 0x10c;
-				*(unsigned short*) (span + MARKUP_TEXT) = *(unsigned short*) "$]";
-				tailCh = "$]"[2];
-				goto colon_run;
-			case 'Z':
-				color = 0x100;
-				i += 1;
-				continue;
-			case 'R':
-				DRAW_RUN(1, MARKUP_X);
-				color = 0x40;
-				i += 1;
-				continue;
-			case 'B':
-				color = 0x80;
-				i += 1;
-				continue;
-			case 'L':
-				color = 0;
-				MARKUP_X = xr;
-				i += 1;
-				continue;
-			case 'F':
-				if (p[1] != 'F') {
-					MARKUP_FONT(MARKUP_DEFAULT_FONT + d);
-					i += 1;
-					continue;
-				}
-				pal[0][0] = 0xdc;
-				pal[1][1] = 0xdc;
-				pal[2][2] = 0xdc;
-				pal[3][0] = 0xff;
-				pal[3][1] = 0xff;
-				pal[4][0] = 0xff;
-				pal[5][0] = 0xff;
-				pal[5][1] = 0xff;
-				pal[5][2] = 0xff;
-				pal[7][1] = 0xff;
-				pal[2][0] = 0x60;
-				pal[2][1] = 0x60;
-				pal[8][1] = 3;
-				pal[8][2] = 3;
-				pal[0][1] = 0;
-				pal[0][2] = 0;
-				pal[1][0] = 0;
-				pal[1][2] = 0;
-				pal[3][2] = 0;
-				pal[4][1] = 0;
-				pal[4][2] = 0xa8;
-				pal[6][0] = 0xa8;
-				pal[6][1] = 0xa8;
-				pal[6][2] = 0xa8;
-				pal[7][0] = 0;
-				pal[7][2] = 0xc4;
-				pal[8][0] = 0x96;
-				if (d == 9) {
-					MARKUP_COLOR &= ~0x40;
-					i += 2;
-					continue;
-				}
-				MARKUP_COLOR |= 0x40;
-				tail[0] = pal[d][0];
-				tail[1] = pal[d][1];
-				tail[2] = pal[d][2];
-				i += 2;
-				continue;
-			case '%':
-				skip_percent_delimiter = 1;
-				continue;
-			default:
-				sprintf(bufs.scratch, (char*) MARKUP_UNKNOWN_COMMAND, *(p - 1));
-				continue;
-			}
-		}
-		t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
-		if (!*(t + i)) {
-			break;
-		}
-		if (*(t + i) == ' ') {
-			while (*(t + i + 1) == ' ') {
-				i += 1;
-			}
-			i += 1;
-		}
-		s = t + i;
-		e = strchr(s, ' ');
-		if (!e) {
-			e = t + textLen;
-		}
-		if (!skip_percent_delimiter) {
-			p = strchr(s, '%');
-			if ((p) && (p <= e) && (p[1] != '%')) {
-				e = p;
-			}
-		}
-		skip_percent_delimiter = 0;
-		p = strchr(s, '$');
-		if ((p) && (p < e)) {
-			e = p;
-		}
-		len = (e - s);
-		wordLen = len;
-		if (len) {
-			memset(bufs.arg, 0, 0x100);
-			if (len >= 0) {
-				memcpy(bufs.arg, s, len);
-				bufs.arg[len + 1] = 0;
-			}
-			span = MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c));
-			if (span + MARKUP_X > yr) {
-				if (!(*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x2000)) {
-					zwischen = 0;
-					strcpy(bufs.err, bufs.arg);
-					strcpy(bufs.cmd, bufs.arg);
-					len = strlen(bufs.arg);
-					if (len >= 0) {
-						e = (char*) (bufs.err - len - bufs.arg);
-						for (;;) {
-							p = &bufs.arg[len];
-							if ((*p != '~') && (*p != '-')) {
-								len -= 1;
-								e += 1;
-								if (len >= 0) {
-									continue;
+								/* clang-format off */
+								__asm {
+									mov edi, fill        ; edi = destination
+									mov ebx, fill_size   ; ebx = byte count
+									xor eax, eax         ; fill value 0
+									lea ecx, [edi+edi*2] ; ecx = 3 * destination
+									and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+									sub ebx, ecx         ; bytes left after the head
+									jle short Lz2        ; too short for the aligned path: do it all bytewise
+									rep stosb            ; fill one byte at a time
+									mov ecx, ebx         ; ecx = bytes after the head
+									and ebx, 3           ; ebx = tail bytes
+									shr ecx, 2           ; ecx = whole dwords
+									rep stosd            ; fill four bytes at a time
+								Lz2:
+									add ecx, ebx         ; ecx = remaining bytes
+									rep stosb            ; fill one byte at a time
 								}
+								/* clang-format on */
+#endif
+							}
+							start = &win->text[pos + 3];
+							end = strchr(start, ']');
+							if (!end) {
+								sprintf(message, "Missing ']'");
 								break;
 							}
-							strcpy(e + (int) p, p);
-							zwischen = (*p == '-');
-							*p = '-';
-							p[1] = 0;
-							if (MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c)) + MARKUP_X <= yr) {
-								break;
+							strncpy(caption, start, end - start);
+							d2_SetControlText(slot, caption);
+							if (!end[1]) {
+								win->text[pos + 2] = 0;
 							}
-							len -= 1;
-							e += 1;
-							if (len < 0) {
-								break;
+							else {
+								memmove(&win->text[pos + 2], end + 1, strlen(end + 1) + 2);
 							}
 						}
-					}
-					if (len > 0) {
-						len += zwischen;
-						wordLen = strlen(bufs.arg);
-						strcpy((char*) (MARKUP_RUNS * 0x10c + MARKUP_TEXT), bufs.arg);
-						span = MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c));
-						MARKUP_RECORD_WIDTH(MARKUP_RUNS * 0x10c + MARKUP_WIDTH) = span;
-						MARKUP_RUNS += 1;
-						i += zwischen + wordLen - 1;
+						if (win->text[pos + 1] == 'n') {
+							MARKUP_CONTROLS[slot].flags_1d0 |= 0x10;
+						}
+						win->images[image] = -1;
+						d2_SharedTempX += MARKUP_CONTROLS[slot].width;
+						win->images[image] = slot;
+						line_step = MARKUP_CONTROLS[slot].height + 7;
 					}
 					else {
-						strcpy(bufs.arg, bufs.cmd);
-					}
-					DRAW_RUN(0, MARKUP_X);
-					MARKUP_X = xr;
-					MARKUP_Y += MARKUP_HEIGHT;
-					*(int*) (slot + MARKUP_LINES_OFFSET + (*(int*) (slot + MARKUP_LINE_START_OFFSET) + nLine) * 4) = i;
-					nLine += 1;
-					if (len > 0) {
-						strcpy(bufs.arg, &bufs.cmd[len]);
-						wordLen = strlen(bufs.arg);
-						span = MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c));
+						line_step = MARKUP_CONTROLS[slot].height + 7;
 					}
 				}
-				else if (MARKUP_SCREEN_WIDTH > span + MARKUP_X) {
-					MARKUP_RESIZE(
-						(short) ((short) span + *(short*) (slot + MARKUP_SHORT_C)),
-						*(short*) (slot + MARKUP_SHORT_10),
-						fenster
-					);
+				pos += 2;
+				image++;
+				break;
+			case 'C':
+				memmove(win->text, &win->text[pos + 1], strlen(&win->text[pos + 1]) + 1);
+				d2_SharedTempY = content_top - win->scroll;
+				d2_SharedTempX = line_left;
+				pos = 0;
+				win->state = 0;
+				break;
+			case 'm':
+				if (win->text[pos + 1] != 't') {
+					pos++;
+					if (win->images[image] == -1) {
+						int x;
+
+						x = d2_SharedTempX;
+						if (x > line_left) {
+							x += 6;
+						}
+						slot = d2_AddWindowInputIcon(
+							x - win->x,
+							d2_SharedTempY - win->y,
+							0x10,
+							d2_FontHeight,
+							0x82,
+							window
+						);
+						win->images[image] = MARKUP_CONTROLS[slot].value_088;
+						d2_SharedTempX += MARKUP_FIELDS[win->images[image]].width + 6;
+					}
+					image++;
 				}
 				else {
-					MARKUP_RESIZE(
-						(short) ((short) MARKUP_SCREEN_WIDTH - *(short*) (slot + MARKUP_SHORT_4)),
-						*(short*) (slot + MARKUP_SHORT_10),
-						fenster
+					pos += 2;
+					if (win->images[image] != -1) {
+						int field;
+
+						slot = d2_AddWindowInputIcon(
+							d2_SharedTempX - win->x,
+							d2_SharedTempY - win->y,
+							8,
+							d2_FontHeight,
+							0x10,
+							window
+						);
+						MARKUP_CONTROLS[slot].value_078 = 1;
+						field = MARKUP_CONTROLS[slot].value_088;
+						MARKUP_FIELDS[field].id = win->images[image];
+						MARKUP_FIELDS[field].label = win->images[image + 1];
+						MARKUP_FIELDS[field].digit = digit;
+						MARKUP_FIELDS[field].cursor = &win->text[pos];
+						MARKUP_SET_FIELD_TEXT(field, win->images[image + 1]);
+						win->images[image] = -1;
+						win->images[image + 1] = field;
+						text_length = strlen(win->text);
+					}
+					MARKUP_FIELDS[win->images[image + 1]].cursor = &win->text[pos];
+					d2_PositionControl(d2_SharedTempX, d2_SharedTempY, MARKUP_FIELDS[win->images[image + 1]].control);
+					image += 2;
+				}
+				break;
+			case 'l':
+				pos++;
+				if (win->images[image] != -1) {
+					slot = MARKUP_ADD_TEXT(
+						(short) (d2_SharedTempX - win->x),
+						(short) (d2_SharedTempY - win->y),
+						(char*) win->images[image],
+						window
 					);
-					DRAW_RUN(0, MARKUP_X);
-					MARKUP_X = xr;
-					MARKUP_Y += MARKUP_HEIGHT;
-					*(int*) (slot + MARKUP_LINES_OFFSET + (*(int*) (slot + MARKUP_LINE_START_OFFSET) + nLine) * 4) = i;
-					nLine += 1;
+					MARKUP_CONTROLS[slot].value_078 = 1;
+					MARKUP_CONTROLS[slot].payload.fields.value_08c = (int) &win->text[pos];
+					d2_SetEditControlText(slot, (char*) win->images[image]);
+					win->images[image] = -1;
+					text_length = strlen(win->text);
 				}
-			}
-			zwischen = (int) (short) *(int*) (slot + MARKUP_FLAGS_OFFSET) & 8;
-			*(int*) (slot + MARKUP_LINE_END_OFFSET) = *(int*) (slot + MARKUP_LINE_START_OFFSET) + nLine;
-			zwischen >>= 3;
-#if !defined(REBREW_GOLD)
-			if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) {
-				zwischen += 2;
-			}
-#endif
+				image++;
+				break;
+			case 'M':
+				memmove(&win->text[pos - 1], &win->text[pos + 1], strlen(win->text) - pos + 1);
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$M");
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+				d2_MarkupRunCount++;
+				break;
+			case 't':
+				if (win->images[image] != -1) {
+					if ((win->text[pos - 1] == '%' && digit == -1) || (win->text[pos - 2] == '%' && digit != -1)) {
+						D2_MARKUP_FIELD* field;
+						int x;
+
+						x = d2_SharedTempX;
+						if (x > line_left) {
+							x += 6;
+						}
+						slot = d2_AddWindowInputIcon(x - win->x, d2_SharedTempY - win->y, 0, d2_FontHeight, 1, window);
+						field = &MARKUP_FIELDS[MARKUP_CONTROLS[slot].value_088];
+						if (win->images[image] > 0x4800) {
+							strcpy(field->text, (char*) win->images[image]);
+						}
+						else {
+							strcpy(field->text, txt_TextEntries[win->images[image]]);
+						}
+						field->width = d2_MeasureTextWidth(field->text, field->font);
+						MARKUP_CONTROLS[field->control].width = field->width;
+						win->images[image] = -1;
+					}
+				}
+				pos++;
+				image++;
+				break;
+			case 'T':
+				if (digit == -1) {
+					digit = 1;
+				}
+				step = d2_MeasureTextWidth("M", win->font) * digit;
+				step = step * 2 + line_left + step;
+				if (step > d2_SharedTempX) {
+					d2_SharedTempX = step;
+					if (step > line_right) {
+						DRAW_RUNS(1);
+						d2_SharedTempX = line_left;
+						d2_SharedTempY += d2_FontHeight;
+					}
+					strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$T");
+					MARKUP_TOKENS[d2_MarkupRunCount].width = step;
+					d2_MarkupRunCount++;
+				}
+				pos++;
+				break;
+			case '>':
+				if (digit == -1) {
+					digit = 0;
+				}
+				DRAW_RUNS(1);
+				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
+				line_left = win->x + win->margin_left + step;
+				d2_SharedTempX = line_left;
+				pos++;
+				break;
+			case '<':
+				if (digit == -1) {
+					digit = 0;
+				}
+				DRAW_RUNS(1);
+				step = d2_MeasureTextWidth("M", win->font) * digit * 2;
+				line_right = win->x - win->margin_right - step + win->width;
+				pos++;
+				break;
+			case '[':
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$[");
 #if defined(REBREW_GOLD)
-			childIndex = zwischen;
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+#else
+				MARKUP_TOKENS[d2_MarkupRunCount].width =
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2].breite;
 #endif
-			while (MARKUP_CHILD_INDEX < MARKUP_COUNT(slot)) {
-				e = (char*) (*(int*) (slot + MARKUP_CHILDREN_OFFSET) + MARKUP_CHILD_INDEX * 4);
-				img = *(int*) (e);
-				p = (char*) &MARKUP_ITEMS[img];
-				while (!*(int*) (p + MARKUP_SKIP_OFFSET)) {
-					if (span + MARKUP_X <= MARKUP_COORD(p, 0x10, 0x10)) {
-						break;
+				d2_MarkupRunCount++;
+				pos++;
+				break;
+			case ']':
+				strcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, "$]");
+#if defined(REBREW_GOLD)
+				MARKUP_TOKENS[d2_MarkupRunCount].width = 0;
+#else
+				MARKUP_TOKENS[d2_MarkupRunCount].width =
+					MARKUP_IMAGES[d2_HeadlineGoldBigResourceId + (d2_CurrentFont - d2_DefaultFont) * 2].breite;
+#endif
+				d2_MarkupRunCount++;
+				pos++;
+				break;
+			case 'Z':
+				align = 0x100;
+				pos++;
+				break;
+			case 'R':
+				DRAW_RUNS(1);
+				align = 0x40;
+				pos++;
+				break;
+			case 'B':
+				align = 0x80;
+				pos++;
+				break;
+			case 'L':
+				align = 0;
+				d2_SharedTempX = line_left;
+				pos++;
+				break;
+			case 'F':
+				if (win->text[pos + 1] != 'F') {
+					d2_SelectFont(MARKUP_DEFAULT_FONT + digit);
+				}
+				else {
+					unsigned char palette[9][3] = {
+						{0xdc, 0, 0},
+						{0, 0xdc, 0},
+#if defined(REBREW_GOLD)
+						{0, 0, 0xdc},
+#else
+						{0x60, 0x60, 0xdc},
+#endif
+						{0xff, 0xff, 0},
+						{0xff, 0, 0xa8},
+						{0xff, 0xff, 0xff},
+						{0xa8, 0xa8, 0xa8},
+						{0, 0xff, 0xc4},
+						{0x96, 3, 3}
+					};
+
+					if (digit == 9) {
+						d2_MarkupTextColor &= ~MARKUP_COLOR_ENABLED;
 					}
-					if (MARKUP_X >= MARKUP_COORD(p, 0x10, 0x10) + MARKUP_COORD(p, 0x14, 0x18)) {
-						break;
+					else {
+						d2_MarkupTextColor |= MARKUP_COLOR_ENABLED;
+						color.red = palette[digit][0];
+						color.green = palette[digit][1];
+						color.blue = palette[digit][2];
 					}
-					if (MARKUP_Y + MARKUP_HEIGHT <= MARKUP_COORD(p, 0x12, 0x14)) {
-						break;
+					pos++;
+				}
+				pos++;
+				break;
+#if defined(REBREW_GOLD)
+			case '$':
+#endif
+			case '%':
+				escaped = 1;
+				break;
+			default:
+				sprintf(message, "Unknown textparameter: %%%c", win->text[pos - 1]);
+				break;
+			}
+		}
+		if (win->text[pos]) {
+			char* start;
+			char* end;
+			char* mark;
+
+			while (win->text[pos] == ' ') {
+				pos++;
+			}
+			start = &win->text[pos];
+			end = strchr(start, ' ');
+			if (!end) {
+				end = &win->text[text_length];
+			}
+			if (!escaped) {
+				mark = strchr(start, '%');
+				if (mark && mark <= end && mark[1] != '%') {
+					end = mark;
+				}
+			}
+			escaped = 0;
+			mark = strchr(start, '$');
+			if (mark && mark < end) {
+				end = mark;
+			}
+			word_length = end - start;
+			if (word_length) {
+				int child;
+
+				memset(word, 0, sizeof(word));
+				if (start && word_length >= 0) {
+					memcpy(word, start, word_length);
+					word[word_length + 1] = 0;
+				}
+				width = d2_MeasureTextWidth(word, win->font);
+				if (width + d2_SharedTempX > line_right) {
+					if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
+						if (width + d2_SharedTempX < d2_ViewportWidth) {
+							MARKUP_RESIZE((short) (win->width + width), (short) win->height, window);
+						}
+						else {
+							MARKUP_RESIZE((short) (d2_ViewportWidth - win->x), (short) win->height, window);
+							DRAW_RUNS(0);
+							d2_SharedTempX = line_left;
+							d2_SharedTempY += d2_FontHeight;
+							win->lines[win->line_start + line] = pos;
+							line++;
+						}
 					}
-					if (MARKUP_Y >= MARKUP_COORD(p, 0x12, 0x14) + MARKUP_COORD(p, 0x16, 0x1c)) {
-						break;
-					}
-					zwischen = MARKUP_COORD(p, 0x10, 0x10) + MARKUP_COORD(p, 0x14, 0x18);
-					MARKUP_X = zwischen + 6;
-					if (span + MARKUP_X > yr) {
-						DRAW_RUN(0, MARKUP_X);
-						MARKUP_Y += MARKUP_HEIGHT;
-						*(int*) (slot + MARKUP_LINES_OFFSET + (*(int*) (slot + MARKUP_LINE_START_OFFSET) + nLine) * 4) =
-							i;
-						nLine += 1;
-						MARKUP_X = xr;
+					else {
+						int hyphen;
+						int cut;
+						int length;
+
+						hyphen = 0;
+						length = strlen(word);
+						strcpy(tail, word);
+						strcpy(whole, word);
+						for (cut = length; cut >= 0; cut--) {
+							if (word[cut] == '~' || word[cut] == '-') {
+								strcpy(tail, &word[cut]);
+								hyphen = 0;
+								if (word[cut] == '-') {
+									hyphen = 1;
+								}
+								word[cut] = '-';
+								word[cut + 1] = 0;
+								if (d2_MeasureTextWidth(word, win->font) + d2_SharedTempX <= line_right) {
+									break;
+								}
+							}
+						}
+						if (cut > 0) {
+							cut += hyphen;
+							word_length = strlen(word);
+							memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
+							MARKUP_TOKENS[d2_MarkupRunCount].width = d2_MeasureTextWidth(word, win->font);
+							d2_MarkupRunCount++;
+							pos += hyphen + word_length - 1;
+						}
+						else {
+							strcpy(word, whole);
+						}
+						DRAW_RUNS(0);
+						d2_SharedTempX = line_left;
+						d2_SharedTempY += d2_FontHeight;
+						win->lines[win->line_start + line] = pos;
+						line++;
+						if (cut > 0) {
+							strcpy(word, &whole[cut]);
+							word_length = strlen(word);
+							width = d2_MeasureTextWidth(word, win->font);
+						}
 					}
 				}
-				MARKUP_CHILD_INDEX++;
-			}
-			if ((MARKUP_GAP - MARKUP_POS(slot, 0x4, 0x4)) + span + MARKUP_X > maxW) {
-				maxW = (MARKUP_GAP - MARKUP_POS(slot, 0x4, 0x4)) + span + MARKUP_X;
-			}
-			if (wordLen) {
-				MARKUP_X += MARKUP_GAP + span;
-			}
-			strcpy((char*) (MARKUP_RUNS * 0x10c + MARKUP_TEXT), bufs.arg);
-			MARKUP_RECORD_WIDTH(MARKUP_RUNS * 0x10c + MARKUP_WIDTH) = span;
-			*(int*) (MARKUP_RUNS * 0x10c + MARKUP_STYLE) = MARKUP_COLOR;
-			*(unsigned short*) (MARKUP_RUNS * 0x10c + MARKUP_RGB) = *(unsigned short*) (tail);
-			*(char*) (MARKUP_RUNS * 0x10c + MARKUP_BLUE) = tail[2];
-			MARKUP_RUNS += 1;
-			i += wordLen;
-			if (MARKUP_RUNS > 0x20) {
-				MARKUP_RUNS = 0;
+				win->line_end = win->line_start + line;
+				if (win->flags & MARKUP_WINDOW_TITLE) {
+					child = 1;
+				}
+				else {
+					child = 0;
+				}
+#if !defined(REBREW_GOLD)
+				if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+					child += 2;
+				}
+#endif
+				for (; child < win->count; child++) {
+					D2_GUI_CONTROL* control;
+
+					control = &MARKUP_CONTROLS[win->children[child]];
+					while (!control->value_078 && width + d2_SharedTempX > control->x &&
+						   d2_SharedTempX < control->x + control->width &&
+						   d2_SharedTempY + d2_FontHeight > control->y &&
+						   d2_SharedTempY < control->y + control->height) {
+						d2_SharedTempX = control->x + control->width + 6;
+						if (width + d2_SharedTempX > line_right) {
+							DRAW_RUNS(0);
+							d2_SharedTempX = line_left;
+							d2_SharedTempY += d2_FontHeight;
+							win->lines[win->line_start + line] = pos;
+							line++;
+						}
+					}
+				}
+				if (d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX > max_width) {
+					max_width = d2_DefaultFontSpaceWidth - win->x + width + d2_SharedTempX;
+				}
+				if (word_length) {
+					d2_SharedTempX += d2_DefaultFontSpaceWidth + width;
+				}
+				memcpy(MARKUP_TOKENS[d2_MarkupRunCount].text, word, word_length + 1);
+				MARKUP_TOKENS[d2_MarkupRunCount].width = width;
+				MARKUP_TOKENS[d2_MarkupRunCount].style = d2_MarkupTextColor;
+				MARKUP_TOKENS[d2_MarkupRunCount].color = color;
+				d2_MarkupRunCount++;
+				pos += word_length;
+				if (d2_MarkupRunCount > MARKUP_MAX_RUNS) {
+					d2_MarkupRunCount = 0;
+				}
 			}
 		}
 	}
-	DRAW_RUN(1, MARKUP_X);
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x4000) {
-		if (((MARKUP_HEIGHT - 8) + MARKUP_Y) > MARKUP_SCREEN_HEIGHT) {
-			zwischen = *(int*) (slot + MARKUP_CONTROL_ID_OFFSET);
-			p = *(char**) &MARKUP_ITEMS[zwischen].parent;
-			if (p) {
-				zwischen = *(int*) (p + MARKUP_CONTROL_ID_OFFSET);
-				len = ((MARKUP_COORD(p, 6, 8) - MARKUP_HEIGHT) - MARKUP_Y) + 8 + MARKUP_SCREEN_HEIGHT;
-				span = MARKUP_COORD(p, 4, 4);
+	DRAW_RUNS(1);
+	if (win->flags & MARKUP_WINDOW_FIT_HEIGHT) {
+		if (d2_FontHeight + d2_SharedTempY - 8 > d2_ScreenHeight) {
+			D2_MARKUP_WINDOW* parent;
+
+			parent = MARKUP_CONTROLS[win->control].parent;
+			if (parent) {
+				d2_PositionControl(
+					parent->x,
+					parent->y - d2_FontHeight - d2_SharedTempY + d2_ScreenHeight + 8,
+					parent->control
+				);
 			}
 			else {
-				len = ((MARKUP_SCREEN_HEIGHT - MARKUP_HEIGHT) - MARKUP_Y) + MARKUP_POS(slot, 0x6, 0x8) - 8;
-				span = MARKUP_POS(slot, 0x4, 0x4);
+				d2_PositionControl(win->x, d2_ScreenHeight - d2_FontHeight - d2_SharedTempY + win->y - 8, win->control);
 			}
-			MARKUP_MOVE(span, len, zwischen);
 		}
-		MARKUP_RESIZE(
-			*(short*) (slot + MARKUP_SHORT_C),
-			(short) ((MARKUP_HEIGHT - *(short*) (slot + MARKUP_SHORT_8)) + MARKUP_Y),
-			fenster
-		);
+		MARKUP_RESIZE((short) win->width, (short) (d2_FontHeight - win->y + d2_SharedTempY), window);
 	}
-	MARKUP_Y += MARKUP_HEIGHT;
-	zwischen = MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8);
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x2000) {
-		MARKUP_RESIZE((short) maxW, *(short*) (slot + MARKUP_SHORT_10), fenster);
+	d2_SharedTempY += d2_FontHeight;
+	if (win->flags & MARKUP_WINDOW_FIT_WIDTH) {
+		MARKUP_RESIZE((short) max_width, (short) win->height, window);
 	}
-	if (zwischen > *(int*) (slot + MARKUP_LIMIT_OFFSET)) {
-		*(int*) (slot + MARKUP_LIMIT_OFFSET) = zwischen;
+	if (d2_SharedTempY - win->y > win->limit) {
+		win->limit = d2_SharedTempY - win->y;
 	}
-#if defined(REBREW_GOLD)
-	d2_SetClipRect(saved_clip_left, saved_clip_top, saved_clip_right, saved_clip_bottom);
-	if (*(char*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) {
-		zwischen = ((content_bottom - content_top) - 0x10) / *(int*) (slot + MARKUP_LIMIT_OFFSET) + content_top;
-		if (!MARKUP_SKIP_DRAW) {
-			MARKUP_DECORATION(yr + 1, zwischen, run_arg);
+	d2_SetClipRect(clip_left, clip_top, clip_right, clip_bottom);
+	if (win->flags & MARKUP_WINDOW_SCROLLBAR) {
+		int y;
+
+		y = (content_bottom - content_top - 0x10) / win->limit + content_top;
+		if (!d2_SuppressTextOutput) {
+			d2_DrawSpriteFromSet(line_right + 1, y, surface, d2_GetResourceData(d2_WinIconsResourceId), 5);
 		}
 	}
-#else
-	d2_SetClipRect(saved_clip_left, saved_clip_top, saved_clip_right, saved_clip_bottom);
-	if ((*(char*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) && !MARKUP_SKIP_DRAW) {
-		zwischen = ((content_bottom - content_top) - 0x10) / *(int*) (slot + MARKUP_LIMIT_OFFSET) + content_top;
-		span = d2_GetResourceData(d2_WinIconsResourceId, 5);
-		d2_DrawSpriteFromSet(yr + 1, zwischen, run_arg, span);
-	}
-#endif
-	if ((*(int*) (slot + MARKUP_SEEN_COUNT_OFFSET) != MARKUP_COUNT(slot)) && inline_text_button_seen) {
-		MARKUP_EQUALIZE(fenster);
-		*(int*) (slot + MARKUP_SEEN_COUNT_OFFSET) = MARKUP_COUNT(slot);
+	if (win->button_count != win->count && buttons_seen) {
+		MARKUP_EQUALIZE_BUTTONS(window);
+		win->button_count = win->count;
 	}
 }
