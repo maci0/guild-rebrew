@@ -202,6 +202,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 			}
 			if (meister->ai_target_entity_id == -1) {
 				max_faktor = 0.0f;
+				zentrum_x = 0;
 				for (zentrum_y = 0; zentrum_y < 8; zentrum_y++) {
 					for (zentrum_x = 0; zentrum_x < 8; zentrum_x++) {
 						wert = (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
@@ -391,6 +392,7 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 		if (auswahl == 1) {
 			sprintf(text_buf, "ai_CalcMeisterDiebe(): Meister %s m\366chte entf\374hren", MEISTER_NAME);
 			max_faktor = 0.0f;
+			zentrum_x = 0;
 			for (zentrum_y = 0; zentrum_y < 8; zentrum_y++) {
 				for (zentrum_x = 0; zentrum_x < 8; zentrum_x++) {
 					wert = (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
@@ -415,9 +417,12 @@ void ai_CalcMeisterDiebe(ENTITY_SLOT* meister)
 						ENTITIES[gebaeude->slot_index.u16].entity_state.u8 <= 7) {
 						if (gebaeude->scene_object.p &&
 							gm_PosToStatsGrid(gebaeude->scene_object.s32 + 0x4c, &zentrum_x, &zentrum_y)) {
-							faktor = 1.0f - ((unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].demand * 0.125f +
-											 (unsigned short) gm_CrimeGrid[zentrum_x][zentrum_y].supply) /
-												max_faktor;
+							faktor =
+								1.0f -
+								((unsigned short) ((CRIME_GRID_CELL*) gm_CrimeGrid)[zentrum_y + zentrum_x * 8].demand *
+									 0.125f +
+								 (unsigned short) ((CRIME_GRID_CELL*) gm_CrimeGrid)[zentrum_y + zentrum_x * 8].supply) /
+									max_faktor;
 						}
 						else {
 							faktor = 0.0f;
