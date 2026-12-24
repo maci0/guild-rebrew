@@ -4,7 +4,6 @@
 
 [gold]
 GOLD_limit = "gm_GameTimeHour"
-ch_GoldPathGridMap = "ch_PathGridMap"
 d2_ActiveFormId = "he_ActivePromptActorId"
 d2_CameraPanModeX = "d3_CameraHorizontalIndex"
 d2_CameraPanModeY = "d3_CameraVerticalStep"
@@ -551,7 +550,6 @@ word_774970 = "gm_LocalPlayerSlot"
 
 [goldde]
 GOLD_limit = "gm_GameTimeHour"
-ch_GoldPathGridMap = "ch_PathGridMap"
 d2_ActiveFormId = "he_ActivePromptActorId"
 d2_CameraPanModeX = "d3_CameraHorizontalIndex"
 d2_CameraPanModeY = "d3_CameraVerticalStep"

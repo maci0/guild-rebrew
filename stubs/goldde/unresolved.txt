@@ -384,7 +384,6 @@ ch_BackupGrid.c.obj : error LNK2001: unresolved external symbol _ch_GridBackupLa
 ch_BackupGrid.c.obj : error LNK2001: unresolved external symbol _ch_GridBackupLayerA
 ch_BuildWalkPath.c.obj : error LNK2001: unresolved external symbol _ch_WalkPathCells
 ch_CheckAniMorph.c.obj : error LNK2001: unresolved external symbol _ch_MorphFrameValue
-ch_CollectCharacterOccupiedCells.c.obj : error LNK2001: unresolved external symbol _ch_GoldPathGridMap
 d3_UpdateMineExplosions.c.obj : error LNK2001: unresolved external symbol _ch_ContextCharacters
 d2_UpdateEntityOverlays.c.obj : error LNK2001: unresolved external symbol _gm_SmallEntityTable
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap
@@ -1485,7 +1484,6 @@ d2_CloseWindow.c.obj : error LNK2001: unresolved external symbol _d2_GoldWindowA
 d2_ConfirmTextIdMessageBox.c.obj : error LNK2001: unresolved external symbol _d2_ConfirmTextMsgBoxLock
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryPanelEntity
 d2_ConfirmUseObjekt.c.obj : error LNK2001: unresolved external symbol _d2_InventoryItemButtons
-d2_ConvertShapeBankTo16.c.obj : error LNK2001: unresolved external symbol _s_67da58
 d2_CopyRgb24ToSurface16.c.obj : error LNK2001: unresolved external symbol _dd_SurfacePitchPixels
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _g_5fe73c
 d2_CreateField.c.obj : error LNK2001: unresolved external symbol _d2_UiFields

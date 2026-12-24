@@ -1503,8 +1503,6 @@ d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_CurrentFormInd
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _g_1038580
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV1
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV2
-d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _s_67d774
-d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _s_67d268
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
 d2_MarkDialogFormControls.c.obj : error LNK2001: unresolved external symbol _d2_MarkedDialogControlIds
 d2_MarkDialogFormControls.c.obj : error LNK2001: unresolved external symbol _d2_MarkedDialogControlCount
