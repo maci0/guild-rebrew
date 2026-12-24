@@ -35,15 +35,12 @@ void cm_SendCopyEntityData(AHM_ACTION_0X98_MSG*);
 /* ADDRESS: GOLDDE 0x0053f370 */
 void he_EnsureAhmAction0x98(void)
 {
-	AHM_ACTION_0X98_MSG msg;
-	char* slot;
 	BUILDING_RECORD* h;
 
-	h = gm_StartFilteredEntitySearch(1, 5, 0x1e);
-	if (h == 0) {
-		return;
-	}
-	do {
+	for (h = gm_StartFilteredEntitySearch(1, 5, 0x1e); h != 0; h = gm_FindNextFilteredEntity()) {
+		AHM_ACTION_0X98_MSG msg;
+		char* slot;
+
 		if (he_StartHandlungSearch(2, 0, 0x98, 3, h->entity_id.s32) == 0 &&
 			(slot = ahm_GetWorkshopOwner((unsigned char*) h)) != 0) {
 			memset(&msg, 0, sizeof(msg));
@@ -51,9 +48,8 @@ void he_EnsureAhmAction0x98(void)
 			msg.seed = *(int*) (slot + 4);
 			msg.id = h->entity_id.s32;
 			msg.flag = 2;
-			msg.pos = *&gm_GameTime;
+			msg.pos = gm_GameTime;
 			cm_SendCopyEntityData(&msg);
 		}
-		h = gm_FindNextFilteredEntity();
-	} while (h != 0);
+	}
 }
