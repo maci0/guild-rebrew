@@ -1896,19 +1896,6 @@ int nt_Send(void);
 void nt_Disconnect(void);
 /* The German server queue implementations share declarations in this order. */
 /* clang-format off */
-#include "cm_ReassembleQueuedCommand.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_EnqueueClientPacket.c"
-#include "cm_GetCommandStatus.c"
-#include "cm_GetCommandResult.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_BeginCommandSync.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_EndCommandSync.c"
-#include "cm_AreQueuedCommandsDone.c"
-#include "cm_BeginPacketFieldDelta.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_AppendPacketFieldDelta.c"
-#include "cm_AppendPacketFieldValue.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_AppendCommandSyncField.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "cm_BeginSecondaryPacketDelta.c"
-#include "cm_AppendDesireDelta.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_EnqueueCommand.c"
 #include "cm_RecycleCommandQueueNode.c"
 
@@ -1918,6 +1905,10 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/command/cm_recv_scene_init_cmd.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #endif
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
@@ -1929,6 +1920,7 @@ void nt_Disconnect(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #include <string.h>
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #endif
 
 #if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
@@ -1943,6 +1935,9 @@ extern unsigned int cm_NextLocalTickDeadline;
 extern int cm_LastRequCount;
 void main_ExitToFrameHandler(int);
 extern int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param);
+int gm_FindAndReserveEntity(int a, int b, int c);
+void* gm_FindAvailableResidence(int a, int b);
+extern ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 #endif
 
 #if defined(REBREW_SERVERDE)
@@ -2282,6 +2277,402 @@ int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* command)
 	return 1;
 }
 
+/* ADDRESS: GOLD 0x00a68d40 */
+/* ADDRESS: GOLDTL 0x00aed340 */
+/* ADDRESS: GOLDDETL 0x00a94f00 */
+unsigned char cm_IncomingPacketData[1024];
+/* ADDRESS: GOLD 0x00f81164 */
+/* ADDRESS: GOLDTL 0x01005764 */
+/* ADDRESS: GOLDDETL 0x00fad324 */
+int cm_ReassembledCommandLen;
+/* ADDRESS: GOLD 0x004c38e0 */
+/* ADDRESS: GOLDTL 0x004c4250 */
+/* ADDRESS: GOLDDETL 0x004b1c60 */
+/* ADDRESS: GOLDDE 0x004c38e0 */
+int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
+{
+	CLIENT_QUEUED_PACKET* part;
+	CLIENT_QUEUED_PACKET* previous;
+	int offset;
+
+	if (!request->next_fragment_tick) {
+		return 0;
+	}
+	part = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
+	while (part) {
+		if (part->sender_connection_slot == request->sender_connection_slot &&
+			part->command_tick == request->next_fragment_tick) {
+			request->next_fragment_tick = 0;
+			break;
+		}
+		part = part->next;
+		if (!part) {
+			return 0;
+		}
+	}
+	if (!part) {
+		return 0;
+	}
+
+	cm_ReassembledCommandLen = *(unsigned short*) part->data;
+	memcpy(cm_IncomingPacketData, part->data + 2, 126);
+	part->type = 0;
+	offset = 126;
+	previous = part;
+	while (offset < cm_ReassembledCommandLen) {
+		part = (CLIENT_QUEUED_PACKET*) cm_CommandQueueHead;
+		if (!part) {
+			return 0;
+		}
+		while (part->sender_connection_slot != previous->sender_connection_slot ||
+			   part->command_tick != previous->next_fragment_tick) {
+			part = part->next;
+			if (!part) {
+				return 0;
+			}
+		}
+		previous->next_fragment_tick = 0;
+		previous = part;
+		memcpy(cm_IncomingPacketData + offset, part->data, 128);
+		part->type = 0;
+		offset += 128;
+	}
+	part->next_fragment_tick = 0;
+	return cm_ReassembledCommandLen;
+}
+
+CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
+CM_COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+unsigned int cm_CommandTick;
+CLIENT_QUEUED_PACKET* cm_ClientPacketQueueHead;
+/* ADDRESS: GOLD 0x004c39c0 */
+/* ADDRESS: GOLDTL 0x004c4330 */
+/* ADDRESS: GOLDDETL 0x004b1d40 */
+/* ADDRESS: GOLDDE 0x004c39c0 */
+int cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
+{
+	CLIENT_QUEUED_PACKET* packet;
+	CLIENT_QUEUED_PACKET* queued_packet;
+	CLIENT_QUEUED_PACKET* queue_tail;
+	int next_command_tick;
+	int status_slot;
+
+	if (nt_ConnectionClosed != 0) {
+		return -1;
+	}
+	next_command_tick = cm_CommandTick + 1;
+	status_slot = next_command_tick & 0x7fff;
+	packet = &cm_ClientPacketPool[status_slot];
+	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**) &nt_SendBuffer) == packet) {
+		return -1;
+	}
+	for (queued_packet = cm_ClientPacketQueueHead; queued_packet != 0; queued_packet = queued_packet->next) {
+		if (queued_packet == packet) {
+			return -1;
+		}
+	}
+	cm_CommandTick = next_command_tick;
+	*packet = *queuedInput;
+	packet->packet_size = ahm_GetCommandPayloadSize((unsigned char*) packet);
+	packet->sender_connection_slot = 0;
+	packet->status_slot_index = status_slot;
+	packet->command_tick = cm_CommandTick;
+	packet->next_fragment_tick = 0;
+	if (queuedInput->type == 0x20 && queuedInput->data[0] == 0xe) {
+		cm_LastSyncCount = packet->command_tick;
+	}
+	cm_CommandStatusQueue[status_slot].status = 0;
+	cm_CommandStatusQueue[status_slot].sequence_id = status_slot;
+	queue_tail = cm_ClientPacketQueueHead;
+	if (queue_tail != 0) {
+		while (queue_tail->next != 0) {
+			queue_tail = queue_tail->next;
+		}
+		packet->prev = queue_tail;
+		queue_tail->next = packet;
+	}
+	else {
+		cm_ClientPacketQueueHead = packet;
+		packet->prev = 0;
+	}
+	packet->next = 0;
+	if (cm_StagedRawPacketLen != 0) {
+		packet->next_fragment_tick = cm_FlushPendingDataPackets();
+	}
+	return status_slot;
+}
+
+/* ADDRESS: GOLD 0x004c3ae0 */
+/* ADDRESS: GOLDTL 0x004c4450 */
+/* ADDRESS: GOLDDETL 0x004b1e60 */
+/* ADDRESS: GOLDDE 0x004c3ae0 */
+int cm_GetCommandStatus(int command_handle)
+{
+	if (command_handle >= 0 && command_handle < 0x8000) {
+		return (unsigned char) cm_CommandStatusQueue[command_handle].status;
+	}
+	return -1;
+}
+
+/* ADDRESS: GOLD 0x004c3b10 */
+/* ADDRESS: GOLDTL 0x004c4480 */
+/* ADDRESS: GOLDDETL 0x004b1e90 */
+/* ADDRESS: GOLDDE 0x004c3b10 */
+int cm_GetCommandResult(int slot_idx)
+{
+	if (slot_idx >= 0 && slot_idx < 0x8000) {
+		return cm_CommandStatusQueue[slot_idx].result;
+	}
+	return 0;
+}
+
+unsigned int cm_CommandSyncStart;
+/* ADDRESS: GOLD 0x004c3b30 */
+/* ADDRESS: GOLDTL 0x004c44a0 */
+/* ADDRESS: GOLDDETL 0x004b1eb0 */
+/* ADDRESS: GOLDDE 0x004c3b30 */
+void cm_BeginCommandSync(void)
+{
+	cm_CommandSyncStart = cm_CommandTick + 1;
+}
+
+unsigned int cm_CommandSyncEnd;
+/* ADDRESS: GOLD 0x004c3b40 */
+/* ADDRESS: GOLDTL 0x004c44b0 */
+/* ADDRESS: GOLDDETL 0x004b1ec0 */
+/* ADDRESS: GOLDDE 0x004c3b40 */
+void cm_EndCommandSync(void)
+{
+	cm_CommandSyncEnd = cm_CommandTick + 1;
+}
+
+/* ADDRESS: GOLD 0x004c3b50 */
+/* ADDRESS: GOLDTL 0x004c44c0 */
+/* ADDRESS: GOLDDETL 0x004b1ed0 */
+/* ADDRESS: GOLDDE 0x004c3b50 */
+int cm_AreQueuedCommandsDone(void)
+{
+	unsigned int i;
+	unsigned int end;
+	int r;
+
+	i = cm_CommandSyncStart;
+	end = cm_CommandSyncEnd;
+	r = 1;
+	while (i != end) {
+		if (i >= end) {
+			break;
+		}
+		if (cm_CommandStatusQueue[i & 0x7fff].status == 0) {
+			return 0;
+		}
+		if (cm_CommandStatusQueue[i & 0x7fff].status == 2) {
+			r = -1;
+		}
+		i++;
+		if (i >= end) {
+			break;
+		}
+	}
+	return r;
+}
+
+COMMAND_PACKET_DELTA cm_AttributePacketData;
+unsigned int cm_AttributePacketBytes;
+char* cm_PacketDeltaBase;
+/* ADDRESS: GOLD 0x004c3ba0 */
+/* ADDRESS: GOLDTL 0x004c4510 */
+/* ADDRESS: GOLDDETL 0x004b1f20 */
+/* ADDRESS: GOLDDE 0x004c3ba0 */
+void cm_BeginPacketFieldDelta(char* src, int id)
+{
+	void* l0;
+	void* l1;
+	void* static_ptr;
+
+	cm_AttributePacketData.id = id;
+	cm_AttributePacketData.count = 0;
+	memset(cm_AttributePacketData.data, 0, sizeof(cm_AttributePacketData.data));
+	cm_AttributePacketBytes = 0;
+	if (gm_ResolveEntityById(&l1, &l0, &static_ptr, id) != 0) {
+		cm_PacketDeltaBase = src;
+	}
+}
+
+/* ADDRESS: GOLD 0x004c3c00 */
+/* ADDRESS: GOLDTL 0x004c4570 */
+/* ADDRESS: GOLDDETL 0x004b1f80 */
+/* ADDRESS: GOLDDE 0x004c3c00 */
+int cm_AppendPacketFieldDelta(
+	unsigned char element_size,
+	unsigned char element_count,
+	unsigned short field_offset,
+	char* current_field
+)
+{
+	unsigned char* write_cursor;
+	char* previous_field;
+	unsigned int packet_bytes_needed;
+	unsigned int element_index;
+
+	if (element_size != 1 && element_size != 2 && element_size != 4) {
+		return 1;
+	}
+	packet_bytes_needed = element_count * element_size + cm_AttributePacketBytes + 4;
+	if (packet_bytes_needed >= 0x77) {
+		return 1;
+	}
+	write_cursor = cm_AttributePacketData.data + cm_AttributePacketBytes;
+	cm_AttributePacketBytes = packet_bytes_needed;
+	cm_AttributePacketData.count++;
+	*write_cursor++ = element_size;
+	*write_cursor++ = element_count;
+	*(unsigned short*) write_cursor = field_offset;
+	write_cursor += 2;
+	previous_field = cm_PacketDeltaBase + field_offset;
+	switch (element_size) {
+	case 1:
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*write_cursor++ = *current_field++ - *previous_field++;
+		}
+		break;
+	case 2:
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*(short*) write_cursor = *(short*) current_field - *(short*) previous_field;
+			previous_field += 2;
+			write_cursor += 2;
+			current_field += 2;
+		}
+		break;
+	case 4:
+		for (element_index = 0; element_index < element_count; element_index++) {
+			*(int*) write_cursor = *(int*) current_field - *(int*) previous_field;
+			previous_field += 4;
+			write_cursor += 4;
+			current_field += 4;
+		}
+		break;
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c3d00 */
+/* ADDRESS: GOLDTL 0x004c4670 */
+/* ADDRESS: GOLDDETL 0x004b2080 */
+/* ADDRESS: GOLDDE 0x004c3d00 */
+int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data)
+{
+	unsigned int new_packet_size;
+	char* entry_cursor;
+
+	if (type != 1 && type != 2 && type != 4) {
+		return 1;
+	}
+	new_packet_size = cm_AttributePacketBytes + type * count + 4;
+	if (new_packet_size >= 0x77) {
+		return 1;
+	}
+	entry_cursor = (char*) cm_AttributePacketData.data + cm_AttributePacketBytes;
+	cm_AttributePacketBytes = new_packet_size;
+	cm_AttributePacketData.count++;
+	*entry_cursor++ = type;
+	*entry_cursor++ = count;
+	*(short*) entry_cursor = id;
+	memcpy(entry_cursor + 2, data, type * count);
+	return 0;
+}
+
+/* ADDRESS: GOLD 0x004c3d90 */
+/* ADDRESS: GOLDTL 0x004c4700 */
+/* ADDRESS: GOLDDETL 0x004b2110 */
+/* ADDRESS: GOLDDE 0x004c3d90 */
+int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data)
+{
+	unsigned int size;
+	unsigned int updated_packet_bytes;
+	unsigned int i;
+	char* output_cursor;
+
+	if (type != 1 && type != 2 && type != 4) {
+		return 1;
+	}
+	size = type * count;
+	updated_packet_bytes = size + cm_AttributePacketBytes + 4;
+	if (updated_packet_bytes >= 0x77) {
+		return 1;
+	}
+	output_cursor = (char*) cm_AttributePacketData.data + cm_AttributePacketBytes;
+	cm_AttributePacketData.count++;
+	cm_AttributePacketBytes = updated_packet_bytes;
+	*output_cursor++ = type;
+	*output_cursor++ = count;
+	*(short*) output_cursor = id;
+	output_cursor += 2;
+	switch (type) {
+	case 1:
+		for (i = 0; i < count; i++) {
+			*output_cursor = *data;
+			output_cursor++;
+			data++;
+		}
+		break;
+	case 2:
+		for (i = 0; i < count; i++) {
+			*(short*) output_cursor = *(short*) data;
+			output_cursor += 2;
+			data += 2;
+		}
+		break;
+	case 4:
+		for (i = 0; i < count; i++) {
+			*(int*) output_cursor = *(int*) data;
+			output_cursor += 4;
+			data += 4;
+		}
+		break;
+	}
+	return 0;
+}
+
+#pragma intrinsic(memset)
+COMMAND_PACKET_DELTA cm_SecondaryPacketDelta;
+unsigned int cm_SecondaryPacketBytes;
+int* cm_SecondaryPacketSource;
+/* ADDRESS: GOLD 0x004c3e70 */
+/* ADDRESS: GOLDTL 0x004c47e0 */
+/* ADDRESS: GOLDDETL 0x004b21f0 */
+/* ADDRESS: GOLDDE 0x004c3e70 */
+void cm_BeginSecondaryPacketDelta(int* entity)
+{
+	int entity_id;
+
+	entity_id = entity[1];
+	cm_SecondaryPacketDelta.count = 0;
+	cm_SecondaryPacketDelta.id = entity_id;
+	memset(cm_SecondaryPacketDelta.data, 0, sizeof(cm_SecondaryPacketDelta.data));
+	cm_SecondaryPacketBytes = 0;
+	cm_SecondaryPacketSource = entity;
+}
+
+/* ADDRESS: GOLD 0x004c3eb0 */
+/* ADDRESS: GOLDTL 0x004c4820 */
+/* ADDRESS: GOLDDETL 0x004b2230 */
+/* ADDRESS: GOLDDE 0x004c3eb0 */
+int cm_AppendDesireDelta(unsigned char kind, int value)
+{
+	unsigned char* p;
+
+	if (cm_SecondaryPacketBytes + 5 >= 0x77) {
+		return 1;
+	}
+	p = &cm_SecondaryPacketDelta.data[cm_SecondaryPacketBytes];
+	cm_SecondaryPacketBytes += 5;
+	cm_SecondaryPacketDelta.count++;
+	p[0] = kind;
+	*(int*) (p + 1) = value;
+	return 0;
+}
+
 /* ADDRESS: GOLD 0x004c3ef0 */
 /* ADDRESS: GOLDTL 0x004c4860 */
 /* ADDRESS: GOLDDETL 0x004b2270 */
@@ -2340,6 +2731,18 @@ int gm_GetGameSpeedSetting(void)
 #else
 	return *(int*) cm_GameSpeedSetting;
 #endif
+}
+
+/* ADDRESS: GOLD 0x004c3f90 */
+/* ADDRESS: GOLDTL 0x004c4900 */
+/* ADDRESS: GOLDDETL 0x004b2310 */
+/* ADDRESS: GOLDDE 0x004c3f90 */
+void cm_SendQuitGameCommand(void)
+{
+	char buf[0x7c];
+	*(int*) buf =
+		*(int*) (gm_EntityIdField + (unsigned int) *(unsigned short*) ((char*) &gm_LocalPlayerSlot) * 135 * 4);
+	cm_RequestSysMessage(0x13, buf);
 }
 
 #define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
@@ -2636,6 +3039,87 @@ void cm_RequestDestroyBuilding(int value)
 	buf[0] = cmdt_DESTROY_BUILDING;
 	*(int*) (buf + 0x10) = value;
 	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLDTL 0x004c6090 */
+/* ADDRESS: GOLDDETL 0x004b3950 */
+/* ADDRESS: GOLDDE 0x004c55d0 */
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind)
+{
+	char buf[0x9c];
+	CM_EMPLOY_WORKER_CMD* buf_record = (CM_EMPLOY_WORKER_CMD*) buf;
+	char* available_residence;
+	int worker_record;
+
+	buf_record->command_id = cmdt_EMPLOY_WORKER;
+	if (player == 0) {
+		return -1;
+	}
+	worker_record = gm_FindAndReserveEntity(player, role_id, worker_kind);
+	buf_record->player_id = *(int*) (player + 1);
+	if (worker_record != 0) {
+		buf_record->worker_id = *(int*) (worker_record + 4);
+		if (*(int*) (worker_record + 0x170) == 0) {
+			available_residence = gm_FindAvailableResidence(*(unsigned short*) worker_record, player);
+		}
+		else {
+			goto skip;
+		}
+	}
+	else {
+		buf_record->worker_id = -1;
+		available_residence = gm_FindAvailableResidence(0xffff, player);
+	}
+	if (available_residence != 0) {
+		buf_record->residence_id = *(int*) (available_residence + 1);
+	}
+	else {
+	skip:
+		buf_record->residence_id = -1;
+	}
+	buf_record->assignment_flag.c = assignment_flag;
+	buf_record->role_id = role_id;
+	buf_record->worker_kind = worker_kind;
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
+}
+
+/* ADDRESS: GOLD 0x004c5dc0 */
+/* ADDRESS: GOLDTL 0x004c6940 */
+/* ADDRESS: GOLDDETL 0x004b4140 */
+/* ADDRESS: GOLDDE 0x004c5dc0 */
+int cm_SendCutCommand55(void* entity, int kind, void* data)
+{
+	char buf[0x9c];
+	CM_CUT_COMMAND55* buf_record;
+	char* sceneObj;
+	char* transform;
+	ENTITY_SLOT* target;
+
+	buf_record = (CM_CUT_COMMAND55*) buf;
+	buf_record->cutscene_id = *cut_ActiveCutscene;
+	buf_record->command_id = 0x55;
+	buf_record->event_kind = kind;
+	memcpy(buf + 0x35, data, 0x2c);
+	if (entity != 0) {
+		sceneObj = *(char**) ((char*) entity + 0x184);
+		if (sceneObj != 0) {
+			transform = *(char**) (sceneObj + 0x34);
+			buf_record->position_x = *(int*) (transform + 0x4c);
+			buf_record->position_y = *(int*) (transform + 0x50);
+			buf_record->position_z = *(int*) (transform + 0x54);
+			buf_record->rotation_x = *(int*) (transform + 0x84);
+			buf_record->rotation_y = *(int*) (transform + 0x88);
+			buf_record->rotation_z = *(int*) (transform + 0x8c);
+			buf_record->f_31 = *(int*) ((char*) entity + 0x24);
+			if (kind == 2) {
+				target = gm_LookupEntityRecordIn32SlotTable(buf_record->target_entity_id);
+				if (target != 0) {
+					buf_record->f_5d = target->f_24;
+				}
+			}
+		}
+	}
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) buf);
 }
 
 /* ADDRESS: GOLD 0x004c6320 */
