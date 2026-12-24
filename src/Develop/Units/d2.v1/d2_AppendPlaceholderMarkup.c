@@ -97,7 +97,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	int window_offset;
 	char* vorlage;
 	char* wort;
-	int wert;
+	int ergebnis;
+	int stellen;
 	int zufall;
 	int k;
 	int e;
@@ -174,7 +175,6 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						memmove(haupt_buf + i - k + strlen(muster), haupt_buf + i, strlen(haupt_buf) + 2 - i);
 						memcpy(haupt_buf + i - k, muster, strlen(muster));
 						i -= k;
-						erfolg_flag = 0;
 					}
 					else {
 						for (e = i - k - 1; e >= 0; e--) {
@@ -188,17 +188,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 1 || grammatik_zustand == 2) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
 							}
 							else {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", wert, muster);
+								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_u);
-								sprintf(zwischen_buf, "%s %s %s", wert, slot_u, muster);
+								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_u, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
@@ -207,17 +207,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 3 || grammatik_zustand == 4) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
 							}
 							else {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", wert, muster);
+								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_b);
-								sprintf(zwischen_buf, "%s %s %s", wert, slot_b, muster);
+								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_b, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
@@ -226,17 +226,17 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						}
 						if (grammatik_zustand == 5 || grammatik_zustand == 6) {
 							if (haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
 							}
 							else {
-								wert = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
+								ergebnis = (int) io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 							}
 							if (e <= -1) {
-								sprintf(zwischen_buf, "%s %s", wert, muster);
+								sprintf(zwischen_buf, "%s %s", ergebnis, muster);
 							}
 							else {
 								k = io_CopyTrailingDigits(haupt_buf, e, slot_e);
-								sprintf(zwischen_buf, "%s %s %s", wert, slot_e, muster);
+								sprintf(zwischen_buf, "%s %s %s", ergebnis, slot_e, muster);
 								k = i - k;
 							}
 							if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
@@ -250,8 +250,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						memcpy(haupt_buf + i - k, zwischen_buf, strlen(zwischen_buf));
 						i -= k;
 						grammatik_zustand = 0;
-						erfolg_flag = 0;
 					}
+					erfolg_flag = 0;
 					break;
 				case 'F':
 					i++;
@@ -331,15 +331,15 @@ int d2_AppendPlaceholderMarkup(int text_id)
 						strcat(zahl_buf, "i");
 						erfolg_flag = 2;
 						sprintf(zwischen_buf, zahl_buf, 999);
-						wert = -1;
+						stellen = -1;
 						j = strlen(zwischen_buf) / 3 + strlen(zwischen_buf);
 						e = j;
 						for (k = strlen(zwischen_buf); k >= 0; k--) {
 							zahl_buf[e--] = zwischen_buf[k];
-							if (k != 0 && wert > 0 && (wert + 1) % 3 == 0) {
+							if (k != 0 && stellen > 0 && (stellen + 1) % 3 == 0) {
 								zahl_buf[e--] = '.';
 							}
-							wert++;
+							stellen++;
 						}
 						zahl_buf[j] = 0;
 						memmove(haupt_buf + i - 3 + strlen(zahl_buf), haupt_buf + i, strlen(haupt_buf) + 1 - i);
@@ -348,15 +348,15 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					else {
 						erfolg_flag = 2;
 						sprintf(zahl_buf, "%i", 999);
-						wert = -1;
+						stellen = -1;
 						j = (strlen(zahl_buf) - 1) / 3 + strlen(zahl_buf);
 						e = j;
 						for (k = strlen(zahl_buf); k >= 0; k--) {
 							zwischen_buf[e--] = zahl_buf[k];
-							if (k != 0 && wert > 0 && (wert + 1) % 3 == 0) {
+							if (k != 0 && stellen > 0 && (stellen + 1) % 3 == 0) {
 								zwischen_buf[e--] = '.';
 							}
-							wert++;
+							stellen++;
 						}
 						zwischen_buf[j] = 0;
 						memmove(BEFORE(zwischen_buf), haupt_buf + i + 1, strlen(haupt_buf) + 1 - i);
@@ -396,7 +396,9 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					}
 					break;
 				case 'W':
-					r = (r == -1 ? 0 : r);
+					if (r == -1) {
+						r = 0;
+					}
 					e = haupt_buf[i + 1] - '0';
 					if (e <= 0 || e >= 9) {
 						e = -1;
