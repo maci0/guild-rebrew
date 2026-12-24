@@ -1,6 +1,4 @@
-#if !defined(REBREW_GOLD)
 unsigned char gm_PlayerCount = 1;
-#endif
 /* clang-format off */
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
