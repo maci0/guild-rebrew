@@ -36973,7 +36973,9 @@ name = "str_gfx_gfx_CreateSurface_s"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BI@IGIC@gfx?3gfx_CreateSurface?3s?$AA@"
 
 ["GOLDTL.0x006ac95c"]
 type = "char[5]"
@@ -40174,8 +40176,9 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:25:56+00:00"
-storage_kind = "object"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_03HGLM@tmp?$AA@"
 
 ["GOLDTL.0x006a314c"]
 type = "char[25]"
@@ -45961,9 +45964,11 @@ updated_at = "2026-12-03T15:56:32+00:00"
 type = "void *"
 name = "d2_RenderToSurface"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/GFX.c"
 
 ["GOLDTL.0x00774658"]
 type = "int"
@@ -57623,7 +57628,9 @@ name = "str_gfx_gfx_CreateSurface_s"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_0BI@IGIC@gfx?3gfx_CreateSurface?3s?$AA@"
 
 ["GOLDDETL.0x006564a4"]
 type = "char[5]"
@@ -60513,8 +60520,9 @@ name = "str_tmp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:27:09+00:00"
-storage_kind = "object"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "literal"
+link_symbol = "??_C@_03HGLM@tmp?$AA@"
 
 ["GOLDDETL.0x0064d684"]
 type = "char[25]"
@@ -65769,9 +65777,11 @@ updated_at = "2026-12-03T15:56:52+00:00"
 type = "void *"
 name = "d2_RenderToSurface"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T23:26:33+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/GFX.c"
 
 ["GOLDDETL.0x0071d774"]
 type = "int"
@@ -89910,8 +89920,9 @@ name = "d2_CreateSurfFlagBit1"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d91d"]
 type = "signed char"
@@ -89919,8 +89930,9 @@ name = "d2_CreateSurfFlagBit5"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d920"]
 type = "int"
@@ -89928,8 +89940,9 @@ name = "d2_MaxBmpTextureSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:30+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDTL.0x0067d934"]
 type = "char[11]"
@@ -89937,8 +89950,9 @@ name = "str_gfx_bitmap"
 size = 11
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:23:33+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
 storage_kind = "literal"
+link_symbol = "??_C@_0L@DBDB@gfx?3bitmap?$AA@"
 
 ["GOLDTL.0x0067dab8"]
 type = "int"
@@ -102814,8 +102828,9 @@ name = "d2_CreateSurfFlagBit1"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x006280d1"]
 type = "signed char"
@@ -102823,8 +102838,9 @@ name = "d2_CreateSurfFlagBit5"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x006280d4"]
 type = "int"
@@ -102832,8 +102848,9 @@ name = "d2_MaxBmpTextureSize"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/Units/d2.v1/d2_initial_state.c"
+updated_at = "2026-12-24T23:26:33+00:00"
+file = "src/Develop/Units/d2.v1/GFX.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00628108"]
 type = "int"
@@ -129585,11 +129602,12 @@ updated_at = "2026-12-08T11:20:30+00:00"
 type = "char[16]"
 name = "str_gfx_tGetBMPData"
 updated_by = "data"
-updated_at = "2026-12-19T05:40:02+00:00"
+updated_at = "2026-12-24T23:26:30+00:00"
 size = 16
 storage_kind = "literal"
 section = ".data"
 kind = "STRING"
+link_symbol = "??_C@_0BA@PCDJ@gfx?3tGetBMPData?$AA@"
 
 ["GOLD.0x0062c284"]
 file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"

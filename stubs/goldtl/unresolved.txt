@@ -4402,12 +4402,6 @@ d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV1
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_FormRecordsV2
 d2_LoadForm.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
 d2_LoadFormDirect.c.obj : error LNK2001: unresolved external symbol _d2_LoadFormDirectFlag
-d2_OnLostRenderToSurface.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
-d2_ResetRenderToSurface.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
-d2_RenderFormToTextures.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
-GFX.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
-d2_CreateRenderToSurface.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
-d2_ReleaseRenderToSurface.c.obj : error LNK2001: unresolved external symbol _d2_RenderToSurface
 d2_RenderFormToTextures.c.obj : error LNK2001: unresolved external symbol _d2_QueuedQuadCount
 d2_BuildQuadVertices.c.obj : error LNK2001: unresolved external symbol _d2_QueuedQuadCount
 d2_QueueTexturedQuad.c.obj : error LNK2001: unresolved external symbol _d2_QueuedQuadCount
