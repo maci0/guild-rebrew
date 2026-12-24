@@ -418,6 +418,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 									indices[3] = vertex_map[bottom];
 									indices[4] = vertex_map[top + 1];
 									indices[5] = vertex_map[bottom + 1];
+									indices += 6;
 								}
 								else {
 									indices[0] = vertex_map[bottom];
@@ -426,8 +427,8 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 									indices[3] = vertex_map[bottom + 1];
 									indices[4] = vertex_map[top];
 									indices[5] = vertex_map[top + 1];
+									indices += 6;
 								}
-								indices += 6;
 								mesh->uniqueFaceCount += 2;
 							}
 						}
@@ -537,6 +538,7 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 									indices[3] = vertex_map[bottom];
 									indices[4] = vertex_map[top + 1];
 									indices[5] = vertex_map[bottom + 1];
+									indices += 6;
 								}
 								else {
 									indices[0] = vertex_map[bottom];
@@ -545,8 +547,8 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 									indices[3] = vertex_map[bottom + 1];
 									indices[4] = vertex_map[top];
 									indices[5] = vertex_map[top + 1];
+									indices += 6;
 								}
-								indices += 6;
 								mesh->blendFaceCount += 2;
 							}
 						}
