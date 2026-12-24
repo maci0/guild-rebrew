@@ -15,7 +15,6 @@ function(rebrew_client_path_order sources)
       "DieGildeAddOn/command/cm_ExSetLaw.c|DieGildeAddOn/command/command_c/cm_ExSetLaw.c"
       "DieGildeAddOn/command/cm_ExSwapEntityModel.c|Units/d3/cm_ExSwapEntityModel.c"
       "DieGildeAddOn/command/cm_RequestSellObjekt.c|DieGildeAddOn/command/command_c/cm_RequestSellObjekt.c"
-      "DieGildeAddOn/command/cm_SendRawEntityPacket.c|Units/m_alloc/cm_SendRawEntityPacket.c"
       "DieGildeAddOn/game/ConfirmProductionSelection.c|Units/d2.v1/ConfirmProductionSelection.c"
       "DieGildeAddOn/game/CountMatchingStraftatEntries.c|DieGildeAddOn/command/command_c/CountMatchingStraftatEntries.c"
       "DieGildeAddOn/game/CreateEmitter.c|Units/m_alloc/CreateEmitter.c"

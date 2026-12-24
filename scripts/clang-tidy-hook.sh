@@ -159,7 +159,7 @@ def sdk_flags(profile):
     return [], []
 
 # Use the actual context of a translation unit that includes this header.
-header_context = root / "src/Develop/DieGildeAddOn/command/cm_RequestSendCutInfo.c"
+header_context = root / "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
 failed = False
 for name in filenames:
     source = (root / name).resolve()
