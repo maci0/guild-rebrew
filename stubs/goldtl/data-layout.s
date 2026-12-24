@@ -2006,9 +2006,6 @@ VAR _txt_TextBanks, 0x149d120
 VAR _txt_TextBankBuffers, 0x149d188
 VAR _txt_LabelDepths, 0x14a0b20
 VAR _txt_SellBuildingConfirmMsg, 0x14ab238
-VAR _g_14abbb0, 0x14abbb0
-VAR _txt_FireWorkerConfirmMsg, 0x14abbf8
-VAR _txt_NoEntityName, 0x14abc28
 VAR _g_14ad0d4, 0x14ad0d4
 VAR _g_14b5280, 0x14b5280
 VAR _txt_LabelEntryIndices, 0x14b7320
