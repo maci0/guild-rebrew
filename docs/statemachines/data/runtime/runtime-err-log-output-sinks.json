@@ -178,7 +178,7 @@
         "fputs",
         "fclose"
       ],
-      "doc": "Fallback to g_log_default_name (_error.log).",
+      "doc": "Fallback to str_error_log (_error.log).",
       "src": "DispatchLogOutput:29"
     },
     {

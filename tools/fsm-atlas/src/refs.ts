@@ -16,8 +16,8 @@ const REF = new RegExp(`(?<![\\w.:/])(${NAME}):(\\d+(?:-\\d+)?(?:,\\d+(?:-\\d+)?
 const FILE_REF = /(?<![\w./])(?:\w+\/)*(\w+\.[ch]):(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)/g;
 const GAME_NAME = /^[a-z][a-z0-9]*_[A-Z]\w*$/;
 
-// What refs.json keeps of a definition: the address that identifies its function, one
-// short hash per line, and the text of the lines that are cited.
+// What refs.json keeps of a name: the address that identifies it, and of a cited body one
+// short hash per line and the text of the cited lines.
 export type Entry = { at?: string; body?: string; lines?: Record<string, string> };
 export type Lock = Map<string, Entry>;
 export type Open = { page: string; was: string; ref: string; text: string };
@@ -58,8 +58,8 @@ export function similarity(a: string, b: string): number {
 export type Place = { line: number; edited?: string };
 
 // Where the lines of an old body are in the new one. `cited` gives the text of the
-// lines asked for. A line without one clear place is left out.
-export function followLines(oldBody: string, now: string[], cited: Map<number, string>): Map<number, Place> {
+// lines asked for, `rename` puts today's names into it. A line without one clear place is left out.
+export function followLines(oldBody: string, now: string[], cited: Map<number, string>, rename = (text: string): string => text): Map<number, Place> {
   const a = oldBody.match(/.{3}/g) ?? [];
   const b = now.map(hashLine);
   const n = a.length;
@@ -127,7 +127,13 @@ export function followLines(oldBody: string, now: string[], cited: Map<number, s
     for (let k = i - 1; k >= 0 && from < 0; k--) from = certain(k) ?? -1;
     for (let k = i + 1; k < n && to === m; k++) to = certain(k) ?? m;
     const free = now.flatMap((_, j) => (j > from && j < to && sources(j).length === 0 ? [j] : []));
-    const ranked = free.map((j) => ({ j, score: similarity(text, now[j]) })).sort((x, y) => y.score - x.score);
+    const plain = rename(text);
+    const equal = free.filter((j) => now[j] === plain);
+    if (equal.length === 1) {
+      out.set(line, { line: equal[0] + 1 });
+      continue;
+    }
+    const ranked = free.map((j) => ({ j, score: similarity(plain, now[j]) })).sort((x, y) => y.score - x.score);
     if (ranked.length && ranked[0].score >= 0.55 && ranked[0].score - (ranked[1]?.score ?? 0) >= 0.12) out.set(line, { line: ranked[0].j + 1, edited: now[ranked[0].j] });
   }
   // Two old lines never go to one new line, unless both became that line.
@@ -160,10 +166,24 @@ export type Report = { edited: string[]; open: Open[]; errors: string[] };
 // How each key of the lock reads today: its new key, and the new line of each cited line.
 type Move = { key: string; line: (n: number) => Place | undefined; body: Definition };
 
-export function movesOf(lock: Lock, sources: Sources): Map<string, Move> {
+// Names that an address had when refs.json was written and that are gone now, with today's name.
+export function renamesOf(lock: Lock, sources: Sources): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [key, entry] of lock) {
+    const name = key.split(".").at(-1) as string;
+    const now = entry.at && sources.nameAt(entry.at);
+    if (now && now !== name && !sources.has(name)) out.set(name, now);
+  }
+  return out;
+}
+
+const withNames = (text: string, renamed: Map<string, string>): string => (renamed.size ? text.replace(/(?<![\w.])[A-Za-z_]\w*/g, (word) => renamed.get(word) ?? word) : text);
+
+export function movesOf(lock: Lock, sources: Sources, renamed = renamesOf(lock, sources)): Map<string, Move> {
   const out = new Map<string, Move>();
   for (const [key, entry] of lock) {
-    const body = (entry.at ? sources.at(entry.at) : undefined) ?? sources.resolve(key);
+    if (entry.body === undefined && !sources.isFunction(key)) continue;
+    const body = (entry.at ? sources.at(entry.at) : undefined) ?? sources.resolve(key) ?? sources.resolve(renamed.get(key) ?? key);
     const now = body && sources.keyOf(body);
     if (!body || !now) continue;
     const text = sources.text(body);
@@ -171,19 +191,9 @@ export function movesOf(lock: Lock, sources: Sources): Map<string, Move> {
       out.set(key, { key: now, body, line: (n) => (n >= 1 && n <= text.length ? { line: n } : undefined) });
       continue;
     }
-    const places = followLines(entry.body, text, new Map(Object.entries(entry.lines ?? {}).map(([k, v]) => [Number(k), v])));
+    const places = followLines(entry.body, text, new Map(Object.entries(entry.lines ?? {}).map(([k, v]) => [Number(k), v])), (line) => withNames(line, renamed));
     // A line the lock does not know was cited after the change: it counts in the new body.
     out.set(key, { key: now, body, line: (n) => places.get(n) ?? (entry.lines?.[n] === undefined && n >= 1 && n <= text.length ? { line: n } : undefined) });
-  }
-  return out;
-}
-
-// Names of functions that got a new name; the old one is gone from the sources.
-function renamedFunctions(moves: Map<string, Move>, sources: Sources): Map<string, string> {
-  const out = new Map<string, string>();
-  for (const [key, move] of moves) {
-    const name = key.split(".").at(-1) as string;
-    if (move.body.name !== name && !sources.has(name)) out.set(name, move.body.name);
   }
   return out;
 }
@@ -192,7 +202,7 @@ function renamedFunctions(moves: Map<string, Move>, sources: Sources): Map<strin
 const dropPaths = (text: string): string => text.replace(/\s*"file": "src\/[^"]*",|,\s*"file": "src\/[^"]*"/g, "");
 
 /** Rewrites the references, function names and file names of one page or data file. */
-export function moveText(page: string, text: string, sources: Sources, lock: Lock, moves: Map<string, Move>, report: Report, renamed = renamedFunctions(moves, sources)): string {
+export function moveText(page: string, text: string, sources: Sources, lock: Lock, moves: Map<string, Move>, report: Report, renamed = renamesOf(lock, sources)): string {
   const lineRefs = text.replace(REF, (all: string, key: string, lines: string) => {
     if (!isReference(key, sources, lock)) return all;
     const move = moves.get(key);
@@ -239,7 +249,7 @@ export function moveText(page: string, text: string, sources: Sources, lock: Loc
   });
   // A file named after its only function is gone once the function is in its unit.
   const names = fileRefs.replace(/(?<![\w./])(\w+)\.c\b(?!:\d)/g, (all: string, stem: string) => (sources.isFunction(stem) || renamed.has(stem) ? stem : all));
-  return renamed.size ? names.replace(/(?<![\w.])[A-Za-z_]\w*/g, (word) => renamed.get(word) ?? word) : names;
+  return withNames(names, renamed);
 }
 
 type FileRow = { file?: string; functions?: string[]; verdict: string; machine?: string; reason?: string };
@@ -289,19 +299,21 @@ export function lockOf(texts: Iterable<string>, sources: Sources, old: Lock = ne
       cited.set(r.key, lines);
       for (const [a, b] of r.lines) lines.add(a).add(b);
     }
-    for (const m of text.matchAll(/(?<![\w.])[A-Za-z_]\w*/g)) if (sources.isFunction(m[0])) mentioned.add(m[0]);
+    // A name that could be a word of the text is not watched.
+    for (const m of text.matchAll(/(?<![\w.])[A-Za-z_]\w*/g)) if (sources.isFunction(m[0]) || (/.[_A-Z\d]/.test(m[0]) && sources.dataAddress(m[0]))) mentioned.add(m[0]);
   }
   const out: Lock = new Map();
   for (const key of [...new Set([...mentioned, ...cited.keys()])].sort()) {
     const body = sources.resolve(key);
+    const data = sources.isFunction(key) ? undefined : sources.dataAddress(key);
     if (!body) {
-      const kept = old.get(key);
+      const kept = old.get(key) ?? (data && { at: data });
       if (kept) out.set(key, kept);
       continue;
     }
     const entry: Entry = {};
     const module = key.includes(".") ? key.split(".")[0] : MODULES.find((m) => body.addresses.some((a) => a.startsWith(`${m} `)));
-    const at = body.addresses.find((a) => a.startsWith(`${module} `));
+    const at = body.addresses.find((a) => a.startsWith(`${module} `)) ?? data;
     if (at) entry.at = at;
     const lines = cited.get(key);
     if (lines) {
@@ -363,11 +375,11 @@ export function checkRefs(texts: Map<string, string>, sources: Sources, lock: Lo
 export function updateRefs(write: boolean): number {
   const sources = loadSources(ROOT);
   const lock = loadLock();
-  const moves = movesOf(lock, sources);
+  const renamed = renamesOf(lock, sources);
+  const moves = movesOf(lock, sources, renamed);
   const texts = atlasTexts();
   const report: Report = { edited: [], open: [], errors: [] };
   const now = new Map<string, string>();
-  const renamed = renamedFunctions(moves, sources);
   const ledger = new Map([...texts].filter(([page]) => page.startsWith("coverage/")).map(([page, text]) => [page, JSON.parse(text) as FileRow[]]));
   const byFunction = ledgerByFunction(ledger, sources, report);
   for (const [page, text] of texts) {
@@ -378,7 +390,8 @@ export function updateRefs(write: boolean): number {
   const pages = [...now].filter(([page, text]) => text !== texts.get(page));
   // An open reference is settled when its page no longer has the mark.
   const open = [...loadOpen().filter((o) => now.get(o.page)?.includes(o.ref)), ...report.open];
-  for (const e of report.edited) console.log(`edited ${e}`);
+  for (const [name, now] of renamed) console.log(`renamed ${name} -> ${now}`);
+  for (const e of new Set(report.edited)) console.log(`edited ${e}`);
   for (const o of report.open) console.log(`open ${o.page}: ${o.ref} was ${o.was}: ${o.text}`);
   for (const e of report.errors) console.error(e);
   if (write) {
@@ -386,7 +399,7 @@ export function updateRefs(write: boolean): number {
     writeFileSync(LOCK, oneLineEach(lockOf(now.values(), sources, lock)));
     writeFileSync(OPEN, `${JSON.stringify(open, null, 2)}\n`);
   }
-  console.log(`${pages.length} files ${write ? "updated" : "to update"}, ${report.edited.length} edited lines followed, ${open.length} open, ${report.errors.length} errors`);
+  console.log(`${pages.length} files ${write ? "updated" : "to update"}, ${new Set(report.edited).size} edited lines followed, ${open.length} open, ${report.errors.length} errors`);
   return report.errors.length + (write ? 0 : pages.length + report.open.length);
 }
 

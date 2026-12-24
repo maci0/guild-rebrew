@@ -69,6 +69,17 @@ test("a table or macro is followed to a header", () => {
   expect(follow(page, tree({ "src/a.c": [...macro, ...table] }), tree({ "src/a.c": ["int x;"], "src/a.h": ["", ...table, ...macro] })).text).toBe(page);
 });
 
+test("a variable with a new name is found by its address, and its statements keep their lines", () => {
+  const state = (name: string, ...lines: string[]): Sources =>
+    new Sources([["src/spiel.c", [`int ${name};`, "void f(void)", "{", ...lines, "}"].join("\n")]], builds, { "GOLDTL.0x00401000": { name: "f", file: "src/spiel.c" } }, { "GOLDTL.0x00601000": { name }, "GOLD.0x00602000": { name } });
+  const before = state("g_panic", "\tg_panic = 0;", "\tif (g_panic == 1) {", "\t\texit(1);", "\t}");
+  const after = state("err_Panic", "\tint n;", "\terr_Panic = 0;", "\tif (err_Panic == 1) {", "\t\texit(1);", "\t}");
+  expect(follow("g_panic is tested (f:4,5). g_panics stays.", before, after)).toEqual({ text: "err_Panic is tested (f:5,6). g_panics stays.", edited: [], open: [], errors: [] });
+  // The old name still stands at another address: nothing is renamed.
+  const both = new Sources([], builds, {}, { "GOLDTL.0x00601000": { name: "err_Panic" }, "GOLD.0x00602000": { name: "g_panic" } });
+  expect(follow("g_panic is tested.", before, both).text).toBe("g_panic is tested.");
+});
+
 const body = (...lines: string[]): string[] => ["void f(char* obj)", "{", ...lines, "}"];
 const place = (before: string[], after: string[], line: number): number | undefined => followLines(hashBody(before), after, new Map([[line, before[line - 1]]])).get(line)?.line;
 

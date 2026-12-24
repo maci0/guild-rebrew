@@ -82,10 +82,11 @@ the working tree:
   prints lines whose statement was edited; read those.
 - A line without one clear place becomes `gm_Open:?` and is listed in
   `refs-open.json` with its old text. Write the right line in its place.
-- A function that has a new name at its old address gets that name in all
-  definitions.
-- `refs.json` keeps the address, a hash of each line and the cited lines of
-  every cited body. Commit it with the definitions; do not edit it.
+- A function or variable that has a new name at its old address gets that name
+  in all definitions, once the old name is gone from every program.
+- `refs.json` keeps the address of every name the definitions use, and of a
+  cited body a hash of each line and the cited lines. Commit it with the
+  definitions; do not edit it.
 
 `bun run src/cli.ts where gm_Open:12` prints the file, line and text of a
 reference, and `where file.c:12` the reference of a line.
