@@ -106,7 +106,4 @@ Sprite* d2_StartScreenFade(
 	((Sprite**) d2_OverlaySprites)[i] = sprite;
 	return sprite;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_f8f0a0[94104];
-#endif
 #endif

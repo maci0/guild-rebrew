@@ -2993,8 +2993,6 @@ void d3d_EndScene(void)
 	}
 }
 
-unsigned char _dpad_fc28f4[151852];
-
 #if defined(REBREW_GOLD)
 typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 #define SET_BLEND_STATE(state, value, line, expression)                                                                \

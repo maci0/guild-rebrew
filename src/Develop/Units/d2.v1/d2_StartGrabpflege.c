@@ -30,4 +30,3 @@ void d2_StartGrabpflege(int a)
 		d3_EndCameraAndUiMode();
 	}
 }
-unsigned char _dpad_14b52fc[1180];

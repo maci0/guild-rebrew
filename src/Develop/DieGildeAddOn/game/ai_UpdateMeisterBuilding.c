@@ -344,4 +344,3 @@ done:
 	ai_MeisterCollectTrans(bld);
 	ai_MeisterTrade(bld, craft);
 }
-unsigned char _dpad_100dc40[736];

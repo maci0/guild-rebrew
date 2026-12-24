@@ -143,4 +143,3 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 		}
 	}
 }
-unsigned char _dpad_100df20[2048];

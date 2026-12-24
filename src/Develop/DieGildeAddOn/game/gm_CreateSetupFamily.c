@@ -146,5 +146,3 @@ void gm_CreateSetupFamily(void)
 		p->skills[i] = (*(Setup*) d2_MenuPlayerSetup).skills[i];
 	}
 }
-unsigned char _dpad_7e1f70[1136];
-unsigned char _dpad_7e23e0[304];

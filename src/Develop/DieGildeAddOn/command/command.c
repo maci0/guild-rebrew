@@ -8340,18 +8340,3 @@ int cm_GetBuildingStatCount(uchar* cmd)
 	return stat_count;
 }
 #endif
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_1002c050[928];
-unsigned char _dpad_1002c3f8[424];
-unsigned char _dpad_1002c5a0[424];
-unsigned char _dpad_1002c748[700];
-unsigned char _dpad_1002ca04[79];
-unsigned char _dpad_1002caf0[67];
-unsigned char _dpad_1002cc39[1307];
-unsigned char _dpad_1002d361[115];
-unsigned char _dpad_100a8c40[84];
-#endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_7731d8[2912];
-#endif

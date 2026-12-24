@@ -316,4 +316,3 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	}
 	return 0;
 }
-unsigned char _dpad_85ab90[54464];

@@ -14,4 +14,3 @@ int d2_FindRadioSlotByValue(int value)
 	}
 	return -1;
 }
-unsigned char _dpad_1005820[128];

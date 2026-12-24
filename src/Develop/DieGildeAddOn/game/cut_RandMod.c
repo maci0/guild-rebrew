@@ -17,4 +17,3 @@ unsigned int cut_RandMod(unsigned int n)
 	sprintf(buf, "cut_rnd: %i", ((unsigned short*) &cut_RandomSeed)[1] % 0x7fffu);
 	return ((unsigned short*) &cut_RandomSeed)[1] % 0x7fffu % n;
 }
-unsigned char _dpad_9afde4[2620];

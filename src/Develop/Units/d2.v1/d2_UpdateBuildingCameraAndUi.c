@@ -309,7 +309,6 @@ done:
 	d2_BldgUiCachedSelectedBldg = sv_SelectedBuilding;
 	d2_BuildingUiRefreshNeeded = 0;
 }
-unsigned char _dpad_7e35c0[1152];
 #else
 #include "Develop/Units/d3/d3_object.h"
 extern int io_RightButtonReleased;
@@ -623,5 +622,4 @@ done:
 	d2_BldgUiCachedSelectedBldg = sv_SelectedBuilding;
 	d2_BuildingUiRefreshNeeded = 0;
 }
-unsigned char _dpad_7e35c0[1152];
 #endif

@@ -339,14 +339,3 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 	return 1;
 }
 #pragma optimize("", on)
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_10432c0[172];
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_10432c8[120];
-#endif
-#else
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_10432c8[120];
-#endif

@@ -55,6 +55,3 @@ void nt_InitBroadcastSocket(unsigned short port)
 	nt_BroadcastAddr.addr = htonl(0xffffffff);
 	nt_BroadcastAddr.port = htons(port);
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_14eaae0[423232];
-#endif

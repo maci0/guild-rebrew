@@ -87,4 +87,3 @@ int d2_ChooseMission(int missionKey)
 	d2_DestroyForm(h);
 	return result;
 }
-unsigned char _dpad_102cbc8[46456];

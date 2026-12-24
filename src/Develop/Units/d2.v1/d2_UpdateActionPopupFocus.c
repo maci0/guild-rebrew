@@ -77,4 +77,3 @@ void d2_UpdateActionPopupFocus(void)
 		}
 	}
 }
-unsigned char _dpad_774970[116];

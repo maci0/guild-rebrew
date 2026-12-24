@@ -120,4 +120,3 @@ int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 	arg[4] = 1;
 	return 1;
 }
-unsigned char _dpad_14a558c[488];

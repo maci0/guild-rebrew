@@ -20,9 +20,3 @@ HEAD_SET* gm_PickRandomWorkerHeadSet(void)
 	}
 	return 0;
 }
-unsigned char _dpad_693224[4] = {
-	0x00,
-	0x00,
-	0x00,
-	0x00,
-};

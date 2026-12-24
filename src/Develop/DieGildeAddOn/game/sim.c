@@ -1867,6 +1867,4 @@ void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 		}
 	}
 }
-unsigned char _dpad_7f3b40[960];
-unsigned char _dpad_7f3f00[3328];
 #endif

@@ -500,4 +500,3 @@ void he_RunSabotage(HE_ACTION_RECORD* action)
 		return;
 	}
 }
-unsigned char _dpad_6f2578[517488];

@@ -41,10 +41,3 @@ int gm_SaveSceneSnapshot(int a)
 	d3_SelectSceneContext(save, 1);
 	return 1;
 }
-#if defined(REBREW_SERVER)
-unsigned char _dpad_869480[674836];
-#elif !defined(REBREW_GOLD)
-/* Reference gaps only; the emitted objects inside the span keep their own rows. */
-unsigned char _dpad_8f9480[82080];
-unsigned char _dpad_90d524[2924];
-#endif

@@ -326,8 +326,3 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 	}
 	return 1;
 }
-#ifndef REBREW_GOLD
-unsigned char _dpad_149d188[33176];
-unsigned char _dpad_14a5320[620];
-unsigned char _dpad_14abc28[38612];
-#endif

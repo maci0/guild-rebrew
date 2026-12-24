@@ -8395,21 +8395,3 @@ int gm_CountHouseUpgradesD(char* house)
 	}
 	return n;
 }
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
-unsigned char _dpad_10029402[74];
-unsigned char _dpad_1002dcf4[84];
-unsigned char _dpad_1002dd48[152];
-unsigned char _dpad_1002dde0[10880];
-unsigned char _dpad_10030860[777];
-unsigned char _dpad_10030ba0[780];
-unsigned char _dpad_100358a8[84];
-unsigned char _dpad_10035900[260];
-unsigned char _dpad_1009ad00[2656];
-unsigned char _dpad_1009b774[54460];
-unsigned char _dpad_100a8c98[96];
-unsigned char _dpad_100a9820[589824];
-unsigned char _dpad_10139820[100];
-unsigned char _dpad_101398a0[81952];
-unsigned char _dpad_1014d8e0[589824];
-unsigned char _dpad_101dd8e0[2928];
-#endif

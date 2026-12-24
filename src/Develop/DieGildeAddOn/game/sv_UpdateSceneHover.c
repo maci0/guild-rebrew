@@ -316,7 +316,6 @@ done:
 	sv_PrevHoveredSceneObject = d2_HoveredSceneObject;
 	return;
 }
-unsigned char _dpad_100f1e4[1756];
 #else
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -634,5 +633,4 @@ done:
 	sv_PrevHoveredSceneObject = d2_HoveredSceneObject;
 	return;
 }
-unsigned char _dpad_100f1e4[1756];
 #endif

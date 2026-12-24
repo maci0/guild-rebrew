@@ -344,6 +344,3 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #undef HST_DATE_CACHE_PTR
 #undef c
 }
-#if !defined(REBREW_GOLDDETL)
-unsigned char _dpad_868080[5120];
-#endif

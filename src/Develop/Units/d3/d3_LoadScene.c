@@ -480,6 +480,4 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */
 #pragma data_seg(".text")
-
-unsigned char _dpad_6b870c[696];
 #endif
