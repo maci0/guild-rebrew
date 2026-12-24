@@ -214692,13 +214692,14 @@ measured_at = "2026-12-22T22:04:02+00:00"
 ["GOLD.0x004e5cd0"]
 size = 372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:52:09+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 symbol = "_srv_InitBuildingTypeTable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e5cd0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -214798,13 +214799,14 @@ kind = "FUNCTION"
 ["GOLD.0x004e5e50"]
 size = 469
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-16T08:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_CalcOfficeFavor"
 symbol = "_amt_CalcOfficeFavor"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c"
 
 ["GOLD.0x004e5e50".verification]
 source_hash = "6b35719a6adbc7a0bb023a1bc9a502654c8b913eabcf3e7e3c330e93da345c22"
@@ -214910,13 +214912,14 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "test"
-updated_at = "2026-10-25T09:58:43+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_GetEntityOfficeSlot"
 symbol = "_srv_GetEntityOfficeSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e6030".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -215017,13 +215020,14 @@ kind = "FUNCTION"
 size = 193
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "verify"
-updated_at = "2026-11-08T09:03:57+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:59+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_GetOfficeAffinity"
 symbol = "_amt_GetOfficeAffinity"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLD.0x004e60b0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -215135,13 +215139,14 @@ kind = "FUNCTION"
 ["GOLD.0x004e6180"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:59+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_ApplyForOffice"
 symbol = "_amt_ApplyForOffice"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c"
 
 ["GOLD.0x004e6180".verification]
 source_hash = "50106a26cd44726c99db0982356c7ebbafe46febee9c417190dd364393380c35"
@@ -216846,13 +216851,14 @@ kind = "FUNCTION"
 ["GOLD.0x004e7320"]
 size = 487
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:02:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:59+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_RankAvailableOffices"
 symbol = "_amt_RankAvailableOffices"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c"
 
 ["GOLD.0x004e7320".verification]
 source_hash = "32c46daeb86b5e505f095e65f2be0dce2c5717621273ffd7028b56085a76e7dc"
@@ -218961,13 +218967,14 @@ kind = "FUNCTION"
 ["GOLD.0x004e9a00"]
 size = 730
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-08T20:24:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:59+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "gm_ExecZunftAufruhr"
 symbol = "_gm_ExecZunftAufruhr"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
 
 ["GOLD.0x004e9a00".verification]
 source_hash = "c560ac00df736a29655bc9af3b785b7583c5008428209aa41ff91dfc8f25192a"
@@ -219066,13 +219073,14 @@ updated_by = "test"
 ["GOLD.0x004e9ce0"]
 size = 2148
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-09T23:48:29+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:59+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_HandleOfficeAction"
 symbol = "_amt_HandleOfficeAction"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
 
 ["GOLD.0x004e9ce0".verification]
 source_hash = "37b6dba9627295d610701a0a7b7312c56c99d4bca61539480ddd5a662aff7731"
@@ -462307,13 +462315,14 @@ measured_at = "2026-12-22T22:04:21+00:00"
 ["GOLDDE.0x004e5cd0"]
 size = 372
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 kind = "FUNCTION"
 symbol = "_srv_InitBuildingTypeTable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e5cd0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -462340,13 +462349,14 @@ measured_at = "2026-12-22T22:04:21+00:00"
 ["GOLDDE.0x004e5e50"]
 size = 469
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_CalcOfficeFavor"
 kind = "FUNCTION"
 symbol = "_amt_CalcOfficeFavor"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c"
 
 ["GOLDDE.0x004e5e50".verification]
 source_hash = "6b35719a6adbc7a0bb023a1bc9a502654c8b913eabcf3e7e3c330e93da345c22"
@@ -462373,13 +462383,14 @@ measured_at = "2026-12-22T17:20:20+00:00"
 ["GOLDDE.0x004e6030"]
 size = 121
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_GetEntityOfficeSlot"
 kind = "FUNCTION"
 symbol = "_srv_GetEntityOfficeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e6030".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -462406,13 +462417,14 @@ measured_at = "2026-12-22T22:04:21+00:00"
 ["GOLDDE.0x004e60b0"]
 size = 193
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_GetOfficeAffinity"
 kind = "FUNCTION"
 symbol = "_amt_GetOfficeAffinity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDE.0x004e60b0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -462439,13 +462451,14 @@ measured_at = "2026-12-22T22:04:21+00:00"
 ["GOLDDE.0x004e6180"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_ApplyForOffice"
 kind = "FUNCTION"
 symbol = "_amt_ApplyForOffice"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c"
 
 ["GOLDDE.0x004e6180".verification]
 source_hash = "50106a26cd44726c99db0982356c7ebbafe46febee9c417190dd364393380c35"
@@ -463204,13 +463217,14 @@ measured_at = "2026-12-24T10:14:21+00:00"
 ["GOLDDE.0x004e7320"]
 size = 487
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T07:02:23+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_RankAvailableOffices"
 kind = "FUNCTION"
 symbol = "_amt_RankAvailableOffices"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c"
 
 ["GOLDDE.0x004e7320".verification]
 source_hash = "32c46daeb86b5e505f095e65f2be0dce2c5717621273ffd7028b56085a76e7dc"
@@ -464163,13 +464177,14 @@ measured_at = "2026-12-24T10:14:21+00:00"
 ["GOLDDE.0x004e9a00"]
 size = 730
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "gm_ExecZunftAufruhr"
 kind = "FUNCTION"
 symbol = "_gm_ExecZunftAufruhr"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_ApplyZunftUprising.c"
 
 ["GOLDDE.0x004e9a00".verification]
 source_hash = "c560ac00df736a29655bc9af3b785b7583c5008428209aa41ff91dfc8f25192a"
@@ -464196,13 +464211,14 @@ measured_at = "2026-12-22T17:19:57+00:00"
 ["GOLDDE.0x004e9ce0"]
 size = 2148
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:10+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_HandleOfficeAction"
 kind = "FUNCTION"
 symbol = "_amt_HandleOfficeAction"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c"
 
 ["GOLDDE.0x004e9ce0".verification]
 source_hash = "37b6dba9627295d610701a0a7b7312c56c99d4bca61539480ddd5a662aff7731"
@@ -623536,13 +623552,14 @@ measured_at = "2026-12-22T22:04:30+00:00"
 ["GOLDDETL.0x004d3ea0"]
 size = 372
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 kind = "FUNCTION"
 symbol = "_srv_InitBuildingTypeTable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d3ea0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -623569,13 +623586,14 @@ measured_at = "2026-12-22T22:04:30+00:00"
 ["GOLDDETL.0x004d4020"]
 size = 469
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T15:48:52+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_CalcOfficeFavor"
 kind = "FUNCTION"
 symbol = "_amt_CalcOfficeFavor"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d4020".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -623608,13 +623626,14 @@ updated_by = "test"
 ["GOLDDETL.0x004d4200"]
 size = 121
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_GetEntityOfficeSlot"
 kind = "FUNCTION"
 symbol = "_srv_GetEntityOfficeSlot"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d4200".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -623641,13 +623660,14 @@ measured_at = "2026-12-22T22:04:30+00:00"
 ["GOLDDETL.0x004d4280"]
 size = 193
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_GetOfficeAffinity"
 kind = "FUNCTION"
 symbol = "_amt_GetOfficeAffinity"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDDETL.0x004d4280".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -623674,13 +623694,14 @@ measured_at = "2026-12-22T22:04:30+00:00"
 ["GOLDDETL.0x004d4350"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:21+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_ApplyForOffice"
 kind = "FUNCTION"
 symbol = "_amt_ApplyForOffice"
 similarity = 84.666666
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
 
 ["GOLDDETL.0x004d4350".verification]
 source_hash = "1c668256645929a3753864cc1cb03c9b8ea9e0cf3e6631523ef1dd7920b6fa73"
@@ -861017,13 +861038,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x004e7810"]
 size = 372
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-10-25T09:26:06+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 symbol = "_srv_InitBuildingTypeTable"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7810".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -861123,13 +861145,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x004e7990"]
 size = 469
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-11T15:38:20+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_CalcOfficeFavor"
 name = "amt_CalcOfficeFavor"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7990".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -861169,13 +861192,14 @@ updated_by = "test"
 size = 121
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "test"
-updated_at = "2026-10-25T09:26:40+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_GetEntityOfficeSlot"
 symbol = "_srv_GetEntityOfficeSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7b70".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -861288,13 +861312,14 @@ kind = "FUNCTION"
 size = 124
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "test"
-updated_at = "2026-10-25T09:27:06+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_GetEntityCouncilSlot"
 symbol = "_srv_GetEntityCouncilSlot"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7bf0".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -861407,13 +861432,14 @@ kind = "FUNCTION"
 size = 193
 status = "RELOC"
 note = "Name and shared server.c placement inferred from the client statistics/office family. Complete native body, all absolute data operands and absence of log calls independently checked. Role rank is an unsigned-byte view at template+8; no extra semantic guards. Following NOPs are layout, not function code. No Gold council identity established. Original domain parameter types and linked-client storage ownership remain unresolved."
-updated_by = "test"
-updated_at = "2026-10-25T09:27:36+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_GetOfficeAffinity"
 symbol = "_amt_GetOfficeAffinity"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["GOLDTL.0x004e7c70".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -861525,13 +861551,14 @@ kind = "FUNCTION"
 ["GOLDTL.0x004e7d40"]
 size = 465
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
-file = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:40:46+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ApplyForOffice"
 name = "amt_ApplyForOffice"
 kind = "FUNCTION"
 similarity = 84.666666
+moved_from = "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c"
 
 ["GOLDTL.0x004e7d40".verification]
 source_hash = "1c668256645929a3753864cc1cb03c9b8ea9e0cf3e6631523ef1dd7920b6fa73"
@@ -1095258,12 +1095285,13 @@ updated_by = "verify"
 size = 372
 status = "EXACT"
 note = "prove: Function returns void and no --watch-va was given — there is nothing to compare (EAX is undefined at exit for void functions). Pass --watch-va for each global the function writes."
-updated_by = "verify"
-updated_at = "2026-12-22T22:26:13+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:39+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 symbol = "_srv_InitBuildingTypeTable"
 kind = "FUNCTION"
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["SERVER.0x1000b040".verification]
 source_hash = "10924f38a2fe993023f0adec1eb1347752668e73e6983b952bc245a66004d695"
@@ -1354821,13 +1354849,14 @@ updated_by = "verify"
 ["SERVERDE.0x1000a470"]
 size = 372
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-09T04:10:07+00:00"
-file = "src/Develop/DieGildeAddOnServer/server.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T19:41:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "srv_InitBuildingTypeTable"
 kind = "FUNCTION"
 symbol = "_srv_InitBuildingTypeTable"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOnServer/server.c"
 
 ["SERVERDE.0x1000a470".verification]
 source_hash = "c6e1edfadaaa441c67f5b162c070202969f01b1b239b8075f35e919f37bbc1b6"
@@ -1372446,30 +1372475,6 @@ kind = "LIBRARY"
 name = "socket"
 symbol = "_socket@12"
 
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.GOLDTL]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.GOLD]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e5ce7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.SERVER]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
-
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.GOLDDETL]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.SERVERDE]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
-
-[source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.GOLDDE]
-source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
-evidence = "The German GildeGold.exe body at 0x004e5cd0 equals Gold 0x004e5cd0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e5ce7. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_init.GOLD]
 source_hash = "35be52dc8d0c25639e94c9431f8f556a839ad20b7162228b6717b593f2af3a16"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4226e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -1372525,6 +1372530,38 @@ evidence = "Native GOLD 0x4e717e through 0x4e7197 uses the fixed EBX count, LEA 
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLDDE]
 source_hash = "572db8007093c7f75a663247670bf81d1f3453b0871f10033bd673edb05ff78c"
 evidence = "The German GildeGold.exe body at 0x004e7150 equals Gold 0x004e7150 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e717e. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDTL]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLD]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4e5ce7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDE]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "The German GildeGold.exe body at 0x004e5cd0 equals Gold 0x004e5cd0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4e5ce7. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.GOLDDETL]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4e7827. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVER]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".srv_InitBuildingTypeTable.SERVERDE]
+source_hash = "226ab217b315e6792541f86718aea9eb2889fa0c706ebba30fda8f4d7eed146f"
+evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_RankAvailableOffices.GOLD]
+source_hash = "7e77e5f7c817b9d394c51c67354d63e850b28b1d4e54c1adb7194082a9d250fd"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_RankAvailableOffices.GOLDDE]
+source_hash = "7e77e5f7c817b9d394c51c67354d63e850b28b1d4e54c1adb7194082a9d250fd"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c".ch_ValidateActionLinks.GOLD]
 source_hash = "9f9e0fc08bd239db0082b3c25c5ab6bfd721f0aeb6910eba3c8a3841eaefd7a2"
@@ -1373483,14 +1373520,6 @@ evidence = "The native GOLDDE body at 0x00555b60 has one int 3 (byte 0xCC) at 0x
 [source.definitions."src/Develop/DieGildeAddOn/game/he_TransportStadtStadt.c".he_TransportStadtStadt.GOLDDETL]
 source_hash = "6c0cb520f401c8f12c786a8e041c015f6a14c01c241f9c2a0a0798110bea33a9"
 evidence = "The native GOLDDETL body at 0x00544190 has one int 3 (byte 0xCC) at 0x00544685, in the branch taken when no transporter is found; its 417 instructions have the same offsets and mnemonics as GOLDTL 0x0055df80. MSVC 6 C has no construct that emits a bare 0xCC."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c".amt_RankAvailableOffices.GOLD]
-source_hash = "7e77e5f7c817b9d394c51c67354d63e850b28b1d4e54c1adb7194082a9d250fd"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/amt_CollectRankedOffices.c".amt_RankAvailableOffices.GOLDDE]
-source_hash = "7e77e5f7c817b9d394c51c67354d63e850b28b1d4e54c1adb7194082a9d250fd"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4e7351, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/he_RunCourtship.c".he_RunCourtship.GOLDTL]
 source_hash = "be8e2e66c9fe073147f005b986829d766430167a13711bc5e1ee86299aff2aec"
