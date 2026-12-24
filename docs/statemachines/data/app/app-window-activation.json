@@ -238,6 +238,6 @@
     "The wait loop runs inside the window procedure, so no frames are drawn and no messages are pumped while it waits.",
     "In the code the reset and the resume happen in the same call as the activation; the poll event on reset-device only lets the simulator show the step.",
     "main_RunFrameLoop sets d2_SceneOverlayModalCount to 1 on every frame while main_WindowMinimized is set, so nothing is drawn in the background.",
-    "GOLD (main_WindowProc at 0x005317b0, inside the native ledger row 0x00531780) has no Direct3D device check. On reactivation it loops until dd_RestoreAllSurfacesIfActive succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL."
+    "GOLD (main_WindowProc at 0x005317b0) has no Direct3D device check. On reactivation it loops until dd_RestoreAllSurfacesIfActive succeeds, then, while the byte at 0x00633450 is set, until main_ReturnTrue8000 returns true, then flushes the dirty rectangles, locks the drawing surface, redraws all GUI elements and presents the DirectDraw buffer before it resumes audio, keyboard and mouse. Losing the focus works as in GOLDTL."
   ]
 }

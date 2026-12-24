@@ -378,6 +378,6 @@
   ],
   "notes": [
     "The action number indexes gm_PrivilegeHandlers (GOLDTL 0x00690478, 58 dwords). The values of k list the handler for each number the switch accepts and the text id the handler pushes for the query name (io_FormatTextBuffer \"%s\"); d2_ShowPrivilegien shows that name in the Privilegien panel. Text ids were read from each handler's native code (GOLDTL 0x004f8020..0x004fa3b0) and the English strings from Text_P_Privilegien.res in textbin_english.bin (keys _PA_*_LISTE). Several handler names do not match the text: 0x24 is Change seats, 0x27 Interrogate someone, 0x32 Supreme office management, 0x35 and 0x37 instruct the town council and church authority.",
-    "Source header lists only GOLDDETL (0x00498400); GOLD 0x004a9fa0 and GOLDTL 0x004aa0c0 from functions.tsv. All three are RELOC."
+    "Addresses: GOLD 0x004a9fa0, GOLDDE 0x004a9fa0, GOLDTL 0x004aa0c0 and GOLDDETL 0x00498400."
   ]
 }

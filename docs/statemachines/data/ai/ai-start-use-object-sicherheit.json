@@ -298,7 +298,7 @@
     }
   ],
   "notes": [
-    "The C file annotates only GOLDDETL; functions.tsv lists GOLD 0x0049bd80 and GOLDTL 0x0049b7c0 with status RELOC.",
+    "Addresses: GOLD 0x0049bd80, GOLDDE 0x0049bd90, GOLDTL 0x0049b7c0 and GOLDDETL 0x0048a200.",
     "Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is ai_RunSecurityObject, outside this slice part."
   ]
 }

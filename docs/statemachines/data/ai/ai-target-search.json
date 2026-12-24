@@ -182,6 +182,6 @@
   "notes": [
     "The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities.c:55).",
     "Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities.c:62 to 67); earlier entries stay from previous iterations. When the feud target was taken, have starts at 1 and the searcher is never written into slot 0.",
-    "No GOLD address in the source header; functions.tsv lists GOLD 0x004a61d0."
+    "ai_CollectEligibleEntities: GOLD 0x004a61d0, GOLDDE 0x004a61d0, GOLDTL 0x004a5c40 and GOLDDETL 0x00494640."
   ]
 }
