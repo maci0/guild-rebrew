@@ -101,10 +101,6 @@ char s_WSAEWOULDBLOCK[1] = "";
 char s_WSANOTINITIALISED[1] = "";
 
 /* Special forwarding stubs */
-/* Placeholder for extern const GUID IID_IDirect3D3. 16-byte GUID type, not an image owner. */
-
-/* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
-
 int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */

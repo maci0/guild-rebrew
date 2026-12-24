@@ -90,14 +90,6 @@ VAR _gm_ResidenceBuildingMaskHi, 0x618efc
 VAR _gm_ActionClassMaskLo, 0x618f00
 VAR _gm_ActionClassMaskHi, 0x618f04
 VAR _hp_SpecialProdEntries, 0x618f14
-VAR _IID_IDirectInput8A, 0x61cc50
-VAR _IID_IGraphBuilder, 0x61cc60
-VAR _IID_IBasicVideo, 0x61cc70
-VAR _IID_IVideoWindow, 0x61cc80
-VAR _IID_IBasicAudio, 0x61cc90
-VAR _IID_IMediaEventEx, 0x61cca0
-VAR _IID_IMediaControl, 0x61ccb0
-VAR _CLSID_FilterGraph, 0x61ccc0
 VAR _nt_BroadcastSocket, 0x6200e8
 VAR _ch_LastUpdateTime, 0x620214
 VAR _ch_DefaultMirrorFlag, 0x62021c

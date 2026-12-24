@@ -102,16 +102,6 @@ VAR _g_5eee20, 0x5eee20
 VAR _g_5eee38, 0x5eee38
 VAR _g_5eee50, 0x5eee50
 VAR _g_5eee60, 0x5eee60
-VAR _IID_IDirect3DTexture2, 0x5eeeb0
-VAR _IID_IDirect3D3, 0x5eeec0
-VAR _IID_IDirectDraw4, 0x5eeed0
-VAR _IID_IGraphBuilder, 0x5eeee0
-VAR _IID_IBasicVideo, 0x5eeef0
-VAR _IID_IVideoWindow, 0x5eef00
-VAR _IID_IBasicAudio, 0x5eef10
-VAR _IID_IMediaEventEx, 0x5eef20
-VAR _IID_IMediaControl, 0x5eef30
-VAR _CLSID_FilterGraph, 0x5eef40
 VAR _nt_BroadcastSocket, 0x5f10f8
 VAR _ch_LastUpdateTime, 0x5f1224
 VAR _ch_DefaultMirrorFlag, 0x5f122c

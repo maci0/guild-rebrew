@@ -14,13 +14,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-const int CLSID_FilterGraph = 0;
-const int IID_IBasicAudio = 0;
-const int IID_IBasicVideo = 0;
-const int IID_IGraphBuilder = 0;
-const int IID_IMediaControl = 0;
-const int IID_IMediaEventEx = 0;
-const int IID_IVideoWindow = 0;
 int ai_TrackedGoodPlanCounts[1] = {0};
 int cm_NextActionChainId = 0;
 int cm_NextCrimeId = 0;
@@ -120,10 +113,6 @@ char s_WSAEWOULDBLOCK[1] = "";
 char s_WSANOTINITIALISED[1] = "";
 
 /* Special forwarding stubs */
-/* Placeholder for extern const GUID IID_IDirect3D3. 16-byte GUID type, not an image owner. */
-
-/* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
-
 int ch_MorphFrameValue = -1;
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */

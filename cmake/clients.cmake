@@ -93,7 +93,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_client_path_order(GOLD_SOURCES)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
-  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
@@ -266,7 +266,7 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
@@ -439,7 +439,7 @@ if(REBREW_BUILD_GOLDDETL)
   rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c)
+  rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c ../interface_ids.c)
   rebrew_add_client(gildegold_tl GildeGold_TL GOLDDETL_SOURCES)
   target_link_libraries(gildegold_tl PRIVATE ${GOLDDETL_EXTERNAL_LIBS} DXGUID.lib)
 endif()
@@ -448,7 +448,7 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_load_target_inputs("GildeGold.exe" GOLDDE)
   list(FILTER GOLDDE_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDE_SOURCES)
-  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c)
+  rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
   target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS})
 endif()
