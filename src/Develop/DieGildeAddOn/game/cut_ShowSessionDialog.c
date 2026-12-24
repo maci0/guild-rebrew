@@ -2,6 +2,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int* d2_CurrentWindow;
+#ifdef REBREW_GOLD
+#define WINDOW_WIDTH (*(short*) ((char*) d2_CurrentWindow + 8))
+#else
+#define WINDOW_WIDTH (d2_CurrentWindow[3])
+#endif
 extern int cut_EventLoopFlags;
 
 int d2_RunCouncilVoteDialog(ENTITY_SLOT* voter, ENTITY_SLOT* first, char* second, int* out);
@@ -20,6 +25,8 @@ int main_RunFrameLoop(void* callback, int flags);
 void d2_DestroyForm(int form);
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDETL 0x004c8e70 */
+/* ADDRESS: GOLD 0x004dab50 */
+/* ADDRESS: GOLDDE 0x004dab50 */
 int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entityIds, int* out)
 {
 	char officeSlot[0x18];
@@ -73,7 +80,7 @@ int cut_ShowSessionDialog(int officeKey, unsigned short* referenceId, int* entit
 	for (i = foundCount; i < 4; i++) {
 		candidateHandles[i] = -1;
 	}
-	gauge = d2_AddWindowValueGauge((d2_CurrentWindow[3] - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
+	gauge = d2_AddWindowValueGauge((WINDOW_WIDTH - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(gauge, 0x5dc, 1);
 	d2_DialogButtonAction = -1;
 	while (main_RunFrameLoop((void*) d2_RunCouncilVoteDialog, cut_EventLoopFlags) != 0) {
