@@ -11,7 +11,6 @@
 #if defined(REBREW_GOLD)
 /* Third colour of the font palette. */
 #define MARKUP_BLUE {0, 0, 0xdc}
-#define MARKUP_BUTTON_IMAGE "_BUTTON_RED"
 #define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 0x2e))
 #define MARKUP_DEFAULT_FONT d2_DefaultFontId
 #define MARKUP_SPECIAL_ICON 0
@@ -22,7 +21,6 @@
 #define MARKUP_SET_FIELD_TEXT d2_SetFieldEntryText
 #else
 #define MARKUP_BLUE {0x60, 0x60, 0xdc}
-#define MARKUP_BUTTON_IMAGE "_IMG"
 #define MARKUP_FONT_HEIGHT(bank) (*(unsigned short*) ((bank) + 8))
 #define MARKUP_DEFAULT_FONT d2_DefaultFont
 #define MARKUP_SPECIAL_ICON 2
@@ -440,7 +438,7 @@ void d2_RenderMarkupText(int surface, int window)
 					if (slot == -1) {
 						char caption[0x200];
 
-						slot = d2_FindResourceByName(MARKUP_BUTTON_IMAGE);
+						slot = d2_FindResourceByName("_BUTTON_RED");
 						slot =
 							d2_AddWindowTextButton(d2_SharedTempX - win->x, d2_SharedTempY - win->y, slot, "", window);
 						if (win->text[pos + 2] == '[') {
