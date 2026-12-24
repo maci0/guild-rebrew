@@ -257,7 +257,7 @@ counter values. Length `11 00` is 17 bytes.
 20 11 00 00  01 00 00 00  01 00 00 00  00 00 00 00  0e
 ```
 
-Sources: [size routine](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
+Sources: [size routine](../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c),
 [delta writer](../src/Develop/DieGildeAddOn/command/command.c),
 [value writer](../src/Develop/DieGildeAddOn/command/command.c),
 [desire writer](../src/Develop/DieGildeAddOn/command/command.c).
@@ -418,7 +418,7 @@ The original dispatch tables contain 106 little-endian function addresses
 each, at GoldTL `0x0068a9e0` and English server `0x1002c3f8`. Handler names
 come from the project's address bindings. Other client dispatch table bases
 are Gold `0x0060bd78` and German GoldTL `0x00635030`.
-[Client sizes](../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c),
+[Client sizes](../src/Develop/DieGildeAddOn/command/ahm_GetCommandPayloadSize.c),
 [server sizes](../src/Develop/DieGildeAddOn/game/alchemistry_logic.c),
 [client dispatch bases](../src/Develop/DieGildeAddOn/command/command.c),
 [English server metadata](../rebrew-data.toml).
