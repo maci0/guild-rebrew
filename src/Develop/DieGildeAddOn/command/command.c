@@ -3023,7 +3023,7 @@ int cm_ExecCommand(void)
 		do {
 			*p = 2;
 			p += 10;
-		} while ((int) p < (int) &cm_ClientPacketQueueHead);
+		} while ((int) p < (int) cm_CommandStatusQueue + 0x50000);
 		if (!main_ExitGameLoopFlag) {
 			main_ExitGameLoopFlag = 1;
 			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);
