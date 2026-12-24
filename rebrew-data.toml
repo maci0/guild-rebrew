@@ -1720,17 +1720,16 @@ built_va = "0x5dbed0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060bd64"]
-file = ""
-name = "cm_GameSpeedSetting"
+file = "src/Develop/DieGildeAddOn/command/command.c"
+name = "cm_GameSpeedIndex"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
 storage_kind = "object"
 backing = ""
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x0060bd64".verification]
 status = "DISPLACED"
@@ -26895,14 +26894,16 @@ placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007e43a8"]
 type = "Tabs_7e43a8"
-name = "gm_HourlyWeatherSlots"
+name = "gm_HourlyWeatherSamples"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherAndSlots.c"
 note = "Type conflict canonicalized: majority .c declaration 'Tabs_7e43a8' (4 of 5 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-21T08:25:37+00:00"
-size = 400
+updated_by = "data"
+updated_at = "2026-12-24T20:02:10+00:00"
+size = 392
 moved_from = "src/Develop/Units/vfs/ls_SaveWeatherAndSlots.c"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDTL.0x007e43a8".verification]
 status = "DISPLACED"
@@ -27848,14 +27849,15 @@ built_va = "0x87ffac"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x007e43a4"]
-type = "int[]"
-name = "gm_SnowProbability"
+type = "GM_HOURLY_WEATHER_SLOTS"
+name = "gm_HourlyWeatherSlots"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c"
 note = "Type conflict resolved from source usage evidence: indexed g_7e43a4[...]; assigned from (int*) base."
 updated_by = "data"
-updated_at = "2026-12-08T16:01:13+00:00"
-size = 4
+updated_at = "2026-12-24T20:02:10+00:00"
+size = 412
+storage_kind = "object"
 
 ["GOLDTL.0x007e43a4".verification]
 status = "DISPLACED"
@@ -28532,15 +28534,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0062c418"]
 kind = "GLOBAL"
-name = "d2_InfoPanelChildWindowId"
+name = "d2_InventoryPanelWindowId"
 type = "int"
 section = ".data"
 size = 4
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
 note = "Gold d2_CreateInfoPanelChild at 0x5ba310 tests -1 then stores the ID returned by d2_CreateChildWindow. The original reconstructed provider uses g_62c418."
-link_symbol = "_d2_InfoPanelChildWindowId"
-status = "DISPLACED"
+link_symbol = "_d2_InventoryPanelWindowId"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
 ["GOLD.0x0062c418".verification]
 status = "DISPLACED"
@@ -31609,14 +31612,15 @@ updated_at = "2026-12-11T16:00:32+00:00"
 
 ["GOLDTL.0x0068a9cc"]
 kind = "GLOBAL"
-name = "cm_GameSpeedSetting"
+name = "cm_GameSpeedIndex"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:12+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
 storage_kind = "object"
 backing = ""
 size = 4
+file = "src/Develop/DieGildeAddOn/command/command.c"
 
 ["GOLDTL.0x0068a9d0"]
 kind = "GLOBAL"
@@ -36456,14 +36460,15 @@ updated_at = "2026-12-08T01:15:58+00:00"
 
 ["GOLDDETL.0x0063501c"]
 kind = "GLOBAL"
-name = "cm_GameSpeedSetting"
+name = "cm_GameSpeedIndex"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:51+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
 storage_kind = "object"
 backing = ""
 size = 4
+file = "src/Develop/DieGildeAddOn/command/command.c"
 
 ["GOLDDETL.0x0071d108"]
 kind = "GLOBAL"
@@ -42238,12 +42243,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:27+00:00"
 
 ["GOLDTL.0x00679e60"]
-type = "int"
-name = "vfs_GzipMagic1f"
+type = "unsigned int"
+name = "g_gzip_magic_1f"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b5c68"]
 type = "int"
@@ -45397,12 +45404,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:32+00:00"
 
 ["GOLDTL.0x00679e64"]
-type = "int"
-name = "vfs_GzipMagic8b"
+type = "unsigned int"
+name = "g_gzip_magic_8b"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDTL.0x006b5c90"]
 type = "int"
@@ -45523,11 +45532,13 @@ updated_at = "2026-12-03T15:56:32+00:00"
 
 ["GOLDTL.0x006a23ac"]
 type = "int"
-name = "ls_SaveVersion"
+name = "ls_FileVersion"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDTL.0x007728e8"]
 type = "void *"
@@ -52581,13 +52592,14 @@ built_va = "0x7692b4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f9004"]
-type = "int"
-name = "vfs_GzipMagic1f"
+type = "unsigned int"
+name = "g_gzip_magic_1f"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x005f9004".verification]
 status = "DRIFT"
@@ -56489,13 +56501,14 @@ built_va = "0x769104"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x005f9008"]
-type = "int"
-name = "vfs_GzipMagic8b"
+type = "unsigned int"
+name = "g_gzip_magic_8b"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DRIFT"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLD.0x005f9008".verification]
 status = "DRIFT"
@@ -56706,12 +56719,13 @@ definition_hash = "46e7d70d343db320918aaea509bfe1b89ec9f16602e911879b3220b38cd58
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00623658"]
 type = "int"
-name = "ls_SaveVersion"
+name = "ls_FileVersion"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLD.0x00623658".verification]
 status = "DISPLACED"
@@ -62317,12 +62331,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:48+00:00"
 
 ["GOLDDETL.0x00624ac4"]
-type = "int"
-name = "vfs_GzipMagic1f"
+type = "unsigned int"
+name = "g_gzip_magic_1f"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x0065ef88"]
 type = "int"
@@ -65189,12 +65205,14 @@ updated_by = "data"
 updated_at = "2026-12-03T15:56:52+00:00"
 
 ["GOLDDETL.0x00624ac8"]
-type = "int"
-name = "vfs_GzipMagic8b"
+type = "unsigned int"
+name = "g_gzip_magic_8b"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDETL.0x0065efb0"]
 type = "int"
@@ -65309,11 +65327,13 @@ updated_at = "2026-12-03T15:56:52+00:00"
 
 ["GOLDDETL.0x0064c8e0"]
 type = "int"
-name = "ls_SaveVersion"
+name = "ls_FileVersion"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDDETL.0x0071bc08"]
 type = "void *"
@@ -78087,9 +78107,10 @@ type = "unsigned short **"
 name = "crt_CtypeTablePtr"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+link_symbol = "__pctype"
 
 ["GOLD.0x0062e194".verification]
 status = "DISPLACED"
@@ -78104,9 +78125,10 @@ type = "int"
 name = "crt_MbCurMax"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+link_symbol = "___mb_cur_max"
 
 ["GOLD.0x0062e3a0".verification]
 status = "DISPLACED"
@@ -83870,13 +83892,13 @@ built_va = "0x7471a4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00760484"]
-type = "int"
-name = "gm_SnowProbability"
-size = 4
+type = "GM_HOURLY_WEATHER_SLOTS"
+name = "gm_HourlyWeatherSlots"
+size = 412
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
 
 ["GOLD.0x00760484".verification]
 status = "DISPLACED"
@@ -83888,12 +83910,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00760488"]
 type = "Tabs_7e43a8"
-name = "gm_HourlyWeatherSlots"
-size = 400
+name = "gm_HourlyWeatherSamples"
+size = 392
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLD.0x00760488".verification]
 status = "DISPLACED"
@@ -86995,11 +87018,12 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x014696e0"]
 type = "struct path_421350"
 name = "ch_WalkPathState"
-size = 16
+size = 12
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLD.0x014696e0".verification]
 status = "DISPLACED"
@@ -94287,7 +94311,9 @@ name = "crt_CtypeTablePtr"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+link_symbol = "__pctype"
 
 ["GOLDTL.0x006b25b0"]
 type = "int"
@@ -94295,7 +94321,9 @@ name = "crt_MbCurMax"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+link_symbol = "___mb_cur_max"
 
 ["GOLDTL.0x006b5b20"]
 type = "char[256]"
@@ -99698,10 +99726,12 @@ updated_at = "2026-12-04T15:20:32+00:00"
 ["GOLDTL.0x014d0c20"]
 type = "struct path_421350"
 name = "ch_WalkPathState"
-size = 16
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:10+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDTL.0x014d0c40"]
 type = "CH_ACTION_DECLARATION[64]"
@@ -106674,7 +106704,9 @@ name = "crt_CtypeTablePtr"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+link_symbol = "__pctype"
 
 ["GOLDDETL.0x0065c0b0"]
 type = "int"
@@ -106682,7 +106714,9 @@ name = "crt_MbCurMax"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+link_symbol = "___mb_cur_max"
 
 ["GOLDDETL.0x0065ee40"]
 type = "char[256]"
@@ -109983,20 +110017,23 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDETL.0x0078c644"]
-type = "int"
-name = "gm_SnowProbability"
-size = 4
+type = "GM_HOURLY_WEATHER_SLOTS"
+name = "gm_HourlyWeatherSlots"
+size = 412
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0078c648"]
 type = "Tabs_7e43a8"
-name = "gm_HourlyWeatherSlots"
-size = 400
+name = "gm_HourlyWeatherSamples"
+size = 392
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:24+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDETL.0x0078c7e4"]
 type = "unsigned char *"
@@ -111926,10 +111963,12 @@ updated_at = "2026-12-04T15:20:32+00:00"
 ["GOLDDETL.0x01475b20"]
 type = "struct path_421350"
 name = "ch_WalkPathState"
-size = 16
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-24T20:02:13+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDETL.0x01475b40"]
 type = "CH_ACTION_DECLARATION[64]"
@@ -145098,20 +145137,24 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x005f9004"]
-name = "vfs_GzipMagic1f"
-type = "int"
+name = "g_gzip_magic_1f"
+type = "unsigned int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x005f9008"]
-name = "vfs_GzipMagic8b"
-type = "int"
+name = "g_gzip_magic_8b"
+type = "unsigned int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/vfs/vfs.c"
 
 ["GOLDDE.0x005f927c"]
 name = "d3_AnimCacheBudget"
@@ -146978,14 +147021,15 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0060bd84"]
-name = "cm_GameSpeedSetting"
+name = "cm_GameSpeedIndex"
 type = "int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+file = "src/Develop/DieGildeAddOn/command/command.c"
 
 ["GOLDDE.0x0060bd88"]
 name = "cm_LastEntityId"
@@ -148556,12 +148600,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00623650"]
-name = "ls_SaveVersion"
+name = "ls_FileVersion"
 type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 
 ["GOLDDE.0x00623654"]
 name = "str_ls_tmp"
@@ -152326,14 +152372,16 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0062c418"]
-name = "d2_InfoPanelChildWindowId"
+name = "d2_InventoryPanelWindowId"
 type = "int"
 size = 4
 section = ".data"
 kind = "GLOBAL"
-link_symbol = "_d2_InfoPanelChildWindowId"
+link_symbol = "_d2_InventoryPanelWindowId"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d2.v1/d2_quick_slots_gelage.c"
 
 ["GOLDDE.0x0062c420"]
 name = "gm_SpecialObjectOffers"
@@ -152776,7 +152824,9 @@ type = "unsigned short **"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+link_symbol = "__pctype"
 
 ["GOLDDE.0x0062e3a0"]
 name = "crt_MbCurMax"
@@ -152784,7 +152834,9 @@ type = "int"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+link_symbol = "___mb_cur_max"
 
 ["GOLDDE.0x00630f50"]
 name = "vfs_ConfigLineBuffer"
@@ -158116,20 +158168,23 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00760484"]
-name = "gm_SnowProbability"
-type = "int"
-size = 4
+name = "gm_HourlyWeatherSlots"
+type = "GM_HOURLY_WEATHER_SLOTS"
+size = 412
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x00760488"]
-name = "gm_HourlyWeatherSlots"
+name = "gm_HourlyWeatherSamples"
 type = "Tabs_7e43a8"
-size = 400
+size = 392
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "alias"
+backing = "gm_HourlyWeatherSlots"
 
 ["GOLDDE.0x00760618"]
 name = "d3_RainEffect"
@@ -161766,10 +161821,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 ["GOLDDE.0x014696e0"]
 name = "ch_WalkPathState"
 type = "struct path_421350"
-size = 16
+size = 12
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/game/ch_BuildWalkPath.c"
 
 ["GOLDDE.0x01469700"]
 name = "ch_ActionDefinitions"
@@ -165185,6 +165242,11 @@ size = 4
 
 ["GOLD.0x00760620"]
 name = "d3_SkyLayers"
+storage_kind = "object"
+type = "int[6]"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-24T20:02:04+00:00"
 
 ["GOLD.0x00761fc0"]
 name = "d2_HoverTooltipEntries"
@@ -176159,6 +176221,11 @@ size = 4
 
 ["GOLDDE.0x00760620"]
 name = "d3_SkyLayers"
+storage_kind = "object"
+type = "int[6]"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-24T20:02:07+00:00"
 
 ["GOLDDE.0x00761fc0"]
 name = "d2_HoverTooltipEntries"
@@ -181622,6 +181689,11 @@ size = 4
 
 ["GOLDDETL.0x0078c7e0"]
 name = "d3_SkyLayers"
+storage_kind = "object"
+type = "int[6]"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-24T20:02:13+00:00"
 
 ["GOLDDETL.0x0078e188"]
 name = "d2_HoverTooltipSlots"
@@ -186405,12 +186477,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:44+00:00"
 
 ["GOLD.0x006ed97c"]
-type = "unsigned int"
+type = "int"
 name = "d2_PlotRadius"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:32+00:00"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
 
 ["GOLD.0x006f074c"]
 type = "int*"
@@ -186684,36 +186757,44 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:07+00:00"
 
 ["GOLD.0x014661c0"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps8"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips8"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466640"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowDither"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466aa0"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps16"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips16"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x01466f00"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps32"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips32"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-24T20:02:04+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLD.0x014681c0"]
 type = "unsigned char[256]"
@@ -187323,12 +187404,13 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:48+00:00"
 
 ["GOLDDE.0x006ed97c"]
-type = "unsigned int"
+type = "int"
 name = "d2_PlotRadius"
 size = 4
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-24T19:58:30+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
 
 ["GOLDDE.0x006f074c"]
 type = "int*"
@@ -187610,36 +187692,44 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:11+00:00"
 
 ["GOLDDE.0x014661c0"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps8"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips8"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466640"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowDither"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466aa0"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps16"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips16"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x01466f00"]
-type = "unsigned int[9][31]"
-name = "d3t_SnowMipMaps32"
+type = "SNOW_SURFACE_DESC[9]"
+name = "d3_SnowMips32"
 size = 1116
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-24T20:02:07+00:00"
+storage_kind = "object"
+file = "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c"
 
 ["GOLDDE.0x014681c0"]
 type = "unsigned char[256]"
