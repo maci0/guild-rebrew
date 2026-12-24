@@ -7,7 +7,6 @@
 #include "client_table_names.h"
 
 #include <string.h>
-extern LightState ai_MeisterDebugState;
 extern pos14_7f4c00 gm_GameTime;
 void* gm_QueryEntities(int, int, int, int, int);
 void ai_CollectGoodsResources(char*, char*);
@@ -46,10 +45,10 @@ extern char gm_CrimeGrid[];
 #define WACHE_PATROL_GRID ((int) gm_CrimeGrid)
 
 typedef struct {
-	unsigned short id; /* +0x000, 0xffff = free slot */
+	unsigned short id;  /* +0x000, 0xffff = free slot */
 	unsigned char kind; /* +0x002 */
 	char pad_3;
-	int handle; /* +0x004 */
+	int handle;         /* +0x004 */
 	unsigned char used; /* +0x008 */
 	char pad_9[0x15c];
 	unsigned char active; /* +0x165 */
@@ -82,7 +81,9 @@ typedef struct {
 	union {
 		char name[0x20];
 		int f_58;
-		struct { int f_58, f_5c, f_60, f_64, f_68, f_6c, slots[2]; } i;
+		struct {
+			int f_58, f_5c, f_60, f_64, f_68, f_6c, slots[2];
+		} i;
 	} u;
 	int f_78;
 	int f_7c;
@@ -184,7 +185,9 @@ void ai_CalcMeisterWache(Master47de* master)
 		}
 	}
 	else {
-		action = (gm_RandomFloat01() > 0.85 && count >= 3 && gm_GameTime.a >= (7 - gm_DifficultyLevel)) ? 4 : gm_RandomMod(3);
+		action = (gm_RandomFloat01() > 0.85 && count >= 3 && gm_GameTime.a >= (7 - gm_DifficultyLevel))
+					 ? 4
+					 : gm_RandomMod(3);
 	}
 	if (action == 4) {
 		if (ai_CalcAngriff((char*) master, count) == 0) {
@@ -206,7 +209,12 @@ void ai_CalcMeisterWache(Master47de* master)
 		int sent;
 		int wanted;
 
-		sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", ((char*) master) + 0x30);
+		sprintf(
+			buf,
+			"ai_CalcMeisterWache(): Meister %s m\xf6"
+			"chte in der Stadt patroullieren",
+			((char*) master) + 0x30
+		);
 		quarter = (char*) WACHE_PATROL_GRID;
 		coord_y = 8;
 		row = quarter;
@@ -215,10 +223,15 @@ void ai_CalcMeisterWache(Master47de* master)
 			rows = 8;
 			cell = row;
 			do {
+				/* NOLINTNEXTLINE(bugprone-branch-clone): native keeps the two tests apart */
 				if (*(unsigned char*) (quarter + CRIME_GRID_PATROL_CANDIDATE_OFFSET) == 0) {
 					quarter = cell;
 				}
-				else if (*(unsigned char*) (cell + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0 && ((int) (*(unsigned short*) cell >> 3) + *(unsigned short*) (cell + 2)) > ((int) (*(unsigned short*) quarter >> 3) + *(unsigned short*) (quarter + 2))) {
+				else if (
+					*(unsigned char*) (cell + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0 &&
+					((int) (*(unsigned short*) cell >> 3) + *(unsigned short*) (cell + 2)) >
+						((int) (*(unsigned short*) quarter >> 3) + *(unsigned short*) (quarter + 2))
+				) {
 					quarter = cell;
 				}
 				cell += 0xc0;
@@ -228,13 +241,19 @@ void ai_CalcMeisterWache(Master47de* master)
 		target = 0;
 		building = gm_StartFilteredEntitySearch(1, 6);
 		while (building != 0) {
-			if (*(int*) (building + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 && quarter == (char*) ((coord_y * 8 + coord_x) * 0x18 + WACHE_PATROL_GRID)) {
+			if (*(int*) (building + 0x61) != 0 &&
+				gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
+				quarter == (char*) ((coord_y * 8 + coord_x) * 0x18 + WACHE_PATROL_GRID)) {
 				if (target == 0) {
 					target = building;
 				}
 				else {
 					owner = *(unsigned short*) (building + 0x27);
-					if (owner != 0xffff && gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, owner) > gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, *(unsigned short*) (target + 0x27))) {
+					if (owner != 0xffff && gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, owner) >
+											   gm_GetEntityRelation(
+												   ((ENTITY_SLOT*) master)->entity_index.u16,
+												   *(unsigned short*) (target + 0x27)
+											   )) {
 						target = building;
 					}
 				}
@@ -242,7 +261,12 @@ void ai_CalcMeisterWache(Master47de* master)
 			building = gm_FindNextFilteredEntity();
 		}
 		if (target != 0) {
-			sprintf(buf, "ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'", ((char*) master) + 0x30, target + 5);
+			sprintf(
+				buf,
+				"ai_CalcMeisterWache(): Meister %s patroulliert bei '%s'",
+				((char*) master) + 0x30,
+				target + 5
+			);
 			memset(&msg, 0, sizeof(msg));
 			msg.kind = 0x43;
 			home = (BUILDING_RECORD*) ((ENTITY_SLOT*) master)->home_building.p;
@@ -308,7 +332,13 @@ void ai_CalcMeisterWache(Master47de* master)
 		char* room;
 
 		meister_name = ((char*) master) + 0x30;
-		sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte Betrieb pr\xfc" "fen", meister_name);
+		sprintf(
+			buf,
+			"ai_CalcMeisterWache(): Meister %s m\xf6"
+			"chte Betrieb pr\xfc"
+			"fen",
+			meister_name
+		);
 		quarter = (char*) WACHE_PATROL_GRID;
 		coord_y = 8;
 		row = quarter;
@@ -317,7 +347,10 @@ void ai_CalcMeisterWache(Master47de* master)
 			rows = 8;
 			cell = row;
 			do {
-				if (*(unsigned char*) (quarter + CRIME_GRID_PATROL_CANDIDATE_OFFSET) == 0 || (*(unsigned char*) (cell + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0 && ((int) (*(unsigned short*) cell >> 3) + *(unsigned short*) (cell + 2)) > ((int) (*(unsigned short*) quarter >> 3) + *(unsigned short*) (quarter + 2)))) {
+				if (*(unsigned char*) (quarter + CRIME_GRID_PATROL_CANDIDATE_OFFSET) == 0 ||
+					(*(unsigned char*) (cell + CRIME_GRID_PATROL_CANDIDATE_OFFSET) != 0 &&
+					 ((int) (*(unsigned short*) cell >> 3) + *(unsigned short*) (cell + 2)) >
+						 ((int) (*(unsigned short*) quarter >> 3) + *(unsigned short*) (quarter + 2)))) {
 					quarter = cell;
 				}
 				cell += 0xc0;
@@ -327,13 +360,20 @@ void ai_CalcMeisterWache(Master47de* master)
 		target = 0;
 		building = gm_StartFilteredEntitySearch(1, 6);
 		while (building != 0) {
-			if (*(int*) (building + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 && quarter == (char*) ((coord_y * 8 + coord_x) * 0x18 + WACHE_PATROL_GRID)) {
+			if (*(int*) (building + 0x61) != 0 &&
+				gm_PosToStatsGrid(*(int*) (building + 0x61) + 0x4c, &coord_y, &coord_x) != 0 &&
+				quarter == (char*) ((coord_y * 8 + coord_x) * 0x18 + WACHE_PATROL_GRID)) {
 				if (target == 0) {
 					target = building;
 				}
 				else {
 					owner = *(unsigned short*) (building + 0x27);
-					if (owner != 0xffff && (*(unsigned char*) (building + 0x5a) & 1) == 0 && gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, owner) < gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, *(unsigned short*) (target + 0x27))) {
+					if (owner != 0xffff && (*(unsigned char*) (building + 0x5a) & 1) == 0 &&
+						gm_GetEntityRelation(((ENTITY_SLOT*) master)->entity_index.u16, owner) <
+							gm_GetEntityRelation(
+								((ENTITY_SLOT*) master)->entity_index.u16,
+								*(unsigned short*) (target + 0x27)
+							)) {
 						target = building;
 					}
 				}
@@ -341,7 +381,14 @@ void ai_CalcMeisterWache(Master47de* master)
 			building = gm_FindNextFilteredEntity();
 		}
 		if (target != 0) {
-			sprintf(buf, "ai_CalcMeisterWache(): Meister %s \xfc" "berpr\xfc" "ft '%s'", meister_name, target + 5);
+			sprintf(
+				buf,
+				"ai_CalcMeisterWache(): Meister %s \xfc"
+				"berpr\xfc"
+				"ft '%s'",
+				meister_name,
+				target + 5
+			);
 			memset(&msg, 0, sizeof(msg));
 			msg.kind = 0x64;
 			home = (BUILDING_RECORD*) ((ENTITY_SLOT*) master)->home_building.p;

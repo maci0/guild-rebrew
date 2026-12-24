@@ -44,21 +44,6 @@ typedef struct {
 	int x20;                      /* +0x20 */
 } Req;                            /* 0x24 */
 
-/* The 0xb00-byte debug block behind ai_MeisterDebugState. */
-typedef struct {
-	int owner;                             /* 0x000 */
-	char pad4[0x10];                       /* 0x004 */
-	int helper_count;                      /* 0x014 */
-	int tracked_count;                     /* 0x018 */
-	int dispatched_count;                  /* 0x01c */
-	int entry_counts[8];                   /* 0x020 */
-	PRODUCTION_GOODS_RECORD tracked[4];    /* 0x040 */
-	PRODUCTION_GOODS_RECORD dispatched[4]; /* 0x1a0 */
-	GOODS_PLAN_ENTRY entries[32];          /* 0x300 */
-} MEISTER_DEBUG_BLOCK;
-
-extern LightState ai_MeisterDebugState;
-#define MEISTER_DEBUG (*(MEISTER_DEBUG_BLOCK*) &ai_MeisterDebugState)
 #define PROT(id) (((OBJECT_PROTOTYPE*) lpObjektePROT)[id])
 #define SLOTS ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)
 /* clang-format off */
@@ -324,18 +309,20 @@ done:
 			ai_ProductionGoodsPlans[ai_ResourceRequests[i].parent_index].flags |= 0x10;
 		}
 	}
-	if (MEISTER_DEBUG.owner == bld->x16c) {
-		for (i = 0; MEISTER_DEBUG.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
-			MEISTER_DEBUG.tracked[MEISTER_DEBUG.tracked_count] = ai_ProductionGoodsPlans[i];
+	if (ai_MeisterDebugState.owner == (char*) bld->x16c) {
+		for (i = 0; ai_MeisterDebugState.tracked_count < 4 && i < ai_ProductionGoodsCount; i++) {
+			*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.tracked[ai_MeisterDebugState.tracked_count] =
+				ai_ProductionGoodsPlans[i];
 			for (j = 0; j < 4; j++) {
 				if (ai_ProductionGoodsPlans[i].building_indices[j] >= 0) {
-					MEISTER_DEBUG.entries
-						[MEISTER_DEBUG.tracked_count * 4 + MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count]] =
+					ai_MeisterDebugState.entries
+						[ai_MeisterDebugState.tracked_count * 4 +
+						 ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]] =
 						ai_ResourceRequests[ai_ProductionGoodsPlans[i].building_indices[j]];
-					MEISTER_DEBUG.entry_counts[MEISTER_DEBUG.tracked_count]++;
+					ai_MeisterDebugState.entry_counts[ai_MeisterDebugState.tracked_count]++;
 				}
 			}
-			MEISTER_DEBUG.tracked_count++;
+			ai_MeisterDebugState.tracked_count++;
 		}
 	}
 	ai_CancelBlockedActions(bld, 4);
@@ -350,8 +337,8 @@ done:
 			put.count++;
 		}
 	}
-	if (MEISTER_DEBUG.owner == bld->x16c) {
-		MEISTER_DEBUG.helper_count = put.count;
+	if (ai_MeisterDebugState.owner == (char*) bld->x16c) {
+		ai_MeisterDebugState.helper_count = put.count;
 	}
 	put.flags = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -381,18 +368,20 @@ done:
 				put.kind = 0x14;
 				put.rec = &ai_ProductionGoodsPlans[i];
 				ai_DispatchMeisterAction(&put);
-				if (MEISTER_DEBUG.owner == bld->x16c && MEISTER_DEBUG.dispatched_count < 4) {
-					MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *put.rec;
-					MEISTER_DEBUG.dispatched_count++;
+				if (ai_MeisterDebugState.owner == (char*) bld->x16c && ai_MeisterDebugState.dispatched_count < 4) {
+					*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+						*put.rec;
+					ai_MeisterDebugState.dispatched_count++;
 				}
 			}
 			else if ((ai_ProductionGoodsPlans[i].flags & 0x200) != 0) {
 				put.kind = 0x15;
 				put.rec = &ai_ProductionGoodsPlans[i];
 				ai_DispatchMeisterAction(&put);
-				if (MEISTER_DEBUG.owner == bld->x16c && MEISTER_DEBUG.dispatched_count < 4) {
-					MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *put.rec;
-					MEISTER_DEBUG.dispatched_count++;
+				if (ai_MeisterDebugState.owner == (char*) bld->x16c && ai_MeisterDebugState.dispatched_count < 4) {
+					*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+						*put.rec;
+					ai_MeisterDebugState.dispatched_count++;
 				}
 			}
 		}
@@ -400,9 +389,10 @@ done:
 			put.kind = 4;
 			put.rec = &ai_ProductionGoodsPlans[i];
 			ai_DispatchMeisterAction(&put);
-			if (MEISTER_DEBUG.owner == bld->x16c && MEISTER_DEBUG.dispatched_count < 4) {
-				MEISTER_DEBUG.dispatched[MEISTER_DEBUG.dispatched_count] = *put.rec;
-				MEISTER_DEBUG.dispatched_count++;
+			if (ai_MeisterDebugState.owner == (char*) bld->x16c && ai_MeisterDebugState.dispatched_count < 4) {
+				*(PRODUCTION_GOODS_RECORD*) ai_MeisterDebugState.dispatched[ai_MeisterDebugState.dispatched_count] =
+					*put.rec;
+				ai_MeisterDebugState.dispatched_count++;
 			}
 		}
 	}

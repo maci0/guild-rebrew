@@ -5,12 +5,9 @@
 
 /* SIZE 0xe */
 
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
-/* Native zero-fill spans this LightState through
- * ai_TrackedGoodPlanEntries (0xb00 bytes); no field accessed here. */
-extern LightState ai_MeisterDebugState;
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time);
 
@@ -37,7 +34,7 @@ int cm_ExAdvanceGameTick(char* packet, char* result)
 		if (ai_TickEnabled != 0) {
 			ai_UpdateAllEntityDrives();
 		}
-		memset(&ai_MeisterDebugState, 0, 0xb00);
+		memset(&ai_MeisterDebugState, 0, sizeof(ai_MeisterDebugState));
 		if (ai_TickEnabled != 0) {
 			ai_DispatchedTradeCount = 0;
 			for (slot_index = 0; slot_index < 0x300; slot_index++) {
