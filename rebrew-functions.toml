@@ -329221,13 +329221,14 @@ kind = "FUNCTION"
 ["GOLD.0x005a8490"]
 size = 68
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-11-30T20:55:07+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_NextLCGFloat"
 symbol = "_gm_NextLCGFloat"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
 
 ["GOLD.0x005a8490".verification]
 source_hash = "bd22c731abefc3e1f01574f6a2f5955aa1bdcf2dd1be386760d0369f5dcd70c1"
@@ -329320,13 +329321,13 @@ kind = "FUNCTION"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_FreeProdNodes"
 symbol = "_ls_FreeProdNodes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLD.0x005a84e0".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -329457,13 +329458,13 @@ kind = "FUNCTION"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_UpdateProdSetting"
 kind = "FUNCTION"
 name = "hp_UpdateProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLD.0x005a8500".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -329491,13 +329492,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSettingNode"
 symbol = "_hp_FindProdSettingNode"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLD.0x005a8600".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -329633,13 +329634,13 @@ updated_by = "verify"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_LookupProdEntry"
 kind = "FUNCTION"
 name = "hp_LookupProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLD.0x005a8620".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -329667,13 +329668,13 @@ measured_at = "2026-12-24T22:14:56+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSetting"
 symbol = "_hp_FindProdSetting"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLD.0x005a8690".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -329816,13 +329817,13 @@ kind = "FUNCTION"
 size = 338
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_AddProdSetting"
 symbol = "_hp_AddProdSetting"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLD.0x005a86b0".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -329915,13 +329916,13 @@ kind = "FUNCTION"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_RemoveProdEntry"
 kind = "FUNCTION"
 name = "hp_RemoveProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLD.0x005a8810".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -329961,12 +329962,13 @@ updated_by = "test"
 size = 306
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_AdjustProductionShare"
 symbol = "_gm_AdjustProductionShare"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
 
 ["GOLD.0x005a8860".verification]
 source_hash = "42e98a575ad0ce8dfc82f0887b5a7e7f90dfc377eb1a64aaf4c3a8580234f514"
@@ -330060,13 +330062,13 @@ kind = "FUNCTION"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SyncProdSetting"
 symbol = "_hp_SyncProdSetting"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLD.0x005a89a0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -330278,13 +330280,13 @@ kind = "FUNCTION"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_PickWeightedProdItem"
 symbol = "_hp_PickWeightedProdItem"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLD.0x005a89c0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -330377,13 +330379,13 @@ kind = "FUNCTION"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 name = "hp_GetProdSellPriceFactor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_GetProdSettingFloat38.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c"
 
 ["GOLD.0x005a8a30".verification]
 source_hash = "7cd9d41d104c5de2f2158ae94a2489e04a0268f6cb042ac97a094f4920ff0361"
@@ -330423,13 +330425,13 @@ updated_by = "test"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:25+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SetProdSettingScale"
 symbol = "_hp_SetProdSettingScale"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_SetProdSettingScale.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
 
 ["GOLD.0x005a8a50".verification]
 source_hash = "8e2babae0a6a55e4a3969e41b0a42ed2e53c9dbecec9fe4afe1007552d08b112"
@@ -330493,13 +330495,14 @@ kind = "FUNCTION"
 ["GOLD.0x005a8a70"]
 size = 29
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:45:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_FreeProdSettings"
 kind = "FUNCTION"
 name = "ls_FreeProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
 
 ["GOLD.0x005a8a70".verification]
 source_hash = "231ab89a8baed2af43f9efe16c91cd4dc14f9f245a4ebebcf0c32bd9a52641a7"
@@ -330526,13 +330529,14 @@ measured_at = "2026-12-24T22:14:56+00:00"
 ["GOLD.0x005a8a90"]
 size = 213
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:12+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_SaveProdSettings"
 symbol = "_ls_SaveProdSettings"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
 
 ["GOLD.0x005a8a90".verification]
 source_hash = "28d19ac43b0dcc986332ecd4d16af0d90b7716be7f5424a3f5d68087b9d49aa3"
@@ -330624,13 +330628,14 @@ kind = "FUNCTION"
 ["GOLD.0x005a8b70"]
 size = 347
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:43+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_LoadProdSettings"
 kind = "FUNCTION"
 name = "ls_LoadProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
 
 ["GOLD.0x005a8b70".verification]
 source_hash = "aac4a74caa436b61fd79f852801d45feabe88ab72adc7815042eb4eb90766f13"
@@ -522103,13 +522108,14 @@ measured_at = "2026-12-24T21:45:00+00:00"
 ["GOLDDE.0x005a8340"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_NextLCGFloat"
 kind = "FUNCTION"
 symbol = "_gm_NextLCGFloat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
 
 ["GOLDDE.0x005a8340".verification]
 source_hash = "bd22c731abefc3e1f01574f6a2f5955aa1bdcf2dd1be386760d0369f5dcd70c1"
@@ -522137,13 +522143,13 @@ measured_at = "2026-12-24T20:29:36+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_FreeProdNodes"
 kind = "FUNCTION"
 symbol = "_ls_FreeProdNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDE.0x005a8390".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -522171,13 +522177,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_UpdateProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_UpdateProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDE.0x005a83b0".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -522205,13 +522211,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSettingNode"
 kind = "FUNCTION"
 symbol = "_hp_FindProdSettingNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDE.0x005a84b0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -522239,13 +522245,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_LookupProdEntry"
 kind = "FUNCTION"
 symbol = "_hp_LookupProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDE.0x005a84d0".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -522273,13 +522279,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_FindProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDDE.0x005a8540".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -522307,13 +522313,13 @@ measured_at = "2026-12-24T20:29:36+00:00"
 size = 338
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_AddProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_AddProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDDE.0x005a8560".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -522341,13 +522347,13 @@ measured_at = "2026-12-24T20:29:36+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_RemoveProdEntry"
 kind = "FUNCTION"
 symbol = "_hp_RemoveProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDE.0x005a86c0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -522374,13 +522380,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005a8710"]
 size = 306
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_AdjustProductionShare"
 kind = "FUNCTION"
 symbol = "_gm_AdjustProductionShare"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
 
 ["GOLDDE.0x005a8710".verification]
 source_hash = "42e98a575ad0ce8dfc82f0887b5a7e7f90dfc377eb1a64aaf4c3a8580234f514"
@@ -522408,13 +522415,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SyncProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_SyncProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDE.0x005a8850".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -522442,13 +522449,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_PickWeightedProdItem"
 kind = "FUNCTION"
 symbol = "_hp_PickWeightedProdItem"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDE.0x005a8870".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -522476,13 +522483,13 @@ measured_at = "2026-12-24T22:16:26+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 symbol = "_hp_GetProdSellPriceFactor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_GetProdSettingFloat38.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_GetProdSellPriceFactor.c"
 
 ["GOLDDE.0x005a88e0".verification]
 source_hash = "7cd9d41d104c5de2f2158ae94a2489e04a0268f6cb042ac97a094f4920ff0361"
@@ -522510,13 +522517,13 @@ measured_at = "2026-12-24T20:29:36+00:00"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:32+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SetProdSettingScale"
 kind = "FUNCTION"
 symbol = "_hp_SetProdSettingScale"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_SetProdSettingScale.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
 
 ["GOLDDE.0x005a8900".verification]
 source_hash = "8e2babae0a6a55e4a3969e41b0a42ed2e53c9dbecec9fe4afe1007552d08b112"
@@ -522543,13 +522550,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005a8920"]
 size = 29
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_FreeProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_FreeProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
 
 ["GOLDDE.0x005a8920".verification]
 source_hash = "231ab89a8baed2af43f9efe16c91cd4dc14f9f245a4ebebcf0c32bd9a52641a7"
@@ -522576,13 +522584,14 @@ measured_at = "2026-12-24T22:16:26+00:00"
 ["GOLDDE.0x005a8940"]
 size = 213
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_SaveProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_SaveProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
 
 ["GOLDDE.0x005a8940".verification]
 source_hash = "28d19ac43b0dcc986332ecd4d16af0d90b7716be7f5424a3f5d68087b9d49aa3"
@@ -522609,13 +522618,14 @@ measured_at = "2026-12-24T20:29:36+00:00"
 ["GOLDDE.0x005a8a20"]
 size = 347
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:57+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_LoadProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_LoadProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
 
 ["GOLDDE.0x005a8a20".verification]
 source_hash = "aac4a74caa436b61fd79f852801d45feabe88ab72adc7815042eb4eb90766f13"
@@ -686449,13 +686459,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00596310"]
 size = 68
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_NextLCGFloat"
 kind = "FUNCTION"
 symbol = "_gm_NextLCGFloat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
 
 ["GOLDDETL.0x00596310".verification]
 source_hash = "bd22c731abefc3e1f01574f6a2f5955aa1bdcf2dd1be386760d0369f5dcd70c1"
@@ -686483,13 +686494,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_FreeProdNodes"
 kind = "FUNCTION"
 symbol = "_ls_FreeProdNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDETL.0x00596360".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -686517,13 +686528,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_UpdateProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_UpdateProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDETL.0x00596380".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -686551,13 +686562,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSettingNode"
 kind = "FUNCTION"
 symbol = "_hp_FindProdSettingNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDETL.0x00596480".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -686585,13 +686596,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_LookupProdEntry"
 kind = "FUNCTION"
 symbol = "_hp_LookupProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDDETL.0x005964a0".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -686619,13 +686630,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_FindProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_FindProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDDETL.0x00596510".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -686654,13 +686665,13 @@ size = 338
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_AddProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_AddProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDDETL.0x00596530".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -686688,13 +686699,13 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_RemoveProdEntry"
 kind = "FUNCTION"
 symbol = "_hp_RemoveProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDETL.0x00596690".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -686721,13 +686732,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005966e0"]
 size = 306
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "gm_AdjustProductionShare"
 kind = "FUNCTION"
 symbol = "_gm_AdjustProductionShare"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
 
 ["GOLDDETL.0x005966e0".verification]
 source_hash = "42e98a575ad0ce8dfc82f0887b5a7e7f90dfc377eb1a64aaf4c3a8580234f514"
@@ -686755,13 +686767,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SyncProdSetting"
 kind = "FUNCTION"
 symbol = "_hp_SyncProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDETL.0x00596820".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -686789,13 +686801,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_PickWeightedProdItem"
 kind = "FUNCTION"
 symbol = "_hp_PickWeightedProdItem"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDETL.0x00596840".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -686823,13 +686835,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 symbol = "_hp_GetProdSellPriceFactor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDDETL.0x005968b0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -686857,13 +686869,13 @@ measured_at = "2026-12-24T22:16:43+00:00"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:38+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "hp_SetProdSettingScale"
 kind = "FUNCTION"
 symbol = "_hp_SetProdSettingScale"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_SetProdSettingScale.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
 
 ["GOLDDETL.0x005968d0".verification]
 source_hash = "8e2babae0a6a55e4a3969e41b0a42ed2e53c9dbecec9fe4afe1007552d08b112"
@@ -686890,13 +686902,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x005968f0"]
 size = 29
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:45:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_FreeProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_FreeProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
 
 ["GOLDDETL.0x005968f0".verification]
 source_hash = "231ab89a8baed2af43f9efe16c91cd4dc14f9f245a4ebebcf0c32bd9a52641a7"
@@ -686923,13 +686936,14 @@ measured_at = "2026-12-24T22:16:43+00:00"
 ["GOLDDETL.0x00596910"]
 size = 213
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:12+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_SaveProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_SaveProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
 
 ["GOLDDETL.0x00596910".verification]
 source_hash = "28d19ac43b0dcc986332ecd4d16af0d90b7716be7f5424a3f5d68087b9d49aa3"
@@ -686957,13 +686971,14 @@ measured_at = "2026-12-24T20:29:57+00:00"
 size = 347
 status = "RELOC"
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:33:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "ls_LoadProdSettings"
 kind = "FUNCTION"
 symbol = "_ls_LoadProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
 
 ["GOLDDETL.0x005969f0".verification]
 source_hash = "aac4a74caa436b61fd79f852801d45feabe88ab72adc7815042eb4eb90766f13"
@@ -943138,12 +943153,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 68
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_gm_NextLCGFloat"
 kind = "FUNCTION"
 name = "gm_NextLCGFloat"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_NextLCGFloat.c"
 
 ["GOLDTL.0x005b1910".verification]
 source_hash = "bd22c731abefc3e1f01574f6a2f5955aa1bdcf2dd1be386760d0369f5dcd70c1"
@@ -943171,13 +943187,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 32
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_FreeProdNodes"
 kind = "FUNCTION"
 name = "ls_FreeProdNodes"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDTL.0x005b1960".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -943205,13 +943221,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 256
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_UpdateProdSetting"
 kind = "FUNCTION"
 name = "hp_UpdateProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDTL.0x005b1980".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -943239,13 +943255,13 @@ measured_at = "2026-12-24T22:15:10+00:00"
 size = 27
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_FindProdSettingNode"
 kind = "FUNCTION"
 name = "hp_FindProdSettingNode"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDTL.0x005b1a80".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -943279,13 +943295,13 @@ updated_by = "test"
 size = 102
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_LookupProdEntry"
 kind = "FUNCTION"
 name = "hp_LookupProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
 
 ["GOLDTL.0x005b1aa0".verification]
 source_hash = "c7667aae4eed5e05146e28cb0cae1b7975ed2e4465b8275773c7a79bd5d9aeea"
@@ -943313,13 +943329,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_FindProdSetting"
 kind = "FUNCTION"
 name = "hp_FindProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDTL.0x005b1b10".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -943348,13 +943364,13 @@ size = 338
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_AddProdSetting"
 kind = "FUNCTION"
 name = "hp_AddProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLDTL.0x005b1b30".verification]
 source_hash = "5ed1e4e4004abc4ac9a28af23160c6b42cb2a8553729def3328f04598a0c406b"
@@ -943382,13 +943398,13 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 75
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_RemoveProdEntry"
 kind = "FUNCTION"
 name = "hp_RemoveProdEntry"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDTL.0x005b1c90".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -943416,12 +943432,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 306
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_gm_AdjustProductionShare"
 name = "gm_AdjustProductionShare"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c"
 
 ["GOLDTL.0x005b1ce0".verification]
 source_hash = "42e98a575ad0ce8dfc82f0887b5a7e7f90dfc377eb1a64aaf4c3a8580234f514"
@@ -943461,13 +943478,13 @@ updated_by = "test"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_SyncProdSetting"
 kind = "FUNCTION"
 name = "hp_SyncProdSetting"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDTL.0x005b1e20".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -943495,13 +943512,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 111
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_PickWeightedProdItem"
 kind = "FUNCTION"
 name = "hp_PickWeightedProdItem"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDTL.0x005b1e40".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -943529,13 +943546,13 @@ measured_at = "2026-12-24T22:15:11+00:00"
 size = 31
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_GetProdSellPriceFactor"
 kind = "FUNCTION"
 name = "hp_GetProdSellPriceFactor"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_prod_setting_lookup.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_setting_lookup.c"
 
 ["GOLDTL.0x005b1eb0".verification]
 source_hash = "df2e2948421a6b4cad26a20bc409b1be8780e64e4bc12a7257c2b6c78185da3b"
@@ -943575,13 +943592,13 @@ updated_by = "test"
 size = 28
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-24T18:19:44+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_hp_SetProdSettingScale"
 kind = "FUNCTION"
 name = "hp_SetProdSettingScale"
 similarity = 100.0
-moved_from = "src/Develop/Units/m_alloc/hp_SetProdSettingScale.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_SetProdSettingScale.c"
 
 ["GOLDTL.0x005b1ed0".verification]
 source_hash = "8e2babae0a6a55e4a3969e41b0a42ed2e53c9dbecec9fe4afe1007552d08b112"
@@ -943608,13 +943625,14 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005b1ef0"]
 size = 29
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:45:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_FreeProdSettings"
 kind = "FUNCTION"
 name = "ls_FreeProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_FreeProdSettings.c"
 
 ["GOLDTL.0x005b1ef0".verification]
 source_hash = "231ab89a8baed2af43f9efe16c91cd4dc14f9f245a4ebebcf0c32bd9a52641a7"
@@ -943641,13 +943659,14 @@ measured_at = "2026-12-24T22:15:11+00:00"
 ["GOLDTL.0x005b1f10"]
 size = 213
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:12+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_SaveProdSettings"
 kind = "FUNCTION"
 name = "ls_SaveProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_SaveProdSettings.c"
 
 ["GOLDTL.0x005b1f10".verification]
 source_hash = "28d19ac43b0dcc986332ecd4d16af0d90b7716be7f5424a3f5d68087b9d49aa3"
@@ -943675,13 +943694,14 @@ measured_at = "2026-12-24T20:27:58+00:00"
 size = 347
 status = "RELOC"
 blocker = "inline-asm align-up fill/copy prelude kept by decision (docs/codegen-walls.md section 6b): no msvc6 C memset/memcpy form emits the lea ecx,[edi+edi*2] prelude"
-updated_by = "rename"
-updated_at = "2026-12-15T16:29:19+00:00"
-file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T23:32:32+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 symbol = "_ls_LoadProdSettings"
 kind = "FUNCTION"
 name = "ls_LoadProdSettings"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c"
 
 ["GOLDTL.0x005b1ff0".verification]
 source_hash = "aac4a74caa436b61fd79f852801d45feabe88ab72adc7815042eb4eb90766f13"
@@ -1376968,14 +1376988,6 @@ evidence = "The reviewed native Gold fill at 0x0054d4ed..0x0054d506 uses the fix
 source_hash = "e9e7ad65b0af0a23416dcd3af6a3409f870e324573982cc98f6605d6b8b11593"
 evidence = "The German GildeGold.exe body at 0x0054d260 equals Gold 0x0054d4b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x54d29d. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c".ls_LoadProdSettings.GOLD]
-source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
-[source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_LoadProdSettings.c".ls_LoadProdSettings.GOLDDE]
-source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
-evidence = "The German GildeGold.exe body at 0x005a8a20 equals Gold 0x005a8b70 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a8a86. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c".gm_AdvanceTitle.GOLD]
 source_hash = "38c8ef500e985ab0057059a788ae9b6042f6d427b2570d77f5524f14b4a348a0"
 evidence = "Gold native 0x4f4b00 and 0x4f4c03 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
@@ -1377837,14 +1377849,6 @@ evidence = "Gold 0x004c0230 compares RELOC 174/174 with this body; its fill core
 source_hash = "467e5ecb40f06a31f809e2f59910503b43b260fe73a1bee96f5a79b9e3f5c351"
 evidence = "The German GildeGold.exe body at 0x004c0230 equals Gold 0x004c0230 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x4c027f. The reviewed GOLD evidence for this definition applies."
 
-[source.definitions."src/Develop/DieGildeAddOn/game/hp_prod_settings.c".hp_AddProdSetting.GOLD]
-source_hash = "22e0de30ea11a596d2b9cf433082a8c54b3eeee00f89c661b72f18c65976ae3d"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8708, 0x5a87ae. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The surrounding C changed. The reviewed assembly block is unchanged."
-
-[source.definitions."src/Develop/DieGildeAddOn/game/hp_prod_settings.c".hp_AddProdSetting.GOLDDE]
-source_hash = "22e0de30ea11a596d2b9cf433082a8c54b3eeee00f89c661b72f18c65976ae3d"
-evidence = "The German GildeGold.exe body at 0x005a8560 equals Gold 0x005a86b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a85b8, 0x5a865e. The reviewed GOLD evidence for this definition applies."
-
 [source.definitions."src/Develop/Units/d3/d3_CreateParticleEmitter.c".d3_CreateParticleEmitter.GOLD]
 source_hash = "97a3a712c651746c4fe511cd8e41fddccb5326e19e1daf7fcfd91f5eb783acd7"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x457bcc, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1378136,6 +1378140,22 @@ evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2
 [source.definitions."src/Develop/DieGildeAddOn/windows/lobby.c".d2_RunNetLobbySetup.GOLDDETL]
 source_hash = "c6c7dc109969793f424f1bbfd29bd6c8b4f34bb6ca3503a5526ea1f5355fdbbe"
 evidence = "The native GOLDDETL body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x5783c9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".hp_AddProdSetting.GOLD]
+source_hash = "d76e538a169652c63a48d78581026d8176a37d1a47d4377e10453671ddfcbc09"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8708, 0x5a87ae. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The surrounding C changed. The reviewed assembly block is unchanged."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".hp_AddProdSetting.GOLDDE]
+source_hash = "d76e538a169652c63a48d78581026d8176a37d1a47d4377e10453671ddfcbc09"
+evidence = "The German GildeGold.exe body at 0x005a8560 equals Gold 0x005a86b0 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a85b8, 0x5a865e. The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".ls_LoadProdSettings.GOLD]
+source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8bd6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/DieGildeAddOn/windows/hp.c".ls_LoadProdSettings.GOLDDE]
+source_hash = "143344b0f2de44110ff453f825ed8a42531986db1b92fc2ab8080fddbbb5dd39"
+evidence = "The German GildeGold.exe body at 0x005a8a20 equals Gold 0x005a8b70 once relocated operands are masked (docs/de/map-en-de-gold.csv); fixed-EBX fill core with LEA ECX,[EDI+EDI*2]; AND ECX,3 at 0x5a8a86. The reviewed GOLD evidence for this definition applies."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
