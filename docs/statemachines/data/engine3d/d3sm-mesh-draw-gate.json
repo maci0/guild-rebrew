@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
       "module": "GOLDTL",
       "va": "0x0045a9d0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

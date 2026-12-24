@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/d2.v1/d2_RunSeanceAction.c",
       "module": "GOLDTL",
       "va": "0x0058ee70",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

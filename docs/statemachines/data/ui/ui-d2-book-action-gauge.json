@@ -72,7 +72,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_gauge_controls.c:312"
+      "src": "d2_gauge_controls.c:308"
     },
     {
       "from": "empty",
@@ -84,7 +84,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:324"
+      "src": "d2_gauge_controls.c:320"
     },
     {
       "from": "empty",
@@ -95,7 +95,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:332"
+      "src": "d2_gauge_controls.c:328"
     },
     {
       "from": "assigned",
@@ -107,7 +107,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_gauge_controls.c:312"
+      "src": "d2_gauge_controls.c:308"
     },
     {
       "from": "assigned",
@@ -119,7 +119,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:324"
+      "src": "d2_gauge_controls.c:320"
     },
     {
       "from": "assigned",
@@ -130,7 +130,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:332"
+      "src": "d2_gauge_controls.c:328"
     },
     {
       "from": "busy",
@@ -142,7 +142,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_gauge_controls.c:312"
+      "src": "d2_gauge_controls.c:308"
     },
     {
       "from": "busy",
@@ -154,7 +154,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_gauge_controls.c:324"
+      "src": "d2_gauge_controls.c:320"
     },
     {
       "from": "busy",
@@ -165,7 +165,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_gauge_controls.c:332"
+      "src": "d2_gauge_controls.c:328"
     }
   ],
   "notes": [

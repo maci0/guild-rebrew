@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c",
       "module": "GOLDTL",
       "va": "0x0049f6d0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

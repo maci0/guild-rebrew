@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_shadow_textures.c",
       "module": "GOLD",
       "va": "0x0045ad70",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

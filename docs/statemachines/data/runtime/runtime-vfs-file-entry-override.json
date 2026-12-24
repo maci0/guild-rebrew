@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042e740",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -21,7 +21,7 @@
       "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042ff50",
-      "status": "SIZE_MISMATCH",
+      "status": "NEAR_MATCHING",
       "basis": "native"
     },
     {

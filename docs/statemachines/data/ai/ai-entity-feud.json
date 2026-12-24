@@ -13,7 +13,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c",
       "module": "GOLDTL",
       "va": "0x0047d2a0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

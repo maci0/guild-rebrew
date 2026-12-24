@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x00544c50",
       "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
@@ -55,7 +55,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
       "module": "GOLDTL",
       "va": "0x00489a70",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

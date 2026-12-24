@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_InitFloorTileCache.c",
       "module": "GOLD",
       "va": "0x0043f180",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -21,7 +21,7 @@
       "file": "src/Develop/Units/d3/d3_FindFloorTileCacheEntry.c",
       "module": "GOLD",
       "va": "0x0043fb00",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

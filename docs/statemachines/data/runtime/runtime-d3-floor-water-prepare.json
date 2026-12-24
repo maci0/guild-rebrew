@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/d3/PrepareFloorWater.c",
       "module": "GOLDTL",
       "va": "0x0043db70",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],
@@ -64,7 +64,7 @@
     {
       "id": "prepare",
       "label": "PrepareFloorWater(floor)",
-      "doc": "The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:99."
+      "doc": "The terrain code rebuilds a tile, called from the function in d3_IsFloorBlockUniform.c:91."
     }
   ],
   "initial": "idle",

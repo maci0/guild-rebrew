@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/Msx/sbs_Compile.c",
       "module": "GOLDTL",
       "va": "0x004248a0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

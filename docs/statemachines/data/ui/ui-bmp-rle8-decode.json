@@ -20,7 +20,7 @@
       "file": "src/Develop/Units/vfs/vfs_low.c",
       "module": "GOLDTL",
       "va": "0x00401650",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

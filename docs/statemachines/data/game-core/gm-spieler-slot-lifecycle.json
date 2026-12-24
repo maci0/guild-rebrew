@@ -20,7 +20,7 @@
       "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
       "module": "GOLDTL",
       "va": "0x0050a7e0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

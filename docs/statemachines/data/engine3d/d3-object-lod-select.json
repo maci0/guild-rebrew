@@ -40,7 +40,7 @@
       "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
       "module": "GOLDTL",
       "va": "0x00438450",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

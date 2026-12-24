@@ -35,7 +35,7 @@
       "file": "src/Develop/Units/d3/d3_GetObjectMesh.c",
       "module": "GOLDTL",
       "va": "0x00436930",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -50,7 +50,7 @@
       "file": "src/Develop/Units/d3/d3_debug_object_input.c",
       "module": "GOLDTL",
       "va": "0x00449630",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -58,7 +58,7 @@
       "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
       "module": "GOLDTL",
       "va": "0x00438450",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

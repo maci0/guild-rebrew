@@ -21,7 +21,7 @@
       "module": "GOLDTL",
       "va": "0x0051f480",
       "basis": "source",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     }
   ],
   "variables": [

@@ -13,7 +13,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c",
       "module": "GOLDTL",
       "va": "0x004831f0",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

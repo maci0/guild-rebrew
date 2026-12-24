@@ -28,7 +28,7 @@
       "function": "d3_HandleDebugCameraHotkeys",
       "module": "GOLDTL",
       "va": "0x00448b10",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

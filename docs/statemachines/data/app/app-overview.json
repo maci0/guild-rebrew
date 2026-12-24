@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x00544c50",
       "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
@@ -77,7 +77,7 @@
       "module": "GOLDTL",
       "va": "0x0051af00",
       "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",

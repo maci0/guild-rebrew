@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c",
       "module": "GOLDTL",
       "va": "0x0049b1f0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

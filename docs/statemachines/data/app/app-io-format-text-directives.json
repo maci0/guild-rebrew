@@ -13,7 +13,7 @@
       "module": "GOLDTL",
       "va": "0x0051af00",
       "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     }
   ],
   "variables": [

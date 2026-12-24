@@ -13,7 +13,7 @@
       "function": "d3_PanCameraFromInput",
       "module": "GOLDTL",
       "va": "0x0052b720",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

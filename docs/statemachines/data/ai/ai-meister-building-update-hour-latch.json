@@ -13,7 +13,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c",
       "module": "GOLDTL",
       "va": "0x0047e270",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -21,7 +21,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
       "module": "GOLDTL",
       "va": "0x0047ebc0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -29,7 +29,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c",
       "module": "GOLDTL",
       "va": "0x00483f20",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

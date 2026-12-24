@@ -21,7 +21,7 @@
       "function": "he_fn_Handlung",
       "module": "GOLDTL",
       "va": "0x005462a0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

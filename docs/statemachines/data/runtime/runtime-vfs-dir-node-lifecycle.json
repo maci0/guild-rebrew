@@ -27,7 +27,7 @@
       "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLDTL",
       "va": "0x0042e740",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     },
     {

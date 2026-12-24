@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartSculpture.c",
       "module": "GOLDTL",
       "va": "0x0048e850",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

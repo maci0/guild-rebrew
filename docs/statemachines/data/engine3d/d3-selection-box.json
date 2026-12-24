@@ -37,7 +37,7 @@
       "function": "d3_UpdateSelectionBoxHighlights",
       "module": "GOLD",
       "va": "0x0052ef10",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     },
     {

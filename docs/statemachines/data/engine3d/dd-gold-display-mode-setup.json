@@ -14,7 +14,7 @@
       "module": "GOLD",
       "va": "0x0041d2e0",
       "basis": "source",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     }
   ],
   "variables": [

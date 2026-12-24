@@ -21,7 +21,7 @@
       "function": "cut_ExecuteCutscene",
       "module": "GOLDTL",
       "va": "0x004e5a00",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

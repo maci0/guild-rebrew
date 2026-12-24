@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c",
       "module": "GOLD",
       "va": "0x00531cb0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

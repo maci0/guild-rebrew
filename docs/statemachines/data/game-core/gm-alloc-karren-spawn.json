@@ -19,7 +19,7 @@
       "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00502fe0",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

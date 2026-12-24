@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
       "module": "GOLDTL",
       "va": "0x0047ebc0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

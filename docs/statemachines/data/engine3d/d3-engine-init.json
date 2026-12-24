@@ -29,7 +29,7 @@
       "function": "d3_Init",
       "module": "GOLD",
       "va": "0x0043bc20",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

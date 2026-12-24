@@ -28,7 +28,7 @@
       "module": "GOLDTL",
       "va": "0x004210a0",
       "basis": "native",
-      "status": "NEAR_MATCHING"
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/Units/net/nt_FlushSend.c",

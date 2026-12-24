@@ -46,7 +46,7 @@
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e7ff0",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "function": "amt_SyncAllOfficeSlots",
@@ -54,7 +54,7 @@
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004ea350",
-      "status": "NEAR_MATCHING"
+      "status": "RELOC"
     },
     {
       "function": "amt_ProcessPrivilegeIncome",

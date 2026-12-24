@@ -26,7 +26,7 @@
       "file": "src/Develop/Units/d3/d3_UpdateSnowFlakes.c",
       "module": "GOLDTL",
       "va": "0x00416540",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

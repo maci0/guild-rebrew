@@ -13,7 +13,7 @@
       "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
       "module": "GOLDTL",
       "va": "0x00418860",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

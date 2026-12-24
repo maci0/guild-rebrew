@@ -14,7 +14,7 @@
       "module": "GOLDTL",
       "va": "0x004079f0",
       "basis": "native",
-      "status": "NEAR_MATCHING"
+      "status": "RELOC"
     }
   ],
   "variables": [

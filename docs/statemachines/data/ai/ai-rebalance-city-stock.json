@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c",
       "module": "GOLDTL",
       "va": "0x0048cdb0",
-      "status": "NEAR_MATCHING",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

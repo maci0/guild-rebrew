@@ -13,7 +13,7 @@
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004e99e0",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "function": "amt_IsNextOfficeStep",

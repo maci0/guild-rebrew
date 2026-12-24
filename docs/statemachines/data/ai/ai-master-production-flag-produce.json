@@ -13,7 +13,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
       "module": "GOLDTL",
       "va": "0x00483480",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -21,7 +21,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
       "module": "GOLDTL",
       "va": "0x0047f6b0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -29,7 +29,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
       "module": "GOLDTL",
       "va": "0x004868d0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

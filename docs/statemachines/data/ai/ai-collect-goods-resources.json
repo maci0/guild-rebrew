@@ -21,7 +21,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
       "module": "GOLDTL",
       "va": "0x00480330",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -29,7 +29,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c",
       "module": "GOLDTL",
       "va": "0x004813b0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

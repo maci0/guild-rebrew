@@ -38,7 +38,7 @@
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ad2d0",
-      "status": "EXACT"
+      "status": "RELOC"
     },
     {
       "function": "amt_GetSpecialOfficeId",
@@ -46,7 +46,7 @@
       "basis": "source",
       "module": "GOLDTL",
       "va": "0x004ad2b0",
-      "status": "EXACT"
+      "status": "RELOC"
     },
     {
       "function": "amt_SendSpecialOfficeSlot",

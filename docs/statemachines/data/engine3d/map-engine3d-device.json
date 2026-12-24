@@ -28,7 +28,7 @@
       "function": "d3_CreateGraphicsDevice",
       "module": "GOLDTL",
       "va": "0x0041a970",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -43,7 +43,7 @@
       "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
       "module": "GOLDTL",
       "va": "0x0041a380",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

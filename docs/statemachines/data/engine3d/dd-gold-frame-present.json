@@ -13,7 +13,7 @@
       "function": "d3_ClearSoftwareViewport",
       "module": "GOLD",
       "va": "0x0041e100",
-      "status": "STUB",
+      "status": "RELOC",
       "basis": "native"
     },
     {

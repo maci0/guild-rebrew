@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/d2.v1/d2_RunSchwarzesBrettDialog.c",
       "module": "GOLDTL",
       "va": "0x005c1110",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

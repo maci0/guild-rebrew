@@ -21,7 +21,7 @@
       "basis": "native",
       "module": "GOLDTL",
       "va": "0x004ea130",
-      "status": "SIZE_MISMATCH"
+      "status": "RELOC"
     },
     {
       "function": "amt_IsCandidateInOffice",

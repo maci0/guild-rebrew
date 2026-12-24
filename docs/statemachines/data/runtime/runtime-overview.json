@@ -19,7 +19,7 @@
       "file": "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c",
       "module": "GOLDTL",
       "va": "0x00535ec0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -34,7 +34,7 @@
       "file": "src/Develop/Units/d3/PrepareFloorWater.c",
       "module": "GOLDTL",
       "va": "0x0043db70",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -42,7 +42,7 @@
       "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "module": "GOLD",
       "va": "0x0041c460",
-      "status": "STUB",
+      "status": "SIZE_MISMATCH",
       "basis": "native"
     },
     {
@@ -57,7 +57,7 @@
       "file": "src/Develop/Units/vfs/txt_OpenText.c",
       "module": "GOLDTL",
       "va": "0x0042bf20",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -86,7 +86,7 @@
       "file": "src/Develop/Units/Msx/sbs_Compile.c",
       "module": "GOLDTL",
       "va": "0x004248a0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {

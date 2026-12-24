@@ -49,7 +49,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c",
       "module": "GOLDTL",
       "va": "0x0040aa00",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

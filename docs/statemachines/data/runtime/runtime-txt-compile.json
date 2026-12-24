@@ -12,7 +12,7 @@
       "file": "src/Develop/Units/vfs/txt_OpenText.c",
       "module": "GOLDTL",
       "va": "0x0042bf20",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     },
     {
@@ -20,7 +20,7 @@
       "file": "src/Develop/Units/vfs/txt_CompileTextResources.c",
       "module": "GOLD",
       "va": "0x0042cbc0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],

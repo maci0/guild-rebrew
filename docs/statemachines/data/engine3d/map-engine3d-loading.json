@@ -65,7 +65,7 @@
       "function": "d3_BuildTextureMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",
-      "status": "SIZE_MISMATCH",
+      "status": "RELOC",
       "basis": "native"
     }
   ],
