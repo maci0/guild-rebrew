@@ -58,7 +58,7 @@ typedef int IO_WINDOW_FIELD;
 #endif
 
 /* The window selected on entry, and the one selected now. */
-#define ENTRY_WINDOW(type, field) (*(type*) ((char*) d2_Windows + window_offset + (field)))
+#define ENTRY_WINDOW(type, field) (*(type*) (windows + window_offset + (field)))
 #define CURRENT_WINDOW(type, field) (*(type*) ((char*) d2_Windows + d2_CurrentWindowId * IO_WINDOW_SIZE + (field)))
 #define ENTRY_CHILD_COUNT ENTRY_WINDOW(int, IO_WINDOW_CHILD_COUNT)
 #define ENTRY_CHILD (&ENTRY_WINDOW(int, IO_WINDOW_CHILDREN))[ENTRY_CHILD_COUNT]
@@ -86,6 +86,7 @@ int io_AppendText(char* format_selector, ...)
 	int redraw;
 	int plural;
 	int variant;
+	char* windows;
 	int window_offset;
 	int inflection_mode;
 	char* source;
@@ -118,6 +119,7 @@ int io_AppendText(char* format_selector, ...)
 	if (hst_CommandlineErrorFlag == 0) {
 		return -1;
 	}
+	windows = (char*) d2_Windows;
 	window_offset = d2_CurrentWindowId * IO_WINDOW_SIZE;
 	if (ENTRY_WINDOW(int, IO_WINDOW_ACTIVE) == 0) {
 		return -1;
