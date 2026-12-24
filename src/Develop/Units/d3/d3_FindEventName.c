@@ -27,5 +27,5 @@ char* d3_FindEventName(int eventId)
 			return (char*) d3_SceneEvents + i * 0x24;
 		}
 	}
-	return (char*) d3_SceneEvents + 0x124;
+	return "NONE";
 }
