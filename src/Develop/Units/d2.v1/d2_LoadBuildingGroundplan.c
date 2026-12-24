@@ -11,21 +11,14 @@ void d2_ReleaseSurface(int);
 void d2_LockSurface(int);
 void d2_UnlockSurface(int);
 int d2_LoadBmp24Surface(char*);
-char* d2_LoadGroundplanTexture(char*);
 int gm_GetBuildingTypeCategory(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_CompareRgb(void*, void*);
 void d2_ReadSurfacePixel(int, int, int, void*);
-#if defined(REBREW_GOLD)
 int d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
-#endif
 int gm_GetWareIconId(void*);
-#if defined(REBREW_GOLD)
 int d2_CreateElement(short, short, int);
-#else
-int d2_CreateElement(int, int, int);
-#endif
 int sprintf(char*, const char*, ...);
 char* strrchr(const char*, int);
 
@@ -34,10 +27,8 @@ extern unsigned char* d2_InteriorBuilding;
 extern int d2_GroundplanElements[15];
 extern char d2_ResourceBaseDir[256];
 extern unsigned char d2_GroundplanMarkerColors[15][3];
-#if !defined(REBREW_GOLD)
 extern char* d2_GroundplanMaskSurface;
-extern int tp_d2_GroundplanSurface;
-#endif
+extern char* d2_GoldHudAuxSurface;
 /* ADDRESS: GOLD 0x005224e0 */
 /* ADDRESS: GOLDDE 0x005224a0 */
 void d2_LoadBuildingGroundplan(void)
@@ -47,16 +38,8 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_ELEMENT_IDS ((int) d2_GroundplanElements)
 #define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
 #define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
-#if defined(REBREW_GOLD)
-#define GROUNDPLAN_MASK_SURFACE 0x6f22c4
-#define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
-#elif defined(REBREW_GOLDDETL)
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
-#else
-#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
-#endif
+#define GROUNDPLAN_DISPLAY_SURFACE ((int) &d2_GoldHudAuxSurface)
 	char bitmap_path[256];
 	char pixel_rgb[3];
 	unsigned char white[3] = {0xff, 0xff, 0xff};
@@ -86,24 +69,11 @@ void d2_LoadBuildingGroundplan(void)
 	ware_icon_id = 0;
 	building_record = *(int*) GROUNDPLAN_VISITED_BUILDING ? (unsigned char*) *(int*) GROUNDPLAN_VISITED_BUILDING
 														  : (unsigned char*) *(int*) GROUNDPLAN_INTERIOR_BUILDING;
-#if defined(REBREW_GOLD)
 	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface(surface_or_category_or_y);
 		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
-#else
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
-	}
-	surface_or_category_or_y = *(int*) GROUNDPLAN_DISPLAY_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_DISPLAY_SURFACE = 0;
-	}
-#endif
 	building_prototype = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *building_record]));
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
@@ -180,7 +150,6 @@ have_image:
 		}
 	}
 have_surface:
-#if defined(REBREW_GOLD)
 	d2_LockSurface(surface_or_category_or_y);
 	d2_LockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
 	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
@@ -205,15 +174,6 @@ have_surface:
 		d2_ReleaseSurface(surface_or_category_or_y);
 		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
-#else
-	d2_LockSurface(surface_or_category_or_y);
-	*(int*) GROUNDPLAN_DISPLAY_SURFACE = d2_LoadBmp24Surface(bitmap_path);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
-	}
-#endif
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
@@ -222,11 +182,6 @@ have_surface:
 	d2_LockSurface(*(int*) GROUNDPLAN_MASK_SURFACE);
 	mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
 	surface_or_category_or_y = 0;
-#if !defined(REBREW_GOLD)
-	if (!mask_surface) {
-		return;
-	}
-#endif
 	if (mask_surface) {
 		while (1) {
 			if (surface_or_category_or_y >= *(int*) (mask_surface + 8)) {
@@ -294,19 +249,11 @@ have_surface:
 				if (ware_instance != 0) {
 					ware_icon_id = gm_GetWareIconId(ware_instance);
 					if (ware_icon_id != -1) {
-#if defined(REBREW_GOLD)
 						created_element_id = d2_CreateElement(
 							(short) (*(short*) GROUNDPLAN_VIEWPORT_WIDTH + (short) pixel_coordinate - 0x7e),
 							(surface_or_category_or_y + 0x4c),
 							ware_icon_id
 						);
-#else
-						created_element_id = d2_CreateElement(
-							(short) (*(int*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
-							(short) (surface_or_category_or_y + 0x4c),
-							ware_icon_id
-						);
-#endif
 						*(int*) (groundplan_element_count * 4 + GROUNDPLAN_ELEMENT_IDS) = created_element_id;
 						groundplan_element_count++;
 					}
@@ -317,7 +264,6 @@ have_surface:
 			surface_or_category_or_y++;
 		}
 	}
-#if defined(REBREW_GOLD)
 	surface_or_category_or_y = *(int*) GROUNDPLAN_DISPLAY_SURFACE;
 	if (surface_or_category_or_y) {
 		d2_UnlockSurface(surface_or_category_or_y);
@@ -326,10 +272,6 @@ have_surface:
 	if (mask_surface) {
 		d2_UnlockSurface(mask_surface);
 	}
-#else
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	d2_UnlockSurface(mask_surface);
-#endif
 #undef GROUNDPLAN_MASK_SURFACE
 #undef GROUNDPLAN_DISPLAY_SURFACE
 #undef GROUNDPLAN_VISITED_BUILDING
@@ -356,15 +298,8 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_CompareRgb(void*, void*);
 void d2_ReadSurfacePixel(int, int, int, void*);
-#if defined(REBREW_GOLD)
-int d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, int);
-#endif
 int gm_GetWareIconId(void*);
-#if defined(REBREW_GOLD)
-int d2_CreateElement(short, short, int);
-#else
 int d2_CreateElement(int, int, int);
-#endif
 int sprintf(char*, const char*, ...);
 char* strrchr(const char*, int);
 
@@ -373,10 +308,8 @@ extern unsigned char* d2_InteriorBuilding;
 extern int d2_GroundplanElements[15];
 extern char d2_ResourceBaseDir[256];
 extern unsigned char d2_GroundplanMarkerColors[15][3];
-#if !defined(REBREW_GOLD)
 extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
-#endif
 /* ADDRESS: GOLDTL 0x00527540 */
 /* ADDRESS: GOLDDETL 0x00510750 */
 void d2_LoadBuildingGroundplan(void)
@@ -386,16 +319,8 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_ELEMENT_IDS ((int) d2_GroundplanElements)
 #define GROUNDPLAN_RESOURCE_DIR ((int) d2_ResourceBaseDir)
 #define GROUNDPLAN_VIEWPORT_WIDTH ((int) &d2_ViewportWidth)
-#if defined(REBREW_GOLD)
-#define GROUNDPLAN_MASK_SURFACE 0x6f22c4
-#define GROUNDPLAN_DISPLAY_SURFACE 0x6f22c8
-#elif defined(REBREW_GOLDDETL)
 #define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
-#else
-#define GROUNDPLAN_MASK_SURFACE ((int) &d2_GroundplanMaskSurface)
-#define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
-#endif
 	char bitmap_path[256];
 	char pixel_rgb[3];
 	unsigned char white[3] = {0xff, 0xff, 0xff};
@@ -425,13 +350,6 @@ void d2_LoadBuildingGroundplan(void)
 	ware_icon_id = 0;
 	building_record = *(int*) GROUNDPLAN_VISITED_BUILDING ? (unsigned char*) *(int*) GROUNDPLAN_VISITED_BUILDING
 														  : (unsigned char*) *(int*) GROUNDPLAN_INTERIOR_BUILDING;
-#if defined(REBREW_GOLD)
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
-	}
-#else
 	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
 	if (surface_or_category_or_y) {
 		d2_ReleaseSurface(surface_or_category_or_y);
@@ -442,7 +360,6 @@ void d2_LoadBuildingGroundplan(void)
 		d2_ReleaseSurface(surface_or_category_or_y);
 		*(int*) GROUNDPLAN_DISPLAY_SURFACE = 0;
 	}
-#endif
 	building_prototype = (((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) *building_record]));
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
@@ -519,32 +436,6 @@ have_image:
 		}
 	}
 have_surface:
-#if defined(REBREW_GOLD)
-	d2_LockSurface(surface_or_category_or_y);
-	d2_LockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	for (pixel_coordinate = 0; pixel_coordinate < *(int*) (surface_or_category_or_y + 8); pixel_coordinate++) {
-		for (pixel_or_color_index = 0; pixel_or_color_index < *(int*) (surface_or_category_or_y + 4);
-			 pixel_or_color_index++) {
-			d2_ReadSurfacePixel(pixel_or_color_index, pixel_coordinate, surface_or_category_or_y, pixel_rgb);
-			d2_WriteSurfacePixel(
-				pixel_or_color_index,
-				pixel_coordinate,
-				pixel_rgb[0],
-				pixel_rgb[1],
-				pixel_rgb[2],
-				*(int*) GROUNDPLAN_DISPLAY_SURFACE
-			);
-			surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-		}
-	}
-	d2_UnlockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_ReleaseSurface(surface_or_category_or_y);
-		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
-	}
-#else
 	d2_LockSurface(surface_or_category_or_y);
 	*(int*) GROUNDPLAN_DISPLAY_SURFACE = d2_LoadBmp24Surface(bitmap_path);
 	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
@@ -552,7 +443,6 @@ have_surface:
 		d2_ReleaseSurface(surface_or_category_or_y);
 		*(int*) GROUNDPLAN_MASK_SURFACE = 0;
 	}
-#endif
 	category_or_path_or_palette_cursor = strrchr(bitmap_path, '.');
 	*category_or_path_or_palette_cursor = 0;
 	strcat(bitmap_path, "_C.bmp");
@@ -561,11 +451,9 @@ have_surface:
 	d2_LockSurface(*(int*) GROUNDPLAN_MASK_SURFACE);
 	mask_surface = *(int*) GROUNDPLAN_MASK_SURFACE;
 	surface_or_category_or_y = 0;
-#if !defined(REBREW_GOLD)
 	if (!mask_surface) {
 		return;
 	}
-#endif
 	if (mask_surface) {
 		while (1) {
 			if (surface_or_category_or_y >= *(int*) (mask_surface + 8)) {
@@ -633,19 +521,11 @@ have_surface:
 				if (ware_instance != 0) {
 					ware_icon_id = gm_GetWareIconId(ware_instance);
 					if (ware_icon_id != -1) {
-#if defined(REBREW_GOLD)
-						created_element_id = d2_CreateElement(
-							(*(short*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
-							(surface_or_category_or_y + 0x4c),
-							ware_icon_id
-						);
-#else
 						created_element_id = d2_CreateElement(
 							(short) (*(int*) GROUNDPLAN_VIEWPORT_WIDTH + pixel_coordinate - 0x7e),
 							(short) (surface_or_category_or_y + 0x4c),
 							ware_icon_id
 						);
-#endif
 						*(int*) (groundplan_element_count * 4 + GROUNDPLAN_ELEMENT_IDS) = created_element_id;
 						groundplan_element_count++;
 					}
@@ -656,17 +536,7 @@ have_surface:
 			surface_or_category_or_y++;
 		}
 	}
-#if defined(REBREW_GOLD)
-	if (*(int*) GROUNDPLAN_DISPLAY_SURFACE) {
-		d2_UnlockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
-	}
-	surface_or_category_or_y = *(int*) GROUNDPLAN_MASK_SURFACE;
-	if (surface_or_category_or_y) {
-		d2_UnlockSurface(surface_or_category_or_y);
-	}
-#else
 	d2_UnlockSurface(mask_surface);
-#endif
 #undef GROUNDPLAN_MASK_SURFACE
 #undef GROUNDPLAN_DISPLAY_SURFACE
 #undef GROUNDPLAN_VISITED_BUILDING

@@ -77,7 +77,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 	if (!host_building || !host_extension_count) {
 		return 0;
 	}
-	candidate_filter = (char*) ((char*) cm_ClientPacketPool + 0x4973c0);
+	candidate_filter = (char*) 0xf00500;
 	if (!ai_SelectRankedCandidates(
 			actor,
 			1,

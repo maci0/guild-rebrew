@@ -25,10 +25,6 @@ extern void __stdcall D3DXMatrixTranspose(float*, float*);
 #endif
 extern int d2_GetControlValue(int);
 
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56d710: paired native operands (D18) */
-#else
-#define ADDR_665F28 0x665f28
-#endif
 static const float flt_neg_twelfth_pi = -0.2617994f;
 static const float flt_quarter_pi = 0.7853982f;
 extern const float d2_CannonBarrelBasePos[3];

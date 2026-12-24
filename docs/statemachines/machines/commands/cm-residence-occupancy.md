@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExSetWohnsitz` | C source | EXACT | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSetWohnsitz` | C source | RELOC | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

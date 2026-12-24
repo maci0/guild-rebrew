@@ -33,7 +33,8 @@ void he_FreeActionHandlerThunk(char*);
 #if defined(REBREW_GOLD)
 #define HE_NOOP_RUN_HANDLER ((handler) d2_NoOp)
 #elif defined(REBREW_GOLDDETL)
-#define HE_NOOP_RUN_HANDLER ((handler) 0x00413700)
+void vfs_ResourceShutdownNoop(void);
+#define HE_NOOP_RUN_HANDLER ((handler) vfs_ResourceShutdownNoop)
 #else
 void he_RunAction0x4dNoop(char*);
 #define HE_NOOP_RUN_HANDLER he_RunAction0x4dNoop

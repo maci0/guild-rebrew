@@ -6,6 +6,7 @@ extern void* d3_SceneResourceTable;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char g_fb9900[];
 char d3_FreeObjectLightNodes(char*, int);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_ClearMatchingAuxSlot(char* this, int id);
@@ -20,12 +21,12 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 		return;
 	}
 	scene = o->f_208;
-	if (*(char**) 0xfb9900 == ((char*) o)) {
+	if (*(char**) g_fb9900 == ((char*) o)) {
 		if (d3_SceneResourceTable != 0) {
 			m_FreeTracked(d3_SceneResourceTable);
 			d3_SceneResourceTable = 0;
 		}
-		*(char**) 0xfb9900 = 0;
+		*(char**) g_fb9900 = 0;
 		d3_SceneResourceCount = 0;
 	}
 	if (o->f_218.s32 == 1 && o->f_21c != 1) {

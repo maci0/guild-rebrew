@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateAndRenderEffect` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
+| `d3_UpdateAndRenderEffect` | native disassembly | RELOC | GOLDTL `0x00452740` | [`d3_UpdateAndRenderEffect.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderEffect.c) |
 | `d3_SpawnRockDebrisEffect` | C source | RELOC | GOLDTL `0x004185a0` | [`d3_SpawnRockDebrisEffect.c`](../../../../src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c) |
 
 ## Sub-machines

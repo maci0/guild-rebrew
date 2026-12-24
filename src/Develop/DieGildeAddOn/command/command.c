@@ -5983,17 +5983,9 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId);
 void d3_UpdateBuildingWimpelTextures(int idx);
 void d2_ShowStatusBanner(char* a);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b6d30: addresses read from its body (D18) */
-#define ADDR_79CCAA ((int) &gm_GameTime + 0xa)
 #define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
 #define ADDR_71DA90 ((int) &gm_LocalPlayerSlot)
 #define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
-#else
-#define ADDR_79CCAA 0x79ccaa
-#define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
-#define ADDR_71DA90 ((int) he_ActionSlots + 0x22f50)
-#define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
-#endif
 extern int ai_SysMessageRoundFlag;
 extern char* ch_PathGridSceneCache;
 extern int cm_SessionQuitEntityId;

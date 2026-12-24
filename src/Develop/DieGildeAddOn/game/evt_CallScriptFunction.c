@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
-extern char evt_CallArguments[8][96];
+extern char evt_StringArguments[];
 extern int* evt_CommandLineArgs;
 extern int* evt_ScriptErrorLog;
 extern int evt_ScriptErrorCount;
@@ -12,7 +12,6 @@ void evt_EnterFunction(int context, int script_function);
 int sprintf(char* a0, const char* a1, ...);
 char* strcpy(char* a0, const char* a1);
 
-#define ADDR_14CB540 ((int) evt_CallArguments)
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00429ab0 */
 /* ADDRESS: GOLDDE 0x00429ab0 */
@@ -45,7 +44,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		argp = &argCount;
 		for (; i < *(char*) (obj + 0x24); i++) {
 			if (((int*) (obj + 0x28))[i] == 6) {
-				strcpy((char*) 0x1460400 + i * 0x60, (char*) *++argp);
+				strcpy(evt_StringArguments + i * 0x60, (char*) *++argp);
 			}
 			else if (((int*) (obj + 0x28))[i] == 1) {
 				evt_CommandLineArgs[i] = *++argp;
@@ -102,7 +101,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		argp = &argCount;
 		for (; i < *(char*) (obj + 0x24); i++) {
 			if (((int*) (obj + 0x28))[i] == 6) {
-				strcpy((char*) ADDR_14CB540 + i * 0x60, (char*) *++argp);
+				strcpy(evt_StringArguments + i * 0x60, (char*) *++argp);
 			}
 			else if (((int*) (obj + 0x28))[i] == 1) {
 				evt_CommandLineArgs[i] = *++argp;

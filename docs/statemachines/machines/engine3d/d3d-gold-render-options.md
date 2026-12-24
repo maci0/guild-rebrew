@@ -61,8 +61,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3d_ApplyRenderOptions` | native disassembly | SIZE_MISMATCH | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
-| `d3d_CreateRenderDevice` | native disassembly | STUB | GOLD `0x00436160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3d_ApplyRenderOptions` | native disassembly | RELOC | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3d_CreateRenderDevice` | native disassembly | RELOC | GOLD `0x00436160` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Notes
 

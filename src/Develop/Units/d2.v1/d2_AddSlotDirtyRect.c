@@ -1,5 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int dd_FlipParity;
+extern int g_6ed9a4[];
+extern void* g_6ed994[];
+
 void d2_AddDirtyRect(int x, int y, int w, int h)
 {
 	int slot;
@@ -11,8 +15,8 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	int ww;
 	int hh;
 
-	slot = *(int*) 0x63120c;
-	n = *(int*) (slot * 4 + 0x6ed9a4);
+	slot = dd_FlipParity;
+	n = g_6ed9a4[slot];
 	if (n >= 0x300) {
 		return;
 	}
@@ -28,8 +32,8 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	}
 	bottom = y + h;
 	right = x + ww;
-	if (bottom > *(int*) 0x5fed60) {
-		hh = *(int*) 0x5fed60 - y;
+	if (bottom > d2_ClipBottom) {
+		hh = d2_ClipBottom - y;
 	}
 	else {
 		hh = h;
@@ -46,16 +50,16 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	if (ww <= 0 || hh <= 0) {
 		return;
 	}
-	if (y > *(int*) 0xfb9064) {
+	if (y > d2_DirtyMaxY) {
 		if (y + hh < d2_DirtyMinY) {
 			if (x > d2_DirtyMaxX) {
-				if (x + ww < *(int*) 0xfb9068) {
+				if (x + ww < d2_DirtyMinX) {
 					return;
 				}
 			}
 		}
 	}
-	table = (int*) (slot * 4 + 0x6ed994);
+	table = (int*) &g_6ed994[slot];
 	n = n << 4;
 	rec = (char*) (*table);
 	*(int*) (rec + n) = x;
@@ -65,5 +69,5 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 	*(int*) (rec + n + 8) = ww;
 	rec = (char*) (*table);
 	*(int*) (rec + n + 0xc) = hh;
-	(*(int*) (slot * 4 + 0x6ed9a4))++;
+	g_6ed9a4[slot]++;
 }

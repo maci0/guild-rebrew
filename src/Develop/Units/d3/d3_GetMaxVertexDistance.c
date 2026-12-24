@@ -52,12 +52,12 @@ void d3_CalculateAnimNormals(void* animArg, void* meshArg)
 	int adjacent_face_index;
 	int frame_size;
 
-	points = m_alloc(((D3_MESH*) meshArg)->vertexCount << 4, (char*) 0x5f9404);
-	normals = m_alloc(((D3_MESH*) meshArg)->triangleCount << 4, (char*) 0x5f93dc);
+	points = m_alloc(((D3_MESH*) meshArg)->vertexCount << 4, "d3_anim:CalculateAnimNormals(points)");
+	normals = m_alloc(((D3_MESH*) meshArg)->triangleCount << 4, "d3_anim:CalculateAnimNormals(normals)");
 	frame_size = 0xc0;
 	for (frame_index = 0; frame_index < ((D3_ANIM*) animArg)->frame_count; frame_index++) {
 		frame = ((D3_ANIM*) animArg)->frame_data + frame_index * frame_size;
-		*(int*) (frame + 0xb8) = (int) m_alloc(((D3_MESH*) meshArg)->vertexCount * 3, (char*) 0x5f93bc);
+		*(int*) (frame + 0xb8) = (int) m_alloc(((D3_MESH*) meshArg)->vertexCount * 3, "d3_anim:CalculateAnimNormals");
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (vertex_or_face_index = 0; vertex_or_face_index < ((D3_ANIM*) animArg)->vertex_count;
 				 vertex_or_face_index++) {
@@ -160,7 +160,7 @@ void d3_CalculateAnimNormals(void* animArg, void* meshArg)
 	}
 	m_FreeTracked(normals);
 	m_FreeTracked(points);
-	frame_bounds = m_alloc(((D3_ANIM*) animArg)->frame_count << 5, (char*) 0x5f9390);
+	frame_bounds = m_alloc(((D3_ANIM*) animArg)->frame_count << 5, "d3_anim:CalculateAnimNormals(bbox_points)");
 	for (frame_index = 0; frame_index < ((D3_ANIM*) animArg)->frame_count; frame_index++) {
 		frame_bounds[frame_index * 8 + 0] = *(float*) (((D3_ANIM*) animArg)->frame_data + frame_index * 0xc0 + 0x3c);
 		frame_bounds[frame_index * 8 + 1] = *(float*) (((D3_ANIM*) animArg)->frame_data + frame_index * 0xc0 + 0x40);

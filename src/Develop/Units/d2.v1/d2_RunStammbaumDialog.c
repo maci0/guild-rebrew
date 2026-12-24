@@ -70,11 +70,6 @@ typedef struct TreeRec {
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 #if defined(REBREW_GOLDDETL)
 #define d2_WindowMetricsView ((s_1015f4c*) ((char*) d2_Windows + 0xc))
-#define TREE_ADDRESS(tl, de, gold) (de)
-#elif defined(REBREW_GOLD)
-#define TREE_ADDRESS(tl, de, gold) (gold)
-#else
-#define TREE_ADDRESS(tl, de, gold) (tl)
 #endif
 
 void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int titel_text_token, int frame_loop_flags)
@@ -735,7 +730,6 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
 
-#undef TREE_ADDRESS
 #if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef io_RightButtonReleased
@@ -821,11 +815,6 @@ typedef struct TreeRec {
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 #if defined(REBREW_GOLDDETL)
 #define d2_WindowMetricsView ((s_1015f4c*) ((char*) d2_Windows + 0xc))
-#define TREE_ADDRESS(tl, de, gold) (de)
-#elif defined(REBREW_GOLD)
-#define TREE_ADDRESS(tl, de, gold) (gold)
-#else
-#define TREE_ADDRESS(tl, de, gold) (tl)
 #endif
 
 /* ADDRESS: GOLDTL 0x005d0660 */
@@ -1233,11 +1222,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 				if (gen_mitte[i].entity_id_tmp != 0xffff) {
 					TREE_ENABLED(gen_mitte[i].text) =
 						((baum_anzeige_flags & 1) && !(baum_anzeige_flags & 0xc)) || (baum_anzeige_flags & 0x10);
-					io_FormatTextBuffer(
-						text_mitte,
-						TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-						gen_mitte[i].entity_id_tmp
-					);
+					io_FormatTextBuffer(text_mitte, (int) "%1N7", gen_mitte[i].entity_id_tmp);
 					x = gen_mitte[i].x;
 					y = gen_mitte[i].y;
 					d2_ShowCenteredText(text_mitte, x, y + bild_hoehe + 3, 0x50, 0x56);
@@ -1249,11 +1234,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			for (i = 0; i < 2; i++) {
 				if (gen_eltern[i].entity_id_tmp != 0xffff) {
 					TREE_ENABLED(gen_eltern[i].text) = !(baum_anzeige_flags & 4) && !(baum_anzeige_flags & 8);
-					io_FormatTextBuffer(
-						text_eltern,
-						TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-						gen_eltern[i].entity_id_tmp
-					);
+					io_FormatTextBuffer(text_eltern, (int) "%1N7", gen_eltern[i].entity_id_tmp);
 					x = gen_eltern[i].x;
 					y = gen_eltern[i].y;
 					d2_ShowCenteredText(text_eltern, x, y + bild_hoehe + 3, 0x50, 0x56);
@@ -1268,11 +1249,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						((baum_anzeige_flags & 1) && !(baum_anzeige_flags & 0xc)) ||
 						((baum_anzeige_flags & 2) && (baum_anzeige_flags & 8) &&
 						 *(unsigned short*) (TREE_ENTITY(gen_kinder[i].entity_id_tmp) + 0xa) > 0xa);
-					io_FormatTextBuffer(
-						text_kinder,
-						TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-						gen_kinder[i].entity_id_tmp
-					);
+					io_FormatTextBuffer(text_kinder, (int) "%1N7", gen_kinder[i].entity_id_tmp);
 					x = gen_kinder[i].x;
 					y = gen_kinder[i].y;
 					d2_ShowCenteredText(text_kinder, x, y + bild_hoehe + 3, 0x50, 0x56);
@@ -1350,7 +1327,6 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
 
-#undef TREE_ADDRESS
 #if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef io_RightButtonReleased

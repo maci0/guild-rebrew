@@ -15,7 +15,6 @@ int d2_AddStatusTextButton(int buttonIndex, int textId, int windowId)
 	return r;
 }
 
-#if defined(REBREW_GOLD)
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d3/client_scene_loader.h"
@@ -59,6 +58,7 @@ extern int main_QuitRequested;
 extern char d2_SelectedPlayerName[];
 extern char d2_MenuPlayerSetup[];
 extern int main_LoopFlags;
+extern int main_MenuSaveToolMode;
 extern int d2_DirtyMaxY;
 extern int d2_DirtyMinX;
 extern int d3_ViewportZFar;
@@ -190,7 +190,7 @@ void main_Menue(void)
 	menu_button_ids[7] = d2_AddStatusTextButton(4, (int) txt_TextEntries[7262], menu_window_id);
 	credits_button = d2_AddStatusTextButton(7, (int) txt_TextEntries[7269], menu_window_id);
 	menu_button_ids[5] = d2_AddStatusTextButton(8, (int) txt_TextEntries[7270], menu_window_id);
-	if (*(int*) 0x6f245c == 0) {
+	if (main_MenuSaveToolMode == 0) {
 		menu_button_ids[8] = d2_AddStatusTextButton(5, (int) txt_TextEntries[7263], menu_window_id);
 		menu_button_ids[0] = d2_AddStatusTextButton(6, (int) txt_TextEntries[7264], menu_window_id);
 		radio_group_id = d2_CreateRadioGroup(
@@ -388,18 +388,13 @@ void main_Menue(void)
 	msx_SetFadeDuration(5000);
 }
 
-#endif
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
-#ifndef REBREW_GOLD
-#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
-#endif
 extern int d3_ViewportZFar;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZNear;
+extern int main_MenuSaveToolMode;
 extern int d2_DialogCloseRequested;
 extern char main_GfxPath[260];
 extern char d2_MenuPlayerSetup[140];
@@ -449,11 +444,6 @@ void msx_StopTrack(int, int);
    local at [ebp-*] (FPO off). */
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x521c00: addresses read from its body */
-#define MENU_SAVE_TOOL_MODE 0x71d934
-#else
-#define MENU_SAVE_TOOL_MODE 0x774814
-#endif
 enum {
 	MENU_BUTTON_CHECK_TEXT,
 	MENU_BUTTON_SOUND_OPTIONS,
@@ -584,7 +574,7 @@ void main_Menue(void)
 	menu_button_ids[MENU_BUTTON_GAME_OPTIONS] = d2_AddMainMenuButton(4, (int) txt_TextEntries[7262], menu_window_id);
 	menu_button_ids[MENU_BUTTON_CREDITS] = d2_AddMainMenuButton(7, (int) txt_TextEntries[7269], menu_window_id);
 	menu_button_ids[MENU_BUTTON_QUIT] = d2_AddMainMenuButton(8, (int) txt_TextEntries[7270], menu_window_id);
-	if (*(int*) MENU_SAVE_TOOL_MODE == 0) {
+	if (main_MenuSaveToolMode == 0) {
 		menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS] =
 			d2_AddMainMenuButton(5, (int) txt_TextEntries[7263], menu_window_id);
 		menu_button_ids[MENU_BUTTON_SOUND_OPTIONS] =

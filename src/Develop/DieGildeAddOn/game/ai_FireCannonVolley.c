@@ -41,14 +41,7 @@ typedef struct {
 } FxRow_4a6550;
 
 #define ADDR_772870 ((int) &gm_CannonSpreadAxisX)
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x494f50: addresses read from its body (D18) */
-#define ADDR_665288 0x618170
-#elif defined(REBREW_GOLD)
 extern const float gm_CannonShotParameters[5][3];
-#define ADDR_665288 gm_CannonShotParameters
-#else
-#define ADDR_665288 0x665288
-#endif
 
 __inline static void v_scale(float* o, float* v, float f)
 {
@@ -73,7 +66,7 @@ __inline static void v_add(float* o, float* a, float* b)
 	(o)[1] = (a)[1] + (b)[1];                                                                                          \
 	(o)[2] = (a)[2] + (b)[2]
 #define SC1 PSC
-#define AD1 v_add
+#define AD1 PAD
 #define SC2 v_scale
 #define AD2 v_add
 #define SD2 v_scale
@@ -112,7 +105,7 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 	factor = gm_GetCannonPowerScale(cannon);
 	p2 = gm_CannonShotDamage;
 	p1 = gm_CannonShotCost;
-	entry = &((FxRow_4a6550*) ADDR_665288)[gm_CannonFxIndex];
+	entry = &((FxRow_4a6550*) gm_CannonShotParameters)[gm_CannonFxIndex];
 	bits = entry->f08;
 	speed =
 		(factor * entry->powered_speed - entry->base_speed) * ((float) gm_CannonShotPower * 0.01f) + entry->base_speed;

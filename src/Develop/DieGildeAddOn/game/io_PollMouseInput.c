@@ -202,46 +202,6 @@ void io_PollMouseInput(void)
 	io_UpdateMouseClickState();
 }
 #else
-#if defined(REBREW_GOLD)
-typedef struct MouseEvent {
-	int offset, data, timestamp, sequence;
-} MouseEvent;
-
-typedef struct Point {
-	long x, y;
-} Point;
-
-typedef struct MouseDevice MouseDevice;
-typedef struct MouseVtable {
-	void* methods[10];
-	long(__stdcall* GetDeviceData)(MouseDevice*, unsigned long, MouseEvent*, unsigned long*, unsigned long);
-} MouseVtable;
-
-struct MouseDevice {
-	MouseVtable* vtbl;
-};
-
-extern MouseDevice* g_1467360;
-extern void* g_146735c;
-extern short g_1467380;
-extern short g_1467382;
-extern int g_14673a8;
-extern short g_14673e0, g_14673e2, g_14673e4;
-extern short g_14673e6, g_14673e8, g_14673ea;
-extern int g_14673ec, g_14673f0, g_14673f8, g_14673fc;
-extern int g_1467400, g_1467404, g_146740c;
-extern int g_1467410, g_1467414, g_146741c, g_1467420, g_1467424;
-extern int io_GoldMouseSensitivityLevel, io_GoldMouseRightBound, io_GoldMouseBottomBound, io_GoldCursorOsBypass;
-extern int io_GoldMouseLeftBound, io_GoldMouseTopBound, io_GoldMouseAcquireFlags;
-extern float g_5eb910;
-
-extern __declspec(dllimport) int __stdcall GetCursorPos(Point*);
-extern __declspec(dllimport) int __stdcall ScreenToClient(void*, Point*);
-extern __declspec(dllimport) int __stdcall ClientToScreen(void*, Point*);
-extern __declspec(dllimport) int __stdcall SetCursorPos(int, int);
-extern void io_SwapMouseButtons(void);
-extern void io_UpdateMouseClickState(void);
-#else
 #include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -250,194 +210,21 @@ typedef struct {
 	int dwData;
 	int dwTimeStamp;
 	int dwSequence;
-#if !defined(REBREW_GOLD)
 	int uAppData;
-#endif
 } DI_OBJDATA_411FE0;
 
 #define MIN411FE0(a, b) ((a) < (b) ? (a) : (b))
 #define MAX411FE0(a, b) ((a) > (b) ? (a) : (b))
-#if defined(REBREW_GOLD)
-#define IO_MOUSE_SCALE 0x5f3234
-#elif defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL)
 #define IO_MOUSE_SCALE ((int) &io_MouseSensitivityLevel)
 #else
 #define IO_MOUSE_SCALE ((int) &io_MouseSensitivityLevel)
-#endif
-
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/client_cursor.h"
-#define io_ActiveInputState (*(int (*)[19]) & io_ActiveInputCursorX)
-#define io_MouseY CursorY2
-#define io_MouseWheelDelta (*(short*) 0x14673e4)
-#define io_MiddleButtonHeld (*(int*) 0x14673a8)
-#define io_MouseAcquireFlags (*(int*) 0x6310b8)
-#define io_MouseLeftBound (*(int*) 0x6310b0)
-#define d2_MouseRightBoundary (*(int*) 0x5f3238)
-#define d2_MouseTopBoundary (*(int*) 0x6310b4)
-#define d2_MouseBottomBoundary (*(int*) 0x5f323c)
-#define io_ActiveCursorX io_CursorXGold
-#define io_ActiveCursorY io_CursorYGold
-#endif
 #endif
 
 /* ADDRESS: GOLDTL 0x00411fe0 */
 /* ADDRESS: GOLDDETL 0x00410c40 */
 void io_PollMouseInput(void)
 {
-#if defined(REBREW_GOLD)
-	unsigned long count;
-	Point pt;
-	MouseEvent ev;
-	int v;
-
-	count = 1;
-	g_14673e6 = 0;
-	g_14673e8 = 0;
-	g_14673ea = 0;
-	if (g_1467360 == 0) {
-		return;
-	}
-
-	while (1) {
-		g_14673f8 = 0;
-		g_14673ec = 0;
-		g_14673fc = 0;
-		g_146740c = 0;
-		g_1467400 = 0;
-		g_146741c = 0;
-		g_1467410 = 0;
-		g_1467420 = 0;
-		g_1467424 = 0;
-		if (g_1467360->vtbl->GetDeviceData(g_1467360, sizeof(ev), &ev, &count, 0) < 0 || count == 0) {
-			break;
-		}
-
-		switch (ev.offset) {
-		case 0:
-			v = (int) ((io_GoldMouseSensitivityLevel * g_5eb910) * ev.data);
-			g_14673e0 += (short) v;
-			g_14673e6 = (short) v;
-			break;
-		case 4:
-			v = (int) ((io_GoldMouseSensitivityLevel * g_5eb910) * ev.data);
-			g_14673e2 += (short) v;
-			g_14673e8 = (short) v;
-			break;
-		case 8:
-			v = (io_GoldMouseSensitivityLevel * ev.data) >> 8;
-			if (v > 0) {
-				g_1467424 = 1;
-			}
-			else if (v < 0) {
-				g_1467420 = 1;
-			}
-			g_14673e4 += (short) v;
-			g_14673ea = (short) v;
-			io_UpdateMouseClickState();
-			break;
-		case 12:
-			v = ev.data;
-			if (v & 0x80) {
-				g_14673f0 = 1;
-				g_14673ec = 0;
-				if (g_14673a8 == 0) {
-					g_14673f8 = 1;
-				}
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			if (!(v & 0x80)) {
-				g_14673ec = 1;
-				g_14673f0 = 0;
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			break;
-		case 13:
-			v = ev.data;
-			if (v & 0x80) {
-				g_1467404 = 1;
-				g_1467400 = 0;
-				g_146740c = 1;
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			if (!(v & 0x80)) {
-				g_1467400 = 1;
-				g_1467404 = 0;
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			break;
-		case 14:
-			v = ev.data;
-			if (v & 0x80) {
-				g_1467414 = 1;
-				g_1467410 = 0;
-				g_146741c = 1;
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			if (!(v & 0x80)) {
-				g_1467410 = 1;
-				g_1467414 = 0;
-				io_SwapMouseButtons();
-				io_UpdateMouseClickState();
-			}
-			break;
-		}
-	}
-
-	if (g_14673e0 < io_GoldMouseLeftBound) {
-		g_14673e0 = (short) io_GoldMouseLeftBound;
-	}
-	if (g_14673e0 > io_GoldMouseRightBound) {
-		g_14673e0 = (short) io_GoldMouseRightBound;
-	}
-	if (g_14673e2 < io_GoldMouseTopBound) {
-		g_14673e2 = (short) io_GoldMouseTopBound;
-	}
-	if (g_14673e2 > io_GoldMouseBottomBound) {
-		g_14673e2 = (short) io_GoldMouseBottomBound;
-	}
-
-	if (io_GoldMouseAcquireFlags & 4) {
-		GetCursorPos(&pt);
-		ScreenToClient(g_146735c, &pt);
-		if (io_GoldCursorOsBypass == 0) {
-			g_14673e0 += (short) (pt.x - g_1467380);
-			g_14673e2 += (short) pt.y - g_1467382;
-			pt.x = (short) g_1467380;
-			pt.y = g_1467382;
-			ClientToScreen(g_146735c, &pt);
-			SetCursorPos(pt.x, pt.y);
-			io_UpdateMouseClickState();
-			return;
-		}
-		v = pt.x < io_GoldMouseRightBound ? pt.x : io_GoldMouseRightBound;
-		if (io_GoldMouseLeftBound > v) {
-			g_14673e0 = (short) io_GoldMouseLeftBound;
-		}
-		else {
-			g_14673e0 = (short) pt.x;
-			if (pt.x >= io_GoldMouseRightBound) {
-				g_14673e0 = (short) io_GoldMouseRightBound;
-			}
-		}
-		v = pt.y < io_GoldMouseBottomBound ? pt.y : io_GoldMouseBottomBound;
-		if (io_GoldMouseTopBound > v) {
-			g_14673e2 = (short) io_GoldMouseTopBound;
-			io_UpdateMouseClickState();
-			return;
-		}
-		g_14673e2 = (short) pt.y;
-		if (pt.y >= io_GoldMouseBottomBound) {
-			g_14673e2 = (short) io_GoldMouseBottomBound;
-		}
-	}
-	io_UpdateMouseClickState();
-#else
 	DWORD count;
 	DI_OBJDATA_411FE0 ev;
 	int v;
@@ -571,6 +358,5 @@ void io_PollMouseInput(void)
 		io_MouseY = (short) MAX411FE0(d2_MouseTopBoundary, MIN411FE0(pt.y, d2_MouseBottomBoundary));
 	}
 	io_UpdateMouseClickState();
-#endif
 }
 #endif

@@ -103,7 +103,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ValidateAttributeDelta` | C source | RELOC | GOLDTL `0x004c7140` | [`cm_ValidateAttributeDelta.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ValidateAttributeDelta.c) |
-| `cm_ChkChangeAttribute` | C source | EXACT | SERVER `0x1000cde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkChangeAttribute` | C source | RELOC | SERVER `0x1000cde0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

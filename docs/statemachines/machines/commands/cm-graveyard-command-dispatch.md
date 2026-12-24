@@ -119,7 +119,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_DispatchGraveyardCommand` | C source | RELOC | GOLDTL `0x004cd990` | [`cm_graveyard_war_commands.c`](../../../../src/Develop/DieGildeAddOn/command/cm_graveyard_war_commands.c) |
-| `cm_DispatchProduction` | C source | EXACT | SERVER `0x10010260` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_DispatchProduction` | C source | RELOC | SERVER `0x10010260` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

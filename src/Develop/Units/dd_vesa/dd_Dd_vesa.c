@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/dd_vesa/dd_device.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
@@ -15,8 +16,6 @@ extern char dd_SoftwareClipRect[];
 extern int dd_DisplayMode;
 extern int dd_FlipParity;
 extern int dd_SoftwareBufferSize;
-extern unsigned char dd_BackBufferCleared;
-extern unsigned char dd_BackBufferPresented;
 extern unsigned char dd_BlueLoss;
 extern unsigned char dd_BlueShift;
 extern unsigned char dd_GreenLoss;
@@ -24,7 +23,6 @@ extern unsigned char dd_GreenShift;
 extern unsigned char dd_RedLoss;
 extern unsigned char dd_RedShift;
 extern unsigned char dd_WaitForVsync;
-extern void* dd_BackBuffer;
 extern void* dd_FrontBuffer;
 extern void* dd_LockedPixels;
 extern void* dd_SoftwareBuffer;
@@ -35,76 +33,6 @@ extern int d3_ScreenWidth;
 typedef struct IDirectDraw IDirectDraw;
 typedef struct IDirectDraw4 IDirectDraw4;
 typedef struct IDirect3D3 IDirect3D3;
-
-/* Fields of D3DDEVICEDESC (DirectX 6) that dd_ExtractDeviceCaps reads; the offsets are native. */
-typedef struct DD_PRIM_CAPS {
-	unsigned int size;
-	unsigned int misc;
-	unsigned int raster;
-	unsigned int zCompare;
-	unsigned int srcBlend;
-	unsigned int destBlend;
-	unsigned int alphaCompare;
-	unsigned int shade;
-	unsigned int texture;
-	unsigned int filter;
-	unsigned int blend;
-	unsigned int address;
-	unsigned int stippleWidth;
-	unsigned int stippleHeight;
-} DD_PRIM_CAPS;
-
-typedef struct DD_CAPS_DESC {
-	unsigned int size;
-	unsigned int flags;
-	unsigned int colorModel;
-	unsigned int deviceCaps;
-	unsigned int transform[2];
-	int clipping;
-	unsigned int lighting[4];
-	DD_PRIM_CAPS line;
-	DD_PRIM_CAPS tri;
-	unsigned int renderDepths;
-	unsigned int zDepths;
-	unsigned int maxBufferSize;
-	unsigned int maxVertexCount;
-	unsigned int minTextureWidth;
-	unsigned int minTextureHeight;
-	unsigned int maxTextureWidth;
-	unsigned int maxTextureHeight;
-	unsigned int limits[14];
-	unsigned int textureOps;
-	unsigned short blendStages;
-	unsigned short simultaneousTextures;
-} DD_CAPS_DESC;
-
-/* Capability block of a device record; one fill clears its 0x2c bytes. Names are inferred. */
-typedef struct DD_DEVICE_CAPS {
-	unsigned char alphaShade : 1;
-	unsigned char stipple : 1;
-	unsigned char perspective : 1;
-	unsigned char transform : 1;
-	unsigned char linear : 1;
-	unsigned char zBuffer : 1;
-	unsigned char raster11 : 1;
-	unsigned char dither : 1;
-	unsigned char raster5 : 1;
-	unsigned char multitexture : 1;
-	unsigned char software : 1;
-	unsigned char stippleOnly : 1;
-	unsigned char wBuffer : 1;
-	unsigned char raster7 : 1;
-	unsigned int minTextureWidth;
-	unsigned int minTextureHeight;
-	unsigned int maxTextureWidth;
-	unsigned int maxTextureHeight;
-	int zValue;
-	int srcBlend;
-	int destBlend;
-	int addSrcBlend;
-	int addDestBlend;
-	int filter;
-} DD_DEVICE_CAPS;
 
 typedef int(__stdcall* DD_ENUMDEVICES_CB)(void*, char*, char*, DD_CAPS_DESC*, DD_CAPS_DESC*, int);
 
@@ -133,18 +61,6 @@ struct IDirect3D3 {
 	D3D_VTABLE* lpVtbl;
 };
 
-/* Callback record, stride 0x338. Name at +0x110, description at +0x10,
- * GUID at +0. The dialog reads this layout;
- * 0x41c460 writes it.
- */
-typedef struct DD_DEVICE {
-	GUID guid;
-	char description[256];
-	char name[256];
-	DD_CAPS_DESC desc;
-	DD_DEVICE_CAPS caps;
-} DD_DEVICE;
-
 /* Driver record, stride 0x214. Stored GUID pointer at +0, description at
  * +0x14, name at +0x114.
  */
@@ -155,7 +71,6 @@ typedef struct DD_DRIVER {
 	char name[256];
 } DD_DRIVER;
 
-typedef char dd_device_size_ok[(sizeof(DD_DEVICE) == 0x338) ? 1 : -1];
 typedef char dd_driver_size_ok[(sizeof(DD_DRIVER) == 0x214) ? 1 : -1];
 
 /* SIZE 0x10 */
@@ -174,12 +89,8 @@ typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern int dd_LastDriver;
-extern int dd_DeviceCount;
-extern DD_DEVICE dd_Devices[];
 extern DD_DRIVER dd_Drivers[];
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern const GUID IID_IDirectDraw4;
-extern const GUID IID_IDirect3D3;
 extern unsigned int g_1463568;
 extern unsigned int g_146357c;
 extern unsigned int g_1463588;
@@ -192,7 +103,6 @@ extern void* g_1463590;
 extern void* g_1463584;
 extern int g_1464fac;
 extern int g_1463598;
-extern int g_631208;
 extern unsigned char g_1464fc4;
 extern unsigned char g_1464fbc;
 extern unsigned char g_1463581;
@@ -436,10 +346,10 @@ void dd_ReleaseDisplayResources(void)
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
 			dd_DD = 0;
 		}
-		object = *(void**) 0x631200;
+		object = dd_DDBase;
 		if (object != 0) {
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
-			*(void**) 0x631200 = 0;
+			dd_DDBase = 0;
 		}
 		if (dd_SoftwareBuffer != 0) {
 			m_FreeTracked(dd_SoftwareBuffer);
@@ -467,10 +377,10 @@ void dd_ReleaseDisplayResources(void)
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
 			dd_DD = 0;
 		}
-		object = *(void**) 0x631200;
+		object = dd_DDBase;
 		if (object != 0) {
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
-			*(void**) 0x631200 = 0;
+			dd_DDBase = 0;
 		}
 		if (dd_SoftwareBuffer != 0) {
 			m_FreeTracked(dd_SoftwareBuffer);
@@ -591,10 +501,10 @@ void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device)
 	int usable;
 	unsigned int software;
 
-	software = device->caps.software;
+	software = device->info.software;
 	{
 		int bytes = sizeof(DD_DEVICE_CAPS);
-		char* dst = (char*) &device->caps;
+		char* dst = (char*) &device->info;
 
 #ifdef NOASM
 		{
@@ -632,90 +542,90 @@ void dd_ExtractDeviceCaps(DD_CAPS_DESC* desc, DD_DEVICE* device)
 		/* clang-format on */
 #endif
 	}
-	device->caps.software = software;
+	device->info.software = software;
 
 	usable = (desc->flags & 0x300) && (desc->flags & 0x40) && (desc->tri.blend & 0x82);
-	device->caps.transform = (desc->flags & 1) && desc->clipping == 1;
+	device->info.transform = (desc->flags & 1) && desc->clipping == 1;
 	if (desc->flags & 0x40) {
-		device->caps.zBuffer = !(desc->tri.raster & 0x8000);
-		if (device->caps.zBuffer) {
-			device->caps.zValue = 1;
-			device->caps.wBuffer = (desc->tri.raster & 0x40000) != 0;
+		device->info.zBuffer = !(desc->tri.raster & 0x8000);
+		if (device->info.zBuffer) {
+			device->info.zmode = 1;
+			device->info.wBuffer = (desc->tri.raster & 0x40000) != 0;
 		}
 		else {
-			device->caps.zValue = 0;
+			device->info.zmode = 0;
 		}
-		device->caps.dither = (desc->tri.raster & 1) != 0;
-		device->caps.raster11 = (desc->tri.raster & 0x800) != 0;
-		device->caps.alphaShade = (desc->tri.shade & 0x1000) || (desc->tri.shade & 0x4000);
-		if (!device->caps.alphaShade) {
-			device->caps.stipple = (desc->tri.shade & 0x2000) || (desc->tri.raster & 0x200);
+		device->info.dither = (desc->tri.raster & 1) != 0;
+		device->info.antialias = (desc->tri.raster & 0x800) != 0;
+		device->info.alphaShade = (desc->tri.shade & 0x1000) || (desc->tri.shade & 0x4000);
+		if (!device->info.alphaShade) {
+			device->info.stipple = (desc->tri.shade & 0x2000) || (desc->tri.raster & 0x200);
 		}
-		device->caps.stippleOnly = !device->caps.alphaShade && device->caps.stipple;
-		device->caps.raster7 = (desc->tri.raster & 0x80) != 0;
+		device->info.stippleOnly = !device->info.alphaShade && device->info.stipple;
+		device->info.vertexFog = (desc->tri.raster & 0x80) != 0;
 	}
 	if (usable) {
-		device->caps.perspective = (desc->tri.texture & 1) != 0;
-		device->caps.linear = (desc->tri.filter & 2) != 0;
-		device->caps.filter = 1;
+		device->info.perspective = (desc->tri.texture & 1) != 0;
+		device->info.linear = (desc->tri.filter & 2) != 0;
+		device->info.mipfilter = 1;
 		if (desc->tri.filter & 2) {
 			if (desc->tri.filter & 0x20) {
-				device->caps.filter = 3;
+				device->info.mipfilter = 3;
 			}
 			else if (desc->tri.filter & 8) {
-				device->caps.filter = 2;
+				device->info.mipfilter = 2;
 			}
 		}
 		else {
 			if (desc->tri.filter & 0x10) {
-				device->caps.filter = 3;
+				device->info.mipfilter = 3;
 			}
 			else if (desc->tri.filter & 4) {
-				device->caps.filter = 2;
+				device->info.mipfilter = 2;
 			}
 		}
-		device->caps.raster5 = (desc->tri.raster & 0x20) != 0;
-		device->caps.multitexture = desc->simultaneousTextures >= 2 && (desc->textureOps & 8) && !device->caps.software;
-		device->caps.minTextureWidth = desc->minTextureWidth;
-		device->caps.minTextureHeight = desc->minTextureHeight;
-		device->caps.maxTextureWidth = desc->maxTextureWidth;
-		if (device->caps.maxTextureWidth == 0) {
-			device->caps.maxTextureWidth = 0x400;
+		device->info.subpixel = (desc->tri.raster & 0x20) != 0;
+		device->info.multitexture = desc->simultaneousTextures >= 2 && (desc->textureOps & 8) && !device->info.software;
+		device->info.minTextureWidth = desc->minTextureWidth;
+		device->info.minTextureHeight = desc->minTextureHeight;
+		device->info.maxTextureWidth = desc->maxTextureWidth;
+		if (device->info.maxTextureWidth == 0) {
+			device->info.maxTextureWidth = 0x400;
 		}
-		device->caps.maxTextureHeight = desc->maxTextureHeight;
-		if (device->caps.maxTextureHeight == 0) {
-			device->caps.maxTextureHeight = 0x400;
+		device->info.maxTextureHeight = desc->maxTextureHeight;
+		if (device->info.maxTextureHeight == 0) {
+			device->info.maxTextureHeight = 0x400;
 		}
 		if ((desc->tri.destBlend & 0x20) && (desc->tri.srcBlend & 0x10)) {
-			device->caps.srcBlend = 6;
-			device->caps.destBlend = 5;
+			device->info.trans_destblend = 6;
+			device->info.trans_srcblend = 5;
 		}
 		else {
 			if (desc->tri.destBlend & 0x20) {
-				device->caps.srcBlend = 6;
+				device->info.trans_destblend = 6;
 			}
 			else if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
-				device->caps.srcBlend = 2;
+				device->info.trans_destblend = 2;
 			}
 			else if (desc->tri.destBlend & 4) {
-				device->caps.srcBlend = 3;
+				device->info.trans_destblend = 3;
 			}
 			else if (desc->tri.destBlend & 0x100) {
-				device->caps.srcBlend = 9;
+				device->info.trans_destblend = 9;
 			}
 			else {
-				device->caps.srcBlend = 1;
-				device->caps.alphaShade = 0;
+				device->info.trans_destblend = 1;
+				device->info.alphaShade = 0;
 			}
-			device->caps.destBlend = 2;
+			device->info.trans_srcblend = 2;
 		}
 		if ((desc->tri.destBlend & 2) && (desc->tri.srcBlend & 2)) {
-			device->caps.addSrcBlend = 2;
-			device->caps.addDestBlend = 2;
+			device->info.glow_destblend = 2;
+			device->info.glow_srcblend = 2;
 		}
 		else {
-			device->caps.addSrcBlend = device->caps.srcBlend;
-			device->caps.addDestBlend = device->caps.destBlend;
+			device->info.glow_destblend = device->info.trans_destblend;
+			device->info.glow_srcblend = device->info.trans_srcblend;
 		}
 	}
 }
@@ -847,7 +757,7 @@ int __stdcall dd_EnumDevicesCallback(
 			/* clang-format on */
 #endif
 		}
-		dd_Devices[dd_DeviceCount].caps.software = 0;
+		dd_Devices[dd_DeviceCount].info.software = 0;
 		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
 		dd_DeviceCount++;
 	}
@@ -947,7 +857,7 @@ int __stdcall dd_EnumDevicesCallback(
 			/* clang-format on */
 #endif
 		}
-		dd_Devices[dd_DeviceCount].caps.software = 1;
+		dd_Devices[dd_DeviceCount].info.software = 1;
 		dd_ExtractDeviceCaps(&dd_Devices[dd_DeviceCount].desc, &dd_Devices[dd_DeviceCount]);
 		dd_DeviceCount++;
 	}
@@ -1101,7 +1011,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				strcat(text, ")");
 				added = (int) SendMessageA(dd_DeviceCombo, CB_ADDSTRING, 0, (LPARAM) text);
 				SendMessageA(dd_DeviceCombo, CB_SETITEMDATA, (WPARAM) added, (LPARAM) &dd_Devices[i].guid);
-				if (!dd_Devices[i].caps.software) {
+				if (!dd_Devices[i].info.software) {
 					saved = added;
 				}
 			}
@@ -1148,7 +1058,7 @@ BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPAR
 				strcat(text, ")");
 				added = (int) SendMessageA(dd_DeviceCombo, CB_ADDSTRING, 0, (LPARAM) text);
 				SendMessageA(dd_DeviceCombo, CB_SETITEMDATA, (WPARAM) added, (LPARAM) &dd_Devices[i].guid);
-				if (!dd_Devices[i].caps.software) {
+				if (!dd_Devices[i].info.software) {
 					saved = added;
 				}
 			}
@@ -1290,11 +1200,11 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 	else {
 		selected = dd_Drivers[0].guid;
 	}
-	if (DirectDrawCreate(selected, (IDirectDraw**) 0x631200, 0) != 0) {
+	if (DirectDrawCreate(selected, (IDirectDraw**) &dd_DDBase, 0) != 0) {
 		ReportMessage("Unable to create DirectDraw-Object");
 		return 0;
 	}
-	object = *(void**) 0x631200;
+	object = dd_DDBase;
 	d3d_LastResult = ((int(__stdcall*)(void*, const GUID*, void**))(
 		*(void***) object
 	)[0])(object, &IID_IDirectDraw4, (void**) &dd_DD);
@@ -1308,9 +1218,9 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 	if (d3d_LastResult == 0) {
 		return 1;
 	}
-	object = *(void**) 0x631200;
+	object = dd_DDBase;
 	dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
-	*(void**) 0x631200 = 0;
+	dd_DDBase = 0;
 	return 0;
 }
 
@@ -1478,7 +1388,7 @@ char dd_LockDrawingBuffer(void)
 		return 1;
 	case 1:
 	case 3:
-		buffer = dd_LockPrimarySurface((void*) g_631208);
+		buffer = dd_LockPrimarySurface(dd_BackBuffer);
 		g_1463590 = buffer;
 		return buffer != 0;
 	default:
@@ -1515,7 +1425,7 @@ char dd_LockDrawingBufferWithWait(void)
 		return 1;
 	case 1:
 	case 3:
-		buffer = d3_LockSurface((void*) g_631208, 0);
+		buffer = d3_LockSurface(dd_BackBuffer, 0);
 		g_1463590 = buffer;
 		return buffer != 0;
 	default:
@@ -1796,10 +1706,10 @@ void d3_ClearSoftwareViewport(void* clip, unsigned int red, unsigned int green, 
 		break;
 	case 1:
 	case 3:
-		if (g_631208 == 0) {
+		if (dd_BackBuffer == 0) {
 			return;
 		}
-		dd_FillSurfaceRect((void*) g_631208, rect, d2_PackColorForPixelFormat(red, green, blue));
+		dd_FillSurfaceRect(dd_BackBuffer, rect, d2_PackColorForPixelFormat(red, green, blue));
 		break;
 	}
 	dd_BackBufferCleared = 1;

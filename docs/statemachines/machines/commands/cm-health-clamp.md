@@ -66,8 +66,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExModifyHealth` | C source | RELOC | SERVER `0x1000ffc0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExModifyStamina` | C source | EXACT | SERVER `0x10010010` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExModifyStat` | C source | EXACT | SERVER `0x100100a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExModifyStamina` | C source | RELOC | SERVER `0x10010010` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExModifyStat` | C source | RELOC | SERVER `0x100100a0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

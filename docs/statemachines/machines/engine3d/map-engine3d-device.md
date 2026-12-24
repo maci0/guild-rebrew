@@ -127,7 +127,7 @@ stateDiagram-v2
 | `GOLD 0x0041d2e0 (display mode setup, no source file)` | native disassembly | UNKNOWN | GOLD `0x0041d2e0` |  |
 | `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
-| `d3d_ApplyRenderOptions` | native disassembly | SIZE_MISMATCH | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
+| `d3d_ApplyRenderOptions` | native disassembly | RELOC | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_ApplyLobbySceneUpdate` | C source | RELOC | GOLDTL `0x004ce430` | [`d3_ApplyLobbySceneUpdate.c`](../../../../src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c) |
 | `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_viewport_fog.c`](../../../../src/Develop/Units/d3/d3_viewport_fog.c) |
 

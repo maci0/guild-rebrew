@@ -24,17 +24,6 @@ void cm_RequestChangeBits(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
 int io_AppendText(char*, ...);
-/* The close flag is written through its absolute address. A pointer store may
- * alias d2_DialogButtonAction, so the loop reloads that global instead of
- * caching it in eax, and -1 stays in ebx for the box and button stores as in
- * native. A plain extern store gives a 1084-byte object against 1036. */
-#if defined(REBREW_GOLD)
-#define d2_DialogCloseRequested (*(int*) 0x006f22a0)
-#elif defined(REBREW_GOLDDETL)
-#define d2_DialogCloseRequested (*(int*) 0x0071d770)
-#else
-#define d2_DialogCloseRequested (*(int*) 0x00774654)
-#endif
 int d2_CheckActionBlocker(char*, int);
 void cm_StepCommandQueue(void);
 int main_RunFrameLoop(void*, int);
@@ -58,6 +47,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 	int keep;
 	int ctl;
 	int box;
+	int action;
 	int id;
 	int delta;
 	int dlg;
@@ -159,8 +149,10 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 			if (io_RightButtonReleased != 0) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction != -1) {
-				if (d2_DialogButtonAction == GESETZ_CONFIRM_BUTTON) {
+			/* Read again after the store above: a cached copy costs a register. */
+			action = *(volatile int*) &d2_DialogButtonAction;
+			if (action != -1) {
+				if (action == GESETZ_CONFIRM_BUTTON) {
 					if (d2_CheckActionBlocker(entity, 2) != 0) {
 						if (rec.category == 2) {
 							delta = 1 - rec.value;
@@ -180,7 +172,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 						d2_DialogCloseRequested = 1;
 					}
 				}
-				else if (d2_DialogButtonAction == 1) {
+				else if (action == 1) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -189,7 +181,6 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 	}
 	return r;
 #undef GESETZ_CONFIRM_BUTTON
-#undef d2_DialogCloseRequested
 #if defined(REBREW_GOLD)
 #undef io_RightButtonReleased
 #endif

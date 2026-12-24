@@ -92,7 +92,7 @@ stateDiagram-v2
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_KillSpieler` | C source | RELOC | GOLDTL `0x00506ab0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_CleanupBuildingEntity` | C source | UNKNOWN | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `cm_ExSetWohnsitz` | C source | EXACT | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSetWohnsitz` | C source | RELOC | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

@@ -85,7 +85,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExUpdateWarEvent` | C source | RELOC | GOLDTL `0x004cd860` | [`cm_graveyard_war_commands.c`](../../../../src/Develop/DieGildeAddOn/command/cm_graveyard_war_commands.c) |
-| `cm_ExAllocWarEvent` | C source | EXACT | SERVER `0x10010140` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAllocWarEvent` | C source | RELOC | SERVER `0x10010140` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

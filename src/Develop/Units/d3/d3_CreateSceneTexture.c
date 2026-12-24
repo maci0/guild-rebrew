@@ -1,5 +1,6 @@
+#include "Develop/Units/d3/d3_texture_formats.h"
+
 #include <string.h>
-extern int d3d_UsedTexFormat[20];
 extern unsigned char g_633450;
 
 void* d3_AllocTextureSlot(int c, int* out);
@@ -101,10 +102,9 @@ int d3_CreateSceneTexture(
 		SLOT_FLAGS(p)->locked = flagBit0;
 		SLOT_FLAGS(p)->frame_delay = frameDelay;
 		SLOT_FLAGS(p)->pad01 = 0;
-		SLOT_FLAGS(p)->alternate_format = (mipFlag != 0 && *(int*) ((int) &d3d_UsedTexFormat + 0x4) == 0) ? 0 : 1;
+		SLOT_FLAGS(p)->alternate_format = (mipFlag != 0 && d3d_UsedTexFormat.fourcc == 0) ? 0 : 1;
 		SLOT_FLAGS(p)->mipmapped = noMipmaps == 0;
-		bpp = SLOT_FLAGS(p)->alternate_format ? *(int*) ((int) &d3d_UsedTexFormat + 0x28)
-											  : *(int*) ((int) &d3d_UsedTexFormat);
+		bpp = SLOT_FLAGS(p)->alternate_format ? d3d_UsedTexFormat.alpha_bits : d3d_UsedTexFormat.bits;
 		bpp &= 0xff;
 		p[0x10] = 1;
 		((char*) p)[0x7c] = (char) bpp;

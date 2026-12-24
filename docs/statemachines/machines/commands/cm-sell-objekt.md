@@ -135,7 +135,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExSellObjekt` | C source | RELOC | SERVER `0x1000d930` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ChkSellObjekt` | C source | EXACT | SERVER `0x1000cbd0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkSellObjekt` | C source | RELOC | SERVER `0x1000cbd0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

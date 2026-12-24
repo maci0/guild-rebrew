@@ -117,7 +117,7 @@
         "lockFlags = 0x2000",
         "cursor += cnt"
       ],
-      "src": "d3_UpdateAndRenderEffect.c:385",
+      "src": "d3_UpdateAndRenderEffect.c:383",
       "doc": "The group is written from vertex 0 with a discarding lock, drawn as a point list, and the cursor advances (line 459)."
     },
     {
@@ -130,7 +130,7 @@
         "lockFlags = 0x2000",
         "cursor += cnt"
       ],
-      "src": "d3_UpdateAndRenderEffect.c:375",
+      "src": "d3_UpdateAndRenderEffect.c:370",
       "doc": "The remaining particles do not fit behind the cursor, so writing wraps to vertex 0 and the lock discards the buffer (0x004528bd)."
     },
     {
@@ -141,7 +141,7 @@
         "lockFlags = 0x1000",
         "cursor += cnt"
       ],
-      "src": "d3_UpdateAndRenderEffect.c:385",
+      "src": "d3_UpdateAndRenderEffect.c:383",
       "doc": "The group is appended at the cursor with a no-overwrite lock and drawn from there."
     }
   ],

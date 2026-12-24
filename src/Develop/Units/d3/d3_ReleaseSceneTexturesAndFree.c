@@ -1,7 +1,8 @@
+#include "Develop/Units/d3/d3_texture_formats.h"
+
 extern char d3_AnimListSentinel[];
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
-extern int g_fe79c4;
 extern int d3_CurrentContextIndex;
 extern int d3_CurrentFloor;
 extern char* g_5f35ec;
@@ -36,7 +37,7 @@ void d3_DestroySnowEffect(int scene)
 	for (; i < d3_TextureBankCount; i++) {
 		if (*(int*) (p + 0x40) > 0) {
 			if (strnicmp(&g_5f35ec, p, 3) == 0 && (p[0x68] & 2) == 0) {
-				if (g_fe79c4 == 0 && p[0x7d] > 8) {
+				if (d3d_UsedTexFormat.fourcc == 0 && p[0x7d] > 8) {
 					ck = 1;
 				}
 				else {

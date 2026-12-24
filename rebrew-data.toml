@@ -23131,12 +23131,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/d3/d3_d3d.h"
 name = "d3d_PrecacheBuffer"
 kind = "DATA"
-type = "char[]"
+type = "D3D_TL_VERTEX[3]"
 storage_kind = "object"
 section = ".data"
 note = "Name d3d_PrecacheBuffer attested in native d3_d3d.c DrawPrimitive diagnostic. Declaration-only address view passed to DrawPrimitive; complete allocation extent, vertex declaration and storage owner unresolved. No storage or initialized-data verification is claimed."
 updated_by = "data"
-updated_at = "2026-12-19T03:17:18+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
+size = 96
 
 ["GOLD.0x00fe7a20".verification]
 status = "DISPLACED"
@@ -23715,11 +23716,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 name = "dd_Devices"
 kind = "DATA"
-type = "char[8][824]"
+type = "DD_DEVICE[8]"
 note = "Declaration-only native operand view; no C definition or storage owner established. Complete array allocation extent unknown; element stride is evidenced separately. dd_ prefix is attested; this global spelling is inferred. Evidence: .scratch/goal82-grok-dialog/REPORT.md and proof.json. Physical section does not establish allocation ownership."
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:07+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
 moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
 size = 6592
 
@@ -56379,9 +56380,10 @@ type = "void *"
 name = "d3_ModelListHead"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-24T10:40:34+00:00"
+storage_kind = "alias"
+backing = "d3_ModelListTailSentinel"
 
 ["GOLD.0x00fc2ffc".verification]
 status = "VERIFIED"
@@ -160310,7 +160312,9 @@ type = "void *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T10:41:25+00:00"
+storage_kind = "alias"
+backing = "d3_ModelListTailSentinel"
 
 ["GOLDDE.0x00fc300c"]
 name = "d3_FogStart"
@@ -160541,12 +160545,13 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00fe7a20"]
 name = "d3d_PrecacheBuffer"
-type = "char[]"
+type = "D3D_TL_VERTEX[3]"
 section = ".data"
 kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
+size = 96
 
 ["GOLDDE.0x00fe7a80"]
 name = "tb_TimeCaps"
@@ -161239,11 +161244,11 @@ updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x014635e0"]
 name = "dd_Devices"
-type = "char[8][824]"
+type = "DD_DEVICE[8]"
 section = ".data"
 kind = "DATA"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:11+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
 size = 6592
 
 ["GOLDDE.0x01464fa8"]
@@ -163652,7 +163657,8 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -166680,9 +166686,11 @@ updated_by = "data"
 updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fbb900"]
-name = "g_fbb900"
-type = "int"
-size = 4
+name = "d3_FloorBlendWeights16"
+type = "unsigned char[1024]"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-24T10:40:57+00:00"
 
 ["GOLD.0x00fbbd40"]
 name = "d3_FloorBlendWeights32"
@@ -166806,11 +166814,11 @@ updated_at = "2026-12-23T22:53:03+00:00"
 
 ["GOLD.0x00fe7670"]
 name = "d3d_AppliedOptions"
-type = "unsigned char[16]"
-size = 16
+type = "D3D_RENDER_OPTIONS"
+size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
 
 ["GOLD.0x00fe798d"]
 name = "g_fe798d"
@@ -166832,11 +166840,11 @@ updated_at = "2026-12-24T02:42:08+00:00"
 
 ["GOLD.0x00fe79c0"]
 name = "d3d_UsedTexFormat"
-type = "int[20]"
+type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
 
 ["GOLD.0x00fe79c4"]
 name = "g_fe79c4"
@@ -169189,8 +169197,11 @@ name = "evt_StringResult"
 type = "char[]"
 
 ["GOLD.0x01460400"]
-name = "g_1460400"
+name = "evt_StringArguments"
 type = "char[]"
+size = 768
+updated_by = "data"
+updated_at = "2026-12-24T11:14:38+00:00"
 
 ["GOLD.0x01460a24"]
 name = "sb_DummyVoice_sample"
@@ -174642,7 +174653,8 @@ type = "unsigned char"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005fb970"]
 name = "d3_BlitWeightedFloorRowsProc"
@@ -177646,9 +177658,11 @@ updated_by = "data"
 updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fbb900"]
-name = "g_fbb900"
-type = "int"
-size = 4
+name = "d3_FloorBlendWeights16"
+type = "unsigned char[1024]"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-24T10:42:04+00:00"
 
 ["GOLDDE.0x00fbbd40"]
 name = "d3_FloorBlendWeights32"
@@ -177772,11 +177786,11 @@ updated_at = "2026-12-23T22:54:06+00:00"
 
 ["GOLDDE.0x00fe7670"]
 name = "d3d_AppliedOptions"
-type = "unsigned char[16]"
-size = 16
+type = "D3D_RENDER_OPTIONS"
+size = 12
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
 
 ["GOLDDE.0x00fe798d"]
 name = "g_fe798d"
@@ -177798,11 +177812,11 @@ updated_at = "2026-12-24T02:42:22+00:00"
 
 ["GOLDDE.0x00fe79c0"]
 name = "d3d_UsedTexFormat"
-type = "int[20]"
+type = "D3D_TEX_FORMATS"
 size = 80
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
 
 ["GOLDDE.0x00fe79c4"]
 name = "g_fe79c4"
@@ -180155,8 +180169,11 @@ name = "evt_StringResult"
 type = "char[]"
 
 ["GOLDDE.0x01460400"]
-name = "g_1460400"
+name = "evt_StringArguments"
 type = "char[]"
+size = 768
+updated_by = "data"
+updated_at = "2026-12-24T11:14:40+00:00"
 
 ["GOLDDE.0x01460a24"]
 name = "sb_DummyVoice_sample"
@@ -186053,12 +186070,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:52:31+00:00"
 
 ["GOLD.0x005eeeb0"]
-type = "const char[16]"
-name = "dd_IID_IDirect3DTexture2"
+type = "const GUID"
+name = "IID_IDirect3DTexture2"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
 
 ["GOLD.0x005f38a4"]
 type = "float[6]"
@@ -186106,7 +186123,8 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9434"]
 type = "float"
@@ -186114,7 +186132,8 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9438"]
 type = "float"
@@ -186122,7 +186141,8 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f943c"]
 type = "float"
@@ -186130,7 +186150,8 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9440"]
 type = "float"
@@ -186138,7 +186159,8 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005f9444"]
 type = "float"
@@ -186146,7 +186168,8 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:52:31+00:00"
+updated_at = "2026-12-24T10:24:49+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLD.0x005fb5c0"]
 type = "int"
@@ -186596,12 +186619,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:03+00:00"
 
 ["GOLD.0x00fe7680"]
-type = "char[824]"
+type = "DD_DEVICE"
 name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:03+00:00"
+updated_at = "2026-12-24T10:24:43+00:00"
 
 ["GOLD.0x0146358c"]
 type = "int"
@@ -186947,12 +186970,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:53:34+00:00"
 
 ["GOLDDE.0x005eeeb0"]
-type = "const char[16]"
-name = "dd_IID_IDirect3DTexture2"
+type = "const GUID"
+name = "IID_IDirect3DTexture2"
 size = 16
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
 
 ["GOLDDE.0x005f38a4"]
 type = "float[6]"
@@ -187000,7 +187023,8 @@ name = "d3d_ViewportWidth"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9434"]
 type = "float"
@@ -187008,7 +187032,8 @@ name = "d3d_ViewportHeight"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9438"]
 type = "float"
@@ -187016,7 +187041,8 @@ name = "d3d_ViewportX"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f943c"]
 type = "float"
@@ -187024,7 +187050,8 @@ name = "d3d_ViewportY"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9440"]
 type = "float"
@@ -187032,7 +187059,8 @@ name = "d3d_ViewportNearClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005f9444"]
 type = "float"
@@ -187040,7 +187068,8 @@ name = "d3d_ViewportFarClip"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-23T22:53:34+00:00"
+updated_at = "2026-12-24T10:24:55+00:00"
+file = "src/Develop/Units/d3/d3_d3d.c"
 
 ["GOLDDE.0x005fb5c0"]
 type = "int"
@@ -187514,12 +187543,12 @@ updated_by = "data"
 updated_at = "2026-12-23T22:54:06+00:00"
 
 ["GOLDDE.0x00fe7680"]
-type = "char[824]"
+type = "DD_DEVICE"
 name = "d3d_UsedCard"
 size = 824
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-23T22:54:06+00:00"
+updated_at = "2026-12-24T10:24:52+00:00"
 
 ["GOLDDE.0x0146358c"]
 type = "int"
@@ -187767,3 +187796,104 @@ size = 4
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-24T10:58:40+00:00"
+
+["GOLD.0x00631200"]
+storage_kind = "object"
+type = "void*"
+name = "dd_DDBase"
+size = 4
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T10:24:43+00:00"
+
+["GOLDDE.0x00631200"]
+storage_kind = "object"
+type = "void*"
+name = "dd_DDBase"
+size = 4
+section = ".bss"
+updated_by = "data"
+updated_at = "2026-12-24T10:24:52+00:00"
+
+["GOLD.0x00fc2e00"]
+type = "char[516]"
+name = "d3_ModelListTailSentinel"
+size = 516
+updated_by = "data"
+updated_at = "2026-12-24T10:40:25+00:00"
+
+["GOLD.0x00fe7600"]
+type = "float"
+name = "d3_ViewportHalfFovX"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-24T10:40:44+00:00"
+
+["GOLDDE.0x00fc2e00"]
+type = "char[516]"
+name = "d3_ModelListTailSentinel"
+size = 516
+updated_by = "data"
+updated_at = "2026-12-24T10:41:10+00:00"
+
+["GOLDDE.0x00fe7600"]
+type = "float"
+name = "d3_ViewportHalfFovX"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-24T10:41:43+00:00"
+
+["GOLDDETL.0x00618e00"]
+type = "const float[3]"
+name = "d2_CannonBarrelBasePos"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-24T10:42:20+00:00"
+
+["GOLDTL.0x0067b238"]
+type = "D3_TEXT_TOKEN[16]"
+name = "d3_TextMaterialTokens"
+size = 192
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:42:39+00:00"
+
+["GOLDTL.0x0067b2f8"]
+type = "D3_TEXT_TOKEN[4]"
+name = "d3_TextMaterialListTokens"
+size = 48
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:42:56+00:00"
+
+["GOLDTL.0x0067b328"]
+type = "D3_TEXT_TOKEN[6]"
+name = "d3_TextFaceTokens"
+size = 72
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:43:10+00:00"
+
+["GOLDTL.0x0067b370"]
+type = "D3_TEXT_TOKEN[7]"
+name = "d3_TextMeshTokens"
+size = 84
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:43:23+00:00"
+
+["GOLDTL.0x0067b3c4"]
+type = "D3_TEXT_TOKEN[5]"
+name = "d3_TextObjectTokens"
+size = 60
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:43:31+00:00"
+
+["GOLDTL.0x0067b400"]
+type = "D3_TEXT_TOKEN[5]"
+name = "d3_TextSceneTokens"
+size = 60
+file = "src/Develop/Units/d3/d3_ParseTextObjectStream.c"
+updated_by = "data"
+updated_at = "2026-12-24T10:43:33+00:00"

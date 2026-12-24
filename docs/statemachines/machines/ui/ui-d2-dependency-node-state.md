@@ -86,7 +86,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_UpdateDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050ee80` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `d2_BuildDependencyDiagram` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050e830` | [`d2_BuildDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c) |
+| `d2_BuildDependencyDiagram` | native disassembly | RELOC | GOLDTL `0x0050e830` | [`d2_BuildDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c) |
 
 ## Notes
 

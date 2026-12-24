@@ -34,16 +34,8 @@ void cm_SendCopyEntityData(Msg5* m);
 void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 void he_FreeAction(char* e);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5611f0: addresses read from its body (D18) */
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_85A0A0 0x802140
-#elif defined(REBREW_GOLD)
-#define ADDR_7F4CA0 0x770b80
-#define ADDR_85A0A0 0x7d5f80
-#else
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_85A0A0 0x85a0a0
-#endif
+#define ACTION_ENTITIES ((int) gm_EntitySlotTable)
+#define ACTION_ENTITIES_END ((int) (gm_EntitySlotTable + 0x65400))
 /* ADDRESS: GOLD 0x00572e80 */
 /* ADDRESS: GOLDTL 0x0057b390 */
 /* ADDRESS: GOLDDETL 0x005611f0 */
@@ -68,7 +60,7 @@ void he_RunAction0x93(char* e)
 			if (((BUILDING_RECORD*) u)->slot_index.u16 != 0xffff) {
 				lim = (float) gm_GetBuildingTechEffect(u, 0x15, 1) * 0.0025f;
 				count = 0;
-				for (p = ADDR_7F4CA0; p < ADDR_85A0A0; p += 0x21c) {
+				for (p = ACTION_ENTITIES; p < ACTION_ENTITIES_END; p += 0x21c) {
 					if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 						list[count++] = (char*) p;
 					}
@@ -110,7 +102,7 @@ void he_RunAction0x93(char* e)
 		while (u != 0) {
 			count = 0;
 			cur = gm_FindBuildingOwner(u);
-			for (p = ADDR_7F4CA0; p < ADDR_85A0A0; p += 0x21c) {
+			for (p = ACTION_ENTITIES; p < ACTION_ENTITIES_END; p += 0x21c) {
 				if (*(unsigned short*) p != 0xffff && *(int*) (p + 0x16c) == (int) u) {
 					list[count++] = (char*) p;
 				}

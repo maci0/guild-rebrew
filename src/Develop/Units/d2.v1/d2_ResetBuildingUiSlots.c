@@ -188,13 +188,7 @@ typedef struct {
 	char pad70[0x88];
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5812a0: addresses read from its body (D18) */
 #define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
-#elif defined(REBREW_GOLD)
-#define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
-#else
-#define FRAME_TOKEN 0x59c000
-#endif
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5812a0: paired native operands (D18) */
 #define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
 #define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)

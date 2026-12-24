@@ -633,15 +633,15 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object-selection-list32".GOLD.offsets]
 [types."dd.device_record".GOLD]
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/dd_device.h"
 symbol = "DD_DEVICE"
 size = 824
 native_size = 824
 extent = "stride"
-evidence = "Gold 0x41cabb advances the device name by 0x338. The GUID is at name - 0x110. The capability description is copied to +0x210 (0xfc bytes, 0x41c541) and the capability block at +0x30c is cleared with 0x2c bytes (0x41c08a). Bit 2 of +0x30d, tested at 0x41ca99, is caps.software."
+evidence = "Gold 0x41cabb advances the device name by 0x338. The GUID is at name - 0x110. The capability description is copied to +0x210 (0xfc bytes, 0x41c541) and the capability block at +0x30c is cleared with 0x2c bytes (0x41c08a). Bit 2 of +0x30d, tested at 0x41ca99, is info.software. Rebound 2026-12-24 after fixed addresses in its file became names; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "740b73c64ca41ccf65ed90df0121046a3988f665ddfa36bf1bc4c89d666080c7"
-headers_hash = "3cf5e954b7cdafccd25acfda372507ecba72c1ba76aad675deabe0cc94382425"
+source_hash = "d56b8394817642e5466a2fd737530de044740618745fab4712535cf3b1f72191"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -650,17 +650,17 @@ guid = 0
 description = 16
 name = 272
 desc = 528
-caps = 780
+info = 780
 [types."dd.driver_record".GOLD]
 file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "stride"
-evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after rewriting the callbacks of the file; definition, native extent and offsets unchanged."
+evidence = "Gold 0x41ce00 advances the driver name by 0x214. 0x41cdda loads the GUID pointer at name - 0x114. Rebound Client matching batch, text ids and literals on PR 62.; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-24 after rewriting the callbacks of the file; definition, native extent and offsets unchanged. Rebound 2026-12-24 after fixed addresses in its file became names; definition, native extent and offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "740b73c64ca41ccf65ed90df0121046a3988f665ddfa36bf1bc4c89d666080c7"
-headers_hash = "3cf5e954b7cdafccd25acfda372507ecba72c1ba76aad675deabe0cc94382425"
+source_hash = "5ea06d5653269077e05c49db399656042bbf0e6d6315abc3a4a5a495cecb5867"
+headers_hash = "9332cc04ba738b2ad872fa7c72ee29e6c8798a397a627995dd4350ea2d102f73"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

@@ -82,7 +82,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ChkJoinLeaveElection` | C source | RELOC | GOLDTL `0x004c7400` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExJoinLeaveElection` | C source | EXACT | SERVER `0x1000fd50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExJoinLeaveElection` | C source | RELOC | SERVER `0x1000fd50` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ChkJoinLeaveElection` | C source | RELOC | SERVER `0x1000d110` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

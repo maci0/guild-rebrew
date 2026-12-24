@@ -1,17 +1,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_texture_formats.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-/* Pixel formats of opaque textures and of textures with alpha. */
-typedef struct D3D_TEX_FORMATS {
-	unsigned int bits;
-	unsigned int fourcc;
-	unsigned int pixel_format[8];
-	unsigned int alpha_bits;
-	unsigned int alpha_pixel_format[8];
-	char pad4c[4];
-} D3D_TEX_FORMATS;
-
-extern D3D_TEX_FORMATS d3d_UsedTexFormat;
 extern void* dd_ComResult;
 extern int d3_DefaultMipLevels;
 extern unsigned char g_63342c;
@@ -68,7 +58,7 @@ void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector)
 						if (resource->flags & 4) {
 							d3d_LoadTextureResources(
 								path,
-								d3d_UsedTexFormat.alpha_pixel_format,
+								(unsigned int*) &d3d_UsedTexFormat.alpha_format,
 								&resource->com60,
 								&resource->com64,
 								mip_levels,
@@ -81,7 +71,7 @@ void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector)
 						else {
 							d3d_LoadTextureResources(
 								path,
-								d3d_UsedTexFormat.pixel_format,
+								(unsigned int*) &d3d_UsedTexFormat.format,
 								&resource->com60,
 								&resource->com64,
 								mip_levels,

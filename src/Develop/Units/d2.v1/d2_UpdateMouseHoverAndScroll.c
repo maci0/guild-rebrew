@@ -52,12 +52,10 @@ extern Win d2_Windows[];
 void io_ClearInputAxes(unsigned char flags);
 int d2_SelectFont(int index);
 void d2_ScrollWindow(int delta, int step, int k);
-#if defined(REBREW_GOLD)
 extern int io_MiddleButtonHeld;
 extern int d2_HoveredControlId;
 extern int d2_HoverPreviousControlId;
 extern int io_LeftButtonHeld;
-#endif
 
 /* ADDRESS: GOLD 0x00476ff0 */
 /* ADDRESS: GOLDDE 0x00477000 */
@@ -143,48 +141,6 @@ done:
 }
 #else
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLD)
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/d2.v1/gold_window.h"
-
-typedef GOLD_GUI_WINDOW Win;
-void io_ClearInputAxes(unsigned char mask);
-int d2_SelectFont(int idx);
-
-#define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
-#define HOVER_CLEAR_BUTTON io_ClearInputAxes
-#define HOVER_SELECT_FONT d2_SelectFont
-#define HOVER_WINDOW_STYLE(w) ((w)->window_flags)
-#define HOVER_WINDOW_TIP(w) ((w)->font)
-#define HOVER_WINDOW_ACTIVE(w) ((w)->active)
-#define HOVER_UP(w) ((w)->child[1])
-#define HOVER_DOWN(w) ((w)->child[0])
-#define HOVER_SCROLL(w) (*(int*) ((char*) (w) + 0x250))
-#define HOVER_SCROLL_LIMIT(w) (*((unsigned char*) (w) + 0x260))
-#define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) d2_Controls)[i].value_1e0)
-#define HOVER_BUTTON io_MiddleButtonHeld
-#define HOVER_CURRENT d2_HoveredControlId
-#define HOVER_PREVIOUS d2_HoverPreviousControlId
-#define HOVER_MOUSE_X (*(short*) 0xf8a674)
-#define HOVER_MOUSE_Y (*(short*) 0xf8a676)
-#define HOVER_ANCHOR_X (*(int*) 0x5febbc)
-#define HOVER_ANCHOR_Y (*(int*) 0x5febc0)
-#define HOVER_MODE io_LeftButtonHeld
-#define HOVER_LATCHED (*(int*) 0xf8aac8)
-#define HOVER_TIME (*(int*) 0xf8a654)
-#define HOVER_TICK (*(int*) 0x6333d0)
-#define HOVER_PENDING (*(int*) 0x6ed9e4)
-#define HOVER_PREVIOUS_X (*(short*) 0xf8a650)
-#define HOVER_PREVIOUS_Y (*(short*) 0xf8a652)
-#define HOVER_FONT (*(int*) 0x5fe718)
-#define HOVER_ACTIVE_WINDOW (*(int*) 0xf8aad0)
-#define HOVER_SELECTION (*(int*) 0x6ed9dc)
-#define HOVER_ELEMENT (*(int*) 0x5fe710)
-#define HOVER_WHEEL_WINDOW (*(int*) 0x5fe730)
-#define HOVER_WHEEL_DOWN (*(int*) 0x14673c4)
-#define HOVER_WHEEL_UP (*(int*) 0x14673c0)
-#define HOVER_WINDOW_ID(w) (*(int*) (w))
-#else
 
 typedef struct Win {
 	int id;
@@ -265,22 +221,17 @@ char* d2_SelectFont(int idx);
 #define HOVER_WHEEL_DOWN io_MouseWheelDown
 #define HOVER_WHEEL_UP io_MouseWheelUp
 #define HOVER_WINDOW_ID(w) ((w)->id)
-#endif
 
 /* ADDRESS: GOLDDETL 0x00466810 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
 	int sel;
-#if !defined(REBREW_GOLD)
 	int btn;
-#endif
 	Win* w;
 	int d;
 	int i;
 
-#if !defined(REBREW_GOLD)
 	btn = io_MiddleButtonHeld;
-#endif
 	sel = -1;
 	if (HOVER_CURRENT != HOVER_PREVIOUS || HOVER_MOUSE_X < HOVER_ANCHOR_X - 5 || HOVER_MOUSE_Y < HOVER_ANCHOR_Y - 5 ||
 		HOVER_MOUSE_X > HOVER_ANCHOR_X + 5 || HOVER_MOUSE_Y > HOVER_ANCHOR_Y + 5 || HOVER_MODE != 0) {

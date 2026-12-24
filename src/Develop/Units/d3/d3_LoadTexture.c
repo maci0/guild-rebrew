@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_texture_formats.h"
 
 #include <string.h>
 
@@ -7,14 +8,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* d3_TextureBank;
-
-/* Only the FourCC is used here. */
-typedef struct D3D_TEX_FORMATS {
-	unsigned int bits;
-	unsigned int fourcc;
-	char rest[0x48];
-} D3D_TEX_FORMATS;
-extern D3D_TEX_FORMATS d3d_UsedTexFormat;
 
 /* SIZE 0x80 */
 typedef struct D3_TEXTURE_REUSE_RECORD {

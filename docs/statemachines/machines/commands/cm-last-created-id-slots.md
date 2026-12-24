@@ -73,8 +73,8 @@ stateDiagram-v2
 | `gm_GetFieldByType` | C source | UNKNOWN | SERVER `0x1000ca90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ResolveSpecialEntityId` | C source | RELOC | GOLDTL `0x004c4dc0` | [`cm_free_entity.c`](../../../../src/Develop/DieGildeAddOn/command/cm_free_entity.c) |
 | `cm_ExAllocSpieler` | C source | RELOC | SERVER `0x1000d460` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExAllocRaum` | C source | EXACT | SERVER `0x1000d350` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExAllocObjekt` | C source | EXACT | SERVER `0x1000e750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAllocRaum` | C source | RELOC | SERVER `0x1000d350` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAllocObjekt` | C source | RELOC | SERVER `0x1000e750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

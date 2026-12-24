@@ -64,7 +64,6 @@ void* m_alloc(int size, char* tag);
 void d3_InitSineTable(int count, int lights);
 void d3_InitTextureStorage(int textures, int hicol, int flags, int mode);
 char d3d_CreateRenderDevice(int bits, int a, int b, int c);
-void d3d_ApplyRenderOptions(void* options);
 void d3_SetZEnable(int on);
 void d3_InitFloorTileRenderer(int a, int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
@@ -77,6 +76,7 @@ void d3_ResetRenderGeometryScratch(void);
 extern char d3_SceneRootSentinel[];
 extern char d3_AnimListSentinel[];
 extern char d3_ModelListSentinel[];
+extern char d3_ModelListTailSentinel[];
 extern int d3_ObjectBasePathDir;
 /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
  * destination boundary, then dwords, then the tail. Inputs: edi destination,
@@ -203,8 +203,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 	*(int*) &d3_ActiveCamera = 0;
 	*(int*) &d3_ModelListHead = (int) d3_ModelListSentinel;
 	*(int*) ((char*) d3_ModelListSentinel + 0x1fc) = 0;
-	*(int*) ((char*) &d3_ModelListHead + 4) = 0;
-	*(int*) ((char*) d3_ModelListSentinel + 0x200) = 0xfc2e00;
+	*(int*) (d3_ModelListTailSentinel + 0x200) = 0;
+	*(int*) ((char*) d3_ModelListSentinel + 0x200) = (int) d3_ModelListTailSentinel;
 	*(int*) ((char*) d3_AnimListSentinel + 0x160) = 0;
 	*(int*) ((int) &d3_AnimListTailSentinel + 0x164) = 0;
 	*(int*) &d3_AnimListHead = (int) d3_AnimListSentinel;
@@ -218,7 +218,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 		d3_HardwareAvailable =
 			d3d_CreateRenderDevice(8, d3_InitConfig.f2c, dd_RedBits + dd_GreenBits + dd_BlueBits, d3_InitConfig.f28);
 		if (d3_HardwareAvailable) {
-			d3d_ApplyRenderOptions((void*) &d3_DefaultRenderStateFlags);
+			d3d_ApplyRenderOptions((D3D_RENDER_OPTIONS*) &d3_DefaultRenderStateFlags);
 			d3_SetZEnable(1);
 			d3_SceneBackgroundColor = 0;
 			d3_TextureMipSkip = d3_InitConfig.b3c;
@@ -261,7 +261,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg_local, int a2, int a3)
 		len = 0xf800;
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (0xfd7ba0);
+			char* fill_dst_ = (char*) d3_Universes;
 			int fill_len_ = (int) (len);
 
 			while (fill_len_-- > 0) {

@@ -82,8 +82,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExElectionOrTrade` | C source | EXACT | SERVER `0x1000fc10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ChkElectionOrTrade` | C source | EXACT | SERVER `0x1000d060` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExElectionOrTrade` | C source | RELOC | SERVER `0x1000fc10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ChkElectionOrTrade` | C source | RELOC | SERVER `0x1000d060` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

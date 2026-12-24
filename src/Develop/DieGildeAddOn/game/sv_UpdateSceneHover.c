@@ -27,16 +27,6 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
-#define ADDR_679060 0x623dd8
-#define ADDR_7E46C0 0x78c800
-#elif defined(REBREW_GOLD)
-#define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
-#else
-#define ADDR_679060 0x679060
-#define ADDR_7E46C0 0x7e46c0
-#endif
 typedef struct SV_STATUS_TEXT_CACHE {
 	char* obj;
 	char pad04[0x40];
@@ -143,7 +133,7 @@ void sv_UpdateSceneHover(void)
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
-				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
+				sprintf(d2_HoverTextBuffer, "%s", (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -311,9 +301,9 @@ void sv_UpdateSceneHover(void)
 	}
 	else {
 		for (n = 0; n < 0x20; n++) {
-			if (((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].obj == d2_HoveredSceneObject) {
-				strcpy(d2_HoverTextBuffer, ((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].text);
-				d2_CursorStateId = ((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].state;
+			if (((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].obj == d2_HoveredSceneObject) {
+				strcpy(d2_HoverTextBuffer, ((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].text);
+				d2_CursorStateId = ((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].state;
 			}
 		}
 	}
@@ -352,16 +342,6 @@ unsigned short* gm_NextEntityQueryMatch(void);
 int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
-#define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
-#elif defined(REBREW_GOLD)
-#define ADDR_679060 0x5f8318
-#define ADDR_7E46C0 0x760640
-#else
-#define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
-#endif
 typedef struct SV_STATUS_TEXT_CACHE {
 	char* obj;
 	char pad04[0x40];
@@ -470,7 +450,7 @@ void sv_UpdateSceneHover(void)
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
-				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
+				sprintf(d2_HoverTextBuffer, "%s", (int) txt_TextEntries[TXT_OBJEKT_NAMES + v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}
@@ -639,9 +619,9 @@ void sv_UpdateSceneHover(void)
 	else {
 		n = 0x20;
 		for (n = 0; n < 0x20; n++) {
-			if (((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].obj == d2_HoveredSceneObject) {
-				strcpy(d2_HoverTextBuffer, ((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].text);
-				d2_CursorStateId = ((SV_STATUS_TEXT_CACHE*) ADDR_7E46C0)[n].state;
+			if (((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].obj == d2_HoveredSceneObject) {
+				strcpy(d2_HoverTextBuffer, ((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].text);
+				d2_CursorStateId = ((SV_STATUS_TEXT_CACHE*) d2_StatusTextObjectCache)[n].state;
 			}
 		}
 	}

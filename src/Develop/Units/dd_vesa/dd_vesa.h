@@ -3,6 +3,12 @@
 
 #ifndef REBREW_SERVER
 extern void* dd_DD;
+#ifdef REBREW_GOLD
+extern void* dd_DDBase;     /* IDirectDraw */
+extern void* dd_BackBuffer; /* IDirectDrawSurface4 */
+extern unsigned char dd_BackBufferCleared;
+extern unsigned char dd_BackBufferPresented;
+#endif
 extern unsigned char dd_HasMode800x600;
 extern unsigned char dd_HasMode1024x768;
 extern unsigned char dd_HasMode1152x864;

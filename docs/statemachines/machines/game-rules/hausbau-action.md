@@ -129,7 +129,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleHausbau` | native disassembly | NEAR_MATCHING | GOLDTL `0x005744c0` | [`gm_HandleHausbau.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c) |
+| `gm_HandleHausbau` | native disassembly | RELOC | GOLDTL `0x005744c0` | [`gm_HandleHausbau.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c) |
 | `d3_AnimateBuildStage` | C source | RELOC | GOLDTL `0x00573d90` | [`d3_AnimateBuildStage.c`](../../../../src/Develop/Units/d3/d3_AnimateBuildStage.c) |
 
 ## Notes

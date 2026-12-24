@@ -52,11 +52,11 @@ Game functions cited as the source of a machine.
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | RELOC |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | RELOC |
-| `ai_CalcMeisterWache` | [Computer players overview](machines/ai/ai-overview.md) | native | SIZE_MISMATCH |
-| `ai_CalcMeisterWache` | [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md) | native | SIZE_MISMATCH |
-| `ai_CalcMeisterWache` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | SIZE_MISMATCH |
-| `ai_CalcMeisterWache` | [Upkeep pass of a service master (Wache, Diebe, Raeuber)](machines/ai/ai-meister-upkeep.md) | native | SIZE_MISMATCH |
-| `ai_CalcMeisterWache` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | SIZE_MISMATCH |
+| `ai_CalcMeisterWache` | [Computer players overview](machines/ai/ai-overview.md) | native | RELOC |
+| `ai_CalcMeisterWache` | [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md) | native | RELOC |
+| `ai_CalcMeisterWache` | [Meister production planning pass](machines/ai/ai-master-production.md) | native | RELOC |
+| `ai_CalcMeisterWache` | [Upkeep pass of a service master (Wache, Diebe, Raeuber)](machines/ai/ai-meister-upkeep.md) | native | RELOC |
+| `ai_CalcMeisterWache` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | RELOC |
 | `ai_CancelBlockedActions` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | source | RELOC |
 | `ai_ChooseProzessSentence` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | RELOC |
 | `ai_CollectBuildingGoodsPlan` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | source | RELOC |
@@ -536,14 +536,14 @@ Game functions cited as the source of a machine.
 | `cm_CheckCommandGroup` | [Command group hold and all-or-nothing check](machines/commands/cm-command-group-check.md) | source | RELOC |
 | `cm_CheckCommandGroup` | [Group check handler dispatch](machines/commands/cm-chain-check-dispatch.md) | source | RELOC |
 | `cm_CheckCommandGroup` | [Server command queue processing](machines/commands/cm-server-process-command-queue.md) | source | RELOC |
-| `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
+| `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | RELOC |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ChkCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
-| `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
+| `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | RELOC |
 | `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
 | `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
-| `cm_ChkSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
+| `cm_ChkSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | RELOC |
 | `cm_ClientExEmployWorker` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | RELOC |
 | `cm_ClientExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | RELOC |
 | `cm_ClientExExecuteOffice` | [Office command round trip](machines/offices/amt-office-command.md) | source | RELOC |
@@ -558,7 +558,7 @@ Game functions cited as the source of a machine.
 | `cm_CommandDispatchTable` | [Command ids 0x60 to 0x69](machines/commands/cm-command-dispatch-60-69.md) | source | UNKNOWN |
 | `cm_DispatchCartTransfer` | [Cart dispatch](machines/commands/cm-cart-transfer.md) | source | RELOC |
 | `cm_DispatchGraveyardCommand` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | RELOC |
-| `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | EXACT |
+| `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | RELOC |
 | `cm_DistributeStartingWares` | [Starting figures and bonus distribution](machines/commands/cm-distribute-starting-wares.md) | source | RELOC |
 | `cm_EndCommandSync` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | EXACT |
 | `cm_EnqueueClientPacket` | [Client command pipeline](machines/commands/cm-client-command-pipeline.md) | source | RELOC |
@@ -576,17 +576,17 @@ Game functions cited as the source of a machine.
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
 | `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | source | RELOC |
-| `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
-| `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
+| `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
+| `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
 | `cm_ExAllocSpieler` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
 | `cm_ExAllocThemaPredigt` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
-| `cm_ExAllocWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | EXACT |
+| `cm_ExAllocWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | RELOC |
 | `cm_ExAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | RELOC |
-| `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
-| `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
+| `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
+| `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | RELOC |
 | `cm_ExClearEvidenceLink` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
-| `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
+| `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | RELOC |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
 | `cm_ExDestroyBuilding` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | RELOC |
@@ -600,28 +600,28 @@ Game functions cited as the source of a machine.
 | `cm_ExecCommand` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | RELOC |
 | `cm_ExecCommand` | [Command system overview](machines/commands/commands-overview.md) | source | RELOC |
 | `cm_ExecCommand` | [Execute ready commands (client)](machines/commands/cm-exec-command.md) | source | RELOC |
-| `cm_ExElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
-| `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
-| `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
-| `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
+| `cm_ExElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | RELOC |
+| `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | RELOC |
+| `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | RELOC |
+| `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
 | `cm_ExLinkEvidence` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
-| `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
-| `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
+| `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
+| `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
 | `cm_ExProdObjekt` | [Production step (command 0x12)](machines/commands/cm-prod-objekt.md) | source | RELOC |
 | `cm_ExRemoveStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | RELOC |
 | `cm_ExRemoveStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | RELOC |
 | `cm_ExSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | RELOC |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
-| `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | EXACT |
+| `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | RELOC |
 | `cm_ExSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExSetHE` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
-| `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
-| `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
+| `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | RELOC |
+| `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | RELOC |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
-| `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
+| `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | RELOC |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | RELOC |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | RELOC |
 | `cm_ExSysMessage` | [Server connection slot flag word](machines/server/server-connection-slot.md) | source | RELOC |
@@ -808,7 +808,7 @@ Game functions cited as the source of a machine.
 | `d2_AttemptThiefRescue` | [Breakout attempt of the captive player](machines/ui/ui-d2-thief-rescue-attempt.md) | source | RELOC |
 | `d2_BindQuadVertexBuffer` | [2D quad vertex buffer binding](machines/ui/ui-d2-quad-vb-bound.md) | source | RELOC |
 | `d2_BindQuadVertexBuffer` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
-| `d2_BuildDependencyDiagram` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | SIZE_MISMATCH |
+| `d2_BuildDependencyDiagram` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | RELOC |
 | `d2_CheckKanoneFireInput` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | RELOC |
 | `d2_CheckKanoneFireInput` | [Kanone (cannon) fire trigger](machines/ui/ui-d2-kanone-fire-input.md) | source | RELOC |
 | `d2_CheckTutCh3Cat0aBuildGate` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | source | RELOC |
@@ -866,7 +866,7 @@ Game functions cited as the source of a machine.
 | `d2_DrawProduktionSlotGrid` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_DrawSpriteGridSlot` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_DrawStatusBannerText` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | RELOC |
-| `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | RELOC |
+| `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | NEAR_MATCHING |
 | `d2_EnterBuildingObjekt` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | native | RELOC |
 | `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
 | `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | RELOC |
@@ -1777,9 +1777,9 @@ Game functions cited as the source of a machine.
 | `d3_UnlinkObject` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | EXACT |
 | `d3_UnlinkObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | EXACT |
 | `d3_UpdateAllObjectLods` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
-| `d3_UpdateAndRenderEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | SIZE_MISMATCH |
-| `d3_UpdateAndRenderEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | SIZE_MISMATCH |
-| `d3_UpdateAndRenderEffect` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | SIZE_MISMATCH |
+| `d3_UpdateAndRenderEffect` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | native | RELOC |
+| `d3_UpdateAndRenderEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | native | RELOC |
+| `d3_UpdateAndRenderEffect` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | native | RELOC |
 | `d3_UpdateAndRenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | RELOC |
 | `d3_UpdateAndRenderSky` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | source | RELOC |
 | `d3_UpdateAndRenderSky` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | RELOC |
@@ -1869,7 +1869,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | RELOC |
-| `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | SIZE_MISMATCH |
+| `d3_UpdateSelectionBoxHighlights` | [Drag selection box](machines/engine3d/d3-selection-box.md) | native | RELOC |
 | `d3_UpdateSmokeParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateSmokeParticles` | [Smoke puff activity window](machines/engine3d/d3-smoke-particle-window.md) | source | RELOC |
 | `d3_UpdateSnowFlakes` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | native | RELOC |
@@ -1886,12 +1886,12 @@ Game functions cited as the source of a machine.
 | `d3_WriteEventTable` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3_WriteSceneNodeTree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | RELOC |
 | `d3_WriteSceneNodeTree` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | RELOC |
-| `d3d_ApplyRenderOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | SIZE_MISMATCH |
-| `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | SIZE_MISMATCH |
+| `d3d_ApplyRenderOptions` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
+| `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
 | `d3d_BeginScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3d_BeginScene` | [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md) | source | RELOC |
-| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | STUB |
-| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | STUB |
+| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | RELOC |
+| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | RELOC |
 | `d3d_ReleaseRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
@@ -1932,7 +1932,7 @@ Game functions cited as the source of a machine.
 | `dd_EnumDriversCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | RELOC |
 | `dd_EnumerateDisplayModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
 | `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
-| `dd_InitDisplayMode` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | SIZE_MISMATCH |
+| `dd_InitDisplayMode` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | RELOC |
 | `dd_Line` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | RELOC |
 | `dd_LockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `dd_LockDrawingBuffer` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
@@ -2183,7 +2183,7 @@ Game functions cited as the source of a machine.
 | `gm_HandleFriedenStiftenPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | RELOC |
 | `gm_HandleGegenspionage` | [Gegenspionage action](machines/game-rules/gegenspionage-action.md) | source | RELOC |
 | `gm_HandleGegenspionagePrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | RELOC |
-| `gm_HandleHausbau` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | native | NEAR_MATCHING |
+| `gm_HandleHausbau` | [Hausbau construction action](machines/game-rules/hausbau-action.md) | native | RELOC |
 | `gm_HandleHighRolePrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | RELOC |
 | `gm_HandleImperialRankPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | RELOC |
 | `gm_HandleIntimidationPrivilege` | [Privileg request protocol](machines/game-rules/privilege-request.md) | source | RELOC |

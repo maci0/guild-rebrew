@@ -43,9 +43,9 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 	dst = (unsigned int*) dstBase;
 	rowStep = d2_RenderSurfaceWidth - ((short*) shape)[3];
 	rowStep <<= 1;
-	*(int*) 0xf8a114 = rowStep;
-	*(unsigned int*) 0xf8a118 = tmp;
-	*(int*) 0x5feee0 = 0x32;
+	d2_RleSpriteRowSkip = rowStep;
+	d2_RleSpriteRows = tmp;
+	d2_RleSpriteDataOffset = 0x32;
 	tmp = x;
 	tmp <<= 1;
 	dst = (unsigned int*) ((char*) dst + tmp);
@@ -57,15 +57,15 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 		tmp = clipTop;
 		tmp <<= 2;
 		off += tmp;
-		*(int*) 0x5feee0 = *(int*) ((char*) shape + off);
-		*(unsigned int*) 0xf8a118 -= clipTop;
+		d2_RleSpriteDataOffset = *(int*) ((char*) shape + off);
+		d2_RleSpriteRows -= clipTop;
 		curY = d2_ClipTop;
 	}
 	over = y;
 	over += ((unsigned short*) shape)[5];
 	over -= d2_ClipBottom;
 	if (over > 0) {
-		*(int*) 0xf8a118 -= over;
+		d2_RleSpriteRows -= over;
 		if (d2_RleSpriteRows <= 0) {
 			return;
 		}
@@ -163,7 +163,7 @@ void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {
-						*dst = (*dst >> 1) & *(unsigned int*) 0xf8a640;
+						*dst = (*dst >> 1) & shp_HalfPixelMask32;
 						dst++;
 					}
 				}

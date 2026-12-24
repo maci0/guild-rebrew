@@ -19,8 +19,6 @@ struct gadget {
 extern int d2_ActionPopupSelectedIndex;
 extern struct slot* tp_d2_ActiveHudSlot;
 extern struct slot d2_ActionPopupSlots[16];
-#ifndef REBREW_GOLD
-#endif
 extern unsigned char gm_ClientModeFlags;
 
 void d2_SetFormVisibility(int, int);
@@ -62,10 +60,9 @@ void d2_UpdateHoverSlotDialogs(void)
 					tb_TimerPaused = 0;
 				}
 			}
-			/* literal address: c2 must assume it may alias the slot read below,
-			 * which schedules the store ahead of the load as the original does */
-			*(struct slot**) 0x6f262c = &d2_ActionPopupSlots[i];
-			d2_SetFormVisibility(d2_ActionPopupSlots[i].dlg, 1);
+			/* volatile keeps the store ahead of the read, as in the native code */
+			*(struct slot* volatile*) &tp_d2_ActiveHudSlot = &d2_ActionPopupSlots[i];
+			d2_SetFormVisibility(*(volatile int*) &d2_ActionPopupSlots[i].dlg, 1);
 			d2_BringFormToFront(tp_d2_ActiveHudSlot->dlg);
 			o = tp_d2_ActiveHudSlot->obj;
 			if (o != 0 && ((o[0] == 0x11 && (o[0xf0] & 0x40) != 0) || o[0] == 0x87) && (gm_ClientModeFlags & 4) == 0) {
