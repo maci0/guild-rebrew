@@ -1,18 +1,18 @@
-#ifdef REBREW_GOLD
-int d2_CreateGuiElement(short, short, int);
+/* clang-format off */
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+/* clang-format on */
 
-/* ADDRESS: GOLDDE 0x0046cd80 */
-int d2_CreateElement(short x, short y, int type)
-{
-	return d2_CreateGuiElement(x, y, type);
-}
+#ifdef REBREW_GOLD
+#define CREATE_ELEMENT d2_CreateGuiElement
 #else
-int d2_CreateElementCore(int x, int y, int resourceId);
+#define CREATE_ELEMENT d2_CreateElementCore
+#endif
+int CREATE_ELEMENT(D2_COORD x, D2_COORD y, int resourceId);
 
 /* ADDRESS: GOLDTL 0x00469c30 */
 /* ADDRESS: GOLDDETL 0x0045d550 */
-int d2_CreateElement(int x, int y, int resourceId)
+/* ADDRESS: GOLDDE 0x0046cd80 */
+int d2_CreateElement(D2_COORD x, D2_COORD y, int resourceId)
 {
-	return d2_CreateElementCore(x, y, resourceId);
+	return CREATE_ELEMENT(x, y, resourceId);
 }
-#endif
