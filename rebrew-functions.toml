@@ -60190,12 +60190,13 @@ kind = "FUNCTION"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:49:55+00:00"
-file = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
+updated_at = "2026-12-24T16:06:44+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 symbol = "_d3_FreeObjectAnimation"
 kind = "FUNCTION"
 name = "d3_FreeObjectAnimation"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
 
 ["GOLD.0x00433b10".verification]
 source_hash = "767e4901a3366c041b44989682fd3ddd3dbb614715adf6cbd1ff79766fa93b84"
@@ -60222,13 +60223,14 @@ measured_at = "2026-12-12T00:56:27+00:00"
 ["GOLD.0x00433b50"]
 size = 535
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-17T04:00:21+00:00"
-file = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:06:44+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_BuildAnimSplineTangents"
 symbol = "_d3_BuildAnimSplineTangents"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
 
 ["GOLD.0x00433b50".verification]
 source_hash = "9693a79b63c6487bf261744e939e2e5af169ac62a4ba9d323b95e7496325e8b0"
@@ -396248,13 +396250,14 @@ measured_at = "2026-12-24T13:40:46+00:00"
 ["GOLDDE.0x00433b10"]
 size = 64
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:07:00+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_FreeObjectAnimation"
 kind = "FUNCTION"
 symbol = "_d3_FreeObjectAnimation"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
 
 ["GOLDDE.0x00433b10".verification]
 source_hash = "a137cde62a4fb331a5e54d8e53798cb9b87fe4b0e5a80aa9d6f88d7c28154ee2"
@@ -396281,13 +396284,14 @@ measured_at = "2026-12-21T08:26:19+00:00"
 ["GOLDDE.0x00433b50"]
 size = 535
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:07:00+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_BuildAnimSplineTangents"
 kind = "FUNCTION"
 symbol = "_d3_BuildAnimSplineTangents"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
 
 ["GOLDDE.0x00433b50".verification]
 source_hash = "9f4e9db077c3610aabceb6042c3f339bc300c3adffa1d01d7a34110f90255bca"
@@ -556735,12 +556739,13 @@ measured_at = "2026-12-24T13:41:43+00:00"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:49:55+00:00"
-file = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
+updated_at = "2026-12-24T16:06:55+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_FreeObjectAnimation"
 kind = "FUNCTION"
 symbol = "_d3_FreeObjectAnimation"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
 
 ["GOLDDETL.0x0042cd40".verification]
 source_hash = "767e4901a3366c041b44989682fd3ddd3dbb614715adf6cbd1ff79766fa93b84"
@@ -556767,13 +556772,14 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0042cd80"]
 size = 535
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T00:56:13+00:00"
-file = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:06:55+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 name = "d3_BuildAnimSplineTangents"
 kind = "FUNCTION"
 symbol = "_d3_BuildAnimSplineTangents"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
 
 ["GOLDDETL.0x0042cd80".verification]
 source_hash = "9693a79b63c6487bf261744e939e2e5af169ac62a4ba9d323b95e7496325e8b0"
@@ -755003,12 +755009,13 @@ updated_by = "test"
 size = 64
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-01T03:49:55+00:00"
-file = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
+updated_at = "2026-12-24T16:06:49+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 symbol = "_d3_FreeObjectAnimation"
 kind = "FUNCTION"
 name = "d3_FreeObjectAnimation"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_FreeObjectAnimation.c"
 
 ["GOLDTL.0x00433780".verification]
 source_hash = "767e4901a3366c041b44989682fd3ddd3dbb614715adf6cbd1ff79766fa93b84"
@@ -755035,13 +755042,14 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x004337c0"]
 size = 535
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-01T00:56:08+00:00"
-file = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T16:06:49+00:00"
+file = "src/Develop/Units/d3/d3_anim_frames.c"
 symbol = "_d3_BuildAnimSplineTangents"
 name = "d3_BuildAnimSplineTangents"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/d3_BuildAnimSplineTangents.c"
 
 ["GOLDTL.0x004337c0".verification]
 source_hash = "9693a79b63c6487bf261744e939e2e5af169ac62a4ba9d323b95e7496325e8b0"

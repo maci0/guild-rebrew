@@ -2,20 +2,22 @@
  * calls to 0x4321A0 (d3_StepAnimFrame), which MSVC 6 only emits when the
  * callee is defined in the same translation unit. The scene callback 0x432480
  * (Gold 0x432750) keeps edx across its call in the same way. The bodies live
- * in this file in ascending VA order. */
+ * in this file in ascending VA order. d3_CreateObjectAnimation compiles like
+ * native only with its two native neighbours in front of it. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_anim.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_animation.h"
 
 void d3_CalculateAnimNormals(char* anim, char* mesh);
 int d3_CreateObjectMesh(char* e);
 void d3_UpdateObjectAnimPose(int obj);
 void d3_InvalidateSubTreeFlags(int node, int clearBit);
 void d3_FreeObjectAnimation(char* object);
-void d3_BuildAnimSplineTangents(void* animation);
+void d3_BuildAnimSplineTangents(int* state);
 
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
@@ -826,6 +828,127 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 #endif
 	}
 	return 1;
+}
+
+void m_FreeTracked(int);
+
+/* ADDRESS: GOLD 0x00433b10 */
+/* ADDRESS: GOLDTL 0x00433780 */
+/* ADDRESS: GOLDDETL 0x0042cd40 */
+/* ADDRESS: GOLDDE 0x00433b10 */
+void d3_FreeObjectAnimation(char* object)
+{
+	if (*(int*) ((char*) object + 0x1d0) != 0) {
+		m_FreeTracked(*(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40));
+		*(int*) ((char*) *(int*) ((char*) object + 0x1d0) + 0x40) = 0;
+		m_FreeTracked(*(int*) ((char*) object + 0x1d0));
+		*(int*) ((char*) object + 0x1d0) = 0;
+	}
+}
+
+/* ADDRESS: GOLD 0x00433b50 */
+/* ADDRESS: GOLDTL 0x004337c0 */
+/* ADDRESS: GOLDDETL 0x0042cd80 */
+/* ADDRESS: GOLDDE 0x00433b50 */
+void d3_BuildAnimSplineTangents(int* state)
+{
+	int i;
+	int j;
+
+	if (state == 0) {
+		return;
+	}
+	if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 4) == 0) {
+		return;
+	}
+	if (*state <= 2) {
+		i = 0;
+		if (*state > 0) {
+			for (; i < *state; i++) {
+				if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 && i < *state - 1) {
+					d3_WrapEulerAnglesPi(
+						(float*) (i * 0x58 + (char*) state[0x10] + 0x6c),
+						(float*) (i * 0x58 + (char*) state[0x10] + 0x14),
+						(float*) (i * 0x58 + (char*) state[0x10] + 0x6c),
+						(float*) (i * 0x58 + (char*) state[0x10] + 0x14)
+					);
+				}
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x20) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x24) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x28) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x30) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x34) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x38) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x40) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x44) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x48) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x4c) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x50) = 0;
+				*(int*) (i * 0x58 + (char*) state[0x10] + 0x54) = 0;
+			}
+		}
+	}
+	else {
+		for (j = 0; j < *state; j++) {
+			if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 && j < *state - 1) {
+				d3_WrapEulerAnglesPi(
+					(float*) ((char*) state[0x10] + j * 0x58 + 0x6c),
+					(float*) ((char*) state[0x10] + j * 0x58 + 0x14),
+					(float*) ((char*) state[0x10] + j * 0x58 + 0x6c),
+					(float*) ((char*) state[0x10] + j * 0x58 + 0x14)
+				);
+			}
+			if (j == 0) {
+				*(int*) ((char*) state[0x10] + 0x20) = 0;
+				*(int*) ((char*) state[0x10] + 0x24) = 0;
+				*(int*) ((char*) state[0x10] + 0x28) = 0;
+				*(int*) ((char*) state[0x10] + 0x40) = 0;
+				*(int*) ((char*) state[0x10] + 0x44) = 0;
+				*(int*) ((char*) state[0x10] + 0x48) = 0;
+			}
+			else if (j < *state - 1) {
+				if (j == *state - 2) {
+					if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) || (((D3_OBJECT_ANIMATION*) state)->f_2d & 1)) {
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x30) = 0;
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x34) = 0;
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x38) = 0;
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x4c) = 0;
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x50) = 0;
+						*(int*) ((char*) state[0x10] + j * 0x58 + 0x54) = 0;
+					}
+				}
+				d3_ComputeSplineTangents(
+					(int*) ((char*) state[0x10] + j * 0x58 - 0x58),
+					(int*) ((char*) state[0x10] + j * 0x58),
+					(int*) ((char*) state[0x10] + (j + 1) * 0x58)
+				);
+			}
+			else {
+				if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) == 0 &&
+					(((D3_OBJECT_ANIMATION*) state)->f_2d & 1) == 0) {
+					d3_ComputeSplineTangents(
+						(int*) ((char*) state[0x10] + j * 0x58 - 0x58),
+						(int*) ((char*) state[0x10] + j * 0x58),
+						(int*) state[0x10]
+					);
+				}
+				else {
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x20) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x24) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x28) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x30) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x34) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x38) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x40) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x44) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x48) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x4c) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x50) = 0;
+					*(int*) ((char*) state[0x10] + j * 0x58 + 0x54) = 0;
+				}
+			}
+		}
+	}
 }
 
 #if defined(REBREW_GOLD)
