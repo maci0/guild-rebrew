@@ -659,15 +659,12 @@ int __stdcall dd_EnumDevicesCallback(
 	int depth
 )
 {
-	unsigned int kind = hardware->colorModel;
-	unsigned int depths = dd_GetBitDepthFlag(depth);
-
-	if (kind) {
+	if (hardware->colorModel) {
 		int n;
-		if (!(hardware->renderDepths & depths)) {
+		if (!(hardware->renderDepths & dd_GetBitDepthFlag(depth))) {
 			return 1;
 		}
-		if (kind == 1) {
+		if (hardware->colorModel == 1) {
 			return 1;
 		}
 		if (!(hardware->flags & 0x40)) {
@@ -764,7 +761,7 @@ int __stdcall dd_EnumDevicesCallback(
 	else {
 		int n;
 
-		if (!(emulation->renderDepths & depths)) {
+		if (!(emulation->renderDepths & dd_GetBitDepthFlag(depth))) {
 			return 1;
 		}
 		if (emulation->colorModel == 1) {
