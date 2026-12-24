@@ -192,7 +192,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		else {
 			float ratio;
 			d2_PackColorForPixelFormat(0xff, 0x80, 0);
-			ratio = fill / total * 2.0f;
+			ratio = (float) (fill / total * 2.0);
 			if (ratio < 1.0) {
 				col.r = 0xc4 - (int) (-24.0f * ratio);
 				col.g = (int) (220.0f * ratio);
