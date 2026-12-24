@@ -34,7 +34,7 @@ void d3d_EndScene(void);
 int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count);
 void d3d_DrawTriangleList(int a, int b, unsigned int c);
 void d3d_LogResultError(const char*, int, const char*);
-void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
+void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test);
 
 /* Writes one screen vertex with the texture coordinates at uv. Clobbers eax, edx, esi and edi. Asm because the original
  * is (docs/handwritten-asm.md). */
