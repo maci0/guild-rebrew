@@ -15,12 +15,34 @@ builds, and `src/*.h` holds cross-cutting declaration headers.
 | `DieGildeAddOn/auxillary/` | Plant subsystem; retain the attested spelling |
 | `DieGildeAddOn/loadsave/` | Save/load code |
 | `DieGildeAddOnServer/` | Server entry and shared declarations |
-| `Units/` | Error, allocation, VFS, network, audio, sound and renderer units |
+| `Units/` | Engine units: error, allocation, VFS, network, audio, 2D and renderer |
 | `Unassigned/` | Bodies whose original module/TU remains unresolved |
 
 Reconstructed filenames and private headers may be inferred even when the parent
 unit is attested. Native paths, diagnostics, counterparts and dependencies provide
 placement evidence; automatic address clustering alone does not.
+
+## Placement evidence
+
+Strongest first. A weaker kind never overrides a stronger one.
+
+1. A native path string cited in the function, in any of the six targets
+   (`rebrew source units --json`).
+2. The file of the same function in `server.dll`, whose units are settled.
+3. Native address order. The linker keeps each object's code contiguous, so a
+   function between two functions proven for one unit belongs to that unit, and
+   a stretch between two attested units of one folder belongs to that folder.
+   Check every client that has the function. A run boundary without a witness on
+   both sides proves nothing: record "folder by run, unit open".
+4. Callers, private data and string literals shared with a proven unit.
+   Allocation tags count here: `d3t:` occurs in `d3_tools.c`, `gfx:` in `GFX.C`.
+   A tag names the module, not its folder.
+5. The name prefix. Most names are inferred. When kinds 1 to 4 contradict the
+   prefix, the file follows them and the name becomes a rename proposal.
+
+A file with one function carries the function's name. When the Gold and the T&L
+editions need different bodies, one file holds both under `REBREW_GOLD`.
+Each move has a row in [moves.tsv](placement/moves.tsv).
 
 ## Subsystem directories
 
@@ -32,8 +54,45 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `Units\d3_tools\d3_tools.c`, `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
 
-A file whose original unit is unknown goes to the directory of its function's subsystem prefix
-([prefixes](naming_conventions.md#module-prefix-system)); this places the file, not its TU.
+### Order of the clients
+
+Each client links the engine units first, then the game units. Every cited
+`Units` path stands below the border, every cited `DieGildeAddOn` path above it:
+
+| Client | First address of the game part |
+| --- | --- |
+| GOLD | 0x47d9d0 |
+| GOLDDE | 0x47d9e0 |
+| GOLDTL | 0x47cf30 |
+| GOLDDETL | 0x46bef0 |
+
+In the game part the attested folders follow each other in alphabetical order,
+and so do the files inside a folder. Stretches with a file name end at the first
+and last function proven for it, so they are lower bounds:
+
+| Stretch, GOLDTL | Folder | Evidence |
+| --- | --- | --- |
+| 0x47cf30 to 0x4bcb20 | `DieGildeAddOn/game/`, unit open | mostly `ai_`; before `auxillary/plant.c`, so not `game/` by path order; no string names the folder |
+| 0x4bcb80 to 0x4bccf0 | `DieGildeAddOn/auxillary/` | `plant.c` |
+| 0x4bcf20 to 0x4c3a10 | `DieGildeAddOn/game/`, unit open | routes, roads, music and voice selection between `plant.c` and `command.c` |
+| 0x4c4d30 to 0x4cda90 | `DieGildeAddOn/command/` | `command.c` |
+| 0x4e7f20 to 0x50e1f0 | `DieGildeAddOn/game/` | `aemter.c`, `alchemistry_logic.c`, `friedhof_logic.c`, `sim.c`, `spiel.c` |
+| 0x5218f0 to 0x524040 | `DieGildeAddOn/loadsave/` | `loadsave.c` |
+| 0x524610 to 0x5e9da0 | `DieGildeAddOn/game/`, unit open | mostly `he_` and dialogs; behind `loadsave.c`, so not `game/` by path order; no string names the folder |
+
+In the engine part three modules are named by allocation tags or messages, but
+no string gives their folder. Their files stay in `DieGildeAddOn/game/`:
+`ch` (`ch:`, `ch_t:`, GOLD 0x4022e0 to 0x40b8a0), `ecmd` (script commands,
+messages `ecmd_...`, GOLD 0x40b8a0 to 0x411680) and `evt` (`evt:`, `evt_t:`,
+GOLD 0x4273d0 to 0x42b720).
+
+Files with a `d2_` or `d3_` name whose functions stand in the game part are still
+in `Units/d2.v1/` and `Units/d3/` by their prefix.
+
+### Prefixes
+
+Use this table only when no stronger evidence exists. It places the file, not
+its translation unit ([prefixes](naming_conventions.md#module-prefix-system)).
 
 | Prefixes | Directory | Basis |
 | --- | --- | --- |
@@ -43,9 +102,9 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `gm_`, `he_`, `ai_`, `hst_`, `ahm_`, `amt_`, `ch_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_`, `sim_` | `DieGildeAddOn/game/` | attested game units |
 | `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/game/` | inferred: client entry and state; `WinMain` is there |
 | `evt_`, `ecmd_` | `DieGildeAddOn/game/` | inferred: event scripts beside their host `hst_` |
-| `msx_` | `Units/Msx/` | attested audio unit |
+| `msx_` | `Units/Msx/` | attested audio unit; music selection of the game part is in `DieGildeAddOn/game/` |
 | `sb_`, `sbs_` | `Units/Msx/` | inferred: sample banks of the audio unit |
-| `snd_` | `Units/sound/` | market ambient voice helpers (`snd_PlayMarketAmbient` in `sound_control.c`) |
+| `snd_`, `rt_` | `DieGildeAddOn/game/` | game part, folder by run |
 | `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |
 | `vfs_` | `Units/vfs/` | attested VFS unit |
@@ -54,14 +113,14 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `txt_` | `Units/vfs/` | inferred: every txt_ function loads, parses, looks up or releases text-bank data, whose type and file loader (`vfs_text.c`, `txt_loadTextFile.c`) are in the VFS unit |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
-| `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred |
+| `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred; voice selection of the game part (`d3snd_`) is in `DieGildeAddOn/game/` |
 | `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
 | none: `d3_CreateRain` to `d3_InitSnowMipMaps` (GOLD 0x413b30 to 0x417142) | `Units/d3_tools/` | rain, snow and particle effects: `d3_RenderRainLines`, `d3_RenderSnowLines` and `d3_InitSnowMipMaps` cite `d3_tools.c`, `d3t:` allocation tags |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
 
-Files whose function is unnamed, and prefixes without a subsystem (`rt_`, `tb_`, `client_`,
-`gold_`, `z_`, `wr_`), stay in `Unassigned/`. Files a server row names are not
+Files whose function is unnamed, and prefixes without a subsystem (`tb_`, `client_`,
+`gold_`, `z_`), stay in `Unassigned/`. Files a server row names are not
 moved by prefix.
 
 ## Move, merge or split
