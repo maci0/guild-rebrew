@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3647 (client Spieler) and command.c:7189 (character). | `last_spieler = new_id` |  | `command.c:3595` |
-| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:7290 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3528` |
-| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:4284 (object created at the destination by cm_ExSellObjekt), command.c:6629 (sermon topic object) and command.c:7971 (war event object). | `last_objekt = new_id` |  | `command.c:5068` |
+| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3647 (client Spieler) and command.c:7181 (character). | `last_spieler = new_id` |  | `command.c:3595` |
+| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:7282 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3528` |
+| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:4284 (object created at the destination by cm_ExSellObjekt), command.c:6621 (sermon topic object) and command.c:7963 (war event object). | `last_objekt = new_id` |  | `command.c:5068` |
 | 3 | Nothing created yet | resolve |  | Nothing created yet | A command refers to a record by placeholder before anything was created. It gets a stale value. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1997` |
 | 4 | At least one id remembered | resolve |  | At least one id remembered | A command refers to 'the one just created' and gets the real id. Ordinary ids pass through. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1997` |
 
@@ -73,8 +73,8 @@ stateDiagram-v2
 | `gm_GetFieldByType` | C source | UNKNOWN | SERVER `0x1000ca90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ResolveSpecialEntityId` | C source | RELOC | GOLDTL `0x004c4dc0` | [`cm_free_entity.c`](../../../../src/Develop/DieGildeAddOn/command/cm_free_entity.c) |
 | `cm_ExAllocSpieler` | C source | RELOC | SERVER `0x1000d460` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExAllocRaum` | C source | RELOC | SERVER `0x1000d350` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExAllocObjekt` | C source | RELOC | SERVER `0x1000e750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAllocRaum` | C source | EXACT | SERVER `0x1000d350` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExAllocObjekt` | C source | EXACT | SERVER `0x1000e750` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

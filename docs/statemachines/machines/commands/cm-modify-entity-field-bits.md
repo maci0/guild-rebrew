@@ -105,7 +105,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cm_ExModifyEntityFieldBits` | C source | RELOC | GOLDTL `0x004c8cb0` | [`cm_ExModifyEntityFieldBits.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c) |
 | `cm_ChkChangeBits` | C source | RELOC | GOLDTL `0x004c7250` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExChangeBits` | C source | RELOC | SERVER `0x1000eaa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExChangeBits` | C source | EXACT | SERVER `0x1000eaa0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ChkChangeBits` | C source | RELOC | SERVER `0x1000cf30` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

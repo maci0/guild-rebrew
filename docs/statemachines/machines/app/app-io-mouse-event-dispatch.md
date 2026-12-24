@@ -65,21 +65,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Fetch next event | event | `ofs == 0` | X movement | Horizontal mouse movement arrived. | `events++` |  | `io_PollMouseInput.c:469` |
-| 1 | Fetch next event | event | `ofs == 4` | Y movement | Vertical mouse movement arrived. | `events++` |  | `io_PollMouseInput.c:474` |
-| 2 | Fetch next event | event | `ofs == 8` | Wheel | The wheel was turned; the click state is updated so the wheel flags get queued. | `events++` | `io_UpdateMouseClickState` | `io_PollMouseInput.c:479` |
-| 3 | Fetch next event | event | `ofs == 12` | Button 0 (left) | The left button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:492` |
-| 4 | Fetch next event | event | `ofs == 13` | Button 1 (right) | The right button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:510` |
-| 5 | Fetch next event | event | `ofs == 14` | Button 2 (middle) | The middle button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:526` |
-| 6 | Fetch next event | event |  | Other offset | An event the game has no use for. | `events++` |  | `io_PollMouseInput.c:468` |
-| 7 | X movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput.c:473` |
-| 8 | Y movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput.c:478` |
-| 9 | Wheel | handled |  | Fetch next event | Wheel total and wheel flags updated. |  |  | `io_PollMouseInput.c:491` |
-| 10 | Button 0 (left) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput.c:509` |
-| 11 | Button 1 (right) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput.c:525` |
-| 12 | Button 2 (middle) | handled |  | Fetch next event | The middle button fields are updated; the swap does not touch them. |  |  | `io_PollMouseInput.c:541` |
-| 13 | Other offset | handled |  | Fetch next event | The event changed nothing and the next one is read. |  |  | `io_PollMouseInput.c:542` |
-| 14 | Fetch next event | buffer-empty |  | Buffer empty | GetDeviceData failed or returned no event, which ends the loop. |  |  | `io_PollMouseInput.c:466` |
+| 0 | Fetch next event | event | `ofs == 0` | X movement | Horizontal mouse movement arrived. | `events++` |  | `io_PollMouseInput.c:256` |
+| 1 | Fetch next event | event | `ofs == 4` | Y movement | Vertical mouse movement arrived. | `events++` |  | `io_PollMouseInput.c:261` |
+| 2 | Fetch next event | event | `ofs == 8` | Wheel | The wheel was turned; the click state is updated so the wheel flags get queued. | `events++` | `io_UpdateMouseClickState` | `io_PollMouseInput.c:266` |
+| 3 | Fetch next event | event | `ofs == 12` | Button 0 (left) | The left button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:279` |
+| 4 | Fetch next event | event | `ofs == 13` | Button 1 (right) | The right button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:297` |
+| 5 | Fetch next event | event | `ofs == 14` | Button 2 (middle) | The middle button went down or up. | `events++` | `io_SwapMouseButtons` `io_UpdateMouseClickState` | `io_PollMouseInput.c:313` |
+| 6 | Fetch next event | event |  | Other offset | An event the game has no use for. | `events++` |  | `io_PollMouseInput.c:255` |
+| 7 | X movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput.c:260` |
+| 8 | Y movement | handled |  | Fetch next event | Position updated; movement does not run the click detectors. |  |  | `io_PollMouseInput.c:265` |
+| 9 | Wheel | handled |  | Fetch next event | Wheel total and wheel flags updated. |  |  | `io_PollMouseInput.c:278` |
+| 10 | Button 0 (left) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput.c:296` |
+| 11 | Button 1 (right) | handled |  | Fetch next event | With the swap flag set the left and right fields are exchanged before the click detectors run. |  |  | `io_PollMouseInput.c:312` |
+| 12 | Button 2 (middle) | handled |  | Fetch next event | The middle button fields are updated; the swap does not touch them. |  |  | `io_PollMouseInput.c:328` |
+| 13 | Other offset | handled |  | Fetch next event | The event changed nothing and the next one is read. |  |  | `io_PollMouseInput.c:329` |
+| 14 | Fetch next event | buffer-empty |  | Buffer empty | GetDeviceData failed or returned no event, which ends the loop. |  |  | `io_PollMouseInput.c:253` |
 
 ## Events
 

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Below the limit | move-in | `counted && occ + 1 >= cap` | At the limit | A character moves in and takes the last free place. | `occ++`<br>`ret = 0` |  | `command.c:6816` |
-| 1 | Below the limit | move-in | `counted` | Below the limit | A character moves in and places remain. | `occ++`<br>`ret = 0` |  | `command.c:6816` |
-| 2 | Below the limit | move-in |  | Below the limit | The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted. | `ret = 0` |  | `command.c:6825` |
-| 3 | At the limit | move-in | `counted` | At the limit | A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'. | `ret = 1` |  | `command.c:6814` |
-| 4 | At the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home, which frees a place. | `occ--` |  | `command.c:6822` |
-| 5 | Below the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home. | `occ--` |  | `command.c:6822` |
+| 0 | Below the limit | move-in | `counted && occ + 1 >= cap` | At the limit | A character moves in and takes the last free place. | `occ++`<br>`ret = 0` |  | `command.c:6808` |
+| 1 | Below the limit | move-in | `counted` | Below the limit | A character moves in and places remain. | `occ++`<br>`ret = 0` |  | `command.c:6808` |
+| 2 | Below the limit | move-in |  | Below the limit | The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted. | `ret = 0` |  | `command.c:6817` |
+| 3 | At the limit | move-in | `counted` | At the limit | A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'. | `ret = 1` |  | `command.c:6806` |
+| 4 | At the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home, which frees a place. | `occ--` |  | `command.c:6814` |
+| 5 | Below the limit | move-out | `occ > 0` | Below the limit | A resident moves to another home. | `occ--` |  | `command.c:6814` |
 
 ## Events
 
@@ -67,12 +67,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExSetWohnsitz` | C source | RELOC | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSetWohnsitz` | C source | EXACT | SERVER `0x1000f480` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 
-- Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:6783-6790) or the resident id is unknown and not -1 ('Could not find player_id', command.c:6794-6801). These failures are not modelled as transitions.
-- A character who moves into the residence he already has is counted in and then out again (command.c:6816 and command.c:6822), so the count does not change; when that house is full he is refused.
-- The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6819-6822).
-- The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6794 and command.c:6819).
+- Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:6775-6782) or the resident id is unknown and not -1 ('Could not find player_id', command.c:6786-6793). These failures are not modelled as transitions.
+- A character who moves into the residence he already has is counted in and then out again (command.c:6808 and command.c:6814), so the count does not change; when that house is full he is refused.
+- The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6811-6814).
+- The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6786 and command.c:6811).
 - Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice.

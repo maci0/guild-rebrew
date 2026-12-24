@@ -101,7 +101,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cm_ApplyFieldDeltaPacket` | C source | RELOC | GOLDTL `0x004c8a30` | [`cm_ApplyFieldDeltaPacket.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c) |
 | `cm_ExSetAttribute` | C source | RELOC | GOLDTL `0x004c8b10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `cm_ExChangeAttribute` | C source | RELOC | SERVER `0x1000e7d0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExChangeAttribute` | C source | EXACT | SERVER `0x1000e7d0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_ExSetAttribute` | C source | RELOC | SERVER `0x1000e8d0` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

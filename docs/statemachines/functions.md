@@ -536,14 +536,14 @@ Game functions cited as the source of a machine.
 | `cm_CheckCommandGroup` | [Command group hold and all-or-nothing check](machines/commands/cm-command-group-check.md) | source | RELOC |
 | `cm_CheckCommandGroup` | [Group check handler dispatch](machines/commands/cm-chain-check-dispatch.md) | source | RELOC |
 | `cm_CheckCommandGroup` | [Server command queue processing](machines/commands/cm-server-process-command-queue.md) | source | RELOC |
-| `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | RELOC |
+| `cm_ChkChangeAttribute` | [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md) | source | EXACT |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ChkChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ChkCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
-| `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | RELOC |
+| `cm_ChkElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
 | `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
 | `cm_ChkJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
-| `cm_ChkSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | RELOC |
+| `cm_ChkSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | EXACT |
 | `cm_ClientExEmployWorker` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | RELOC |
 | `cm_ClientExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | RELOC |
 | `cm_ClientExExecuteOffice` | [Office command round trip](machines/offices/amt-office-command.md) | source | RELOC |
@@ -558,7 +558,7 @@ Game functions cited as the source of a machine.
 | `cm_CommandDispatchTable` | [Command ids 0x60 to 0x69](machines/commands/cm-command-dispatch-60-69.md) | source | UNKNOWN |
 | `cm_DispatchCartTransfer` | [Cart dispatch](machines/commands/cm-cart-transfer.md) | source | RELOC |
 | `cm_DispatchGraveyardCommand` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | RELOC |
-| `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | RELOC |
+| `cm_DispatchProduction` | [Graveyard sub command dispatch (command 0x60)](machines/commands/cm-graveyard-command-dispatch.md) | source | EXACT |
 | `cm_DistributeStartingWares` | [Starting figures and bonus distribution](machines/commands/cm-distribute-starting-wares.md) | source | RELOC |
 | `cm_EndCommandSync` | [Batch completion window](machines/commands/cm-command-sync-window.md) | source | EXACT |
 | `cm_EnqueueClientPacket` | [Client command pipeline](machines/commands/cm-client-command-pipeline.md) | source | RELOC |
@@ -576,17 +576,17 @@ Game functions cited as the source of a machine.
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
 | `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | source | RELOC |
-| `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
-| `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
+| `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
+| `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocSpieler` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
 | `cm_ExAllocThemaPredigt` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
-| `cm_ExAllocWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | RELOC |
+| `cm_ExAllocWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | EXACT |
 | `cm_ExAssignOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | RELOC |
-| `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
-| `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
+| `cm_ExChangeAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | EXACT |
+| `cm_ExChangeBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | EXACT |
 | `cm_ExChangePlayerHe` | [Character to action assignment (he_AssignActionSlot)](machines/actions/action-slot-assignment.md) | source | RELOC |
 | `cm_ExClearEvidenceLink` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
-| `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | RELOC |
+| `cm_ExCopyEntityData` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | EXACT |
 | `cm_ExCreateEvent` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExCutsceneReady` | [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md) | source | RELOC |
 | `cm_ExDestroyBuilding` | [Workshop chimney smoke](machines/game-rules/building-smoke-effect.md) | source | RELOC |
@@ -600,28 +600,28 @@ Game functions cited as the source of a machine.
 | `cm_ExecCommand` | [Command status slot](machines/commands/cm-command-status-slot.md) | source | RELOC |
 | `cm_ExecCommand` | [Command system overview](machines/commands/commands-overview.md) | source | RELOC |
 | `cm_ExecCommand` | [Execute ready commands (client)](machines/commands/cm-exec-command.md) | source | RELOC |
-| `cm_ExElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | RELOC |
-| `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | RELOC |
-| `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | RELOC |
-| `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | RELOC |
+| `cm_ExElectionOrTrade` | [Object 0x12c slot commands (command 0x53)](machines/commands/cm-election-or-trade.md) | source | EXACT |
+| `cm_ExEmployWorker` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | EXACT |
+| `cm_ExEmployWorker` | [Employ worker (command 0x3d)](machines/commands/cm-employ-worker.md) | source | EXACT |
+| `cm_ExJoinLeaveElection` | [Election candidate list (command 0x54)](machines/commands/cm-election-join-leave.md) | source | EXACT |
 | `cm_ExLinkEvidence` | [Evidence link slot (Beweis)](machines/offices/gs-evidence-link-slot.md) | source | RELOC |
 | `cm_ExModifyEntityFieldBits` | [CHANGE_BITS check and apply](machines/commands/cm-modify-entity-field-bits.md) | source | RELOC |
 | `cm_ExModifyHealth` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
-| `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
-| `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | RELOC |
+| `cm_ExModifyStamina` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
+| `cm_ExModifyStat` | [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) | source | EXACT |
 | `cm_ExProdObjekt` | [Production step (command 0x12)](machines/commands/cm-prod-objekt.md) | source | RELOC |
 | `cm_ExRemoveStraftat` | [Crime record state (Straftat)](machines/offices/gs-straftat-record-state.md) | source | RELOC |
 | `cm_ExRemoveStraftat` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | RELOC |
 | `cm_ExSellObjekt` | [Object sale and transfer (command 0x11)](machines/commands/cm-sell-objekt.md) | source | RELOC |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
 | `cm_ExSetAttribute` | [Apply attribute descriptors](machines/commands/cm-apply-field-delta.md) | source | RELOC |
-| `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | RELOC |
+| `cm_ExSetGebUpgrade` | [Building upgrade step (command 0x3a)](machines/commands/cm-building-upgrade-level.md) | source | EXACT |
 | `cm_ExSetHE` | [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) | source | RELOC |
 | `cm_ExSetHE` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
-| `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | RELOC |
-| `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | RELOC |
+| `cm_ExSetWohnsitz` | [Character home building link](machines/game-core/gm-spieler-residence-link.md) | source | EXACT |
+| `cm_ExSetWohnsitz` | [Residence occupant counter (command 0x39)](machines/commands/cm-residence-occupancy.md) | source | EXACT |
 | `cm_ExSimCommand` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
-| `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | RELOC |
+| `cm_ExSimSpecialAction` | [Alchemist action dispatch (command 0x64)](machines/commands/cm-sim-special-action-dispatch.md) | source | EXACT |
 | `cm_ExSysMessage` | [Client network sync flags (nt_NetSyncFlags)](machines/loadsave/ls-net-sync-flags.md) | native | RELOC |
 | `cm_ExSysMessage` | [Game speed index](machines/commands/cm-game-speed.md) | source | RELOC |
 | `cm_ExSysMessage` | [Server connection slot flag word](machines/server/server-connection-slot.md) | source | RELOC |

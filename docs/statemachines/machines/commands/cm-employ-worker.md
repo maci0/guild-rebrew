@@ -108,12 +108,12 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ClientExEmployWorker` | C source | RELOC | GOLDTL `0x004cbde0` | [`cm_ClientExEmployWorker.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ClientExEmployWorker.c) |
-| `cm_ExEmployWorker` | C source | RELOC | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExEmployWorker` | C source | EXACT | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `cm_RequestAssignWorker` | C source | RELOC | GOLDTL `0x004c6090` | [`cm_EnqueueClientPacket.c`](../../../../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c) |
 
 ## Notes
 
-- Server twin cm_ExEmployWorker: command.c:6985-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.
+- Server twin cm_ExEmployWorker: command.c:6977-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.
 - Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (cm_ClientExEmployWorker.c:88-112).
 - The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.
 - Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker.c:54).

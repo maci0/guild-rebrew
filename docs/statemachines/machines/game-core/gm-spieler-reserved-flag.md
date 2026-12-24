@@ -43,9 +43,9 @@ stateDiagram-v2
 | 0 | Available | claim | `suitable` | Reserved | The first suitable citizen in slot order is reserved and returned to the caller. | `reserved = 1` |  | `sim.c:705` |
 | 1 | Available | claim |  | Available | This citizen does not fit the job and is passed over. |  |  | `sim.c:669` |
 | 2 | Reserved | claim |  | Reserved | A reserved citizen is never offered again. |  |  | `sim.c:670` |
-| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `command.c:7079` |
+| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `command.c:7071` |
 | 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `spiel.c:5827` |
-| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `command.c:7079` |
+| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `command.c:7071` |
 
 ## Events
 
@@ -68,7 +68,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_FindAndReserveEntity` | C source | RELOC | GOLDTL `0x00500240` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_ClaimResident` | C source | UNKNOWN |  | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
-| `cm_ExEmployWorker` | C source | RELOC | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExEmployWorker` | C source | EXACT | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 | `gm_ChangePlayerIdentityImpl` | C source | EXACT | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not selected | click | `ctl_checked` | 1 Selected | The click left the icon control toggled on, so byte +0x188 of the unit is set to 1. |  |  | `d2_UpdateCombatUnitHud.c:350` |
-| 1 | 1 Selected | click | `!ctl_checked` | 0 Not selected | The click left the icon control toggled off, so byte +0x188 is cleared. |  |  | `d2_UpdateCombatUnitHud.c:353` |
-| 2 | 1 Selected | frame | `hidden` | 1 Selected | Hidden card of a selected unit: both card elements are hidden and the unit is not counted. | `counted = 0` | `d2_SetSlotVisibility` | `d2_UpdateCombatUnitHud.c:364` |
-| 3 | 1 Selected | frame |  | 1 Selected | The unit stays in the selected group and its card is shown as marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted. | `counted = 1`<br>`icon_value = 1` | `d2_AddDisplayCounter` `d2_SetElementValue` | `d2_UpdateCombatUnitHud.c:369` |
-| 4 | 0 Not selected | frame | `hidden` | 0 Not selected | Hidden card: both card elements are hidden and nothing else is drawn. | `counted = 0` | `d2_SetSlotVisibility` | `d2_UpdateCombatUnitHud.c:364` |
-| 5 | 0 Not selected | frame |  | 0 Not selected | The unit stays out of the selected group and its card is shown unmarked. The icon value is 0 and the unit is not counted. | `counted = 0`<br>`icon_value = 0` | `d2_SetElementValue` | `d2_UpdateCombatUnitHud.c:374` |
+| 0 | 0 Not selected | click | `ctl_checked` | 1 Selected | The click left the icon control toggled on, so byte +0x188 of the unit is set to 1. |  |  | `d2_UpdateCombatUnitHud.c:193` |
+| 1 | 1 Selected | click | `!ctl_checked` | 0 Not selected | The click left the icon control toggled off, so byte +0x188 is cleared. |  |  | `d2_UpdateCombatUnitHud.c:196` |
+| 2 | 1 Selected | frame | `hidden` | 1 Selected | Hidden card of a selected unit: both card elements are hidden and the unit is not counted. | `counted = 0` | `d2_SetSlotVisibility` | `d2_UpdateCombatUnitHud.c:207` |
+| 3 | 1 Selected | frame |  | 1 Selected | The unit stays in the selected group and its card is shown as marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted. | `counted = 1`<br>`icon_value = 1` | `d2_AddDisplayCounter` `d2_SetElementValue` | `d2_UpdateCombatUnitHud.c:212` |
+| 4 | 0 Not selected | frame | `hidden` | 0 Not selected | Hidden card: both card elements are hidden and nothing else is drawn. | `counted = 0` | `d2_SetSlotVisibility` | `d2_UpdateCombatUnitHud.c:207` |
+| 5 | 0 Not selected | frame |  | 0 Not selected | The unit stays out of the selected group and its card is shown unmarked. The icon value is 0 and the unit is not counted. | `counted = 0`<br>`icon_value = 0` | `d2_SetElementValue` | `d2_UpdateCombatUnitHud.c:217` |
 
 ## Events
 
