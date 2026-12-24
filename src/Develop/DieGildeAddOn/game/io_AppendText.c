@@ -551,18 +551,19 @@ int io_AppendText(char* format_selector, ...)
 				text_index = target - 1;
 				break;
 			case 'b':
-				target = text_index - (digit != -1 ? 2 : 1);
-				if (text[target] == '%') {
+				k = (digit != -1 ? 2 : 1);
+				if (text[text_index - k] == '%') {
 					inflection_mode = 3;
-					memmove(text + target, text + text_index + 1, strlen(text) - text_index);
-					text_index = target - 1;
+					memmove(text + text_index - k, text + text_index + 1, strlen(text) - text_index);
+					text_index = text_index - k - 1;
 				}
 				else {
 					text_index++;
 				}
 				break;
 			case 'B':
-				target = text_index - (digit != -1 ? 2 : 1);
+				k = (digit != -1 ? 2 : 1);
+				target = text_index - k;
 				if (text[target] == '%') {
 					inflection_mode = 4;
 					memmove(text + target, text + text_index + 1, strlen(text) - text_index);
