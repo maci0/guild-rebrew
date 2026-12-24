@@ -104,11 +104,8 @@ extern void* g_1463584;
 extern int g_1464fac;
 extern int g_1463598;
 extern unsigned char g_1464fc4;
-extern unsigned char g_1464fbc;
 extern unsigned char g_1463581;
-extern unsigned char g_1463578;
 extern unsigned char g_14650e4;
-extern unsigned char g_1463579;
 
 int __stdcall DirectDrawCreate(const GUID* guid, IDirectDraw** out, void* outer);
 int io_ReadRegistryString(HKEY key, const char* name, char* out);
@@ -1895,8 +1892,8 @@ void dd_PresentDrawingBuffer(void)
 /* ADDRESS: GOLDDE 0x0041e670 */
 unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b)
 {
-	return (((r & 0xff) >> g_14650e4) << g_1463579) | (((g & 0xff) >> g_1463581) << g_1463578) |
-		   (((b & 0xff) >> g_1464fc4) << g_1464fbc);
+	return (((r & 0xff) >> g_14650e4) << dd_RedShift) | (((g & 0xff) >> g_1463581) << dd_GreenShift) |
+		   (((b & 0xff) >> g_1464fc4) << dd_BlueShift);
 }
 
 /* ADDRESS: GOLD 0x0041e6d0 */

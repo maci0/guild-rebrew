@@ -61,19 +61,19 @@ extern void* g_1463590;
 extern void* g_1463584;
 extern int g_1464fac;
 extern int g_1464fc0;
-extern int g_146358c;
+extern int dd_SoftwareBufferSize;
 extern void* g_631208;
 extern void* g_631210;
 extern unsigned char g_631220;
-extern unsigned char g_631221;
+extern unsigned char dd_WaitForVsync;
 extern unsigned char g_631222;
 extern unsigned char g_631223;
 extern unsigned char g_1464fc4;
-extern unsigned char g_1464fbc;
+extern unsigned char dd_BlueShift;
 extern unsigned char g_1463581;
-extern unsigned char g_1463578;
+extern unsigned char dd_GreenShift;
 extern unsigned char g_14650e4;
-extern unsigned char g_1463579;
+extern unsigned char dd_RedShift;
 extern HWND dd_Window;
 extern void* dd_WindowClipper;
 extern HBITMAP dd_DibSection;
@@ -159,9 +159,7 @@ char dd_InitDisplayMode(
 	g_14635a0 = 0;
 	d3_ScreenWidth = width;
 	d3_ScreenHeight = height;
-	g_1463579 = 0;
-	g_1464fbc = 0;
-	g_1463578 = 0;
+	dd_RedShift = dd_GreenShift = dd_BlueShift = 0;
 	DialogArgument1 = bits_per_pixel;
 	dd_Window = (HWND) window;
 	rounded_bits = bits_per_pixel;
@@ -172,7 +170,7 @@ char dd_InitDisplayMode(
 	g_631223 = 0;
 	g_1463568 = rounded_bits / 8;
 	g_1464fac = g_1463568 * width;
-	g_146358c = g_1464fac * height;
+	dd_SoftwareBufferSize = g_1464fac * height;
 	g_631220 = dd_HasMmx();
 	dd_HasMode800x600 = 0;
 	dd_HasMode1024x768 = 0;
@@ -181,13 +179,13 @@ char dd_InitDisplayMode(
 		return 0;
 	}
 	dd_BuildGlyphIndexTable(dd_GlyphIndexTable);
-	g_631221 = 0;
+	dd_WaitForVsync = 0;
 	if (g_14635ac == 4 || g_14635ac == 2) {
-		g_1463584 = m_alloc(g_146358c, "dd:membuff");
+		g_1463584 = m_alloc(dd_SoftwareBufferSize, "dd:membuff");
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (g_1463584);
-			int fill_len_ = (int) (g_146358c);
+			int fill_len_ = (int) (dd_SoftwareBufferSize);
 
 			while (fill_len_-- > 0) {
 				*fill_dst_++ = 0;
@@ -204,7 +202,7 @@ char dd_InitDisplayMode(
 		/* clang-format off */
 		__asm {
 			mov edi, g_1463584   ; edi = destination
-			mov ebx, g_146358c   ; ebx = byte count
+			mov ebx, dd_SoftwareBufferSize   ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -324,7 +322,7 @@ char dd_InitDisplayMode(
 				}
 			}
 			else {
-				g_631221 = 1;
+				dd_WaitForVsync = 1;
 			}
 		}
 		else {
@@ -586,9 +584,9 @@ char dd_InitDisplayMode(
 		switch (bits_per_pixel) {
 		case 24:
 		case 32:
-			g_1463579 = 16;
-			g_1463578 = 8;
-			g_1464fbc = 0;
+			dd_RedShift = 16;
+			dd_GreenShift = 8;
+			dd_BlueShift = 0;
 			g_14650e4 = 8;
 			g_1463581 = 8;
 			g_1464fc4 = 8;
@@ -600,9 +598,9 @@ char dd_InitDisplayMode(
 			dd_BlueMask = 0xff;
 			break;
 		case 16:
-			g_1463579 = 10;
-			g_1463578 = 5;
-			g_1464fbc = 0;
+			dd_RedShift = 10;
+			dd_GreenShift = 5;
+			dd_BlueShift = 0;
 			g_14650e4 = 3;
 			g_1463581 = 3;
 			g_1464fc4 = 3;
@@ -672,15 +670,15 @@ char dd_InitDisplayMode(
 		for (i = 0; i < bits_per_pixel; i++) {
 			if ((red & 1) != 1) {
 				red >>= 1;
-				g_1463579++;
+				dd_RedShift++;
 			}
 			if ((green & 1) != 1) {
 				green >>= 1;
-				g_1463578++;
+				dd_GreenShift++;
 			}
 			if ((blue & 1) != 1) {
 				blue >>= 1;
-				g_1464fbc++;
+				dd_BlueShift++;
 			}
 		}
 		red_bits = 0;
@@ -710,8 +708,8 @@ char dd_InitDisplayMode(
 	g_1463588 = 0;
 	g_14661a0 = 0;
 	g_14635a4 = (8 - g_14650e4) * 100 + (8 - g_1463581) * 10 + (8 - g_1464fc4);
-	mask = (((1 << (7 - g_1464fc4)) - 1) << g_1464fbc) + (((1 << (7 - g_1463581)) - 1) << g_1463578) +
-		   (((1 << (7 - g_14650e4)) - 1) << g_1463579);
+	mask = (((1 << (7 - g_1464fc4)) - 1) << dd_BlueShift) + (((1 << (7 - g_1463581)) - 1) << dd_GreenShift) +
+		   (((1 << (7 - g_14650e4)) - 1) << dd_RedShift);
 	dd_HalfMaskPair = (mask << 16) | mask;
 	dd_HalfMaskHigh = mask | 0xffff0000;
 	d3_ClearSoftwareViewport(0, 0, 0, 0);
