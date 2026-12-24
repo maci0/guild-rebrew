@@ -108,7 +108,7 @@ EXPECTED = {
             ("GOLDDE", "0x004bb810"),
         ]
     },
-    "DieGildeAddOn/game/hp_UpdateProdSetting.c": {
+    "DieGildeAddOn/windows/hp.c": {
         "ls_FreeProdNodes": [
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
@@ -127,8 +127,6 @@ EXPECTED = {
             ("GOLDDETL", "0x005964a0"),
             ("GOLDDE", "0x005a84d0"),
         ],
-    },
-    "DieGildeAddOn/game/hp_prod_setting_lookup.c": {
         "hp_FindProdSettingNode": [
             ("GOLD", "0x005a8600"),
             ("GOLDTL", "0x005b1a80"),
@@ -146,6 +144,12 @@ EXPECTED = {
             ("GOLDTL", "0x005b1e40"),
             ("GOLDDETL", "0x00596840"),
             ("GOLDDE", "0x005a8870"),
+        ],
+        "hp_SetProdSettingScale": [
+            ("GOLD", "0x005a8a50"),
+            ("GOLDTL", "0x005b1ed0"),
+            ("GOLDDETL", "0x005968d0"),
+            ("GOLDDE", "0x005a8900"),
         ],
     },
     "DieGildeAddOn/game/main_InitRuntime.c": {
@@ -191,14 +195,6 @@ EXPECTED = {
         "d3_UpdateParticleTimeAndAlpha": [
             ("GOLD", "0x0040f4f0"),
             ("GOLDDE", "0x0040f4f0"),
-        ]
-    },
-    "DieGildeAddOn/game/hp_SetProdSettingScale.c": {
-        "hp_SetProdSettingScale": [
-            ("GOLD", "0x005a8a50"),
-            ("GOLDTL", "0x005b1ed0"),
-            ("GOLDDETL", "0x005968d0"),
-            ("GOLDDE", "0x005a8900"),
         ]
     },
     "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {

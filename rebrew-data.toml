@@ -582,10 +582,11 @@ name = "flt_100_0"
 kind = "GLOBAL"
 type = "float"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:49+00:00"
 size = 4
-status = "DISPLACED"
+storage_kind = "literal"
+link_symbol = "__real@42c80000"
 
 ["GOLD.0x005ebb40".verification]
 status = "DISPLACED"
@@ -5445,8 +5446,10 @@ kind = "GLOBAL"
 type = "float"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-24T23:38:16+00:00"
 size = 4
+storage_kind = "literal"
+link_symbol = "__real@42c80000"
 
 ["GOLDTL.0x00662cf8".verification]
 status = "DISPLACED"
@@ -24020,16 +24023,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x006f26c0"]
 name = "hp_ProdEntryList"
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 note = "Existing reconstructed g_774a78 spelling, original identifier unknown. List-head DIR32 proven by shared lookup and other HP_PROD_ENTRY-pointer users. Identity only in virtual .data tail; complete allocation, backing, type and storage owner withheld. No new C storage or library provider. Evidence: .scratch/goal89-tu-wrapper/shared-proof.json."
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:35+00:00"
 storage_kind = "object"
 type = "HP_PROD_ENTRY *"
 size = 4
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
 
 ["GOLD.0x006f26c0".verification]
 status = "DISPLACED"
@@ -24575,13 +24578,14 @@ name = "d3dx_DispatchTableBeforeAsmParse"
 ["GOLDTL.0x006628a0"]
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-08T15:59:07+00:00"
+updated_at = "2026-12-24T23:38:18+00:00"
 type = "float"
 name = "flt_1_0"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (54 of 55 .c files)."
 size = 4
 storage_kind = "literal"
+link_symbol = "__real@3f800000"
 
 ["GOLDTL.0x006628a0".verification]
 status = "DISPLACED"
@@ -27499,13 +27503,14 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "HP_PROD_ENTRY *"
 name = "hp_ProdEntryList"
 section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 note = "Type conflict canonicalized: majority .c declaration 'HP_PROD_ENTRY *' (4 of 5 .c files)."
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:06+00:00"
 size = 4
 kind = "DATA"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+storage_kind = "object"
 
 ["GOLDTL.0x00774a78".verification]
 status = "DISPLACED"
@@ -32921,8 +32926,9 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T15:59:30+00:00"
+updated_at = "2026-12-24T23:38:36+00:00"
 storage_kind = "literal"
+link_symbol = "__real@3f800000"
 
 ["GOLDDETL.0x006157c8"]
 kind = "GLOBAL"
@@ -34986,7 +34992,9 @@ type = "float"
 section = ".rdata"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-24T23:38:33+00:00"
+storage_kind = "literal"
+link_symbol = "__real@42c80000"
 
 ["GOLDDETL.0x0078c7f8"]
 kind = "GLOBAL"
@@ -36459,12 +36467,13 @@ storage_kind = "object"
 kind = "GLOBAL"
 name = "hp_ProdEntryList"
 type = "HP_PROD_ENTRY *"
-section = ".data"
+section = ".bss"
 size = 4
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:21+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x0071dba0"]
 kind = "GLOBAL"
@@ -42825,7 +42834,9 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-24T23:38:11+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDTL.0x0067d67c"]
 type = "char[6]"
@@ -53311,9 +53322,10 @@ type = "float"
 name = "flt_inv_32767"
 size = 4
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:43+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLD.0x005eb8f8".verification]
 status = "DISPLACED"
@@ -62889,7 +62901,9 @@ name = "flt_inv_32767"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-24T23:38:27+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDDETL.0x00627e84"]
 type = "char[6]"
@@ -68217,8 +68231,10 @@ name = "hp_SpecialProdEntries"
 size = 63
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:03+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:37:39+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+storage_kind = "object"
 
 ["GOLD.0x005eed94".verification]
 status = "DISPLACED"
@@ -88617,8 +88633,10 @@ name = "hp_SpecialProdEntries"
 size = 63
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:53:57+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:38:08+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+storage_kind = "object"
 
 ["GOLDTL.0x006660d4"]
 type = "float"
@@ -101511,8 +101529,10 @@ name = "hp_SpecialProdEntries"
 size = 63
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:38:24+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+storage_kind = "object"
 
 ["GOLDDETL.0x00618f64"]
 type = "float"
@@ -129458,16 +129478,17 @@ section = ".data"
 kind = "STRING"
 
 ["GOLD.0x0062c284"]
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:37:46+00:00"
 section = ".data"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+link_symbol = "??_C@_0BC@JHLJ@hp_AddProdSetting?$AA@"
 
 ["GOLD.0x0062c284".verification]
 status = "DISPLACED"
@@ -129478,28 +129499,30 @@ built_va = "0x1cf0428"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x006ab3f4"]
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:13+00:00"
 section = ".data"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+link_symbol = "??_C@_0BC@JHLJ@hp_AddProdSetting?$AA@"
 
 ["GOLDDETL.0x0065553c"]
-file = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 name = "str_hp_AddProdSetting"
 kind = "DATA"
 type = "char[18]"
 storage_kind = "literal"
 size = 18
-updated_by = "rehome"
-updated_at = "2026-12-24T18:19:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-24T23:38:30+00:00"
 section = ".data"
-moved_from = "src/Develop/Units/m_alloc/hp_prod_settings.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_prod_settings.c"
+link_symbol = "??_C@_0BC@JHLJ@hp_AddProdSetting?$AA@"
 
 ["GOLD.0x005fcde0"]
 file = "src/Develop/Units/d3/d3s_CreateCache.c"
@@ -142578,7 +142601,9 @@ type = "float"
 size = 4
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:13+00:00"
+updated_at = "2026-12-24T23:37:58+00:00"
+storage_kind = "literal"
+link_symbol = "__real@38000100"
 
 ["GOLDDE.0x005eb900"]
 name = "dbl_0_001"
@@ -142992,7 +143017,9 @@ size = 4
 section = ".rdata"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:04+00:00"
+storage_kind = "literal"
+link_symbol = "__real@42c80000"
 
 ["GOLDDE.0x005ebb58"]
 name = "str_space"
@@ -144189,8 +144216,10 @@ type = "const GM_RECIPE_ENTRY[3]"
 size = 63
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-24T21:54:16+00:00"
-file = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+updated_at = "2026-12-24T23:37:56+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
+moved_from = "src/Develop/DieGildeAddOn/game/hp_UpdateProdSetting.c"
+storage_kind = "object"
 
 ["GOLDDE.0x005eede4"]
 name = "flt_650_0"
@@ -153478,7 +153507,8 @@ section = ".data"
 kind = "DATA"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:38:01+00:00"
+link_symbol = "??_C@_0BC@JHLJ@hp_AddProdSetting?$AA@"
 
 ["GOLDDE.0x0062c2ac"]
 name = "str_NACHRICHTEN_HS_46"
@@ -158406,11 +158436,12 @@ updated_at = "2026-12-22T13:02:14+00:00"
 name = "hp_ProdEntryList"
 type = "HP_PROD_ENTRY *"
 size = 4
-section = ".data"
+section = ".bss"
 kind = "GLOBAL"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-24T23:37:53+00:00"
+file = "src/Develop/DieGildeAddOn/windows/hp.c"
 
 ["GOLDDE.0x006f26c8"]
 name = "io_MessageFormatBuf"
