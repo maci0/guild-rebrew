@@ -151,13 +151,13 @@ L_65:
 						goto L_400;
 					}
 				}
+				y++;
 				lr += dlr;
 				lg += dlg;
 				lb += dlb;
 				rr += drr;
 				rg += drg;
 				rb += drb;
-				y++;
 				if (y < height) {
 					goto L_330;
 				}
