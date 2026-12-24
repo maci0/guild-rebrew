@@ -32,6 +32,13 @@ int d3_CollectUnusedSceneObjects(char*, int*);
 int sprintf(char*, const char*, ...);
 char* strupr(char*);
 
+/* Stamps the message with the current game time. */
+__inline static void amt_SetMessageTime(char* event)
+{
+	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
+	event[0x36] = 2;
+}
+
 /* ADDRESS: GOLDTL 0x004a4d90 */
 /* ADDRESS: GOLDDETL 0x00493790 */
 /* ADDRESS: GOLD 0x004a5320 */
@@ -45,54 +52,49 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 
 	int site_object;
 	int group_variant;
-	int path_found;
-	int building_index;
-	char* prototype_name;
-	int actor_id;
-	int building_type;
 
-	if (*building_spec == 5) {
-		if (*site_spec == 12) {
-			site_object = *(unsigned int*) (site_spec + 4);
-			strcpy(buildingName, "gb_");
-			strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
-			_strupr(buildingName + 2);
-			group_variant = 0;
-			for (;;) {
-				if (group_variant) {
-					sprintf(path, "%sgebaeude/*%s_%c.ogr", d3_GroupsPath, buildingName, (char) (group_variant + '@'));
-				}
-				else {
-					sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, buildingName);
-				}
-				path_found = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
-				if (path_found) {
-					break;
-				}
-				if (group_variant) {
-					building_index = *(int*) (building_spec + 4);
-					prototype_name = (char*) lpGebaeudePROT + building_index;
-					prototype_name += building_index * 588 + 1;
-					sprintf(buildingName, "amt_ExecGebaeudeBauen(): Keine Group f\xfcr %s gefunden", prototype_name);
-					return 0;
-				}
-				group_variant = 1;
-			}
-			sprintf(event + 0x9c, str_fmt_s, path);
-			actor_id = *(unsigned int*) (actor + 4);
-			((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = actor_id;
-			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
-			((HE_MESSAGE_0D*) event)->f_58 = actor_id;
-			building_type = *(unsigned int*) (building_spec + 4);
-			((HE_MESSAGE_0D*) event)->f_5c = building_type;
-			event[0x36] = 2;
-			event[4] = 13;
-			((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(actor, building_type);
-			d3_GetObjectWorldPosition(event + 0x80, site_object);
-			d3_ComputeObjectYawToTarget((float*) (event + 0x90), site_object);
-			cm_SendCopyEntityData((int) event);
-			return 1;
-		}
+	if (*building_spec != 5) {
+		return 0;
 	}
+	if (*site_spec != 12) {
+		return 0;
+	}
+	site_object = *(unsigned int*) (site_spec + 4);
+	strcpy(buildingName, "gb_");
+	strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
+	_strupr(buildingName + 2);
+	group_variant = 0;
+	while (1) {
+		if (group_variant) {
+			sprintf(path, "%sgebaeude/*%s_%c.ogr", d3_GroupsPath, buildingName, (char) (group_variant + '@'));
+		}
+		else {
+			sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, buildingName);
+		}
+		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath)) {
+			sprintf(event + 0x9c, str_fmt_s, path);
+			break;
+		}
+		if (group_variant != 0) {
+			goto no_group;
+		}
+		group_variant = 1;
+	}
+	event[4] = 13;
+	((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = *(int*) (actor + 4);
+	amt_SetMessageTime(event);
+	((HE_MESSAGE_0D*) event)->f_58 = *(int*) (actor + 4);
+	((HE_MESSAGE_0D*) event)->f_5c = *(int*) (building_spec + 4);
+	((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(actor, *(int*) (building_spec + 4));
+	d3_GetObjectWorldPosition(event + 0x80, site_object);
+	d3_ComputeObjectYawToTarget((float*) (event + 0x90), site_object);
+	cm_SendCopyEntityData((int) event);
+	return 1;
+no_group:
+	sprintf(
+		buildingName,
+		"amt_ExecGebaeudeBauen(): Keine Group f\xfcr %s gefunden",
+		((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1)
+	);
 	return 0;
 }

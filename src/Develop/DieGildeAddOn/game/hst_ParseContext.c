@@ -31,11 +31,8 @@ int hst_ParseContext(char* line, int* arg, int* out)
 	text = line;
 	id = -1;
 	sel = 4;
-	if (text == 0) {
-		goto fail;
-	}
-	if (arg == 0) {
-		goto fail;
+	if (text == 0 || arg == 0) {
+		return 0;
 	}
 	for (i = 0, t = HST_SELECTOR_NAMES; (int) t < (int) (HST_SELECTOR_NAMES + 15); t += 5, i++) {
 		if (*(int*) text == *(int*) t) {
@@ -82,42 +79,33 @@ int hst_ParseContext(char* line, int* arg, int* out)
 #endif
 	if (sel != 4) {
 		if (out == 0 || *out == 0) {
-			goto wrong_group;
+			sprintf(buf, "hst_ParseContext() failed: Wrong group reference");
+			return 0;
 		}
 		buf[0] = text[5];
 		id = atoi(buf);
 		text += 6;
-		if (id >= 0 && id < 8) {
-			goto lookup;
+		if (id < 0 || id >= 8) {
+			sprintf(buf, "hst_ParseContext() failed: Wrong slot reference %i", id);
+			return 0;
 		}
-		sprintf(buf, "hst_ParseContext() failed: Wrong slot reference %i", id);
-		return 0;
-	wrong_group:
-		sprintf(buf, "hst_ParseContext() failed: Wrong group reference");
-	fail:
-		return 0;
 	}
-lookup:
 	if (sel == 1) {
 		index = out[id * 2 + 2];
 	}
 	else {
 		text += 1;
-		index = 0;
-		for (t = hst_ContextNames[0]; (int) t < (int) (hst_ContextNames + 15); t += 0x40, index++) {
-			if (memcmp(text, t, strlen(t)) == 0) {
-				goto found;
+		for (index = 0; index < 15; index++) {
+			if (memcmp(text, hst_ContextNames[index], strlen(hst_ContextNames[index])) == 0) {
+				text += strlen(hst_ContextNames[index]);
+				if (sel == 0) {
+					out[id * 2 + 2] = index;
+				}
+				break;
 			}
 		}
-		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
-		return 0;
-	found:
-		text += strlen(hst_ContextNames[index]);
-		if (sel == 0) {
-			out[id * 2 + 2] = index;
-		}
 	}
-	if (index >= 0xf) {
+	if (index >= 15) {
 		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
 		return 0;
 	}

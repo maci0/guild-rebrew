@@ -1,7 +1,5 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/shp_shape_header.h"
-extern int d2_CurrentFont;
-extern int d2_MouseX;
 #if defined(REBREW_GOLD)
 extern char * d2_Controls;
 extern int d2_CurrentElementId;
@@ -623,36 +621,6 @@ int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b
 int sprintf(char* buf, const char* fmt, ...);
 char* itoa(int value, char* buf, int radix);
 
-/* Native frame image; member offsets are the native frame offsets. The
- * unions are native's own scratch reuse, not extra members. */
-typedef struct {
-	union {
-		struct {
-			char v00, v01, v02, v03;
-		} b;
-		int idx;
-		float fl;
-	} w0;
-	int v04;
-	union {
-		int i;
-		float f;
-	} w8;
-	union {
-		float f;
-		int i;
-	} wc;
-	int v10, v14;
-	float v18;
-	int v1c, v20, v24, v28, v2c, v30, v34, v38;
-	char v3c[0x20];
-	char buf[0x200];
-} D2_GAUGE_DRAW_FRAME;
-
-#define GLYPH_W(p) (*(unsigned short*) ((char*) (p) + 2))
-#define GLYPH_H(p) (*(unsigned short*) ((char*) (p) + 6))
-#define H3 ((char*) f.v1c)
-#define H6 ((char*) f.v28)
 #define FLD(base, off) (*(int*) ((char*) (base) + (off)))
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -664,541 +632,494 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #if defined(REBREW_GOLDDETL)
 /* German operands paired with the native TL body; raw ones have no GOLDDETL
  * owner yet. */
+#define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
+#define d2_MouseX (*(int*) 0xfb66e0)
 #define str_67d43c "%i%%"
 #define str_67d444 ((char*) "%i")
 #endif
-	D2_GAUGE_DRAW_FRAME f;
-	int* e;
-	int* b;
-	char* fuell_kachel_tl;
-	char* ende_form_tl;
-	char* bank_handle;
+#define SURF ((int*) surface)
+	typedef struct {
+		unsigned short unk_00;
+		unsigned short w;
+		unsigned short unk_04;
+		unsigned short h;
+	} D2_GAUGE_GLYPH;
+	int page;
+	int min;
+	int max;
+	int value;
+	int flags;
+	D2_GAUGE_GLYPH* arrow;
+	D2_GAUGE_GLYPH* knob;
+	D2_GAUGE_GLYPH* cap;
+	D2_GAUGE_GLYPH* tile;
+	char* bank;
+	D2_CONTROL_TL* e;
+	int left;
+	int right;
+	int i;
 	int n;
-	int x;
-	int y;
-	float ratio;
+	int pos;
+	int tx;
+	int ty;
+	int mx;
+	int quad;
+	int width;
+	float total;
+	float fill;
+	float limit;
+	double ratio;
+	char* text;
+	unsigned char align;
+	struct {
+		unsigned char r;
+		unsigned char g;
+		unsigned char b;
+	} col;
+	char num[0x20];
+	char buf[0x200];
 
-	e = (int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[slotIndex]);
-	bank_handle = (char*) *(int*) (&(*(D2_CONTROL_TL*) e).data);
-	f.v34 = 0;
-	f.v2c = 0;
-	f.v14 = (int) bank_handle;
-	fuell_kachel_tl = d2_GetBankEntry(bank_handle, 1);
-	ende_form_tl = d2_GetBankEntry(bank_handle, 0);
-	f.v1c = (int) d2_GetBankEntry(bank_handle, 3);
-	f.v28 = (int) d2_GetBankEntry(bank_handle, 6);
-	f.v30 = (*(D2_CONTROL_TL*) e).payload.fields.value_08c;
-	f.v10 = (*(D2_CONTROL_TL*) e).payload.fields.value_094;
-	f.v24 = (*(D2_CONTROL_TL*) e).payload.fields.value_09c;
-	f.v38 = (*(D2_CONTROL_TL*) e).payload.fields.value_090;
-	f.v20 = (*(D2_CONTROL_TL*) e).payload.fields.value_098;
-	f.w8.i = f.v10 - f.v38;
-	if (!f.w8.i) {
-		f.wc.f = f.v38;
-		f.v18 = f.wc.f;
+	e = &((D2_CONTROL_TL*) d2_Controls)[slotIndex];
+	left = 0;
+	right = 0;
+	bank = (char*) e->data;
+	tile = (D2_GAUGE_GLYPH*) d2_GetBankEntry(bank, 1);
+	cap = (D2_GAUGE_GLYPH*) d2_GetBankEntry(bank, 0);
+	knob = (D2_GAUGE_GLYPH*) d2_GetBankEntry(bank, 3);
+	arrow = (D2_GAUGE_GLYPH*) d2_GetBankEntry(bank, 6);
+	value = e->payload.fields.value_08c;
+	max = e->payload.fields.value_094;
+	flags = e->payload.fields.value_098;
+	min = e->payload.fields.value_090;
+	page = e->payload.fields.value_09c;
+	if (max - min == 0) {
+		limit = (float) min;
+		fill = limit;
 	}
 	else {
-		ratio = (float) f.v24 / (float) f.w8.i;
-		f.w8.i = f.v30 - f.v38;
-		f.v18 = (float) f.w8.i * ratio;
-		f.w8.i = (*(D2_CONTROL_TL*) e).payload.fields.value_0a0 - f.v38;
-		f.wc.f = (float) f.w8.i * ratio;
+		ratio = (float) page / (max - min);
+		fill = (float) ((value - min) * ratio);
+		limit = (float) ((e->payload.fields.value_0a0 - min) * ratio);
 	}
-	if (f.v18 > flt_0_0 && f.v18 < 1.0f) {
-		f.v18 = 1.0f;
+	if (fill > 0.0f && fill < 1.0f) {
+		fill = 1.0f;
 	}
-	if (f.wc.f > flt_0_0 && f.wc.f < 1.0f) {
-		f.wc.f = 1.0f;
+	if (limit > 0.0f && limit < 1.0f) {
+		limit = 1.0f;
 	}
 
-	if (f.v20 & 2) {
-		b = (int*) surface;
-
+	if (flags & 2) {
 		/* 0x467a69: bar frame */
-		d2_SetClipRect(
-			(*(D2_CONTROL_TL*) e).x,
-			b[0xc],
-			(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-			b[0xe]
-		);
+		d2_SetClipRect(e->x, SURF[0xc], e->x + cap->w + page, SURF[0xe]);
 
 		/* 0x467a90: fill run of the value bar */
-		f.w8.f = f.v24;
-		if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
-			f.w0.idx = GLYPH_W(fuell_kachel_tl);
-			n = (f.w8.f / (float) f.w0.idx + 1.0f);
-			d2_SharedTempX = n;
-			if (f.v38 == f.v10) {
+		total = (float) page;
+		if (total - fill > 0.0f && !(flags & 8)) {
+			d2_SharedTempX = (int) (total / tile->w + 1.0f);
+			if (max == min) {
 				d2_SharedTempX = 1;
 			}
-			if ((*(D2_CONTROL_TL*) e).disabled) {
-				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-					d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
+			if (e->disabled) {
+				for (i = 0; i < d2_SharedTempX; i++) {
+					d2_DrawDimmedSpriteFrame(
+						e->x + cap->w + tile->w * i,
+						e->y + (knob->h - tile->h) / 2,
+						surface,
+						bank,
+						1
+					);
 				}
 			}
 			else {
-				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
+				for (i = 0; i < d2_SharedTempX; i++) {
+					d2_DrawSpriteFromSet(
+						e->x + cap->w + tile->w * i,
+						e->y + (knob->h - tile->h) / 2,
+						surface,
+						bank,
+						1
+					);
 				}
 			}
 		}
 
-		/* 0x467bc2: bar end marks, or the label colour gradient */
-		if (!(f.v20 & 0x400)) {
-			/* 0x467bcf: the end mark of the fill run */
-			if (f.v20 & 0x10) {
-				if (f.wc.f > 0.0f) {
-					f.w8.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
-					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], ((float) f.w8.i + f.wc.f), b[0xe]);
-					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.wc.f / (float) f.w8.i + 1.0f);
-					d2_SharedTempX = n;
-					for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-						d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 4);
-					}
-
-					/* Bar frame of the fill run. */
-					d2_SetClipRect(
-						(*(D2_CONTROL_TL*) e).x,
-						b[0xc],
-						(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-						b[0xe]
+		if (!(flags & 0x400)) {
+			/* 0x467bcf: the limit run */
+			if ((flags & 0x10) && limit > 0.0f) {
+				d2_SetClipRect(e->x, SURF[0xc], (int) (e->x + cap->w + limit), SURF[0xe]);
+				d2_SharedTempX = (int) (limit / tile->w + 1.0f);
+				for (i = 0; i < d2_SharedTempX; i++) {
+					d2_DrawSpriteFromSet(
+						e->x + cap->w + tile->w * i,
+						e->y + (knob->h - tile->h) / 2,
+						surface,
+						bank,
+						4
 					);
 				}
+				d2_SetClipRect(e->x, SURF[0xc], e->x + cap->w + page, SURF[0xe]);
 			}
 
-			if (f.v18 > 0.0f) {
-				/* 0x467cce: filled part, no tick offset */
-				if (!(f.v20 & 8)) {
-					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
-					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
-					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.v18 / (float) f.w8.i + 1.0f);
-					d2_SharedTempX = n;
-					if ((*(D2_CONTROL_TL*) e).disabled) {
-						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 2);
-						}
-					}
-					else {
-						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 2);
-						}
-					}
+			if (fill > 0.0f) {
+				/* 0x467cee: filled part */
+				if (!(flags & 8)) {
 					d2_SetClipRect(
-						(*(D2_CONTROL_TL*) e).x,
-						b[0xc],
-						(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-						b[0xe]
+						e->x + cap->w,
+						SURF[0xc],
+						(int) (e->x + cap->w + fill),
+						SURF[0xe]
 					);
-				}
-				/* 0x467e39: filled part with the tick offset */
-				else {
-					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
-					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
-					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.v18 / (float) f.w8.i + 1.0f);
-					d2_SharedTempX = n;
-					if ((*(D2_CONTROL_TL*) e).disabled) {
-						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
+					d2_SharedTempX = (int) (fill / tile->w + 1.0f);
+					if (e->disabled) {
+						for (i = 0; i < d2_SharedTempX; i++) {
+							d2_DrawDimmedSpriteFrame(
+								e->x + cap->w + tile->w * i,
+								e->y + (knob->h - tile->h) / 2,
+								surface,
+								bank,
+								2
+							);
 						}
 					}
 					else {
-						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 1);
+						for (i = 0; i < d2_SharedTempX; i++) {
+							d2_DrawSpriteFromSet(
+								e->x + cap->w + tile->w * i,
+								e->y + (knob->h - tile->h) / 2,
+								surface,
+								bank,
+								2
+							);
+						}
+					}
+					d2_SetClipRect(e->x, SURF[0xc], e->x + cap->w + page, SURF[0xe]);
+				}
+				/* 0x467e39: filled part without a rest run */
+				else {
+					d2_SetClipRect(
+						e->x + cap->w,
+						SURF[0xc],
+						(int) (e->x + cap->w + fill),
+						SURF[0xe]
+					);
+					d2_SharedTempX = (int) (fill / tile->w + 1.0f);
+					if (e->disabled) {
+						for (i = 0; i < d2_SharedTempX; i++) {
+							d2_DrawDimmedSpriteFrame(
+								e->x + cap->w + tile->w * i,
+								e->y + (knob->h - tile->h) / 2,
+								surface,
+								bank,
+								1
+							);
+						}
+					}
+					else {
+						for (i = 0; i < d2_SharedTempX; i++) {
+							d2_DrawSpriteFromSet(
+								e->x + cap->w + tile->w * i,
+								e->y + (knob->h - tile->h) / 2,
+								surface,
+								bank,
+								1
+							);
 						}
 					}
 				}
 			}
 
 			/* 0x467f5c: closing rect of the bar frame */
-			d2_SetClipRect(
-				(*(D2_CONTROL_TL*) e).x,
-				b[0xc],
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) * 2 + f.v24,
-				b[0xe]
-			);
+			d2_SetClipRect(e->x, SURF[0xc], e->x + cap->w * 2 + page, SURF[0xe]);
 		}
 		else {
-			/* 0x467f7d: label colour gradient */
+			float ratio;
 			d2_PackColorForPixelFormat(0xff, 0x80, 0);
-			ratio = f.v18 / f.w8.f * 2.0f;
+			ratio = fill / total * 2.0f;
 			if (ratio < 1.0) {
-				f.w0.b.v00 = 0xc4 - (int) (-24.0f * ratio);
-				f.w0.b.v01 = (int) (220.0f * ratio);
-				f.w0.b.v02 = (int) (flt_0_0 * ratio);
+				col.r = 0xc4 - (int) (-24.0f * ratio);
+				col.g = (int) (220.0f * ratio);
+				col.b = (int) (0.0f * ratio);
 			}
 			else {
-				f.w0.b.v00 = 0xdc - (int) ((ratio - 1.0) * 194.0);
-				f.w0.b.v01 = 0xdc - (int) ((ratio - 1.0) * 135.0);
-				f.w0.b.v02 = (int) ((ratio - 1.0) * 0.0);
+				col.r = 0xdc - (int) ((ratio - 1.0) * 194.0);
+				col.g = 0xdc - (int) ((ratio - 1.0) * 135.0);
+				col.b = (int) ((ratio - 1.0) * 0.0);
 			}
-			d2_SetActiveTextColor(f.w0.b.v00, f.w0.b.v01, f.w0.b.v02);
+			d2_SetActiveTextColor(col.r, col.g, col.b);
 
-			/* 0x46802e: label bitmap clipped into the bar rect */
-			n = d2_QueueTexturedQuad(
-				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2,
-				(*(D2_CONTROL_TL*) e).width,
-				(*(D2_CONTROL_TL*) e).height,
+			/* 0x46802e: background quad, then the filled part */
+			quad = d2_QueueTexturedQuad(
+				e->x,
+				e->y + (knob->h - tile->h) / 2,
+				e->width,
+				e->height,
 				(int) d2_WhiteSurface->surface,
 				0
 			);
-			if (n) {
-				d2_SetQuadVertexColor((int*) n, 1, 1, 1);
+			if (quad) {
+				d2_SetQuadVertexColor((int*) quad, 1, 1, 1);
 			}
-			f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
-			d2_SetClipRect(f.wc.i, ((int*) surface)[0xc], ((float) f.wc.i + f.v18), ((int*) surface)[0xe]);
-
-			/* 0x4680b3: clamped label bitmap */
-			n = d2_QueueTexturedQuad(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl),
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2,
-				f.v18,
-				(*(D2_CONTROL_TL*) e).height,
+			d2_SetClipRect(
+				e->x + cap->w,
+				SURF[0xc],
+				(int) (e->x + cap->w + fill),
+				SURF[0xe]
+			);
+			quad = d2_QueueTexturedQuad(
+				e->x + cap->w,
+				e->y + (knob->h - tile->h) / 2,
+				(int) fill,
+				e->height,
 				(int) d2_WhiteSurface->surface,
 				0
 			);
-			if (n) {
-				d2_SetQuadVertexColor((int*) n, f.w0.b.v00, f.w0.b.v01, f.w0.b.v02);
+			if (quad) {
+				d2_SetQuadVertexColor((int*) quad, col.r, col.g, col.b);
 			}
 
 			/* 0x468119: bar rect and tick marks */
-			d2_SetClipRect(
-				(*(D2_CONTROL_TL*) e).x,
-				((int*) surface)[0xc],
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-				((int*) surface)[0xe]
-			);
-			if (!(f.v20 & 8)) {
-				f.wc.i = GLYPH_W(fuell_kachel_tl);
-				f.w8.i = (f.w8.f / (float) f.wc.i + 1.0f);
-				for (f.w0.idx = 0; f.w0.idx < f.w8.i; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
-					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
+			d2_SetClipRect(e->x, SURF[0xc], e->x + cap->w + page, SURF[0xe]);
+			if (!(flags & 8)) {
+				n = (int) (total / tile->w + 1.0f);
+				for (i = 0; i < n; i++) {
+					d2_DrawSpriteFromSet(
+						e->x + cap->w + tile->w * i,
+						e->y + (knob->h - tile->h) / 2,
+						surface,
+						bank,
+						1
+					);
 				}
 			}
 
 			/* 0x4681cc: gauge body rect */
-			d2_SetClipRect(
-				(*(D2_CONTROL_TL*) e).clip_left,
-				(*(D2_CONTROL_TL*) e).clip_top,
-				(*(D2_CONTROL_TL*) e).clip_right,
-				(*(D2_CONTROL_TL*) e).clip_bottom
-			);
-		}
-		if (f.v20 & 0x20) {
-			goto body;
+			d2_SetClipRect(e->clip_left, e->clip_top, e->clip_right, e->clip_bottom);
 		}
 
-		/* 0x4681f0: icon hit test */
-		if (d2_CurrentElementId == (*(D2_CONTROL_TL*) e).value_000 && !(f.v20 & 0x40)) {
-			if ((*(D2_CONTROL_TL*) e).value_050 && FLD((*(D2_CONTROL_TL*) e).value_050, 0x198)) {
-				n = d2_SliderCaptureX;
+		if (!(flags & 0x20)) {
+			/* 0x4681f0: end mark hit test */
+			if (d2_CurrentElementId == e->value_000 && !(flags & 0x40)) {
+				if (e->value_050 && FLD(e->value_050, 0x198)) {
+					mx = d2_SliderCaptureX;
+				}
+				else {
+					mx = d2_MouseX;
+				}
+				if (arrow) {
+					if (mx >= e->x && mx < e->x + arrow->w) {
+						left = 1;
+					}
+					else if (mx >= e->x + e->width - arrow->w && mx < e->x + e->width) {
+						right = 1;
+					}
+				}
+				else {
+					if (mx >= e->x && mx < e->x + knob->w) {
+						left = 1;
+					}
+					else if (mx >= e->x + e->width - knob->w && mx < e->x + e->width) {
+						right = 1;
+					}
+				}
+			}
+			*((char*) e + 0x2ec) = left;
+			*((char*) e + 0x2ed) = right;
+			if (e->value_060) {
+				d2_DrawDimmedSpriteFrame(e->x, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
+				if (!d2_DrawDimmedSpriteFrame(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 5)) {
+					d2_DrawDimmedSpriteFrame(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
+				}
 			}
 			else {
-				n = d2_MouseX;
-			}
-			if (f.v28) {
-				if (n >= (*(D2_CONTROL_TL*) e).x && (*(D2_CONTROL_TL*) e).x + GLYPH_W(H6) > n) {
-					f.v34 = 1;
-				}
-				else if (
-					n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6) &&
-					n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width
-				) {
-					f.v2c = 1;
+				d2_DrawSpriteFromSet(e->x, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
+				if (!d2_DrawSpriteFromSet(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 5)) {
+					d2_DrawSpriteFromSet(e->x + cap->w + page, e->y + (knob->h - cap->h) / 2, surface, bank, 0);
 				}
 			}
-			else {
-				if (n >= (*(D2_CONTROL_TL*) e).x && n < (*(D2_CONTROL_TL*) e).x + GLYPH_W(H3)) {
-					f.v34 = 1;
-				}
-				else if (
-					n >= (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3) &&
-					n < (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width
-				) {
-					f.v2c = 1;
-				}
-			}
-		}
-		*((char*) e + 0x2ec) = f.v34;
-		*((char*) e + 0x2ed) = f.v2c;
-		if ((*(D2_CONTROL_TL*) e).value_060) {
-			d2_DrawDimmedSpriteFrame(
-				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-				surface,
-				(char*) f.v14,
-				0
-			);
-			if (d2_DrawDimmedSpriteFrame(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					5
-				)) {
-				goto ticks;
-			}
-			d2_DrawDimmedSpriteFrame(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-				surface,
-				(char*) f.v14,
-				0
-			);
-		}
-		else {
-			d2_DrawSpriteFromSet(
-				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-				surface,
-				(char*) f.v14,
-				0
-			);
-			if (d2_DrawSpriteFromSet(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					5
-				)) {
-				goto ticks;
-			}
-			d2_DrawSpriteFromSet(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-				surface,
-				(char*) f.v14,
-				0
-			);
-		}
 
-	ticks:
-		/* 0x46843c: end marks */
-		if (f.v34) {
-			if (f.v28) {
-				d2_DrawHighlightSprite(
-					(*(D2_CONTROL_TL*) e).x,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					6
-				);
+			/* 0x46843c: highlighted end marks */
+			if (left) {
+				if (arrow) {
+					d2_DrawHighlightSprite(e->x, e->y + (knob->h - cap->h) / 2, surface, bank, 6);
+				}
+				else {
+					d2_DrawHighlightSprite(e->x, e->y + (knob->h - cap->h) / 2, surface, bank, 3);
+				}
 			}
-			if (!f.v28) {
-				d2_DrawHighlightSprite(
-					(*(D2_CONTROL_TL*) e).x,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					3
-				);
-			}
-		}
-		else if (f.v2c) {
-			d2_SetClipRect(
-				(*(D2_CONTROL_TL*) e).clip_left,
-				(*(D2_CONTROL_TL*) e).clip_top,
-				(*(D2_CONTROL_TL*) e).clip_right,
-				(*(D2_CONTROL_TL*) e).clip_bottom
-			);
-			if (f.v28) {
-				d2_DrawHighlightSprite(
-					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6),
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H6) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					7
-				);
-			}
-			if (!f.v28) {
-				d2_DrawHighlightSprite(
-					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3),
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
-					surface,
-					(char*) f.v14,
-					3
-				);
+			else if (right) {
+				d2_SetClipRect(e->clip_left, e->clip_top, e->clip_right, e->clip_bottom);
+				if (arrow) {
+					d2_DrawHighlightSprite(
+						e->x + e->width - arrow->w,
+						e->y + (arrow->h - cap->h) / 2,
+						surface,
+						bank,
+						7
+					);
+				}
+				else {
+					n = cap->h;
+					d2_DrawHighlightSprite(
+						e->x + e->width - knob->w,
+						e->y + (knob->h - n) / 2,
+						surface,
+						bank,
+						3
+					);
+				}
 			}
 		}
 
-	body:
-		/* 0x468554: label text */
-		if (!(f.v20 & 0x48)) {
-			f.v28 = f.v18;
-			d2_DrawSpriteFromSet(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - GLYPH_W(H3) / 2 + f.v28,
-				(*(D2_CONTROL_TL*) e).y,
-				(int) b,
-				(char*) f.v14,
-				3
-			);
+		/* 0x468554: knob and label text */
+		if (!(flags & 0x48)) {
+			pos = (int) fill;
+			d2_DrawSpriteFromSet(e->x + (cap->w - knob->w / 2 + pos), e->y, surface, bank, 3);
 			if (*((char*) e + 0xe8)) {
-				d2_GetValueGaugeStepLabel(slotIndex, f.v30, f.buf);
-				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
-				f.v2c = GLYPH_W(H3);
+				d2_GetValueGaugeStepLabel(slotIndex, value, buf);
+				if (e->font) {
+					d2_SelectFont(e->font);
+				}
+				else {
+					d2_SelectFont(d2_DefaultFont + 1);
+				}
 				d2_DrawWordWrappedText(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - f.v2c / 2 + f.v28,
-					(*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 1,
-					GLYPH_W(H3),
-					GLYPH_H(H3),
-					(int) b,
-					(int) f.buf,
+					e->x + (cap->w - knob->w / 2 + pos),
+					e->y + knob->h / 2 - d2_FontHeight / 2 + 1,
+					knob->w,
+					knob->h,
+					surface,
+					(int) buf,
 					8
 				);
 			}
 			else {
-				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
-				f.v2c = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - GLYPH_W(H3) / 2 + f.v28;
-				f.v28 = (*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 2;
-				if (f.v20 & 0x1000) {
-					sprintf(f.buf, str_67d43c, f.v30);
-				}
-				else if (f.v20 & 0x800) {
-					sprintf(f.buf, str_67d43c, (int) ((float) f.v30 * 100.0f / (float) f.v10 + 0.5));
+				if (e->font) {
+					d2_SelectFont(e->font);
 				}
 				else {
-					sprintf(f.buf, str_67d444, f.v30);
+					d2_SelectFont(d2_DefaultFont + 1);
 				}
-				d2_DrawWordWrappedText(f.v2c, f.v28, GLYPH_W(H3), GLYPH_H(H3), (int) b, (int) f.buf, 8);
+				tx = e->x + (cap->w - knob->w / 2 + pos);
+				ty = e->y + knob->h / 2 - d2_FontHeight / 2 + 2;
+				if (flags & 0x1000) {
+					sprintf(buf, str_67d43c, value);
+				}
+				else if (flags & 0x800) {
+					sprintf(buf, str_67d43c, (int) (value * 100.0f / max + 0.5));
+				}
+				else {
+					sprintf(buf, str_67d444, value);
+				}
+				d2_DrawWordWrappedText(tx, ty, knob->w, knob->h, surface, (int) buf, 8);
 			}
 		}
 
-		/* 0x468700: icon block */
-		if (f.v20 & 0x04) {
-			d2_SetClipRect(0, 0, b[1], b[2]);
-			d2_SelectFont(
-				(*(D2_CONTROL_TL*) e).font
-					? (*(D2_CONTROL_TL*) e).font
-					: (*(int*) (&(*(D2_CONTROL_TL*) e).parent) ? FLD(*(int*) (&(*(D2_CONTROL_TL*) e).parent), 0x28c)
-															   : d2_DefaultFont + 1)
-			);
-			if ((*(D2_CONTROL_TL*) e).value_074) {
-				itoa(f.v30, f.v3c, 10);
-				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-				d2_DrawDefaultFontText(
-					(*(D2_CONTROL_TL*) e).x + (int) f.v18,
-					(*(D2_CONTROL_TL*) e).y - 0x10,
-					(int) b,
-					f.v3c,
-					0
-				);
+		/* 0x468700: value, minimum and maximum numbers */
+		if (flags & 4) {
+			d2_SetClipRect(0, 0, SURF[1], SURF[2]);
+			if (e->font) {
+				d2_SelectFont(e->font);
 			}
-			sprintf(f.v3c, str_67d444, f.v38);
-			n = (d2_FontHeight - GLYPH_H(ende_form_tl)) / 2 - 1;
-			d2_DrawDefaultFontText(
-				(*(D2_CONTROL_TL*) e).x - d2_MeasureTextWidth(f.v3c, d2_CurrentFont) - 4,
-				(*(D2_CONTROL_TL*) e).y - n,
-				(int) b,
-				f.v3c,
-				0
-			);
-			sprintf(f.v3c, str_67d444, f.v10);
-			d2_DrawDefaultFontText(
-				(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width + 4,
-				(*(D2_CONTROL_TL*) e).y - n,
-				(int) b,
-				f.v3c,
-				0
-			);
+			else if (e->parent) {
+				d2_SelectFont(FLD(e->parent, 0x28c));
+			}
+			else {
+				d2_SelectFont(d2_DefaultFont + 1);
+			}
+			if (e->value_074) {
+				itoa(value, num, 10);
+				d2_SetClipRect(0, 0, *(int*) &d2_ViewportWidth, *(int*) &d2_ScreenHeight);
+				d2_DrawDefaultFontText(e->x + (int) fill, e->y - 0x10, surface, num, 0);
+			}
+			sprintf(num, str_67d444, min);
+			n = (d2_FontHeight - cap->h) / 2 - 1;
+			d2_DrawDefaultFontText(e->x - d2_MeasureTextWidth(num, d2_CurrentFont) - 4, e->y - n, surface, num, 0);
+			sprintf(num, str_67d444, max);
+			d2_DrawDefaultFontText(e->x + e->width + 4, e->y - n, surface, num, 0);
 		}
 
 		/* 0x46882f: trailing text of the element */
-		if (*((char*) e + 0xa8)) {
-			d2_SetClipRect(0, 0, FLD(b, 4), FLD(b, 8));
-			/* Four pending pushes make 0x46884f the v10 scratch, not flags. */
-			d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
-			x = (*(D2_CONTROL_TL*) e).x;
-			y = (*(D2_CONTROL_TL*) e).y - 0xd;
-			n = 8;
-			if (f.v20 & 0x80) {
-				x = (*(D2_CONTROL_TL*) e).x - d2_MeasureTextWidth((char*) e + 0xa8, d2_DefaultFont) - 0x18;
-				y = (*(D2_CONTROL_TL*) e).y;
-				n = 0x10;
+		text = (char*) e + 0xa8;
+		if (*text) {
+			align = 8;
+			d2_SetClipRect(0, 0, SURF[1], SURF[2]);
+			if (e->font) {
+				d2_SelectFont(e->font);
 			}
-			d2_DrawWordWrappedText(x, y, (*(D2_CONTROL_TL*) e).width, 0x20, (int) b, (int) ((char*) e + 0xa8), n);
-		}
-
-		(*(D2_CONTROL_TL*) e).value_074 = 0;
-		return;
-	}
-
-	if (!(f.v20 & 1)) {
-		(*(D2_CONTROL_TL*) e).value_074 = 0;
-		return;
-	}
-
-	/* 0x4688d7: gauge ends */
-	f.w8.f = f.v24;
-	if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
-		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.w8.f / (float) f.v10 + 1.0f);
-		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(ende_form_tl) + GLYPH_H(fuell_kachel_tl) * (f.w0.idx - 1);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
-			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
+			else {
+				d2_SelectFont(d2_DefaultFont + 1);
+			}
+			tx = e->x;
+			ty = e->y - 0xd;
+			width = e->width;
+			if (flags & 0x80) {
+				width = d2_MeasureTextWidth(text, d2_DefaultFont);
+				tx = e->x - width - 0x18;
+				ty = e->y;
+				align = 0x10;
+			}
+			d2_DrawWordWrappedText(tx, ty, width, 0x20, surface, (int) text, align);
 		}
 	}
-	/* 0x468997: end cap */
-	if ((f.v20 & 0x10) && f.wc.f > 0.0f) {
-		d2_SetClipRect(
-			(*(D2_CONTROL_TL*) e).x,
-			(*(D2_CONTROL_TL*) e).y + GLYPH_H(ende_form_tl),
-			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
-			(*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(ende_form_tl)
-		);
-		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.wc.f / (float) f.v10 + 1.0f);
-		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			f.v10 = GLYPH_H(ende_form_tl);
-			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;
-			y = ((float) (*(D2_CONTROL_TL*) e).height - f.wc.f - (float) f.v10 + (float) f.w8.i);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
-			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 4);
+	else if (flags & 1) {
+		/* 0x4688dc: vertical gauge */
+		total = (float) page;
+		if (total - fill > 0.0f && !(flags & 8)) {
+			d2_SharedTempY = (int) (total / tile->h + 1.0f);
+			for (i = 0; i < d2_SharedTempY; i++) {
+				d2_DrawSpriteFromSet(
+					e->x + (knob->w - tile->w) / 2,
+					e->y + cap->h + tile->h * (i - 1),
+					surface,
+					bank,
+					1
+				);
+			}
 		}
-	}
-	/* 0x468a74 */
-	if (f.v18 > 0.0f) {
-		f.v10 = (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(ende_form_tl);
-		d2_SetClipRect(
-			(*(D2_CONTROL_TL*) e).x,
-			((float) f.v10 - f.v18),
-			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
-			f.v10
-		);
-		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.v18 / (float) f.v10 + 1.0f);
-		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			f.v10 = GLYPH_H(ende_form_tl);
-			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;
-			y = ((float) (*(D2_CONTROL_TL*) e).height - f.v18 - (float) f.v10 + (float) f.w8.i);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
-			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
+		/* 0x468997: the limit run */
+		if ((flags & 0x10) && limit > 0.0f) {
+			d2_SetClipRect(
+				e->x,
+				e->y + cap->h,
+				e->x + e->width,
+				e->y - cap->h + e->height
+			);
+			d2_SharedTempY = (int) (limit / tile->h + 1.0f);
+			for (i = 0; i < d2_SharedTempY; i++) {
+				n = tile->w;
+				d2_DrawSpriteFromSet(
+					e->x + (knob->w - n) / 2,
+					(int) (e->y + tile->h * i + (e->height - limit - cap->h)),
+					surface,
+					bank,
+					4
+				);
+			}
 		}
-		(*(D2_CONTROL_TL*) e).value_074 = 0;
-		return;
+		/* 0x468a74: the filled part */
+		if (fill > 0.0f) {
+			d2_SetClipRect(
+				e->x,
+				(int) (e->y + e->height - cap->h - fill),
+				e->x + e->width,
+				e->y + e->height - cap->h
+			);
+			d2_SharedTempY = (int) (fill / tile->h + 1.0f);
+			for (i = 0; i < d2_SharedTempY; i++) {
+				d2_DrawSpriteFromSet(
+					e->x + (knob->w - tile->w) / 2,
+					(int) (tile->h * i + e->y + (e->height - fill - cap->h)),
+					surface,
+					bank,
+					1
+				);
+			}
+		}
 	}
 
-	(*(D2_CONTROL_TL*) e).value_074 = 0;
+	e->value_074 = 0;
+#undef SURF
 #if defined(REBREW_GOLDDETL)
 #undef d2_Controls
 #undef d2_CurrentElementId

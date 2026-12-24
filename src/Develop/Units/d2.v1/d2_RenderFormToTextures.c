@@ -23,7 +23,11 @@ void d2_SelectFont(int idx);
 int d2_BlitBufferToSurface(int x, int y, int w, int h, char* src, int sx, int sy, char* t);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_FlushQueuedQuads(int a, int b, char* surf);
+#if defined(REBREW_GOLD)
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char index);
+#else
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+#endif
 void d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
 void d2_DrawAnimationSlot(int idx, int surf);
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -59,6 +59,7 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 									return ((int (*)(int a, char* e, int b, char* out1, char* out2))
 												ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 								}
+								return 0;
 							}
 							else {
 								*(Rec6*) out1 = rec2;
@@ -80,11 +81,12 @@ int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 						if (have < need) {
 							ent = (char*) (need - have);
 							if ((float) (int) ent / (float) (int) opt < 0.25f) {
-								*(int*) (out1 + 8) = (int) ent;
+								*(int*) (out1 + 8) = need - have;
 								*(unsigned char*) out1 = 0x12;
 								return ((int (*)(int a, char* e, int b, char* out1, char* out2))
 											ai_StartKreditNehmen)(0x43, e, 0, out1, out2);
 							}
+							return 0;
 						}
 						else {
 							*(Rec6*) out1 = rec1;

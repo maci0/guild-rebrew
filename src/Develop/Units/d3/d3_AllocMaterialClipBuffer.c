@@ -351,9 +351,7 @@ void* d3_AllocMaterialClipBuffer(char* object, char* material)
 	set->owned = 1;
 	for (i = 0; i < outline_count; i++) {
 		d3_CalculateTriangleNormal(d3_ZeroVec4, outline[i * 2], outline[i * 2 + 1], &set->planes[i].x);
-		set->planes[i].distance =
-			-(((set->planes[i].y * outline[i * 2][1]) + (set->planes[i].z * outline[i * 2][2])) +
-			  (set->planes[i].x * outline[i * 2][0]));
+		set->planes[i].distance = (set->planes[i].x * outline[i * 2][0] + (set->planes[i].y * outline[i * 2][1] + set->planes[i].z * outline[i * 2][2])); set->planes[i].distance = -set->planes[i].distance;
 	}
 	m_FreeTracked(outline);
 	{

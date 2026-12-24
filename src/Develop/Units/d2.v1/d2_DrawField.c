@@ -54,8 +54,8 @@ typedef struct {
 	char pad04[0xc];
 	short x;
 	short y;
-	short w;
-	short h;
+	int w : 16;
+	int h : 16;
 	char pad18[0x14];
 	int hover;
 	int tooltip_id;
@@ -87,6 +87,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 #if defined(REBREW_GOLD)
 #endif
 #if defined(REBREW_GOLD)
+extern double dbl_1e_6;
 #endif
 
 /* ADDRESS: GOLDTL 0x00466550 */
@@ -109,6 +110,7 @@ void d2_DrawField(int idx, int surf)
 	int i;
 	int y;
 	int width;
+	int bottom;
 	char buf[32];
 	char buf2[32];
 	char buf3[64];
@@ -135,11 +137,11 @@ void d2_DrawField(int idx, int surf)
 		}
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].w = f->w;
-		if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].hover != 0 || d2_CurrentElementId == f->ent) {
-			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
+		if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].hover == 0 && d2_CurrentElementId != f->ent) {
+			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 0);
 		}
 		else {
-			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 0);
+			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
 		}
 	}
 	else if (flags & 2) {
@@ -152,15 +154,15 @@ void d2_DrawField(int idx, int surf)
 		}
 		f->digits = n;
 		if (flags & 4) {
-			v = f->f140 * f->f12c;
-			if (v < 1000) {
-				sprintf(buf, "%li g", v);
+			i = f->f140 * f->f12c;
+			if (i < 1000) {
+				sprintf(buf, "%li g", i);
 			}
-			else if (v < 1000000) {
-				sprintf(buf, "%.1f kg", ((double) v * 0.001));
+			else if (i < 1000000) {
+				sprintf(buf, "%.1f kg", (double) i * 0.001);
 			}
 			else {
-				sprintf(buf, "%.1f t", ((double) v * 1.0e-6));
+				sprintf(buf, "%.1f t", (double) i * dbl_1e_6);
 			}
 		}
 		else if (flags & 8) {
@@ -176,23 +178,18 @@ void d2_DrawField(int idx, int surf)
 			g0 = d2_GetResourceBankEntry(font, 0);
 			g1 = d2_GetResourceBankEntry(font, 1);
 			g2 = d2_GetResourceBankEntry(font, 2);
-			f->w = g0->w + f->digits * 14 + g2->w;
+			f->w = g0->w + f->digits * 14 + g1->w;
 			e->w = f->w;
 			e->x = f->x;
-			v = e->w - g0->w - g2->w;
+			w0 = e->w - g0->w - g1->w;
 			d2_DrawSpriteFromSet(e->x, e->y, surf, font, 0);
-			d2_DrawSpriteFromSet(e->w - g1->w + e->x, e->y, surf, font, 1);
-			w0 = g0->w + e->x;
-			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
-			i = 0;
-			if (0.0 < (double) (v / g2->w) + 0.5) {
-				do {
-					d2_DrawSpriteFromSet(g2->w * i + g0->w + e->x, e->y, surf, font, 2);
-					i++;
-				} while ((double) i < (double) (v / g2->w) + 0.5);
+			d2_DrawSpriteFromSet(e->x + e->w - g1->w, e->y, surf, font, 1);
+			d2_SetClipRect(e->x + g0->w - 1, d2_ClipTop, e->x + g0->w + w0, d2_ClipBottom);
+			for (i = 0; i < w0 / g2->w + 0.5; i++) {
+				d2_DrawSpriteFromSet(g2->w * i + g0->w + e->x, e->y, surf, font, 2);
 			}
 			d2_SelectFont(d2_DefaultFontId);
-			d2_DrawWordWrappedText(e->x, e->y + 1, v, e->h, surf, buf, 0x10);
+			d2_DrawWordWrappedText(e->x, e->y + 1, w0, e->h, surf, buf, 0x10);
 		}
 		else {
 			font = d2_GetResourceData(f->def);
@@ -208,20 +205,20 @@ void d2_DrawField(int idx, int surf)
 			}
 			if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress != flt_0_0) {
 				e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
-				v = d2_ClipBottom;
+				bottom = d2_ClipBottom;
 				y = ((dbl_1_0_alt - e->progress) * e->h + f->y);
-				if (v < y) {
-					y = v;
+				if (d2_ClipBottom < y) {
+					y = d2_ClipBottom;
 				}
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				shp_ShowShapeFromBankMode2(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
-				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, v);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, bottom);
 				if (d2_CurrentElementId != e->id) {
 					width =
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
 							  ? dbl_1_0_alt
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
-						 100.0);
+						 *(double*) &dbl_100_0);
 					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFontId + 1);
 					d2_DrawWordWrappedText(
@@ -263,7 +260,7 @@ void d2_DrawField(int idx, int surf)
 	D2_GLYPH* g2;
 	char* font;
 	unsigned int flags;
-	int w0;
+	int clip;
 	int v;
 	int n;
 	int i;
@@ -341,32 +338,32 @@ void d2_DrawField(int idx, int surf)
 			g0 = d2_GetBankEntry(font, 0);
 			g1 = d2_GetBankEntry(font, 1);
 			g2 = d2_GetBankEntry(font, 2);
-			f->w = g0->w + f->digits * 14 + g2->w;
+			f->w = g0->w + f->digits * 14 + g1->w;
 			((D2_CONTROL_TL*) e)->width = f->w;
 			((D2_CONTROL_TL*) e)->x = f->x;
-			v = ((D2_CONTROL_TL*) e)->width - g0->w - g2->w;
-			d2_DrawSpriteFromSet(f->x, ((D2_CONTROL_TL*) e)->y, surf, font, 0);
+			v = ((D2_CONTROL_TL*) e)->width - g0->w - g1->w;
+			d2_DrawSpriteFromSet(((D2_CONTROL_TL*) e)->x, ((D2_CONTROL_TL*) e)->y,surf, font, 0);
 			d2_DrawSpriteFromSet(
-				((D2_CONTROL_TL*) e)->width - g1->w + ((D2_CONTROL_TL*) e)->x,
+				((D2_CONTROL_TL*) e)->width + ((D2_CONTROL_TL*) e)->x - g1->w,
 				((D2_CONTROL_TL*) e)->y,
 				surf,
 				font,
 				1
 			);
-			w0 = g0->w + ((D2_CONTROL_TL*) e)->x;
-			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
-			i = 0;
-			if (0.0 < (double) (v / g2->w) + 0.5) {
-				do {
-					d2_DrawSpriteFromSet(
-						g2->w * i + g0->w + ((D2_CONTROL_TL*) e)->x,
-						((D2_CONTROL_TL*) e)->y,
-						surf,
-						font,
-						2
-					);
-					i++;
-				} while ((double) i < (double) (v / g2->w) + 0.5);
+			d2_SetClipRect(
+				((D2_CONTROL_TL*) e)->x + g0->w - 1,
+				d2_ClipTop,
+				((D2_CONTROL_TL*) e)->x + g0->w + v,
+				d2_ClipBottom
+			);
+			for (i = 0; i < v / g2->w + 0.5; i++) {
+				d2_DrawSpriteFromSet(
+					((D2_CONTROL_TL*) e)->x + g0->w + i * g2->w,
+					((D2_CONTROL_TL*) e)->y,
+					surf,
+					font,
+					2
+				);
 			}
 			d2_SelectFont(d2_DefaultFont);
 			d2_DrawWordWrappedText(
@@ -392,14 +389,14 @@ void d2_DrawField(int idx, int surf)
 			}
 			if (((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real != flt_0_0) {
 				e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
-				v = d2_ClipBottom;
-				y = ((1.0 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height + f->y);
-				if (v < y) {
-					y = v;
-				}
+				clip = d2_ClipBottom;
+				y =
+					((1.0 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height +
+					 f->y);
+				y = (d2_ClipBottom < y) ? d2_ClipBottom : y;
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				d2_DrawDimmedSpriteFrame(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
-				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, clip);
 				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->value_000) {
 					width =
 						(((((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real > 1.0)

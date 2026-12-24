@@ -15,11 +15,16 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 {
 	int type;
 	int other;
+	int result;
 	int flags;
-	int tmp[3];
-	int roll;
+	int value;
+	struct {
+		int unknown00;
+		float damage;
+		int count;
+	} rec;
 	int x;
-	int d;
+	int damage;
 	float f;
 
 	type = 0;
@@ -54,58 +59,61 @@ int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 			}
 		}
 		if (type != 0) {
-			if (other != 0 && gm_RandomMod(2) == 0) {
-				type = other;
+			if (other != 0) {
+				result = gm_RandomMod(2) ? type : other;
 			}
+			else {
+				result = type;
+			}
+		}
+		else if (other != 0) {
+			result = other;
 		}
 		else {
-			if (other == 0) {
-				return 0;
-			}
-			type = other;
+			return 0;
 		}
 		flags = off->affliction_flags.s32;
-		if (!gm_GetKindRecord(type, tmp)) {
-			return type;
+		if (!gm_GetKindRecord(result, (int*) &rec)) {
+			return result;
 		}
-		roll = gm_RandomMod(tmp[0]);
-		x = roll & 0xffff;
-		d = ((float) x * *(float*) &tmp[1]);
+		x = gm_RandomMod(rec.count);
+		damage = rec.damage * x;
 		if (x == 0) {
-			return type;
+			return result;
 		}
-		if (type == 2) {
+		if (result == 2) {
 			flags ^= ((x << 4) ^ flags) & 0xf0;
 		}
-		else if (type == 3) {
+		else if (result == 3) {
 			flags ^= ((x << 8) ^ flags) & 0xf00;
 		}
-		else if (type == 4) {
+		else if (result == 4) {
 			flags ^= ((x << 12) ^ flags) & 0x3000;
 		}
-		else if (type == 5) {
+		else if (result == 5) {
 			flags ^= ((x << 14) ^ flags) & 0x1c000;
 		}
-		else if (type == 6) {
+		else if (result == 6) {
 			flags ^= ((x << 17) ^ flags) & 0xe0000;
 		}
-		else if (type == 7) {
+		else if (result == 7) {
 			flags ^= ((x << 20) ^ flags) & 0x700000;
 		}
-		else if (type == 8) {
+		else if (result == 8) {
 			flags ^= ((x << 23) ^ flags) & 0x1800000;
 		}
-		else if (type == 9) {
+		else if (result == 9) {
 			flags ^= ((x << 25) ^ flags) & 0x1e000000;
 		}
+		value = flags;
 		cm_BeginPacketFieldDelta((char*) off, off->entity_id.s32);
-		cm_AppendPacketFieldDelta(4, 1, 0x2c, &flags);
+		cm_AppendPacketFieldDelta(4, 1, 0x2c, &value);
 		cm_RequestChangeAttribute();
-		f = gm_ApplyEntityHealthDelta(off->entity_index.u16, -d);
+		f = gm_ApplyEntityHealthDelta(off->entity_index.u16, -damage);
 		if (out != 0) {
 			*out = f;
 		}
-		return type;
+		return result;
 	}
 	return 0;
 }

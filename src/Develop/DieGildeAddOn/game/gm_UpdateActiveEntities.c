@@ -30,26 +30,25 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDDE 0x004fc920 */
 void gm_UpdateActiveEntities(void)
 {
-	ENTITY_UPDATE_SLOT* p;
+	unsigned char* kind;
 	int i;
 	int v;
 
 	gm_QueuedCommandCount = 0;
-	p = (ENTITY_UPDATE_SLOT*) gm_SlotTableKindView;
-	do {
+	for (i = 0; i < 768; i++) {
 		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
 		}
-		if (p->kind == 0x12) {
+		kind = &((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind;
+		if (*kind == 0x12) {
 			v = 8;
-			cm_BeginPacketFieldDelta((char*) p - 2, p->id);
+			cm_BeginPacketFieldDelta((char*) kind - 2, ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id);
 			cm_AppendPacketFieldDelta(1, 1, 2, (char*) &v);
 			cm_RequestChangeAttribute();
 			++gm_QueuedCommandCount;
 		}
-		p++;
-	} while ((int) p < (int) &gm_SlotTableKindView[768]);
+	}
 	for (i = 0; i < 768; i++) {
 		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();

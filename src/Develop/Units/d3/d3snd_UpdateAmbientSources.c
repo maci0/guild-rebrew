@@ -1,11 +1,6 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-extern char d3snd_AmbientSampleNames[6][25];
-extern char d3snd_AmbientVoiceNameA[52];
-extern char d3snd_AmbientVoiceNameB[52];
-extern float d3snd_AmbientRanges[6];
-extern int d3snd_AmbientVolumes[7];
 
 /* Water-flow sound marker ring. Samples world points around the camera,
  * projects them into the grid, and turns the covered water cells into the
@@ -17,6 +12,13 @@ typedef struct Vec3_419990 {
 	float z;
 } Vec3_419990;
 
+typedef struct Vec4_419990 {
+	float x;
+	float y;
+	float z;
+	float w;
+} Vec4_419990;
+
 typedef struct Voice_419990 {
 	char pad[0x34];
 	char* handle;
@@ -27,6 +29,11 @@ typedef struct Entry_419990 {
 	int volume;
 	int pan;
 } Entry_419990;
+
+typedef struct Cell_419990 {
+	char pad[0x154];
+	int type;
+} Cell_419990;
 
 typedef struct Slot_419990 {
 	int id;
@@ -52,8 +59,8 @@ extern int d3snd_AmbientVoiceSlotB;
 extern volatile unsigned int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
 static const float flt_0_0005 = 0.0005f;
-static const float flt_63_0 = 63.0f;
-static const float d3_TwoPi = 6.2831855f;
+extern float flt_63_0;
+extern float d3_TwoPi;
 extern float d3_UnitAxisVectors[3];
 extern float flt_677688;
 extern float flt_677684[];
@@ -81,10 +88,11 @@ void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
 static const float flt_1 = 1.0f;
-#define flt_677688 (*(float*) ((char*) d3snd_AmbientRanges + 0x4))
-#define flt_677684 ((float*) d3snd_AmbientRanges)
-#define int_67769c ((int*) d3snd_AmbientVolumes)
-#define str_6776b8 ((char*) d3snd_AmbientSampleNames)
+extern float g_5f38a8;
+#define flt_677688 g_5f38a8
+#define flt_677684 ((float*) 0x5f38a4)
+#define int_67769c ((int*) 0x5f38bc)
+#define str_6776b8 ((char*) 0x5f38d8)
 #define D3_AMBIENT_TERRAIN_CELLS_OFFSET 0x19e0
 void d3_TransposeMatrix4x4(int* src, int* dst);
 #define D3DXMatrixTranspose(dst, src) d3_TransposeMatrix4x4((int*) (src), (int*) (dst))
@@ -98,14 +106,14 @@ int sb_PrepareVoice(int, char*);
 
 #if defined(REBREW_GOLD)
 /* Native Gold ambient slots, handles, sample names and direct callees. */
-#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
-#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
+#define D3_AMBIENT_SLOT_A 0x631148
+#define D3_AMBIENT_SLOT_B 0x63119c
 #elif defined(REBREW_GOLDDETL)
-#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
-#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
+#define D3_AMBIENT_SLOT_A 0x65f040
+#define D3_AMBIENT_SLOT_B 0x65f094
 #else
-#define D3_AMBIENT_SLOT_A ((int) d3snd_AmbientVoiceNameA)
-#define D3_AMBIENT_SLOT_B ((int) d3snd_AmbientVoiceNameB)
+#define D3_AMBIENT_SLOT_A 0x6b5d20
+#define D3_AMBIENT_SLOT_B 0x6b5d74
 #endif
 
 static const float d3snd_PanCenter = 1.0f;
@@ -220,9 +228,12 @@ unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 #pragma data_seg(".text")
 #endif
 
+#define AMBIENT_SLOTS ((Slot_419990*) &d3snd_AmbientVoiceSlotA)
+#define SLOT_COUNT ((unsigned short) *(int*) &d3sndw_SlotCount)
 /* ADDRESS: GOLDTL 0x00419990 */
 /* ADDRESS: GOLDDETL 0x004176d0 */
 /* ADDRESS: GOLDDE 0x004183d0 */
+/* ADDRESS: GOLD 0x004183d0 */
 void d3snd_UpdateAmbientSources(void)
 {
 	int slot_or_entry_index;
@@ -231,31 +242,43 @@ void d3snd_UpdateAmbientSources(void)
 	int steps;
 	int id;
 	int run;
-	int cell;
 	int volume;
-	int pan;
 	int state;
 	unsigned int raw_x;
 	unsigned int raw_y;
+	unsigned int cell_x;
+	unsigned int cell_y;
 	unsigned int elapsed;
 	float height;
+	float angle;
 	float center[4];
 	float pos[4];
 	float dir[4];
+	Vec4_419990 rotated;
 	float matrix[4][4];
-	double sum;
+	Vec4_419990 rel;
+	float sum;
 	Voice_419990* voice;
 
 	if (d3_CurrentFloor == 0 || d3snd_ProbeSinTable == 0 || d3_ActiveCamera == 0 || d3snd_AmbientEnabled == 0) {
 		goto stop;
 	}
-	state = d3_ActiveScene;
 	if (d3snd_AmbientLastScene == 0) {
-		d3snd_AmbientLastScene = state;
+		d3snd_AmbientLastScene = d3_ActiveScene;
 	}
-	else if (d3snd_AmbientLastScene != state) {
-		d3snd_AmbientLastScene = state;
-		goto stop;
+	else if (d3snd_AmbientLastScene != d3_ActiveScene) {
+		d3snd_AmbientLastScene = d3_ActiveScene;
+		if (d3snd_AmbientVoiceSlotA != 0) {
+			sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
+			d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
+			d3snd_AmbientVoiceSlotA = 0;
+		}
+		if (AMBIENT_SLOTS[1].id != 0) {
+			sb_StopVoice((int*) AMBIENT_SLOTS[1].id, 0);
+			d3snd_SetVoiceFlag0x10((int*) AMBIENT_SLOTS[1].id, 0);
+			AMBIENT_SLOTS[1].id = 0;
+		}
+		return;
 	}
 	center[0] = *(float*) (d3_ActiveCamera + 0x4c);
 	center[1] = *(float*) (d3_ActiveCamera + 0x50);
@@ -264,203 +287,204 @@ void d3snd_UpdateAmbientSources(void)
 	if (hint > 2000) {
 		hint = 2000;
 	}
-	if (d3_GetFloorHeight(d3_CurrentFloor, center, 1, &raw_x, &raw_y, &height)) {
-		int count = 0;
-		float radius = 39.37f;
-		Entry_419990 entries[2] = {0};
+	if (!d3_GetFloorHeight(d3_CurrentFloor, center, 1, &raw_x, &raw_y, &height)) {
+		return;
+	}
+	{
+	int count;
+	float radius;
+	Entry_419990 entries[2];
 
-		D3DXMatrixTranspose((float*) matrix, (float*) (d3_ActiveCamera + 0x18c));
-		dir[1] = 0.0f;
-		dir[0] = d3_UnitAxisVectors[0] * matrix[0][0] +
-				 (d3_UnitAxisVectors[1] * matrix[1][0] + d3_UnitAxisVectors[2] * matrix[2][0]);
-		dir[2] = d3_UnitAxisVectors[0] * matrix[0][2] +
-				 (d3_UnitAxisVectors[1] * matrix[1][2] + d3_UnitAxisVectors[2] * matrix[2][2]);
-		d3_NormalizeVector(dir);
-		run = d3_GetFloorWaterType(d3_CurrentFloor, raw_x, raw_y);
-		if (run < 0) {
-			goto fill_one;
-		}
-		cell = *(int*) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET);
-		id = *(int*) ((char*) cell + run * 344 + 0x154);
-		if (id <= 3 && id != 0) {
-			entries[0].id = id;
-			entries[0].volume =
-				(((float) (unsigned int) int_67769c[id] -
-				  ((float) (unsigned int) int_67769c[id] * 0.0f) / (flt_677684[id] * flt_677684[id])) *
-				 (2000 - hint) * flt_0_0005);
-			entries[0].pan = 63;
-			count = 1;
-			for (slot_or_entry_index = 0; slot_or_entry_index < (int) d3sndw_SlotCount;) {
-				((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 3;
-			}
-		}
-		else {
-		fill_one:
-			for (slot_or_entry_index = 0; slot_or_entry_index < (int) d3sndw_SlotCount;) {
-				((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 1;
-			}
-		}
-		for (steps = 1; (float) steps < flt_677688; steps++) {
-			if (count >= 2) {
-				break;
-			}
-			pos[0] = dir[0] * radius + center[0];
-			pos[1] = dir[1] * radius + center[1];
-			pos[2] = dir[2] * radius + center[2];
-			for (slot = 0; slot < d3sndw_SlotCount; slot++) {
-				float delta[4];
-				float rotated[4];
-				float angle;
+	entries[1].pan = 0;
+	count = 0;
+	radius = 39.37f;
+	entries[0].id = 0;
+	memset(&entries[0].volume, 0, sizeof(entries) - sizeof(int));
 
-				if (((int*) d3sndw_SlotStates)[slot] != 0) {
-					unsigned int raw_x;
-					unsigned int raw_y;
-
-					if (d3_GetFloorHeight(d3_CurrentFloor, pos, 0, &raw_x, &raw_y, &height)) {
-						run = d3_GetFloorWaterType(d3_CurrentFloor, raw_x, raw_y);
-						if (run >= 0) {
-							cell = *(int*) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET);
-							((int*) d3sndw_SlotWaterIds)[slot] = *(int*) ((char*) cell + run * 344 + 0x154);
+	D3DXMatrixTranspose((float*) matrix, (float*) (d3_ActiveCamera + 0x18c));
+	dir[1] = 0.0f;
+	dir[0] = d3_UnitAxisVectors[0] * matrix[0][0] +
+			 (d3_UnitAxisVectors[1] * matrix[1][0] + d3_UnitAxisVectors[2] * matrix[2][0]);
+	dir[2] = d3_UnitAxisVectors[0] * matrix[0][2] +
+			 (d3_UnitAxisVectors[1] * matrix[1][2] + d3_UnitAxisVectors[2] * matrix[2][2]);
+	d3_NormalizeVector(dir);
+	run = d3_GetFloorWaterType(d3_CurrentFloor, raw_x, raw_y);
+	if (run < 0) {
+		goto fill_one;
+	}
+	id = (*(Cell_419990**) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run].type;
+	if (id <= 3 && id != 0) {
+		entries[0].id = id;
+		entries[0].volume =
+			(((float) (unsigned int) int_67769c[id] -
+			  ((float) (unsigned int) int_67769c[id] * 0.0f) / (flt_677684[id] * flt_677684[id])) *
+			 (2000 - hint) * 0.0005f);
+		entries[0].pan = 63;
+		count = 1;
+		for (slot_or_entry_index = 0; slot_or_entry_index < SLOT_COUNT;) {
+			((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 3;
+		}
+	}
+	else {
+	fill_one:
+		for (slot_or_entry_index = 0; slot_or_entry_index < SLOT_COUNT;) {
+			((int*) d3sndw_SlotStates)[slot_or_entry_index++] = 1;
+		}
+	}
+	for (steps = 1; (float) steps < flt_677688 && count < 2; steps++) {
+		pos[0] = dir[0] * radius + center[0];
+		pos[1] = dir[1] * radius + center[1];
+		pos[2] = dir[2] * radius + center[2];
+		for (slot = 0; slot < SLOT_COUNT; slot++) {
+			if (((int*) d3sndw_SlotStates)[slot] != 0) {
+				if (d3_GetFloorHeight(d3_CurrentFloor, pos, 0, &cell_x, &cell_y, &height)) {
+					run = d3_GetFloorWaterType(d3_CurrentFloor, cell_x, cell_y);
+					if (run >= 0) {
+						((int*) d3sndw_SlotWaterIds)[slot] =
+							(*(Cell_419990**) ((char*) d3_CurrentFloor + D3_AMBIENT_TERRAIN_CELLS_OFFSET))[run].type;
+					}
+					else {
+						((int*) d3sndw_SlotWaterIds)[slot] = 0;
+					}
+					if (((int*) d3sndw_SlotWaterIds)[slot] != 0) {
+						state = ((int*) d3sndw_SlotStates)[slot];
+						if (state == 1) {
+							((int*) d3sndw_SlotStates)[slot] = 2;
 						}
-						else {
-							((int*) d3sndw_SlotWaterIds)[slot] = 0;
-						}
-						if (((int*) d3sndw_SlotWaterIds)[slot] != 0) {
-							state = ((int*) d3sndw_SlotStates)[slot];
-							if (state == 1) {
-								((int*) d3sndw_SlotStates)[slot] = 2;
-							}
-							else if (state == 2) {
-								((int*) d3sndw_SlotStates)[slot] = 3;
-							}
-						}
-						else {
-							((int*) d3sndw_SlotStates)[slot] = 1;
+						else if (state == 2) {
+							((int*) d3sndw_SlotStates)[slot] = 3;
 						}
 					}
 					else {
-						((int*) d3sndw_SlotStates)[slot] = 0;
+						((int*) d3sndw_SlotStates)[slot] = 1;
 					}
-				}
-				delta[0] = pos[0] - center[0];
-				delta[1] = pos[1] - center[1];
-				delta[2] = pos[2] - center[2];
-				angle = d3_TwoPi / (float) d3sndw_SlotCount;
-				rotated[0] = delta[0] * cos(angle) + delta[2] * sin(angle);
-				rotated[1] = delta[1];
-				rotated[2] = delta[2] * cos(angle) - delta[0] * sin(angle);
-				pos[0] = rotated[0] + center[0];
-				pos[1] = rotated[1] + center[1];
-				pos[2] = rotated[2] + center[2];
-			}
-			for (slot = 0; slot < (int) d3sndw_SlotCount; slot++) {
-				if (count >= 2) {
-					break;
-				}
-				if (((int*) d3sndw_SlotStates)[slot] != 2 ||
-					!((float) steps <= flt_677684[((int*) d3sndw_SlotWaterIds)[slot]])) {
-					continue;
-				}
-				volume = 1;
-				sum = d3snd_ProbeSinTable[slot];
-				for (slot_or_entry_index = 0; slot_or_entry_index < d3sndw_SlotCount; slot_or_entry_index++) {
-					if (slot_or_entry_index != slot &&
-						((int*) d3sndw_SlotWaterIds)[slot] == ((int*) d3sndw_SlotWaterIds)[slot_or_entry_index]) {
-						((int*) d3sndw_SlotWaterIds)[slot_or_entry_index] = 0;
-						volume++;
-						sum += d3snd_ProbeSinTable[slot_or_entry_index];
-					}
-				}
-				id = ((int*) d3sndw_SlotWaterIds)[slot];
-				if (id < 4) {
-					entries[count].id = id;
-					entries[count].volume =
-						(((float) (unsigned int) int_67769c[id] -
-						  (float) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
-						 (2000 - hint) * flt_0_0005);
-					entries[count].pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
-					count++;
 				}
 				else {
-					elapsed = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-					elapsed -= d3snd_AmbientLastUpdateTick;
-					if (elapsed > 60000 && elapsed < 120000) {
-						int shot_volume;
-
-						shot_volume =
-							(((float) (unsigned int) int_67769c[id] -
-							  (float) ((unsigned int) int_67769c[id] * steps * steps) /
-								  (flt_677684[id] * flt_677684[id])) *
-							 (2000 - hint) * flt_0_0005);
-						pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
-						sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, shot_volume, 0, 0);
-						d3snd_AmbientLastUpdateTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-					}
-					else if (elapsed > 120000) {
-						d3snd_AmbientLastUpdateTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
-					}
+					((int*) d3sndw_SlotStates)[slot] = 0;
 				}
 			}
-			radius += 39.37;
+			rel.x = pos[0] - center[0];
+			rel.y = pos[1] - center[1];
+			rel.z = pos[2] - center[2];
+			angle = d3_TwoPi / (float) SLOT_COUNT;
+			rotated.x = rel.x * cos(angle) + rel.z * sin(angle);
+			rotated.y = rel.y;
+			rotated.z = rel.z * cos(angle) - rel.x * sin(angle);
+			pos[0] = rotated.x + center[0];
+			pos[1] = rotated.y + center[1];
+			pos[2] = rotated.z + center[2];
 		}
-		if (count == 2 && entries[0].id == entries[1].id && abs(entries[0].pan - entries[1].pan) < 31) {
-			count = 1;
-		}
-		{
-			int which = -1;
-
-			switch (count) {
-			case 0:
-				if (d3snd_AmbientVoiceSlotA != 0) {
-					sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
-				}
-				if (d3snd_AmbientVoiceSlotB != 0) {
-					sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
-				}
-				return;
-			case 1:
-				voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[0].id, &which);
-				if (voice != 0) {
-					if (voice->handle != 0) {
-						sb_SetVoiceVolume((int*) voice->handle, entries[0].volume);
-						sb_SetVoicePan((int*) voice->handle, entries[0].pan);
-					}
-					if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
-						d3snd_PlaySource((char*) voice, 0, 0, 0);
-					}
-				}
-				id = ((Slot_419990*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
-				if (id != 0) {
-					sb_StopVoice((int*) id, 0);
-				}
-			case 2:
-				which = -1;
-				for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
-					voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[slot_or_entry_index].id, &which);
-					if (voice != 0) {
-						if (voice->handle != 0) {
-							sb_SetVoiceVolume((int*) voice->handle, entries[slot_or_entry_index].volume);
-							sb_SetVoicePan((int*) voice->handle, entries[slot_or_entry_index].pan);
-						}
-						if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
-							d3snd_PlaySource((char*) voice, 0, 0, 0);
-						}
-					}
-				}
+		for (slot = 0; slot < SLOT_COUNT; slot++) {
+			if (count >= 2) {
 				break;
 			}
+			if (((int*) d3sndw_SlotStates)[slot] != 2 ||
+				!((float) steps <= flt_677684[((int*) d3sndw_SlotWaterIds)[slot]])) {
+				continue;
+			}
+			volume = 1;
+			sum = d3snd_ProbeSinTable[slot];
+			for (slot_or_entry_index = 0; slot_or_entry_index < SLOT_COUNT; slot_or_entry_index++) {
+				if (slot_or_entry_index != slot &&
+					((int*) d3sndw_SlotWaterIds)[slot] == ((int*) d3sndw_SlotWaterIds)[slot_or_entry_index]) {
+					((int*) d3sndw_SlotWaterIds)[slot_or_entry_index] = 0;
+					volume++;
+					sum += d3snd_ProbeSinTable[slot_or_entry_index];
+				}
+			}
+			id = ((int*) d3sndw_SlotWaterIds)[slot];
+			if (id < 4) {
+				entries[count].id = id;
+				entries[count].volume =
+					(((float) (unsigned int) int_67769c[id] -
+					  (float) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
+					 (2000 - hint) / 2000.0f);
+				entries[count].pan = ((sum / volume + d3snd_PanCenter) * flt_63_0);
+				count++;
+			}
+			else {
+				elapsed = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
+				elapsed -= d3snd_AmbientLastUpdateTick;
+				if (elapsed > 60000 && elapsed < 120000) {
+					sb_PlayVoice(
+						0,
+						str_6776b8 + id * 25,
+						1,
+						(int) ((sum / volume + d3snd_PanCenter) * flt_63_0),
+						(int) (((float) (unsigned int) int_67769c[id] -
+								(float) ((unsigned int) int_67769c[id] * steps * steps) /
+									(flt_677684[id] * flt_677684[id])) *
+							   (2000 - hint) / 2000.0f),
+						0,
+						0
+					);
+					d3snd_AmbientLastUpdateTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
+				}
+				else if (elapsed > 120000) {
+					d3snd_AmbientLastUpdateTick = (gm_GameTicks + gm_GameTicks * 2) * 4 + gm_GameTicks;
+				}
+			}
 		}
+		radius += 39.37;
+	}
+	if (count == 2 && entries[0].id == entries[1].id && abs(entries[0].pan - entries[1].pan) < 31) {
+		count = 1;
+	}
+	{
+	int which = -1;
+
+	switch (count) {
+	case 0:
+		if (d3snd_AmbientVoiceSlotA != 0) {
+			sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
+		}
+		if (d3snd_AmbientVoiceSlotB != 0) {
+			sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
+		}
+		return;
+	case 1:
+		voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[0].id, &which);
+		if (voice != 0) {
+			if (voice->handle != 0) {
+				sb_SetVoiceVolume((int*) voice->handle, entries[0].volume);
+				sb_SetVoicePan((int*) voice->handle, entries[0].pan);
+			}
+			if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
+				d3snd_PlaySource((char*) voice, 0, 0, 0);
+			}
+		}
+		id = ((Slot_419990*) &d3snd_AmbientVoiceSlotA)[which == 0].id;
+		if (id != 0) {
+			sb_StopVoice((int*) id, 0);
+		}
+	case 2:
+		which = -1;
+		for (slot_or_entry_index = 0; slot_or_entry_index < count; slot_or_entry_index++) {
+			voice = (Voice_419990*) d3snd_AcquireAmbientVoice(entries[slot_or_entry_index].id, &which);
+			if (voice != 0) {
+				if (voice->handle != 0) {
+					sb_SetVoiceVolume((int*) voice->handle, entries[slot_or_entry_index].volume);
+					sb_SetVoicePan((int*) voice->handle, entries[slot_or_entry_index].pan);
+				}
+				if (d3snd_GetObjectVoiceStatus((char*) voice) == 0) {
+					d3snd_PlaySource((char*) voice, 0, 0, 0);
+				}
+			}
+		}
+		break;
+	}
+	}
 	}
 	return;
 stop:
 	if (d3snd_AmbientVoiceSlotA != 0) {
 		sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
-		d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0);
-		d3snd_AmbientVoiceSlotA = 0;
+		(d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotA, 0),
+		 d3snd_AmbientVoiceSlotA = 0);
 	}
-	if (d3snd_AmbientVoiceSlotB != 0) {
-		sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
-		d3snd_SetVoiceFlag0x10((int*) d3snd_AmbientVoiceSlotB, 0);
-		d3snd_AmbientVoiceSlotB = 0;
+	if (AMBIENT_SLOTS[1].id != 0) {
+		sb_StopVoice((int*) AMBIENT_SLOTS[1].id, 0);
+		d3snd_SetVoiceFlag0x10((int*) AMBIENT_SLOTS[1].id, 0);
+		AMBIENT_SLOTS[1].id = 0;
 	}
 }

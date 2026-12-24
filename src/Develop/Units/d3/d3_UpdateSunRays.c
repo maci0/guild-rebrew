@@ -106,48 +106,45 @@ void d3_UpdateSunRays(char* object)
 	}
 }
 #else
-static const float flt_1 = 1.0f;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-static const float flt_128_0 = 128.0f;
 static const float flt_0_002 = 0.002f;
-static const double dbl_two_pi = 6.2831855f;
 D3_OBJECT_VIEW_TL* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLDTL 0x00418860 */
 /* ADDRESS: GOLDDETL 0x00416660 */
-void d3_UpdateSunRays(char* obj)
+void d3_UpdateSunRays(char* object)
 {
-	float vec[4];
+	float position[4];
 	float x;
 	float result = 0.0f;
 	float a;
 
-	if (obj == 0 || *(int*) (obj + 0x1cc) == 0 || d3_ActiveCamera == 0) {
+	if (object == 0 || *(int*) (object + 0x1cc) == 0 || d3_ActiveCamera == 0) {
 		return;
 	}
 	a = *(float*) (d3_ActiveCamera + 0x4c);
-	vec[0] = a;
+	position[0] = a;
 	a = *(float*) (d3_ActiveCamera + 0x50);
-	vec[1] = a;
+	position[1] = a;
 	a = *(float*) (d3_ActiveCamera + 0x54);
-	vec[2] = a;
-	if (CompareVector3WithinTolerance(vec, (float*) (obj + 0x4c), 0.0001f) == 0) {
-		d3_SetNodePosition(obj, vec);
+	position[2] = a;
+	if (!CompareVector3WithinTolerance(position, (float*) (object + 0x4c), 0.0001f)) {
+		d3_SetNodePosition(object, position);
 	}
 	{
 		D3_OBJECT_VIEW_TL* light;
-		float pos[3];
+		float rotation[3];
 
 		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
-			a = light->rotationY.f32 - *(float*) (obj + 0x88);
-			if (fabs(a) >= 0.01) {
-				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
-				pos[0] = 0.0f;
-				pos[1] = a;
-				pos[2] = 0.0f;
-				d3_SetObjectRotation(obj, pos);
+			a = light->rotationY.f32 - *(float*) (object + 0x88);
+			if (fabs(a) >= 0.009999999776482582) {
+				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (object + 0x88);
+				rotation[0] = 0.0f;
+				rotation[1] = a;
+				rotation[2] = 0.0f;
+				d3_SetObjectRotation(object, rotation);
 			}
 		}
 	}
@@ -155,41 +152,44 @@ void d3_UpdateSunRays(char* obj)
 		char* camera;
 		float v;
 		camera = d3_ActiveCamera;
-		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), dbl_two_pi);
+		a = fmod(*(float*) (object + 0x88) - *(float*) (camera + 0x88), 6.2831854820251465);
 		if (a < 0.0f) {
 			a += 6.2831855f;
 		}
-		v = fmod(a, dbl_two_pi);
+		v = fmod(a, 6.2831854820251465);
 		a = v > 3.1415927f ? 3.1415927f - (v - 3.1415927f) : v;
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
-		a = fmod(*(float*) (camera + 0x84), dbl_two_pi);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, dbl_two_pi));
+		a = fmod(*(float*) (camera + 0x84), 6.2831854820251465);
+		result = fmod(a, 6.2831854820251465);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, result);
 	}
 	if (SonnenstrahlenAktiv == 1) {
-		a = (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
+		a = (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
 		if (a >= 1.0) {
 			SonnenstrahlenAktiv = 0;
 		}
 	}
 	else if (SonnenstrahlenAktiv == -1) {
-		a = flt_1 - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
+		a = 1.0f - (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
 		if (a <= 0.0) {
 			SonnenstrahlenAktiv = 0;
-			d3_DestroySunRayObject(obj);
+			d3_DestroySunRayObject(object);
 			SonnenstrahlenObjekt = 0;
 			return;
 		}
 	}
 	else {
-		a = flt_1;
+		a = 1.0f;
 	}
 	{
 		SUNRAY_COLOR color;
+		float factor;
 
+		factor = result * a;
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (((a * result) * x) * flt_128_0);
-		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
+		color.a = (factor * x * 128.0f);
+		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
 #endif

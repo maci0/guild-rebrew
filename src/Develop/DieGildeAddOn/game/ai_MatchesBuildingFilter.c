@@ -1,54 +1,52 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+
+extern char* g_entity_type_table;
+extern char* gm_CityEntity;
 /* ADDRESS: GOLDTL 0x005cfb00 */
 /* ADDRESS: GOLDDETL 0x005b1520 */
 /* ADDRESS: GOLDDE 0x005c37a0 */
+/* ADDRESS: GOLD 0x005c38f0 */
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude)
 {
-	unsigned int category_bit_low;
-	unsigned int category_bit_high;
+	BUILDING_PROTOTYPE* row;
+	int lo;
+	int hi;
+	int other;
 	int match;
-	int inlist;
-	int i;
-	int category_filter_high;
 	int accept;
-	unsigned char type;
+	int inlist;
+	int category_filter_low;
+	int i;
+	unsigned short ent_id;
 
-	short other;
-	short* q;
-	BUILDING_PROTOTYPE* proto;
-
-	category_bit_high = 0;
-	if (!filterSpec) {
+	if (filterSpec == 0) {
 		return 1;
 	}
-	if (!gebaeude) {
+	if (gebaeude == 0) {
 		return 0;
 	}
-	if (!requester) {
+	if (requester == 0) {
 		return 0;
 	}
-	if (!filterSpec[2] && !filterSpec[3] && !filterSpec[4]) {
+	if (filterSpec[2] == 0 && filterSpec[3] == 0 && filterSpec[4] == 0) {
 		return 1;
 	}
+
 	accept = 0;
-	category_bit_low = 0;
-	inlist = 1;
-	type = gebaeude[0];
 	match = 0;
-	category_bit_high = 0;
-	proto = ((BUILDING_PROTOTYPE*) lpGebaeudePROT) + type;
-	type = proto->category;
-	if (type > 0x1f) {
-		category_bit_high = 1u << (type - 0x20);
+	inlist = 1;
+	row = &((BUILDING_PROTOTYPE*) g_entity_type_table)[gebaeude[0]];
+	category_filter_low = filterSpec[2];
+	other = filterSpec[3];
+	lo = 0;
+	hi = 0;
+	if (row->category > 0x1f) {
+		hi = 1 << (row->category - 0x20);
+	} else {
+		lo = 1 << row->category;
 	}
-	else {
-		category_bit_low = 1u << type;
-	}
-	category_filter_high = filterSpec[3];
-	if (category_filter_high & 0x80000000) {
+	if (other & 0x80000000) {
 		if (gebaeude[0x5a] & 1) {
 			return 0;
 		}
@@ -56,67 +54,55 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 			return 0;
 		}
 	}
-	if ((category_bit_low & filterSpec[2]) || (category_bit_high & category_filter_high)) {
+	if ((category_filter_low & lo) || (hi & other)) {
 		match = 1;
 	}
-
-	if (!filterSpec[4]) {
+	if (filterSpec[4] == 0) {
 		accept = 1;
-	}
-	else {
+	} else {
 		switch (filterSpec[4]) {
 		case 0:
 			accept = 1;
 			break;
 		case 1:
-			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff;
+			accept = (*(unsigned short*) (gebaeude + 0x27) == 0xffff);
 			break;
 		case 2:
-			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.u16 != 0xffff;
+			accept = (*(unsigned short*) (gebaeude + 0x27) != 0xffff);
 			break;
 		case 3:
-			accept = (((BUILDING_RECORD*) gebaeude)->slot_index.s16 == *requester ||
-					  ((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff)
-						 ? 1
-						 : 0;
+			accept = (*(unsigned short*) (gebaeude + 0x27) == *(unsigned short*) requester
+			    || *(unsigned short*) (gebaeude + 0x27) == 0xffff);
 			break;
 		case 4:
-			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.s16 == *requester;
+			accept = (*(unsigned short*) (gebaeude + 0x27) == *(unsigned short*) requester);
 			break;
 		case 5:
-			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.s16 != *requester;
+			accept = (*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester);
 			break;
 		case 6:
-			other = (((BUILDING_RECORD*) gebaeude)->slot_index.s16);
-			goto compare;
+			accept = (*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester
+			    && *(unsigned short*) (gebaeude + 0x27) != 0xffff);
+			break;
 		case 7:
-			other = (((BUILDING_RECORD*) gebaeude)->slot_index.s16);
-			if (other == *requester) {
-				goto zero;
-			}
-			requester = gm_CityEntity;
-		compare:
-			if (other != *requester && other != -1) {
-				accept = 1;
-				break;
-			}
-		zero:
-			accept = 0;
+			accept = (*(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) requester
+			    && *(unsigned short*) (gebaeude + 0x27) != *(unsigned short*) gm_CityEntity
+			    && *(unsigned short*) (gebaeude + 0x27) != 0xffff);
 			break;
 		default:
 			break;
 		}
 	}
-	if ((filterSpec[0x14 / 4] & 1) && ((BUILDING_RECORD*) gebaeude)->slot_index.u16 != 0xffff) {
-		other = ((BUILDING_RECORD*) gebaeude)->slot_index.s16;
-		i = 0;
-		q = (short*) (filterSpec + 7);
-		for (; i < 4; ++i, q++) {
-			if (other == *q && *q != -1) {
-				inlist = 0;
-				break;
+	if ((filterSpec[5] & 1) && (*(unsigned short*) (gebaeude + 0x27) != 0xffff)) {
+		ent_id = *(unsigned short*) (gebaeude + 0x27);
+		for (i = 0; i < 4; i++) {
+			if (ent_id == *(unsigned short*) ((char*) filterSpec + 0x1c + i * 2)) {
+				if (*(unsigned short*) ((char*) filterSpec + 0x1c + i * 2) != 0xffff) {
+					inlist = 0;
+					break;
+				}
 			}
 		}
 	}
-	return match && accept && inlist;
+	return (match && accept && inlist) ? 1 : 0;
 }

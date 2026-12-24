@@ -1,7 +1,13 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#define d2_AddWindowImage d2_AddWindowImage_header_view
 #include "Develop/Units/d2.v1/d2_gui.h"
+#undef d2_AddWindowImage
+#if defined(REBREW_GOLD)
+int d2_AddWindowImage(short x, short y, int image, int window_id, int context);
+#else
+int d2_AddWindowImage(int x, int y, int image, int window_id, int context);
+#endif
 #include "Develop/Units/d2.v1/d2_win.h"
-extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
 typedef struct D2_WIN {
 	char pad00[4];
@@ -30,32 +36,37 @@ extern int d2_VisitedBuilding;           /* 0x007746c4 */
 extern int d2_InteriorBuilding;          /* 0x007746c8 */
 extern int d2_SelectedBuilding;          /* 0x007e2aa0 */
 
-/* one production recipe: the building kind and its ten goods (unaligned u16) */
-typedef struct {
-	unsigned char kind;
-	unsigned char goods[20];
-} Rec15_699058;
-extern Rec15_699058 gm_BuildingDefaultsTable[37]; /* 0x00699058 */
-extern char gm_EntitySlotTable[];                 /* 0x007f4ca0 */
-
-typedef struct {
-	unsigned short index;
-	char pad2[2];
-	int id;
-	char pad8[0x16c - 8];
-	int building;
+typedef struct TOOLTIP_ENTITY {
+	char pad000[4];
+	int id; /* 0x004 */
+	char pad008[0x16c - 0x008];
+	int home; /* 0x16c */
 	char pad170[0x21c - 0x170];
 } TOOLTIP_ENTITY;
 
-/* the goods groups that name their producing buildings directly */
-#define IS_GROUP_225(id) (((id) == 0x225 || (id) == 0x226 || (id) == 0x227) ? 1 : 0)
-#define IS_GROUP_293(id) (((id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
-#define IS_GROUP_225_293(id)                                                                                           \
+#define IS_CLAY(id) (((id) == 0x225 || (id) == 0x226 || (id) == 0x227) ? 1 : 0)
+#define IS_GEM(id) (((id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
+#define IS_CLAY_OR_GEM(id)                                                                                             \
 	(((id) == 0x225 || (id) == 0x226 || (id) == 0x227 || (id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
-#define IS_GROUP_1C1(id) (((id) == 0x1c1 || (id) == 0x1c2 || (id) == 0x1c3) ? 1 : 0)
+#define IS_WOOD(id) (((id) == 0x1c1 || (id) == 0x1c2 || (id) == 0x1c3) ? 1 : 0)
+#define IS_HERB(id)                                                                                                    \
+	((id) == 0x1c7 || (id) == 0x1c4 || (id) == 0x1c5 || (id) == 0x1c6 || (id) == 0x2af || (id) == 0x2b0)
+
+extern char gm_EntitySlotTable[];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
+
+extern char s_6811b0[];/* "$C" */
+extern char s_6a9a28[]; /* "%s$N" */
+extern char s_6a9a30[]; /* "%i %s$N" */
+extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
+extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
 
 int* gm_LookupWeaponSpec(int);
+#if defined(REBREW_GOLD)
+void d2_PositionControl(short, short, int);
+#else
 void d2_PositionControl(int, int, int);
+#endif
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -67,6 +78,7 @@ int gm_GetBuildingTechEffect(int, int, int);
 int gm_FindBuildingOwner(int);
 float gm_CalcBuildingProductivity(int, int, int*);
 
+/* ADDRESS: GOLD 0x005885e0 */
 /* ADDRESS: GOLDTL 0x00590b80 */
 /* ADDRESS: GOLDDETL 0x00576830 */
 /* ADDRESS: GOLDDE 0x00588310 */
@@ -93,15 +105,15 @@ int d2_ShowObjectTooltip(int itemId)
 	rec = gm_LookupWeaponSpec(itemId);
 	def = g_item_def_table + itemId * 0x41;
 	if (rec != 0 && *rec != 0) {
-		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Waffen");
+		win = d2_LoadForm(0, 0, s_6a9a5c);
 	}
 	else {
-		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Handelsgut");
+		win = d2_LoadForm(0, 0, s_6a9a38);
 	}
 	d2_CenterDialogWindows(win);
 	w = &((D2_WIN*) d2_Windows)[D2_FORM_WIN0(win)];
-	if (w->left + w->width > d2_ViewportWidth - 0x10) {
-		d2_PositionControl(d2_ViewportWidth - w->width - 0x10, w->top, w->slot);
+	if (w->left + w->width > d2_ViewportWidth - 16) {
+		d2_PositionControl(d2_ViewportWidth - w->width - 16, w->top, w->slot);
 	}
 	d2_SetForm(0, 2);
 	d2_AddElementToWindow(0, 0, itemId + 0xdf, d2_CurrentWindowId);
@@ -119,13 +131,7 @@ int d2_ShowObjectTooltip(int itemId)
 			(int) eval_ObjektPreis2Credits(itemId, 100)
 		);
 	}
-	ent = (int*) d2_VisitedBuilding;
-	if (ent == 0) {
-		ent = (int*) d2_InteriorBuilding;
-		if (ent == 0) {
-			ent = (int*) d2_SelectedBuilding;
-		}
-	}
+	ent = (int*) (d2_VisitedBuilding ? d2_VisitedBuilding : d2_InteriorBuilding ? d2_InteriorBuilding : d2_SelectedBuilding);
 	d2_SetForm(win, 4);
 	if (ent == 0) {
 		io_AppendText((char*) (0x20), *(int*) (def + 0x22));
@@ -135,7 +141,7 @@ int d2_ShowObjectTooltip(int itemId)
 		gm_GetBuildingTechEffect((int) ent, 1, 1);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		for (k = 0; k < 0x300; k++) {
-			if (((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k].building == (int) ent &&
+			if (((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k].home == (int) ent &&
 				&((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k] != (TOOLTIP_ENTITY*) p) {
 				arr[slot++] = ((TOOLTIP_ENTITY*) gm_EntitySlotTable)[k].id;
 			}
@@ -156,11 +162,11 @@ int d2_ShowObjectTooltip(int itemId)
 	io_AppendText((char*) (0x25));
 	n = 0;
 	for (i = 0; i < 4; i++) {
-		val = ((unsigned short*) (def + 0x26))[i + 4];
+		val = ((unsigned short*) (def + 0x2e))[i];
 		v = ((unsigned short*) (def + 0x26))[i];
 		if (val != 0) {
 			d2_AddWindowImage(0, n * 0x16 + 0x28, val + 0xdf, d2_CurrentWindowId, -2);
-			io_AppendText("%i %s$N", v, val * 2 + 0x9a8);
+			io_AppendText((char*) ((int) s_6a9a30), v, val * 2 + 0x9a8);
 			n++;
 		}
 	}
@@ -169,35 +175,35 @@ int d2_ShowObjectTooltip(int itemId)
 	n = 0;
 	for (i = 0; i < 37; i++) {
 		for (count = 0; count < 10; count++) {
-			if (((unsigned short*) gm_BuildingDefaultsTable[i].goods)[count] == itemId && itemId != 0x1cd) {
-				d2_AddWindowImage(6, n * 0x16 + 0x28, gm_BuildingDefaultsTable[i].kind + 0x427, d2_CurrentWindowId, -2);
-				io_AppendText("%s$N", gm_BuildingDefaultsTable[i].kind * 0xe + 0x48e);
+			if (gm_RecipeTable[i].ids[count] == itemId && itemId != 0x1cd) {
+				d2_AddWindowImage(6, n * 0x16 + 0x28, gm_RecipeTable[i].k + 0x427, d2_CurrentWindowId, -2);
+				io_AppendText((char*) ((int) s_6a9a28), gm_RecipeTable[i].k * 0xe + 0x48e);
 				n++;
 			}
 		}
 	}
 	slot = 0;
 	if (def[0] == 0x17 || def[0] == 0x25) {
-		if (IS_GROUP_225_293(itemId)) {
-			if (IS_GROUP_225(itemId)) {
+		if (IS_CLAY_OR_GEM(itemId)) {
+			if (IS_CLAY(itemId)) {
 				arr[slot++] = 0x48;
 				arr[slot++] = 0x49;
 				arr[slot++] = 0x4a;
 			}
-			else if (IS_GROUP_293(itemId)) {
+			else if (IS_GEM(itemId)) {
 				arr[slot++] = 0x4e;
 				arr[slot++] = 0x4f;
 				arr[slot++] = 0x50;
 			}
 		}
-		else if (IS_GROUP_1C1(itemId)) {
+		else if (IS_WOOD(itemId)) {
 			arr[slot++] = 0x18;
 			arr[slot++] = 0x19;
 		}
 		else if (
 			itemId != 0x1c7 &&
 			(itemId == 0x1c4 || itemId == 0x1c5 || itemId == 0x1c6 || itemId == 0x2af || itemId == 0x2b0)
-		) { /* NOLINT(bugprone-branch-clone) */
+		) {
 			arr[slot++] = 0x1e;
 		}
 		else if ((itemId >= 0x1d0 && itemId <= 0x1d2) || (itemId >= 0x1bd && itemId <= 0x1c0)) {
@@ -213,7 +219,7 @@ int d2_ShowObjectTooltip(int itemId)
 	for (i = 0; i < slot; i++) {
 		item = arr[i];
 		d2_AddWindowImage(6, n * 0x16 + 0x28, item + 0x427, d2_CurrentWindowId, -2);
-		io_AppendText("%s$N", item * 0xe + 0x48e);
+		io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
 		n++;
 	}
 	if (((itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 &&
@@ -222,11 +228,11 @@ int d2_ShowObjectTooltip(int itemId)
 		 itemId == 0x1c7) &&
 		(def[0] == 0x17 || def[0] == 0x25)) {
 		d2_AddWindowImage(6, n * 0x16 + 0x28, 0x444, d2_CurrentWindowId, -2);
-		io_AppendText("%s$N", 0x624);
+		io_AppendText((char*) ((int) s_6a9a28), 0x624);
 		n++;
 	}
 	if (n == 0) {
-		io_AppendText("$C");
+		io_AppendText((char*) ((int) s_6811b0));
 	}
 	return win;
 }

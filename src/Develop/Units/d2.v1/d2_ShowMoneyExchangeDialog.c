@@ -19,6 +19,8 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #endif
 extern char str_empty[];
+extern char str_locations_geldleihe_Wechsel[];
+extern char str_kredit[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* txt_TextEntries[];
@@ -83,9 +85,9 @@ char* itoa(int, char*, int);
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ClearSelectedControl
-#define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
+#define EXCH_FORM str_locations_geldleihe_Wechsel
 #define EXCH_EMPTY str_empty
-#define EXCH_LOG "kredit"
+#define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*) (gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
 #define EXCH_PLAYER_LIST (*(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
@@ -107,6 +109,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 {
 	BUILDING_RECORD* exchange_building = (BUILDING_RECORD*) exchange_buildingArg;
 	int offset_or_control_id;
+	int player_count;
 	int exchange_units, counterpart_currency, source_currency, selected_units, trace_command_id, exchange_image_id,
 		dialogId;
 	int converted_amount;
@@ -192,9 +195,9 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			}
 		}
 		ResetDisplayCounters();
-		if (source_inventory != 2 &&
-			(active_row_index =
-				 d2_PopulateInventoryGrid(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1)) != -1) {
+		if (source_inventory != 2
+			&& (active_row_index = d2_PopulateInventoryGrid(exchange_building->object_list_head.s32, bank_rows, dialogId, 5, 1))
+				   != -1) {
 			if (!EXCH_HOVER || !source_inventory) {
 				io_FormatTextBuffer(
 					buf,
@@ -235,7 +238,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			d2_SetElementImage(exchange_image_control, 0x4f9);
 		}
 		bank_row_count_or_reset_offset = d2_CountActiveListRows(bank_rows);
-		active_row_index = d2_CountActiveListRows(player_rows);
+		player_count = d2_CountActiveListRows(player_rows);
 		if (bank_row_count_or_reset_offset <= 4) {
 			EXCH_VISIBLE(bank_scroll_up, 0);
 			EXCH_VISIBLE(bank_scroll_down, 0);
@@ -248,7 +251,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			itoa(bank_row_count_or_reset_offset, buf, 10);
 			d2_SetLabelText(bank_row_count_label, buf);
 		}
-		if (active_row_index <= 4) {
+		if (player_count <= 4) {
 			EXCH_VISIBLE(player_scroll_up, 0);
 			EXCH_VISIBLE(player_scroll_down, 0);
 			EXCH_VISIBLE(player_row_count_label, 0);
@@ -257,7 +260,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			EXCH_VISIBLE(player_scroll_up, 1);
 			EXCH_VISIBLE(player_scroll_down, 1);
 			EXCH_VISIBLE(player_row_count_label, 1);
-			itoa(active_row_index, buf, 10);
+			itoa(player_count, buf, 10);
 			d2_SetLabelText(player_row_count_label, buf);
 		}
 		if (d2_DialogButtonAction == 3 || d2_DialogButtonAction == 4) {
@@ -283,8 +286,7 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 			if (row_count_or_counterpart_index != -1) {
 				int counterpart_currency, source_currency, selected_units, converted_amount, exchange_amount;
 				float value, fee;
-				if (player_rows[row_count_or_counterpart_index].currency_id ==
-					bank_rows[source_row_index].currency_id) {
+				if (player_rows[row_count_or_counterpart_index].currency_id == bank_rows[source_row_index].currency_id) {
 					d2_SetMouseTooltip(EXCH_SAME_CURRENCY);
 				}
 				else {
@@ -381,16 +383,14 @@ void d2_ShowMoneyExchangeDialog(void* exchange_buildingArg)
 		else if (source_inventory == 2) {
 			row_count_or_counterpart_index = d2_FindSelectedListRow(bank_rows);
 			if (row_count_or_counterpart_index != -1) {
-				if (player_rows[source_row_index].currency_id ==
-					bank_rows[row_count_or_counterpart_index].currency_id) {
+				if (player_rows[source_row_index].currency_id == bank_rows[row_count_or_counterpart_index].currency_id) {
 					d2_ShowStatusBanner(EXCH_SAME_CURRENCY);
 				}
 				else {
 					counterpart_currency = bank_rows[row_count_or_counterpart_index].currency_id;
 					source_currency = player_rows[source_row_index].currency_id;
 					selected_units = player_rows[source_row_index].selected_units;
-					exchange_units = bank_rows[row_count_or_counterpart_index].available_units <
-											 player_rows[source_row_index].selected_units
+					exchange_units = bank_rows[row_count_or_counterpart_index].available_units < player_rows[source_row_index].selected_units
 										 ? bank_rows[row_count_or_counterpart_index].available_units
 										 : player_rows[source_row_index].selected_units;
 					value = gm_TradeUnitsToAmount(exchange_units, counterpart_currency);

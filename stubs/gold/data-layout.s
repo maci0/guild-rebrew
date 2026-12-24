@@ -12,6 +12,7 @@ block:
 .zero 0xeffb00
 
 VAR _vfs_Crc32Table, 0x5eb380
+VAR _flt_1, 0x5eb780
 VAR _flt_1_0, 0x5eb780
 VAR _flt_0_0, 0x5eb788
 VAR _g_5eb788, 0x5eb788
@@ -20,16 +21,21 @@ VAR _g_const_0_0, 0x5eb788
 VAR _flt_0_02, 0x5eb78c
 VAR _flt_0_25, 0x5eb79c
 VAR _d3_TwoPi, 0x5eb7a8
+VAR _flt_0_5, 0x5eb7ac
 VAR _dbl_0_2, 0x5eb7d0
 VAR _dbl_0_5, 0x5eb7e8
 VAR _dbl_0_0, 0x5eb830
 VAR _g_5eb830, 0x5eb830
 VAR _g_dbl_662950, 0x5eb830
+VAR _dbl_1_0_alt, 0x5eb8a8
 VAR _g_5eb8e0, 0x5eb8e0
+VAR _g_5eb8e8, 0x5eb8e8
 VAR _g_5eb8f0, 0x5eb8f0
 VAR _flt_0_1, 0x5eb91c
+VAR _flt_63_0, 0x5eba30
 VAR _dbl_100_0, 0x5eba38
 VAR _vfs_ArchiveExtensions, 0x5eba40
+VAR _flt_inv_255, 0x5eba6c
 VAR _d3_TriangleVertexNeighbors, 0x5eba80
 VAR _d3_FloorMipmapPrefixes, 0x5ebaa8
 VAR _flt_1em7, 0x5ebb28
@@ -45,7 +51,9 @@ VAR _g_5ebba4, 0x5ebba4
 VAR _d3_ZeroRotationVec4, 0x5ebbb4
 VAR _d3_ShadowSizeThresholds, 0x5ebbd8
 VAR _d3_TextureScrollSpeeds, 0x5ebc28
+VAR _dbl_1e_6, 0x5ece18
 VAR _dbl_0_01, 0x5ece60
+VAR _flt_0_66, 0x5eceec
 VAR _g_6641a0, 0x5ecf18
 VAR _gm_ValidDiceStages, 0x5ecf1c
 VAR _g_6641e8, 0x5ecf60
@@ -83,6 +91,10 @@ VAR _gm_TitleWealthThresholds, 0x5ee0f8
 VAR _g_6653bc, 0x5ee114
 VAR _gm_CharacterSkillRanges, 0x5ee160
 VAR _gm_DaylightScheduleTable, 0x5eeab8
+VAR _dbl_2_div_33, 0x5eeb60
+VAR _flt_0_0035, 0x5eeb68
+VAR _flt_0_0015, 0x5eeb6c
+VAR _flt_neg_2000_div_3, 0x5eeb78
 VAR _d2_TutorialState, 0x5eec60
 VAR _d2_GraveSlotIconIds, 0x5eecb0
 VAR _g_5eecc0, 0x5eecc0
@@ -98,6 +110,7 @@ VAR _gm_ResidenceBuildingMaskHi, 0x5eed7c
 VAR _gm_ActionClassMaskLo, 0x5eed80
 VAR _gm_ActionClassMaskHi, 0x5eed84
 VAR _hp_SpecialProdEntries, 0x5eed94
+VAR _flt_7874_0, 0x5eee08
 VAR _g_5eee20, 0x5eee20
 VAR _g_5eee38, 0x5eee38
 VAR _g_5eee50, 0x5eee50
@@ -293,6 +306,7 @@ VAR _cut_SceneScriptId, 0x60d34c
 VAR _d2_ProgressBarTotalDuration, 0x60d354
 VAR _str_bewegung_zu_boden_sinken, 0x60ded8
 VAR _srv_EntityKindNames, 0x60eac0
+VAR _str_amt_fio_LoadAemter_count_read_is_i_expected, 0x60f154
 VAR _ahm_DrawStepCandidates, 0x60f190
 VAR _gm_LawEntries, 0x611238
 VAR _g_68ff80, 0x611250
@@ -1497,6 +1511,7 @@ VAR _g_770ae0, 0x770ae0
 VAR _g_7f4c00, 0x770ae0
 VAR _gm_CurrentYear, 0x770ae0
 VAR _gm_GameTime, 0x770ae0
+VAR _GOLD_limit, 0x770ae4
 VAR _g_770ae4, 0x770ae4
 VAR _g_7f4c04, 0x770ae4
 VAR _gm_CurrentHour, 0x770ae4
@@ -2218,6 +2233,7 @@ VAR _txt_TextBanks, 0x1431fc0
 VAR _txt_TextBankBuffers, 0x1432028
 VAR _txt_LabelDepths, 0x14359c0
 VAR _g_14a5310, 0x143a1b0
+VAR _d2_ObjektNameTable, 0x143c860
 VAR _g_14400d8, 0x14400d8
 VAR _g_14abbb0, 0x1440a50
 VAR _txt_FireWorkerConfirmMsg, 0x1440a98

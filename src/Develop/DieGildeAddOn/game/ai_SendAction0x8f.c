@@ -24,8 +24,6 @@ void ai_SendAction0x8f(char* e)
 	char* o;
 	ENTITY_RECORD* rec;
 	unsigned int f;
-	unsigned char u;
-	unsigned char v;
 	int cnt;
 
 	cnt = 1;
@@ -97,25 +95,30 @@ void ai_SendAction0x8f(char* e)
 		if (*(int*) (o + 0x2c) != *(int*) (*(char**) (0x16c + p) + 1)) {
 			goto next;
 		}
-		v = *(signed char*) (p + 0x82);
-		u = *(volatile unsigned char*) (p + 0x81);
-		*(unsigned int*) (p + 0x1b4) = f & ~0x10;
-		if (u < v) {
+		if (*(unsigned char*) (p + 0x81) < *(unsigned char*) (p + 0x82)) {
 			*(int*) (s + 0x58) = *(int*) (p + 4);
 			*(int*) (s + 0x5c) = 1;
+			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
 			cm_SendCopyEntityData((int) s);
 			cnt--;
 			*(int*) (p + 0x1c8) |= 4;
-			goto next;
 		}
-		*(int*) (s + 0x5c) = 2;
-		if (v >= *(unsigned char*) (p + 0x84)) {
+		else if (*(unsigned char*) (p + 0x82) < *(unsigned char*) (p + 0x84)) {
+			*(int*) (s + 0x58) = *(int*) (p + 4);
+			*(int*) (s + 0x5c) = 2;
+			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
+			cm_SendCopyEntityData((int) s);
+			cnt--;
+			*(int*) (p + 0x1c8) |= 4;
+		}
+		else {
+			*(int*) (s + 0x58) = *(int*) (p + 4);
 			*(int*) (s + 0x5c) = 4;
+			*(unsigned int*) (p + 0x1b4) = f & ~0x10;
+			cm_SendCopyEntityData((int) s);
+			cnt--;
+			*(int*) (p + 0x1c8) |= 4;
 		}
-		*(int*) (s + 0x58) = *(int*) (p + 4);
-		cm_SendCopyEntityData((int) s);
-		cnt--;
-		*(int*) (p + 0x1c8) |= 4;
 	next:
 		p += 0x21c;
 	} while (cnt > 0);

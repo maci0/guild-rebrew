@@ -6,6 +6,8 @@ extern unsigned short gm_LocalPlayerSlot;
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/Units/d2.v1/d2_gui_control.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/client_data.h"
 
 #include <stdio.h>
 extern char gm_EntityIdField[];
@@ -116,6 +118,7 @@ void d2_AddPageCounterElement(int a1, void* ctx);
 /* ADDRESS: GOLDTL 0x004da690 */
 /* ADDRESS: GOLDDETL 0x004c7160 */
 /* ADDRESS: GOLDDE 0x004d8e20 */
+/* ADDRESS: GOLD 0x004d8e20 */
 void cut_RunOfficeSessions(char* event)
 {
 	/* Declared before the string tables: the native body emits these six
@@ -179,8 +182,7 @@ void cut_RunOfficeSessions(char* event)
 	amtswahl_bank = sb_LoadLocalizedSampleBankIfAllowed("AMTSWAHL.sbf", 0);
 	msx_StartMusicIfAllowed(0);
 
-	event_personen = 0;
-	for (i = 0; i < *(unsigned char*) (event + 0x30); i++) {
+	for (i = 0, event_personen = 0; i < *(unsigned char*) (event + 0x30); i++) {
 		person = gm_LookupEntityRecordById(EVENT_IDS[i]);
 		if (person != 0) {
 			event_entities[event_personen] = person;
