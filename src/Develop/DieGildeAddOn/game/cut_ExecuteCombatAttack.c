@@ -77,11 +77,15 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actor, int target)
 				chance = (weapon->f_4 * 0.01) * *(unsigned char*) (actor + 0x83);
 				if (roll > 0xff - chance) {
 					hit = 1;
+				}
+				else {
+					hit = 0;
+				}
+				if (hit) {
 					ev.amount = (unsigned int) (cut_RandMod(weapon->f_6.u8 - weapon->f_5.u8) + weapon->f_5.u8) *
 								*(float*) (target + 0x1c) * 0.01;
 				}
 				else {
-					hit = 0;
 					ev.amount = 0;
 				}
 				if (building != 0 && gm_HasActiveSpecialObject(building, 0x2b9)) {
