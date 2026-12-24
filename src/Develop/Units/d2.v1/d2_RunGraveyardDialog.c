@@ -3,7 +3,7 @@ void gm_SameEntityId();
 extern char gm_EntitySlotTable[];
 extern char gm_LocalPlayerSlot[];
 #include "Develop/Units/vfs/txt_text_ids.h"
-extern char he_GraveSlotTextIds[];
+extern const char he_GraveSlotTextIds[];
 typedef struct View {
 	int x0;
 	char pad4[0x18];

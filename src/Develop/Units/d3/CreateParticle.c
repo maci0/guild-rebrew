@@ -30,9 +30,6 @@ typedef struct {
 	Particle* items;
 } Emitter;
 
-extern const float g_5eb908;
-extern const double g_5eb8f0;
-extern const double g_5eb8e0, g_5eb830;
 extern Emitter* d3_CreateParticleSystem(int, const char*, Flags, float, int, void (*)(void));
 extern int rand(void);
 extern void d3_UpdateBloodParticles(void);
@@ -63,9 +60,9 @@ Emitter* CreateParticle(int* arg)
 		emitter->items[i].x18 = emitter->items[i].x40;
 		emitter->items[i].x00 = rand() * 3.051851e-5f * 0.2 - 0.1;
 		emitter->items[i].x04 = 0.1 - (rand() * 3.051851e-5f + 1.0) * 0.2;
-		emitter->items[i].x08 = g_5eb8f0 - emitter->items[i].x04;
-		alpha = emitter->items[i].x3c.value * 1.5 - g_5eb8e0;
-		emitter->items[i].x4f = (unsigned char) (g_5eb830 > alpha ? g_5eb830 : alpha);
+		emitter->items[i].x08 = -0.5 - emitter->items[i].x04;
+		alpha = emitter->items[i].x3c.value * 1.5 - 20.0;
+		emitter->items[i].x4f = (unsigned char) (0.0 > alpha ? 0.0 : alpha);
 	}
 	return emitter;
 }

@@ -5,23 +5,12 @@ extern int cut_CombatResolved;
 extern int cut_PlunderedAmount;
 extern int cut_SkipMode;
 #endif
-/* Combat-state neighbours addressed from cut_CombatActive and
- * cut_CombatAttackerEntity. GOLDDETL 0x4c4730 reads 0x6365f4, 0x636504,
- * 0x636500 and 0x71d924 (D18). */
+/* cut_CombatCutsceneLightingActive, addressed from cut_CombatAttackerEntity. */
 #if defined(REBREW_GOLDDETL)
-#define CUT_ARENA_TIMER_OFS 0x808
-#define CUT_TEAM_B_DUMMIES_OFS 0x718
-#define CUT_TEAM_A_DUMMIES_OFS 0x714
 #define CUT_ATTACKER_FLAG_OFS 0x176c
 #elif defined(REBREW_GOLD)
-#define CUT_ARENA_TIMER_OFS 0x808
-#define CUT_TEAM_B_DUMMIES_OFS 0x718
-#define CUT_TEAM_A_DUMMIES_OFS 0x714
 #define CUT_ATTACKER_FLAG_OFS 0x1764
 #else
-#define CUT_ARENA_TIMER_OFS 0x820
-#define CUT_TEAM_B_DUMMIES_OFS 0x730
-#define CUT_TEAM_A_DUMMIES_OFS 0x72c
 #define CUT_ATTACKER_FLAG_OFS 0x196c
 #endif
 /* Guard shift selection: validates the party's two linked id lists, then
@@ -145,12 +134,12 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		return;
 	}
 	if (*&cut_SkipMode == 0) {
-		*(int*) ((int) &cut_CombatActive + CUT_ARENA_TIMER_OFS) = 0xc8;
+		cut_TurnDurationTicks = 0xc8;
 		*&cut_CombatActive = p->rec;
 		cut_SetupBattleArena(p);
 		cut_RefreshCombatContextCharacters();
-		cut_PlaceCombatTeamAtDummies(p->list_b, ((int) &cut_CombatActive + CUT_TEAM_B_DUMMIES_OFS));
-		cut_PlaceCombatTeamAtDummies(p->list_a, ((int) &cut_CombatActive + CUT_TEAM_A_DUMMIES_OFS));
+		cut_PlaceCombatTeamAtDummies(p->list_b, (int) "OFF");
+		cut_PlaceCombatTeamAtDummies(p->list_a, (int) "DEF");
 		cut_RunGfxCutscene(p);
 		if (*(int*) ((int) &cut_CombatAttackerEntity + CUT_ATTACKER_FLAG_OFS) != 0) {
 			d3_BlendSceneLightingPreset(2, 0, 1.0f, 1);

@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <stdlib.h>
 /* clang-format on */
-extern float d3_TwoPi;
 
 /* A fourth element pads each point to 16 bytes. */
 typedef struct D3_ATLAS_POINT {

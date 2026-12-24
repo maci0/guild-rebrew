@@ -3134,7 +3134,6 @@ int cm_ExecCommand(void)
 #endif
 
 extern char g_774988[];
-extern int g_5edc10[];
 /* ADDRESS: GOLDDETL 0x004b2740 */
 /* ADDRESS: SERVERDE 0x1000bcc0 */
 /* ADDRESS: GOLDDE 0x004c43c0 */
@@ -3241,7 +3240,7 @@ int cm_ResolveSpecialEntityId(char* unused_packet, int value)
 		return cm_LastBuildingId;
 	}
 	if (value == -4) {
-		return *(int*) cm_LastObjectId;
+		return cm_LastObjectId;
 	}
 	return value;
 }
@@ -7998,7 +7997,7 @@ write_sale_result:
 #else
 	extern int gm_NextEntityId;
 	extern unsigned short gm_LocalPlayerSlot;
-	extern char cm_LastObjectId[];
+	extern int cm_LastObjectId;
 	extern void io_FormatTextBuffer(char*, int, ...);
 	extern void d2_ShowStatusBanner(char*);
 	extern int sb_PlayVoice();
@@ -8302,7 +8301,7 @@ write_sale_result:
 				}
 			}
 		}
-		memcpy(cm_LastObjectId, dest_game_object + 1, 4);
+		memcpy(&cm_LastObjectId, dest_game_object + 1, 4);
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
 				*(int*) (dest_owner_entity + 2),
@@ -8928,7 +8927,7 @@ int cm_ExAllocObjektCmd(char* packet, char* response)
 	if (object == 0) {
 		return 1;
 	}
-	*(int*) cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
+	cm_LastObjectId = ((OBJECT_INSTANCE*) object)->entity_id.s32;
 	memcpy(object + 0x1c, packet + 0x16, 0x1f);
 	if (response != 0) {
 		*response = 1;
@@ -10347,7 +10346,6 @@ void d2_ShowStatusBanner(char* a);
 #define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
 extern int ai_SysMessageRoundFlag;
 extern char* ch_PathGridSceneCache;
-extern int cm_SessionQuitEntityId;
 extern int d3_ActiveScene;
 extern int d3_CurrentContextIndex;
 extern int d3_CurrentFloor;
@@ -10521,7 +10519,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 			break;
 		case 18:
 			cm_GameSpeedIndex = *(int*) (pkt + 0x11) < 4 ? *(int*) (pkt + 0x11) : 4;
-			cm_SimulationTickIntervalMs = g_5edc10[cm_GameSpeedIndex];
+			cm_SimulationTickIntervalMs = cm_GameSpeedTickMs[cm_GameSpeedIndex];
 			d2_ShowStatusBanner(txt_TextEntries[0x1c82 + cm_GameSpeedIndex]);
 			gm_ApplyGameSettings();
 			break;
@@ -11335,7 +11333,7 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 	if (obj == 0) {
 		return 1;
 	}
-	(*(int*) cm_LastObjectId) = *(int*) (obj + 2);
+	cm_LastObjectId = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
 	x += 0x18;
 	dst = obj + 0x1c;
@@ -14831,7 +14829,7 @@ int cm_ExUpdateWarEvent(char* input, char* response)
 	if (q == 0) {
 		return 1;
 	}
-	(*(int*) cm_LastObjectId) = q->entity_id.s32;
+	cm_LastObjectId = q->entity_id.s32;
 found:
 	*(CM_WAR_EVENT_STAMP*) (((char*) q) + 0x1c) = *(CM_WAR_EVENT_STAMP*) (input + 0x18);
 	*(int*) (((char*) q) + 0x2a) = *(int*) (input + 0x26);

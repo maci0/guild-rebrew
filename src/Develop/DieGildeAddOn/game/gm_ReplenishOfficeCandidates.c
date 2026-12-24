@@ -3,9 +3,9 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
 
-extern int gm_OfficeCandidateIncludeMasks[3];
-extern int gm_OfficeCandidateExcludeMasks[3];
-extern int g_6653bc;
+extern const int gm_OfficeCandidateIncludeMasks[3];
+extern const int gm_OfficeCandidateExcludeMasks[3];
+extern const int gm_TitleWealthThresholds[10];
 extern unsigned char gm_ActiveTownIndex;
 
 void gm_RandomizeIntArray(int, int*);
@@ -107,7 +107,7 @@ void gm_ReplenishOfficeCandidates(void)
 				return;
 			}
 			seven = 7;
-			v = (g_6653bc * ((gm_RandomFloat01() + 1.0f) * 0.5f));
+			v = (gm_TitleWealthThresholds[7] * ((gm_RandomFloat01() + 1.0f) * 0.5f));
 			kind = kinds[j];
 			candidate = cm_GetCommandResult(h);
 			cm_RequestMoveCredits(*(int*) (candidate + 4), -1, gm_ActiveTownIndex, v);

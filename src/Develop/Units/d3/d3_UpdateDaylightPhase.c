@@ -27,11 +27,16 @@ typedef struct {
 
 #include "Develop/client_types.h"
 
-extern int g_6a2902;
-extern int g_6a290c;
-extern int g_6a2916;
-extern int g_6a2920;
-extern int g_6a292a;
+#pragma pack(1)
+/* SIZE 0xa */
+struct hm_6a2900 {
+	int pad;
+	char h;
+	char m;
+	int v;
+};
+#pragma pack()
+extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
@@ -66,23 +71,31 @@ void d3_UpdateDaylightPhase(char* now)
 
 	light = 0.0f;
 	s = (((Stamp*) now)->hour * 60 + ((Stamp*) now)->minute) * 60;
-	if (s < g_6a2902) {
+	if (s < gm_DaylightPhaseSchedule[0].v) {
 		v = 0;
 	}
-	else if (s < g_6a290c) {
-		v = (s - g_6a2902) * 100 / (g_6a290c - g_6a2902);
+	else if (s < gm_DaylightPhaseSchedule[1].v) {
+		v = (s - gm_DaylightPhaseSchedule[0].v) * 100 / (gm_DaylightPhaseSchedule[1].v - gm_DaylightPhaseSchedule[0].v);
 	}
-	else if (s < g_6a2916) {
-		v = (s - g_6a290c) * 100 / (g_6a2916 - g_6a290c) + 100;
+	else if (s < gm_DaylightPhaseSchedule[2].v) {
+		v = (s - gm_DaylightPhaseSchedule[1].v) * 100 /
+				(gm_DaylightPhaseSchedule[2].v - gm_DaylightPhaseSchedule[1].v) +
+			100;
 	}
-	else if (s < g_6a2920) {
-		v = (s - g_6a2916) * 200 / (g_6a2920 - g_6a2916) + 200;
+	else if (s < gm_DaylightPhaseSchedule[3].v) {
+		v = (s - gm_DaylightPhaseSchedule[2].v) * 200 /
+				(gm_DaylightPhaseSchedule[3].v - gm_DaylightPhaseSchedule[2].v) +
+			200;
 	}
-	else if (s < g_6a292a) {
-		v = (s - g_6a2920) * 100 / (g_6a292a - g_6a2920) + 400;
+	else if (s < gm_DaylightPhaseSchedule[4].v) {
+		v = (s - gm_DaylightPhaseSchedule[3].v) * 100 /
+				(gm_DaylightPhaseSchedule[4].v - gm_DaylightPhaseSchedule[3].v) +
+			400;
 	}
-	else if (s < d3_DaylightNightStartSec) {
-		v = (s - g_6a292a) * 100 / (d3_DaylightNightStartSec - g_6a292a) + 500;
+	else if (s < gm_DaylightPhaseSchedule[5].v) {
+		v = (s - gm_DaylightPhaseSchedule[4].v) * 100 /
+				(gm_DaylightPhaseSchedule[5].v - gm_DaylightPhaseSchedule[4].v) +
+			500;
 	}
 	else {
 		v = 600;

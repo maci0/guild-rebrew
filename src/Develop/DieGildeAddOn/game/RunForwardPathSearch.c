@@ -26,15 +26,13 @@ extern int ch_PathGridMask;
 extern int ch_PathGridShift;
 extern short ch_PathNeighborRowOffsets[8];
 extern float ch_PathTerrainCostMatrix[][15];
-/* The path cost tables and the two current costs have no common name yet. */
+/* The two current path costs have no common name yet. */
 #ifdef REBREW_GOLD
-#define g_678db8 g_5f8110
-#define g_678dd0 g_5f8128
 #define g_14cbc6c g_1460aac
 #define g_14cbc78 g_1460ab8
 #endif
-extern float g_678db8[];
-extern float g_678dd0[];
+float g_678db8[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
+float g_678dd0[6] = {0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.0f};
 extern unsigned char ch_PathForwardFlag;
 extern float* ch_PathCostTable;
 extern unsigned char ch_PathReverseFlag;

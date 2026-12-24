@@ -1,4 +1,4 @@
-extern int gm_SpecialOfficeIds[3];
+extern const int gm_SpecialOfficeIds[3];
 extern int amt_SelectedSpecialOfficeIdx;
 #define VA_664E10 ((int) gm_SpecialOfficeIds)
 #define VA_7728D0 ((int) &amt_SelectedSpecialOfficeIdx)

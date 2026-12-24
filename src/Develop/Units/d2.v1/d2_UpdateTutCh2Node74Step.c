@@ -1,4 +1,4 @@
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00565180 */

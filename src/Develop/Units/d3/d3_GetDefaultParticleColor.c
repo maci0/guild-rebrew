@@ -1,4 +1,4 @@
-extern float d3_DefaultParticleColor;
+extern float d3_DefaultParticleColor[4];
 
 /* ADDRESS: GOLDTL 0x005e8850 */
 /* ADDRESS: GOLD 0x005dbd60 */
@@ -6,5 +6,5 @@ extern float d3_DefaultParticleColor;
 /* ADDRESS: GOLDDETL 0x005c9b00 */
 void* d3_GetDefaultParticleColor(void)
 {
-	return &d3_DefaultParticleColor;
+	return d3_DefaultParticleColor;
 }

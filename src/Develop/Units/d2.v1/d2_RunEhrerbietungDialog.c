@@ -2,7 +2,7 @@
 #include <string.h>
 
 extern unsigned short gm_LocalPlayerSlot;
-extern __int64 gm_TargetPersonTypeMask;
+extern const __int64 gm_TargetPersonTypeMask;
 extern int d2_CurrentWindowId;
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
@@ -135,8 +135,7 @@ extern char* txt_TextEntries[];
 #include "Develop/Units/d3/d3_object.h"
 #include "d2_gui.h"
 
-extern int gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 void d2_ShowGreenMessageBox(int, int, int);
@@ -190,11 +189,11 @@ void d2_RunEhrerbietungDialog(char* entity)
 	}
 	memset(&query, 0, sizeof(query));
 	memset(query.ids, -1, sizeof(query.ids));
-	query.mask = gm_TargetPersonTypeMask;
+	query.mask = *(int*) &gm_TargetPersonTypeMask;
 	query.kind = 1;
 	query.flags = 0x400;
 	query.type = 6;
-	query.filter = gm_TargetPersonFilter;
+	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
 	target = (char*) d2_OpenTargetPicker((char*) &query, (int) txt_TextEntries[16905], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();

@@ -1,4 +1,7 @@
 #include "../../game_structs.h"
+#ifndef REBREW_SERVER
+#include "Develop/client_types.h"
+#endif
 
 /* spiel.c's initialised globals, 0x1002dd48..0x10030eec, in reference order.
  *
@@ -12,6 +15,7 @@
  */
 
 /* Two four-season hour arrays followed by ten kind records. */
+#ifdef REBREW_SERVER
 unsigned int gm_SeasonHoursAndAfflictionKinds[38] = {
 	0x41000000,
 	0x40e00000,
@@ -54,6 +58,7 @@ unsigned int gm_SeasonHoursAndAfflictionKinds[38] = {
 	0x41400000,
 	0x10,
 };
+#endif
 
 /* 0x80-byte producer records; gm_Open copies all 0x2a80 bytes, gm_AllocRaum
  * walks them up to 0x10030860. */
@@ -208,7 +213,11 @@ unsigned int gm_ProducerInitDataTable[2720] = {
 /* Building default objects (gm_AllocBuildingDefaults, spiel5.c).  The only
  * struct object here, so it also gives this TU's .data the 8-byte
  * alignment the reference shows (four zero bytes at 0x1002dd44). */
+#ifdef REBREW_SERVER
 BuildingDefaults gm_DefaultBuildingItems[37] = {
+#else
+GM_RECIPE_ENTRY gm_RecipeTable[37] = {
+#endif
 	{0x29, {0, 0, 0x1d4, 0x155, 0x156, 0, 0, 0, 0, 0}},
 	{0x2a, {0, 0, 0x1d4, 0x155, 0x156, 0x158, 0x157, 0, 0, 0}},
 	{0x2b, {0, 0, 0x1d4, 0, 0x155, 0x156, 0x158, 0x157, 0x159, 0x15a}},
@@ -250,6 +259,7 @@ BuildingDefaults gm_DefaultBuildingItems[37] = {
 
 int gm_NextEntityId = 1;
 
+#ifdef REBREW_SERVER
 int cut_ServerNextCutsceneId = 1;
 
 /* Nothing reads these through their own address. */
@@ -271,6 +281,7 @@ unsigned char g_spiel_byte_table[16] = {
 	0x00,
 	0x00,
 };
+#endif
 
 /* Entity query filter defaults (gm_QueryEntities, gm_StartFilteredEntitySearch,
  * gm_NextEntityQueryMatch, spiel_dumpD.c); 0xff / -1 / 0x7fff mean "any". */
@@ -292,6 +303,7 @@ unsigned short gm_ObjectQueryTypeFilter = 0xffff;
 
 unsigned char gm_QueryFilterState = 0xff;
 
+#ifdef REBREW_SERVER
 /* 6-byte stat records for gm_AllocSpieler: 95 by slot+0x164, then 35 by
  * slot+0x165 from 0x10030dda (gm_AlternateStatProfiles). */
 #define STAT_ROW(a, b, c, d, e, f) a, b, c, d, e, f
@@ -397,6 +409,7 @@ int gm_ItemAmountPerTradeUnit[16] = {
 	0x20,
 	0x20,
 };
+#endif
 
 /* The native servers link 37 C objects. The constants are COMDATs that common-data-order.txt
  * places, so they need no objects of their own. */

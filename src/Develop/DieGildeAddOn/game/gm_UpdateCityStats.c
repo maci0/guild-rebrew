@@ -21,6 +21,8 @@ extern float gm_PrevCityPopulation, gm_CityPopulationSlope;
 
 float gm_GetCityStatsSummary(char* p);
 
+static const float flt_0_5 = 0.5f;
+
 /* ADDRESS: GOLDTL 0x004fb2c0 */
 int gm_UpdateCityStats(void)
 {

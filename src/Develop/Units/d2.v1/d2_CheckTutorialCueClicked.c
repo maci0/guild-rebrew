@@ -1,4 +1,4 @@
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDETL 0x00566700 */

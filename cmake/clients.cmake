@@ -6,11 +6,17 @@ include("${CMAKE_CURRENT_LIST_DIR}/client-order.cmake")
 # Client comparison link helpers
 # ---------------------------------------------------------------------------
 
-# Clients link the shared table definitions after their selected sources.
+# Clients link the shared table definitions after their selected sources: tables, the
+# constants and tables they share with the server, and the start values of variables.
 function(rebrew_add_client target output source_var)
   add_executable(${target} WIN32 ${${source_var}})
   target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c
-                                    src/Develop/DieGildeAddOn/auxillary/plant_pairs.c)
+                                    src/Develop/DieGildeAddOn/auxillary/plant_pairs.c
+                                    src/Develop/DieGildeAddOn/game/spiel_data.c
+                                    src/Develop/Units/vfs/readonly_strings.c
+                                    src/Develop/DieGildeAddOn/game/client_initial_state.c
+                                    src/Develop/Units/d2.v1/d2_initial_state.c
+                                    src/Develop/Units/d3/d3_initial_state.c)
   target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
 endfunction()
@@ -537,7 +543,7 @@ if(REBREW_BUILD_GOLD)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
-    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
+    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS} DXGUID.lib)
   else()
     message(STATUS "Europa1400Gold: cmake-sources selected no TUs -- skipping")
   endif()
@@ -651,7 +657,8 @@ if(REBREW_BUILD_GOLDTL)
     target_link_libraries(europa1400gold_tl PRIVATE
       "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/ddraw.lib"
       "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/dinput8.lib"
-      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3d8.lib")
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3d8.lib"
+      DXGUID.lib)
     # Force the reference's import members; see layout/.../import-includes.rsp.
     target_link_options(europa1400gold_tl PRIVATE
       "@${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp")
@@ -738,7 +745,7 @@ if(REBREW_BUILD_GOLDDE)
   rebrew_append_client_zlib(GOLDDE_SOURCES)
   rebrew_add_client_scaffolds(GOLDDE_SOURCES goldde symbol_stubs.c ../hourly_weather.c ../interface_ids.c)
   rebrew_add_client(gildegold GildeGold GOLDDE_SOURCES)
-  target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS})
+  target_link_libraries(gildegold PRIVATE ${GOLDDE_EXTERNAL_LIBS} DXGUID.lib)
 endif()
 
 # The pinned SDK must be the selected input at configure time and at each link.

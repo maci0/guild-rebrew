@@ -6,7 +6,7 @@ struct fsm {
 	int since;
 };
 
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564d00 */

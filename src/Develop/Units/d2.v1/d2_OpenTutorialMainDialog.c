@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 void d2_CreateActionPopupSlot(int, int, int, char*, int);
 void d2_CenterForm(int, int);

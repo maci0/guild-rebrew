@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00565710 */
 /* ADDRESS: GOLDDE 0x005770e0 */

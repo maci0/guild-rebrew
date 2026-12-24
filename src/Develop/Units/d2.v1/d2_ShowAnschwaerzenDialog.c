@@ -60,7 +60,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 	msg[1] = 0x400;
 	msg[4] = 6;
 	msg[2] = (*(int*) &gm_TargetPersonTypeMask);
-	msg[3] = gm_TargetPersonFilter;
+	msg[3] = ((int*) &gm_TargetPersonTypeMask)[1];
 	io_FormatTextBuffer(buf, 0x175f);
 	accused = d2_OpenTargetPicker(msg, buf, 0, 0);
 	if (accused == 0) {

@@ -42,9 +42,7 @@ int gm_HasActiveSpecialObject(char*, int);
 #define ENTFUEHREN_FAILURE_TAG ((int) "_NACHRICHTEN_HS_72")
 #define ENTFUEHREN_PLAYER_ID_BASE ((int) gm_EntityIdField)
 #define ENTFUEHREN_PLAYER_ID_END ((int) (gm_EntityIdField + 0x65400))
-#if defined(REBREW_GOLD)
 static const float flt_1_0 = 1.0f;
-#endif
 
 /* queued scene action handed to the packet builder */
 /* SIZE 0xf8 */

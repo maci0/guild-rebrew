@@ -1,4 +1,6 @@
 extern int d2_CombatTurnTimerGaugeId;
+extern int cut_TurnDurationTicks;
+extern int cut_DuelHudFormId;
 extern char d2_CurrentWindowId[];
 #include "Develop/Units/vfs/txt_text_ids.h"
 extern char* d2_Controls;
@@ -34,10 +36,7 @@ void d2_InitCombatUnitCards(void);
 #define HUD_CTRL_GAUGE_TYPE unsigned short
 #define HUD_CTRL_FLAG_B 0x4c
 #define HUD_WIN_WIDTH(p) (*(short*) ((p) + 8))
-#define HUD_FORM_NAME_OFF 0x714
 #define HUD_DIALOG_SLOT_OFF 0x342c
-#define HUD_GAUGE_MAX_OFF 0x800
-#define HUD_SUBFORM_OFF 0x804
 #else
 #define HUD_CTRL_STRIDE 0x2f4
 #define HUD_WIN_STRIDE 0x3cc
@@ -47,15 +46,6 @@ void d2_InitCombatUnitCards(void);
 #define HUD_CTRL_GAUGE_TYPE unsigned int
 #define HUD_CTRL_FLAG_B 0x5c
 #define HUD_WIN_WIDTH(p) (*(int*) ((p) + 0xc))
-#if defined(REBREW_GOLDDETL)
-#define HUD_FORM_NAME_OFF 0x714
-#define HUD_GAUGE_MAX_OFF 0x800
-#define HUD_SUBFORM_OFF 0x804
-#else
-#define HUD_FORM_NAME_OFF 0x72c
-#define HUD_GAUGE_MAX_OFF 0x818
-#define HUD_SUBFORM_OFF 0x81c
-#endif
 #define HUD_DIALOG_SLOT_OFF 0xa00
 #endif
 
@@ -67,7 +57,7 @@ void d2_InitCombatHud(void)
 {
 	int dialog;
 
-	dialog = d2_LoadForm(0, 0, ((int) &d2_CombatTurnTimerGaugeId + HUD_FORM_NAME_OFF));
+	dialog = d2_LoadForm(0, 0, (int) "cutscenes\\combat");
 	*(unsigned int*) ((int) &d2_CurrentWindowId + HUD_DIALOG_SLOT_OFF) = dialog;
 	d2_CenterForm(dialog, 3);
 	d2_SetForm(dialog, 0);
@@ -87,7 +77,7 @@ void d2_InitCombatHud(void)
 		0x37,
 		0x190,
 		0,
-		*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + HUD_GAUGE_MAX_OFF),
+		cut_TurnDurationTicks,
 		0x83,
 		0x42,
 		*(unsigned int*) &d2_CurrentWindowId
@@ -99,7 +89,7 @@ void d2_InitCombatHud(void)
 							   ((int) &d2_Controls + HUD_WIN_CHILD_OFF)) *
 						  HUD_CTRL_STRIDE +
 					  HUD_CTRL_FLAG_B) = 1;
-	d2_SetForm(*(unsigned int*) ((int) &d2_CombatTurnTimerGaugeId + HUD_SUBFORM_OFF), 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	d2_ClearCombatHudSlots();
 	d2_InitCombatUnitCards();

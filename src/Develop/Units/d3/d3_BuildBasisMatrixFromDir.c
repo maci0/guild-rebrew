@@ -1,7 +1,7 @@
 #if defined(REBREW_GOLD)
-extern float d3_BasisUpX;
-extern float d3_BasisUpY;
-extern float d3_BasisUpZ;
+extern const float d3_BasisUpX;
+extern const float d3_BasisUpY;
+extern const float d3_BasisUpZ;
 extern float d3_UnitAxisVectors[3];
 
 void d3_NormalizeVector(float* v);

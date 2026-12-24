@@ -4,7 +4,7 @@
 extern unsigned int d3_ShadowTextureSize;
 extern double dbl_0_0;
 extern char d3_ShadowMapEnabled[];
-extern char d3_ShadowSizeThresholds[];
+extern const float d3_ShadowSizeThresholds[2];
 extern unsigned int d3_ShadowMaxTextureSize;
 extern int d3_CurrentTick;
 extern char d3_ShadowFormatFlag[];

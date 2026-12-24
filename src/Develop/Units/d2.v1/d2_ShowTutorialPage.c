@@ -19,7 +19,7 @@ struct fsm {
 	char* dlg;
 };
 
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

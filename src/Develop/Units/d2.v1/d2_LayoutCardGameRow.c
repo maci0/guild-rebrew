@@ -79,7 +79,7 @@ extern CARD_PLAYER_SLOT d2_CardGameState[];
 /* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
 extern short g_776658;
-extern int d2_CardSpriteBaseOffset;
+extern const int d2_CardSpriteBaseOffset;
 #if defined(REBREW_GOLD)
 extern char* txt_TextEntries[];
 #endif

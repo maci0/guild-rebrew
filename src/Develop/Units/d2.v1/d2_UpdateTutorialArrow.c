@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char* d2_TutorialState;
+extern char* const d2_TutorialState;
 extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
 

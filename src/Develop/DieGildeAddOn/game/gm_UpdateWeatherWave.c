@@ -20,10 +20,7 @@ typedef struct {
 #include "Develop/client_types.h"
 /* clang-format on */
 extern int gm_WeatherWave;
-extern int g_6ad62c;
-extern float d3_DefaultParticleColor;
-extern float g_6ad630;
-extern float g_6ad634;
+extern float d3_DefaultParticleColor[4];
 
 double sin(double);
 #pragma intrinsic(sin)
@@ -46,11 +43,11 @@ void gm_UpdateWeatherWave(void)
 	elapsedHours = elapsedMinutes * (1.0f / 60.0f);
 	if (!(elapsedHours < 0.0f)) {
 		hour = (*(GAME_TIMESTAMP*) &gm_GameTime).hour;
-		g_6ad62c = 0;
+		d3_DefaultParticleColor[1] = 0;
 		(*(Weather*) &gm_WeatherWave).phase += elapsedHours * (*(Weather*) &gm_WeatherWave).t4[hour];
-		d3_DefaultParticleColor = (*(Weather*) &gm_WeatherWave).t0[hour];
-		g_6ad630 = (*(Weather*) &gm_WeatherWave).t1[hour];
-		g_6ad634 =
+		d3_DefaultParticleColor[0] = (*(Weather*) &gm_WeatherWave).t0[hour];
+		d3_DefaultParticleColor[2] = (*(Weather*) &gm_WeatherWave).t1[hour];
+		d3_DefaultParticleColor[3] =
 			((float) sin((*(Weather*) &gm_WeatherWave).phase) + 1.0f) * (*(Weather*) &gm_WeatherWave).t3[hour] * 0.5f +
 			(*(Weather*) &gm_WeatherWave).t2[hour];
 		(*(Weather*) &gm_WeatherWave).a = (*(GAME_TIMESTAMP*) &gm_GameTime).unit_0;

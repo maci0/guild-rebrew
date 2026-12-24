@@ -10,7 +10,7 @@
 extern HE_ACTION* he_HandlungSearchCursor;
 extern char he_HandlungSearchInitFlag;
 extern int he_HandlungSearchCounter;
-extern unsigned char he_HandlungFilterKind[4];
+extern unsigned char he_HandlungFilterKind;
 extern int he_HandlungFilterId;
 extern unsigned short he_HandlungFilterHouse;
 extern int he_HandlungFilterTarget;
@@ -24,7 +24,7 @@ HE_ACTION* he_StartHandlungSearch(int n, ...)
 	va_list ap;
 	int i;
 
-	he_HandlungFilterKind[0] = 0xff;
+	he_HandlungFilterKind = 0xff;
 	he_HandlungFilterId = -1;
 	he_HandlungFilterHouse = 0xffff;
 	he_HandlungFilterTarget = -1;
@@ -34,7 +34,7 @@ HE_ACTION* he_StartHandlungSearch(int n, ...)
 	for (i = 0; i < n; i++) {
 		switch (va_arg(ap, unsigned char)) {
 		case 0:
-			he_HandlungFilterKind[0] = va_arg(ap, unsigned char);
+			he_HandlungFilterKind = va_arg(ap, unsigned char);
 			break;
 		case 1:
 			he_HandlungFilterId = va_arg(ap, int);

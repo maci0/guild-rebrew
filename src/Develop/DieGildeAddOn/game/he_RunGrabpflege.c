@@ -93,9 +93,9 @@ void he_RunGrabpflege(char* action)
 	}
 	if (place->status == 0) {
 		v = gm_GetElapsedMinutes(&place->posBC, &gm_GameTime);
-		f = (float) (4 - slot->f_0) * v * *&flt_0_1;
+		f = (float) (4 - slot->f_0) * v * 0.1f;
 		if ((entity->role_id.c == 0x1b || entity->role_id.c == 0x1c) && (entity->f_1b4.u8 & 1)) {
-			f *= *&flt_0_25;
+			f *= 0.25f;
 		}
 		place->add += f;
 		place->pos52 = gm_GameTime;

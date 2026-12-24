@@ -29,8 +29,7 @@ extern unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 #define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
 #endif
 
-extern const int gm_TargetPersonTypeMask;
-extern int gm_TargetPersonFilter;
+extern const __int64 gm_TargetPersonTypeMask;
 extern int io_RightButtonReleased;
 
 extern char* gm_LookupEntityRecordById(int);
@@ -139,8 +138,8 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 	ret = 0;
 	found.size = 0x410;
 	found.kind = 6;
-	found.cd_lo = gm_TargetPersonTypeMask;
-	found.cd_hi = gm_TargetPersonFilter;
+	found.cd_lo = *(int*) &gm_TargetPersonTypeMask;
+	found.cd_hi = ((int*) &gm_TargetPersonTypeMask)[1];
 	found.a = 0;
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 	io_FormatTextBuffer(name, 0x1ddc); /* the German v2.06 client has its own text id here */

@@ -24,8 +24,6 @@ struct anim_409ae0 {
 	unsigned char stop : 1;
 };
 
-extern char ch_SceneDebugSwitch;
-
 /* clang-format off */
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"

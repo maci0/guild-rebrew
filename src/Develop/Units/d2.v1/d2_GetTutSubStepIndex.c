@@ -1,4 +1,4 @@
-extern char d2_TutorialState[];
+extern const char d2_TutorialState[];
 /* ADDRESS: GOLDTL 0x0057fbb0 */
 /* ADDRESS: GOLDDETL 0x00565950 */
 /* ADDRESS: GOLDDE 0x00577320 */

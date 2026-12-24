@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern int he_GraveSlotTextIds[];
+extern const int he_GraveSlotTextIds[];
 extern char str_empty[];
 
 void io_FormatTextBuffer(void*, int, int, int, int);

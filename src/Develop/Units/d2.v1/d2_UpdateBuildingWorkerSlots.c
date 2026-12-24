@@ -269,7 +269,7 @@ void d2_UpdateBuildingWorkerSlots(char* building)
 				}
 				d2_SetForm(d2_PlayerBarFormId, 1);
 				if (WORKER_ROWS[i].label != -1) {
-					pct = gm_GetEntityHealthRatio((char*) &WORKER_ENTITIES[WORKER_ROWS[i].entity]) * dbl_100_0;
+					pct = gm_GetEntityHealthRatio((char*) &WORKER_ENTITIES[WORKER_ROWS[i].entity]) * 100.0;
 					sprintf(worker_health_text, "%s %i%%", WORKER_ENTITIES[WORKER_ROWS[i].entity].name, pct);
 					d2_SetLabelText(WORKER_ROWS[i].label, worker_health_text);
 					WORKER_CONTROLS[WORKER_ROWS[i].label].width = 0x5f;

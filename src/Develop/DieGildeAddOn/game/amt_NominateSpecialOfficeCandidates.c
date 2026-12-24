@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
-extern int gm_SpecialOfficeIds[3];
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
@@ -15,7 +14,7 @@ void io_FormatTextBuffer(char* buf, int a, ...);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
 #define ADDR_664E18 ((int) gm_SpecialOfficeIds + 0x8)
-#define ADDR_664E0C ((int) gm_BardEventEntries + 0x98c)
+#define ADDR_664E0C ((int) gm_SpecialOfficeIds - 0x4)
 #define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear

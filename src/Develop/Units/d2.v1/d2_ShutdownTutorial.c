@@ -1,4 +1,4 @@
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 extern int d2_TutorialSampleBanks[];
 extern char* d2_TutorialNodeList;
 /* clang-format off */

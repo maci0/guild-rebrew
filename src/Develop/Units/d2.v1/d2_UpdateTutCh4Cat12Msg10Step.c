@@ -28,7 +28,7 @@ struct item {
 };
 #pragma pack()
 
-extern int* d2_TutorialState;
+extern int* const d2_TutorialState;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */

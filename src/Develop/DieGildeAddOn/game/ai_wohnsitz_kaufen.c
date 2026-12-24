@@ -10,8 +10,8 @@ typedef struct {
 } BUILDING_ROW;
 extern char* lpGebaeudeINST;
 extern char gm_ActiveTownIndex;
-extern int gm_ResidenceBuildingMaskLo;
-extern int gm_ResidenceBuildingMaskHi;
+extern const int gm_ResidenceBuildingMaskLo;
+extern const int gm_ResidenceBuildingMaskHi;
 static const float flt_0_66 = 0.66f;
 static const float flt_neg_0_5 = -0.5f;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

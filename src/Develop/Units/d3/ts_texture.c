@@ -109,6 +109,7 @@ extern int d3_DefaultMipLevels;
 extern int d3_TextureReloadResetState;
 extern unsigned int d3_TextureScrollLastTick;
 extern const float d3_TextureScrollSpeeds[15];
+extern const unsigned int d3_TextureFramePeriods[10];
 extern char d3_ResolvedTexturePathBuf[];
 extern volatile int gm_GameTicks;
 
@@ -395,7 +396,6 @@ extern unsigned long d3_LastReleaseRefCount;
 
 extern float d3_TextureScrollUOffsets[32];
 extern float d3_TextureScrollVOffsets[32];
-extern unsigned int d3_TextureFramePeriodByRate[];
 extern unsigned char d3_TextureMipSkip;
 
 int d3_CreateDeviceTexture(
@@ -1321,7 +1321,6 @@ typedef struct TEXTURED_OBJECT {
 #ifdef REBREW_GOLD
 #define TEXTURED_CONTEXT_COUNT(context) ((context)->x08)
 /* The periods follow the 15 scroll speeds; rate 0 is not animated. */
-#define d3_TextureFramePeriodByRate ((unsigned int*) &d3_TextureScrollSpeeds[14])
 #else
 #define TEXTURED_CONTEXT_COUNT(context) ((context)->x310)
 #endif
@@ -1364,7 +1363,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 				animation_id = base_frame->animation_id;
 				active_frame = d3_FindTextureVariant(
 					base_frame - d3_TextureBank,
-					(animation_time / d3_TextureFramePeriodByRate[base_frame->animation.frame.rate] + object_phase) %
+					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
 				);
 				materials = object->context->materials;
@@ -1377,7 +1376,7 @@ char d3_UpdateAnimatedTextures(TEXTURED_OBJECT* object, unsigned int animation_t
 #else
 				textures[texture_count + texture_index] = d3_FindTextureVariant(
 					base_frame - d3_TextureBank,
-					(animation_time / d3_TextureFramePeriodByRate[base_frame->animation.frame.rate] + object_phase) %
+					(animation_time / d3_TextureFramePeriods[base_frame->animation.frame.rate - 1] + object_phase) %
 						base_frame->animation.frame.count
 				);
 #endif

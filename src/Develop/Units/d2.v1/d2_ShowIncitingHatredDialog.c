@@ -45,6 +45,8 @@ int gm_CheckEntityStock(void* e, int a, char b);
 void d2_ShowModalMessageBox(char* text, int a);
 int main_RunFrameLoop(void* handler_fn, int flags);
 
+static const float flt_0_02 = 0.02f;
+
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDETL 0x005b9140 */
 /* ADDRESS: GOLDDE 0x005cb4f0 */
