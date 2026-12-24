@@ -21,8 +21,6 @@ VAR _g_5ebba4, 0x5ebba4
 VAR _d3_ZeroRotationVec4, 0x5ebbb4
 VAR _hst_HistoricalOfficeEntries, 0x600f68
 VAR _hst_HistoricalRulerEntries, 0x600f6c
-VAR _d3_GoldViewportLeft, 0x6248a4
-VAR _d3_GoldViewportTop, 0x6248a8
 VAR _d2_NetLobbyEditCharBtnId, 0x62aa80
 VAR _g_62aa80, 0x62aa80
 VAR _d2_CardGameButtonIds, 0x62dda4

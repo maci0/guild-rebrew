@@ -1198,10 +1198,8 @@ d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldDirty
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldDirtyMaxX
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldGroundplanElements
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _shp_GoldKeyColorBlue
-d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d3_GoldViewportLeft
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _shp_GoldKeyColorGreen
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _shp_GoldKeyColorRed
-d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d3_GoldViewportTop
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldHudRightBarShape
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldViewportWidth
 d2_InitHudPanels.c.obj : error LNK2001: unresolved external symbol _d2_GoldScreenHeight
