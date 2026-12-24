@@ -71309,10 +71309,10 @@ file = "src/Develop/Units/d3/d3_BuildFloorTileAtlasCoordinates.c"
 name = "d3_BuildFloorTileAtlasCoordinates"
 symbol = "_d3_BuildFloorTileAtlasCoordinates"
 kind = "FUNCTION"
-similarity = 57.437407
+similarity = 57.902511
 
 ["GOLD.0x0043f300".verification]
-source_hash = "100c592dd02d59a74161d06c9d70efef412eebd722db9534ace5830d9dc4c979"
+source_hash = "30e4beef2afbbffce7fb1f29d08ea3f690be148f5acff88b2a230e8fe81ff9b5"
 reference_hash = "5ea08670e3a80533ac246c3416b038fbb332cb5bd61ae0f150cebd9243fbf838"
 reference_size = "1429"
 headers_hash = "982429735b65758e87eb12e8a11956b31dbc9daafa0cede0e6e323f24fac8425"
@@ -71323,15 +71323,15 @@ module = "GOLD"
 va = "0x43f300"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dfdd1fc45692ee435d18eeebc78b7ce2776e180b6519e471c998eb2bc8f4c2f8"
-aligned_pairs = 195
+input_hash = "1315d66ab18b38d3a26b89809ee425eafbaa8a115cd4853ebf185e3e8f567174"
+aligned_pairs = 196
 target_instructions = 359
-candidate_instructions = 320
-hunks = 80
-similarity = 57.437407
+candidate_instructions = 318
+hunks = 79
+similarity = 57.902511
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T13:40:55+00:00"
+measured_at = "2026-12-24T14:16:29+00:00"
 
 [["GOLD.0x0043f300".binding_history]]
 action = "retire"
@@ -400361,10 +400361,10 @@ file = "src/Develop/Units/d3/d3_BuildFloorTileAtlasCoordinates.c"
 name = "d3_BuildFloorTileAtlasCoordinates"
 kind = "FUNCTION"
 symbol = "_d3_BuildFloorTileAtlasCoordinates"
-similarity = 57.437407
+similarity = 57.902511
 
 ["GOLDDE.0x0043f300".verification]
-source_hash = "100c592dd02d59a74161d06c9d70efef412eebd722db9534ace5830d9dc4c979"
+source_hash = "30e4beef2afbbffce7fb1f29d08ea3f690be148f5acff88b2a230e8fe81ff9b5"
 reference_hash = "3e38cac8827ab66188e7ffb1257d65012ade7b2e1a24b3c683d8ee12cd2fce92"
 reference_size = "1429"
 headers_hash = "982429735b65758e87eb12e8a11956b31dbc9daafa0cede0e6e323f24fac8425"
@@ -400375,15 +400375,15 @@ module = "GOLDDE"
 va = "0x43f300"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "de8a33f068b293d529a3a9e6eb993fb768cc574e9af8315d3cf1cd26bc8b9c31"
-aligned_pairs = 195
+input_hash = "13d4a0eb1de34fd5a8d9adda96a42f6ea2592cbb6a2b519fc507d6288b1e16dd"
+aligned_pairs = 196
 target_instructions = 359
-candidate_instructions = 320
-hunks = 80
-similarity = 57.437407
+candidate_instructions = 318
+hunks = 79
+similarity = 57.902511
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-24T13:41:02+00:00"
+measured_at = "2026-12-24T14:16:33+00:00"
 
 ["GOLDDE.0x0043f8a0"]
 size = 104
