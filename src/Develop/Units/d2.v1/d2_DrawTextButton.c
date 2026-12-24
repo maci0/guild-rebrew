@@ -51,11 +51,11 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	int innerWidth;
 	int flags;
 	int glyphBase;
-	int color;
+	int textFlags;
 	int i;
 
 	glyphBase = 0;
-	color = 8;
+	textFlags = 8;
 	slot = &((D2_GUI_CONTROL*) d2_Controls)[slotIndex];
 	flags = slot->flags_1d0;
 	if ((flags & 2) && tp_d2_SelectedControl == 0) {
@@ -73,10 +73,10 @@ void d2_DrawTextButton(int slotIndex, int surface)
 		slot->value_03c = slot->value_038;
 	}
 	if (slot->value_03c != 0) {
-		color = 10;
+		textFlags |= 2;
 	}
 	else if (slot->value_060 != 0) {
-		color = 9;
+		textFlags |= 1;
 	}
 	d2_SelectFont(slot->font);
 	font = (char*) slot->data;
@@ -111,7 +111,7 @@ void d2_DrawTextButton(int slotIndex, int surface)
 		slot->height,
 		surface,
 		(char*) &slot->payload,
-		color
+		textFlags
 	);
 #else
 	D2_CONTROL_TL* slot;
