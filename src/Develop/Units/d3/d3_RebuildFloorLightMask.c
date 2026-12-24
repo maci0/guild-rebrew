@@ -88,67 +88,66 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 	LIGHT_SEARCH search;
 	/* The rounded light value, later the level of detail. Inferred: native keeps both in one stack slot. */
 	unsigned int value;
+	/* Side of the height grid, then of each level. Inferred: native keeps both in one stack slot. */
+	int size;
 
 	if ((self->renderFlags.c & 2) != 0 || self->lightMask.vp == 0) {
 		return;
 	}
 	d3_InvalidateFloorChunks((char*) self);
-	{
-		int size = self->heightGridSide.s32;
+	size = self->heightGridSide.s32;
+	fill0(self->lightMask.vp, size * size);
+	search.floor = self;
+	search.light = 0;
+	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
+	if (search.light != 0) {
+		unsigned char *heights, *mask;
+		float normal[4];
+		float direction[4];
+		float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
+		int x, y, wrap;
 
-		fill0(self->lightMask.vp, self->heightGridSide.s32 * self->heightGridSide.s32);
-		search.floor = self;
-		search.light = 0;
-		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &search);
-		if (search.light != 0) {
-			unsigned char *heights, *mask;
-			float normal[4];
-			float direction[4];
-			float strength, slope_x_scale, slope_y_scale, up, dx, dy, scale, dot;
-			int x, y, wrap;
-
-			strength = *(float*) (search.light + 0x94) * 0.5f;
-			self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
-			self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
-			self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
-			d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
-			wrap = size - 1;
-			heights = self->heightMap.up;
-			slope_x_scale = self->negativeCellStep;
-			slope_x_scale *= self->heightUnitScale.f32;
-			slope_x_scale += slope_x_scale;
-			mask = self->lightMask.up;
-			up = self->negativeCellStep;
-			up *= self->horizontalCellSize.f32;
-			up *= -4.0f;
-			slope_y_scale = self->heightUnitScale.f32;
-			slope_y_scale *= self->horizontalCellSize.f32;
-			slope_y_scale += slope_y_scale;
-			for (y = 0; y < size; y++) {
-				for (x = 0; x < size; x++) {
-					dx = (heights[y * size + ((x + 1) & wrap)] - heights[y * size + ((x - 1) & wrap)]) * slope_x_scale;
-					dy = (heights[((y + 1) & wrap) * size + x] - heights[((y - 1) & wrap) * size + x]) * slope_y_scale;
-					scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
-					normal[0] = dx * scale;
-					normal[1] = up * scale;
-					normal[2] = dy * scale;
-					dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
-					if (dot < 0.0f) {
-						round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], (int*) &value);
-						mask[y * size + x] |= value > 0x7f ? 0x7f : value;
-					}
+		strength = *(float*) (search.light + 0x94) * 0.5f;
+		self->lightRed = *(float*) (search.light + 0x5c) * 0.003921569f;
+		self->lightGreen = *(float*) (search.light + 0x60) * 0.003921569f;
+		self->lightBlue = *(float*) (search.light + 0x64) * 0.003921569f;
+		d3_TransformDirection(search.light, d3_UnitAxisVectors, direction);
+		wrap = size - 1;
+		heights = self->heightMap.up;
+		slope_x_scale = self->negativeCellStep;
+		slope_x_scale *= self->heightUnitScale.f32;
+		slope_x_scale += slope_x_scale;
+		mask = self->lightMask.up;
+		up = self->negativeCellStep;
+		up *= self->horizontalCellSize.f32;
+		up *= -4.0f;
+		slope_y_scale = self->heightUnitScale.f32;
+		slope_y_scale *= self->horizontalCellSize.f32;
+		slope_y_scale += slope_y_scale;
+		for (y = 0; y < size; y++) {
+			for (x = 0; x < size; x++) {
+				dx = (heights[y * size + ((x + 1) & wrap)] - heights[y * size + ((x - 1) & wrap)]) * slope_x_scale;
+				dy = (heights[((y + 1) & wrap) * size + x] - heights[((y - 1) & wrap) * size + x]) * slope_y_scale;
+				scale = 1.0f / (float) sqrt(dx * dx + dy * dy + up * up);
+				normal[0] = dx * scale;
+				normal[1] = up * scale;
+				normal[2] = dy * scale;
+				dot = direction[0] * normal[0] + direction[1] * normal[1] + direction[2] * normal[2];
+				if (dot < 0.0f) {
+					round_to_int(strength * d3_FloorLightFalloffTable[(int) (dot * -1023.0)], (int*) &value);
+					mask[y * size + x] |= value > 0x7f ? 0x7f : value;
 				}
 			}
 		}
-		else {
-			self->lightRed = 255.0f;
-			self->lightGreen = 255.0f;
-			self->lightBlue = 255.0f;
-		}
+	}
+	else {
+		self->lightRed = 255.0f;
+		self->lightGreen = 255.0f;
+		self->lightBlue = 255.0f;
 	}
 	{
 		int steps[3];
-		int x, y, step, size;
+		int x, y, step;
 		unsigned char *output, *cell;
 
 		value = 0;
