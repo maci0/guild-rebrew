@@ -57,7 +57,8 @@ order. The clients' units so far:
 Attested `.C` names are written `.c`, because CMake compiles `.C` as C++.
 
 A file with one function carries the function's name. When the Gold and the T&L
-editions need different bodies, one file holds both under `REBREW_GOLD`.
+editions need different bodies, one file holds both under `REBREW_GOLD`
+([list](#functions-with-two-bodies)).
 Each move has a row in [moves.tsv](placement/moves.tsv).
 
 ### Bodies in the same file
@@ -96,6 +97,45 @@ A body can also have to stay out of sight. The server function
 `gm_DaytimeMinutesBetween` has its 515 bytes only without the body of
 `sim_SetSyncParams` in `spiel.c` (506 with it), so that function stays at the
 end of `sim.c`.
+
+### Functions with two bodies
+
+A family difference in one body goes under `REBREW_GOLD` inside it: a member
+offset, a constant, a declaration or a single step. These functions keep a body
+per family because the native code does different work. Do not merge them.
+
+GOLD and GOLDDE draw through DirectDraw and `IDirect3DDevice3`, the T&L clients
+through `IDirect3DDevice8`.
+
+| Function | What differs |
+| --- | --- |
+| `d2_BlitRawShape16` | Gold draws the clipped shape; T&L only stores its size |
+| `d2_BlitRleShape16Clipped`, `d2_BlitRleShape8`, `d2_BlitRleShapePal16` | Gold draws; T&L only clears the last drawn size |
+| `d2_BlitRleSprite` | hand-written assembly in both; Gold has six draw modes, T&L reaches only the copy |
+| `d2_ClearScreen` | Gold clears the screen surface twice and presents once; T&L clears through the device and drops the backdrop |
+| `d2_CreateBitmapElement` | Gold copies the pixels to memory; T&L creates a surface and copies row by row |
+| `d2_CreateSurface` | Gold creates a DirectDraw surface or a memory block; T&L a texture with sides rounded to powers of two |
+| `d2_CreateWindow` | same steps, other stack layout; a shared text matches Gold and leaves T&L at 86.09, the best T&L variant reaches 95.25 with Gold at 79.82 |
+| `d2_DestroyElement` | Gold also frees surface elements and marks the area dirty without an active window; T&L frees the buffer of kind 0x47 as a surface |
+| `d2_DestroyForm` | Gold releases two surfaces; T&L releases two pairs in a loop |
+| `d2_DrawSpriteFromSet` | Gold checks the frame number and draws from a shape bank; T&L draws a tinted sprite |
+| `d2_InitHudPanels` | Gold cuts one shape for the right bar; T&L creates three tiled surfaces |
+| `d2_OpenJournalBook` | T&L puts the page textures into the materials of the book itself; Gold updates the object lighting |
+| `d2_ReleaseSurface`, `d2_UnlockSurface` | Gold frees the pixel memory and calls the surface functions; T&L calls the texture and its level |
+| `d2_RenderAndPresentFrame` | Gold flushes dirty rectangles and locks the screen surface; T&L renders everything and presents |
+| `d2_RestoreHudPanels` | Gold redraws the theme, copies surfaces and fades; T&L clears, recentres the view and places the top bar |
+| `d2_SetBackdropResource` | Gold draws the resource to both surfaces; T&L stores the resource and counts the reference |
+| `d3_ApplyGraphicsOptions` | Gold changes the shadow texture size itself; T&L passes it on and sets the gamma ramp |
+| `d3_CloseBookPagerDialog` | T&L first restores the page textures in the materials of the book |
+| `d3_DestroySnowEffect` | Gold then renews colour keys, floor tiles and floor mipmaps |
+| `d3_InflateObjectTree` | empty in T&L |
+| `d3_PrecacheAllSceneTextures` | Gold wraps the pass in two device calls and builds the floor tile textures |
+| `d3_ReleaseMeshSlotTextures` | T&L also releases two buffers and clears two members |
+| `d3_ResetSkyDomeNormals` | Gold also fills the screen vertices |
+| `d3_SetObjectColorRgb` | Gold colours the vertices of every face and updates the lighting; T&L stores one colour |
+| `d3_SetViewport` | Gold sets the projection first and resets two flags; T&L adds the aspect ratio and sets the projection last |
+| `d3sm_RaycastScreenPoint` | Gold follows the ray beyond the map edge; T&L stops at the edge |
+| `d3sm_Rebuild` | Gold centres the camera and rasterizes sorted faces; T&L draws the meshes by callback |
 
 ## Subsystem directories
 
