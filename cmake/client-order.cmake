@@ -458,6 +458,7 @@ function(rebrew_client_path_order sources)
       "Units/d3/vfs_SkipDword.c|Units/vfs/vfs_SkipDword.c"
       "Units/d3/vfs_SkipInt.c|Units/vfs/vfs_SkipInt.c"
       "Units/d3_tools/d3_tools.c|Units/d3/d3_UpdateLensFlareParticles.c"
+      "Units/dd_vesa/Dd_vesa.c|Units/d3/d3d_LogResultError.c"
       "Units/m_alloc/m_FreeTrackedGold.c|Unassigned/m_FreeTrackedGold.c"
       "Units/net/net.c|Units/net/nt_GetLocalIp.c"
       "Units/vfs/bio_rd_array_debug.c|Units/m_alloc/bio_rd_array_debug.c"

@@ -245,7 +245,7 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c)
   # Gold Dd_vesa functions left Units/d3 fragments; keep the merged TU at the
   # former d3_ClearSoftwareViewport slot.
-  rebrew_gold_source_before(src/Develop/Units/dd_vesa/dd_Dd_vesa.c
+  rebrew_gold_source_before(src/Develop/Units/dd_vesa/Dd_vesa.c
     src/Develop/Units/d3/d3_CloneObject.c)
   # Gold copies folded into the T&L files; each keeps the former Gold slot.
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/io_SelectDelimitedString.c

@@ -33953,14 +33953,14 @@ updated_by = "test"
 ["GOLD.0x00418ce0"]
 size = 424
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-24T03:02:13+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:48+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_BuildGlyphIndexTable"
 symbol = "_dd_BuildGlyphIndexTable"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa_merged.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x00418ce0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -34059,13 +34059,14 @@ updated_by = "test"
 ["GOLD.0x00418e90"]
 size = 12082
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T08:18:31+00:00"
-file = "src/Develop/Units/d3/d3d_LogResultError.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:48:52+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3d_LogResultError"
 symbol = "_d3d_LogResultError"
 kind = "FUNCTION"
 similarity = 94.750865
+moved_from = "src/Develop/Units/d3/d3d_LogResultError.c"
 
 ["GOLD.0x00418e90".verification]
 source_hash = "0e478cd73f5824d22abbc52c838c87431c4b5fcab505a3ed98b6f92dae3ceaa2"
@@ -36689,14 +36690,14 @@ measured_at = "2026-10-22T08:35:52+00:00"
 ["GOLD.0x0041bdd0"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:43+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:48+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_RestoreAllSurfacesIfActive"
 symbol = "_dd_RestoreAllSurfacesIfActive"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041bdd0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -36812,13 +36813,13 @@ kind = "FUNCTION"
 size = 379
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:07+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ReleaseDisplayResources"
 symbol = "_dd_ReleaseDisplayResources"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041be00".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -36911,14 +36912,14 @@ kind = "FUNCTION"
 ["GOLD.0x0041bf80"]
 size = 246
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:08:36+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumDriversCallback"
 symbol = "_dd_EnumDriversCallback@20"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041bf80".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37016,14 +37017,14 @@ updated_by = "test"
 ["GOLD.0x0041c080"]
 size = 928
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-24T18:00:47+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ExtractDeviceCaps"
 symbol = "_dd_ExtractDeviceCaps"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041c080".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37122,13 +37123,13 @@ updated_by = "test"
 size = 55
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:12+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_GetBitDepthFlag"
 symbol = "_dd_GetBitDepthFlag"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_GetBitDepthFlag.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041c420".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37220,10 +37221,10 @@ kind = "FUNCTION"
 ["GOLD.0x0041c460"]
 size = 644
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:05:11+00:00"
-moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa_merged.c"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumDevicesCallback"
 symbol = "_dd_EnumDevicesCallback@24"
 kind = "FUNCTION"
@@ -37375,13 +37376,13 @@ updated_by = "test"
 size = 100
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:16+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 symbol = "_d3_FormatGuid"
 kind = "FUNCTION"
 name = "d3_FormatGuid"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_FormatGuid.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041c6f0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37409,13 +37410,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 195
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:16+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 symbol = "_d3_ParseGuid"
 kind = "FUNCTION"
 name = "d3_ParseGuid"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_ParseGuid.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041c760".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37443,13 +37444,13 @@ measured_at = "2026-12-24T20:27:29+00:00"
 size = 1830
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:12:24+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 symbol = "_dd_SelectDeviceDialogProc@16"
 name = "dd_SelectDeviceDialogProc"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041c830".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37483,13 +37484,13 @@ updated_by = "test"
 size = 77
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:25+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ShowDeviceSelectionDialog"
 symbol = "_dd_ShowDeviceSelectionDialog"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041cf60".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37582,13 +37583,13 @@ kind = "FUNCTION"
 size = 474
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:25+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SelectDirectDrawDriver"
 symbol = "_dd_SelectDirectDrawDriver"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041cfb0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37763,14 +37764,14 @@ updated_by = "test"
 ["GOLD.0x0041d190"]
 size = 39
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:43+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SetSoftwareClipRect"
 symbol = "_dd_SetSoftwareClipRect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041d190".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37867,14 +37868,14 @@ updated_by = "test"
 ["GOLD.0x0041d1c0"]
 size = 106
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T19:55:16+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumVideoModesCallback"
 symbol = "_dd_EnumVideoModesCallback@8"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_EnumVideoModesCallback.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041d1c0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -37973,13 +37974,13 @@ updated_by = "test"
 size = 162
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-14T22:15:22+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumerateDisplayModes"
 symbol = "_dd_EnumerateDisplayModes"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa_merged.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041d230".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38084,13 +38085,14 @@ updated_by = "test"
 ["GOLD.0x0041d2e0"]
 size = 2764
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:49:34+00:00"
-file = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:48:27+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_InitDisplayMode"
 symbol = "_dd_InitDisplayMode"
 kind = "FUNCTION"
 similarity = 98.845265
+moved_from = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
 
 ["GOLD.0x0041d2e0".verification]
 source_hash = "a84c20c2c7a766d6593cc89b4b2de978a6a3205fca59c58e39d13f0dc2ccba6d"
@@ -38195,13 +38197,13 @@ updated_by = "test"
 size = 119
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-14T22:15:22+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockPrimarySurface"
 symbol = "_dd_LockPrimarySurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa_merged.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041ddb0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38301,13 +38303,13 @@ updated_by = "test"
 size = 134
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:37+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_LockSurface"
 symbol = "_d3_LockSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041de30".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38407,13 +38409,13 @@ updated_by = "test"
 size = 192
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:37+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockDrawingBuffer"
 symbol = "_dd_LockDrawingBuffer"
 kind = "FUNCTION"
 similarity = 81.818181
-moved_from = "src/Develop/Units/d3/d3_LockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041dec0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38513,13 +38515,13 @@ updated_by = "test"
 size = 196
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:37+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockDrawingBufferWithWait"
 symbol = "_dd_LockDrawingBufferWithWait"
 kind = "FUNCTION"
 similarity = 86.792452
-moved_from = "src/Develop/Units/d3/d3_LockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041df80".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38619,13 +38621,13 @@ updated_by = "test"
 size = 76
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:37+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_UnlockDrawingBuffer"
 symbol = "_dd_UnlockDrawingBuffer"
 kind = "FUNCTION"
 similarity = 60.0
-moved_from = "src/Develop/Units/d3/d3_LockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 [["GOLD.0x0041e050".status_history]]
 old_status = "MISSING_SIZE"
@@ -38736,13 +38738,13 @@ kind = "FUNCTION"
 size = 85
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:37+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_FillSurfaceRect"
 symbol = "_dd_FillSurfaceRect"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_LockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e0a0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38846,14 +38848,14 @@ kind = "FUNCTION"
 ["GOLD.0x0041e100"]
 size = 656
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:08:36+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_ClearSoftwareViewport"
 symbol = "_d3_ClearSoftwareViewport"
 kind = "FUNCTION"
 similarity = 96.0
-moved_from = "src/Develop/Units/d3/d3_ClearSoftwareViewport.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e100".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -38957,14 +38959,14 @@ updated_by = "test"
 ["GOLD.0x0041e390"]
 size = 732
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:05:11+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_PresentDrawingBuffer"
 symbol = "_dd_PresentDrawingBuffer"
 kind = "FUNCTION"
 similarity = 96.686159
-moved_from = "src/Develop/Units/d3/d3_ClearSoftwareViewport.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e390".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39063,13 +39065,13 @@ updated_by = "test"
 size = 82
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:07:50+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d2_PackColorForPixelFormat"
 symbol = "_d2_PackColorForPixelFormat"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_PackSurfaceRgb.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e670".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39185,14 +39187,14 @@ kind = "FUNCTION"
 ["GOLD.0x0041e6d0"]
 size = 75
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:43+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "gfx_UnpackPixelRgb"
 symbol = "_gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnpackSurfaceRgb.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e6d0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39290,13 +39292,13 @@ updated_by = "test"
 size = 20
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:00+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ReleaseSurface"
 symbol = "_dd_ReleaseSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_ReleaseSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e720".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39407,13 +39409,13 @@ kind = "FUNCTION"
 size = 20
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:05+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_UnlockSurface"
 symbol = "_d3_UnlockSurface"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e740".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39517,14 +39519,14 @@ kind = "FUNCTION"
 ["GOLD.0x0041e760"]
 size = 395
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:02+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DrawLine16"
 symbol = "_dd_DrawLine16"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/d3_UnlockSurface.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e760".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39636,13 +39638,13 @@ updated_by = "test"
 size = 48
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:10+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DrawLine"
 symbol = "_dd_DrawLine"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_DrawLine.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e8f0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39735,13 +39737,13 @@ kind = "FUNCTION"
 size = 253
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:10+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_GetPixelMaskShifts"
 symbol = "_dd_GetPixelMaskShifts"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_DrawLine.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041e920".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39841,13 +39843,13 @@ updated_by = "test"
 size = 214
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:10+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_BuildPixelChannelTables"
 symbol = "_dd_BuildPixelChannelTables"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_DrawLine.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041ea20".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -39952,13 +39954,13 @@ kind = "FUNCTION"
 size = 178
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-12-19T05:08:10+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SetSurfaceStringTag"
 symbol = "_dd_SetSurfaceStringTag"
 kind = "FUNCTION"
 similarity = 100.0
-moved_from = "src/Develop/Units/d3/dd_DrawLine.c"
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLD.0x0041eb00".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386545,13 +386547,14 @@ updated_by = "test"
 ["GOLDDE.0x00418ce0"]
 size = 424
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-24T03:05:08+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_BuildGlyphIndexTable"
 kind = "FUNCTION"
 symbol = "_dd_BuildGlyphIndexTable"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x00418ce0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386584,13 +386587,14 @@ updated_by = "test"
 ["GOLDDE.0x00418e90"]
 size = 12082
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T08:18:35+00:00"
-file = "src/Develop/Units/d3/d3d_LogResultError.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:48:58+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3d_LogResultError"
 kind = "FUNCTION"
 symbol = "_d3d_LogResultError"
 similarity = 94.750865
+moved_from = "src/Develop/Units/d3/d3d_LogResultError.c"
 
 ["GOLDDE.0x00418e90".verification]
 source_hash = "0e478cd73f5824d22abbc52c838c87431c4b5fcab505a3ed98b6f92dae3ceaa2"
@@ -386622,13 +386626,14 @@ updated_by = "test"
 ["GOLDDE.0x0041bdd0"]
 size = 33
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:47+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_RestoreAllSurfacesIfActive"
 kind = "FUNCTION"
 symbol = "_dd_RestoreAllSurfacesIfActive"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041bdd0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386660,13 +386665,14 @@ updated_by = "test"
 ["GOLDDE.0x0041be00"]
 size = 379
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ReleaseDisplayResources"
 kind = "FUNCTION"
 symbol = "_dd_ReleaseDisplayResources"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041be00".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386693,13 +386699,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041bf80"]
 size = 246
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:08:44+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumDriversCallback"
 kind = "FUNCTION"
 symbol = "_dd_EnumDriversCallback@20"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041bf80".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386731,13 +386738,14 @@ updated_by = "test"
 ["GOLDDE.0x0041c080"]
 size = 928
 status = "EXACT"
-updated_by = "test"
-updated_at = "2026-12-24T18:01:01+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ExtractDeviceCaps"
 kind = "FUNCTION"
 symbol = "_dd_ExtractDeviceCaps"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c080".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386769,13 +386777,14 @@ updated_by = "test"
 ["GOLDDE.0x0041c420"]
 size = 55
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_GetBitDepthFlag"
 kind = "FUNCTION"
 symbol = "_dd_GetBitDepthFlag"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c420".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386802,13 +386811,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041c460"]
 size = 644
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:05:26+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumDevicesCallback"
 symbol = "_dd_EnumDevicesCallback@24"
 kind = "FUNCTION"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c460".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386883,13 +386893,14 @@ updated_by = "test"
 ["GOLDDE.0x0041c6f0"]
 size = 100
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_FormatGuid"
 kind = "FUNCTION"
 symbol = "_d3_FormatGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c6f0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386916,13 +386927,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041c760"]
 size = 195
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_ParseGuid"
 kind = "FUNCTION"
 symbol = "_d3_ParseGuid"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c760".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386949,13 +386961,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041c830"]
 size = 1830
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SelectDeviceDialogProc"
 kind = "FUNCTION"
 symbol = "_dd_SelectDeviceDialogProc@16"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041c830".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -386982,13 +386995,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041cf60"]
 size = 77
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ShowDeviceSelectionDialog"
 kind = "FUNCTION"
 symbol = "_dd_ShowDeviceSelectionDialog"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041cf60".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387015,13 +387029,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041cfb0"]
 size = 474
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SelectDirectDrawDriver"
 kind = "FUNCTION"
 symbol = "_dd_SelectDirectDrawDriver"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041cfb0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387048,13 +387063,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041d190"]
 size = 39
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:47+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SetSoftwareClipRect"
 kind = "FUNCTION"
 symbol = "_dd_SetSoftwareClipRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041d190".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387086,13 +387102,14 @@ updated_by = "test"
 ["GOLDDE.0x0041d1c0"]
 size = 106
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-23T19:56:24+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumVideoModesCallback"
 kind = "FUNCTION"
 symbol = "_dd_EnumVideoModesCallback@8"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041d1c0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387125,13 +387142,14 @@ updated_by = "test"
 ["GOLDDE.0x0041d230"]
 size = 162
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_EnumerateDisplayModes"
 kind = "FUNCTION"
 symbol = "_dd_EnumerateDisplayModes"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041d230".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387158,13 +387176,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041d2e0"]
 size = 2764
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T11:45:27+00:00"
-file = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:48:27+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_InitDisplayMode"
 kind = "FUNCTION"
 symbol = "_dd_InitDisplayMode"
 similarity = 98.845265
+moved_from = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
 
 ["GOLDDE.0x0041d2e0".verification]
 source_hash = "a84c20c2c7a766d6593cc89b4b2de978a6a3205fca59c58e39d13f0dc2ccba6d"
@@ -387202,13 +387221,14 @@ updated_by = "test"
 ["GOLDDE.0x0041ddb0"]
 size = 119
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockPrimarySurface"
 kind = "FUNCTION"
 symbol = "_dd_LockPrimarySurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041ddb0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387235,13 +387255,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041de30"]
 size = 134
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_LockSurface"
 kind = "FUNCTION"
 symbol = "_d3_LockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041de30".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387268,13 +387289,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041dec0"]
 size = 192
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockDrawingBuffer"
 kind = "FUNCTION"
 symbol = "_dd_LockDrawingBuffer"
 similarity = 81.818181
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041dec0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387301,13 +387323,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041df80"]
 size = 196
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_LockDrawingBufferWithWait"
 kind = "FUNCTION"
 symbol = "_dd_LockDrawingBufferWithWait"
 similarity = 86.792452
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041df80".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387334,13 +387357,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e050"]
 size = 76
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_UnlockDrawingBuffer"
 kind = "FUNCTION"
 symbol = "_dd_UnlockDrawingBuffer"
 similarity = 60.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e050".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387367,13 +387391,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e0a0"]
 size = 85
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_FillSurfaceRect"
 kind = "FUNCTION"
 symbol = "_dd_FillSurfaceRect"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e0a0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387400,13 +387425,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e100"]
 size = 656
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T10:08:44+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_ClearSoftwareViewport"
 kind = "FUNCTION"
 symbol = "_d3_ClearSoftwareViewport"
 similarity = 96.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e100".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387438,13 +387464,14 @@ updated_by = "test"
 ["GOLDDE.0x0041e390"]
 size = 732
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T18:05:26+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_PresentDrawingBuffer"
 kind = "FUNCTION"
 symbol = "_dd_PresentDrawingBuffer"
 similarity = 96.686159
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e390".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387476,13 +387503,14 @@ updated_by = "test"
 ["GOLDDE.0x0041e670"]
 size = 82
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d2_PackColorForPixelFormat"
 kind = "FUNCTION"
 symbol = "_d2_PackColorForPixelFormat"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e670".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387509,13 +387537,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e6d0"]
 size = 75
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-24T09:58:47+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 symbol = "_gfx_UnpackPixelRgb"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e6d0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387547,13 +387576,14 @@ updated_by = "test"
 ["GOLDDE.0x0041e720"]
 size = 20
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_ReleaseSurface"
 kind = "FUNCTION"
 symbol = "_dd_ReleaseSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e720".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387580,13 +387610,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e740"]
 size = 20
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "d3_UnlockSurface"
 kind = "FUNCTION"
 symbol = "_d3_UnlockSurface"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e740".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387613,13 +387644,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e760"]
 size = 395
 status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-22T17:50:12+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DrawLine16"
 kind = "FUNCTION"
 symbol = "_dd_DrawLine16"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e760".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387658,13 +387690,14 @@ updated_by = "test"
 ["GOLDDE.0x0041e8f0"]
 size = 48
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_DrawLine"
 kind = "FUNCTION"
 symbol = "_dd_DrawLine"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e8f0".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387691,13 +387724,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041e920"]
 size = 253
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_GetPixelMaskShifts"
 kind = "FUNCTION"
 symbol = "_dd_GetPixelMaskShifts"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041e920".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387724,13 +387758,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041ea20"]
 size = 214
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_BuildPixelChannelTables"
 kind = "FUNCTION"
 symbol = "_dd_BuildPixelChannelTables"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041ea20".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -387757,13 +387792,14 @@ measured_at = "2026-12-24T20:29:30+00:00"
 ["GOLDDE.0x0041eb00"]
 size = 178
 status = "RELOC"
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
-file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
+updated_by = "rehome"
+updated_at = "2026-12-24T20:47:49+00:00"
+file = "src/Develop/Units/dd_vesa/Dd_vesa.c"
 name = "dd_SetSurfaceStringTag"
 kind = "FUNCTION"
 symbol = "_dd_SetSurfaceStringTag"
 similarity = 100.0
+moved_from = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 
 ["GOLDDE.0x0041eb00".verification]
 source_hash = "c05b30782a69651d338519fd2380d19d63e34d34fe139eb514912c86342c9cdb"
@@ -1375419,53 +1375455,6 @@ evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2];
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".CopyBytes.GOLDDE]
 source_hash = "602c5aa226d15bbfa7dee04079dd55ea4aec1f4100f93c7b190f9e87f348a007"
 evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442446, 0x4425f8, 0x442762, 0x4427cd, 0x442915, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDriversCallback.GOLD]
-source_hash = "d6aa9af87b0ed12843e31b781399880666222f1ff534e4935982650065d17019"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41bfec, 0x41c027, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDriversCallback.GOLDDE]
-source_hash = "d6aa9af87b0ed12843e31b781399880666222f1ff534e4935982650065d17019"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41bfec, 0x41c027, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_PresentDrawingBuffer.GOLD]
-source_hash = "7b6e89a64fd405049708ddd46d82a038eb6436a25603c473903a893a7f43fec5"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e3ff, 0x41e485, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_PresentDrawingBuffer.GOLDDE]
-source_hash = "7b6e89a64fd405049708ddd46d82a038eb6436a25603c473903a893a7f43fec5"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e3ff, 0x41e485, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_BuildGlyphIndexTable.GOLD]
-source_hash = "04ccea3e8b361ad1c7a2ab030141c9bf08a63446c64995cc5a4dde17bc3f2a1a"
-evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418d00, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_BuildGlyphIndexTable.GOLDDE]
-source_hash = "04ccea3e8b361ad1c7a2ab030141c9bf08a63446c64995cc5a4dde17bc3f2a1a"
-evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418d00, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_ExtractDeviceCaps.GOLD]
-source_hash = "9b27e81aa7723d272975eedd5552382e4de060e4fca619504d344694185394be"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c0ae, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_ExtractDeviceCaps.GOLDDE]
-source_hash = "9b27e81aa7723d272975eedd5552382e4de060e4fca619504d344694185394be"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c0ae, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDevicesCallback.GOLD]
-source_hash = "9a66159c3d288556b39fca7d756a114c551f2a7e9b5d7b46d40f24ec96046318"
-evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c4e1, 0x41c554, 0x41c5fc, 0x41c66f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".dd_EnumDevicesCallback.GOLDDE]
-source_hash = "9a66159c3d288556b39fca7d756a114c551f2a7e9b5d7b46d40f24ec96046318"
-evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c4e1, 0x41c554, 0x41c5fc, 0x41c66f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".d3_ClearSoftwareViewport.GOLD]
-source_hash = "2b1cc04ba1bcff622f9afee1c6fff3d05e1aa62bb61f4900d732df06836a8dd3"
-evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e14a, 0x41e1b3, 0x41e215, 0x41e287 and 0x41e301. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_Dd_vesa.c".d3_ClearSoftwareViewport.GOLDDE]
-source_hash = "2b1cc04ba1bcff622f9afee1c6fff3d05e1aa62bb61f4900d732df06836a8dd3"
-evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e14a, 0x41e1b3, 0x41e215, 0x41e287 and 0x41e301. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_anim_frames.c".d3_CreateObjectAnimation.GOLDTL]
 source_hash = "2b80450c20d1c98bb9878e6f0906e5c35e9b0df7fb6dd2c2bf6aaff1145e64f6"
 evidence = "The native GOLDTL body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x433a9a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
@@ -1375751,21 +1375740,6 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 source_hash = "1c89aeabc5cd0a7d570b436528cfdb3636d6b7ffc9ea25d5cd1a61c850134089"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x455217, 0x455312, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
-[source.definitions."src/Develop/Units/dd_vesa/dd_InitDisplayMode.c".dd_InitDisplayMode.GOLD]
-source_hash = "313ea89f4879637ea116988570d8d2f1dfa0796fdb026892307bfd18e818f2a6"
-evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41d41d, 0x41d53a, 0x41d71f, 0x41d9d4, 0x41db34, 0x41dc8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_InitDisplayMode.c".dd_InitDisplayMode.GOLDDE]
-source_hash = "313ea89f4879637ea116988570d8d2f1dfa0796fdb026892307bfd18e818f2a6"
-evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41d41d, 0x41d53a, 0x41d71f, 0x41d9d4, 0x41db34, 0x41dc8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_InitDisplayMode.c".dd_HasMmx.GOLD]
-source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"
-evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3ac test the ID flag and the MMX bit; no MSVC 6 C construct emits these instructions (docs/handwritten-asm.md)."
-
-[source.definitions."src/Develop/Units/dd_vesa/dd_InitDisplayMode.c".dd_HasMmx.GOLDDE]
-source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"
-evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3ac test the ID flag and the MMX bit; no MSVC 6 C construct emits these instructions (docs/handwritten-asm.md)."
 [source.definitions."src/Develop/Units/d3/d3_fixed_math.h".imul14.GOLD]
 source_hash = "74f23722bb4aec29f519c09f7fa6186bead40f19ca264e7d54d5792a082e5051"
 evidence = "The three edge functions store each operand to its stack slot and load it again before imul edx; shrd eax,edx,0xe (GOLD 0x45a6b1-0x45a6bf; GOLDDE 16 bytes later). C has no spelling for a 64-bit product here except the __allmul call, which the native code lacks. The T&L clients compute the same expression with a macro."
@@ -1376122,6 +1376096,70 @@ evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+ed
 [source.definitions."src/Develop/Units/d3_tools/d3_tools.c".d3_InitSnowMipMaps.GOLDDE]
 source_hash = "d91765f23a4783ed10b8d25b813672e5c1b29c21a5647a1d098b643b51c96657"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4169e8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_EnumDriversCallback.GOLD]
+source_hash = "d6aa9af87b0ed12843e31b781399880666222f1ff534e4935982650065d17019"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41bfec, 0x41c027, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_EnumDriversCallback.GOLDDE]
+source_hash = "d6aa9af87b0ed12843e31b781399880666222f1ff534e4935982650065d17019"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41bfec, 0x41c027, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_PresentDrawingBuffer.GOLD]
+source_hash = "7b6e89a64fd405049708ddd46d82a038eb6436a25603c473903a893a7f43fec5"
+evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e3ff, 0x41e485, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_PresentDrawingBuffer.GOLDDE]
+source_hash = "7b6e89a64fd405049708ddd46d82a038eb6436a25603c473903a893a7f43fec5"
+evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e3ff, 0x41e485, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_BuildGlyphIndexTable.GOLD]
+source_hash = "04ccea3e8b361ad1c7a2ab030141c9bf08a63446c64995cc5a4dde17bc3f2a1a"
+evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418d00, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_BuildGlyphIndexTable.GOLDDE]
+source_hash = "04ccea3e8b361ad1c7a2ab030141c9bf08a63446c64995cc5a4dde17bc3f2a1a"
+evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x418d00, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_ExtractDeviceCaps.GOLD]
+source_hash = "9b27e81aa7723d272975eedd5552382e4de060e4fca619504d344694185394be"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c0ae, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_ExtractDeviceCaps.GOLDDE]
+source_hash = "9b27e81aa7723d272975eedd5552382e4de060e4fca619504d344694185394be"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c0ae, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_EnumDevicesCallback.GOLD]
+source_hash = "9a66159c3d288556b39fca7d756a114c551f2a7e9b5d7b46d40f24ec96046318"
+evidence = "The native GOLD body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c4e1, 0x41c554, 0x41c5fc, 0x41c66f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_EnumDevicesCallback.GOLDDE]
+source_hash = "9a66159c3d288556b39fca7d756a114c551f2a7e9b5d7b46d40f24ec96046318"
+evidence = "The native GOLDDE body has the block copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41c4e1, 0x41c554, 0x41c5fc, 0x41c66f, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".d3_ClearSoftwareViewport.GOLD]
+source_hash = "2b1cc04ba1bcff622f9afee1c6fff3d05e1aa62bb61f4900d732df06836a8dd3"
+evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e14a, 0x41e1b3, 0x41e215, 0x41e287 and 0x41e301. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".d3_ClearSoftwareViewport.GOLDDE]
+source_hash = "2b1cc04ba1bcff622f9afee1c6fff3d05e1aa62bb61f4900d732df06836a8dd3"
+evidence = "The native body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41e14a, 0x41e1b3, 0x41e215, 0x41e287 and 0x41e301. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_InitDisplayMode.GOLD]
+source_hash = "313ea89f4879637ea116988570d8d2f1dfa0796fdb026892307bfd18e818f2a6"
+evidence = "The native GOLD body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41d41d, 0x41d53a, 0x41d71f, 0x41d9d4, 0x41db34, 0x41dc8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_InitDisplayMode.GOLDDE]
+source_hash = "313ea89f4879637ea116988570d8d2f1dfa0796fdb026892307bfd18e818f2a6"
+evidence = "The native GOLDDE body has the block fill prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x41d41d, 0x41d53a, 0x41d71f, 0x41d9d4, 0x41db34, 0x41dc8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLD]
+source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"
+evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3ac test the ID flag and the MMX bit; no MSVC 6 C construct emits these instructions (docs/handwritten-asm.md)."
+
+[source.definitions."src/Develop/Units/dd_vesa/Dd_vesa.c".dd_HasMmx.GOLDDE]
+source_hash = "6f0a1d3d56bd2c81028f35c4129d302e9c5b4d5bbb915ce56b13d579d9161a22"
+evidence = "PUSHFD, POPFD and CPUID in dd_InitDisplayMode at 0x41d388 to 0x41d3ac test the ID flag and the MMX bit; no MSVC 6 C construct emits these instructions (docs/handwritten-asm.md)."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
