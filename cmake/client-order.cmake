@@ -81,7 +81,6 @@ function(rebrew_client_path_order sources)
       "DieGildeAddOn/game/gm_HandleVerhoerMode2.c|Units/d2.v1/gm_HandleVerhoerMode2.c"
       "DieGildeAddOn/game/gm_LoadCityMap.c|Units/d3/gm_LoadCityMap.c"
       "DieGildeAddOn/game/gm_SaveSceneSnapshot.c|Units/vfs/gm_SaveSceneSnapshot.c"
-      "DieGildeAddOn/game/gv_SaveGraveyardField.c|Units/vfs/gv_SaveGraveyardField.c"
       "DieGildeAddOn/game/he_GetPoemValue51.c|Unassigned/he_GetPoemValue51.c"
       "DieGildeAddOn/game/hst_ShowDueHistoryScroll.c|Units/d2.v1/hst_ShowDueHistoryScroll.c"
       "DieGildeAddOn/game/init_SetPflanzenMap.c|DieGildeAddOn/auxillary/init_SetPflanzenMap.c"

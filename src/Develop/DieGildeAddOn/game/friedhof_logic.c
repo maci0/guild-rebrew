@@ -2881,14 +2881,89 @@ fail_ffff:
 #endif
 }
 
-/* Client-only: the graveyard's upgrade bonus, 0.0125 per point of its
- * upgrades (discarded). */
-#if defined(REBREW_SERVERDE)
-float gv_GetUpgradeBonus(char*);
-#include "gv_DecayGravediggerHealth.c"
+#if !defined(REBREW_SERVER)
+/* Sends a new worker to a graveyard that has room for one. */
+int gv_CanHireGraveyardWorker(unsigned char* building, int* count);
+
+/* ADDRESS: GOLDTL 0x004f36f0 */
+/* ADDRESS: GOLD 0x004f15e0 */
+/* ADDRESS: GOLDDETL 0x004df7b0 */
+/* ADDRESS: GOLDDE 0x004f15e0 */
+int gv_AssignGraveyardField(char* e)
+{
+	int* r;
+	int* s;
+	int k;
+
+	if (gv_CanHireGraveyardWorker((unsigned char*) e, 0) != 1) {
+		return -1;
+	}
+	r = gv_PickRandomFieldEntry((unsigned char*) e);
+	if (r == 0) {
+		return -1;
+	}
+	s = gv_LookupWorkerSlot(e, r);
+	if (s == 0) {
+		return -1;
+	}
+	k = gm_GetEntitySlotIndex(*(int*) (e + 0x65), s);
+	if (k == -1) {
+		return k;
+	}
+	return gv_SendAllocGraveyardWorker(e, *s, k, *r, 0x1c);
+}
+
 #endif
 
-float gv_GetUpgradeBonus(char* graveyard)
+float gv_CalcDecayReduction(char* graveyard);
+
+/* The German server compiles it too; LINK counts its relocations. */
+#if !defined(REBREW_SERVER) || defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE)
+#define flt_0_0 0.0f
+#endif
+void cm_RequestChangeFloat(int id, int kind, float v);
+
+/* ADDRESS: GOLDTL 0x004f3770 */
+/* ADDRESS: GOLD 0x004f1660 */
+/* ADDRESS: GOLDDETL 0x004df830 */
+/* ADDRESS: GOLDDE 0x004f1660 */
+int gm_DecayServantHealth(char* entity)
+{
+	char* graveyard;
+	float decay;
+	float remaining;
+
+	if (entity == 0 || entity[2] != 0x14 || entity[8] == 0) {
+		return 0;
+	}
+	graveyard = *(char**) (entity + 0x16c);
+	if (graveyard != 0 && *(unsigned short*) (graveyard + 0x27) != 0xffff &&
+		*(unsigned short*) (graveyard + 0x27) != *((unsigned short*) gm_CityEntity)) {
+		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * 5.0e1f;
+		remaining = *(float*) (entity + 0x1c) - decay;
+		cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, -decay);
+		if (!(remaining <= flt_0_0)) {
+			return 0;
+		}
+	}
+	else {
+		cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, -1000.0f);
+	}
+	return 1;
+}
+
+#if defined(REBREW_SERVERDE)
+#undef flt_0_0
+#endif
+#endif
+
+/* The graveyard's upgrade bonus, 0.0125 per point of its upgrades. */
+/* ADDRESS: GOLDTL 0x004f3800 */
+/* ADDRESS: GOLD 0x004f16f0 */
+/* ADDRESS: GOLDDETL 0x004df8c0 */
+/* ADDRESS: GOLDDE 0x004f16f0 */
+float gv_CalcDecayReduction(char* graveyard)
 {
 	unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
 	int sum;
@@ -2917,6 +2992,220 @@ float gv_GetUpgradeBonus(char* graveyard)
 	}
 	return sum * 0.0125f;
 }
+
+int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+
+#include "Develop/DieGildeAddOn/game/friedhof_logic.h"
+
+/* Writes the graveyard slot that ls_LoadGraveyardData reads back. */
+/* ADDRESS: GOLDTL 0x004f3900 */
+/* ADDRESS: GOLD 0x004f17f0 */
+/* ADDRESS: GOLDDETL 0x004df9c0 */
+/* ADDRESS: GOLDDE 0x004f17f0 */
+int gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
+{
+	GraveyardSlot* slot;
+	char* entry;
+	char* worker;
+	int i;
+
+	slot = *(GraveyardSlot**) (field + 0x65);
+	if (slot == 0) {
+		return 0;
+	}
+	if (!vfs_fwrite(slot, 4, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!vfs_fwrite(&slot->type, 4, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!vfs_fwrite(&slot->work_type_0_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!vfs_fwrite(&slot->work_type_1_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!vfs_fwrite(&slot->work_type_2_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!vfs_fwrite(&slot->work_type_3_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	entry = slot->entry_table;
+	for (i = 0; i < gv_FieldEntryCapacity[slot->type]; i++, entry += 0x44) {
+		if (!vfs_fwrite(entry, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 4, 0x10, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x14, 0x10, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x24, 5, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x2c, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x30, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x34, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x38, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x3c, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(entry + 0x40, 4, 1, stream_ctx)) {
+			return 0;
+		}
+	}
+	worker = slot->worker;
+	for (i = 0; i < gv_FieldWorkerCapacity[slot->type]; i++, worker += 0x14) {
+		int sid;
+
+		if (!vfs_fwrite(worker, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(worker + 4, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(worker + 8, 2, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(worker + 0xa, 2, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!vfs_fwrite(worker + 0xc, 1, 1, stream_ctx)) {
+			return 0;
+		}
+		sid = (*(char**) (worker + 0x10) - (char*) slot->entry_table) / 0x44;
+		if (!vfs_fwrite(&sid, 4, 1, stream_ctx)) {
+			return 0;
+		}
+	}
+	return 1;
+}
+
+/* Reads a graveyard field: the slot header, gv_FieldEntryCapacity[type] entries
+ * of 0x44 bytes and gv_FieldWorkerCapacity[type] workers of 0x14 bytes.  A
+ * worker's index becomes a pointer into the entry table.
+ *
+ * The first loop reloads its bound at the end of the body, and the second reads
+ * the index into a local of its own body: with a function-scope local the
+ * counter of the first loop stays on the stack. */
+/* ADDRESS: GOLDTL 0x004f3bb0 */
+/* ADDRESS: GOLD 0x004f1aa0 */
+/* ADDRESS: GOLDDETL 0x004dfc70 */
+/* ADDRESS: GOLDDE 0x004f1aa0 */
+/* ADDRESS: SERVER 0x10012000 */
+/* ADDRESS: SERVERDE 0x10010d70 */
+int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
+{
+	GraveyardSlot* slot;
+	char* entry;
+	char* worker;
+	int counter;
+	int i;
+	int n;
+
+	slot = (GraveyardSlot*) gv_AllocGraveyardField(field);
+	if (slot == 0) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(slot, 4, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&slot->type, 4, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&slot->work_type_0_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&slot->work_type_1_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&slot->work_type_2_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	if (!ls_ReadVfsDataChecked(&slot->work_type_3_active, 1, 1, stream_ctx)) {
+		return 0;
+	}
+	entry = (char*) slot->entry_table;
+	n = gv_FieldEntryCapacity[slot->type];
+	counter = 0;
+	while (counter < n) {
+		if (!ls_ReadVfsDataChecked(entry, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 4, 0x10, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x14, 0x10, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x24, 5, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x2c, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x30, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x34, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x38, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x3c, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(entry + 0x40, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		n = gv_FieldEntryCapacity[slot->type];
+		counter++;
+		entry += 0x44;
+	}
+	/* `i` before `worker`, and both increments in the body: that keeps `slot`
+	 * in ebx and the entry cursor in ebp. */
+	i = 0;
+	worker = (char*) slot->worker;
+	while (i < gv_FieldWorkerCapacity[slot->type]) {
+		int sid;
+
+		if (!ls_ReadVfsDataChecked(worker, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(worker + 4, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(worker + 8, 2, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(worker + 0xa, 2, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(worker + 0xc, 1, 1, stream_ctx)) {
+			return 0;
+		}
+		if (!ls_ReadVfsDataChecked(&sid, 4, 1, stream_ctx)) {
+			return 0;
+		}
+		*(void**) (worker + 0x10) = (void*) &((int*) slot->entry_table)[sid * 0x11];
+		i++;
+		worker += 0x14;
+	}
+	return 1;
+}
+
 #if defined(REBREW_SERVER)
 #define lpGebaeudePROT g_entity_type_table
 #define gm_EntitySlotTable ((char*) g_slot_table)

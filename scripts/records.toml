@@ -487,7 +487,6 @@ seed_params = [
     "gv_FindLowestCostSlot:0",
     "gv_SaveGraveyardField:1",
     "gv_UpgradeField:0",
-    "gv_fio_SaveGraveyardData:1",
     "he_ApplyBuildingAura:0",
     "he_NotifyDomizilAccident:2",
     "he_NotifyDomizilEvent:2",
