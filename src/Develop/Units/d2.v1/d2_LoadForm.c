@@ -9,18 +9,14 @@ extern char d2_FormRecordsV1[96][3796];
 extern char d2_FormRecordsV2[96][4124];
 extern char* d3_FlaggedObjects[];
 extern GOLD_GUI_WINDOW d2_Windows[];
-extern char d2_FormPageWindows[];
 extern char d2_Forms[];
 extern char* txt_TextEntries[];
 
 extern char str_empty[];
 extern int d2_LoadFormDirectFlag;
-extern int g_1038580;
 extern int d2_MaxAllocatedElementId;
 extern int d2_WinBorderResourceId;
 extern int vfs_RootDir;
-extern char s_67d268[];
-extern char s_67d774[];
 
 void* vfs_Tfopen(const char* name, const char* mode, void* root);
 unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
@@ -445,6 +441,8 @@ typedef struct FORM_WINDOW {
 
 #define FORM_COUNT 48
 #define FORMS ((FORM_SLOT*) d2_Forms)
+/* A form starts with its index, so the word at the one based window number is that window's id. */
+#define FORM_WORDS ((int*) d2_Forms)
 #define WINDOWS ((FORM_WINDOW*) d2_Windows)
 #define CONTROLS ((D2_CONTROL_TL*) d2_Controls)
 #define FORM_FILE ((FORM_FILE_WINDOW*) d2_FormRecordsV2)
@@ -465,6 +463,7 @@ int d2_LoadForm(int x, int y, char* name)
 	int j;
 	int parent_id;
 	int number;
+	unsigned int form_word;
 	FORM_WINDOW* parent;
 	FORM_FILE_WINDOW* record;
 	FORM_FILE_WINDOW* current;
@@ -515,6 +514,7 @@ int d2_LoadForm(int x, int y, char* name)
 	slot = i;
 	FORMS[slot].last_control = d2_MaxAllocatedElementId - 1;
 	for (i = 0; i < count; i++) {
+		form_word = slot * (sizeof(FORM_SLOT) / sizeof(int));
 		current = &FORM_FILE[i];
 		record = current;
 		if (version == 0) {
@@ -522,13 +522,13 @@ int d2_LoadForm(int x, int y, char* name)
 			current = record;
 			number = ((FORM_FILE_WINDOW_V0*) record)->parent;
 			if (((FORM_FILE_WINDOW_V0*) record)->parent) {
-				parent_id = FORMS[slot].windows[number - 1];
+				parent_id = FORM_WORDS[form_word + number];
 				parent = &WINDOWS[parent_id];
 			}
 		}
 		if (version == 2) {
 			if (record->parent) {
-				parent_id = FORMS[slot].windows[record->parent - 1];
+				parent_id = FORM_WORDS[form_word + record->parent];
 				parent = &WINDOWS[parent_id];
 			}
 			if (record->parent) {
