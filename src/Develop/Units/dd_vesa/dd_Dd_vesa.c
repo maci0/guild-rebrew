@@ -1751,8 +1751,8 @@ void dd_PresentDrawingBuffer(void)
 			int n;
 			char* src;
 			char* dst;
-			n = (int) (dd_SoftwareBufferSize);
 			src = (char*) (dd_SoftwareBuffer);
+			n = (int) (dd_SoftwareBufferSize);
 			dst = (char*) buffer;
 #ifdef NOASM
 			{

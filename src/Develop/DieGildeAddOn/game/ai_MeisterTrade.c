@@ -429,7 +429,7 @@ next_request:
 		slot = gebaeude_rec->slot_index.u16;
 		memset(&v.m, 0, sizeof(v.m));
 		v.m.type = 0x10;
-		v.m.state = *(int*) (MEISTER_TRADE_ADDR_7F4CA4 + slot * 0x21c);
+		v.m.state = *(int*) (MEISTER_TRADE_ADDR_7F4CA4 + gebaeude_rec->slot_index.u16 * 0x21c);
 		v.m.p2c = gm_GameTimeHour;
 		v.m.f0c = gebaeude_rec->entity_id.s32;
 		v.m.flag2 = 1;
@@ -943,9 +943,9 @@ next_request:
 		v.m.ids[3 + n] = (unsigned short) produzent->object_id;
 		v.m.slots[3 + n] = *(int*) (((char*) produzent->f08) + 1);
 		v.m.f88[n] = zwischen < produzent->f14 ? zwischen : produzent->f14;
+		n++;
 		produzent->f14 = 0;
 		gesendet = 1;
-		n++;
 	}
 
 	/* 0x136f-0x1483: log and send the request */

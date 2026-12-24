@@ -160,15 +160,16 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 					d2_BlitSurfaceToSurface(0, ((double) (float) rem + 1.0 + 0.5), w, h, elem[0x26], x, y, surface);
 				}
 			}
-			if (0 == (flags & 0x20)) {
+			if ((flags & 0x20) == 0) {
 				if (d2_CurrentElementId == elem[0]) {
 					if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 						my = g_f8a676;
+						y = ((short*) elem)[9];
 					}
 					else {
 						my = d2_SliderCaptureY;
+						y = ((short*) elem)[9];
 					}
-					y = ((short*) elem)[9];
 					if (my >= y && my < y + (int) ((SHP_SHAPE_HEADER*) marke_form)->f_a.u16) {
 						hoverA = 1;
 					}
@@ -303,7 +304,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				surface
 			);
 		}
-		if (!(fillPx <= 0.0f)) {
+		if (fillPx > 0.0) {
 			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
 			d2_BlitSurfaceToSurface(
 				0,
@@ -385,7 +386,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
 	}
-	if (0 == (flags & 0x20)) {
+	if ((flags & 0x20) == 0) {
 		if (d2_CurrentElementId == elem[0]) {
 			if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 				mx = g_f8a674;

@@ -281,7 +281,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 			if (by >= 0 && by < 8 && bx >= 0 && bx < 8) {
 				stepByte = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
 				ustep = stepByte;
-				if (stepByte != 0) {
+				if ((((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e]) != 0) {
 					built = 1;
 					col = (int) (mapWidth / ustep);
 					flagsBase = map[(ustep >> 1) + 9];
@@ -368,8 +368,8 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 										face[12] = cVert1 + 0x50;
 										uvOut[9] = curZ;
 										curX = u0 + du;
-										uvOut[6] = u0;
 										uvOut[10] = curX;
+										uvOut[6] = u0;
 									}
 									((unsigned char*) face)[0x4e] &= 0xfd;
 									((unsigned char*) face)[0x26] &= 0xfd;

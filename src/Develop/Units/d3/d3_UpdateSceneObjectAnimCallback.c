@@ -418,7 +418,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							frames2 = ((D3_ANIM*) owner)->frame_data;
 							fs->tan[0] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x54) - fs->vec[0];
 							fs->tan[1] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x58) - fs->vec[1];
-							fs->tan[2] = *(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x5c) - fs->vec[2];
+							fs->tan[2] = (*(float*) (frames2 + saved2 * 0xc0 + i2 * 0x18 + 0x5c)) - fs->vec[2];
 							d3_TransformDirection(o, fs->tan, fs->vec);
 							f = fs->vec[2] * *(float*) (nd + 0x1ac) + fs->vec[1] * *(float*) (nd + 0x19c) +
 								fs->vec[0] * *(float*) (nd + 0x18c);
@@ -495,10 +495,10 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 		if (sbit) {
 			fs->neg[0] = -*(float*) (KEY_AT(8) + 0x20);
 			fs->neg[1] = -*(float*) (KEY_AT(8) + 0x24);
-			fs->neg[2] = -*(float*) (KEY_AT(8) + 0x28);
 			fs->tan[0] = -*(float*) (KEY_AT(8) + 0x30);
-			fs->tan[1] = -*(float*) (KEY_AT(8) + 0x34);
+			fs->neg[2] = -*(float*) (KEY_AT(8) + 0x28);
 			fs->tan[2] = -*(float*) (KEY_AT(8) + 0x38);
+			fs->tan[1] = -*(float*) (KEY_AT(8) + 0x34);
 			f = d3_EvalHermiteSpline(
 				*(float*) (KEY_AT(4) + 4),
 				*(float*) (KEY_AT(8) + 4),
@@ -530,10 +530,10 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			if (*(int*) (o + 0x218) < 5) {
 				fs->neg[0] = -*(float*) (KEY_AT(8) + 0x40);
 				fs->neg[1] = -*(float*) (KEY_AT(8) + 0x44);
-				fs->neg[2] = -*(float*) (KEY_AT(8) + 0x48);
 				fs->tan[0] = -*(float*) (KEY_AT(8) + 0x4c);
-				fs->tan[1] = -*(float*) (KEY_AT(8) + 0x50);
+				fs->neg[2] = -*(float*) (KEY_AT(8) + 0x48);
 				fs->tan[2] = -*(float*) (KEY_AT(8) + 0x54);
+				fs->tan[1] = -*(float*) (KEY_AT(8) + 0x50);
 				f = d3_EvalHermiteSpline(
 					*(float*) (KEY_AT(4) + 0x14),
 					*(float*) (KEY_AT(8) + 0x14),

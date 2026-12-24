@@ -425,9 +425,7 @@ L_330:
 	if (width <= 0) {
 		goto L_495;
 	}
-	xr = 0;
-	xg = 0;
-	xb = 0;
+	xg = xr = xb = 0;
 	output += first_x;
 L_400:
 	*output++ =
@@ -451,8 +449,8 @@ L_495:
 		goto L_330;
 	}
 L_503:
-	column++;
 	first_x = end_x;
+	column++;
 	if (column < source[3]) {
 		goto L_d6;
 	}

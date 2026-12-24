@@ -317,8 +317,8 @@ int d2_LoadForm(short x, short y, char* name)
 				I32(window + 0x240) = -1;
 			}
 			if (version == 0) {
-				S16(window + 0x12) = S16(record + 0xe9e);
 				S16(window + 0x10) = S16(record + 0xe9c);
+				S16(window + 0x12) = S16(record + 0xe9e);
 				S16(window + 0x14) = S16(record + 0xea0);
 				S16(window + 0x16) = S16(record + 0xea2);
 				resource = S16(record + 0xe90);
@@ -699,7 +699,10 @@ int d2_LoadForm(int posX, int posY, char* formName)
 	*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_Forms), (int) d2_Forms)) = form_slot_index;
 	d2_CurrentFormIndex = form_slot_index;
 	d2_LoadFormDirectFlag = 0;
-	strcpy((char*) (form_slot_byte_offset + FORM_ADDR(((int) &d2_Forms + 0x234), ((int) d2_Forms + 0x234))), formName);
+	strcpy(
+		(char*) ((form_slot_index * 700) + FORM_ADDR(((int) &d2_Forms + 0x234), ((int) d2_Forms + 0x234))),
+		formName
+	);
 	current_window_record =
 		*(int*) (form_slot_byte_offset + FORM_ADDR(((int) d2_FormPageWindows), ((int) d2_Forms + 0x4))) * 0x3cc +
 		((int) d2_Windows);

@@ -250,15 +250,28 @@ void d2_RenderAllElements(void)
 				}
 				v = ((D2_CONTROL_VIEW_GOLD*) ent)->scale;
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(
-						dx,
-						dy,
-						(char*) surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32,
-						v,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c ? 1 : 0
-					);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
+						d2_DrawOrMeasureSpriteFrame(
+							dx,
+							dy,
+							(char*) surf,
+							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32,
+							v,
+							1
+						);
+					}
+					else {
+						d2_DrawOrMeasureSpriteFrame(
+							dx,
+							dy,
+							(char*) surf,
+							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32,
+							v,
+							0
+						);
+					}
 				}
 				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
 					d2_DrawShapeFrameHighlighted(
@@ -311,7 +324,7 @@ void d2_RenderAllElements(void)
 					y2 = (int) ((1.0f - ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4) *
 								(float) ((D2_CONTROL_VIEW_GOLD*) ent)->height) +
 						 dy;
-					if (bottom < y2) {
+					if (bottom <= y2 - 1) {
 						y2 = bottom;
 					}
 					d2_SetClipRect(left, top, right, y2);
@@ -324,10 +337,7 @@ void d2_RenderAllElements(void)
 					);
 					d2_SetClipRect(left, top, right, bottom);
 					if (d2_CurrentElementId != ((D2_CONTROL_VIEW_GOLD*) ent)->id) {
-						f = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4;
-						if (f > 0.99f) {
-							f = 0.99f;
-						}
+						f = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 > 0.99f ? 0.99f : ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4;
 						sprintf(buf, "%d%%", (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFontId + 1);
 						d2_DrawWordWrappedText(
@@ -475,7 +485,12 @@ void d2_RenderAllElements(void)
 					((D2_CONTROL_VIEW_GOLD*) ent)->f_78.p,
 					flags
 				);
-				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->width, ((D2_CONTROL_VIEW_GOLD*) ent)->height);
+				d2_AddDirtyRect(
+					dx,
+					((D2_CONTROL_VIEW_GOLD*) ent)->y,
+					((D2_CONTROL_VIEW_GOLD*) ent)->width,
+					((D2_CONTROL_VIEW_GOLD*) ent)->height
+				);
 				d2_SelectFont(d2_DefaultFontId);
 				break;
 			case 0x44:

@@ -83,7 +83,7 @@ void ai_CalcMeisterDiebe(Master47de* master)
 	ENTITY_SLOT* meister;
 	GOLDTL_Msg481 nachricht;
 	char text_buf[0x400];
-	float faktor;
+	float faktor = 0.0f;
 	float max_faktor;
 	int treffer;
 	int i;
@@ -561,9 +561,7 @@ L1e81:
 						}
 						beste_wertung = faktor;
 					}
-					else {
-						beste_wertung = faktor;
-					}
+					beste_wertung = faktor;
 					bester = ressourcen_zeiger;
 				}
 			}

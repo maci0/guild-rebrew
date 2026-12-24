@@ -50,7 +50,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	float t;
 	signed char completed;
 	float fractionCurrent, fractionNext;
-	float negative[3], tangent[3], vector[3], sampled[3];
+	float negative[4], tangent[4], vector[4], sampled[6];
 	unsigned char buildingExpired, walkExpired, detached;
 	unsigned char signBit;
 	char *specialFrame, *selected;
@@ -298,6 +298,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 					}
 					else {
+						float tangent[3];
 						if (!(f74 & 0x40)) {
 							f74 |= 0x40;
 							SB(slot + 0x74) = f74;

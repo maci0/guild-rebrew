@@ -121,7 +121,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 			*(float*) (self + 0x94) = *(float*) (e + 0x60) * 0.003921569f;
 			*(float*) (self + 0x98) = *(float*) (e + 0x64) * 0.003921569f;
 			d3_TransformDirection(e, d3_UnitAxisVectors, u);
-			grad = *(float*) (self + 0x78) * *(float*) (self + 0x84);
+			grad = (*(float*) (self + 0x78)) * *(float*) (self + 0x84);
 			grad += grad;
 			lum = *(char**) (self + 0x10);
 			bmp = (char*) ((D3_FLOOR_TL*) self)->lightMask;
@@ -140,7 +140,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 						d1 = c2 - c1;
 						d2 = (int) (unsigned char) curRow[x] -
 							 (int) (unsigned char) ((char*) (((y - 1) & (w - 1)) * w) + (int) lum)[x];
-						s1 = (float) d1 * grad;
+						s1 = ((float) d1) * grad;
 						s2 = (float) d2 * kb;
 						nrm = 1.0f / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
 						n[0] = s1 * nrm;

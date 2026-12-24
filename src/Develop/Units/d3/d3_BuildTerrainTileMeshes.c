@@ -362,15 +362,25 @@ void d3_BuildTerrainTileMeshes(D3_FLOOR_TL* floor)
 					mesh->uniqueIndices =
 						m_alloc(mesh->uniqueFaceCount * 3 * sizeof(unsigned short), "d3fl:UniqueIndices");
 					indices = mesh->uniqueIndices;
-					cols = x == 7 ? floor->floorCellSpan - 4 : floor->floorCellSpan;
-					rows = y == 7 ? floor->floorCellSpan - 4 : floor->floorCellSpan;
+					if (x == 7) {
+						cols = floor->floorCellSpan - 4;
+					}
+					else {
+						cols = floor->floorCellSpan;
+					}
+					if (y == 7) {
+						rows = floor->floorCellSpan - 4;
+					}
+					else {
+						rows = floor->floorCellSpan;
+					}
 					count = 0;
 					mesh->uniqueFaceCount = 0;
 					for (row = 0; row < rows; row++) {
 						for (col = 0; col < cols; col++) {
 							if (squares[row * floor->floorCellSpan + col] == 1) {
-								top = row * (floor->floorCellSpan + 1) + col;
 								bottom = (row + 1) * (floor->floorCellSpan + 1) + col;
+								top = row * (floor->floorCellSpan + 1) + col;
 
 								if (vertex_map[top] == -1) {
 									mesh->uniqueVertices[count] = POINT(row, col) + 0xff000000;

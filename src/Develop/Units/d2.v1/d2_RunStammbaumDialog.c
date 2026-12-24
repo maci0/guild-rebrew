@@ -447,7 +447,12 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 							*(int*) (zeiger + 4) =
 								d2_AddElementToWindow(pos_kinder[kind_i], 0x122, 0x5db, d2_CurrentWindowId);
 							*(short*) (zeiger + 0xa) = 0x122;
-							*(short*) (zeiger + 8) = (pos_kinder[kind_i] + kinder_zahl_cap);
+							{
+								int right_x;
+
+								right_x = pos_kinder[kind_i] + kinder_zahl_cap;
+								*(short*) (zeiger + 8) = right_x;
+							}
 							entity_id_tmp = *(short*) zeiger & 0xffff;
 							d2_AddElementToWindow(
 								pos_kinder[kind_i] + 2,
@@ -579,7 +584,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 
 					zeiger = (char*) gen_mitte;
 					for (kind_i = 6; kind_i; kind_i--, zeiger += 0x10) {
-						if (*(short*) zeiger == -1) {
+						if (*(unsigned short*) zeiger == 0xffff) {
 							continue;
 						}
 						*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) =

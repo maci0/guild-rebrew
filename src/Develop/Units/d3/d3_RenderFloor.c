@@ -340,10 +340,10 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								face[0].vertices[0] = &vertex[y * nx + x];
 								face[0].vertices[1] = &vertex[(y + 1) * nx + x + 1];
 								face[0].vertices[2] = &vertex[(y + 1) * nx + x];
-								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 48);
 								face[1].vertices[0] = &vertex[y * nx + x];
 								face[1].vertices[1] = &vertex[y * nx + x + 1];
 								face[1].vertices[2] = &vertex[(y + 1) * nx + x + 1];
+								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 48);
 								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 72);
 							}
 							chunk->face_count += 2;
@@ -373,7 +373,7 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 						VEC_ADD(a, a, d3_FloorOrigin);
 						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
 						VEC_ADD(a, a, b);
-						scale = (float) step;
+						scale = ((float) step);
 						VEC_SCALE(step_y, scale, d3_FloorAxisY);
 						x = x0 + span;
 						cell = (y * side + x0 + span) & mask;
@@ -588,8 +588,8 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								floor->chunks[row][col].split_count++;
 							}
 							VEC_ADD(a, a, step_x);
-							cell += step;
 							x += step;
+							cell += step;
 							face += 2;
 						}
 					}
@@ -625,9 +625,9 @@ void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 								uv->v2 = v;
 								copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
 								split_face->uv = uv;
-								split_face->vertices[2] = vertex;
 								floor->chunks[row][col].uv_count++;
 								uv++;
+								split_face->vertices[2] = vertex;
 								copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
 								new_face->uv = uv;
 								uv->u1 = u;

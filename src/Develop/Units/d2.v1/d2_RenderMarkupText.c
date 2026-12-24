@@ -1046,8 +1046,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 						strcpy((char*) (MARKUP_RUNS * 0x10c + MARKUP_TEXT), bufs.arg);
 						span = MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c));
 						MARKUP_RECORD_WIDTH(MARKUP_RUNS * 0x10c + MARKUP_WIDTH) = span;
-						i += zwischen + wordLen - 1;
 						MARKUP_RUNS += 1;
+						i += zwischen + wordLen - 1;
 					}
 					else {
 						strcpy(bufs.arg, bufs.cmd);
