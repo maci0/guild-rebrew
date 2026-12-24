@@ -10623,7 +10623,6 @@ d3_DestroySkyLayer.c.obj : error LNK2001: unresolved external symbol _d3_Cutscen
 d3_CreateSceneRain.c.obj : error LNK2001: unresolved external symbol _d3_ActiveRain
 d3_DestroySceneRain.c.obj : error LNK2001: unresolved external symbol _d3_ActiveRain
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _d3_ActiveRain
-cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CmdEntryTable
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_DuelTurnPhase
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _s_68d580
 d3_ApplyGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _d3_FogDensitySetting

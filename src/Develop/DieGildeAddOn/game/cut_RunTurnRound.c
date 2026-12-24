@@ -45,8 +45,10 @@ extern int cut_ClockExpired;             /* 0x00772f38 */
 extern int cut_SkipMode;                 /* 0x00772f3c */
 #include "Develop/Units/vfs/txt_text_ids.h"
 
-extern char cut_ParticipantSlots[];   /* 0x009b0e20 */
-extern cmd_entry cut_CmdEntryTable[]; /* 0x009b0844 */
+extern char cut_ParticipantSlots[]; /* 0x009b0e20 */
+extern char he_EventCallbacks[];    /* 0x009b0840 */
+/* The second and third callback and the flag of every event kind. */
+#define cut_CmdEntryTable ((cmd_entry*) (he_EventCallbacks + 4))
 
 extern char s_68d580[]; /* "cut_type:%i" */
 

@@ -484,7 +484,6 @@ cut_RunProzess.c.obj : error LNK2001: unresolved external symbol _cut_TrialVoteR
 d2_UpdateRadioGroup.c.obj : error LNK2001: unresolved external symbol _io_LastKeyScancode
 cut_RunTacticalCombat.c.obj : error LNK2001: unresolved external symbol _cut_TacticalCombatPaused
 d2_StartScreenFade.c.obj : error LNK2001: unresolved external symbol _tb_TimerTicks
-cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CmdEntryTable
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockExpired
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_ClockDeadline
 cut_RunTurnRound.c.obj : error LNK2001: unresolved external symbol _cut_CurrentTick
